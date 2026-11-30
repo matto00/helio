@@ -7,7 +7,7 @@ import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.api.protocols.proposals.{ProposalPanel, ReplaceDashboardContentsRequest}
 import com.helio.domain.model.{AuditSource, AuthenticatedUser, Dashboard, DashboardId, Panel, ResourceAccess}
-import com.helio.infrastructure.persistence.dashboards.DashboardRepository
+import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteAccessRevoked}
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import spray.json._
@@ -95,7 +95,7 @@ final class DashboardContentsService(
       case Left(err) => Future.successful(Left(err))
       case Right(built) =>
         val layout = ProposalLayoutSupport.buildLayout(panels, built.map(_.id), minRows = built.map(FormPlacementRule.minRowsFor))
-        dashboardRepo.replaceContents(dashboardId, built, layout).map {
+        dashboardRepo.replaceContents(dashboardId, built, layout, user).map {
           case None         => Left(ServiceError.NotFound("Dashboard not found"))
           case Some(result @ (_, newPanels)) =>
             // HEL-477 design.md Decision 9: one dashboard.contents.replace
@@ -107,7 +107,7 @@ final class DashboardContentsService(
               JsObject("panelCount" -> JsNumber(newPanels.size))
             )
             Right(result)
-        }
+        }.recover { case DashboardWriteAccessRevoked(access) => Left(DashboardWriteRefusal(access, "Dashboard not found")) }
     }
 
   /** Map every proposal panel to a `CreatePanelRequest` up front, then

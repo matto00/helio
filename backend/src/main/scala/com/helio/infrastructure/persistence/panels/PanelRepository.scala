@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.panels
 
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ResourcePermissionRepository
-import com.helio.infrastructure.persistence.dashboards.DashboardRepository
+import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteGuard, DashboardWriteSite}
 import com.helio.api.protocols.panels.PanelProtocol
 import com.helio.domain.model._
 import com.helio.domain.panels._
@@ -16,8 +16,11 @@ import java.time.Instant
 import java.util.UUID
 import scala.concurrent.{ExecutionContext, Future}
 
-class PanelRepository(protected val ctx: DbContext)(implicit protected val ec: ExecutionContext)
-    extends PanelProtocol with PanelMutationOps {
+class PanelRepository(
+    protected val ctx: DbContext,
+    protected val guard: DashboardWriteGuard = DashboardWriteGuard.Enforced
+)(implicit protected val ec: ExecutionContext)
+    extends PanelProtocol with PanelMutationOps with PanelPatchOps {
 
   import PanelRepository._
 
@@ -216,68 +219,23 @@ class PanelRepository(protected val ctx: DbContext)(implicit protected val ec: E
     ctx.withUserContext(panel.ownerId.value)(table += domainToRow(panel))
       .map(_ => panel)
 
-  /** Privileged update: uses withSystemContext because PanelService has confirmed
-   *  ownership before calling this. The V36 RLS UPDATE policy (dashboard ACL)
-   *  would also permit this, but withSystemContext avoids the extra predicate. */
-  def updateTitle(id: PanelId, title: String, lastUpdated: Instant): Future[Option[Panel]] =
-    ctx.withSystemContext(
-      table
-        .filter(_.id === id.value)
-        .map(r => (r.title, r.lastUpdated))
-        .update((title, lastUpdated))
-        .andThen(table.filter(_.id === id.value).result.headOption)
-    ).map(_.map(rowToDomain))
-
   /** Privileged delete: uses withSystemContext because PanelService has confirmed
    *  ownership before calling this. The V36 RLS DELETE policy (owner's dashboard
    *  only) would enforce the same rule on the app pool. */
-  def delete(id: PanelId): Future[Boolean] = {
+  def delete(id: PanelId, dashboardId: DashboardId, actor: AuthenticatedUser): Future[Boolean] = {
     // HEL-1575: a delete is a content change, so the dashboard's `last_updated` advances in the same transaction,
     // after the panel delete: that keeps V122/V129's panels-then-dashboards lock order, and the layout-version
     // trigger (V127) ignores a `last_updated`-only update. Create already bumps it; layout repair deliberately does not.
+    // HEL-1889: the grant re-check runs first, before the DELETE: it takes no lock, so the lock order is unchanged.
     val deleted = sql"DELETE FROM panels WHERE id = ${id.value} RETURNING dashboard_id".as[String].headOption
     ctx.withSystemContext(
-      deleted.flatMap {
-        case Some(dashboardId) =>
+      guard.require(DashboardWriteSite.PanelDelete, dashboardId.value, actor).andThen(deleted).flatMap {
+        case Some(deletedFrom) =>
           val now = Timestamp.from(Instant.now())
-          sqlu"UPDATE dashboards SET last_updated = $now WHERE id = $dashboardId".map(_ => true)
+          sqlu"UPDATE dashboards SET last_updated = $now WHERE id = $deletedFrom".map(_ => true)
         case None => DBIO.successful(false)
       }
     )
-  }
-
-  /** Privileged appearance update: uses withSystemContext because PanelService
-   *  has confirmed ownership before calling this. The V36 RLS UPDATE policy
-   *  (dashboard ACL) would also permit this on the app pool. */
-  def updateAppearance(id: PanelId, appearance: PanelAppearance, lastUpdated: Instant): Future[Option[Panel]] =
-    ctx.withSystemContext(
-      table
-        .filter(_.id === id.value)
-        .map(r => (r.appearance, r.lastUpdated))
-        .update((appearance, lastUpdated))
-        .andThen(table.filter(_.id === id.value).result.headOption)
-    ).map(_.map(rowToDomain))
-
-  /** Persist the typed config of the supplied panel — writes every config
-   *  column derived from the panel's subtype, leaving identity / metadata
-   *  columns (title, appearance, type) untouched except for `lastUpdated`.
-   *
-   *  Used by `PanelPatchApplier` after `PanelConfigCodec.applyConfigPatch`
-   *  produces an updated typed Panel from a wire-shape patch.
-   *
-   *  Privileged update: uses withSystemContext because PanelService has confirmed
-   *  ownership before calling this. The V36 RLS UPDATE policy (dashboard ACL)
-   *  would also permit this on the app pool. */
-  def replace(panel: Panel, lastUpdated: Instant): Future[Option[Panel]] = {
-    val row = domainToRow(panel)
-    val updated = row.copy(lastUpdated = lastUpdated)
-    ctx.withSystemContext(
-      table
-        .filter(_.id === panel.id.value)
-        .map(r => (configColumnsOf(r), r.lastUpdated))
-        .update((configColumnValuesOf(updated), lastUpdated))
-        .andThen(table.filter(_.id === panel.id.value).result.headOption)
-    ).map(_.map(rowToDomain))
   }
 
   // HEL-904 task 4.1: `existsBoundToType` removed outright -- no panel can

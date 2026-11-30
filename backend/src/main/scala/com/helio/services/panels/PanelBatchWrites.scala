@@ -4,7 +4,9 @@ import com.helio.services.ServiceError
 import com.helio.api.protocols.panels.{CreatePanelRequest, CreatePanelsBatchRequest, PanelBatchItem}
 import com.helio.domain.model._
 import com.helio.domain.panels._
+import com.helio.infrastructure.persistence.dashboards.DashboardWriteAccessRevoked
 import com.helio.infrastructure.persistence.panels.PanelRepository
+import com.helio.services.dashboards.DashboardWriteRefusal
 import com.helio.services.panels.PanelServiceHelpers._
 import org.slf4j.LoggerFactory
 import spray.json._
@@ -48,7 +50,7 @@ private[panels] final class PanelBatchWrites(
         val now = Instant.now()
         batchControlsCheck(items.zip(panels), user).flatMap {
           case Left(err) => Future.successful(Left(err))
-          case Right(_)  => panelRepo.batchUpdate(items, now)
+          case Right(_)  => panelRepo.batchUpdate(items, dashboardId, user, now)
           .map { updated =>
             // HEL-477 design.md Decision 9: one panel.batch_update
             // row per call, not one per panel.
@@ -60,7 +62,11 @@ private[panels] final class PanelBatchWrites(
             )
             Right(updated)
           }
-          .recover { case ex =>
+          .recover {
+          // HEL-1889: before the catch-all, which would turn a refused write into a 400.
+          case DashboardWriteAccessRevoked(access) =>
+            Left(DashboardWriteRefusal(access, s"Panel '${items.head.id}' not found"))
+          case ex =>
             // HEL-311: never echo a raw DB-failure message; log
             // the detail server-side and return a generic body.
             log.error(s"batchUpdate failed for dashboard ${dashboardId.value}", ex)
@@ -91,7 +97,7 @@ private[panels] final class PanelBatchWrites(
       case Left(err)     => Future.successful(Left(err))
       case Right(built)  =>
         Future.traverse(built)(p => defaultSizesFor(p).map(p -> _))
-          .flatMap(panelRepo.insertBatchPlaced)
+          .flatMap(panelRepo.insertBatchPlaced(_, dashboardId, user))
           .map {
             case None => Left(ServiceError.NotFound("Dashboard not found"))
             case Some(inserted) =>
@@ -105,6 +111,7 @@ private[panels] final class PanelBatchWrites(
               )
               Right(inserted)
           }
+          .recover { case DashboardWriteAccessRevoked(access) => Left(DashboardWriteRefusal(access, "Dashboard not found")) }
     }
   }
 }

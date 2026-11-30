@@ -537,6 +537,11 @@ object ExistenceNotLeakedRoutesSpec {
     "AutoLayoutService.scala"        -> 1,
     "DashboardContentsService.scala" -> 1,
     "DashboardService.scala"         -> 5,
+    // HEL-1889: `DashboardWriteRefusal.apply` -- the in-transaction owner-or-editor re-check of a privileged panel / dashboard-contents
+    // write maps a remaining VIEWER grant to the same 403 view-only answer the route's own admission gives. Reached only for a caller
+    // who holds a named viewer grant (admission already showed them the dashboard); no grant, a public-only caller or a gone dashboard
+    // map to the route's 404, the same as an absent resource. Reproduces an existing answer, never a new existence leak. Legitimate.
+    "DashboardWriteRefusal.scala"    -> 1,
     // HEL-1630: `DraftPreviewService.authorize` -- a viewer grantee (or a just-revoked editor on the pre-walk re-check), reached only
     // after `findByIdShared(.., Some(user))` returned the pipeline, so the caller already knows it exists; an invisible pipeline is
     // the same 404 as an absent one. Legitimate.

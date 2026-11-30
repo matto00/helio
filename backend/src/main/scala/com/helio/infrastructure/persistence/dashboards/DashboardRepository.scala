@@ -15,7 +15,10 @@ import java.time.Instant
 import java.util.UUID
 import scala.concurrent.{ExecutionContext, Future}
 
-class DashboardRepository(protected val ctx: DbContext)(implicit protected val ec: ExecutionContext)
+class DashboardRepository(
+    protected val ctx: DbContext,
+    protected val guard: DashboardWriteGuard = DashboardWriteGuard.Enforced
+)(implicit protected val ec: ExecutionContext)
     extends DashboardProtocol with PanelProtocol with DashboardSnapshotOps with DashboardContentsOps with DashboardFieldWriteOps {
 
   import DashboardRepository._

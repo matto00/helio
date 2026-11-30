@@ -3,13 +3,13 @@ package com.helio.services.panels
 import com.helio.api.protocols.panels.{CreatePanelRequest, UpdatePanelRequest}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
-import com.helio.domain.panels.{OutputControlSpec, OutputPanel, OutputPanelConfig}
+import com.helio.domain.panels.{OutputControlSpec, OutputPanel, OutputPanelConfig, PanelConfigCodec}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.services.ServiceError
 import com.helio.services.auth.AccessChecker
-import org.mockito.ArgumentMatchers.any
+import org.mockito.ArgumentMatchers.{any, eq => mEq}
 import org.mockito.Mockito.{mock, when}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -90,8 +90,10 @@ class PanelServiceOutputControlsSpec extends AnyWordSpec with Matchers {
     existingPanel.foreach { p =>
       when(panelRepo.findByIdInternal(p.id)).thenReturn(Future.successful(Some(p)))
       when(panelRepo.findById(p.id, Some(user))).thenReturn(Future.successful(Some(p)))
-      when(panelRepo.replace(any(), any())).thenAnswer { inv =>
-        Future.successful(Some(inv.getArgument[Panel](0)))
+      when(panelRepo.applyPatch(PanelId(mEq(p.id.value)), DashboardId(mEq(p.dashboardId.value)), any(), any(), any(), any(), any())).thenAnswer { inv =>
+        // The real write applies the config patch to the stored panel through the codec; mirror that so the result is the patched panel.
+        val patch = inv.getArgument[Option[JsValue]](5)
+        Future.successful(Some(patch.fold(p: Panel)(j => PanelConfigCodec.applyConfigPatch(p, j).toOption.get)))
       }
     }
 

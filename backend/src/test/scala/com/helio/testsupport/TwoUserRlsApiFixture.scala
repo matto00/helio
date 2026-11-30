@@ -111,6 +111,9 @@ abstract class TwoUserRlsApiFixture
   protected def draftPreviewEngine(implicit ec: ExecutionContext): Option[InProcessPipelineEngine] = None
   protected def dataSourceRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): DataSourceRepository = new DataSourceRepository(ctx)(ec)
   protected def pipelineRepoFor(ctx: DbContext, dataSourceRepo: DataSourceRepository)(implicit ec: ExecutionContext): PipelineRepository = new PipelineRepository(ctx, dataSourceRepo)(ec)
+  /** HEL-1889: a spec that arms a race at the dashboard write guard overrides these; the defaults are the production wiring. */
+  protected def dashboardRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): DashboardRepository = new DashboardRepository(ctx)(ec)
+  protected def panelRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PanelRepository = new PanelRepository(ctx)(ec)
   protected def apiTokenRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): ApiTokenRepository = null
 
   override def beforeAll(): Unit = {
@@ -149,8 +152,8 @@ abstract class TwoUserRlsApiFixture
     ctx          = new DbContext(appDb, privilegedDb)(typedSystem.executionContext)
 
     val ec             = typedSystem.executionContext
-    val dashboardRepo  = new DashboardRepository(ctx)(ec)
-    val panelRepo      = new PanelRepository(ctx)(ec)
+    val dashboardRepo  = dashboardRepoFor(ctx)(ec)
+    val panelRepo      = panelRepoFor(ctx)(ec)
     val dataSourceRepo = dataSourceRepoFor(ctx)(ec)
     val pipelineRepo   = pipelineRepoFor(ctx, dataSourceRepo)(ec)
     // The preference repository runs on the plain handle exactly as in production (`users` has no RLS).

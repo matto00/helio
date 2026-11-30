@@ -68,7 +68,7 @@ class ReplaceContentsLayoutRaceSpec extends AnyWordSpec with Matchers with Befor
 
   // The single call site the HEL-1526 signature change (`layout: DashboardLayout`, no longer an Option) edits.
   private def replace(dashboard: String, panels: Vector[Panel], layout: DashboardLayout) =
-    replaceRepo.replaceContents(DashboardId(dashboard), panels, layout)
+    replaceRepo.replaceContents(DashboardId(dashboard), panels, layout, AuthenticatedUser(UserId(owner)))
 
   private def panelIdsOn(dashboard: String): Set[String] = {
     val su = superConn()

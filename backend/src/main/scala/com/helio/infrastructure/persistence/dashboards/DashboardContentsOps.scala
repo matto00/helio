@@ -51,7 +51,8 @@ trait DashboardContentsOps { self: DashboardRepository =>
   def replaceContents(
       dashboardId: DashboardId,
       newPanels: Vector[Panel],
-      layout: DashboardLayout
+      layout: DashboardLayout,
+      actor: AuthenticatedUser
   ): Future[Option[(Dashboard, Vector[Panel])]] = {
     val panelTable = TableQuery[PanelRepository.PanelTable]
     val newPanelRows: Seq[PanelRepository.PanelRow] = newPanels.map(PanelRowMapper.domainToRow)
@@ -63,11 +64,13 @@ trait DashboardContentsOps { self: DashboardRepository =>
       result <- locked match {
         case None => DBIO.successful(None)
         case Some(_) =>
+          // HEL-1889: after both locks, before the first row change.
+          val recheck      = guard.require(DashboardWriteSite.ContentsReplace, dashboardId.value, actor)
           val deleteAction = panelTable.filter(_.dashboardId === dashboardId.value).delete
           val insertAction = DBIO.sequence(newPanelRows.map(pr => panelTable += pr))
           val layoutAction =
             table.filter(_.id === dashboardId.value).map(r => (r.layout, r.lastUpdated)).update((layout, now))
-          (deleteAction andThen insertAction andThen layoutAction andThen table.filter(_.id === dashboardId.value).result.head)
+          (recheck andThen deleteAction andThen insertAction andThen layoutAction andThen table.filter(_.id === dashboardId.value).result.head)
             .map(row => Some((rowToDomain(row), newPanels)))
       }
     } yield result).transactionally

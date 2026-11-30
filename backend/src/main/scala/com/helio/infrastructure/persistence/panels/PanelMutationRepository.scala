@@ -3,6 +3,7 @@ package com.helio.infrastructure.persistence.panels
 import com.helio.api.protocols.panels.PanelBatchItem
 import com.helio.domain.model._
 import com.helio.domain.panels._
+import com.helio.infrastructure.persistence.dashboards.DashboardWriteSite
 import com.helio.services.panels.{CreatePlacement, FormPlacementRule, PlacedLayouts, PlacementSizes}
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
@@ -35,7 +36,7 @@ trait PanelMutationOps { self: PanelRepository =>
    *  ownerId so V36 RLS policies apply to it correctly after insertion. The layout item is
    *  appended in the same transaction (HEL-1260), sized from the source's item in the locked
    *  layout, else `kindDefault` (see [[CreatePlacement.duplicateSizes]]). */
-  def duplicate(id: PanelId, ownerId: UserId, kindDefault: PlacementSizes): Future[Option[(Panel, PlacedLayouts)]] = {
+  def duplicate(id: PanelId, dashboardId: DashboardId, actor: AuthenticatedUser, kindDefault: PlacementSizes): Future[Option[(Panel, PlacedLayouts)]] = {
     val copyTitleRegex = """^(.*)\s+\(copy(?:\s+(\d+))?\)$""".r
 
     def baseTitle(title: String): String = title match {
@@ -67,14 +68,19 @@ trait PanelMutationOps { self: PanelRepository =>
               title       = nextCopyTitle(base, existingTitles),
               createdAt   = now,
               lastUpdated = now,
-              ownerId     = UUID.fromString(ownerId.value)
+              ownerId     = UUID.fromString(actor.id.value)
             )
             // Read from the in-transaction source row (the copy has its type and config), not a pre-read.
             val minH = FormPlacementRule.minRowsFor(rowToDomain(source))
             val plan = (layout: DashboardLayout) =>
               Vector(PanelId(newRow.id) -> CreatePlacement.duplicateSizes(layout, PanelId(source.id), kindDefault, minH))
             PanelLayoutPlacement
-              .insertAndAppend(DashboardId(source.dashboardId), table += newRow, plan)
+              .insertAndAppend(
+                DashboardId(source.dashboardId),
+                // HEL-1889: after the dashboard FOR UPDATE, before the insert.
+                guard.require(DashboardWriteSite.PanelDuplicate, dashboardId.value, actor).andThen(table += newRow),
+                plan
+              )
               .map(placed => Option((rowToDomain(newRow), placed.head)))
           }
     }.transactionally
@@ -87,7 +93,7 @@ trait PanelMutationOps { self: PanelRepository =>
    *  layer; this method assumes each item's `type` (if any) matches the
    *  stored row's `type` column. Parent dashboard ACL is the authoritative
    *  gate — this method performs no ACL check. */
-  def batchUpdate(items: Vector[PanelBatchItem], now: Instant): Future[Vector[Panel]] = {
+  def batchUpdate(items: Vector[PanelBatchItem], dashboardId: DashboardId, actor: AuthenticatedUser, now: Instant): Future[Vector[Panel]] = {
     if (items.isEmpty) return Future.successful(Vector.empty)
 
     val panelIds = items.map(_.id)
@@ -147,7 +153,9 @@ trait PanelMutationOps { self: PanelRepository =>
     val lockInIdOrder = table.filter(_.id inSet panelIds.toSet).sortBy(_.id).forUpdate.result
 
     val action =
-      (lockInIdOrder andThen DBIO.sequence(items.map(buildItemAction)))
+      (lockInIdOrder
+        .andThen(guard.require(DashboardWriteSite.PanelBatchUpdate, dashboardId.value, actor)) // HEL-1889: after the row locks
+        .andThen(DBIO.sequence(items.map(buildItemAction))))
         .andThen(table.filter(_.id inSet panelIds.toSet).result)
         .transactionally
 
@@ -167,12 +175,21 @@ trait PanelMutationOps { self: PanelRepository =>
    *  `PanelService.buildForCreate` -- mirrors `duplicate`'s identical bypass rationale above. The
    *  layout write rides the same bypass: it only touches `layout`/`last_updated` of the dashboard
    *  the ACL check already admitted. */
-  def insertBatchPlaced(panels: Vector[(Panel, PlacementSizes)]): Future[Option[Vector[(Panel, PlacedLayouts)]]] = {
+  def insertBatchPlaced(
+      panels: Vector[(Panel, PlacementSizes)],
+      dashboardId: DashboardId,
+      actor: AuthenticatedUser
+  ): Future[Option[Vector[(Panel, PlacedLayouts)]]] = {
     if (panels.isEmpty) return Future.successful(Some(Vector.empty))
     val inserts = DBIO.sequence(panels.map { case (p, _) => table += domainToRow(p) })
     val plan    = (_: DashboardLayout) => panels.map { case (p, sizes) => p.id -> sizes }
     val action  = PanelLayoutPlacement
-      .insertAndAppend(panels.head._1.dashboardId, inserts, plan)
+      .insertAndAppend(
+        dashboardId,
+        // HEL-1889: after the dashboard FOR UPDATE, before the inserts; `dashboardId` is the one the service admitted.
+        guard.require(DashboardWriteSite.PanelBatchCreate, dashboardId.value, actor).andThen(inserts),
+        plan
+      )
       .map(placed => Option(panels.map(_._1).zip(placed)))
       .transactionally
     ctx.withSystemContext(action).recover { case _: PlacementTargetMissing => None }

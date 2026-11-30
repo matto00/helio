@@ -1,0 +1,197 @@
+RED RUN: guard calls placed behind the no-op DashboardWriteGuard.Enforced; racer FIRED, probes held 55P03, write still landed
+Lane harness note: backend tests use zonky embedded Postgres (VerifiedEmbeddedPostgres), not DATABASE_URL, so the shared helio DB is never touched
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/dashboard-write-grant-recheck/HEL-1889/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/dashboard-write-grant-recheck/HEL-1889/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+11:45:10,856 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:45:10,856 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22e5fb6f - No custom configurators were discovered as a service.
+11:45:10,856 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22e5fb6f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:10,856 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22e5fb6f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:10,858 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:45:10,860 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/dashboard-write-grant-recheck/HEL-1889/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:45:10,893 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:45:10,894 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14de62d3 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:45:10,895 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:45:10,897 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:45:10,898 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14de62d3 - value "plain" substituted for "${LOG_APPENDER}"
+11:45:10,898 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:45:10,899 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:45:10,899 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:45:10,901 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:45:10,912 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:45:10,912 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:45:10,912 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:45:10,913 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14de62d3 - value "INFO" substituted for "${LOG_LEVEL}"
+11:45:10,913 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:45:10,913 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14de62d3 - value "plain" substituted for "${LOG_APPENDER}"
+11:45:10,913 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:45:10,913 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2d5190e5 - End of configuration.
+11:45:10,913 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6246ea5f - Registering current configuration as safe fallback point
+11:45:10,915 |-INFO in ch.qos.logback.classic.util.ContextInitializer@22e5fb6f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 57 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] DashboardWriteGrantRaceSpec:
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+[info] D1 PATCH panel with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-d70b2aff-5b3e-4d27-83dc-0ccf83713448"},"dashboardId":"07b24f60-5f86-487f-9dcf-3f5a31dc45aa","id":"d70b2aff-5b3e-4d27-83dc-0ccf83713448","meta":{"createdAt":"2026-11-30T19:45:12.980590Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:13.580263Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"renamed","type":"text"} 200 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-3df1f330-2c66-4d8a-aa91-38c05f6b5a44"},"dashboardId":"60043ccb-929f-4e45-b4bc-02b6a4ec5eaa","id":"3df1f330-2c66-4d8a-aa91-38c05f6b5a44","meta":{"createdAt":"2026-11-30T19:45:13.650331Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:13.723546Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"renamed","type":"text"} 200 was not equal to 403 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-e3209d5b-8f76-45e9-9ee7-2556927ebd6f"},"dashboardId":"9caa2bef-cf61-4ffc-8968-043c979ca15b","id":"e3209d5b-8f76-45e9-9ee7-2556927ebd6f","meta":{"createdAt":"2026-11-30T19:45:13.733606Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:13.797890Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"renamed","type":"text"} 200 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] D2 DELETE panel with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   204 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   204 was not equal to 403 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   204 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] D3 duplicate panel with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-3a12cdc3-f104-4d96-b5cf-ced7526eaa70"},"dashboardId":"b5ef3617-9d77-4137-8855-f8d147c7c2d4","id":"6de0745c-b841-4997-9372-5d0ca87789cd","layout":{"h":3,"w":4,"x":0,"y":6},"layoutVersion":1,"layouts":{"lg":{"h":3,"w":4,"x":0,"y":6},"md":{"h":3,"w":4,"x":0,"y":6},"sm":{"h":3,"w":4,"x":0,"y":6},"xs":{"h":3,"w":2,"x":0,"y":6}},"meta":{"createdAt":"2026-11-30T19:45:14.071296324Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.071296324Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"t-3a12cdc3-f104-4d96-b5cf-ced7526eaa70 (copy)","type":"text"} 201 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-861d675d-904b-4f44-80ea-fe0fff3d6bf3"},"dashboardId":"b46c2f22-a797-4355-966a-72714613665a","id":"74d4671a-4ce5-44be-a7f7-ed223bdb45f2","layout":{"h":3,"w":4,"x":0,"y":6},"layoutVersion":1,"layouts":{"lg":{"h":3,"w":4,"x":0,"y":6},"md":{"h":3,"w":4,"x":0,"y":6},"sm":{"h":3,"w":4,"x":0,"y":6},"xs":{"h":3,"w":2,"x":0,"y":6}},"meta":{"createdAt":"2026-11-30T19:45:14.153969539Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.153969539Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"t-861d675d-904b-4f44-80ea-fe0fff3d6bf3 (copy)","type":"text"} 201 was not equal to 403 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-923901bd-44bb-41d0-aa37-b09a88d2369d"},"dashboardId":"e4566233-1a03-4da7-94c0-0e7a9017afd6","id":"676cc8da-598f-478e-9994-bbb087649acc","layout":{"h":3,"w":4,"x":0,"y":6},"layoutVersion":1,"layouts":{"lg":{"h":3,"w":4,"x":0,"y":6},"md":{"h":3,"w":4,"x":0,"y":6},"sm":{"h":3,"w":4,"x":0,"y":6},"xs":{"h":3,"w":2,"x":0,"y":6}},"meta":{"createdAt":"2026-11-30T19:45:14.220871676Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.220871676Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"t-923901bd-44bb-41d0-aa37-b09a88d2369d (copy)","type":"text"} 201 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] D4 updateBatch with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"panels":[{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-7701013c-81a7-4e80-aa64-38e3da901bc3"},"dashboardId":"ec78251c-2db3-44de-a5f9-e9335a8f76dd","id":"7701013c-81a7-4e80-aa64-38e3da901bc3","meta":{"createdAt":"2026-11-30T19:45:14.228511Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.293128Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"r1","type":"text"},{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-6e692208-97df-4a01-9ff1-c08f0b40e2c2"},"dashboardId":"ec78251c-2db3-44de-a5f9-e9335a8f76dd","id":"6e692208-97df-4a01-9ff1-c08f0b40e2c2","meta":{"createdAt":"2026-11-30T19:45:14.228745Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.293128Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"r2","type":"text"}]} 200 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"panels":[{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-3090d7de-81aa-453f-a2c8-9b317f40b7a1"},"dashboardId":"0cce2bb3-13a2-43f6-993f-41eefe54f931","id":"3090d7de-81aa-453f-a2c8-9b317f40b7a1","meta":{"createdAt":"2026-11-30T19:45:14.309062Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.365060Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"r1","type":"text"},{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-9e47928f-edee-4a87-b1b4-b6f069ea96f6"},"dashboardId":"0cce2bb3-13a2-43f6-993f-41eefe54f931","id":"9e47928f-edee-4a87-b1b4-b6f069ea96f6","meta":{"createdAt":"2026-11-30T19:45:14.309283Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.365060Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"r2","type":"text"}]} 200 was not equal to 403 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"panels":[{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-8f3832e2-37a9-4bec-8e9e-2cc84713665c"},"dashboardId":"9265da82-10fe-494a-a8fe-193685346153","id":"8f3832e2-37a9-4bec-8e9e-2cc84713665c","meta":{"createdAt":"2026-11-30T19:45:14.373726Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.428589Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"r1","type":"text"},{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"c-6ab63b0c-e3c0-488a-82b7-74fe95f339db"},"dashboardId":"9265da82-10fe-494a-a8fe-193685346153","id":"6ab63b0c-e3c0-488a-82b7-74fe95f339db","meta":{"createdAt":"2026-11-30T19:45:14.373952Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.428589Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"r2","type":"text"}]} 200 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] D5 batch create with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"layoutVersion":1,"panels":[{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":""},"dashboardId":"736754e5-cf7b-4e8f-a23a-03295d59abfc","id":"fd68e87c-121e-40dd-8230-b26b18c07bb3","layout":{"h":5,"w":4,"x":0,"y":6},"layouts":{"lg":{"h":5,"w":4,"x":0,"y":6},"md":{"h":5,"w":4,"x":0,"y":6},"sm":{"h":5,"w":3,"x":0,"y":6},"xs":{"h":5,"w":2,"x":0,"y":6}},"meta":{"createdAt":"2026-11-30T19:45:14.500918678Z","createdBy":"00000000-0000-0000-0000-0000000000b2","lastUpdated":"2026-11-30T19:45:14.500918678Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"n1","type":"text"},{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":""},"dashboardId":"736754e5-cf7b-4e8f-a23a-03295d59abfc","id":"6b895ae2-dc5f-4d40-991c-afa69ca3c33b","layout":{"h":5,"w":4,"x":0,"y":11},"layouts":{"lg":{"h":5,"w":4,"x":0,"y":11},"md":{"h":5,"w":4,"x":0,"y":11},"sm":{"h":5,"w":3,"x":0,"y":11},"xs":{"h":5,"w":2,"x":0,"y":11}},"meta":{"createdAt":"2026-11-30T19:45:14.501481602Z","createdBy":"00000000-0000-0000-0000-0000000000b2","lastUpdated":"2026-11-30T19:45:14.501481602Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"n2","type":"text"}]} 201 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"layoutVersion":1,"panels":[{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":""},"dashboardId":"723c5a1b-2ded-4059-a4a8-f7f670ae91be","id":"5394c0f4-0bda-4c29-8fce-659061124077","layout":{"h":5,"w":4,"x":0,"y":6},"layouts":{"lg":{"h":5,"w":4,"x":0,"y":6},"md":{"h":5,"w":4,"x":0,"y":6},"sm":{"h":5,"w":3,"x":0,"y":6},"xs":{"h":5,"w":2,"x":0,"y":6}},"meta":{"createdAt":"2026-11-30T19:45:14.563533444Z","createdBy":"00000000-0000-0000-0000-0000000000b2","lastUpdated":"2026-11-30T19:45:14.563533444Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"n1","type":"text"},{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":""},"dashboardId":"723c5a1b-2ded-4059-a4a8-f7f670ae91be","id":"ab582c33-fff4-4997-87e6-821859d6b918","layout":{"h":5,"w":4,"x":0,"y":11},"layouts":{"lg":{"h":5,"w":4,"x":0,"y":11},"md":{"h":5,"w":4,"x":0,"y":11},"sm":{"h":5,"w":3,"x":0,"y":11},"xs":{"h":5,"w":2,"x":0,"y":11}},"meta":{"createdAt":"2026-11-30T19:45:14.563575042Z","createdBy":"00000000-0000-0000-0000-0000000000b2","lastUpdated":"2026-11-30T19:45:14.563575042Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"n2","type":"text"}]} 201 was not equal to 403 (DashboardWriteGrantRaceSpec.scala:40)
+[info] D6 replace contents with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"dashboard":{"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"a15563d3-f656-4549-ae60-701d395a30c6","layout":{"lg":[{"h":5,"panelId":"e1395793-ea7f-4676-a422-9feb7bdbd918","w":4,"x":0,"y":0}],"md":[{"h":5,"panelId":"e1395793-ea7f-4676-a422-9feb7bdbd918","w":3,"x":0,"y":0}],"sm":[{"h":5,"panelId":"e1395793-ea7f-4676-a422-9feb7bdbd918","w":2,"x":0,"y":0}],"xs":[{"h":5,"panelId":"e1395793-ea7f-4676-a422-9feb7bdbd918","w":1,"x":0,"y":0}]},"layoutVersion":2,"meta":{"createdAt":"2026-11-30T19:45:14.569577Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.632618Z"},"name":"d","ownerId":"00000000-0000-0000-0000-0000000000b1"},"panels":[{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"x"},"dashboardId":"a15563d3-f656-4549-ae60-701d395a30c6","id":"e1395793-ea7f-4676-a422-9feb7bdbd918","meta":{"createdAt":"2026-11-30T19:45:14.630550926Z","createdBy":"00000000-0000-0000-0000-0000000000b2","lastUpdated":"2026-11-30T19:45:14.630550926Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"n1","type":"text"}]} 200 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:40)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"dashboard":{"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"5be5d2a6-2738-4345-adbc-2a2c27241706","layout":{"lg":[{"h":5,"panelId":"6c7e78fc-5b30-48b6-9eea-703358e1e90b","w":4,"x":0,"y":0}],"md":[{"h":5,"panelId":"6c7e78fc-5b30-48b6-9eea-703358e1e90b","w":3,"x":0,"y":0}],"sm":[{"h":5,"panelId":"6c7e78fc-5b30-48b6-9eea-703358e1e90b","w":2,"x":0,"y":0}],"xs":[{"h":5,"panelId":"6c7e78fc-5b30-48b6-9eea-703358e1e90b","w":1,"x":0,"y":0}]},"layoutVersion":2,"meta":{"createdAt":"2026-11-30T19:45:14.652104Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.704790Z"},"name":"d","ownerId":"00000000-0000-0000-0000-0000000000b1"},"panels":[{"appearance":{"background":"transparent","color":"inherit","transparency":0.0},"config":{"content":"x"},"dashboardId":"5be5d2a6-2738-4345-adbc-2a2c27241706","id":"6c7e78fc-5b30-48b6-9eea-703358e1e90b","meta":{"createdAt":"2026-11-30T19:45:14.704627580Z","createdBy":"00000000-0000-0000-0000-0000000000b2","lastUpdated":"2026-11-30T19:45:14.704627580Z"},"ownerId":"00000000-0000-0000-0000-0000000000b2","title":"n1","type":"text"}]} 200 was not equal to 403 (DashboardWriteGrantRaceSpec.scala:40)
+[info] PATCH /api/panels/:id carrying title, appearance and config
+[info] - should store none of the three when the grant is revoked between admission and write *** FAILED ***
+[info]   {"appearance":{"background":"#112233","color":"inherit","transparency":0.0},"config":{"content":"new content"},"dashboardId":"bebab084-9a75-4cc3-aa7d-1ece2c7f403f","id":"940eceaa-a3d6-48ad-a945-3b40dd9a2672","meta":{"createdAt":"2026-11-30T19:45:14.714214Z","createdBy":"u","lastUpdated":"2026-11-30T19:45:14.769545Z"},"ownerId":"00000000-0000-0000-0000-0000000000b1","title":"new title","type":"text"} 200 was not equal to 404 (DashboardWriteGrantRaceSpec.scala:74)
+[info] an editor write that is not raced
+[info] - should still record its audit event (so the no-audit assertions above can fail)
+11:45:15,614 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:45:15,615 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f5ed423 - No custom configurators were discovered as a service.
+11:45:15,615 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f5ed423 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:15,615 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f5ed423 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:15,617 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:45:15,618 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/dashboard-write-grant-recheck/HEL-1889/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:45:15,650 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:45:15,651 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5aac416f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:45:15,652 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:45:15,654 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:45:15,655 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5aac416f - value "plain" substituted for "${LOG_APPENDER}"
+11:45:15,655 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:45:15,655 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:45:15,655 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:45:15,658 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:45:15,669 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:45:15,669 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:45:15,669 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:45:15,669 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5aac416f - value "INFO" substituted for "${LOG_LEVEL}"
+11:45:15,669 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:45:15,669 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5aac416f - value "plain" substituted for "${LOG_APPENDER}"
+11:45:15,669 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:45:15,669 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@ed4de41 - End of configuration.
+11:45:15,670 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@77f971d0 - Registering current configuration as safe fallback point
+11:45:15,672 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f5ed423 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 55 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] DashboardWriteGuardRoutesSpec:
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+[info] GUARD D1 PATCH panel
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D2 DELETE panel
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D3 duplicate panel
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D4 updateBatch
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D5 batch create
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D6 replace contents
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+11:45:21,846 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:45:21,846 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15a236af - No custom configurators were discovered as a service.
+11:45:21,846 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15a236af - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:21,847 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15a236af - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:21,848 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:45:21,850 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/dashboard-write-grant-recheck/HEL-1889/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:45:21,887 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:45:21,889 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@774832fd - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:45:21,889 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:45:21,892 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:45:21,893 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@774832fd - value "plain" substituted for "${LOG_APPENDER}"
+11:45:21,893 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:45:21,893 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:45:21,893 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:45:21,896 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:45:21,911 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:45:21,911 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:45:21,911 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:45:21,911 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@774832fd - value "INFO" substituted for "${LOG_LEVEL}"
+11:45:21,911 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:45:21,911 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@774832fd - value "plain" substituted for "${LOG_APPENDER}"
+11:45:21,911 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:45:21,911 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5e6768f - End of configuration.
+11:45:21,912 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@77adb2cf - Registering current configuration as safe fallback point
+11:45:21,914 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15a236af - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 65 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] PanelPatchSingleTransactionGuardSpec:
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+[info] PATCH /api/panels/:id
+[info] - should refuse a valid title with a config the type rejects (400) and store neither
+[info]   + observed: 400 Bad Request {"message":"content must be a string or null, got 123"}; stored after = t-6f98cf42-6066-4109-adb0-6f7c1a7d62c4|{"color": "inherit", "background": "transparent", "transparency": 0.0}|c-6f98cf42-6066-4109-adb0-6f7c1a7d62c4 
+[info] - should store title, appearance and config together and answer the updated panel
+[info] [hel1468-guard] ScalaTest summary: failed=17 aborted=0 unreadable=0
+[info] Run completed in 15 seconds, 865 milliseconds.
+[info] Total number of tests run: 50
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 33, failed 17, canceled 0, ignored 0, pending 0
+[info] *** 17 TESTS FAILED ***
+[error] [hel1468-guard] ScalaTest reported 17 failed test(s), but sbt considered the run passed (sbt 2 can lose forked-test result events, HEL-1468). See the failing suite's header line and its `*** FAILED ***` lines earlier in this log.
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 17 s, cache 93%, 29 disk cache hits, 2 onsite tasks
