@@ -591,6 +591,58 @@ class AssistantToolExecutorSpec extends AnyWordSpec with Matchers {
       result.left.toOption.get should include("test_connection")
     }
 
+    // HEL-1900: wire-JSON helpers; the proposal is what the model sends, so pagination must survive decode.
+    def pagedExecutor(testedPagination: Option[String]): AssistantToolExecutor = {
+      val tested = restConfigJson(testedPagination)
+      val sourceServiceM = mock(classOf[SourceService])
+      when(sourceServiceM.testRest(tested.convertTo[RestApiConfigPayload](executorJson.restApiConfigPayloadFormat), user))
+        .thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
+      when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+        .thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
+      val real = new CombinedProposalService(
+        new PipelineProposalService(sourceServiceM, null, null, null, null, null, SourceFetchBudget.default()),
+        new DashboardProposalService(null, null, mock(classOf[OutputRepository]))
+      )
+      val executor = newExecutor(combinedProposalService = real, sourceService = sourceServiceM)
+      await(executor.execute("test_connection", JsObject("type" -> JsString("rest_api"), "config" -> tested)))
+      executor
+    }
+
+    "accept propose_pipeline for a paged rest_api config verified with the same pagination, and emit it (HEL-1900)" in {
+      val executor = pagedExecutor(Some(pagedJson))
+      val result   = await(executor.execute("propose_pipeline", pipelineJson(Some(pagedJson))))
+      result shouldBe a[Right[_, _]]
+      emittedPagination(result.toOption.get) shouldBe Some(pagedJson.parseJson)
+    }
+
+    "accept propose_combined for a paged rest_api config verified with the same pagination, and emit it (HEL-1900)" in {
+      val executor = pagedExecutor(Some(pagedJson))
+      val combined = JsObject("pipeline" -> pipelineJson(Some(pagedJson)), "dashboard" -> """{"dashboardName":"D","panels":[]}""".parseJson)
+      val result   = await(executor.execute("propose_combined", combined))
+      result shouldBe a[Right[_, _]]
+      emittedPagination(result.toOption.get.parseJson.asJsObject.fields("pipeline").compactPrint) shouldBe Some(pagedJson.parseJson)
+    }
+
+    "refuse propose_pipeline and propose_combined as unverified when the tested config had no pagination (HEL-1900)" in {
+      val executor = pagedExecutor(None)
+      val p = await(executor.execute("propose_pipeline", pipelineJson(Some(pagedJson))))
+      p shouldBe a[Left[_, _]]
+      p.left.toOption.get should include("test_connection")
+      val combined = JsObject("pipeline" -> pipelineJson(Some(pagedJson)), "dashboard" -> """{"dashboardName":"D","panels":[]}""".parseJson)
+      await(executor.execute("propose_combined", combined)).left.toOption.get should include("test_connection")
+    }
+
+    // GUARD (green on main: spray reads an explicit null as absent): null on the tested side equals absent on the proposed side.
+    "treat pagination null on the proposed config as absent on the tested one (guard, HEL-1900)" in {
+      val executor = pagedExecutor(None)
+      await(executor.execute("propose_pipeline", pipelineJson(Some("null")))) shouldBe a[Right[_, _]]
+    }
+
+    "treat pagination null on the tested config as absent on the proposed one (guard, HEL-1900)" in {
+      val executor = pagedExecutor(Some("null"))
+      await(executor.execute("propose_pipeline", pipelineJson(None))) shouldBe a[Right[_, _]]
+    }
+
     "still reject propose_pipeline when the config was edited after a successful test_connection call" in {
       val testedConfig = restConfig("https://api.example.com/v1")
       val editedConfig = restConfig("https://api.example.com/v2")
@@ -696,6 +748,21 @@ class AssistantToolExecutorSpec extends AnyWordSpec with Matchers {
     case JsArray(elements) => elements.map(_.asJsObject)
     case other              => fail(s"expected a JSON array, got $other")
   }
+
+  private val pagedJson = """{"style":"page","pageSize":2}"""
+
+  private def restConfigJson(pagination: Option[String]): JsObject = {
+    val pg = pagination.fold("")(p => s""","pagination":$p""")
+    s"""{"url":"https://api.example.com/data","method":"GET"$pg}""".parseJson.asJsObject
+  }
+
+  private def pipelineJson(pagination: Option[String]): JsObject = {
+    val pg = pagination.fold("")(p => s""","pagination":$p""")
+    s"""{"pipelineName":"P","roots":[{"type":"rest_api","name":"Inline REST","config":{"url":"https://api.example.com/data","method":"GET"$pg}}],"steps":[],"outputs":[]}""".parseJson.asJsObject
+  }
+
+  private def emittedPagination(pipelineJsonText: String): Option[JsValue] =
+    pipelineJsonText.parseJson.asJsObject.fields("roots").asInstanceOf[JsArray].elements.head.asJsObject.fields("config").asJsObject.fields.get("pagination")
 
   // HEL-756: `CombinedProposalProtocol` already extends `PipelineProposalProtocol` (transitively
   // `DataSourceProtocol`) `with DashboardProposalProtocol` — one mixin now covers every wire format
