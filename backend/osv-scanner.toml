@@ -1,30 +1,15 @@
-# HEL-459: osv-scanner suppression file for the backend CVE gate.
+# HEL-459: osv-scanner configuration for the backend CVE gate (CI passes --config=osv-scanner.toml).
 #
-# This list was derived EMPIRICALLY by running `osv-scanner scan --sbom=backend/target/sbom.cdx.json
-# --format=json` against the current `main` tree (post HEL-452 remediation) and reading the actual JSON
-# output — not copied from HEL-452's osv-after.md without verification (design.md D5). The entries
-# below were independently confirmed present in that live scan.
+# HEL-1893: this file carries NO suppressions. The three advisories that were suppressed here (aircompressor
+# GHSA-vx9q-rhv9-3jvg, zookeeper GHSA-7286-pgfv-vxvh and GHSA-r978-9m6m-6gm6) are fixed by the
+# dependencyOverrides in build.sbt (aircompressor 2.0.3, zookeeper and zookeeper-jute 3.8.6). Verified with
+# osv-scanner v2.5.1 on 2026-11-26: an unsuppressed scan (empty config) of the SBOM reports zero advisories.
+# The suppression list must stay equal to what an unsuppressed scan reports (here: nothing).
 #
-# HEL-1367 removed the two lz4-java entries (GHSA-cmp6-m4wj-q63q and GHSA-xx22-p4ch-683r) because
-# at.yawk.lz4 1.11.4 fixes them. The 3 remaining entries (aircompressor GHSA-vx9q-rhv9-3jvg, zookeeper
-# GHSA-7286-pgfv-vxvh and GHSA-r978-9m6m-6gm6) are exactly what an unsuppressed osv-scanner v2.5.1 run on
-# the current SBOM reports (verified with an empty config on 2026-10-07: those 3 IDs, nothing else).
+# Do not add a suppression without a real written reason and a review-by `ignoreUntil` date -- a
+# false-clean gate is worse than none (see HEL-459 design.md Context). Format:
 #
-# Each entry must carry its own written justification with a review-by date. Do not add a suppression
-# without a real reason — a false-clean gate is worse than none (see design.md Context / ticket owner
-# rejection of an unguarded osv-scan.py reuse).
-
-[[IgnoredVulns]]
-id = "GHSA-vx9q-rhv9-3jvg"
-ignoreUntil = 2026-11-26
-reason = "HEL-452: io.airlift:aircompressor 0.27 — fix is only at 2.0.3, a major version bump with an API-breaking change to the decompressor interface that Spark 3.5.x's own decompression path calls directly; not achievable without a Spark major bump, which is out of scope. Review by 2026-11-26."
-
-[[IgnoredVulns]]
-id = "GHSA-7286-pgfv-vxvh"
-ignoreUntil = 2026-11-26
-reason = "HEL-452: org.apache.zookeeper:zookeeper 3.6.3 — reached only through Spark's HA/cluster-coordination path, which this deployment never exercises (Spark runs in local/driver mode on Cloud Run; no ZooKeeper ensemble is ever contacted — verified in design.md/osv-after.md). Review by 2026-11-26."
-
-[[IgnoredVulns]]
-id = "GHSA-r978-9m6m-6gm6"
-ignoreUntil = 2026-11-26
-reason = "HEL-452: org.apache.zookeeper:zookeeper 3.6.3 — same unreachable-HA-path justification as GHSA-7286-pgfv-vxvh above. Review by 2026-11-26."
+#   [[IgnoredVulns]]
+#   id = "GHSA-xxxx-xxxx-xxxx"
+#   ignoreUntil = 2027-01-01
+#   reason = "package, version, why no fix is available, why it is unreachable or acceptable."

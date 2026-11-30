@@ -1,0 +1,6 @@
+# sbt testFull, HELIO_TEST_SHARD_COUNT=4 (CI's sharding), lane DB, sequential, each exit 0
+shard 0: Tests: succeeded 2600, failed 0, canceled 2, ignored 0, pending 0
+shard 1: Tests: succeeded 2200, failed 0, canceled 0, ignored 0, pending 0
+shard 2: Tests: succeeded 2508, failed 0, canceled 3, ignored 0, pending 0
+shard 3: Tests: succeeded 3252, failed 0, canceled 0, ignored 0, pending 0
+TransitiveJarLinkageSpec ran in shard 2.
