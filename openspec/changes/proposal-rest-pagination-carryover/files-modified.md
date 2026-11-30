@@ -1,9 +1,0 @@
-- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProposalProtocol.scala` — ProposalRestApiConfig carries `pagination`; mapper and jsonFormat12
-- `backend/src/main/scala/com/helio/services/pipelines/PipelineProposalService.scala` — validate pagination with direct-create rules, root-addressed message
-- `backend/src/main/scala/com/helio/services/pipelines/PipelineProposalAnalyze.scala` — analyze validates pagination before the connectorId/url split
-- `backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala` — tool descriptions mention `pagination?`
-- `schemas/pipelines/pipeline-proposal.schema.json` — config description (pagination, corrected rest_api shape)
-- `backend/src/test/scala/com/helio/api/protocols/pipelines/ProposalRestApiConfigSpec.scala` — wire round-trip tests
-- `backend/src/test/scala/com/helio/services/pipelines/ProposalRestPaginationCarryoverSpec.scala` — new end-to-end spec
-- `backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorSpec.scala` — verified-config tests
-- `openspec/changes/proposal-rest-pagination-carryover/` — tasks, evidence
