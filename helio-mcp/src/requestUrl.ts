@@ -14,6 +14,14 @@ export class HelioRequestUrlError extends Error {
   }
 }
 
+/** `s` without its trailing `/` characters. Linear and regex-free: a `/\/+$/` replace is quadratic on a
+ *  long run of slashes followed by another character (CodeQL js/polynomial-redos). */
+export function stripTrailingSlashes(s: string): string {
+  let end = s.length;
+  while (end > 0 && s.charCodeAt(end - 1) === 47) end--;
+  return s.slice(0, end);
+}
+
 /** True when `path` holds a backslash, an ASCII control character or a space. WHATWG URL parsing
  *  strips tab/newline and reads `\` as `/` for http(s), so these could turn `/\evil.example/x` into a
  *  same-origin path; no legitimate request path contains one (`pathSegment` encodes ids). */
@@ -45,7 +53,7 @@ export function buildRequestUrl(
   try {
     // `?` and `#` are checked on the raw value: `new URL("https://h/?")` reports an empty `search`.
     if (/[?#]/.test(baseUrl)) throw new Error("query or fragment");
-    base = new URL(`${baseUrl.replace(/\/+$/, "")}/`);
+    base = new URL(`${stripTrailingSlashes(baseUrl)}/`);
   } catch {
     throw new HelioRequestUrlError(path, "the API base URL is not an absolute http(s) URL");
   }

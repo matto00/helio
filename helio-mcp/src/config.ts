@@ -8,6 +8,8 @@
  *   message when it is absent so the server never starts half-authenticated.
  */
 
+import { stripTrailingSlashes } from "./requestUrl.js";
+
 export interface HelioConfig {
   readonly baseUrl: string;
   readonly pat: string;
@@ -40,7 +42,7 @@ export function validateApiBaseUrl(raw: string): string {
     const part = raw.includes("?") ? "a query string" : "a fragment";
     throw new Error(`HELIO_API_BASE_URL must not contain ${part}, ${expected}.`);
   }
-  return raw.replace(/\/+$/, "");
+  return stripTrailingSlashes(raw);
 }
 
 /** Read + validate config, or throw a message suitable for printing to stderr. */

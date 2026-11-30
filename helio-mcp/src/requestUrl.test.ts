@@ -1,5 +1,5 @@
 /** HEL-1161 -- `buildRequestUrl`, the one place a base URL and a request path are joined. */
-import { buildRequestUrl, HelioRequestUrlError } from "./requestUrl.js";
+import { buildRequestUrl, HelioRequestUrlError, stripTrailingSlashes } from "./requestUrl.js";
 
 describe("buildRequestUrl", () => {
   it("RED-FIRST keeps the base path prefix, with or without a trailing slash", () => {
@@ -42,5 +42,36 @@ describe("buildRequestUrl", () => {
     "",
   ])("RED-FIRST refuses base %j with a typed error", (base) => {
     expect(() => buildRequestUrl(base, "/api/x")).toThrow(HelioRequestUrlError);
+  });
+});
+
+describe("stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos)", () => {
+  it.each([
+    ["", ""],
+    ["/", ""],
+    ["////", ""],
+    ["https://h", "https://h"],
+    ["https://h/", "https://h"],
+    ["https://h/helio///", "https://h/helio"],
+    ["a/b/c", "a/b/c"],
+  ])("RED-FIRST strips trailing slashes only: %j -> %j", (input, expected) => {
+    expect(stripTrailingSlashes(input)).toBe(expected);
+  });
+
+  it("RED-FIRST buildRequestUrl gives one URL for 0, 1 and several trailing slashes", () => {
+    const urls = ["https://h/helio", "https://h/helio/", "https://h/helio///"].map((b) =>
+      buildRequestUrl(b, "/api/x"),
+    );
+    expect(new Set(urls)).toEqual(new Set(["https://h/helio/api/x"]));
+  });
+
+  // GUARD (a ReDoS guard is not red by timing): passes on the regex form too; it only fails if the
+  // trim becomes pathologically slow. Bound is generous to avoid flaking.
+  it("GUARD handles a 100,000-slash base without pathological time", () => {
+    const start = Date.now();
+    const base = `https://h${"/".repeat(100_000)}x`;
+    expect(() => buildRequestUrl(base, "/api/x")).not.toThrow();
+    expect(stripTrailingSlashes("/".repeat(100_000) + "x")).toHaveLength(100_001);
+    expect(Date.now() - start).toBeLessThan(2000);
   });
 });
