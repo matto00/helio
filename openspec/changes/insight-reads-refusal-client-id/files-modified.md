@@ -1,7 +1,0 @@
-- `backend/src/main/scala/com/helio/services/pipelines/draft/DraftDiff.scala` — readsOk message names the draft key (clientId / stored id); still 443 lines
-- `backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveInsightReadsRefusalSpec.scala` — new route spec (created subject red on main; existing-reads-insight guard)
-- `frontend/src/features/pipelines/hooks/draftSaveRequest.ts` — knownNames maps draft + saved Outputs; notice carries `subject {kind,name}` replacing `stepName`; `stepNamedBy` replaced by `subjectNamedBy`
-- `frontend/src/features/pipelines/hooks/usePipelineDraftSave.ts` — `stepName: null` -> `subject: null` (3 sites)
-- `frontend/src/features/pipelines/ui/PipelineDraftNotices.tsx` — prefix "Couldn't save Output|step"
-- `frontend/src/features/pipelines/hooks/draftSaveRequest.test.ts`, `frontend/src/features/pipelines/ui/PipelineDraftNotices.test.tsx` — new jest cases, readers moved to `subject`
-- `openspec/changes/insight-reads-refusal-client-id/` — red-*.txt, mutation*.txt, green-backend.txt evidence
