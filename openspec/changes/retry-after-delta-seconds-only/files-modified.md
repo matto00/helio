@@ -1,3 +1,0 @@
-- `helio-mcp/src/httpClient.ts` — retryAfterSeconds honours only /^[0-9]+$/ delta-seconds
-- `helio-mcp/src/httpClient.test.ts` — Retry-After parsing tests (fallback table, 3 and 0, blank on every 429)
-- `openspec/changes/retry-after-delta-seconds-only/` — tasks ticked, red/green/mutation evidence .txt
