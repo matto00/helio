@@ -23,7 +23,7 @@ const PAT_PREFIX = "helio_pat_";
 
 /** The server-side `HELIO_API_BASE_URL` rule, shared by `loadConfig` and `loadHttpConfig`: an absolute
  *  `http:`/`https:` URL with no query or fragment; returned with trailing slashes stripped. The message
- *  names the variable and the offending part only, never the value (it may carry credentials). */
+ *  names the variable and the offending part only, never the value (it may carry userinfo). */
 export function validateApiBaseUrl(raw: string): string {
   const expected = "e.g. https://helio.example or https://host/helio";
   let url: URL;

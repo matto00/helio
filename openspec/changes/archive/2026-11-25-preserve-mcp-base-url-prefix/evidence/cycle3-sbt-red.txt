@@ -1,0 +1,27 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/mcp-base-url-prefix/HEL-1161/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/mcp-base-url-prefix/HEL-1161/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] CredentialSurfaceEnumerationSpec:
+[info] the agent-facing Scala surfaces (com.helio.infrastructure.ai, com.helio.services.assistant)
+[info] - should currently match ZERO files for the token 'credential'
+[info] the pipeline node detail (get_resource)
+[info] - should send every step config through SecretRedaction before it reaches the model
+[info] helio-mcp/src
+[info] - should match exactly the nineteen allow-listed files, each for its documented reason *** FAILED ***
+[info]   HashSet("helio-mcp/src/oauth/oauthFlow.test.ts", "helio-mcp/src/oauth/patCheck.ts", "helio-mcp/src/helioApi.createConnector.test.ts", "helio-mcp/src/tools/credentialDenylist.ts", "helio-mcp/src/testing/httpHarness.ts", "helio-mcp/src/tools/restDataSourceSchema.ts", "helio-mcp/src/tools/read.ts", "helio-mcp/src/server.test.ts", "helio-mcp/src/tools/write.ts", "helio-mcp/src/types.ts", "helio-mcp/src/config.ts", "helio-mcp/src/tools/connectorSchema.test.ts", "helio-mcp/src/context.ts", "helio-mcp/src/helioApi.ts", "helio-mcp/src/httpConfig.ts", "helio-mcp/src/tools/connectorHandlers.ts", "helio-mcp/src/tools/restDataSourceSchema.test.ts", "helio-mcp/src/tools/connectorHandlers.test.ts", "helio-mcp/src/oauth/routes.ts", "helio-mcp/src/tools/connectorSchema.ts") was not equal to Set("helio-mcp/src/oauth/oauthFlow.test.ts", "helio-mcp/src/oauth/patCheck.ts", "helio-mcp/src/helioApi.createConnector.test.ts", "helio-mcp/src/tools/credentialDenylist.ts", "helio-mcp/src/testing/httpHarness.ts", "helio-mcp/src/tools/restDataSourceSchema.ts", "helio-mcp/src/tools/read.ts", "helio-mcp/src/server.test.ts", "helio-mcp/src/tools/write.ts", "helio-mcp/src/types.ts", "helio-mcp/src/tools/connectorSchema.test.ts", "helio-mcp/src/context.ts", "helio-mcp/src/helioApi.ts", "helio-mcp/src/httpConfig.ts", "helio-mcp/src/tools/connectorHandlers.ts", "helio-mcp/src/tools/restDataSourceSchema.test.ts", "helio-mcp/src/tools/connectorHandlers.test.ts", "helio-mcp/src/oauth/routes.ts", "helio-mcp/src/tools/connectorSchema.ts") (CredentialSurfaceEnumerationSpec.scala:116)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 661 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 2, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.assistant.CredentialSurfaceEnumerationSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 1 s, cache 100%, 29 disk cache hits
+exit 1

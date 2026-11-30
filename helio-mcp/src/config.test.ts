@@ -21,7 +21,7 @@ describe("loadConfig HELIO_API_BASE_URL", () => {
     expect(() => loadConfig(env(base))).toThrow("HELIO_API_BASE_URL");
   });
 
-  it("RED-FIRST never echoes a credential-bearing value in the message", () => {
+  it("RED-FIRST never echoes a value carrying userinfo in the message", () => {
     let message = "";
     try {
       loadConfig(env("ftp://user:s3cret@h"));
