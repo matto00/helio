@@ -1,0 +1,112 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/httpClient.test.ts
+  HelioHttpClient 429 handling
+    ✓ retries after the Retry-After delay and returns the eventual success (3 ms)
+    ✓ backs off exponentially when the 429 carries no Retry-After
+    ✓ surfaces an absurd Retry-After immediately instead of sleeping into the same refusal (1 ms)
+    ✓ surfaces a near-timeout Retry-After (59s) at once with its retry-after, no wait, no re-send (HEL-1349) (1 ms)
+    ✓ never spends more than the wait budget across repeated 429s (HEL-1349)
+    ✓ with no Retry-After sleeps exactly 1+2+4+8s, then fails with an undefined retry-after (HEL-1349) (1 ms)
+    ✓ keeps the wait budget at most half of the installed MCP SDK default request timeout (HEL-1349)
+    ✓ ignores an unparseable Retry-After and falls back to the backoff schedule
+    ✓ falls back to backoff for a blank Retry-After (HEL-1162) (1 ms)
+    ✓ falls back to backoff for a whitespace Retry-After (HEL-1162)
+    ✕ falls back to backoff for a hex Retry-After (HEL-1162) (2 ms)
+    ✕ falls back to backoff for a negative (guard) Retry-After (HEL-1162) (1 ms)
+    ✓ falls back to backoff for a non-numeric (guard) Retry-After (HEL-1162)
+    ✕ falls back to backoff for a fractional Retry-After (HEL-1162) (1 ms)
+    ✓ falls back to backoff for a digit string overflowing to Infinity (guard) Retry-After (HEL-1162)
+    ✓ honours a delta-seconds Retry-After of 3 (HEL-1162)
+    ✓ honours a delta-seconds Retry-After of 0 (HEL-1162)
+    ✓ with a blank Retry-After on every 429 follows the backoff schedule and reports no retry-after (HEL-1162) (1 ms)
+    ✓ gives up after the attempt budget and throws the 429 as a HelioRateLimitError
+    ✓ does NOT retry a 429 whose body code is CHAT_LIMIT_REACHED (HEL-1205) and surfaces it with the code (1 ms)
+    ✓ surfaces a 403 TIER_FORBIDDEN with its code
+    ✓ still retries a generic rate-limit 429 that has a non-tier code
+    ✓ retries a write, since a rate-limited request was refused before it was processed (1 ms)
+    ✓ warns on stderr for every retry, so a throttled run is diagnosable from the log
+    ✓ stays silent when nothing is throttled
+    ✓ does not retry a 401 — a rejected PAT will not fix itself
+    ✓ does not retry a 409 — a conflict is a real answer, not a throttle (1 ms)
+    ✓ still returns undefined for a 204 that followed a 429
+  HelioHttpClient per-invocation wait budget (HEL-1381)
+    ✓ inside a scope, two sequential 429(25) requests share one budget: the second throws
+    ✓ outside a scope the same sequence sleeps for both requests (per-request budget preserved) (1 ms)
+    ✓ two separate scopes each get their own budget
+    ✓ an abort during a wait stops waiting and does not re-send (2 ms)
+    ✓ an already-aborted signal does not start a wait or re-send
+    ✓ removes its abort listener after each completed wait (no per-retry leak) (1 ms)
+
+  ● HelioHttpClient 429 handling › falls back to backoff for a hex Retry-After (HEL-1162)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   1000,
+    +   16000,
+      ]
+
+      175 |
+      176 |     await client.get("/api/dashboards");
+    > 177 |     expect(slept).toEqual([1000]);
+          |                   ^
+      178 |   });
+      179 |
+      180 |   it.each([
+
+      at helio-mcp/src/httpClient.test.ts:177:19
+
+  ● HelioHttpClient 429 handling › falls back to backoff for a negative (guard) Retry-After (HEL-1162)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   1000,
+    +   -1000,
+      ]
+
+      175 |
+      176 |     await client.get("/api/dashboards");
+    > 177 |     expect(slept).toEqual([1000]);
+          |                   ^
+      178 |   });
+      179 |
+      180 |   it.each([
+
+      at helio-mcp/src/httpClient.test.ts:177:19
+
+  ● HelioHttpClient 429 handling › falls back to backoff for a fractional Retry-After (HEL-1162)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   1000,
+    +   1500,
+      ]
+
+      175 |
+      176 |     await client.get("/api/dashboards");
+    > 177 |     expect(slept).toEqual([1000]);
+          |                   ^
+      178 |   });
+      179 |
+      180 |   it.each([
+
+      at helio-mcp/src/httpClient.test.ts:177:19
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 31 passed, 34 total
+Snapshots:   0 total
+Time:        4.548 s, estimated 5 s
+Ran all test suites matching helio-mcp/src/httpClient.test.ts.
+exit 1

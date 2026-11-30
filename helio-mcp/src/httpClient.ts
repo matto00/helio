@@ -375,13 +375,15 @@ export class HelioHttpClient {
     }
   }
 
-  /** The server's `Retry-After` in whole-or-fractional seconds, or `undefined` when
-   *  absent or in the HTTP-date form we don't parse (the caller then backs off
-   *  exponentially). The directive sends delta-seconds — the exact remaining window. */
+  /** The server's `Retry-After` as a non-negative integer of delta-seconds (RFC 9110),
+   *  or `undefined` for anything else: absent, blank, whitespace, hex, negative,
+   *  fractional, non-numeric or the HTTP-date form (the caller then backs off
+   *  exponentially). */
   private retryAfterSeconds(response: Response): number | undefined {
     const header = response.headers?.get("Retry-After");
-    const seconds = header === null || header === undefined ? NaN : Number(header);
-    return Number.isFinite(seconds) && seconds >= 0 ? seconds : undefined;
+    if (header === null || header === undefined || !/^[0-9]+$/.test(header)) return undefined;
+    const seconds = Number(header);
+    return Number.isFinite(seconds) ? seconds : undefined;
   }
 
   /** The error for a 429 that stayed throttled past the wait budget or the retry cap.
