@@ -9,7 +9,6 @@ import {
   toDraftSteps,
 } from "../state/pipelineDraft";
 import type { DraftOverlay } from "../state/pipelineDraft";
-import { isDraftClientId } from "../state/draftOps";
 import { hasRootChange, replayRoots, toDraftRoots } from "../state/draftRoots";
 import { pipelineStepToStep } from "../state/stepNarrowing";
 import type {
@@ -22,11 +21,17 @@ import type { Output } from "../types/output";
 import type { PipelineRoot, PipelineStep } from "../types/pipelineStep";
 import type { Step } from "../types/step";
 
+/** The step or Output a refusal is about, named so the notice can introduce it as what it is (HEL-1895). */
+export interface DraftNoticeSubject {
+  kind: "step" | "output";
+  name: string;
+}
+
 /** What the page tells the user about a draft that is not (yet) saved. At most one at a time. */
 export type DraftNotice =
   | { kind: "stale" }
   | { kind: "dropped"; count: number }
-  | { kind: "error"; message: string; stepName: string | null }
+  | { kind: "error"; message: string; subject: DraftNoticeSubject | null }
   | { kind: "undoBlocked"; message: string }
   | { kind: "undoNeedsDiscard"; applicationId: string };
 
@@ -51,20 +56,29 @@ function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** What the page calls an id a 400 mentions: its label or name, and whether it is a step or an Output. */
+type KnownEntity = DraftNoticeSubject;
+
 /**
  * The names the page can give the ids a 400 mentions (HEL-1542): the draft's steps first, then the saved steps (so a step the
- * draft removed, such as a lane target, keeps its saved label), then the created Outputs a 400 names by client id
- * (HEL-1733 D9). The first hit for an id wins, so a draft label beats a stale saved one.
+ * draft removed, such as a lane target, keeps its saved label), then every Output of the draft, created (named by its client id,
+ * HEL-1733 D9) or existing, then the saved Outputs (so one the draft deleted keeps its name, HEL-1895). The first hit for an id
+ * wins, so a draft label beats a stale saved one.
  */
 function knownNames(
   draftSteps: readonly Step[],
-  outputs: readonly Output[],
+  draftOutputs: readonly Output[],
   savedSteps: readonly Step[],
-): Map<string, string> {
-  const names = new Map<string, string>();
-  for (const s of draftSteps) if (!names.has(s.id)) names.set(s.id, s.label);
-  for (const s of savedSteps) if (!names.has(s.id)) names.set(s.id, s.label);
-  for (const o of outputs) if (isDraftClientId(o.id) && !names.has(o.id)) names.set(o.id, o.name);
+  savedOutputs: readonly Output[] = [],
+): Map<string, KnownEntity> {
+  const names = new Map<string, KnownEntity>();
+  const add = (id: string, kind: KnownEntity["kind"], name: string) => {
+    if (!names.has(id)) names.set(id, { kind, name });
+  };
+  for (const s of draftSteps) add(s.id, "step", s.label);
+  for (const s of savedSteps) add(s.id, "step", s.label);
+  for (const o of draftOutputs) add(o.id, "output", o.name);
+  for (const o of savedOutputs) add(o.id, "output", o.name);
   return names;
 }
 
@@ -73,7 +87,7 @@ function knownNames(
  * and delimited, so a short id never matches inside other text. Longest id first, so an id that is a prefix of another
  * cannot corrupt it.
  */
-function idMatcher(names: Map<string, string>): RegExp | null {
+function idMatcher(names: Map<string, KnownEntity>): RegExp | null {
   if (names.size === 0) return null;
   const alternation = [...names.keys()]
     .sort((a, b) => b.length - a.length)
@@ -82,29 +96,26 @@ function idMatcher(names: Map<string, string>): RegExp | null {
   return new RegExp(`'(${alternation})'|(?<![${ID_CHAR}])(${alternation})(?![${ID_CHAR}])`, "g");
 }
 
-/** Replaces every known step or created-Output id in a server message with its label in double quotes. Unknown ids stay. */
-export function labelIdsIn(message: string, names: Map<string, string>): string {
+/** Replaces every known step or Output id in a server message with its label in double quotes. Unknown ids stay. */
+function labelIdsIn(message: string, names: Map<string, KnownEntity>): string {
   const matcher = idMatcher(names);
   if (!matcher) return message;
   return message.replace(matcher, (_all, quoted?: string, bare?: string) => {
-    const label = names.get(quoted ?? bare ?? "");
-    return label === undefined ? _all : `"${label}"`;
+    const entity = names.get(quoted ?? bare ?? "");
+    return entity === undefined ? _all : `"${entity.name}"`;
   });
 }
 
 /**
- * The step (or created Output) a 400 is about: the one whose id occurs EARLIEST in the message. Every step-subject message the
- * server writes puts its subject first, so this names the step being saved, never a lane target it mentions later.
+ * The step or Output a 400 is about: the one whose id occurs EARLIEST in the message. Every subject-first message the server
+ * writes puts its subject first, so this names the step or Output being saved, never a lane target or a reads entry it
+ * mentions later.
  */
-export function stepNamedBy(
+export function subjectNamedBy(
   message: string,
-  steps: readonly Step[],
-  outputs: readonly Output[] = [],
-  savedSteps: readonly Step[] = [],
-): string | null {
-  const names = knownNames(steps, outputs, savedSteps);
-  const matcher = idMatcher(names);
-  const hit = matcher?.exec(message);
+  names: Map<string, KnownEntity>,
+): DraftNoticeSubject | null {
+  const hit = idMatcher(names)?.exec(message);
   return hit ? (names.get(hit[1] ?? hit[2]) ?? null) : null;
 }
 
@@ -217,12 +228,12 @@ export function noticeForSaveError(
     err,
     isAxiosError(err) ? "The save was refused." : "The save could not be completed.",
   );
-  const names = knownNames(ctx.draftSteps, ctx.draftOutputs ?? [], ctx.steps);
+  const names = knownNames(ctx.draftSteps, ctx.draftOutputs ?? [], ctx.steps, ctx.outputs);
   return {
     notice: {
       kind: "error",
       message: labelIdsIn(message, names),
-      stepName: stepNamedBy(message, ctx.draftSteps, ctx.draftOutputs, ctx.steps),
+      subject: subjectNamedBy(message, names),
     },
   };
 }

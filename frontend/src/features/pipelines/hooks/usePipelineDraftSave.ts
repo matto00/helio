@@ -128,7 +128,7 @@ export function usePipelineDraftSave({
         setNotice({
           kind: "error",
           message: "Outputs could not be loaded; reload to save this draft",
-          stepName: null,
+          subject: null,
         });
         return;
       }
@@ -152,7 +152,7 @@ export function usePipelineDraftSave({
           setNotice({
             kind: "error",
             message: "The saved pipeline could not be read.",
-            stepName: null,
+            subject: null,
           });
           return;
         }
@@ -243,7 +243,7 @@ export function usePipelineDraftSave({
       setNotice({
         kind: "error",
         message: extractErrorMessage(err, "The saved pipeline could not be reloaded."),
-        stepName: null,
+        subject: null,
       });
     }
   }, [id, adoptDefinition, draft, outputsLoaded]);

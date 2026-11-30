@@ -8,7 +8,7 @@ import { EMPTY_OVERLAY, type DraftOverlay } from "../state/pipelineDraft";
 import { pipelineStepToStep } from "../state/stepNarrowing";
 import type { Output } from "../types/output";
 import { makeOutput, threeSteps } from "../ui/pipelineSpineTestKit";
-import { buildDraftSaveRequest, noticeForSaveError, stepNamedBy } from "./draftSaveRequest";
+import { buildDraftSaveRequest, noticeForSaveError } from "./draftSaveRequest";
 
 const wire = threeSteps();
 const steps = wire.map(pipelineStepToStep);
@@ -96,13 +96,14 @@ describe("[guard] noticeForSaveError", () => {
   it("maps anything else to an error notice naming the step the message mentions", () => {
     const err = new Error("boom");
     expect(noticeForSaveError(err, ctx)).toEqual({
-      notice: { kind: "error", message: "The save could not be completed.", stepName: null },
+      notice: { kind: "error", message: "The save could not be completed.", subject: null },
     });
     const named = axiosError({ message: `bad ${steps[1].id}` });
     const mapped = noticeForSaveError(named, ctx);
-    expect("notice" in mapped && mapped.notice.kind === "error" && mapped.notice.stepName).toBe(
-      steps[1].label,
-    );
+    expect("notice" in mapped && mapped.notice.kind === "error" && mapped.notice.subject).toEqual({
+      kind: "step",
+      name: steps[1].label,
+    });
   });
 });
 
@@ -170,13 +171,20 @@ describe("buildDraftSaveRequest with draft Outputs (HEL-1733)", () => {
   });
 });
 
-describe("stepNamedBy names a created Output from a 400 (HEL-1733 D9)", () => {
+describe("noticeForSaveError names a created Output from a 400 (HEL-1733 D9)", () => {
   it("returns the Output's name when only its client id appears in the message", () => {
     const created = makeOutput("draft-abc123", "My new output");
-    expect(stepNamedBy("Output 'draft-abc123': unknown key", steps, [created])).toBe(
-      "My new output",
+    const ctx = { steps: [], outputs: [], draftSteps: steps, draftOutputs: [created] };
+    const named = noticeForSaveError(
+      axiosError({ message: "Output 'draft-abc123': unknown key" }),
+      ctx,
     );
-    expect(stepNamedBy("nothing here", steps, [created])).toBeNull();
+    expect("notice" in named && named.notice.kind === "error" && named.notice.subject).toEqual({
+      kind: "output",
+      name: "My new output",
+    });
+    const none = noticeForSaveError(axiosError({ message: "nothing here" }), ctx);
+    expect("notice" in none && none.notice.kind === "error" && none.notice.subject).toBeNull();
   });
 });
 
@@ -208,7 +216,7 @@ describe("noticeForSaveError shows step labels (HEL-1542)", () => {
     expect(notice.message).toBe(
       'Step "Sort rows" has a lane reference to "Limit", which would be its descendant.',
     );
-    expect(notice.stepName).toBe("Sort rows");
+    expect(notice.subject).toEqual({ kind: "step", name: "Sort rows" });
     expect(notice.message).not.toContain(sortStep.id);
     expect(notice.message).not.toContain(limitStep.id);
   });
@@ -220,7 +228,7 @@ describe("noticeForSaveError shows step labels (HEL-1542)", () => {
     expect(notice.message).toBe(
       'Step "Fresh join" has a lane reference to "Limit", which would be its descendant.',
     );
-    expect(notice.stepName).toBe("Fresh join");
+    expect(notice.subject).toEqual({ kind: "step", name: "Fresh join" });
   });
 
   it("(d) shows the SAVED label of a lane target the draft removed", () => {
@@ -230,7 +238,7 @@ describe("noticeForSaveError shows step labels (HEL-1542)", () => {
     expect(notice.message).toBe(
       'Step "Sort rows" has a lane reference to "Old lookup", which is not a step of the draft',
     );
-    expect(notice.stepName).toBe("Sort rows");
+    expect(notice.subject).toEqual({ kind: "step", name: "Sort rows" });
   });
 
   it("(e) leaves an id the page holds nowhere as it is (a step the draft created and deleted)", () => {
@@ -265,5 +273,93 @@ describe("noticeForSaveError shows step labels (HEL-1542)", () => {
     expect("notice" in mapped && mapped.notice.kind === "error" && mapped.notice.message).toBe(
       'steps[1]: rows1 and s1x are not "Tiny"',
     );
+  });
+});
+
+// HEL-1895: a refused insight-reads save shows Outputs by name (existing, created, and one the draft deleted), and an Output
+// subject is introduced as an Output. Red first against the pre-change `knownNames`, which named created Outputs only, and
+// the notice, which carried `stepName` and called every subject a step.
+describe("noticeForSaveError names Outputs (HEL-1895)", () => {
+  const stepOf = (id: string, label: string) => ({ ...steps[0], id, label });
+  const sortStep = stepOf("2b7d41e0-sort-0002", "Sort rows");
+  const existing = makeOutput("4d9e12aa-weekly-0004", "Weekly summary");
+  const created = makeOutput("draft-ins123", "Fresh summary");
+  const deleted = makeOutput("5f0a23bb-revenue-0005", "Revenue");
+  const refusal = (message: string) =>
+    axiosError({ message: `${message}` }) as unknown as AxiosError;
+  const noticeOf = (
+    message: string,
+    over: { draftOutputs?: Output[]; outputs?: Output[]; draftSteps?: typeof steps } = {},
+  ) => {
+    const mapped = noticeForSaveError(refusal(message), {
+      steps: [sortStep],
+      outputs: over.outputs ?? [existing, deleted],
+      draftSteps: over.draftSteps ?? [sortStep],
+      draftOutputs: over.draftOutputs ?? [existing, created],
+    });
+    if (!("notice" in mapped) || mapped.notice.kind !== "error")
+      throw new Error("expected an error notice");
+    return mapped.notice;
+  };
+
+  it("(a) shows an existing Output's draft name for its id, with the Output as the subject", () => {
+    const draftName = { ...existing, name: "Weekly (renamed)" };
+    const notice = noticeOf(
+      `Output '${existing.id}': reads.outputs must name others: ${deleted.id}`,
+      {
+        draftOutputs: [draftName],
+      },
+    );
+    expect(notice.message).toBe(
+      'Output "Weekly (renamed)": reads.outputs must name others: "Revenue"',
+    );
+    expect(notice.message).not.toContain(existing.id);
+  });
+
+  it("(b) shows the saved name of an Output the draft deleted", () => {
+    const notice = noticeOf(
+      `Output '${created.id}': reads.outputs must name others: ${deleted.id}`,
+    );
+    expect(notice.message).toBe(
+      'Output "Fresh summary": reads.outputs must name others: "Revenue"',
+    );
+    expect(notice.message).not.toContain(deleted.id);
+  });
+
+  it("(c) shows a created Output's name for its client id (guard)", () => {
+    const notice = noticeOf(`Output '${created.id}': unknown key`);
+    expect(notice.message).toBe('Output "Fresh summary": unknown key');
+  });
+
+  it("(d) makes an Output the subject, with its name", () => {
+    expect(noticeOf(`Output '${existing.id}': reads.outputs must name others`).subject).toEqual({
+      kind: "output",
+      name: "Weekly summary",
+    });
+    expect(noticeOf(`Output '${created.id}': unknown key`).subject).toEqual({
+      kind: "output",
+      name: "Fresh summary",
+    });
+  });
+
+  it("(e) keeps a step subject a step", () => {
+    expect(noticeOf(`Step '${sortStep.id}' is bad`).subject).toEqual({
+      kind: "step",
+      name: "Sort rows",
+    });
+  });
+
+  it("(f) leaves an id the page holds nowhere as it is", () => {
+    const notice = noticeOf(
+      `Output '${existing.id}': reads.outputs must name others: zz-unknown-9`,
+    );
+    expect(notice.message).toBe(
+      'Output "Weekly summary": reads.outputs must name others: zz-unknown-9',
+    );
+  });
+
+  it("(g) still names the step when an Output's node message names a step (HEL-1542 case)", () => {
+    const notice = noticeOf(`outputs[0]: nodeStepId '${sortStep.id}' is not a step of the draft`);
+    expect(notice.subject).toEqual({ kind: "step", name: "Sort rows" });
   });
 });

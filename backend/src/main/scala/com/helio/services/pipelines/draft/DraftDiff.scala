@@ -382,9 +382,9 @@ object DraftDiff {
         val survivorIds = all.collect { case (_, _, id, false, _, _) => id }.toSet
         // HEL-1740 D4: the Outputs this save leaves in the pipeline (stored ids it keeps), for an insight's reads check.
         val kept = survivorIds.flatMap(sid => curOutputs.get(sid).flatMap(r => OutputKind.fromString(r.kind).toOption.map(k => OutputId(sid) -> k))).toMap
-        def readsOk(kind: OutputKind, id: String, config: JsObject, stored: JsObject): Either[ServiceError, Unit] =
+        def readsOk(kind: OutputKind, key: String, id: String, config: JsObject, stored: JsObject): Either[ServiceError, Unit] =
           if (writePolicy == OutputConfigWritePolicy.RestorePriorStored) Right(())
-          else InsightReadsCheck.check(kind, Some(OutputId(id)), config, stored, kept, OutputConfigValidation.isSelectableModel).left.map(m => ServiceError.BadRequest(s"Output '$id': $m"): ServiceError)
+          else InsightReadsCheck.check(kind, Some(OutputId(id)), config, stored, kept, OutputConfigValidation.isSelectableModel).left.map(m => ServiceError.BadRequest(s"Output '$key': $m"): ServiceError)
         val perOutput = all.map { case (o, key, id, created, kind, (nodeStep, root)) =>
           val config = o.config.getOrElse(JsObject.empty)
           val write  = OutputWrite(id, o.name.trim, OutputKind.asString(kind), nodeStep, root, config)
@@ -394,8 +394,8 @@ object DraftDiff {
               else if (cur.nodeStepId != write.nodeStepId || cur.rootId != write.rootId)
                 bad(s"Output '$key': an Output cannot move to another node or root; remove it and add a new one")
               else if (cur.name == write.name && cur.config == write.config) Right((None, None))
-              else OutputService.validateConfig(kind, config, cur.config, writePolicy).flatMap(_ => readsOk(kind, id, config, cur.config)).map(_ => (None, Some(write)))
-            case _ => OutputService.validateConfig(kind, config, JsObject.empty, writePolicy).flatMap(_ => readsOk(kind, id, config, JsObject.empty)).map(_ => (Some(write), None))
+              else OutputService.validateConfig(kind, config, cur.config, writePolicy).flatMap(_ => readsOk(kind, key, id, config, cur.config)).map(_ => (None, Some(write)))
+            case _ => OutputService.validateConfig(kind, config, JsObject.empty, writePolicy).flatMap(_ => readsOk(kind, key, id, config, JsObject.empty)).map(_ => (Some(write), None))
           }
         }
         sequence(perOutput).map { results =>

@@ -1,0 +1,4 @@
+[info] - should 400 naming the Output by its clientId, with only ids the request sent, and write nothing *** FAILED ***
+[info] - should 400 naming both by their stored ids, and write nothing (guard: green before the change)
+[info] Tests: succeeded 1, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
