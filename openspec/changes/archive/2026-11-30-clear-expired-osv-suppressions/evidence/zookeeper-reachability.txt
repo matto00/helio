@@ -1,0 +1,12 @@
+# HEL-1893 ZooKeeper reachability re-verification, 2026-11-26T00:55:15Z, tree base cf7226d15
+$ grep -rn -i "SPARK_MASTER\|recoveryMode\|zookeeper" backend/src/main infra .github/workflows Dockerfile* docker-compose* 2>/dev/null
+backend/src/main/resources/application.conf:146:  # Default to local mode; set SPARK_MASTER_URL=spark://host:7077 to use a cluster
+backend/src/main/resources/application.conf:148:  masterUrl = ${?SPARK_MASTER_URL}
+(exit 0)
+$ grep -rn -i "spark.deploy\|spark.master\|masterUrl" backend/src/main
+backend/src/main/scala/com/helio/app/Main.scala:189:      val sparkMasterUrl    = config.getString("spark.masterUrl")
+backend/src/main/scala/com/helio/app/Main.scala:191:      val sparkJobSubmitter = new SparkJobSubmitter(sparkMasterUrl, dataSourceRepo, pipelineRepo, pipelineRunRepo)
+backend/src/main/scala/com/helio/spark/SparkJobSubmitter.scala:23:    masterUrl: String,
+backend/src/main/scala/com/helio/spark/SparkJobSubmitter.scala:41:      .master(masterUrl)
+backend/src/main/resources/application.conf:147:  masterUrl = "local[*]"
+backend/src/main/resources/application.conf:148:  masterUrl = ${?SPARK_MASTER_URL}
