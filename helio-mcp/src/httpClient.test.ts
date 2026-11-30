@@ -157,6 +157,52 @@ describe("HelioHttpClient 429 handling", () => {
     expect(slept).toEqual([1000]);
   });
 
+  // Red-first cases: "", " ", "0x10", "1.5" (main parses them via Number()).
+  // Guard/characterization cases (already fall back on main): "-1", "abc", the overflow string.
+  it.each([
+    ["blank", ""],
+    ["whitespace", " "],
+    ["hex", "0x10"],
+    ["negative (guard)", "-1"],
+    ["non-numeric (guard)", "abc"],
+    ["fractional", "1.5"],
+    ["digit string overflowing to Infinity (guard)", "9".repeat(400)],
+  ])("falls back to backoff for a %s Retry-After (HEL-1162)", async (_label, value) => {
+    const { client, slept } = harness([
+      reply(429, { message: "Rate limit exceeded" }, { "retry-after": value }),
+      reply(200, { ok: true }),
+    ]);
+
+    await client.get("/api/dashboards");
+    expect(slept).toEqual([1000]);
+  });
+
+  it.each([
+    ["3", 3000],
+    ["0", 0],
+  ])("honours a delta-seconds Retry-After of %s (HEL-1162)", async (value, ms) => {
+    const { client, slept } = harness([
+      reply(429, { message: "Rate limit exceeded" }, { "retry-after": value }),
+      reply(200, { ok: true }),
+    ]);
+
+    await client.get("/api/dashboards");
+    expect(slept).toEqual([ms]);
+  });
+
+  it("with a blank Retry-After on every 429 follows the backoff schedule and reports no retry-after (HEL-1162)", async () => {
+    const { client, slept } = harness(
+      Array.from({ length: 6 }, () =>
+        reply(429, { message: "Rate limit exceeded" }, { "retry-after": "" }),
+      ),
+    );
+
+    const error = await client.get("/api/dashboards").catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(HelioRateLimitError);
+    expect((error as HelioRateLimitError).retryAfterSeconds).toBeUndefined();
+    expect(slept).toEqual([1000, 2000, 4000, 8000]);
+  });
+
   it("gives up after the attempt budget and throws the 429 as a HelioRateLimitError", async () => {
     const { client, calls } = harness([
       reply(429, { message: "Rate limit exceeded" }, { "retry-after": "1" }),
