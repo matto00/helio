@@ -1,0 +1,14 @@
+# Resolved Compile/dependencyClasspath diff (255 modules before, 255 after); 'diff before after':
+82c82
+< io/airlift/aircompressor/0.27/aircompressor-0.27.jar
+---
+> io/airlift/aircompressor/2.0.3/aircompressor-2.0.3.jar
+201,202c201,202
+< org/apache/zookeeper/zookeeper/3.6.3/zookeeper-3.6.3.jar
+< org/apache/zookeeper/zookeeper-jute/3.6.3/zookeeper-jute-3.6.3.jar
+---
+> org/apache/zookeeper/zookeeper/3.8.6/zookeeper-3.8.6.jar
+> org/apache/zookeeper/zookeeper-jute/3.8.6/zookeeper-jute-3.8.6.jar
+
+No module added or removed; no downgrade. audience-annotations, commons-io, logback and netty are unchanged (no entry in the diff).
+Test-scope ZooKeeper/aircompressor jars are the same as the Compile ones (TransitiveJarLinkageSpec resolves them from the test classpath).

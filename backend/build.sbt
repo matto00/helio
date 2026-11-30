@@ -390,6 +390,15 @@ lazy val root = (project in file("."))
       // org.lz4 has no fix (all are last_affected 1.8.1); at.yawk.lz4 is fixed from 1.11.4.
       "org.lz4" % "lz4-java" % "1.8.1",
       "at.yawk.lz4" % "lz4-java" % "1.11.4",
+      // HEL-1893: clears GHSA-vx9q-rhv9-3jvg (aircompressor Snappy/LZ4 decompressors leak a reused output buffer).
+      // 2.0.3 is the only fixed version on the 2.x line (ORC 1.9.x pins 0.27). Its protected/public API is
+      // identical to 0.27's (javap over all 124 classes, 0 diff lines); TransitiveJarLinkageSpec guards the ORC link.
+      "io.airlift" % "aircompressor" % "2.0.3",
+      // HEL-1893: clears GHSA-7286-pgfv-vxvh and GHSA-r978-9m6m-6gm6 (Spark pins 3.6.3). 3.8.6 is the lowest 3.8.x
+      // with no OSV advisory (3.8.4/3.8.5 carry GHSA-7xrh-hqfc-g7qr, GHSA-crhr-qqj8-rpxc). Both artifacts are pinned
+      // so client and jute never diverge; TransitiveJarLinkageSpec guards Spark's Curator 2.13 link.
+      "org.apache.zookeeper" % "zookeeper"      % "3.8.6",
+      "org.apache.zookeeper" % "zookeeper-jute" % "3.8.6",
       // HEL-1018: under sbt 1 the Test-scope embedded-postgres dependency lifted commons-compress to
       // 1.26.2 on every classpath (sbt 1 unified versions across configurations); sbt 2 resolves
       // Compile on its own and falls back to Spark's 1.23.0 (< 1.26.0, which carries
