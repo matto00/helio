@@ -52,3 +52,34 @@ describe("loadConfig HELIO_API_BASE_URL", () => {
     expect(loadConfig(env(base)).baseUrl).toBe(expected);
   });
 });
+
+describe("loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163)", () => {
+  const withTimeout = (value: string | undefined) => ({
+    ...env(undefined),
+    HELIO_API_TIMEOUT_SECONDS: value,
+  });
+  const seconds = (value: string | undefined) =>
+    loadConfig(withTimeout(value)).requestTimeoutSeconds;
+
+  it.each([undefined, "", "  "])("defaults to 30 when %j", (value) => {
+    expect(seconds(value)).toBe(30);
+  });
+
+  it.each([
+    ["1", 1],
+    ["30", 30],
+    ["300", 300],
+    [" 45 ", 45],
+  ])("accepts %j", (value, expected) => {
+    expect(seconds(value)).toBe(expected);
+  });
+
+  it.each(["0", "301", "1.5", "-1", "abc", "1e2", "0x10"])(
+    "refuses %j, naming the variable",
+    (value) => {
+      expect(() => loadConfig(withTimeout(value))).toThrow(
+        "HELIO_API_TIMEOUT_SECONDS must be an integer from 1 to 300.",
+      );
+    },
+  );
+});

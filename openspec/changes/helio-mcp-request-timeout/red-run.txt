@@ -1,0 +1,99 @@
+FAIL helio-mcp/src/httpConfig.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/httpConfig.test.ts[0m:[93m109[0m:[93m71[0m - [91merror[0m[90m TS2339: [0mProperty 'apiTimeoutSeconds' does not exist on type 'HttpConfig'.
+
+    [7m109[0m       loadHttpConfig({ ...base(), HELIO_API_TIMEOUT_SECONDS: value }).apiTimeoutSeconds;
+    [7m   [0m [91m                                                                      ~~~~~~~~~~~~~~~~~[0m
+
+FAIL helio-mcp/src/httpClient.test.ts
+  ● HelioHttpClient per-invocation wait budget (HEL-1381) › an already-aborted signal never fetches and fails with the cancellation error
+
+    expect(received).not.toBeInstanceOf(expected)
+
+    Expected constructor: not HelioRateLimitError
+
+      402 |     );
+      403 |     expect(err).toBeInstanceOf(HelioApiError);
+    > 404 |     expect(err).not.toBeInstanceOf(HelioRateLimitError);
+          |                     ^
+      405 |     expect((err as HelioApiError).message).toBe(
+      406 |       "tool invocation cancelled while waiting for the Helio backend",
+      407 |     );
+
+      at Object.<anonymous> (helio-mcp/src/httpClient.test.ts:404:21)
+
+PASS helio-mcp/src/helioApi.test.ts
+FAIL helio-mcp/src/httpClient.timeout.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/httpClient.timeout.test.ts[0m:[93m13[0m:[93m3[0m - [91merror[0m[90m TS2305: [0mModule '"./httpClient.js"' has no exported member 'HelioTimeoutError'.
+
+    [7m13[0m   HelioTimeoutError,
+    [7m  [0m [91m  ~~~~~~~~~~~~~~~~~[0m
+    [96mhelio-mcp/src/httpClient.timeout.test.ts[0m:[93m23[0m:[93m43[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'requestTimeoutSeconds' does not exist in type 'HelioConfig'.
+
+    [7m23[0m   return { baseUrl: BASE, pat: "pat-abc", requestTimeoutSeconds };
+    [7m  [0m [91m                                          ~~~~~~~~~~~~~~~~~~~~~[0m
+    [96mhelio-mcp/src/httpClient.timeout.test.ts[0m:[93m147[0m:[93m19[0m - [91merror[0m[90m TS2339: [0mProperty 'signal' does not exist on type 'HelioRequestInit'.
+
+    [7m147[0m       seen = init.signal;
+    [7m   [0m [91m                  ~~~~~~[0m
+    [96mhelio-mcp/src/httpClient.timeout.test.ts[0m:[93m166[0m:[93m27[0m - [91merror[0m[90m TS2339: [0mProperty 'signal' does not exist on type 'HelioRequestInit'.
+
+    [7m166[0m       const signal = init.signal;
+    [7m   [0m [91m                          ~~~~~~[0m
+    [96mhelio-mcp/src/httpClient.timeout.test.ts[0m:[93m196[0m:[93m19[0m - [91merror[0m[90m TS2339: [0mProperty 'signal' does not exist on type 'HelioRequestInit'.
+
+    [7m196[0m       seen = init.signal;
+    [7m   [0m [91m                  ~~~~~~[0m
+    [96mhelio-mcp/src/httpClient.timeout.test.ts[0m:[93m216[0m:[93m27[0m - [91merror[0m[90m TS2339: [0mProperty 'signal' does not exist on type 'HelioRequestInit'.
+
+    [7m216[0m       const signal = init.signal;
+    [7m   [0m [91m                          ~~~~~~[0m
+
+PASS helio-mcp/src/httpClient.originGuard.test.ts
+PASS helio-mcp/src/helioApi.contextAnalyze.test.ts
+PASS helio-mcp/src/helioApi.createConnector.test.ts
+FAIL helio-mcp/src/httpApp.timeout.test.ts (5.465 s)
+  ● builds the per-request client with the configured apiTimeoutSeconds
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 3
+
+      Object {
+    -   "requestTimeoutSeconds": 77,
+    +   "authErrorHint": "Unauthorized (401): the Helio access behind this connector was revoked or has expired. Reconnect the connector to sign in again.",
+    +   "baseUrl": "http://127.0.0.1:45315",
+    +   "pat": "helio_pat_alice",
+      }
+
+      26 |     expect(res.status).toBe(200);
+      27 |     expect(constructed).toHaveBeenCalledTimes(1);
+    > 28 |     expect(constructed.mock.calls[0]?.[0]).toMatchObject({ requestTimeoutSeconds: 77 });
+         |                                            ^
+      29 |   } finally {
+      30 |     await mcp.close();
+      31 |     await backend.close();
+
+      at Object.<anonymous> (helio-mcp/src/httpApp.timeout.test.ts:28:44)
+
+PASS helio-mcp/src/helioApi.insight.test.ts
+PASS helio-mcp/src/helioApi.outputHistory.test.ts
+FAIL helio-mcp/src/config.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/config.test.ts[0m:[93m62[0m:[93m36[0m - [91merror[0m[90m TS2339: [0mProperty 'requestTimeoutSeconds' does not exist on type 'HelioConfig'.
+
+    [7m62[0m     loadConfig(withTimeout(value)).requestTimeoutSeconds;
+    [7m  [0m [91m                                   ~~~~~~~~~~~~~~~~~~~~~[0m
+
+PASS helio-mcp/src/httpApp.test.ts (9.532 s)
+
+Test Suites: 5 failed, 7 passed, 12 total
+Tests:       2 failed, 122 passed, 124 total
+Snapshots:   0 total
+Time:        9.895 s, estimated 10 s
+Ran all test suites matching helio-mcp/src/httpClient|helio-mcp/src/config.test|helio-mcp/src/httpConfig|helio-mcp/src/helioApi|helio-mcp/src/httpApp.

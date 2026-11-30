@@ -5,7 +5,7 @@
  * or secret-adjacent), so a message is safe to print to the host's logs.
  */
 
-import { validateApiBaseUrl } from "./config.js";
+import { parseApiTimeoutSeconds, validateApiBaseUrl } from "./config.js";
 import type { SealKeys } from "./oauth/seal.js";
 
 export interface HttpConfig {
@@ -17,6 +17,8 @@ export interface HttpConfig {
   readonly appUrl: URL;
   /** Base URL of the Helio backend. */
   readonly apiBaseUrl: string;
+  /** Per-attempt time limit for each backend request, in seconds (HEL-1163). */
+  readonly apiTimeoutSeconds: number;
   readonly keys: SealKeys;
   readonly port: number;
   readonly livenessTtlSeconds: number;
@@ -93,6 +95,7 @@ export function loadHttpConfig(env: Env = process.env): HttpConfig {
     resourceUrl: new URL("/mcp", publicUrl),
     appUrl,
     apiBaseUrl,
+    apiTimeoutSeconds: parseApiTimeoutSeconds(env),
     keys: { current, previous },
     port: intInRange(env, "PORT", 1, 65535, 8080),
     livenessTtlSeconds: intInRange(

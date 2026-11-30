@@ -103,4 +103,27 @@ describe("loadHttpConfig", () => {
     expect([...(c.allowedRedirectHosts ?? [])]).toEqual(["claude.ai", "claude.com"]);
     expect(c.keys.previous).toBeDefined();
   });
+
+  describe("HELIO_API_TIMEOUT_SECONDS (HEL-1163)", () => {
+    const seconds = (value: string | undefined) =>
+      loadHttpConfig({ ...base(), HELIO_API_TIMEOUT_SECONDS: value }).apiTimeoutSeconds;
+
+    it.each([undefined, "", "  "])("defaults to 30 when %j", (value) => {
+      expect(seconds(value)).toBe(30);
+    });
+
+    it.each([
+      ["1", 1],
+      ["300", 300],
+      ["45", 45],
+    ])("accepts %j", (value, expected) => {
+      expect(seconds(value)).toBe(expected);
+    });
+
+    it.each(["0", "301", "1.5", "-1", "abc"])("refuses %j, naming the variable", (value) => {
+      expect(() => loadHttpConfig({ ...base(), HELIO_API_TIMEOUT_SECONDS: value })).toThrow(
+        "HELIO_API_TIMEOUT_SECONDS must be an integer from 1 to 300.",
+      );
+    });
+  });
 });

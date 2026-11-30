@@ -22,6 +22,7 @@ function reply(status: number, body: unknown, retryAfter?: string): Response {
         name.toLowerCase() === "retry-after" && retryAfter !== undefined ? retryAfter : null,
     },
     json: async () => body,
+    text: async () => (body === undefined ? "" : JSON.stringify(body)),
   } as unknown as Response;
 }
 

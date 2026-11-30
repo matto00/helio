@@ -215,6 +215,7 @@ export function createHttpApp(config: HttpConfig, options: HttpAppOptions = {}):
         baseUrl: config.apiBaseUrl,
         pat,
         authErrorHint: CONNECTOR_AUTH_HINT,
+        requestTimeoutSeconds: config.apiTimeoutSeconds,
       }),
     );
     const server = createServer(api);

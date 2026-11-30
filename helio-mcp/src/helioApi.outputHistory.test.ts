@@ -19,6 +19,7 @@ function harness(body: unknown) {
       ok: true,
       headers: { get: () => null },
       json: async () => body,
+      text: async () => (body === undefined ? "" : JSON.stringify(body)),
     } as unknown as Response);
   };
   return { api: new HelioApi(new HelioHttpClient(config, { fetchImpl })), calls };

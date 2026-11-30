@@ -34,7 +34,7 @@ export async function connectMcp(fake: FakeFetch): Promise<McpHarness> {
       ok: status >= 200 && status < 300,
       headers: { get: () => null },
       json: async () => body,
-      text: async () => JSON.stringify(body),
+      text: async () => (body === undefined ? "" : JSON.stringify(body)),
     } as unknown as Response);
   };
   const api = new HelioApi(new HelioHttpClient(config, { fetchImpl }));
