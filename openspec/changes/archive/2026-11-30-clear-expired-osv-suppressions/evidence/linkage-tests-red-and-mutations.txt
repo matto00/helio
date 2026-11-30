@@ -1,0 +1,33 @@
+# TransitiveJarLinkageSpec: RED on unmodified build.sbt (before overrides)
+[info] TransitiveJarLinkageSpec:
+[info] - should round-trip LZ4 and SNAPPY payloads through the aircompressor jar on the classpath
+[info] - should run on io.airlift aircompressor >= 2.0.3 (GHSA-vx9q-rhv9-3jvg fix) *** FAILED ***
+[info]   resolved aircompressor jar: aircompressor-0.27.jar false was not equal to true (TransitiveJarLinkageSpec.scala:63)
+[info] - should build a ZooKeeper handle, start and close with no LinkageError
+[info] - should run on org.apache.zookeeper >= 3.8.6 (GHSA-7286-pgfv-vxvh, GHSA-r978-9m6m-6gm6 fixes) *** FAILED ***
+[info]   resolved zookeeper jar: zookeeper-3.6.3.jar false was not equal to true (TransitiveJarLinkageSpec.scala:86)
+[info] Tests: succeeded 2, failed 2, canceled 0, ignored 0, pending 0
+
+# Mutation checks with overrides in place (each override reverted in turn, then restored)
+## Mutation A: aircompressor override removed
+[info] - should round-trip LZ4 and SNAPPY payloads through the aircompressor jar on the classpath
+[info] - should run on io.airlift aircompressor >= 2.0.3 (GHSA-vx9q-rhv9-3jvg fix) *** FAILED ***
+[info]   resolved aircompressor jar: aircompressor-0.27.jar false was not equal to true (TransitiveJarLinkageSpec.scala:63)
+[info] - should build a ZooKeeper handle, start and close with no LinkageError
+[info] - should run on org.apache.zookeeper >= 3.8.6 (GHSA-7286-pgfv-vxvh, GHSA-r978-9m6m-6gm6 fixes)
+[info] Tests: succeeded 3, failed 1, canceled 0, ignored 0, pending 0
+
+## Mutation B: zookeeper + zookeeper-jute overrides removed
+[info] - should round-trip LZ4 and SNAPPY payloads through the aircompressor jar on the classpath
+[info] - should run on io.airlift aircompressor >= 2.0.3 (GHSA-vx9q-rhv9-3jvg fix)
+[info] - should build a ZooKeeper handle, start and close with no LinkageError
+[info] - should run on org.apache.zookeeper >= 3.8.6 (GHSA-7286-pgfv-vxvh, GHSA-r978-9m6m-6gm6 fixes) *** FAILED ***
+[info]   resolved zookeeper jar: zookeeper-3.6.3.jar false was not equal to true (TransitiveJarLinkageSpec.scala:86)
+[info] Tests: succeeded 3, failed 1, canceled 0, ignored 0, pending 0
+
+## Restored (all overrides present)
+[info] - should round-trip LZ4 and SNAPPY payloads through the aircompressor jar on the classpath
+[info] - should run on io.airlift aircompressor >= 2.0.3 (GHSA-vx9q-rhv9-3jvg fix)
+[info] - should build a ZooKeeper handle, start and close with no LinkageError
+[info] - should run on org.apache.zookeeper >= 3.8.6 (GHSA-7286-pgfv-vxvh, GHSA-r978-9m6m-6gm6 fixes)
+[info] Tests: succeeded 4, failed 0, canceled 0, ignored 0, pending 0
