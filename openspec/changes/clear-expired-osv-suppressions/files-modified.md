@@ -1,4 +1,0 @@
-- `backend/build.sbt` — dependencyOverrides: aircompressor 2.0.3, zookeeper + zookeeper-jute 3.8.6
-- `backend/osv-scanner.toml` — three expired [[IgnoredVulns]] removed; header rewritten (no suppressions)
-- `backend/src/test/scala/com/helio/spark/TransitiveJarLinkageSpec.scala` — ORC LZ4/SNAPPY and Curator/ZooKeeper linkage + jar-version tests
-- `openspec/changes/clear-expired-osv-suppressions/evidence/*.txt` — red/green osv-scanner scans, classpath diff, mutation output, ZooKeeper reachability
