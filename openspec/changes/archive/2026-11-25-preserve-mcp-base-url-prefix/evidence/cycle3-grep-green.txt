@@ -1,0 +1,21 @@
+# AFTER reword
+helio-mcp/src/context.ts
+helio-mcp/src/helioApi.createConnector.test.ts
+helio-mcp/src/helioApi.ts
+helio-mcp/src/httpConfig.ts
+helio-mcp/src/oauth/oauthFlow.test.ts
+helio-mcp/src/oauth/patCheck.ts
+helio-mcp/src/oauth/routes.ts
+helio-mcp/src/server.test.ts
+helio-mcp/src/testing/httpHarness.ts
+helio-mcp/src/tools/connectorHandlers.test.ts
+helio-mcp/src/tools/connectorHandlers.ts
+helio-mcp/src/tools/connectorSchema.test.ts
+helio-mcp/src/tools/connectorSchema.ts
+helio-mcp/src/tools/credentialDenylist.ts
+helio-mcp/src/tools/read.ts
+helio-mcp/src/tools/restDataSourceSchema.test.ts
+helio-mcp/src/tools/restDataSourceSchema.ts
+helio-mcp/src/tools/write.ts
+helio-mcp/src/types.ts
+count: 19

@@ -1,0 +1,6 @@
+# Cycle 2 mutation: helper reimplemented with the regex. Honest label: the ReDoS bounded test is a GUARD and may stay green; node's regex engine may not be pathological here.
+    ✕ GUARD handles a 100,000-slash base without pathological time (9616 ms)
+  ● stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) › GUARD handles a 100,000-slash base without pathological time
+Tests:       1 failed, 29 passed, 30 total
+Time:        13.818 s
+# Result: the bounded-time test went RED under the regex (9.6 s vs 2 s bound), so it proves the helper here; still a timing test, not a deterministic one.
