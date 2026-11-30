@@ -20,7 +20,7 @@ import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, MfaRepository, ResourcePermissionRepository, SlickUserSessionRepository, UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, NodePayloadHistoryRepository, OutputHistoryRepository, OutputInsightRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.{Database, DbContext}
-import com.helio.infrastructure.persistence.dashboards.DashboardRepository
+import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteGuard}
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
@@ -128,8 +128,8 @@ object Main {
       val googleClientSecret = requireEnv("GOOGLE_CLIENT_SECRET")
       val googleRedirectUri  = requireEnv("GOOGLE_REDIRECT_URI")
 
-      val dashboardRepo      = new DashboardRepository(ctx)
-      val panelRepo          = new PanelRepository(ctx)
+      val dashboardRepo      = new DashboardRepository(ctx, DashboardWriteGuard.Enforced)
+      val panelRepo          = new PanelRepository(ctx, DashboardWriteGuard.Enforced)
       val dataSourceRepo     = new DataSourceRepository(ctx)
       val userRepo           = new UserRepository(db)
       val userSessionRepo    = new SlickUserSessionRepository(db)

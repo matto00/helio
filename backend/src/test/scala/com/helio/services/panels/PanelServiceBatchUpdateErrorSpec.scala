@@ -11,7 +11,7 @@ import com.helio.domain.model._
 import com.helio.domain.panels._
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import org.mockito.ArgumentMatchers.any
+import org.mockito.ArgumentMatchers.{any, eq => mEq}
 import org.mockito.Mockito.{mock, when}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -60,7 +60,7 @@ class PanelServiceBatchUpdateErrorSpec extends AnyWordSpec with Matchers {
       when(panelRepo.findById(PanelId("p-1"), Some(user))).thenReturn(Future.successful(Some(existingPanel("p-1"))))
 
       val secret = "leaky-internal-detail-should-not-surface-hel311"
-      when(panelRepo.batchUpdate(any[Vector[PanelBatchItem]], any[Instant]))
+      when(panelRepo.batchUpdate(any[Vector[PanelBatchItem]], DashboardId(mEq(dashId.value)), any[AuthenticatedUser], any[Instant]))
         .thenReturn(Future.failed(new RuntimeException(secret)))
 
       val logbackLogger = LoggerFactory.getLogger(classOf[PanelService]).asInstanceOf[LogbackLogger]

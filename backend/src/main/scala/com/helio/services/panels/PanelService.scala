@@ -1,7 +1,8 @@
 package com.helio.services.panels
 
 import com.helio.services.{FormSubmitError, ServiceError}
-import com.helio.services.dashboards.DashboardAccessMessages
+import com.helio.services.dashboards.{DashboardAccessMessages, DashboardWriteRefusal}
+import com.helio.infrastructure.persistence.dashboards.DashboardWriteAccessRevoked
 import com.helio.services.auth.AccessChecker
 import com.helio.services.audit.AuditService
 import com.helio.services.sources.{DataSourceService, RowWriteResult}
@@ -205,7 +206,7 @@ final class PanelService(
         authorizeEditorOnDashboard(panel.dashboardId, user).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(_) =>
-            lifecycleWrites.deleteRow(panelId, user)
+            lifecycleWrites.deleteRow(panelId, panel.dashboardId, user)
         }
     }
 
@@ -328,14 +329,17 @@ final class PanelService(
             updateValidation.validate(existing, request, user).flatMap {
               case Left(err) => Future.successful(Left(err))
               case Right(spec) =>
-                patchApplier.apply(panelId, spec)
+                patchApplier.apply(panelId, existing.dashboardId, user, spec)
                   .map {
                     case Some(panel) =>
                       audit("panel.update", Some(panel.id.value), user)
                       Right(panel)
                     case None        => Left(ServiceError.NotFound("Panel not found"))
                   }
-                  .recover { case ex: IllegalArgumentException => Left(ServiceError.BadRequest(ex.getMessage)) }
+                  .recover {
+                    case DashboardWriteAccessRevoked(access) => Left(DashboardWriteRefusal(access, "Panel not found"))
+                    case ex: IllegalArgumentException        => Left(ServiceError.BadRequest(ex.getMessage))
+                  }
             }
         }
     }

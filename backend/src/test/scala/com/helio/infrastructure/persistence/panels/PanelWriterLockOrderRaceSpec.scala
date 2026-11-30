@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.panels
 
 import com.helio.api.protocols.panels.PanelBatchItem
 import com.helio.domain.model.{AuthenticatedUser, DashboardId, DashboardLayout, OutputId, UserId}
-import com.helio.infrastructure.persistence.dashboards.DashboardRepository
+import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardRepository, DashboardWriteAccessRevoked}
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.services.pipelines.OutputService
 import org.scalatest.BeforeAndAfterAll
@@ -51,7 +51,7 @@ class PanelWriterLockOrderRaceSpec extends AnyWordSpec with Matchers with Before
       val (a, b) = twoPanelIds()
       val d      = newId()
       seedDashboardWithPanels(owner, d, Seq(b, a))
-      val result = gateRace(owner, a, d)(dashboards.replaceContents(DashboardId(d), Vector.empty, DashboardLayout.Default))()
+      val result = gateRace(owner, a, d)(dashboards.replaceContents(DashboardId(d), Vector.empty, DashboardLayout.Default, AuthenticatedUser(UserId(owner))))()
       result shouldBe ((None, None))
       exists("dashboards", d) shouldBe false
     }
@@ -67,9 +67,11 @@ class PanelWriterLockOrderRaceSpec extends AnyWordSpec with Matchers with Before
       val items  = Vector(PanelBatchItem(b, Some("titled-b"), None, None, None), PanelBatchItem(a, Some("titled-a"), None, None, None))
       val notFound = (e: Throwable) => e match {
         case n: NoSuchElementException => Set(s"Panel '$a' not found", s"Panel '$b' not found").contains(n.getMessage)
+        // HEL-1889: once the racer's dashboard delete commits, the grant re-check finds no dashboard and refuses before the item loop.
+        case DashboardWriteAccessRevoked(DashboardAccess.DashboardGone) => true
         case _                         => false
       }
-      val result = gateRace(owner, a, d)(panels.batchUpdate(items, Instant.now()))(notFound)
+      val result = gateRace(owner, a, d)(panels.batchUpdate(items, DashboardId(d), AuthenticatedUser(UserId(owner)), Instant.now()))(notFound)
       result shouldBe ((None, None))
       exists("dashboards", d) shouldBe false
     }

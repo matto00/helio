@@ -115,3 +115,14 @@ pre-check answers when the revoke lands first; no grant (or a pipeline deleted m
 already sees the pipeline (the pre-check's `findByIdShared(.., Some(user))` returned it), and every other case is the same
 404 an absent resource gets. `DELETE /api/outputs/:id` and the patch-set undo of an Output create map every refusal to the
 `Output not found` 404, never a 403.
+
+## H. HEL-1889 note (2026-11-30)
+
+New producer `DashboardWriteRefusal.scala -> 1` (`ExistenceNotLeakedRoutesSpec.expectedForbiddenProducers`). It is the
+in-transaction owner-or-editor re-check of the editor-reachable privileged panel and dashboard-contents writes (panel
+PATCH, delete, duplicate, updateBatch, batch create, `PUT /api/dashboards/:id/contents`): a remaining `viewer` grant is
+mapped to `Forbidden(view-only)`, exactly what each route's own admission answers when the revoke lands first; no grant
+or a dashboard deleted mid-request maps to that route's existing 404, and a caller holding only a public viewer grant
+maps to `Dashboard not found` (what admission answers them today). Legitimate, not an oracle: the 403 is reached only
+for a caller who already holds a named viewer grant, i.e. who already sees the dashboard, and every other case is the
+same 404 an absent resource gets.

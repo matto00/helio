@@ -4,7 +4,9 @@ import com.helio.services.ServiceError
 import com.helio.api.protocols.panels.CreatePanelRequest
 import com.helio.domain.model._
 import com.helio.domain.panels._
+import com.helio.infrastructure.persistence.dashboards.DashboardWriteAccessRevoked
 import com.helio.infrastructure.persistence.panels.PanelRepository
+import com.helio.services.dashboards.DashboardWriteRefusal
 import spray.json._
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -42,20 +44,25 @@ private[panels] final class PanelLifecycleWrites(
         }
     }
 
-  def deleteRow(panelId: PanelId, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
-    panelRepo.delete(panelId).map {
+  def deleteRow(panelId: PanelId, dashboardId: DashboardId, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+    panelRepo.delete(panelId, dashboardId, user).map {
       case true  =>
         audit("panel.delete", Some(panelId.value), user)
         Right(())
       case false => Left(ServiceError.NotFound("Panel not found"))
-    }
+    }.recover(refused)
 
   def duplicatePlaced(panel: Panel, panelId: PanelId, user: AuthenticatedUser): Future[Either[ServiceError, (Panel, PlacedLayouts)]] =
-    defaultSizesFor(panel).flatMap(kindDefault => panelRepo.duplicate(panelId, user.id, kindDefault)).map {
+    defaultSizesFor(panel).flatMap(kindDefault => panelRepo.duplicate(panelId, panel.dashboardId, user, kindDefault)).map {
       case Some((p, placed)) =>
         // HEL-477 design.md Decision 7: one panel.duplicate row.
         audit("panel.duplicate", Some(p.id.value), user, JsObject("sourcePanelId" -> JsString(panelId.value)))
         Right((p, placed))
       case None => Left(ServiceError.NotFound("Panel not found"))
-    }
+    }.recover(refused)
+
+  /** A write refused in its own transaction (HEL-1889) answers what admission would have, so patch-set callers get a `Left`, never a 500. */
+  private def refused[A]: PartialFunction[Throwable, Either[ServiceError, A]] = {
+    case DashboardWriteAccessRevoked(access) => Left(DashboardWriteRefusal(access, "Panel not found"))
+  }
 }
