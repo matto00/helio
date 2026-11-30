@@ -1,0 +1,42 @@
+# HEL-1893 RED evidence (before any build.sbt edit), 2026-11-26T00:42:57Z
+# tree: 014317f538d3ec10f0394407f2c36d7e8e4fb7d4 (unmodified build.sbt); scanner: osv-scanner version: 2.5.1
+
+## (a) Unsuppressed scan (empty config), SBOM from 'sbt generateSbom' on unmodified branch -- exit 1
+$ osv-scanner scan --sbom=sbom.cdx.json --config=<empty.toml> --format=json
+aircompressor 0.27 GHSA-vx9q-rhv9-3jvg  max_severity=8.2
+zookeeper 3.6.3 GHSA-7286-pgfv-vxvh  max_severity=9.1
+zookeeper 3.6.3 GHSA-r978-9m6m-6gm6  max_severity=5.3
+
+## (b) CI invocation (--config=osv-scanner.toml as committed) at 2026-11-26T00:42:58Z
+Result: exit 0, 0 groups -- the entries use ignoreUntil = 2026-11-26, which osv-scanner was still honouring at 00:42 UTC on that day (observed), so the CI gate had not yet
+failed; the committed config filtered these 3 vulnerabilities:
+GHSA-vx9q-rhv9-3jvg and 1 alias have been filtered out becau
+GHSA-7286-pgfv-vxvh and 2 aliases have been filtered out bec
+GHSA-r978-9m6m-6gm6 and 2 aliases have been filtered out bec
+Filtered 3 vulnerabilities from output
+
+## (b') CI invocation with the committed osv-scanner.toml with ignoreUntil moved to 2026-11-25 (simulates the expiry) -- exit 1
+aircompressor GHSA-vx9q-rhv9-3jvg max_severity=8.2
+zookeeper GHSA-7286-pgfv-vxvh max_severity=9.1
+zookeeper GHSA-r978-9m6m-6gm6 max_severity=5.3
+
+## CI CVSS>=7 jq filter (ci.yml verbatim) over (b') output:
+[
+  {
+    "package": "aircompressor",
+    "ecosystem": "Maven",
+    "ids": [
+      "GHSA-vx9q-rhv9-3jvg"
+    ],
+    "max_severity": "8.2"
+  },
+  {
+    "package": "zookeeper",
+    "ecosystem": "Maven",
+    "ids": [
+      "GHSA-7286-pgfv-vxvh"
+    ],
+    "max_severity": "9.1"
+  }
+]
+failing groups: 2

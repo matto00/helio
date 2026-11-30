@@ -1,0 +1,13 @@
+# HEL-1893 GREEN evidence (branch SBOM after overrides + empty osv-scanner.toml), 2026-11-26T00:55:25Z; osv-scanner 2.5.1
+
+SBOM components of interest:
+  io.airlift:aircompressor:2.0.3
+  org.apache.zookeeper:zookeeper:3.8.6
+  org.apache.zookeeper:zookeeper-jute:3.8.6
+
+## (a) Unsuppressed scan (empty config) -- exit 0, advisory groups: 0
+## (b) CI invocation with the committed (comment-only) osv-scanner.toml -- exit 0, advisory groups: 0
+Scanned backend/target/sbom.cdx.json file and found 252 packages
+## (c) ci.yml CVSS>=7 jq filter over (b): failing groups: 0
+
+Suppression id set (none) == unsuppressed scan id set (none). The unsuppressed scan, not only the jq filter, is the evidence (GHSA-r978 is CVSS 5.3).
