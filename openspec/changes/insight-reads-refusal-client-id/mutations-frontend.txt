@@ -1,0 +1,16 @@
+== M1: drop existing Outputs (draftOutputs) from knownNames (expect (a) red)
+  ● noticeForSaveError names Outputs (HEL-1895) › (a) shows an existing Output's draft name for its id, with the Output as the subject
+Tests:       1 failed, 27 passed, 28 total
+== M2: drop saved Outputs from knownNames (expect (b) red)
+  ● noticeForSaveError names Outputs (HEL-1895) › (a) shows an existing Output's draft name for its id, with the Output as the subject
+  ● noticeForSaveError names Outputs (HEL-1895) › (b) shows the saved name of an Output the draft deleted
+  ● PipelineDraftNotices on a refused insight read (HEL-1895) › introduces an Output subject as an Output and shows Outputs by name
+Tests:       3 failed, 25 passed, 28 total
+== M3: force kind step on Output subject in notice (expect (d) red)
+  ● noticeForSaveError names a created Output from a 400 (HEL-1733 D9) › returns the Output's name when only its client id appears in the message
+  ● noticeForSaveError names Outputs (HEL-1895) › (d) makes an Output the subject, with its name
+  ● PipelineDraftNotices on a refused insight read (HEL-1895) › introduces an Output subject as an Output and shows Outputs by name
+Tests:       3 failed, 25 passed, 28 total
+== M4: notice prefix always step
+  ● PipelineDraftNotices on a refused insight read (HEL-1895) › introduces an Output subject as an Output and shows Outputs by name
+Tests:       1 failed, 27 passed, 28 total

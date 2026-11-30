@@ -41,8 +41,8 @@ export function PipelineDraftNotices({ page }: { page: PipelinePageState }) {
       return (
         <div className="draft-notice draft-notice--error" role="alert">
           <p className="draft-notice__text">
-            {notice.stepName !== null
-              ? `Couldn't save step "${notice.stepName}": `
+            {notice.subject !== null
+              ? `Couldn't save ${notice.subject.kind === "output" ? "Output" : "step"} "${notice.subject.name}": `
               : "Couldn't save: "}
             {notice.message} Your draft is still here.
           </p>

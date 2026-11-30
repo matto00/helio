@@ -1,0 +1,147 @@
+FAIL src/features/pipelines/hooks/draftSaveRequest.test.ts (10.1 s)
+  ● noticeForSaveError names Outputs (HEL-1895) › (a) shows an existing Output's draft name for its id, with the Output as the subject
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Output \"Weekly (renamed)\": reads.outputs must name others: \"Revenue\""
+    Received: "Output '4d9e12aa-weekly-0004': reads.outputs must name others: 5f0a23bb-revenue-0005"
+
+      300 |       draftOutputs: [draftName],
+      301 |     });
+    > 302 |     expect(notice.message).toBe(
+          |                            ^
+      303 |       'Output "Weekly (renamed)": reads.outputs must name others: "Revenue"',
+      304 |     );
+      305 |     expect(notice.message).not.toContain(existing.id);
+
+      at Object.<anonymous> (src/features/pipelines/hooks/draftSaveRequest.test.ts:302:28)
+
+  ● noticeForSaveError names Outputs (HEL-1895) › (b) shows the saved name of an Output the draft deleted
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Output \"Fresh summary\": reads.outputs must name others: \"Revenue\""
+    Received: "Output \"Fresh summary\": reads.outputs must name others: 5f0a23bb-revenue-0005"
+
+      308 |   it("(b) shows the saved name of an Output the draft deleted", () => {
+      309 |     const notice = noticeOf(`Output '${created.id}': reads.outputs must name others: ${deleted.id}`);
+    > 310 |     expect(notice.message).toBe('Output "Fresh summary": reads.outputs must name others: "Revenue"');
+          |                            ^
+      311 |     expect(notice.message).not.toContain(deleted.id);
+      312 |   });
+      313 |
+
+      at Object.<anonymous> (src/features/pipelines/hooks/draftSaveRequest.test.ts:310:28)
+
+  ● noticeForSaveError names Outputs (HEL-1895) › (d) makes an Output the subject, with its name
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"kind": "output", "name": "Weekly summary"}
+    Received: undefined
+
+      318 |
+      319 |   it("(d) makes an Output the subject, with its name", () => {
+    > 320 |     expect(noticeOf(`Output '${existing.id}': reads.outputs must name others`).subject).toEqual({
+          |                                                                                         ^
+      321 |       kind: "output",
+      322 |       name: "Weekly summary",
+      323 |     });
+
+      at Object.<anonymous> (src/features/pipelines/hooks/draftSaveRequest.test.ts:320:89)
+
+  ● noticeForSaveError names Outputs (HEL-1895) › (e) keeps a step subject a step
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"kind": "step", "name": "Sort rows"}
+    Received: undefined
+
+      329 |
+      330 |   it("(e) keeps a step subject a step", () => {
+    > 331 |     expect(noticeOf(`Step '${sortStep.id}' is bad`).subject).toEqual({
+          |                                                              ^
+      332 |       kind: "step",
+      333 |       name: "Sort rows",
+      334 |     });
+
+      at Object.<anonymous> (src/features/pipelines/hooks/draftSaveRequest.test.ts:331:62)
+
+  ● noticeForSaveError names Outputs (HEL-1895) › (f) leaves an id the page holds nowhere as it is
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Output \"Weekly summary\": reads.outputs must name others: zz-unknown-9"
+    Received: "Output '4d9e12aa-weekly-0004': reads.outputs must name others: zz-unknown-9"
+
+      337 |   it("(f) leaves an id the page holds nowhere as it is", () => {
+      338 |     const notice = noticeOf(`Output '${existing.id}': reads.outputs must name others: zz-unknown-9`);
+    > 339 |     expect(notice.message).toBe(
+          |                            ^
+      340 |       'Output "Weekly summary": reads.outputs must name others: zz-unknown-9',
+      341 |     );
+      342 |   });
+
+      at Object.<anonymous> (src/features/pipelines/hooks/draftSaveRequest.test.ts:339:28)
+
+  ● noticeForSaveError names Outputs (HEL-1895) › (g) still names the step when an Output's node message names a step (HEL-1542 case)
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"kind": "step", "name": "Sort rows"}
+    Received: undefined
+
+      344 |   it("(g) still names the step when an Output's node message names a step (HEL-1542 case)", () => {
+      345 |     const notice = noticeOf(`outputs[0]: nodeStepId '${sortStep.id}' is not a step of the draft`);
+    > 346 |     expect(notice.subject).toEqual({ kind: "step", name: "Sort rows" });
+          |                            ^
+      347 |   });
+      348 | });
+      349 |
+
+      at Object.<anonymous> (src/features/pipelines/hooks/draftSaveRequest.test.ts:346:28)
+
+FAIL src/features/pipelines/ui/PipelineDraftNotices.test.tsx (10.095 s)
+  ● PipelineDraftNotices on a refused insight read (HEL-1895) › introduces an Output subject as an Output and shows Outputs by name
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Couldn't save Output "Weekly summary": Output "Weekly summary": reads.outputs must name other non-insight Outputs: "Revenue" Your draft is still here.
+    Received:
+      Couldn't save: Output '4d9e12aa-weekly-0004': reads.outputs must name other non-insight Outputs: 5f0a23bb-revenue-0005 Your draft is still here.Dismiss
+
+      73 |
+      74 |     const alert = screen.getByRole("alert");
+    > 75 |     expect(alert).toHaveTextContent(
+         |                   ^
+      76 |       'Couldn\'t save Output "Weekly summary": Output "Weekly summary": reads.outputs must name other non-insight Outputs: "Revenue" Your draft is still here.',
+      77 |     );
+      78 |     expect(alert.textContent).not.toContain(insight.id);
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:75:19)
+
+  ● PipelineDraftNotices on a refused insight read (HEL-1895) › keeps a step subject a step
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Couldn't save step "Sort rows": bad
+    Received:
+      Couldn't save step "undefined": bad Your draft is still here.Dismiss
+
+      90 |       />,
+      91 |     );
+    > 92 |     expect(screen.getByRole("alert")).toHaveTextContent('Couldn\'t save step "Sort rows": bad');
+         |                                       ^
+      93 |   });
+      94 | });
+      95 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:92:39)
+
+Test Suites: 2 failed, 2 total
+Tests:       8 failed, 20 passed, 28 total
+Snapshots:   0 total
+Time:        10.703 s
+Ran all test suites matching draftSaveRequest.test|PipelineDraftNotices.test.
