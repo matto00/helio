@@ -1,0 +1,8 @@
+PLANT: appended to backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala: object HelPlant { val u = java.util.UUID.randomUUID() }
+
+Scala code-quality check failed — 1 violation(s):
+
+  backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:539:27: inline FQN 'java.util.…' — add a top-of-file import instead
+
+See CONTRIBUTING.md 'Imports & Qualifiers'. Fix with a top-of-file import.
+exit=1
