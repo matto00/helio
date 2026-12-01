@@ -25,3 +25,15 @@ Cause: a read-timing race in the spec, not a layout defect and not a rounding mi
    both themes fail `expect(md.x).toBeGreaterThan(out.x + out.width - 2)` (received 726, needed > ~761).
 5. The probe never reproduced a failing-shaped read on its own in 2 locally throttled runs (the race is a
    few-ms window), so the red demonstration is the CI trace plus the forced-straddle mutation (design Decision 1 fallback).
+
+## Addendum (orchestrator, Delivery): main CI failures at c6dd7d03d
+
+Run 46614345710 (main, a helio-mcp-only commit) failed this test, light theme, on both attempts (jobs 142527401649,
+attempt 1, and 142545307479, attempt 2). The pulled `--log-failed` output for both shows
+`expect(Math.abs(img.x - md.x)).toBeLessThan(2)` at spec line 262 receiving 10.27 (the driver reported the first
+attempt as a `toBeGreaterThan` failure; `gh run view --job 142527401649 --log-failed` returned the same line-262 output,
+so that claim could not be confirmed). It is the same mechanism: md (right column, row 0) and img (right column, row 1)
+were read in separate `boundingBox()` calls during the 1440 -> 1408 transition, where the right column's translateX
+moves 726 -> 710 (16 px); 10.27 is a partial interpolation between the two reads. Within one atomic snapshot both cells
+share the same translateX interpolation, so `settledCellBoxes` (which reads all four cells at once) covers line 262 as
+well as line 259.

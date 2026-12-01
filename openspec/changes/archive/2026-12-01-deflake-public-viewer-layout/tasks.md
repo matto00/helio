@@ -17,4 +17,4 @@
 - [x] 2.4 Mutation: overlapping stored md layout still fails the fixed assertions; verify by committed .txt
 - [x] 2.5 Determinism: full spec file, --workers=2, repeat-each >= 20 per theme, unthrottled and throttled, all green; verify by committed .txt logs
 - [x] 2.6 Lint/format/typecheck pass on touched e2e files; verify by command output
-- [ ] 2.7 PR description states hel1587-public-viewer-layout:211 and :259 are cleared from the flake list; verify in the PR body
+- [x] 2.7 PR description states hel1587-public-viewer-layout:211 and :259 are cleared from the flake list; verify in the PR body
