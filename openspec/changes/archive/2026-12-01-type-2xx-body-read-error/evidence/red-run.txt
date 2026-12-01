@@ -1,0 +1,106 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/httpClient.bodyRead.test.ts
+  a 2xx body read that breaks mid-stream
+    ✕ the backend resets the connection mid-body -> HelioBodyReadError (35 ms)
+    ✕ the backend closes the connection before the declared length -> HelioBodyReadError (24 ms)
+  userinfo of the base URL never leaks from a broken body read
+    ✕ a body failure whose text embeds the URL (plain) is masked in url and message (1 ms)
+    ✕ a body failure whose text embeds the URL (normalized) is masked in url and message (1 ms)
+    ✕ a real reset through a fetch wrapper that strips the userinfo masks the url (22 ms)
+  our own abort keeps its error while the 2xx body is being read
+    ✓ own timeout -> HelioTimeoutError, not HelioBodyReadError (308 ms)
+    ✓ own cancel -> the cancellation error, not HelioBodyReadError (153 ms)
+
+  ● a 2xx body read that breaks mid-stream › the backend resets the connection mid-body -> HelioBodyReadError
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: HelioBodyReadError
+    Received constructor: TypeError
+
+      90 |     const { client, fetchSpy } = realClient(origin, realFetch);
+      91 |     const err = await client.get("/api/dashboards").catch((e: unknown) => e);
+    > 92 |     expect(err).toBeInstanceOf(HelioBodyReadError);
+         |                 ^
+      93 |     expect(err).toBeInstanceOf(HelioApiError);
+      94 |     const typed = err as HelioBodyReadError;
+      95 |     expect(typed.name).toBe("HelioBodyReadError");
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:92:17
+
+  ● a 2xx body read that breaks mid-stream › the backend closes the connection before the declared length -> HelioBodyReadError
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: HelioBodyReadError
+    Received constructor: TypeError
+
+      90 |     const { client, fetchSpy } = realClient(origin, realFetch);
+      91 |     const err = await client.get("/api/dashboards").catch((e: unknown) => e);
+    > 92 |     expect(err).toBeInstanceOf(HelioBodyReadError);
+         |                 ^
+      93 |     expect(err).toBeInstanceOf(HelioApiError);
+      94 |     const typed = err as HelioBodyReadError;
+      95 |     expect(typed.name).toBe("HelioBodyReadError");
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:92:17
+
+  ● userinfo of the base URL never leaks from a broken body read › a body failure whose text embeds the URL (plain) is masked in url and message
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: HelioBodyReadError
+    Received constructor: TypeError
+
+      128 |       const { client } = realClient(base, fake);
+      129 |       const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+    > 130 |       expect(err).toBeInstanceOf(HelioBodyReadError);
+          |                   ^
+      131 |       expect(err.message).toContain("https://***@h.test:8443/helio/api/x");
+      132 |       expectNoLeak(`${err.url}\n${err.message}\n${String(err)}`);
+      133 |     },
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:130:19
+
+  ● userinfo of the base URL never leaks from a broken body read › a body failure whose text embeds the URL (normalized) is masked in url and message
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: HelioBodyReadError
+    Received constructor: TypeError
+
+      128 |       const { client } = realClient(base, fake);
+      129 |       const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+    > 130 |       expect(err).toBeInstanceOf(HelioBodyReadError);
+          |                   ^
+      131 |       expect(err.message).toContain("https://***@h.test:8443/helio/api/x");
+      132 |       expectNoLeak(`${err.url}\n${err.message}\n${String(err)}`);
+      133 |     },
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:130:19
+
+  ● userinfo of the base URL never leaks from a broken body read › a real reset through a fetch wrapper that strips the userinfo masks the url
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: HelioBodyReadError
+    Received constructor: TypeError
+
+      148 |     const { client } = realClient(withUserinfo, stripping);
+      149 |     const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+    > 150 |     expect(err).toBeInstanceOf(HelioBodyReadError);
+          |                 ^
+      151 |     expect(err.url).toBe(`http://***@${origin.replace("http://", "")}/api/x`);
+      152 |     expectNoLeak(`${err.url}\n${err.message}`);
+      153 |   });
+
+      at Object.<anonymous> (helio-mcp/src/httpClient.bodyRead.test.ts:150:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 2 passed, 7 total
+Snapshots:   0 total
+Time:        4.963 s
+Ran all test suites matching helio-mcp/src/httpClient.bodyRead.

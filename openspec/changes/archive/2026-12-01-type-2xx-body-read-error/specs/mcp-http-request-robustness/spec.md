@@ -1,0 +1,36 @@
+## ADDED Requirements
+
+### Requirement: Typed handling of a broken success-body read
+
+When the backend answers 2xx (other than 204) and reading the response body then fails for any
+reason other than helio-mcp's own timeout or invocation-cancel abort (for example the connection is
+reset, or closed before the declared body length), the request SHALL fail with a
+`HelioBodyReadError`, a subclass of `HelioApiError`, whose `status` is the response status and
+whose `url` is the request URL. Its message SHALL name the status, the HTTP method and the request
+path, and SHALL NOT name the base URL or origin other than inside the underlying cause text. Neither its `url` nor its message SHALL contain the userinfo of the configured base URL. The
+request SHALL NOT be retried. A raw `TypeError` (or other non-helio-mcp error) SHALL NOT surface.
+
+#### Scenario: Connection reset mid-body
+
+- **WHEN** the backend sends 200 headers and part of the body, then resets the connection
+- **THEN** the request fails with a `HelioBodyReadError` whose status is 200, whose url is the request URL, and whose message names the method and request path
+
+#### Scenario: Connection closed before the declared length
+
+- **WHEN** the backend sends 200 headers declaring a content-length, writes fewer bytes, then closes the connection cleanly
+- **THEN** the request fails with a `HelioBodyReadError` whose status is 200
+
+#### Scenario: Userinfo in the base URL never leaks
+
+- **WHEN** the configured base URL carries userinfo and a 2xx body read fails with a cause whose text embeds that URL
+- **THEN** neither the error's url nor its message contains the username or password
+
+#### Scenario: Own timeout keeps its error
+
+- **WHEN** the body read stalls past the request time limit
+- **THEN** the request fails with `HelioTimeoutError`, not `HelioBodyReadError`
+
+#### Scenario: Own cancel keeps its error
+
+- **WHEN** the invocation is cancelled while the 2xx body is being read
+- **THEN** the request fails with the existing cancellation `HelioApiError`, not `HelioBodyReadError`
