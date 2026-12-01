@@ -1,0 +1,111 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/restpaginated-apikey-test-fix/HEL-1902/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/restpaginated-apikey-test-fix/HEL-1902/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/task/restpaginated-apikey-test-fix/HEL-1902/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+02:42:04,898 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:42:04,899 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4137a0f5 - No custom configurators were discovered as a service.
+02:42:04,899 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4137a0f5 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:42:04,899 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4137a0f5 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:42:04,902 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:42:04,904 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/restpaginated-apikey-test-fix/HEL-1902/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:42:04,957 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:42:04,960 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5030cf5d - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:42:04,960 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:42:04,963 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:42:04,964 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5030cf5d - value "plain" substituted for "${LOG_APPENDER}"
+02:42:04,965 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:42:04,965 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:42:04,965 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:42:04,969 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:42:04,986 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:42:04,986 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:42:04,986 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:42:04,986 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5030cf5d - value "INFO" substituted for "${LOG_LEVEL}"
+02:42:04,986 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:42:04,986 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5030cf5d - value "plain" substituted for "${LOG_APPENDER}"
+02:42:04,986 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:42:04,987 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6168cf79 - End of configuration.
+02:42:04,987 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@53a0cbc6 - Registering current configuration as safe fallback point
+02:42:04,990 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4137a0f5 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 88 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+02:42:04.994 INFO  [rest-paginated-run-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] RestPaginatedRunSpec:
+02:42:05.324 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+02:42:05.335 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+02:42:05.336 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+02:42:05.364 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg18299009342919268239 ... ok
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+02:42:05.371 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+02:42:05.378 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+02:42:05.388 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+02:42:05.394 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+02:42:05.395 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+02:42:05.464 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+02:42:05.669 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+02:42:05.673 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+02:42:05.674 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:42:05.674 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+02:42:05.674 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:42:05.674 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg18299009342919268239 -l logfile start
+02:42:05.674 INFO  [initdb:pid(2061632)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:42:05.674 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5c162776-443f-431f-b477-c1efe6f5f692 initdb completed in 00:00:00.309
+02:42:05.677 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5c162776-443f-431f-b477-c1efe6f5f692 postmaster started as Process[pid=2061652, exitValue="not exited"] on port 37979.  Waiting up to PT10S for server startup to finish.
+02:42:05.693 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-01 02:42:05.693 PST [2061655] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+02:42:05.694 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 02:42:05.694 PST [2061655] LOG:  listening on IPv6 address "::1", port 37979
+02:42:05.694 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 02:42:05.694 PST [2061655] LOG:  listening on IPv4 address "127.0.0.1", port 37979
+02:42:05.694 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 02:42:05.694 PST [2061655] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37979"
+02:42:05.695 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 02:42:05.695 PST [2061656] LOG:  database system was shut down at 2026-12-01 02:42:05 PST
+02:42:05.696 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 02:42:05.696 PST [2061655] LOG:  database system is ready to accept connections
+02:42:05.781 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+02:42:05.781 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+02:42:05.831 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5c162776-443f-431f-b477-c1efe6f5f692 postmaster startup finished in 00:00:00.155
+02:42:06.012 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:37979/postgres?user=postgres (PostgreSQL 14.10)
+02:42:06.062 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+02:42:06.065 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 146 migrations (execution time 00:00.036s)
+02:42:06.074 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+02:42:06.286 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+02:42:06.607 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+02:42:06.614 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+02:42:06.619 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+02:42:06.619 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+02:42:06.635 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+[info] A real run over a paged REST source that exceeds the row cap (HEL-1013)
+[info] - should report pagesFetched and rowsRead == cap on the run result, and persist both to run history
+[info] - should report no pagesFetched for a single-request truncation on the same harness
+[info] - should re-apply the api_key query parameter on every followed page
+02:42:07.758 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 02:42:07.758 PST [2061655] LOG:  received fast shutdown request
+02:42:07.759 INFO  [postgres:pid(2061652)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 02:42:07.758 PST [2061655] LOG:  aborting any active transactions
+02:42:07.858 INFO  [pg_ctl:pid(2061762)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+02:42:07.859 INFO  [pg_ctl:pid(2061762)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+02:42:07.859 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5c162776-443f-431f-b477-c1efe6f5f692 shut down postmaster in 00:00:00.102
+02:42:07.905 INFO  [rest-paginated-run-spec-pekko.actor.default-dispatcher-9] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 813 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 5 s, cache 90%, 27 disk cache hits, 3 onsite tasks
