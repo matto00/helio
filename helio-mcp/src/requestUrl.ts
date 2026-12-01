@@ -77,3 +77,35 @@ export function buildRequestUrl(
   }
   return url.toString();
 }
+
+/** `raw` parsed as a URL when it carries a username or password, else `undefined` (not a URL, or none). */
+function parseWithUserinfo(raw: string): URL | undefined {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return undefined;
+  }
+  return url.username === "" && url.password === "" ? undefined : url;
+}
+
+/** `raw` with any username and password replaced by `***`, for stderr lines and error text (HEL-1904).
+ *  Parses rather than scans, so every form the WHATWG parser reads as userinfo is masked. A value that is
+ *  not a URL (a relative request path) or has no userinfo is returned verbatim. A URL with userinfo comes
+ *  back in serialized form: `scheme://***@host[:port]/path?query#fragment`. Idempotent. */
+export function maskUrlUserinfo(raw: string): string {
+  const url = parseWithUserinfo(raw);
+  if (!url) return raw;
+  return `${url.protocol}//***@${url.host}${url.pathname}${url.search}${url.hash}`;
+}
+
+/** `text` with the serialized userinfo of `url` (`user:pw@`, `user@` or `:pw@`, `@` included) replaced
+ *  by `***@`. Never the bare username, which could mangle unrelated text. No-op when `url` is not a URL
+ *  or has no userinfo. */
+export function scrubUrlUserinfo(text: string, url: string): string {
+  const parsed = parseWithUserinfo(url);
+  if (!parsed) return text;
+  const { username, password } = parsed;
+  const needle = `${username}${password === "" ? "" : `:${password}`}@`;
+  return text.split(needle).join("***@");
+}

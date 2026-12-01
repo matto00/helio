@@ -1,0 +1,236 @@
+# HEL-1904 red run on unmodified source (13 failed, 1 passed: the localhost as-loaded guard)
+# nice -n 19 npx jest --maxWorkers=3 helio-mcp/src/userinfoRedaction.test.ts helio-mcp/src/userinfoStartupLine.test.ts
+ts-jest[config] (WARN) message TS151002: Using hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) message TS151002: Using hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/userinfoRedaction.test.ts (5.243 s)
+  ● userinfo redaction (plain fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "https://***@h.test:8443/helio/api/x"
+    Received: "https://ops:s3cretPW@h.test:8443/helio/api/x"
+
+      57 |     const received = new URL(`${base}/api/x`).toString();
+      58 |     const err = new HelioApiError(0, received, `failed at ${received} twice: ${received}`);
+    > 59 |     expect(err.url).toBe("https://***@h.test:8443/helio/api/x");
+         |                     ^
+      60 |     expect(err.message).toBe(
+      61 |       "failed at https://***@h.test:8443/helio/api/x twice: https://***@h.test:8443/helio/api/x",
+      62 |     );
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:59:21)
+
+  ● userinfo redaction (plain fixture) › HelioAuthError (a subclass) masks too
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "s3cretPW"
+    Received string:        "https://ops:s3cretPW@h.test:8443/helio/api/x
+    Unauthorized (401): the Helio PAT was rejected. It may be revoked, expired, or wrong. Mint a fresh token via POST /api/tokens and update HELIO_PAT."
+
+      20 |
+      21 | function expectNoLeak(text: string): void {
+    > 22 |   for (const needle of FORBIDDEN) expect(text).not.toContain(needle);
+         |                                                    ^
+      23 | }
+      24 |
+      25 | function clientFor(base: string, fetchImpl: (url: string) => Promise<Response>) {
+
+      at expectNoLeak (helio-mcp/src/userinfoRedaction.test.ts:22:52)
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:68:5)
+
+  ● userinfo redaction (plain fixture) › a network failure names the masked base and leaks nothing
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Could not reach the Helio backend at https://***@h.test:8443/helio. Is it running? (Request cannot be constructed from a URL that includes userinfo: https://***@h.test:8443/helio/api/x)"
+    Received: "Could not reach the Helio backend at https://ops:s3cretPW@h.test:8443/helio. Is it running? (Request cannot be constructed from a URL that includes userinfo: https://ops:s3cretPW@h.test:8443/helio/api/x)"
+
+      73 |     const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+      74 |     expect(err).toBeInstanceOf(HelioApiError);
+    > 75 |     expect(err.message).toBe(
+         |                         ^
+      76 |       `Could not reach the Helio backend at ${MASKED_BASE}. Is it running? ` +
+      77 |         `(Request cannot be constructed from a URL that includes userinfo: ${MASKED_BASE}/api/x)`,
+      78 |     );
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:75:25)
+
+  ● userinfo redaction (plain fixture) › the 429 retry warn line and the final error leak nothing
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "GET https://***@h.test:8443/helio/api/x;"
+    Received string:    "helio-mcp: 429 rate limited on GET https://ops:s3cretPW@h.test:8443/helio/api/x; retrying in 1000ms (attempt 1/5)"
+
+      85 |     const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+      86 |     expect(warnings.length).toBeGreaterThan(0);
+    > 87 |     expect(warnings[0]).toContain(`GET ${MASKED_BASE}/api/x;`);
+         |                         ^
+      88 |     expectNoLeak(warnings.join("\n"));
+      89 |     expectNoLeak(`${err.url}\n${err.message}`);
+      90 |   });
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:87:25)
+
+  ● userinfo redaction (plain fixture) › a tool result for a failed request leaks nothing
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "https://***@h.test:8443/helio"
+    Received string:    "HelioApiError (status 0) for https://ops:s3cretPW@h.test:8443/helio/api/dashboards?limit=200&offset=0&include=shared: Could not reach the Helio backend at https://ops:s3cretPW@h.test:8443/helio. Is it running? (Request cannot be constructed from a URL that includes userinfo: https://ops:s3cretPW@h.test:8443/helio/api/dashboards?limit=200&offset=0&include=shared)"
+
+      102 |     expect(result.isError).toBe(true);
+      103 |     const text = result.content.map((c) => c.text).join("\n");
+    > 104 |     expect(text).toContain(MASKED_BASE);
+          |                  ^
+      105 |     expectNoLeak(text);
+      106 |   });
+      107 | });
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:104:18)
+
+  ● userinfo redaction (normalized fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "https://***@h.test:8443/helio/api/x"
+    Received: "https://ops:p%40ss%7Cw%3Brd@h.test:8443/helio/api/x"
+
+      57 |     const received = new URL(`${base}/api/x`).toString();
+      58 |     const err = new HelioApiError(0, received, `failed at ${received} twice: ${received}`);
+    > 59 |     expect(err.url).toBe("https://***@h.test:8443/helio/api/x");
+         |                     ^
+      60 |     expect(err.message).toBe(
+      61 |       "failed at https://***@h.test:8443/helio/api/x twice: https://***@h.test:8443/helio/api/x",
+      62 |     );
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:59:21)
+
+  ● userinfo redaction (normalized fixture) › HelioAuthError (a subclass) masks too
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "p%40ss%7Cw%3Brd"
+    Received string:        "https://ops:p%40ss%7Cw%3Brd@h.test:8443/helio/api/x
+    Unauthorized (401): the Helio PAT was rejected. It may be revoked, expired, or wrong. Mint a fresh token via POST /api/tokens and update HELIO_PAT."
+
+      20 |
+      21 | function expectNoLeak(text: string): void {
+    > 22 |   for (const needle of FORBIDDEN) expect(text).not.toContain(needle);
+         |                                                    ^
+      23 | }
+      24 |
+      25 | function clientFor(base: string, fetchImpl: (url: string) => Promise<Response>) {
+
+      at expectNoLeak (helio-mcp/src/userinfoRedaction.test.ts:22:52)
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:68:5)
+
+  ● userinfo redaction (normalized fixture) › a network failure names the masked base and leaks nothing
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Could not reach the Helio backend at https://***@h.test:8443/helio. Is it running? (Request cannot be constructed from a URL that includes userinfo: https://***@h.test:8443/helio/api/x)"
+    Received: "Could not reach the Helio backend at https://ops:p@ss|w;rd@H.Test:8443/helio. Is it running? (Request cannot be constructed from a URL that includes userinfo: https://ops:p%40ss%7Cw%3Brd@h.test:8443/helio/api/x)"
+
+      73 |     const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+      74 |     expect(err).toBeInstanceOf(HelioApiError);
+    > 75 |     expect(err.message).toBe(
+         |                         ^
+      76 |       `Could not reach the Helio backend at ${MASKED_BASE}. Is it running? ` +
+      77 |         `(Request cannot be constructed from a URL that includes userinfo: ${MASKED_BASE}/api/x)`,
+      78 |     );
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:75:25)
+
+  ● userinfo redaction (normalized fixture) › the 429 retry warn line and the final error leak nothing
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "GET https://***@h.test:8443/helio/api/x;"
+    Received string:    "helio-mcp: 429 rate limited on GET https://ops:p%40ss%7Cw%3Brd@h.test:8443/helio/api/x; retrying in 1000ms (attempt 1/5)"
+
+      85 |     const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+      86 |     expect(warnings.length).toBeGreaterThan(0);
+    > 87 |     expect(warnings[0]).toContain(`GET ${MASKED_BASE}/api/x;`);
+         |                         ^
+      88 |     expectNoLeak(warnings.join("\n"));
+      89 |     expectNoLeak(`${err.url}\n${err.message}`);
+      90 |   });
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:87:25)
+
+  ● userinfo redaction (normalized fixture) › a tool result for a failed request leaks nothing
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "https://***@h.test:8443/helio"
+    Received string:    "HelioApiError (status 0) for https://ops:p%40ss%7Cw%3Brd@h.test:8443/helio/api/dashboards?limit=200&offset=0&include=shared: Could not reach the Helio backend at https://ops:p@ss|w;rd@H.Test:8443/helio. Is it running? (Request cannot be constructed from a URL that includes userinfo: https://ops:p%40ss%7Cw%3Brd@h.test:8443/helio/api/dashboards?limit=200&offset=0&include=shared)"
+
+      102 |     expect(result.isError).toBe(true);
+      103 |     const text = result.content.map((c) => c.text).join("\n");
+    > 104 |     expect(text).toContain(MASKED_BASE);
+          |                  ^
+      105 |     expectNoLeak(text);
+      106 |   });
+      107 | });
+
+      at Object.<anonymous> (helio-mcp/src/userinfoRedaction.test.ts:104:18)
+
+FAIL helio-mcp/src/userinfoStartupLine.test.ts (5.905 s)
+  ● startup line (HEL-1904) › masks userinfo of https://ops:s3cretPW@h.test:8443/helio
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "helio-mcp: targeting https://***@h.test:8443/helio"
+    Received: "helio-mcp: targeting https://ops:s3cretPW@h.test:8443/helio"
+
+      37 |     (base, masked) => {
+      38 |       const stderr = startupStderr(base);
+    > 39 |       expect(targetingLine(stderr)).toBe(`helio-mcp: targeting ${masked}`);
+         |                                     ^
+      40 |       for (const needle of [
+      41 |         "s3cretPW",
+      42 |         "p@ss|w;rd",
+
+      at helio-mcp/src/userinfoStartupLine.test.ts:39:37
+
+  ● startup line (HEL-1904) › masks userinfo of https://ops:p@ss|w;rd@H.Test:8443/helio
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "helio-mcp: targeting https://***@h.test:8443/helio"
+    Received: "helio-mcp: targeting https://ops:p@ss|w;rd@H.Test:8443/helio"
+
+      37 |     (base, masked) => {
+      38 |       const stderr = startupStderr(base);
+    > 39 |       expect(targetingLine(stderr)).toBe(`helio-mcp: targeting ${masked}`);
+         |                                     ^
+      40 |       for (const needle of [
+      41 |         "s3cretPW",
+      42 |         "p@ss|w;rd",
+
+      at helio-mcp/src/userinfoStartupLine.test.ts:39:37
+
+  ● startup line (HEL-1904) › masks userinfo of https:///ops:pw0rdX@h.test/helio
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "helio-mcp: targeting https://***@h.test/helio"
+    Received: "helio-mcp: targeting https:///ops:pw0rdX@h.test/helio"
+
+      37 |     (base, masked) => {
+      38 |       const stderr = startupStderr(base);
+    > 39 |       expect(targetingLine(stderr)).toBe(`helio-mcp: targeting ${masked}`);
+         |                                     ^
+      40 |       for (const needle of [
+      41 |         "s3cretPW",
+      42 |         "p@ss|w;rd",
+
+      at helio-mcp/src/userinfoStartupLine.test.ts:39:37
+
+Test Suites: 2 failed, 2 total
+Tests:       13 failed, 1 passed, 14 total
+Snapshots:   0 total
+Time:        6.382 s, estimated 7 s
+Ran all test suites matching helio-mcp/src/userinfoRedaction.test.ts|helio-mcp/src/userinfoStartupLine.test.ts.

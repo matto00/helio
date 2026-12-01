@@ -42,7 +42,12 @@
 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { DEFAULT_API_TIMEOUT_SECONDS, type HelioConfig } from "./config.js";
-import { buildRequestUrl, HelioRequestUrlError } from "./requestUrl.js";
+import {
+  buildRequestUrl,
+  HelioRequestUrlError,
+  maskUrlUserinfo,
+  scrubUrlUserinfo,
+} from "./requestUrl.js";
 import type { DashboardResponse } from "./types.js";
 
 export { HelioRequestUrlError };
@@ -51,14 +56,19 @@ export { HelioRequestUrlError };
 export class HelioApiError extends Error {
   constructor(
     readonly status: number,
-    readonly url: string,
+    url: string,
     message: string,
     /** The parsed JSON body of a non-2xx response (HEL-1524), when it had one. */
     readonly body?: unknown,
   ) {
-    super(message);
+    // The one chokepoint (HEL-1904): every subclass, `err.url` consumer and embedded fetch TypeError
+    // text is covered here, so no userinfo of the configured base URL reaches a message or a tool result.
+    super(scrubUrlUserinfo(message, url));
+    this.url = maskUrlUserinfo(url);
     this.name = "HelioApiError";
   }
+  /** The request URL with any userinfo masked. */
+  readonly url: string;
 }
 
 /** 409 from a dashboard layout write whose body carries the server's current dashboard
@@ -232,6 +242,8 @@ const defaultDeps: HelioHttpClientDeps = {
 
 export class HelioHttpClient {
   private readonly baseUrl: string;
+  /** `baseUrl` with any userinfo masked: the only form that may be printed (HEL-1904). */
+  private readonly displayBaseUrl: string;
   private readonly authHeader: string;
   private readonly authErrorHint: string | undefined;
   private readonly deps: HelioHttpClientDeps;
@@ -239,6 +251,7 @@ export class HelioHttpClient {
 
   constructor(config: HelioConfig, deps: Partial<HelioHttpClientDeps> = {}) {
     this.baseUrl = config.baseUrl;
+    this.displayBaseUrl = maskUrlUserinfo(config.baseUrl);
     this.authHeader = `Bearer ${config.pat}`;
     this.authErrorHint = config.authErrorHint;
     this.timeoutSeconds = config.requestTimeoutSeconds ?? DEFAULT_API_TIMEOUT_SECONDS;
@@ -382,7 +395,7 @@ export class HelioHttpClient {
         // silent retry is indistinguishable from a slow backend — the 2026-08
         // news outage went three days undiagnosed for exactly that reason.
         this.deps.warn(
-          `helio-mcp: 429 rate limited on ${init.method} ${url}; ` +
+          `helio-mcp: 429 rate limited on ${init.method} ${maskUrlUserinfo(url)}; ` +
             `retrying in ${delay}ms (attempt ${attempt + 1}/${MAX_RATE_LIMIT_RETRIES})`,
         );
         budget.waitedMs += delay;
@@ -454,7 +467,7 @@ export class HelioHttpClient {
         throw new HelioApiError(
           0,
           url,
-          `Could not reach the Helio backend at ${this.baseUrl}. Is it running? (${String(
+          `Could not reach the Helio backend at ${this.displayBaseUrl}. Is it running? (${String(
             (cause as Error)?.message ?? cause,
           )})`,
         );

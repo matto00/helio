@@ -19,6 +19,7 @@ import { loadConfig } from "./config.js";
 import { HelioHttpClient } from "./httpClient.js";
 import { HelioApi } from "./helioApi.js";
 import { createServer } from "./server.js";
+import { maskUrlUserinfo } from "./requestUrl.js";
 import { installUnhandledRejectionGuard } from "./unhandledRejectionGuard.js";
 
 export { createServer } from "./server.js";
@@ -42,7 +43,7 @@ async function main(): Promise<void> {
   try {
     const config = loadConfig();
     api = new HelioApi(new HelioHttpClient(config));
-    process.stderr.write(`helio-mcp: targeting ${config.baseUrl}\n`);
+    process.stderr.write(`helio-mcp: targeting ${maskUrlUserinfo(config.baseUrl)}\n`);
   } catch (err) {
     process.stderr.write(`helio-mcp: ${(err as Error).message}\n`);
     process.exit(1);
