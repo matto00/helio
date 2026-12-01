@@ -1,0 +1,50 @@
+# HEL-1914 baseline (unmodified code, main 5e6f512ac). Embedded Postgres; sbt testOnly in 3 shards; all unedited specs.
+## shard base1
+DashboardLayoutRepairRlsSpec: passed=5 failed=0
+DashboardPatchFormGrantRaceSpec: passed=33 failed=0
+DashboardServiceLayoutPolicySpec: passed=3 failed=0
+DashboardWriteAccessParitySpec: passed=1 failed=0
+DashboardWriteGrantRaceSpec: passed=18 failed=0
+DashboardWriteGuardRoutesSpec: passed=30 failed=0
+PanelWriterLockOrderRaceSpec: passed=3 failed=0
+PatchSetGrantRecheckSpec: passed=3 failed=0
+V150DashboardWriteAccessMigrationSpec: passed=2 failed=0
+[info] Total number of tests run: 98
+[info] Tests: succeeded 98, failed 0, canceled 0, ignored 0, pending 0
+exit 0
+## shard base2
+AskGranteeRlsSpec: passed=4 failed=0
+DashboardDeleteRacesPanelDeleteSpec: passed=2 failed=0
+DashboardFolderRlsSpec: passed=8 failed=0
+DashboardPatchFormGuardRoutesSpec: passed=37 failed=0
+ExistenceNotLeakedRoutesSpec: passed=67 failed=0
+FormSubmitEditorRlsSpec: passed=12 failed=0
+OutputDeleteRacesPanelCreateSpec: passed=6 failed=0
+PanelPatchSingleTransactionGuardSpec: passed=2 failed=0
+ReplaceContentsLayoutRaceSpec: passed=2 failed=0
+[info] Total number of tests run: 140
+[info] Tests: succeeded 140, failed 0, canceled 0, ignored 0, pending 0
+exit 0
+## shard base3
+DataSourceRepositoryApplyWriteBacksRlsSpec: passed=3 failed=0
+DraftPreviewRlsSpec: passed=3 failed=0
+DraftSaveRlsSpec: passed=9 failed=0
+NodePayloadHistoryRlsSpec: passed=10 failed=0
+OutputDeleteCurrentAccessRlsSpec: passed=6 failed=0
+OutputHistoryRlsSpec: passed=7 failed=0
+OutputInsightRlsSpec: passed=9 failed=0
+OutputWriteGrantPatchSetRlsSpec: passed=2 failed=0
+PatchSetAppliedProposalsRlsSpec: passed=8 failed=0
+PipelineRepositoryRunTransactionallyRlsSpec: passed=1 failed=0
+PipelineRootEditorGuardsRlsSpec: passed=2 failed=0
+PipelineRunServiceUpsertSourceRlsSpec: passed=2 failed=0
+PipelineRunStepRowCountsRlsSpec: passed=6 failed=0
+PublicFormSchemaRlsSpec: passed=2 failed=0
+SharedDashboardOutputRoutesRlsSpec: passed=2 failed=0
+ShareTokenRlsSpec: passed=5 failed=0
+UpsertTargetWritableRlsSpec: passed=7 failed=0
+[info] Total number of tests run: 84
+[info] Tests: succeeded 84, failed 0, canceled 0, ignored 0, pending 0
+exit 0
+
+Spec list = design D4 + every *RlsSpec* (22 files incl DashboardLayoutRepairRlsSpec once) + DashboardWriteAccessParitySpec. Other files referencing the guard/access/function (main or test): RaceDashboardGuard (test support), DashboardGrantFixture users, V150 sql; all main call sites listed by grep.

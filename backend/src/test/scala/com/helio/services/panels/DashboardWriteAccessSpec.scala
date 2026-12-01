@@ -7,11 +7,11 @@ import slick.jdbc.PostgresProfile.api._
 import java.util.UUID
 import scala.concurrent.ExecutionContext
 
-/** HEL-1898 D-1: the SQL function `helio_dashboard_write_access` and HEL-1889's Scala predicate
- *  `DashboardWriteAccess.currentAction` are two implementations of one rule. For each of the six states they must agree,
- *  whichever connection runs the function: the superuser, the privileged pool, and the NOBYPASSRLS app pool under an
- *  unrelated user's context (where a plain read cannot see the grant). The function is called through raw SQL. */
-class DashboardWriteAccessParitySpec extends DashboardGrantFixture {
+/** The one dashboard write-access rule, `helio_dashboard_write_access` (V150), and `DashboardWriteAccess.currentAction`,
+ *  which reads it. For each of the six states both give the expected answer, whichever connection runs the function: the
+ *  superuser, the privileged pool, and the NOBYPASSRLS app pool under an unrelated user's context (where a plain read cannot
+ *  see the grant). The raw function is called through SQL. */
+class DashboardWriteAccessSpec extends DashboardGrantFixture {
 
   private def viaFunction(run: String => String)(dashboard: String, user: String): DashboardAccess =
     run(s"SELECT helio_dashboard_write_access('$dashboard', '$user'::uuid)") match {
@@ -28,11 +28,11 @@ class DashboardWriteAccessParitySpec extends DashboardGrantFixture {
   private def asPrivileged(q: String): String = await(ctx.withSystemContext(sql"#$q".as[String].head))
   private def asAppUnder(user: String)(q: String): String = await(ctx.withUserContext(user)(sql"#$q".as[String].head))
 
-  private def scalaPredicate(dashboard: String, user: String): DashboardAccess =
+  private def viaScala(dashboard: String, user: String): DashboardAccess =
     await(ctx.withSystemContext(DashboardWriteAccess.currentAction(dashboard, user)(ExecutionContext.global)))
 
   "helio_dashboard_write_access" should {
-    "agree with DashboardWriteAccess.currentAction for the six states, on every connection" in {
+    "answer the expected state for the six states, through currentAction and on every connection" in {
       val owned = seedDash()
       val editor = seedDash(); grantB(editor, "editor")
       val viewer = seedDash(); grantB(viewer, "viewer")
@@ -49,7 +49,7 @@ class DashboardWriteAccessParitySpec extends DashboardGrantFixture {
       )
       states.foreach { case (dashboard, user, expected) =>
         withClue(s"$expected: ") {
-          scalaPredicate(dashboard, user) shouldBe expected
+          viaScala(dashboard, user) shouldBe expected
           viaFunction(asSuper)(dashboard, user) shouldBe expected
           viaFunction(asPrivileged)(dashboard, user) shouldBe expected
           // userC is unrelated to every dashboard: the app role cannot read the grants it is asked about.

@@ -1,0 +1,4 @@
+- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardWriteAccess.scala` — currentAction/requireAction now call V150 function; Slick predicate, *Definer names, unused imports deleted
+- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardWriteGuard.scala` — Enforced.require routes every site to requireAction; scaladoc updated
+- `backend/src/test/scala/com/helio/services/panels/DashboardWriteAccessSpec.scala` — renamed from DashboardWriteAccessParitySpec; direct six-state test
+- `openspec/changes/single-dashboard-write-access-rule/*.txt` — baseline, red-first, after, mutation and full-suite evidence
