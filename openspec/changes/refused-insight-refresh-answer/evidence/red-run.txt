@@ -1,0 +1,508 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:250:8 [0m[0m
+[33m250 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:257:8 [0m[0m
+[33m257 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:258:8 [0m[0m
+[33m258 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/build.sbt:259:8 [0m[0m
+[33m259 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 900 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:164:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:243:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:156:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:177:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/infrastructure/persistence/NodePayloadTrimPurgeLockOrderSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala:167:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class TwoRootPipeline(pipelineId: String, root1: String, root2: String, source1: String, source2: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/auth/SecretFieldSpec.scala:10:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class FakeConfig(secret: String, other: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:146:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:187:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:210:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:211:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSpec.scala:135:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:100:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:90:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:215:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSpec.scala:204:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSpec.scala:205:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingSpec.scala:241:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Harness(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingSpec.scala:292:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:117:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala:233:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class SeededPipeline(id: String, outputId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSpec.scala:146:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class SeededPipeline(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSpec.scala:202:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class SeededPipeline(id: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] 107 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 16 deprecations (since Akka HTTP 10.1.11)
+[warn] 124 deprecations in total; re-run with -deprecation for details
+[warn] 47 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] InsightRefreshGrantRecheckSpec:
+23:34:10,489 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:34:10,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3aa66dad - No custom configurators were discovered as a service.
+23:34:10,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3aa66dad - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:34:10,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3aa66dad - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:34:10,491 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:34:10,493 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/refused-insight-refresh-response/HEL-1897/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:34:10,524 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:34:10,526 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7847cb41 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:34:10,526 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:34:10,531 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:34:10,531 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7847cb41 - value "plain" substituted for "${LOG_APPENDER}"
+23:34:10,532 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:34:10,532 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:34:10,532 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:34:10,534 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:34:10,550 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:34:10,550 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:34:10,550 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:34:10,550 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7847cb41 - value "INFO" substituted for "${LOG_LEVEL}"
+23:34:10,550 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:34:10,550 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7847cb41 - value "plain" substituted for "${LOG_APPENDER}"
+23:34:10,550 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:34:10,550 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1f30597d - End of configuration.
+23:34:10,550 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@123fd562 - Registering current configuration as safe fallback point
+23:34:10,552 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3aa66dad - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 61 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+23:34:10.560 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+23:34:10.572 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+23:34:10.573 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+23:34:10.599 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg15779172089478175214 ... ok
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+23:34:10.606 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+23:34:10.612 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+23:34:10.621 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+23:34:10.627 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+23:34:10.627 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+23:34:10.686 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+23:34:10.870 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+23:34:10.875 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+23:34:10.875 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:34:10.875 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+23:34:10.875 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:34:10.875 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg15779172089478175214 -l logfile start
+23:34:10.875 INFO  [initdb:pid(1455721)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+23:34:10.876 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 31381e26-1c49-42bb-bc11-0e643e8fadef initdb completed in 00:00:00.276
+23:34:10.879 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 31381e26-1c49-42bb-bc11-0e643e8fadef postmaster started as Process[pid=1455732, exitValue="not exited"] on port 43219.  Waiting up to PT10S for server startup to finish.
+23:34:10.894 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-11-30 23:34:10.894 PST [1455735] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+23:34:10.895 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-11-30 23:34:10.895 PST [1455735] LOG:  listening on IPv6 address "::1", port 43219
+23:34:10.895 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-11-30 23:34:10.895 PST [1455735] LOG:  listening on IPv4 address "127.0.0.1", port 43219
+23:34:10.895 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-11-30 23:34:10.895 PST [1455735] LOG:  listening on Unix socket "/tmp/.s.PGSQL.43219"
+23:34:10.895 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-11-30 23:34:10.895 PST [1455736] LOG:  database system was shut down at 2026-11-30 23:34:10 PST
+23:34:10.897 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-11-30 23:34:10.897 PST [1455735] LOG:  database system is ready to accept connections
+23:34:10.983 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+23:34:10.983 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+23:34:11.025 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 31381e26-1c49-42bb-bc11-0e643e8fadef postmaster startup finished in 00:00:00.147
+23:34:11.165 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:43219/postgres?user=postgres (PostgreSQL 14.10)
+23:34:11.205 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+23:34:11.208 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 146 migrations (execution time 00:00.029s)
+23:34:11.215 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+23:34:11.235 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+23:34:11.240 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+23:34:11.249 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+23:34:11.252 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+23:34:11.257 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+23:34:11.262 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+23:34:11.265 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+23:34:11.268 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+23:34:11.271 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+23:34:11.274 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+23:34:11.277 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+23:34:11.281 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+23:34:11.284 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+23:34:11.287 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+23:34:11.289 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+23:34:11.291 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+23:34:11.293 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+23:34:11.297 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+23:34:11.301 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+23:34:11.304 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+23:34:11.305 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+23:34:11.307 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+23:34:11.309 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+23:34:11.312 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+23:34:11.316 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+23:34:11.319 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+23:34:11.321 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+23:34:11.322 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+23:34:11.325 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+23:34:11.327 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+23:34:11.329 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+23:34:11.331 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+23:34:11.334 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+23:34:11.337 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+23:34:11.344 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+23:34:11.348 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+23:34:11.356 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+23:34:11.362 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+23:34:11.365 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+23:34:11.368 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+23:34:11.370 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+23:34:11.373 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+23:34:11.376 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+23:34:11.379 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+23:34:11.382 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+23:34:11.384 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+23:34:11.385 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+23:34:11.388 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+23:34:11.391 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+23:34:11.393 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+23:34:11.395 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+23:34:11.397 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+23:34:11.399 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+23:34:11.401 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+23:34:11.403 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+23:34:11.405 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+23:34:11.408 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+23:34:11.409 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+23:34:11.411 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+23:34:11.412 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+23:34:11.414 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+23:34:11.416 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+23:34:11.419 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+23:34:11.423 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+23:34:11.426 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+23:34:11.428 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+23:34:11.430 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+23:34:11.432 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+23:34:11.433 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+23:34:11.435 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+23:34:11.437 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+23:34:11.439 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+23:34:11.440 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+23:34:11.443 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+23:34:11.444 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+23:34:11.447 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+23:34:11.449 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+23:34:11.452 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+23:34:11.454 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+23:34:11.458 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+23:34:11.460 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+23:34:11.463 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+23:34:11.466 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+23:34:11.468 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+23:34:11.470 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+23:34:11.472 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+23:34:11.475 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+23:34:11.477 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+23:34:11.478 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+23:34:11.479 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+23:34:11.482 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+23:34:11.486 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+23:34:11.489 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+23:34:11.493 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+23:34:11.495 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+23:34:11.505 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+23:34:11.527 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+23:34:11.529 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+23:34:11.531 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+23:34:11.535 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+23:34:11.544 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+23:34:11.546 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+23:34:11.548 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+23:34:11.550 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+23:34:11.552 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+23:34:11.555 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+23:34:11.557 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+23:34:11.559 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+23:34:11.564 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+23:34:11.565 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+23:34:11.567 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+23:34:11.570 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+23:34:11.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+23:34:11.574 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+23:34:11.576 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+23:34:11.582 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+23:34:11.584 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+23:34:11.587 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+23:34:11.591 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+23:34:11.592 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+23:34:11.595 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+23:34:11.597 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+23:34:11.599 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+23:34:11.601 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+23:34:11.601 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+23:34:11.603 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+23:34:11.605 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+23:34:11.607 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+23:34:11.609 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+23:34:11.611 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+23:34:11.613 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+23:34:11.614 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+23:34:11.616 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+23:34:11.617 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+23:34:11.620 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+23:34:11.623 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+23:34:11.626 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+23:34:11.628 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+23:34:11.631 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+23:34:11.636 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+23:34:11.638 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+23:34:11.642 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+23:34:11.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+23:34:11.645 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+23:34:11.647 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+23:34:11.649 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+23:34:11.651 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+23:34:11.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+23:34:11.659 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+23:34:11.661 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+23:34:11.665 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+23:34:11.670 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+23:34:11.674 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+23:34:11.678 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 146 migrations to schema "public", now at version v150 (execution time 00:00.136s)
+23:34:11.695 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+23:34:11.701 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@66b326
+23:34:11.702 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+[info] a manual or pin refresh whose editor grant changes after admission
+23:34:12.232 INFO  [scala-execution-context-global-60] c.h.s.insights.InsightRenderService - insight render of d7733459-dd54-423b-b75c-c87527faf870 refused: the requester no longer has write access (NoAccess)
+[info] - should refuse the render at its start: no send, no row, no charge (manual, revoked) *** FAILED ***
+[info]   Right(InsightRefreshAccepted("d7733459-dd54-423b-b75c-c87527faf870", true)) was not equal to Left(NotFound("Output not found")) (InsightRefreshGrantRecheckSpec.scala:80)
+[info] - should refuse the render at its start: no send, no row, no charge (pin, revoked) *** FAILED ***
+[info]   Right(InsightRefreshAccepted("c2b85d5e-14b1-4d57-8c18-c66fcbfb3ec7", true)) was not equal to Left(NotFound("Output not found")) (InsightRefreshGrantRecheckSpec.scala:80)
+23:34:12.299 INFO  [scala-execution-context-global-60] c.h.s.insights.InsightRenderService - insight render of c2b85d5e-14b1-4d57-8c18-c66fcbfb3ec7 refused: the requester no longer has write access (NoAccess)
+[info] - should refuse the render at its start: no send, no row, no charge (manual, downgraded to viewer) *** FAILED ***
+[info]   Right(InsightRefreshAccepted("e5c052c4-d97d-451e-b53f-16112d88f9c0", true)) was not equal to Left(Forbidden("Only the pipeline owner or an editor can refresh an insight")) (InsightRefreshGrantRecheckSpec.scala:80)
+23:34:12.348 INFO  [scala-execution-context-global-60] c.h.s.insights.InsightRenderService - insight render of e5c052c4-d97d-451e-b53f-16112d88f9c0 refused: the requester no longer has write access (Viewer)
+[info] - should refuse the render at its start: no send, no row, no charge (pin, downgraded to viewer) *** FAILED ***
+[info]   Right(InsightRefreshAccepted("ee3c40a2-af48-4c56-a38f-cc7a6fe4b65f", true)) was not equal to Left(Forbidden("Only the pipeline owner or an editor can refresh an insight")) (InsightRefreshGrantRecheckSpec.scala:80)
+23:34:12.397 INFO  [scala-execution-context-global-82] c.h.s.insights.InsightRenderService - insight render of ee3c40a2-af48-4c56-a38f-cc7a6fe4b65f refused: the requester no longer has write access (Viewer)
+[info] - should release the in-flight claim after a refusal: the owner's next refresh starts a render *** FAILED ***
+[info]   Right(InsightRefreshAccepted("ae265b65-07c9-4388-a242-f16abd936d4a", true)) was not an instance of scala.util.Left, but an instance of scala.util.Right (InsightRefreshGrantRecheckSpec.scala:93)
+23:34:12.443 INFO  [scala-execution-context-global-81] c.h.s.insights.InsightRenderService - insight render of ae265b65-07c9-4388-a242-f16abd936d4a refused: the requester no longer has write access (NoAccess)
+[info] - should answer an error, not 202, when the render-start check itself fails (no send, no row, no charge, claim released) *** FAILED ***
+[info]   false was not equal to true (InsightRefreshGrantRecheckSpec.scala:109)
+23:34:12.478 WARN  [scala-execution-context-global-81] c.h.s.insights.InsightRenderService - insight render of a13c880d-e225-4846-971d-3584072a1dad (manual) failed unexpectedly
+java.lang.RuntimeException: db down
+	at com.helio.services.insights.InsightRefreshGrantRecheckSpec$$anon$1.currentWriteAccessInternal(InsightRefreshGrantRecheckSpec.scala:105)
+	at com.helio.services.insights.InsightRenderService.renderGuarded(InsightRenderService.scala:198)
+	at com.helio.services.insights.InsightRenderService.$anonfun$startRender$2(InsightRenderService.scala:181)
+	at scala.concurrent.Future$.$anonfun$delegate$1(Future.scala:707)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1423)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+23:34:12.744 INFO  [scala-execution-context-global-60] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output e3228e65-1bf7-4417-ba1c-5e8d6ffb3871 (trigger manual)
+[info] - should GUARD: a current editor's refresh still renders (one send, one ok row, the owner charged once)
+23:34:12.826 INFO  [scala-execution-context-global-82] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output 14e9449e-01b9-4cee-bb81-79bade936e0b (trigger manual)
+[info] - should GUARD: the pipeline owner's refresh still renders
+23:34:12.896 INFO  [scala-execution-context-global-82] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output 54c90f6d-9378-4020-b39d-621774edaf9d (trigger on_run)
+[info] - should GUARD: an automatic (run-triggered) render acts for no user and still renders
+[info] - should GUARD: a viewer's refresh is still refused 403 at admission (no render started)
+23:34:12.936 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+23:34:12.937 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+23:34:12.939 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-11-30 23:34:12.939 PST [1455735] LOG:  received fast shutdown request
+23:34:12.939 INFO  [postgres:pid(1455732)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-11-30 23:34:12.939 PST [1455735] LOG:  aborting any active transactions
+23:34:13.039 INFO  [pg_ctl:pid(1456004)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+23:34:13.039 INFO  [pg_ctl:pid(1456004)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+23:34:13.040 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 31381e26-1c49-42bb-bc11-0e643e8fadef shut down postmaster in 00:00:00.102
+[info] [hel1468-guard] ScalaTest summary: failed=6 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 93 milliseconds.
+[info] Total number of tests run: 10
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.insights.InsightRefreshGrantRecheckSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -3,6 +3,7 @@ package com.helio.services.insights
 import com.helio.domain.insights._
 import com.helio.domain.model._
 import com.helio.infrastructure.ai.ClaudeModelCatalog
+import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.services.ServiceError
 import com.helio.services.auth.AccessChecker
 import com.helio.testsupport._
@@ -13,6 +14,7 @@ import slick.jdbc.PostgresProfile.api._
 
 import java.time.Duration
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import scala.concurrent.duration._
 import scala.concurrent.{Await, ExecutionContext, Future, Promise}
 
@@ -33,6 +35,8 @@ class InsightRefreshGrantRecheckSpec extends AnyWordSpec with Matchers with Befo
   override def beforeEach(): Unit = shiftedClock.offset = Duration.ZERO
 
   private val observed = new ConcurrentHashMap[String, Promise[InsightRenderService.RenderResult]]()
+  private val fired = new ConcurrentHashMap[String, AtomicInteger]()
+  private def firedCount(id: OutputId): Int = Option(fired.get(id.value)).map(_.get).getOrElse(0)
   private def watch(id: OutputId): Future[InsightRenderService.RenderResult] =
     observed.computeIfAbsent(id.value, _ => Promise[InsightRenderService.RenderResult]()).future
   private def result(id: OutputId): InsightRenderService.RenderResult = Await.result(watch(id), 15.seconds)
@@ -47,12 +51,12 @@ class InsightRefreshGrantRecheckSpec extends AnyWordSpec with Matchers with Befo
       }
   }
 
-  private def service(model: FakeInsightModel, racer: () => Future[Any] = () => Future.successful(())): InsightRenderService =
+  private def service(model: FakeInsightModel, racer: () => Future[Any] = () => Future.successful(()), pipelines: PipelineRepository = pipelineRepo): InsightRenderService =
     new InsightRenderService(
-      outputRepo, pipelineRepo, stepRepo, snapshotRepo, historyService, insightRepo, gate(), new InsightRenderer(model), ClaudeModelCatalog.all,
+      outputRepo, pipelines, stepRepo, snapshotRepo, historyService, insightRepo, gate(), new InsightRenderer(model), ClaudeModelCatalog.all,
       ClaudeModelCatalog.HaikuId, shiftedClock, ctx, new InsightAccess(outputRepo, new RacingAccess(accessChecker, racer)),
       InsightRenderConfig(timeout = 5.seconds), true, InsightLimits(),
-      (id, r) => { observed.computeIfAbsent(id, _ => Promise[InsightRenderService.RenderResult]()).trySuccess(r); () }
+      (id, r) => { fired.computeIfAbsent(id, _ => new AtomicInteger()).incrementAndGet(); observed.computeIfAbsent(id, _ => Promise[InsightRenderService.RenderResult]()).trySuccess(r); () }
     )
 
   private def editorOf(fx: Fx): (String, AuthenticatedUser) = {
@@ -65,22 +69,57 @@ class InsightRefreshGrantRecheckSpec extends AnyWordSpec with Matchers with Befo
   private def downgrade(fx: Fx, editor: String): Future[Any] =
     db.run(sqlu"UPDATE resource_permissions SET role='viewer' WHERE resource_type='pipeline' AND resource_id=${fx.pid.value} AND grantee_id=$editor::uuid")
 
-  private val racers: Vector[(String, (Fx, String) => Future[Any])] = Vector("revoked" -> revoke _, "downgraded to viewer" -> downgrade _)
+  private val racers: Vector[(String, (Fx, String) => Future[Any], ServiceError)] = Vector(
+    ("revoked", revoke _, ServiceError.NotFound("Output not found")),
+    ("downgraded to viewer", downgrade _, ServiceError.Forbidden("Only the pipeline owner or an editor can refresh an insight"))
+  )
 
   "a manual or pin refresh whose editor grant changes after admission" should {
-    for ((kind, racer) <- racers; trigger <- Seq(InsightTrigger.Manual, InsightTrigger.Pin))
+    for ((kind, racer, expected) <- racers; trigger <- Seq(InsightTrigger.Manual, InsightTrigger.Pin))
       s"refuse the render at its start: no send, no row, no charge (${trigger.wire}, $kind)" in {
         val fx            = seedFx()
         val (editor, usr) = editorOf(fx)
         val model         = new FakeInsightModel
         val svc           = service(model, () => racer(fx, editor))
-        awaitDb(svc.refresh(fx.insight, usr, trigger)) shouldBe Right(InsightRefreshAccepted(fx.insight.value, started = true))
+        awaitDb(svc.refresh(fx.insight, usr, trigger)) shouldBe Left(expected)
         val outcome = result(fx.insight)
         withClue(s"render outcome: $outcome; sends=${model.sends}")(outcome.toString shouldBe "Refused")
+        Thread.sleep(500) // a negative assertion needs a window: a render wrongly started after the refusal would send within it
+        firedCount(fx.insight) shouldBe 1
         model.sends shouldBe 0
         rowsOf(fx.insight) shouldBe empty
         counterOf(fx.owner) shouldBe 0
       }
+
+    "release the in-flight claim after a refusal: the owner's next refresh starts a render" in {
+      val fx            = seedFx()
+      val (editor, usr) = editorOf(fx)
+      val model         = new FakeInsightModel
+      val svc           = service(model, () => revoke(fx, editor))
+      awaitDb(svc.refresh(fx.insight, usr, InsightTrigger.Manual)) shouldBe a[Left[_, _]]
+      result(fx.insight).toString shouldBe "Refused"
+      observed.remove(fx.insight.value)
+      awaitDb(svc.refresh(fx.insight, asOwner(fx), InsightTrigger.Manual)) shouldBe Right(InsightRefreshAccepted(fx.insight.value, started = true))
+      result(fx.insight).reachedModel shouldBe true
+      model.sends shouldBe 1
+    }
+    "answer an error, not 202, when the render-start check itself fails (no send, no row, no charge, claim released)" in {
+      val fx    = seedFx()
+      val (_, usr) = editorOf(fx)
+      val model = new FakeInsightModel
+      val failing = new PipelineRepository(ctx, dataSourceRepo) {
+        override def currentWriteAccessInternal(id: PipelineId, user: AuthenticatedUser) = Future.failed(new RuntimeException("db down"))
+      }
+      val svc = service(model, pipelines = failing)
+      val attempt = Await.ready(svc.refresh(fx.insight, usr, InsightTrigger.Manual), 15.seconds)
+      attempt.value.get.isFailure shouldBe true
+      result(fx.insight).toString shouldBe "Errored"
+      model.sends shouldBe 0
+      rowsOf(fx.insight) shouldBe empty
+      counterOf(fx.owner) shouldBe 0
+      observed.remove(fx.insight.value)
+      awaitDb(service(model).refresh(fx.insight, asOwner(fx), InsightTrigger.Manual)) shouldBe Right(InsightRefreshAccepted(fx.insight.value, started = true))
+    }
 
     // GUARDS (green on main).
     "GUARD: a current editor's refresh still renders (one send, one ok row, the owner charged once)" in {

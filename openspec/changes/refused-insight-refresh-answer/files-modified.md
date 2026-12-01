@@ -1,0 +1,5 @@
+- `backend/src/main/scala/com/helio/services/insights/InsightRenderService.scala` — refresh awaits render-start access check, answers 403/404 on refusal
+- `backend/src/test/scala/com/helio/services/insights/InsightRefreshGrantRecheckSpec.scala` — race harness asserts Left answers, claim release, failed check
+- `schemas/outputs/output-insight-refresh-response.schema.json` — description
+- `CLAUDE.md` — endpoint text
+- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRoutesSpec.scala` — comment on the single Forbidden producer row
