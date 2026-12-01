@@ -1,0 +1,48 @@
+Running 2 tests using 1 worker
+[1/2] [dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light)
+[dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light)
+[HEL-1587 e2e] created source 07539deb-25ba-4ee7-9680-ea04879f629c ca799f60-be57-42c0-a5c0-ddb71787567c pipeline d4d8bb8e-8dbc-4c12-8a7f-99ae001d8a6b dashboard 11cdceb8-e81f-438c-a572-84029275e37d
+  1) [dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light) 
+    Error: expect(received).toBeLessThan(expected)
+    Expected: < 2
+    Received:   384
+      267 |     const { out, md, frm, img } = await settledCellBoxes(page, s.ids);
+      268 |     // Two columns: markdown right of the output at the same top, form under the output, image under the markdown.
+    > 269 |     expect(Math.abs(md.y - out.y)).toBeLessThan(2);
+          |                                    ^
+      270 |     expect(md.x).toBeGreaterThan(out.x + out.width - 2);
+      271 |     expect(frm.y).toBeGreaterThan(out.y + out.height - 2);
+      272 |     expect(Math.abs(frm.x - out.x)).toBeLessThan(2);
+        at /home/matt/Development/helio/.claude/worktrees/task/deflake-public-viewer-layout/HEL-1908/e2e/hel1908-mutation-overlap.spec.ts:269:36
+    Error Context: test-results/hel1908-mutation-overlap-p-728bd-owner-writes-nothing-light--dev/error-context.md
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1908-mutation-overlap-p-728bd-owner-writes-nothing-light--dev/trace.zip
+    Usage:
+        npx playwright show-trace test-results/hel1908-mutation-overlap-p-728bd-owner-writes-nothing-light--dev/trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+[2/2] [dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark)
+[dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark)
+[HEL-1587 e2e] created source 5d89dce6-3162-4b72-9fb6-00b96f2c8d63 07196b40-54b2-49bf-a523-834b92e1d383 pipeline d24af960-276d-4347-8bc2-d3974283408d dashboard 61452d2d-cb16-414b-a2c1-6f18b8dab0a6
+  2) [dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark) 
+    Error: expect(received).toBeLessThan(expected)
+    Expected: < 2
+    Received:   384
+      267 |     const { out, md, frm, img } = await settledCellBoxes(page, s.ids);
+      268 |     // Two columns: markdown right of the output at the same top, form under the output, image under the markdown.
+    > 269 |     expect(Math.abs(md.y - out.y)).toBeLessThan(2);
+          |                                    ^
+      270 |     expect(md.x).toBeGreaterThan(out.x + out.width - 2);
+      271 |     expect(frm.y).toBeGreaterThan(out.y + out.height - 2);
+      272 |     expect(Math.abs(frm.x - out.x)).toBeLessThan(2);
+        at /home/matt/Development/helio/.claude/worktrees/task/deflake-public-viewer-layout/HEL-1908/e2e/hel1908-mutation-overlap.spec.ts:269:36
+    Error Context: test-results/hel1908-mutation-overlap-p-0b0eb--owner-writes-nothing-dark--dev/error-context.md
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1908-mutation-overlap-p-0b0eb--owner-writes-nothing-dark--dev/trace.zip
+    Usage:
+        npx playwright show-trace test-results/hel1908-mutation-overlap-p-0b0eb--owner-writes-nothing-dark--dev/trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+  2 failed
+    [dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light) 
+    [dev] › e2e/hel1908-mutation-overlap.spec.ts:206:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark) 

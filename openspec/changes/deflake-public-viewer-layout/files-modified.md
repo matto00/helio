@@ -1,0 +1,3 @@
+- `e2e/support/settledCellBoxes.ts` — new helper: atomic one-evaluate rect snapshot, two identical snapshots, no running grid-item CSSTransition, bounded with a named-snapshot error
+- `e2e/hel1587-public-viewer-layout.spec.ts` — md wait for [1100, 1440); cells read via settledCellBoxes (md and lg); env-gated CPU throttle hook; tolerances unchanged
+- `openspec/changes/deflake-public-viewer-layout/` — evidence (.txt), root-cause.md, red/mutation outputs, determinism logs, tasks

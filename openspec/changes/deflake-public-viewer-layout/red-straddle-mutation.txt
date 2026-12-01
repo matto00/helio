@@ -1,0 +1,48 @@
+Running 2 tests using 1 worker
+[1/2] [dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light)
+[dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light)
+[HEL-1587 e2e] created source 69f5f6b4-c7c7-460e-9628-28e33468b2bf ea3ec8a4-3396-4f41-9acc-1f9eb8edb43e pipeline 4af2a4e1-49d9-4896-802b-73bf6db8e279 dashboard 053d4d93-67be-421d-badd-716ab1a255a9
+  1) [dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light) 
+    Error: expect(received).toBeGreaterThan(expected)
+    Expected: > 761.46875
+    Received:   726
+      268 |     // Two columns: markdown right of the output at the same top, form under the output, image under the markdown.
+      269 |     expect(Math.abs(md.y - out.y)).toBeLessThan(2);
+    > 270 |     expect(md.x).toBeGreaterThan(out.x + out.width - 2);
+          |                  ^
+      271 |     expect(frm.y).toBeGreaterThan(out.y + out.height - 2);
+      272 |     expect(Math.abs(frm.x - out.x)).toBeLessThan(2);
+      273 |     expect(Math.abs(img.x - md.x)).toBeLessThan(2);
+        at /home/matt/Development/helio/.claude/worktrees/task/deflake-public-viewer-layout/HEL-1908/e2e/hel1908-mutation-straddle.spec.ts:270:18
+    Error Context: test-results/hel1908-mutation-straddle--90195-owner-writes-nothing-light--dev/error-context.md
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1908-mutation-straddle--90195-owner-writes-nothing-light--dev/trace.zip
+    Usage:
+        npx playwright show-trace test-results/hel1908-mutation-straddle--90195-owner-writes-nothing-light--dev/trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+[2/2] [dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark)
+[dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark)
+[HEL-1587 e2e] created source 01fbaed0-28a9-4071-9135-31e029ed32ec cc9b579a-38d5-476b-abb3-7f039b720b51 pipeline afe1f7ef-9ff8-425b-9e00-04a1fca6e3cc dashboard f10e9564-db4a-4476-b63d-9095d11ac991
+  2) [dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark) 
+    Error: expect(received).toBeGreaterThan(expected)
+    Expected: > 761.4375
+    Received:   726
+      268 |     // Two columns: markdown right of the output at the same top, form under the output, image under the markdown.
+      269 |     expect(Math.abs(md.y - out.y)).toBeLessThan(2);
+    > 270 |     expect(md.x).toBeGreaterThan(out.x + out.width - 2);
+          |                  ^
+      271 |     expect(frm.y).toBeGreaterThan(out.y + out.height - 2);
+      272 |     expect(Math.abs(frm.x - out.x)).toBeLessThan(2);
+      273 |     expect(Math.abs(img.x - md.x)).toBeLessThan(2);
+        at /home/matt/Development/helio/.claude/worktrees/task/deflake-public-viewer-layout/HEL-1908/e2e/hel1908-mutation-straddle.spec.ts:270:18
+    Error Context: test-results/hel1908-mutation-straddle--ac3dc--owner-writes-nothing-dark--dev/error-context.md
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1908-mutation-straddle--ac3dc--owner-writes-nothing-dark--dev/trace.zip
+    Usage:
+        npx playwright show-trace test-results/hel1908-mutation-straddle--ac3dc--owner-writes-nothing-dark--dev/trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+  2 failed
+    [dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (light) 
+    [dev] › e2e/hel1908-mutation-straddle.spec.ts:212:7 › public viewer: stored two-column layout, content, form preview, owner writes nothing (dark) 

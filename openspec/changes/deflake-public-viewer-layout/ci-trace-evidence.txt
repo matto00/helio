@@ -1,0 +1,26 @@
+HEL-1908 task 1.1 -- CI trace frame-snapshot evidence
+Source: CI run 46537446969, shard-7 trace.zip (0-trace.trace), test "public viewer ... (light)".
+Timestamps are trace monotonic ms. DOM values are the inline style attributes (target values) in each frame snapshot.
+
+Processed-width / grid item geometry per snapshot (first four .react-grid-item, DOM order):
+ t=327408.6 (+0 ms)   --panel-grid-processed-width: 1440px  items width 714  translates (0,384) (726,384) (726,0) (0,0)   => lg geometry (first mount at 1440)
+ t=327543.6 (+135 ms) --panel-grid-processed-width: 1440px  items width 698  translates (0,384) (710,384) (710,0) (0,0)   => md layout applied (items 698 wide, md cell at 710)
+ t=327820.1 (+412 ms) --panel-grid-processed-width: 1408px  items width 698  translates (0,384) (710,0) (0,0)               => settled md, width var finally 1408
+
+Spec timeline in the same trace (call start -> end, ms):
+ expect(.public-dashboard-viewer__grid).toBeVisible   327207.9 -> 327381.7
+ waitForSelector (processedWidth poll window)          327411.9 -> 327812.3
+ ... width read / text waits                           327828.8 -> 327879.9
+ cellBox out   327883.2 -> 327896.7
+ cellBox md    327902.4 -> 327919.4
+ cellBox frm   327924.2 -> 327937.8
+ cellBox img   327945.3 -> 327952.1
+
+Observations:
+ * The grid first mounts at processed width 1440 (lg: items 714 wide, md-cell translate 726), then re-lays out to
+   the md geometry (698 wide, translate 710). The md wait (processedWidth >= 1100) is satisfied by the transient 1440,
+   so it does not guarantee md; the `width < 1440` assertion and the md screenshot can also catch lg.
+ * Every .panel-grid > .react-grid-item has a transform/width/height transition (--motion-duration-move). The
+   boundingBox reads are taken one cell at a time, ~70-130 ms after the md layout commit, inside that transition, so
+   `out` (width 714 -> 698 interpolating) and `md` (translate 726 -> 710) can be read at different transition phases.
+ * Settled geometry from the same trace is correct: md.x 710 = out.x(0) + out.width(698) + 12 gutter.
