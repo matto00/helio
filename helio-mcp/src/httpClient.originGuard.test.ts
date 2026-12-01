@@ -18,6 +18,7 @@ function setup(baseUrl = "https://helio.test") {
       ok: true,
       headers: { get: () => null },
       json: async () => ({}),
+      text: async () => "{}",
     } as unknown as Response);
   };
   const config = { baseUrl, pat: "pat-abc" } as HelioConfig;

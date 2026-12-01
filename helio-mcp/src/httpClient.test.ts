@@ -34,6 +34,7 @@ function reply(status: number, body: unknown, headers: Record<string, string> = 
     ok: status >= 200 && status < 300,
     headers: { get: (name: string) => headers[name.toLowerCase()] ?? null },
     json: async () => body,
+    text: async () => (body === undefined ? "" : JSON.stringify(body)),
   } as unknown as Response;
 }
 
@@ -392,16 +393,20 @@ describe("HelioHttpClient per-invocation wait budget (HEL-1381)", () => {
     expect(calls).toHaveLength(1);
   });
 
-  it("an already-aborted signal does not start a wait or re-send", async () => {
+  it("an already-aborted signal never fetches and fails with the cancellation error", async () => {
     const controller = new AbortController();
     controller.abort();
     const { client, slept, calls } = harness([throttled()]);
     const err = await runWithRateLimitScope(controller.signal, () =>
       client.get("/api/a").catch((e: unknown) => e),
     );
-    expect(err).toBeInstanceOf(HelioRateLimitError);
+    expect(err).toBeInstanceOf(HelioApiError);
+    expect(err).not.toBeInstanceOf(HelioRateLimitError);
+    expect((err as HelioApiError).message).toBe(
+      "tool invocation cancelled while waiting for the Helio backend",
+    );
     expect(slept).toEqual([]);
-    expect(calls).toHaveLength(1);
+    expect(calls).toHaveLength(0);
   });
 
   it("removes its abort listener after each completed wait (no per-retry leak)", async () => {

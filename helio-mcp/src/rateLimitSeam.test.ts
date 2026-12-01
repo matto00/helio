@@ -27,6 +27,7 @@ function throttled(): Response {
     ok: false,
     headers: { get: (name: string) => (name.toLowerCase() === "retry-after" ? "59" : null) },
     json: async () => ({ message: "Rate limit exceeded" }),
+    text: async () => JSON.stringify({ message: "Rate limit exceeded" }),
   } as unknown as Response;
 }
 
@@ -79,6 +80,7 @@ function reply(status: number, body: unknown, retryAfter?: string): Response {
         name.toLowerCase() === "retry-after" && retryAfter !== undefined ? retryAfter : null,
     },
     json: async () => body,
+    text: async () => (body === undefined ? "" : JSON.stringify(body)),
   } as unknown as Response;
 }
 

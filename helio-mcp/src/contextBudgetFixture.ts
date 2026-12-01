@@ -180,6 +180,7 @@ function json(status: number, body: unknown): Response {
     ok: status >= 200 && status < 300,
     headers: { get: () => null },
     json: async () => body,
+    text: async () => (body === undefined ? "" : JSON.stringify(body)),
   } as unknown as Response;
 }
 

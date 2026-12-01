@@ -1,0 +1,75 @@
+M1 timeout fires nothing: Tests:       5 failed, 187 passed, 192 total
+    RED: request timeout › a real fetch that rejects because of our abort maps to the timeout, not the unreachable error
+    RED: request timeout › a stalled body read after the headers arrive times out the same way
+    RED: request timeout › gives fetch a signal that is aborted on timeout; the message names seconds, never the base URL
+    RED: request timeout › rejects with HelioTimeoutError exactly when the timer fires at the configured limit
+    RED: request timeout › the rejection is a HelioTimeoutError with status 0 and the configured seconds
+
+M2 body read not guarded by abort: Tests:       1 failed, 191 passed, 192 total
+    RED: request timeout › a stalled body read after the headers arrive times out the same way
+
+M3a signal not passed to fetch: Tests:       2 failed, 190 passed, 192 total
+    RED: invocation cancellation › aborts the in-flight fetch and rejects with the cancellation error
+    RED: request timeout › gives fetch a signal that is aborted on timeout; the message names seconds, never the base URL
+
+M3b invocation cancel listener not registered: Tests:       3 failed, 189 passed, 192 total
+    RED: HelioHttpClient per-invocation wait budget (HEL-1381) › removes its abort listener after each completed wait (no per-retry leak)
+    RED: invocation cancellation › a fetch rejecting because of the cancel maps to the cancellation error
+    RED: invocation cancellation › aborts the in-flight fetch and rejects with the cancellation error
+
+M3c pre-aborted signal still fetches: Tests:       2 failed, 190 passed, 192 total
+    RED: HelioHttpClient per-invocation wait budget (HEL-1381) › an already-aborted signal never fetches and fails with the cancellation error
+    RED: invocation cancellation › an already-aborted signal never fetches
+
+M4a model-route floor removed: Tests:       3 failed, 189 passed, 192 total
+    RED: model-backed routes › a configured value below 120 s never lowers the model-route floor
+    RED: model-backed routes › ask uses 120 s
+    RED: model-backed routes › refinements use 120 s
+
+M4b configured value does not win over floor: Tests:       1 failed, 191 passed, 192 total
+    RED: model-backed routes › a configured 200 s wins over the 120 s floor
+
+M5a non-JSON 2xx throws raw parse error: Tests:       1 failed, 191 passed, 192 total
+    RED: success body › a non-JSON 200 rejects with a HelioApiError carrying the status and URL, not a SyntaxError
+
+M5b empty 2xx not undefined: Tests:       2 failed, 190 passed, 192 total
+    RED: success body › a whitespace-only 200 resolves undefined
+    RED: success body › an empty 200 resolves undefined
+
+M6 401 body not cancelled: Tests:       1 failed, 191 passed, 192 total
+    RED: discarded bodies › cancels the 401 body before throwing
+
+M7 429 body not consumed: Tests:       2 failed, 190 passed, 192 total
+    RED: HelioHttpClient 429 handling › does NOT retry a 429 whose body code is CHAT_LIMIT_REACHED (HEL-1205) and surfaces it with the code
+    RED: discarded bodies › a retried 429 body is fully read before the retry
+
+M8a loadConfig skips validation: Tests:       10 failed, 182 passed, 192 total
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › accepts " 45 "
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › accepts "1"
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › accepts "300"
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "-1", naming the variable
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "0", naming the variable
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "0x10", naming the variable
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "1.5", naming the variable
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "1e2", naming the variable
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "301", naming the variable
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "abc", naming the variable
+
+M8b loadHttpConfig skips validation: Tests:       8 failed, 184 passed, 192 total
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › accepts "1"
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › accepts "300"
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › accepts "45"
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "-1", naming the variable
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "0", naming the variable
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "1.5", naming the variable
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "301", naming the variable
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "abc", naming the variable
+
+M8c parser accepts 301+: Tests:       2 failed, 190 passed, 192 total
+    RED: loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "301", naming the variable
+    RED: loadHttpConfig › HELIO_API_TIMEOUT_SECONDS (HEL-1163) › refuses "301", naming the variable
+
+
+M9 httpApp.ts line `requestTimeoutSeconds: config.apiTimeoutSeconds,` deleted (httpApp.test + httpApp.timeout.test):
+  ● builds the per-request client with the configured apiTimeoutSeconds
+Tests:       1 failed, 13 passed, 14 total

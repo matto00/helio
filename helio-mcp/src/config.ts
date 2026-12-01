@@ -16,6 +16,8 @@ export interface HelioConfig {
   /** HTTP mode only: replaces the stdio 401 remediation text (which tells the user to edit
    *  `HELIO_PAT`, meaningless for a remote connector). Never set by `loadConfig`. */
   readonly authErrorHint?: string;
+  /** Per-attempt time limit in seconds (HEL-1163); absent means 30. */
+  readonly requestTimeoutSeconds?: number;
 }
 
 const DEFAULT_BASE_URL = "http://localhost:8080";
@@ -45,6 +47,20 @@ export function validateApiBaseUrl(raw: string): string {
   return stripTrailingSlashes(raw);
 }
 
+export const DEFAULT_API_TIMEOUT_SECONDS = 30;
+
+/** `HELIO_API_TIMEOUT_SECONDS` (HEL-1163), shared by `loadConfig` and `loadHttpConfig`: an integer
+ *  from 1 to 300, default 30; blank is unset. The message names the variable, never the value. */
+export function parseApiTimeoutSeconds(env: Record<string, string | undefined>): number {
+  const raw = env.HELIO_API_TIMEOUT_SECONDS?.trim();
+  if (raw === undefined || raw === "") return DEFAULT_API_TIMEOUT_SECONDS;
+  const message = "HELIO_API_TIMEOUT_SECONDS must be an integer from 1 to 300.";
+  if (!/^\d+$/.test(raw)) throw new Error(message);
+  const seconds = Number(raw);
+  if (seconds < 1 || seconds > 300) throw new Error(message);
+  return seconds;
+}
+
 /** Read + validate config, or throw a message suitable for printing to stderr. */
 export function loadConfig(env: Record<string, string | undefined> = process.env): HelioConfig {
   const baseUrl = validateApiBaseUrl(env.HELIO_API_BASE_URL?.trim() || DEFAULT_BASE_URL);
@@ -64,5 +80,5 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     );
   }
 
-  return { baseUrl, pat };
+  return { baseUrl, pat, requestTimeoutSeconds: parseApiTimeoutSeconds(env) };
 }

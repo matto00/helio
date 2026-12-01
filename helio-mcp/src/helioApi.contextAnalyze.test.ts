@@ -15,6 +15,7 @@ describe("HelioApi.getPipelineContextAnalyze", () => {
         ok: true,
         headers: { get: () => null },
         json: async () => ({ items: [{ pipelineId: "p", steps: [], warnings: [] }] }),
+        text: async () => JSON.stringify({ items: [{ pipelineId: "p", steps: [], warnings: [] }] }),
       } as unknown as Response);
     };
     const api = new HelioApi(

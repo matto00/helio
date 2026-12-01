@@ -1,0 +1,13 @@
+red-run.txt (regenerated in cycle 2) is the COMMITTED tests run against the BASE implementation:
+httpClient.ts, config.ts, httpConfig.ts, httpApp.ts and helioApi.ts checked out from e9969629a, the
+full httpClient*, config, httpConfig, helioApi* and httpApp* spec files run, then the implementation restored.
+
+Result: 5 suites fail, 7 pass. Compile-time red (ts-jest TS errors on APIs that do not exist at base:
+HelioTimeoutError, requestTimeoutSeconds, apiTimeoutSeconds, the startTimer dep): httpClient.timeout.test.ts,
+config.test.ts, httpConfig.test.ts, httpApp.timeout.test.ts. Behavioural red: httpClient.test.ts (the rewritten
+HEL-1381 already-aborted test, 2 failed tests in total). Because compile-time red hides per-test results,
+the behavioural red of each new test group is carried by mutation-results.txt (each fix reverted in turn).
+
+The cycle-1 red attempt was never committed: the pre-commit hook refused it (the full suite fails by design) and was
+not bypassed. An earlier red-run.txt came from a draft of httpClient.timeout.test.ts that read the new API through
+casts so it compiled; that draft no longer exists and that file was replaced.

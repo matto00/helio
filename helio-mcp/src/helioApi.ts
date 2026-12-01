@@ -19,7 +19,12 @@
  *                           exactly as the frontend's usePanelData does.
  */
 
-import { HelioApiError, HelioLayoutConflictError, type HelioHttpClient } from "./httpClient.js";
+import {
+  HelioApiError,
+  HelioLayoutConflictError,
+  MODEL_ROUTE_TIMEOUT_SECONDS,
+  type HelioHttpClient,
+} from "./httpClient.js";
 import { pathSegment } from "./pathSegment.js";
 import { computeRunWarnings, type RunWarning } from "./runWarnings.js";
 import type {
@@ -1134,7 +1139,9 @@ export class HelioApi {
     message: string;
     conversationId?: string;
   }): Promise<RefinementResult> {
-    return this.http.post<RefinementResult>("/api/refinements", input);
+    return this.http.post<RefinementResult>("/api/refinements", input, undefined, {
+      minTimeoutSeconds: MODEL_ROUTE_TIMEOUT_SECONDS,
+    });
   }
 
   /** Apply an accepted `PatchSet` atomically (HEL-406, `POST /api/patch-sets/apply`) — the SAME
@@ -1328,9 +1335,9 @@ export class HelioApi {
   askDashboard(dashboardId: string, question: string): Promise<AskDashboardResponse> {
     return this.http.post<AskDashboardResponse>(
       `/api/dashboards/${pathSegment(dashboardId, "dashboardId")}/ask`,
-      {
-        question,
-      },
+      { question },
+      undefined,
+      { minTimeoutSeconds: MODEL_ROUTE_TIMEOUT_SECONDS },
     );
   }
 
