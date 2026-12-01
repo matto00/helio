@@ -103,14 +103,16 @@ class InsightRefreshGrantRecheckSpec extends AnyWordSpec with Matchers with Befo
       result(fx.insight).reachedModel shouldBe true
       model.sends shouldBe 1
     }
-    "answer an error, not 202, when the render-start check itself fails (no send, no row, no charge, claim released)" in {
-      val fx    = seedFx()
+    "answer an error, not 202, when the render-start check itself fails, and release the claim: the same service's next refresh starts (no send, no row, no charge on the failed attempt)" in {
+      val fx       = seedFx()
       val (_, usr) = editorOf(fx)
-      val model = new FakeInsightModel
-      val failing = new PipelineRepository(ctx, dataSourceRepo) {
-        override def currentWriteAccessInternal(id: PipelineId, user: AuthenticatedUser) = Future.failed(new RuntimeException("db down"))
+      val model    = new FakeInsightModel
+      val calls    = new AtomicInteger()
+      val failOnce = new PipelineRepository(ctx, dataSourceRepo) {
+        override def currentWriteAccessInternal(id: PipelineId, user: AuthenticatedUser) =
+          if (calls.incrementAndGet() == 1) Future.failed(new RuntimeException("db down")) else super.currentWriteAccessInternal(id, user)
       }
-      val svc = service(model, pipelines = failing)
+      val svc     = service(model, pipelines = failOnce)
       val attempt = Await.ready(svc.refresh(fx.insight, usr, InsightTrigger.Manual), 15.seconds)
       attempt.value.get.isFailure shouldBe true
       result(fx.insight).toString shouldBe "Errored"
@@ -118,7 +120,11 @@ class InsightRefreshGrantRecheckSpec extends AnyWordSpec with Matchers with Befo
       rowsOf(fx.insight) shouldBe empty
       counterOf(fx.owner) shouldBe 0
       observed.remove(fx.insight.value)
-      awaitDb(service(model).refresh(fx.insight, asOwner(fx), InsightTrigger.Manual)) shouldBe Right(InsightRefreshAccepted(fx.insight.value, started = true))
+      // The SAME instance: only its own in-flight set can show whether the failed attempt released the claim.
+      awaitDb(svc.refresh(fx.insight, asOwner(fx), InsightTrigger.Manual)) shouldBe Right(InsightRefreshAccepted(fx.insight.value, started = true))
+      result(fx.insight).reachedModel shouldBe true
+      model.sends shouldBe 1
+      calls.get shouldBe 2
     }
 
     // GUARDS (green on main).
