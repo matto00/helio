@@ -1,0 +1,27 @@
+PLANT: appended line to backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala (last line): object HelPlant { val u = java.util.UUID.randomUUID() }
+  backend/src/test/scala/com/helio/services/sources/DataSourceServiceSpec.scala is 1105 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/FormAndConversationObjectDrainSpec.scala is 465 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/InlineSourceCleanupUnifiedRuleSpec.scala is 265 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/RestConnectorEgressGuardSpec.scala is 332 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/sources/SourceServiceSpec.scala is 627 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceAgentContextSpec.scala is 274 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceApplyBudgetSpec.scala is 448 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceComputeColumnStatsSpec.scala is 439 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceComputeJoinHintsSpec.scala is 268 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala is 1250 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSpec.scala is 415 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceSharedDashboardsSpec.scala is 375 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSpec.scala is 567 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala is 464 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgresSpec.scala is 322 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/AskApiHarness.scala is 260 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala is 272 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala is 407 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftUndoRlsFixture.scala is 255 lines (soft budget 250); consider splitting
+
+Scala code-quality check failed — 1 violation(s):
+
+  backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:539:27: inline FQN 'java.util.…' — add a top-of-file import instead
+
+See CONTRIBUTING.md 'Imports & Qualifiers'. Fix with a top-of-file import.
+exit=1

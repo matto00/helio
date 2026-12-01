@@ -1,0 +1,7 @@
+  backend/src/test/scala/com/helio/testsupport/AskApiHarness.scala is 260 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala is 272 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala is 407 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftUndoRlsFixture.scala is 255 lines (soft budget 250); consider splitting
+
+Scala code-quality check: clean (302 soft warning(s))
+exit=0

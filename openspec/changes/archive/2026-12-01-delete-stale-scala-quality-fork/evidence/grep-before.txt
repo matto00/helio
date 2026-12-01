@@ -1,0 +1,519 @@
+$ git grep -n "backend/scripts/check-scala-quality"
+openspec/changes/archive/2026-09-22-move-health-routes-to-root/evaluation-1.md:32:- `node backend/scripts/check-scala-quality.mjs` (the mechanical Imports & Qualifiers enforcement CONTRIBUTING.md §"Imports & Qualifiers" describes, run manually since no `frontend/**` files triggered the standard gate list) — **clean, 0 warnings**.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/design.md:3:See proposal.md (Why). The live guard is `scripts/check-scala-quality.mjs`: `.husky/pre-commit:19` runs `npm run check:scala-quality`, which (root `package.json:41`) runs `node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs`; CI runs the same npm script (`.github/workflows/ci.yml:135`). `backend/scripts/check-scala-quality.mjs` is an older fork (last changed by HEL-851, predates HEL-1332/HEL-1386's prefix widening, two-pass scan and selftest) with no caller anywhere in the tree.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/design.md:9:**Non-Goals:** deleting or re-syncing `backend/scripts/check-scala-quality.mjs` (scope; candidate follow-up); adding other test-library prefixes (`org.scalatestplus.`, `org.mockito.` etc.) — not asked, and `org.scalatestplus.` is a different namespace that `org.scalatest.` does not match (the regex requires a `.` right after `scalatest`).
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evaluation-1.md:10:- AC3 (backend copy fixed or proved unused, not deleted): `backend/scripts/check-scala-quality.mjs` is untouched. `evidence/backend-copy-unused.txt` and the skeptic's independent grep both show no caller, and `backend/package.json` does not exist. The PR body must still state this, which is a Delivery item.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evaluation-1.md:36:- Candidate follow-up, already named in proposal.md: delete the dead `backend/scripts/check-scala-quality.mjs`.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/backend-copy-unused.txt:1:$ git grep -n "backend/scripts/check-scala-quality" -- . (tracked files, excluding this change dir and archive)
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/proposal.md:10:- Leave `backend/scripts/check-scala-quality.mjs` untouched: it is a stale pre-HEL-1386 fork that nothing invokes (no hook, CI, or package.json reference; there is no `backend/package.json`). Its removal is a candidate follow-up, not this change's scope.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-design-1.md:9:- **The backend copy has no caller:** `git grep -n check-scala-quality` over the tracked tree, excluding `.env*` and archived changes, returns only the root script, its selftest, `package.json:41-42`, prose comments, a parity-selftest fixture string (`scripts/check-precommit-ci-parity.selftest.mjs:17`, which names the root script), and a spec. Nothing references `backend/scripts/check-scala-quality.mjs`. `backend/package.json` does not exist. A grep of the untracked rendered dirs (`.claude`, `.concertino`, `scripts/concertino`, excluding env files) for `backend/scripts/check-scala` found nothing. The file was last touched by HEL-851 (`e14be4d0d`). The "stale fork, unused" claim holds.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-final-1.md:7:- **Diff scope.** `git diff BASE...HEAD` touches three code files: `scripts/check-scala-quality.mjs` (+1 line, `"org.scalatest.",` added to `FQN_PREFIXES`), `scripts/check-scala-quality.selftest.mjs` (one red mixin case and one green import case) and `InsightRenderServiceSpec.scala` (merges the import into `import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach}` and drops the inline `org.scalatest.` mixin qualifier at line 34). Everything else is change artifacts. `backend/scripts/check-scala-quality.mjs` is untouched and still present.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-final-1.md:17:  - The evidence `git grep` for `backend/scripts/check-scala-quality` exits 1.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-final-1.md:32:- The candidate follow-up already named in proposal.md still stands: delete the dead `backend/scripts/check-scala-quality.mjs`.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/tasks.md:11:- [x] 2.3 Leave `backend/scripts/check-scala-quality.mjs` untouched; record the proof that it is unused (grep of the tree for callers) as `evidence/backend-copy-unused.txt`.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/ticket.md:18:- The second copy, `backend/scripts/check-scala-quality.mjs`, is either fixed or proved unused (stated in the PR). It is NOT deleted in this change (deletion is scope; would need escalation).
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/ticket.md:23:- There are two copies of the check: `scripts/check-scala-quality.mjs` and `backend/scripts/check-scala-quality.mjs`. Both need the prefix, or confirm that one is unused.
+exit=0
+
+$ git grep -n "check-scala-quality"
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:11: *  (`scripts/check-scala-quality.mjs`'s soft 250-line threshold; the combined
+openspec/changes/archive/2026-07-11-content-field-types/evaluation-1.md:63:- **Imports & Qualifiers rule**: `node scripts/check-scala-quality.mjs` reports 0 inline-FQN
+openspec/changes/archive/2026-07-11-pdf-data-source-connector/evaluation-1.md:41:  only," and the check script (`scripts/check-scala-quality.mjs`) treats file
+openspec/changes/archive/2026-07-11-pdf-data-source-connector/evaluation-1.md:171:  Paths}`. This isn't currently caught by `check-scala-quality.mjs` (its
+openspec/changes/archive/2026-07-12-chunk-by-token-count/design.md:17:already over the 250-line soft budget in `CONTRIBUTING.md`/`check-scala-quality.mjs`) as approaching
+openspec/changes/archive/2026-07-12-chunk-by-token-count/skeptic-design-1.md:26:     `node scripts/check-scala-quality.mjs` → 258, already flagged as a
+openspec/changes/archive/2026-07-12-chunk-by-token-count/skeptic-design-1.md:46:   - Confirmed `check-scala-quality.mjs`'s file-size rule is soft
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/evaluation-1.md:35:- `node scripts/check-scala-quality.mjs` — passes, exit 0 (42 soft file-size warnings only, same as
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/evaluation-2.md:49:  - `node scripts/check-scala-quality.mjs` — clean, exit 0, same 42 soft file-size warnings as cycle
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/proposal.md:17:- Fix `scripts/check-scala-quality.mjs`'s regex-escape helper to escape all regex metacharacters, not
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/proposal.md:52:`scripts/check-scala-quality.mjs`. No database migration needed (session table/hashing unchanged, per
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/skeptic-final-1.md:62:   `scripts/check-scala-quality.mjs:51-55`: `escapeRegExp` now escapes the full
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/skeptic-final-1.md:64:   `node scripts/check-scala-quality.mjs` fresh — clean, exit 0, same 42 pre-existing soft warnings.
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/skeptic-final-1.md:100:- `check-scala-quality.mjs` escapes all metacharacters, script still passes. ✓ (verified above)
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/tasks.md:37:- [x] 2.1 In `scripts/check-scala-quality.mjs`, replace the `p.replace(/\./g, "\\.")` line with a
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/tasks.md:39:- [x] 2.2 Run `node scripts/check-scala-quality.mjs` against the existing codebase and confirm it
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/ticket.md:23:- **#7** `js/incomplete-sanitization` (high/warning): `scripts/check-scala-quality.mjs:49` builds a regex from `FQN_PREFIXES` via `p.repla
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/ticket.md:30:- [ ] `scripts/check-scala-quality.mjs` regex construction properly escapes all regex metacharacters, not just dots; `check-scala-quality`
+openspec/changes/archive/2026-07-12-dependabot-codeql-security-fixes/workflow-state.md:55:  tests, check-scala-quality clean (same 42 soft warnings as before, no new hard errors).
+openspec/changes/archive/2026-07-18-refresh-sidebar-after-apply-proposal/evaluation-1.md:39:  - `node scripts/check-scala-quality.mjs` → clean (soft warnings only, backend-only scope, unaffected by this
+openspec/changes/archive/2026-07-18-refresh-sidebar-after-apply-proposal/evaluation-1.md:46:  for frontend files — `check-scala-quality.mjs` only scans `backend/src/**/scala`). Not a mechanical violation;
+openspec/changes/archive/2026-07-20-structured-json-logging/skeptic-final-1.md:14:**scala-quality gate** — `node scripts/check-scala-quality.mjs` → `Scala code-quality
+openspec/changes/archive/2026-07-21-split-apply-proposal-spec/design.md:18:  (`scripts/check-scala-quality.mjs`, which scans `backend/src/test/scala`). ~400 lines
+openspec/changes/archive/2026-07-21-split-apply-proposal-spec/skeptic-design-1.md:8:- Read `CONTRIBUTING.md` (lines 24, 119-123, 150) and `scripts/check-scala-quality.mjs` in full: the mechanically-enforced soft budget i
+openspec/changes/archive/2026-07-21-split-apply-proposal-spec/skeptic-design-1.md:16:1. Align the file-size acceptance criterion with CONTRIBUTING.md's actually-enforced soft budget. `CONTRIBUTING.md:24` states the soft 
+openspec/changes/archive/2026-07-21-split-apply-proposal-spec/skeptic-design-2.md:6:- Read `scripts/check-scala-quality.mjs` line 75: `const budget = AGGREGATOR_FILES.has(rel) ? 80 : 250;` — mechanically confirms the enf
+openspec/changes/archive/2026-07-21-split-apply-proposal-spec/skeptic-design-2.md:16:Both prior change requests are genuinely and correctly addressed against ground truth (CONTRIBUTING.md + check-scala-quality.mjs), the 
+openspec/changes/archive/2026-07-21-split-apply-proposal-spec/specs/backend-file-size-compliance/spec.md:7:enforced by `npm run check:scala-quality` (`scripts/check-scala-quality.mjs`), which
+openspec/changes/archive/2026-07-21-trace-context-into-logs/evaluation-1.md:28:- **CONTRIBUTING.md "Imports & Qualifiers" [mechanical]**: `backend/src/main/scala/com/helio/infrastructure/MdcPropagatingExecutionContext.sc
+openspec/changes/archive/2026-07-21-trace-context-into-logs/evaluation-1.md:56:- `node scripts/check-scala-quality.mjs` → `Scala code-quality check: clean (45 soft warning(s))`, exit 0 (no new file-size or FQN hard-error
+openspec/changes/archive/2026-07-21-trace-context-into-logs/evaluation-1.md:65:- `backend/src/main/scala/com/helio/infrastructure/MdcPropagatingExecutionContext.scala:30` — add `import java.util.Map` at the top of the fi
+openspec/changes/archive/2026-07-24-uniform-fetch-error-envelope/evaluation-1.md:46:7. **CONTRIBUTING.md compliance.** `node scripts/check-scala-quality.mjs` run fresh: zero hard FQN
+openspec/changes/archive/2026-07-24-uniform-fetch-error-envelope/evaluation-1.md:66:- `node scripts/check-scala-quality.mjs`: clean, 0 hard errors.
+openspec/changes/archive/2026-07-24-uniform-fetch-error-envelope/evaluation-1.md:85:  `check-scala-quality.mjs`, and the existing `'''ExecutionContext'''`/`'''Schema inference'''`
+openspec/changes/archive/2026-07-25-pipeline-string-ops-step/evaluation-1.md:52:- **Canonical code-quality compliance**: `node scripts/check-scala-quality.mjs` run fresh — clean,
+openspec/changes/archive/2026-07-25-pipeline-string-ops-step/evaluation-1.md:91:  `node scripts/check-scala-quality.mjs` (clean), backend `sbt test` (1894/1894 passed, migrations
+openspec/changes/archive/2026-07-25-pipeline-string-ops-step/skeptic-final-1.md:68:   scripts/check-scala-quality.mjs` → clean (0 violations in changed files; the
+openspec/changes/archive/2026-07-25-smart-shape-time-series/evaluation-1.md:41:- `node scripts/check-scala-quality.mjs` → 0 hard errors (only pre-existing, unrelated soft
+openspec/changes/archive/2026-07-25-smart-shape-time-series/evaluation-1.md:60:- **CONTRIBUTING.md [mechanical]**: no inline FQNs (grep-checked via `check-scala-quality.mjs`, plus
+openspec/changes/archive/2026-07-26-atomic-dashboard-replace-upsert/evaluation-1.md:81:- Canonical-standard [mechanical] checks: `check-scala-quality.mjs` clean (no inline-FQN
+openspec/changes/archive/2026-07-26-atomic-dashboard-replace-upsert/evaluation-1.md:121:- `node scripts/check-scala-quality.mjs` — clean (63 pre-existing soft file-size warnings,
+openspec/changes/archive/2026-07-26-atomic-dashboard-replace-upsert/skeptic-final-1.md:79:- `node scripts/check-scala-quality.mjs` → clean (63 pre-existing soft
+openspec/changes/archive/2026-07-26-panel-appearance-partial-merge/evaluation-1.md:28:- **Canonical code-quality compliance**: `node scripts/check-scala-quality.mjs` → clean (64 pre-existing soft file-size warnings, none
+openspec/changes/archive/2026-07-26-panel-appearance-partial-merge/evaluation-1.md:73:- `node scripts/check-scala-quality.mjs` → PASS ("Scala code-quality check: clean", 64 pre-existing soft file-size warnings, no new vi
+openspec/changes/archive/2026-07-26-panel-capability-introspection/skeptic-final-1.md:66:    all under the 250-line soft budget; ran `node scripts/check-scala-quality.mjs` myself — 63 pre-existing
+openspec/changes/archive/2026-07-26-panel-capability-introspection/skeptic-final-1.md:76:- `node scripts/check-scala-quality.mjs`: clean (0 new violations).
+openspec/changes/archive/2026-07-26-pie-scatter-chart-aggregation/skeptic-final-1.md:83:- `node scripts/check-scala-quality.mjs`: "clean" — zero inline-FQN violations (the 73 warnings are
+openspec/changes/archive/2026-07-27-sample-rows-datatype-context/skeptic-final-1.md:73:   - `node scripts/check-scala-quality.mjs` → "clean (74 soft warning(s))" — same pre-existing pattern of
+openspec/changes/archive/2026-07-27-sample-rows-datatype-context/skeptic-final-1.md:91:  ticket brief as a mitigation, not a full split, and `check-scala-quality.mjs` reports it as one of many
+openspec/changes/archive/2026-08-10-metric-crud-service-routes/evaluation-1.md:25:- `node scripts/check-scala-quality.mjs` → clean, 0 FQN violations (82 pre-existing file-size soft warnings across the codebase, informati
+openspec/changes/archive/2026-08-10-metric-crud-service-routes/evaluation-1.md:32:- [x] Canonical code-quality compliance (CONTRIBUTING.md) — no inline FQNs (mechanically verified via `check-scala-quality.mjs`); ID segme
+openspec/changes/archive/2026-08-10-metric-crud-service-routes/skeptic-final-1.md:69:- `node scripts/check-scala-quality.mjs` → clean, 0 hard FQN violations. Note: I found one inline
+openspec/changes/archive/2026-08-10-metric-crud-service-routes/skeptic-final-1.md:104:   FQN the `check-scala-quality.mjs` `FQN_PREFIXES` list doesn't catch (no `scala.collection.`
+openspec/changes/archive/2026-08-10-metric-definition-model-persistence/evaluation-1.md:69:  is not in `check-scala-quality.mjs`'s `FQN_PREFIXES` list, so this is not a
+openspec/changes/archive/2026-08-12-pipeline-proposal-schema-protocol/evaluation-1.md:80:- **Imports & Qualifiers**: no inline FQNs from `FQN_PREFIXES` in `check-scala-quality.mjs`
+openspec/changes/archive/2026-08-12-pipeline-proposal-schema-protocol/skeptic-final-1.md:97:- No inline FQNs from `FQN_PREFIXES` (`check-scala-quality.mjs:33-46`) in
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/evaluation-1.md:90:$ node scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/evaluation-2.md:74:$ node scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/skeptic-design-foldin-a-1.md:111:- `tasks.md` 7.3 names the quality-gate command as `check-scala-quality`; the actual `package.json`
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/skeptic-design-foldin-a-1.md:113:  "check-scala-quality\|check:openspec" package.json`. Trivial typo, will surface immediately as a
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/skeptic-design-foldin-a-2.md:39:4. **Non-blocking note 1 — `check-scala-quality` → `check:scala-quality` typo fixed.** Read
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/skeptic-design-foldin-a-2.md:42:   "node scripts/check-scala-quality.mjs"` exists verbatim; no `check-scala-quality` (hyphen) entry
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/skeptic-final-1.md:67:$ node scripts/check-scala-quality.mjs   → clean (86 pre-existing soft warnings, none in this diff)
+openspec/changes/archive/2026-08-13-claude-api-integration-layer/skeptic-final-2.md:45:$ node scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-08-13-dry-analyze-pipeline-proposal/evaluation-1.md:58:- `node scripts/check-scala-quality.mjs` → clean (0 inline-FQN violations in the diff; only
+openspec/changes/archive/2026-08-13-dry-analyze-pipeline-proposal/evaluation-1.md:117:  `check-scala-quality.mjs`); per-domain formatter lives under `com.helio.api.protocols`, aggregator
+openspec/changes/archive/2026-08-13-dry-analyze-pipeline-proposal/evaluation-2.md:37:- `node scripts/check-scala-quality.mjs` → clean; no new inline-FQN violations. `PipelineService.scala`
+openspec/changes/archive/2026-08-13-dry-analyze-pipeline-proposal/skeptic-final-1.md:67:- `node scripts/check-scala-quality.mjs` → clean; only pre-existing soft file-size warnings (85), one of
+openspec/changes/archive/2026-08-13-dry-analyze-pipeline-proposal/skeptic-final-1.md:73:  every hit is a top-of-file `import`, none is an inline qualifier. Confirms the `check-scala-quality.mjs`
+openspec/changes/archive/2026-08-14-patch-set-apply-path/evaluation-1.md:87:- `node scripts/check-scala-quality.mjs`: clean (no inline-FQN violations) — 93 file-size soft
+openspec/changes/archive/2026-08-14-patch-set-apply-path/evaluation-1.md:101:- **Imports & Qualifiers [mechanical]**: clean — `check-scala-quality.mjs` found zero inline-FQN
+openspec/changes/archive/2026-08-14-patch-set-apply-path/skeptic-final-2.md:74:- `node scripts/check-scala-quality.mjs` → clean, zero inline-FQN violations (grepped explicitly);
+openspec/changes/archive/2026-08-14-patch-set-schema-protocol/evaluation-1.md:93:  `check-scala-quality.mjs`'s own `FQN_PREFIXES` list; the only matches are
+openspec/changes/archive/2026-08-14-patch-set-schema-protocol/evaluation-1.md:142:import. This is not a mechanical violation — `check-scala-quality.mjs`'s
+openspec/changes/archive/2026-08-14-patch-set-schema-protocol/evaluation-1.md:189:  mechanically enforced by `check-scala-quality.mjs`, so non-blocking).
+openspec/changes/archive/2026-08-14-patch-set-schema-protocol/skeptic-final-1.md:56:caught by `check-scala-quality.mjs`'s `FQN_PREFIXES` list, so correctly non-blocking.
+openspec/changes/archive/2026-08-16-agent-memory-store/evaluation-1.md:31:    (`node scripts/check-scala-quality.mjs`: clean).
+openspec/changes/archive/2026-08-16-agent-memory-store/evaluation-1.md:55:- `node scripts/check-scala-quality.mjs` → clean (no new inline-FQN violations; the two new spec
+openspec/changes/archive/2026-08-16-agent-memory-store/evaluation-2.md:57:- `node scripts/check-scala-quality.mjs` → clean (106 pre-existing, unrelated soft-budget
+openspec/changes/archive/2026-08-16-agent-memory-store/skeptic-final-1.md:87:- `node scripts/check-scala-quality.mjs` → clean; the only warnings are 106 pre-existing,
+openspec/changes/archive/2026-08-16-assert-pipeline-step/skeptic-final-2.md:88:- `node scripts/check-scala-quality.mjs`: clean (0 inline-FQN violations;
+openspec/changes/archive/2026-08-16-assert-pipeline-step/skeptic-final-2.md:140:check:schemas` clean, `node scripts/check-scala-quality.mjs` clean, `npm
+openspec/changes/archive/2026-08-16-assertion-fail-policy/evaluation-1.md:62:  scripts/check-scala-quality.mjs` → clean (no inline-FQN violations; 109 pre-existing soft file-size
+openspec/changes/archive/2026-08-16-assertion-fail-policy/skeptic-final-1.md:40:zero matches. Ran `node scripts/check-scala-quality.mjs` myself — exit 0, clean (109 pre-existing
+openspec/changes/archive/2026-08-16-assertion-fail-policy/skeptic-final-1.md:83:- `node scripts/check-scala-quality.mjs` → exit 0, clean.
+openspec/changes/archive/2026-08-16-pipeline-schema-drift-detection/evaluation-1.md:54:- `node scripts/check-scala-quality.mjs` (`npm run check:scala-quality`) → exit 0, "clean (113 soft warning(s))"
+openspec/changes/archive/2026-08-16-user-preference-store/evaluation-1.md:27:    `check-schema-drift.mjs`; `sbt test` passes (2871/2871); `check-scala-quality.mjs`
+openspec/changes/archive/2026-08-16-user-preference-store/evaluation-1.md:66:- `node scripts/check-scala-quality.mjs` → clean (0 FQN violations; only pre-existing,
+openspec/changes/archive/2026-08-16-user-preference-store/evaluation-1.md:76:  `check-scala-quality.mjs`); all new files use top-of-file imports.
+openspec/changes/archive/2026-08-16-user-preference-store/evaluation-1.md:95:  `check-scala-quality.mjs`'s own output, (b) extending this specific file rather than adding
+openspec/changes/archive/2026-08-16-user-preference-store/evaluation-1.md:165:  (design.md Decision 5) rather than an oversight, and `check-scala-quality.mjs` treats this
+openspec/changes/archive/2026-08-16-user-preference-store/skeptic-final-1.md:50:- `node scripts/check-scala-quality.mjs` → clean; only pre-existing file-size soft-budget
+openspec/changes/archive/2026-08-17-haiku-propose-worked-examples/evaluation-1.md:65:- `node scripts/check-scala-quality.mjs` — "Scala code-quality check: clean (118 soft warning(s))".
+openspec/changes/archive/2026-08-17-haiku-propose-worked-examples/skeptic-final-1.md:88:- `node scripts/check-scala-quality.mjs`: clean (118 soft warnings, all pre-existing test-file soft-budget
+openspec/changes/archive/2026-08-18-commandbar-mobile-touch-targets/evaluation-1.md:87:  `check-scala-quality.mjs` only scans `backend/src/{main,test}/scala` — there is no mechanical
+openspec/changes/archive/2026-08-19-assistant-connection-test-tool/evaluation-1.md:61:- `node scripts/check-scala-quality.mjs` (CONTRIBUTING.md's mechanical Imports & Qualifiers + file-size
+openspec/changes/archive/2026-08-19-assistant-connection-test-tool/skeptic-final-1.md:67:  - `node scripts/check-scala-quality.mjs`: clean, 123 pre-existing soft file-size warnings (same
+openspec/changes/archive/2026-08-19-proposal-apply-fail-safely/evaluation-1.md:85:  warnings by `check-scala-quality.mjs` (`process.exit(1)` never fires for file size — script header
+openspec/changes/archive/2026-08-20-db-fail-fast-cors-headers/skeptic-final-2.md:51:- `node scripts/check-scala-quality.mjs` → clean, exit 0 (128 pre-existing soft warnings,
+openspec/changes/archive/2026-08-21-close-type-check-gate/tasks.md:52:  - `scripts/check-scala-quality.mjs:3`, `scripts/concertino/setup-worktree.sh:44,290` — **EXEMPT.** Self-referential/infra comments about the hook ne
+openspec/changes/archive/2026-08-21-repair-malformed-canonical-specs/evaluation-1.md:279:  `check-schema-drift.mjs` nor `check-scala-quality.mjs` has one either; this matches the repo's
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/baseline/quality-deltas.md:72:`node scripts/check-scala-quality.mjs` after the uniform-collapse pass.
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/baseline/quality-deltas.md:216:Verified via `node scripts/check-scala-quality.mjs`.
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/design.md:123:references are invisible to `check-scala-quality.mjs`'s FQN rule.
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/design.md:229:switch to new-path keys. Plus `sbt test` green with identical test count, and `check-scala-quality.mjs`
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/design.md:322:  forbid both by name; `check-scala-quality.mjs` backstops the FQN half.
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/evaluation-1.md:143:does not warn (no `-Wunused` in `backend/build.sbt`), and `check-scala-quality.mjs`
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/skeptic-design-1.md:20:**Quality baseline.** `node scripts/check-scala-quality.mjs` → `clean (128 soft warning(s))`; independent
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/skeptic-design-1.md:93:- `check-scala-quality.mjs`'s FQN rule does not see them (relative, and it skips `import`/`package` lines).
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/skeptic-design-1.md:266:- **`check-scala-quality.mjs:30`** hardcodes
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/skeptic-design-2.md:16:**Quality baseline.** `node scripts/check-scala-quality.mjs` → `Scala code-quality check: clean (128 soft warning(s))`, exit
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/skeptic-design-3.md:27:`check-scala-quality.mjs` → `clean (128 soft warning(s))`, exit 0, `AGGREGATOR_FILES` pinned to the
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/skeptic-design-4.md:74:- Quality gate: `node scripts/check-scala-quality.mjs` → `Scala code-quality check: clean (128 soft warning(s))`, **exit 0**
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/skeptic-final-1.md:330:- `scripts/check-scala-quality.mjs:9` — the same stale example, in the header comment of the
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/tasks.md:10:- [x] Record `check-scala-quality.mjs` warned-file basenames (expect exactly 128) to `baseline/quality.txt`
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/ticket.md:21:- Quality baseline: `check-scala-quality.mjs` clean with exactly 128 soft warnings.
+openspec/changes/archive/2026-08-22-repackage-backend-domain-subpackages/workflow-state.md:188:       -Wunused, and check-scala-quality only detects INLINE FQNs. A genuine plan gap, not an
+openspec/changes/archive/2026-08-22-scope-archival-hygiene-rule/skeptic-design-2.md:138:`agent/`, `check-openspec-hygiene.mjs`, `check-scala-quality.mjs`, `check-schema-drift.mjs`,
+openspec/changes/archive/2026-08-22-segment-frontend-ui-directories/skeptic-final-1.md:245:   `check-scala-quality`, `check-schema-drift`, `check-spec-structure` — six `check-*.mjs` files,
+openspec/changes/archive/2026-08-25-core-rate-limiting-directive/evaluation-1.md:17:  - `node scripts/check-scala-quality.mjs` — clean (0 hard violations, 131 soft warnings, pre-existing baseline not attributable to this
+openspec/changes/archive/2026-08-25-core-rate-limiting-directive/evaluation-2.md:31:- `node scripts/check-scala-quality.mjs`: clean, same 131 pre-existing soft-warning baseline.
+openspec/changes/archive/2026-08-25-fix-large-numeric-round-trip/skeptic-final-1.md:12:- **Gates, run by me.** `check-scala-quality` clean (exit 0; no warning names the touched files), `check-openspec-hygiene` clean, `ch
+openspec/changes/archive/2026-08-25-panel-delete-modal-crash-guard/evaluation-1.md:37:- No inline FQNs, `check-scala-quality`/frontend equivalents pass via lint/typecheck gates.
+openspec/changes/archive/2026-08-26-audit-event-append-only-store/skeptic-final-1.md:129:- `node scripts/check-scala-quality.mjs` → `clean (132 soft warning(s))`; the only audit-related
+openspec/changes/archive/2026-08-26-audit-query-api-ui/skeptic-final-1.md:27:- `npx openspec validate audit-query-api-ui --strict` → valid; `check-openspec-hygiene.mjs` → clean; `check-spec-structure.mjs` → 329 specs, 0 
+openspec/changes/archive/2026-08-26-connector-credential-encryption/skeptic-final-2.md:13:   inline FQN of the flagged kind. `node scripts/check-scala-quality.mjs` →
+openspec/changes/archive/2026-08-26-instrument-audit-mutations/evaluation-1.md:54:- `node scripts/check-scala-quality.mjs` — clean; only pre-existing soft file-size warnings (the
+openspec/changes/archive/2026-08-26-instrument-audit-mutations/evaluation-2.md:55:- `node scripts/check-scala-quality.mjs` — clean; same pre-existing soft file-size warnings only
+openspec/changes/archive/2026-08-26-rest-request-templating/skeptic-final-2.md:69:**Other repo gates — re-run by me.** `node scripts/check-scala-quality.mjs` → *clean* (141
+openspec/changes/archive/2026-08-26-rest-source-connector-reference/evaluation-1.md:22:- `node scripts/check-scala-quality.mjs`: clean (only pre-existing informational file-size soft-warnings across the whole test tree, 
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/design.md:23:  absence, and `check-scala-quality.mjs`'s AST/text-pattern lint (already wired into
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/design.md:201:**4a. Import-graph lint (new, mirrors `check-scala-quality.mjs`'s approach for TS/JS).**
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/design.md:297:  provides today (repo-root `node`/`npm`, no new env vars) — identical to `check-scala-quality.mjs`'s
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/design.md:300:  code only, same as `check-scala-quality.mjs`.
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/design.md:307:  as `check-scala-quality.mjs`'s own AC required for its own first run).
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/evaluation-1.md:46:- No over-engineering: the mechanical-enforcement script is a straightforward, single-purpose import-graph + regex walk, consistent with t
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/proposal.md:43:  (mirroring `check-scala-quality.mjs`'s existing text/AST-pattern approach) scans the
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/skeptic-design-1.md:88:   already runs... identical to `check-scala-quality.mjs`'s existing wiring, which this mirrors
+openspec/changes/archive/2026-08-27-in-chat-credential-capture/skeptic-final-2.md:55:- `check-scala-quality` → "clean (143 soft warning(s))"
+openspec/changes/archive/2026-08-28-nested-json-row-flattening/skeptic-final-2.md:102:- `node scripts/check-scala-quality.mjs` → `clean (140 soft warning(s))`.
+openspec/changes/archive/2026-08-29-harden-step-config-decoders/evaluation-1.md:128:- `node scripts/check-scala-quality.mjs` → `clean (144 soft warning(s))` — all warnings are pre-existing file-size soft budgets on unrel
+openspec/changes/archive/2026-08-29-harden-step-config-decoders/evaluation-1.md:171:   import would do. This is **not** a gate failure — `check-scala-quality.mjs`
+openspec/changes/archive/2026-08-29-pipeline-output-schema-union/evaluation-1.md:35:- `node scripts/check-scala-quality.mjs` → `clean (142 soft warning(s))`, exit 0. All warnings are pre-existing file-size soft budgets.
+openspec/changes/archive/2026-08-30-reject-static-compute-expression/evaluation-1.md:20:- `node scripts/check-scala-quality.mjs` → `clean (144 soft warning(s))`, none introduced by this diff.
+openspec/changes/archive/2026-08-30-rls-guard-audit-connector-tables/evaluation-3.md:69:- `node scripts/check-scala-quality.mjs` — clean, exit 0 (146 pre-existing soft file-size warnings
+openspec/changes/archive/2026-08-30-rls-guard-audit-connector-tables/skeptic-final-1.md:72:- `node scripts/check-scala-quality.mjs` → `clean (146 soft warning(s))`, exit 0. All warnings are
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:1404:- `node scripts/check-scala-quality.mjs` — clean after fixing 2 inline-FQN violations this
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:1517:3. Re-run `node scripts/check-scala-quality.mjs`, `node scripts/check-schema-drift.mjs`,
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:1764:- `node scripts/check-scala-quality.mjs` — clean (one inline-FQN violation caught and fixed
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:1819:- `node scripts/check-scala-quality.mjs` — clean (139 pre-existing soft file-size warnings,
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:1907:- `node scripts/check-scala-quality.mjs` — clean (139 pre-existing soft file-size warnings,
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2001:- `node scripts/check-scala-quality.mjs` — clean (139 pre-existing soft file-size warnings,
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2157:- `node scripts/check-scala-quality.mjs` — clean (140 pre-existing soft file-size warnings, +1 vs.
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2265:inline FQN (`com.helio.domain.model.OutputKind.asString`) that `node scripts/check-scala-quality.mjs`
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2267:top-of-file import and using the bare name; re-ran `check-scala-quality.mjs` clean afterward (139
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2285:- `node scripts/check-scala-quality.mjs` — clean (139 pre-existing soft warnings, unchanged, 0 new
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2423:- `node scripts/check-scala-quality.mjs` — clean (140 soft warnings, +1 from cycle 22's 139 —
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2531:- `node scripts/check-scala-quality.mjs` — clean (139 soft warnings, same as cycle 23's post-fix
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2624:- `node scripts/check-scala-quality.mjs` — clean (0 soft warnings after fixing 2 inline-FQN
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2775:- `node scripts/check-scala-quality.mjs` — clean (131 soft warnings, down from cycle 25's 139 —
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:2906:- `node scripts/check-scala-quality.mjs` — clean (130 soft warnings, down from cycle 25's 131).
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:3234:- `node scripts/check-scala-quality.mjs` — exit 0, "clean (130 soft warning(s))" — same
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:3324:**6.3 re-run fresh:** `node scripts/check-scala-quality.mjs` — exit 0, "clean (130 soft
+openspec/changes/archive/2026-08-31-outputs-model-migration/execution-progress.md:3440:- `check-scala-quality.mjs`: clean (130 soft warnings, same as evaluation-1.md's baseline — no new
+openspec/changes/archive/2026-09-01-mcp-outputs-proposals-rewrite/execution-progress.md:513:- `node scripts/check-scala-quality.mjs` -- non-blocking soft warnings only.
+openspec/changes/archive/2026-09-01-mcp-outputs-proposals-rewrite/tasks.md:19:- [x] 3.1 Decompose `write.ts`/`helioApi.ts`/`context.ts` into resource-scoped modules as the rewrite proceeds (absorbs HEL-882/658/648); conf
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/evaluation-1.md:62:- `node scripts/check-scala-quality.mjs` → **clean** (134 pre-existing soft file-size
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/evaluation-2.md:94:- `node scripts/check-scala-quality.mjs` → **clean** (134 pre-existing soft warnings; none
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/evaluation-3.md:219:- `node scripts/check-scala-quality.mjs` → **clean** (134 pre-existing soft warnings; none in
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/evaluation-4.md:154:- `node scripts/check-scala-quality.mjs` → **clean** (134 pre-existing soft warnings; none in
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/evaluation-5.md:173:- `node scripts/check-scala-quality.mjs` → **clean** (134 pre-existing soft warnings; none in
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/evaluation-6.md:168:- `node scripts/check-scala-quality.mjs` → **clean** (134 pre-existing soft warnings; none in
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/evaluation-7.md:128:- `node scripts/check-scala-quality.mjs` → **clean** (136 soft warnings, all pre-existing
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:163:- `check-scala-quality.mjs`: clean (no new hard violations; `OutputRoutesSpec`
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:264:- `check-scala-quality.mjs`: clean, no new hard violations.
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:417:- `check-scala-quality.mjs`: clean, no new hard violations.
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:574:- `check-schema-drift.mjs`, `check-scala-quality.mjs`, `openspec validate`/`check:openspec`/
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:761:Gates run this cycle (fresh): `sbt compile` clean; `check-scala-quality.mjs` clean (4 inline-FQN
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:912:Gates run this cycle (fresh): `sbt compile` clean; `check-scala-quality.mjs` clean (no inline-FQN
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:943:Gates run this cycle (fresh): `sbt compile` clean; `check-scala-quality.mjs` clean; targeted spec
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:967:Gates run this cycle (fresh): `sbt compile` clean; `check-scala-quality.mjs` clean; targeted spec
+openspec/changes/archive/2026-09-01-output-routes-api-contracts/execution-progress.md:998:Gates run this cycle (fresh): `sbt compile` clean; `check-scala-quality.mjs` clean; targeted spec
+openspec/changes/archive/2026-09-03-audit-chained-step-test-topology/audit-report.md:437:- `node scripts/check-scala-quality.mjs`: `Scala code-quality check: clean
+openspec/changes/archive/2026-09-03-audit-chained-step-test-topology/evaluation-1.md:44:- `node scripts/check-scala-quality.mjs` — `Scala code-quality check: clean
+openspec/changes/archive/2026-09-03-audit-chained-step-test-topology/skeptic-final-2.md:91:- `node scripts/check-scala-quality.mjs`: `Scala code-quality check: clean
+openspec/changes/archive/2026-09-04-infer-nullability-from-absence/evaluation-1.md:46:- `node scripts/check-scala-quality.mjs` → clean (149 pre-existing soft file-size warnings, none on changed files).
+openspec/changes/archive/2026-09-04-infer-nullability-from-absence/skeptic-final-1.md:94:- `node scripts/check-scala-quality.mjs` → clean (soft warnings only, all pre-existing).
+openspec/changes/archive/2026-09-04-preserve-repeated-query-params/evaluation-1.md:18:  including `check-scala-quality.mjs`, `check-schema-drift.mjs`, `check-openspec-hygiene.mjs`.
+openspec/changes/archive/2026-09-04-preserve-repeated-query-params/evaluation-1.md:66:- `node scripts/check-scala-quality.mjs` → clean; `check-schema-drift.mjs` → 0;
+openspec/changes/archive/2026-09-04-preserve-repeated-query-params/evaluation-2.md:74:- `node scripts/check-schema-drift.mjs` → 0; `node scripts/check-scala-quality.mjs` → clean
+openspec/changes/archive/2026-09-04-preserve-repeated-query-params/skeptic-final-1.md:48:`node scripts/check-scala-quality.mjs` → clean. All pre-commit gates pass in the tree as
+openspec/changes/archive/2026-09-04-preserve-repeated-query-params/skeptic-final-2.md:47:sync), `node scripts/check-scala-quality.mjs` rc=0 (clean, soft warnings only). Every pre-commit
+openspec/changes/archive/2026-09-04-preserve-repeated-query-params/tasks.md:110:      enforced by `check-scala-quality.mjs`). The original two-line/no-import fence existed
+openspec/changes/archive/2026-09-04-preview-lane-aware-path/evaluation-1.md:49:- `node scripts/check-scala-quality.mjs` → clean (soft size warnings only, all pre-existing).
+openspec/changes/archive/2026-09-04-url-backed-sources-refetch/evaluation-1.md:21:- `node ./scripts/check-scala-quality.mjs` — clean; only pre-existing soft (>250-line) file-size warnings, including the new `InProcessPip
+openspec/changes/archive/2026-09-04-url-backed-sources-refetch/evaluation-1.md:24:- Pre-commit-bypass (`-n`) assessment: the executor bypassed the hook because this worktree has no `node_modules` (JS/TS toolchain absent)
+openspec/changes/archive/2026-09-04-url-backed-sources-refetch/evaluation-1.md:48:- `InProcessPipelineEngineUrlRefetchSpec.scala` is 309 lines, over the repo's 250-line soft budget (flagged by `check-scala-quality.mjs` a
+openspec/changes/archive/2026-09-05-delete-source-conflict-409/skeptic-final-1.md:59:- `node scripts/check-scala-quality.mjs` → clean (156 soft warnings, all pre-existing size nits).
+openspec/changes/archive/2026-09-05-guard-previewoutputs-closure-slice/skeptic-final-1.md:59:- `node scripts/check-scala-quality.mjs` → `clean (156 soft warning(s))`.
+openspec/changes/archive/2026-09-05-sortstep-total-order/skeptic-final-3.md:63:- `node scripts/check-scala-quality.mjs` → `Scala code-quality check: clean (156 soft warning(s))` (all pre-existing test-file line-budget wa
+openspec/changes/archive/2026-09-06-share-link-token-management/skeptic-final-1.md:150:   clean, `check-scala-quality.mjs` clean.
+openspec/changes/archive/2026-09-08-bounded-map-aware-json-flattening/evaluation-1.md:66:- `node scripts/check-scala-quality.mjs`: exit 0, "clean (161 soft warning(s))" — reproduces. I checked what this gate
+openspec/changes/archive/2026-09-08-bounded-map-aware-json-flattening/evaluation-1.md:213:  `scala.collection.` is not in `check-scala-quality.mjs`'s `FQN_PREFIXES`, so the gate does not catch it, but
+openspec/changes/archive/2026-09-08-bounded-map-aware-json-flattening/evaluation-2.md:25:- `node scripts/check-scala-quality.mjs`: exit 0, "clean (161 soft warning(s))" — reproduces.
+openspec/changes/archive/2026-09-08-bounded-map-aware-json-flattening/skeptic-final-1.md:19:- `node scripts/check-scala-quality.mjs` → exit 0, "clean (161 soft warning(s))"; `check-openspec-hygiene.mjs` clean.
+openspec/changes/archive/2026-09-11-cleanup-test-temp-dir-leaks/design.md:11:`scripts/check-scala-quality.mjs` (registered as `npm run check:scala-quality`, called from
+openspec/changes/archive/2026-09-11-cleanup-test-temp-dir-leaks/design.md:71:4. **Guard**: `scripts/check-test-temp-dir-hygiene.mjs`, following `check-scala-quality.mjs`'s
+openspec/changes/archive/2026-09-11-cleanup-test-temp-dir-leaks/design.md:115:  the explicit reviewed-comment escape hatch, mirroring `check-scala-quality.mjs`'s existing
+openspec/changes/archive/2026-09-11-cleanup-test-temp-dir-leaks/design.md:140:  like `check-scala-quality.mjs` already does in a worktree today.
+openspec/changes/archive/2026-09-11-cleanup-test-temp-dir-leaks/skeptic-design-1.md:31:- **Wiring precedent verified**: `check-scala-quality.mjs` read in full; `.husky/pre-commit` (18 steps) and `ci.yml` read; `ci-comple
+openspec/changes/archive/2026-09-11-cleanup-test-temp-dir-leaks/skeptic-design-2.md:74:- **Wiring target** (re-checked rather than inherited): `check-scala-quality.mjs` exists and is
+openspec/changes/archive/2026-09-11-enforce-precommit-checks-ci/skeptic-design-1.md:10:- By underlying script path: `grep -rn "check-repo-integrity\|check-scala-quality\|check-schema-drift\|check-spec-structure" .github/
+openspec/changes/archive/2026-09-11-enforce-precommit-checks-ci/skeptic-design-3.md:32:  underlying script paths (`check-repo-integrity.mjs`, `check-scala-quality.mjs`,
+openspec/changes/archive/2026-09-11-enforce-precommit-checks-ci/ticket.md:10:| `check:scala-quality` | `scripts/check-scala-quality.mjs` |
+openspec/changes/archive/2026-09-12-delete-dead-validate-metric-name/evaluation-1.md:27:- `node scripts/check-scala-quality.mjs` (the line-number-sensitive CI check the ticket calls out): ran clean — "Scala code-quality 
+openspec/changes/archive/2026-09-13-migration-b-op-check-four-ops/evaluation-1.md:55:- `node scripts/check-scala-quality.mjs`: clean, 164 pre-existing soft (file-size) warnings only;
+openspec/changes/archive/2026-09-13-upsertsource-config-validation-spec/evaluation-1.md:40:- `node scripts/check-scala-quality.mjs` — clean (pre-existing soft warnings elsewhere in the
+openspec/changes/archive/2026-09-13-upsertsource-config-validation-spec/skeptic-final-1.md:14:- `check-scala-quality.mjs`: clean. It does not check for inline FQNs.
+openspec/changes/archive/2026-09-15-analyzewithai-pipeline-step/evaluation-1.md:42:- `node scripts/check-scala-quality.mjs` — clean (170 pre-existing soft warnings, none in new
+openspec/changes/archive/2026-09-15-gate-ai-steps-tier-limits/design.md:140:(`.github/workflows/ci.yml:149`), and `scripts/check-scala-quality.mjs` has no exhaustivity rule
+openspec/changes/archive/2026-09-15-gate-ai-steps-tier-limits/skeptic-design-4.md:104:   - `scripts/check-scala-quality.mjs` has no exhaustivity rule (its own header says its extra
+openspec/changes/archive/2026-09-15-gate-ai-steps-tier-limits/skeptic-design-5.md:31:- `scripts/check-scala-quality.mjs` has no exhaustivity rule (its only `match` hits are its own
+openspec/changes/archive/2026-09-22-move-ai-email-under-infrastructure/skeptic-final-1.md:63:  `node scripts/check-scala-quality.mjs`, `node scripts/check-repo-integrity.mjs`,
+openspec/changes/archive/2026-09-22-move-health-routes-to-root/evaluation-1.md:32:- `node backend/scripts/check-scala-quality.mjs` (the mechanical Imports & Qualifiers enforcement CONTRIBUTING.md §"Imports & Qualifiers" 
+openspec/changes/archive/2026-09-29-pipeline-guard-flake-repro/evaluation-1.md:87:- `node scripts/check-scala-quality.mjs` — clean (188 pre-existing soft warnings unrelated to
+openspec/changes/archive/2026-09-29-pipeline-guard-flake-repro/skeptic-final-1.md:74:7. **Gates**: `node scripts/check-scala-quality.mjs` — clean, 188 pre-existing soft
+openspec/changes/archive/2026-09-30-output-provenance-read/evaluation-1.md:32:- Consider extending check-scala-quality to flag inline `java.`/`scala.` FQNs (separate ticket).
+openspec/changes/archive/2026-09-30-zero-to-dashboard-first-run/evaluation-1.md:9:- `check-scala-quality`, `check-tokens`, `check-schema-drift`, `check-openspec-hygiene`: all clean. No inline FQNs, TODO/FIXME or `any` in
+openspec/changes/archive/2026-10-06-audit-wall-clock-spec-races/evaluation-1.md:33:- `node scripts/check-scala-quality.mjs`: "clean". Soft file-size warnings only, none new from this diff, and there are no inline-FQN hit
+openspec/changes/archive/2026-10-06-rootid-step-create-placement/evaluation-1.md:44:1. **CONTRIBUTING.md "Imports & Qualifiers" violation (inline FQN).** `backend/src/main/scala/com/helio/services/pipelines/PipelineServi
+openspec/changes/archive/2026-10-06-rotate-credential-await-delete/evaluation-1.md:12:- node scripts/check-scala-quality.mjs: clean. 
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/design.md:3:`scripts/check-scala-quality.mjs` builds `fqnLineRegex = (<prefix>|...)\w` from `FQN_PREFIXES` and runs on every
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/design.md:49:**D4. Selftest and wiring.** Add `scripts/check-scala-quality.selftest.mjs`, in the same record/pass/fail style as
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/design.md:58:`package.json`: `check:scala-quality` becomes `node scripts/check-scala-quality.selftest.mjs && node
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/design.md:59:scripts/check-scala-quality.mjs`, and a `check:scala-quality:selftest` alias is added. The hook and CI already run
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/design.md:107:- **What does it execute?** `node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs`. The
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/proposal.md:11:- `scripts/check-scala-quality.mjs`: the FQN prefix list gains `java.sql.`, `java.time.`, `java.util.` and
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/proposal.md:15:- A new selftest, `scripts/check-scala-quality.selftest.mjs`, runs as part of `npm run check:scala-quality`, so the
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/proposal.md:35:`scripts/check-scala-quality.mjs`, a new selftest, `package.json` (scripts), and about 60 backend Scala files (imports
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/skeptic-design-1.md:9:- **AC2 dead-prefix premise is true.** `scripts/check-scala-quality.mjs:38-39,55`: the regex is `(<prefix>)\w`, and in
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/skeptic-design-2.md:13:- **AC2 premise.** `scripts/check-scala-quality.mjs:38-39,55`: the regex is `(<prefix>)\w`, so `java.util.UUID` and
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/skeptic-final-1.md:10:- **AC1 (prefixes):** `scripts/check-scala-quality.mjs:33-47` adds `java.sql.`, `java.time.`, `java.util.` and
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/skeptic-final-1.md:83:  `node <symlink-to-worktree>/scripts/check-scala-quality.mjs <red-root>` and got exit 0 with no output at all.
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/tasks.md:20:- [x] 2.3 Add `scripts/check-scala-quality.selftest.mjs` covering every D4 case, a `'"'` char-literal pin, and one spawn of the real CLI against a r
+openspec/changes/archive/2026-10-06-scala-fqn-java-packages/ticket.md:22:- AC1: extend `scripts/check-scala-quality.mjs` to cover `java.sql.`, `java.time.`, `java.util.` and `scala.annotation.`
+openspec/changes/archive/2026-10-06-split-patchset-undo-spec/skeptic-design-1.md:12:- Hygiene: `scripts/check-test-temp-dir-hygiene.mjs` only flags raw `Files.createTempDirectory` etc. The fixture uses `newTempDir`, so n
+openspec/changes/archive/2026-10-06-split-patchset-undo-spec/skeptic-design-3.md:34:- **No hook will reformat the header.** There is no scalafmt config (`.scalafmt.conf` is absent). `check-scala-quality.mjs` only warns o
+openspec/changes/archive/2026-10-06-split-patchset-undo-spec/skeptic-design-3.md:42:- **New files will exceed the warn threshold.** The Panel/Dashboard file (test region about 200 lines plus imports and subject) will lik
+openspec/changes/archive/2026-10-06-split-public-dashboard-routes/design.md:84:- [Entry file near the 250-line soft budget] → the soft limit is a warning only (`check-scala-quality.mjs`); the
+openspec/changes/archive/2026-10-06-split-public-dashboard-routes/evaluation-1.md:35:- `node scripts/check-scala-quality.mjs` is clean. It reports no inline-FQN violations and no size warnings for any
+openspec/changes/archive/2026-10-06-split-public-dashboard-routes/evaluation-2.md:37:  - `node scripts/check-scala-quality.mjs` is clean.
+openspec/changes/archive/2026-10-06-split-public-dashboard-routes/skeptic-design-1.md:21:- **Quality script** (`scripts/check-scala-quality.mjs`): only the inline-FQN rule is hard. The 250-line limit is a soft
+openspec/changes/archive/2026-10-06-split-public-dashboard-routes/skeptic-design-2.md:47:- **Quality and hooks.** `scripts/check-scala-quality.mjs` has one hard rule, inline FQNs. The 250-line limit is a soft
+openspec/changes/archive/2026-10-06-split-public-dashboard-routes/skeptic-final-1.md:38:- **Quality gate:** `node scripts/check-scala-quality.mjs` exited 0 ("clean"). None of the touched files is in the size warnings.
+openspec/changes/archive/2026-10-06-split-public-dashboard-routes/tasks.md:20:- [x] 2.6 Reduce `PublicDashboardRoutes` to constructor + module wiring + the unchanged directive tree delegating to modules; `node scripts/ch
+openspec/changes/archive/2026-10-06-split-scheduler-service-spec/skeptic-design-2.md:25:- **Pre-commit compatibility:** `check-scala-quality.mjs` hard-fails only on inline FQNs. The 250-line limit is a soft warning, and 
+openspec/changes/archive/2026-10-07-history-payloads-toggle/evaluation-1.md:62:- **The committed tree passes the check.** I ran the script in a throwaway detached worktree at exactly d44dbac1e, which has no `e2e-evidence
+openspec/changes/archive/2026-10-07-pipeline-run-terminal-sse-gaps/skeptic-design-1.md:33:- **C1 (minimal diff).** The edits are local: move one line, and wrap one call in about eight lines. `check-scala-quality.mjs`'s 2
+openspec/changes/archive/2026-10-07-rollup-spec-bf-email-collision/evaluation-1.md:17:- `node scripts/check-scala-quality.mjs` is clean. It reports only pre-existing soft warnings, none for this file.
+openspec/changes/archive/2026-10-08-compute-numeric-functions/evaluation-1.md:38:- `node scripts/check-scala-quality.mjs`: clean (soft warnings only).
+openspec/changes/archive/2026-10-08-compute-numeric-functions/evaluation-2.md:23:- `node scripts/check-scala-quality.mjs`: clean (soft warnings only).
+openspec/changes/archive/2026-10-08-migrate-v94-dead-output-keys/evaluation-1.md:47:- `node scripts/check-scala-quality.mjs`: clean (soft size warnings only).
+openspec/changes/archive/2026-10-08-migrate-v94-dead-output-keys/evaluation-2.md:21:- `node scripts/check-scala-quality.mjs`: clean.
+openspec/changes/archive/2026-10-08-panelkind-scaladoc-drift-surface/evaluation-1.md:38:- `node scripts/check-scala-quality.mjs`: clean, exit 0. Panel.scala is 151 lines, under the 250 soft budget.
+openspec/changes/archive/2026-10-08-panelkind-scaladoc-drift-surface/evaluation-2.md:21:- `node scripts/check-scala-quality.mjs`: clean.
+openspec/changes/archive/2026-10-08-rollup-spec-clock-independent/evaluation-1.md:18:- `node scripts/check-scala-quality.mjs`: "clean". It is blind to the violation below because it blanks string literals before matching
+openspec/changes/archive/2026-10-08-rollup-spec-clock-independent/evaluation-1.md:45:- Worth a separate ticket: `scripts/check-scala-quality.mjs` blanks string literals before matching FQNs, so any FQN inside `s"${...}"`
+openspec/changes/archive/2026-10-08-rollup-spec-clock-independent/evaluation-2.md:12:- `node scripts/check-scala-quality.mjs`: clean.
+openspec/changes/archive/2026-10-08-rollup-spec-clock-independent/evaluation-2.md:28:  - Open a follow-up ticket: `scripts/check-scala-quality.mjs` cannot see an FQN inside `s"${...}"` interpolation.
+openspec/changes/archive/2026-10-08-rollup-spec-clock-independent/skeptic-final-1.md:35:  - `node scripts/check-scala-quality.mjs`: "clean", exit 0. It reported soft size warnings only, none of them new.
+openspec/changes/archive/2026-10-08-split-dashboard-service/design.md:90:(d) `javap -public` diff per D1: filtered (`\$anonfun\$` removed) empty; unfiltered differs only in `$anonfun$` lines. (e) `node scripts/check-scal
+openspec/changes/archive/2026-10-08-split-dashboard-service/evaluation-1.md:9:  - `DashboardService.scala` has 291 newline-terminated lines. `check-scala-quality` reports 292 because it counts `text.split("\n").length` (
+openspec/changes/archive/2026-10-08-split-dashboard-service/evaluation-1.md:67:6. **`node scripts/check-scala-quality.mjs`.** Clean, with soft warnings only. `DashboardService.scala` gets a warning at 292 by the checker'
+openspec/changes/archive/2026-10-08-split-dashboard-service/skeptic-design-1.md:34:- D7(e): `check-scala-quality.mjs` applies a 250-line soft budget (line 70). `DashboardService.scala` at about 288 will raise a soft warn
+openspec/changes/archive/2026-10-08-split-dashboard-service/skeptic-design-2.md:35:- `check-scala-quality.mjs`'s 250-line soft budget will warn on a ~288-line `DashboardService.scala`. Expected; not a failure (carried fr
+openspec/changes/archive/2026-10-08-split-dashboard-service/skeptic-final-1.md:32:  - `node scripts/check-scala-quality.mjs` exited 0, with soft warnings only. DashboardService.scala is 292 by the checker's split-count.
+openspec/changes/archive/2026-10-08-split-dashboard-service/tasks.md:20:- [x] 2.4 `DashboardService.scala` <= 300 lines (else D8 measured floor, < 400), every new file <= 250; `node scripts/check-scala-quality.mjs` passe
+openspec/changes/archive/2026-10-08-split-dashboard-service/test-count-evidence.md:70:`node scripts/check-scala-quality.mjs`: clean (soft warnings only on pre-existing files; see below for DashboardService.scala). No inl
+openspec/changes/archive/2026-10-08-split-panel-service/design.md:105:(d) `node scripts/check-scala-quality.mjs` passes; new files grepped by eye for inline FQNs inside `s"${...}"`
+openspec/changes/archive/2026-10-08-split-panel-service/evaluation-1.md:9:- AC1 (size): PanelService.scala is 320 newline-terminated lines (`wc -l`); `check-scala-quality.mjs` reports 321
+openspec/changes/archive/2026-10-08-split-panel-service/evaluation-1.md:44:- `node scripts/check-scala-quality.mjs`: "clean (214 soft warning(s))". The only new-file-related soft warning is
+openspec/changes/archive/2026-10-08-split-panel-service/skeptic-design-1.md:22:- **CONTRIBUTING / quality script:** CONTRIBUTING.md:24 and :236 say the 250 soft budget is informational, and `scripts/check-scala-quality.m
+openspec/changes/archive/2026-10-08-split-panel-service/skeptic-final-1.md:53:- **No inline FQNs**: `node scripts/check-scala-quality.mjs` exits 0 ("clean"). I grepped every `${...}` in the touched
+openspec/changes/archive/2026-10-08-split-panel-service/tasks.md:22:- [x] 2.7 `PanelService.scala` <= 300 lines (else D8 measured floor, still < 400)  -- D8 floor 321, see test-count-evidence.md, every new file <= 250; `
+openspec/changes/archive/2026-10-08-split-panel-service/test-count-evidence.md:84:`node scripts/check-scala-quality.mjs`: exit 0, "clean (214 soft warning(s))" (baseline soft warnings: PanelService 709 lines -> 321 lines
+openspec/changes/archive/2026-10-08-split-pipeline-run-service/evaluation-1.md:19:- AC6 (no inline FQNs): `check-scala-quality.mjs` exits 0. A grep for dotted package paths outside `import`/`package`
+openspec/changes/archive/2026-10-08-split-pipeline-run-service/evaluation-1.md:40:- `node scripts/check-scala-quality.mjs`: exit 0 ("clean", soft warnings only).
+openspec/changes/archive/2026-10-08-split-pipeline-run-service/skeptic-design-1.md:122:  accepted in D1, and the soft-budget warning from `check-scala-quality.mjs` is non-fatal.
+openspec/changes/archive/2026-10-08-split-pipeline-run-service/skeptic-design-2.md:68:  - `check-scala-quality.mjs`: the only hard rule is inline FQNs. File size is a soft warning, and there is no method-length
+openspec/changes/archive/2026-10-08-split-pipeline-run-service/skeptic-final-1.md:53:- **C4 / AC "no inline FQNs":** `node scripts/check-scala-quality.mjs` reports `clean (216 soft warning(s))`. A grep for `${…com./scala
+openspec/changes/archive/2026-10-08-split-pipeline-run-service/tasks.md:24:- [x] 2.6 Reduce `PipelineRunService` to D1: constructor, kept members, D4 wiring, one-line delegations; `node scripts/check-scala-quality.mjs` p
+openspec/changes/archive/2026-10-08-validate-output-config-keys/evaluation-1.md:20:| `check-scala-quality.mjs` | clean (soft warnings only) |
+openspec/changes/archive/2026-10-08-validate-output-config-keys/evaluation-1.md:56:- Imports/qualifiers: no inline FQNs, and check-scala-quality is clean. File sizes: `OutputConfigValidation.scala` is 157 lines. OutputSe
+openspec/changes/archive/2026-10-09-compute-expression-coalesce/evaluation-1.md:40:- `node scripts/check-scala-quality.mjs`: clean (soft size warnings only, informational per CONTRIBUTING.md:236).
+openspec/changes/archive/2026-10-09-move-pipeline-preview-out/evaluation-1.md:41:- `node scripts/check-scala-quality.mjs`: clean (soft warnings only; PipelineRunPreview.scala at 298 lines is above the
+openspec/changes/archive/2026-10-09-split-expression-evaluator/evaluation-1.md:23:- `node scripts/check-scala-quality.mjs`: clean (soft warnings only, none in the changed files).
+openspec/changes/archive/2026-10-09-split-expression-evaluator/skeptic-final-1.md:89:- `node scripts/check-scala-quality.mjs`: clean, with soft warnings only.
+openspec/changes/archive/2026-10-09-split-expression-evaluator/tasks.md:23:- [x] 2.4 Reduce `ExpressionEvaluator.scala` to D1 with named imports; `node scripts/check-scala-quality.mjs` passes; inline-FQN grep (incl. insi
+openspec/changes/archive/2026-10-09-split-model-appearance-types/design.md:92:(d) `node scripts/check-scala-quality.mjs` passes, and every `s"...${...}"` in the new files is checked by eye for inline
+openspec/changes/archive/2026-10-09-split-model-appearance-types/evaluation-1.md:20:- AC3 (no inline FQNs): `node scripts/check-scala-quality.mjs` reports clean (exit 0). I read all six `${...}` interpolations in
+openspec/changes/archive/2026-10-09-split-model-appearance-types/skeptic-design-2.md:17:- **Path-coupled tooling:** `scripts/check-schema-drift.mjs:27` and the two `canonical*DriftGuard.test.ts` read model.scala only for
+openspec/changes/archive/2026-10-09-split-model-appearance-types/skeptic-final-1.md:45:- **AC3, no inline FQNs:** `node scripts/check-scala-quality.mjs` reports clean (exit 0). I read the six `${...}` interpolations in
+openspec/changes/archive/2026-10-09-split-model-appearance-types/tasks.md:24:- [x] 2.4 Update `domain/model/README.md`'s file list to the full current set; `node scripts/check-scala-quality.mjs` passes; interpolations ey
+openspec/changes/archive/2026-10-09-split-pipeline-analyze-service/skeptic-design-1.md:44:- **Guard scope**: `scripts/check-scala-quality.mjs` walks the whole tree. `scala.util.` is not in `FQN_PREFIXES`, so
+openspec/changes/archive/2026-10-09-split-pipeline-analyze-service/skeptic-design-2.md:50:- **Guard**: `scripts/check-scala-quality.mjs` has no line-length rule and no `scala.util.` prefix. The 250-line limit
+openspec/changes/archive/2026-10-09-split-pipeline-analyze-service/skeptic-final-1.md:47:- **Gates.** `node scripts/check-scala-quality.mjs` reports clean, exit 0 (soft warnings only).
+openspec/changes/archive/2026-10-09-split-pipeline-analyze-service/tasks.md:23:- [x] 2.4 Reduce `PipelineAnalyzeService.scala` to D1 (kept members, `stepConfigProblem` delegation, `inferOutputSchema` forwarder, named imp
+openspec/changes/archive/2026-10-09-test-env-secret-allowlist/skeptic-design-2.md:25:  - The `check-scala-quality.mjs` scan skips `package` lines, and I found no rule against the default package.
+openspec/changes/archive/2026-10-10-cast-float-timestamp-runtime/evaluation-1.md:11:- `node scripts/check-scala-quality.mjs`: clean (soft warnings only, all pre-existing).
+openspec/changes/archive/2026-10-10-cast-float-timestamp-runtime/evaluation-2.md:21:- **Code quality:** `node scripts/check-scala-quality.mjs` reports clean.
+openspec/changes/archive/2026-10-10-embedded-postgres-port-race-guard/proof/4.3-repo-checks.txt:2:> node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-10-10-embedded-postgres-port-race-guard/proof/4.3-repo-checks.txt:4:check-scala-quality selftest: 26 passed
+openspec/changes/archive/2026-10-10-embedded-postgres-port-race-guard/proof/4.3-repo-checks.txt:27:> node scripts/check-scala-quality.selftest.mjs
+openspec/changes/archive/2026-10-10-embedded-postgres-port-race-guard/proof/4.3-repo-checks.txt:29:check-scala-quality selftest: 26 passed
+openspec/changes/archive/2026-10-10-embedded-postgres-port-race-guard/skeptic-design-1.md:16:- **Repo-check compatibility.** No `.scalafmt.conf` exists. `check-scala-quality.mjs` enforces inline-FQN and file-size rules, 
+openspec/changes/archive/2026-10-10-embedded-postgres-port-race-guard/skeptic-design-5.md:52:  - `check-scala-quality.mjs` has no line-length rule, and its 250-line budget is a soft warning only.
+openspec/changes/archive/2026-10-10-split-pipeline-service/skeptic-design-3.md:41:  - `check-scala-quality.mjs`: file size is a soft warning only, and the FQN rule is enforced on pre-commit.
+openspec/changes/archive/2026-10-11-align-patch-set-target-kinds/evaluation-1.md:24:- `node scripts/check-schema-drift.mjs`: in sync, 14 assistant-tool surfaces checked. `node scripts/check-scala-quality.mjs`: exit 0 (bu
+openspec/changes/archive/2026-10-11-align-patch-set-target-kinds/evaluation-1.md:76:- Follow-up candidate, not this ticket: `scripts/check-scala-quality.mjs` blanks whole string literals, including `s"${...}"` interpolat
+openspec/changes/archive/2026-10-11-align-patch-set-target-kinds/evaluation-2.md:37:- `node scripts/check-scala-quality.mjs`: exit 0.
+openspec/changes/archive/2026-10-11-align-patch-set-target-kinds/evaluation-2.md:61:- This is a carry-over from cycle 1 and a follow-up candidate for a separate ticket. `scripts/check-scala-quality.mjs` blanks `s"${...}"
+openspec/changes/archive/2026-10-11-align-patch-set-target-kinds/skeptic-final-1.md:72:- Evaluation-2 carry-over: `check-scala-quality.mjs` does not scan `s"${...}"` interpolation bodies for inline FQNs. This is a follow
+openspec/changes/archive/2026-10-11-fix-retention-spec-signal-race/evaluation-1.md:22:- AC4: test-only diff, minimal, no inline FQNs (`check-scala-quality.mjs`: clean), and `[hel1468-guard]` is visible
+openspec/changes/archive/2026-10-11-fix-retention-spec-signal-race/evaluation-1.md:35:- `npm run check:scala-quality` (node scripts/check-scala-quality.mjs): clean, with only pre-existing soft warnings.
+openspec/changes/archive/2026-10-13-embedded-pg-guard-lexer-followups/design.md:10:- `scripts/check-scala-quality.mjs` SOFT_BUDGET = 250 lines.
+openspec/changes/archive/2026-10-13-embedded-pg-guard-lexer-followups/skeptic-design-1.md:8:- **Context claims in design.md:** confirmed. `EmbeddedPostgresStartGuardSpec.scala` is 401 lines. `string()` at :79-95 pairs `\
+openspec/changes/archive/2026-10-13-embedded-pg-guard-lexer-followups/skeptic-final-1.md:30:  - File sizes (`wc -l`): Lexer 111, LexerSpec 106, StartGuard 144, StartGuardSpec 124. All are under 250, and `scripts/check-sc
+openspec/changes/archive/2026-10-13-embedded-pg-guard-lexer-followups/tasks.md:26:- [x] 4.2 Run `node scripts/check-scala-quality.mjs` and the test temp-dir hygiene check; both pass
+openspec/changes/archive/2026-10-13-preview-covers-every-step-kind/evaluation-1.md:39:2. **Inline FQNs in the guard spec**, against the CONTRIBUTING.md:70 rule "never inline a fully-qualified name when an `import` would 
+openspec/changes/archive/2026-10-13-return-layout-version-on-placement/evaluation-1.md:47:- `node scripts/check-scala-quality.mjs`: clean. `npm run check:openspec`: clean.
+openspec/changes/archive/2026-10-14-guard-recovery-sibling-settle/skeptic-design-1.md:54:- **File budget.** `scripts/check-scala-quality.mjs:70` sets a soft budget of 250 lines. The base is 220 lines and the
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/evaluation-1.md:29:- `node scripts/check-scala-quality.mjs`: clean (soft warnings only, incl. `LateFinisherRunSpec.scala is 499 lines`,
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/evaluation-1.md:59:  file already imports `scala.util.Try` at :34. (Not caught by `check-scala-quality.mjs` because `scala.util.` is not in
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/evaluation-2.md:39:- `check-scala-quality.mjs`: clean. None of the LateFinisher* files is flagged any more. The only touched file still
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/evidence.md:53:`node scripts/check-scala-quality.mjs`: "Scala code-quality check: clean (250 soft warning(s))". The 250-line budget is SOFT and
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/evidence.md:80:check-scala-quality: clean; check-openspec-hygiene: "openspec/ is clean".
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/evidence.md:106:- No production logic changed since the cycle-1 full `testFull` (comments, wrapping, named arguments only); `check-scala-quality.mjs` and
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/skeptic-design-2.md:45:  - The test-file budget is now task 1.3a. `check-scala-quality.mjs` treats the 250-line budget as a soft warning
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/skeptic-final-1.md:57:- **Quality gate:** `check-scala-quality.mjs` reports "clean (249 soft warning(s))".
+openspec/changes/archive/2026-10-14-late-delete-after-won-succeeds/tasks.md:9:- [x] 1.3a Check the test-file size budget in CONTRIBUTING.md / check-scala-quality.mjs for `LateFinisherRunSpec.scala` (already 387 lines); i
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/design.md:3:`scripts/check-scala-quality.mjs` `scanScalaText` is line-based. Per non-exempt line it pre-filters with `fqnLineRegex`,
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/design.md:6:splice code is blanked with the text. `scripts/check-scala-quality.selftest.mjs` drives `scanScalaText` with red/green
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/design.md:71:`scripts/check-scala-quality.mjs` and `scripts/check-scala-quality.selftest.mjs` (plus the new `scripts/scala-code-only.mjs` they import) 
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/design.md:73:- **What does it execute?** `npm run check:scala-quality` runs `node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-1.md:9:- **AC1 (splices are scanned, plain text is ignored, nested braces work).** `codeOnly` in `scripts/check-scala-quality.mjs` handles t
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-1.md:16:- **AC3 (red first).** I reproduced this myself. I ran the new selftest against the base guard (`git show 609e62b6d:scripts/check-sc
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-1.md:17:  scratch copy. Result: `check-scala-quality selftest: 12 failed, 49 passed`, exit=1. The failures included the core cases `flags a 
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-1.md:44:  `check-scala-quality selftest: 61 passed`, then `Scala code-quality check: clean (250 soft warning(s))`, exit=0. The counts are no
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-1.md:65:- `scripts/check-scala-quality.mjs` is now 252 lines, up from 180, just over the ~250 soft budget in CONTRIBUTING.md:24. If it grows
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-2.md:11:- I extracted the body of base `scanScalaText` from `git show 609e62b6d:scripts/check-scala-quality.mjs` and the body of HEAD `scanB
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-2.md:36:**Gate.** `npm run check:scala-quality`, run in this worktree, printed `check-scala-quality selftest: 89 passed`, then `Scala code-q
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-2.md:111:2. **Make the C1 pin failable.** In `scripts/check-scala-quality.selftest.mjs`, near the `pass2Silent` block, add a pass-2-level re
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-3.md:3:Reviewed HEAD `f843a9d331d840b57c1df63fdc5fdb3d81a1a3a5` against base `609e62b6d917243355a179fa8a26318c04898c27`, with the base resol
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/evaluation-3.md:27:- **Gate.** `npm run check:scala-quality` was run from `/home/matt/Development/helio/.claude/worktrees/task/scala-guard-interpolatio
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/proposal.md:32:`scripts/check-scala-quality.mjs`, `scripts/check-scala-quality.selftest.mjs`, possibly Scala sources with newly found
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-design-1.md:8:- **The design's Context matches the live guard.** In `scripts/check-scala-quality.mjs`, `scanScalaText` blanks every literal wit
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-design-1.md:13:- **No baseline exists** (`grep baseline scripts/check-scala-quality.mjs` → no hits). Decision 9 ("fix with an import, no baseli
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-1.md:7:- **Diff scope.** `git diff --stat BASE...HEAD` covers `scripts/check-scala-quality.mjs`, its selftest and the change artifacts. N
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-1.md:8:- **Gate.** I ran `npm run check:scala-quality` from the worktree. It printed `check-scala-quality selftest: 61 passed`, then `Sca
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-1.md:9:- **AC3 (red first).** I ran the HEAD selftest against the base guard (`git show 609e62b6d:scripts/check-scala-quality.mjs`) in a 
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-1.md:36:1. **Restore checking of code after a multi-line `"""` closer** in `scripts/check-scala-quality.mjs` (`codeOnly` / `scanScalaText
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-1.md:40:2. **Add selftest red cases** in `scripts/check-scala-quality.selftest.mjs` for both fixture shapes above, each a multi-line text
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-1.md:49:- `check-scala-quality.mjs` is at about 252 lines, just over the 250 soft budget. Moving `codeOnly` into its own module would hel
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-2.md:7:- **Diff scope.** `git diff --stat BASE...HEAD` touches only `scripts/check-scala-quality.mjs`, its selftest, the new `scripts/sca
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-2.md:11:- **Gate.** I ran `npm run check:scala-quality` from the worktree. It printed `check-scala-quality selftest: 77 passed`, then `Sc
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-2.md:71:3. **Selftest.** Add both fixtures to `multiRed` in `scripts/check-scala-quality.selftest.mjs`, each expected to be flagged exact
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-3.md:8:  - `git diff --stat BASE...HEAD` touches only `scripts/check-scala-quality.mjs`, `scripts/scala-code-only.mjs`, the selftest and 
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-3.md:13:- **Gate.** I ran `npm run check:scala-quality` in the worktree. It printed `check-scala-quality selftest: 82 passed`, then `Scal
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-3.md:18:  Both guards reported the same 4 violations (`A.scala:3:5`, `7:11`, `9:26`, `12:26`) and exited 1. sha256 of the HEAD scripts: c
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-3.md:74:   - In `scripts/check-scala-quality.mjs` `scanScalaText` (the `inBlockComment` / `line.startsWith("/*")` block, around lines 98-
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-3.md:79:3. **Header and design.** Remove or reword the "mid-line unclosed `/*` … not tracked" limit in `scripts/check-scala-quality.mjs` 
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-4.md:14:- **Pass 1 is base's code.** I extracted base `scanScalaText` (from `git show 609e62b6d:scripts/check-scala-quality.mjs`)
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-4.md:58:  - `node scripts/check-scala-quality.selftest.mjs`: `95 passed`, exit 0.
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-4.md:59:  - `node scripts/check-scala-quality.mjs`: `clean (250 soft warning(s))`, exit 0, over 1205 files (`find backend/src -name '*.sc
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/skeptic-final-4.md:108:  `scripts/check-scala-quality.mjs` and `scala-code-only.mjs`, and to design Decision 5. Those currently say the pass-2
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/tasks.md:11:- [x] 1.1 Add the new selftest cases (tasks 3.x) to `scripts/check-scala-quality.selftest.mjs` BEFORE touching the guard; run `node scripts
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/tasks.md:18:- [x] 2.4 Run `node scripts/check-scala-quality.mjs` over the repo; fix every newly flagged site with a top-of-file import (no baseline); v
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/ticket.md:1:# HEL-1386: check-scala-quality: inline-FQN guard is blind inside s"${...}" interpolation (string blanking hides it)
+openspec/changes/archive/2026-10-14-scan-scala-interpolation-splices/ticket.md:8:`scripts/check-scala-quality.mjs` blanks string literals before matching inline fully-qualified names. An FQN inside an
+openspec/changes/archive/2026-10-14-shell-rail-context-list/evaluation-4.md:9:- I ran **main's newer Scala inline-FQN guard** (HEL-1386, `${...}` splice scanning) against this branch's tree, using main's `check-scala-qua
+openspec/changes/archive/2026-10-14-shell-rail-context-list/skeptic-final-3.md:20:  - `scripts/check-scala-quality.mjs` is byte-identical to `c5cc7eeee`'s, so main's stricter `${...}`-splice FQN guard is the one that ran
+openspec/changes/archive/2026-10-14-shell-rail-context-list/skeptic-final-3.md:21:  - `node scripts/check-scala-quality.selftest.mjs`: 95 passed.
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/design.md:3:`scripts/check-scala-quality.mjs` (run by `.husky/pre-commit` line 19 via `npm run check:scala-quality`, and in CI)
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/design.md:81:**What does it execute?** `node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs`
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/evaluation-1.md:11:  (scripts/check-scala-quality.mjs:44). The selftest adds red cases for `scala.util.Try`/`Success`,
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/evaluation-1.md:14:  - Red-first (re-derived): I ran the new selftest against the base guard (`git show 71e05843:scripts/check-scala-quality.mjs`)
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/gate-isolation.txt:1:test-gate-in-isolation.sh: about to test 'scripts/check-scala-quality.mjs' (ticket HEL-1446).
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/gate-isolation.txt:7:READY ref=/home/matt/Development/helio/.concertino/runs/HEL-1446/evidence/.concertino/gate-chain-isolation-evidence/scripts__check-scal
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/gate-isolation.txt:8:PASS scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/gate-isolation.txt:10:test-gate-in-isolation.sh: about to test 'scripts/check-scala-quality.selftest.mjs' (ticket HEL-1446).
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/gate-isolation.txt:16:READY ref=/home/matt/Development/helio/.concertino/runs/HEL-1446/evidence/.concertino/gate-chain-isolation-evidence/scripts__check-sca
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/gate-isolation.txt:17:PASS scripts/check-scala-quality.selftest.mjs
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/guard-green.txt:3:> node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/guard-green.txt:5:check-scala-quality selftest: 35 passed
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/selftest-green.txt:1:check-scala-quality selftest: 35 passed
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/selftest-mutation.txt:7:check-scala-quality selftest: 5 failed, 30 passed
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proof/selftest-red.txt:7:check-scala-quality selftest: 5 failed, 30 passed
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/proposal.md:35:`scripts/check-scala-quality.mjs` + selftest, `CONTRIBUTING.md` (guard description), ~41 Scala files (imports only),
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/skeptic-design-1.md:8:- **Guard premise (D1):** `scripts/check-scala-quality.mjs` `FQN_PREFIXES` lists only `scala.concurrent.` and
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/skeptic-design-2.md:8:- **Guard premise (D1):** `scripts/check-scala-quality.mjs:33-46`. `FQN_PREFIXES` contains only `scala.concurrent.` and
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/skeptic-design-2.md:38:- **Selftest structure:** `check-scala-quality.selftest.mjs` already has `red`/`green` tables (L31/L52) and a CLI spawn
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/skeptic-final-1.md:9:  - **Red-first:** I ran the new selftest against the base guard (`git show 71e058436:scripts/check-scala-quality.mjs` copied into a scratch 
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/tasks.md:7:- [x] 1.1 Add the D2 red/green selftest cases (incl. a green case for a `"scala.util.Random"` string literal) to `scripts/check-scala-quality.selftest.
+openspec/changes/archive/2026-10-14-widen-scala-fqn-guard/tasks.md:10:- [x] 1.4 Run `scripts/concertino/test-gate-in-isolation.sh HEL-1446 scripts/check-scala-quality.mjs` (and the selftest file if classified) and keep t
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/design.md:3:`scripts/check-scala-quality.mjs` flags a line if pass 1 (the base string-blanking detection, 609e62b6d behaviour) or
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/design.md:53:`scripts/scala-code-only.mjs` and `scripts/check-scala-quality.selftest.mjs` run from `.husky/pre-commit` via
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/design.md:54:`npm run check:scala-quality` (`node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs`),
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/design.md:59:  (`spawnSync(process.execPath, [check-scala-quality.mjs, <fixtureRoot>])`). The guard reads every `.scala` file under
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evaluation-1.md:22:- **AC5, pass 1 unchanged and the guard still a superset of base:** `git diff 67c434c6b HEAD -- scripts/check-scala-quality.mjs`
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evaluation-1.md:28:- **Scope:** only `scripts/scala-code-only.mjs`, `scripts/check-scala-quality.selftest.mjs` and the change dir are touched.
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evaluation-1.md:41:| `npm run check:scala-quality` | `check-scala-quality selftest: 103 passed`, then `Scala code-quality check: clean (252 soft warning(s))`,
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evaluation-1.md:101:- `scripts/check-scala-quality.selftest.mjs` is now 393 lines, over CONTRIBUTING's soft budget of about 250 lines and
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evidence/differential-and-gates.txt:16:check-scala-quality selftest: 103 passed
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evidence/mutation-a-first-close-wins.txt:7:check-scala-quality selftest: 5 failed, 98 passed
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evidence/mutation-b-close-never-pops.txt:4:check-scala-quality selftest: 2 failed, 101 passed
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/evidence/red-first-unmodified-scanner.txt:7:check-scala-quality selftest: 5 failed, 98 passed
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/proposal.md:34:`scripts/scala-code-only.mjs`, `scripts/check-scala-quality.selftest.mjs`. Runs in `.husky/pre-commit` and CI via
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/skeptic-design-1.md:18:- **The differential base works.** `git show 609e62b6d:scripts/check-scala-quality.mjs` exports `scanScalaText`, and `scala-code-only.m
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/skeptic-final-1.md:11:  `scripts/check-scala-quality.selftest.mjs` (+37). The other changed files are openspec artifacts.
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/skeptic-final-1.md:12:- **C1 / AC5, pass 1 unchanged:** `git diff --quiet 67c434c6b HEAD -- scripts/check-scala-quality.mjs` exits 0, so the file
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/skeptic-final-1.md:20:  - `npm run check:scala-quality` ends with `check-scala-quality selftest: 103 passed` and
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/skeptic-final-1.md:72:- `check-scala-quality.selftest.mjs` is about 393 lines. A future split by ticket block is worth considering.
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/tasks.md:3:- [C1] Pass 1 (`scanBase` and everything in `scripts/check-scala-quality.mjs`) is not edited; `git diff` of that file
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/tasks.md:10:- [x] 1.1 Add selftest cases to `scripts/check-scala-quality.selftest.mjs` (via `scanScalaText`, plus `spliceCodeOnly`
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/tasks.md:15:  Run `node scripts/check-scala-quality.selftest.mjs` on the unmodified scanner and save the transcript showing the
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/tasks.md:29:- [x] 3.1 Whole-repo scan: `node scripts/check-scala-quality.mjs` exits 0 from this worktree
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/tasks.md:36:- [x] 3.3 `git diff 67c434c6b -- scripts/check-scala-quality.mjs` is empty (C1)
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/ticket.md:1:# HEL-1603: check-scala-quality pass 2 treats the first `*/` as closing a nested Scala block comment (false positive)
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/ticket.md:22:- New selftest case(s) in `scripts/check-scala-quality.selftest.mjs` fail on the unmodified guard first (red-first
+openspec/changes/archive/2026-10-15-nest-scala-pass2-comments/ticket.md:24:- Pass 1 (base string-blanking detection in `scripts/check-scala-quality.mjs`) is unchanged; the guard as a whole stays
+openspec/changes/archive/2026-10-22-editor-pipeline-root-writes/evaluation-1.md:47:- `node scripts/check-scala-quality.mjs`: clean (soft warnings only, all pre-existing).
+openspec/changes/archive/2026-10-22-editor-pipeline-root-writes/evaluation-2.md:13:- `check-scala-quality.mjs`: clean. `check-openspec-hygiene.mjs`: clean.
+openspec/changes/archive/2026-11-18-ask-answer-cap-and-reasons/evaluation-1.md:19:- `node scripts/check-scala-quality.mjs`: exit 0. No inline-FQN violations. Its file-size note lists AskDataServiceSpec.scala at 388 lines
+openspec/changes/archive/2026-11-18-ask-answer-cap-and-reasons/evaluation-2.md:18:- `node scripts/check-scala-quality.mjs`: exit 0.
+openspec/changes/archive/2026-11-18-ask-your-data-backend/evaluation-1.md:31:- `node scripts/check-scala-quality.mjs`: clean. The only soft warnings are file size: `AskApiHarness.scala` at 255 lines and `AskDataServiceSp
+openspec/changes/archive/2026-11-19-ask-shared-dashboard-grantees/evaluation-3.md:14:- **Prettier, lint, quality checks:** `npm run format:check`, `npm run lint`, `scripts/check-scala-quality.mjs` and `scripts/check-open
+openspec/changes/archive/2026-11-19-tidy-after-editor-form-submit/evaluation-1.md:38:- `node scripts/check-scala-quality.mjs`: clean, with soft warnings only, none of them new. `check-openspec-hygiene.mjs`:
+openspec/changes/archive/2026-11-20-cap-run-response-rows/evaluation-1.md:64:- `node scripts/check-scala-quality.mjs`: "clean". The soft size warnings were already there. `PipelineProtocol.scala`
+openspec/changes/archive/2026-11-21-tidy-patchset-undo-service/skeptic-final-1.md:63:**Other.** `node scripts/check-scala-quality.mjs` is clean (soft warnings only). No UI is touched, so section 4 does not apply.
+openspec/changes/archive/2026-11-22-harden-user-cleanup-teardown/evaluation-1.md:38:- `node scripts/check-scala-quality.mjs`: clean. None of the four LocalFileSystem files gets a soft warning (they are
+openspec/changes/archive/2026-11-22-harden-user-cleanup-teardown/tasks.md:37:- [x] 4.1 `npm run lint`, `npm run typecheck`, `npm run format:check`, `node scripts/check-scala-quality.mjs` (no soft warning for the split fi
+openspec/changes/archive/2026-11-23-harden-proposal-dryrun-fetch/evaluation-1.md:31:- `npm run lint`: 0. `npm run format:check`: 0. `scripts/check-scala-quality.mjs`: clean (`PipelineProposalService.scala` is 708 lines a
+openspec/changes/archive/2026-11-23-harden-proposal-dryrun-fetch/evaluation-2.md:33:- `check-scala-quality.mjs`: clean. `prettier --check` on the change's markdown: clean.
+openspec/changes/archive/2026-11-25-bound-rest-response-read/evaluation-1.md:50:- `node scripts/check-scala-quality.mjs`: clean (no inline FQNs; the size warnings are informational and already
+openspec/changes/archive/2026-11-25-editor-write-grant-recheck/evaluation-1.md:30:- **`check-scala-quality.mjs`:** clean (soft warnings only). The script does not cover `org.scalatest.*`; see the finding below.
+openspec/changes/archive/2026-11-25-editor-write-grant-recheck/evaluation-1.md:69:- `check-scala-quality.mjs` does not flag `org.scalatest.*` inline FQNs, which is why the hook missed issue 1. Consider extending its pref
+openspec/changes/archive/2026-11-25-editor-write-grant-recheck/evaluation-2.md:22:- **`check-scala-quality.mjs`:** clean.
+openspec/changes/archive/2026-11-25-editor-write-grant-recheck/evaluation-2.md:31:- (Carried over, separate ticket) Extend `check-scala-quality.mjs` to flag inline `org.scalatest.*` names. It did not catch the cycle 1 fi
+openspec/changes/archive/2026-11-25-editor-write-grant-recheck/skeptic-final-1.md:40:- **Quality gate:** `node scripts/check-scala-quality.mjs` exited 0.
+openspec/changes/archive/2026-11-30-dashboard-write-grant-recheck/evaluation-1.md:39:| `node scripts/check-scala-quality.mjs` | — | clean: no inline FQNs, soft size warnings only |
+openspec/changes/archive/2026-11-30-insight-reads-refusal-client-id/skeptic-design-1.md:13:  the two call sites (`:397`, `:398`). `scripts/check-scala-quality.mjs` has no hard line-length rule that would force a
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/design.md:3:See proposal.md (Why). The live guard is `scripts/check-scala-quality.mjs`: `.husky/pre-commit:19` runs `npm run check:scala-quality`, which (root `pac
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/design.md:9:**Non-Goals:** deleting or re-syncing `backend/scripts/check-scala-quality.mjs` (scope; candidate follow-up); adding other test-library prefixes (`org.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/design.md:15:3. **Proof (C12):** red first. (a) A planted-name run: plant an inline `org.scalatest.` name in a scratch fixture tree passed as the CLI's repo-root a
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/design.md:25:Both changed files are invoked by `.husky/pre-commit` through `npm run check:scala-quality` (`node scripts/check-scala-quality.selftest.mjs && node sc
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/design.md:27:**What does it execute?** Node only: the guard reads `backend/src/{main,test}/scala/**/*.scala` under its own repo root (resolved from the script's lo
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evaluation-1.md:10:- AC3 (backend copy fixed or proved unused, not deleted): `backend/scripts/check-scala-quality.mjs` is untouched. `evidence/backend-copy-unused.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evaluation-1.md:36:- Candidate follow-up, already named in proposal.md: delete the dead `backend/scripts/check-scala-quality.mjs`.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/backend-copy-unused.txt:1:$ git grep -n "backend/scripts/check-scala-quality" -- . (tracked files, excluding this change dir and archive)
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/backend-copy-unused.txt:4:$ git grep -ln "check-scala-quality" -- .github .husky package.json backend
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/backend-copy-unused.txt:5:backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:11: *  (`scripts/check-scala-quality.mjs`
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/backend-copy-unused.txt:6:package.json:41:    "check:scala-quality": "node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mj
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/backend-copy-unused.txt:7:package.json:42:    "check:scala-quality:selftest": "node scripts/check-scala-quality.selftest.mjs",
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/green-check.txt:4:> node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/green-check.txt:6:check-scala-quality selftest: 105 passed
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/green-planted.txt:1:$ node scripts/check-scala-quality.mjs <fixtureRoot> (FIXED guard, planted line present)
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/mutation.txt:4:> node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/mutation.txt:8:check-scala-quality selftest: 1 failed, 104 passed
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/red-planted.txt:1:$ node scripts/check-scala-quality.mjs <fixtureRoot>  (UNCHANGED guard, planted inline org.scalatest.BeforeAndAfterEach)
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/red-selftest.txt:1:$ node scripts/check-scala-quality.selftest.mjs  (selftest with org.scalatest. cases, UNCHANGED guard)
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/evidence/red-selftest.txt:4:check-scala-quality selftest: 1 failed, 104 passed
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/proposal.md:7:- Add `org.scalatest.` to `FQN_PREFIXES` in `scripts/check-scala-quality.mjs` (the only copy the hook and CI run).
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/proposal.md:8:- Add a red selftest case for `org.scalatest.` and a green case proving an `import org.scalatest...` line stays exempt, in `scripts/check-scala-quali
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/proposal.md:10:- Leave `backend/scripts/check-scala-quality.mjs` untouched: it is a stale pre-HEL-1386 fork that nothing invokes (no hook, CI, or package.json refe
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/proposal.md:21:- `scripts/check-scala-quality.mjs`, `scripts/check-scala-quality.selftest.mjs`, one test spec file. No production code, schema, migration or API ch
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-design-1.md:8:- **Live guard wiring (design.md Context):** `.husky/pre-commit` runs `npm run check:scala-quality`. Root `package.json:41` is `node scripts/
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-design-1.md:9:- **The backend copy has no caller:** `git grep -n check-scala-quality` over the tracked tree, excluding `.env*` and archived changes, return
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-design-1.md:11:- **The defect is real today:** `node scripts/check-scala-quality.mjs` on the unchanged tree printed `clean (302 soft warning(s))` and exite
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-final-1.md:7:- **Diff scope.** `git diff BASE...HEAD` touches three code files: `scripts/check-scala-quality.mjs` (+1 line, `"org.scalatest.",` added to `F
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-final-1.md:17:  - The evidence `git grep` for `backend/scripts/check-scala-quality` exits 1.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/skeptic-final-1.md:32:- The candidate follow-up already named in proposal.md still stands: delete the dead `backend/scripts/check-scala-quality.mjs`.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/tasks.md:3:- [x] 1.1 Planted-name red: build a fixture tree under the main checkout's `.concertino/scratch/HEL-1896/` with one Scala file containing an inline `org
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/tasks.md:4:- [x] 1.2 Add the selftest red case (`org.scalatest.` inline mixin) and green case (`import org.scalatest...`) to `scripts/check-scala-quality.selftest.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/tasks.md:5:- [x] 1.3 Commit the red evidence and the selftest cases before touching `scripts/check-scala-quality.mjs` (if the hook refuses, keep the .txt evidence 
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/tasks.md:9:- [x] 2.1 Add `"org.scalatest."` to `FQN_PREFIXES` in `scripts/check-scala-quality.mjs`.
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/tasks.md:11:- [x] 2.3 Leave `backend/scripts/check-scala-quality.mjs` untouched; record the proof that it is unused (grep of the tree for callers) as `evidence/bac
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/ticket.md:17:- The selftest (`scripts/check-scala-quality.selftest.mjs`) carries a red case for `org.scalatest.` (and an exemption case: an `import org.scalatest..
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/ticket.md:18:- The second copy, `backend/scripts/check-scala-quality.mjs`, is either fixed or proved unused (stated in the PR). It is NOT deleted in this change (d
+openspec/changes/archive/2026-12-01-scalatest-fqn-prefix/ticket.md:23:- There are two copies of the check: `scripts/check-scala-quality.mjs` and `backend/scripts/check-scala-quality.mjs`. Both need the prefix, or confirm
+openspec/specs/backend-file-size-compliance/spec.md:46:enforced by `npm run check:scala-quality` (`scripts/check-scala-quality.mjs`), which
+package.json:41:    "check:scala-quality": "node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs",
+package.json:42:    "check:scala-quality:selftest": "node scripts/check-scala-quality.selftest.mjs",
+scripts/check-no-credential-in-agent-surface.mjs:620: *  `check-scala-quality.mjs`'s own text-pattern approach) — no TS compiler
+scripts/check-precommit-ci-parity.selftest.mjs:17:  "check:scala-quality": "node scripts/check-scala-quality.mjs",
+scripts/check-scala-quality.selftest.mjs:2:// Self-test for scripts/check-scala-quality.mjs (HEL-1332). Proves the inline-FQN guard is
+scripts/check-scala-quality.selftest.mjs:13:import { assertPrefixesEndInDot, scanScalaText } from "./check-scala-quality.mjs";
+scripts/check-scala-quality.selftest.mjs:381:  const res = spawnSync(process.execPath, [join(here, "check-scala-quality.mjs"), root], {
+scripts/check-scala-quality.selftest.mjs:395:  process.stderr.write(`\ncheck-scala-quality selftest: ${failed} failed, ${passed} passed\n`);
+scripts/check-scala-quality.selftest.mjs:398:process.stdout.write(`check-scala-quality selftest: ${passed} passed\n`);
+scripts/check-test-temp-dir-hygiene.mjs:8:// Follows scripts/check-scala-quality.mjs's walk-and-regex shape. Flags any of:
+scripts/scala-code-only.mjs:1:// Pass 2 engine for scripts/check-scala-quality.mjs (HEL-1386): returns a length-preserving view
