@@ -37,6 +37,22 @@ class InsightRendererSpec extends AnyWordSpec with Matchers {
   private def render(client: InsightModelClient, in: InsightInputs = inputs, lastGood: Option[InsightRender] = None, spec: InsightRenderSpec = InsightFixtures.spec) =
     Await.result(new InsightRenderer(client).render(in, InsightPreset.Summary, spec, lastGood), 10.seconds)
 
+  private def beforeData(prompt: String): String = {
+    val open = prompt.indexOf(InsightPrompts.OpenTag)
+    withClue(s"the prompt has no ${InsightPrompts.OpenTag} block: ") { open should be >= 0 }
+    prompt.substring(0, open)
+  }
+
+  /** The retry note (the text before the data block beyond the first prompt's own prefix) and the data block text. */
+  private def noteAndData(prompt: String, firstPrefix: String): (String, String) = {
+    val head = beforeData(prompt)
+    withClue("the prompt does not start with the first prompt's text: ") { head should startWith(firstPrefix) }
+    val from  = prompt.indexOf(InsightPrompts.OpenTag) + InsightPrompts.OpenTag.length
+    val close = prompt.indexOf(InsightPrompts.CloseTag, from)
+    withClue(s"the prompt has no ${InsightPrompts.CloseTag} tag: ") { close should be >= 0 }
+    (head.substring(firstPrefix.length).trim, prompt.substring(from, close).trim)
+  }
+
   "a fabricated number" should {
     "be rejected by the renderer, after one retry, and nothing is accepted" in {
       val client = new FakeClient(Vector(Right(bad)))
@@ -72,8 +88,11 @@ class InsightRendererSpec extends AnyWordSpec with Matchers {
         case other => fail(s"expected Accepted, got $other")
       }
       client.calls shouldBe 2
-      client.requests(1).user should include("rejected")
-      client.requests(1).user should include("'999'")
+      val firstPrefix    = beforeData(client.requests.head.user)
+      val (_, firstData) = noteAndData(client.requests.head.user, firstPrefix)
+      val (note, data)   = noteAndData(client.requests(1).user, firstPrefix)
+      note shouldBe "Your previous answer was rejected: numeral '999' does not match any value cited in its sentence. Write it again using only cited values."
+      data shouldBe firstData
     }
     "record no cost for an unknown model but still accept" in {
       render(new FakeClient(Vector(Right(good)), model = "claude-unknown")) match {

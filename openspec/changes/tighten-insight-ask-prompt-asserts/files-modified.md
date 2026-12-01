@@ -1,0 +1,10 @@
+- `backend/src/test/scala/com/helio/services/insights/InsightRendererSpec.scala` — retry note parsed and pinned exactly; retry data block equals first
+- `backend/src/test/scala/com/helio/services/ask/AskDataServiceSpec.scala` — corrective-turn reason bullets parsed and pinned exactly
+- `backend/src/test/scala/com/helio/services/insights/InsightRenderServiceSpec.scala` — deleted, split (structural only)
+- `backend/src/test/scala/com/helio/services/insights/InsightRenderServiceSpecBase.scala` — shared base trait (harness, wired, amountsRead)
+- `backend/src/test/scala/com/helio/services/insights/InsightRenderRunSpec.scala` — moved test groups (split, structural only)
+- `backend/src/test/scala/com/helio/services/insights/InsightRenderGuardsSpec.scala` — moved test groups (split, structural only)
+- `backend/src/test/scala/com/helio/services/insights/InsightRenderQuotaModelSpec.scala` — moved test groups (split, structural only)
+- `backend/src/test/scala/com/helio/services/insights/InsightRenderCoalescingTickSpec.scala` — moved test groups (split, structural only)
+- `backend/src/test/scala/com/helio/services/insights/InsightRenderReadsSpec.scala` — moved test groups (split, structural only)
+- `openspec/changes/tighten-insight-ask-prompt-asserts/*.txt` — mutation and no-test-lost evidence
