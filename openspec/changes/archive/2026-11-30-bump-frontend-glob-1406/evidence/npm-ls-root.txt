@@ -1,0 +1,39 @@
+helio@0.7.4 /home/matt/Development/helio/.claude/worktrees/task/bump-frontend-glob-1406/HEL-1909
+├─┬ audit-ci@7.1.0
+│ └── cross-spawn@7.1.2
+├─┬ eslint-plugin-react@7.37.5
+│ └─┬ minimatch@3.1.5 overridden
+│   └── brace-expansion@2.1.8 overridden
+├─┬ eslint@9.39.3
+│ ├─┬ @eslint/config-array@0.21.1
+│ │ └── minimatch@3.1.5 deduped
+│ ├─┬ @eslint/eslintrc@3.3.4 overridden
+│ │ └── minimatch@3.1.5 deduped
+│ ├── cross-spawn@7.1.2 deduped
+│ └── minimatch@3.1.5 deduped
+├─┬ jest@30.2.0
+│ └─┬ @jest/core@30.2.0
+│   ├─┬ @jest/reporters@30.2.0 overridden
+│   │ └─┬ glob@14.0.6
+│   │   ├─┬ minimatch@11.0.8
+│   │   │ └── brace-expansion@5.0.13
+│   │   └── path-scurry@3.0.2
+│   ├─┬ jest-changed-files@30.2.0
+│   │ └─┬ execa@5.1.1
+│   │   └── cross-spawn@7.1.2 deduped
+│   ├─┬ jest-config@30.2.0 overridden
+│   │ └── glob@14.0.6 deduped
+│   └─┬ jest-runtime@30.2.0 overridden
+│     └── glob@14.0.6 deduped
+├─┬ ts-jest@29.4.6
+│ └─┬ @jest/transform@30.2.0
+│   └─┬ babel-plugin-istanbul@7.0.1
+│     └─┬ test-exclude@6.0.0
+│       ├─┬ glob@7.2.3
+│       │ └── minimatch@3.1.5 deduped
+│       └── minimatch@3.1.5 deduped
+└─┬ typescript-eslint@8.56.1
+  └─┬ @typescript-eslint/typescript-estree@8.56.1 overridden
+    └─┬ minimatch@11.0.8 overridden
+      └── brace-expansion@5.0.13
+
