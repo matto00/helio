@@ -46,6 +46,8 @@ curl -s -X POST http://localhost:8080/api/tokens \
 | `HELIO_API_BASE_URL`        | no       | `http://localhost:8080` | Base URL of a running backend                                                                                          |
 | `HELIO_API_TIMEOUT_SECONDS` | no       | `30`                    | Per-request time limit, integer 1 to 300; four long calls use at least 120 (see [Request timeouts](#request-timeouts)) |
 
+`HELIO_API_BASE_URL` must be an absolute `http(s)` URL with no query, no fragment and no userinfo (a user name or password before `@`, not even an empty `@`); otherwise the server refuses to start, naming the variable and never its value. Put the secret in `HELIO_PAT`, not in the URL.
+
 ## Request timeouts
 
 Every request to the Helio backend is abandoned after a time limit. The limit is `HELIO_API_TIMEOUT_SECONDS` (integer 1 to 300, default 30), except for four calls that can legitimately run longer. Those get a floor of 120 seconds, and the limit is the larger of the configured value and 120: with the default they wait 120 s, with `HELIO_API_TIMEOUT_SECONDS=200` they wait 200 s.
@@ -63,8 +65,6 @@ Notes:
 - Time spent sleeping before a retry after a `429` does not count against the limit.
 - A client timeout does not cancel work the backend already started. A timed-out `run_pipeline` may still finish and write its rows and update the pipeline's last run. A timed-out CSV upload may still create the source, so list data sources before retrying to avoid a duplicate.
 - Your MCP client has its own per-request timeout (the MCP SDK default is 60 s), which may be shorter than either limit above and cancel the call first.
-
-`HELIO_API_BASE_URL` must be an absolute `http(s)` URL with no query, no fragment and no userinfo (a user name or password before `@`, not even an empty `@`); otherwise the server refuses to start, naming the variable and never its value. Put the secret in `HELIO_PAT`, not in the URL.
 
 ## Build & run
 
