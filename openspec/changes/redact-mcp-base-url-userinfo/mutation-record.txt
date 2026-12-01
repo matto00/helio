@@ -1,0 +1,96 @@
+# HEL-1904 mutation record (each mutation applied alone, then restored)
+
+## Mutation (a) identity maskUrlUserinfo  [helio-mcp/src/requestUrl.ts]
+Tests:       25 failed, 38 passed, 63 total
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD is idempotent on an already masked URL
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "http://ops:pw@h.test:8080/a/b?q=1#f"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:///ops:pw@h.test/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://:pw@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:p%40ss@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:p@ss@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:pw@[::1]:8443/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:pw@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:/ops:pw@h.test/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:\\ops:pw@h.test/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:ops:pw@h.test/helio"
+  RED: startup line (HEL-1904) › masks userinfo of https:///ops:pw0rdX@h.test/helio
+  RED: startup line (HEL-1904) › masks userinfo of https://ops:p@ss|w;rd@H.Test:8443/helio
+  RED: startup line (HEL-1904) › masks userinfo of https://ops:s3cretPW@h.test:8443/helio
+  RED: userinfo redaction (normalized fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (normalized fixture) › HelioAuthError (a subclass) masks too
+  RED: userinfo redaction (normalized fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (normalized fixture) › a tool result for a failed request leaks nothing
+  RED: userinfo redaction (normalized fixture) › the 429 retry warn line and the final error leak nothing
+  RED: userinfo redaction (plain fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (plain fixture) › HelioAuthError (a subclass) masks too
+  RED: userinfo redaction (plain fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (plain fixture) › a tool result for a failed request leaks nothing
+  RED: userinfo redaction (plain fixture) › the 429 retry warn line and the final error leak nothing
+
+## Mutation (b) HelioApiError url masking removed  [helio-mcp/src/httpClient.ts]
+Tests:       10 failed, 53 passed, 63 total
+  RED: userinfo redaction (normalized fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (normalized fixture) › HelioAuthError (a subclass) masks too
+  RED: userinfo redaction (normalized fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (normalized fixture) › a tool result for a failed request leaks nothing
+  RED: userinfo redaction (normalized fixture) › the 429 retry warn line and the final error leak nothing
+  RED: userinfo redaction (plain fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (plain fixture) › HelioAuthError (a subclass) masks too
+  RED: userinfo redaction (plain fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (plain fixture) › a tool result for a failed request leaks nothing
+  RED: userinfo redaction (plain fixture) › the 429 retry warn line and the final error leak nothing
+
+## Mutation (c) HelioApiError message scrub removed  [helio-mcp/src/httpClient.ts]
+Tests:       6 failed, 57 passed, 63 total
+  RED: userinfo redaction (normalized fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (normalized fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (normalized fixture) › a tool result for a failed request leaks nothing
+  RED: userinfo redaction (plain fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (plain fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (plain fixture) › a tool result for a failed request leaks nothing
+
+## Mutation (d) network-failure base masking reverted  [helio-mcp/src/httpClient.ts]
+Tests:       2 failed, 61 passed, 63 total
+  RED: userinfo redaction (normalized fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (normalized fixture) › a tool result for a failed request leaks nothing
+
+## Mutation (e) 429 warn line unmasked  [helio-mcp/src/httpClient.ts]
+Tests:       2 failed, 61 passed, 63 total
+  RED: userinfo redaction (normalized fixture) › the 429 retry warn line and the final error leak nothing
+  RED: userinfo redaction (plain fixture) › the 429 retry warn line and the final error leak nothing
+
+## Mutation (f) startup line unmasked  [helio-mcp/src/index.ts]
+Tests:       3 failed, 60 passed, 63 total
+  RED: startup line (HEL-1904) › masks userinfo of https:///ops:pw0rdX@h.test/helio
+  RED: startup line (HEL-1904) › masks userinfo of https://ops:p@ss|w;rd@H.Test:8443/helio
+  RED: startup line (HEL-1904) › masks userinfo of https://ops:s3cretPW@h.test:8443/helio
+
+## Mutation (g) reconstruction keeps username  [helio-mcp/src/requestUrl.ts]
+Tests:       25 failed, 38 passed, 63 total
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD is idempotent on an already masked URL
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "http://ops:pw@h.test:8080/a/b?q=1#f"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:///ops:pw@h.test/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://:pw@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:p%40ss@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:p@ss@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:pw@[::1]:8443/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops:pw@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https://ops@h.test/x"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:/ops:pw@h.test/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:\\ops:pw@h.test/helio"
+  RED: maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) › GUARD masks "https:ops:pw@h.test/helio"
+  RED: startup line (HEL-1904) › masks userinfo of https:///ops:pw0rdX@h.test/helio
+  RED: startup line (HEL-1904) › masks userinfo of https://ops:p@ss|w;rd@H.Test:8443/helio
+  RED: startup line (HEL-1904) › masks userinfo of https://ops:s3cretPW@h.test:8443/helio
+  RED: userinfo redaction (normalized fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (normalized fixture) › HelioAuthError (a subclass) masks too
+  RED: userinfo redaction (normalized fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (normalized fixture) › a tool result for a failed request leaks nothing
+  RED: userinfo redaction (normalized fixture) › the 429 retry warn line and the final error leak nothing
+  RED: userinfo redaction (plain fixture) › HelioApiError masks the url and scrubs userinfo text out of the message
+  RED: userinfo redaction (plain fixture) › HelioAuthError (a subclass) masks too
+  RED: userinfo redaction (plain fixture) › a network failure names the masked base and leaks nothing
+  RED: userinfo redaction (plain fixture) › a tool result for a failed request leaks nothing
+  RED: userinfo redaction (plain fixture) › the 429 retry warn line and the final error leak nothing
+# note: mutation (d) leaves the plain fixture green by design (serialized and raw userinfo coincide, D4 scrub covers it); only the normalized fixture isolates the D5 layer.

@@ -1,0 +1,7 @@
+- `helio-mcp/src/requestUrl.ts` — add maskUrlUserinfo and scrubUrlUserinfo (D1, D3)
+- `helio-mcp/src/httpClient.ts` — HelioApiError masks url and scrubs message (D4); masked base in network-failure text and 429 warn (D5)
+- `helio-mcp/src/index.ts` — startup line prints masked base URL (D6)
+- `helio-mcp/src/requestUrl.test.ts` — GUARD tests for the helpers; relabel RED-FIRST to GUARD; measured 100,000-slash comment (D8)
+- `helio-mcp/src/userinfoRedaction.test.ts` — error, err.url, 429 warn and tool-result leak tests, two fixtures
+- `helio-mcp/src/userinfoStartupLine.test.ts` — child-process startup-line test
+- `openspec/changes/redact-mcp-base-url-userinfo/red-run.txt`, `mutation-record.txt` — red and mutation evidence
