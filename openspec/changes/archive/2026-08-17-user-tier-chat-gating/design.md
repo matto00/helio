@@ -120,12 +120,12 @@ chat is unavailable.
 
 **D10 — Deploy plumbing + AC #3 closure path.** Document `HELIO_OWNER_EMAILS` + `HELIO_BETA_DAILY_MESSAGE_LIMIT`
 in `CLAUDE.md`'s env table and `infra/.env.deploy.example`; wire through `infra/deploy-backend.sh` alongside its
-existing env passing. Prod value for the allowlist: `mattheworr018@gmail.com` (set at deploy time, not committed
+existing env passing. Prod value for the allowlist: `owner@example.com` (set at deploy time, not committed
 as a default). AC #3 ("verified end-to-end against the real deployed config") closes in two tracked steps:
 (a) in-run — local end-to-end through the *same* env-var mechanism prod uses (`HELIO_OWNER_EMAILS` set in the
 worktree's `backend/.env`, real signup/login, owner converse past the beta limit); (b) post-deploy — an explicit
 manual verification checklist in the PR body and the Linear closing comment (set the var on Cloud Run, log in as
-`mattheworr018@gmail.com`, confirm unlimited converse). This run's pipeline verifies dev, not prod, so (b) is
+`owner@example.com`, confirm unlimited converse). This run's pipeline verifies dev, not prod, so (b) is
 deliberately a tracked human step, not an implied one.
 
 ## Risks / Trade-offs

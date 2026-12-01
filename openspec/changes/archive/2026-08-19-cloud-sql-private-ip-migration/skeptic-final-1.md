@@ -19,7 +19,7 @@ report's transcription, per the task brief's explicit instruction.
 `skeptic-design-{1,2,3,4}.md`, `evaluation-1.md`, `files-modified.md`,
 `specs/production-deployment-docs/spec.md` — treated as claims, not fact.
 
-**Live GCP state (project `helio-493120`, account `mattheworr018@gmail.com`,
+**Live GCP state (project `helio-493120`, account `owner@example.com`,
 independently re-pulled, not trusted from any report):**
 - `gcloud sql instances describe helio-db` →
   `ipAddresses: [PRIMARY 35.230.112.237, OUTGOING 136.118.136.153, PRIVATE

@@ -21,7 +21,7 @@ run by me, just now.
 ### What I verified (with fresh evidence)
 
 **Live GCP state, independently re-pulled (project `helio-493120`, account
-`mattheworr018@gmail.com`):**
+`owner@example.com`):**
 - `gcloud sql instances describe helio-db` → `ipAddresses` includes
   `PRIVATE 10.8.0.3`, `sslMode: ENCRYPTED_ONLY`, `requireSsl: false`,
   `privateNetwork: .../default`, `state: RUNNABLE`. Matches
@@ -66,7 +66,7 @@ run by me, just now.
   `containerConcurrency=80`, service account
   `helio-backend-sa@...`) — all match the script's
   `--memory/--cpu/--concurrency/--service-account` flags exactly.
-- `gcloud projects get-iam-policy` filtered to `mattheworr018@gmail.com` (the
+- `gcloud projects get-iam-policy` filtered to `owner@example.com` (the
   identity that will actually run the manual cutover command) → `roles/owner`.
   No IAM gap for using the VPC connector or any other flag in this deploy.
 

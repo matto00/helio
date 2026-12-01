@@ -90,7 +90,7 @@ Code-quality review (CONTRIBUTING.md, DESIGN.md — no [mechanical] violations f
 ### Phase 3: UI Review — FAIL
 
 Dev servers started via the canonical script and confirmed healthy (`assert-phase.sh servers` → PASS).
-Backend was restarted once with `HELIO_OWNER_EMAILS=mattheworr018@gmail.com` and
+Backend was restarted once with `HELIO_OWNER_EMAILS=owner@example.com` and
 `HELIO_BETA_DAILY_MESSAGE_LIMIT=2` added to the worktree's `backend/.env` (gitignored, not part of the
 diff) specifically to exercise task 6.8's unverified end-to-end claim per the orchestrator's
 run-specific instructions — flagging this transparently since it changes the running config from what
@@ -98,7 +98,7 @@ the executor's session used. **Servers are left running** (backend + frontend) f
 gate, with this config still in place.
 
 - **Happy path (owner, unlimited, past the beta cap) — PASS, live-verified.** Registered
-  `mattheworr018@gmail.com` fresh; `GET /api/auth/me` returned `tier: "owner"` immediately (allowlist
+  `owner@example.com` fresh; `GET /api/auth/me` returned `tier: "owner"` immediately (allowlist
   applied at signup, D4). Sent 3 converse messages in one conversation against a `HELIO_BETA_DAILY_MESSAGE_LIMIT=2`
   config — all 3 succeeded with real model responses, confirming `owner` genuinely ignores the cap
   (AC #3 fully satisfied against the real allowlist mechanism, not a unit-test default).

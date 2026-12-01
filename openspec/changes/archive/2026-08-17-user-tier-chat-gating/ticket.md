@@ -19,7 +19,7 @@
 ## Delivery context (dispatcher notes)
 
 - Part of epic HEL-701 (Account security + user tiers). Siblings HEL-702 (MFA) and HEL-704 (invite codes) are NOT in flight — no coordination needed.
-- Owner account to allowlist as `owner` tier: `mattheworr018@gmail.com`, via a config-driven env-var-backed owner-email allowlist checked at signup/login (never a one-off DB edit).
+- Owner account to allowlist as `owner` tier: `owner@example.com`, via a config-driven env-var-backed owner-email allowlist checked at signup/login (never a one-off DB edit).
 - Both auth paths — password (`AuthService`/`AuthRoutes`) and Google OAuth (`OAuthRoutes`) — must assign tier consistently.
 - New Flyway migration MUST be **V88** (V87 is taken by in-flight HEL-698; main's highest is V86 — confirmed live at setup time).
 - This worktree runs against an ISOLATED dev database `helio_hel703` (see workflow-state.md) to avoid a shared-DB Flyway race with HEL-698.

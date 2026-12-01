@@ -29,7 +29,7 @@ be promoted to `owner` and the promotion persisted. The allowlist SHALL only eve
 promotion without error.
 
 #### Scenario: Allowlisted email registers and is assigned owner
-- **WHEN** the allowlist contains `mattheworr018@gmail.com` and that email registers via either auth
+- **WHEN** the allowlist contains `owner@example.com` and that email registers via either auth
   path
 - **THEN** the created user record has `tier = owner`
 

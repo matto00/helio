@@ -5,7 +5,7 @@
 - Read `ticket.md`, `proposal.md`, `design.md`, `tasks.md`,
   `specs/production-deployment-docs/spec.md`, `workflow-state.md` in full.
 - Independently re-verified (not trusted from the design doc) the live GCP state via `gcloud`,
-  authenticated as `mattheworr018@gmail.com`, project `helio-493120`:
+  authenticated as `owner@example.com`, project `helio-493120`:
   - `gcloud compute networks list` / `subnets list` — confirms `default` is an **auto-mode**
     VPC with a `us-west1` subnet at `10.138.0.0/20`, matching design.md's "Current state" —
     **but also reveals ~40 other regional subnets auto-allocated in the same VPC**, spanning
