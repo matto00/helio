@@ -1,0 +1,5 @@
+4.1 client pass-through verification (HEL-1900)
+- helio-mcp/src/tools/pipelineProposal.ts:65,80,92 : proposal root `config` is z.record(z.string(), z.unknown()) -- an unknown key such as `pagination` is kept.
+- frontend/src/features/proposals/utils/unresolvedConnectorRefs.ts:150-153 : resolvePipelineConnectorRef rebuilds the root config as { ...restConfig, connectorId } where restConfig is the old config minus newConnector/url, so `pagination` is carried to apply unchanged. narrowRestApiConfigClient (:68-80) only reads connectorId/url/newConnector for the unresolved-ref check and never rewrites the config sent.
+No client code change; no seam test needed.
+Note 2.3: spray reads an explicit `pagination: null` as None, so the null case passes on main (guard test in AssistantToolExecutorSpec); no normalisation code added.
