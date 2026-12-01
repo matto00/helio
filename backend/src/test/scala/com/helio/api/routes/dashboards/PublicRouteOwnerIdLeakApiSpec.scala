@@ -35,7 +35,7 @@ import java.util.concurrent.ConcurrentHashMap
 import scala.concurrent.Future
 
 /** HEL-1248: every route reachable WITHOUT authentication (17 routes: the panel read routes incl. `/history` and
- *  `/insight`, image upload fetch, connector completion GET/POST, `/health`, and the error bodies of the auth routes under `/api/auth`), driven
+ *  `/insight`, image upload fetch, connector completion lookup/submit POSTs, `/health`, and the error bodies of the auth routes under `/api/auth`), driven
  *  through the real `ApiRoutes` tree (so each is proven mounted, behind the real CSRF and rate-limit wrapping), with every
  *  response body and header value checked by [[OwnerIdGuard]]. Fixture data is owned by ONE distinctive id, with
  *  ownership positive controls. A structural check that fails when a NEW public route is added without coverage is NOT
@@ -285,7 +285,7 @@ class PublicRouteOwnerIdLeakApiSpec
     }
   }
 
-  "GET and POST /api/connectors/completion" should {
+  "POST /api/connectors/completion and /api/connectors/completion/lookup" should {
     "carry no owner id for missing, unknown, expired, completed, stranger and valid-token cases" in {
       val connectorRepo = new ConnectorRepository(ctx, new ConnectorCredentialRepository(ctx, new EncryptedSecretBackend(new EnvMasterKeyProvider())))
       val tokenRepo     = new ConnectorCompletionTokenRepository(ctx)
@@ -316,12 +316,16 @@ class PublicRouteOwnerIdLeakApiSpec
       def post(token: String, credential: String = "secret-credential", as: Option[String] = None): HttpRequest =
         request("POST", "/api/connectors/completion", as, Some(JsObject("token" -> JsString(token), "credential" -> JsString(credential))))
       val refusal = Some(StatusCodes.BadRequest)
-      guarded("GET no token", request("GET", "/api/connectors/completion"))
-      guarded("GET unknown token", request("GET", "/api/connectors/completion?token=nope"), refusal)
-      guarded("GET valid token, anonymous", request("GET", s"/api/connectors/completion?token=$liveTok"), Some(StatusCodes.OK))
-      guarded("GET valid token, stranger", request("GET", s"/api/connectors/completion?token=$liveTok", Some(strangerId)), refusal)
-      guarded("GET expired token", request("GET", s"/api/connectors/completion?token=$expiredTok"), refusal)
-      guarded("GET completed connector", request("GET", s"/api/connectors/completion?token=$doneTok"), refusal)
+      def lookup(token: String, as: Option[String] = None): HttpRequest =
+        request("POST", "/api/connectors/completion/lookup", as, Some(JsObject("token" -> JsString(token))))
+      guarded("lookup no token", request("POST", "/api/connectors/completion/lookup", None, Some(JsObject())))
+      guarded("lookup unknown token", lookup("nope"), refusal)
+      guarded("lookup valid token, anonymous", lookup(liveTok), Some(StatusCodes.OK))
+      guarded("lookup valid token, stranger", lookup(liveTok, Some(strangerId)), refusal)
+      guarded("lookup expired token", lookup(expiredTok), refusal)
+      guarded("lookup completed connector", lookup(doneTok), refusal)
+      // HEL-1010: the former `GET /api/connectors/completion?token=` is gone and is never honoured.
+      guarded("removed GET with a valid token", request("GET", s"/api/connectors/completion?token=$liveTok"), Some(StatusCodes.Unauthorized))
       guarded("POST unknown token", post("nope"), refusal)
       guarded("POST empty token", post(""), refusal)
       guarded("POST valid token, stranger", post(liveTok, as = Some(strangerId)), refusal)

@@ -113,7 +113,11 @@ final case class CompletionTokenResponse(connectorId: String, token: String, exp
  *  the query string (design.md D5). */
 final case class CompletionRequest(token: String, credential: String)
 
-/** HEL-955 evaluation-1.md CR4: the completion page's GET-shaped lookup response -- the pending
+/** HEL-1010: `POST /api/connectors/completion/lookup` body -- the completion token travels in the body, never in a
+ *  request URI (design.md D5's intent: a query-string credential lands in access logs and `Referer` headers). */
+final case class CompletionLookupRequest(token: String)
+
+/** HEL-955 evaluation-1.md CR4: the completion page's lookup response (HEL-1010: now `POST .../completion/lookup`) -- the pending
  *  Connector's intended auth shape ONLY (authType + api-key placement metadata). Deliberately a
  *  narrow, dedicated type rather than `ConnectorAuthShape` itself -- excludes `defaultHeaders`
  *  (free-form, potentially credential-shaped, HEL-828's own concern) and the server-owned
@@ -146,6 +150,7 @@ trait ConnectorEntityProtocol extends SprayJsonSupport with DefaultJsonProtocol 
     jsonFormat1(RotateConnectorCredentialRequest.apply)
   implicit val completionTokenResponseFormat: RootJsonFormat[CompletionTokenResponse] = jsonFormat3(CompletionTokenResponse.apply)
   implicit val completionRequestFormat: RootJsonFormat[CompletionRequest]             = jsonFormat2(CompletionRequest.apply)
+  implicit val completionLookupRequestFormat: RootJsonFormat[CompletionLookupRequest] = jsonFormat1(CompletionLookupRequest.apply)
   implicit val createPendingConnectorRequestFormat: RootJsonFormat[CreatePendingConnectorRequest] =
     jsonFormat6(CreatePendingConnectorRequest.apply)
   implicit val pendingConnectorAuthShapeResponseFormat: RootJsonFormat[PendingConnectorAuthShapeResponse] =

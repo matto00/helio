@@ -1,0 +1,25 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=features/connectors --maxWorkers=3
+
+FAIL src/features/connectors/services/connectorCompletionService.test.ts
+  ● getPendingConnectorAuthShape › sends exactly the shared fixture request: POST, path without a query, token in the body only
+
+    TypeError: Cannot read properties of undefined (reading 'data')
+
+      37 |     params: { token },
+      38 |   });
+    > 39 |   return response.data;
+         |                   ^
+      40 | }
+      41 |
+
+      at getPendingConnectorAuthShape (src/features/connectors/services/connectorCompletionService.ts:39:19)
+      at Object.<anonymous> (src/features/connectors/services/connectorCompletionService.test.ts:28:19)
+
+
+Test Suites: 1 failed, 5 passed, 6 total
+Tests:       1 failed, 38 passed, 39 total
+Snapshots:   0 total
+Time:        7.04 s
+Ran all test suites matching features/connectors.

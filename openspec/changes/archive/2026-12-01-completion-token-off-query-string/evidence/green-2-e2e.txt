@@ -1,0 +1,13 @@
+
+> helio@0.7.4 e2e
+> playwright test e2e/hel1010-completion-token-transport.spec.ts --workers=2
+
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1010-1796128892233-91794@example.test
+  ✓  1 [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer (2.1s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (2.7s)

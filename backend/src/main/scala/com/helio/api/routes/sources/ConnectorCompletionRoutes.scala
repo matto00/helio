@@ -2,21 +2,27 @@ package com.helio.api.routes.sources
 
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
-import org.apache.pekko.http.scaladsl.server.{Directives, Route}
+import org.apache.pekko.http.scaladsl.model.StatusCodes
+import org.apache.pekko.http.scaladsl.server.{Directives, MalformedRequestContentRejection, RejectionHandler, RequestEntityExpectedRejection, Route, UnsupportedRequestContentTypeRejection}
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.ConnectorIdSegment
-import com.helio.api.protocols.sources.{CompletionRequest, CompletionTokenResponse, CreatePendingConnectorRequest, PendingConnectorAuthShapeResponse}
+import com.helio.api.protocols.sources.{CompletionLookupRequest, CompletionRequest, CompletionTokenResponse, CreatePendingConnectorRequest, PendingConnectorAuthShapeResponse}
 import com.helio.domain.connectors.ConnectorAuthShape
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.sources.ConnectorCompletionService
 
 import scala.concurrent.ExecutionContextExecutor
 
-/** `POST /api/connectors/completion` -- anonymous/optional-auth submission of a completion
- *  token + credential (HEL-955 design.md D5). Mounted beside `PublicDashboardRoutes` inside
- *  `authDirectives.optionalAuthenticate`, so it stays behind rate-limiting and CSRF but does not
- *  require a session -- that's the whole point of an out-of-band handoff. Token and credential
- *  travel in the body only, never the query string. */
+/** `POST /api/connectors/completion` (submit) and `POST /api/connectors/completion/lookup` (read the pending
+ *  Connector's intended auth shape) -- anonymous/optional-auth (HEL-955 design.md D5). Mounted beside
+ *  `PublicDashboardRoutes` inside `authDirectives.optionalAuthenticate`, so it stays behind rate-limiting and CSRF but
+ *  does not require a session -- that's the whole point of an out-of-band handoff.
+ *
+ *  HEL-1010: the token travels in the request BODY of both operations and no completion route reads a query string
+ *  (the former `GET ...?token=` is removed; a request to it falls through to `authenticate`), so the token is never in
+ *  a request URI an access log, proxy or APM would record. `CompletionTokenNoLogSinkSpec` enforces that mechanically.
+ *  Its reach is the application's own log sinks over the real route tree; server-level network-byte logging and
+ *  anything outside the process are outside it. */
 final class ConnectorCompletionRoutes(
     completionService: ConnectorCompletionService,
     userOpt: Option[AuthenticatedUser]
@@ -26,27 +32,52 @@ final class ConnectorCompletionRoutes(
 
   private implicit val executionContext: ExecutionContextExecutor = system.executionContext
 
+  /** HEL-1010 D4a: a malformed body must never be echoed back. Pekko's `MalformedRequestContentRejection` text carries
+   *  spray-json's whole offending input line, which for a body `{"token":"<t>"` would put the token in the `400`.
+   *  Every entity/content rejection on a completion path becomes one fixed message that interpolates no request
+   *  content; every other rejection (e.g. the `MethodRejection` of a removed `GET`) is deliberately left unhandled so
+   *  it passes through to `authenticate` as before. */
+  private val malformedBodyHandler: RejectionHandler =
+    RejectionHandler
+      .newBuilder()
+      .handle {
+        case _: MalformedRequestContentRejection | _: UnsupportedRequestContentTypeRejection | RequestEntityExpectedRejection =>
+          complete(StatusCodes.BadRequest, ErrorResponse(ConnectorCompletionRoutes.MalformedBodyMessage))
+      }
+      .result()
+
   val routes: Route =
-    path("connectors" / "completion") {
-      concat(
-        post {
-          entity(as[CompletionRequest]) { request =>
-            ServiceResponse.runNoContent(completionService.complete(request.token, request.credential, userOpt))
-          }
-        },
-        // HEL-955 evaluation-1.md CR4: backs the completion page's form -- lets it render from
-        // the pending Connector's actual intended auth shape (design.md D9) instead of asking
-        // the human to guess-and-discard a selection. Same token, same query-param carrying
-        // (never the credential -- there isn't one yet), same byte-identical refusal shape.
-        get {
-          parameter("token") { token =>
-            ServiceResponse.run(completionService.describePending(token, userOpt)) { shape =>
-              PendingConnectorAuthShapeResponse(shape.authType, shape.apiKeyName, shape.apiKeyPlacement)
+    concat(
+      path("connectors" / "completion") {
+        handleRejections(malformedBodyHandler) {
+          post {
+            entity(as[CompletionRequest]) { request =>
+              ServiceResponse.runNoContent(completionService.complete(request.token, request.credential, userOpt))
             }
           }
         }
-      )
-    }
+      },
+      // HEL-955 evaluation-1.md CR4: backs the completion page's form -- lets it render from the pending Connector's
+      // actual intended auth shape (design.md D9) instead of asking the human to guess-and-discard a selection. Same
+      // body-carried token as the submit, never the credential (there isn't one yet), same byte-identical refusal.
+      path("connectors" / "completion" / "lookup") {
+        handleRejections(malformedBodyHandler) {
+          post {
+            entity(as[CompletionLookupRequest]) { request =>
+              ServiceResponse.run(completionService.describePending(request.token, userOpt)) { shape =>
+                PendingConnectorAuthShapeResponse(shape.authType, shape.apiKeyName, shape.apiKeyPlacement)
+              }
+            }
+          }
+        }
+      }
+    )
+}
+
+object ConnectorCompletionRoutes {
+
+  /** The fixed `400` message for a malformed completion body; never interpolates request content. */
+  val MalformedBodyMessage: String = "The request body is malformed."
 }
 
 /** `POST /api/connectors/:id/completion-token` -- authenticated, owner-scoped re-mint

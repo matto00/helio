@@ -1,0 +1,34 @@
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/completion-token-off-query-string/HEL-1010/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 82 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/completion-token-off-query-string/HEL-1010/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 323 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/completion-token-off-query-string/HEL-1010/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[info] compiling 23 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/completion-token-off-query-string/HEL-1010/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[info] CompletionTokenNoLogSinkSpec:
+[info] A completion token
+[info] - should never reach a log event or a response body in any outcome of lookup or submit, at every log level
+[info] - should never be honoured from a query string on any completion route
+[info] PublicRouteOwnerIdLeakApiSpec:
+[info] Public dashboard routes through the real ApiRoutes tree
+[info] - should leak the owner id in no response for anonymous, share-token and non-owner callers
+[info] GET /health
+[info] - should carry no owner id
+[info] GET /api/uploads/image/:id
+[info] - should serve an owner-uploaded image anonymously without the owner id, and 404 unknown and malformed ids
+[info] POST /api/connectors/completion and /api/connectors/completion/lookup
+[info] - should carry no owner id for missing, unknown, expired, completed, stranger and valid-token cases
+[info] The /api/auth/* error bodies
+[info] - should carry no owner id for the owner's email, in either case, on every public auth route
+[info] ConnectorCompletionLookupApiSpec:
+[info] POST /api/connectors/completion/lookup
+[info] - should return exactly the auth shape for a live token, never defaultHeaders or credential material
+[info] - should answer unknown, expired, consumed, superseded and never-existed tokens with one byte-identical status and body
+[info] - should decode the shared seam fixture and answer it with the token-refusal body, not the malformed-body 400
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 13 seconds, 498 milliseconds.
+[info] Total number of tests run: 10
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 10, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
