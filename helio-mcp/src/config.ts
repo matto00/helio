@@ -23,9 +23,19 @@ export interface HelioConfig {
 const DEFAULT_BASE_URL = "http://localhost:8080";
 const PAT_PREFIX = "helio_pat_";
 
+/** The authority of a raw URL string, exactly as WHATWG parsing sees it for a special scheme: everything
+ *  after the first `:`, minus a leading run of `/` and `\` (possibly none, e.g. `http:@h`), up to the
+ *  first `/`, `\`, `?` or `#`. Used only to spot an `@` that `URL` hides when userinfo is empty. */
+function rawAuthority(raw: string): string {
+  const afterScheme = raw.slice(raw.indexOf(":") + 1).replace(/^[/\\]+/, "");
+  const end = afterScheme.search(/[/\\?#]/);
+  return end === -1 ? afterScheme : afterScheme.slice(0, end);
+}
+
 /** The server-side `HELIO_API_BASE_URL` rule, shared by `loadConfig` and `loadHttpConfig`: an absolute
- *  `http:`/`https:` URL with no query or fragment; returned with trailing slashes stripped. The message
- *  names the variable and the offending part only, never the value (it may carry userinfo). */
+ *  `http:`/`https:` URL with no userinfo (not even an empty `@`) and no query or fragment; returned with
+ *  trailing slashes stripped. The message names the variable and the offending part only, never the
+ *  value (HEL-1917: it would carry the userinfo). */
 export function validateApiBaseUrl(raw: string): string {
   const expected = "e.g. https://helio.example or https://host/helio";
   let url: URL;
@@ -37,6 +47,13 @@ export function validateApiBaseUrl(raw: string): string {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new Error(
       `HELIO_API_BASE_URL must be an absolute http(s) URL, ${expected} (its scheme is "${url.protocol}").`,
+    );
+  }
+  // The raw `@` check catches empty userinfo (`https://@h`), which `URL` reports as empty fields; the
+  // parsed-field check is belt-and-braces for the non-empty forms.
+  if (url.username !== "" || url.password !== "" || rawAuthority(raw.trim()).includes("@")) {
+    throw new Error(
+      `HELIO_API_BASE_URL must not contain userinfo (a user name or password before "@"), ${expected}.`,
     );
   }
   // `?`/`#` on the raw value: `new URL("https://h/?")` reports an empty `search`.

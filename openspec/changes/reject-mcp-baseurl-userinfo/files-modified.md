@@ -1,0 +1,6 @@
+- `helio-mcp/src/config.ts` — validateApiBaseUrl rejects userinfo (parsed fields or raw-authority `@`), fixed message
+- `helio-mcp/src/config.test.ts` — userinfo rejection/no-echo tests and path-`@` guard (stdio)
+- `helio-mcp/src/httpConfig.test.ts` — same for HTTP mode
+- `helio-mcp/src/userinfoStartupLine.test.ts` — userinfo cases now assert refusal at startup
+- `helio-mcp/README.md` — HELIO_API_BASE_URL rule stated below both configuration tables
+- `openspec/changes/reject-mcp-baseurl-userinfo/red-run.txt` — red evidence (22 failing on unchanged config.ts); commit refused by hook, so committed with the implementation

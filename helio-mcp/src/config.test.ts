@@ -7,7 +7,41 @@ const env = (base?: string): Record<string, string | undefined> => ({
   HELIO_API_BASE_URL: base,
 });
 
+const USERINFO_CASES: ReadonlyArray<readonly [string]> = [
+  ["https://ops@h"],
+  ["https://ops:pw@h"],
+  ["https://ops:p%40ss@h"],
+  ["https://:pw@h"],
+  ["https://@h"],
+  ["https://:@h"],
+  ["http:@h"],
+  ["HTTPS://@h"],
+  ["https:///ops:pw@h"],
+];
+// Needles that cannot occur in the fixed message (which contains "password", so not "ss" or "p").
+const USERINFO_NEEDLES = ["ops", "pw", "p%40ss", "p@ss"];
+
 describe("loadConfig HELIO_API_BASE_URL", () => {
+  it.each(USERINFO_CASES)(
+    "RED-FIRST rejects userinfo in %j, naming the variable, never echoing it",
+    (value) => {
+      let message = "";
+      try {
+        loadConfig(env(value));
+      } catch (err) {
+        message = (err as Error).message;
+      }
+      expect(message).toContain("HELIO_API_BASE_URL");
+      expect(message).toContain("userinfo");
+      for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      expect(message).not.toContain(value);
+    },
+  );
+
+  it("GUARD accepts an @ in the path (not userinfo)", () => {
+    expect(loadConfig(env("https://h/a@b")).baseUrl).toBe("https://h/a@b");
+  });
+
   it.each([
     "localhost:8080",
     "helio.test/api",
