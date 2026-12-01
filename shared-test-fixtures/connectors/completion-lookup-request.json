@@ -1,0 +1,5 @@
+{
+  "method": "POST",
+  "path": "/api/connectors/completion/lookup",
+  "body": { "token": "seam-fixture-completion-token" }
+}

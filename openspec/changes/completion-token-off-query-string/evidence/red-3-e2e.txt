@@ -1,0 +1,28 @@
+> helio@0.7.4 e2e
+> playwright test e2e/hel1010-completion-token-transport.spec.ts --workers=2
+Running 1 test using 1 worker
+[HEL-1300 e2e] throwaway user: hel1010-1796128017021-17037@example.test
+  ✘  1 [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer (2.1s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+  1) [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer 
+    Error: GET /api/connectors/completion URL
+    expect(received).not.toContain(expected) // indexOf
+    Expected substring: not "<token>"
+    Received string:        "http://localhost:6442/api/connectors/completion?token=<token>"
+      48 |   for (const req of seen) {
+      49 |     const headers = await req.allHeaders();
+    > 50 |     expect(req.url(), `${req.method()} ${new URL(req.url()).pathname} URL`).not.toContain(token);
+         |                                                                                 ^
+      51 |     expect(headers["referer"] ?? "", `${req.method()} ${new URL(req.url()).pathname} Referer`).not.toContain(token);
+      52 |     // strict-origin: no page path or query ever travels as a Referer.
+      53 |     const referer = headers["referer"];
+        at /home/matt/Development/helio/.claude/worktrees/bug/completion-token-off-query-string/HEL-1010/e2e/hel1010-completion-token-transport.spec.ts:50:81
+    Error Context: test-results/<token>-a-URL-or-Referer-dev/error-context.md
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/<token>-a-URL-or-Referer-dev/trace.zip
+    Usage:
+        npx playwright show-trace test-results/<token>-a-URL-or-Referer-dev/trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+  1 failed
+    [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer 

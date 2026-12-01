@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- HEL-1010: send only the origin as the Referer, never a page path or query, on every request (the completion page's own URL carries a bearer token). Kept immediately after the charset so it precedes every request-initiating element. -->
+    <meta name="referrer" content="strict-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Helio Dashboard</title>
     <!-- HEL-1572: apply the cached appearance (type style / density / motion) before first paint so a user with a

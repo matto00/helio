@@ -1,0 +1,15 @@
+- `backend/src/main/scala/com/helio/api/routes/sources/ConnectorCompletionRoutes.scala` — GET ?token= removed; POST /api/connectors/completion/lookup (body {token}); path-scoped fixed-message malformed-body handler on lookup and submit
+- `backend/src/main/scala/com/helio/api/protocols/sources/ConnectorEntityProtocol.scala` — CompletionLookupRequest + JSON format
+- `backend/src/test/scala/com/helio/api/routes/sources/CompletionTokenNoLogSinkSpec.scala` — new: log-sink / response-echo / query-probe guard over the real ApiRoutes tree
+- `backend/src/test/scala/com/helio/api/routes/sources/ConnectorCompletionLookupApiSpec.scala` — new: lookup refusal indistinguishability, narrow 200 shape, seam fixture
+- `backend/src/test/scala/com/helio/testsupport/CompletionTokenApiFixture.scala` — new: shared seeding/request builders
+- `backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala` — GET cases moved to the POST lookup; removed GET pinned 401
+- `schemas/sources/completion-lookup-request.schema.json` — new request schema
+- `schemas/sources/pending-connector-auth-shape-response.schema.json` — description names the POST lookup
+- `shared-test-fixtures/connectors/completion-lookup-request.json` — new shared seam fixture
+- `frontend/src/features/connectors/services/connectorCompletionService.ts` — lookup posts {token} to the lookup path, no params
+- `frontend/src/features/connectors/services/connectorCompletionService.test.ts` — new jest seam test against the shared fixture
+- `frontend/src/features/connectors/ui/ConnectorCompletionPage.tsx` — comment only
+- `frontend/app.html` — strict-origin referrer policy meta
+- `e2e/hel1010-completion-token-transport.spec.ts` — new: no backend-bound request URL/Referer carries the token
+- `openspec/changes/completion-token-off-query-string/evidence/` — red, green, mutation and control transcripts (.txt)

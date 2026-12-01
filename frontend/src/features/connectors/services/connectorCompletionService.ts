@@ -26,15 +26,16 @@ export interface PendingConnectorAuthShape {
   apiKeyPlacement?: string;
 }
 
-/** `GET /api/connectors/completion?token=...` -- HEL-955 evaluation-1.md CR4: the pending
- *  Connector's INTENDED auth shape (design.md D9: "the completion page renders from it"), so the
- *  page never asks the human to pick an auth type it then discards. Same byte-identical refusal
- *  as the POST for every invalid-token case. */
+/** `POST /api/connectors/completion/lookup` with `{token}` in the body -- HEL-955 evaluation-1.md CR4: the pending
+ *  Connector's INTENDED auth shape (design.md D9: "the completion page renders from it"), so the page never asks the
+ *  human to pick an auth type it then discards. HEL-1010: the token is in the body, never the query string, so it
+ *  cannot land in an access log (D5). Same byte-identical refusal as the submit for every invalid-token case. */
 export async function getPendingConnectorAuthShape(
   token: string,
 ): Promise<PendingConnectorAuthShape> {
-  const response = await httpClient.get<PendingConnectorAuthShape>("/api/connectors/completion", {
-    params: { token },
-  });
+  const response = await httpClient.post<PendingConnectorAuthShape>(
+    "/api/connectors/completion/lookup",
+    { token },
+  );
   return response.data;
 }

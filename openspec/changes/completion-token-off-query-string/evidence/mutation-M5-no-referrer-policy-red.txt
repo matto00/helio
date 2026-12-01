@@ -1,0 +1,43 @@
+
+> helio@0.7.4 e2e
+> playwright test e2e/hel1010-completion-token-transport.spec.ts --workers=2
+
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1010-1796128924078-11675@example.test
+  ✘  1 [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer (2.2s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer 
+
+    Error: POST /api/connectors/completion/lookup Referer
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "<token>"
+    Received string:        "http://localhost:6442/connectors/complete?token=<token>"
+
+      52 |       headers["referer"] ?? "",
+      53 |       `${req.method()} ${new URL(req.url()).pathname} Referer`,
+    > 54 |     ).not.toContain(token);
+         |           ^
+      55 |     // strict-origin: no page path or query ever travels as a Referer.
+      56 |     const referer = headers["referer"];
+      57 |     if (referer !== undefined) expect(new URL(referer).pathname).toBe("/");
+        at /home/matt/Development/helio/.claude/worktrees/bug/completion-token-off-query-string/HEL-1010/e2e/hel1010-completion-token-transport.spec.ts:54:11
+
+    Error Context: test-results/<token>-a-URL-or-Referer-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/<token>-a-URL-or-Referer-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/<token>-a-URL-or-Referer-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer 

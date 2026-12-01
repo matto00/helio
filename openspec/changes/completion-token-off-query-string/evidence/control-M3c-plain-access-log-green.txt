@@ -1,0 +1,12 @@
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/completion-token-off-query-string/HEL-1010/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[info] CompletionTokenNoLogSinkSpec:
+[info] A completion token
+[info] - should never reach a log event or a response body in any outcome of lookup or submit, at every log level
+[info] - should never be honoured from a query string on any completion route
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 843 milliseconds.
+[info] Total number of tests run: 2
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 2, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.

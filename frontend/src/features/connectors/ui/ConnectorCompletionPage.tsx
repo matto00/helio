@@ -12,7 +12,7 @@
 // the submission never carried it and the bound credential's actual shape was whatever the
 // pending row already persisted (design.md D9). That is user-visible misinformation in a
 // security flow. Fixed per D9's own stated resolution: the page now fetches the pending
-// Connector's INTENDED auth shape (`GET /api/connectors/completion?token=...`) and renders the
+// Connector's INTENDED auth shape (`POST /api/connectors/completion/lookup`, token in the body, HEL-1010) and renders the
 // credential field from IT, not from a form the human fills in and this page then ignores.
 
 import { type FormEvent, useEffect, useState } from "react";

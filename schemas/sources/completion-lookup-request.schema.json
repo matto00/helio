@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/completion-lookup-request.schema.json",
+  "title": "CompletionLookupRequest",
+  "description": "POST /api/connectors/completion/lookup (HEL-1010) -- reads a pending Connector's intended auth shape (response: PendingConnectorAuthShapeResponse). The completion token travels in the BODY only, never in the request URI or query string, so it cannot land in an access log or a Referer header (HEL-955 design.md D5). Every invalid-token failure mode returns the same byte-identical curated refusal as POST /api/connectors/completion.",
+  "type": "object",
+  "properties": {
+    "token": { "type": "string", "minLength": 1 }
+  },
+  "required": ["token"],
+  "additionalProperties": false
+}
