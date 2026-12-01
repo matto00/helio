@@ -92,4 +92,27 @@ class ProposalRestApiConfigSpec extends AnyWordSpec with Matchers with PipelineP
       )
     }
   }
+
+  // HEL-1900: written against the wire JSON a client sends, so the test fails on behaviour (the dropped key), not on a missing field.
+  private val pagingJson = """{"style":"page","pageSize":2,"maxRequests":7}""".parseJson
+
+  private val pagedRoot =
+    s"""{"type":"rest_api","name":"Paged","config":{"url":"https://api.example.com/items","pagination":$pagingJson}}""".parseJson
+
+  "A proposal REST root carrying pagination (HEL-1900)" should {
+    "keep the identical pagination JsValue through toRestApiConfigPayload" in {
+      val src = pagedRoot.convertTo[PipelineProposalSource]
+      ProposalRestApiConfig.toRestApiConfigPayload(src.restConfig.get).pagination shouldBe Some(pagingJson)
+    }
+
+    "keep pagination when the proposal source is re-serialised" in {
+      val again = pagedRoot.convertTo[PipelineProposalSource].toJson
+      again.asJsObject.fields("config").asJsObject.fields.get("pagination") shouldBe Some(pagingJson)
+    }
+
+    "carry no pagination key when none was sent" in {
+      val src = """{"type":"rest_api","config":{"url":"https://api.example.com/items"}}""".parseJson.convertTo[PipelineProposalSource]
+      ProposalRestApiConfig.toRestApiConfigPayload(src.restConfig.get).pagination shouldBe None
+    }
+  }
 }

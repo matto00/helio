@@ -203,7 +203,9 @@ private[protocols] trait AssistantProposalToolSchemas {
         "type" -> JsString("object"),
         "description" -> JsString(
           "Inline-source branch — the per-kind config payload selected by type: rest_api " +
-            "{connectorId, endpoint?, method?, queryParams?, headers?} (connectorId must reference an " +
+            "{connectorId, endpoint?, method?, queryParams?, headers?, pagination?} (pagination is the " +
+            "REST source's paging config, e.g. {\"style\":\"page\",\"pageSize\":100}; omit it for an unpaged API; " +
+            "connectorId must reference an " +
             "already-created Connector; auth lives on the Connector, never here — a bare 'url' legacy " +
             "shape is dual-supported but resolved ephemerally, never persisting a Connector). " +
             "If list_connectors/find found no suitable existing Connector, use newConnector instead of " +
@@ -580,11 +582,11 @@ private[protocols] trait AssistantProposalToolSchemas {
         "type" -> JsString("object"),
         "description" -> JsString(
           "The per-kind config payload selected by type: rest_api {connectorId, endpoint?, method?, " +
-            "queryParams?, headers?} (connectorId must reference an already-created Connector; " +
+            "queryParams?, headers?, pagination?} (connectorId must reference an already-created Connector; " +
             "auth lives on the Connector, never here); " +
             "sql {dialect, host, port, database, user, password, query}. Must be the EXACT config " +
-            "you intend to pass to propose_pipeline/propose_combined's inline source — verification " +
-            "is by exact equality."
+            "you intend to pass to propose_pipeline/propose_combined's inline source, pagination " +
+            "included — verification is by exact equality."
         )
       )
     ),

@@ -229,7 +229,7 @@ private[pipelines] final class PipelineProposalAnalyze(
             Future.successful(Right((ds.name, ds.inferredSchema)))
         }
       case None =>
-        resolveInlineSourceSchema(source, fallbackName, user)
+        resolveInlineSourceSchema(source, fallbackName, user, address)
     }
   }
 
@@ -256,7 +256,8 @@ private[pipelines] final class PipelineProposalAnalyze(
   private def resolveInlineSourceSchema(
       source:       PipelineProposalSource,
       fallbackName: String,
-      user:         AuthenticatedUser
+      user:         AuthenticatedUser,
+      address:      String
   ): Future[Either[ServiceError, (String, Vector[SchemaField])]] = {
     val name = source.name.getOrElse(fallbackName)
     // HEL-1073 design.md Decision 2: canonicalize before matching so a "static" inline
@@ -300,36 +301,41 @@ private[pipelines] final class PipelineProposalAnalyze(
           case None =>
             Future.successful(Left(ServiceError.BadRequest("inline 'rest_api' source requires a 'config' object")))
           case Some(payload) =>
-            Option(connector) match {
+            // HEL-1900: a malformed pagination is refused before the connectorId/url split.
+            PipelineProposalService.paginationProblem(payload, address) match {
+              case Some(problem) => Future.successful(Left(problem))
               case None =>
-                Future.successful(Left(ServiceError.InternalError("REST connector not configured")))
-              case Some(c) =>
-                (payload.connectorId, payload.url) match {
-                  case (Some(_), Some(_)) =>
-                    Future.successful(Left(ServiceError.BadRequest("provide exactly one of connectorId or url")))
-                  case (None, None) =>
-                    Future.successful(Left(ServiceError.BadRequest("Missing required fields: connectorId or url")))
-                  case (Some(_), None) =>
-                    RestApiConfigPayload.toDomain(ProposalRestApiConfig.toRestApiConfigPayload(payload)) match {
-                      case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-                      case Right(domainConfig) =>
-                        c.inferSchema(domainConfig, ConnectorResolveContext.Owned(user)).map {
+                Option(connector) match {
+                  case None =>
+                    Future.successful(Left(ServiceError.InternalError("REST connector not configured")))
+                  case Some(c) =>
+                    (payload.connectorId, payload.url) match {
+                      case (Some(_), Some(_)) =>
+                        Future.successful(Left(ServiceError.BadRequest("provide exactly one of connectorId or url")))
+                      case (None, None) =>
+                        Future.successful(Left(ServiceError.BadRequest("Missing required fields: connectorId or url")))
+                      case (Some(_), None) =>
+                        RestApiConfigPayload.toDomain(ProposalRestApiConfig.toRestApiConfigPayload(payload)) match {
+                          case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
+                          case Right(domainConfig) =>
+                            c.inferSchema(domainConfig, ConnectorResolveContext.Owned(user)).map {
+                              case Left(err)     => Left(ServiceError.BadGateway(err))
+                              case Right(schema) => Right((name, toSchemaFields(schema)))
+                            }
+                        }
+                      case (None, Some(url)) =>
+                        val ephemeral = EphemeralRestConfig(
+                          url             = url,
+                          method          = payload.method.getOrElse("GET"),
+                          headers         = payload.headers.getOrElse(Map.empty),
+                          body            = payload.body,
+                          bodyContentType = payload.bodyContentType,
+                          rootSelector    = payload.rootSelector
+                        )
+                        c.inferSchemaEphemeral(ephemeral).map {
                           case Left(err)     => Left(ServiceError.BadGateway(err))
                           case Right(schema) => Right((name, toSchemaFields(schema)))
                         }
-                    }
-                  case (None, Some(url)) =>
-                    val ephemeral = EphemeralRestConfig(
-                      url             = url,
-                      method          = payload.method.getOrElse("GET"),
-                      headers         = payload.headers.getOrElse(Map.empty),
-                      body            = payload.body,
-                      bodyContentType = payload.bodyContentType,
-                      rootSelector    = payload.rootSelector
-                    )
-                    c.inferSchemaEphemeral(ephemeral).map {
-                      case Left(err)     => Left(ServiceError.BadGateway(err))
-                      case Right(schema) => Right((name, toSchemaFields(schema)))
                     }
                 }
             }

@@ -4,7 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.services.ratelimit.SourceFetchBudget
 import com.helio.services.sources.{DataSourceService, InlineSourceCleanup, SourceService}
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, PipelineProposal, PipelineProposalApplyResponse, PipelineProposalSource, PipelineStepConfigCodec, ProposalOutputSummary, ProposalRestApiConfig}
-import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, DataSourceResponse, SqlCreateSourceRequest, SqlSourceConfigPayload, StaticDataSourceRequest}
+import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, DataSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest, SqlSourceConfigPayload, StaticDataSourceRequest}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, OutputId, OutputKind, PipelineId, PipelineStep, PipelineStepKind}
 import com.helio.domain.connectors.SqlConnectorDriver
@@ -322,7 +322,7 @@ final class PipelineProposalService(
    *  Connector synthesis, unchanged by this ticket). */
   private[services] def validateRestConfig(cfg: ProposalRestApiConfig, address: String = "source"): Either[ServiceError, Unit] = {
     val presentCount = Vector(cfg.connectorId, cfg.url, cfg.newConnector).count(_.isDefined)
-    if (presentCount == 1) Right(())
+    if (presentCount == 1) paginationProblem(cfg, address).toLeft(())
     else Left(ServiceError.BadRequest(
       s"$address.config: exactly one of connectorId, url, or newConnector is required for a rest_api source"
     ))
@@ -677,6 +677,10 @@ final class PipelineProposalService(
 }
 
 object PipelineProposalService {
+
+  /** HEL-1900: direct REST source create's pagination rules and message, behind the root's address. */
+  private[services] def paginationProblem(cfg: ProposalRestApiConfig, address: String): Option[ServiceError] =
+    RestApiConfigPayload.validatePagination(ProposalRestApiConfig.toRestApiConfigPayload(cfg)).left.toOption.map(msg => ServiceError.BadRequest(s"$address.config: $msg"))
 
   private val InlineSourceKinds: Set[String] =
     Set(DataSourceKind.Csv, DataSourceKind.RestApi, DataSourceKind.Sql, DataSourceKind.Dataset)
