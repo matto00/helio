@@ -1,0 +1,9 @@
+$ npm run check:scala-quality  (MUTATION: org.scalatest. removed from FQN_PREFIXES)
+
+> helio@0.7.4 check:scala-quality
+> node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs
+
+FAIL: flags org.scalatest. (HEL-1896) — got []
+
+check-scala-quality selftest: 1 failed, 104 passed
+exit=1

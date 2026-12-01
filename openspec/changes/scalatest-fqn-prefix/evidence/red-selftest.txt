@@ -1,0 +1,5 @@
+$ node scripts/check-scala-quality.selftest.mjs  (selftest with org.scalatest. cases, UNCHANGED guard)
+FAIL: flags org.scalatest. (HEL-1896) — got []
+
+check-scala-quality selftest: 1 failed, 104 passed
+exit=1

@@ -1,0 +1,11 @@
+$ node scripts/check-scala-quality.mjs <fixtureRoot> (FIXED guard, planted line present)
+Scala code-quality check failed — 1 violation(s):
+
+  backend/src/test/scala/com/helio/x/PlantedSpec.scala:5:44: inline FQN 'org.scalatest.…' — add a top-of-file import instead
+
+See CONTRIBUTING.md 'Imports & Qualifiers'. Fix with a top-of-file import.
+exit=1
+
+$ same, planted line removed
+Scala code-quality check: clean (0 soft warning(s))
+exit=0
