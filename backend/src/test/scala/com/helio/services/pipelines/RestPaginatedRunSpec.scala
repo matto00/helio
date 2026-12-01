@@ -42,6 +42,8 @@ class RestPaginatedRunSpec extends AnyWordSpec with Matchers with BeforeAndAfter
   private implicit val ec: ExecutionContext              = typedSystem.executionContext
 
   private val log                         = new ConcurrentLinkedQueue[String]()
+  // Every next-page URL the stub itself emitted (Link header / body `next`); the api_key tests assert none carries the key.
+  private val emittedNext                 = new ConcurrentLinkedQueue[String]()
   private var binding: Http.ServerBinding = _
   private var port: Int                   = _
 
@@ -60,9 +62,13 @@ class RestPaginatedRunSpec extends AnyWordSpec with Matchers with BeforeAndAfter
     val p = req.uri.query().get("p").fold(1)(_.toInt)
     val response = req.uri.path.toString match {
       case "/big" =>
-        val key  = req.uri.query().get("key").fold("")(k => s"&key=$k")
-        val next = if (p < 4) List(RawHeader("Link", s"""<http://localhost:$port/big?p=${p + 1}$key>; rel="next"""")) else Nil
+        val nextUrl = s"http://localhost:$port/big?p=${p + 1}"
+        val next    = if (p < 4) { emittedNext.add(nextUrl); List(RawHeader("Link", s"""<$nextUrl>; rel="next"""")) } else Nil
         HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, rows((p - 1) * PageRows + 1, PageRows)), headers = next)
+      case "/bignext" =>
+        val nextUrl = s"/bignext?p=${p + 1}"
+        val next    = if (p < 4) { emittedNext.add(nextUrl); s""","next":"$nextUrl"""" } else ""
+        HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, s"""{"items":${rows((p - 1) * PageRows + 1, PageRows)}$next}"""))
       case "/single" => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, rows(1, 1500)))
       case _         => HttpResponse(StatusCodes.NotFound)
     }
@@ -112,13 +118,14 @@ class RestPaginatedRunSpec extends AnyWordSpec with Matchers with BeforeAndAfter
 
   private def await[T](f: Future[T]): T = Await.result(f, 60.seconds)
 
-  private def seedPipeline(connectorId: String, endpoint: String, queryParams: String, pagination: Option[String]): PipelineId = {
+  private def seedPipeline(connectorId: String, endpoint: String, queryParams: String, pagination: Option[String], rootSelector: Option[String] = None): PipelineId = {
     import PostgresProfile.api._
     val dsId   = UUID.randomUUID().toString
     val pid    = UUID.randomUUID().toString
     val stepId = UUID.randomUUID().toString
     val paging = pagination.fold("")(p => s""","pagination":$p""")
-    val config = s"""{"connectorId":"$connectorId","endpoint":"$endpoint","queryParams":$queryParams$paging}"""
+    val root   = rootSelector.fold("")(r => s""","rootSelector":"$r"""")
+    val config = s"""{"connectorId":"$connectorId","endpoint":"$endpoint","queryParams":$queryParams$paging$root}"""
     await(db.run(DBIO.seq(
       sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)
              VALUES ($dsId, 'paged-rest', 'rest_api', $config, '00000000-0000-0000-0000-000000000001', now(), now())""",
@@ -163,13 +170,27 @@ class RestPaginatedRunSpec extends AnyWordSpec with Matchers with BeforeAndAfter
       await(service.history(pid, dummyUser)).toOption.get.head.truncation.get.reads.map(_.pagesFetched) shouldBe Vector(None)
     }
 
-    "re-apply the api_key query parameter on every followed page" in {
-      log.clear()
-      val pid = seedPipeline("c-key", "/big", firstPage, Some("""{"style":"link"}"""))
-      await(service.submit(pid, isDry = false, dummyUser)) shouldBe a[Right[_, _]]
+    // The stub never puts the key in a next URL it emits, so a key on pages 2+ can only come from the driver re-applying it.
+    def assertKeyReappliedOnEveryRequest(): Unit = {
       val requests = log.asScala.toVector
       requests should have size 3
-      requests.foreach(_ should include(s"key=$Secret"))
+      emittedNext.asScala.toVector should not be empty
+      emittedNext.asScala.foreach(_ should not include "key")
+      requests.foreach(r => Uri(r).query().getAll("key") shouldBe List(Secret))
+    }
+
+    "re-apply the api_key query parameter exactly once on every followed link page" in {
+      log.clear(); emittedNext.clear()
+      val pid = seedPipeline("c-key", "/big", firstPage, Some("""{"style":"link"}"""))
+      await(service.submit(pid, isDry = false, dummyUser)) shouldBe a[Right[_, _]]
+      assertKeyReappliedOnEveryRequest()
+    }
+
+    "re-apply the api_key query parameter exactly once on every followed next_url page" in {
+      log.clear(); emittedNext.clear()
+      val pid = seedPipeline("c-key", "/bignext", firstPage, Some("""{"style":"next_url","nextUrlPath":"next"}"""), Some("items"))
+      await(service.submit(pid, isDry = false, dummyUser)) shouldBe a[Right[_, _]]
+      assertKeyReappliedOnEveryRequest()
     }
   }
 }
