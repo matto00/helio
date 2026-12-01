@@ -1,0 +1,5 @@
+# date: 2026-12-01T21:33:22Z
+# cwd: helio-mcp
+# command: npm audit --omit=dev --audit-level=moderate
+found 0 vulnerabilities
+# exit code: 0
