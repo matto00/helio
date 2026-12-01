@@ -6,8 +6,8 @@ The completion token SHALL be carried to the backend only in a request body, nev
 header, because a URI or `Referer` lands in access logs, proxy and CDN logs, and APM traces that nothing in the
 application controls. Both completion operations -- reading a pending Connector's intended auth shape and submitting
 the credential -- SHALL take the token from the request body, and no completion route SHALL read a token from the
-query string. The web application SHALL send no page path or query in `Referer` on any request, so the completion
-page's own URL never reaches the backend that way. The token SHALL NOT appear in any application log event at any
+query string. The web application shell SHALL send no page path or query in `Referer` on any request it makes, so
+the completion page's own URL never reaches the backend that way. The token SHALL NOT appear in any application log event at any
 log level, for any outcome of either operation. The human-facing completion page URL (`/connectors/complete?token=`)
 still carries the token to the frontend host by construction; that page URI is outside this requirement.
 

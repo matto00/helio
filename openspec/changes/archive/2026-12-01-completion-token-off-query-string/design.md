@@ -79,8 +79,8 @@ Mutations that must turn it red (recorded, then reverted): M1 a `log.info` of th
 on the log assertion); M2 re-reading `parameter("token")` on a completion route (red on "not honoured"); M3 Pekko
 HTTP `logRequestResult` at its DEFAULT (Debug) level around `ApiRoutes` with a show-function rendering the strict
 request entity (a body-capturing access log / APM) -- red on the log assertion, visible only because of the
-`pekko.loglevel = "DEBUG"` override (M3 run without the override is recorded as expected-green, showing why the
-override exists). GREEN control M3c: plain `logRequestResult` (URI + headers + entity size only, per pekko-http
+`pekko.loglevel = "DEBUG"` override. Without the override the spec fails closed on the bus-routed DEBUG sentinel
+(observed; stronger than a green), so the guard cannot pass vacuously if the override is ever dropped. GREEN control M3c: plain `logRequestResult` (URI + headers + entity size only, per pekko-http
 `HttpEntity.Strict.toString`) stays green, AND under it the appender captured the probe requests' access-log lines,
 proving Pekko-routed Debug events reach the appender.
 
@@ -100,8 +100,9 @@ assertion.
 **D5 -- URI/Referer guard (e2e), one spec.** Mint a pending Connector through the authenticated API as a test user,
 open `/connectors/complete?token=<minted>` in a fresh (logged-out) context, record every request to `/api/` (and
 `/health`) during load and a submit, and assert none has the token in `request.url()` or in its `referer` header (read via `await request.allHeaders()`),
-and that the credential field rendered from the lookup. Mutations: M4 revert the client to `params: {token}` (red
-on URL); M5 remove the app.html meta tag (red on `Referer` in the same-origin dev proxy). Cleanup by exact user id.
+and that the credential field rendered from the lookup. Mutations: M4 revert the client to `params: {token}` (red;
+with the GET removed server-side the page fails before the URL check, so the URL assertion's failability is proven
+by the same spec run on the base code, red on the URL line); M5 remove the app.html meta tag (red on `Referer` in the same-origin dev proxy). Cleanup by exact user id.
 
 **D6 -- Living spec.** The D5 wording is restored in `openspec/specs/connectors/connector-completion-token/spec.md`
 via the ADDED requirement in this change's delta; the archive is not edited.
