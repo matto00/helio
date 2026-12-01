@@ -7,6 +7,13 @@
 import { useMemo, useState } from "react";
 
 import type { Connector } from "../../connectors/types/connector";
+import {
+  buildRestPagination,
+  EMPTY_REST_PAGINATION_STATE,
+  validateRestPagination,
+  type RestPaginationFormState,
+  type RestPaginationStyle,
+} from "../pagination/restPagination";
 import type { RestApiConfigBody } from "../services/dataSourceService";
 
 export interface KeyValueEntry {
@@ -77,6 +84,15 @@ export function useRestSourceForm() {
   const [body, setBody] = useState("");
   const [bodyContentType, setBodyContentType] = useState("");
   const [parameterValues, setParameterValues] = useState<Record<string, string>>({});
+  const [paginationState, setPaginationState] = useState<RestPaginationFormState>(
+    EMPTY_REST_PAGINATION_STATE,
+  );
+  const [paginationErrors, setPaginationErrors] = useState<Record<string, string>>({});
+  // Each failed validation asks the section to focus its first invalid field; `nonce` makes a repeat
+  // failure on the same field fire again.
+  const [paginationFocus, setPaginationFocus] = useState<{ field: string; nonce: number } | null>(
+    null,
+  );
 
   const supportsBody = BODIED_METHODS.has(method);
 
@@ -95,6 +111,33 @@ export function useRestSourceForm() {
     setParameterValues((prev) => ({ ...prev, [name]: value }));
   }
 
+  /** HEL-1899: choosing "" (None) clears the style, every typed value and every error, so choosing a
+   *  style again starts empty. Switching between two real styles keeps the typed values: the builder
+   *  and validator only read the current style's fields, so nothing leaks. */
+  function setPaginationStyle(style: "" | RestPaginationStyle) {
+    setPaginationErrors({});
+    setPaginationState((prev) => (style === "" ? EMPTY_REST_PAGINATION_STATE : { ...prev, style }));
+  }
+
+  function setPaginationValue(name: string, value: string) {
+    setPaginationState((prev) => ({ ...prev, values: { ...prev.values, [name]: value } }));
+    setPaginationErrors((prev) => {
+      if (!(name in prev)) return prev;
+      const rest = { ...prev };
+      delete rest[name];
+      return rest;
+    });
+  }
+
+  /** Computes the field errors into state for the form to render; false when any field is invalid. */
+  function validatePagination(): boolean {
+    const errors = validateRestPagination(paginationState);
+    setPaginationErrors(errors);
+    const first = Object.keys(errors)[0];
+    if (first) setPaginationFocus((prev) => ({ field: first, nonce: (prev?.nonce ?? 0) + 1 }));
+    return first === undefined;
+  }
+
   function reset() {
     setConnector(null);
     setEndpoint("");
@@ -105,6 +148,8 @@ export function useRestSourceForm() {
     setBody("");
     setBodyContentType("");
     setParameterValues({});
+    setPaginationState(EMPTY_REST_PAGINATION_STATE);
+    setPaginationErrors({});
   }
 
   /** design.md Decision 1a — the single shared REST-config composer. Used by
@@ -122,6 +167,8 @@ export function useRestSourceForm() {
           }, {})
         : undefined;
 
+    const pagination = buildRestPagination(paginationState);
+
     return {
       ...(connector ? { connectorId: connector.id } : {}),
       endpoint: endpoint.trim(),
@@ -133,6 +180,7 @@ export function useRestSourceForm() {
       ...(supportsBody && body.trim() && bodyContentType.trim()
         ? { bodyContentType: bodyContentType.trim() }
         : {}),
+      ...(pagination ? { pagination } : {}),
       ...(resolvedParameters ? { parameters: resolvedParameters } : {}),
     };
   }
@@ -158,6 +206,12 @@ export function useRestSourceForm() {
     setParameterValue,
     templateParameterNames,
     supportsBody,
+    paginationState,
+    paginationErrors,
+    paginationFocus,
+    setPaginationStyle,
+    setPaginationValue,
+    validatePagination,
     reset,
     buildRestSourceConfig,
   };

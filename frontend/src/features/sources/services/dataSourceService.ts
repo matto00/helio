@@ -15,6 +15,7 @@ import type {
 } from "../types/dataSource";
 import type { PagedResult } from "../../../types/models";
 import { httpClient } from "../../../services/httpClient";
+import type { RestPaginationBody } from "../pagination/restPagination";
 
 // Re-export so existing call sites that imported `SqlSourceConfig` from this
 // module (back when the type lived here) keep compiling unchanged.
@@ -57,6 +58,8 @@ export interface RestApiConfigBody {
   // server-side) — `jsonPath` was never a real field, only ever collected by the form and
   // silently dropped at the backend boundary.
   rootSelector?: string;
+  // HEL-1899: paging, present only when the user chose a style (the form never sends a default block).
+  pagination?: RestPaginationBody;
   body?: string;
   bodyContentType?: string;
   auth?: object;

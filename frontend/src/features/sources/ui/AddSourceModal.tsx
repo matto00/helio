@@ -137,6 +137,10 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
           setIsLoading(false);
           return;
         }
+        if (!restForm.validatePagination()) {
+          setIsLoading(false);
+          return;
+        }
         inferred = await inferFromJson(restForm.buildRestSourceConfig());
       } else {
         if (!csvFile) {
@@ -166,6 +170,11 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
 
     try {
       if (sourceType === "rest_api") {
+        // Belt-and-braces: the form is locked after preview, so this only fires if that ever changes.
+        if (!restForm.validatePagination()) {
+          setIsLoading(false);
+          return;
+        }
         const { source } = await createRestSource(
           name.trim(),
           restForm.buildRestSourceConfig(),

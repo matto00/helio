@@ -1,0 +1,106 @@
+FAIL src/features/sources/hooks/useRestSourceForm.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m137[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'setPaginationStyle' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m137[0m       result.current.setPaginationStyle("offset");
+    [7m   [0m [91m                     ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m138[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'setPaginationValue' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m138[0m       result.current.setPaginationValue("limit", " 50 ");
+    [7m   [0m [91m                     ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m140[0m:[93m51[0m - [91merror[0m[90m TS2339: [0mProperty 'pagination' does not exist on type 'RestApiConfigBody'.
+
+    [7m140[0m     expect(result.current.buildRestSourceConfig().pagination).toStrictEqual({
+    [7m   [0m [91m                                                  ~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m144[0m:[93m30[0m - [91merror[0m[90m TS2339: [0mProperty 'setPaginationStyle' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m144[0m     act(() => result.current.setPaginationStyle(""));
+    [7m   [0m [91m                             ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m151[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'setPaginationStyle' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m151[0m       result.current.setPaginationStyle("link");
+    [7m   [0m [91m                     ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m152[0m:[93m22[0m - [91merror[0m[90m TS2339: [0mProperty 'setPaginationValue' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m152[0m       result.current.setPaginationValue("maxRequests", "0");
+    [7m   [0m [91m                     ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m156[0m:[93m27[0m - [91merror[0m[90m TS2339: [0mProperty 'validatePagination' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m156[0m       ok = result.current.validatePagination();
+    [7m   [0m [91m                          ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m159[0m:[93m27[0m - [91merror[0m[90m TS2339: [0mProperty 'paginationErrors' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m159[0m     expect(result.current.paginationErrors.maxRequests).toMatch(/1 to 100/);
+    [7m   [0m [91m                          ~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m164[0m:[93m30[0m - [91merror[0m[90m TS2339: [0mProperty 'setPaginationStyle' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m164[0m     act(() => result.current.setPaginationStyle("link"));
+    [7m   [0m [91m                             ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/hooks/useRestSourceForm.test.ts[0m:[93m166[0m:[93m27[0m - [91merror[0m[90m TS2339: [0mProperty 'paginationState' does not exist on type '{ connector: Connector | null; setConnector: Dispatch<SetStateAction<Connector | null>>; endpoint: string; setEndpoint: Dispatch<SetStateAction<string>>; ... 17 more ...; buildRestSourceConfig: () => RestApiConfigBody; }'.
+
+    [7m166[0m     expect(result.current.paginationState).toStrictEqual({ style: "", values: {} });
+    [7m   [0m [91m                          ~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/sources/ui/forms/RestApiForm.pagination.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/ui/forms/RestApiForm.pagination.test.tsx[0m:[93m70[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'pagination' does not exist on type 'RestApiConfigBody'.
+
+    [7m70[0m     expect(config().pagination).toStrictEqual({
+    [7m  [0m [91m                    ~~~~~~~~~~[0m
+    [96msrc/features/sources/ui/forms/RestApiForm.pagination.test.tsx[0m:[93m97[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'pagination' does not exist on type 'RestApiConfigBody'.
+
+    [7m97[0m     expect(config().pagination).toStrictEqual(wire);
+    [7m  [0m [91m                    ~~~~~~~~~~[0m
+    [96msrc/features/sources/ui/forms/RestApiForm.pagination.test.tsx[0m:[93m108[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'pagination' does not exist on type 'RestApiConfigBody'.
+
+    [7m108[0m     expect(config().pagination).toStrictEqual({ style: "link" });
+    [7m   [0m [91m                    ~~~~~~~~~~[0m
+    [96msrc/features/sources/ui/forms/RestApiForm.pagination.test.tsx[0m:[93m116[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'pagination' does not exist on type 'RestApiConfigBody'.
+
+    [7m116[0m     expect(config().pagination).toStrictEqual({ style: "link", maxRequests: 30 });
+    [7m   [0m [91m                    ~~~~~~~~~~[0m
+
+FAIL src/features/sources/ui/AddSourceModal.pagination.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/ui/AddSourceModal.pagination.test.tsx[0m:[93m101[0m:[93m47[0m - [91merror[0m[90m TS2339: [0mProperty 'pagination' does not exist on type 'RestApiConfigBody'.
+
+    [7m101[0m     expect(inferFromJsonMock.mock.calls[0][0].pagination).toStrictEqual(expected);
+    [7m   [0m [91m                                              ~~~~~~~~~~[0m
+    [96msrc/features/sources/ui/AddSourceModal.pagination.test.tsx[0m:[93m105[0m:[93m50[0m - [91merror[0m[90m TS2339: [0mProperty 'pagination' does not exist on type 'RestApiConfigBody'.
+
+    [7m105[0m     expect(createRestSourceMock.mock.calls[0][1].pagination).toStrictEqual(expected);
+    [7m   [0m [91m                                                 ~~~~~~~~~~[0m
+
+FAIL src/features/sources/pagination/restPagination.guard.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/pagination/restPagination.guard.test.ts[0m:[93m8[0m:[93m40[0m - [91merror[0m[90m TS2307: [0mCannot find module './restPagination' or its corresponding type declarations.
+
+    [7m8[0m import { REST_PAGINATION_LIMITS } from "./restPagination";
+    [7m [0m [91m                                       ~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/sources/ui/TestConnectionAffordance.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/ui/TestConnectionAffordance.test.tsx[0m:[93m95[0m:[93m74[0m - [91merror[0m[90m TS2322: [0mType '{ type: "sql"; buildConfig: () => SqlSourceConfig; validate: () => boolean; }' is not assignable to type 'IntrinsicAttributes & TestConnectionAffordanceProps'.
+      Property 'validate' does not exist on type 'IntrinsicAttributes & TestConnectionAffordanceProps'.
+
+    [7m95[0m       <TestConnectionAffordance type="sql" buildConfig={() => sqlConfig} validate={() => false} />,
+    [7m  [0m [91m                                                                         ~~~~~~~~[0m
+
+FAIL src/features/sources/pagination/restPagination.seam.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/pagination/restPagination.seam.test.ts[0m:[93m12[0m:[93m8[0m - [91merror[0m[90m TS2307: [0mCannot find module './restPagination' or its corresponding type declarations.
+
+    [7m12[0m } from "./restPagination";
+    [7m  [0m [91m       ~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 6 failed, 6 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.665 s
+Ran all test suites matching src/features/sources/pagination|src/features/sources/ui/AddSourceModal.pagination|src/features/sources/ui/forms/RestApiForm.pagination|src/features/sources/hooks/useRestSourceForm|src/features/sources/ui/TestConnectionAffordance.

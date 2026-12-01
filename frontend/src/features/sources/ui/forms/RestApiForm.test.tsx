@@ -37,6 +37,12 @@ function makeForm(): UseRestSourceFormReturn {
     setParameterValue: jest.fn(),
     templateParameterNames: [],
     supportsBody: false,
+    paginationState: { style: "", values: {} },
+    paginationErrors: {},
+    paginationFocus: null,
+    setPaginationStyle: jest.fn(),
+    setPaginationValue: jest.fn(),
+    validatePagination: jest.fn(),
     buildRestSourceConfig: jest.fn(),
     reset: jest.fn(),
   };

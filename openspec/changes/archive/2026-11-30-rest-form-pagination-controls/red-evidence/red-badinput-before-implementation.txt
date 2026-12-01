@@ -1,0 +1,2 @@
+RED before implementation: fields are type=number so jsdom/browsers sanitize malformed text to empty
+Tests:       3 failed, 5 passed, 8 total
