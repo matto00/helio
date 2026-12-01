@@ -43,131 +43,33 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { DEFAULT_API_TIMEOUT_SECONDS, type HelioConfig } from "./config.js";
 import {
-  buildRequestUrl,
+  attemptOnce,
+  CANCELLED_MESSAGE,
+  type ErrorBody,
+  type HelioHttpClientDeps,
+  type HelioRequestInit,
+  sleepUnlessAborted,
+} from "./httpAttempt.js";
+import {
+  HelioApiError,
+  HelioAuthError,
+  HelioBodyReadError,
+  HelioLayoutConflictError,
+  HelioRateLimitError,
+  HelioTimeoutError,
+} from "./httpErrors.js";
+import { buildRequestUrl, HelioRequestUrlError, maskUrlUserinfo } from "./requestUrl.js";
+
+export type { HelioHttpClientDeps, HelioRequestInit };
+export {
+  HelioApiError,
+  HelioAuthError,
+  HelioBodyReadError,
+  HelioLayoutConflictError,
+  HelioRateLimitError,
   HelioRequestUrlError,
-  maskUrlUserinfo,
-  scrubUrlUserinfo,
-} from "./requestUrl.js";
-import type { DashboardResponse } from "./types.js";
-
-export { HelioRequestUrlError };
-
-/** Base error for any non-2xx Helio response. */
-export class HelioApiError extends Error {
-  constructor(
-    readonly status: number,
-    url: string,
-    message: string,
-    /** The parsed JSON body of a non-2xx response (HEL-1524), when it had one. */
-    readonly body?: unknown,
-  ) {
-    // The one chokepoint (HEL-1904): every subclass, `err.url` consumer and embedded fetch TypeError
-    // text is covered here, so no userinfo of the configured base URL reaches a message or a tool result.
-    super(scrubUrlUserinfo(message, url));
-    this.url = maskUrlUserinfo(url);
-    this.name = "HelioApiError";
-  }
-  /** The request URL with any userinfo masked. */
-  readonly url: string;
-}
-
-/** 409 from a dashboard layout write whose body carries the server's current dashboard
- *  (HEL-1457/HEL-1524): the layout moved since the caller read it. `current` is that dashboard
- *  (with its newer `layoutVersion`); `expectedLayoutVersion` is the precondition that was sent,
- *  or `null` when none was (a server-side retry budget miss). */
-export class HelioLayoutConflictError extends HelioApiError {
-  constructor(
-    url: string,
-    message: string,
-    readonly current: DashboardResponse,
-    readonly expectedLayoutVersion: number | null,
-  ) {
-    super(409, url, message, { dashboard: current });
-    this.name = "HelioLayoutConflictError";
-  }
-}
-
-/** 401 specifically — the PAT is missing/expired/revoked. */
-export class HelioAuthError extends HelioApiError {
-  /** `hint` replaces the stdio remediation text; only the HTTP entry point supplies one. */
-  constructor(url: string, hint?: string) {
-    super(
-      401,
-      url,
-      hint ??
-        "Unauthorized (401): the Helio PAT was rejected. It may be revoked, " +
-          "expired, or wrong. Mint a fresh token via POST /api/tokens and update HELIO_PAT.",
-    );
-    this.name = "HelioAuthError";
-  }
-}
-
-/** 429 specifically (HEL-1349) — the request stayed rate limited past the wait budget or
- *  the retry attempts. `retryAfterSeconds` is the server's own `Retry-After` from the
- *  last 429 when it sent a usable one, else `undefined`. */
-export class HelioRateLimitError extends HelioApiError {
-  constructor(
-    url: string,
-    message: string,
-    readonly retryAfterSeconds: number | undefined,
-  ) {
-    super(429, url, message);
-    this.name = "HelioRateLimitError";
-  }
-}
-
-/** An attempt that got no answer within the time limit (HEL-1163). Status 0: no HTTP answer
- *  arrived. The message names the limit and the request path, never the base URL. */
-export class HelioTimeoutError extends HelioApiError {
-  constructor(
-    url: string,
-    readonly timeoutSeconds: number,
-    method: string,
-  ) {
-    super(
-      0,
-      url,
-      `Timed out after ${timeoutSeconds}s waiting for the Helio backend to answer ${method} ${pathOf(url)}`,
-    );
-    this.name = "HelioTimeoutError";
-  }
-}
-
-/** A 2xx answer whose body read broke (connection reset, or closed before the declared length) for a
- *  reason other than our own timeout or cancel. `status` is the response status. The message names the
- *  method and request path, never the base URL; the cause text is appended (undici keeps the useful
- *  detail, e.g. `other side closed`, on the nested cause). Not retried: a POST may already be applied. */
-export class HelioBodyReadError extends HelioApiError {
-  constructor(status: number, url: string, method: string, statusText: string, cause: unknown) {
-    super(
-      status,
-      url,
-      `${status} ${statusText}: the connection broke while reading the Helio backend's answer to ${method} ${pathOf(url)} (${describeCause(cause)})`,
-    );
-    this.name = "HelioBodyReadError";
-  }
-}
-
-function describeCause(cause: unknown): string {
-  const outer = cause as { message?: unknown; cause?: unknown } | undefined;
-  const parts: string[] = [String(outer?.message ?? cause)];
-  const inner = outer?.cause as { message?: unknown; code?: unknown } | undefined;
-  if (inner && typeof inner === "object") {
-    const innerMessage = typeof inner.message === "string" ? inner.message : undefined;
-    if (innerMessage) parts.push(innerMessage);
-    if (typeof inner.code === "string" && !innerMessage?.includes(inner.code))
-      parts.push(inner.code);
-  }
-  return parts.join(": ");
-}
-
-function pathOf(url: string): string {
-  try {
-    return new URL(url).pathname;
-  } catch {
-    return "(unknown path)";
-  }
-}
+  HelioTimeoutError,
+};
 
 /** Floor for the calls that can legitimately run long: ask, refinements, the synchronous pipeline
  *  run and the CSV content upload. A request's timeout is max(configured, this); never less than
@@ -205,46 +107,16 @@ const MAX_RATE_LIMIT_RETRIES = 5;
 /** Backoff when a 429 arrives without a usable `Retry-After`: 1s, 2s, 4s, … */
 const BASE_BACKOFF_MS = 1_000;
 
-const CANCELLED_MESSAGE = "tool invocation cancelled while waiting for the Helio backend";
-
 const CANCELLED_NOTE = "tool invocation cancelled while waiting out the rate limit";
 
 /** `TierErrorResponse.code` values the tier gate (HEL-703/HEL-1205) answers with. */
 const CHAT_LIMIT_REACHED = "CHAT_LIMIT_REACHED";
 const TIER_FORBIDDEN = "TIER_FORBIDDEN";
 
-interface ErrorBody {
-  message?: unknown;
-  code?: unknown;
-}
-
-/** The request shape `dispatch` builds. Spelled structurally rather than as
- *  `RequestInit` for the same reason the `dispatch` doc gives: the DOM-only
- *  type names aren't declared as globals under this package's `lib`, so naming
- *  them trips `no-undef` even though `fetch` accepts this structurally. */
-export interface HelioRequestInit {
-  method: string;
-  headers: Record<string, string>;
-  body?: string | FormData;
-  /** Aborted by the client on timeout or invocation cancel (HEL-1163). */
-  signal?: AbortSignal;
-}
-
 /** Per-call options for a request. */
 export interface HelioRequestOptions {
   /** Raises the time limit to at least this many seconds (never lowers a larger configured one). */
   minTimeoutSeconds?: number;
-}
-
-/** Seams for tests: the real `fetch` and a real timer in production. */
-export interface HelioHttpClientDeps {
-  fetchImpl: (url: string, init: HelioRequestInit) => Promise<Response>;
-  /** `signal`, when given, lets a real timer be cleared on abort; a fake may ignore it
-   *  (`dispatch` races the wait against the signal itself). */
-  sleep: (ms: number, signal?: AbortSignal) => Promise<void>;
-  warn: (message: string) => void;
-  /** Starts a timer for `ms`; returns a function that clears it. A test injects a manual one. */
-  startTimer: (ms: number, onFire: () => void) => () => void;
 }
 
 const defaultDeps: HelioHttpClientDeps = {
@@ -379,7 +251,9 @@ export class HelioHttpClient {
     for (let attempt = 0; ; attempt++) {
       // A cancelled invocation must not send a request: it may be a write.
       if (budget.signal?.aborted) throw new HelioApiError(0, url, CANCELLED_MESSAGE);
-      const { response, errorBody, successText } = await this.attemptOnce(
+      const { response, errorBody, successText } = await attemptOnce(
+        this.deps,
+        this.displayBaseUrl,
         url,
         init,
         timeoutSeconds,
@@ -428,7 +302,7 @@ export class HelioHttpClient {
             `retrying in ${delay}ms (attempt ${attempt + 1}/${MAX_RATE_LIMIT_RETRIES})`,
         );
         budget.waitedMs += delay;
-        if (await this.sleepUnlessAborted(delay, budget.signal)) {
+        if (await sleepUnlessAborted(this.deps, delay, budget.signal)) {
           throw this.rateLimitError(url, response, errorBody, retryAfterSeconds, CANCELLED_NOTE);
         }
         continue;
@@ -455,95 +329,6 @@ export class HelioHttpClient {
           `${response.status} ${response.statusText}: the Helio backend answered with a body that is not JSON (content-type: ${contentType})`,
         );
       }
-    }
-  }
-
-  /** One request attempt bounded by the time limit and the invocation signal (HEL-1163): the
-   *  fetch and the body read both race the abort, so a stalled socket or a fake that ignores its
-   *  signal still ends. The timer and the listener are released on every path. Reads a non-2xx
-   *  body (except 401's) or a non-204 2xx body exactly once (a real body is single-use). */
-  private async attemptOnce(
-    url: string,
-    init: HelioRequestInit,
-    timeoutSeconds: number,
-    invocationSignal: AbortSignal | undefined,
-  ): Promise<{ response: Response; errorBody?: ErrorBody; successText?: string }> {
-    const controller = new AbortController();
-    let abortError: HelioApiError | undefined;
-    let rejectAborted: (error: HelioApiError) => void = () => {};
-    const aborted = new Promise<never>((_resolve, reject) => {
-      rejectAborted = reject;
-    });
-    aborted.catch(() => undefined);
-    const abortWith = (error: HelioApiError) => {
-      if (abortError) return; // the first reason wins
-      abortError = error;
-      rejectAborted(error);
-      controller.abort();
-    };
-    const onCancel = () => abortWith(new HelioApiError(0, url, CANCELLED_MESSAGE));
-    const clearTimer = this.deps.startTimer(timeoutSeconds * 1_000, () =>
-      abortWith(new HelioTimeoutError(url, timeoutSeconds, init.method)),
-    );
-    invocationSignal?.addEventListener("abort", onCancel, { once: true });
-    const guard = <R>(work: Promise<R>): Promise<R> => Promise.race([work, aborted]);
-    try {
-      let response: Response;
-      try {
-        response = await guard(this.deps.fetchImpl(url, { ...init, signal: controller.signal }));
-      } catch (cause) {
-        // Network-level failure (backend down, DNS, connection refused).
-        throw new HelioApiError(
-          0,
-          url,
-          `Could not reach the Helio backend at ${this.displayBaseUrl}. Is it running? (${String(
-            (cause as Error)?.message ?? cause,
-          )})`,
-        );
-      }
-      if (response.status === 401 || response.status === 204) return { response };
-      if (!response.ok) return { response, errorBody: await guard(this.readErrorBody(response)) };
-      try {
-        return { response, successText: await guard(response.text()) };
-      } catch (cause) {
-        // Our own timeout/cancel keeps its error; any other failure of the 2xx read is a broken answer.
-        if (abortError) throw abortError;
-        throw new HelioBodyReadError(response.status, url, init.method, response.statusText, cause);
-      }
-    } catch (error) {
-      if (abortError) throw abortError;
-      throw error;
-    } finally {
-      clearTimer();
-      invocationSignal?.removeEventListener("abort", onCancel);
-    }
-  }
-
-  /** Sleep `delay` ms; resolves `true` if `signal` aborted first (the wait stops at once and
-   *  the abort listener is always removed, so retries never accumulate listeners). */
-  private async sleepUnlessAborted(
-    delay: number,
-    signal: AbortSignal | undefined,
-  ): Promise<boolean> {
-    if (!signal) {
-      await this.deps.sleep(delay);
-      return false;
-    }
-    // One listener on the invocation signal forwards to a private controller, which both
-    // stops a real timer (via the sleep seam) and ends the race for fakes that ignore it.
-    const inner = new AbortController();
-    const cancelled = new Promise<true>((resolve) =>
-      inner.signal.addEventListener("abort", () => resolve(true), { once: true }),
-    );
-    const onAbort = () => inner.abort();
-    signal.addEventListener("abort", onAbort, { once: true });
-    try {
-      return await Promise.race([
-        this.deps.sleep(delay, inner.signal).then(() => signal.aborted),
-        cancelled,
-      ]);
-    } finally {
-      signal.removeEventListener("abort", onAbort);
     }
   }
 
@@ -577,15 +362,6 @@ export class HelioHttpClient {
         `(${this.describeError(response, body)})`,
       retryAfterSeconds,
     );
-  }
-
-  /** Parse a non-2xx body as JSON; `undefined` when it isn't JSON. */
-  private async readErrorBody(response: Response): Promise<ErrorBody | undefined> {
-    try {
-      return (await response.json()) as ErrorBody;
-    } catch {
-      return undefined; // non-JSON body
-    }
   }
 
   /** Extract the backend's `{ "message": ... }` error body when present. A tier-gate

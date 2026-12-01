@@ -1,0 +1,120 @@
+# mutation (c): httpAttempt.ts attemptOnce timer callback no longer aborts with HelioTimeoutError (callback body -> {})
+# Red mode: fetchImpl never settles, so killers go red mostly via jest's per-test timeout (5000 ms), not an assertion; a valid kill, not flakiness.
+FAIL helio-mcp/src/httpClient.timeout.test.ts (28.94 s)
+  request timeout
+    ✕ rejects with HelioTimeoutError exactly when the timer fires at the configured limit (5003 ms)
+    ✕ the rejection is a HelioTimeoutError with status 0 and the configured seconds (5000 ms)
+    ✓ defaults to 30 seconds when the config sets none
+    ✕ a stalled body read after the headers arrive times out the same way (5001 ms)
+    ✓ clears the timer on success (no leaked timer) (1 ms)
+    ✓ clears the timer when the request fails (1 ms)
+    ✕ gives fetch a signal that is aborted on timeout; the message names seconds, never the base URL (5000 ms)
+    ✕ a real fetch that rejects because of our abort maps to the timeout, not the unreachable error (5000 ms)
+    ✓ each retry attempt gets its own timer (the 429 sleep is outside the window) (1 ms)
+  invocation cancellation
+    ✓ aborts the in-flight fetch and rejects with the cancellation error (1 ms)
+    ✓ a fetch rejecting because of the cancel maps to the cancellation error
+    ✓ an already-aborted signal never fetches (1 ms)
+  model-backed routes
+    ✓ ask uses 120 s (2 ms)
+    ✓ refinements use 120 s (1 ms)
+    ✓ a configured value below 120 s never lowers the model-route floor
+    ✓ a configured 200 s wins over the 120 s floor
+    ✓ an ordinary route uses the configured value
+    ✓ an ordinary POST does not get the floor (2 ms)
+  success body
+    ✓ an empty 200 resolves undefined
+    ✓ a whitespace-only 200 resolves undefined
+    ✓ a non-JSON 200 rejects with a HelioApiError carrying the status and URL, not a SyntaxError (1 ms)
+    ✓ a 204 still resolves undefined without reading the body (2 ms)
+  discarded bodies
+    ✓ cancels the 401 body before throwing
+    ✓ a 401 body cancel that never settles does not hang the 401 path (1 ms)
+    ✓ a 401 body cancel that rejects does not surface
+    ✓ a retried 429 body is fully read before the retry
+
+  ● request timeout › rejects with HelioTimeoutError exactly when the timer fires at the configured limit
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      85 |
+      86 | describe("request timeout", () => {
+    > 87 |   it("rejects with HelioTimeoutError exactly when the timer fires at the configured limit", async () => {
+         |   ^
+      88 |     const { client, t } = build(never, 7);
+      89 |     let settled = false;
+      90 |     const pending = client.get("/api/x").then(
+
+      at helio-mcp/src/httpClient.timeout.test.ts:87:3
+      at Object.<anonymous> (helio-mcp/src/httpClient.timeout.test.ts:86:1)
+
+  ● request timeout › the rejection is a HelioTimeoutError with status 0 and the configured seconds
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      101 |   });
+      102 |
+    > 103 |   it("the rejection is a HelioTimeoutError with status 0 and the configured seconds", async () => {
+          |   ^
+      104 |     const { client, t } = build(never, 7);
+      105 |     const pending = client.get("/api/x").catch((e: unknown) => e);
+      106 |     await flush();
+
+      at helio-mcp/src/httpClient.timeout.test.ts:103:3
+      at Object.<anonymous> (helio-mcp/src/httpClient.timeout.test.ts:86:1)
+
+  ● request timeout › a stalled body read after the headers arrive times out the same way
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      120 |   });
+      121 |
+    > 122 |   it("a stalled body read after the headers arrive times out the same way", async () => {
+          |   ^
+      123 |     const stalled = reply(200, {}, { text: () => new Promise<string>(() => {}) });
+      124 |     const { client, t } = build(() => Promise.resolve(stalled), 5);
+      125 |     const pending = client.get("/api/x").catch((e: unknown) => e);
+
+      at helio-mcp/src/httpClient.timeout.test.ts:122:3
+      at Object.<anonymous> (helio-mcp/src/httpClient.timeout.test.ts:86:1)
+
+  ● request timeout › gives fetch a signal that is aborted on timeout; the message names seconds, never the base URL
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      142 |   });
+      143 |
+    > 144 |   it("gives fetch a signal that is aborted on timeout; the message names seconds, never the base URL", async () => {
+          |   ^
+      145 |     let seen: AbortSignal | undefined;
+      146 |     const { client, t } = build((_url, init) => {
+      147 |       seen = init.signal;
+
+      at helio-mcp/src/httpClient.timeout.test.ts:144:3
+      at Object.<anonymous> (helio-mcp/src/httpClient.timeout.test.ts:86:1)
+
+  ● request timeout › a real fetch that rejects because of our abort maps to the timeout, not the unreachable error
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      162 |   });
+      163 |
+    > 164 |   it("a real fetch that rejects because of our abort maps to the timeout, not the unreachable error", async () => {
+          |   ^
+      165 |     const { client, t } = build((_url, init) => {
+      166 |       const signal = init.signal;
+      167 |       return new Promise<Response>((_resolve, reject) => {
+
+      at helio-mcp/src/httpClient.timeout.test.ts:164:3
+      at Object.<anonymous> (helio-mcp/src/httpClient.timeout.test.ts:86:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 21 passed, 26 total
+Snapshots:   0 total
+Time:        29.325 s
+Ran all test suites matching helio-mcp/src/httpClient.timeout.test.ts.
