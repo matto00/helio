@@ -1,0 +1,13 @@
+# npm audit report
+
+cross-spawn  7.0.0 - 7.0.6
+Severity: critical
+cross-spawn: Command injection on Windows when spawning batch files - https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+fix available via `npm audit fix`
+node_modules/cross-spawn
+
+1 critical severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+exit=1
