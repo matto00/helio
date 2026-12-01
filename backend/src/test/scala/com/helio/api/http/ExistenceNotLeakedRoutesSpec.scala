@@ -555,7 +555,8 @@ object ExistenceNotLeakedRoutesSpec {
     "McpRefreshFamilyService.scala"  -> 2,
     // HEL-1743: `InsightRenderService.refresh` -- a viewer grantee refused a manual refresh, reached only after `InsightAccess.resolve`
     // (the sharing-aware `OutputRepository.findById` plus `requireAccess`) returned a grant, so the caller already knows the Output
-    // exists; a stranger, an unknown id and a non-insight Output are the same 404. Legitimate.
+    // exists; a stranger, an unknown id and a non-insight Output are the same 404. Legitimate. HEL-1897: the render-start
+    // refusal reuses the same single `ViewerRefusal` value (still one construction site), reached only for a requester who passed admission.
     "InsightRenderService.scala"     -> 1,
     "OutputService.scala"            -> 1,
     "PanelService.scala"             -> 4,

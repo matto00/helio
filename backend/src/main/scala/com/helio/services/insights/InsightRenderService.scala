@@ -6,7 +6,7 @@ import com.helio.domain.outputs.{InsightConfig, InsightRefresh}
 import com.helio.domain.util.Clock
 import com.helio.infrastructure.ai.ClaudeModelCatalog
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputInsightRepository, OutputRepository, PipelineRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputInsightRepository, OutputRepository, PipelineRepository, PipelineStepRepository, WriteAccess}
 import com.helio.services.ServiceError
 import com.helio.services.auth.AiPipelineQuotaGate
 import com.helio.services.pipelines.OutputHistoryService
@@ -104,16 +104,41 @@ final class InsightRenderService(
 
   /** `Forbidden` for a viewer; the same `NotFound` for a stranger, an unknown id and a non-insight Output. The render is
    *  started, not awaited: the caller learns the result from `GET /insight`. Bypasses the hourly throttle, never the digest
-   *  skip or the quota gate. `trigger` is `Manual` or `Pin`. */
+   *  skip or the quota gate. `trigger` is `Manual` or `Pin`. The request does wait for the render-start access re-check
+   *  (HEL-1882 D4, HEL-1897): a requester who lost access since admission gets the refusal the route gives that state
+   *  (`Forbidden` viewer, `NotFound` otherwise), never a `started = true` for a render that did not start. */
   def refresh(id: OutputId, user: AuthenticatedUser, trigger: InsightTrigger): Future[Either[ServiceError, InsightRefreshAccepted]] =
-    access.resolve(id, user).map {
-      case Left(err) => Left(err)
-      case Right((_, acc)) if !InsightAccess.isPrivileged(acc) => Left(ServiceError.Forbidden("Only the pipeline owner or an editor can refresh an insight"))
-      case Right((output, _)) =>
-        val (started, done) = startRender(output, trigger, runId = None, automatic = false, requester = Some(user))
-        done.failed.foreach(e => log.warn(s"insight refresh of ${id.value} failed", e))
-        Right(InsightRefreshAccepted(id.value, started))
+    access.resolve(id, user).flatMap {
+      case Left(err) => Future.successful(Left(err))
+      case Right((_, acc)) if !InsightAccess.isPrivileged(acc) => Future.successful(Left(ViewerRefusal))
+      case Right((output, _)) => startRequested(output, trigger, user)
     }
+
+  /** Claims the Output, re-checks the requester's write access (before any row, charge or send), then starts the render from
+   *  that same check. Claim released and observer notified BEFORE the returned future completes on a refusal or a failure. */
+  private def startRequested(output: Output, trigger: InsightTrigger, user: AuthenticatedUser): Future[Either[ServiceError, InsightRefreshAccepted]] = {
+    val id = output.id.value
+    if (!inFlight.add(id)) { log.info(s"insight render of $id skipped: one is already in flight"); Future.successful(Right(InsightRefreshAccepted(id, started = false))) }
+    else {
+      def abandon(r: RenderResult): Unit = { inFlight.remove(id); observe(id, r) }
+      Future.delegate(pipelineRepo.currentWriteAccessInternal(output.node.pipelineId, user)).transform {
+        case Failure(e) =>
+          log.warn(s"insight refresh of $id failed: the render-start access check failed", e)
+          abandon(RenderResult.Errored)
+          Failure(e)
+        case Success(acc) if acc.mayWrite =>
+          val done = launch(output, trigger, runId = None, automatic = false, start = clock.now())
+          done.failed.foreach(e => log.warn(s"insight refresh of $id failed", e))
+          Success(Right(InsightRefreshAccepted(id, started = true)))
+        case Success(acc) =>
+          log.info(s"insight render of $id refused: the requester no longer has write access ($acc)")
+          abandon(RenderResult.Refused)
+          Success(Left(
+            if (acc == WriteAccess.Viewer) ViewerRefusal else ServiceError.NotFound("Output not found")
+          ))
+      }
+    }
+  }
 
   /** The newest `ok` render, with no ACL check: for internal callers (the HEL-919 delivery seam) only. */
   def latestFor(outputId: String): Future[Option[OutputInsightRecord]] = insightRepo.latestOk(outputId)
@@ -168,39 +193,28 @@ final class InsightRenderService(
 
   // ----- one render -------------------------------------------------------------------------------------------
 
-  /** Claims the Output (no second render of it in this process) and starts the render. The future never fails. */
+  /** Claims the Output (no second render of it in this process) and starts the render. The future never fails. Automatic
+   *  triggers only: a requester's refresh claims and re-checks in [[startRequested]] and then calls [[launch]]. */
   private def startRender(
-      output: Output, trigger: InsightTrigger, runId: Option[String], automatic: Boolean, at: Option[Instant] = None,
-      requester: Option[AuthenticatedUser] = None
+      output: Output, trigger: InsightTrigger, runId: Option[String], automatic: Boolean, at: Option[Instant] = None
   ): (Boolean, Future[RenderResult]) = {
     val id = output.id.value
     if (!inFlight.add(id)) { log.info(s"insight render of $id skipped: one is already in flight"); (false, Future.successful(RenderResult.InFlight)) }
-    else {
-      val start    = at.getOrElse(clock.now())
-      val handedOff = new AtomicBoolean(false)
-      val done = Future.delegate(renderGuarded(output, trigger, runId, automatic, start, () => handedOff.set(true), requester))
-        .recover { case NonFatal(e) => log.warn(s"insight render of $id (${trigger.wire}) failed unexpectedly", e); RenderResult.Errored }
-        .andThen { case _ => if (!handedOff.get()) inFlight.remove(id) }
-        .andThen { case Success(r) => try renderObserver(id, r) catch { case NonFatal(e) => log.warn("insight render observer failed", e) } }
-      (true, done)
-    }
+    else (true, launch(output, trigger, runId, automatic, at.getOrElse(clock.now())))
   }
 
-  private def renderGuarded(
-      output: Output, trigger: InsightTrigger, runId: Option[String], automatic: Boolean, start: Instant,
-      handOff: () => Unit, requester: Option[AuthenticatedUser]
-  ): Future[RenderResult] =
-    requester match {
-      // HEL-1882 D4: a manual or pin refresh acts for the requester, who must STILL be owner or editor when the render starts: this is
-      // before any attempt row, quota charge or model call, so a refused render writes and charges nothing. Automatic triggers act
-      // for no user (requester None) and are unchanged.
-      case Some(user) =>
-        pipelineRepo.currentWriteAccessInternal(output.node.pipelineId, user).flatMap { access =>
-          if (access.mayWrite) renderAuthorised(output, trigger, runId, automatic, start, handOff)
-          else { log.info(s"insight render of ${output.id.value} refused: the requester no longer has write access ($access)"); Future.successful(RenderResult.Refused) }
-        }
-      case None => renderAuthorised(output, trigger, runId, automatic, start, handOff)
-    }
+  /** Runs one render of an Output whose `inFlight` claim the caller holds; releases it and notifies the observer when done. */
+  private def launch(output: Output, trigger: InsightTrigger, runId: Option[String], automatic: Boolean, start: Instant): Future[RenderResult] = {
+    val id        = output.id.value
+    val handedOff = new AtomicBoolean(false)
+    Future.delegate(renderAuthorised(output, trigger, runId, automatic, start, () => handedOff.set(true)))
+      .recover { case NonFatal(e) => log.warn(s"insight render of $id (${trigger.wire}) failed unexpectedly", e); RenderResult.Errored }
+      .andThen { case _ => if (!handedOff.get()) inFlight.remove(id) }
+      .andThen { case Success(r) => observe(id, r) }
+  }
+
+  private def observe(id: String, r: RenderResult): Unit =
+    try renderObserver(id, r) catch { case NonFatal(e) => log.warn("insight render observer failed", e) }
 
   private def renderAuthorised(
       output: Output, trigger: InsightTrigger, runId: Option[String], automatic: Boolean, start: Instant, handOff: () => Unit
@@ -353,6 +367,9 @@ final class InsightRenderService(
 }
 
 object InsightRenderService {
+
+  /** The one viewer refusal, shared by the admission answer and the render-start answer (a single Forbidden producer). */
+  private val ViewerRefusal: ServiceError = ServiceError.Forbidden("Only the pipeline owner or an editor can refresh an insight")
 
   /** Advisory-lock key for the tick pass: ASCII "HEL1743" as a number; no other lock uses it. */
   val LockKey: Long = 0x48454C31373433L
