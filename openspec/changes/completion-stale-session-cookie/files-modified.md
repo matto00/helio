@@ -1,0 +1,6 @@
+- `backend/src/main/scala/com/helio/api/http/AuthDirectives.scala` — new `completionIdentity` directive (stale credential -> anonymous)
+- `backend/src/main/scala/com/helio/api/ApiRoutes.scala` — completion routes mounted via non-consuming `pathPrefixTest` ahead of `optionalAuthenticate`
+- `backend/src/main/scala/com/helio/api/routes/sources/ConnectorCompletionRoutes.scala` — scaladoc updated to the new mount
+- `frontend/src/features/connectors/services/connectorCompletionService.ts` — header comment updated (comment only)
+- `backend/src/test/scala/com/helio/api/routes/sources/ConnectorCompletionStaleSessionApiSpec.scala` — red-first backend spec
+- `e2e/hel1923-completion-stale-session.spec.ts` — red-first e2e spec

@@ -952,15 +952,22 @@ final class ApiRoutes(
               // exists on this request yet, so requireCsrfHeader above is
               // naturally inert.
               pathPrefix("auth") { concat(auth.routes, oauth.routes, mfaRoutesOpt.fold(reject: Route)(_.verifyRoute)) },
+              // HEL-955 design.md D5 / HEL-1923: the connector completion routes, so an unauthenticated human (or one
+              // whose browser holds a stale session cookie) can complete a pending Connector out-of-band, while a VALID
+              // session is still checked against ownership inside the service. Mounted ahead of
+              // optionalAuthenticate, which would `401` a present-but-unresolvable credential before the completion
+              // token is even read. The gate MUST be the non-consuming pathPrefixTest: the routes match the full
+              // path("connectors" / "completion" ...) themselves. Still behind rate-limiting and CSRF (both wrap this
+              // whole branch already); any non-matching request under the prefix falls through to the branches below.
+              pathPrefixTest("connectors" / "completion") {
+                authDirectives.completionIdentity { userOpt =>
+                  new ConnectorCompletionRoutes(connectorCompletionService, userOpt).routes
+                }
+              },
               authDirectives.optionalAuthenticate { userOpt =>
                 concat(
                   new PublicDashboardRoutes(panelRepo, aclDirective, userOpt, outputRepo, Option(pipelineRepo), Some(nodeSnapshotRepo), provenanceServiceOpt, Some(outputHistoryService), Some(outputInsightReadService), Some(dashboardRepo), Some(dataSourceRepo)).routes,
-                  imageUploadServiceOpt.fold(reject: Route)(svc => new PublicUploadRoutes(svc).routes),
-                  // HEL-955 design.md D5: optional-auth so an unauthenticated human can complete
-                  // a pending Connector out-of-band, while an authenticated caller is still
-                  // checked against ownership inside the service. Still behind rate-limiting and
-                  // CSRF (both wrap this whole branch already).
-                  new ConnectorCompletionRoutes(connectorCompletionService, userOpt).routes
+                  imageUploadServiceOpt.fold(reject: Route)(svc => new PublicUploadRoutes(svc).routes)
                 )
               },
               authDirectives.authenticate { authenticatedUser =>

@@ -2,8 +2,9 @@
 // deliberately NOT a re-use of `connectorEntityService.ts`'s authenticated thunks (which assume
 // a logged-in session and would 401 for the out-of-band human this page exists for). Uses the
 // shared `httpClient` directly, same as `connectorEntityService.ts`, just without any auth
-// assumption baked in -- the backend route itself is optional-auth (`ApiRoutes` mounts this
-// beside `PublicDashboardRoutes`).
+// assumption baked in -- the backend routes authorize by the completion token alone (`ApiRoutes`
+// mounts them behind `completionIdentity`, HEL-1923: a stale session cookie counts as no session, so it never
+// 401s into the global interceptor's /login redirect).
 
 import { httpClient } from "../../../services/httpClient";
 

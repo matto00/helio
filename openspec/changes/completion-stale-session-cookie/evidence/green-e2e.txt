@@ -1,0 +1,12 @@
+
+Running 3 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1923-1796162662892-41368@example.test
+[HEL-1300 e2e] throwaway user: hel1010-1796162663563-90874@example.test
+  ✓  1 [dev] › e2e/hel1010-completion-token-transport.spec.ts:18:5 › the completion page sends the token only in request bodies, never in a URL or Referer (3.4s)
+  ✓  2 [dev] › e2e/hel1923-completion-stale-session.spec.ts:21:5 › a completion link opened with a stale session cookie reaches the form and submits (3.5s)
+  ✓  3 [dev] › e2e/hel1923-completion-stale-session.spec.ts:54:5 › the same stale cookie on a protected SPA route still ends on /login (regression) (1.2s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  3 passed (5.4s)
