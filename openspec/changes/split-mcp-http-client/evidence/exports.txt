@@ -1,0 +1,7 @@
+# httpClient.ts exported names, base b781a1939 vs head (runtime keys via throwaway tsx probe kept in lane scratch)
+runtime before: ["HelioApiError","HelioAuthError","HelioBodyReadError","HelioHttpClient","HelioLayoutConflictError","HelioRateLimitError","HelioRequestUrlError","HelioTimeoutError","LONG_REQUEST_TIMEOUT_SECONDS","RATE_LIMIT_WAIT_BUDGET_MS","isInRateLimitScope","runWithRateLimitScope"]
+runtime after:  ["HelioApiError","HelioAuthError","HelioBodyReadError","HelioHttpClient","HelioLayoutConflictError","HelioRateLimitError","HelioRequestUrlError","HelioTimeoutError","LONG_REQUEST_TIMEOUT_SECONDS","RATE_LIMIT_WAIT_BUDGET_MS","isInRateLimitScope","runWithRateLimitScope"]
+runtime sets IDENTICAL
+exported types before: HelioRequestInit, HelioRequestOptions, HelioHttpClientDeps
+exported types after:  { HelioHttpClientDeps, HelioRequestInit };, HelioRequestOptions (interface, line 117)
+ErrorBody re-exported from httpClient.ts: 0 (must be 0)

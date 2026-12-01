@@ -1,0 +1,4 @@
+- `helio-mcp/src/httpErrors.ts` — new: the six error classes plus pathOf/describeCause, verbatim
+- `helio-mcp/src/httpAttempt.ts` — new: attemptOnce, sleepUnlessAborted, readErrorBody, ErrorBody, HelioRequestInit, HelioHttpClientDeps, CANCELLED_MESSAGE (this. -> parameters)
+- `helio-mcp/src/httpClient.ts` — imports/re-exports from the new modules; dispatch calls the module functions; defaultDeps stays here (requestPathGuard.test.ts pins fetch( to this file)
+- `openspec/changes/split-mcp-http-client/` — tasks, evidence/*.txt
