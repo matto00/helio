@@ -1,5 +1,0 @@
-- `backend/src/test/scala/com/helio/domain/connectors/RestRequestComposerJoinUrlSpec.scala` — new spec pinning every joinUrl branch
-- `openspec/changes/test-joinurl-slash-handling/evidence/green.txt` — green run (7 tests)
-- `openspec/changes/test-joinurl-slash-handling/evidence/red-m1-stripPrefix.txt` — M1 red run
-- `openspec/changes/test-joinurl-slash-handling/evidence/red-m2-insert-slash.txt` — M2 red run
-- `openspec/changes/test-joinurl-slash-handling/evidence/red-m3-empty-endpoint.txt` — M3 red run
