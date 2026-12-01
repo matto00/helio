@@ -1,3 +1,0 @@
-- `backend/src/test/scala/com/helio/services/insights/InsightRenderServiceSpec.scala` — amountsRead helper; four whole-prompt digit assertions replaced by exact amount-set checks; replay and fail-loud tests
-- `backend/src/test/resources/insights/er1-overlapping-ci-prompt-run-46598503208.txt` — verbatim CI prompt replay fixture (prefix, ANSI and [info] marker stripped)
-- `openspec/changes/deterministic-insight-er1-test/` — probe, mutation and determinism evidence (.txt), tasks, files-modified
