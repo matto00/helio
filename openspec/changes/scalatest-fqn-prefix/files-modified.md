@@ -1,4 +1,0 @@
-- `scripts/check-scala-quality.mjs` — add `org.scalatest.` to FQN_PREFIXES
-- `scripts/check-scala-quality.selftest.mjs` — red inline case and green import case for org.scalatest.
-- `backend/src/test/scala/com/helio/services/insights/InsightRenderServiceSpec.scala` — replace the one inline org.scalatest.BeforeAndAfterEach with an import
-- `openspec/changes/scalatest-fqn-prefix/**` — change artifacts and evidence
