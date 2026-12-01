@@ -1,0 +1,42 @@
+# HEL-1906 frontend mutation evidence (guard test: resolvePipelineConnectorRef keeps pagination)
+## Mutation diff (never committed)
+diff --git a/frontend/src/features/proposals/utils/unresolvedConnectorRefs.ts b/frontend/src/features/proposals/utils/unresolvedConnectorRefs.ts
+index 033a8904e..42b46973a 100644
+--- a/frontend/src/features/proposals/utils/unresolvedConnectorRefs.ts
++++ b/frontend/src/features/proposals/utils/unresolvedConnectorRefs.ts
+@@ -147,7 +147,7 @@ export function resolvePipelineConnectorRef(
+   const index = rootIndexFromKey(key);
+   const root = proposal.roots[index];
+   if (!root) return proposal;
+-  const { newConnector: _newConnector, url: _url, ...restConfig } = root.config ?? {};
++  const { newConnector: _newConnector, url: _url, pagination: _pagination, ...restConfig } = root.config ?? {};
+   const roots = proposal.roots.map((r, i) =>
+     i === index ? { ...r, config: { ...restConfig, connectorId } } : r,
+   );
+
+## RED run (full unresolvedConnectorRefs.test.ts, exit 1)
+FAIL src/features/proposals/utils/unresolvedConnectorRefs.test.ts
+  ● resolvePipelineConnectorRef › keeps a newConnector root's config.pagination unchanged (guard, HEL-1906)
+    expect(received).toEqual(expected) // deep equality
+    Expected: {"pageSize": 2, "style": "page"}
+    Received: undefined
+      144 |     const resolved = resolvePipelineConnectorRef(proposal, "conn-new", "pipeline-source-0");
+      145 |
+    > 146 |     expect(resolved.roots[0].config?.pagination).toEqual({ style: "page", pageSize: 2 });
+          |                                                  ^
+      147 |     expect(resolved.roots[0].config).not.toHaveProperty("newConnector");
+      148 |     expect(resolved.roots[0].config?.connectorId).toBe("conn-new");
+      149 |   });
+      at Object.<anonymous> (src/features/proposals/utils/unresolvedConnectorRefs.test.ts:146:50)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 15 passed, 16 total
+Snapshots:   0 total
+Time:        4.18 s
+Ran all test suites matching src/features/proposals/utils/unresolvedConnectorRefs.test.ts.
+
+## GREEN re-run after revert (exit 0)
+Test Suites: 1 passed, 1 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        3.864 s, estimated 4 s
+Ran all test suites matching src/features/proposals/utils/unresolvedConnectorRefs.test.ts.

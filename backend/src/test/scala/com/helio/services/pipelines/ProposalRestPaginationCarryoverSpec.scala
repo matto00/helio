@@ -4,8 +4,8 @@ import com.helio.api.http.{AccessCheckerImpl, ResourceType => AclResourceType, R
 import com.helio.api.protocols.assistant.AssistantProposal
 import com.helio.api.protocols.pipelines.{PipelineProposal, PipelineProposalApplyResponse}
 import com.helio.api.protocols.proposals.{CombinedProposal, CombinedProposalProtocol, DashboardProposal}
-import com.helio.domain.connectors.RestApiConnectorDriver
-import com.helio.domain.model.{AuthenticatedUser, DashboardId, DataSourceId, PanelId, PipelineId, UserId}
+import com.helio.domain.connectors.{ConnectorAuthShape, RestApiConnectorDriver}
+import com.helio.domain.model.{AuthenticatedUser, DashboardId, DataSourceId, DataSourceKind, PanelId, PipelineId, UserId}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialRepository, ResourcePermissionRepository}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -63,6 +63,7 @@ class ProposalRestPaginationCarryoverSpec extends AnyWordSpec with Matchers with
   private var pipelineService: PipelineService         = _
   private var runService: PipelineRunService           = _
   private var sourceService: SourceService             = _
+  private var connectorRepo: ConnectorRepository       = _
   private var outputRepo: OutputRepository            = _
   private var dashboardProposalService: DashboardProposalService = _
   private var combinedService: CombinedProposalService = _
@@ -88,7 +89,7 @@ class ProposalRestPaginationCarryoverSpec extends AnyWordSpec with Matchers with
     db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
     val ctx            = new DbContext(db, db)
     val dataSourceRepo = new DataSourceRepository(ctx)
-    val connectorRepo  = new ConnectorRepository(ctx, new ConnectorCredentialRepository(ctx, new EncryptedSecretBackend(new EnvMasterKeyProvider())))
+    connectorRepo      = new ConnectorRepository(ctx, new ConnectorCredentialRepository(ctx, new EncryptedSecretBackend(new EnvMasterKeyProvider())))
     outputRepo = new OutputRepository(ctx)
     val isBlocked: (String, InetAddress) => Boolean = (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
     val driver = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = None, isBlocked = isBlocked)
@@ -173,6 +174,21 @@ class ProposalRestPaginationCarryoverSpec extends AnyWordSpec with Matchers with
     "store the pagination, page on apply and on a later run" in {
       val name    = s"paged-${UUID.randomUUID()}"
       val applied = await(proposalService.apply(proposalJson(name, Some(paging)).convertTo[PipelineProposal], owner))
+      applied shouldBe a[Right[_, _]]
+      assertPagedEndToEnd(name, applied.toOption.get)
+    }
+  }
+
+  // GUARD test (HEL-1906) for HEL-1900 behaviour that already works: a proposal root that references an existing Connector by
+  // `connectorId` (not a bare url) goes through SourceService's connectorId branch, a separate path from the bare-url legs above.
+  "A pipeline proposal with a paged connectorId REST root (HEL-1900, guard test HEL-1906)" should {
+    "store the pagination, page on apply and on a later run" in {
+      val name = s"connector-paged-${UUID.randomUUID()}"
+      val cfg  = ConnectorAuthShape.encode(ConnectorAuthShape(authType = "none"))
+      val connector = await(connectorRepo.create(owner.id, s"stub-$name", DataSourceKind.RestApi, s"http://localhost:$port", cfg, "", s"cred-$name"))
+      val root = s"""{"type":"rest_api","name":"$name","config":{"connectorId":"${connector.id.value}","endpoint":"/pages","method":"GET","pagination":$paging}}"""
+      val proposal = s"""{"pipelineName":"$name","roots":[$root],"steps":[],"outputs":[]}""".parseJson.convertTo[PipelineProposal]
+      val applied  = await(proposalService.apply(proposal, owner))
       applied shouldBe a[Right[_, _]]
       assertPagedEndToEnd(name, applied.toOption.get)
     }

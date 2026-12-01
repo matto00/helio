@@ -1,0 +1,63 @@
+# HEL-1906 backend mutation evidence (guard test: connectorId root keeps pagination)
+## Mutation diff (never committed; SourceService.validateRestCreate (Some(_), None) branch)
+diff --git a/backend/src/main/scala/com/helio/services/sources/SourceService.scala b/backend/src/main/scala/com/helio/services/sources/SourceService.scala
+index 163901aad..7d2fefb76 100644
+--- a/backend/src/main/scala/com/helio/services/sources/SourceService.scala
++++ b/backend/src/main/scala/com/helio/services/sources/SourceService.scala
+@@ -139,7 +139,7 @@ final class SourceService(
+                   case Left(err) => Future.successful(Left(err))
+                   case Right(()) => checkConnectorPending(restConfig.connectorId, user).map {
+                     case Left(err) => Left(err)
+-                    case Right(()) => Right(SourceService.RestCreatePlan(restConfig, implicitBaseUrl = None))
++                    case Right(()) => Right(SourceService.RestCreatePlan(restConfig.copy(pagination = None), implicitBaseUrl = None))
+                   }
+                 }
+               }
+
+## RED run (full ProposalRestPaginationCarryoverSpec; only the new leg fails, exit 1)
+[info] A pipeline proposal with a paged REST root (HEL-1900)
+[info] - should store the pagination, page on apply and on a later run
+[info] A pipeline proposal with a paged connectorId REST root (HEL-1900, guard test HEL-1906)
+[info] - should store the pagination, page on apply and on a later run *** FAILED ***
+[info]   None was not equal to Some({"pageSize":2,"style":"page"}) (ProposalRestPaginationCarryoverSpec.scala:164)
+[info] An assistant-authored pipeline proposal with a paged REST root (HEL-1900)
+[info] - should be accepted as verified, emit the pagination, and page when the emitted proposal is applied
+[info] A combined proposal with a paged REST root (HEL-1900)
+[info] - should store the pagination, page on apply and on a later run
+[info] - should page when the proposal the assistant emits for propose_combined is applied
+[info] A malformed pagination on an inline proposal REST root (HEL-1900)
+[info] - should be refused with exactly 'roots[0].config: pagination.limit is required' by validate, analyze and apply, creating nothing ({"style":"offset"})
+[info] - should be refused by analyze on the connectorId branch (the bare-url branch is covered above) ({"style":"offset"})
+[info] - should be refused by a combined proposal's validate ({"style":"offset"})
+[info] - should be refused with exactly 'roots[0].config: pagination.maxRequests must be an integer from 1 to 100' by validate, analyze and apply, creating nothing ({"style":"page","maxRequests":101})
+[info] - should be refused by analyze on the connectorId branch (the bare-url branch is covered above) ({"style":"page","maxRequests":101})
+[info] - should be refused by a combined proposal's validate ({"style":"page","maxRequests":101})
+[info] Guards (HEL-1900)
+[info] - should store no pagination and make exactly one request on a run when the root has none (guard)
+[info] - should make exactly one request in analyze and exactly one in validate with pagination set (guard)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 12, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+
+## GREEN re-run after revert (git diff -- backend/src/main empty; exit 0)
+[info] A pipeline proposal with a paged REST root (HEL-1900)
+[info] - should store the pagination, page on apply and on a later run
+[info] A pipeline proposal with a paged connectorId REST root (HEL-1900, guard test HEL-1906)
+[info] - should store the pagination, page on apply and on a later run
+[info] An assistant-authored pipeline proposal with a paged REST root (HEL-1900)
+[info] - should be accepted as verified, emit the pagination, and page when the emitted proposal is applied
+[info] A combined proposal with a paged REST root (HEL-1900)
+[info] - should store the pagination, page on apply and on a later run
+[info] - should page when the proposal the assistant emits for propose_combined is applied
+[info] A malformed pagination on an inline proposal REST root (HEL-1900)
+[info] - should be refused with exactly 'roots[0].config: pagination.limit is required' by validate, analyze and apply, creating nothing ({"style":"offset"})
+[info] - should be refused by analyze on the connectorId branch (the bare-url branch is covered above) ({"style":"offset"})
+[info] - should be refused by a combined proposal's validate ({"style":"offset"})
+[info] - should be refused with exactly 'roots[0].config: pagination.maxRequests must be an integer from 1 to 100' by validate, analyze and apply, creating nothing ({"style":"page","maxRequests":101})
+[info] - should be refused by analyze on the connectorId branch (the bare-url branch is covered above) ({"style":"page","maxRequests":101})
+[info] - should be refused by a combined proposal's validate ({"style":"page","maxRequests":101})
+[info] Guards (HEL-1900)
+[info] - should store no pagination and make exactly one request on a run when the root has none (guard)
+[info] - should make exactly one request in analyze and exactly one in validate with pagination set (guard)
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0

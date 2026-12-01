@@ -137,6 +137,17 @@ describe("resolvePipelineConnectorRef", () => {
     });
   });
 
+  // GUARD test (HEL-1906) for HEL-1900 behaviour that already works: `pagination` survives only via the rest-spread.
+  it("keeps a newConnector root's config.pagination unchanged (guard, HEL-1906)", () => {
+    const pagination = { style: "page", pageSize: 2 };
+    const proposal = pipelineProposal({ newConnector: draft, endpoint: "/pages", pagination });
+    const resolved = resolvePipelineConnectorRef(proposal, "conn-new", "pipeline-source-0");
+
+    expect(resolved.roots[0].config?.pagination).toEqual({ style: "page", pageSize: 2 });
+    expect(resolved.roots[0].config).not.toHaveProperty("newConnector");
+    expect(resolved.roots[0].config?.connectorId).toBe("conn-new");
+  });
+
   it("replaces a dangling connectorId with the new one", () => {
     const proposal = pipelineProposal({ connectorId: "conn-missing", endpoint: "/x" });
     const resolved = resolvePipelineConnectorRef(proposal, "conn-new", "pipeline-source-0");
