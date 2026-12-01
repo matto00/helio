@@ -1,0 +1,107 @@
+import { expect, test, type Page } from "@playwright/test";
+import { registerAndLogin } from "./support/auth";
+import { selectRow } from "./support/pipelineSpine";
+import {
+  AUTH,
+  DRAFT_TEXT,
+  outputSheet,
+  post,
+  sheetReady,
+} from "./support/hel1733-draft-outputs-shapes";
+
+// THROWAWAY probe (HEL-1905 task 1.2): not a regression spec.
+async function seed(page: Page) {
+  const source = await post<{ id: string }>(page, "/api/data-sources", {
+    name: "hel1905-src",
+    type: "static",
+    columns: [
+      { name: "date", type: "string" },
+      { name: "amount", type: "integer" },
+    ],
+    rows: [["2026-09-10", 1], ["2026-09-11", 2]],
+  });
+  const pipeline = await post<{ id: string }>(page, "/api/pipelines", {
+    name: "hel1905-pipe",
+    roots: [{ sourceId: source.id }],
+  });
+  const step = await post<{ id: string }>(page, `/api/pipelines/${pipeline.id}/steps`, {
+    type: "filter",
+    config: { combinator: "and", conditions: [{ field: "amount", operator: ">=", value: "0" }] },
+  });
+  const out = (name: string, kind: string, config: unknown = {}) =>
+    post<{ id: string }>(page, `/api/pipelines/${pipeline.id}/outputs`, {
+      kind,
+      name,
+      nodeStepId: step.id,
+      config,
+    });
+  await out("Revenue", "table");
+  const costs = await out("Costs", "table");
+  await out("Weekly summary", "insight", { prompt: "Summarise", reads: { outputs: [costs.id] } });
+  return pipeline.id;
+}
+
+async function read(page: Page) {
+  const col = page.getByRole("region", { name: "Live Output" }).first();
+  return col.evaluate((el) => {
+    const combo = el.querySelector('[role="combobox"][aria-label="Displayed Output"]');
+    const marker = el.querySelector(".live-output__marker");
+    return {
+      picker: combo?.textContent?.trim() ?? null,
+      marker: marker?.textContent?.trim() ?? null,
+    };
+  });
+}
+
+async function options(page: Page) {
+  const col = page.getByRole("region", { name: "Live Output" }).first();
+  await col.getByRole("combobox", { name: "Displayed Output" }).click();
+  const texts = await page.getByRole("option").allTextContents();
+  await page.keyboard.press("Escape");
+  return texts;
+}
+
+for (const variant of ["refused", "delete-only"] as const) {
+  for (const run of [1, 2, 3]) {
+    test(`probe ${variant} #${run}`, async ({ page, request }) => {
+      test.setTimeout(120_000);
+      await registerAndLogin(page, request, { ...AUTH, prefix: "hel1905", label: `${variant}${run}` });
+      const pipelineId = await seed(page);
+      await page.goto(`/pipelines/${pipelineId}`);
+      await expect(page.getByRole("button", { name: "Open Revenue output" })).toBeVisible();
+      await selectRow(page, 0);
+      await page.locator(".pipeline-detail-page__filter-condition-row input").last().fill("1");
+      await expect(page.getByText(DRAFT_TEXT).first()).toBeVisible();
+      await page.getByRole("button", { name: "Open Weekly summary output" }).click();
+      let s = outputSheet(page);
+      await sheetReady(page);
+      await s.getByRole("checkbox", { name: /Costs/ }).uncheck();
+      await s.getByRole("checkbox", { name: /Revenue/ }).check();
+      await s.getByRole("button", { name: "Save", exact: true }).click();
+      await expect(s).toBeHidden();
+      await page.getByRole("button", { name: "Open Revenue output" }).click();
+      s = outputSheet(page);
+      await sheetReady(page);
+      await s.getByRole("button", { name: "Delete", exact: true }).click();
+      await s.getByRole("button", { name: /^Confirm delete/ }).click();
+      const t0 = Date.now();
+      await expect(s).toBeHidden();
+      const atDelete = await read(page);
+      const log: Record<string, unknown> = { variant, run, atDelete, msToHidden: Date.now() - t0 };
+      if (variant === "refused") {
+        await page.getByRole("button", { name: "Save and run" }).click();
+        const alert = page.getByRole("alert").filter({ hasText: "Couldn't save" });
+        await alert.waitFor({ state: "visible" });
+        log.msDeleteToAlert = Date.now() - t0;
+        log.atAlert = await read(page);
+        log.atAlertOptions = await options(page);
+      } else {
+        log.atDeleteOptions = await options(page);
+      }
+      await page.waitForTimeout(3000);
+      log.at3s = await read(page);
+      log.at3sOptions = await options(page);
+      console.log("PROBE " + JSON.stringify(log));
+    });
+  }
+}

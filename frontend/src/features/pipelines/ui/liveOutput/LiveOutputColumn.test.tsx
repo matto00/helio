@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 
 import { renderWithStore } from "../../../../test/renderWithStore";
@@ -9,12 +8,11 @@ import { int, type Frame } from "../../evaluator";
 import * as outputService from "../../services/outputService";
 import type { DraftStepView } from "../../state/draftStepView";
 import type { SampleState } from "../../state/liveOutput/liveOutputSource";
-import type { OutputPick } from "../../state/liveOutput/resolveDisplayedOutput";
 import type { Output } from "../../types/output";
 import type { usePipelineDraftPresentation } from "../../hooks/usePipelineDraftPresentation";
 import type { PipelinePageState } from "../spine/PipelineSpineLayout";
 import { clearSavedOutputRows } from "../../hooks/useSavedOutputRows";
-import { LiveOutputColumn } from "./LiveOutputColumn";
+import { makeOutput as output, PickHolder } from "./liveOutputTestHarness";
 
 jest.mock("../../../panels/history/outputHistoryService", () => ({
   fetchOutputHistory: jest.fn(),
@@ -44,24 +42,6 @@ jest.mock("../../hooks/useLiveSampleState", () => ({
 
 const fetchHistory = jest.mocked(historyService.fetchOutputHistory);
 const getOutputRows = jest.mocked(outputService.getOutputRows);
-
-const SCHEMA = [
-  { name: "date", type: "string" },
-  { name: "amount", type: "integer" },
-];
-const output = (over: Partial<Output>): Output => ({
-  id: "o1",
-  pipelineId: "p1",
-  nodeStepId: "s1",
-  ownerId: "u",
-  name: "Total",
-  kind: "metric",
-  config: { aggregation: { value: "amount", agg: "sum" } },
-  schema: SCHEMA,
-  createdAt: "",
-  updatedAt: "",
-  ...over,
-});
 
 const BASE: Frame = [
   { date: "a", amount: int(10) },
@@ -113,11 +93,6 @@ function parts(setup: Setup = {}) {
 const metricValue = { selector: ".panel-content__metric-value" };
 const findValue = (text: string) => screen.findByText(text, metricValue);
 const getValue = (text: string) => screen.getByText(text, metricValue);
-// The pick is held by the layout in the app (HEL-1705); this stands in for it, keeping state across a rerender.
-function PickHolder(props: Omit<React.ComponentProps<typeof LiveOutputColumn>, "pick" | "onPick">) {
-  const [pick, setPick] = useState<OutputPick | null>(null);
-  return <LiveOutputColumn {...props} pick={pick} onPick={setPick} />;
-}
 const column = (setup?: Setup) => <PickHolder {...parts(setup)} />;
 
 beforeEach(() => {

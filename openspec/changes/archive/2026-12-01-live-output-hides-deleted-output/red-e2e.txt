@@ -1,0 +1,18 @@
+RED on main code (no fix): e2e full spec file, both themes, desktop, lane servers 7337/10244, lane DB. exit=1
+      101 |
+      102 |     // Save and run is refused (the insight reads the deleted Output): still not in the column, right after the alert.
+[2/2] [dev] › e2e/hel1905-deleted-output-preview.spec.ts:64:7 › a refused save never brings the deleted Output back into the live column, dark
+[dev] › e2e/hel1905-deleted-output-preview.spec.ts:64:7 › a refused save never brings the deleted Output back into the live column, dark
+  2) [dev] › e2e/hel1905-deleted-output-preview.spec.ts:64:7 › a refused save never brings the deleted Output back into the live column, dark 
+    Error: expect(received).not.toBe(expected) // Object.is equality
+    Expected: not "Revenue"
+       97 |     // Right after the delete confirms (no wait): the deleted Output is not in the column.
+       98 |     const afterDelete = await shownNow(page);
+    >  99 |     expect(afterDelete.picker).not.toBe("Revenue");
+      100 |     expect(afterDelete.options).not.toContain("Revenue");
+      101 |
+      102 |     // Save and run is refused (the insight reads the deleted Output): still not in the column, right after the alert.
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+  2 failed
+    [dev] › e2e/hel1905-deleted-output-preview.spec.ts:64:7 › a refused save never brings the deleted Output back into the live column, light 
+    [dev] › e2e/hel1905-deleted-output-preview.spec.ts:64:7 › a refused save never brings the deleted Output back into the live column, dark 

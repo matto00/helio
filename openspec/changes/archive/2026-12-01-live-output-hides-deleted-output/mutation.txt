@@ -1,0 +1,8 @@
+HEL-1905 mutations (full jest spec file LiveOutputColumn.deletedOutput.test.tsx unless noted)
+--- M1: bypass removed (condition replaced by true)
+Tests:       3 failed, 3 total
+--- M2: inverted comparison (current Outputs missing from shown)
+Tests:       3 failed, 3 total
+--- M2 e2e (both themes):
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+  2 failed
