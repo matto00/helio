@@ -1,0 +1,14 @@
+# HEL-1914 full backend suite after the change (sbt testOnly shards by package; a single 'sbt testFull' exceeded the 600 s tool timeout and was killed at 570 s, so it was split per C5)
+domain: Tests: succeeded 3593, failed 0, canceled 0, ignored 0, pending 0 exit 0
+apihttp: Tests: succeeded 461, failed 0, canceled 0, ignored 0, pending 0 exit 0
+routesA: Tests: succeeded 994, failed 0, canceled 0, ignored 0, pending 0 exit 0
+routesB: Tests: succeeded 474, failed 0, canceled 0, ignored 0, pending 0 exit 0
+routesC: Tests: succeeded 1118, failed 0, canceled 0, ignored 0, pending 0 exit 0
+infraA: Tests: succeeded 190, failed 0, canceled 0, ignored 0, pending 0 exit 0
+persA: Tests: succeeded 365, failed 0, canceled 0, ignored 0, pending 0 exit 0
+persB: Tests: succeeded 312, failed 0, canceled 0, ignored 0, pending 0 exit 0
+persTop: Tests: succeeded 386, failed 0, canceled 0, ignored 0, pending 0 exit 0
+svcA: Tests: succeeded 1176, failed 0, canceled 0, ignored 0, pending 0 exit 0
+svcB: Tests: succeeded 849, failed 0, canceled 3, ignored 0, pending 0 exit 0
+svcPipe: Tests: succeeded 873, failed 0, canceled 2, ignored 0, pending 0 exit 0
+Total succeeded 10791, failed 0 (5 canceled = HELIO_MEASURE report-only tests, pre-existing). Scala quality check: clean (302 soft warnings, baseline-style, none new errors). Frontend jest ran in pre-commit hook: 957 suites/11204 tests green (run in the baseline commit).

@@ -1,0 +1,7 @@
+# Red-first (M1 on UNMODIFIED Scala): V150 CASE body replaced by RETURN 'editor'; run DashboardWriteGrantRaceSpec
+Expectation: HEL-1889 downgrade-to-viewer tests stay GREEN => the six sites do not consult the function yet.
+DashboardWriteGrantRaceSpec: passed=18 failed=0
+[info] Total number of tests run: 18
+[info] Tests: succeeded 18, failed 0, canceled 0, ignored 0, pending 0
+exit 0
+Result: 18/18 GREEN under M1 (confirmed: sites bypass V150). V150 reverted (git status clean).
