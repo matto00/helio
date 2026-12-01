@@ -246,12 +246,21 @@ class AskDataServiceSpec extends AnyWordSpec with Matchers with HelioRouteTest w
     }
   }
 
+  /** The `- ` reason bullets of the corrective turn; fails loudly when the exact header line is missing. */
+  private def correctionReasons(text: String): Vector[String] = {
+    val lines = text.linesIterator.toVector
+    withClue(s"the corrective turn does not start with the rejection header: $text\n") {
+      lines.headOption shouldBe Some("Your answer was rejected for these reasons:")
+    }
+    lines.tail.takeWhile(_.startsWith("- ")).map(_.stripPrefix("- "))
+  }
+
   "answer validation (4.6)" should {
     "retry once with the reasons, then accept a grounded answer" in {
       val (res, t) = ask(owner, Vector(_ => Seq(text("Revenue fell 99 percent.")), _ => Seq(text("I have no figures to quote."))))
       res.isRight shouldBe true
       t.hopCount shouldBe 2
-      t.requests(1).messages.last.content.flatMap(_.text).mkString should include("99")
+      correctionReasons(t.requests(1).messages.last.content.flatMap(_.text).mkString) shouldBe Vector("numeral '99' does not match any value cited in its sentence")
     }
 
     "return ASK_UNGROUNDED data after a second failure, without the answer text" in {

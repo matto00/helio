@@ -1,0 +1,22 @@
+== MUTATION: InsightRenderer.noteFor drops the trailing instruction ' Write it again using only cited values.'
+diff --git a/backend/src/main/scala/com/helio/services/insights/InsightRenderer.scala b/backend/src/main/scala/com/helio/services/insights/InsightRenderer.scala
+index 7c823c521..7c9f1d8de 100644
+--- a/backend/src/main/scala/com/helio/services/insights/InsightRenderer.scala
++++ b/backend/src/main/scala/com/helio/services/insights/InsightRenderer.scala
+@@ -91,7 +91,7 @@ final class InsightRenderer(
+   }
+ 
+   private def noteFor(reasons: Vector[String]): String =
+-    "Your previous answer was rejected: " + reasons.mkString("; ") + ". Write it again using only cited values."
++    "Your previous answer was rejected: " + reasons.mkString("; ")
+ 
+   /** The retry user message with the note; without the note if adding it would exceed the input budget. */
+   private def withinBudget(built: InsightBuiltPrompt, preset: InsightPreset, spec: InsightRenderSpec, note: String): String = {
+== OLD assertions (include rejected / include '999'), mutated production:
+[info] Tests: succeeded 8, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+== NEW assertions, mutated production:
+[info] - should be accepted on the retry after one rejection, with usage and cost summed *** FAILED ***
+[info]   "...ited in its sentence[]" was not equal to "...ited in its sentence[. Write it again using only cited values.]" (InsightRendererSpec.scala:93)
+[info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
