@@ -1,0 +1,15 @@
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/stale-write-access-comments/HEL-1922/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:216:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ColumnFold(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/task/stale-write-access-comments/HEL-1922/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:408:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class JoinCandidate(outputId: String, column: WorkspaceContextColumn, stats: WorkspaceContextColumnStats)
+[warn]                            ^
+[warn] 1 deprecation (since 1.0.0)
+[warn] 5 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 10 deprecations (since Akka HTTP 10.1.11)
+[warn] 17 deprecations in total; re-run with -deprecation for details
+[warn] 12 warnings found
+[info] done compiling
+[success] elapsed time: 31 s, cache 77%, 7 disk cache hits, 2 onsite tasks
