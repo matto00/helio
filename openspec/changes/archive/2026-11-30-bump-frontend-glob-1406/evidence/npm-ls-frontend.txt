@@ -1,0 +1,35 @@
+helio-frontend@0.0.0 /home/matt/Development/helio/.claude/worktrees/task/bump-frontend-glob-1406/HEL-1909/frontend
+├─┬ audit-ci@7.1.0
+│ └── cross-spawn@7.1.2
+├─┬ jest@30.3.0
+│ └─┬ @jest/core@30.3.0
+│   ├─┬ @jest/reporters@30.3.0 overridden
+│   │ └── glob@14.0.6 deduped
+│   ├─┬ jest-changed-files@30.3.0
+│   │ └─┬ execa@5.1.1
+│   │   └── cross-spawn@7.1.2 deduped
+│   ├─┬ jest-config@30.3.0 overridden
+│   │ └── glob@14.0.6 deduped
+│   └─┬ jest-runtime@30.3.0 overridden
+│     └── glob@14.0.6 deduped
+├─┬ ts-jest@29.4.9
+│ └─┬ @jest/transform@30.3.0
+│   └─┬ babel-plugin-istanbul@7.0.1
+│     └─┬ test-exclude@6.0.0
+│       ├─┬ glob@7.2.3
+│       │ └── minimatch@3.1.5 deduped
+│       └─┬ minimatch@3.1.5
+│         └── brace-expansion@1.1.22
+└─┬ vite-plugin-pwa@1.3.0
+  └─┬ workbox-build@7.4.1 overridden
+    ├─┬ @trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1
+    │ └─┬ ejs@3.1.10
+    │   └─┬ jake@10.9.4
+    │     └─┬ filelist@1.0.6
+    │       └─┬ minimatch@5.1.9
+    │         └── brace-expansion@2.1.8
+    └─┬ glob@14.0.6 overridden
+      ├─┬ minimatch@11.0.8
+      │ └── brace-expansion@5.0.13
+      └── path-scurry@3.0.2
+

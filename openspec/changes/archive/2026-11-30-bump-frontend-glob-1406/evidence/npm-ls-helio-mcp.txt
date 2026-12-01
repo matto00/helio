@@ -1,0 +1,4 @@
+helio-mcp@0.1.0 /home/matt/Development/helio/.claude/worktrees/task/bump-frontend-glob-1406/HEL-1909/helio-mcp
+└─┬ @modelcontextprotocol/sdk@1.32.2
+  └── cross-spawn@7.1.2
+

@@ -1,0 +1,59 @@
+[36mNPM audit report results:[0m
+{
+  "advisories": {
+    "cross-spawn": {
+      "name": "cross-spawn",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250823,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "severity": "critical",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.1.0"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.0.6",
+      "nodes": [
+        "node_modules/cross-spawn"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 1,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 95,
+      "dev": 42,
+      "optional": 27,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 136
+    }
+  }
+}
+[33mFound vulnerable advisory paths:[0m
+GHSA-ghv9-86vm-4v8m|cross-spawn
+[31mFailed security audit due to critical vulnerabilities.
+Vulnerable advisories are:
+https://github.com/advisories/GHSA-ghv9-86vm-4v8m[0m
+[31mExiting...[0m
+exit=1
