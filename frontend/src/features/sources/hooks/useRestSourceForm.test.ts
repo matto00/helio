@@ -115,3 +115,54 @@ describe("useRestSourceForm", () => {
     expect(config.bodyContentType).toBe("application/json");
   });
 });
+
+describe("useRestSourceForm pagination (HEL-1899)", () => {
+  function setup() {
+    const hook = renderHook(() => useRestSourceForm());
+    act(() => {
+      hook.result.current.setConnector(testConnector);
+      hook.result.current.setEndpoint("/v1/accounts");
+    });
+    return hook;
+  }
+
+  it("emits no pagination key until a style is chosen", () => {
+    const { result } = setup();
+    expect(result.current.buildRestSourceConfig()).not.toHaveProperty("pagination");
+  });
+
+  it("emits only the chosen style's block, and none again after clearing", () => {
+    const { result } = setup();
+    act(() => {
+      result.current.setPaginationStyle("offset");
+      result.current.setPaginationValue("limit", " 50 ");
+    });
+    expect(result.current.buildRestSourceConfig().pagination).toStrictEqual({
+      style: "offset",
+      limit: 50,
+    });
+    act(() => result.current.setPaginationStyle(""));
+    expect(result.current.buildRestSourceConfig()).not.toHaveProperty("pagination");
+  });
+
+  it("validatePagination reports false and per-field errors for an invalid value", () => {
+    const { result } = setup();
+    act(() => {
+      result.current.setPaginationStyle("link");
+      result.current.setPaginationValue("maxRequests", "0");
+    });
+    let ok = true;
+    act(() => {
+      ok = result.current.validatePagination();
+    });
+    expect(ok).toBe(false);
+    expect(result.current.paginationErrors.maxRequests).toMatch(/1 to 100/);
+  });
+
+  it("reset clears the pagination", () => {
+    const { result } = setup();
+    act(() => result.current.setPaginationStyle("link"));
+    act(() => result.current.reset());
+    expect(result.current.paginationState).toStrictEqual({ style: "", values: {} });
+  });
+});

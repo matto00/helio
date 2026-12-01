@@ -1,0 +1,1062 @@
+{
+  "_doc": "HEL-1899: REST add-source form paging seam. Consumed by restPagination.seam.test.ts (client builder/validator) and RestPaginationFormSeamSpec.scala (RestPagination.parse/toJson). `state` is the form state; `expect.wire` is the exact pagination object sent (null = no pagination key); `expect.errorField` is the field the client flags; `wireIfSent` is what a composer without validation would send and the server must reject, naming errorField.",
+  "limits": {
+    "maxRequests": {
+      "min": 1,
+      "max": 100,
+      "default": 20
+    },
+    "startPage": {
+      "min": 0,
+      "max": 1000000
+    },
+    "pageSize": {
+      "min": 1,
+      "max": 10000
+    },
+    "limit": {
+      "min": 1,
+      "max": 10000
+    }
+  },
+  "cases": [
+    {
+      "name": "none: nothing chosen",
+      "state": {
+        "style": "",
+        "values": {}
+      },
+      "expect": {
+        "wire": null
+      }
+    },
+    {
+      "name": "none: cleared leaves stale values behind (never sent)",
+      "state": {
+        "style": "",
+        "values": {
+          "limit": "50",
+          "maxRequests": "30",
+          "cursorPath": "a"
+        }
+      },
+      "expect": {
+        "wire": null
+      }
+    },
+    {
+      "name": "link: bare",
+      "state": {
+        "style": "link",
+        "values": {}
+      },
+      "expect": {
+        "wire": {
+          "style": "link"
+        }
+      }
+    },
+    {
+      "name": "link: maxRequests trimmed",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": " 30 "
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "link",
+          "maxRequests": 30
+        }
+      }
+    },
+    {
+      "name": "link: stale keys from another style are never sent",
+      "state": {
+        "style": "link",
+        "values": {
+          "limit": "50",
+          "cursorPath": "x",
+          "nextUrlPath": "y"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "link"
+        }
+      }
+    },
+    {
+      "name": "link: hidden invalid value of another style does not block",
+      "state": {
+        "style": "link",
+        "values": {
+          "limit": "0",
+          "startPage": "-3"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "link"
+        }
+      }
+    },
+    {
+      "name": "switch: offset to link keeps maxRequests, drops limit",
+      "state": {
+        "style": "link",
+        "values": {
+          "limit": "50",
+          "maxRequests": "30"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "link",
+          "maxRequests": 30
+        }
+      }
+    },
+    {
+      "name": "next_url: path trimmed",
+      "state": {
+        "style": "next_url",
+        "values": {
+          "nextUrlPath": " paging.next "
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "next_url",
+          "nextUrlPath": "paging.next"
+        }
+      }
+    },
+    {
+      "name": "next_url: with maxRequests",
+      "state": {
+        "style": "next_url",
+        "values": {
+          "nextUrlPath": "n",
+          "maxRequests": "5"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "next_url",
+          "nextUrlPath": "n",
+          "maxRequests": 5
+        }
+      }
+    },
+    {
+      "name": "next_url: path missing",
+      "state": {
+        "style": "next_url",
+        "values": {}
+      },
+      "expect": {
+        "errorField": "nextUrlPath",
+        "wireIfSent": {
+          "style": "next_url"
+        }
+      }
+    },
+    {
+      "name": "next_url: path only spaces",
+      "state": {
+        "style": "next_url",
+        "values": {
+          "nextUrlPath": "   "
+        }
+      },
+      "expect": {
+        "errorField": "nextUrlPath",
+        "wireIfSent": {
+          "style": "next_url",
+          "nextUrlPath": "   "
+        }
+      }
+    },
+    {
+      "name": "cursor: both",
+      "state": {
+        "style": "cursor",
+        "values": {
+          "cursorPath": "meta.next",
+          "cursorParam": "after"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "cursor",
+          "cursorPath": "meta.next",
+          "cursorParam": "after"
+        }
+      }
+    },
+    {
+      "name": "cursor: trimmed with maxRequests",
+      "state": {
+        "style": "cursor",
+        "values": {
+          "cursorPath": " a ",
+          "cursorParam": " b ",
+          "maxRequests": "100"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "cursor",
+          "cursorPath": "a",
+          "cursorParam": "b",
+          "maxRequests": 100
+        }
+      }
+    },
+    {
+      "name": "cursor: cursorPath missing",
+      "state": {
+        "style": "cursor",
+        "values": {
+          "cursorParam": "after"
+        }
+      },
+      "expect": {
+        "errorField": "cursorPath",
+        "wireIfSent": {
+          "style": "cursor",
+          "cursorParam": "after"
+        }
+      }
+    },
+    {
+      "name": "cursor: cursorParam missing",
+      "state": {
+        "style": "cursor",
+        "values": {
+          "cursorPath": "meta.next"
+        }
+      },
+      "expect": {
+        "errorField": "cursorParam",
+        "wireIfSent": {
+          "style": "cursor",
+          "cursorPath": "meta.next"
+        }
+      }
+    },
+    {
+      "name": "cursor: cursorParam only spaces",
+      "state": {
+        "style": "cursor",
+        "values": {
+          "cursorPath": "p",
+          "cursorParam": " "
+        }
+      },
+      "expect": {
+        "errorField": "cursorParam",
+        "wireIfSent": {
+          "style": "cursor",
+          "cursorPath": "p",
+          "cursorParam": " "
+        }
+      }
+    },
+    {
+      "name": "page: bare",
+      "state": {
+        "style": "page",
+        "values": {}
+      },
+      "expect": {
+        "wire": {
+          "style": "page"
+        }
+      }
+    },
+    {
+      "name": "page: everything",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageParam": " p ",
+          "startPage": "0",
+          "pageSizeParam": "per",
+          "pageSize": "100",
+          "maxRequests": "7"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "page",
+          "pageParam": "p",
+          "startPage": 0,
+          "pageSizeParam": "per",
+          "pageSize": 100,
+          "maxRequests": 7
+        }
+      }
+    },
+    {
+      "name": "page: blank optional strings are omitted",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageParam": "  ",
+          "pageSizeParam": ""
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "page"
+        }
+      }
+    },
+    {
+      "name": "page: zero-padded integer",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "007"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "page",
+          "startPage": 7
+        }
+      }
+    },
+    {
+      "name": "offset: limit only",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "offset",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "name": "offset: everything",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": " 50 ",
+          "offsetParam": "o",
+          "limitParam": "l",
+          "maxRequests": "30"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "offset",
+          "offsetParam": "o",
+          "limitParam": "l",
+          "limit": 50,
+          "maxRequests": 30
+        }
+      }
+    },
+    {
+      "name": "offset: limit missing",
+      "state": {
+        "style": "offset",
+        "values": {}
+      },
+      "expect": {
+        "errorField": "limit",
+        "wireIfSent": {
+          "style": "offset"
+        }
+      }
+    },
+    {
+      "name": "offset: limit only spaces",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "  "
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "wireIfSent": {
+          "style": "offset"
+        }
+      }
+    },
+    {
+      "name": "link.maxRequests: min 1 accepted",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "1"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "link",
+          "maxRequests": 1
+        }
+      }
+    },
+    {
+      "name": "link.maxRequests: max 100 accepted",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "100"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "link",
+          "maxRequests": 100
+        }
+      }
+    },
+    {
+      "name": "link.maxRequests: min-1 0 rejected",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "0"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "wireIfSent": {
+          "style": "link",
+          "maxRequests": 0
+        }
+      }
+    },
+    {
+      "name": "link.maxRequests: max+1 101 rejected",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "101"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "wireIfSent": {
+          "style": "link",
+          "maxRequests": 101
+        }
+      }
+    },
+    {
+      "name": "link.maxRequests: 2.5 rejected",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "2.5"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "wireIfSent": {
+          "style": "link",
+          "maxRequests": 2.5
+        }
+      }
+    },
+    {
+      "name": "link.maxRequests: exponent text '1e2' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "1e2"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "link.maxRequests: hex text '0x10' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "0x10"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "link.maxRequests: not a number 'abc' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "abc"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "not a number; the server would reject it too"
+      }
+    },
+    {
+      "name": "link.maxRequests: decimal point '2.0' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "link",
+        "values": {
+          "maxRequests": "2.0"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "offset.maxRequests: min 1 accepted",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "1"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "offset",
+          "limit": 50,
+          "maxRequests": 1
+        }
+      }
+    },
+    {
+      "name": "offset.maxRequests: max 100 accepted",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "100"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "offset",
+          "limit": 50,
+          "maxRequests": 100
+        }
+      }
+    },
+    {
+      "name": "offset.maxRequests: min-1 0 rejected",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "0"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "wireIfSent": {
+          "style": "offset",
+          "limit": 50,
+          "maxRequests": 0
+        }
+      }
+    },
+    {
+      "name": "offset.maxRequests: max+1 101 rejected",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "101"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "wireIfSent": {
+          "style": "offset",
+          "limit": 50,
+          "maxRequests": 101
+        }
+      }
+    },
+    {
+      "name": "offset.maxRequests: 2.5 rejected",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "2.5"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "wireIfSent": {
+          "style": "offset",
+          "limit": 50,
+          "maxRequests": 2.5
+        }
+      }
+    },
+    {
+      "name": "offset.maxRequests: exponent text '1e2' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "1e2"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "offset.maxRequests: hex text '0x10' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "0x10"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "offset.maxRequests: not a number 'abc' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "abc"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "not a number; the server would reject it too"
+      }
+    },
+    {
+      "name": "offset.maxRequests: decimal point '2.0' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "50",
+          "maxRequests": "2.0"
+        }
+      },
+      "expect": {
+        "errorField": "maxRequests",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "page.startPage: min 0 accepted",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "0"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "page",
+          "startPage": 0
+        }
+      }
+    },
+    {
+      "name": "page.startPage: max 1000000 accepted",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "1000000"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "page",
+          "startPage": 1000000
+        }
+      }
+    },
+    {
+      "name": "page.startPage: min-1 -1 rejected",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "-1"
+        }
+      },
+      "expect": {
+        "errorField": "startPage",
+        "wireIfSent": {
+          "style": "page",
+          "startPage": -1
+        }
+      }
+    },
+    {
+      "name": "page.startPage: max+1 1000001 rejected",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "1000001"
+        }
+      },
+      "expect": {
+        "errorField": "startPage",
+        "wireIfSent": {
+          "style": "page",
+          "startPage": 1000001
+        }
+      }
+    },
+    {
+      "name": "page.startPage: 2.5 rejected",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "2.5"
+        }
+      },
+      "expect": {
+        "errorField": "startPage",
+        "wireIfSent": {
+          "style": "page",
+          "startPage": 2.5
+        }
+      }
+    },
+    {
+      "name": "page.startPage: exponent text '1e2' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "1e2"
+        }
+      },
+      "expect": {
+        "errorField": "startPage",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "page.startPage: hex text '0x10' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "0x10"
+        }
+      },
+      "expect": {
+        "errorField": "startPage",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "page.startPage: not a number 'abc' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "abc"
+        }
+      },
+      "expect": {
+        "errorField": "startPage",
+        "note": "not a number; the server would reject it too"
+      }
+    },
+    {
+      "name": "page.startPage: decimal point '2.0' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "startPage": "2.0"
+        }
+      },
+      "expect": {
+        "errorField": "startPage",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "page.pageSize: min 1 accepted",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "1"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "page",
+          "pageSize": 1
+        }
+      }
+    },
+    {
+      "name": "page.pageSize: max 10000 accepted",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "10000"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "page",
+          "pageSize": 10000
+        }
+      }
+    },
+    {
+      "name": "page.pageSize: min-1 0 rejected",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "0"
+        }
+      },
+      "expect": {
+        "errorField": "pageSize",
+        "wireIfSent": {
+          "style": "page",
+          "pageSize": 0
+        }
+      }
+    },
+    {
+      "name": "page.pageSize: max+1 10001 rejected",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "10001"
+        }
+      },
+      "expect": {
+        "errorField": "pageSize",
+        "wireIfSent": {
+          "style": "page",
+          "pageSize": 10001
+        }
+      }
+    },
+    {
+      "name": "page.pageSize: 2.5 rejected",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "2.5"
+        }
+      },
+      "expect": {
+        "errorField": "pageSize",
+        "wireIfSent": {
+          "style": "page",
+          "pageSize": 2.5
+        }
+      }
+    },
+    {
+      "name": "page.pageSize: exponent text '1e2' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "1e2"
+        }
+      },
+      "expect": {
+        "errorField": "pageSize",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "page.pageSize: hex text '0x10' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "0x10"
+        }
+      },
+      "expect": {
+        "errorField": "pageSize",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "page.pageSize: not a number 'abc' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "abc"
+        }
+      },
+      "expect": {
+        "errorField": "pageSize",
+        "note": "not a number; the server would reject it too"
+      }
+    },
+    {
+      "name": "page.pageSize: decimal point '2.0' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "page",
+        "values": {
+          "pageSize": "2.0"
+        }
+      },
+      "expect": {
+        "errorField": "pageSize",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "offset.limit: min 1 accepted",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "1"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "offset",
+          "limit": 1
+        }
+      }
+    },
+    {
+      "name": "offset.limit: max 10000 accepted",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "10000"
+        }
+      },
+      "expect": {
+        "wire": {
+          "style": "offset",
+          "limit": 10000
+        }
+      }
+    },
+    {
+      "name": "offset.limit: min-1 0 rejected",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "0"
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "wireIfSent": {
+          "style": "offset",
+          "limit": 0
+        }
+      }
+    },
+    {
+      "name": "offset.limit: max+1 10001 rejected",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "10001"
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "wireIfSent": {
+          "style": "offset",
+          "limit": 10001
+        }
+      }
+    },
+    {
+      "name": "offset.limit: 2.5 rejected",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "2.5"
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "wireIfSent": {
+          "style": "offset",
+          "limit": 2.5
+        }
+      }
+    },
+    {
+      "name": "offset.limit: exponent text '1e2' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "1e2"
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "offset.limit: hex text '0x10' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "0x10"
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    },
+    {
+      "name": "offset.limit: not a number 'abc' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "abc"
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "note": "not a number; the server would reject it too"
+      }
+    },
+    {
+      "name": "offset.limit: decimal point '2.0' rejected by the client's strict decimal rule",
+      "state": {
+        "style": "offset",
+        "values": {
+          "limit": "2.0"
+        }
+      },
+      "expect": {
+        "errorField": "limit",
+        "note": "client refuses non-decimal integer text; the server would accept the parsed value"
+      }
+    }
+  ]
+}

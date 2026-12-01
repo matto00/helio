@@ -89,4 +89,13 @@ describe("TestConnectionAffordance", () => {
     render(<TestConnectionAffordance type="sql" buildConfig={() => sqlConfig} disabled />);
     expect(screen.getByRole("button", { name: "Test connection" })).toBeDisabled();
   });
+
+  it("does not test the connection when the optional validate hook refuses (HEL-1899)", () => {
+    render(
+      <TestConnectionAffordance type="sql" buildConfig={() => sqlConfig} validate={() => false} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+    expect(mockTestConnection).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Test connection" })).toBeEnabled();
+  });
 });

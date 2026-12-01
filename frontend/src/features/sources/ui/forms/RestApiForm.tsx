@@ -20,6 +20,7 @@ import type { UseRestSourceFormReturn } from "../../hooks/useRestSourceForm";
 import { HTTP_METHOD_OPTIONS } from "../../hooks/useRestSourceForm";
 import { ConnectorSelectField } from "./ConnectorSelectField";
 import { KeyValueListField } from "./KeyValueListField";
+import { RestPaginationField } from "./RestPaginationField";
 import { TemplateParametersField } from "./TemplateParametersField";
 
 const METHOD_SELECT_OPTIONS = HTTP_METHOD_OPTIONS.map((m) => ({ value: m, label: m }));
@@ -51,6 +52,12 @@ export function RestApiForm({ form }: RestApiFormProps) {
     setParameterValue,
     templateParameterNames,
     supportsBody,
+    paginationState,
+    paginationErrors,
+    paginationFocus,
+    setPaginationStyle,
+    setPaginationValue,
+    validatePagination,
     buildRestSourceConfig,
   } = form;
 
@@ -137,6 +144,14 @@ export function RestApiForm({ form }: RestApiFormProps) {
         />
       </div>
 
+      <RestPaginationField
+        state={paginationState}
+        errors={paginationErrors}
+        focusRequest={paginationFocus}
+        onStyleChange={setPaginationStyle}
+        onValueChange={setPaginationValue}
+      />
+
       <TemplateParametersField
         names={templateParameterNames}
         values={parameterValues}
@@ -147,6 +162,7 @@ export function RestApiForm({ form }: RestApiFormProps) {
         type="rest_api"
         buildConfig={buildRestSourceConfig}
         disabled={!connector}
+        validate={validatePagination}
       />
     </>
   );

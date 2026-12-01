@@ -1,0 +1,2 @@
+MUTATION: integer paging fields back to type="number"
+Tests:       3 failed, 5 passed, 8 total

@@ -1,0 +1,18 @@
+- `frontend/src/features/sources/pagination/restPagination.ts` — the one client paging module: style/field table, bounds, validator, builder
+- `frontend/src/features/sources/pagination/restPagination.seam.test.ts` — seam test over the shared fixture
+- `frontend/src/features/sources/pagination/restPagination.guard.test.ts` — GUARD: module bounds vs fixture limits and schema
+- `frontend/src/features/sources/hooks/useRestSourceForm.ts` — pagination state, setters, validatePagination, conditional spread in the composer
+- `frontend/src/features/sources/hooks/useRestSourceForm.test.ts` — hook tests
+- `frontend/src/features/sources/services/dataSourceService.ts` — `RestApiConfigBody.pagination`
+- `frontend/src/features/sources/ui/AddSourceModal.tsx` — gate infer (and create) on validatePagination
+- `frontend/src/features/sources/ui/AddSourceModal.pagination.test.tsx` — modal paging tests (gating, focus, bad input)
+- `frontend/src/features/sources/ui/TestConnectionAffordance.tsx` — optional `validate` prop
+- `frontend/src/features/sources/ui/TestConnectionAffordance.test.tsx` — validate prop tests
+- `frontend/src/features/sources/ui/forms/RestApiForm.tsx` — renders the pagination section, passes validate
+- `frontend/src/features/sources/ui/forms/RestApiForm.test.tsx` — form tests
+- `frontend/src/features/sources/ui/forms/RestApiForm.pagination.test.tsx` — set/change/clear per style
+- `frontend/src/features/sources/ui/forms/RestPaginationField.tsx` — fieldset with eyebrow legend and shared FormField/Select/TextField
+- `frontend/src/features/sources/ui/forms/RestPaginationField.css` — section spacing with existing tokens
+- `shared-test-fixtures/rest-pagination-form.json` — seam fixture (limits + cases)
+- `backend/src/test/scala/com/helio/domain/connectors/RestPaginationFormSeamSpec.scala` — test-only: parse/toJson over the fixture
+- `e2e/hel1899-rest-form-pagination.spec.ts` — live stored-row proof

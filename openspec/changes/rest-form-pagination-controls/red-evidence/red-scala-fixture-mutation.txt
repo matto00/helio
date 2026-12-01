@@ -1,0 +1,20 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-form-pagination-controls/HEL-1899/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-form-pagination-controls/HEL-1899/backend/)
+[info] RestPaginationFormSeamSpec:
+[info] the shared paging fixture
+[info] - should carry the limits RestPagination enforces
+[info] - should have its other limits proven by the parser at each edge *** FAILED ***
+[info]   limit max false was not equal to true (RestPaginationFormSeamSpec.scala:39)
+[info] - should agree with the server on every case *** FAILED ***
+[info]   next_url: path missing false was not equal to true (RestPaginationFormSeamSpec.scala:59)
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 667 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestPaginationFormSeamSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 1 s, cache 100%, 29 disk cache hits

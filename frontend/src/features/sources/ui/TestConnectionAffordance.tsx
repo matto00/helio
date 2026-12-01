@@ -22,6 +22,9 @@ interface TestConnectionAffordanceProps {
    *  affordance outside `/sources` (e.g. `/connectors`) rather than pulling in
    *  `add-source-modal__btn`'s sources-modal-specific styling. */
   buttonClassName?: string;
+  /** HEL-1899: called before the test request; return false to refuse it (the caller shows why).
+   *  Defaults to always-true, so SQL and Connector callers are unchanged. */
+  validate?: () => boolean;
 }
 
 export function TestConnectionAffordance({
@@ -29,11 +32,13 @@ export function TestConnectionAffordance({
   buildConfig,
   disabled,
   buttonClassName = "add-source-modal__btn add-source-modal__btn--secondary",
+  validate,
 }: TestConnectionAffordanceProps) {
   const [state, setState] = useState<ConnectionTestState>("idle");
   const [error, setError] = useState<string | null>(null);
 
   async function handleClick() {
+    if (validate && !validate()) return;
     setState("pending");
     setError(null);
 
