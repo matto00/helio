@@ -1,0 +1,11 @@
+HEL-1905 probe (task 1.2): e2e/zz-hel1905-probe.spec.ts (throwaway, uncommitted), 3 runs per variant, lane servers 7337/10244, lane DB helio_hel1905, main code.
+atDelete = one-shot read right after the delete-confirm sheet hid; atAlert = right after the refusal alert; at3s = +3000 ms.
+
+PROBE {"variant":"refused","run":1,"atDelete":{"picker":"Revenue","marker":"updating"},"msToHidden":20,"msDeleteToAlert":276,"atAlert":{"picker":"Revenue","marker":"updating"},"atAlertOptions":["Revenue","Costs","Weekly summary"],"at3s":{"picker":"Costs","marker":"live"},"at3sOptions":["Costs","Weekly summary"]}
+PROBE {"variant":"refused","run":2,"atDelete":{"picker":"Revenue","marker":"updating"},"msToHidden":28,"msDeleteToAlert":274,"atAlert":{"picker":"Revenue","marker":"updating"},"atAlertOptions":["Revenue","Costs","Weekly summary"],"at3s":{"picker":"Costs","marker":"live"},"at3sOptions":["Costs","Weekly summary"]}
+PROBE {"variant":"refused","run":3,"atDelete":{"picker":"Revenue","marker":"updating"},"msToHidden":23,"msDeleteToAlert":256,"atAlert":{"picker":"Revenue","marker":"updating"},"atAlertOptions":["Revenue","Costs","Weekly summary"],"at3s":{"picker":"Costs","marker":"live"},"at3sOptions":["Costs","Weekly summary"]}
+PROBE {"variant":"delete-only","run":1,"atDelete":{"picker":"Revenue","marker":"updating"},"msToHidden":27,"atDeleteOptions":["Revenue","Costs","Weekly summary"],"at3s":{"picker":"Costs","marker":"live"},"at3sOptions":["Costs","Weekly summary"]}
+PROBE {"variant":"delete-only","run":2,"atDelete":{"picker":"Revenue","marker":"updating"},"msToHidden":23,"atDeleteOptions":["Revenue","Costs","Weekly summary"],"at3s":{"picker":"Costs","marker":"live"},"at3sOptions":["Costs","Weekly summary"]}
+PROBE {"variant":"delete-only","run":3,"atDelete":{"picker":"Revenue","marker":"updating"},"msToHidden":22,"atDeleteOptions":["Revenue","Costs","Weekly summary"],"at3s":{"picker":"Costs","marker":"live"},"at3sOptions":["Costs","Weekly summary"]}
+
+Reading: picker still shows the deleted Revenue, with options listing it, at delete and at the alert (~260-280 ms after delete-confirm); at +3 s the column is correct (Costs, options without Revenue, marker live). Identical for delete-only (no save): transient coalescing lag, not refusal-specific. Cause A.

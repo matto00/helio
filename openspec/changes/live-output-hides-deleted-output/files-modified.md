@@ -1,0 +1,6 @@
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.tsx` — a draft-deleted Output bypasses the idle coalescing (holdsDeletedOutput), so the column never lists/renders it
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.deletedOutput.test.tsx` — new non-retrying (fake timers, no advance) regression tests
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx` — now imports the shared makeOutput/PickHolder from the harness instead of local copies (behavior-preserving)
+- `frontend/src/features/pipelines/ui/liveOutput/liveOutputTestHarness.tsx` — small shared column fixtures for the new test
+- `e2e/hel1905-deleted-output-preview.spec.ts` — refused-save e2e, one-shot reads, light and dark
+- `openspec/changes/live-output-hides-deleted-output/` — probe.txt, probe-spec.ts.txt, red-jest.txt, red-e2e.txt, mutation.txt, tasks.md

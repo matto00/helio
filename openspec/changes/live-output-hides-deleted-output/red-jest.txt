@@ -1,0 +1,11 @@
+RED on main code (no fix): jest, full spec file. exit=1
+  ● LiveOutputColumn: a deleted Output is never displayed (HEL-1905) › drops the displayed Output from the picker and the render on the render after the draft deletes it
+    Expected element not to have text content:
+    Received:
+  ● LiveOutputColumn: a deleted Output is never displayed (HEL-1905) › drops a deleted Output the column is not displaying from the picker options at once
+    - Expected  - 0
+    + Received  + 1
+    +   "Weekly summary",
+  ● LiveOutputColumn: a deleted Output is never displayed (HEL-1905) › shows no Output of the deleted one after the last Output is deleted
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total

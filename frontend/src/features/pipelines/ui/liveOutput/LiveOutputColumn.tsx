@@ -18,6 +18,7 @@ import {
   resolveDisplayedOutput,
   type OutputPick,
 } from "../../state/liveOutput/resolveDisplayedOutput";
+import type { Output } from "../../types/output";
 import type { PipelinePageState } from "../spine/PipelineSpineLayout";
 import { VIEWER_COPY, copyFor } from "../viewerCopy";
 import { LiveOutputBody } from "./LiveOutputBody";
@@ -62,6 +63,13 @@ interface LiveOutputColumnProps {
   onToggle?: () => void;
 }
 
+/** Whether `shown` lists an Output that `current` no longer has (compared by the lists' own ids, never by a pick remap). */
+function holdsDeletedOutput(shown: Output[], current: Output[]): boolean {
+  if (shown === current) return false;
+  const ids = new Set(current.map((o) => o.id));
+  return shown.some((o) => !ids.has(o.id));
+}
+
 export function LiveOutputColumn(props: LiveOutputColumnProps) {
   const { page, presentation, selectedStepId, pick, onPick, layout, expanded, onToggle } = props;
   const fresh = useMemo(
@@ -70,9 +78,14 @@ export function LiveOutputColumn(props: LiveOutputColumnProps) {
   );
   // Per-edit changes (the page state, the walk's frames) reach the column at an idle moment, so the column's own render
   // (its hooks, source resolution, the chart) never sits between one edit and the next one's handler. A change of the
-  // selected step shows at once.
+  // selected step shows at once, and so does a deletion (HEL-1905): a view that still holds an Output the draft has deleted
+  // would list and render it until the next quiet moment.
   const coalesced = useIdleCoalesced(fresh);
-  const shown = coalesced.selectedStepId === selectedStepId ? coalesced : fresh;
+  const shown =
+    coalesced.selectedStepId === selectedStepId &&
+    !holdsDeletedOutput(coalesced.page.draftOutputs, fresh.page.draftOutputs)
+      ? coalesced
+      : fresh;
   const displayed = resolveDisplayedOutput(
     shown.page.draftOutputs,
     pick,
