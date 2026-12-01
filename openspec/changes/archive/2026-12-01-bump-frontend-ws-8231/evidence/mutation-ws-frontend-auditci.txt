@@ -1,0 +1,63 @@
+# mutation: only the ws entry restored to base version, other bump kept
+# command: cd frontend && npx audit-ci --config .audit-ci.jsonc
+[36mNPM audit report results:[0m
+{
+  "advisories": {
+    "ws": {
+      "name": "ws",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251030,
+          "name": "ws",
+          "dependency": "ws",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=8.0.0 <8.23.0"
+        }
+      ],
+      "effects": [],
+      "range": "8.0.0 - 8.22.2",
+      "nodes": [
+        "node_modules/ws"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 166,
+      "dev": 819,
+      "optional": 105,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 984
+    }
+  }
+}
+[33mConsider not allowlisting paths: GHSA-fc5q-39xc-vjpf|@jest/console>*, GHSA-fc5q-39xc-vjpf|@jest/core>*, GHSA-fc5q-39xc-vjpf|@jest/environment-jsdom-abstract>*, GHSA-fc5q-39xc-vjpf|@jest/environment>*, GHSA-fc5q-39xc-vjpf|@jest/expect>*, GHSA-fc5q-39xc-vjpf|@jest/fake-timers>*, GHSA-fc5q-39xc-vjpf|@jest/globals>*, GHSA-fc5q-39xc-vjpf|@jest/reporters>*, GHSA-fc5q-39xc-vjpf|@jest/test-result>*, GHSA-fc5q-39xc-vjpf|@jest/test-sequencer>*, GHSA-fc5q-39xc-vjpf|@jest/transform>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-babel>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-node-resolve>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-replace>*, GHSA-fc5q-39xc-vjpf|@rollup/pluginutils>*, GHSA-fc5q-39xc-vjpf|@types/jest>*, GHSA-fc5q-39xc-vjpf|anymatch>*, GHSA-fc5q-39xc-vjpf|babel-jest>*, GHSA-fc5q-39xc-vjpf|expect>*, GHSA-fc5q-39xc-vjpf|fdir>*, GHSA-fc5q-39xc-vjpf|jest-changed-files>*, GHSA-fc5q-39xc-vjpf|jest-circus>*, GHSA-fc5q-39xc-vjpf|jest-cli>*, GHSA-fc5q-39xc-vjpf|jest-config>*, GHSA-fc5q-39xc-vjpf|jest-each>*, GHSA-fc5q-39xc-vjpf|jest-environment-jsdom>*, GHSA-fc5q-39xc-vjpf|jest-environment-node>*, GHSA-fc5q-39xc-vjpf|jest-haste-map>*, GHSA-fc5q-39xc-vjpf|jest-message-util>*, GHSA-fc5q-39xc-vjpf|jest-mock>*, GHSA-fc5q-39xc-vjpf|jest-resolve-dependencies>*, GHSA-fc5q-39xc-vjpf|jest-resolve>*, GHSA-fc5q-39xc-vjpf|jest-runner>*, GHSA-fc5q-39xc-vjpf|jest-runtime>*, GHSA-fc5q-39xc-vjpf|jest-snapshot>*, GHSA-fc5q-39xc-vjpf|jest-util>*, GHSA-fc5q-39xc-vjpf|jest-watcher>*, GHSA-fc5q-39xc-vjpf|jest-worker>*, GHSA-fc5q-39xc-vjpf|jest>*, GHSA-fc5q-39xc-vjpf|picomatch>*, GHSA-fc5q-39xc-vjpf|rollup-plugin-visualizer>*, GHSA-fc5q-39xc-vjpf|tinyglobby>*, GHSA-fc5q-39xc-vjpf|ts-jest>*, GHSA-fc5q-39xc-vjpf|vite-plugin-pwa>*, GHSA-fc5q-39xc-vjpf|vite>*, GHSA-fc5q-39xc-vjpf|workbox-build>*.[0m
+[33mFound vulnerable advisory paths:[0m
+GHSA-37g9-w4hg-h9qr|ws
+[31mFailed security audit due to high vulnerabilities.
+Vulnerable advisories are:
+https://github.com/advisories/GHSA-37g9-w4hg-h9qr[0m
+[31mExiting...[0m
+# exit code: 1
