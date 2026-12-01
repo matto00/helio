@@ -1,2 +1,0 @@
-- `backend/scripts/check-scala-quality.mjs` — deleted (stale fork; live check is root scripts/check-scala-quality.mjs)
-- `openspec/changes/delete-stale-scala-quality-fork/` — tasks.md ticked; evidence/*.txt added
