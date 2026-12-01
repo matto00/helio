@@ -1,15 +1,12 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.engine.SchemaInferenceEngine
-import com.helio.domain.model.{ApiKeyPlacement, Connector, ConnectorId, DataSourceKind, EphemeralRestConfig, InferredSchema, QueryParams, RestApiConfig}
+import com.helio.domain.model.{Connector, ConnectorId, DataSourceKind, EphemeralRestConfig, InferredSchema, RestApiConfig}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.services.sources.ContentSourceSupport
 import org.apache.pekko.actor.typed.ActorSystem
-import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
-import org.apache.pekko.http.scaladsl.model.headers.{Authorization, OAuth2BearerToken, RawHeader}
-import org.apache.pekko.http.scaladsl.settings.ConnectionPoolSettings
 import org.apache.pekko.stream.Materializer
 import org.slf4j.LoggerFactory
 import spray.json._
@@ -17,7 +14,6 @@ import spray.json._
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future}
 import java.net.InetAddress
-import java.nio.charset.StandardCharsets
 import scala.util.Try
 
 /** Dependency-free companion object — see design.md Decision 1. `RestApiConnectorDriver` (the class)
@@ -66,6 +62,8 @@ class RestApiConnectorDriver(
   private implicit val ec: ExecutionContext = system.executionContext
   private implicit val mat: Materializer    = Materializer(system)
 
+  private val issuer = new RestRequestIssuer(resolveHost, isBlocked)
+
   /** Resolves `config.connectorId` per `resolveContext` (design.md Decision 11): `Owned`
    *  scopes to the caller (`findByIdOwned`), `Internal` bypasses ownership
    *  (`findByIdInternal`) — used only by the pipeline-execution path. A missing
@@ -99,15 +97,9 @@ class RestApiConnectorDriver(
         }
     }
 
-  /** Joins `baseUrl` and `endpoint` without naive string concatenation — collapses a doubled
-   *  `/` at the seam, inserts one if neither side has it (design.md Decision 3). The
-   *  migration's own URL split (Decision 7) round-trips through this same join. */
-  def joinUrl(baseUrl: String, endpoint: String): String = {
-    if (endpoint.isEmpty) baseUrl
-    else if (baseUrl.endsWith("/") && endpoint.startsWith("/")) baseUrl + endpoint.stripPrefix("/")
-    else if (!baseUrl.endsWith("/") && !endpoint.startsWith("/")) baseUrl + "/" + endpoint
-    else baseUrl + endpoint
-  }
+  /** Joins `baseUrl` and `endpoint` without naive string concatenation (see [[RestRequestComposer.joinUrl]]); public here
+   *  because `RestSourceConnectorMigration` round-trips its URL split through this same join. */
+  def joinUrl(baseUrl: String, endpoint: String): String = RestRequestComposer.joinUrl(baseUrl, endpoint)
 
   /** The decrypted credential value for `connector` (`Left` when absent). Shared by [[buildResolvedRequest]] and the
    *  HEL-1638 dry run's owned-connector path. */
@@ -146,133 +138,8 @@ class RestApiConnectorDriver(
       case Right(connector) =>
         credentialFor(connector).map {
           case Left(err)              => Left(err)
-          case Right(credentialValue) => composeRequest(config, connector, credentialValue)
+          case Right(credentialValue) => RestRequestComposer.composeRequest(config, connector, credentialValue)
         }
-    }
-
-  /** HEL-1638: the post-`resolveConnector` part of [[buildResolvedRequest]], factored out unchanged so the propose-time dry
-   *  run composes the IDENTICAL request (templating with `parameters`, `joinUrl`, ordered query merge, headers, auth) from a
-   *  `Connector` value and the credential value as an argument. `resolveConnector`, the pending guard and credential decrypt
-   *  stay in the persisted caller; the unpersisted NoAuth Auto connector passes `""`. */
-  private def composeRequest(config: RestApiConfig, connector: Connector, credentialValue: String): Either[String, HttpRequest] = {
-    val authShape = ConnectorAuthShape.parse(connector.config)
-    // HEL-826 design.md Decision 3 — the structural safety guards, checked FIRST,
-    // before any templating/URI/entity work: a body on GET/HEAD, or an unparseable
-    // bodyContentType, short-circuits before any HttpRequest is built.
-    for {
-      _            <- RestApiConfig.rejectBodyOnSafeMethod(config.method, config.body)
-      parsedCt     <- RestApiConfig.parseBodyContentType(config.bodyContentType)
-      resolvedBits <- resolveTemplatedRequestParts(config)
-    } yield {
-      val (resolvedEndpoint, resolvedQueryParams, resolvedHeaders, resolvedBody) = resolvedBits
-      val method = HttpMethods.getForKey(config.method.toUpperCase).getOrElse(HttpMethods.GET)
-
-      // HEL-844 design.md D4: a single ordered `Uri.Query` built from the endpoint's own
-      // existing pairs followed by the config's pairs — preserves duplicate keys AND their
-      // order. The previous per-param `uri.query().toMap` fold did NOT drop the endpoint's
-      // query string outright (its distinct pairs survived); it silently REORDERED them
-      // (`Map`'s hash-based iteration order, not insertion order) and COLLAPSED any
-      // duplicate key within them to its last value — corrected here.
-      val baseUri         = Uri(joinUrl(connector.baseUrl, resolvedEndpoint))
-      val combinedPairs   = baseUri.query().toVector ++ resolvedQueryParams.pairs
-      val withQueryParams = baseUri.withQuery(Uri.Query(combinedPairs: _*))
-      val uri             = injectAuthQueryParam(withQueryParams, authShape, credentialValue)
-
-      val mergedHeaders = authShape.defaultHeaders ++ resolvedHeaders // Decision 4: source wins
-      val authHeaders: List[HttpHeader] = buildAuthHeaders(authShape, credentialValue)
-      // Cycle-2 skeptic non-blocking note (a): a source/Connector-default header
-      // colliding with the auth header's own name (e.g. "Authorization", or the
-      // api-key header name) must not produce a request carrying both -- the auth
-      // header (built from the decrypted credential, never client-suppliable) always
-      // wins; HTTP header names are case-insensitive, so the collision check is too.
-      val authHeaderNames = authHeaders.map(_.name().toLowerCase).toSet
-      val baseHeaders: List[HttpHeader] = mergedHeaders
-        .filterNot { case (k, _) => authHeaderNames.contains(k.toLowerCase) }
-        .map { case (k, v) => RawHeader(k, v) }
-        .toList
-
-      val baseRequest = HttpRequest(method = method, uri = uri, headers = authHeaders ++ baseHeaders)
-      resolvedBody.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(parsedCt, b.getBytes(StandardCharsets.UTF_8))))
-    }
-  }
-
-  /** HEL-823: resolves `{{name}}` placeholders in `config.endpoint`/`config.queryParams`
-   *  values/`config.headers` values against `config.parameters`, applying per-context
-   *  escaping (design.md Decision 3). Returns `Left(curatedError)` naming the first
-   *  unresolved variable, or the first header failing the CRLF guard, before any HTTP
-   *  request is constructed. */
-  private def resolveTemplatedRequestParts(
-      config: RestApiConfig
-  ): Either[String, (String, QueryParams, Map[String, String], Option[String])] =
-    for {
-      endpoint <- TemplateInterpolator
-        .resolveEndpoint(config.endpoint, config.parameters)
-        .left
-        .map(name => s"Unresolved template variable: $name")
-      queryParams <- resolveQueryParams(config.queryParams, config.parameters)
-      headers     <- resolveHeaderMapValues(config.headers, config.parameters)
-      body <- config.body match {
-        case None       => Right(None)
-        case Some(tmpl) =>
-          TemplateInterpolator
-            .resolveJsonBody(tmpl, config.parameters)
-            .left
-            .map(name => s"Unresolved template variable: $name")
-            .map(Some(_))
-      }
-    } yield (endpoint, queryParams, headers, body)
-
-  /** Query param values: substituted raw (no extra encoding) — Pekko's `Uri.Query` already
-   *  percent-encodes on render (design.md Decision 3). HEL-844 design.md D5: an ordered
-   *  per-PAIR traversal (not per-unique-key), so `?tag={{a}}&tag={{b}}` resolves BOTH
-   *  occurrences of a repeated key rather than collapsing them first. Keys are not templated
-   *  (they were not before this change either). Failure semantics unchanged: the first
-   *  unresolved variable short-circuits as a `Left` before any request is built. */
-  private def resolveQueryParams(qp: QueryParams, params: Map[String, String]): Either[String, QueryParams] =
-    qp.pairs.foldLeft[Either[String, Vector[(String, String)]]](Right(Vector.empty)) {
-      case (acc, (k, v)) =>
-        for {
-          resolvedSoFar <- acc
-          resolvedValue <- TemplateInterpolator.resolve(v, params).left.map(name => s"Unresolved template variable: $name")
-        } yield resolvedSoFar :+ (k -> resolvedValue)
-    }.map(QueryParams(_))
-
-  /** Header values: substituted raw, then the whole resolved value is CRLF-guarded
-   *  (design.md Decision 3) — a value containing `\r`/`\n` after substitution fails loud and
-   *  is never sent. */
-  private def resolveHeaderMapValues(map: Map[String, String], params: Map[String, String]): Either[String, Map[String, String]] =
-    map.foldLeft[Either[String, Map[String, String]]](Right(Map.empty)) {
-      case (acc, (k, v)) =>
-        for {
-          resolvedSoFar <- acc
-          resolvedValue <- TemplateInterpolator.resolve(v, params).left.map(name => s"Unresolved template variable: $name")
-          guardedValue  <- TemplateInterpolator.guardHeaderValue(resolvedValue)
-        } yield resolvedSoFar + (k -> guardedValue)
-    }
-
-  private def buildAuthHeaders(authShape: ConnectorAuthShape, credentialValue: String): List[HttpHeader] =
-    authShape.authType match {
-      case "bearer"  => List(Authorization(OAuth2BearerToken(credentialValue)))
-      case "api_key" if authShape.apiKeyPlacement.contains("header") =>
-        List(RawHeader(authShape.apiKeyName.getOrElse(""), credentialValue))
-      case _ => Nil
-    }
-
-  /** HEL-844 design.md D4a: the auth query parameter still wins a name collision — the
-   *  query-side twin of the auth-header-always-wins rule above. Today's
-   *  `uri.query().toMap + (name -> value)` gave that semantics as a side effect of `Map`
-   *  overwrite; a naive ordered append would NOT — it would let a source configured with
-   *  `?api_key=attacker` produce `api_key=attacker&api_key=<real credential>`, which many
-   *  servers resolve to the FIRST occurrence (a credential-shadowing regression). So every
-   *  existing pair whose name equals `apiKeyName` is dropped first, then the credential pair
-   *  is appended. */
-  private def injectAuthQueryParam(uri: Uri, authShape: ConnectorAuthShape, credentialValue: String): Uri =
-    authShape.authType match {
-      case "api_key" if authShape.apiKeyPlacement.contains("query") =>
-        val apiKeyName  = authShape.apiKeyName.getOrElse("")
-        val surviving   = uri.query().toVector.filterNot { case (k, _) => k == apiKeyName }
-        uri.withQuery(Uri.Query((surviving :+ (apiKeyName -> credentialValue)): _*))
-      case _ => uri
     }
 
 
@@ -285,7 +152,7 @@ class RestApiConnectorDriver(
   private def fetchFirstPage(config: RestApiConfig, resolveContext: ConnectorResolveContext): Future[Either[String, PageResponse]] =
     buildResolvedRequest(config, resolveContext).flatMap {
       case Left(err)      => Future.successful(Left(err))
-      case Right(request) => issuePage(request)
+      case Right(request) => issuer.issuePage(request)
     }
 
   /** HEL-826 design.md Decision 1 — `rootSelector = None` is byte-identical to pre-change
@@ -331,93 +198,6 @@ class RestApiConnectorDriver(
     }
   }
 
-  /** HEL-879 design.md Decision 2: the SSRF guard sits HERE — the request-
-   *  ISSUING choke point both `doFetch` (resolved-Connector path) and
-   *  `fetchEphemeral` (bare-URL path) funnel through — keyed on
-   *  `request.uri.toString`, the final, post-templating, post-`joinUrl` URI.
-   *  A request not issued through `issueAndParse`/`issueTest` is not issued
-   *  at all, so any future REST entry point is covered automatically. Runs
-   *  BEFORE any connection is opened; on success, pins the actual TCP
-   *  connection to the validated `InetAddress` (design.md Decision 1/HEL-215
-   *  cycle-3 DNS-rebinding fix) instead of using the shared, unpinned
-   *  `poolSettings`. */
-  private def guardedPoolSettings(request: HttpRequest): Either[String, ConnectionPoolSettings] =
-    ContentSourceSupport.validateAndResolve(request.uri.toString, resolveHost, isBlocked).map { pinnedAddress =>
-      ContentSourceSupport.pinnedPoolSettings(pinnedAddress)
-    }
-
-  private def issueAndParse(request: HttpRequest): Future[Either[String, JsValue]] =
-    issuePage(request).map(_.map(_.json))
-
-  /** The one guarded request issuer for a REST fetch (HEL-1013 C3): the HEL-879 guard runs first, then `afterGuard`
-   *  (the paging same-origin check), then the request is sent pinned to the validated address. `bodyTimeout` bounds the
-   *  2xx body read (`None`: the paging deadline has passed, so the body is discarded unread). */
-  private def issuePage(
-      request: HttpRequest,
-      afterGuard: HttpRequest => Either[String, Unit] = _ => Right(()),
-      bodyTimeout: () => Option[FiniteDuration] = () => Some(30.seconds)
-  ): Future[Either[String, PageResponse]] =
-    guardedPoolSettings(request).flatMap(settings => afterGuard(request).map(_ => settings)) match {
-      case Left(err) => Future.successful(Left(err))
-      case Right(settings) =>
-        Http(system.classicSystem)
-          .singleRequest(request, settings = settings)
-          .flatMap { response =>
-            // HEL-1877: branch on the status BEFORE reading the body, so a non-2xx body is read only up to
-            // `RemoteErrorText.MaxBodyBytes` (then the connection is closed) instead of whole.
-            // HEL-879 design.md Decision 3: explicit 2xx-range check, matching
-            // ContentSourceSupport.fetchUrl's idiom -- `StatusCode.isSuccess()`
-            // is `true` for 3xx too (`Redirection` extends the same
-            // `HttpSuccess` marker as `Success`), which would otherwise parse
-            // a redirect stub's body as though it were the real response.
-            val code = response.status.intValue()
-            if (code >= 200 && code < 300) {
-              bodyTimeout() match {
-                case None =>
-                  response.discardEntityBytes()
-                  Future.successful(Left("Pagination total time budget exceeded"))
-                case Some(timeout) =>
-                  response.entity.toStrict(timeout, RestResponseReads.maxStrictBytes(system)).map { entity =>
-                    Try(entity.data.utf8String.parseJson).toEither
-                      .map(PageResponse(_, response.headers))
-                      .left
-                      .map { e =>
-                        // HEL-311: keep the curated category prefix, drop the raw
-                        // parser-exception tail; log the cause.
-                        log.error("Failed to parse JSON response from REST source", e)
-                        "Failed to parse JSON response"
-                      }
-                  }
-              }
-            } else {
-              RestResponseReads.errorText(response, code).map(Left(_))
-            }
-          }
-          .recover { case e =>
-            // HEL-311: keep the "Request failed" category prefix, drop the raw
-            // exception tail; log the cause.
-            log.error("REST source request failed", e)
-            Left("Request failed")
-          }
-    }
-
-  private def issueTest(request: HttpRequest): Future[Either[String, Unit]] =
-    guardedPoolSettings(request) match {
-      case Left(err) => Future.successful(Left(err))
-      case Right(settings) =>
-        Http(system.classicSystem)
-          .singleRequest(request, settings = settings)
-          .flatMap { response =>
-            val code = response.status.intValue()
-            if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity).map(_ => Right(()))
-            else RestResponseReads.errorText(response, code).map(Left(_))
-          }
-          .recover { case e =>
-            log.error("REST source request failed", e)
-            Left("Request failed")
-          }
-    }
-
 
   /** Issues the same request/auth/header pipeline as `fetch`, but only inspects the response
    *  status — never calls `parseJson` on the body, so a non-JSON 200 response still succeeds. */
@@ -432,7 +212,7 @@ class RestApiConnectorDriver(
   )(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
     buildResolvedRequest(config, resolveContext).flatMap {
       case Left(err)       => Future.successful(Left(err))
-      case Right(request)  => issueTest(request)
+      case Right(request)  => issuer.issueTest(request)
     }
 
   /** Forwards to the existing `fetch`/`toRows` methods, routing through the shared
@@ -467,7 +247,7 @@ class RestApiConnectorDriver(
 
   /** HEL-1638: schema inference for a config whose Connector is NOT persisted (the propose-time dry run of an inline `url`
    *  REST root: the unpersisted Auto connector, credential `""`) or already resolved by the caller. Composes the request
-   *  through the same [[composeRequest]] the persisted path uses, issues it through [[issueAndParse]] (the HEL-879 SSRF
+   *  through the same [[RestRequestComposer.composeRequest]] the persisted path uses, issues it through [[RestRequestIssuer.issueAndParse]] (the HEL-879 SSRF
    *  choke point), then infers exactly as [[inferSchema]]. `fetchOverride`, when wired (test fixtures), replaces the fetch
    *  here as it does in [[fetch]]. */
   def inferSchemaForConnector(config: RestApiConfig, connector: Connector, credentialValue: String)(implicit
@@ -476,9 +256,9 @@ class RestApiConnectorDriver(
     val page: Future[Either[String, PageResponse]] = fetchOverride match {
       case Some(fn) => fn(config).map(_.map(PageResponse(_, Nil)))
       case None =>
-        composeRequest(config, connector, credentialValue) match {
+        RestRequestComposer.composeRequest(config, connector, credentialValue) match {
           case Left(err)      => Future.successful(Left(err))
-          case Right(request) => issuePage(request)
+          case Right(request) => issuer.issuePage(request)
         }
     }
     page.map(_.flatMap(inferFromPage(config, _)))
@@ -531,15 +311,15 @@ class RestApiConnectorDriver(
         credentialFor(connector).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(credentialValue) =>
-            composeRequest(config, connector, credentialValue) match {
+            RestRequestComposer.composeRequest(config, connector, credentialValue) match {
               case Left(err) => Future.successful(Left(err))
               case Right(request) =>
                 val authShape = ConnectorAuthShape.parse(connector.config)
                 new RestPagedFetch(
                   system,
-                  (req, afterGuard, bodyTimeout) => issuePage(req, afterGuard, bodyTimeout),
+                  (req, afterGuard, bodyTimeout) => issuer.issuePage(req, afterGuard, bodyTimeout),
                   json => toRowsEither(json, config.rootSelector),
-                  uri => injectAuthQueryParam(uri, authShape, credentialValue),
+                  uri => RestRequestComposer.injectAuthQueryParam(uri, authShape, credentialValue),
                   pagingTotalTimeout
                 ).fetch(request, pagination, maxRows).map(_.map { paged =>
                   if (paged.truncated) FetchOutcome(paged.rows, truncated = true, availableRowCount = None, pagesFetched = Some(paged.pages))
@@ -547,29 +327,6 @@ class RestApiConnectorDriver(
                 })
             }
         }
-    }
-
-  // Never resolves/persists a Connector — no auth, no normalizing join (no `baseUrl` to join
-  // against). Used only by `POST /api/sources/infer|test` and inline pipeline-proposal sources
-  // when the request carries a bare `url` instead of a `connectorId`.
-
-  /** HEL-823 design.md Non-Goals: deliberately does NOT call `TemplateInterpolator` — the
-   *  ephemeral path has no `RestSource`/`parameters` store to resolve against. A `{{...}}`
-   *  placeholder in `config.url`/`config.headers` reaching this method is left as literal
-   *  text, unchanged (existing, backward-compatible behavior; task 3.2/4.9). */
-  /** HEL-826 design.md Decision 3/4 — the identical structural safety guards as
-   *  `buildResolvedRequest` (`rejectBodyOnSafeMethod` + `parseBodyContentType`), applied
-   *  first, before any request is built. No templating call (Decision 4 — the ephemeral path
-   *  has no `parameters` store). */
-  private def buildEphemeralRequest(config: EphemeralRestConfig): Either[String, HttpRequest] =
-    for {
-      _        <- RestApiConfig.rejectBodyOnSafeMethod(config.method, config.body)
-      parsedCt <- RestApiConfig.parseBodyContentType(config.bodyContentType)
-    } yield {
-      val method  = HttpMethods.getForKey(config.method.toUpperCase).getOrElse(HttpMethods.GET)
-      val headers: List[HttpHeader] = config.headers.map { case (k, v) => RawHeader(k, v) }.toList
-      val baseRequest = HttpRequest(method = method, uri = Uri(config.url), headers = headers)
-      config.body.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(parsedCt, b.getBytes(StandardCharsets.UTF_8))))
     }
 
   /** `fetchOverride` (test-only hook) is reused for the ephemeral path too — adapted through a
@@ -596,16 +353,16 @@ class RestApiConnectorDriver(
             )
         }
       case None =>
-        buildEphemeralRequest(config) match {
+        RestRequestComposer.buildEphemeralRequest(config) match {
           case Left(err)      => Future.successful(Left(err))
-          case Right(request) => issueAndParse(request)
+          case Right(request) => issuer.issueAndParse(request)
         }
     }
 
   def testConnectionEphemeral(config: EphemeralRestConfig): Future[Either[String, Unit]] =
-    buildEphemeralRequest(config) match {
+    RestRequestComposer.buildEphemeralRequest(config) match {
       case Left(err)      => Future.successful(Left(err))
-      case Right(request) => issueTest(request)
+      case Right(request) => issuer.issueTest(request)
     }
 
   def inferSchemaEphemeral(config: EphemeralRestConfig): Future[Either[String, InferredSchema]] =
@@ -618,9 +375,9 @@ class RestApiConnectorDriver(
     fetchOverride match {
       case Some(_) => fetchEphemeral(config).map(_.map(PageResponse(_, Nil)))
       case None =>
-        buildEphemeralRequest(config) match {
+        RestRequestComposer.buildEphemeralRequest(config) match {
           case Left(err)      => Future.successful(Left(err))
-          case Right(request) => issuePage(request)
+          case Right(request) => issuer.issuePage(request)
         }
     }
 }

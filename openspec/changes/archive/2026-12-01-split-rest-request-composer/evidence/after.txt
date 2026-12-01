@@ -1,0 +1,56 @@
+AFTER: final head (uncommitted working tree at run time, based on 3f571fff1). Same 28 FQCNs, same command as before.txt, exit=0
+
+== per-suite test counts ==
+AssistantToolExecutorRemoteErrorCapSpec: 3
+ConnectorAuthShapeSpec: 5
+DataSourceRoutesSpec: 152
+PinnedPoolReuseSpec: 7
+PipelineApplyProposalRemoteErrorCapSpec: 2
+ProposalDryRunEgressGuardSpec: 2
+ProposalDryRunParitySpec: 22
+ProposalDryRunRestSchemaSpec: 3
+ProposalRestPaginationCarryoverSpec: 13
+RemoteErrorBodyPrefixSpec: 5
+RemoteErrorTextSpec: 5
+RestApiConnectorDriverBodySpec: 9
+RestApiConnectorDriverConnectorResolutionSpec: 4
+RestApiConnectorDriverErrorCapSpec: 16
+RestApiConnectorDriverKindGuardSpec: 2
+RestApiConnectorDriverPaginationSpec: 21
+RestApiConnectorDriverPendingGuardSpec: 3
+RestApiConnectorDriverQueryParamsSpec: 6
+RestApiConnectorDriverTemplatingSpec: 18
+RestApiConnectorSpec: 20
+RestConnectorEgressGuardSpec: 36
+RestPagedFetchDeadlineSpec: 3
+RestPaginatedRunSpec: 3
+RestPaginationFormSeamSpec: 3
+RestPaginationSpec: 15
+RestSourceConnectorMigrationSpec: 5
+SourceServiceBareUrlParametersSpec: 1
+SourceServiceBareUrlQueryParamsSpec: 1
+TOTAL 385 suites 28
+
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Total number of tests run: 385
+[info] Suites: completed 28, aborted 0
+[info] Tests: succeeded 385, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+exit=0
+
+== diff of per-suite counts vs before.txt ==
+identical
+
+== git diff 3f571fff1 -- backend/src/test (must be empty) ==
+0
+
+== wc -l ==
+  383 backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+  173 backend/src/main/scala/com/helio/domain/connectors/RestRequestComposer.scala
+  115 backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala
+  671 total
+base driver: 626 lines
+
+== logger category ==
+backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala:58:  private val log = LoggerFactory.getLogger(getClass)
+backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala:24:  private val log = LoggerFactory.getLogger(classOf[RestApiConnectorDriver])

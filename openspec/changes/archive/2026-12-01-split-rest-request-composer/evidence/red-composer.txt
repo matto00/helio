@@ -1,0 +1,13 @@
+RED (composer): mutation in RestRequestComposer.injectAuthQueryParam: dropped the filterNot, i.e.
+  val surviving = uri.query().toVector.filterNot { case (k, _) => k == apiKeyName }  ->  val surviving = uri.query().toVector
+Spec files unedited; run: RestApiConnectorDriverQueryParamsSpec (whole file)
+
+[info] - should the auth query parameter replaces (never rides alongside) a source-supplied param of the same name *** FAILED ***
+[info]   "[api_key=attacker-supplied&]other=1&api_key=real..." was not equal to "[]other=1&api_key=real..." (RestApiConnectorDriverQueryParamsSpec.scala:205)
+[info] Tests: succeeded 5, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestApiConnectorDriverQueryParamsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit=1

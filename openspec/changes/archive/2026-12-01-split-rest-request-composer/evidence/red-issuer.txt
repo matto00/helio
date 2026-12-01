@@ -1,0 +1,11 @@
+RED (issuer): mutation in RestRequestIssuer.issuePage: 2xx check widened, i.e. code < 300 -> code < 400 (3xx treated as success)
+Spec files unedited; run: RestConnectorEgressGuardSpec (whole file)
+
+[info] - should treat a 302 response as an error and never parse its body (task 4.6) *** FAILED ***
+[info] Tests: succeeded 35, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RestConnectorEgressGuardSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit=1
