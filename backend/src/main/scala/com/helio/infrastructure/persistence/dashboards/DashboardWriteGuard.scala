@@ -23,7 +23,7 @@ object DashboardWriteSite {
   case object FormSubmit       extends DashboardWriteSite
 }
 
-/** The one seam every covered privileged dashboard write passes through, inside its own transaction, after any
+/** The one seam every covered dashboard write passes through, inside its own transaction, after any
  *  lock it already takes and before its first row change. A repository takes it as a constructor parameter defaulting to
  *  [[DashboardWriteGuard.Enforced]], so a test can run a racer at exactly the point the check happens. */
 trait DashboardWriteGuard {
