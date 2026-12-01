@@ -130,7 +130,7 @@ final class PanelService(
               if (files.isEmpty) {
                 val build: (Vector[DatasetFieldDeclaration], Instant) => Either[Vector[DatasetRowValidator.FieldError], Vector[JsValue]] =
                   (declaration, now) => FormSubmission.buildRow(panel.config, declaration, values, now)
-                dataSourceService.appendFormRow(panel.config.dataSourceId, build, panelId, user, panel.ownerId, submitKey)
+                dataSourceService.appendFormRow(panel.config.dataSourceId, build, panelId, panel.dashboardId, user, panel.ownerId, submitKey)
               } else formFiles.submitFormWithFiles(panelId, panel, values, files, user)
             written.map {
               case Right(result) => Right(FormSubmitResult(result, writerIsFormOwner = isFormOwner))

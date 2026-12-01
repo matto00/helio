@@ -219,13 +219,13 @@ final class DashboardService(
           case None =>
             Future.successful(Left(ServiceError.NotFound("Dashboard not found")))
           case Some(existing) if existing.ownerId == user.id =>
-            writes.applyUpdate(dashboardId, existing, DashboardWrites.Fields(nameOpt, appearanceOpt, layoutOpt, request.expectedLayoutVersion), layoutPolicy)
+            writes.applyUpdate(dashboardId, existing, DashboardWrites.Fields(nameOpt, appearanceOpt, layoutOpt, request.expectedLayoutVersion), layoutPolicy, user)
           case Some(existing) =>
             // Non-owner grantee: check role before allowing mutation.
             accessChecker.requireAccess("dashboard", dashboardId.value, Some(user), "Dashboard not found").flatMap {
               case Left(err)                        => Future.successful(Left(err))
               case Right(ResourceAccess.Viewer)     => Future.successful(Left(ServiceError.Forbidden(DashboardAccessMessages.ViewOnly)))
-              case Right(_)                         => writes.applyUpdate(dashboardId, existing, DashboardWrites.Fields(nameOpt, appearanceOpt, layoutOpt, request.expectedLayoutVersion), layoutPolicy)
+              case Right(_)                         => writes.applyUpdate(dashboardId, existing, DashboardWrites.Fields(nameOpt, appearanceOpt, layoutOpt, request.expectedLayoutVersion), layoutPolicy, user)
             }
         }
     }

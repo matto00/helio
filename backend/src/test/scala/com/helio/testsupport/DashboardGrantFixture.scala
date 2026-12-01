@@ -66,7 +66,7 @@ abstract class DashboardGrantFixture extends TwoUserRlsApiFixture {
   /** Every stored row an editor write on this dashboard could change (panels, layout, layout version, last_updated). */
   protected def stateOf(s: DashSeed): Vector[String] =
     queryStrings(s"SELECT 'panel '||id||'|'||title||'|'||appearance::text||'|'||coalesce(content,'-')||'|'||last_updated::text FROM panels WHERE dashboard_id='${s.dashboard}' ORDER BY id") ++
-      queryStrings(s"SELECT 'dashboard '||layout::text||'|'||layout_version::text||'|'||last_updated::text FROM dashboards WHERE id='${s.dashboard}'")
+      queryStrings(s"SELECT 'dashboard '||name||'|'||appearance::text||'|'||layout::text||'|'||layout_version::text||'|'||last_updated::text FROM dashboards WHERE id='${s.dashboard}'")
 
   protected def panelCount(s: DashSeed): Int = queryStrings(s"SELECT count(*) FROM panels WHERE dashboard_id='${s.dashboard}'").head.toInt
 

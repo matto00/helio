@@ -59,7 +59,7 @@ private[panels] final class PanelFormFileSubmission(
               val realValues = values ++ refsByField
               val build: (Vector[DatasetFieldDeclaration], Instant) => Either[Vector[DatasetRowValidator.FieldError], Vector[JsValue]] =
                 (decl, now) => FormSubmission.buildRow(panel.config, decl, realValues, now)
-              Future.unit.flatMap(_ => dataSourceService.appendFormRow(panel.config.dataSourceId, build, panelId, writer, panel.ownerId)).transformWith {
+              Future.unit.flatMap(_ => dataSourceService.appendFormRow(panel.config.dataSourceId, build, panelId, panel.dashboardId, writer, panel.ownerId)).transformWith {
                 case Success(right @ Right(_)) => Future.successful(right)
                 // HEL-1434: a refused in-lock append (source gone, schema changed, row limit) wrote no row, so the
                 // objects stored for it are unreferenced -- remove them immediately.

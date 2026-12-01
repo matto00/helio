@@ -89,7 +89,7 @@ class CounterEventRowModelSpec extends AnyWordSpec with Matchers with BeforeAndA
     (declaration, now) => FormSubmission.buildRow(counterConfig, declaration, Map("delta" -> JsNumber(delta)), now)
 
   private def submitDelta(id: DataSourceId, delta: Int): Future[Either[DataSourceRepository.FormRowBuildFailure, Unit]] =
-    repo.appendBuiltRow(id, counterBuild(delta), maxRows = 10000, updatedAt = Instant.now(), user = owner).map {
+    repo.appendBuiltRow(id, counterBuild(delta), maxRows = 10000, updatedAt = Instant.now(), user = owner, writeCheck = None).map {
       case None                  => throw new IllegalStateException("data source not found")
       case Some(Left(failure))   => Left(failure)
       case Some(Right(_))        => Right(())
@@ -157,8 +157,8 @@ class CounterEventRowModelSpec extends AnyWordSpec with Matchers with BeforeAndA
       def buildAt(delta: Int): (Vector[DatasetFieldDeclaration], Instant) => Either[Vector[DatasetRowValidator.FieldError], Vector[JsValue]] =
         (declaration, _) => FormSubmission.buildRow(counterConfig, declaration, Map("delta" -> JsNumber(delta)), frozen)
 
-      await(repo.appendBuiltRow(id, buildAt(1), 10000, Instant.now(), owner))
-      await(repo.appendBuiltRow(id, buildAt(2), 10000, Instant.now(), owner))
+      await(repo.appendBuiltRow(id, buildAt(1), 10000, Instant.now(), owner, None))
+      await(repo.appendBuiltRow(id, buildAt(2), 10000, Instant.now(), owner, None))
 
       val persisted = rows(id).map { case (_, seq, data, _) =>
         val cells = data.parseJson.asInstanceOf[JsArray].elements
@@ -192,7 +192,7 @@ class CounterEventRowModelSpec extends AnyWordSpec with Matchers with BeforeAndA
         (d, now) => FormSubmission.buildRow(counterConfig, d, Map("delta" -> JsNumber(1)), now),
         (d, now) => FormSubmission.buildRow(counterConfig, d, Map("delta" -> JsNumber(-1)), now)
       )
-      builds.foreach(b => await(repo.appendBuiltRow(id, b, 10000, Instant.now(), owner)))
+      builds.foreach(b => await(repo.appendBuiltRow(id, b, 10000, Instant.now(), owner, None)))
 
       val declaration = Vector(
         DatasetFieldDeclaration("delta", DataFieldType.IntegerType, required = true),

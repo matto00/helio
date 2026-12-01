@@ -186,7 +186,7 @@ class FormSubmitEditorRlsSpec extends AnyWordSpec with Matchers with BeforeAndAf
       val build: (Vector[DatasetFieldDeclaration], Instant) => Either[Vector[FieldError], Vector[JsValue]] =
         (declaration, now) => FormSubmission.buildRow(FormPanelConfig(DataSourceId(s.sourceId), Vector(FormFieldSpec("quantity", "number", required = Some(true))), FormSubmitSpec.Default), declaration, Map("quantity" -> JsNumber(3)), now)
       await(dataSourceRepo.findByIdOwned(DataSourceId(s.sourceId), editorUser)) shouldBe None
-      await(dataSourceRepo.appendBuiltRow(DataSourceId(s.sourceId), build, 500, Instant.now(), editorUser)) shouldBe None
+      await(dataSourceRepo.appendBuiltRow(DataSourceId(s.sourceId), build, 500, Instant.now(), editorUser, None)) shouldBe None
       rowCount(s.sourceId) shouldBe 0
     }
 

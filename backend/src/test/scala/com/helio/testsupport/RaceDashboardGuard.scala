@@ -18,17 +18,26 @@ import scala.concurrent.{ExecutionContext, Future}
 final class RaceDashboardGuard(superDb: () => JdbcBackend.Database) extends DashboardWriteGuard {
 
   private case class Armed(site: DashboardWriteSite, probes: Seq[String], racer: () => Future[Any])
-  @volatile private var armed: Option[Armed] = None
-  @volatile private var firedFlag: Boolean = false
+  @volatile private var queue: Vector[Armed] = Vector.empty
+  @volatile private var firedCountVar: Int = 0
   @volatile private var probeOutcomesVar: Vector[String] = Vector.empty
 
   def arm(site: DashboardWriteSite, probes: Seq[String] = Nil)(racer: => Future[Any]): Unit = {
-    firedFlag = false; probeOutcomesVar = Vector.empty
-    armed = Some(Armed(site, probes, () => racer))
+    firedCountVar = 0; probeOutcomesVar = Vector.empty
+    queue = Vector(Armed(site, probes, () => racer))
   }
-  def disarm(): Unit = { armed = None; firedFlag = false; probeOutcomesVar = Vector.empty }
 
-  def fired: Boolean = firedFlag
+  /** HEL-1898: one racer per successive call of `site` (the layout compare-and-set retries, each of which asks the guard
+   *  again): the first call runs the first racer, the second call the second. */
+  def armSequence(site: DashboardWriteSite)(racers: (() => Future[Any])*): Unit = {
+    firedCountVar = 0; probeOutcomesVar = Vector.empty
+    queue = racers.toVector.map(r => Armed(site, Nil, r))
+  }
+  def disarm(): Unit = { queue = Vector.empty; firedCountVar = 0; probeOutcomesVar = Vector.empty }
+
+  def fired: Boolean = firedCountVar > 0
+  /** How many armed racers have run. */
+  def firedCount: Int = firedCountVar
   /** One entry per probe statement: `55P03` when the lock was held, `acquired` when it was not, `error: ...` otherwise. */
   def probeOutcomes: Vector[String] = probeOutcomesVar
 
@@ -42,12 +51,12 @@ final class RaceDashboardGuard(superDb: () => JdbcBackend.Database) extends Dash
    *  `guard.require(...)` eagerly, so a side effect at construction time would run the racer before the write's locks. */
   def require(site: DashboardWriteSite, dashboardId: String, actor: AuthenticatedUser)(implicit ec: ExecutionContext): DBIO[Unit] =
     DBIO.successful(()).flatMap { _ =>
-      armed.filter(_.site == site) match {
+      queue.headOption.filter(_.site == site) match {
         case Some(a) =>
-          armed = None
+          queue = queue.tail
           val run = a.probes.foldLeft(Future.successful(Vector.empty[String])) { (acc, q) => acc.flatMap(done => probe(q).map(done :+ _)) }
             .flatMap { outcomes => probeOutcomesVar = outcomes; a.racer() }
-            .map { _ => firedFlag = true }
+            .map { _ => firedCountVar += 1 }
           DBIO.from(run).flatMap(_ => DashboardWriteGuard.Enforced.require(site, dashboardId, actor))
         case None => DashboardWriteGuard.Enforced.require(site, dashboardId, actor)
       }

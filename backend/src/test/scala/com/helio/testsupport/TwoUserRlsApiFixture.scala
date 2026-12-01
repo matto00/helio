@@ -10,7 +10,7 @@ import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.services.pipelines.PipelineRunGuardConfig
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
 import com.helio.services.ratelimit.RateLimitConfig
@@ -89,6 +89,9 @@ abstract class TwoUserRlsApiFixture
       Future.successful(ListPage(Seq.empty, None))
   }
 
+  /** HEL-1898: a spec that asserts which objects a write stored and removed overrides this; the default is the no-op stub. */
+  protected def fileSystemFor: FileSystem = stubFileSystem
+
   protected def await[T](f: Future[T]): T = Await.result(f, 20.seconds)
 
   /** HEL-1619: a spec that needs persisted pipeline runs (run history, assertions) overrides this to return a
@@ -115,6 +118,8 @@ abstract class TwoUserRlsApiFixture
   protected def dashboardRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): DashboardRepository = new DashboardRepository(ctx)(ec)
   protected def panelRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PanelRepository = new PanelRepository(ctx)(ec)
   protected def apiTokenRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): ApiTokenRepository = null
+  /** HEL-1898: a spec that asserts the auto-run a dataset write arms overrides this; `null` (the default) wires no auto-run. */
+  protected def autoRunDebounceRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PipelineAutoRunDebounceRepository = null
 
   override def beforeAll(): Unit = {
     embeddedPostgres = VerifiedEmbeddedPostgres.start(
@@ -161,7 +166,7 @@ abstract class TwoUserRlsApiFixture
 
     routes = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, new ResourcePermissionRepository(ctx)(ec),
-      stubFileSystem, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
+      fileSystemFor, new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(appDb)(ec), sessionRepo, prefRepo, pipelineRepo, new PipelineStepRepository(ctx)(ec),
       new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
       pipelineScheduleRepo = new PipelineScheduleRepository(ctx)(ec),
@@ -170,6 +175,7 @@ abstract class TwoUserRlsApiFixture
       pipelineRunGuardRepo = pipelineRunGuardRepoFor(ctx)(ec),
       pipelineRunGuardConfig = pipelineRunGuardConfig,
       apiTokenRepo = apiTokenRepoFor(ctx)(ec),
+      autoRunDebounceRepo = autoRunDebounceRepoFor(ctx)(ec),
       rateLimitConfig = rateLimitConfig,
       draftPreviewConfig = draftPreviewConfig,
       draftPreviewAfterNode = draftPreviewAfterNode,

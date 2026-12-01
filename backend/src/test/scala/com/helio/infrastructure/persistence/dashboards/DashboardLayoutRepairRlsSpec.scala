@@ -60,6 +60,8 @@ class DashboardLayoutRepairRlsSpec extends AnyWordSpec with Matchers with Before
       st.execute("GRANT helio_app_test TO postgres")
       st.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      // HEL-1898: writeFields re-checks the grant through V150's function; production grants EXECUTE to the app role in the migration (V150MigrationSpec).
+      st.execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO helio_app_test")
       st.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")
       st.execute("GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO helio_privileged")
@@ -144,7 +146,7 @@ class DashboardLayoutRepairRlsSpec extends AnyWordSpec with Matchers with Before
     "write only the layout: a rename and lastUpdated survive" in {
       val id       = seedDashboard(badXs, 2)
       val expected = layoutOf(id)
-      val renamed  = await(repo.writeFields(id, owner, None, Some("renamed-meanwhile"), None, Instant.parse("2031-01-01T00:00:00Z"))) match {
+      val renamed  = await(repo.writeFields(id, owner, None, Some("renamed-meanwhile"), None, Instant.parse("2031-01-01T00:00:00Z"), AuthenticatedUser(owner), DashboardWriteSite.DashboardPatch)) match {
         case DashboardWriteResult.Written(d) => d
         case other                           => fail(s"rename did not land: $other")
       }
