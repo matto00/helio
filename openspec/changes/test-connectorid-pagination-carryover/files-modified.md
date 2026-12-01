@@ -1,0 +1,4 @@
+- `backend/src/test/scala/com/helio/services/pipelines/ProposalRestPaginationCarryoverSpec.scala` — guard leg for a paged connectorId root; connectorRepo hoisted to a field
+- `frontend/src/features/proposals/utils/unresolvedConnectorRefs.test.ts` — guard test that resolvePipelineConnectorRef keeps config.pagination
+- `openspec/changes/test-connectorid-pagination-carryover/mutation-backend-connectorid.txt` — backend mutation red/green evidence
+- `openspec/changes/test-connectorid-pagination-carryover/mutation-frontend-resolve.txt` — frontend mutation red/green evidence
