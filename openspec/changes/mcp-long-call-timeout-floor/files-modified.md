@@ -1,0 +1,5 @@
+- `helio-mcp/src/httpClient.ts` — LONG_REQUEST_TIMEOUT_SECONDS rename; postMultipart accepts HelioRequestOptions
+- `helio-mcp/src/helioApi.ts` — runPipeline POST and CSV content upload pass the 120 s floor
+- `helio-mcp/src/httpClient.longRequestTimeout.test.ts` — new spec (real node:http server, injected timer)
+- `helio-mcp/README.md` — Request timeouts section; env-var rows point at it
+- `openspec/changes/mcp-long-call-timeout-floor/*` — red-run.txt, mutation-*.txt evidence, tasks
