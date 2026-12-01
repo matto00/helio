@@ -46,6 +46,10 @@ const red = [
   ["scala.collection.mutable.", "val b = new scala.collection.mutable.ListBuffer[Int]()"],
   ["scala.collection.immutable.", "val s: scala.collection.immutable.Seq[Int] = Nil"],
   ["scala.io.Source", 'val src = scala.io.Source.fromFile("f")'],
+  [
+    "org.scalatest. (HEL-1896)",
+    "class FooSpec extends AnyWordSpec with org.scalatest.BeforeAndAfterEach {",
+  ],
   ["code before a trailing //", "val t = java.time.Instant.now() // now"],
   ["code after a mid-line /* */", "val t = /* c */ java.time.Instant.now()"],
   ['real hit after a "http://x" literal', 'val u = "http://x"; val t = java.time.Instant.now()'],
@@ -58,6 +62,7 @@ for (const [label, line] of red) {
 // Green: every documented exemption.
 const green = [
   ["an import line", "import java.time.Instant"],
+  ["an org.scalatest import line (HEL-1896)", "import org.scalatest.BeforeAndAfterEach"],
   ["a package line", "package java.util.example"],
   ["a scoped indented import", "    import java.util.UUID"],
   ["a scala.collection.mutable import", "import scala.collection.mutable"],

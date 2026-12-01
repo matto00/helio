@@ -1,0 +1,42 @@
+$ sbt -J-Xmx3g "testOnly com.helio.services.insights.InsightRenderServiceSpec" (embedded Postgres; no DATABASE_URL used, lane DB not created)
+03:54:29.051 WARN  [scala-execution-context-global-61] c.h.s.insights.InsightRenderService - insight 9aeb1f99-ef78-4c8a-9f87-0e0c5f9c3271 not rendered: no model is configured
+03:54:29.087 WARN  [scala-execution-context-global-61] c.h.s.insights.InsightRenderService - insight 9aeb1f99-ef78-4c8a-9f87-0e0c5f9c3271 not rendered: no model is configured
+[info] - should merge a no-model failed row only into a newest row that is also a no-model failed
+03:54:29.160 INFO  [scala-execution-context-global-98] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output 912c9015-1999-47d2-ade1-8e768f123664 (trigger manual)
+03:54:29.160 WARN  [scala-execution-context-global-61] c.h.s.insights.InsightRenderService - insight 912c9015-1999-47d2-ade1-8e768f123664 render failed: Transport(down)
+03:54:29.182 WARN  [scala-execution-context-global-98] c.h.s.insights.InsightRenderService - insight 912c9015-1999-47d2-ade1-8e768f123664 not rendered: no model is configured
+[info] - should never alter a failed row that carries a model, tokens or cost, and insert a new row instead
+[info] the tick pass
+03:54:29.266 INFO  [scala-execution-context-global-109] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output 7a084a20-26ed-49e0-9de1-0e3a35aa6f1d (trigger daily)
+[info] - should render a daily insight once, at the 06:00 UTC bucket, and never again that day
+03:54:29.326 INFO  [scala-execution-context-global-98] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output e6c5f31b-a225-4738-8cb0-9e037b8084cd (trigger daily)
+[info] - should render once when two service instances run the pass concurrently
+[info] - should skip the bucket when another session holds the lock
+[info] InsightRendered and latestFor
+03:54:29.425 INFO  [scala-execution-context-global-109] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output 62849a36-8315-404b-bb37-d3c405a763e7 (trigger manual)
+[info] - should publish one event for the ok render only, and latestFor returns the newest ok
+[info] manual refresh
+03:54:29.537 INFO  [scala-execution-context-global-61] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output 84a14093-df20-4f7b-9837-d6bdad3cfdda (trigger pin)
+03:54:29.546 INFO  [scala-execution-context-global-61] c.h.s.insights.InsightRenderService - insight render of 84a14093-df20-4f7b-9837-d6bdad3cfdda skipped: one is already in flight
+[info] - should refuse a viewer, hide a stranger, and report started=false while a render is in flight
+[info] the inputs a render reads
+03:54:29.656 INFO  [scala-execution-context-global-61] c.h.s.insights.InsightRenderService - insight render: requesting model 'claude-haiku-5-5' for output f4c4e241-f2c8-4eb9-bd5e-c06ad7dda91e (trigger on_run)
+[info] - should infer delta from a metric-with-compare sibling, and read the node's siblings when reads.outputs is absent
+[info] - should skip a dangling id and the insight itself in reads.outputs
+[info] - should read an Output on another node when reads.outputs names it, yet leave the preset to the insight's own node
+[info] - should ignore a disabled step's op when inferring the preset
+03:54:29.938 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+03:54:29.939 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+03:54:29.941 INFO  [postgres:pid(2248841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 03:54:29.941 PST [2248844] LOG:  received fast shutdown request
+03:54:29.941 INFO  [postgres:pid(2248841)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-01 03:54:29.941 PST [2248844] LOG:  aborting any active transactions
+03:54:30.041 INFO  [pg_ctl:pid(2251150)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+03:54:30.041 INFO  [pg_ctl:pid(2251150)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+03:54:30.041 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - f5e3ab4d-555e-4a1f-aaf4-24edd2f375e7 shut down postmaster in 00:00:00.101
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 9 seconds, 506 milliseconds.
+[info] Total number of tests run: 37
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 37, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 10 s, cache 93%, 28 disk cache hits, 2 onsite tasks
+exit=0

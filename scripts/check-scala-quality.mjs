@@ -54,6 +54,7 @@ const FQN_PREFIXES = [
   "java.security.",
   "scala.",
   "at.favre.lib.",
+  "org.scalatest.",
   "slick.jdbc.",
 ];
 

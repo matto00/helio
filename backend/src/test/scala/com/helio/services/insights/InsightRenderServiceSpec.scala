@@ -13,7 +13,7 @@ import com.helio.domain.insights._
 import com.helio.domain.model._
 import com.helio.infrastructure.ai.ClaudeModelCatalog
 import com.helio.testsupport._
-import org.scalatest.BeforeAndAfterAll
+import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach}
 import org.scalatest.exceptions.TestFailedException
 import com.helio.domain.steps.{AssertConfig, LimitConfig, SortConfig, SortKey}
 import com.helio.infrastructure.persistence.pipelines.NodeSnapshotRepository
@@ -31,7 +31,7 @@ import scala.jdk.CollectionConverters._
 
 /** HEL-1743: the render service over a real database and the production run path, with a fake model transport.
  *  Tasks 4.1-4.8, 4.11, 4.14-4.17. */
-class InsightRenderServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with org.scalatest.BeforeAndAfterEach with InsightRenderFixture {
+class InsightRenderServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with BeforeAndAfterEach with InsightRenderFixture {
 
   private implicit val ec: ExecutionContext = ExecutionContext.global
   override protected def harnessEc: ExecutionContext = ec

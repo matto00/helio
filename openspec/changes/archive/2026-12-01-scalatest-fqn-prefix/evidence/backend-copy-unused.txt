@@ -1,0 +1,9 @@
+$ git grep -n "backend/scripts/check-scala-quality" -- . (tracked files, excluding this change dir and archive)
+exit=1
+
+$ git grep -ln "check-scala-quality" -- .github .husky package.json backend
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:11: *  (`scripts/check-scala-quality.mjs`'s soft 250-line threshold; the combined
+package.json:41:    "check:scala-quality": "node scripts/check-scala-quality.selftest.mjs && node scripts/check-scala-quality.mjs",
+package.json:42:    "check:scala-quality:selftest": "node scripts/check-scala-quality.selftest.mjs",
+
+ls: cannot access 'backend/package.json': No such file or directory

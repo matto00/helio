@@ -1,0 +1,3 @@
+$ node scripts/check-scala-quality.mjs <fixtureRoot>  (UNCHANGED guard, planted inline org.scalatest.BeforeAndAfterEach)
+Scala code-quality check: clean (0 soft warning(s))
+exit=0
