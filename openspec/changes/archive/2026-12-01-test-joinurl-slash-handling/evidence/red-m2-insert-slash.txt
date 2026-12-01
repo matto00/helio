@@ -1,0 +1,63 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/test-joinurl-slash-handling/HEL-1921/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/test-joinurl-slash-handling/HEL-1921/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/task/test-joinurl-slash-handling/HEL-1921/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+10:09:29,511 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:09:29,512 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1212b7f4 - No custom configurators were discovered as a service.
+10:09:29,512 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1212b7f4 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:09:29,513 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1212b7f4 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:09:29,515 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:09:29,518 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/task/test-joinurl-slash-handling/HEL-1921/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:09:29,573 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:09:29,575 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@499a2fe8 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:09:29,575 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:09:29,579 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:09:29,580 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@499a2fe8 - value "plain" substituted for "${LOG_APPENDER}"
+10:09:29,581 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:09:29,581 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:09:29,581 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:09:29,584 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:09:29,601 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:09:29,601 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:09:29,601 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:09:29,601 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@499a2fe8 - value "INFO" substituted for "${LOG_LEVEL}"
+10:09:29,601 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:09:29,601 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@499a2fe8 - value "plain" substituted for "${LOG_APPENDER}"
+10:09:29,602 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:09:29,602 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@111d2b32 - End of configuration.
+10:09:29,602 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@56c50a5d - Registering current configuration as safe fallback point
+10:09:29,605 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1212b7f4 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 89 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+10:09:29.608 INFO  [rest-request-composer-join-url-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] RestRequestComposerJoinUrlSpec:
+[info] RestRequestComposer.joinUrl
+[info] - should insert one slash when neither side has it *** FAILED ***
+[info]   "...//api.example.com/v1[]items" was not equal to "...//api.example.com/v1[/]items" (RestRequestComposerJoinUrlSpec.scala:22)
+[info] - should concatenate when only the endpoint has the slash
+[info] - should concatenate when only the base has the slash
+[info] - should collapse the doubled slash when both sides have it
+[info] - should return a base without a trailing slash unchanged for an empty endpoint
+[info] - should return a base with a trailing slash unchanged for an empty endpoint
+[info] - should be re-exported unchanged by RestApiConnectorDriver.joinUrl *** FAILED ***
+[info]   "...//api.example.com/v1[]items" was not equal to "...//api.example.com/v1[/]items" (RestRequestComposerJoinUrlSpec.scala:42)
+10:09:29.717 INFO  [rest-request-composer-join-url-spec-pekko.actor.default-dispatcher-3] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 796 milliseconds.
+[info] Total number of tests run: 7
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRequestComposerJoinUrlSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit=1
