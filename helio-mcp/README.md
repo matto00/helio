@@ -40,11 +40,29 @@ curl -s -X POST http://localhost:8080/api/tokens \
 
 ## Configuration
 
-| Env var                     | Required | Default                 | Notes                                                                          |
-| --------------------------- | -------- | ----------------------- | ------------------------------------------------------------------------------ |
-| `HELIO_PAT`                 | yes      | —                       | `helio_pat_…`; server fails fast if unset or malformed                         |
-| `HELIO_API_BASE_URL`        | no       | `http://localhost:8080` | Base URL of a running backend                                                  |
-| `HELIO_API_TIMEOUT_SECONDS` | no       | `30`                    | Per-request time limit, integer 1 to 300; ask and refinements use at least 120 |
+| Env var                     | Required | Default                 | Notes                                                                                                                  |
+| --------------------------- | -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `HELIO_PAT`                 | yes      | —                       | `helio_pat_…`; server fails fast if unset or malformed                                                                 |
+| `HELIO_API_BASE_URL`        | no       | `http://localhost:8080` | Base URL of a running backend                                                                                          |
+| `HELIO_API_TIMEOUT_SECONDS` | no       | `30`                    | Per-request time limit, integer 1 to 300; four long calls use at least 120 (see [Request timeouts](#request-timeouts)) |
+
+## Request timeouts
+
+Every request to the Helio backend is abandoned after a time limit. The limit is `HELIO_API_TIMEOUT_SECONDS` (integer 1 to 300, default 30), except for four calls that can legitimately run longer. Those get a floor of 120 seconds, and the limit is the larger of the configured value and 120: with the default they wait 120 s, with `HELIO_API_TIMEOUT_SECONDS=200` they wait 200 s.
+
+| Tool (route)                                                                                                       | Time limit                              |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| `ask_dashboard` (`POST /api/dashboards/:id/ask`)                                                                   | max(`HELIO_API_TIMEOUT_SECONDS`, 120 s) |
+| `propose_patch_set` (`POST /api/refinements`)                                                                      | max(`HELIO_API_TIMEOUT_SECONDS`, 120 s) |
+| `run_pipeline`, dry or real (`POST /api/pipelines/:id/run`)                                                        | max(`HELIO_API_TIMEOUT_SECONDS`, 120 s) |
+| `create_csv_data_source` with `content` (multipart `POST /api/data-sources`)                                       | max(`HELIO_API_TIMEOUT_SECONDS`, 120 s) |
+| Everything else, including `create_csv_data_source` with `sourceUrl`, `upload_image` and `apply_pipeline_proposal` | `HELIO_API_TIMEOUT_SECONDS`             |
+
+Notes:
+
+- Time spent sleeping before a retry after a `429` does not count against the limit.
+- A client timeout does not cancel work the backend already started. A timed-out `run_pipeline` may still finish and write its rows and update the pipeline's last run. A timed-out CSV upload may still create the source, so list data sources before retrying to avoid a duplicate.
+- Your MCP client has its own per-request timeout (the MCP SDK default is 60 s), which may be shorter than either limit above and cancel the call first.
 
 ## Build & run
 
@@ -122,18 +140,18 @@ server-initiated stream, which the MCP specification permits).
 
 ### Environment variables
 
-| Variable                           | Required | Meaning                                                                                                    |
-| ---------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| `HELIO_MCP_PUBLIC_URL`             | yes      | This service's public origin, no path (`https://mcp.helioapp.dev`).                                        |
-| `HELIO_APP_URL`                    | yes      | Helio web app origin (consent page; the only CORS origin).                                                 |
-| `HELIO_API_BASE_URL`               | yes      | Helio backend the tools call.                                                                              |
-| `HELIO_API_TIMEOUT_SECONDS`        | no       | Per-request time limit in seconds, integer 1 to 300 (default 30); ask and refinements use at least 120.    |
-| `HELIO_MCP_TOKEN_KEY`              | yes      | base64 of exactly 32 bytes. From Secret Manager; never logged.                                             |
-| `HELIO_MCP_TOKEN_KEY_PREVIOUS`     | no       | Prior key, rotation window only (open-only).                                                               |
-| `PORT`                             | no       | Default 8080.                                                                                              |
-| `HELIO_MCP_LIVENESS_TTL_SECONDS`   | no       | 1..3600, default 300: how often a token's PAT is re-checked against the backend.                           |
-| `HELIO_MCP_LARGE_BODY_SLOTS`       | no       | 1..16, default 2 (deploy pins the measured 1): concurrent requests over 8 MiB, chunked or content-encoded. |
-| `HELIO_MCP_ALLOWED_REDIRECT_HOSTS` | no       | Comma list; unset = any https host. The deploy script defaults to `claude.ai,claude.com`.                  |
+| Variable                           | Required | Meaning                                                                                                                                     |
+| ---------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `HELIO_MCP_PUBLIC_URL`             | yes      | This service's public origin, no path (`https://mcp.helioapp.dev`).                                                                         |
+| `HELIO_APP_URL`                    | yes      | Helio web app origin (consent page; the only CORS origin).                                                                                  |
+| `HELIO_API_BASE_URL`               | yes      | Helio backend the tools call.                                                                                                               |
+| `HELIO_API_TIMEOUT_SECONDS`        | no       | Per-request time limit in seconds, integer 1 to 300 (default 30); four long calls use at least 120 ([Request timeouts](#request-timeouts)). |
+| `HELIO_MCP_TOKEN_KEY`              | yes      | base64 of exactly 32 bytes. From Secret Manager; never logged.                                                                              |
+| `HELIO_MCP_TOKEN_KEY_PREVIOUS`     | no       | Prior key, rotation window only (open-only).                                                                                                |
+| `PORT`                             | no       | Default 8080.                                                                                                                               |
+| `HELIO_MCP_LIVENESS_TTL_SECONDS`   | no       | 1..3600, default 300: how often a token's PAT is re-checked against the backend.                                                            |
+| `HELIO_MCP_LARGE_BODY_SLOTS`       | no       | 1..16, default 2 (deploy pins the measured 1): concurrent requests over 8 MiB, chunked or content-encoded.                                  |
+| `HELIO_MCP_ALLOWED_REDIRECT_HOSTS` | no       | Comma list; unset = any https host. The deploy script defaults to `claude.ai,claude.com`.                                                   |
 
 Bad or missing values exit non-zero naming the variable, never its value. Local run: `npm run dev:http`.
 

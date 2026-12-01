@@ -1,0 +1,35 @@
+FAIL helio-mcp/src/httpClient.longRequestTimeout.test.ts
+  calls with the 120 s floor
+    ✓ runPipeline (real) requests 120 s at the default configuration (10 ms)
+    ✓ runPipeline (dry) requests 120 s at the default configuration (1 ms)
+    ✓ createCsvDataSource({content}) requests 120 s at the default configuration (3 ms)
+    ✓ runPipeline (real) requests the larger configured 200 s (2 ms)
+    ✓ runPipeline (dry) requests the larger configured 200 s (1 ms)
+    ✓ createCsvDataSource({content}) requests the larger configured 200 s (1 ms)
+  calls without the floor keep the configured timeout
+    ✓ a plain read (listDataSources) requests 30 s at the default configuration (2 ms)
+    ✕ uploadImage requests 30 s at the default configuration (2 ms)
+    ✓ createCsvDataSource({sourceUrl}) requests 30 s at the default configuration (2 ms)
+
+  ● calls without the floor keep the configured timeout › uploadImage requests 30 s at the default configuration
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30000
+    Received: 120000
+
+      125 |     const settled = call(build()).catch((e: unknown) => e);
+      126 |     const timer = await firstTimer();
+    > 127 |     expect(timer.ms).toBe(30_000);
+          |                      ^
+      128 |     timer.fire();
+      129 |     expect(await settled).toBeInstanceOf(HelioTimeoutError);
+      130 |   });
+
+      at helio-mcp/src/httpClient.longRequestTimeout.test.ts:127:22
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        4.698 s, estimated 5 s
+Ran all test suites matching helio-mcp/src/httpClient.longRequestTimeout.
