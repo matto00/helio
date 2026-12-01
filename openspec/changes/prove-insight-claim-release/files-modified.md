@@ -1,0 +1,2 @@
+- `backend/src/test/scala/com/helio/services/insights/InsightRefreshGrantRecheckSpec.scala` — failed re-check test: one service, fail-once repository, second refresh started=true, renamed
+- `openspec/changes/prove-insight-claim-release/mA-old-test-green.txt`, `mA-new-test-red.txt` — mutation evidence (test output only)

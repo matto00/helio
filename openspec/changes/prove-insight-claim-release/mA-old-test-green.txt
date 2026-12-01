@@ -1,0 +1,17 @@
+HEL-1916 task 1.1: main's UNCHANGED InsightRefreshGrantRecheckSpec under mutation mA (failure path no longer releases the in-flight claim). Old failed-re-check test stays GREEN: it uses a fresh service instance. Test output only.
+[info] InsightRefreshGrantRecheckSpec:
+[info] a manual or pin refresh whose editor grant changes after admission
+[info] - should refuse the render at its start: no send, no row, no charge (manual, revoked)
+[info] - should refuse the render at its start: no send, no row, no charge (pin, revoked)
+[info] - should refuse the render at its start: no send, no row, no charge (manual, downgraded to viewer)
+[info] - should refuse the render at its start: no send, no row, no charge (pin, downgraded to viewer)
+[info] - should release the in-flight claim after a refusal: the owner's next refresh starts a render
+[info] - should answer an error, not 202, when the render-start check itself fails (no send, no row, no charge, claim released)
+[info] - should GUARD: a current editor's refresh still renders (one send, one ok row, the owner charged once)
+[info] - should GUARD: the pipeline owner's refresh still renders
+[info] - should GUARD: an automatic (run-triggered) render acts for no user and still renders
+[info] - should GUARD: a viewer's refresh is still refused 403 at admission (no render started)
+[info] Total number of tests run: 10
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 10, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
