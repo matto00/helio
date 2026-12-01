@@ -1,2 +1,0 @@
-- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardWriteAccess.scala` — scaladoc: Revoked pool wording, V150 known-stale note
-- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardWriteGuard.scala` — scaladoc: drop stale "privileged"
