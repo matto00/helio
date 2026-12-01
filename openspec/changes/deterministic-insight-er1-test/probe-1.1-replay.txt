@@ -1,0 +1,6 @@
+# Probe 1.1: replay of the attempt-1 CI prompt (no live run)
+Source: run-46598503208 attempt 1, log line 11902 (job 142473513289). Fixture: backend/src/test/resources/insights/er1-overlapping-ci-prompt-run-46598503208.txt
+Stripping: sed -E on the log line removes the 'backend (0)<TAB>Compile and test<TAB><timestamp>Z ' prefix, ANSI escapes (literal ESC[..m and the ^[[..m form the log prints), the sbt '[info] ' marker and leading spaces; the JSON is otherwise byte-identical and wrapped in <insight_data> tags.
+cited amount values (run 1's data): [10.0, 20.0]
+OLD :288 assertion 'user should not include "222"' would FAIL: '222' in prompt = True
+only match is in an Output UUID: ['c6f9c15c-146b-4734-9222-a04c4fe5e784']

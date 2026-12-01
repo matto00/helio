@@ -1,0 +1,7 @@
+# Determinism runs (task 2.4): rewritten full InsightRenderServiceSpec (37 tests), 3 nice -n 19 CPU burners per batch, stopped by exact PID
+Batch 1: 35 runs, burners 1863130 1863131 1863132, all 'Tests: succeeded 37, failed 0': 35
+Batch 2: 35 runs, burners 1933692 1933693 1933694, all green: 35
+Total 70 full-spec runs, 70 green, 0 failures (the ER1-overlapping test ran 70 times).
+Baseline for the unmodified spec: 2 failures in 34 runs (probe-1.2). Note: the claim rests on removing the random input from the assertion; repeated runs only check for other failure modes.
+sbt exit 0
+sbt exit 0

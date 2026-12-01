@@ -1,6 +1,6 @@
 package com.helio.services.insights
 
-import spray.json.JsonParser
+import spray.json.{JsArray, JsNumber, JsString, JsonParser}
 import org.apache.pekko.stream.scaladsl.Sink
 import org.apache.pekko.stream.Materializer
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
@@ -14,6 +14,7 @@ import com.helio.domain.model._
 import com.helio.infrastructure.ai.ClaudeModelCatalog
 import com.helio.testsupport._
 import org.scalatest.BeforeAndAfterAll
+import org.scalatest.exceptions.TestFailedException
 import com.helio.domain.steps.{AssertConfig, LimitConfig, SortConfig, SortKey}
 import com.helio.infrastructure.persistence.pipelines.NodeSnapshotRepository
 import slick.jdbc.PostgresProfile.api._
@@ -25,6 +26,7 @@ import java.time.{Duration, Instant}
 import java.util.concurrent.CopyOnWriteArrayList
 import scala.concurrent.duration._
 import scala.concurrent.{Await, ExecutionContext, Future, Promise}
+import scala.io.Source
 import scala.jdk.CollectionConverters._
 
 /** HEL-1743: the render service over a real database and the production run path, with a fake model transport.
@@ -45,6 +47,43 @@ class InsightRenderServiceSpec extends AnyWordSpec with Matchers with BeforeAndA
     val svc     = if (svcFactory == null) newService(model) else svcFactory(model)
     val trigger = new RecordingTrigger(svc)
     (svc, trigger, runsWith(trigger), model)
+  }
+
+  /** HEL-1918: the numeric `amount` cell values the render read, parsed from the JSON between the prompt's data tags. Asserting on
+   *  these (never a digit string in the whole prompt) keeps random Output ids and timestamps out of the check. Fails loudly when the tags
+   *  or the citations are missing, so a prompt-format change cannot yield a silently empty set. */
+  private def amountsRead(prompt: String): Set[Double] = {
+    val open  = prompt.indexOf(InsightPrompts.OpenTag)
+    val close = prompt.indexOf(InsightPrompts.CloseTag)
+    if (open < 0 || close < open) fail(s"prompt has no ${InsightPrompts.OpenTag}...${InsightPrompts.CloseTag} block")
+    val json = JsonParser(prompt.substring(open + InsightPrompts.OpenTag.length, close).trim).asJsObject
+    json.fields.get("citations") match {
+      case Some(JsArray(citations)) =>
+        citations.collect {
+          case c: JsObject if c.fields.get("field").contains(JsString("amount")) =>
+            c.fields.get("value") match {
+              case Some(JsNumber(n)) => n.toDouble
+              case other             => fail(s"amount citation has a non-numeric value: $other")
+            }
+        }.toSet
+      case other => fail(s"insight data has no citations array: $other")
+    }
+  }
+
+  "the prompt data helper (HEL-1918)" should {
+
+    // The verbatim CI prompt of main run 46598503208 attempt 1: render 1 read run 1's data {10, 20}, and an Output id contains "222".
+    "read only the amount cells of a replayed CI prompt, whatever digits its ids and timestamps contain" in {
+      val src = Source.fromResource("insights/er1-overlapping-ci-prompt-run-46598503208.txt")
+      val prompt = try src.mkString finally src.close()
+      prompt should include("9222") // the id that made a whole-prompt digit check collide
+      amountsRead(prompt) shouldBe Set(10.0, 20.0)
+    }
+
+    "fail loudly, not return an empty set, when the data tags are missing" in {
+      val thrown = intercept[TestFailedException](amountsRead("no data block here"))
+      thrown.getMessage should include(InsightPrompts.OpenTag)
+    }
   }
 
   "a real run" should {
@@ -219,7 +258,7 @@ class InsightRenderServiceSpec extends AnyWordSpec with Matchers with BeforeAndA
       isolate(fx)
       awaitDb(svc.tickPass(shiftedClock.now()))
       model.sends shouldBe 2
-      model.requests(1).user should include("600")
+      amountsRead(model.requests(1).user) shouldBe Set(500.0, 600.0)
       rowsOf(fx.insight).map(_.status) shouldBe Vector(InsightStatus.Ok, InsightStatus.Ok)
     }
 
@@ -285,7 +324,7 @@ class InsightRenderServiceSpec extends AnyWordSpec with Matchers with BeforeAndA
       releaseRender1.success(()) // render 1 starts NOW, after run 2's write phase began, and reads run 1's committed data
       trigger1.settle(1)
       model.sends shouldBe 1
-      model.requests.head.user should not include "222"
+      amountsRead(model.requests.head.user) shouldBe Set(10.0, 20.0) // run 1's data only
       commitGate.success(()) // run 2 commits after render 1 read its inputs
       awaitDb(run2) shouldBe a[Right[_, _]]
       trigger2.settle(1) // render 2 is throttled (a model call within the hour): no send, no row
@@ -295,7 +334,7 @@ class InsightRenderServiceSpec extends AnyWordSpec with Matchers with BeforeAndA
       isolate(fx)
       awaitDb(svc.tickPass(shiftedClock.now()))
       model.sends shouldBe 2
-      model.requests(1).user should include("222")
+      amountsRead(model.requests(1).user) shouldBe Set(111.0, 222.0)
       shiftedClock.advance(Duration.ofMinutes(20)) // next aligned bucket: nothing is due any more
       awaitDb(svc.tickPass(shiftedClock.now()))
       model.sends shouldBe 2
@@ -315,7 +354,7 @@ class InsightRenderServiceSpec extends AnyWordSpec with Matchers with BeforeAndA
       isolate(fx)
       awaitDb(svc.tickPass(shiftedClock.now()))
       model.sends shouldBe 2
-      model.requests(1).user should include("902")
+      amountsRead(model.requests(1).user) shouldBe Set(901.0, 902.0)
     }
   }
 
