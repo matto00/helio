@@ -133,6 +133,34 @@ export class HelioTimeoutError extends HelioApiError {
   }
 }
 
+/** A 2xx answer whose body read broke (connection reset, or closed before the declared length) for a
+ *  reason other than our own timeout or cancel. `status` is the response status. The message names the
+ *  method and request path, never the base URL; the cause text is appended (undici keeps the useful
+ *  detail, e.g. `other side closed`, on the nested cause). Not retried: a POST may already be applied. */
+export class HelioBodyReadError extends HelioApiError {
+  constructor(status: number, url: string, method: string, statusText: string, cause: unknown) {
+    super(
+      status,
+      url,
+      `${status} ${statusText}: the connection broke while reading the Helio backend's answer to ${method} ${pathOf(url)} (${describeCause(cause)})`,
+    );
+    this.name = "HelioBodyReadError";
+  }
+}
+
+function describeCause(cause: unknown): string {
+  const outer = cause as { message?: unknown; cause?: unknown } | undefined;
+  const parts: string[] = [String(outer?.message ?? cause)];
+  const inner = outer?.cause as { message?: unknown; code?: unknown } | undefined;
+  if (inner && typeof inner === "object") {
+    const innerMessage = typeof inner.message === "string" ? inner.message : undefined;
+    if (innerMessage) parts.push(innerMessage);
+    if (typeof inner.code === "string" && !innerMessage?.includes(inner.code))
+      parts.push(inner.code);
+  }
+  return parts.join(": ");
+}
+
 function pathOf(url: string): string {
   try {
     return new URL(url).pathname;
@@ -474,7 +502,13 @@ export class HelioHttpClient {
       }
       if (response.status === 401 || response.status === 204) return { response };
       if (!response.ok) return { response, errorBody: await guard(this.readErrorBody(response)) };
-      return { response, successText: await guard(response.text()) };
+      try {
+        return { response, successText: await guard(response.text()) };
+      } catch (cause) {
+        // Our own timeout/cancel keeps its error; any other failure of the 2xx read is a broken answer.
+        if (abortError) throw abortError;
+        throw new HelioBodyReadError(response.status, url, init.method, response.statusText, cause);
+      }
     } catch (error) {
       if (abortError) throw abortError;
       throw error;

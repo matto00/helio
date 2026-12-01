@@ -1,0 +1,72 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/httpClient.bodyRead.test.ts
+  a 2xx body read that breaks mid-stream
+    ✓ the backend resets the connection mid-body -> HelioBodyReadError (36 ms)
+    ✓ the backend closes the connection before the declared length -> HelioBodyReadError (24 ms)
+  userinfo of the base URL never leaks from a broken body read
+    ✕ a body failure whose text embeds the URL (plain) is masked in url and message (2 ms)
+    ✕ a body failure whose text embeds the URL (normalized) is masked in url and message (1 ms)
+    ✕ a real reset through a fetch wrapper that strips the userinfo masks the url (24 ms)
+  our own abort keeps its error while the 2xx body is being read
+    ✓ own timeout -> HelioTimeoutError, not HelioBodyReadError (308 ms)
+    ✓ own cancel -> the cancellation error, not HelioBodyReadError (155 ms)
+
+  ● userinfo of the base URL never leaks from a broken body read › a body failure whose text embeds the URL (plain) is masked in url and message
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "https://***@h.test:8443/helio/api/x"
+    Received string:    "200 OK: the connection broke while reading the Helio backend's answer to GET /helio/api/x (terminated while reading https://ops:s3cretPW@h.test:8443/helio/api/x (userinfo present))"
+
+      129 |       const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+      130 |       expect(err).toBeInstanceOf(HelioBodyReadError);
+    > 131 |       expect(err.message).toContain("https://***@h.test:8443/helio/api/x");
+          |                           ^
+      132 |       expectNoLeak(`${err.url}\n${err.message}\n${String(err)}`);
+      133 |     },
+      134 |   );
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:131:27
+
+  ● userinfo of the base URL never leaks from a broken body read › a body failure whose text embeds the URL (normalized) is masked in url and message
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "https://***@h.test:8443/helio/api/x"
+    Received string:    "200 OK: the connection broke while reading the Helio backend's answer to GET /helio/api/x (terminated while reading https://ops:p%40ss%7Cw%3Brd@h.test:8443/helio/api/x (userinfo present))"
+
+      129 |       const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+      130 |       expect(err).toBeInstanceOf(HelioBodyReadError);
+    > 131 |       expect(err.message).toContain("https://***@h.test:8443/helio/api/x");
+          |                           ^
+      132 |       expectNoLeak(`${err.url}\n${err.message}\n${String(err)}`);
+      133 |     },
+      134 |   );
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:131:27
+
+  ● userinfo of the base URL never leaks from a broken body read › a real reset through a fetch wrapper that strips the userinfo masks the url
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "http://***@127.0.0.1:45985/api/x"
+    Received: "http://ops:s3cretPW@127.0.0.1:45985/api/x"
+
+      149 |     const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
+      150 |     expect(err).toBeInstanceOf(HelioBodyReadError);
+    > 151 |     expect(err.url).toBe(`http://***@${origin.replace("http://", "")}/api/x`);
+          |                     ^
+      152 |     expectNoLeak(`${err.url}\n${err.message}`);
+      153 |   });
+      154 | });
+
+      at Object.<anonymous> (helio-mcp/src/httpClient.bodyRead.test.ts:151:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 4 passed, 7 total
+Snapshots:   0 total
+Time:        5.353 s
+Ran all test suites matching helio-mcp/src/httpClient.bodyRead.

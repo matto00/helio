@@ -1,0 +1,52 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/httpClient.bodyRead.test.ts (5.001 s)
+  a 2xx body read that breaks mid-stream
+    ✓ the backend resets the connection mid-body -> HelioBodyReadError (38 ms)
+    ✓ the backend closes the connection before the declared length -> HelioBodyReadError (25 ms)
+  userinfo of the base URL never leaks from a broken body read
+    ✓ a body failure whose text embeds the URL (plain) is masked in url and message (1 ms)
+    ✓ a body failure whose text embeds the URL (normalized) is masked in url and message
+    ✓ a real reset through a fetch wrapper that strips the userinfo masks the url (22 ms)
+  our own abort keeps its error while the 2xx body is being read
+    ✕ own timeout -> HelioTimeoutError, not HelioBodyReadError (308 ms)
+    ✕ own cancel -> the cancellation error, not HelioBodyReadError (156 ms)
+
+  ● our own abort keeps its error while the 2xx body is being read › own timeout -> HelioTimeoutError, not HelioBodyReadError
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: HelioTimeoutError
+    Received constructor: HelioBodyReadError
+
+      163 |     const { client } = realClient(origin, realFetch, 0.3);
+      164 |     const err = await client.get("/api/x").catch((e: unknown) => e);
+    > 165 |     expect(err).toBeInstanceOf(HelioTimeoutError);
+          |                 ^
+      166 |     expect(err).not.toBeInstanceOf(HelioBodyReadError);
+      167 |     expect((err as HelioApiError).status).toBe(0);
+      168 |   });
+
+      at Object.<anonymous> (helio-mcp/src/httpClient.bodyRead.test.ts:165:17)
+
+  ● our own abort keeps its error while the 2xx body is being read › own cancel -> the cancellation error, not HelioBodyReadError
+
+    expect(received).not.toBeInstanceOf(expected)
+
+    Expected constructor: not HelioBodyReadError
+
+      179 |     const err = await pending;
+      180 |     expect(err).toBeInstanceOf(HelioApiError);
+    > 181 |     expect(err).not.toBeInstanceOf(HelioBodyReadError);
+          |                     ^
+      182 |     expect((err as HelioApiError).status).toBe(0);
+      183 |     expect((err as HelioApiError).message).toBe(CANCELLED);
+      184 |   });
+
+      at Object.<anonymous> (helio-mcp/src/httpClient.bodyRead.test.ts:181:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 5 passed, 7 total
+Snapshots:   0 total
+Time:        5.434 s
+Ran all test suites matching helio-mcp/src/httpClient.bodyRead.

@@ -1,0 +1,53 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/httpClient.bodyRead.test.ts
+  a 2xx body read that breaks mid-stream
+    ✕ the backend resets the connection mid-body -> HelioBodyReadError (36 ms)
+    ✕ the backend closes the connection before the declared length -> HelioBodyReadError (29 ms)
+  userinfo of the base URL never leaks from a broken body read
+    ✓ a body failure whose text embeds the URL (plain) is masked in url and message (1 ms)
+    ✓ a body failure whose text embeds the URL (normalized) is masked in url and message (1 ms)
+    ✓ a real reset through a fetch wrapper that strips the userinfo masks the url (23 ms)
+  our own abort keeps its error while the 2xx body is being read
+    ✓ own timeout -> HelioTimeoutError, not HelioBodyReadError (309 ms)
+    ✓ own cancel -> the cancellation error, not HelioBodyReadError (155 ms)
+
+  ● a 2xx body read that breaks mid-stream › the backend resets the connection mid-body -> HelioBodyReadError
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "127.0.0.1"
+    Received string:        "200 OK: the connection broke while reading the Helio backend's answer to GET http://127.0.0.1:45065/api/dashboards (terminated: read ECONNRESET)"
+
+       98 |     expect(typed.message).toContain("GET");
+       99 |     expect(typed.message).toContain("/api/dashboards");
+    > 100 |     expect(typed.message).not.toContain("127.0.0.1");
+          |                               ^
+      101 |     expect(typed.message).not.toContain("://");
+      102 |     expect(fetchSpy).toHaveBeenCalledTimes(1);
+      103 |   });
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:100:31
+
+  ● a 2xx body read that breaks mid-stream › the backend closes the connection before the declared length -> HelioBodyReadError
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "127.0.0.1"
+    Received string:        "200 OK: the connection broke while reading the Helio backend's answer to GET http://127.0.0.1:43229/api/dashboards (terminated: other side closed: UND_ERR_SOCKET)"
+
+       98 |     expect(typed.message).toContain("GET");
+       99 |     expect(typed.message).toContain("/api/dashboards");
+    > 100 |     expect(typed.message).not.toContain("127.0.0.1");
+          |                               ^
+      101 |     expect(typed.message).not.toContain("://");
+      102 |     expect(fetchSpy).toHaveBeenCalledTimes(1);
+      103 |   });
+
+      at helio-mcp/src/httpClient.bodyRead.test.ts:100:31
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 5 passed, 7 total
+Snapshots:   0 total
+Time:        5.09 s, estimated 6 s
+Ran all test suites matching helio-mcp/src/httpClient.bodyRead.

@@ -1,0 +1,3 @@
+- `helio-mcp/src/httpClient.ts` — HelioBodyReadError and the mapping at the 2xx response.text() read site
+- `helio-mcp/src/httpClient.bodyRead.test.ts` — real node:http server tests, userinfo no-leak, own-abort regressions
+- `openspec/changes/type-2xx-body-read-error/evidence/*.txt` — red run and mutation (a, b, c1, c2, c2') records
