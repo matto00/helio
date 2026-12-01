@@ -1,0 +1,4 @@
+Running 40 tests using 2 workers
+··userCleanup: removed 0 of 40 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 40 recorded throwaway user(s)
+  40 passed (2.2m)

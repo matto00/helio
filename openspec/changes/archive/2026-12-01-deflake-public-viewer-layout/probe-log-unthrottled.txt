@@ -1,0 +1,100 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [dev] › e2e/hel1908-probe.spec.ts:201:7 › probe (light)
+[dev] › e2e/hel1908-probe.spec.ts:201:7 › probe (light)
+[HEL-1587 e2e] created source 8f05cfad-4d3b-47f3-a26a-fddb559610de 248c0a00-2dc7-44b5-ba3e-c3430ca65dfb pipeline 95f128f6-317e-4edd-a612-d1b3650b801a dashboard 9eb9c7f8-f270-4d1a-8d03-1adec623d257
+
+[HEL-1908 probe] light t=975 pw=1440px gridW=1408 transitions=0 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,714],["8df2",742,408,714],["7fab",742,24,714],["c18f",16,24,714]]
+
+[HEL-1908 probe] light t=1058 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,714],["8df2",742,408,714],["7fab",742,24,714],["c18f",16,24,714]]
+
+[HEL-1908 probe] light t=1077 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,711.19],["8df2",739.19,408,711.19],["7fab",739.19,24,711.19],["c18f",16,24,711.19]]
+
+[HEL-1908 probe] light t=1090 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,708.55],["8df2",736.56,408,708.55],["7fab",736.56,24,708.55],["c18f",16,24,708.55]]
+
+[HEL-1908 probe] light t=1103 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,706.14],["8df2",734.15,408,706.14],["7fab",734.15,24,706.14],["c18f",16,24,706.14]]
+
+[HEL-1908 probe] light t=1119 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,704.08],["8df2",732.09,408,704.08],["7fab",732.09,24,704.08],["c18f",16,24,704.08]]
+
+[HEL-1908 probe] light t=1136 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,702.41],["8df2",730.42,408,702.41],["7fab",730.42,24,702.41],["c18f",16,24,702.41]]
+
+[HEL-1908 probe] light t=1153 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,701.13],["8df2",729.13,408,701.12],["7fab",729.13,24,701.12],["c18f",16,24,701.13]]
+
+[HEL-1908 probe] light t=1169 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,700.16],["8df2",728.17,408,700.16],["7fab",728.17,24,700.16],["c18f",16,24,700.16]]
+
+[HEL-1908 probe] light t=1186 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,699.47],["8df2",727.48,408,699.47],["7fab",727.48,24,699.47],["c18f",16,24,699.47]]
+
+[HEL-1908 probe] light t=1203 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,698.97],["8df2",726.98,408,698.97],["7fab",726.98,24,698.97],["c18f",16,24,698.97]]
+
+[HEL-1908 probe] light t=1219 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,698.63],["8df2",726.64,408,698.63],["7fab",726.64,24,698.63],["c18f",16,24,698.63]]
+
+[HEL-1908 probe] light t=1236 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,698.39],["8df2",726.4,408,698.39],["7fab",726.4,24,698.39],["c18f",16,24,698.39]]
+
+[HEL-1908 probe] light t=1252 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,698.23],["8df2",726.23,408,698.23],["7fab",726.23,24,698.23],["c18f",16,24,698.23]]
+
+[HEL-1908 probe] light t=1268 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,698.13],["8df2",726.13,408,698.12],["7fab",726.13,24,698.12],["c18f",16,24,698.13]]
+
+[HEL-1908 probe] light t=1286 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["e0a3",16,408,698.05],["8df2",726.06,408,698.05],["7fab",726.06,24,698.05],["c18f",16,24,698.05]]
+
+[HEL-1908 probe] light t=1301 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,698.02],["8df2",726.02,408,698.02],["7fab",726.02,24,698.02],["c18f",16,24,698.02]]
+
+[HEL-1908 probe] light t=1318 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,698],["8df2",726,408,698],["7fab",726,24,698],["c18f",16,24,698]]
+
+[HEL-1908 probe] light t=1335 pw=1408px gridW=1408 transitions=0 atomicGap(md.x-(out.x+out.w))=12 rects=[["e0a3",16,408,698],["8df2",726,408,698],["7fab",726,24,698],["c18f",16,24,698]]
+
+[HEL-1908 probe] light SETTLED pw=1408px tr=0 out=["c18f",16,24,698] md=["7fab",726,24,698] gap=12.00 settledOverlapViolation=false
+
+[HEL-1908 probe] light samples=119 atomicSamplesWithNegativeGap=0
+
+[2/2] [dev] › e2e/hel1908-probe.spec.ts:201:7 › probe (dark)
+[dev] › e2e/hel1908-probe.spec.ts:201:7 › probe (dark)
+[HEL-1587 e2e] created source c39af872-41fe-48f5-a7e6-b6f02ce3efda d579c9d6-8e46-4d86-9e50-6727755d8552 pipeline 5c2f4494-e4a6-4d1f-8211-b19dd6daaa92 dashboard fb1a3bef-c011-4cd2-82af-b199d97072fc
+
+[HEL-1908 probe] dark t=976 pw=1440px gridW=1408 transitions=0 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,714],["231d",742,408,714],["e6af",742,24,714],["1784",16,24,714]]
+
+[HEL-1908 probe] dark t=1041 pw=1440px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,714],["231d",742,408,714],["e6af",742,24,714],["1784",16,24,714]]
+
+[HEL-1908 probe] dark t=1076 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,714],["231d",742,408,714],["e6af",742,24,714],["1784",16,24,714]]
+
+[HEL-1908 probe] dark t=1089 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,711.19],["231d",739.2,408,711.19],["e6af",739.2,24,711.19],["1784",16,24,711.19]]
+
+[HEL-1908 probe] dark t=1104 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,708.53],["231d",736.54,408,708.53],["e6af",736.54,24,708.53],["1784",16,24,708.53]]
+
+[HEL-1908 probe] dark t=1121 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,706.16],["231d",734.16,408,706.16],["e6af",734.16,24,706.16],["1784",16,24,706.16]]
+
+[HEL-1908 probe] dark t=1138 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,704.08],["231d",732.09,408,704.08],["e6af",732.09,24,704.08],["1784",16,24,704.08]]
+
+[HEL-1908 probe] dark t=1155 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,702.42],["231d",730.42,408,702.42],["e6af",730.42,24,702.42],["1784",16,24,702.42]]
+
+[HEL-1908 probe] dark t=1171 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,701.13],["231d",729.13,408,701.13],["e6af",729.13,24,701.13],["1784",16,24,701.13]]
+
+[HEL-1908 probe] dark t=1188 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,700.16],["231d",728.17,408,700.16],["e6af",728.17,24,700.16],["1784",16,24,700.16]]
+
+[HEL-1908 probe] dark t=1205 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,699.47],["231d",727.47,408,699.47],["e6af",727.47,24,699.47],["1784",16,24,699.47]]
+
+[HEL-1908 probe] dark t=1221 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,698.97],["231d",726.98,408,698.97],["e6af",726.98,24,698.97],["1784",16,24,698.97]]
+
+[HEL-1908 probe] dark t=1238 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,698.63],["231d",726.64,408,698.63],["e6af",726.64,24,698.63],["1784",16,24,698.63]]
+
+[HEL-1908 probe] dark t=1253 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,698.39],["231d",726.4,408,698.39],["e6af",726.4,24,698.39],["1784",16,24,698.39]]
+
+[HEL-1908 probe] dark t=1270 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,698.23],["231d",726.23,408,698.23],["e6af",726.23,24,698.23],["1784",16,24,698.23]]
+
+[HEL-1908 probe] dark t=1287 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,698.13],["231d",726.13,408,698.13],["e6af",726.13,24,698.13],["1784",16,24,698.13]]
+
+[HEL-1908 probe] dark t=1303 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12.01 rects=[["2eac",16,408,698.05],["231d",726.06,408,698.05],["e6af",726.06,24,698.05],["1784",16,24,698.05]]
+
+[HEL-1908 probe] dark t=1320 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,698.02],["231d",726.02,408,698.02],["e6af",726.02,24,698.02],["1784",16,24,698.02]]
+
+[HEL-1908 probe] dark t=1337 pw=1408px gridW=1408 transitions=6 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,698],["231d",726,408,698],["e6af",726,24,698],["1784",16,24,698]]
+
+[HEL-1908 probe] dark t=1353 pw=1408px gridW=1408 transitions=0 atomicGap(md.x-(out.x+out.w))=12 rects=[["2eac",16,408,698],["231d",726,408,698],["e6af",726,24,698],["1784",16,24,698]]
+
+[HEL-1908 probe] dark SETTLED pw=1408px tr=0 out=["1784",16,24,698] md=["e6af",726,24,698] gap=12.00 settledOverlapViolation=false
+
+[HEL-1908 probe] dark samples=97 atomicSamplesWithNegativeGap=0
+
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+  2 passed (8.4s)

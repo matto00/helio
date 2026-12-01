@@ -1,0 +1,14 @@
+4a5
+> import { settleTransitions } from "./support/settleTransitions";
+252a254,262
+>     // MUTATION (HEL-1908 red): force the read to straddle the md layout transition. Go lg, settle, drop to md, read
+>     // `out` right after the md width commit, wait for the transition to end, then read `md` (cell-by-cell reads).
+>     await page.setViewportSize({ width: 1700, height: 900 });
+>     await expect.poll(() => processedWidth(page)).toBeGreaterThanOrEqual(1440);
+>     await settleTransitions(page, 5_000);
+>     await page.setViewportSize({ width: 1440, height: 900 });
+>     await expect
+>       .poll(() => processedWidth(page))
+>       .toBeLessThan(1440);
+253a264
+>     await settleTransitions(page, 5_000);

@@ -1,7 +1,9 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 import { registerUser } from "./support/auth";
+import { maybeThrottleCpu } from "./support/cpuThrottle";
 import { evidencePath } from "./support/evidencePath";
+import { settledCellBoxes } from "./support/settledCellBoxes";
 
 // HEL-1587 -- the public share viewer (`/dashboards/:id/panels?token=`) on a real build:
 //   * lays panels out from the dashboard's STORED layout (read-only), two columns with an output panel, a markdown panel,
@@ -194,12 +196,6 @@ async function seed(request: APIRequestContext, label: string): Promise<Seed> {
   return { dashboardId: dash.id, token: share.token, ids: { out, md, img, frm } };
 }
 
-async function cellBox(page: Page, panelId: string) {
-  const box = await page.locator(`[data-panel-id="${panelId}"]`).boundingBox();
-  expect(box, `cell ${panelId}`).not.toBeNull();
-  return box!;
-}
-
 async function processedWidth(page: Page): Promise<number> {
   return page.locator(".public-dashboard-viewer__grid").evaluate((el) => {
     const raw = getComputedStyle(el).getPropertyValue("--panel-grid-processed-width");
@@ -213,6 +209,7 @@ for (const theme of ["light", "dark"] as const) {
   }) => {
     test.setTimeout(240_000);
     await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+    await maybeThrottleCpu(page);
     // The session cookie lands in this page's context, so the page below is the dashboard OWNER opening their own link.
     await registerUser(page.request, {
       prefix: "hel1587",
@@ -240,9 +237,15 @@ for (const theme of ["light", "dark"] as const) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/dashboards/${s.dashboardId}/panels?token=${s.token}`);
     await expect(page.locator(".public-dashboard-viewer__grid")).toBeVisible({ timeout: 30_000 });
-    await expect.poll(() => processedWidth(page)).toBeGreaterThanOrEqual(1100);
+    // md is [1100, 1440): a 1440px viewport is NOT lg. The grid first mounts reporting a transient 1440 (lg), so wait for
+    // a width INSIDE the md range, not merely >= 1100 (HEL-1908).
+    await expect
+      .poll(async () => {
+        const w = await processedWidth(page);
+        return w >= 1100 && w < 1440;
+      })
+      .toBe(true);
     const width = await processedWidth(page);
-    // md is [1100, 1440): a 1440px viewport is NOT lg.
     expect(width, `container ${width}`).toBeLessThan(1440);
     await expect(page.getByText("Orders").first()).toBeVisible();
     await expect(page.getByText("east")).toBeVisible({ timeout: 20_000 });
@@ -250,10 +253,8 @@ for (const theme of ["light", "dark"] as const) {
       timeout: 20_000,
     });
 
-    const out = await cellBox(page, s.ids.out);
-    const md = await cellBox(page, s.ids.md);
-    const frm = await cellBox(page, s.ids.frm);
-    const img = await cellBox(page, s.ids.img);
+    // One atomic, transition-free snapshot of all four cells (HEL-1908): never one round trip per cell.
+    const { out, md, frm, img } = await settledCellBoxes(page, s.ids);
     // Two columns: markdown right of the output at the same top, form under the output, image under the markdown.
     expect(Math.abs(md.y - out.y)).toBeLessThan(2);
     expect(md.x).toBeGreaterThan(out.x + out.width - 2);
@@ -297,8 +298,7 @@ for (const theme of ["light", "dark"] as const) {
     // ── Wide: a 1700px viewport is lg (a >= 1440px container) at the stored lg layout ──
     await page.setViewportSize({ width: 1700, height: 900 });
     await expect.poll(() => processedWidth(page)).toBeGreaterThanOrEqual(1440);
-    const outLg = await cellBox(page, s.ids.out);
-    const mdLg = await cellBox(page, s.ids.md);
+    const { out: outLg, md: mdLg } = await settledCellBoxes(page, { out: s.ids.out, md: s.ids.md });
     expect(Math.abs(mdLg.y - outLg.y)).toBeLessThan(2);
     expect(mdLg.x).toBeGreaterThan(outLg.x + outLg.width - 2);
     await page.screenshot({

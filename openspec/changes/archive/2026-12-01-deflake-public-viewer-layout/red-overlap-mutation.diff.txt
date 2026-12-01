@@ -1,0 +1,13 @@
+234a235,246
+>     // MUTATION (HEL-1908 red): the server refuses to STORE an overlapping layout (400), so the panel-list response is
+>     // rewritten in flight: the md cell is moved to x=2 (overlapping the output cell, which spans x 0..4) at md.
+>     await page.route(/\/api\/dashboards\/[^/]+\/panels/, async (route) => {
+>       const res = await route.fetch();
+>       const body = await res.json();
+>       if (body?.layout?.md) {
+>         body.layout.md = body.layout.md.map((i: { panelId: string; x: number }) =>
+>           i.panelId === s.ids.md ? { ...i, x: 2 } : i,
+>         );
+>       }
+>       await route.fulfill({ response: res, json: body });
+>     });
