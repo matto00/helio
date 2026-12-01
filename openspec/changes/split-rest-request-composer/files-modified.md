@@ -1,0 +1,4 @@
+- `backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala` — composition and issuer code removed; driver delegates (joinUrl kept as a delegate), unused imports pruned (383 lines)
+- `backend/src/main/scala/com/helio/domain/connectors/RestRequestComposer.scala` — new: moved request composition (joinUrl, composeRequest, templating helpers, auth headers/query param, ephemeral request build), verbatim
+- `backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala` — new: moved guarded request issuer (guardedPoolSettings, issuePage, issueAndParse, issueTest), verbatim, same logger category
+- `openspec/changes/split-rest-request-composer/evidence/{before,after,red-composer,red-issuer}.txt` — verification evidence
