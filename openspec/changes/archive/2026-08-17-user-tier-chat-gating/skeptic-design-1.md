@@ -129,7 +129,7 @@
    Tasks.md's only deploy-related item (4.1) covers documenting `HELIO_OWNER_EMAILS`/
    `HELIO_BETA_DAILY_MESSAGE_LIMIT` and wiring them into `infra/deploy-backend.sh` — plumbing, not
    verification. Nothing in tasks.md closes the loop on actually deploying and confirming, against the real
-   Cloud Run backend with the real `mattheworr018@gmail.com` account, that owner access is unlimited — which
+   Cloud Run backend with the real `owner@example.com` account, that owner access is unlimited — which
    the AC explicitly requires ("not just a unit test default"). Since this ticket's delivery pipeline verifies
    against a dev worktree, not prod, this AC needs an explicit task (even a manual, post-merge one) so it has
    a trackable path to being satisfied, rather than being implicitly assumed.

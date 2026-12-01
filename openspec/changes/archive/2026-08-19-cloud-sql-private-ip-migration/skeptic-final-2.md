@@ -17,7 +17,7 @@ independently re-pulled every piece of live state myself.
 ### What I verified (with fresh evidence, all commands re-run by me just now)
 
 **gcloud identity/project** — `gcloud config get-value project` → `helio-493120`;
-`gcloud auth list` → active account `mattheworr018@gmail.com`. Correct target.
+`gcloud auth list` → active account `owner@example.com`. Correct target.
 
 **Full live env-var superset, re-derived from scratch (not by re-reading
 evaluation-2's transcript):** `gcloud run services describe helio-backend

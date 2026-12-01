@@ -38,6 +38,6 @@ PENDING_ESCALATION: null
 #   V1..V86 + this ticket's V88 cleanly (V34 CREATE ROLE is guarded).
 # - This ticket's new migration MUST be V88 (V87 is taken by HEL-698, confirmed
 #   live in its worktree; main's highest is V86).
-# - Owner allowlist email for prod config: mattheworr018@gmail.com. Local dev
+# - Owner allowlist email for prod config: owner@example.com. Local dev
 #   e2e verification uses the same env-var mechanism with a locally signed-up
 #   account.

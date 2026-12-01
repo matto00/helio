@@ -45,7 +45,7 @@ independently.
   states AC #3 "closes in two tracked steps: (a) in-run — local end-to-end through the *same* env-var
   mechanism prod uses... (b) post-deploy — an explicit manual verification checklist in the PR body and
   the Linear closing comment." Tasks.md 4.2 makes this a real numbered task with concrete, checkable steps
-  ("set `HELIO_OWNER_EMAILS=mattheworr018@gmail.com` on Cloud Run via `.env.deploy`, deploy, log in as that
+  ("set `HELIO_OWNER_EMAILS=owner@example.com` on Cloud Run via `.env.deploy`, deploy, log in as that
   account on prod, confirm `/api/auth/me` shows `owner` and converse works past the beta limit") and
   task 6.8 covers the in-run half. This gives AC #3 an actual trackable path rather than an implicit
   assumption, which is what round 1 required — round 1 did not require the verification to already be

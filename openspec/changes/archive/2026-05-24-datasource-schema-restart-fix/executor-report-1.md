@@ -52,7 +52,7 @@ data_sources row:
   name        = "HelioProfit"
   source_type = csv
   config      = {"path": "csv/32f495cd-...csv"}   ← file exists on disk (6 rows)
-  owner_id    = 0632ca2e-... (mattheworr018@gmail.com — matt's Google account)
+  owner_id    = 0632ca2e-... (owner@example.com — matt's Google account)
   created_at  = 2026-05-11 23:38:07
 
 data_types row that should pair with the above (does NOT exist):

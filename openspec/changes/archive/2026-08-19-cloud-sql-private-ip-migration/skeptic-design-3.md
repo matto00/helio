@@ -9,7 +9,7 @@
   `openspec/specs/production-deployment-docs/spec.md` end-to-end, as if seeing them for
   the first time.
 - Independently re-ran live GCP checks (project `helio-493120`, authenticated as
-  `mattheworr018@gmail.com`):
+  `owner@example.com`):
   - `gcloud compute addresses list` (both `--global` and unfiltered) → **zero reserved
     addresses of any kind exist** — confirms the candidate ranges (`10.8.0.0/20`,
     `10.9.0.0/28`) are free at the address-reservation level, not just against the

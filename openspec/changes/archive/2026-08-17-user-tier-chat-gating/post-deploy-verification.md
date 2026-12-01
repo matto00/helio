@@ -12,11 +12,11 @@ config") closes in two tracked steps (design.md D10):
 
 ## Checklist
 
-- [ ] Set `HELIO_OWNER_EMAILS=mattheworr018@gmail.com` in `infra/.env.deploy` (gitignored,
+- [ ] Set `HELIO_OWNER_EMAILS=owner@example.com` in `infra/.env.deploy` (gitignored,
       operator-local — copy from `infra/.env.deploy.example` if not already present).
 - [ ] Run `infra/deploy-backend.sh` to deploy the backend carrying this change, with
       `HELIO_OWNER_EMAILS` set on the Cloud Run service.
-- [ ] Log in to the deployed frontend as `mattheworr018@gmail.com` (register or Google OAuth login
+- [ ] Log in to the deployed frontend as `owner@example.com` (register or Google OAuth login
       — either auth path).
 - [ ] Confirm `GET /api/auth/me` (or the logged-in UI) shows `tier: "owner"` for that account.
 - [ ] Confirm chat/assistant access works normally for that account (no request-access prompt).

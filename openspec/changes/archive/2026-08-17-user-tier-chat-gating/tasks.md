@@ -31,8 +31,8 @@
 
 ### Backend
 
-- [x] 4.1 Document `HELIO_OWNER_EMAILS` + `HELIO_BETA_DAILY_MESSAGE_LIMIT` in `CLAUDE.md` env table; add to `infra/.env.deploy.example` + wire through `infra/deploy-backend.sh` (prod allowlist value: `mattheworr018@gmail.com`, set at deploy, not committed) (D10)
-- [x] 4.2 Write the AC-#3 post-deploy verification checklist (set `HELIO_OWNER_EMAILS=mattheworr018@gmail.com` on Cloud Run via `.env.deploy`, deploy, log in as that account on prod, confirm `/api/auth/me` shows `owner` and converse works past the beta limit) — goes verbatim into the PR body and the Linear closing comment as a tracked manual step (D10)
+- [x] 4.1 Document `HELIO_OWNER_EMAILS` + `HELIO_BETA_DAILY_MESSAGE_LIMIT` in `CLAUDE.md` env table; add to `infra/.env.deploy.example` + wire through `infra/deploy-backend.sh` (prod allowlist value: `owner@example.com`, set at deploy, not committed) (D10)
+- [x] 4.2 Write the AC-#3 post-deploy verification checklist (set `HELIO_OWNER_EMAILS=owner@example.com` on Cloud Run via `.env.deploy`, deploy, log in as that account on prod, confirm `/api/auth/me` shows `owner` and converse works past the beta limit) — goes verbatim into the PR body and the Linear closing comment as a tracked manual step (D10)
 
 ## 5. Frontend
 

@@ -3578,7 +3578,7 @@ attempted, not silently dropped.
 **Trigger:** immediately after the real `pg_dump` fixture above landed, the human coordinator
 confirmed directly that `hel904-real-dump.sql` committed 594 real `users` rows carrying live bcrypt
 password hashes and real email addresses from the shared dev DB — including the repo owner's own
-personal address (`mattheworr018@gmail.com`) and three other real-looking addresses
+personal address (`owner@example.com`) and three other real-looking addresses
 (`mo@gmail.com`, `matt@helio.com`, `admin@helio.com`). Verified independently before touching
 anything:
 
@@ -3587,7 +3587,7 @@ $ grep -c "INSERT INTO public.users" backend/src/test/resources/db/fixtures/hel9
 594
 $ python3 -c "... distinct hashes/emails ..."
 distinct hashes 592   distinct emails 594
-$ grep -c "mattheworr018@gmail.com\|mo@gmail.com\|matt@helio.com\|admin@helio.com" ...
+$ grep -c "owner@example.com\|mo@gmail.com\|matt@helio.com\|admin@helio.com" ...
 4
 ```
 

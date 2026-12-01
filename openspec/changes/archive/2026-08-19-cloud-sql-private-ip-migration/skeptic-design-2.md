@@ -6,7 +6,7 @@
   `ticket.md`, `proposal.md`, `design.md`, `tasks.md`, `specs/production-deployment-docs/spec.md`,
   `workflow-state.md`.
 - Independently re-ran the same live-GCP checks round 1 ran, from scratch, project `helio-493120`,
-  authenticated as `mattheworr018@gmail.com`:
+  authenticated as `owner@example.com`:
   - `gcloud sql instances describe helio-db --format="value(settings.ipConfiguration.sslMode,...)"`
     → `ENCRYPTED_ONLY  False  True` — confirms `sslMode: ENCRYPTED_ONLY`, `requireSsl: false`,
     `ipv4Enabled: true`, exactly as design.md's "Current state" and Decision 4a state.
