@@ -169,9 +169,10 @@ function pathOf(url: string): string {
   }
 }
 
-/** Floor for the model-backed routes (ask, refinements): never less than this, and never
- *  less than the configured limit. */
-export const MODEL_ROUTE_TIMEOUT_SECONDS = 120;
+/** Floor for the calls that can legitimately run long: ask, refinements, the synchronous pipeline
+ *  run and the CSV content upload. A request's timeout is max(configured, this); never less than
+ *  either. Every other call keeps the configured timeout. */
+export const LONG_REQUEST_TIMEOUT_SECONDS = 120;
 
 /** Max total time one request spends sleeping across all its 429 retries. Half of the
  *  MCP SDK's default request timeout (60s), leaving the rest for the HTTP round trips
@@ -326,13 +327,13 @@ export class HelioHttpClient {
    *  `fetch` itself when the body is a `FormData` instance — never set it
    *  manually, or the boundary will be missing and the backend's multipart
    *  unmarshaller will fail to parse the parts. */
-  async postMultipart<T>(path: string, form: FormData): Promise<T> {
+  async postMultipart<T>(path: string, form: FormData, options?: HelioRequestOptions): Promise<T> {
     const url = buildRequestUrl(this.baseUrl, path);
     const headers: Record<string, string> = {
       Authorization: this.authHeader,
       Accept: "application/json",
     };
-    return this.dispatch<T>(url, { method: "POST", headers, body: form });
+    return this.dispatch<T>(url, { method: "POST", headers, body: form }, options);
   }
 
   // `async`: a URL-building refusal is a rejected promise, never a synchronous throw (HEL-1161).

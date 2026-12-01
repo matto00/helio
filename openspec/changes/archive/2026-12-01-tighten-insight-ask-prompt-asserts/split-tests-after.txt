@@ -1,0 +1,71 @@
+# After: the 5 split specs + InsightRendererSpec + AskDataServiceSpec (sbt testOnly report)
+# suite<TAB>group<TAB>test
+InsightRenderGuardsSpec	the guards	should make zero sends for a free-tier owner and keep ONE skipped_quota row however often data changes, by every trigger
+InsightRenderGuardsSpec	the guards	should make one send for ten identical real runs, leaving one ok and one coalesced skipped_unchanged row
+InsightRenderGuardsSpec	the guards	should throttle a changed-data render within the hour with no row, then catch it up from the tick pass
+InsightRenderGuardsSpec	the guards	should call a failing model at most once an hour, recording the requested model on the failed row
+InsightRenderGuardsSpec	the guards	should let a manual refresh bypass the throttle but not the digest skip
+InsightRenderGuardsSpec	the guards	should catch up a run whose write phase began before an earlier render started and committed after it read (ER1, overlapping)
+InsightRenderGuardsSpec	the guards	should catch up a throttled success even though a failed run came after it (ER1, success then failed)
+InsightRenderRunSpec	the prompt data helper (HEL-1918)	should read only the amount cells of a replayed CI prompt, whatever digits its ids and timestamps contain
+InsightRenderRunSpec	the prompt data helper (HEL-1918)	should fail loudly, not return an empty set, when the data tags are missing
+InsightRenderRunSpec	a real run	should render an on_run insight once it has succeeded, recording the requested model, tokens and cost
+InsightRenderRunSpec	a real run	should complete the run and publish succeeded while the render is still in flight (hook outside the writes chain)
+InsightRenderRunSpec	a real run	should record a failed row, and write nothing late, when a never-answering model hits the render timeout
+InsightRenderRunSpec	a real run	should stay succeeded and record a failed attempt when the model throws
+InsightRenderRunSpec	a real run	should record the usage and cost of a failed render that reached the model
+InsightRenderRunSpec	a real run	should never render for a dry run
+InsightRenderRunSpec	a real run	should never render for a failed run
+InsightRenderRunSpec	a real run	should not have a draft preview path to a render
+InsightRenderQuotaModelSpec	weighted, owner-charged quota	should charge a beta owner 1 for claude-haiku-5-5, once, and request that model
+InsightRenderQuotaModelSpec	weighted, owner-charged quota	should charge a beta owner 4 for claude-sonnet-5-5, once, and request that model
+InsightRenderQuotaModelSpec	weighted, owner-charged quota	should charge a beta owner 8 for claude-opus-5-5, once, and request that model
+InsightRenderQuotaModelSpec	weighted, owner-charged quota	should honour an env weight override, charge the validator retry only once, and never count an owner-tier owner
+InsightRenderQuotaModelSpec	weighted, owner-charged quota	should charge the pipeline owner, never the editor who triggered it
+InsightRenderQuotaModelSpec	model resolution	should use the server default, with weight 1, when it is not a catalog model and the insight has no model
+InsightRenderQuotaModelSpec	model resolution	should record a failed, no-model row and charge nothing for a stored model that is no longer selectable
+InsightRenderQuotaModelSpec	model resolution	should record a no-model failed row and charge nobody when no model is configured
+InsightRenderCoalescingTickSpec	coalescing	should never move a row's stamp backwards (an overlapping render that started earlier)
+InsightRenderCoalescingTickSpec	coalescing (ER2)	should merge a no-model failed row only into a newest row that is also a no-model failed
+InsightRenderCoalescingTickSpec	coalescing (ER2)	should never alter a failed row that carries a model, tokens or cost, and insert a new row instead
+InsightRenderCoalescingTickSpec	the tick pass	should render a daily insight once, at the 06:00 UTC bucket, and never again that day
+InsightRenderCoalescingTickSpec	the tick pass	should render once when two service instances run the pass concurrently
+InsightRenderCoalescingTickSpec	the tick pass	should skip the bucket when another session holds the lock
+InsightRendererSpec	a fabricated number	should be rejected by the renderer, after one retry, and nothing is accepted
+InsightRendererSpec	a grounded answer	should be accepted with its citations, usage and cost
+InsightRendererSpec	a grounded answer	should be accepted on the retry after one rejection, with usage and cost summed
+InsightRendererSpec	a grounded answer	should record no cost for an unknown model but still accept
+InsightRendererSpec	two rejections	should keep the last good render, call the client exactly twice and store nothing new
+InsightRendererSpec	a model failure	should keep the last good render and not retry
+InsightRendererSpec	a model failure	should report the Unavailable default
+InsightRendererSpec	an irreducible pack	should make zero client calls and keep the last good render
+AskDataServiceSpec	scope enforcement (4.1)	should give a dashboard-only viewer error results for off-board Outputs and payload rows, and no point ids
+AskDataServiceSpec	scope enforcement (4.1)	should give a pipeline grantee point ids and payload access, and offer the tool
+AskDataServiceSpec	scope enforcement (4.1)	should refuse a dashboard-only viewer's payload read even when row-level security is bypassed
+AskDataServiceSpec	scope enforcement (4.1)	should serve a stored payload to a pipeline grantee
+AskDataServiceSpec	scope enforcement (4.1)	should refuse get_history_rows for an editor when the point belongs to another Output
+AskDataServiceSpec	the per-call re-check (4.1b)	should turn a call into an error once the binding panel is removed between hops
+AskDataServiceSpec	the per-call re-check (4.1b)	should turn a call into an error once the dashboard grant is revoked between hops
+AskDataServiceSpec	the citation ledger across one response (4.1c)	should give two history calls disjoint ids that resolve to their own Output
+AskDataServiceSpec	filters through binding panels (4.1d)	should serve a filter through the second panel that offers the column, and refuse a column neither offers
+AskDataServiceSpec	the tool list (4.2, 4.9)	should hold only read tools, no web search, and no sampling or forced-tool fields for any catalog model
+AskDataServiceSpec	the day-14 question (4.3)	should cite the day-14 point with ids disjoint from an earlier tool result
+AskDataServiceSpec	answer validation (4.6)	should retry once with the reasons, then accept a grounded answer
+AskDataServiceSpec	answer validation (4.6)	should return ASK_UNGROUNDED data after a second failure, without the answer text
+AskDataServiceSpec	the data budget in a loop (4.11)	should refuse the 7th data call in one response with the budget message
+AskDataServiceSpec	truncation (HEL-1761)	should map a thinking-only max_tokens hop to Truncated, not a BadGateway
+AskDataServiceSpec	truncation (HEL-1761)	should map a partial-text max_tokens hop to Truncated even when the cut-off text would validate
+AskDataServiceSpec	truncation (HEL-1761)	should map a max_tokens corrective hop to Truncated, thinking-only and partial text alike
+AskDataServiceSpec	truncation (HEL-1761)	should ask for 4096 output tokens on every hop, with no thinking or sampling field on the wire
+AskDataServiceSpec	the pin fallback (HEL-1761 D6)	should use the Output's own root id, not the pipeline id, when it differs
+AskDataServiceSpec	the pin fallback (HEL-1761 D6)	should omit the node (no guessed root id, no node step id) when there is no step and no root id (HEL-1775)
+AskDataServiceSpec	the pin (4.7)	should give an editor a pin that creates an insight Output through the real create path
+AskDataServiceSpec	the pin (4.7)	should give a pipeline viewer, a dashboard-only viewer and a cross-pipeline answer no pin
+AskDataServiceSpec	the pin (4.7)	should drop a cited insight Output from reads, and give no pin when only it is cited
+AskDataServiceSpec	the Output scope	should answer over one Output and refuse any other id
+InsightRenderReadsSpec	InsightRendered and latestFor	should publish one event for the ok render only, and latestFor returns the newest ok
+InsightRenderReadsSpec	manual refresh	should refuse a viewer, hide a stranger, and report started=false while a render is in flight
+InsightRenderReadsSpec	the inputs a render reads	should infer delta from a metric-with-compare sibling, and read the node's siblings when reads.outputs is absent
+InsightRenderReadsSpec	the inputs a render reads	should skip a dangling id and the insight itself in reads.outputs
+InsightRenderReadsSpec	the inputs a render reads	should read an Output on another node when reads.outputs names it, yet leave the preset to the insight's own node
+InsightRenderReadsSpec	the inputs a render reads	should ignore a disabled step's op when inferring the preset

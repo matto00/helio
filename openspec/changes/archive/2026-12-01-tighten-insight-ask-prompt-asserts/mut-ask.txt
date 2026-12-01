@@ -1,0 +1,21 @@
+== MUTATION: AskPrompts.correction loses the header and the one-reason-per-bullet list (one run-on 'Rejected: a; b' line)
+diff --git a/backend/src/main/scala/com/helio/services/ask/AskPrompts.scala b/backend/src/main/scala/com/helio/services/ask/AskPrompts.scala
+index b6cc54f90..f6832a360 100644
+--- a/backend/src/main/scala/com/helio/services/ask/AskPrompts.scala
++++ b/backend/src/main/scala/com/helio/services/ask/AskPrompts.scala
+@@ -20,6 +20,6 @@ object AskPrompts {
+   def question(text: String): String = InsightPrompts.sanitize(text.trim)
+ 
+   def correction(reasons: Vector[String]): String =
+-    "Your answer was rejected for these reasons:\n" + reasons.map(r => s"- ${InsightPrompts.sanitize(r)}").mkString("\n") +
++    "Rejected: " + reasons.map(r => InsightPrompts.sanitize(r)).mkString("; ") +
+       "\nAnswer again using only values the tools returned, cite each number and date with its [cN] marker in the same sentence, and keep to the length limits. Call a tool again if you need more data."
+ }
+== OLD assertion (include 99), mutated production:
+[info] Tests: succeeded 24, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+== NEW assertion, mutated production:
+[info] - should retry once with the reasons, then accept a grounded answer *** FAILED ***
+[info]   Some("Rejected: numeral '99' does not match any value cited in its sentence") was not equal to Some("Your answer was rejected for these reasons:") (AskDataServiceSpec.scala:253)
+[info] Tests: succeeded 23, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***

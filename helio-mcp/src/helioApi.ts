@@ -22,7 +22,7 @@
 import {
   HelioApiError,
   HelioLayoutConflictError,
-  MODEL_ROUTE_TIMEOUT_SECONDS,
+  LONG_REQUEST_TIMEOUT_SECONDS,
   type HelioHttpClient,
 } from "./httpClient.js";
 import { pathSegment } from "./pathSegment.js";
@@ -703,7 +703,9 @@ export class HelioApi {
     form.set("name", input.name);
     form.set("file", new Blob([input.content ?? ""], { type: "text/csv" }), `${input.name}.csv`);
     if (input.tag) form.set("tag", input.tag);
-    return this.http.postMultipart<DataSourceResponse>("/api/data-sources", form);
+    return this.http.postMultipart<DataSourceResponse>("/api/data-sources", form, {
+      minTimeoutSeconds: LONG_REQUEST_TIMEOUT_SECONDS,
+    });
   }
 
   /** Create a `rest_api` data source against an existing Connector (HEL-828 design.md
@@ -900,6 +902,7 @@ export class HelioApi {
       `/api/pipelines/${pathSegment(pipelineId, "pipelineId")}/run`,
       undefined,
       dry ? { dry: "true" } : undefined,
+      { minTimeoutSeconds: LONG_REQUEST_TIMEOUT_SECONDS },
     );
     const summary = await this.http.get<PipelineSummaryResponse>(
       `/api/pipelines/${pathSegment(pipelineId, "pipelineId")}`,
@@ -1140,7 +1143,7 @@ export class HelioApi {
     conversationId?: string;
   }): Promise<RefinementResult> {
     return this.http.post<RefinementResult>("/api/refinements", input, undefined, {
-      minTimeoutSeconds: MODEL_ROUTE_TIMEOUT_SECONDS,
+      minTimeoutSeconds: LONG_REQUEST_TIMEOUT_SECONDS,
     });
   }
 
@@ -1337,7 +1340,7 @@ export class HelioApi {
       `/api/dashboards/${pathSegment(dashboardId, "dashboardId")}/ask`,
       { question },
       undefined,
-      { minTimeoutSeconds: MODEL_ROUTE_TIMEOUT_SECONDS },
+      { minTimeoutSeconds: LONG_REQUEST_TIMEOUT_SECONDS },
     );
   }
 

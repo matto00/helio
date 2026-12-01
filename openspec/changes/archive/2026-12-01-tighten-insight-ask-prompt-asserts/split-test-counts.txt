@@ -1,0 +1,26 @@
+Per-suite and total test counts from the sbt/ScalaTest report
+BEFORE (sbt: 'Total number of tests run: 69', Suites completed 3)
+     24 AskDataServiceSpec
+      8 InsightRendererSpec
+     37 InsightRenderServiceSpec
+AFTER (sbt: 'Total number of tests run: 69', Suites completed 7)
+     24 AskDataServiceSpec
+      6 InsightRenderCoalescingTickSpec
+      8 InsightRendererSpec
+      7 InsightRenderGuardsSpec
+      8 InsightRenderQuotaModelSpec
+      6 InsightRenderReadsSpec
+     10 InsightRenderRunSpec
+
+InsightRenderServiceSpec before: 37; sum of the five split specs after: 37
+Sorted (group,test) multiset equal before/after (suite column ignored): yes (diff of sorted lists empty)
+
+Line counts:
+  110 backend/src/test/scala/com/helio/services/insights/InsightRenderCoalescingTickSpec.scala
+  143 backend/src/test/scala/com/helio/services/insights/InsightRendererSpec.scala
+  174 backend/src/test/scala/com/helio/services/insights/InsightRenderGuardsSpec.scala
+  100 backend/src/test/scala/com/helio/services/insights/InsightRenderQuotaModelSpec.scala
+  117 backend/src/test/scala/com/helio/services/insights/InsightRenderReadsSpec.scala
+  153 backend/src/test/scala/com/helio/services/insights/InsightRenderRunSpec.scala
+   56 backend/src/test/scala/com/helio/services/insights/InsightRenderServiceSpecBase.scala
+  853 total
