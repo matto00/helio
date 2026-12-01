@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.dashboards
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
@@ -61,7 +62,7 @@ class DashboardLayoutRepairRlsSpec extends AnyWordSpec with Matchers with Before
       st.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
       // HEL-1898: writeFields re-checks the grant through V150's function; production grants EXECUTE to the app role in the migration (V150MigrationSpec).
-      st.execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(st.getConnection, "helio_app_test")
       st.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")
       st.execute("GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO helio_privileged")

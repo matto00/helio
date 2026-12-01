@@ -169,8 +169,6 @@ abstract class LateFinisherSpecBase extends AnyWordSpec with Matchers with Befor
 
   override def beforeAll(): Unit = {
     startHarness()
-    // The harness grants the app role tables only; `PipelineRepository.delete` calls the HEL-1498 panel-lock function.
-    awaitDb(db.run(sqlu"GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO helio_app_test_output_history"))
   }
   override def afterAll(): Unit  = { stopHarness(); typedSystem.terminate() }
   /** The one definition of the per-test seam reset: `afterEach` calls it, and [[LateFinisherSeamIsolationSpec]] calls it

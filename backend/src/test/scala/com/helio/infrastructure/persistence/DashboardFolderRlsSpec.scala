@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -39,6 +40,8 @@ class DashboardFolderRlsSpec extends AnyWordSpec with Matchers with BeforeAndAft
       s.execute("GRANT rls_app TO postgres"); s.execute("GRANT rls_owner TO postgres")
       s.execute("GRANT USAGE ON SCHEMA public TO rls_app, rls_owner")
       s.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO rls_app, rls_owner")
+      RlsTestRoleGrants.grantAndProve(s.getConnection, "rls_app")
+      RlsTestRoleGrants.grantAndProve(s.getConnection, "rls_owner")
       s.execute("ALTER TABLE dashboard_folders OWNER TO rls_owner")
       s.execute("ALTER TABLE dashboard_folder_assignments OWNER TO rls_owner")
       s.close()

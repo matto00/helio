@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.domain.history.{PayloadHistoryConfig, PayloadTierLimit}
 import com.helio.infrastructure.persistence.pipelines.{NodePayloadHistoryRepository, OutputHistoryRepository, RetentionPassOutcome}
 import com.helio.testsupport.OutputHistoryFixtures
@@ -73,6 +74,7 @@ class NodePayloadTrimPurgeLockOrderSpec extends AnyWordSpec with Matchers with B
       stmt.execute("GRANT helio_app_test TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       stmt.close()
     } finally superConn.close()
 

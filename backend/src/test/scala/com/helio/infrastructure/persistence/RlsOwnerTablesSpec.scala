@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.testkit.TempDirectorySupport
 
 import com.helio.api.protocols.sources.{DatasetFieldDeclarationPayload, StaticColumnPayload, StaticDataPayload, StaticDataSourceRequest}
@@ -107,6 +108,7 @@ class RlsOwnerTablesSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
       stmt.execute("GRANT helio_app_test TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       // helio_privileged also needs explicit table access since SET ROLE drops postgres superuser privs.
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")

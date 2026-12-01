@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.domain.history.PayloadHistoryConfig
 import com.helio.infrastructure.persistence.pipelines.{NodePayloadHistoryRepository, RetentionPassOutcome}
 import com.helio.testsupport.OutputHistoryFixtures
@@ -64,6 +65,7 @@ class NodePayloadHistoryRlsSpec extends AnyWordSpec with Matchers with BeforeAnd
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       // After Flyway, so it covers node_payload_history; helio_privileged gets ONLY V116's own explicit grant.
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       stmt.close()
     } finally superConn.close()
 

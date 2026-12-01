@@ -92,4 +92,4 @@ Non-race behaviour SHALL be unchanged: an owner, or an editor whose grant is unc
 #### Scenario: Form submit racing a dashboard delete
 - **WHEN** a form submit (the dashboard owner's or an editor's, JSON, keyed or file-attached) passes admission and the dashboard is deleted before the append checks the grant
 - **THEN** the response is `404` `Panel not found` (the panel is deleted with its dashboard) and nothing is written
-- **AND** this replaces the answer before the change, `200` with an appended row (or `500` for a keyed submit), which is a race-only change
+- **AND** this replaces the answer before the change, `201` with an appended row (or `500` for a keyed submit), which is a race-only change

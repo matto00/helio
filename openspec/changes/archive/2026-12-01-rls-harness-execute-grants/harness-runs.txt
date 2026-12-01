@@ -1,0 +1,86 @@
+# HEL-1915 task 3.3: every in-scope harness spec, plus every spec that extends or mixes in a shared fixture/base, run as a non-superuser app role
+# 201 concrete specs in 11 shards (sbt testOnly, nice -n 19, -J-Xmx3g). The spec list is in each command line.
+# Each harness calls RlsTestRoleGrants.grantAndProve at setup: GRANT EXECUTE, then SET LOCAL ROLE <role> + SELECT helio_dashboard_write_access(...) = 'gone'. A missing grant aborts the suite.
+# Suites completed 201, aborted 0, every shard exit=0. The one canceled test (shard 10) is OutputFilteredMetricMeasurementSpec's opt-in measurement (HELIO_MEASURE unset), by design.
+
+## Shard 1 (exit=0, 64s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.ApiRoutesAlertHistoryWiringSpec com.helio.api.ApiTokenAuthSpec com.helio.api.NodePayloadWiringSpec com.helio.api.OutputHistoryPayloadsAvailableSpec com.helio.api.protocols.AskSeamSpec com.helio.api.protocols.DraftPreviewSeamSpec com.helio.api.protocols.InsightSeamSpec com.helio.api.routes.ask.AskPinRealRouteSpec com.helio.api.routes.ask.AskRoutesSpec com.helio.api.routes.assistant.AssistantConversationRoutesSpec com.helio.api.routes.assistant.AssistantConversationRoutesTierSpec com.helio.api.routes.assistant.AssistantConversationRoutesTurnSpec com.helio.api.routes.auth.BetaAccessRoutesSpec com.helio.api.routes.auth.UserPreferencesRoutesSpec com.helio.api.routes.dashboards.DashboardChangesRoutesSpec com.helio.api.routes.dashboards.DashboardFolderRoutesSpec com.helio.api.routes.dashboards.DashboardGranteePanelRoutesSpec com.helio.api.routes.dashboards.DashboardLayoutConcurrencySpec com.helio.api.routes.dashboards.DashboardLayoutGhostSeamSpec com.helio.api.routes.dashboards.DashboardLayoutGhostWriteSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 175, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 2 (exit=0, 66s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.DashboardLayoutRepairRoutesSpec com.helio.api.routes.dashboards.DashboardLayoutRepairSeamSpec com.helio.api.routes.dashboards.DashboardLayoutValidationSpec com.helio.api.routes.dashboards.DashboardLayoutVersionSpec com.helio.api.routes.dashboards.DashboardPanelStatusRoutesSpec com.helio.api.routes.dashboards.DashboardPipelineFedFlagSpec com.helio.api.routes.dashboards.DashboardSharedListRoutesSpec com.helio.api.routes.dashboards.OutputHistoryPayloadPublicRoutesSpec com.helio.api.routes.dashboards.OutputHistoryPublicRoutesSpec com.helio.api.routes.dashboards.OutputInsightPublicRoutesSpec com.helio.api.routes.dashboards.PublicFormSchemaRlsSpec com.helio.api.routes.dashboards.PublicRouteOwnerIdLeakApiSpec com.helio.api.routes.dashboards.SharedDashboardOutputRoutesRlsSpec com.helio.api.routes.dashboards.SharedDashboardPanelsSeamSpec com.helio.api.routes.firstrun.FirstRunRoutesSpec com.helio.api.routes.firstrun.PersonaTemplateRoutesSpec com.helio.api.routes.home.HomeSummaryRoutesSpec com.helio.api.routes.mcp.McpRefreshFamilyRoutesSpec com.helio.api.routes.panels.AutoLayoutGhostSpec com.helio.api.routes.panels.AutoLayoutRouteSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 163, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 3 (exit=0, 173s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.panels.FormMinRowsPathsSpec com.helio.api.routes.panels.FormPanelRoundTripSpec com.helio.api.routes.panels.PanelBatchCreateSpec com.helio.api.routes.panels.PanelContentOwnershipSpec com.helio.api.routes.panels.PanelControlsValidationSpec com.helio.api.routes.panels.PanelCreatePlacementSpec com.helio.api.routes.panels.PanelCreateSeamSpec com.helio.api.routes.panels.PanelDeleteLayoutStripConcurrencySpec com.helio.api.routes.panels.PanelDeleteLayoutStripSpec com.helio.api.routes.patchsets.PatchSetPreviewCumulativeSpec com.helio.api.routes.patchsets.PatchSetPreviewGhostLayoutSpec com.helio.api.routes.pipelines.ConditionalFormatsSeamSpec com.helio.api.routes.pipelines.DraftPreviewAbortSpec com.helio.api.routes.pipelines.DraftPreviewAdmissionSpec com.helio.api.routes.pipelines.DraftPreviewCapsSpec com.helio.api.routes.pipelines.DraftPreviewHeapSpec com.helio.api.routes.pipelines.DraftPreviewLimiterAuthSpec com.helio.api.routes.pipelines.DraftPreviewReadingPoolSpec com.helio.api.routes.pipelines.DraftPreviewRegexTimeBoxSpec com.helio.api.routes.pipelines.DraftPreviewResetLeakSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 176, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 4 (exit=0, 91s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.pipelines.DraftPreviewRlsSpec com.helio.api.routes.pipelines.DraftPreviewStreamSpec com.helio.api.routes.pipelines.DraftPreviewWalkSlotSpec com.helio.api.routes.pipelines.DraftSaveApiSpec com.helio.api.routes.pipelines.DraftSaveDeadlockSpec com.helio.api.routes.pipelines.DraftSaveFaultSpec com.helio.api.routes.pipelines.DraftSaveInsightReadsRefusalSpec com.helio.api.routes.pipelines.DraftSaveLaneRefusalSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec com.helio.api.routes.pipelines.DraftSaveRlsSpec com.helio.api.routes.pipelines.DraftSaveRootsApiSpec com.helio.api.routes.pipelines.DraftSaveRootsRaceSpec com.helio.api.routes.pipelines.DraftSaveRootsUndoSpec com.helio.api.routes.pipelines.DraftSaveRunSpec com.helio.api.routes.pipelines.DraftSaveSetRaceSpec com.helio.api.routes.pipelines.DraftSaveUndoSpec com.helio.api.routes.pipelines.DurationFormatSeamSpec com.helio.api.routes.pipelines.OutputDeleteCurrentAccessRlsSpec com.helio.api.routes.pipelines.OutputFilteredMetricRoutesSpec com.helio.api.routes.pipelines.OutputHistoryMetricIdentityRoutesSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 347, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 5 (exit=0, 61s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.pipelines.OutputHistoryPayloadRoutesSpec com.helio.api.routes.pipelines.OutputHistoryQueryCountSpec com.helio.api.routes.pipelines.OutputHistoryRoutesSpec com.helio.api.routes.pipelines.OutputInsightRoleAndRefreshRoutesSpec com.helio.api.routes.pipelines.OutputInsightRoutesSpec com.helio.api.routes.pipelines.OutputReferenceMarksSeamSpec com.helio.api.routes.pipelines.OutputRoutesSpec com.helio.api.routes.pipelines.OutputWriteGrantPatchSetRlsSpec com.helio.api.routes.pipelines.PipelineAnalyzeUpsertGranteeGuardSpec com.helio.api.routes.pipelines.PipelineApplyProposalRemoteErrorCapSpec com.helio.api.routes.pipelines.PipelineApplyProposalRollbackSpec com.helio.api.routes.pipelines.PipelineApplyProposalRunCapSpec com.helio.api.routes.pipelines.PipelineApplyProposalSpec com.helio.api.routes.pipelines.PipelineApplyProposalUpsertTargetSpec com.helio.api.routes.pipelines.PipelineApplyProposalWindowRollingSpec com.helio.api.routes.pipelines.PipelineContextAnalyzeQueryCountSpec com.helio.api.routes.pipelines.PipelineContextAnalyzeRoutesSpec com.helio.api.routes.pipelines.PipelineContextAnalyzeUndecodableRowSpec com.helio.api.routes.pipelines.PipelineContextDetailsRoutesSpec com.helio.api.routes.pipelines.PipelineRootEditorGuardsRlsSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 245, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 6 (exit=0, 54s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.pipelines.PipelineScheduleListRoutesSpec com.helio.api.routes.proposals.CombinedApplyProposalDanglingRefSpec com.helio.api.routes.proposals.CombinedApplyProposalFormSpec com.helio.api.routes.proposals.CombinedApplyProposalRegressionSpec com.helio.api.routes.proposals.CombinedApplyProposalRollbackSpec com.helio.api.routes.proposals.CombinedApplyProposalRunCapSpec com.helio.api.routes.proposals.CombinedApplyProposalSpec com.helio.api.routes.proposals.DashboardApplyProposalBindingSpec com.helio.api.routes.proposals.DashboardApplyProposalConfigSpec com.helio.api.routes.proposals.DashboardApplyProposalControlsSpec com.helio.api.routes.proposals.DashboardApplyProposalFormSeamSpec com.helio.api.routes.proposals.DashboardApplyProposalFormSpec com.helio.api.routes.proposals.DashboardApplyProposalSpec com.helio.api.routes.proposals.DashboardContentsReplaceSpec com.helio.api.routes.proposals.DashboardGetOrCreateSpec com.helio.api.routes.proposals.OutputControlsValidatorWiringSpec com.helio.api.routes.proposals.ProposalValidateRoutesSpec com.helio.api.routes.sources.SourceSampleRoutesSpec com.helio.api.routes.sources.SourceScopedSampleRoutesSpec com.helio.infrastructure.persistence.DashboardFolderRlsSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 90, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 7 (exit=0, 46s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.infrastructure.persistence.NodePayloadHistoryRlsSpec com.helio.infrastructure.persistence.NodePayloadTrimPurgeLockOrderSpec com.helio.infrastructure.persistence.OutputHistoryRlsSpec com.helio.infrastructure.persistence.OutputInsightRlsSpec com.helio.infrastructure.persistence.PipelineSharingAclSpec com.helio.infrastructure.persistence.PublicPathRlsSmokeSpec com.helio.infrastructure.persistence.RetentionLockGuardSpec com.helio.infrastructure.persistence.RlsOwnerTablesSpec com.helio.infrastructure.persistence.RlsPrivilegedDmlSpec com.helio.infrastructure.persistence.RlsSharingAwareTablesSpec com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec com.helio.infrastructure.persistence.assistant.AssistantConversationRepositorySpec com.helio.infrastructure.persistence.assistant.AssistantDailyUsageRepositorySpec com.helio.infrastructure.persistence.audit.AuditEventRepositorySpec com.helio.infrastructure.persistence.audit.AuditEventsAppendOnlySpec com.helio.infrastructure.persistence.auth.ConnectorCredentialRepositorySpec com.helio.infrastructure.persistence.auth.InviteCodeRepositorySpec com.helio.infrastructure.persistence.dashboards.DashboardLayoutRepairRlsSpec com.helio.infrastructure.persistence.home.HomeSummaryScopingSpec com.helio.infrastructure.persistence.pipelines.PipelineAutoRunDebounceRepositorySpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 229, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 8 (exit=0, 79s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.infrastructure.persistence.pipelines.PipelineRepositoryRunTransactionallyRlsSpec com.helio.infrastructure.persistence.pipelines.PipelineRootRemoveAtomicitySpec com.helio.infrastructure.persistence.pipelines.PipelineRunActiveLookupSpec com.helio.infrastructure.persistence.pipelines.PipelineRunGuardRepositorySpec com.helio.infrastructure.persistence.pipelines.PipelineRunOrderTiebreakSpec com.helio.infrastructure.persistence.pipelines.PipelineRunStepRowCountsRlsSpec com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationSpec com.helio.infrastructure.persistence.proposals.AuthoringConversationRepositorySpec com.helio.infrastructure.persistence.sharing.ShareTokenRlsSpec com.helio.infrastructure.persistence.sources.ConnectorRepositorySpec com.helio.infrastructure.persistence.sources.DataSourceRepositoryApplyWriteBacksRlsSpec com.helio.services.ask.AskDataServiceSpec com.helio.services.ask.AskGranteeRlsSpec com.helio.services.insights.InsightRefreshGrantRecheckSpec com.helio.services.insights.InsightRenderServiceSpec com.helio.services.panels.DashboardPatchFormGrantRaceSpec com.helio.services.panels.DashboardPatchFormGuardRoutesSpec com.helio.services.panels.DashboardWriteAccessSpec com.helio.services.panels.DashboardWriteGrantRaceSpec com.helio.services.panels.DashboardWriteGuardRoutesSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 320, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 9 (exit=0, 62s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.panels.FormSubmitEditorRlsSpec com.helio.services.panels.PanelPatchSingleTransactionGuardSpec com.helio.services.panels.PatchSetGrantRecheckSpec com.helio.services.patchsets.AssistantInsightNoRenderSpec com.helio.services.patchsets.PatchSetAppliedProposalsRlsSpec com.helio.services.patchsets.PatchSetPipelineDefinitionParitySpec com.helio.services.patchsets.PatchSetPreviewServiceSpec com.helio.services.patchsets.PatchSetPreviewWriteParitySpec com.helio.services.patchsets.PatchSetUndoBoundOutputPanelsSpec com.helio.services.patchsets.PatchSetUndoDatasetLaterWorkSpec com.helio.services.patchsets.PatchSetUndoInlineDatasetLaterWorkSpec com.helio.services.patchsets.PatchSetUndoLaterAlertRulesSpec com.helio.services.patchsets.PatchSetUndoLaterOutputsSpec com.helio.services.pipelines.ConditionalFormatsWriteSpec com.helio.services.pipelines.Hel1661GranteeAnalyzeVerdictSpec com.helio.services.pipelines.Hel1799GranteeConciseAnalyzeSpec com.helio.services.pipelines.LateFinisherDeleteAfterWonSpec com.helio.services.pipelines.LateFinisherRunSpec com.helio.services.pipelines.LateFinisherSeamIsolationSpec com.helio.services.pipelines.LateRunWritesGuardSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 237, failed 0, canceled 0, ignored 0, pending 0
+
+## Shard 10 (exit=0, 45s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.pipelines.NodePayloadHistoryRetentionSpec com.helio.services.pipelines.NodePayloadHistoryWriteSpec com.helio.services.pipelines.OutputBackfillGrantRecheckSpec com.helio.services.pipelines.OutputCompareWriteValidationSpec com.helio.services.pipelines.OutputConfigKeyValidationSpec com.helio.services.pipelines.OutputCreateGrantRecheckSpec com.helio.services.pipelines.OutputFilteredMetricMeasurementSpec com.helio.services.pipelines.OutputHeatmapHistogramSpec com.helio.services.pipelines.OutputHistoryRetentionPrivilegedSpec com.helio.services.pipelines.OutputInsightRetentionSpec com.helio.services.pipelines.OutputPatchGrantRecheckSpec com.helio.services.pipelines.PayloadOptInWriteValidationSpec com.helio.services.pipelines.PipelineGrantRecheckRaceSpec com.helio.services.pipelines.PipelineRunServiceUpsertSourceRlsSpec com.helio.services.pipelines.ProvenanceServiceSpec com.helio.services.pipelines.RunOpenGuardTeardownSpec com.helio.services.pipelines.UpsertTargetWritableRlsSpec com.helio.services.pipelines.draft.DraftUndoPanelNamingSpec com.helio.services.workspace.WorkspaceSharedDashboardsSpec com.helio.services.workspace.WorkspaceTeardownServiceSpec "
+specs: 20
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 20, aborted 0
+1 Tests: succeeded 160, failed 0, canceled 1, ignored 0, pending 0
+
+## Shard 11 (exit=0, 6s)
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.testsupport.RlsTestRoleGrantsGuardSpec "
+specs: 1
+1 [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+1 Suites: completed 1, aborted 0
+1 Tests: succeeded 7, failed 0, canceled 0, ignored 0, pending 0
+
+
+## Cycle 2 re-run (comment moves + case-insensitive guard): 50 specs (touched files' specs, every ApplyProposal/CombinedApplyProposal/PipelineApplyProposal/FirstRun fixture user, guard), one sbt run, exit=0
+Suites: completed 50, aborted 0
+Tests: succeeded 414, failed 0, canceled 0, ignored 0, pending 0

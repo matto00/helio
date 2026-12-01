@@ -1,5 +1,6 @@
 package com.helio.services.patchsets
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.api.protocols.patchsets.{EditOutcome, PatchSetApplyResponse}
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.persistence.DbContext
@@ -42,6 +43,8 @@ class PatchSetAppliedProposalsRlsSpec extends AnyWordSpec with Matchers with Bef
       s.execute("GRANT rls_app TO postgres"); s.execute("GRANT rls_owner TO postgres")
       s.execute("GRANT USAGE ON SCHEMA public TO rls_app, rls_owner")
       s.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO rls_app, rls_owner")
+      RlsTestRoleGrants.grantAndProve(s.getConnection, "rls_app")
+      RlsTestRoleGrants.grantAndProve(s.getConnection, "rls_owner")
       s.execute("ALTER TABLE patch_set_applied_proposals OWNER TO rls_owner")
       s.close()
     } finally c.close()

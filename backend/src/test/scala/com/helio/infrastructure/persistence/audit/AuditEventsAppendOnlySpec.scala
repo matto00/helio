@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.audit
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.infrastructure.persistence.DbContext
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -70,8 +71,8 @@ class AuditEventsAppendOnlySpec extends AnyWordSpec with Matchers with BeforeAnd
       // exactly the "GRANT ... TO ALL TABLES" scenario tasks 5.2/5.4 must
       // survive, since a revoke-based mechanism would be defeated by it.
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       stmt.execute("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO helio_app_test")
-      stmt.execute("GRANT EXECUTE ON FUNCTION helio_can_access_dashboard(TEXT) TO helio_app_test")
       stmt.execute("GRANT EXECUTE ON FUNCTION helio_can_access_dashboard(TEXT) TO helio_privileged")
       // helio_privileged's UPDATE/DELETE/TRUNCATE on audit_events are left
       // REVOKED exactly as V91 leaves them — task 5.3 phase (a) depends on

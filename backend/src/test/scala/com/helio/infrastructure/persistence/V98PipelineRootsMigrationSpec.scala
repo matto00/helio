@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence
 
+import com.helio.testsupport.RlsTestRoleGrants
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
@@ -435,7 +436,7 @@ class V98PipelineRootsMigrationSpec extends AnyWordSpec with Matchers with Befor
           stmt.execute("CREATE ROLE hel913_test_role NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS LOGIN PASSWORD 'test'")
           stmt.execute("GRANT USAGE ON SCHEMA public TO hel913_test_role")
           stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO hel913_test_role")
-          stmt.execute("GRANT EXECUTE ON FUNCTION helio_can_access_pipeline(TEXT) TO hel913_test_role")
+          RlsTestRoleGrants.grantAndProve(superConn, "hel913_test_role")
         } finally stmt.close()
       } finally superConn.close()
 

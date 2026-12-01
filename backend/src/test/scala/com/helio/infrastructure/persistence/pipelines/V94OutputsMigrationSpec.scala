@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.pipelines
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.domain._
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
@@ -272,6 +273,8 @@ class V94OutputsMigrationSpec extends AnyWordSpec with Matchers with BeforeAndAf
       stmt.execute("GRANT helio_app_test_v94 TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test_v94")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test_v94")
+      // Migrated to V118 only (V150 does not exist yet), so grant without the V150 probe.
+      RlsTestRoleGrants.grantFunctionExecute(superConn, "helio_app_test_v94")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")
       stmt.execute("GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO helio_privileged")
