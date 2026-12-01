@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.model._
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -91,7 +92,7 @@ class RlsSharingAwareTablesSpec extends AnyWordSpec with Matchers with BeforeAnd
       stmt.execute("GRANT helio_app_test TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
-      stmt.execute("GRANT EXECUTE ON FUNCTION helio_can_access_dashboard(TEXT) TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       // helio_privileged also needs explicit table access (SET ROLE drops superuser privs).
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")

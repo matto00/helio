@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.pipelines
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.domain.model.{AuthenticatedUser, PipelineId, PipelineRunId, UserId}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -61,7 +62,7 @@ class PipelineRunStepRowCountsRlsSpec extends AnyWordSpec with Matchers with Bef
       stmt.execute("GRANT helio_app_test TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
-      stmt.execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       stmt.close()
     } finally superConn.close()
 

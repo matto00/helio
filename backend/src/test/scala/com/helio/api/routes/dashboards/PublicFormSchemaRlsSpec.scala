@@ -1,5 +1,6 @@
 package com.helio.api.routes.dashboards
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.panels.PanelRepository
@@ -50,6 +51,7 @@ class PublicFormSchemaRlsSpec extends AnyWordSpec with Matchers with BeforeAndAf
       st.execute("GRANT helio_app_test TO postgres")
       st.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(st.getConnection, "helio_app_test")
       st.close()
     } finally conn.close()
     val cfg = new HikariConfig()

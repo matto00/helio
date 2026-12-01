@@ -1,0 +1,28 @@
+## Mutation 1: re-add a raw EXECUTE grant to helio_app_test in ApiTokenAuthSpec (guard run, then reverted)
+124:      superConn.createStatement().execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO helio_app_test")
+exit=1
+- should pass on every harness in backend/src/test/scala *** FAILED ***
+List("com/helio/api/ApiTokenAuthSpec.scala:124: raw EXECUTE grant to test role 'helio_app_test'; use RlsTestRoleGrants.grantAndProve") was not empty (RlsTestRoleGrantsGuardSpec.scala:65)
+Tests: succeeded 6, failed 1, canceled 0, ignored 0, pending 0
+
+## Mutation 2: remove the helper call from single-role harness PublicFormSchemaRlsSpec
+54:      RlsTestRoleGrants.grantAndProve(st.getConnection, "helio_app_test")
+exit=1
+- should pass on every harness in backend/src/test/scala *** FAILED ***
+List("com/helio/api/routes/dashboards/PublicFormSchemaRlsSpec.scala:53: table grant to 'helio_app_test' with no RlsTestRoleGrants call naming it") was not empty (RlsTestRoleGrantsGuardSpec.scala:65)
+Tests: succeeded 6, failed 1, canceled 0, ignored 0, pending 0
+
+## Mutation 3: remove only the rls_owner helper call from PatchSetAppliedProposalsRlsSpec
+46:      RlsTestRoleGrants.grantAndProve(s.getConnection, "rls_app")
+47:      RlsTestRoleGrants.grantAndProve(s.getConnection, "rls_owner")
+exit=1
+- should pass on every harness in backend/src/test/scala *** FAILED ***
+List("com/helio/services/patchsets/PatchSetAppliedProposalsRlsSpec.scala:45: table grant to 'rls_owner' with no RlsTestRoleGrants call naming it") was not empty (RlsTestRoleGrantsGuardSpec.scala:65)
+Tests: succeeded 6, failed 1, canceled 0, ignored 0, pending 0
+
+## Cycle 2 (evaluation-1 CR2): lowercase SQL
+Unit case "flag a lowercase raw EXECUTE grant and a lowercase table grant" added first, against the case-sensitive patterns.
+RED (guard-red2.log): [info] - should flag a lowercase raw EXECUTE grant and a lowercase table grant *** FAILED ***
+  "" did not include substring "raw EXECUTE grant" (RlsTestRoleGrantsGuardSpec.scala:75); Tests: succeeded 7, failed 1
+Patterns then prefixed with (?i). GREEN (guard-green2.log): see below.
+[info] Tests: succeeded 8, failed 0, canceled 0, ignored 0, pending 0

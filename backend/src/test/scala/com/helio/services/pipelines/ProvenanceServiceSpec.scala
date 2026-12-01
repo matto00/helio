@@ -1,5 +1,6 @@
 package com.helio.services.pipelines
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.api.JsonProtocols
 import com.helio.api.protocols.pipelines.ProvenanceResponses
 import com.helio.domain.model._
@@ -63,6 +64,7 @@ class ProvenanceServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfte
       stmt.execute("GRANT helio_app_test_provenance TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test_provenance")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test_provenance")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test_provenance")
       stmt.close()
     } finally superConn.close()
     val appCfg = new HikariConfig()

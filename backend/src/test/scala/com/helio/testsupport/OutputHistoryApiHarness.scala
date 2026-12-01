@@ -79,6 +79,7 @@ trait OutputHistoryApiHarness extends OutputHistoryFixtures {
       stmt.execute(s"GRANT USAGE ON SCHEMA public TO $roleName")
       // After Flyway, so it covers `output_snapshot_history` too.
       stmt.execute(s"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO $roleName")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, roleName)
       stmt.close()
     } finally superConn.close()
 

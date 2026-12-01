@@ -1,5 +1,6 @@
 package com.helio.services.pipelines
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.infrastructure.persistence.pipelines.OutputInsightRepository
 import com.helio.domain.history.PayloadHistoryConfig
 import com.helio.infrastructure.persistence.pipelines.NodePayloadHistoryRepository
@@ -53,6 +54,7 @@ class OutputHistoryRetentionPrivilegedSpec extends AnyWordSpec with Matchers wit
       st.execute("GRANT helio_app_test TO postgres")
       st.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(st.getConnection, "helio_app_test")
       st.execute("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO helio_app_test")
       st.close()
     } finally c.close()

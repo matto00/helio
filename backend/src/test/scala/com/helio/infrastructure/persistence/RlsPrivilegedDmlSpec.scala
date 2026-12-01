@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.model._
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -84,8 +85,8 @@ class RlsPrivilegedDmlSpec extends AnyWordSpec with Matchers with BeforeAndAfter
       stmt.execute("GRANT helio_app_test TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       stmt.execute("GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO helio_app_test")
-      stmt.execute("GRANT EXECUTE ON FUNCTION helio_can_access_dashboard(TEXT) TO helio_app_test")
       // helio_privileged's table/sequence DML grants come from Flyway V38 — do NOT
       // re-grant here so that a missing V38 causes permission denied, not a silent pass.
       // The function EXECUTE grant is not covered by V38, so we must establish it here.

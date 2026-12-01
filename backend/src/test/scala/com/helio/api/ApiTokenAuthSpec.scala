@@ -18,6 +18,7 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.services.auth.ApiTokenService
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.HelioRouteTest
+import com.helio.testsupport.RlsTestRoleGrants
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -119,6 +120,7 @@ class ApiTokenAuthSpec
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")
       stmt.execute("GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO helio_privileged")
       stmt.close()
+      RlsTestRoleGrants.grantAndProve(superConn, "helio_app_test")
     } finally {
       superConn.close()
     }

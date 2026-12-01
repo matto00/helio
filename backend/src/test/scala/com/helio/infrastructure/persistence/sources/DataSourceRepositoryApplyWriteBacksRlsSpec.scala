@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.sources
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.domain.model._
 import com.helio.domain.steps.{UpsertMode, UpsertSourceConfig, UpsertTarget}
 import com.helio.infrastructure.persistence.DbContext
@@ -70,6 +71,7 @@ class DataSourceRepositoryApplyWriteBacksRlsSpec extends AnyWordSpec with Matche
       stmt.execute("GRANT helio_app_test TO postgres")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(stmt.getConnection, "helio_app_test")
       stmt.execute("GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO helio_app_test")
       stmt.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       stmt.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")

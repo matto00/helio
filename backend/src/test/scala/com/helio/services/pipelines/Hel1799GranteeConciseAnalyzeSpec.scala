@@ -1,5 +1,6 @@
 package com.helio.services.pipelines
 
+import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.api.JsonProtocols
 import com.helio.api.protocols.pipelines.{ConciseAnalyzeNode, PipelineAnalyzeConciseResponse, PipelineAnalyzeResponse}
 import com.helio.domain.model._
@@ -53,7 +54,7 @@ class Hel1799GranteeConciseAnalyzeSpec extends AnyWordSpec with Matchers with Be
       st.execute("GRANT helio_app_test TO postgres")
       st.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
-      st.execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(st.getConnection, "helio_app_test")
       st.execute("GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO helio_app_test")
       st.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       st.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")

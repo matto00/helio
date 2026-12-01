@@ -143,7 +143,7 @@ abstract class TwoUserRlsApiFixture
       s.execute("GRANT helio_app_test TO postgres")
       s.execute("GRANT USAGE ON SCHEMA public TO helio_app_test")
       s.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO helio_app_test")
-      s.execute("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO helio_app_test")
+      RlsTestRoleGrants.grantAndProve(s.getConnection, "helio_app_test")
       s.execute("GRANT USAGE ON SCHEMA public TO helio_privileged")
       s.execute("GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE ON ALL TABLES IN SCHEMA public TO helio_privileged")
       s.execute("GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO helio_privileged")

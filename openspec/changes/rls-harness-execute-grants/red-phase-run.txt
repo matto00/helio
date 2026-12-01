@@ -1,0 +1,13 @@
+# Red phase (task 1.2-1.3): helper with probe only (no GRANT, no privilege check), wired into ApiTokenAuthSpec
+# command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.ApiTokenAuthSpec"   (exit=1)
+# SQLSTATE: 'permission denied for function' is class 42501 (insufficient_privilege)
+
+2026-12-01 08:00:31.765 PST [3208773] ERROR:  permission denied for function helio_dashboard_write_access
+2026-12-01 08:00:31.765 PST [3208773] STATEMENT:  SELECT helio_dashboard_write_access('hel1915-probe', gen_random_uuid())
+[info] com.helio.api.ApiTokenAuthSpec *** ABORTED ***
+[info]   org.postgresql.util.PSQLException: ERROR: permission denied for function helio_dashboard_write_access
+[info]   at com.helio.testsupport.RlsTestRoleGrants$.assertCanCallDashboardWriteAccess(RlsTestRoleGrants.scala:40)
+[info] Suites: completed 0, aborted 1
+[info] Tests: succeeded 0, failed 0, canceled 0, ignored 0, pending 0
+[info] *** 1 SUITE ABORTED ***
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
