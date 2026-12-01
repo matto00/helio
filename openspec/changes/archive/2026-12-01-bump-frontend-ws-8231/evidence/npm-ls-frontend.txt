@@ -1,0 +1,7 @@
+# command: cd frontend && npm ls ws
+helio-frontend@0.0.0 /home/matt/Development/helio/.claude/worktrees/task/bump-ws-frontend-lockfile/hel-1928/frontend
+└─┬ jest-environment-jsdom@30.4.1
+  └─┬ jsdom@26.1.0
+    └── ws@8.23.1
+
+# exit code: 0
