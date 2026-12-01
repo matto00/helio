@@ -1,0 +1,44 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1923-1796161844316-57217@example.test
+  ✘  1 [dev] › e2e/hel1923-completion-stale-session.spec.ts:21:5 › a completion link opened with a stale session cookie reaches the form and submits (22.5s)
+  ✓  2 [dev] › e2e/hel1923-completion-stale-session.spec.ts:54:5 › the same stale cookie on a protected SPA route still ends on /login (regression) (1.4s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1923-completion-stale-session.spec.ts:21:5 › a completion link opened with a stale session cookie reaches the form and submits 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByLabel(/Bearer token value/i)
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 20000ms
+      - waiting for getByLabel(/Bearer token value/i)
+
+
+      41 |     const page = await context.newPage();
+      42 |     await page.goto(`/connectors/complete?token=${encodeURIComponent(token)}`);
+    > 43 |     await expect(page.getByLabel(/Bearer token value/i)).toBeVisible({ timeout: 20_000 });
+         |                                                          ^
+      44 |     expect(new URL(page.url()).pathname).toBe("/connectors/complete");
+      45 |     await page.getByLabel(/Bearer token value/i).fill("hel1923-test-credential");
+      46 |     await page.getByRole("button", { name: "Submit credential" }).click();
+        at /home/matt/Development/helio/.claude/worktrees/bug/completion-stale-session-cookie/HEL-1923/e2e/hel1923-completion-stale-session.spec.ts:43:58
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1923-completion-stale-s-8f188-eaches-the-form-and-submits-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1923-completion-stale-s-8f188-eaches-the-form-and-submits-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1923-completion-stale-session.spec.ts:21:5 › a completion link opened with a stale session cookie reaches the form and submits 
+  1 passed (24.9s)

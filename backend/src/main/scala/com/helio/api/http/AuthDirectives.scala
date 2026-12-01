@@ -107,6 +107,24 @@ class AuthDirectives(
       case None => provide(None)
     }
 
+  /** HEL-1923: identity for the two connector-completion operations ONLY (`ApiRoutes` mounts it on
+   *  `/api/connectors/completion*`); never use it elsewhere. The completion token, not the session, authorizes an
+   *  out-of-band handoff, so a credential that is present but does not resolve (unknown, expired or revoked session
+   *  cookie, revoked PAT) is treated as no credential: `None`, and the request proceeds anonymously. A credential that
+   *  DOES resolve yields `Some(user)` unchanged, so the service's owner check still applies to a valid foreign session.
+   *  A failed lookup (e.g. a DB error) is not a stale credential and stays `401`, exactly as in
+   *  [[optionalAuthenticate]]. [[authenticate]] and [[optionalAuthenticate]] are unchanged. */
+  val completionIdentity: Directive1[Option[AuthenticatedUser]] =
+    identity.flatMap {
+      case Some(resolved) =>
+        onComplete(resolved).flatMap {
+          case Success(Some(user)) => provide(Some(user))
+          case Success(None)       => provide(None)
+          case Failure(_)          => complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
+        }
+      case None => provide(None)
+    }
+
   /** Single chokepoint (HEL-369 design.md Decision 2) wrapping the ENTIRE
    *  three-way `pathPrefix("auth")` / `optionalAuthenticate` / `authenticate`
    *  `concat(...)` in `ApiRoutes.scala`, between `requireCsrfHeader` and that

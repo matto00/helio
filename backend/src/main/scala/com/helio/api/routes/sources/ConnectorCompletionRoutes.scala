@@ -14,9 +14,10 @@ import com.helio.services.sources.ConnectorCompletionService
 import scala.concurrent.ExecutionContextExecutor
 
 /** `POST /api/connectors/completion` (submit) and `POST /api/connectors/completion/lookup` (read the pending
- *  Connector's intended auth shape) -- anonymous/optional-auth (HEL-955 design.md D5). Mounted beside
- *  `PublicDashboardRoutes` inside `authDirectives.optionalAuthenticate`, so it stays behind rate-limiting and CSRF but
- *  does not require a session -- that's the whole point of an out-of-band handoff.
+ *  Connector's intended auth shape) -- anonymous/optional-auth (HEL-955 design.md D5). Mounted by
+ *  `ApiRoutes` behind `authDirectives.completionIdentity` (HEL-1923), so it stays behind rate-limiting and CSRF but
+ *  does not require a session -- that's the whole point of an out-of-band handoff. A stale or revoked session
+ *  credential counts as no session; a valid one is still checked against ownership.
  *
  *  HEL-1010: the token travels in the request BODY of both operations and no completion route reads a query string
  *  (the former `GET ...?token=` is removed; a request to it falls through to `authenticate`), so the token is never in
