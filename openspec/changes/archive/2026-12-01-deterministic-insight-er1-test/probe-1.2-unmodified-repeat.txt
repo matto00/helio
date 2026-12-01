@@ -1,0 +1,50 @@
+# Probe 1.2: UNMODIFIED InsightRenderServiceSpec, repeated, 3 nice -n 19 CPU burners (stopped by exact PID)
+DB: the spec starts its own EmbeddedPostgres (InsightRenderFixture.startHarness); DATABASE_URL is not read, helio_hel1918 untouched. ANTHROPIC_API_KEY empty.
+Runs: 2 (no load, probe-base) + 6 (load) + 26 (load; sbt aborts remaining commands at first failure) = 34 full-spec runs.
+Failures: 2 of 34, BOTH the ER1-overlapping test at InsightRenderServiceSpec.scala:288 'included substring "222"':
+  run A (no load): outputId 857e6eda-c51d-461a-a0de-e06dcbd90222
+  run B (load, run 26): outputId 735216b9-af0e-4d67-ba72-66ebc0882221
+No latch, timeout or other failure in any run (the 'TimeoutException: render exceeded 600 milliseconds' WARN is logged by the unrelated timeout test in every run, passing ones too).
+Result: root cause = digit-substring collision of '222' with a random Output UUID. No production race.
+
+## summary lines
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] - should catch up a run whose write phase began before an earlier render started and committed after it read (ER1, overlapping) *** FAILED ***
+[info]   </insight_data>" included substring "222" (InsightRenderServiceSpec.scala:288)
+[info] Tests: succeeded 34, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] Tests: succeeded 35, failed 0, canceled 0, ignored 0, pending 0
+[info] - should catch up a run whose write phase began before an earlier render started and committed after it read (ER1, overlapping) *** FAILED ***
+[info]   </insight_data>" included substring "222" (InsightRenderServiceSpec.scala:288)
+[info] Tests: succeeded 34, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***

@@ -1,0 +1,21 @@
+# Mutations (design Decision 4), rerun in cycle 2 against the CURRENT file (redundant 'should not be Set(111,222)' replay line dropped first).
+Line numbers: 'target' = the assertion's line in the committed spec; 'red at' = the line reported by the mutant as applied (the mutant's edits shift lines). All mutants reverted; git diff on production files is empty.
+
+## (a) render 1 reads run 2's data (test-side): commitGate.success + awaitDb(run2) moved before releaseRender1.success, run 2 given InsightRunTrigger.NoOp
+target: committed :327 amountsRead(model.requests.head.user) shouldBe Set(10.0, 20.0); red at :328 in the mutant as applied (one line added above it)
+[info] - should catch up a run whose write phase began before an earlier render started and committed after it read (ER1, overlapping) *** FAILED ***
+[info]   Set(111.0, 222.0) was not equal to Set(10.0, 20.0) (InsightRenderServiceSpec.scala:328)
+[info] Tests: succeeded 36, failed 1, canceled 0, ignored 0, pending 0
+
+## (b) production mutant: InsightSchedule.catchUpDue '.minus(overlapGrace)' dropped (production diff, reverted)
+target: committed :336 'model.sends shouldBe 2' (the catch-up send); red at :336 (production mutant, no spec lines shifted). Does not reach the :337 set check and is not claimed to.
+[info] - should catch up a run whose write phase began before an earlier render started and committed after it read (ER1, overlapping) *** FAILED ***
+[info]   1 was not equal to 2 (InsightRenderServiceSpec.scala:336)
+[info] Tests: succeeded 36, failed 1, canceled 0, ignored 0, pending 0
+
+## (c) replayed CI prompt (data {10,20}, id containing 222)
+mutant adds :81 prompt should include("222") (old-style, PASSES vacuously) and :82 amountsRead(prompt) shouldBe Set(111.0, 222.0) (RED at :82)
+[info] - should read only the amount cells of a replayed CI prompt, whatever digits its ids and timestamps contain *** FAILED ***
+[info]   Set(10.0, 20.0) was not equal to Set(111.0, 222.0) (InsightRenderServiceSpec.scala:82)
+[info] Tests: succeeded 36, failed 1, canceled 0, ignored 0, pending 0
+The same construction applies to the old :222 include("600") and :318 include("902") checks.
