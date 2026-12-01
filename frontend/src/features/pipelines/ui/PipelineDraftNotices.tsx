@@ -5,6 +5,7 @@
 // drop a newer draft.
 
 import type { PipelinePageState } from "./spine/PipelineSpineLayout";
+import { saveRefusalText } from "./saveRefusalText";
 import "./PipelineDraftNotices.css";
 
 export function PipelineDraftNotices({ page }: { page: PipelinePageState }) {
@@ -40,12 +41,7 @@ export function PipelineDraftNotices({ page }: { page: PipelinePageState }) {
     case "error":
       return (
         <div className="draft-notice draft-notice--error" role="alert">
-          <p className="draft-notice__text">
-            {notice.subject !== null
-              ? `Couldn't save ${notice.subject.kind === "output" ? "Output" : "step"} "${notice.subject.name}": `
-              : "Couldn't save: "}
-            {notice.message} Your draft is still here.
-          </p>
+          <p className="draft-notice__text">{saveRefusalText(notice)}</p>
           <div className="draft-notice__actions">
             <button type="button" className="draft-notice__btn" onClick={dismissNotice}>
               Dismiss

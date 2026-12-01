@@ -1,0 +1,2015 @@
+FAIL src/features/pipelines/ui/PipelineDraftNotices.test.tsx (9.102 s)
+  ● PipelineDraftNotices on a refused lane reference (HEL-1542) › reads with step labels only, names the saved step in the prefix, and keeps the draft
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Couldn't save: Step "Sort rows" has a lane reference to "Limit", which would be its descendant. Your draft is still here.
+    Received:
+      Couldn't save step "Sort rows": Step "Sort rows" has a lane reference to "Limit", which would be its descendant. Your draft is still here.Dismiss
+
+      42 |
+      43 |     const alert = screen.getByRole("alert");
+    > 44 |     expect(alert).toHaveTextContent(
+         |                   ^
+      45 |       'Couldn\'t save: Step "Sort rows" has a lane reference to "Limit", which would be its descendant. Your draft is still here.',
+      46 |     );
+      47 |     expect(alert.textContent).not.toContain(subject.id);
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:44:19)
+
+  ● PipelineDraftNotices on a refused insight read (HEL-1895) › introduces an Output subject as an Output and shows Outputs by name
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Couldn't save Output "Weekly summary": reads.outputs must name other non-insight Outputs: "Revenue". Your draft is still here.
+    Received:
+      Couldn't save Output "Weekly summary": Output "Weekly summary": reads.outputs must name other non-insight Outputs: "Revenue" Your draft is still here.Dismiss
+
+      73 |
+      74 |     const alert = screen.getByRole("alert");
+    > 75 |     expect(alert).toHaveTextContent(
+         |                   ^
+      76 |       'Couldn\'t save Output "Weekly summary": reads.outputs must name other non-insight Outputs: "Revenue". Your draft is still here.',
+      77 |     );
+      78 |     expect(alert.textContent).not.toContain(insight.id);
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:75:19)
+
+  ● PipelineDraftNotices on a refused insight read (HEL-1895) › keeps a step subject a step
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Couldn't save step "Sort rows": bad.
+    Received:
+      Couldn't save step "Sort rows": bad Your draft is still here.Dismiss
+
+      90 |       />,
+      91 |     );
+    > 92 |     expect(screen.getByRole("alert")).toHaveTextContent('Couldn\'t save step "Sort rows": bad.');
+         |                                       ^
+      93 |   });
+      94 | });
+      95 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:92:39)
+
+  ● PipelineDraftNotices wording (HEL-1894) › adds a period to a message with no terminator
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Couldn't save step \"Sort rows\": bad. Your draft is still here."
+    Received: "Couldn't save step \"Sort rows\": bad Your draft is still here."
+
+      104 |
+      105 |   it("adds a period to a message with no terminator", () => {
+    > 106 |     expect(errorText("bad", step)).toBe(
+          |                                    ^
+      107 |       'Couldn\'t save step "Sort rows": bad. Your draft is still here.',
+      108 |     );
+      109 |   });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:106:36)
+
+  ● PipelineDraftNotices wording (HEL-1894) › does not add a period after a quoted name that ends in a terminator
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Couldn't save Output \"Weekly\": reads \"Why?\" Your draft is still here."
+    Received: "Couldn't save Output \"Weekly\": Output \"Weekly\": reads \"Why?\" Your draft is still here."
+
+      122 |
+      123 |   it("does not add a period after a quoted name that ends in a terminator", () => {
+    > 124 |     expect(errorText('Output "Weekly": reads "Why?"', { kind: "output", name: "Weekly" })).toBe(
+          |                                                                                            ^
+      125 |       'Couldn\'t save Output "Weekly": reads "Why?" Your draft is still here.',
+      126 |     );
+      127 |   });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:124:92)
+
+  ● PipelineDraftNotices wording (HEL-1894) › names a step subject once in the colon form
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Couldn't save step \"Filter rows\": operator is not supported. Your draft is still here."
+    Received: "Couldn't save step \"Filter rows\": Step \"Filter rows\": operator is not supported Your draft is still here."
+
+      133 |         name: "Filter rows",
+      134 |       }),
+    > 135 |     ).toBe(
+          |       ^
+      136 |       'Couldn\'t save step "Filter rows": operator is not supported. Your draft is still here.',
+      137 |     );
+      138 |   });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:135:7)
+
+  ● PipelineDraftNotices wording (HEL-1894) › names an Output subject once in the colon form
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Couldn't save Output \"Weekly\": bad shape. Your draft is still here."
+    Received: "Couldn't save Output \"Weekly\": Output \"Weekly\": bad shape Your draft is still here."
+
+      139 |
+      140 |   it("names an Output subject once in the colon form", () => {
+    > 141 |     expect(errorText('Output "Weekly": bad shape', { kind: "output", name: "Weekly" })).toBe(
+          |                                                                                         ^
+      142 |       'Couldn\'t save Output "Weekly": bad shape. Your draft is still here.',
+      143 |     );
+      144 |   });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:141:89)
+
+  ● PipelineDraftNotices wording (HEL-1894) › keeps a sentence-form message whole under the bare prefix
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Couldn't save: Step \"Sort rows\" has a lane reference to \"Limit\", which is a descendant. Your draft is still here."
+    Received: "Couldn't save step \"Sort rows\": Step \"Sort rows\" has a lane reference to \"Limit\", which is a descendant Your draft is still here."
+
+      147 |     expect(
+      148 |       errorText('Step "Sort rows" has a lane reference to "Limit", which is a descendant', step),
+    > 149 |     ).toBe(
+          |       ^
+      150 |       'Couldn\'t save: Step "Sort rows" has a lane reference to "Limit", which is a descendant. Your draft is still here.',
+      151 |     );
+      152 |   });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:149:7)
+
+  ● PipelineDraftNotices wording (HEL-1894) › keeps a subject-not-first message whole (full DraftDiff text, ends in a parenthesis)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Couldn't save: outputs[0]: nodeStepId \"Sort rows\" is not a step of the draft (a new step is named by nodeStepClientId). Your draft is still here."
+    Received: "Couldn't save step \"Sort rows\": outputs[0]: nodeStepId \"Sort rows\" is not a step of the draft (a new step is named by nodeStepClientId) Your draft is still here."
+
+      158 |         step,
+      159 |       ),
+    > 160 |     ).toBe(
+          |       ^
+      161 |       'Couldn\'t save: outputs[0]: nodeStepId "Sort rows" is not a step of the draft (a new step is named by nodeStepClientId). Your draft is still here.',
+      162 |     );
+      163 |   });
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:160:7)
+
+  ● PipelineDraftNotices wording (HEL-1894) › uses the bare prefix with no subject
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Couldn't save: bad. Your draft is still here."
+    Received: "Couldn't save: bad Your draft is still here."
+
+      164 |
+      165 |   it("uses the bare prefix with no subject", () => {
+    > 166 |     expect(errorText("bad", null)).toBe("Couldn't save: bad. Your draft is still here.");
+          |                                    ^
+      167 |   });
+      168 | });
+      169 |
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDraftNotices.test.tsx:166:36)
+
+FAIL src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx (13.897 s)
+  ● Console
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '1'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/clearRunState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      24 |   useEffect(() => {
+      25 |     return () => {
+    > 26 |       dispatch(clearRunState());
+         |       ^
+      27 |       // HEL-878 (task 2.4): navigating away is also run-scoped-state-invalidating
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:26:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/resetRunScopedState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+    > 30 |       dispatch(resetRunScopedState());
+         |       ^
+      31 |       // HEL-1632: the live Output column's saved-rows reads are page-scoped too.
+      32 |       clearSavedOutputRows();
+      33 |     };
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:30:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '2'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/clearRunState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      24 |   useEffect(() => {
+      25 |     return () => {
+    > 26 |       dispatch(clearRunState());
+         |       ^
+      27 |       // HEL-878 (task 2.4): navigating away is also run-scoped-state-invalidating
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:26:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/resetRunScopedState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+    > 30 |       dispatch(resetRunScopedState());
+         |       ^
+      31 |       // HEL-1632: the live Output column's saved-rows reads are page-scoped too.
+      32 |       clearSavedOutputRows();
+      33 |     };
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:30:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '3'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/clearRunState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      24 |   useEffect(() => {
+      25 |     return () => {
+    > 26 |       dispatch(clearRunState());
+         |       ^
+      27 |       // HEL-878 (task 2.4): navigating away is also run-scoped-state-invalidating
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:26:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/resetRunScopedState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+    > 30 |       dispatch(resetRunScopedState());
+         |       ^
+      31 |       // HEL-1632: the live Output column's saved-rows reads are page-scoped too.
+      32 |       clearSavedOutputRows();
+      33 |     };
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:30:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '4'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function (anonymous)] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'warning',
+          message: 'Saved. Run not started: rate limit, retry in 12 s',
+          duration: 0,
+          action: { label: 'Run now', onClick: [Function (anonymous)] },
+          id: '5'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:117:9
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:117:9
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/submitPipelineRun/pending.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      77 |     const startEpoch = getSessionEpoch();
+      78 |     try {
+    > 79 |       await dispatch(submitPipelineRun({ pipelineId: id })).unwrap();
+         |             ^
+      80 |       if (getSessionEpoch() !== startEpoch) return;
+      81 |       refreshRunHistoryAfterRun();
+      82 |       refreshVisibleOutputPreviews(id);
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineRunAndSaveActions.ts:79:13
+      at Object.draftSave.onRunNow [as onClick] (src/features/pipelines/hooks/usePipelineDetailSaveWiring.ts:91:50)
+      at src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx:484:24
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx:483:14)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/submitPipelineRun/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      77 |     const startEpoch = getSessionEpoch();
+      78 |     try {
+    > 79 |       await dispatch(submitPipelineRun({ pipelineId: id })).unwrap();
+         |       ^
+      80 |       if (getSessionEpoch() !== startEpoch) return;
+      81 |       refreshRunHistoryAfterRun();
+      82 |       refreshVisibleOutputPreviews(id);
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+      at src/features/pipelines/hooks/usePipelineRunAndSaveActions.ts:79:7
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/pending.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      84 |   const refreshAfterRun = useCallback(() => {
+      85 |     if (!id) return;
+    > 86 |     void dispatch(
+         |          ^
+      87 |       fetchPipelineRunHistory({ pipelineId: id, openId: openIdRef.current, force: true }),
+      88 |     );
+      89 |   }, [dispatch, id]);
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/useRunHistory.ts:86:10
+      at src/features/pipelines/hooks/usePipelineRunAndSaveActions.ts:81:7
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/clearRunState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      24 |   useEffect(() => {
+      25 |     return () => {
+    > 26 |       dispatch(clearRunState());
+         |       ^
+      27 |       // HEL-878 (task 2.4): navigating away is also run-scoped-state-invalidating
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:26:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/resetRunScopedState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+    > 30 |       dispatch(resetRunScopedState());
+         |       ^
+      31 |       // HEL-1632: the live Output column's saved-rows reads are page-scoped too.
+      32 |       clearSavedOutputRows();
+      33 |     };
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:30:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '6'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/clearRunState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      24 |   useEffect(() => {
+      25 |     return () => {
+    > 26 |       dispatch(clearRunState());
+         |       ^
+      27 |       // HEL-878 (task 2.4): navigating away is also run-scoped-state-invalidating
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:26:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/resetRunScopedState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+    > 30 |       dispatch(resetRunScopedState());
+         |       ^
+      31 |       // HEL-1632: the live Output column's saved-rows reads are page-scoped too.
+      32 |       clearSavedOutputRows();
+      33 |     };
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:30:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '7'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '9'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/clearRunState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      24 |   useEffect(() => {
+      25 |     return () => {
+    > 26 |       dispatch(clearRunState());
+         |       ^
+      27 |       // HEL-878 (task 2.4): navigating away is also run-scoped-state-invalidating
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:26:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/resetRunScopedState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+    > 30 |       dispatch(resetRunScopedState());
+         |       ^
+      31 |       // HEL-1632: the live Output column's saved-rows reads are page-scoped too.
+      32 |       clearSavedOutputRows();
+      33 |     };
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:30:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '10'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '12'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/previewOutput/rejected.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/clearRunState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      24 |   useEffect(() => {
+      25 |     return () => {
+    > 26 |       dispatch(clearRunState());
+         |       ^
+      27 |       // HEL-878 (task 2.4): navigating away is also run-scoped-state-invalidating
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:26:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: outputs/resetRunScopedState.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      28 |       // -- otherwise a stale preview from pipeline A's last run can leak into
+      29 |       // pipeline B's rail if B's Outputs happen to share a `stepId`-shaped key.
+    > 30 |       dispatch(resetRunScopedState());
+         |       ^
+      31 |       // HEL-1632: the live Output column's saved-rows reads are page-scoped too.
+      32 |       clearSavedOutputRows();
+      33 |     };
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts:30:7
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28668:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:13815:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13846:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:17754:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:17575:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17617:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20130:9)
+      at flushPendingEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20060:14)
+      at flushSpawnedWork (node_modules/react-dom/cjs/react-dom-client.development.js:20016:44)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19605:58)
+      at completeRoot (node_modules/react-dom/cjs/react-dom-client.development.js:19509:9)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18182:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20680:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:20522:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:18439:12)
+      at ReactDOMRoot.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:31055:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:307:12
+      at node_modules/@testing-library/react/dist/act-compat.js:47:24
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at node_modules/@testing-library/react/dist/pure.js:306:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:302:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      A non-serializable value was detected in an action, in the path: `payload.action.onClick`. Value: [Function: onClick] 
+      Take a look at the logic that dispatched this action:  {
+        type: 'toasts/pushToast',
+        payload: {
+          variant: 'success',
+          message: 'Saved.',
+          duration: 0,
+          action: { label: 'Undo', onClick: [Function: onClick] },
+          id: '13'
+        }
+      } 
+      (See https://redux.js.org/faq/actions#why-should-type-be-a-string-why-should-my-action-types-be-constants) 
+      (To allow non-serializable values see: https://redux-toolkit.js.org/usage/usage-guide#working-with-non-serializable-data)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:284:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:271:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: toasts/pushToast.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      16 |     (input: ToastInput) => {
+      17 |       const action = pushToast(input);
+    > 18 |       dispatch(action);
+         |       ^
+      19 |       return action.payload.id;
+      20 |     },
+      21 |     [dispatch],
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at src/features/toasts/hooks/useToast.ts:18:7
+      at src/features/pipelines/hooks/usePipelineDraftSettle.ts:109:23
+      at src/features/pipelines/hooks/usePipelineDraftSave.ts:175:9
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineById/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      A non-serializable value was detected in the state, in the path: `toasts.items.0.action.onClick`. Value: [Function: onClick] 
+      Take a look at the reducer(s) handling this action type: pipelines/fetchPipelineRunHistory/fulfilled.
+      (See https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state)
+
+      at error (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:312:21)
+      at Object.fn [as measureTime] (node_modules/@reduxjs/toolkit/src/utils.ts:9:16)
+      at measureTime (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:297:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  ● draft mode: Save & run › a validation failure (400) keeps the draft and names the step the server named
+
+    Unable to find an element with the text: /Couldn't save: Step "Filter rows" has an invalid filter/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mstyle[39m=[32m"position: fixed; left: 0px; bottom: 0px; width: 0px; visibility: hidden; pointer-events: none;"[39m
+      [36m/>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"pipeline-detail-page pipeline-detail-page--spine"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"spine-header"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Pipeline path"[39m
+              [33mclass[39m=[32m"spine-header__crumbs"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"spine-header__crumb-link"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/pipelines"[39m
+              [36m>[39m
+                [0mPipelines[0m
+              [36m</a>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"spine-header__crumb-sep"[39m
+              [36m>[39m
+                [0m/[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Edit pipeline name"[39m
+                [33mclass[39m=[32m"spine-header__name"[39m
+                [33mtitle[39m=[32m"Revenue rollup"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRevenue rollup[0m
+              [36m</button>[39m
+            [36m</nav>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"ui-status-chip ui-status-chip--neutral spine-header__draft"[39m
+              [33mtitle[39m=[32m"Draft · unsaved changes"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-status-chip__dot"[39m
+              [36m/>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"spine-header__draft-text"[39m
+              [36m>[39m
+                [0mDraft · unsaved changes[0m
+              [36m</span>[39m
+            [36m</span>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"spine-header__trailing"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Discard draft"[39m
+                [33mclass[39m=[32m"spine-header__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDiscard[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Save and run"[39m
+                [33mclass[39m=[32m"spine-header__btn spine-header__btn--primary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSave & run[0m
+              [36m</button>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"popover actions-menu"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"menu"[39m
+                  [33maria-label[39m=[32m"Pipeline actions"[39m
+                  [33mclass[39m=[32m"popover__trigger actions-menu__trigger"[39m
+                  [33mtitle[39m=[32m"Pipeline actions"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"actions-menu__dots"[39m
+                  [36m>[39m
+                    [36m<span />[39m
+                    [36m<span />[39m
+                    [36m<span />[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"spine-notice-slot"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"draft-notice draft-notice--error"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"draft-notice__text"[39m
+              [36m>[39m
+                [0mCouldn't save step "Filter rows": [0m
+                [0mStep "Filter rows" has an invalid filter: operator '??' is not supported[0m
+                [0m Your draft is still here.[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"draft-notice__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"draft-notice__btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mDismiss[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"spine-strip-slot"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"spine-body"[39m
+            [33mdata-live-layout[39m=[32m"column"[39m
+          [36m>[39m
+            [36m<aside[39m
+              [33maria-label[39m=[32m"Steps and outputs"[39m
+              [33mclass[39m=[32m"spine-body__spine"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Pipeline steps"[39m
+                [33mclass[39m=[32m"pipeline-spine"[39m
+              [36m>[39m
+                [36m<section[39m
+                  [33maria-label[39m=[32m"Source"[39m
+                  [33mclass[39m=[32m"spine-section"[39m
+                [36m>[39m
+                  [36m<h3[39m
+                    [33mclass[39m=[32m"spine-section__eyebrow eyebrow"[39m
+                  [36m>[39m
+                    [0mSource[0m
+                  [36m</h3>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"spine-card spine-source-card"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"spine-card__text"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"spine-card__name"[39m
+                      [36m>[39m
+                        [0mSales CSV[0m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"spine-card__meta"[39m
+                      [36m>[39m
+                        [0mCSV[0m
+                      [36m</span>[39m
+                      [36m<div[39m
+                        [33maria-busy[39m=[32m"false"[39m
+                        [33mclass[39m=[32m"source-sample-label"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"source-sample-label__line"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"source-sample-label__text"[39m
+                          [36m>[39m
+                            [0mStatic · 6 rows[0m
+                          [36m</span>[39m
+                          [36m<button[39m
+                            [33maria-label[39m=[32m"Refresh sample of Sales CSV"[39m
+                            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--xs"[39m
+                    ...
+
+      639 |     });
+      640 |
+    > 641 |     const alert = await screen.findByText(/Couldn't save: Step "Filter rows" has an invalid filter/);
+          |                                ^
+      642 |     expect(alert).toHaveTextContent("operator '??' is not supported");
+      643 |     expect(screen.getByText("Draft · unsaved changes")).toBeInTheDocument();
+      644 |     expect(store.getState().pipelines.runError).toBeNull();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx:641:32)
+
+Test Suites: 2 failed, 2 total
+Tests:       11 failed, 27 passed, 38 total
+Snapshots:   0 total
+Time:        14.491 s
+Ran all test suites matching src/features/pipelines/ui/PipelineDraftNotices.test.tsx|src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx.

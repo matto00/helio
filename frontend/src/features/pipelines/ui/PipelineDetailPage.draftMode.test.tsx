@@ -638,7 +638,9 @@ describe("draft mode: Save & run", () => {
       fireEvent.click(saveButton());
     });
 
-    const alert = await screen.findByText(/Couldn't save step "Filter rows"/);
+    const alert = await screen.findByText(
+      /Couldn't save: Step "Filter rows" has an invalid filter/,
+    );
     expect(alert).toHaveTextContent("operator '??' is not supported");
     expect(screen.getByText("Draft · unsaved changes")).toBeInTheDocument();
     expect(store.getState().pipelines.runError).toBeNull();

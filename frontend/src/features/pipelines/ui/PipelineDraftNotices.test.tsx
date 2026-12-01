@@ -42,7 +42,7 @@ describe("PipelineDraftNotices on a refused lane reference (HEL-1542)", () => {
 
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent(
-      'Couldn\'t save step "Sort rows": Step "Sort rows" has a lane reference to "Limit", which would be its descendant. Your draft is still here.',
+      'Couldn\'t save: Step "Sort rows" has a lane reference to "Limit", which would be its descendant. Your draft is still here.',
     );
     expect(alert.textContent).not.toContain(subject.id);
     expect(alert.textContent).not.toContain(target.id);
@@ -73,7 +73,7 @@ describe("PipelineDraftNotices on a refused insight read (HEL-1895)", () => {
 
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent(
-      'Couldn\'t save Output "Weekly summary": Output "Weekly summary": reads.outputs must name other non-insight Outputs: "Revenue" Your draft is still here.',
+      'Couldn\'t save Output "Weekly summary": reads.outputs must name other non-insight Outputs: "Revenue". Your draft is still here.',
     );
     expect(alert.textContent).not.toContain(insight.id);
     expect(alert.textContent).not.toContain(revenue.id);
@@ -84,11 +84,85 @@ describe("PipelineDraftNotices on a refused insight read (HEL-1895)", () => {
       <PipelineDraftNotices
         page={pageWith({
           kind: "error",
-          message: "bad",
+          message: 'Step "Sort rows": bad',
           subject: { kind: "step", name: "Sort rows" },
         })}
       />,
     );
-    expect(screen.getByRole("alert")).toHaveTextContent('Couldn\'t save step "Sort rows": bad');
+    expect(screen.getByRole("alert")).toHaveTextContent('Couldn\'t save step "Sort rows": bad.');
+  });
+});
+
+// HEL-1894: one subject, one terminator.
+function errorText(message: string, subject: { kind: "step" | "output"; name: string } | null) {
+  render(<PipelineDraftNotices page={pageWith({ kind: "error", message, subject })} />);
+  return (screen.getByRole("alert").querySelector("p")?.textContent ?? "").trim();
+}
+
+describe("PipelineDraftNotices wording (HEL-1894)", () => {
+  const step = { kind: "step", name: "Sort rows" } as const;
+
+  it("adds a period to a message with no terminator", () => {
+    expect(errorText('Step "Sort rows": bad', step)).toBe(
+      'Couldn\'t save step "Sort rows": bad. Your draft is still here.',
+    );
+  });
+
+  it("does not double a period", () => {
+    expect(errorText('Step "Sort rows": bad.', step)).toBe(
+      'Couldn\'t save step "Sort rows": bad. Your draft is still here.',
+    );
+  });
+
+  it.each(["bad?", "bad!"])("does not add to another terminator (%s)", (message) => {
+    expect(errorText(`Step "Sort rows": ${message}`, step)).toBe(
+      `Couldn't save step "Sort rows": ${message} Your draft is still here.`,
+    );
+  });
+
+  it("does not add a period after a quoted name that ends in a terminator", () => {
+    expect(errorText('Output "Weekly": reads "Why?"', { kind: "output", name: "Weekly" })).toBe(
+      'Couldn\'t save Output "Weekly": reads "Why?" Your draft is still here.',
+    );
+  });
+
+  it("names a step subject once in the colon form", () => {
+    expect(
+      errorText('Step "Filter rows": operator is not supported', {
+        kind: "step",
+        name: "Filter rows",
+      }),
+    ).toBe(
+      'Couldn\'t save step "Filter rows": operator is not supported. Your draft is still here.',
+    );
+  });
+
+  it("names an Output subject once in the colon form", () => {
+    expect(errorText('Output "Weekly": bad shape', { kind: "output", name: "Weekly" })).toBe(
+      'Couldn\'t save Output "Weekly": bad shape. Your draft is still here.',
+    );
+  });
+
+  it("keeps a sentence-form message whole under the bare prefix", () => {
+    expect(
+      errorText('Step "Sort rows" has a lane reference to "Limit", which is a descendant', step),
+    ).toBe(
+      'Couldn\'t save: Step "Sort rows" has a lane reference to "Limit", which is a descendant. Your draft is still here.',
+    );
+  });
+
+  it("keeps a subject-not-first message whole (full DraftDiff text, ends in a parenthesis)", () => {
+    expect(
+      errorText(
+        'outputs[0]: nodeStepId "Sort rows" is not a step of the draft (a new step is named by nodeStepClientId)',
+        step,
+      ),
+    ).toBe(
+      'Couldn\'t save: outputs[0]: nodeStepId "Sort rows" is not a step of the draft (a new step is named by nodeStepClientId). Your draft is still here.',
+    );
+  });
+
+  it("uses the bare prefix with no subject", () => {
+    expect(errorText("bad", null)).toBe("Couldn't save: bad. Your draft is still here.");
   });
 });

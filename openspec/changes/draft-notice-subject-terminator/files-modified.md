@@ -1,0 +1,5 @@
+- `frontend/src/features/pipelines/ui/saveRefusalText.ts` — new pure helper: single subject, single terminator
+- `frontend/src/features/pipelines/ui/PipelineDraftNotices.tsx` — error notice renders via the helper
+- `frontend/src/features/pipelines/ui/PipelineDraftNotices.test.tsx` — updated HEL-1542/1895 pins, new HEL-1894 cases
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx` — sentence-form step refusal now bare prefix
+- `openspec/changes/draft-notice-subject-terminator/red-run.txt` — red run evidence
