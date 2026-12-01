@@ -52,7 +52,7 @@ final class InProcessExecutionBackend(engine: InProcessPipelineEngine, stepRepo:
     for {
       rootIdOfStep <- rootIdOfStepF
       loaded       <- Future.sequence(roots.map { case (rootId, dataSource) =>
-                        engine.loadRowsWithStats(dataSource, dataSourceRepo).map { case (rows, stats) => (rootId, rows, stats) }
+                        engine.loadRowsWithStats(dataSource, dataSourceRepo, truncationSink.paging).map { case (rows, stats) => (rootId, rows, stats) }
                       })
       rootFrames    = loaded.map { case (rootId, rows, _) => (rootId, rows) }
       // R10: primaryStats/sourceRowCount are reported from the LOWEST-positioned root (`roots`

@@ -84,6 +84,9 @@ final case class CsvSourceResponse(
   def `type`: String = DataSourceKind.Csv
 }
 
+/** HEL-1901: a REST source's paged-read warning. `message` is composed when read, never stored. */
+final case class PagingWarningResponse(reason: String, message: String, observedAt: String)
+
 final case class RestSourceResponse(
     id: String,
     name: String,
@@ -91,7 +94,9 @@ final case class RestSourceResponse(
     updatedAt: String,
     config: RestApiConfigPayload,
     tag: Option[String] = None,
-    inferredSchema: Vector[InferredFieldResponse] = Vector.empty
+    inferredSchema: Vector[InferredFieldResponse] = Vector.empty,
+    // HEL-1901: present only while the last conclusive paged read stopped early.
+    pagingWarning: Option[PagingWarningResponse] = None
 ) extends DataSourceResponse {
   def `type`: String = DataSourceKind.RestApi
 }
@@ -456,7 +461,8 @@ object DataSourceResponse {
         updatedAt = r.updatedAt.toString,
         config    = SecretRedaction.redact(RestApiConfigPayload.fromDomain(r.config)),
         tag       = r.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(r.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(r.inferredSchema, legacyNullable = false),
+        pagingWarning  = r.pagingWarning.map(w => PagingWarningResponse(w.stop.reason, w.stop.message, w.observedAt.toString))
       )
     case s: SqlSource =>
       SqlSourceResponse(
@@ -677,7 +683,8 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
 
   // ── Per-subtype response formats (used only inside DataSourceResponseFormat) ─
   private val csvSourceResponseFormat: RootJsonFormat[CsvSourceResponse]       = jsonFormat7(CsvSourceResponse.apply)
-  private val restSourceResponseFormat: RootJsonFormat[RestSourceResponse]     = jsonFormat7(RestSourceResponse.apply)
+  private implicit val pagingWarningResponseFormat: RootJsonFormat[PagingWarningResponse] = jsonFormat3(PagingWarningResponse.apply)
+  private val restSourceResponseFormat: RootJsonFormat[RestSourceResponse]     = jsonFormat8(RestSourceResponse.apply)
   private val sqlSourceResponseFormat: RootJsonFormat[SqlSourceResponse]       = jsonFormat7(SqlSourceResponse.apply)
   private val staticSourceResponseFormat: RootJsonFormat[StaticSourceResponse] = jsonFormat6(StaticSourceResponse.apply)
   private val textSourceResponseFormat: RootJsonFormat[TextSourceResponse]     = jsonFormat7(TextSourceResponse.apply)

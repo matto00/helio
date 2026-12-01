@@ -3,7 +3,7 @@ package com.helio.services.pipelines
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{RunResultResponse, TruncatedReadResponse}
 import com.helio.api.routes.pipelines.{PipelineRunRegistry, RunStatusEvent}
-import com.helio.domain.model.{AssertionResult, AssertionSink, AuthenticatedUser, Pipeline, PipelineId, PipelineRunId}
+import com.helio.domain.model.{AssertionResult, AssertionSink, AuthenticatedUser, PagingStopFact, Pipeline, PipelineId, PipelineRunId}
 import com.helio.domain.engine.StepExecutionException
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
 import org.slf4j.LoggerFactory
@@ -156,13 +156,15 @@ private[pipelines] final class PipelineRunTerminalWrites(
       primaryAvailableRowCount: Option[Long],
       // HEL-873 (design.md Decision 2a): a dry run inserts an already-terminal row in one
       // statement (bypassing `updateRunTerminalInternal` entirely) -- it must never persist NULL.
-      truncatedReads:   Vector[TruncatedReadResponse]
+      truncatedReads:   Vector[TruncatedReadResponse],
+      // HEL-1901: the run's early stops, persisted beside `reads`.
+      pagingStops:      Vector[PagingStopFact]
   ): Future[Unit] = {
     // HEL-1366: the terminal event is published only after the dry-run record (and its assertions)
     // is durable -- `publishTerminalAfter` wraps the whole write chain below.
     def dryRunWrites(): Future[Unit] =
       if (pipelineRunRepo != null) {
-        val json = truncatedReadsToJson(primaryAvailableRowCount, truncatedReads)
+        val json = truncatedReadsToJson(primaryAvailableRowCount, truncatedReads, pagingStops)
         val attribution = Some(user.id.value)
         // HEL-1492: an editor's dry-run row is inserted re-authorized in-transaction (`insertGranteeDryRun`), and its
         // retention pass is the ACL-bypassing one -- the owner-scoped `deleteOldDryRuns` would silently no-op for it.

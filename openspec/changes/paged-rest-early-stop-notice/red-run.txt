@@ -1,0 +1,32 @@
+# HEL-1901 red run against main (35977bf25): sbt testOnly com.helio.services.pipelines.RestPagingEarlyStopRunSpec (full spec file). Behavioural reds only; GUARD tests pass on main by construction.
+[info] a clamped page size on page one (red on main: no probe, no notice)
+[info] - should probe page two exactly once and keep page one's rows *** FAILED ***
+[info]   Vector("/clamp?page=1&size=4") had size 1 instead of expected size 2 (RestPagingEarlyStopRunSpec.scala:171)
+[info] - should put a page_size_clamped entry with the clamp message in raw run history *** FAILED ***
+[info]   java.util.NoSuchElementException: key not found: pagingStops
+[info]   at com.helio.services.pipelines.RestPagingEarlyStopRunSpec.$anonfun$new$3(RestPagingEarlyStopRunSpec.scala:178)
+[info]   ...
+[info] - should put a pagingWarning on the source in raw source JSON *** FAILED ***
+[info]   java.util.NoSuchElementException: key not found: pagingWarning
+[info]   at com.helio.services.pipelines.RestPagingEarlyStopRunSpec.$anonfun$new$4(RestPagingEarlyStopRunSpec.scala:193)
+[info]   ...
+[info] - should warn for an offset source whose server serves fewer rows than limit *** FAILED ***
+[info]   Vector("/offclamp?offset=0&limit=4") had size 1 instead of expected size 2 (RestPagingEarlyStopRunSpec.scala:202)
+[info] a missing next-page path on page one (red on main: no notice)
+[info] - should put a next_path_missing entry in raw run history and make exactly one request *** FAILED ***
+[info]   java.util.NoSuchElementException: key not found: pagingStops
+[info]   at com.helio.services.pipelines.RestPagingEarlyStopRunSpec.$anonfun$new$9(RestPagingEarlyStopRunSpec.scala:214)
+[info]   ...
+[info] - should put a pagingWarning on the source in raw source JSON *** FAILED ***
+[info]   java.util.NoSuchElementException: key not found: pagingWarning
+[info]   at com.helio.services.pipelines.RestPagingEarlyStopRunSpec.$anonfun$new$10(RestPagingEarlyStopRunSpec.scala:225)
+[info]   ...
+[info] GUARD: no false positive
+[info] - should stay silent when the data fits on one page (page style)
+[info] - should stay silent when the data fits on one page (offset style)
+[info] - should stay silent on a legitimately short final page after full pages, with no probe
+[info] - should stay silent when the server ignores the page parameter
+[info] - should stay silent for a missing cursor path with no more-pages signal
+[info] - should stay silent when an explicit has_more false vetoes a present cursor key
+[info] Tests: succeeded 6, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***

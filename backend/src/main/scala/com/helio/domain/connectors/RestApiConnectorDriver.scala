@@ -293,7 +293,7 @@ class RestApiConnectorDriver(
       case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext)
       case _ =>
         fetch(config, resolveContext).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).map { all =>
-          FetchOutcome(all.take(maxRows), truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong))
+          FetchOutcome(all.take(maxRows), truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong), pagingCheck = Some(PagingCheck.Clean))
         })
     }
 
@@ -322,8 +322,8 @@ class RestApiConnectorDriver(
                   uri => RestRequestComposer.injectAuthQueryParam(uri, authShape, credentialValue),
                   pagingTotalTimeout
                 ).fetch(request, pagination, maxRows).map(_.map { paged =>
-                  if (paged.truncated) FetchOutcome(paged.rows, truncated = true, availableRowCount = None, pagesFetched = Some(paged.pages))
-                  else FetchOutcome(paged.rows, truncated = false, availableRowCount = Some(paged.rows.size.toLong))
+                  if (paged.truncated) FetchOutcome(paged.rows, truncated = true, availableRowCount = None, pagesFetched = Some(paged.pages), pagingCheck = Some(paged.check))
+                  else FetchOutcome(paged.rows, truncated = false, availableRowCount = Some(paged.rows.size.toLong), pagingCheck = Some(paged.check))
                 })
             }
         }

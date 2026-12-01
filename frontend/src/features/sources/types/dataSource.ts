@@ -78,9 +78,18 @@ export interface CsvSource extends DataSourceBase {
   config: CsvSourceConfig;
 }
 
+// HEL-1901: present on a REST source only while the last conclusive paged read stopped after page one without an
+// error. `message` is composed by the server; `observedAt` is when that read completed.
+export interface PagingWarning {
+  reason: "page_size_clamped" | "next_path_missing";
+  message: string;
+  observedAt: string;
+}
+
 export interface RestSource extends DataSourceBase {
   type: "rest_api";
   config: RestApiSourceConfig;
+  pagingWarning?: PagingWarning;
 }
 
 export interface SqlSource extends DataSourceBase {

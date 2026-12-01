@@ -1,0 +1,29 @@
+{
+  "completedAt": "2026-01-01T00:00:00Z",
+  "rowCount": 2,
+  "id": "{{RUN_1}}",
+  "assertions": {
+    "errorFailed": 0,
+    "failures": [],
+    "passed": 0,
+    "warnFailed": 0
+  },
+  "status": "succeeded",
+  "startedAt": "2026-01-01T00:00:00Z",
+  "triggerSource": "manual",
+  "truncation": {
+    "pagingStops": [
+      {
+        "path": "meta.next",
+        "rowsRead": 2,
+        "reason": "next_path_missing",
+        "dataSourceName": "paged-curmiss",
+        "message": "Paging stopped after page 1: meta.next was not found in the response, but the response indicates more pages. Check the next-page path."
+      }
+    ],
+    "primaryAvailableRowCount": 2,
+    "reads": [],
+    "truncated": false
+  },
+  "pipelineId": "{{PIPELINE_1}}"
+}

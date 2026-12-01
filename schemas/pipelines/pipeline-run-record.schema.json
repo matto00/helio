@@ -87,9 +87,48 @@
         },
         "notice": {
           "type": "string"
+        },
+        "pagingStops": {
+          "type": "array",
+          "description": "HEL-1901: one entry per source whose paged read stopped after page one without an error in this run (deduplicated by source; the lowest-position root's source first, then the rest by name). Empty on a run that recorded none, including a blocked or failed run. ABSENT means not recorded (a row written before this field, or a value that could not be read) and is never rendered as none. It never changes `truncated`, `reads` or `notice`.",
+          "items": {
+            "$ref": "#/$defs/PagingStopResponse"
+          }
         }
       },
       "required": ["truncated", "reads"],
+      "additionalProperties": false
+    },
+    "PagingStopResponse": {
+      "type": "object",
+      "description": "HEL-1901: a paged REST source that stopped early. `message` is composed when the record is read; the source id is stored for deduplication but not returned.",
+      "properties": {
+        "dataSourceName": {
+          "type": "string"
+        },
+        "reason": {
+          "enum": ["page_size_clamped", "next_path_missing"]
+        },
+        "rowsRead": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "requestedPageSize": {
+          "type": "integer",
+          "description": "page_size_clamped only: the pageSize (or limit) the source asked for."
+        },
+        "returnedPageSize": {
+          "type": "integer",
+          "description": "page_size_clamped only: the number of rows page one actually returned."
+        },
+        "path": {
+          "type": "string",
+          "description": "next_path_missing only: the configured next-page path that was not found."
+        }
+      },
+      "required": ["dataSourceName", "reason", "rowsRead", "message"],
       "additionalProperties": false
     }
   },

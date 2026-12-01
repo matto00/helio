@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "inferredSchema": [],
+      "config": {
+        "connectorId": "c-plain",
+        "endpoint": "/fits",
+        "method": "GET",
+        "pagination": {
+          "style": "page",
+          "pageSizeParam": "size",
+          "pageSize": 4
+        }
+      },
+      "id": "{{SOURCE_1}}",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "type": "rest_api",
+      "name": "paged-fits",
+      "updatedAt": "2026-01-01T00:00:00Z"
+    }
+  ]
+}

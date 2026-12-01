@@ -38,7 +38,7 @@ trait RunBackendFixture {
 
   protected def engineOver(frames: Map[String, Seq[Row]]): InProcessPipelineEngine =
     new InProcessPipelineEngine(new LocalFileSystem(Paths.get("/"))) {
-      override def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository): Future[(Seq[Row], SourceReadStats)] =
+      override def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository, pagingSink: PagingSink): Future[(Seq[Row], SourceReadStats)] =
         Future.successful((frames(ds.name), SourceReadStats(truncated = false, availableRowCount = None)))
     }
 

@@ -51,7 +51,14 @@ final case class ConnectorFieldDescriptor(name: String, label: String, secret: B
  *                           determined without an extra round trip)
  *  @param pagesFetched      HEL-1013: `Some(n)` only when a paged fetch stopped at the row cap after `n` pages
  */
-final case class FetchOutcome(rows: Vector[JsValue], truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None)
+final case class FetchOutcome(
+    rows: Vector[JsValue],
+    truncated: Boolean,
+    availableRowCount: Option[Long],
+    pagesFetched: Option[Int] = None,
+    // HEL-1901: `Some` only for a REST read (a read with no `pagination` is `Some(Clean)`); `None` for every other driver.
+    pagingCheck: Option[PagingCheck] = None
+)
 
 /** Static capability metadata for a `ConnectorDriver[Config]` implementation.
  *  Describes properties of the connector kind itself (not a specific config

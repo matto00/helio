@@ -56,6 +56,11 @@ final case class TruncatedRead(dataSourceName: String, rowsRead: Long, available
  *  is appended here. `synchronized` guards concurrent `record`/`reads` access, same rationale as
  *  `AssertionSink`. */
 final class TruncationSink {
+  /** HEL-1901: the run's paged-read observations ride on this sink, so every execution seam that already threads it (the
+   *  backend trait, `executeTree`, `makeContext`) carries them with no new parameter. Only the run executor reads it;
+   *  previews, backfill and samples build a sink nobody reads. */
+  val paging: PagingSink = new PagingSink
+
   private var _reads: Vector[TruncatedRead] = Vector.empty
 
   def record(read: TruncatedRead): Unit = synchronized {

@@ -332,7 +332,7 @@ object PipelineRunService {
     * failure/blocked terminal write uses this same constant, including `SparkJobSubmitter`'s two
     * dormant call sites, so there is exactly one "recorded, nothing truncated, no primary count"
     * literal in the codebase to keep in sync with the write-side object shape. */
-  val EmptyTruncationJson: String = """{"primaryAvailableRowCount":null,"reads":[]}"""
+  val EmptyTruncationJson: String = """{"primaryAvailableRowCount":null,"reads":[],"pagingStops":[]}"""
 
   private val truncationConsequenceSentence: String =
     "Results computed from this run — including any filter, sort, or aggregate — describe only " +

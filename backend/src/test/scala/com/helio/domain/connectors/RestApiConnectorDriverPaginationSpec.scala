@@ -280,7 +280,9 @@ class RestApiConnectorDriverPaginationSpec extends AnyWordSpec with Matchers wit
       cleanLog()
       val out = run(config("/noconfig", None, root = Some("items"))).toOption.get
       requests shouldBe Vector("/noconfig")
-      out shouldBe FetchOutcome(out.rows, truncated = false, availableRowCount = Some(2L))
+      // HEL-1901: a read with no pagination is a conclusive read that did not stop early (`Some(Clean)`), which is what
+      // clears a source warning after `pagination` is removed; every other field is unchanged.
+      out shouldBe FetchOutcome(out.rows, truncated = false, availableRowCount = Some(2L), pagingCheck = Some(PagingCheck.Clean))
       idsOf(out) shouldBe Vector(1, 2)
     }
   }

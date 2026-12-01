@@ -10,6 +10,7 @@ import { SortableTable, type SortableTableColumn } from "../../../shared/ui/Sort
 import { labelForKind } from "../utils/labelForKind";
 import type { DataSource, SourceReferenceSummary } from "../types/dataSource";
 import { summarizeSourceUsage } from "../utils/sourceReferences";
+import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBadge";
 import "./SourceListTable.css";
 
 interface Props {
@@ -156,6 +157,9 @@ export function SourceListTable({
                   <Link className="source-list-table__name" to={`/sources/${source.id}`}>
                     {source.name}
                   </Link>
+                  {source.type === "rest_api" && source.pagingWarning ? (
+                    <PagingStoppedEarlyBadge message={source.pagingWarning.message} />
+                  ) : null}
                 </td>
                 <td>
                   <StatusChip intent="neutral">{labelForKind(source.type)}</StatusChip>

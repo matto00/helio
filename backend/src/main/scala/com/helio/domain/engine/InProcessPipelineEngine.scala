@@ -2,7 +2,8 @@ package com.helio.domain.engine
 
 import com.helio.domain.ai.AiStepClient
 import com.helio.domain.connectors.{ConnectorResolveContext, RestApiConnectorDriver, SqlConnectorDriver}
-import com.helio.domain.model.{AssertionSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, PipelineExecutionContext, PipelineRootId, PipelineStep, PipelineStepId, PipelineStepKind, RestSource, SqlSource, TextSource, TruncatedRead, TruncationSink, WriteBackSink}
+import com.helio.domain.connectors.PagingCheck
+import com.helio.domain.model.{PagingObservation, PagingSink, AssertionSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, PipelineExecutionContext, PipelineRootId, PipelineStep, PipelineStepId, PipelineStepKind, RestSource, SqlSource, TextSource, TruncatedRead, TruncationSink, WriteBackSink}
 import com.helio.domain.steps.{CellWeight, JoinStep, LimitLabel, LookupStep, RowBudget, SecondaryInput, StepConfigError, StringBudget, UnionStep}
 import com.helio.infrastructure.persistence.pipelines.PipelineStepRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -13,6 +14,7 @@ import spray.json.JsObject
 
 import java.net.InetAddress
 import java.nio.charset.StandardCharsets
+import java.time.Instant
 import java.util.concurrent.ExecutionException
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success, Try}
@@ -63,7 +65,7 @@ object StepExecutionException {
 /** Per-read truncation stats (HEL-861, design D5) — `SourceReadStats(false, None)` for every
  *  uncapped kind (static/CSV/text/PDF/image), which is factually correct: those paths apply no
  *  cap. REST and SQL populate it from their `FetchOutcome`. */
-final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None)
+final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None)
 
 /** HEL-905 (design.md Decision 8): the Phase-1 graph invariant was violated by the given step
  *  tree, identified by the offending node's id string (`"root"` for the virtual pipeline root)
@@ -497,7 +499,7 @@ class InProcessPipelineEngine(
     var evaluatedIds: Set[NodeKey] = rootIds.map(rid => RootKey(rid): NodeKey).toSet ++ externalLanes.keys.map(sid => StepKey(sid): NodeKey)
     var counts: Map[String, Long] = Map.empty
 
-    val ctx = contextTransform(makeContext(dataSourceRepo, assertionSink, truncationSink, stepId => nodeOutcomes.get(StepKey(stepId)).map(_.rows), writeBackSink, ownerUserId))
+    val ctx = contextTransform(makeContext(dataSourceRepo, assertionSink, truncationSink, stepId => nodeOutcomes.get(StepKey(stepId)).map(_.rows), writeBackSink, ownerUserId, truncationSink.paging))
 
     rootFrames.foreach { case (rid, rows) => onNodeProgress(RootKey(rid), rows.size.toLong) }
 
@@ -680,7 +682,7 @@ class InProcessPipelineEngine(
   /** Load the initial rows for a pipeline's source data source, plus whether the read was
    *  truncated by `maxRunRows` and the true total when known (HEL-861, design D5). Static /
    *  CSV / text / PDF / image are uncapped and always report `SourceReadStats(false, None)`. */
-  def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository): Future[(Seq[Row], SourceReadStats)] = ds match {
+  def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository, pagingSink: PagingSink = PagingSink.discard): Future[(Seq[Row], SourceReadStats)] = ds match {
     case s: DatasetSource =>
       // HEL-1074: swapped off `readRawConfig`/`config` onto `dataset_rows` (Decision 9) --
       // `config` is cleared to `{}` for every migrated `dataset`-kind source.
@@ -822,12 +824,18 @@ class InProcessPipelineEngine(
         connector.fetch(r.config, maxRunRows, ConnectorResolveContext.Internal).flatMap {
           case Left(err)      => Future.failed(new IllegalArgumentException(err))
           case Right(outcome) =>
+            // HEL-1901: a conclusive read is observed (set or clear); an inconclusive one records nothing.
+            outcome.pagingCheck.foreach {
+              case PagingCheck.Clean         => pagingSink.record(PagingObservation(r.id, r.name, None, Instant.now()))
+              case PagingCheck.Stopped(stop) => pagingSink.record(PagingObservation(r.id, r.name, Some(stop), Instant.now()))
+              case PagingCheck.Inconclusive  => ()
+            }
             Future.successful {
               // HEL-1015 design D1/D6: classify over the FULL `outcome.rows` batch once, then
               // pass that same set to every row -- classifying over a subset would let this
               // consumer disagree with `SchemaInferenceEngine`, which infers over the same batch.
               val mapPaths = JsonFlattener.detectMapPaths(outcome.rows.collect { case o: JsObject => o })
-              (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, outcome.pagesFetched))
+              (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, outcome.pagesFetched, outcome.pagingCheck))
             }
         }
     case s: SqlSource =>
@@ -859,12 +867,13 @@ class InProcessPipelineEngine(
       truncationSink: TruncationSink,
       resolveLane: String => Option[Seq[Row]] = (_: String) => None,
       writeBackSink: WriteBackSink = new WriteBackSink,
-      ownerUserId: Option[String] = None
+      ownerUserId: Option[String] = None,
+      pagingSink: PagingSink = PagingSink.discard
   ): PipelineExecutionContext =
     PipelineExecutionContext(
       dataSourceRepo = dataSourceRepo,
       loadSource = (ds: DataSource) =>
-        loadRowsWithStats(ds, dataSourceRepo).map { case (rows, stats) =>
+        loadRowsWithStats(ds, dataSourceRepo, pagingSink).map { case (rows, stats) =>
           if (stats.truncated)
             truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched))
           rows

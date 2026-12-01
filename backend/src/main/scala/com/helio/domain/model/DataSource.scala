@@ -78,7 +78,9 @@ final case class RestSource(
     updatedAt: Instant,
     config: RestApiConfig,
     tag: Option[String] = None,
-    inferredSchema: Vector[SchemaField] = Vector.empty
+    inferredSchema: Vector[SchemaField] = Vector.empty,
+    // HEL-1901: set while the last conclusive paged read stopped early; never part of the user's configuration.
+    pagingWarning: Option[PagingWarning] = None
 ) extends DataSource {
   override val kind: String = "rest_api"
 }

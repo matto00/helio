@@ -165,6 +165,9 @@ class DatasetRowsReaderBehaviorPreservingSpec extends AnyWordSpec with Matchers 
         }
 
         val postDb = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(4))
+        // HEL-1901: `DataSourceRepository` now selects V151's two paging-warning columns, which this spec (pinned to V118)
+        // does not run; a bare `ALTER TABLE` keeps the repository usable for the reader-equivalence assertions below.
+        await(postDb.run(sqlu"ALTER TABLE data_sources ADD COLUMN paging_warning JSONB NULL, ADD COLUMN paging_observed_at TIMESTAMPTZ NULL"))
         try {
           val ctx  = new DbContext(postDb, postDb)
           val repo = new DataSourceRepository(ctx)
