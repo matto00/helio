@@ -1,0 +1,249 @@
+# HEL-1898 red-phase run (task 2.3): guard calls placed at final positions, DashboardWriteGuard.Enforced a no-op for the 3 new sites (the M1 stub). Production behaviour unchanged.
+# Specs: DashboardPatchFormGrantRaceSpec, DashboardWriteAccessParitySpec, V150DashboardWriteAccessMigrationSpec
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+14:53:05,370 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+
+[info] DashboardWriteAccessParitySpec:
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+14:53:07.722 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+14:53:07.728 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+14:53:07.782 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/beta-access/request will return 503 (email unconfigured): Missing required environment variable RESEND_API_KEY
+14:53:07.803 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:53:07.804 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:53:07.804 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:53:07.805 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] helio_dashboard_write_access
+[info] - should agree with DashboardWriteAccess.currentAction for the six states, on every connection *** FAILED ***
+[info]   org.postgresql.util.PSQLException: ERROR: function helio_dashboard_write_access(unknown, uuid) does not exist
+[info]   Hint: No function matches the given name and argument types. You might need to add explicit type casts.
+[info]   Position: 8
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+[info]   at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+[info]   at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+[info]   at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+[info]   at org.postgresql.jdbc.PgPreparedStatement.execute(PgPreparedStatement.java:183)
+[info]   at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+[info]   at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+[info]   at slick.jdbc.StatementInvoker.results(StatementInvoker.scala:44)
+[info]   ...
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+14:53:08,979 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+
+[info] DashboardPatchFormGrantRaceSpec:
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+14:53:12.276 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+14:53:12.283 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+14:53:12.370 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/beta-access/request will return 503 (email unconfigured): Missing required environment variable RESEND_API_KEY
+14:53:12.381 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:53:12.382 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:53:12.382 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:53:12.383 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] D7 PATCH dashboard with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"5e7cd90f-b23f-4991-8130-5b588b2847a4","layout":{"lg":[{"h":3,"panelId":"6c57aa82-8df0-4527-828c-7c23f62aec2e","w":4,"x":0,"y":0},{"h":3,"panelId":"ee5ffe64-2c12-41ba-ae5d-48017e43c105","w":4,"x":0,"y":3}],"md":[{"h":3,"panelId":"6c57aa82-8df0-4527-828c-7c23f62aec2e","w":4,"x":0,"y":0},{"h":3,"panelId":"ee5ffe64-2c12-41ba-ae5d-48017e43c105","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"6c57aa82-8df0-4527-828c-7c23f62aec2e","w":4,"x":0,"y":0},{"h":3,"panelId":"ee5ffe64-2c12-41ba-ae5d-48017e43c105","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"6c57aa82-8df0-4527-828c-7c23f62aec2e","w":4,"x":0,"y":0},{"h":3,"panelId":"ee5ffe64-2c12-41ba-ae5d-48017e43c105","w":4,"x":0,"y":3}]},"layoutVersion":0,"meta":{"createdAt":"2026-11-30T22:53:12.545399Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:13.726926Z"},"name":"renamed","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"879acd37-92c0-4d92-be78-2f0602c3c966","layout":{"lg":[{"h":3,"panelId":"d1a4d444-5121-4ea1-9820-ead60883de11","w":4,"x":0,"y":0},{"h":3,"panelId":"9d905244-e304-439b-a9a2-513e588562a6","w":4,"x":0,"y":3}],"md":[{"h":3,"panelId":"d1a4d444-5121-4ea1-9820-ead60883de11","w":4,"x":0,"y":0},{"h":3,"panelId":"9d905244-e304-439b-a9a2-513e588562a6","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"d1a4d444-5121-4ea1-9820-ead60883de11","w":4,"x":0,"y":0},{"h":3,"panelId":"9d905244-e304-439b-a9a2-513e588562a6","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"d1a4d444-5121-4ea1-9820-ead60883de11","w":4,"x":0,"y":0},{"h":3,"panelId":"9d905244-e304-439b-a9a2-513e588562a6","w":4,"x":0,"y":3}]},"layoutVersion":0,"meta":{"createdAt":"2026-11-30T22:53:13.852561Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:13.980860Z"},"name":"renamed","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 403 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"b0ddaf70-d48e-4d4a-8a25-e9a016676fed","layout":{"lg":[{"h":3,"panelId":"ef55d882-10f8-449f-84c4-4b29e30f9fc9","w":4,"x":0,"y":0},{"h":3,"panelId":"51d27fb7-e415-4da7-b199-f3afb673d689","w":4,"x":0,"y":3}],"md":[{"h":3,"panelId":"ef55d882-10f8-449f-84c4-4b29e30f9fc9","w":4,"x":0,"y":0},{"h":3,"panelId":"51d27fb7-e415-4da7-b199-f3afb673d689","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"ef55d882-10f8-449f-84c4-4b29e30f9fc9","w":4,"x":0,"y":0},{"h":3,"panelId":"51d27fb7-e415-4da7-b199-f3afb673d689","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"ef55d882-10f8-449f-84c4-4b29e30f9fc9","w":4,"x":0,"y":0},{"h":3,"panelId":"51d27fb7-e415-4da7-b199-f3afb673d689","w":4,"x":0,"y":3}]},"layoutVersion":0,"meta":{"createdAt":"2026-11-30T22:53:13.996319Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:14.134481Z"},"name":"renamed","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] D7 update alias with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"9aa36ce8-eacf-4fc2-a2b1-7881ba2305f9","layout":{"lg":[{"h":3,"panelId":"1eaeb645-771c-42c7-a9b5-e79a67409c71","w":4,"x":0,"y":0},{"h":3,"panelId":"38cb5de8-b493-4564-9ec3-dc8ac853e4ed","w":4,"x":0,"y":3}],"md":[{"h":3,"panelId":"1eaeb645-771c-42c7-a9b5-e79a67409c71","w":4,"x":0,"y":0},{"h":3,"panelId":"38cb5de8-b493-4564-9ec3-dc8ac853e4ed","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"1eaeb645-771c-42c7-a9b5-e79a67409c71","w":4,"x":0,"y":0},{"h":3,"panelId":"38cb5de8-b493-4564-9ec3-dc8ac853e4ed","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"1eaeb645-771c-42c7-a9b5-e79a67409c71","w":4,"x":0,"y":0},{"h":3,"panelId":"38cb5de8-b493-4564-9ec3-dc8ac853e4ed","w":4,"x":0,"y":3}]},"layoutVersion":0,"meta":{"createdAt":"2026-11-30T22:53:14.157925Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:14.246152Z"},"name":"renamed","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"cf1e2b5f-40f2-4c34-b8b9-5ac1f601eabf","layout":{"lg":[{"h":3,"panelId":"0ee58338-f058-4ec0-93cf-cc87e7f5786d","w":4,"x":0,"y":0},{"h":3,"panelId":"e47dd02a-232d-4d91-bafc-5118d3ac1bf2","w":4,"x":0,"y":3}],"md":[{"h":3,"panelId":"0ee58338-f058-4ec0-93cf-cc87e7f5786d","w":4,"x":0,"y":0},{"h":3,"panelId":"e47dd02a-232d-4d91-bafc-5118d3ac1bf2","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"0ee58338-f058-4ec0-93cf-cc87e7f5786d","w":4,"x":0,"y":0},{"h":3,"panelId":"e47dd02a-232d-4d91-bafc-5118d3ac1bf2","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"0ee58338-f058-4ec0-93cf-cc87e7f5786d","w":4,"x":0,"y":0},{"h":3,"panelId":"e47dd02a-232d-4d91-bafc-5118d3ac1bf2","w":4,"x":0,"y":3}]},"layoutVersion":0,"meta":{"createdAt":"2026-11-30T22:53:14.261Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:14.398174Z"},"name":"renamed","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 403 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"15186bf0-165b-4e2c-a167-97dc41aa9d5c","layout":{"lg":[{"h":3,"panelId":"cbf05110-87f6-47d0-9345-b74c2af15902","w":4,"x":0,"y":0},{"h":3,"panelId":"87808460-ee4f-49e5-b31d-d5a2e824a5f4","w":4,"x":0,"y":3}],"md":[{"h":3,"panelId":"cbf05110-87f6-47d0-9345-b74c2af15902","w":4,"x":0,"y":0},{"h":3,"panelId":"87808460-ee4f-49e5-b31d-d5a2e824a5f4","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"cbf05110-87f6-47d0-9345-b74c2af15902","w":4,"x":0,"y":0},{"h":3,"panelId":"87808460-ee4f-49e5-b31d-d5a2e824a5f4","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"cbf05110-87f6-47d0-9345-b74c2af15902","w":4,"x":0,"y":0},{"h":3,"panelId":"87808460-ee4f-49e5-b31d-d5a2e824a5f4","w":4,"x":0,"y":3}]},"layoutVersion":0,"meta":{"createdAt":"2026-11-30T22:53:14.409251Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:14.483210Z"},"name":"renamed","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] D8 auto-layout with the grant changing between admission and write
+[info] - should refuse a revoked editor with the route's 404 and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"03f0d782-2372-47ef-9423-a29bc0a3f462","layout":{"lg":[{"h":3,"panelId":"4c19ce69-564b-40f2-95c2-19c80415af77","w":4,"x":0,"y":3},{"h":4,"panelId":"3a9806ab-0188-42be-9641-d71099211316","w":6,"x":0,"y":6}],"md":[{"h":3,"panelId":"3a9806ab-0188-42be-9641-d71099211316","w":4,"x":0,"y":0},{"h":3,"panelId":"4c19ce69-564b-40f2-95c2-19c80415af77","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"3a9806ab-0188-42be-9641-d71099211316","w":4,"x":0,"y":0},{"h":3,"panelId":"4c19ce69-564b-40f2-95c2-19c80415af77","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"3a9806ab-0188-42be-9641-d71099211316","w":4,"x":0,"y":0},{"h":3,"panelId":"4c19ce69-564b-40f2-95c2-19c80415af77","w":4,"x":0,"y":3}]},"layoutVersion":1,"meta":{"createdAt":"2026-11-30T22:53:14.491914Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:14.681743Z"},"name":"d","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"88f308b2-9c38-4dee-bfe3-980d22d0068a","layout":{"lg":[{"h":3,"panelId":"35e7220f-41bf-4ac9-9cae-2511e5f9c74b","w":4,"x":0,"y":3},{"h":4,"panelId":"bbb358c5-9668-4c24-941d-7b05e387b59b","w":6,"x":0,"y":6}],"md":[{"h":3,"panelId":"bbb358c5-9668-4c24-941d-7b05e387b59b","w":4,"x":0,"y":0},{"h":3,"panelId":"35e7220f-41bf-4ac9-9cae-2511e5f9c74b","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"bbb358c5-9668-4c24-941d-7b05e387b59b","w":4,"x":0,"y":0},{"h":3,"panelId":"35e7220f-41bf-4ac9-9cae-2511e5f9c74b","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"bbb358c5-9668-4c24-941d-7b05e387b59b","w":4,"x":0,"y":0},{"h":3,"panelId":"35e7220f-41bf-4ac9-9cae-2511e5f9c74b","w":4,"x":0,"y":3}]},"layoutVersion":1,"meta":{"createdAt":"2026-11-30T22:53:14.704361Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:14.813541Z"},"name":"d","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 403 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"fef8445e-2789-482f-9c35-034157157fb0","layout":{"lg":[{"h":3,"panelId":"3b747642-a4ce-4242-b09a-67acf22593ba","w":4,"x":0,"y":3},{"h":4,"panelId":"dd3a98cc-29e6-48e2-bacf-93768675ea5b","w":6,"x":0,"y":6}],"md":[{"h":3,"panelId":"dd3a98cc-29e6-48e2-bacf-93768675ea5b","w":4,"x":0,"y":0},{"h":3,"panelId":"3b747642-a4ce-4242-b09a-67acf22593ba","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"dd3a98cc-29e6-48e2-bacf-93768675ea5b","w":4,"x":0,"y":0},{"h":3,"panelId":"3b747642-a4ce-4242-b09a-67acf22593ba","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"dd3a98cc-29e6-48e2-bacf-93768675ea5b","w":4,"x":0,"y":0},{"h":3,"panelId":"3b747642-a4ce-4242-b09a-67acf22593ba","w":4,"x":0,"y":3}]},"layoutVersion":1,"meta":{"createdAt":"2026-11-30T22:53:14.825696Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:14.916693Z"},"name":"d","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:35)
+[info] D7 layout write whose first compare-and-set misses
+[info] - should re-run the grant check on the retry attempt, refuse it and leave the racer's layout stored *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"ead7ec55-b74e-494f-b936-900723fbb236","layout":{"lg":[{"h":3,"panelId":"43381540-3d3b-4679-8ee3-1908086cfd6f","w":6,"x":0,"y":0},{"h":3,"panelId":"b3bc3556-bc0f-4c4b-aca9-adf017df587b","w":6,"x":6,"y":0}],"md":[{"h":3,"panelId":"43381540-3d3b-4679-8ee3-1908086cfd6f","w":4,"x":0,"y":0},{"h":3,"panelId":"b3bc3556-bc0f-4c4b-aca9-adf017df587b","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"43381540-3d3b-4679-8ee3-1908086cfd6f","w":4,"x":0,"y":0},{"h":3,"panelId":"b3bc3556-bc0f-4c4b-aca9-adf017df587b","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"43381540-3d3b-4679-8ee3-1908086cfd6f","w":4,"x":0,"y":0},{"h":3,"panelId":"b3bc3556-bc0f-4c4b-aca9-adf017df587b","w":4,"x":0,"y":3}]},"layoutVersion":2,"meta":{"createdAt":"2026-11-30T22:53:14.929229Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:15.061119Z"},"name":"d","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:82)
+[info] D8 layout write whose first compare-and-set misses
+[info] - should re-run the grant check on the retry attempt, refuse it and leave the racer's layout stored *** FAILED ***
+[info]   {"appearance":{"background":"transparent","gridBackground":"transparent"},"id":"bd882bac-8c35-4f9c-885f-2701265959c7","layout":{"lg":[{"h":3,"panelId":"94030309-fa8d-4bad-b4c2-d2be1de19331","w":4,"x":4,"y":0},{"h":4,"panelId":"2f59b25d-50ec-442a-8050-72f1dad10740","w":6,"x":0,"y":3}],"md":[{"h":3,"panelId":"2f59b25d-50ec-442a-8050-72f1dad10740","w":4,"x":0,"y":0},{"h":3,"panelId":"94030309-fa8d-4bad-b4c2-d2be1de19331","w":4,"x":0,"y":3}],"sm":[{"h":3,"panelId":"2f59b25d-50ec-442a-8050-72f1dad10740","w":4,"x":0,"y":0},{"h":3,"panelId":"94030309-fa8d-4bad-b4c2-d2be1de19331","w":4,"x":0,"y":3}],"xs":[{"h":3,"panelId":"2f59b25d-50ec-442a-8050-72f1dad10740","w":4,"x":0,"y":0},{"h":3,"panelId":"94030309-fa8d-4bad-b4c2-d2be1de19331","w":4,"x":0,"y":3}]},"layoutVersion":2,"meta":{"createdAt":"2026-11-30T22:53:15.081534Z","createdBy":"u","lastUpdated":"2026-11-30T22:53:15.201097Z"},"name":"d","ownerId":"00000000-0000-0000-0000-0000000000b1"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:82)
+[info] D9 JSON submit with the grant changing between admission and append
+[info] - should refuse a revoked editor with 404 Panel not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"ce1a6951-216d-48b1-82e7-d137478f0719","updatedAt":"2026-11-30T22:53:15.363339Z"}],"updatedAt":"2026-11-30T22:53:15.363339Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"a361674e-51db-4458-bb4f-1b4201ecbcc6","updatedAt":"2026-11-30T22:53:15.531168Z"}],"updatedAt":"2026-11-30T22:53:15.531168Z"} 201 was not equal to 403 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"93cfe246-5a85-4453-bbff-a517aa3b3b59","updatedAt":"2026-11-30T22:53:15.625083Z"}],"updatedAt":"2026-11-30T22:53:15.625083Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse a revoked second editor on an editor-owned form under row security *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"75e3d1ce-fcf8-4288-b1e2-b20d99317f16","updatedAt":"2026-11-30T22:53:15.705296Z"}],"updatedAt":"2026-11-30T22:53:15.705296Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 JSON submit by the dashboard owner racing a dashboard delete
+[info] - should answer 404 Panel not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"ec7520bb-6b65-4d20-8bf0-3e07f8fabc27","seq":0,"updatedAt":"2026-11-30T22:53:15.793108Z"}],"updatedAt":"2026-11-30T22:53:15.793108Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 JSON submit by an editor racing a dashboard delete
+[info] - should answer 404 Panel not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"03bed227-35c5-477e-886d-d9c6aedc88fc","updatedAt":"2026-11-30T22:53:15.887714Z"}],"updatedAt":"2026-11-30T22:53:15.887714Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 keyed submit with the grant changing between admission and append
+[info] - should refuse a revoked editor with 404 Panel not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"a1fb7769-270b-4975-9d51-a11677fe1c1d","updatedAt":"2026-11-30T22:53:15.972850Z"}],"updatedAt":"2026-11-30T22:53:15.972850Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"838cc8df-9551-4ffb-b70e-f306e3631ed9","updatedAt":"2026-11-30T22:53:16.064294Z"}],"updatedAt":"2026-11-30T22:53:16.064294Z"} 201 was not equal to 403 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"3e49121f-3bcc-4f03-a3d0-8f5b0549d790","updatedAt":"2026-11-30T22:53:16.146349Z"}],"updatedAt":"2026-11-30T22:53:16.146349Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse a revoked second editor on an editor-owned form under row security *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"997346e5-83b3-4cb5-847a-2a7b471b029b","updatedAt":"2026-11-30T22:53:16.253616Z"}],"updatedAt":"2026-11-30T22:53:16.253616Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 keyed submit by the dashboard owner racing a dashboard delete
+14:53:16.371 ERROR [com-helio-services-panels-DashboardPatchFormGrantRaceSpec-pekko.actor.default-dispatcher-4] c.h.api.http.TopLevelErrorHandlers$ - Unhandled exception evaluating POST http://example.com/api/panels/1fcd2842-d1ef-41cb-a41e-614641fca6bb/submit
+org.postgresql.util.PSQLException: ERROR: insert or update on table "dataset_rows" violates foreign key constraint "dataset_rows_submit_panel_id_fkey"
+  Detail: Key is not present in table "panels".
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.execute(PgPreparedStatement.java:183)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at slick.jdbc.StatementInvoker.results(StatementInvoker.scala:44)
+	at slick.jdbc.StatementInvoker.iteratorTo(StatementInvoker.scala:26)
+	at slick.jdbc.Invoker.first(Invoker.scala:32)
+	at slick.jdbc.Invoker.first$(Invoker.scala:31)
+	at slick.jdbc.StatementInvoker.first(StatementInvoker.scala:19)
+	at slick.jdbc.StreamingInvokerAction$HeadAction.run(StreamingInvokerAction.scala:56)
+	at slick.jdbc.StreamingInvokerAction$HeadAction.run(StreamingInvokerAction.scala:53)
+	at slick.basic.BasicBackend$BasicDatabaseDef.liftedTree1$1(BasicBackend.scala:323)
+	at slick.basic.BasicBackend$BasicDatabaseDef.$anonfun$runSynchronousDatabaseAction$2(BasicBackend.scala:323)
+	at slick.basic.BasicBackend$BasicDatabaseDef.$anonfun$runSynchronousDatabaseAction$2$adapted(BasicBackend.scala:318)
+	at slick.util.AsyncExecutor$$anon$1$$anon$2.runAndCleanUp(AsyncExecutor.scala:187)
+	at slick.util.AsyncExecutor$$anon$1$$anon$2.run(AsyncExecutor.scala:196)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[info] - should answer 404 Panel not found and write nothing *** FAILED ***
+[info]   {"message":"Internal server error"} 500 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 keyed submit by an editor racing a dashboard delete
+14:53:16.455 ERROR [com-helio-services-panels-DashboardPatchFormGrantRaceSpec-pekko.actor.default-dispatcher-4] c.h.api.http.TopLevelErrorHandlers$ - Unhandled exception evaluating POST http://example.com/api/panels/0ceeae7a-dd5f-4a58-8426-46e26000d2c3/submit
+org.postgresql.util.PSQLException: ERROR: insert or update on table "dataset_rows" violates foreign key constraint "dataset_rows_submit_panel_id_fkey"
+  Detail: Key is not present in table "panels".
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.execute(PgPreparedStatement.java:183)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at slick.jdbc.StatementInvoker.results(StatementInvoker.scala:44)
+	at slick.jdbc.StatementInvoker.iteratorTo(StatementInvoker.scala:26)
+	at slick.jdbc.Invoker.first(Invoker.scala:32)
+	at slick.jdbc.Invoker.first$(Invoker.scala:31)
+	at slick.jdbc.StatementInvoker.first(StatementInvoker.scala:19)
+	at slick.jdbc.StreamingInvokerAction$HeadAction.run(StreamingInvokerAction.scala:56)
+	at slick.jdbc.StreamingInvokerAction$HeadAction.run(StreamingInvokerAction.scala:53)
+	at slick.basic.BasicBackend$BasicDatabaseDef.liftedTree1$1(BasicBackend.scala:323)
+	at slick.basic.BasicBackend$BasicDatabaseDef.$anonfun$runSynchronousDatabaseAction$2(BasicBackend.scala:323)
+	at slick.basic.BasicBackend$BasicDatabaseDef.$anonfun$runSynchronousDatabaseAction$2$adapted(BasicBackend.scala:318)
+	at slick.util.AsyncExecutor$$anon$1$$anon$2.runAndCleanUp(AsyncExecutor.scala:187)
+	at slick.util.AsyncExecutor$$anon$1$$anon$2.run(AsyncExecutor.scala:196)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[info] - should answer 404 Panel not found and write nothing *** FAILED ***
+[info]   {"message":"Internal server error"} 500 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 file submit with the grant changing between admission and append
+[info] - should refuse a revoked editor with 404 Panel not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"cc139515-8bdb-4d5a-88c2-75fa21d88979","updatedAt":"2026-11-30T22:53:16.600900Z"}],"updatedAt":"2026-11-30T22:53:16.600900Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse an editor downgraded to viewer with 403 view-only and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"4c54c94a-04dd-42a9-bfd1-acf80c9e4d1d","updatedAt":"2026-11-30T22:53:16.670412Z"}],"updatedAt":"2026-11-30T22:53:16.670412Z"} 201 was not equal to 403 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse a revoked editor on a public dashboard with 404 Dashboard not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"6beb318d-970f-4030-9eb7-d8a3eebec738","updatedAt":"2026-11-30T22:53:16.738146Z"}],"updatedAt":"2026-11-30T22:53:16.738146Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] - should refuse a revoked second editor on an editor-owned form under row security *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"5b4fa994-5dcc-495d-841c-7ead0bcbea55","updatedAt":"2026-11-30T22:53:16.802960Z"}],"updatedAt":"2026-11-30T22:53:16.802960Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 file submit by the dashboard owner racing a dashboard delete
+[info] - should answer 404 Panel not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"72033dc1-cb10-433e-a126-008ecc8fcd26","seq":0,"updatedAt":"2026-11-30T22:53:16.866956Z"}],"updatedAt":"2026-11-30T22:53:16.866956Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 file submit by an editor racing a dashboard delete
+[info] - should answer 404 Panel not found and write nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"e821cb38-2abb-4490-a2a4-b875f2481a20","updatedAt":"2026-11-30T22:53:16.934372Z"}],"updatedAt":"2026-11-30T22:53:16.934372Z"} 201 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:110)
+[info] D9 keyed resend whose grant is revoked between admission and append
+[info] - should be refused, not answered with the original row's replay, appending nothing *** FAILED ***
+[info]   {"deniedPipelines":[],"rows":[{"id":"fd3b4d13-3859-48e0-b954-045e3061f9c1","updatedAt":"2026-11-30T22:53:16.999159Z"}],"updatedAt":"2026-11-30T22:53:16.999159Z"} 200 was not equal to 404 (DashboardPatchFormGrantRaceSpec.scala:176)
+[info] a form submit that is not raced
+[info] - should still store its object and leave it (so the object-removal assertions above can fail)
+[info] a patch-set dashboard update by an editor
+[info] - should land when the grant is unchanged (GUARD: so the refusal below can fail)
+[info] - should be refused with nothing written when the grant is revoked at the guard, and record the outcome *** FAILED ***
+[info]   Vector("panel 2566b67f-a884-4c01-8ae7-e77f33b1ec81|t-2566b67f-a884-4c01-8ae7-e77f33b1ec81|{"color": "inherit", "background": "transparent", "transparency": 0.0}|c-2566b67f-a884-4c01-8ae7-e77f33b1ec81|2026-11-30 14:53:17.517185-08", "panel a1291e4f-77a8-45aa-8c03-d504f8746ec8|t-a1291e4f-77a8-45aa-8c03-d504f8746ec8|{"color": "inherit", "background": "transparent", "transparency": 0.0}|c-a1291e4f-77a8-45aa-8c03-d504f8746ec8|2026-11-30 14:53:17.516989-08", "dashboard viaPatchSet|{"background": "transparent", "gridBackground": "transparent"}|{"lg": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}], "md": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}], "sm": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}], "xs": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}]}|0|2026-11-30 14:53:17.561942-08") was not equal to Vector("panel 2566b67f-a884-4c01-8ae7-e77f33b1ec81|t-2566b67f-a884-4c01-8ae7-e77f33b1ec81|{"color": "inherit", "background": "transparent", "transparency": 0.0}|c-2566b67f-a884-4c01-8ae7-e77f33b1ec81|2026-11-30 14:53:17.517185-08", "panel a1291e4f-77a8-45aa-8c03-d504f8746ec8|t-a1291e4f-77a8-45aa-8c03-d504f8746ec8|{"color": "inherit", "background": "transparent", "transparency": 0.0}|c-a1291e4f-77a8-45aa-8c03-d504f8746ec8|2026-11-30 14:53:17.516989-08", "dashboard d|{"background": "transparent", "gridBackground": "transparent"}|{"lg": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}], "md": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}], "sm": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}], "xs": [{"h": 3, "w": 4, "x": 0, "y": 0, "panelId": "a1291e4f-77a8-45aa-8c03-d504f8746ec8"}, {"h": 3, "w": 4, "x": 0, "y": 3, "panelId": "2566b67f-a884-4c01-8ae7-e77f33b1ec81"}]}|0|2026-11-30 14:53:17.516758-08") (DashboardPatchFormGrantRaceSpec.scala:213)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] V150DashboardWriteAccessMigrationSpec:
+[info] V150 applied as a non-superuser role that owns the schema
+14:53:18,281 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+[info] - should create helio_dashboard_write_access as a SECURITY DEFINER function owned by helio_privileged with row security off, executable by the migrating role only *** FAILED ***
+[info]   org.postgresql.util.PSQLException: ResultSet not positioned properly, perhaps you need to call next.
+[info]   at org.postgresql.jdbc.PgResultSet.getRawValue(PgResultSet.java:3423)
+[info]   at org.postgresql.jdbc.PgResultSet.getString(PgResultSet.java:2415)
+[info]   at com.helio.infrastructure.persistence.V150DashboardWriteAccessMigrationSpec.scalar(V150DashboardWriteAccessMigrationSpec.scala:44)
+[info]   at com.helio.infrastructure.persistence.V150DashboardWriteAccessMigrationSpec.$anonfun$new$3(V150DashboardWriteAccessMigrationSpec.scala:53)
+[info]   at com.helio.infrastructure.persistence.V150DashboardWriteAccessMigrationSpec.withDb(V150DashboardWriteAccessMigrationSpec.scala:34)
+[info]   at com.helio.infrastructure.persistence.V150DashboardWriteAccessMigrationSpec.$anonfun$new$2(V150DashboardWriteAccessMigrationSpec.scala:50)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+[info] - should answer a grant the calling role cannot see under RLS, for every state *** FAILED ***
+[info]   org.postgresql.util.PSQLException: ERROR: function helio_dashboard_write_access(unknown, uuid) does not exist
+[info]   Hint: No function matches the given name and argument types. You might need to add explicit type casts.
+[info]   Position: 8
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+[info]   at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+[info]   at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+[info]   at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+[info]   at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+[info]   at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+[info]   at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+[info]   at org.postgresql.jdbc.PgStatement.executeQuery(PgStatement.java:282)
+[info]   at com.helio.infrastructure.persistence.V150DashboardWriteAccessMigrationSpec.scalar(V150DashboardWriteAccessMigrationSpec.scala:44)
+[info]   ...
+[info] [hel1468-guard] ScalaTest summary: failed=34 aborted=0 unreadable=0
+[info] Run completed in 16 seconds, 511 milliseconds.
+[info] Total number of tests run: 36
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 2, failed 34, canceled 0, ignored 0, pending 0
+[info] *** 34 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.infrastructure.persistence.V150DashboardWriteAccessMigrationSpec
+[error] 	com.helio.services.panels.DashboardWriteAccessParitySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 18 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+exit=1

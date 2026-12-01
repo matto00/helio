@@ -108,6 +108,16 @@ class DatasetWriteSubmitLatencySpec
     UserId(id)
   }
 
+  /** HEL-1898: the append re-checks the submitter's dashboard grant, so the submit names a real dashboard the submitter owns. */
+  private def seedDashboardOwnedBy(owner: UserId): DashboardId = {
+    import PostgresProfile.api._
+    val id = UUID.randomUUID().toString
+    await(db.run(sqlu"""INSERT INTO dashboards (id, name, created_by, created_at, last_updated, appearance, layout, owner_id)
+                        VALUES ($id, 'd', ${owner.value}, now(), now(), '{"background":"transparent","gridBackground":"transparent"}',
+                                '{"lg":[],"md":[],"sm":[],"xs":[]}', ${owner.value}::uuid)"""))
+    DashboardId(id)
+  }
+
   private def seedDataset(owner: AuthenticatedUser, service: DataSourceService): DataSourceId = {
     val req = StaticDataSourceRequest(
       name = "latency-src", `type` = "dataset",
@@ -166,9 +176,10 @@ class DatasetWriteSubmitLatencySpec
     val user  = AuthenticatedUser(owner)
     val ds    = seedDataset(user, service)
     val ai    = seedFiveDownstreamPipelines(owner, ds)
+    val dash  = seedDashboardOwnedBy(owner)
     val write: () => Vector[EvaluatedPipeline.Denied] = kind match {
       case "appendFormRow" =>
-        () => await(service.appendFormRow(ds, build, PanelId(UUID.randomUUID().toString), user, user.id))
+        () => await(service.appendFormRow(ds, build, PanelId(UUID.randomUUID().toString), dash, user, user.id))
           .getOrElse(fail("expected Right")).deniedPipelines
       case "replaceRows" =>
         var i = 0

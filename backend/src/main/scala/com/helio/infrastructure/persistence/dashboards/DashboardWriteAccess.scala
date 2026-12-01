@@ -56,6 +56,26 @@ object DashboardWriteAccess {
     }
   }
 
+  /** HEL-1898: the same answer as [[currentAction]] through `helio_dashboard_write_access` (V150), a SECURITY DEFINER
+   *  function that reads with row security off. For a write that runs on the app pool as ANOTHER user (a dashboard field
+   *  write as the dashboard's owner, a form submit as the form's owner), where a plain read could not see a third user's
+   *  grant. `DashboardWriteAccessParitySpec` keeps the two implementations in step. */
+  def currentActionDefiner(dashboardId: String, userId: String)(implicit ec: ExecutionContext): DBIO[DashboardAccess] =
+    sql"SELECT helio_dashboard_write_access($dashboardId, $userId::uuid)".as[String].head.map {
+      case "owner"            => DashboardAccess.Owner
+      case "editor"           => DashboardAccess.Editor
+      case "viewer"           => DashboardAccess.Viewer
+      case "no_access_public" => DashboardAccess.NoAccessPublic
+      case "no_access"        => DashboardAccess.NoAccess
+      case "gone"             => DashboardAccess.DashboardGone
+      case other              => throw new IllegalStateException(s"helio_dashboard_write_access returned an unknown answer: $other")
+    }
+
+  /** [[requireAction]] over [[currentActionDefiner]]. */
+  def requireActionDefiner(dashboardId: String, actor: AuthenticatedUser)(implicit ec: ExecutionContext): DBIO[Unit] =
+    currentActionDefiner(dashboardId, actor.id.value).flatMap(a =>
+      if (a.mayWrite) DBIO.successful(()) else DBIO.failed(DashboardWriteAccessRevoked(a)))
+
   /** Fails the transaction with [[DashboardWriteAccessRevoked]] unless `actor` may still write `dashboardId`. */
   def requireAction(dashboardId: String, actor: AuthenticatedUser)(implicit ec: ExecutionContext): DBIO[Unit] =
     currentAction(dashboardId, actor.id.value).flatMap(a =>

@@ -2,11 +2,11 @@ package com.helio.services.panels
 
 import com.helio.services.auth.AccessChecker
 import com.helio.services.ServiceError
-import com.helio.services.dashboards.DashboardAccessMessages
+import com.helio.services.dashboards.{DashboardAccessMessages, DashboardWriteRefusal}
 import com.helio.services.audit.AuditService
 import com.helio.api.protocols.dashboards.AutoLayoutRequest
 import com.helio.domain.model.{AuthenticatedUser, Dashboard, DashboardId, DashboardLayout, DashboardLayoutItem, PanelId, Page, ResourceAccess}
-import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteResult, LayoutCas}
+import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteResult, DashboardWriteSite, LayoutCas}
 import com.helio.services.panels.LayoutCasRetry.Attempt
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.services.panels.PanelPacker.PackInput
@@ -100,12 +100,13 @@ final class AutoLayoutService(
           case Left(err) => Future.successful(Attempt.Finished(Left(err)))
           case Right(updated) =>
             val cas = LayoutCas(read.layoutVersion, updated.layout)
-            dashboardRepo.writeFields(dashboardId, read.ownerId, Some(cas), None, None, updated.meta.lastUpdated).map {
+            dashboardRepo.writeFields(dashboardId, read.ownerId, Some(cas), None, None, updated.meta.lastUpdated, user, DashboardWriteSite.AutoLayout).map {
               case DashboardWriteResult.Written(d) =>
                 // HEL-477 design.md Decision 9: reuses dashboard.update — layout is a dashboard-owned field.
                 audit("dashboard.update", Some(dashboardId.value), user)
                 Attempt.Finished(Right(d))
               case DashboardWriteResult.NotFound       => Attempt.Finished(Left(ServiceError.NotFound("Dashboard not found")))
+              case DashboardWriteResult.AccessRefused(a) => Attempt.Finished(Left(DashboardWriteRefusal(a, "Dashboard not found")))
               case DashboardWriteResult.LayoutMoved(d) => Attempt.Moved(d)
             }
         }

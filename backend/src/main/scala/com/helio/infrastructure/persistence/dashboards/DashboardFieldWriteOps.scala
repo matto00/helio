@@ -14,6 +14,8 @@ sealed trait DashboardWriteResult
 object DashboardWriteResult {
   final case class Written(dashboard: Dashboard)    extends DashboardWriteResult
   case object NotFound                              extends DashboardWriteResult
+  /** HEL-1898: the in-transaction grant re-check found `actor` no longer the owner or an editor; nothing was written. */
+  final case class AccessRefused(access: DashboardAccess) extends DashboardWriteResult
   /** The layout version moved since the caller read it; nothing was written. `current` is the row as it is now. */
   final case class LayoutMoved(current: Dashboard)  extends DashboardWriteResult
 }
@@ -35,7 +37,9 @@ trait DashboardFieldWriteOps { self: DashboardRepository =>
       layout: Option[LayoutCas],
       name: Option[String],
       appearance: Option[DashboardAppearance],
-      now: Instant
+      now: Instant,
+      actor: AuthenticatedUser,
+      site: DashboardWriteSite
   ): Future[DashboardWriteResult] = {
     val row = table.filter(_.id === id.value)
 
@@ -47,15 +51,19 @@ trait DashboardFieldWriteOps { self: DashboardRepository =>
         .map(r => (r.layout, r.lastUpdated)).update((cas.next, now))
     }
 
-    val action: DBIO[DashboardWriteResult] = layoutStep.flatMap { layoutRows =>
+    val body: DBIO[DashboardWriteResult] = layoutStep.flatMap { layoutRows =>
       if (layout.isDefined && layoutRows == 0) readBack(DashboardWriteResult.LayoutMoved(_))
       else {
         val renameStep     = name.fold[DBIO[Int]](DBIO.successful(1))(n => row.map(r => (r.name, r.lastUpdated)).update((n, now)))
         val appearanceStep = appearance.fold[DBIO[Int]](DBIO.successful(1))(a => row.map(r => (r.appearance, r.lastUpdated)).update((a, now)))
         renameStep.andThen(appearanceStep).andThen(readBack(DashboardWriteResult.Written(_)))
       }
-    }.transactionally
+    }
 
-    ctx.withUserContext(ownerId.value)(action)
+    // HEL-1898: the guard is the FIRST statement of every attempt's transaction (before the CAS), after `withUserContext`'s
+    // `SET LOCAL`. A refusal rolls the transaction back; it is turned into a value here, outside the transaction.
+    val action: DBIO[DashboardWriteResult] = guard.require(site, id.value, actor).andThen(body).transactionally
+
+    ctx.withUserContext(ownerId.value)(action).recover { case DashboardWriteAccessRevoked(access) => DashboardWriteResult.AccessRefused(access) }
   }
 }

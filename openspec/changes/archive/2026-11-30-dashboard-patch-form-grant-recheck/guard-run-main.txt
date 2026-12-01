@@ -1,0 +1,103 @@
+# HEL-1898 GUARD run, green on unmodified production code (main e9969629a), DashboardPatchFormGuardRoutesSpec
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[info] compiling 68 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:243:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:177:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/recheck-dashboard-grant-patch-form/HEL-1898/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] 2 deprecations (since 1.1.0)
+[warn] 5 deprecations (since Akka HTTP 10.1.11)
+[warn] 7 deprecations in total; re-run with -deprecation for details
+[warn] 8 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+14:46:49,128 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+
+[info] DashboardPatchFormGuardRoutesSpec:
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+14:46:52.400 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+14:46:52.405 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+14:46:52.448 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/beta-access/request will return 503 (email unconfigured): Missing required environment variable RESEND_API_KEY
+14:46:52.460 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:46:52.461 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:46:52.461 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+14:46:52.462 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] GUARD D7 PATCH dashboard
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D7 update alias
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D8 auto-layout
+[info] - should let the owner write
+[info] - should let an unchanged editor write
+[info] - should answer the route's 404 to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D9 JSON submit
+[info] - should let the dashboard owner submit a form they own
+[info] - should let an unchanged editor submit a form the owner owns
+[info] - should let a second editor submit a form an editor owns (row security enforced)
+[info] - should answer 404 Panel not found to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D9 keyed submit
+[info] - should let the dashboard owner submit a form they own
+[info] - should let an unchanged editor submit a form the owner owns
+[info] - should let a second editor submit a form an editor owns (row security enforced)
+[info] - should answer 404 Panel not found to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D9 file submit
+[info] - should let the dashboard owner submit a form they own
+[info] - should let an unchanged editor submit a form the owner owns
+[info] - should let a second editor submit a form an editor owns (row security enforced)
+[info] - should answer 404 Panel not found to an editor revoked first, writing nothing
+[info] - should answer 403 view-only to an editor downgraded first, writing nothing
+[info] - should answer 404 Dashboard not found to an editor revoked first on a public dashboard, writing nothing
+[info] GUARD D9 submit side effects
+[info] - should arm the auto-run debounce row and audit the append on a landed submit (so the race specs' zero assertions can fail)
+[info] GUARD D9 keyed resend
+[info] - should answer the replay 200 to an unchanged editor
+[info] - should answer admission's 404 Panel not found to a resend after a COMMITTED revoke, appending nothing
+[info] GUARD D9 submit racing a dashboard delete, committed first
+[info] - should answer 404 Panel not found (the panel is gone with its dashboard)
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 17 seconds, 119 milliseconds.
+[info] Total number of tests run: 37
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 37, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 18 s, cache 90%, 27 disk cache hits, 3 onsite tasks
+exit=0

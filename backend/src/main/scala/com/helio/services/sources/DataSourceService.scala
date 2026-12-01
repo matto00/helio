@@ -2,6 +2,7 @@ package com.helio.services.sources
 
 import com.helio.services.{FormSubmitError, ServiceError}
 import com.helio.services.audit.AuditService
+import com.helio.services.dashboards.DashboardWriteRefusal
 import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.stream.Materializer
@@ -868,20 +869,22 @@ final class DataSourceService(
       id:          DataSourceId,
       build:       (Vector[DatasetFieldDeclaration], Instant) => Either[Vector[DatasetRowValidator.FieldError], Vector[JsValue]],
       panelId:     PanelId,
+      dashboardId: DashboardId,
       writer:      AuthenticatedUser,
       sourceOwner: UserId,
       submitKey:   Option[UUID] = None
   ): Future[Either[FormSubmitError, RowWriteResult]] = {
+    val writeCheck = Some((dashboardId, writer))
     val ownerContext = DataSourceService.ownerContext(sourceOwner, writer)
     dataSourceRepo.findByIdOwned(id, ownerContext).flatMap {
       case None => Future.successful(Left(FormSubmitError(ServiceError.NotFound("Data source not found"))))
       case Some(_: DatasetSource) =>
         val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val appended: Future[Option[Either[DataSourceRepository.FormRowBuildFailure, DataSourceRepository.KeyedAppend]]] = submitKey match {
-          case None => dataSourceRepo.appendBuiltRow(id, build, staticMaxRows, now, ownerContext)
+          case None => dataSourceRepo.appendBuiltRow(id, build, staticMaxRows, now, ownerContext, writeCheck)
               .map(_.map(_.map { case (ds, row) => DataSourceRepository.KeyedAppend.Appended(ds, row) }))
           case Some(key) =>
-            dataSourceRepo.appendBuiltRowKeyed(id, build, staticMaxRows, now, ownerContext, DataSourceRepository.SubmitKeyStamp(key, writer.id, panelId))
+            dataSourceRepo.appendBuiltRowKeyed(id, build, staticMaxRows, now, ownerContext, DataSourceRepository.SubmitKeyStamp(key, writer.id, panelId), writeCheck)
               // The unique index's violation surfaces only after Slick rolled the transaction back, so it is mapped here,
               // never inside the DBIO. Only the submit-key constraint is a conflict; any other failure stays a failure.
               .recover { case t if DataSourceService.isSubmitKeyConflict(t) => Some(Left(DataSourceRepository.FormRowBuildFailure.KeyConflict)) }
@@ -894,6 +897,9 @@ final class DataSourceService(
             Future.successful(Left(FormSubmitError(ServiceError.BadRequest(msg), reason = FormSubmitError.Reason.RowLimit)))
           case Some(Left(DataSourceRepository.FormRowBuildFailure.KeyConflict)) =>
             Future.successful(Left(FormSubmitError(ServiceError.Conflict(DataSourceService.SubmitKeyConflictMessage))))
+          // HEL-1898: what `PanelService.submitForm`'s own admission answers the same caller once the grant change has landed.
+          case Some(Left(DataSourceRepository.FormRowBuildFailure.AccessRefused(access))) =>
+            Future.successful(Left(FormSubmitError(DashboardWriteRefusal(access, "Panel not found"))))
           // A replay is a read of the original row: no audit event, no auto-run, no debounce re-arm, no denials.
           case Some(Right(DataSourceRepository.KeyedAppend.Replayed(ds, row))) =>
             Future.successful(Right(RowWriteResult.fromRepositoryRows(ds, Vector(row)).copy(replayed = true)))

@@ -130,7 +130,7 @@ object Main {
 
       val dashboardRepo      = new DashboardRepository(ctx, DashboardWriteGuard.Enforced)
       val panelRepo          = new PanelRepository(ctx, DashboardWriteGuard.Enforced)
-      val dataSourceRepo     = new DataSourceRepository(ctx)
+      val dataSourceRepo     = new DataSourceRepository(ctx, dashboardWriteGuard = DashboardWriteGuard.Enforced)
       val userRepo           = new UserRepository(db)
       val userSessionRepo    = new SlickUserSessionRepository(db)
       val userPreferenceRepo = new UserPreferenceRepository(db)

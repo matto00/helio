@@ -190,7 +190,10 @@ class PatchSetUndoDatasetLaterWorkSpec extends AssistantStandingsFixture {
       val r = applied(sourceSet("Form-submit source 1796", Some("Form-submit board 1796")))
       val id = r.edits.head.newId.get
       val dash = r.edits(1).newId.get
-      await(appDs.appendFormRow(DataSourceId(id), (_, _) => Right(Vector(JsNumber(9))), PanelId("p"), otherUser, owner.id)).isRight shouldBe true
+      // HEL-1898: the append re-checks the submitter's dashboard grant, so "an editor submitted" now holds literally.
+      await(privDb.run(sqlu"""INSERT INTO resource_permissions (resource_type, resource_id, grantee_id, role, created_at)
+                              VALUES ('dashboard', $dash, ${otherUser.id.value}::uuid, 'editor', now())"""))
+      await(appDs.appendFormRow(DataSourceId(id), (_, _) => Right(Vector(JsNumber(9))), PanelId("p"), DashboardId(dash), otherUser, owner.id)).isRight shouldBe true
       val msg = refusalOf(r.applicationId.get)
       msg should include("edit 0 (dataSource create): 1 row(s) were added or replaced after the patch set was applied and would be deleted")
       msg should not include id

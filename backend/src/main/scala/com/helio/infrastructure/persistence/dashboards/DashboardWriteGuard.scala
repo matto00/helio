@@ -14,6 +14,12 @@ object DashboardWriteSite {
   case object PanelBatchUpdate extends DashboardWriteSite
   case object PanelBatchCreate extends DashboardWriteSite
   case object ContentsReplace  extends DashboardWriteSite
+  /** HEL-1898: dashboard PATCH and its `/update` alias, `DashboardFieldWriteOps.writeFields`, run as the dashboard owner. */
+  case object DashboardPatch   extends DashboardWriteSite
+  /** HEL-1898: `POST /api/dashboards/:id/auto-layout`, the same `writeFields`. */
+  case object AutoLayout       extends DashboardWriteSite
+  /** HEL-1898: a form submit's append, run as the form owner under the dataset lock. */
+  case object FormSubmit       extends DashboardWriteSite
 }
 
 /** HEL-1889: the one seam every covered privileged dashboard write passes through, inside its own transaction, after any
@@ -27,6 +33,12 @@ object DashboardWriteGuard {
   /** Production: fails the transaction with `DashboardWriteAccessRevoked` unless `actor` still owns the dashboard or holds an editor grant. */
   object Enforced extends DashboardWriteGuard {
     def require(site: DashboardWriteSite, dashboardId: String, actor: AuthenticatedUser)(implicit ec: ExecutionContext): DBIO[Unit] =
-      DashboardWriteAccess.requireAction(dashboardId, actor)
+      site match {
+        case DashboardWriteSite.PanelPatch | DashboardWriteSite.PanelDelete | DashboardWriteSite.PanelDuplicate |
+             DashboardWriteSite.PanelBatchUpdate | DashboardWriteSite.PanelBatchCreate | DashboardWriteSite.ContentsReplace =>
+          DashboardWriteAccess.requireAction(dashboardId, actor)
+        case DashboardWriteSite.DashboardPatch | DashboardWriteSite.AutoLayout | DashboardWriteSite.FormSubmit =>
+          DashboardWriteAccess.requireActionDefiner(dashboardId, actor)
+      }
   }
 }

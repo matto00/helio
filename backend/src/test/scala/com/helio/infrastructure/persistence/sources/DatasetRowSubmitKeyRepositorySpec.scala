@@ -92,7 +92,7 @@ class DatasetRowSubmitKeyRepositorySpec extends AnyWordSpec with Matchers with B
     DataSourceRepository.SubmitKeyStamp(key, UserId(user), panel)
 
   private def keyed(id: DataSourceId, s: DataSourceRepository.SubmitKeyStamp) =
-    await(repo.appendBuiltRowKeyed(id, build, 100, Instant.now(), owner, s))
+    await(repo.appendBuiltRowKeyed(id, build, 100, Instant.now(), owner, s, None))
 
   "appendBuiltRowKeyed" should {
     "append once, then replay the original row for the same key, user and panel" in {

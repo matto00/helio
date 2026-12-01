@@ -3,7 +3,7 @@ package com.helio.services.dashboards
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.api.protocols.dashboards.{DashboardLayoutItemPayload, DashboardLayoutPatchPayload, UpdateDashboardRequest}
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteResult, LayoutCas}
+import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteResult, DashboardWriteSite, LayoutCas}
 import com.helio.services.ServiceError
 import com.helio.services.auth.AccessChecker
 import com.helio.services.panels.LayoutWritePolicy
@@ -42,7 +42,8 @@ class DashboardServiceLayoutPolicySpec extends AnyWordSpec with Matchers {
     // HEL-1456: a layout write keeps only items of panels on the dashboard; `a` and `b` are the live ones here.
     override def panelIdsInternal(i: DashboardId): Future[Set[PanelId]] = Future.successful(Set(PanelId("a"), PanelId("b")))
     override def writeFields(
-        i: DashboardId, o: UserId, layout: Option[LayoutCas], name: Option[String], appearance: Option[DashboardAppearance], at: Instant
+        i: DashboardId, o: UserId, layout: Option[LayoutCas], name: Option[String], appearance: Option[DashboardAppearance], at: Instant,
+        actor: AuthenticatedUser, site: DashboardWriteSite
     ): Future[DashboardWriteResult] = {
       writes :+= layout
       Future.successful(DashboardWriteResult.Written(layout.fold(dashboard)(cas => dashboard.copy(layout = cas.next))))

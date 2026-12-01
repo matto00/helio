@@ -1,6 +1,7 @@
 package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardWriteAccessRevoked, DashboardWriteGuard, DashboardWriteSite}
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
 import com.helio.api.protocols.sources.{DataSourceConfigCodec, DatasetFieldDeclarationPayload}
 import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine}
@@ -22,7 +23,11 @@ import scala.collection.mutable.ArrayBuffer
 import scala.concurrent.{ExecutionContext, Future}
 import scala.collection.mutable
 
-class DataSourceRepository(ctx: DbContext, locks: PipelineDefinitionLocks = PipelineDefinitionLocks.Enforced)(implicit ec: ExecutionContext) {
+class DataSourceRepository(
+    ctx: DbContext,
+    locks: PipelineDefinitionLocks = PipelineDefinitionLocks.Enforced,
+    dashboardWriteGuard: DashboardWriteGuard = DashboardWriteGuard.Enforced
+)(implicit ec: ExecutionContext) {
 
   import DataSourceRepository._
 
@@ -708,9 +713,12 @@ class DataSourceRepository(ctx: DbContext, locks: PipelineDefinitionLocks = Pipe
       build:      (Vector[DatasetFieldDeclaration], Instant) => Either[Vector[DatasetRowValidator.FieldError], Vector[JsValue]],
       maxRows:   Int,
       updatedAt: Instant,
-      user:      AuthenticatedUser
+      user:      AuthenticatedUser,
+      writeCheck: Option[(DashboardId, AuthenticatedUser)]
   ): Future[Option[Either[FormRowBuildFailure, (DataSource, DatasetRowRow)]]] =
-    ctx.withUserContext(user.id.value)(appendBuiltRowAction(id, build, maxRows, updatedAt, None)).map(_.map(_.map(a => (a.ds, a.row))))
+    ctx.withUserContext(user.id.value)(appendBuiltRowAction(id, build, maxRows, updatedAt, None, writeCheck = writeCheck))
+      .map(_.map(_.map(a => (a.ds, a.row))))
+      .recover { case DashboardWriteAccessRevoked(access) => Some(Left(FormRowBuildFailure.AccessRefused(access))) }
 
   /** HEL-1175: [[appendBuiltRow]] with an idempotency key. Under the source lock and BEFORE any build, shape or cap
    *  check, a row of this dataset already carrying `stamp.key` is looked up: the same submitter and panel get that row
@@ -723,9 +731,11 @@ class DataSourceRepository(ctx: DbContext, locks: PipelineDefinitionLocks = Pipe
       maxRows:   Int,
       updatedAt: Instant,
       user:      AuthenticatedUser,
-      stamp:     SubmitKeyStamp
+      stamp:     SubmitKeyStamp,
+      writeCheck: Option[(DashboardId, AuthenticatedUser)]
   ): Future[Option[Either[FormRowBuildFailure, KeyedAppend]]] =
-    ctx.withUserContext(user.id.value)(appendBuiltRowAction(id, build, maxRows, updatedAt, Some(stamp)))
+    ctx.withUserContext(user.id.value)(appendBuiltRowAction(id, build, maxRows, updatedAt, Some(stamp), writeCheck = writeCheck))
+      .recover { case DashboardWriteAccessRevoked(access) => Some(Left(FormRowBuildFailure.AccessRefused(access))) }
 
   /** `lookupFirst = false` exists only so a spec can reach the unique index (the lookup normally answers first). */
   private[persistence] def appendBuiltRowAction(
@@ -734,7 +744,8 @@ class DataSourceRepository(ctx: DbContext, locks: PipelineDefinitionLocks = Pipe
       maxRows:     Int,
       updatedAt:   Instant,
       stamp:       Option[SubmitKeyStamp],
-      lookupFirst: Boolean = true
+      lookupFirst: Boolean = true,
+      writeCheck:  Option[(DashboardId, AuthenticatedUser)] = None
   ): DBIO[Option[Either[FormRowBuildFailure, KeyedAppend]]] = {
     val rowsTable = TableQuery[DatasetRowTable]
 
@@ -776,6 +787,12 @@ class DataSourceRepository(ctx: DbContext, locks: PipelineDefinitionLocks = Pipe
 
     for {
       _            <- lockSource(id)
+      // HEL-1898: a form submit re-checks the submitter's dashboard grant here, after the dataset lock and before the
+      // schema read, the submit-key replay lookup and the insert. A refusal fails the transaction (nothing is written);
+      // the caller turns it into `FormRowBuildFailure.AccessRefused` outside the transaction.
+      _            <- writeCheck.fold[DBIO[Unit]](DBIO.successful(())) { case (dashboardId, actor) =>
+                        dashboardWriteGuard.require(DashboardWriteSite.FormSubmit, dashboardId.value, actor)
+                      }
       schemaColOpt <- table.filter(_.id === id.value).map(_.datasetSchema).result.headOption
       result <- schemaColOpt match {
         case None => DBIO.successful(None)
@@ -1252,6 +1269,8 @@ object DataSourceRepository {
     final case class RowLimitExceeded(message: String) extends FormRowBuildFailure
     /** HEL-1175: the submit key is already recorded for another submitter or another panel. */
     case object KeyConflict extends FormRowBuildFailure
+    /** HEL-1898: the submitter's dashboard grant was gone (or no longer an editor's) when the append re-checked it; nothing was written. */
+    final case class AccessRefused(access: DashboardAccess) extends FormRowBuildFailure
   }
 
   implicit val instantColumnType: BaseColumnType[Instant] =

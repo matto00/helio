@@ -93,6 +93,16 @@ class DataSourceServiceDeniedPipelinesSpec
   }
 
   /** A `dataset`-kind source, owned by `owner`, with one declared string column `name`. */
+  /** HEL-1898: the append re-checks the submitter's dashboard grant, so the submit names a real dashboard the submitter owns. */
+  private def seedDashboardOwnedBy(owner: UserId): DashboardId = {
+    import PostgresProfile.api._
+    val id = UUID.randomUUID().toString
+    await(db.run(sqlu"""INSERT INTO dashboards (id, name, created_by, created_at, last_updated, appearance, layout, owner_id)
+                        VALUES ($id, 'd', ${owner.value}, now(), now(), '{"background":"transparent","gridBackground":"transparent"}',
+                                '{"lg":[],"md":[],"sm":[],"xs":[]}', ${owner.value}::uuid)"""))
+    DashboardId(id)
+  }
+
   private def seedDataset(owner: AuthenticatedUser): DataSourceId = {
     val req = StaticDataSourceRequest(
       name    = "denial-src",
@@ -229,7 +239,7 @@ class DataSourceServiceDeniedPipelinesSpec
       val pid   = seedDeniedPipeline(owner, dsId)
 
       val build = (_: Vector[DatasetFieldDeclaration], _: Instant) => Right(Vector[JsValue](JsString("form-row")))
-      val result = await(service.appendFormRow(dsId, build, PanelId(UUID.randomUUID().toString), AuthenticatedUser(owner), owner))
+      val result = await(service.appendFormRow(dsId, build, PanelId(UUID.randomUUID().toString), seedDashboardOwnedBy(owner), AuthenticatedUser(owner), owner))
         .getOrElse(fail("expected Right"))
       deniedIn(result.deniedPipelines, pid) shouldBe defined
     }

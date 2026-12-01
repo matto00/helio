@@ -102,6 +102,10 @@ class PanelFormFileSubmissionFailedAppendSpec extends AnyWordSpec with Matchers 
     queueRepo     = new StoredObjectDeletionRepository(ctx)
     drain         = new StoredObjectDeletionService(queueRepo, fs, clock)
     Await.result(db.run(sqlu"INSERT INTO users (id, email) VALUES ($ownerId::uuid, ${s"$ownerId@example.test"})"), 10.seconds)
+    // HEL-1898: the append re-checks the submitter's grant on the panel's dashboard, so `d-1` is a real dashboard the submitter owns.
+    Await.result(db.run(sqlu"""INSERT INTO dashboards (id, name, created_by, created_at, last_updated, appearance, layout, owner_id)
+                               VALUES ('d-1', 'd', $ownerId, now(), now(), '{"background":"transparent","gridBackground":"transparent"}',
+                                       '{"lg":[],"md":[],"sm":[],"xs":[]}', $ownerId::uuid)"""), 10.seconds)
   }
 
   override def afterAll(): Unit = {

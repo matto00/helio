@@ -2,7 +2,7 @@ package com.helio.services.dashboards
 
 import com.helio.services.ServiceError
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteResult, LayoutCas}
+import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteResult, DashboardWriteSite, LayoutCas}
 import com.helio.services.panels.{LayoutCasRetry, LayoutPolicy, LayoutWritePolicy}
 import com.helio.services.panels.LayoutCasRetry.Attempt
 
@@ -43,7 +43,8 @@ private[dashboards] final class DashboardWrites(
       dashboardId: DashboardId,
       existing: Dashboard,
       fields: Fields,
-      layoutPolicy: LayoutWritePolicy
+      layoutPolicy: LayoutWritePolicy,
+      user: AuthenticatedUser
   ): Future[Either[ServiceError, Dashboard]] =
     LayoutCasRetry.run(existing, fields.expectedLayoutVersion) { read =>
       // HEL-1456 D5: every layout this write can store, the supplied breakpoints AND the stored ones it
@@ -60,9 +61,10 @@ private[dashboards] final class DashboardWrites(
             // compare-and-set like any layout write; a rename-only update never touches the layout.
             val written = layoutOpt.orElse(Option.when(fields.appearance.isDefined && liveLayout != read.layout)(liveLayout))
             val cas     = written.map(LayoutCas(read.layoutVersion, _))
-            dashboardRepo.writeFields(dashboardId, read.ownerId, cas, fields.name, fields.appearance, Instant.now()).map {
+            dashboardRepo.writeFields(dashboardId, read.ownerId, cas, fields.name, fields.appearance, Instant.now(), user, DashboardWriteSite.DashboardPatch).map {
               case DashboardWriteResult.Written(d)      => Attempt.Finished(Right(d))
               case DashboardWriteResult.NotFound        => Attempt.Finished(Left(ServiceError.NotFound("Dashboard not found")))
+              case DashboardWriteResult.AccessRefused(a) => Attempt.Finished(Left(DashboardWriteRefusal(a, "Dashboard not found")))
               case DashboardWriteResult.LayoutMoved(d)  => Attempt.Moved(d)
             }
         }
