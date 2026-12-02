@@ -1,0 +1,5 @@
+148a149
+> buildOutputSummariesByPipeline [value]
+
+# Result: the resolved export-name sets of all 8 split files are equal to base EXCEPT context.ts, which gains exactly
+# buildOutputSummariesByPipeline (design D6 states this exception; the node-root-encoding KNOWN_EXEMPTIONS scope is unchanged).

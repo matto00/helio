@@ -1,0 +1,3 @@
+# HEL-534 task 5.2 red run: SqlTab.test.tsx new test against the unchanged SqlTab.tsx
+    TestingLibraryElementError: Unable to find an element with the text: /dedicated read-only database role/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+Tests:       1 failed, 10 passed, 11 total

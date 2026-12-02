@@ -22,7 +22,6 @@
  * (`create_csv_data_source`) and pass its id via `sourceId`.
  */
 
-import type { RestRateLimitInput } from "../restSourceInputs.js";
 import type { HelioApi, StaticColumn } from "../helioApi.js";
 import type {
   OutputResponse,
@@ -33,6 +32,7 @@ import type {
   PipelineRootSummaryResponse,
   QueryParamsInput,
   RestPaginationInput,
+  RestRateLimitInput,
   RemovePipelineRootResponse,
 } from "../types.js";
 

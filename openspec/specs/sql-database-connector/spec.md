@@ -64,10 +64,11 @@ up to 100 rows, and return `InferredSchemaResponse`. No `DataSource` or inferred
 - **THEN** the response is 400 before any JDBC connection is opened
 
 ### Requirement: Preview a SQL data source
-The backend SHALL expose `GET /api/sources/:id/preview` which looks up the `DataSource`, opens a
-JDBC connection, executes the stored query, and returns at most 10 rows as a JSON array under
-`{"rows": [...]}`. No records are created or modified. The JDBC statement SHALL use
-`setMaxRows(10)`.
+The backend SHALL expose `GET /api/sources/:id/preview` which looks up the `DataSource`, obtains a
+JDBC connection as the `sql-connection-pooling` capability specifies (a pooled connection for a saved
+`postgresql` source, otherwise one opened and closed for this read), executes the stored query, and
+returns at most 10 rows as a JSON array under `{"rows": [...]}`. No records are created or modified.
+The JDBC statement SHALL use `setMaxRows(10)`.
 
 #### Scenario: Preview returns up to 10 rows
 - **WHEN** `GET /api/sources/:id/preview` is called for a SQL source whose query returns more than 10 rows
@@ -82,9 +83,11 @@ JDBC connection, executes the stored query, and returns at most 10 rows as a JSO
 - **THEN** the response is 502 with a descriptive error
 
 ### Requirement: Refresh a SQL data source
-The backend SHALL expose `POST /api/sources/:id/refresh` which re-opens the JDBC connection,
-re-executes the query, re-infers schema, and updates the source's inferred schema fields (incrementing
-version). If no inferred schema exists yet, a new one SHALL be created.
+The backend SHALL expose `POST /api/sources/:id/refresh` which obtains a JDBC connection as the
+`sql-connection-pooling` capability specifies (a pooled connection for a saved `postgresql` source,
+otherwise one opened and closed for this read), re-executes the query, re-infers schema, and updates
+the source's inferred schema fields (incrementing version). If no inferred schema exists yet, a new
+one SHALL be created.
 
 #### Scenario: Successful refresh updates DataType
 - **WHEN** `POST /api/sources/:id/refresh` is called for an existing SQL source
@@ -174,3 +177,10 @@ connect time.
 #### Scenario: A legitimate external database host still works
 - **WHEN** a SQL data source names a host resolving to a public address
 - **THEN** the connection proceeds unchanged
+
+### Requirement: SQL Database tab shows least-privilege role guidance
+The **SQL Database** tab of `AddSourceModal` SHALL show help text telling the user to connect with a dedicated read-only database role: SELECT-only grants, not a superuser, and without file-writing or server-program privileges. The help text SHALL name the repository role guide (`docs/sql-source-roles.md`) that lists the per-dialect privileges to withhold.
+
+#### Scenario: Role guidance is visible on the SQL tab
+- **WHEN** the SQL Database tab is displayed
+- **THEN** help text recommending a dedicated read-only, SELECT-only role is visible near the user and password fields

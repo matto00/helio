@@ -412,7 +412,7 @@ final class SourceService(
     }
 
   private def refreshSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
-    SqlConnectorDriver.inferSchema(source.config, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).flatMap {
+    SqlConnectorDriver.inferSchemaPooled(source, sqlResolveHost, sqlIsBlocked).flatMap {
       case Left(err) =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
@@ -455,7 +455,7 @@ final class SourceService(
     }
 
   private def previewSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
-    SqlConnectorDriver.execute(source.config, maxRows = 10, sqlResolveHost, sqlIsBlocked).map {
+    SqlConnectorDriver.executePooled(source, maxRows = 10, sqlResolveHost, sqlIsBlocked).map {
       case Left(err) =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through

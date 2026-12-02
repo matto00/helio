@@ -1,0 +1,65 @@
+## node scripts/check-node-root-encoding.ts.mjs
+check-node-root-encoding.ts: clean (104 file(s) scanned under helio-mcp/src/**, excluding *.test.ts -- see this script's header for what it does NOT cover)
+exit 0
+## selftest
+PASS: KNOWN_TYPE_EXEMPT_INTERFACES entry (ProposalOutputSummary) does not fire
+PASS: interface with neither field does not fire
+
+All check-node-root-encoding.ts selftest cases passed.
+exit 0
+## named jest guards (root, --maxWorkers=3)
+PASS helio-mcp/src/requestPathGuard.test.ts
+    ✓ scans enough sites to not be vacuous (4 ms)
+    ✓ has no raw interpolation in an /api/ template (1 ms)
+    ✓ matcher flags fetch(`${this.apiBaseUrl}${path}`, { (1 ms)
+    ✓ matcher flags fetch(`${apiBaseUrl}/api/tokens`, {
+    ✓ matcher flags const u = `${prefix}/api/x/${id}`; (1 ms)
+    ✓ matcher flags const u = base + "/api/x";
+    ✓ matcher flags const u = '/api/x/' + id;
+    ✓ matcher flags const u = this.apiBaseUrl + path + '/api/y'; (1 ms)
+    ✓ matcher does not flag description:
+    ✓ matcher does not flag const p = `/api/x/${pathSegment(id)}`; (1 ms)
+    ✓ finds none across the real source set (7 ms)
+    ✓ matcher finds a fetch( and ignores prose and fetchImpl
+    ✓ only the three known files call fetch( (1 ms)
+    ✓ httpClient.ts's only fetch( is the default fetchImpl forwarding its url
+    ✓ familyClient.ts passes buildRequestUrl(...) to fetch( (1 ms)
+    ✓ patCheck.ts passes buildRequestUrl(...) to fetch(
+PASS helio-mcp/src/tools/chartTypeDescriptions.test.ts
+    ✓ names the precedence: panel chartType, else Output config.chartType, else line (1 ms)
+    ✓ names update_output and update_panel_appearance as the two ways to change it (1 ms)
+    ✓ no longer claims chartType exists only on the Output (1 ms)
+    ✓ says clearing chartType with null renders the Output's type, not a fixed line default (1 ms)
+    ✓ says a panel's chartType overrides the Output's
+PASS helio-mcp/src/tools/csvDataSourceSchema.test.ts
+    ✓ does not throw when only content is supplied
+    ✓ does not throw when only sourceUrl is supplied (1 ms)
+    ✓ throws naming both arguments when BOTH are supplied (10 ms)
+    ✓ throws naming both arguments when NEITHER is supplied (1 ms)
+    ✓ the both-supplied error explicitly states mutual exclusivity, not just presence (1 ms)
+    ✓ names both content and sourceUrl as accepted inputs
+    ✓ states the https-only rule (1 ms)
+    ✓ does NOT describe a caller-supplied filesystem path
+    ✓ the input schema makes content optional and adds sourceUrl as optional (1 ms)
+PASS helio-mcp/src/server.scope.test.ts (8.717 s)
+    ✓ a tool handler runs inside a rate-limit scope (24 ms)
+    ✓ the workspace-context resource read runs inside a rate-limit scope (7 ms)
+    ✓ no non-test src file registers handlers through a form that bypasses the wrapper (5 ms)
+PASS helio-mcp/scripts/verifyPayloads.test.ts (8.755 s)
+    ✓ buildCreatePipelineCall passes input validation and reaches its handler (22 ms)
+    ✓ buildAddTopNOutputCall passes input validation and reaches its handler (8 ms)
+    ✓ buildAddInvalidParamsCall passes input validation and reaches its handler (8 ms)
+    ✓ buildAddUnknownShapeCall passes input validation and reaches its handler (9 ms)
+    ✓ buildAddMetricOutputCall passes input validation and reaches its handler (6 ms)
+    ✓ buildRunPipelineCall passes input validation and reaches its handler (8 ms)
+    ✓ buildGetOutputHistoryCall passes input validation and reaches its handler (5 ms)
+    ✓ sends create_pipeline a non-empty roots array and no retired source field
+    ✓ has no hand-written write-tool call outside the payload builders
+    ✓ calls every exported payload builder (1 ms)
+    ✓ lists every exported builder in VERIFY_WRITE_BUILDERS and covers each in the drift cases
+Test Suites: 5 passed, 5 total
+Tests:       44 passed, 44 total
+## credential file list vs base
+IDENTICAL (19 files)
+## golden diff vs base
+0

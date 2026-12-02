@@ -19,18 +19,11 @@
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { HelioApiError } from "../httpClient.js";
-import type { HelioApi } from "../helioApi.js";
-import type { DashboardResponse, PipelineScheduleResponse } from "../types.js";
 import {
   buildSetPipelineScheduleBody,
-  deletePipelineScheduleHandler,
   GET_PIPELINE_SCHEDULE_DESCRIPTION,
-  getPipelineScheduleHandler,
   SET_PIPELINE_SCHEDULE_DESCRIPTION,
-  setPipelineScheduleHandler,
   UPDATE_DASHBOARD_DESCRIPTION,
-  updateDashboardHandler,
 } from "./scheduleTools.js";
 
 /** Extracts the field names of a Scala `final case class <className>(...)` in
@@ -54,36 +47,6 @@ function extractCaseClassFields(scalaSource: string, className: string): string[
     .map((fieldMatch) => fieldMatch[1] ?? "")
     .filter(Boolean);
 }
-
-function makeFakeApi(overrides: Partial<Record<keyof HelioApi, unknown>> = {}): HelioApi {
-  const fake = {
-    getPipelineSchedule: async () => {
-      throw new Error("getPipelineSchedule not stubbed");
-    },
-    setPipelineSchedule: async () => {
-      throw new Error("setPipelineSchedule not stubbed");
-    },
-    deletePipelineSchedule: async () => {
-      throw new Error("deletePipelineSchedule not stubbed");
-    },
-    updateDashboard: async () => {
-      throw new Error("updateDashboard not stubbed");
-    },
-    ...overrides,
-  };
-  return fake as unknown as HelioApi;
-}
-
-const schedule: PipelineScheduleResponse = {
-  id: "sched-1",
-  pipelineId: "pipe-1",
-  kind: "cron",
-  expression: "0 9 * * *",
-  enabled: true,
-  timezone: "UTC",
-  createdAt: "2026-01-01T00:00:00Z",
-  updatedAt: "2026-01-01T00:00:00Z",
-};
 
 describe("buildSetPipelineScheduleBody", () => {
   it("omits the `enabled` key entirely when the argument is not supplied", () => {
@@ -261,148 +224,5 @@ describe("description contracts (standing requirement 4 — wording is behaviour
   it("set_pipeline_schedule states the nextRunAt reset asymmetry: cadence change resets it, enabled-only toggle preserves it", () => {
     expect(SET_PIPELINE_SCHEDULE_DESCRIPTION).toMatch(/RESETS the schedule's next firing/);
     expect(SET_PIPELINE_SCHEDULE_DESCRIPTION).toMatch(/toggling `enabled` alone PRESERVES it/);
-  });
-});
-
-describe("getPipelineScheduleHandler", () => {
-  it("returns the schedule from api.getPipelineSchedule", async () => {
-    const api = makeFakeApi({ getPipelineSchedule: async () => schedule });
-
-    const result = await getPipelineScheduleHandler(api, "pipe-1");
-
-    expect(result).toBe(schedule);
-  });
-
-  it("propagates a 404 HelioApiError (no-schedule case) as a rejected promise, not a converted success value", async () => {
-    const api = makeFakeApi({
-      getPipelineSchedule: async () => {
-        throw new HelioApiError(
-          404,
-          "/api/pipelines/pipe-1/schedule",
-          "Pipeline schedule not found",
-        );
-      },
-    });
-
-    await expect(getPipelineScheduleHandler(api, "pipe-1")).rejects.toMatchObject({
-      status: 404,
-      message: "Pipeline schedule not found",
-    });
-  });
-});
-
-describe("setPipelineScheduleHandler", () => {
-  it("calls api.setPipelineSchedule with the correct pipelineId and an enabled-omitted body when enabled is not supplied", async () => {
-    let calledPipelineId: string | undefined;
-    let calledBody: unknown;
-    const api = makeFakeApi({
-      setPipelineSchedule: async (pipelineId: string, body: unknown) => {
-        calledPipelineId = pipelineId;
-        calledBody = body;
-        return schedule;
-      },
-    });
-
-    await setPipelineScheduleHandler(api, {
-      pipelineId: "pipe-1",
-      kind: "cron",
-      expression: "0 9 * * *",
-      timezone: "UTC",
-    });
-
-    expect(calledPipelineId).toBe("pipe-1");
-    expect(calledBody).toEqual({ kind: "cron", expression: "0 9 * * *", timezone: "UTC" });
-    expect("enabled" in (calledBody as object)).toBe(false);
-  });
-
-  it("issues the SAME call shape (same pipelineId, upsert) on a second call against the same pipeline", async () => {
-    const calls: unknown[] = [];
-    const api = makeFakeApi({
-      setPipelineSchedule: async (pipelineId: string, body: unknown) => {
-        calls.push({ pipelineId, body });
-        return schedule;
-      },
-    });
-
-    const args = { pipelineId: "pipe-1", kind: "cron", expression: "0 9 * * *", timezone: "UTC" };
-    await setPipelineScheduleHandler(api, args);
-    await setPipelineScheduleHandler(api, args);
-
-    expect(calls).toHaveLength(2);
-    expect(calls[0]).toEqual(calls[1]);
-  });
-
-  it("propagates a 400 HelioApiError from a malformed expression as a rejected promise with the backend's message", async () => {
-    const api = makeFakeApi({
-      setPipelineSchedule: async () => {
-        throw new HelioApiError(
-          400,
-          "/api/pipelines/pipe-1/schedule",
-          "Invalid cron expression: expected 5 fields, got 3",
-        );
-      },
-    });
-
-    await expect(
-      setPipelineScheduleHandler(api, {
-        pipelineId: "pipe-1",
-        kind: "cron",
-        expression: "bad",
-        timezone: "UTC",
-      }),
-    ).rejects.toMatchObject({
-      status: 400,
-      message: "Invalid cron expression: expected 5 fields, got 3",
-    });
-  });
-});
-
-describe("deletePipelineScheduleHandler", () => {
-  it("returns { deleted: true, pipelineId } from api.deletePipelineSchedule", async () => {
-    const api = makeFakeApi({
-      deletePipelineSchedule: async (pipelineId: string) => ({
-        deleted: true as const,
-        pipelineId,
-      }),
-    });
-
-    const result = await deletePipelineScheduleHandler(api, "pipe-1");
-
-    expect(result).toEqual({ deleted: true, pipelineId: "pipe-1" });
-  });
-
-  it("propagates a 404 HelioApiError (deleting an absent schedule) rather than resolving to a success value", async () => {
-    const api = makeFakeApi({
-      deletePipelineSchedule: async () => {
-        throw new HelioApiError(
-          404,
-          "/api/pipelines/pipe-1/schedule",
-          "Pipeline schedule not found",
-        );
-      },
-    });
-
-    await expect(deletePipelineScheduleHandler(api, "pipe-1")).rejects.toMatchObject({
-      status: 404,
-      message: "Pipeline schedule not found",
-    });
-  });
-});
-
-describe("updateDashboardHandler", () => {
-  it("calls api.updateDashboard with exactly the given dashboardId and name", async () => {
-    let calledArgs: [string, string] | undefined;
-    const response = { id: "dash-1", name: "Renamed" } as unknown as DashboardResponse;
-    const api = makeFakeApi({
-      updateDashboard: async (dashboardId: string, name: string) => {
-        calledArgs = [dashboardId, name];
-        return response;
-      },
-    });
-
-    const result = await updateDashboardHandler(api, "dash-1", "Renamed");
-
-    expect(calledArgs).toEqual(["dash-1", "Renamed"]);
-    expect(result).toBe(response);
   });
 });

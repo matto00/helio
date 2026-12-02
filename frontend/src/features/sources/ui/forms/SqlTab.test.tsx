@@ -32,6 +32,18 @@ describe("SqlTab", () => {
     expect(portInput.value).toBe("5432");
   });
 
+  it("recommends a dedicated read-only, SELECT-only role and names the role guide", () => {
+    renderWithStore(<SqlTab name="Test Source" onSave={noop} isSaving={false} />);
+    const hint = screen.getByText(/dedicated read-only database role/i);
+    expect(hint.textContent).toMatch(/SELECT grants only/);
+    expect(hint.textContent).toMatch(/not a superuser/);
+    expect(hint.textContent).toMatch(/no file-writing or server-program privileges/);
+    expect(hint.textContent).toContain("docs/sql-source-roles.md");
+    expect(hint.id).toBe("sql-role-hint");
+    expect(screen.getByLabelText("Username")).toHaveAttribute("aria-describedby", "sql-role-hint");
+    expect(screen.getByLabelText("Password")).toHaveAttribute("aria-describedby", "sql-role-hint");
+  });
+
   it("changes port to 3306 when MySQL dialect is selected", () => {
     renderWithStore(<SqlTab name="Test Source" onSave={noop} isSaving={false} />);
 

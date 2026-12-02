@@ -1,0 +1,224 @@
+# HEL-534 role-guide verification (task 5.1): every server-behaviour claim in docs/sql-source-roles.md, on throwaway servers with no TCP (PostgreSQL unix socket, MariaDB --skip-networking). Sockets/datadirs under .concertino/scratch/HEL-534/.
+
+## PostgreSQL: role recipe, privilege probes (run 1; note: the later '\c postgres' lines in run 1 re-used helio_reader, so the dblink part is re-run as run 2)
+### PostgreSQL 18.6 over unix socket, listen_addresses='' (no TCP)
+CREATE TABLE IF NOT EXISTS public.orders(id int, total numeric);
+CREATE TABLE
+INSERT INTO public.orders VALUES (1, 9.5);
+INSERT 0 1
+DROP ROLE IF EXISTS helio_reader;
+NOTICE:  role "helio_reader" does not exist, skipping
+DROP ROLE
+CREATE ROLE helio_reader LOGIN PASSWORD 'pw-redacted' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE
+GRANT CONNECT ON DATABASE postgres TO helio_reader;
+GRANT
+GRANT USAGE ON SCHEMA public TO helio_reader;
+GRANT
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO helio_reader;
+GRANT
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO helio_reader;
+ALTER DEFAULT PRIVILEGES
+ALTER ROLE helio_reader SET default_transaction_read_only = on;
+ALTER ROLE
+SELECT rolname, rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls, rolcanlogin FROM pg_roles WHERE rolname='helio_reader';
+   rolname    | rolsuper | rolcreatedb | rolcreaterole | rolreplication | rolbypassrls | rolcanlogin 
+--------------+----------+-------------+---------------+----------------+--------------+-------------
+ helio_reader | f        | f           | f             | f              | f            | t
+(1 row)
+
+SELECT pg_has_role('helio_reader','pg_write_server_files','member') AS write_files, pg_has_role('helio_reader','pg_read_server_files','member') AS read_files, pg_has_role('helio_reader','pg_execute_server_program','member') AS exec_program;
+ write_files | read_files | exec_program 
+-------------+------------+--------------
+ f           | f          | f
+(1 row)
+
+SELECT has_function_privilege('helio_reader','lo_export(oid,text)','EXECUTE') AS lo_export, has_function_privilege('helio_reader','lo_import(text)','EXECUTE') AS lo_import, has_function_privilege('helio_reader','pg_read_file(text)','EXECUTE
+ lo_export | lo_import | pg_read_file 
+-----------+-----------+--------------
+ f         | f         | f
+(1 row)
+
+SELECT has_table_privilege('helio_reader','public.orders','INSERT') AS can_insert, has_table_privilege('helio_reader','public.orders','SELECT') AS can_select;
+ can_insert | can_select 
+------------+------------
+ f          | t
+(1 row)
+
+--- as helio_reader
+You are now connected to database "postgres" as user "helio_reader".
+SELECT current_user, current_setting('default_transaction_read_only') AS default_txn_ro;
+ current_user | default_txn_ro 
+--------------+----------------
+ helio_reader | on
+(1 row)
+
+SELECT lo_export(1234, '/tmp/hel534_probe_lo');
+ERROR:  permission denied for function lo_export
+SELECT lo_import('/etc/hostname');
+ERROR:  permission denied for function lo_import
+COPY public.orders TO '<scratch>/live-pg/copy_probe.csv';
+ERROR:  permission denied to COPY to a file
+DETAIL:  Only roles with privileges of the "pg_write_server_files" role may COPY to a file.
+HINT:  Anyone can COPY to stdout or from stdin. psql's \copy command also works for anyone.
+COPY public.orders TO PROGRAM 'true';
+ERROR:  permission denied to COPY to or from an external program
+DETAIL:  Only roles with privileges of the "pg_execute_server_program" role may COPY to or from an external program.
+HINT:  Anyone can COPY to stdout or from stdin. psql's \copy command also works for anyone.
+SELECT pg_read_file('/etc/hostname');
+ERROR:  permission denied for function pg_read_file
+INSERT INTO public.orders VALUES (2, 1);
+ERROR:  cannot execute INSERT in a read-only transaction
+You are now connected to database "postgres" as user "helio_reader".
+--- dblink with the role (extension installed in public by the harness)
+CREATE EXTENSION IF NOT EXISTS dblink;
+ERROR:  cannot execute CREATE EXTENSION in a read-only transaction
+You are now connected to database "postgres" as user "helio_reader".
+SELECT dblink_connect('c1', 'dbname=postgres');
+ERROR:  function dblink_connect(unknown, unknown) does not exist
+LINE 1: SELECT dblink_connect('c1', 'dbname=postgres');
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+SELECT dblink_connect_u('c2', 'dbname=postgres');
+ERROR:  function dblink_connect_u(unknown, unknown) does not exist
+LINE 1: SELECT dblink_connect_u('c2', 'dbname=postgres');
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+You are now connected to database "postgres" as user "helio_reader".
+--- after REVOKE EXECUTE on dblink from PUBLIC
+REVOKE ALL ON FUNCTION dblink_connect(text), dblink_connect(text,text), dblink_exec(text), dblink(text,text) FROM PUBLIC;
+ERROR:  cannot execute REVOKE in a read-only transaction
+SELECT has_function_privilege('helio_reader','dblink_connect(text)','EXECUTE') AS dblink_connect, has_function_privilege('helio_reader','dblink(text,text)','EXECUTE') AS dblink_query;
+ERROR:  function "dblink_connect(text)" does not exist
+You are now connected to database "postgres" as user "helio_reader".
+SELECT dblink_connect('c3', 'dbname=postgres');
+ERROR:  function dblink_connect(unknown, unknown) does not exist
+LINE 1: SELECT dblink_connect('c3', 'dbname=postgres');
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+
+## PostgreSQL run 2: dblink with an explicit superuser for DDL
+You are now connected to database "postgres" as user "matt".
+SELECT current_user;
+ current_user 
+--------------
+ matt
+(1 row)
+
+CREATE EXTENSION IF NOT EXISTS dblink;
+CREATE EXTENSION
+You are now connected to database "postgres" as user "helio_reader".
+SELECT current_user;
+ current_user 
+--------------
+ helio_reader
+(1 row)
+
+SELECT has_function_privilege('helio_reader','dblink_connect(text)','EXECUTE') AS dblink_connect, has_function_privilege('helio_reader','dblink_connect_u(text)','EXECUTE') AS dblink_connect_u, has_function_privilege('helio_reader','dblink(t
+ dblink_connect | dblink_connect_u | dblink_query 
+----------------+------------------+--------------
+ t              | f                | t
+(1 row)
+
+SELECT dblink_connect('c1', 'dbname=postgres');
+ERROR:  password or GSSAPI delegated credentials required
+DETAIL:  Non-superusers must provide a password in the connection string or send delegated GSSAPI credentials.
+SELECT dblink_connect_u('c2', 'dbname=postgres');
+ERROR:  permission denied for function dblink_connect_u
+You are now connected to database "postgres" as user "matt".
+REVOKE ALL ON FUNCTION dblink_connect(text), dblink_connect(text,text), dblink_connect_u(text), dblink_connect_u(text,text), dblink_exec(text), dblink_exec(text,text), dblink(text), dblink(text,text) FROM PUBLIC;
+REVOKE
+You are now connected to database "postgres" as user "helio_reader".
+SELECT has_function_privilege('helio_reader','dblink_connect(text)','EXECUTE') AS dblink_connect, has_function_privilege('helio_reader','dblink(text,text)','EXECUTE') AS dblink_query;
+ dblink_connect | dblink_query 
+----------------+--------------
+ f              | f
+(1 row)
+
+SELECT dblink_connect('c3', 'dbname=postgres');
+ERROR:  permission denied for function dblink_connect
+You are now connected to database "postgres" as user "matt".
+DROP EXTENSION dblink;
+DROP EXTENSION
+
+## PostgreSQL run 3: NOLOGIN vs an open session; session can undo default_transaction_read_only
+--- NOLOGIN does not end an existing session
+ALTER ROLE
+existing session still connected: 1
+psql: error: connection to server on socket "<scratch>/live-pg/sock/.s.PGSQL.5432" failed: FATAL:  role "helio_reader" is not permitted to log in
+terminated: 1
+sessions after terminate: 0
+ALTER ROLE
+--- session can undo the role-level read-only default, so it is only one layer
+SET
+ default_transaction_read_only 
+-------------------------------
+ off
+(1 row)
+
+
+## MariaDB run 1 (server started with NO secure_file_priv option)
+### MariaDB 13.0.2-MariaDB with --skip-networking; started with NO secure_file_priv option
++------------------+-------+
+| Variable_name    | Value |
++------------------+-------+
+| secure_file_priv |       |
++------------------+-------+
+--- helio_reader: SHOW GRANTS
++-------------------------------------------------------------------------------------------------------------+
+| Grants for helio_reader@%                                                                                   |
++-------------------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `helio_reader`@`%` IDENTIFIED BY PASSWORD '*7611095372A74FD406D87870136437B1262EA321' |
+| GRANT SELECT ON `app`.* TO `helio_reader`@`%`                                                               |
++-------------------------------------------------------------------------------------------------------------+
+--- helio_reader: probes (each is expected to be refused or return nothing)
+> SELECT x FROM app.t INTO OUTFILE '<scratch>/live-maria/out/h_reader.txt'
+
+ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the FILE privilege(s) for this operation
+> SELECT x FROM app.t INTO DUMPFILE '<scratch>/live-maria/out/h_reader2.txt'
+
+ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the FILE privilege(s) for this operation
+> SELECT LOAD_FILE('/etc/hostname') IS NULL AS load_file_is_null
+load_file_is_null
+1
+> CALL app.p_write()
+
+ERROR 1370 (42000) at line 1: execute command denied to user 'helio_reader'@'%' for routine 'app.p_write'
+> INSERT INTO app.t VALUES (3)
+
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'helio_reader'@'localhost' for table `app`.`t`
+> CREATE TABLE app.z(x int)
+
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'helio_reader'@'localhost' for table `app`.`z`
+> SET GLOBAL read_only=0
+
+ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the READ_ONLY ADMIN privilege(s) for this operation
+--- control: a user WITH the FILE privilege and secure_file_priv empty/unset
+a.txt b.txt g.txt h_filer.txt 
+0
+--- app.log rows (must be 0: the procedure was never executed)
+0
+
+## MariaDB run 2 (secure_file_priv variants)
+=== --secure-file-priv=<dedicated dir>
+Variable_name	Value
+secure_file_priv	<scratch>/live-maria/allowed/
+ERROR 1290 (HY000) at line 1: The MariaDB server is running with the --secure-file-priv option so it cannot execute this statement
+e.txt i_inside.txt 
+1
+=== --secure-file-priv=NULL (the MySQL way to disable import/export)
+2026-12-02 11:04:40 0 [Warning] Failed to normalize the argument for --secure-file-priv.
+ERROR 2002 (HY000): Can't connect to local server through socket '<scratch>/live-ma' (2)
+(server did not start: MariaDB treats NULL as a path)
+=== --secure-file-priv=/nonexistent-dir
+2026-12-02 11:04:46 0 [Warning] Failed to normalize the argument for --secure-file-priv.
+ERROR 2002 (HY000): Can't connect to local server through socket '<scratch>/live-ma' (2)
+=== restore: no option
+NULL
+
+## MariaDB run 3 (KILL ends an open session)
+--- KILL ends an open MariaDB session
+session id found: yes
+sessions for helio_reader after KILL: 0
+
+## Earlier MariaDB probe (same server, same fixtures): FILE user with secure_file_priv empty wrote INTO OUTFILE and read LOAD_FILE('/etc/hostname'); a user without FILE got ERROR 1227 on INTO OUTFILE and NULL from LOAD_FILE. Captured in this session's interactive output, repeated in MariaDB run 1 above.

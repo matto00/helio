@@ -1,0 +1,10 @@
+# mutation (b): helioApi/outputs.ts getOutputHistory request path /history -> /histor. Predicted killer: helioApi.outputHistory.test.ts (expects /api/outputs/out-1/history)
+FAIL helio-mcp/src/helioApi.outputHistory.test.ts (5.619 s)
+  ● HelioApi.getOutputHistory (HEL-1274) › sends neither limit nor since when omitted
+PASS helio-mcp/src/helioApi.contextAnalyze.test.ts
+PASS helio-mcp/src/helioApi.createConnector.test.ts
+PASS helio-mcp/src/helioApi.datasets.test.ts (5.621 s)
+PASS helio-mcp/src/helioApi.insight.test.ts
+PASS helio-mcp/src/helioApi.test.ts (5.641 s)
+Tests:       1 failed, 32 passed, 33 total
+Test Suites: 1 failed, 5 passed, 6 total
