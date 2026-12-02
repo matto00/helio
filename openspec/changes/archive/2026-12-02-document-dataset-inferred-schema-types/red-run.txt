@@ -1,0 +1,80 @@
+         |                                                ^
+      51 |     expect(text).toContain(POINTER);
+      52 |   });
+      53 |
+
+      at helio-mcp/src/tools/inferredSchemaNote.test.ts:50:48
+
+  ● inferredSchema materialized-vs-declared note (HEL-1771) › list_data_sources's listed description states the note
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "`inferredSchema`"
+    Received string:    "List data sources (CSV, REST API, SQL, static) — the roots of the canonical path DataSource → Pipeline → DataType → Panel. Discriminated on `type`. Each entry's `tag` (HEL-366, omitted when unset) is its free-form grouping key. Optional `tag` param restricts to the caller's sources with an exact tag match — a preview of exactly what teardown_resources would discover for that tag, without deleting anything. A REST source carries `pagingWarning` ({reason, message, observedAt}) only while its last paged read stopped early (page_size_clamped or next_path_missing): its rows are then incomplete, and `message` says what to change."
+
+      48 |     expect(Object.keys(descriptions)).toContain(tool); // non-empty guard: the tool must exist
+      49 |     const text = descriptions[tool];
+    > 50 |     for (const phrase of PHRASES) expect(text).toContain(phrase);
+         |                                                ^
+      51 |     expect(text).toContain(POINTER);
+      52 |   });
+      53 |
+
+      at helio-mcp/src/tools/inferredSchemaNote.test.ts:50:48
+
+  ● inferredSchema materialized-vs-declared note (HEL-1771) › create_data_source's listed description states the note
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "`inferredSchema`"
+    Received string:    "Create a `dataset` data source with a fully declared schema — the root of the canonical path Source → Pipeline → Output → Dashboard. Each column's `type` MUST be one of the string, integer, float, boolean, timestamp, string-body, binary-ref canonical types. Each column's `required`/`default` are forwarded to the backend unchanged and become part of the declared schema (an omitted `default` means no default; use `get_dataset_schema` afterward to confirm) — HOWEVER, an explicit `default: null` is currently indistinguishable from omitting `default` at creation time (both collapse to \"no default\"): if a field's default must genuinely be `null`, create the dataset without that default and set it afterward via `update_dataset_schema`, which does preserve the distinction. Pass `rows: []` to create an EMPTY dataset with only its declared schema — populate it afterward with append_dataset_rows. Rows here (and everywhere on this surface) are POSITIONAL arrays matching the declared column order, never keyed objects. Returns the created source id ONLY -- this tool creates no pipeline and no Output; build a pipeline over the returned source id (create_pipeline) with an `outputs[]` entry if a panel-bindable projection is needed, or add_output onto an existing pipeline afterward. For a real integration use create_csv_data_source, create_rest_data_source, or create_sql_data_source instead. Optional `tag` (HEL-366, free-form grouping key, max 200 chars) lets a whole workflow run's resources be torn down together later with teardown_resources."
+
+      48 |     expect(Object.keys(descriptions)).toContain(tool); // non-empty guard: the tool must exist
+      49 |     const text = descriptions[tool];
+    > 50 |     for (const phrase of PHRASES) expect(text).toContain(phrase);
+         |                                                ^
+      51 |     expect(text).toContain(POINTER);
+      52 |   });
+      53 |
+
+      at helio-mcp/src/tools/inferredSchemaNote.test.ts:50:48
+
+  ● inferredSchema materialized-vs-declared note (HEL-1771) › get_dataset_schema's listed description states the note
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "`inferredSchema`"
+    Received string:    "Get a `dataset` source's declared schema (GET /api/data-sources/:id/schema): each field's name/type/required/default, in the exact order every row's positional data array must follow. `type` is one of the string, integer, float, boolean, timestamp, string-body, binary-ref canonical types. `default` is OMITTED when the field has no declared default (never `null`) — an absent `default` and an explicit `null` default are different things. Call this before append_dataset_rows/replace_dataset_rows/update_dataset_row if the column order isn't already known."
+
+      48 |     expect(Object.keys(descriptions)).toContain(tool); // non-empty guard: the tool must exist
+      49 |     const text = descriptions[tool];
+    > 50 |     for (const phrase of PHRASES) expect(text).toContain(phrase);
+         |                                                ^
+      51 |     expect(text).toContain(POINTER);
+      52 |   });
+      53 |
+
+      at helio-mcp/src/tools/inferredSchemaNote.test.ts:50:48
+
+  ● inferredSchema materialized-vs-declared note (HEL-1771) › data-source.schema.json's top-level description states the note
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "materialized"
+    Received string:    "HEL-933: `GET/POST /api/data-sources` (list, create) and `PATCH /api/data-sources/:id` (update) — a discriminated union over `DataSourceResponse`'s 7 case-class subtypes (`com.helio.api.protocols.sources.DataSourceProtocol`), each serialized with a `\"type\"` discriminator plus its own fields (`dataSourceResponseFormat.write` injects `type` onto the subtype's own JSON object). No bare `GET /api/data-sources/:id` route exists (`DataSourceRoutes.scala` wires only `patch`/`delete` at that path; every GET under a source id is scoped to a subpath -- `/preview`, `/rows`, `/schema` -- none of which returns this shape) -- verified directly against `DataSourceRoutes.scala`/`DataSourcePreviewRoutes.scala` after the ticket's own AC text was found to claim otherwise (HEL-933 auditor finding). `type: \"static\"` requests still deserialize, but every response emits `\"dataset\"` (HEL-1073 canonicalization) -- `StaticSourceResponse` is the wire name for what the `type` field reports as `dataset`. `inferredSchema` (HEL-909) is shared by every subtype -- the source's inferred column schema, moved onto the source payload itself now that the standalone DataType concept is retired. This schema is `SKIP`-listed in `check-schema-drift.mjs` (no single case class named `DataSourceResponse` to diff against -- mirrors the `Panel` precedent) and is therefore not mechanically checked field-by-field; keep it in sync by hand when `DataSourceProtocol.scala` changes."
+
+      57 |     ) as { description?: string };
+      58 |     expect(typeof schema.description).toBe("string");
+    > 59 |     expect(schema.description).toContain("materialized");
+         |                                ^
+      60 |     expect(schema.description).toContain(POINTER);
+      61 |   });
+      62 | });
+
+      at Object.<anonymous> (helio-mcp/src/tools/inferredSchemaNote.test.ts:59:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 5 total
+Snapshots:   0 total
+Time:        4.693 s
+Ran all test suites matching helio-mcp/src/tools/inferredSchemaNote.test.ts.
