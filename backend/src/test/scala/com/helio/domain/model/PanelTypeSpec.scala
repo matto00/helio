@@ -41,7 +41,7 @@ class PanelTypeSpec extends AnyWordSpec with Matchers {
 
     "name form in the rejection message" in {
       PanelType.fromString("bogus") shouldBe Left(
-        "Unknown panel type: 'bogus'. Valid values: text, markdown, image, divider, output, form"
+        "Unknown panel type. Valid values: text, markdown, image, divider, output, form"
       )
     }
   }

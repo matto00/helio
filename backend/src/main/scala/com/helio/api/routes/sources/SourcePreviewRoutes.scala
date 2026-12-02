@@ -1,6 +1,6 @@
 package com.helio.api.routes.sources
 
-import com.helio.api.http.RateLimitDirective
+import com.helio.api.http.{BodyDecodeErrors, RateLimitDirective}
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
@@ -58,14 +58,14 @@ final class SourcePreviewRoutes(
                   case Success(request) =>
                     ServiceResponse.run(sourceService.inferSql(request))(identity)
                   case Failure(e) =>
-                    complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                    complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
               } else {
                 Try(json.convertTo[RestApiConfigPayload]) match {
                   case Success(payload) =>
                     ServiceResponse.run(sourceService.inferRest(payload, user))(identity)
                   case Failure(e) =>
-                    complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                    complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
               }
             }
@@ -83,14 +83,14 @@ final class SourcePreviewRoutes(
                   case Success(request) =>
                     ServiceResponse.run(sourceService.testSql(request))(identity)
                   case Failure(e) =>
-                    complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                    complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
               } else {
                 Try(json.convertTo[RestApiConfigPayload]) match {
                   case Success(payload) =>
                     ServiceResponse.run(sourceService.testRest(payload, user))(identity)
                   case Failure(e) =>
-                    complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                    complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
               }
             }

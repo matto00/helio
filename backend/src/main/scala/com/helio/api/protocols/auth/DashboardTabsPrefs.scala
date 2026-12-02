@@ -24,7 +24,7 @@ object DashboardTabsPrefs {
   private def tabOf(value: JsValue): Either[String, DashboardTabPref] = value match {
     case JsObject(fields) =>
       val unknown = fields.keySet.diff(TabFields)
-      if (unknown.nonEmpty) Left(s"Unknown dashboardTabs tab field: ${unknown.toSeq.sorted.mkString(", ")}")
+      if (unknown.nonEmpty) Left(s"Unknown dashboardTabs tab field(s) (${unknown.size})")
       else
         for {
           id <- fields.get("id") match {
@@ -40,7 +40,7 @@ object DashboardTabsPrefs {
   def parse(value: JsValue): Either[String, DashboardTabsPref] = value match {
     case JsObject(fields) =>
       val unknown = fields.keySet.diff(TabsFields)
-      if (unknown.nonEmpty) Left(s"Unknown dashboardTabs field: ${unknown.toSeq.sorted.mkString(", ")}")
+      if (unknown.nonEmpty) Left(s"Unknown dashboardTabs field(s) (${unknown.size})")
       else
         for {
           rawTabs <- fields.get("tabs") match {

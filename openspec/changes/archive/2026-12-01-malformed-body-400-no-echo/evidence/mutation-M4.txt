@@ -1,0 +1,17 @@
+mutation M4 on ['domain/panels/FormPanel.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] - should pass only literals, jsonKindName and declared constants to curatedDecodeError *** FAILED ***
+[info]   curatedDecodeError arguments outside the allowed forms:
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by POST /api/panels form config wrong type (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"dataSourceId must be a string, got [\"mkwb30cf4b35daa40128e8f6dc9a6f45db8\"]"}" included substring "mkwb30cf4b35daa40128e8f6dc9a6f45db8" (MalformedBodyNoEchoSpec.scala:197)
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Tests: succeeded 62, failed 2, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] 	com.helio.api.http.CuratedDecodeGuardSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 90%, 27 disk cache hits, 3 onsite tasks

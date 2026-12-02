@@ -1,5 +1,6 @@
 package com.helio.domain.model
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.api.http.RequestValidation
 import spray.json._
 
@@ -72,25 +73,25 @@ object ChartAppearance {
           case None                 => None
           case Some(JsNull)         => Some(None)
           case Some(JsArray(elems)) => Some(Some(elems.map(decodeColor)))
-          case Some(x)               => deserializationError(s"seriesColors must be an array of strings or null, got $x")
+          case Some(x)               => curatedDecodeError(s"seriesColors must be an array of strings or null, got ${jsonKindName(x)}")
         }
         val legend = fields.get("legend") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(o: JsObject) => Some(Some(decodeLegend(o)))
-          case Some(x)            => deserializationError(s"legend must be an object or null, got $x")
+          case Some(x)            => curatedDecodeError(s"legend must be an object or null, got ${jsonKindName(x)}")
         }
         val tooltip = fields.get("tooltip") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(o: JsObject) => Some(Some(decodeTooltip(o)))
-          case Some(x)            => deserializationError(s"tooltip must be an object or null, got $x")
+          case Some(x)            => curatedDecodeError(s"tooltip must be an object or null, got ${jsonKindName(x)}")
         }
         val axisLabels = fields.get("axisLabels") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(o: JsObject) => Some(Some(decodeAxisLabels(o)))
-          case Some(x)            => deserializationError(s"axisLabels must be an object or null, got $x")
+          case Some(x)            => curatedDecodeError(s"axisLabels must be an object or null, got ${jsonKindName(x)}")
         }
         val chartType = fields.get("chartType") match {
           case None              => None
@@ -98,9 +99,9 @@ object ChartAppearance {
           case Some(JsString(s)) =>
             RequestValidation.validateChartType(Some(s)) match {
               case Right(_)  => Some(Some(s))
-              case Left(err) => deserializationError(err)
+              case Left(err) => curatedDecodeError(err)
             }
-          case Some(x) => deserializationError(s"chartType must be a string or null, got $x")
+          case Some(x) => curatedDecodeError(s"chartType must be a string or null, got ${jsonKindName(x)}")
         }
         Patch(seriesColors, legend, tooltip, axisLabels, chartType)
       case _ => Empty
@@ -108,17 +109,17 @@ object ChartAppearance {
 
     private def decodeColor(json: JsValue): String = json match {
       case JsString(s) => s
-      case x            => deserializationError(s"seriesColors elements must be strings, got $x")
+      case x            => curatedDecodeError(s"seriesColors elements must be strings, got ${jsonKindName(x)}")
     }
 
     private def decodeLegend(obj: JsObject): ChartLegend = {
       val show = obj.fields.get("show") match {
         case Some(JsBoolean(b)) => b
-        case other              => deserializationError(s"legend.show must be a boolean, got ${other.getOrElse(JsNull)}")
+        case other              => curatedDecodeError(s"legend.show must be a boolean, got ${jsonKindName(other.getOrElse(JsNull))}")
       }
       val position = obj.fields.get("position") match {
         case Some(JsString(s)) => s
-        case other              => deserializationError(s"legend.position must be a string, got ${other.getOrElse(JsNull)}")
+        case other              => curatedDecodeError(s"legend.position must be a string, got ${jsonKindName(other.getOrElse(JsNull))}")
       }
       ChartLegend(show, position)
     }
@@ -126,7 +127,7 @@ object ChartAppearance {
     private def decodeTooltip(obj: JsObject): ChartTooltip = {
       val enabled = obj.fields.get("enabled") match {
         case Some(JsBoolean(b)) => b
-        case other              => deserializationError(s"tooltip.enabled must be a boolean, got ${other.getOrElse(JsNull)}")
+        case other              => curatedDecodeError(s"tooltip.enabled must be a boolean, got ${jsonKindName(other.getOrElse(JsNull))}")
       }
       ChartTooltip(enabled)
     }
@@ -134,12 +135,12 @@ object ChartAppearance {
     private def decodeAxisLabel(obj: JsObject, axis: String): ChartAxisLabel = {
       val show = obj.fields.get("show") match {
         case Some(JsBoolean(b)) => b
-        case other              => deserializationError(s"axisLabels.$axis.show must be a boolean, got ${other.getOrElse(JsNull)}")
+        case other              => curatedDecodeError(s"axisLabels.$axis.show must be a boolean, got ${jsonKindName(other.getOrElse(JsNull))}")
       }
       val label = obj.fields.get("label") match {
         case None | Some(JsNull) => None
         case Some(JsString(s))   => Some(s)
-        case Some(x)              => deserializationError(s"axisLabels.$axis.label must be a string or null, got $x")
+        case Some(x)              => curatedDecodeError(s"axisLabels.$axis.label must be a string or null, got ${jsonKindName(x)}")
       }
       ChartAxisLabel(show, label)
     }
@@ -147,11 +148,11 @@ object ChartAppearance {
     private def decodeAxisLabels(obj: JsObject): ChartAxisLabels = {
       val x = obj.fields.get("x") match {
         case Some(o: JsObject) => decodeAxisLabel(o, "x")
-        case other              => deserializationError(s"axisLabels.x must be an object, got ${other.getOrElse(JsNull)}")
+        case other              => curatedDecodeError(s"axisLabels.x must be an object, got ${jsonKindName(other.getOrElse(JsNull))}")
       }
       val y = obj.fields.get("y") match {
         case Some(o: JsObject) => decodeAxisLabel(o, "y")
-        case other              => deserializationError(s"axisLabels.y must be an object, got ${other.getOrElse(JsNull)}")
+        case other              => curatedDecodeError(s"axisLabels.y must be an object, got ${jsonKindName(other.getOrElse(JsNull))}")
       }
       ChartAxisLabels(x, y)
     }

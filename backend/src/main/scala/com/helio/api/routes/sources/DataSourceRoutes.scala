@@ -1,6 +1,6 @@
 package com.helio.api.routes.sources
 
-import com.helio.api.http.CsvUploadGate
+import com.helio.api.http.{BodyDecodeErrors, CsvUploadGate}
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{Multipart, StatusCodes}
@@ -260,7 +260,7 @@ final class DataSourceRoutes(
             ServiceResponse.run(dataSourceService.createCsvUrl(request.name, request.config.url, user, request.tag)) { ds =>
               StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
             }
-          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
       } else if (typeStr.contains(DataSourceKind.Text)) {
         Try(json.convertTo[TextSourceUrlRequest]) match {
@@ -268,7 +268,7 @@ final class DataSourceRoutes(
             ServiceResponse.run(dataSourceService.createTextUrl(request.name, request.config.url, user, request.tag)) { ds =>
               StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
             }
-          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
       } else if (typeStr.contains(DataSourceKind.Pdf)) {
         Try(json.convertTo[PdfSourceUrlRequest]) match {
@@ -276,7 +276,7 @@ final class DataSourceRoutes(
             ServiceResponse.run(dataSourceService.createPdfUrl(request.name, request.config.url, user, request.tag)) { ds =>
               StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
             }
-          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
       } else if (typeStr.contains(DataSourceKind.Image)) {
         Try(json.convertTo[ImageSourceUrlRequest]) match {
@@ -284,7 +284,7 @@ final class DataSourceRoutes(
             ServiceResponse.run(dataSourceService.createImageUrl(request.name, request.config.url, user, request.tag)) { ds =>
               StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
             }
-          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
       } else {
         Try(json.convertTo[StaticDataSourceRequest]) match {
@@ -292,7 +292,7 @@ final class DataSourceRoutes(
             ServiceResponse.run(dataSourceService.createStatic(req, user)) { ds =>
               StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
             }
-          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+          case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
       }
     }

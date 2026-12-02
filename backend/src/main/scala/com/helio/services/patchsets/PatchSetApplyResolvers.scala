@@ -1,5 +1,6 @@
 package com.helio.services.patchsets
 
+import com.helio.api.http.BodyDecodeErrors
 import com.helio.services.ServiceError
 import com.helio.services.dashboards.DashboardAccessMessages
 import com.helio.api.protocols.dashboards.{CreateDashboardRequest, DashboardResponse}
@@ -267,7 +268,7 @@ private[patchsets] object PatchSetResolverSupport {
       case Some(json) =>
         Try(reader.read(json)) match {
           case Success(value) => Right(value)
-          case Failure(ex)    => Left(ServiceError.BadRequest(s"edit $index: patch does not match the expected shape (${ex.getMessage})"))
+          case Failure(ex)    => Left(ServiceError.BadRequest(s"edit $index: patch does not match the expected shape (${BodyDecodeErrors.clientMessage(ex)})"))
         }
     }
 }

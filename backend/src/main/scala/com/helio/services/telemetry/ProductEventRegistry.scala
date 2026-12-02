@@ -86,14 +86,14 @@ object ProductEventRegistry {
       case obj: JsObject =>
         val fields = obj.fields
         val unknownTop = fields.keySet -- Set("event", "properties", "occurredAt")
-        if (unknownTop.nonEmpty) Left(s"unknown field(s): ${unknownTop.toSeq.sorted.mkString(", ")}")
+        if (unknownTop.nonEmpty) Left(s"unknown field(s) (${unknownTop.size})")
         else
           fields.get("event") match {
             case Some(JsString(name)) if ServerOnlyEvents.contains(name) =>
               Left(s"event '$name' cannot be emitted by a client")
             case Some(JsString(name)) =>
               ClientEvents.get(name) match {
-                case None          => Left(s"unknown event '$name'")
+                case None          => Left("unknown event")
                 case Some(allowed) => validateProperties(name, allowed, fields.get("properties"), fields.get("occurredAt"), now)
               }
             case _ => Left("event must be a string")
@@ -121,7 +121,7 @@ object ProductEventRegistry {
     for {
       p <- props
       t <- claimed
-      _ <- p.keys.find(!allowed.contains(_)).fold[Either[String, Unit]](Right(()))(k => Left(s"unknown property '$k' for event '$name'"))
+      _ <- p.keys.find(!allowed.contains(_)).fold[Either[String, Unit]](Right(()))(_ => Left(s"unknown property for event '$name'"))
       _ <- p.collectFirst { case (k, v) if !allowed(k).accepts(v) => k }
              .fold[Either[String, Unit]](Right(()))(k => Left(s"invalid value for property '$k' of event '$name'"))
     } yield ValidatedProductEvent(name, JsObject(p), clampOccurredAt(t, now))

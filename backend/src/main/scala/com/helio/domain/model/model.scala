@@ -1,5 +1,6 @@
 package com.helio.domain.model
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import com.helio.domain.connectors.RestPagination
 import com.helio.domain.engine.SchemaField
 import java.time.Instant
@@ -158,7 +159,7 @@ object PanelType {
     case "divider"  => Right(Divider)
     case "output"   => Right(Output)
     case "form"     => Right(Form)
-    case other      => Left(s"Unknown panel type: '$other'. Valid values: text, markdown, image, divider, output, form")
+    case other      => Left("Unknown panel type. Valid values: text, markdown, image, divider, output, form")
   }
 
   def asString(t: PanelType): String = t match {
@@ -348,16 +349,16 @@ object QueryParams {
           case JsObject(fields) =>
             (fields.get("name"), fields.get("value")) match {
               case (Some(JsString(name)), Some(JsString(value))) => (name, value)
-              case _ => throw DeserializationException("QueryParams array entry requires string 'name' and 'value' fields")
+              case _ => curatedDecodeError("QueryParams array entry requires string 'name' and 'value' fields")
             }
-          case _ => throw DeserializationException("QueryParams array entries must be objects")
+          case _ => curatedDecodeError("QueryParams array entries must be objects")
         })
       case JsObject(fields) =>
         QueryParams(fields.toVector.map {
           case (name, JsString(value)) => (name, value)
-          case _ => throw DeserializationException("QueryParams legacy object values must be strings")
+          case _ => curatedDecodeError("QueryParams legacy object values must be strings")
         })
-      case _ => throw DeserializationException("QueryParams must be a JSON array or object")
+      case _ => curatedDecodeError("QueryParams must be a JSON array or object")
     }
   }
 }

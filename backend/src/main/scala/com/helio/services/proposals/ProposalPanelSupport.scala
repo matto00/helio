@@ -1,7 +1,8 @@
 package com.helio.services.proposals
 
 import com.helio.services.ServiceError
-import com.helio.api.http.RequestValidation
+import com.helio.api.http.{BodyDecodeErrors, RequestValidation}
+import com.helio.domain.json.CuratedDecode.jsonKindName
 import com.helio.api.protocols.panels.CreatePanelRequest
 import com.helio.api.protocols.proposals.ProposalPanel
 import com.helio.domain.model.{AuthenticatedUser, DashboardId, OutputId, PanelType}
@@ -93,10 +94,10 @@ object ProposalPanelSupport {
           case Some(JsArray(items)) =>
             Try(items.map(OutputControlSpec.decode)) match {
               case Success(specs)                    => OutputControlSpec.duplicateIdCheck(specs.map(_.id))
-              case Failure(e: DeserializationException) => Left(e.getMessage)
+              case Failure(e: DeserializationException) => Left(BodyDecodeErrors.clientMessage(e))
               case Failure(e)                        => throw e
             }
-          case Some(x) => Left(s"controls must be an array, got $x")
+          case Some(x) => Left(s"controls must be an array, got ${jsonKindName(x)}")
         }
     }
 

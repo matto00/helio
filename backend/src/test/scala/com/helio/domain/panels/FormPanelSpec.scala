@@ -99,7 +99,7 @@ class FormPanelSpec extends AnyWordSpec with Matchers {
         "bogusTopLevel" -> JsNumber(123)
       )
       the[DeserializationException] thrownBy FormPanelConfig.decode(json) should
-        have message "Unrecognized form config attribute(s): bogusTopLevel, submitt"
+        have message "Unrecognized form config attribute(s) (2)"
     }
 
     "carry no DataFieldType of its own — a field entry has no `type` key" in {

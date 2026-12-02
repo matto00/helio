@@ -1,5 +1,6 @@
 package com.helio.api.protocols.proposals
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import spray.json._
 import scala.collection.mutable
@@ -87,19 +88,19 @@ trait DashboardProposalProtocol extends SprayJsonSupport with DefaultJsonProtoco
       case JsObject(fields) =>
         val unknown = fields.keySet -- ProposalControlKeys
         if (unknown.nonEmpty)
-          deserializationError(s"Unrecognized control attribute(s): ${unknown.toSeq.sorted.mkString(", ")}")
+          curatedDecodeError(s"Unrecognized control attribute(s) (${unknown.size})")
         def str(key: String): Option[String] = fields.get(key).map {
           case JsString(s) => s
-          case other       => deserializationError(s"control '$key' must be a string, got $other")
+          case other       => curatedDecodeError(s"control '$key' must be a string, got ${jsonKindName(other)}")
         }
         ProposalControl(
           id           = str("id"),
-          kind         = str("kind").getOrElse(deserializationError("control 'kind' is required")),
-          column       = str("column").getOrElse(deserializationError("control 'column' is required")),
+          kind         = str("kind").getOrElse(curatedDecodeError("control 'kind' is required")),
+          column       = str("column").getOrElse(curatedDecodeError("control 'column' is required")),
           label        = str("label"),
           defaultValue = fields.get("defaultValue")
         )
-      case other => deserializationError(s"control must be an object, got $other")
+      case other => curatedDecodeError(s"control must be an object, got ${jsonKindName(other)}")
     }
   }
 
@@ -135,8 +136,8 @@ trait DashboardProposalProtocol extends SprayJsonSupport with DefaultJsonProtoco
     def read(json: JsValue): ProposalPanel = {
       val obj = json.asJsObject
       ProposalPanel(
-        title        = obj.fields.get("title").map(_.convertTo[String]).getOrElse(deserializationError("proposal panel 'title' is required")),
-        `type`       = obj.fields.get("type").map(_.convertTo[String]).getOrElse(deserializationError("proposal panel 'type' is required")),
+        title        = obj.fields.get("title").map(_.convertTo[String]).getOrElse(curatedDecodeError("proposal panel 'title' is required")),
+        `type`       = obj.fields.get("type").map(_.convertTo[String]).getOrElse(curatedDecodeError("proposal panel 'type' is required")),
         outputId   = obj.fields.get("outputId").map(_.convertTo[String]),
         fieldMapping = obj.fields.get("fieldMapping").map(_.asJsObject),
         aggregation  = obj.fields.get("aggregation").map(_.asJsObject),

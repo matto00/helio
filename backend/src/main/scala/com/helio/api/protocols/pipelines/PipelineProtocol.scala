@@ -2,6 +2,7 @@ package com.helio.api.protocols.pipelines
 
 import com.helio.api.protocols.sources.{DataSourceProtocol, RestApiConfigPayload, SqlSourceConfigPayload, StaticDataPayload}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
+import com.helio.domain.json.CuratedDecode.curatedDecodeError
 import spray.json._
 import scala.collection.mutable
 
@@ -361,9 +362,9 @@ trait PipelineProtocol
   // to `None` when absent) -- `steps`/`outputs` being `Vector[...] = Vector.empty` preserves the
   // pre-HEL-906 "no steps/outputs key at all" simple-create shape for THOSE two fields.
   // `roots` is deliberately NOT given the same treatment (HEL-913 task 7.1, design.md decision
-  // 11 "no deprecation"): an absent `roots` key must fail to decode -- `obj.fields("roots")`
-  // (not `.get`) throws `DeserializationException` on a missing key, which
-  // `RejectionHandler`/`ExceptionHandler` converts to the named 400 the spec's "A legacy scalar
+  // 11 "no deprecation"): an absent `roots` key must fail to decode -- `curatedDecodeError("roots is required")`
+  // (HEL-1924: a `DeserializationException`; the former `obj.fields("roots")` threw a `NoSuchElementException`
+  // whose text the 400 echoed) which `RejectionHandler` converts to the named 400 the spec's "A legacy scalar
   // sourceDataSourceId body is rejected" scenario requires. A LEGACY body supplying the old
   // scalar `sourceDataSourceId` and omitting `roots` therefore 400s exactly the same way as one
   // omitting `roots` for any other reason -- there is no separate legacy-detection branch,
@@ -379,8 +380,8 @@ trait PipelineProtocol
     override def read(json: JsValue): CreatePipelineRequest = {
       val obj = json.asJsObject
       CreatePipelineRequest(
-        name  = obj.fields("name").convertTo[String],
-        roots = obj.fields("roots").convertTo[Vector[CreatePipelineRootRequest]],
+        name  = obj.fields.getOrElse("name", curatedDecodeError("name is required")).convertTo[String],
+        roots = obj.fields.getOrElse("roots", curatedDecodeError("roots is required")).convertTo[Vector[CreatePipelineRootRequest]],
         tag   = obj.fields.get("tag").flatMap {
           case JsNull => None
           case other  => Some(other.convertTo[String])

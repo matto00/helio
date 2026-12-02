@@ -1,0 +1,29 @@
+HEL-1924 mutation results (each run = TopLevelRejectionHandlerNoEchoSpec + CuratedDecodeGuardSpec + MalformedBodyNoEchoSpec)
+M1  red (17 failed)   handler returns raw Malformed message
+M2  red (1)           ConnectorEntityRoutes PUT credential restores e.getMessage
+M3  SURVIVES (0)      PanelConfigCodec.safe restores d.getMessage -- equivalent mutant, see note
+M4  red (2)           FormPanel dataSourceId message restores `got $x`
+M5  red (1)           Validation branch raw
+M6  red (1)           Malformed handled AHEAD of default (mixed-list precedence)
+M7  SURVIVES (0)      PanelAppearance.applyPatchJson restores d.getMessage -- equivalent mutant, see note
+M8  red (1)           ProposalPanelSupport raw getMessage + `got $x`
+M9  red (1)           PatchSetApplyResolvers raw ex.getMessage
+M10 red (1)           RequestValidation chartType echo restored
+M11 red (1)           isCurated check removed (curated detail lost)
+M12 red (2)           `'$x'` interpolation added to a curatedDecodeError (guard + marker)
+M13 red (1)           non-literal curatedDecodeError argument (guard)
+M14 red (1)           PanelType.fromString echo restored (import probe; PanelTypeSpec also red)
+M15 red (1)           UserPreferencesRoutes key echo restored
+M15b red (1)          DashboardTabsPrefs key echo restored
+M16 red (3)           direct DeserializationException(s"..$x", CuratedDecodeMarker) outside the helper file (guard)
+
+Note M3/M7: after the D3 conversion every DeserializationException that can reach PanelConfigCodec.safe and
+PanelAppearance.applyPatchJson is curated (all readers in domain/panels and PanelAppearance/ChartAppearance use
+curatedDecodeError; no spray-native convertTo[String] runs on those paths; a non-object config/appearance is ignored,
+not a decode error, probed). So d.getMessage == BodyDecodeErrors.clientMessage(d) there and no input can tell the two
+apart: the mutation is behaviourally equivalent. The helper call stays as defence in depth for a future plain site.
+
+Cycle 2
+M17 red (1)           curated branch drops the `(field: ...)` suffix -> nested-curated test asserts `(field: edits)`
+M18 red (1)           `$other` added to an allowlisted DashboardProposalProtocol line -> guard now requires the allowlisted
+                      snippet's declared interpolations to be the ONLY extra ones

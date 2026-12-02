@@ -1,0 +1,17 @@
+mutation M12 on ['domain/panels/MarkdownPanel.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] - should pass only literals, jsonKindName and declared constants to curatedDecodeError *** FAILED ***
+[info]   curatedDecodeError arguments outside the allowed forms:
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by PATCH /api/panels/:id config wrong type (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"content must be a string or null, got '[\"mkw336936c824fa459aa561253cbb1e68ed\"]'"}" included substring "mkw336936c824fa459aa561253cbb1e68ed" (MalformedBodyNoEchoSpec.scala:203)
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Tests: succeeded 65, failed 2, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] 	com.helio.api.http.CuratedDecodeGuardSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 9 s, cache 90%, 27 disk cache hits, 3 onsite tasks

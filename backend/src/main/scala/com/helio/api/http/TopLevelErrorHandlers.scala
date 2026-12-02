@@ -2,10 +2,12 @@ package com.helio.api.http
 
 import com.helio.api.{ErrorResponse, JsonProtocols}
 import org.apache.pekko.http.cors.scaladsl.CorsRejection
-import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpResponse, StatusCodes}
-import org.apache.pekko.http.scaladsl.server.{Directives, ExceptionHandler, RejectionHandler}
+import org.apache.pekko.http.scaladsl.model.{ContentTypes, EntityStreamSizeException, HttpEntity, HttpResponse, StatusCodes}
+import org.apache.pekko.http.scaladsl.server.{Directives, ExceptionHandler, MalformedRequestContentRejection, Rejection, RejectionHandler, Route, ValidationRejection}
 import org.slf4j.LoggerFactory
 import spray.json._
+
+import scala.collection.immutable
 
 /** HEL-750: top-level exception/rejection handling for `ApiRoutes.routes`, extracted
  *  into its own object (fold-in, design.md D5) once `ApiRoutes.scala` grew past
@@ -58,13 +60,32 @@ object TopLevelErrorHandlers extends Directives with JsonProtocols {
    *  (e.g. `AuthDirectives.authenticate`'s 401, `requireCsrfHeader`'s 403) untouched:
    *  those call `complete(...)` directly and never produce a `Rejection`, so they
    *  never reach this handler at all.
+   *
+   *  HEL-1924: a body-decode rejection's text is replaced by `BodyDecodeErrors.clientMessage` before the default
+   *  handler sees it, so a parser or spray message that quotes the request input never reaches the response.
    */
-  val topLevelRejectionHandler: RejectionHandler =
-    RejectionHandler.default.mapRejectionResponse {
+  val topLevelRejectionHandler: RejectionHandler = {
+    val default = RejectionHandler.default.mapRejectionResponse {
       case res @ HttpResponse(_, _, HttpEntity.Strict(ContentTypes.`text/plain(UTF-8)`, data), _) =>
         res.withEntity(HttpEntity(ContentTypes.`application/json`, ErrorResponse(data.utf8String).toJson.compactPrint))
       case res => res
     }
+    // HEL-1924 D2: sanitise the rejection LIST, then hand it to the unchanged default, so default's own precedence
+    // (a 405/403/401 beats a malformed body), `discardEntityBytes` and the 413 path are untouched by construction.
+    new RejectionHandler {
+      override def apply(rejections: immutable.Seq[Rejection]): Option[Route] = default(rejections.map(sanitiseRejection))
+    }
+  }
+
+  /** A body-decode rejection's text is replaced by `BodyDecodeErrors.clientMessage` of its cause; an oversized entity
+   *  (a 413) and every other rejection pass through. `MarshallingDirectives` is the only minter of a
+   *  `ValidationRejection` carrying a cause. */
+  private def sanitiseRejection(r: Rejection): Rejection = r match {
+    case MalformedRequestContentRejection(_, cause) if !cause.isInstanceOf[EntityStreamSizeException] =>
+      MalformedRequestContentRejection(BodyDecodeErrors.clientMessage(cause), cause)
+    case ValidationRejection(_, Some(cause)) => ValidationRejection(BodyDecodeErrors.clientMessage(cause), Some(cause))
+    case other                                => other
+  }
 
   /** HEL-750 fold-in (design.md D6): `cors(corsSettings)` mints its own `CorsRejection`
    *  for a disallowed `Origin` *before* control reaches `topLevelExceptionHandler`/

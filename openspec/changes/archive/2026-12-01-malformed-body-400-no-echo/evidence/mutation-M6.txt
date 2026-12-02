@@ -1,0 +1,14 @@
+mutation M6 on ['api/http/TopLevelErrorHandlers.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] - should keep the precedence of the default handler for mixed rejection lists *** FAILED ***
+[info]   400 Bad Request was not equal to 405 Method Not Allowed (TopLevelRejectionHandlerNoEchoSpec.scala:95)
+[info] MalformedBodyNoEchoSpec:
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 66, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 9 s, cache 90%, 28 disk cache hits, 3 onsite tasks
