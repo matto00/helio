@@ -1,0 +1,144 @@
+### a1 list_data_sources note removed
+    ✓ get_workspace_context's listed description states the note (30 ms)
+    ✕ list_data_sources's listed description states the note (12 ms)
+    ✓ create_data_source's listed description states the note (14 ms)
+    ✓ get_dataset_schema's listed description states the note (10 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### a2 get_dataset_schema note removed
+    ✓ get_workspace_context's listed description states the note (31 ms)
+    ✓ list_data_sources's listed description states the note (11 ms)
+    ✓ create_data_source's listed description states the note (14 ms)
+    ✕ get_dataset_schema's listed description states the note (11 ms)
+    ✓ data-source.schema.json's top-level description states the note
+Tests:       1 failed, 4 passed, 5 total
+### a3 get_workspace_context note removed
+    ✕ get_workspace_context's listed description states the note (28 ms)
+    ✓ list_data_sources's listed description states the note (14 ms)
+    ✓ create_data_source's listed description states the note (11 ms)
+    ✓ get_dataset_schema's listed description states the note (13 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### a4 create_data_source note removed
+    ✓ get_workspace_context's listed description states the note (30 ms)
+    ✓ list_data_sources's listed description states the note (11 ms)
+    ✕ create_data_source's listed description states the note (12 ms)
+    ✓ get_dataset_schema's listed description states the note (11 ms)
+    ✓ data-source.schema.json's top-level description states the note
+Tests:       1 failed, 4 passed, 5 total
+### b constant gutted to materialized
+    ✕ get_workspace_context's listed description states the note (29 ms)
+    ✕ list_data_sources's listed description states the note (15 ms)
+    ✕ create_data_source's listed description states the note (12 ms)
+    ✕ get_dataset_schema's listed description states the note (13 ms)
+    ✓ data-source.schema.json's top-level description states the note
+Tests:       4 failed, 1 passed, 5 total
+### c schema pointer removed
+    ✓ get_workspace_context's listed description states the note (28 ms)
+    ✓ list_data_sources's listed description states the note (14 ms)
+    ✓ create_data_source's listed description states the note (11 ms)
+    ✓ get_dataset_schema's listed description states the note (13 ms)
+    ✕ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+
+## Post-move re-run (evaluator, eval-mutations.txt; constant now in canonicalColumnTypes.ts)
+### a1 list_data_sources (read.ts:114)
+    ✓ get_workspace_context's listed description states the note (38 ms)
+    ✕ list_data_sources's listed description states the note (17 ms)
+    ✓ create_data_source's listed description states the note (23 ms)
+    ✓ get_dataset_schema's listed description states the note (12 ms)
+    ✓ data-source.schema.json's top-level description states the note
+Tests:       1 failed, 4 passed, 5 total
+### a2 get_dataset_schema (read.ts:318)
+    ✓ get_workspace_context's listed description states the note (43 ms)
+    ✓ list_data_sources's listed description states the note (23 ms)
+    ✓ create_data_source's listed description states the note (25 ms)
+    ✕ get_dataset_schema's listed description states the note (15 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### a3 get_workspace_context (read.ts:360)
+    ✕ get_workspace_context's listed description states the note (38 ms)
+    ✓ list_data_sources's listed description states the note (22 ms)
+    ✓ create_data_source's listed description states the note (16 ms)
+    ✓ get_dataset_schema's listed description states the note (24 ms)
+    ✓ data-source.schema.json's top-level description states the note
+Tests:       1 failed, 4 passed, 5 total
+### a4 create_data_source (write.ts:91)
+    ✓ get_workspace_context's listed description states the note (42 ms)
+    ✓ list_data_sources's listed description states the note (30 ms)
+    ✕ create_data_source's listed description states the note (26 ms)
+    ✓ get_dataset_schema's listed description states the note (26 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### b constant gutted to materialized
+    ✕ get_workspace_context's listed description states the note (44 ms)
+    ✕ list_data_sources's listed description states the note (20 ms)
+    ✕ create_data_source's listed description states the note (21 ms)
+    ✕ get_dataset_schema's listed description states the note (18 ms)
+    ✓ data-source.schema.json's top-level description states the note
+Tests:       4 failed, 1 passed, 5 total
+### c schema pointer removed
+    ✓ get_workspace_context's listed description states the note (32 ms)
+    ✓ list_data_sources's listed description states the note (14 ms)
+    ✓ create_data_source's listed description states the note (15 ms)
+    ✓ get_dataset_schema's listed description states the note (12 ms)
+    ✕ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+
+## Re-run at the scoped-note head (skeptic-final-1 CR1-3)
+### a1 list_data_sources note removed
+    ✓ get_workspace_context's listed description states the note (32 ms)
+    ✕ list_data_sources's listed description states the note (16 ms)
+    ✓ create_data_source's listed description states the note (13 ms)
+    ✓ get_dataset_schema's listed description states the note (18 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### a2 get_dataset_schema note removed
+    ✓ get_workspace_context's listed description states the note (36 ms)
+    ✓ list_data_sources's listed description states the note (19 ms)
+    ✓ create_data_source's listed description states the note (25 ms)
+    ✕ get_dataset_schema's listed description states the note (14 ms)
+    ✓ data-source.schema.json's top-level description states the note
+Tests:       1 failed, 4 passed, 5 total
+### a3 get_workspace_context note removed
+    ✕ get_workspace_context's listed description states the note (33 ms)
+    ✓ list_data_sources's listed description states the note (23 ms)
+    ✓ create_data_source's listed description states the note (22 ms)
+    ✓ get_dataset_schema's listed description states the note (12 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### a4 create_data_source note removed
+    ✓ get_workspace_context's listed description states the note (47 ms)
+    ✓ list_data_sources's listed description states the note (14 ms)
+    ✕ create_data_source's listed description states the note (16 ms)
+    ✓ get_dataset_schema's listed description states the note (12 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### d get_dataset_schema uses the self-referencing note
+    ✓ get_workspace_context's listed description states the note (33 ms)
+    ✓ list_data_sources's listed description states the note (17 ms)
+    ✓ create_data_source's listed description states the note (14 ms)
+    ✕ get_dataset_schema's listed description states the note (15 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### b constant gutted to materialized
+    ✕ get_workspace_context's listed description states the note (34 ms)
+    ✕ list_data_sources's listed description states the note (14 ms)
+    ✕ create_data_source's listed description states the note (16 ms)
+    ✕ get_dataset_schema's listed description states the note (15 ms)
+    ✓ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       4 failed, 1 passed, 5 total
+### c schema pointer removed
+    ✓ get_workspace_context's listed description states the note (35 ms)
+    ✓ list_data_sources's listed description states the note (19 ms)
+    ✓ create_data_source's listed description states the note (18 ms)
+    ✓ get_dataset_schema's listed description states the note (12 ms)
+    ✕ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total
+### e schema non-dataset caveat removed
+    ✓ get_workspace_context's listed description states the note (33 ms)
+    ✓ list_data_sources's listed description states the note (15 ms)
+    ✓ create_data_source's listed description states the note (15 ms)
+    ✓ get_dataset_schema's listed description states the note (27 ms)
+    ✕ data-source.schema.json's top-level description states the note (1 ms)
+Tests:       1 failed, 4 passed, 5 total

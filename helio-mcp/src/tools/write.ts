@@ -29,7 +29,7 @@ import {
 import { assertExactlyOneCsvInput } from "./csvDataSourceSchema.js";
 import { CONTROLS_COPY, panelSchema } from "./proposal.js";
 import { createRestDataSourceSchema } from "./restDataSourceSchema.js";
-import { CANONICAL_COLUMN_TYPES_LIST } from "./canonicalColumnTypes.js";
+import { CANONICAL_COLUMN_TYPES_LIST, INFERRED_SCHEMA_TYPES_NOTE } from "./canonicalColumnTypes.js";
 import {
   DELETE_PIPELINE_SCHEDULE_DESCRIPTION,
   deletePipelineScheduleHandler,
@@ -88,7 +88,7 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
         "For a real integration use create_csv_data_source, create_rest_data_source, or " +
         "create_sql_data_source instead. Optional `tag` (HEL-366, free-form grouping key, max 200 " +
         "chars) lets a whole workflow run's resources be torn down together later with " +
-        "teardown_resources.",
+        `teardown_resources.${INFERRED_SCHEMA_TYPES_NOTE}`,
       inputSchema: {
         name: z.string().min(1),
         columns: z
