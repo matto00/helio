@@ -1,0 +1,13 @@
+"https:/\t/@h" | href https://h/ | user "" | main: ACCEPTED
+"https:\t//@h" | href https://h/ | user "" | main: ACCEPTED
+"https:/\n/@h" | href https://h/ | user "" | main: ACCEPTED
+"https:\r//@h" | href https://h/ | user "" | main: ACCEPTED
+"https:/\r\n/@h" | href https://h/ | user "" | main: ACCEPTED
+"https:\\\t\\@h" | href https://h/ | user "" | main: ACCEPTED
+"\u0001https://@h" | href https://h/ | user "" | main: REFUSED(userinfo)
+" https://@h" | href https://h/ | user "" | main: REFUSED(userinfo)
+"https://@h\u0001" | href https://h/ | user "" | main: REFUSED(userinfo)
+"https://%40h" | href THROWS ERR_INVALID_URL | user - | main: REFUSED(parse)
+"https://＠h" | href THROWS ERR_INVALID_URL | user - | main: REFUSED(parse)
+"https://h＠" | href THROWS ERR_INVALID_URL | user - | main: REFUSED(parse)
+"https://h/a@b" | href https://h/a@b | user "" | main: ACCEPTED
