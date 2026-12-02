@@ -72,14 +72,15 @@ The delivery-analytics dashboard above was built end to end through that server.
 
 ## Documentation
 
-|                                     |                                                      |
-| ----------------------------------- | ---------------------------------------------------- |
-| Local setup, database, environment  | [`docs/cloud-dev-setup.md`](docs/cloud-dev-setup.md) |
-| Architecture, commands, conventions | [`CLAUDE.md`](CLAUDE.md)                             |
-| Deployment and infrastructure       | [`docs/deployment.md`](docs/deployment.md)           |
-| Design language and UI standards    | [`DESIGN.md`](DESIGN.md)                             |
-| Contributing and code quality       | [`CONTRIBUTING.md`](CONTRIBUTING.md)                 |
-| API contracts                       | [`schemas/`](schemas/) and [`openspec/`](openspec/)  |
+|                                     |                                                        |
+| ----------------------------------- | ------------------------------------------------------ |
+| Local setup, database, environment  | [`docs/cloud-dev-setup.md`](docs/cloud-dev-setup.md)   |
+| Architecture, commands, conventions | [`CLAUDE.md`](CLAUDE.md)                               |
+| Deployment and infrastructure       | [`docs/deployment.md`](docs/deployment.md)             |
+| Design language and UI standards    | [`DESIGN.md`](DESIGN.md)                               |
+| Contributing and code quality       | [`CONTRIBUTING.md`](CONTRIBUTING.md)                   |
+| Database role for SQL sources       | [`docs/sql-source-roles.md`](docs/sql-source-roles.md) |
+| API contracts                       | [`schemas/`](schemas/) and [`openspec/`](openspec/)    |
 
 ## Stack
 

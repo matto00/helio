@@ -151,6 +151,7 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
         </label>
         <TextField
           id="sql-username"
+          aria-describedby="sql-role-hint"
           type="text"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
@@ -164,11 +165,18 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
         </label>
         <TextField
           id="sql-password"
+          aria-describedby="sql-role-hint"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
+
+      <p className="add-source-modal__hint" id="sql-role-hint">
+        Connect with a dedicated read-only database role: SELECT grants only, not a superuser, and
+        no file-writing or server-program privileges. See docs/sql-source-roles.md in the Helio
+        repository for the exact grants.
+      </p>
 
       <div className="add-source-modal__field">
         <label className="add-source-modal__label" htmlFor="sql-query">

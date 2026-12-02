@@ -8,6 +8,7 @@ import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.stream.Materializer
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.sources.{CsvPreviewResponse, DatasetFieldResponse, DatasetSchemaResponse, DatasetSchemaUpdateResponse, FieldAggregateResponse, FieldOverridePayload, InferredFieldResponse, InferredSchemaResponse, SchemaFieldRejection, SchemaUpdateConflictResponse, StaticColumnPayload, StaticDataPayload, StaticDataSourceRequest, UpdateDataSourceRequest, UpdateDatasetSchemaRequest}
+import com.helio.domain.connectors.SqlPoolRegistry
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceReferenceRepository.SourceReferences
@@ -654,7 +655,7 @@ final class DataSourceService(
     // HEL-1434: the row goes FIRST; the object is removed only once the row delete succeeded, so a failing row delete
     // (the zero-root race below, or any other failure) leaves the row AND its file. The queue (V128) also enqueues the
     // key; the drain's later delete finds nothing, which is harmless.
-    dataSourceRepo.delete(source.id, user).flatMap(deleted => if (deleted) deleteBackingObject(source) else Future.unit).map { _ =>
+    dataSourceRepo.delete(source.id, user).flatMap(deleted => if (deleted) { SqlPoolRegistry.default.evict(source.id); deleteBackingObject(source) } else Future.unit).map { _ =>
       audit("data_source.delete", Some(source.id.value), user)
       Right(())
     }.recover {

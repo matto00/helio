@@ -12,7 +12,7 @@ import com.helio.api.http.CookieConfig
 import com.helio.api.ApiRoutes
 import com.helio.api.routes.pipelines.PipelineRunNotifyBus
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, SqlPoolRegistry}
 import com.helio.domain.util.SystemClock
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
 import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
@@ -114,6 +114,11 @@ object Main {
       // test`/local-dev process exit rather than production correctness.
       CoordinatedShutdown.get(system.classicSystem).addTask(CoordinatedShutdown.PhaseBeforeActorSystemTerminate, "pipeline-run-notify-bus-shutdown") { () =>
         pipelineRunNotifyBus.shutdown()
+        Future.successful(Done)
+      }
+      // HEL-534: close every pooled saved-source SQL connection (and stop the pool sweep thread) before the system terminates.
+      CoordinatedShutdown.get(system.classicSystem).addTask(CoordinatedShutdown.PhaseBeforeActorSystemTerminate, "sql-connection-pools-close") { () =>
+        SqlPoolRegistry.default.closeAll()
         Future.successful(Done)
       }
 

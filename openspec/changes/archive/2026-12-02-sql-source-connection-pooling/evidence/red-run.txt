@@ -1,0 +1,38 @@
+# HEL-534 red run: new pool specs against API stubs (executePooled/SqlPoolRegistry throw NotImplementedError). Command: sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlConnectionPool*" (backend/, DATABASE_URL=helio_hel534)
+[info] SqlConnectionPoolResetSpec:
+[info] - should run, in order, on borrow (no rollback when autocommit is on) and again on return, around the read-only transaction *** FAILED ***
+[info] - should leave an idle pooled connection holding no transaction and autocommit on *** FAILED ***
+[info] - should not leak a session setting to the next read (rollback alone reverts it) *** FAILED ***
+[info] - should release a session advisory lock as soon as the read returns, while the connection idles *** FAILED ***
+[info] - should clear a lock found on an idle connection when it is next borrowed (DISCARD ALL on borrow) *** FAILED ***
+[info] - should roll back a connection that was left mid-transaction before reusing it *** FAILED ***
+[info] - should close a connection whose reset fails on borrow, reconnect, and never send the query on the unreset connection *** FAILED ***
+[info] - should close, not keep, a connection whose reset on return fails *** FAILED ***
+[info] - should close the connection on SQLSTATE class 08 *** FAILED ***
+[info] - should close the connection on SQLSTATE 57014 (query canceled), so a late cancel cannot hit a later read *** FAILED ***
+[info] - should keep and reuse the connection on an ordinary SQL error *** FAILED ***
+[info] SqlConnectionPoolSpec:
+[info] - should run two consecutive reads on one physical connection *** FAILED ***
+[info] - should reuse one REAL pgjdbc connection (same backend pid) when read through the connect chokepoint *** FAILED ***
+[info] - should still refuse a write that bypasses the lexical guard on a reused connection *** FAILED ***
+[info] - should give two sources with byte-identical configs separate connections that are never handed across *** FAILED ***
+[info] - should key by owner as well as source id *** FAILED ***
+[info] - should close the old pool when the stored password changes and not reuse its connection *** FAILED ***
+[info] - should fingerprint without ambiguity and without exposing the password *** FAILED ***
+[info] - should never pool a mysql-dialect source *** FAILED ***
+[info] - should all run without waiting, and only maxIdle connections stay open afterwards *** FAILED ***
+[info] SqlConnectionPoolBoundsSpec:
+[info] - should refuse a borrow whose host now resolves to a blocked address, close the pool and send no query *** FAILED ***
+[info] - should give a pooled read the same refusal message an unpooled read gets *** FAILED ***
+[info] - should honour an injected predicate when the pool opens a new physical connection (the connect chokepoint, on the borrowing thread) *** FAILED ***
+[info] - should close a connection idle longer than the idle timeout and open a new one *** FAILED ***
+[info] - should never keep a connection beyond its maximum lifetime, even when it is used often *** FAILED ***
+[info] - should close a whole pool that has had no borrow for the pool idle timeout *** FAILED ***
+[info] - should cap the number of pools, closing the least-recently-borrowed pool first *** FAILED ***
+[info] - should close a source's pool on evict *** FAILED ***
+[info] - should close every pool on closeAll *** FAILED ***
+[info] - should leak no thread from a test registry, and shut a sweeping registry's single daemon thread down on closeAll *** FAILED ***
+[info] Total number of tests run: 30
+[info] Tests: succeeded 0, failed 30, canceled 0, ignored 0, pending 0
+[info] *** 30 TESTS FAILED ***
+[error] Failed tests:
