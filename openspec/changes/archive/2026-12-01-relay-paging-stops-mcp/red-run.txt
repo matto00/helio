@@ -1,0 +1,90 @@
+ts-jest[config] (WARN) message TS151002: Using hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/pagingRelay.test.ts
+  ● Test suite failed to run
+
+    helio-mcp/src/pagingRelay.test.ts:16:3 - error TS2305: Module '"./types.js"' has no exported member 'PagingStop'.
+
+    16   PagingStop,
+         ~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:17:3 - error TS2305: Module '"./types.js"' has no exported member 'PagingWarning'.
+
+    17   PagingWarning,
+         ~~~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:21:3 - error TS2305: Module '"./types.js"' has no exported member 'RunTruncationRecord'.
+
+    21   RunTruncationRecord,
+         ~~~~~~~~~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:80:20 - error TS2339: Property 'pagingStops' does not exist on type 'RunOutcome'.
+
+    80     expect(outcome.pagingStops).toEqual(record.truncation?.pagingStops);
+                          ~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:80:48 - error TS2339: Property 'truncation' does not exist on type 'PipelineRunRecordResponse'.
+
+    80     expect(outcome.pagingStops).toEqual(record.truncation?.pagingStops);
+                                                      ~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:81:20 - error TS2339: Property 'pagingStops' does not exist on type 'RunOutcome'.
+
+    81     expect(outcome.pagingStops?.[0]).toMatchObject({ reason: "page_size_clamped" });
+                          ~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:87:20 - error TS2339: Property 'pagingStops' does not exist on type 'RunOutcome'.
+
+    87     expect(outcome.pagingStops).toEqual(record.truncation?.pagingStops);
+                          ~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:87:48 - error TS2339: Property 'truncation' does not exist on type 'PipelineRunRecordResponse'.
+
+    87     expect(outcome.pagingStops).toEqual(record.truncation?.pagingStops);
+                                                      ~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:88:20 - error TS2339: Property 'pagingStops' does not exist on type 'RunOutcome'.
+
+    88     expect(outcome.pagingStops?.[0]).toMatchObject({ reason: "next_path_missing" });
+                          ~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:93:19 - error TS2339: Property 'truncation' does not exist on type 'PipelineRunRecordResponse'.
+
+    93     expect(record.truncation?.pagingStops).toEqual([]);
+                         ~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:95:20 - error TS2339: Property 'pagingStops' does not exist on type 'RunOutcome'.
+
+    95     expect(outcome.pagingStops).toEqual([]);
+                          ~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:101:20 - error TS2339: Property 'pagingStops' does not exist on type 'RunOutcome'.
+
+    101     expect(outcome.pagingStops).toHaveLength(1);
+                           ~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:106:20 - error TS2339: Property 'truncation' does not exist on type 'PipelineRunRecordResponse'.
+
+    106     delete (record.truncation as { pagingStops?: PagingStop[] }).pagingStops;
+                           ~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:168:68 - error TS2339: Property 'pagingWarning' does not exist on type 'DataSourceResponse'.
+
+    168       expect(body.items[0].pagingWarning).toEqual(warned.items[0]!.pagingWarning);
+                                                                           ~~~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:208:36 - error TS2339: Property 'pagingWarning' does not exist on type '{ id: string; name: string; type: string; tag: string | null; inferredSchema?: { name: string; type: string; }[] | undefined; inferredSchemaFieldCount?: number | undefined; }'.
+
+    208     expect(context.dataSources[0]!.pagingWarning).toEqual(warned.items[0]!.pagingWarning);
+                                           ~~~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:208:76 - error TS2339: Property 'pagingWarning' does not exist on type 'DataSourceResponse'.
+
+    208     expect(context.dataSources[0]!.pagingWarning).toEqual(warned.items[0]!.pagingWarning);
+                                                                                   ~~~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:239:18 - error TS2339: Property 'truncation' does not exist on type 'PipelineRunRecordResponse'.
+
+    239       conforms(r.truncation as object, runSchema.$defs.RunTruncationRecord!);
+                         ~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:240:25 - error TS2339: Property 'truncation' does not exist on type 'PipelineRunRecordResponse'.
+
+    240       for (const s of r.truncation?.pagingStops ?? []) {
+                                ~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:246:15 - error TS2339: Property 'pagingWarning' does not exist on type 'DataSourceResponse'.
+
+    246         if (s.pagingWarning) conforms(s.pagingWarning, sourceSchema.$defs.PagingWarningResponse!);
+                      ~~~~~~~~~~~~~
+    helio-mcp/src/pagingRelay.test.ts:246:41 - error TS2339: Property 'pagingWarning' does not exist on type 'DataSourceResponse'.
+
+    246         if (s.pagingWarning) conforms(s.pagingWarning, sourceSchema.$defs.PagingWarningResponse!);
+                                                ~~~~~~~~~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.739 s
+Ran all test suites matching helio-mcp/src/pagingRelay.test.ts.

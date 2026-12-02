@@ -119,6 +119,47 @@ export interface DataSourceResponse {
    *  `inferredSchema: Option[InferredSchemaResponse]`). Omitted on the wire when `None` (spray-json
    *  drops `Option = None`) — read as `inferredSchema?.fields ?? []`. */
   inferredSchema?: InferredSchemaResponse;
+  /** HEL-1901/HEL-1932: present on a REST source only while its last conclusive paged read stopped
+   *  after page one without an error; its rows are then incomplete. Omitted otherwise. */
+  pagingWarning?: PagingWarning;
+}
+
+export type PagingStopReason = "page_size_clamped" | "next_path_missing";
+
+/** HEL-1901: one paged REST source that stopped early in a run (`PagingStopResponse`). */
+export interface PagingStop {
+  dataSourceName: string;
+  reason: PagingStopReason;
+  rowsRead: number;
+  message: string;
+  requestedPageSize?: number;
+  returnedPageSize?: number;
+  path?: string;
+}
+
+/** HEL-1901: a source's current paging warning (`PagingWarningResponse`). */
+export interface PagingWarning {
+  reason: PagingStopReason;
+  message: string;
+  observedAt: string;
+}
+
+/** Structural copy of the schema's `TruncatedReadResponse` (types.ts must not import helioApi.ts). */
+export interface RunTruncationRead {
+  dataSourceName: string;
+  rowsRead: number;
+  availableRowCount?: number;
+  pagesFetched?: number;
+}
+
+/** HEL-873/HEL-1901: the persisted truncation record on a run-history entry. `pagingStops` absent
+ *  means not recorded, never none; `[]` means recorded with none. */
+export interface RunTruncationRecord {
+  truncated: boolean;
+  primaryAvailableRowCount?: number;
+  reads: RunTruncationRead[];
+  notice?: string;
+  pagingStops?: PagingStop[];
 }
 
 export interface DataFieldResponse {
@@ -603,6 +644,7 @@ export interface PipelineRunRecordResponse {
   triggerSource: string;
   triggeredByTokenId?: string;
   assertions: AssertionSummaryResponse;
+  truncation?: RunTruncationRecord;
 }
 
 /** `PATCH /api/pipeline-steps/:id` request body — mirrors the backend's
