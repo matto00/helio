@@ -1,0 +1,68 @@
+$ npx jest --maxWorkers=3 helio-mcp/src/inferredSchemaSeam  (unfixed context.ts/types.ts; pre-commit hook refused this commit, so the red run is kept as evidence)
+FAIL helio-mcp/src/inferredSchemaSeam.test.ts
+  get_workspace_context reads a listed source's inferredSchema as the wire array (HEL-1940)
+    ✓ the fixture is the route's paged body and carries non-empty array schemas (4 ms)
+    ✕ full mode reports every wire field, in wire order, with its dataType as `type` (3 ms)
+    ✕ concise mode reports the wire field count (1 ms)
+    ✓ a source with no inferred fields reports [] (full) and 0 (concise) (1 ms)
+
+  ● get_workspace_context reads a listed source's inferredSchema as the wire array (HEL-1940) › full mode reports every wire field, in wire order, with its dataType as `type`
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "name": "region",
+    -     "type": "string",
+    -   },
+    -   Object {
+    -     "name": "units",
+    -     "type": "integer",
+    -   },
+    -   Object {
+    -     "name": "price",
+    -     "type": "float",
+    -   },
+    - ]
+    + Array []
+
+      82 |     expect(context.dataSources).toHaveLength(w.items.length);
+      83 |     w.items.forEach((s, i) => {
+    > 84 |       expect(context.dataSources[i]!.inferredSchema).toEqual(
+         |                                                      ^
+      85 |         s.inferredSchema.map((f) => ({ name: f.name, type: f.dataType })),
+      86 |       );
+      87 |     });
+
+      at helio-mcp/src/inferredSchemaSeam.test.ts:84:54
+          at Array.forEach (<anonymous>)
+      at Object.<anonymous> (helio-mcp/src/inferredSchemaSeam.test.ts:83:13)
+
+  ● get_workspace_context reads a listed source's inferredSchema as the wire array (HEL-1940) › concise mode reports the wire field count
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+      93 |     const w = wire();
+      94 |     w.items.forEach((s, i) => {
+    > 95 |       expect(context.dataSources[i]!.inferredSchemaFieldCount).toBe(s.inferredSchema.length);
+         |                                                                ^
+      96 |       expect(context.dataSources[i]).not.toHaveProperty("inferredSchema");
+      97 |     });
+      98 |     expect(context.dataSources.some((s) => (s.inferredSchemaFieldCount ?? 0) >= 2)).toBe(true);
+
+      at helio-mcp/src/inferredSchemaSeam.test.ts:95:64
+          at Array.forEach (<anonymous>)
+      at Object.<anonymous> (helio-mcp/src/inferredSchemaSeam.test.ts:94:13)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 passed, 4 total
+Snapshots:   0 total
+Time:        2.529 s, estimated 6 s
+Ran all test suites matching helio-mcp/src/inferredSchemaSeam.
+exit=1

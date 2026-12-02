@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "config": {
+        "path": "csv/a1.csv"
+      },
+      "createdAt": "2026-01-01T00:00:00Z",
+      "id": "{{SOURCE_1}}",
+      "inferredSchema": [
+        {
+          "dataType": "string",
+          "displayName": "region",
+          "name": "region",
+          "nullable": true
+        },
+        {
+          "dataType": "integer",
+          "displayName": "units",
+          "name": "units",
+          "nullable": true
+        },
+        {
+          "dataType": "float",
+          "displayName": "price",
+          "name": "price",
+          "nullable": true
+        }
+      ],
+      "name": "sales",
+      "type": "csv",
+      "updatedAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "createdAt": "2026-01-01T00:00:00Z",
+      "id": "{{SOURCE_2}}",
+      "inferredSchema": [
+        {
+          "dataType": "string",
+          "displayName": "quarter",
+          "name": "quarter",
+          "nullable": false
+        },
+        {
+          "dataType": "integer",
+          "displayName": "goal",
+          "name": "goal",
+          "nullable": false
+        }
+      ],
+      "name": "targets",
+      "type": "dataset",
+      "updatedAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "config": {
+        "path": "text/a3.txt"
+      },
+      "createdAt": "2026-01-01T00:00:00Z",
+      "id": "{{SOURCE_3}}",
+      "inferredSchema": [
+        {
+          "dataType": "string-body",
+          "displayName": "content",
+          "name": "content",
+          "nullable": false
+        },
+        {
+          "dataType": "string",
+          "displayName": "filename",
+          "name": "filename",
+          "nullable": false
+        },
+        {
+          "dataType": "integer",
+          "displayName": "sizeBytes",
+          "name": "sizeBytes",
+          "nullable": false
+        }
+      ],
+      "name": "notes",
+      "type": "text",
+      "updatedAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "createdAt": "2026-01-01T00:00:00Z",
+      "id": "{{SOURCE_4}}",
+      "inferredSchema": [],
+      "name": "unset",
+      "type": "dataset",
+      "updatedAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "limit": 50,
+  "offset": 0,
+  "total": 4
+}

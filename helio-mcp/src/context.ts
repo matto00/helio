@@ -758,7 +758,7 @@ export async function buildWorkspaceContext(
       dashboards: dashboardsPage.total,
     },
     dataSources: sourcesPage.items.map((s) => {
-      const inferredSchema = (s.inferredSchema?.fields ?? []).map((f) => ({
+      const inferredSchema = (s.inferredSchema ?? []).map((f) => ({
         name: f.name,
         type: f.dataType,
       }));

@@ -87,12 +87,10 @@ describe("buildWorkspaceContext — shape (HEL-907 design.md Decision 6)", () =>
       type: "csv",
       createdAt: "2026-01-01T00:00:00Z",
       updatedAt: "2026-01-01T00:00:00Z",
-      inferredSchema: {
-        fields: [
-          { name: "orderId", displayName: "Order Id", dataType: "string", nullable: false },
-          { name: "amount", displayName: "Amount", dataType: "float", nullable: true },
-        ],
-      },
+      inferredSchema: [
+        { name: "orderId", displayName: "Order Id", dataType: "string", nullable: false },
+        { name: "amount", displayName: "Amount", dataType: "float", nullable: true },
+      ],
     };
     const fake = { ...baseFakeApi(), listDataSources: async () => page([source]) };
 
@@ -119,7 +117,23 @@ describe("buildWorkspaceContext — shape (HEL-907 design.md Decision 6)", () =>
       type: "csv",
       createdAt: "2026-01-01T00:00:00Z",
       updatedAt: "2026-01-01T00:00:00Z",
+      inferredSchema: [],
     };
+    const fake = { ...baseFakeApi(), listDataSources: async () => page([source]) };
+
+    const context = await buildWorkspaceContext(fake as unknown as HelioApi);
+
+    expect(context.dataSources[0]?.inferredSchema).toEqual([]);
+  });
+
+  it("defaults a missing inferredSchema to [] (defensive: the contract makes it required)", async () => {
+    const source = {
+      id: "src-1",
+      name: "Orders",
+      type: "csv",
+      createdAt: "2026-01-01T00:00:00Z",
+      updatedAt: "2026-01-01T00:00:00Z",
+    } as unknown as DataSourceResponse;
     const fake = { ...baseFakeApi(), listDataSources: async () => page([source]) };
 
     const context = await buildWorkspaceContext(fake as unknown as HelioApi);
@@ -756,7 +770,7 @@ function buildRealisticFixture(): RealisticFixture {
     createdAt: "2026-01-01T00:00:00Z",
     updatedAt: "2026-01-01T00:00:00Z",
     tag: "fantasy-football",
-    inferredSchema: { fields: realisticSchemaFields(REALISTIC_COLS_PER_SOURCE) },
+    inferredSchema: realisticSchemaFields(REALISTIC_COLS_PER_SOURCE),
   }));
 
   const pipelines: PipelineSummaryResponse[] = Array.from(

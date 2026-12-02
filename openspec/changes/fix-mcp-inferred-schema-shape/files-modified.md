@@ -1,0 +1,8 @@
+- `backend/src/test/scala/com/helio/api/protocols/InferredSchemaSeamSpec.scala` — writes/compares the route's paged source-list body (non-empty inferred schemas) and validates against the schema
+- `shared-test-fixtures/data-sources/source-list-inferred-schema.json` — backend-generated list fixture consumed by helio-mcp
+- `helio-mcp/src/inferredSchemaSeam.test.ts` — seam test reading the fixture unmodified through buildWorkspaceContext (full + concise)
+- `helio-mcp/src/types.ts` — DataSourceResponse.inferredSchema is InferredFieldResponse[]; doc comments fixed
+- `helio-mcp/src/context.ts` — reads the array instead of `.fields`
+- `helio-mcp/src/context.test.ts` — inputs moved to the array shape; added defensive-absent case
+- `helio-mcp/src/contextBudgetFixture.ts` — input moved to the array shape (goldens unchanged)
+- `openspec/changes/fix-mcp-inferred-schema-shape/red-seam-test.txt` — red run of the seam test on unfixed code (hook refused a red commit)

@@ -96,7 +96,9 @@ export interface InferredFieldResponse {
   nullable: boolean;
 }
 
-/** `DataSource.inferredSchema` (HEL-904, moved from the retired `DataTypeProtocol`). */
+/** The CREATE/infer envelope only (`POST /api/data-sources`, `/api/sources`, `/infer`): `{fields, pagingNotice?}`
+ *  (HEL-904, moved from the retired `DataTypeProtocol`). A LISTED source's `inferredSchema` is NOT this type: it is a
+ *  plain `InferredFieldResponse[]` (see `DataSourceResponse.inferredSchema`; HEL-1940). */
 export interface InferredSchemaResponse {
   fields: InferredFieldResponse[];
   /** HEL-1013: set on create/infer when an UNCONFIGURED REST response looks paged (a `Link: rel="next"`
@@ -115,10 +117,12 @@ export interface DataSourceResponse {
   /** HEL-366: optional free-form grouping tag, set only at create time. Omitted on the wire
    *  when null (spray-json drops `Option = None`) — read as `tag ?? null`. */
   tag?: string | null;
-  /** HEL-907 design.md Decision 6: the source's own inferred schema (`DataSourceProtocol.scala`'s
-   *  `inferredSchema: Option[InferredSchemaResponse]`). Omitted on the wire when `None` (spray-json
-   *  drops `Option = None`) — read as `inferredSchema?.fields ?? []`. */
-  inferredSchema?: InferredSchemaResponse;
+  /** HEL-907 design.md Decision 6 / HEL-1940: the source's own inferred schema, exactly as
+   *  `GET /api/data-sources` sends it: a plain array of fields (`DataSourceProtocol.scala`
+   *  `inferredSchema: Vector[InferredFieldResponse]`; `schemas/sources/data-source.schema.json`), `[]` when none
+   *  was inferred. Never the create envelope's `{fields}` (`InferredSchemaResponse`). The type is required to match
+   *  the contract; the context reader still defaults an absent value to `[]` defensively. */
+  inferredSchema: InferredFieldResponse[];
   /** HEL-1901/HEL-1932: present on a REST source only while its last conclusive paged read stopped
    *  after page one without an error; its rows are then incomplete. Omitted otherwise. */
   pagingWarning?: PagingWarning;
