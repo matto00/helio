@@ -1,0 +1,18 @@
+HEL-547 cycle 10: live check of the PRODUCTION SqlReadOnlyTxn.begin (compiled backend classes) with the REAL Connector/J 8.3.0 over a unix socket (no TCP) against a throwaway MariaDB 13.0.2 started with --version=5.5.5-10.11.6-MariaDB (emulates the 10.x handshake string; no 10.x binary installed). Harness: scratch/HEL-547/live2/java/ProdRO.java.
+
+== BEFORE the fix (what the cycle-9 evaluator found): setAutoCommit(false); setReadOnly(true) only ==
+server product version = 5.5.5-10.11.6-MariaDB ; Connector/J parsed major.minor = 5.5
+plain: @@transaction_read_only = 0
+plain: NEXTVAL inside the read-only txn SUCCEEDED: 1001
+
+== production SqlReadOnlyTxn.begin(conn, "mysql") ==
+server product version = 5.5.5-10.11.6-MariaDB ; Connector/J parsed major.minor = 5.5
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+prod: @@transaction_read_only = 1
+prod: NEXTVAL refused: SQLState=25006 code=1792 msg=Cannot execute statement in a READ ONLY transaction
+
+(sequence test.seq_probe next value after both runs: 2001; the plain run advanced it by one, the production run did not)
+
+PID: mariadbd 3989118, started with --skip-networking (socket in scratch/HEL-547/live2/mysock), stopped with kill <exact PID>, kill -0 confirmed gone.

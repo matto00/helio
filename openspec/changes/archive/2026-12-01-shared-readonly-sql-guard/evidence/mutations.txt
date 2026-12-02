@@ -629,3 +629,39 @@ MUTATION guards-disabled-lexer-and-split AND read-only txn removed
     - should make execute return the guard message for {oj GRANT SELECT ON pg_class TO PUBLIC}
     - should make the probe refuse {oj GRANT SELECT ON pg_class TO PUBLIC} with no statement prepared
 
+MUTATION c10-explicit-mysql-set-removed
+  file: SqlReadOnlyTxn.scala
+  change: 'st.execute("SET SESSION TRANSACTION READ ONLY")' -> 'st.getClass'
+  [info] Tests: succeeded 480, failed 3, canceled 0, ignored 0, pending 0
+  expected-red substring 'issue SET SESSION TRANSACTION READ ONLY itself': RED
+  failing tests (3):
+    - should issue SET SESSION TRANSACTION READ ONLY itself, after autocommit off and setReadOnly(true), on a 5.5.5-10.x MariaDB
+    - should verify the server-side flag after the statement
+    - should fall back to tx_read_only on a MariaDB that predates transaction_read_only
+
+MUTATION c10-split-unknown-fails-open
+  file: SqlDriverSendCheck.scala
+  change: 'fold[Either[String, Unit]](Left(SplitUnknownMessage))' -> 'fold[Either[String, Unit]](Right(()))'
+  [info] Tests: succeeded 482, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'fail closed with the split-unknown': RED
+  failing tests (1):
+    - should fail closed with the split-unknown message when pgjdbc's own split cannot be read
+
+MUTATION c10-rollback-noop
+  file: SqlReadOnlyTxn.scala
+  change: 'Try(conn.rollback())' -> 'Try(())'
+  [info] Tests: succeeded 481, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'roll the transaction back': RED
+  failing tests (2):
+    - should make the probe enter the read-only transaction and roll it back (asserted on the real connection's calls)
+    - should roll the transaction back
+
+MUTATION c10-probe-without-begin
+  file: SqlConnectionProbe.scala
+  change: 'SqlReadOnlyTxn.begin(conn, dialect)' -> '()'
+  [info] Tests: succeeded 482, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'probe enter the read-only transaction': RED
+  failing tests (1):
+    - should make the probe enter the read-only transaction and roll it back (asserted on the real connection's calls)
+
+NOTE (cycle 10): the three mutations that survived the cycle-9 evaluator's run (split count unknown fails open, rollback as a no-op, the probe without its read-only transaction) are now each killed by a pin and recorded above as c10-split-unknown-fails-open, c10-rollback-noop and c10-probe-without-begin; c10-explicit-mysql-set-removed kills the new explicit mysql statement. The ASCII-control test now asserts r.isRight instead of the tautology (r.isLeft || r.isRight).
