@@ -182,7 +182,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
               .check(conn, config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))
               .left.foreach(msg => throw SqlQueryRefusedException(msg))
             // Defence in depth: the database itself refuses a write (e.g. a side-effecting function) in this transaction.
-            SqlReadOnlyTxn.begin(conn)
+            SqlReadOnlyTxn.begin(conn, config.dialect)
             val stmt = conn.prepareStatement(config.query)
             stmt.setQueryTimeout(30)
             stmt.setMaxRows(maxRows)

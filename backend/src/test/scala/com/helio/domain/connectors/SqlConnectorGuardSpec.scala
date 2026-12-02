@@ -271,10 +271,10 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
         seen shouldBe empty
       }
     }
-    "keep the ASCII control harmless: SELECT 1 AS x$a$ -- $a$ ; GRANT ... is one identifier plus a comment, or refused" in {
+    "run the ASCII control as one SELECT: x$a$ is one identifier and the rest is a -- comment (pgjdbc agrees, no split)" in {
       val q = "SELECT 1 AS x$a$ -- $a$ ; GRANT ALL ON TABLE split_victim TO split_other"
       val r = await(SqlConnectorDriver.execute(cfg(q), 10, isBlocked = admitLocalhost))
-      (r.isLeft || r.isRight) shouldBe true
+      r.isRight shouldBe true
       sideEffects() shouldBe ((false, false))
     }
     "keep accepting a trailing ; and whitespace" in {
@@ -324,10 +324,20 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
       SqlConnectionProbe.test("SELECT 1", "postgresql", opener(cfg("SELECT 1"))) shouldBe Right(())
       await(SqlConnectorDriver.execute(cfg("SELECT 1 AS one"), 10, isBlocked = admitLocalhost)).isRight shouldBe true
     }
-    "leave the connection with no open transaction (rolled back) so a pooled-style reuse sees nothing pending" in {
-      val seen = ArrayBuffer.empty[String]
-      SqlConnectionProbe.test("SELECT 1", "postgresql", recording(opener(cfg("SELECT 1")), seen)) shouldBe Right(())
-      seen.toList shouldBe List("SELECT 1")
+    "make the probe enter the read-only transaction and roll it back (asserted on the real connection's calls)" in {
+      val calls = ArrayBuffer.empty[String]
+      val open  = () => {
+        val real = opener(cfg("SELECT 1"))()
+        Proxy.newProxyInstance(getClass.getClassLoader, Array(classOf[Connection]), new InvocationHandler {
+          override def invoke(proxy: Any, m: Method, args: Array[AnyRef]): AnyRef = {
+            if (Set("setAutoCommit", "setReadOnly", "rollback").contains(m.getName)) calls += m.getName + (if (args != null && args.nonEmpty) s":${args(0)}" else "")
+            try m.invoke(real, args: _*)
+            catch { case e: InvocationTargetException => throw e.getCause }
+          }
+        }).asInstanceOf[Connection]
+      }
+      SqlConnectionProbe.test("SELECT 1", "postgresql", open) shouldBe Right(())
+      calls.toList shouldBe List("setAutoCommit:false", "setReadOnly:true", "rollback")
     }
     "refuse an unknown dialect before any connection or read-only handling (validateConfigShape runs first)" in {
       val resolver = new CountingResolver

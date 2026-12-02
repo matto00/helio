@@ -14,7 +14,7 @@ import scala.util.Try
 object SqlReadOnlyTxn {
 
   /** Call before any statement of the unit of work (the driver refuses setReadOnly mid-transaction). */
-  def begin(conn: Connection): Unit = {
+  def begin(conn: Connection, dialect: String): Unit = { // RED STUB: dialect ignored
     conn.setAutoCommit(false)
     conn.setReadOnly(true)
   }

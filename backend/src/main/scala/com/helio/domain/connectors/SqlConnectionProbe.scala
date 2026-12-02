@@ -39,7 +39,7 @@ object SqlConnectionProbe {
   private def probe(conn: Connection, query: String, dialect: String): Either[String, Unit] =
     SqlDriverSendCheck.check(conn, query, dialect, SqlSessionModeReader.read(conn, dialect)).map { _ =>
       // The probe also enters the read-only transaction, so a connection test fails exactly where execute would.
-      SqlReadOnlyTxn.begin(conn)
+      SqlReadOnlyTxn.begin(conn, dialect)
       val stmt = conn.prepareStatement("SELECT 1")
       try {
         stmt.setQueryTimeout(10)

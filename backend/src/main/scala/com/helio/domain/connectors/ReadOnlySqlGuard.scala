@@ -26,6 +26,8 @@ object ReadOnlySqlGuard {
   val UnmodelledModeMessage: String =
     "Query could not be checked: the database session uses an SQL mode the guard cannot analyse"
   val ReadOnlyViolationMessage: String = "Query must be read-only: the database refused a write in a read-only transaction"
+  val ReadOnlyNotEnforcedMessage: String =
+    "Query could not be run: the database session could not be placed in a read-only transaction"
   def keywordMessage(keyword: String): String = s"Query must be read-only: $keyword statements are not permitted"
 
   private val ddlDmlPattern     = """(?i)\b(CREATE|DROP|ALTER|DELETE|INSERT|UPDATE|TRUNCATE)\b""".r
