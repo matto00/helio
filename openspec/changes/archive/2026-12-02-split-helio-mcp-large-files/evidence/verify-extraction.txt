@@ -1,0 +1,21 @@
+# verify.ts extraction re-check (design D7): block = original lines 118-244 (line 245 blank, 246 = section("list_pipeline_shapes"))
+## locals declared in block read after line 246 (matches in 247-451):
+-- tools
+-- resources
+-- connectors
+-- sources
+-- outputs
+18:    "add_outputs_from_shape — setup: create_pipeline (single-call, HEL-906) with an inline static source, no steps/outputs",
+-- pipelines
+-- firstPipeline
+-- firstOutput
+-- firstSource
+-- dashboards
+-- firstDashboard
+-- pipelineOutputs
+## build*( calls in block 118-246:
+none
+## name: literals in block:
+name: "analyze_pipeline" name: "get_dashboard" name: "get_output_rows" name: "get_pipeline" name: "list_connector_types" name: "list_dashboards" name: "list_data_sources" name: "list_outputs" name: "list_pipelines" name: "list_source_objects" 
+## return/break/continue/process.exit/runId/ledger in block:
+none

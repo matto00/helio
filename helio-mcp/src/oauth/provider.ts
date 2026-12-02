@@ -26,7 +26,6 @@ import type {
   OAuthClientInformationFull,
   OAuthTokens,
 } from "@modelcontextprotocol/sdk/shared/auth.js";
-import { randomBytes } from "node:crypto";
 import type { HttpConfig } from "../httpConfig.js";
 import { FamilyClient } from "./familyClient.js";
 import {
@@ -39,63 +38,27 @@ import {
   seal,
 } from "./seal.js";
 import { displayText, redirectUriAllowed, sha256Hex } from "./util.js";
+import {
+  MAX_CLIENT_PROJECTION_BYTES,
+  MAX_STATE_CHARS,
+  MAX_CLIENT_NAME_CHARS,
+  REVOKED_MESSAGE,
+  newJti,
+  comparableResource,
+  type ClientSeal,
+  type AccessSeal,
+  type RefreshSeal,
+  type PendingSeal,
+  type CodeSeal,
+  type ProviderOptions,
+} from "./providerSeals.js";
 
-export const MAX_CLIENT_PROJECTION_BYTES = 2048;
-export const MAX_STATE_CHARS = 1024;
-export const MAX_CLIENT_NAME_CHARS = 40;
-
-interface ClientSeal extends Record<string, unknown> {
-  redirect_uris: string[];
-  client_name?: string;
-  grant_types?: string[];
-  response_types?: string[];
-}
-
-export interface PendingSeal extends Record<string, unknown> {
-  clientIdHash: string;
-  clientName: string;
-  redirectUri: string;
-  codeChallenge: string;
-  state?: string;
-  exp: number;
-}
-
-export interface CodeSeal extends Record<string, unknown> {
-  pat: string;
-  clientIdHash: string;
-  redirectUri: string;
-  codeChallenge: string;
-}
-
-interface AccessSeal extends Record<string, unknown> {
-  pat: string;
-  clientIdHash: string;
-  exp: number;
-}
-
-interface RefreshSeal extends Record<string, unknown> {
-  pat: string;
-  clientIdHash: string;
-  resource: string;
-  familyId: string;
-  jti: string;
-}
-
-export interface ProviderOptions {
-  readonly familyTimeoutMs?: number;
-  /** One-line logger; receives status codes and error names only, never token material. */
-  readonly log?: (line: string) => void;
-}
-
-const REVOKED_MESSAGE = "authorization was revoked; authorize again";
-const newJti = (): string => randomBytes(32).toString("base64url");
-
-/** Fragment dropped and one trailing slash ignored, as the SDK's bearer check compares. */
-function comparableResource(value: URL | string): string {
-  const text = String(value);
-  const hash = text.indexOf("#");
-  return (hash === -1 ? text : text.slice(0, hash)).replace(/\/$/, "");
-}
+export {
+  MAX_CLIENT_PROJECTION_BYTES,
+  MAX_STATE_CHARS,
+  MAX_CLIENT_NAME_CHARS,
+} from "./providerSeals.js";
+export type { PendingSeal, CodeSeal, ProviderOptions } from "./providerSeals.js";
 
 export class HelioOAuthProvider implements OAuthServerProvider {
   /** Codes redeemed by this instance, so an in-instance replay is refused (value = expiry ms). */

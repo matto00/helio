@@ -1,0 +1,36 @@
+# HelioApi class chain (base -> ... -> HelioApi); each segment extends the previous one
+
+## helioApi/base.ts (10 lines) export class HelioApiBase {
+
+
+## helioApi/dashboards.ts (253 lines) export class HelioApiDashboards extends HelioApiBase {
+listDashboards listAllPanels getDashboard getDashboardSnapshot updateDashboard createDashboard replaceDashboardContents deleteDashboard updateDashboardLayout autoLayoutDashboard withLayoutConflict askDashboard 
+
+## helioApi/panels.ts (158 lines) export class HelioApiPanels extends HelioApiDashboards {
+uploadImage updatePanelAppearance updatePanel placeOutputs createContentPanel deletePanel 
+
+## helioApi/sources.ts (308 lines) export class HelioApiSources extends HelioApiPanels {
+listDataSources listSourceObjects createDataSource appendDatasetRows replaceDatasetRows getDatasetRows getDatasetSchema updateDatasetSchema updateDatasetRow deleteDatasetRow createCsvDataSource createSqlDataSource updateDataSource deleteDataSource 
+
+## helioApi/pipelines.ts (281 lines) export class HelioApiPipelines extends HelioApiSources {
+listPipelines getPipeline analyzePipeline getPipelineRunHistory getPipelineRunRecord analyzePipelineProposal listPipelineShapes createPipeline addPipelineRoot removePipelineRoot addPipelineStep expandPipelineShape getPipelineContextDetails getPipelineContextAnalyze listPipelineSteps updatePipelineStep deletePipeline deletePipelineStep updatePipeline 
+
+## helioApi/pipelineRuns.ts (144 lines) export class HelioApiPipelineRuns extends HelioApiPipelines {
+runPipeline pagingStopFields stepCountFields getPipelineSchedule setPipelineSchedule deletePipelineSchedule 
+
+## helioApi/outputs.ts (173 lines) export class HelioApiOutputs extends HelioApiPipelineRuns {
+createOutput listOutputsByPipeline listAllOutputs getOutput updateOutput deleteOutput listOutputPanels getOutputAssertionStatus getOutputProvenance getOutputHistory getOutputInsight refreshOutputInsight getOutputRows previewOutputs getOutputCapabilities getOutputFilterCapabilities 
+
+## helioApi/proposals.ts (162 lines) export class HelioApiProposals extends HelioApiOutputs {
+validateDashboardProposal validatePipelineProposal applyProposal proposePatchSet applyPatchSet undoPatchSet applyPipelineProposal applyCombinedProposal teardownResources getAgentPreferences listAgentMemory 
+
+## helioApi.ts (facade, 178 lines) export class HelioApi extends HelioApiProposals
+listConnectors listConnectorInstances createConnector createPendingConnector createRestDataSource 
+
+# private helpers stay private (no descendant calls them): listAllPanels, withLayoutConflict (dashboards.ts); pagingStopFields, stepCountFields (pipelineRuns.ts)
+# 'private readonly http' -> 'protected readonly http' (base.ts): the only visibility change
+helio-mcp/src/helioApi/dashboards.ts:36:  private async listAllPanels(dashboardId: string): Promise<PanelResponse[]> {
+helio-mcp/src/helioApi/dashboards.ts:222:  private async withLayoutConflict<T>(
+helio-mcp/src/helioApi/base.ts:9:  constructor(protected readonly http: HelioHttpClient) {}
+helio-mcp/src/helioApi/pipelineRuns.ts:61:  private async pagingStopFields(
+helio-mcp/src/helioApi/pipelineRuns.ts:79:  private async stepCountFields(

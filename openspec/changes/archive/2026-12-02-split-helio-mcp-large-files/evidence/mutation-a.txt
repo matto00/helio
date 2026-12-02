@@ -1,0 +1,31 @@
+# mutation (a): contextBudget.ts applyBudget: estimatedSizeBytes: size -> size + 1. Predicted killer: contextRequestBudget.test.ts / golden / context*.test.ts
+FAIL helio-mcp/src/contextRequestBudget.test.ts (7.585 s)
+  ● get_workspace_context analyze-batch item without steps (HEL-1827) › concise mode: payload equals the golden
+  ● get_workspace_context analyze-batch item without steps (HEL-1827) › full mode: payload equals the golden (no stepsError for the steps-less pipeline)
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, 404 fallback
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, 500 fallback
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, analyze batch 404
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, analyze batch 500
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, analyze batch malformed
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, analyze batch missing one pipeline
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, batched read
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, batched read missing one pipeline
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, batched read, panelCount absent
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › concise mode, both batched reads 404
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, 404 fallback
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, 500 fallback
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, analyze batch 404
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, analyze batch 500
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, analyze batch malformed
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, analyze batch missing one pipeline
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, batched read
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, batched read missing one pipeline
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, batched read, panelCount absent
+  ● get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) › full mode, both batched reads 404
+PASS helio-mcp/src/contextAnalyzeSeam.test.ts
+PASS helio-mcp/src/context.analyzeSteps.test.ts
+PASS helio-mcp/src/contextDetailsSeam.test.ts
+PASS helio-mcp/src/context.outputs.test.ts (5.899 s)
+PASS helio-mcp/src/context.realistic.test.ts (6.026 s)
+PASS helio-mcp/src/context.test.ts
+Tests:       22 failed, 70 passed, 92 total

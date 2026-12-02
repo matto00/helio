@@ -1,0 +1,6 @@
+# mutation (c): tools/writeSources.ts append_dataset_rows handler calls api.replaceDatasetRows. Predicted killer: tools/datasetTools.test.ts (handler test)
+  ● append_dataset_rows / replace_dataset_rows (HEL-1081) › a schema-violating row is rejected VERBATIM — the backend's message text is surfaced unchanged
+  ● append_dataset_rows / replace_dataset_rows (HEL-1081) › happy path: append_dataset_rows calls api.appendDatasetRows and returns its result
+FAIL helio-mcp/src/tools/datasetTools.test.ts
+Tests:       2 failed, 1009 passed, 1011 total
+Test Suites: 1 failed, 100 passed, 101 total

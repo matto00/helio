@@ -1,0 +1,16 @@
+helio-mcp: GET /api/pipelines/context-details unusable (404); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (404); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (404); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (404); analyzing each pipeline separately
+build-first same function via both modules: true
+build-first top-level keys: generatedAt,counts,dataSources,pipelines,dashboards,pipelineShapes,truncation,agentContext,connectors
+build-first keys equal: true DEFAULT_BUDGET_BYTES: 200000 MAX_IN_FLIGHT: 6
+exit 0
+helio-mcp: GET /api/pipelines/context-details unusable (404); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (404); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (404); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (404); analyzing each pipeline separately
+context-first same function via both modules: true
+context-first top-level keys: generatedAt,counts,dataSources,pipelines,dashboards,pipelineShapes,truncation,agentContext,connectors
+context-first keys equal: true DEFAULT_BUDGET_BYTES: 200000 MAX_IN_FLIGHT: 6
+exit 0

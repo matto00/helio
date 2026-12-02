@@ -1,0 +1,71 @@
+# Over-limit files: lines before -> after (the original path), and the files split out of it (path lines)
+helio-mcp/src/helioApi.ts: 1665 -> 178
+helio-mcp/src/types.ts: 1553 -> 81
+helio-mcp/src/tools/write.ts: 1189 -> 183
+helio-mcp/src/context.test.ts: 989 -> 203
+helio-mcp/src/context.ts: 804 -> 274
+helio-mcp/src/tools/pipelinesHandlers.test.ts: 654 -> 258
+helio-mcp/src/tools/outputsHandlers.test.ts: 509 -> 205
+helio-mcp/src/server.test.ts: 468 -> 215
+helio-mcp/src/contextBudgetFixture.ts: 464 -> 350
+helio-mcp/scripts/verify.ts: 451 -> 290
+helio-mcp/src/tools/outputs.ts: 446 -> 367
+helio-mcp/src/helioApi.test.ts: 431 -> 199
+helio-mcp/src/httpClient.test.ts: 425 -> 286
+helio-mcp/src/oauth/provider.ts: 419 -> 382
+helio-mcp/src/tools/insightSurface.test.ts: 411 -> 185
+helio-mcp/src/tools/scheduleTools.test.ts: 408 -> 228
+
+# New files (lines):
+   51 helio-mcp/scripts/dumpToolSurface.ts
+  181 helio-mcp/scripts/verifySupport.ts
+   33 helio-mcp/src/apiTypes/agentContext.ts
+   82 helio-mcp/src/apiTypes/dashboards.ts
+  276 helio-mcp/src/apiTypes/outputs.ts
+  153 helio-mcp/src/apiTypes/panels.ts
+  157 helio-mcp/src/apiTypes/pipelineAnalyze.ts
+  269 helio-mcp/src/apiTypes/pipelines.ts
+  359 helio-mcp/src/apiTypes/proposals.ts
+  222 helio-mcp/src/apiTypes/sources.ts
+  199 helio-mcp/src/context.analyzeSteps.test.ts
+  272 helio-mcp/src/context.outputs.test.ts
+  386 helio-mcp/src/context.realistic.test.ts
+   62 helio-mcp/src/contextAgent.ts
+  102 helio-mcp/src/contextBudget.ts
+  146 helio-mcp/src/contextBudgetFixtureData.ts
+  327 helio-mcp/src/contextBuild.ts
+  109 helio-mcp/src/contextPipelineDetails.ts
+  216 helio-mcp/src/helioApi.datasets.test.ts
+   10 helio-mcp/src/helioApi/base.ts
+  253 helio-mcp/src/helioApi/dashboards.ts
+  173 helio-mcp/src/helioApi/outputs.ts
+  158 helio-mcp/src/helioApi/panels.ts
+  144 helio-mcp/src/helioApi/pipelineRuns.ts
+  281 helio-mcp/src/helioApi/pipelines.ts
+  162 helio-mcp/src/helioApi/proposals.ts
+  308 helio-mcp/src/helioApi/sources.ts
+  124 helio-mcp/src/helioApi/types.ts
+  113 helio-mcp/src/httpClient.waitBudget.test.ts
+   63 helio-mcp/src/oauth/providerSeals.ts
+  227 helio-mcp/src/server.descriptions.test.ts
+   47 helio-mcp/src/testing/contextFakeApi.ts
+   32 helio-mcp/src/testing/helioApiHarness.ts
+   42 helio-mcp/src/testing/httpClientHarness.ts
+   32 helio-mcp/src/testing/insightSurfaceHarness.ts
+   61 helio-mcp/src/testing/outputsHandlersFakes.ts
+   39 helio-mcp/src/testing/pipelinesHandlersFakes.ts
+   45 helio-mcp/src/testing/serverSurface.ts
+  204 helio-mcp/src/tools/insightSurface.reads.test.ts
+  100 helio-mcp/src/tools/outputsDocs.ts
+  256 helio-mcp/src/tools/outputsHandlers.read.test.ts
+  107 helio-mcp/src/tools/pipelinesHandlers.roots.test.ts
+  269 helio-mcp/src/tools/pipelinesHandlers.shape.test.ts
+  188 helio-mcp/src/tools/scheduleTools.handlers.test.ts
+  142 helio-mcp/src/tools/writeDashboards.ts
+  192 helio-mcp/src/tools/writeDeletesLayout.ts
+  260 helio-mcp/src/tools/writeEdits.ts
+  285 helio-mcp/src/tools/writePipelineSteps.ts
+   26 helio-mcp/src/tools/writeResult.ts
+  185 helio-mcp/src/tools/writeSources.ts
+
+max after: 386 files: 176 -> 226
