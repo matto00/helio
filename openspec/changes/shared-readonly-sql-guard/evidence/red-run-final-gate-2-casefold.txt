@@ -1,0 +1,19 @@
+HEL-547 final-gate round 2 CR1/CR2 RED run (ReadOnlySqlGuardSpec before the ASCII-only keyword fold)
+[info] - should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x' *** FAILED ***
+[info] - should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t *** FAILED ***
+[info] - should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t *** FAILED ***
+[info] - should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x' *** FAILED ***
+[info] - should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t *** FAILED ***
+[info] - should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t *** FAILED ***
+[info] - should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x' *** FAILED ***
+[info] - should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t *** FAILED ***
+[info] - should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t *** FAILED ***
+[info] - should [postgresql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT x ınto FROM t *** FAILED ***
+[info] - should [postgresql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT ınto FROM t *** FAILED ***
+[info] - should [mysql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT x ınto FROM t *** FAILED ***
+[info] - should [mysql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT ınto FROM t *** FAILED ***
+[info] - should [postgresql] never folds multi-character or look-alike expansions into keywords: ſet x *** FAILED ***
+[info] - should [mysql] never folds multi-character or look-alike expansions into keywords: ſet x *** FAILED ***
+[info] Tests: succeeded 346, failed 15, canceled 0, ignored 0, pending 0
+[info] *** 15 TESTS FAILED ***
+[error] [hel1468-guard] ScalaTest reported 15 failed test(s), but sbt considered the run passed (sbt 2 can lose forked-test result events, HEL-1468). See the failing suite's header line and its `*** FAILED ***` lines earlier in this log.

@@ -1,0 +1,10 @@
+HEL-547 final-gate round 5 full backend run in shards (sbt -J-Xmx3g testOnly, nice 19), after the split check and the read-only transaction
+== f-domain
+[info] Suites: completed 168, aborted 0
+[info] Tests: succeeded 4062, failed 0, canceled 0, ignored 0, pending 0
+== f-svc
+[info] Suites: completed 417, aborted 0
+[info] Tests: succeeded 4151, failed 0, canceled 5, ignored 0, pending 0
+== f-api
+[info] Suites: completed 241, aborted 0
+[info] Tests: succeeded 3061, failed 0, canceled 0, ignored 0, pending 0

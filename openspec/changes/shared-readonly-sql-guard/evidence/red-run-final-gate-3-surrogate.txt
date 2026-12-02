@@ -1,0 +1,14 @@
+HEL-547 final-gate round 3 RED run (lone surrogate -> ? on the wire), ReadOnlySqlGuardSpec before normalisation
+[info] - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- ' *** FAILED ***
+[info] - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- ' *** FAILED ***
+[info] - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- ' *** FAILED ***
+[info] - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- ' *** FAILED ***
+[info] - should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- ' *** FAILED ***
+[info] - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- ' *** FAILED ***
+[info] - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- ' *** FAILED ***
+[info] - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- ' *** FAILED ***
+[info] - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- ' *** FAILED ***
+[info] - should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- ' *** FAILED ***
+[info] - should [mysql] also checks the normalised text (a lone surrogate is ? on the wire there too) *** FAILED ***
+[info] Tests: succeeded 387, failed 11, canceled 0, ignored 0, pending 0
+[info] *** 11 TESTS FAILED ***

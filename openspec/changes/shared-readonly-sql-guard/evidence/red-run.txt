@@ -1,0 +1,247 @@
+HEL-547 RED RUN (task 3.1): corpus/spec tests against the stub guard (= old keyword regex only), before implementation.
+Command: sbt testOnly ReadOnlySqlGuardSpec ReadOnlySqlGuardSessionModeSpec SqlConnectorGuardSpec DataSourceRoutesSpec
+
+[info] - should create: return 400 with the guard message for a stacked query *** FAILED ***
+[info] - should infer: return 400 with the guard message for a stacked query *** FAILED ***
+[info] - should test: return 400 with the guard message for a stacked query *** FAILED ***
+[info] - should create: return 400 with the guard message for a comment-hidden stacked statement *** FAILED ***
+[info] - should infer: return 400 with the guard message for a comment-hidden stacked statement *** FAILED ***
+[info] - should test: return 400 with the guard message for a comment-hidden stacked statement *** FAILED ***
+[info] - should create: return 400 with the guard message for a SELECT ... INTO *** FAILED ***
+[info] - should infer: return 400 with the guard message for a SELECT ... INTO *** FAILED ***
+[info] - should test: return 400 with the guard message for a SELECT ... INTO *** FAILED ***
+[info] - should read the MSSQL comma list, expanded with ANSI_QUOTES, as ansiQuotes + mssql *** FAILED ***
+[info] - should not trust the MSSQL token alone: ANSI_QUOTES is implied *** FAILED ***
+[info] - should read MSSQL combined with NO_BACKSLASH_ESCAPES *** FAILED ***
+[info] - should read ANSI_QUOTES alone and NO_BACKSLASH_ESCAPES alone *** FAILED ***
+[info] - should read the common server defaults as the plain default mode, case-insensitively *** FAILED ***
+[info] - should reject (Unmodelled) a flag the guard does not know, naming it in the reading only *** FAILED ***
+[info] - should treat a null or unreadable mode as Unreadable, via the seam *** FAILED ***
+[info] - should reject the MSSQL evasion SELECT 1 AS [b'], 2 INTO OUTFILE '/x' -- '] *** FAILED ***
+[info] - should reject the ]] evasion SELECT 1 AS [a]] '] , 2 INTO OUTFILE '/x' -- ' *** FAILED ***
+[info] - should treat a backslash in a bracket identifier as an ordinary character *** FAILED ***
+[info] - should reject an unterminated bracket identifier *** FAILED ***
+[info] - should not open a bracket identifier outside MSSQL mode *** FAILED ***
+[info] - should reject the ANSI_QUOTES evasion SELECT 1 AS "a\", 2 INTO OUTFILE '/x' -- " (no backslash escape in a "-identifier) *** FAILED ***
+[info] - should reject the same evasion under MSSQL, which implies ANSI_QUOTES *** FAILED ***
+[info] - should reject SELECT 'a\' INTO OUTFILE '/tmp/x' -- ' (the backslash does not escape the quote) *** FAILED ***
+[info] - should reject it when backslash escapes apply (scs=off) *** FAILED ***
+[info] - should reject the MSSQL x NO_BACKSLASH_ESCAPES combination evasion by trying every COMBINATION of modelled flags *** FAILED ***
+[info] - should reject the postgresql scs=off evasion when the setting is unreadable *** FAILED ***
+[info] - should ignore a mode that does not lex the query cleanly, but reject if none does *** FAILED ***
+[info] - should reject on a flag the guard does not model (fail closed), whatever the query *** FAILED ***
+[info] - should [postgresql] rejects two statements *** FAILED ***
+[info] - should [postgresql] rejects a comment-hidden stacked write *** FAILED ***
+[info] - should [postgresql] rejects SET ...; SELECT *** FAILED ***
+[info] - should [mysql] rejects two statements *** FAILED ***
+[info] - should [mysql] rejects a comment-hidden stacked write *** FAILED ***
+[info] - should [mysql] rejects SET ...; SELECT *** FAILED ***
+[info] - should [mysql] comments do not nest: the first */ ends the comment, exposing the stacked statement *** FAILED ***
+[info] - should [postgresql] rejects a leading MERGE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading COPY with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading GRANT with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading REVOKE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading REASSIGN with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading DO with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading VACUUM with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading CLUSTER with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading REINDEX with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading REFRESH with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading COMMENT with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading SECURITY with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading IMPORT with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading LOAD with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading REPLACE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading RENAME with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading LOCK with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading UNLOCK with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading FLUSH with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading KILL with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading SHUTDOWN with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading INSTALL with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading UNINSTALL with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading CHECKPOINT with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading PURGE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading OPTIMIZE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading REPAIR with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading EXECUTE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading DEALLOCATE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading FETCH with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading MOVE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading CLOSE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading HANDLER with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading RELEASE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading SET with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading RESET with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading PREPARE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading BEGIN with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading START with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading COMMIT with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading ROLLBACK with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading SAVEPOINT with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading DECLARE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading DISCARD with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading LISTEN with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading NOTIFY with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading UNLISTEN with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading USE with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading SIGNAL with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading RESIGNAL with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading MERGE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading COPY with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading GRANT with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading REVOKE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading REASSIGN with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading DO with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading VACUUM with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading CLUSTER with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading REINDEX with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading REFRESH with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading COMMENT with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading SECURITY with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading IMPORT with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading LOAD with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading REPLACE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading RENAME with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading LOCK with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading UNLOCK with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading FLUSH with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading KILL with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading SHUTDOWN with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading INSTALL with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading UNINSTALL with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading CHECKPOINT with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading PURGE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading OPTIMIZE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading REPAIR with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading EXECUTE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading DEALLOCATE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading FETCH with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading MOVE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading CLOSE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading HANDLER with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading RELEASE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading SET with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading RESET with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading PREPARE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading BEGIN with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading START with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading COMMIT with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading ROLLBACK with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading SAVEPOINT with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading DECLARE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading DISCARD with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading LISTEN with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading NOTIFY with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading UNLISTEN with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading USE with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading SIGNAL with the curated message *** FAILED ***
+[info] - should [mysql] rejects a leading RESIGNAL with the curated message *** FAILED ***
+[info] - should [postgresql] rejects a leading keyword regardless of case and after a leading ( *** FAILED ***
+[info] - should [mysql] rejects a leading keyword regardless of case and after a leading ( *** FAILED ***
+[info] - should [postgresql] rejects ANALYZE (no result set) *** FAILED ***
+[info] - should [postgresql] rejects SELECT ... INTO with the curated message *** FAILED ***
+[info] - should [mysql] rejects SELECT ... INTO with the curated message *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1 INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1 INTO DUMPFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1 INTO @v *** FAILED ***
+[info] - should [postgresql] rejects: WITH a AS (SELECT 1) MERGE INTO t USING a ON true WHEN MATCHED THEN DO NOTHING *** FAILED ***
+[info] - should [postgresql] rejects: SELECT name INTO t9 FROM a *** FAILED ***
+[info] - should [postgresql] rejects: SELECT xmlforest(name) INTO t FROM a *** FAILED ***
+[info] - should [postgresql] rejects: SELECT foo(name into) *** FAILED ***
+[info] - should [postgresql] still rejects an INTO inside a literal-free query that merely follows an exempt one *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1. INTO t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT a, 2. INTO t FROM y *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1into t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1.5into t FROM y *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1e1into t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT x, 2into t FROM y *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1_0. INTO t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT a, 1_000. INTO t FROM y *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1_0.5 AS a, 2_0. INTO t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1e+1into t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1e-1into t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT .5into t *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1.e3into t *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1. INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1e+1into t *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1e-1into t *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1e1into OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1e1into @v *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1e+1into @v *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1.5into t *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1.5e1into t *** FAILED ***
+[info] - should [mysql] rejects: SELECT .5 INTO @v *** FAILED ***
+[info] - should [postgresql] 1_0. is a number (pg 16+) so the following INTO is a SELECT INTO *** FAILED ***
+[info] - should [postgresql] rejects: SELECT e'\'' AS a, 1 AS b INTO t -- ' *** FAILED ***
+[info] - should [postgresql] rejects: SELECT E'\'' AS a, 1 AS b INTO t -- ' *** FAILED ***
+[info] - should [postgresql] rejects: SELECT name'\' AS a, 1 INTO t4 -- ' *** FAILED ***
+[info] - should [postgresql] rejects: SELECT 1 AS x$a$, 2 INTO t2 FROM y -- $a$ *** FAILED ***
+[info] - should [postgresql] rejects: SELECT $1, 2 INTO t FROM y *** FAILED ***
+[info] - should [postgresql] an E prefix preceded by an identifier char does not open an escape string *** FAILED ***
+[info] - should [postgresql] a dollar quote preceded by an identifier char does not open a quote *** FAILED ***
+[info] - should [postgresql] a dollar tag may not start with a digit ($1 is a parameter) *** FAILED ***
+[info] - should [postgresql] a standard literal does not take backslash escapes in the default mode *** FAILED ***
+[info] - should [mysql] rejects: ANALYZE TABLE t *** FAILED ***
+[info] - should [mysql] rejects: ANALYZE LOCAL TABLE t *** FAILED ***
+[info] - should [mysql] rejects: ANALYZE NO_WRITE_TO_BINLOG TABLE t *** FAILED ***
+[info] - should [mysql] rejects: ANALYZE SELECT 1 INTO @v *** FAILED ***
+[info] - should [mysql] rejects: REASSIGN OWNED BY a TO b *** FAILED ***
+[info] - should [mysql] rejects: OPTIMIZE TABLE t *** FAILED ***
+[info] - should [mysql] rejects: REPAIR TABLE t *** FAILED ***
+[info] - should [mysql] --x (no whitespace after the dashes) is code, not a comment *** FAILED ***
+[info] - should [mysql] rejects: SELECT @v. INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT a, @v. INTO OUTFILE '/tmp/x' FROM t *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1, @a.b. INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT @v./* c */INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT @v.x. INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT 1 FROM t WHERE @v.$. INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects: SELECT @vé. INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!40001 SQL_NO_CACHE */ * FROM t *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!50000 AS x */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT '/*!' *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!999999 AS */ INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 2 /*M!999999 AS */ INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 4 /*!999999 AS */ /*!50000 INTO OUTFILE '/tmp/x' */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 6 /*!999999 t.*/ INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 3 /*!999999 ' */ INTO OUTFILE '/tmp/x' -- '*/ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*M! AS */ INTO OUTFILE '/tmp/x' *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': /*!999999 SELECT */ OPTIMIZE TABLE t *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!1. INTO OUTFILE '/tmp/x' */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!1234e1into @v */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!100000into OUTFILE '/tmp/x' */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 2 /*M!100000into OUTFILE '/tmp/x' */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!500001. INTO OUTFILE '/tmp/x' */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!500001e1into OUTFILE '/tmp/x' */ *** FAILED ***
+[info] - should [mysql] rejects with 'Query contains a MySQL executable commen...': /*!50000 OPTIMIZE TABLE t */ *** FAILED ***
+[info] - should an UNKNOWN dialect is refused the same way, after the old keyword check *** FAILED ***
+[info] - should [postgresql] rejects an unterminated token: SELECT 'abc *** FAILED ***
+[info] - should [postgresql] rejects an unterminated token: SELECT "abc *** FAILED ***
+[info] - should [postgresql] rejects an unterminated token: SELECT 1 /* abc *** FAILED ***
+[info] - should [mysql] rejects an unterminated token: SELECT 'abc *** FAILED ***
+[info] - should [mysql] rejects an unterminated token: SELECT "abc *** FAILED ***
+[info] - should [mysql] rejects an unterminated token: SELECT 1 /* abc *** FAILED ***
+[info] - should [mysql] rejects an unterminated backtick identifier *** FAILED ***
+[info] - should [postgresql] rejects an unterminated dollar quote and unterminated nested comment *** FAILED ***
+[info] - should an unknown dialect is checked under both dialects and rejected if either rejects *** FAILED ***
+[info] - should message order: raw keyword check, then executable comment, then lexing, then stacked, leading keyword, INTO *** FAILED ***
+[info] - should return ok on a valid config and run SELECT 1, never the configured query *** FAILED ***
+[info] - should return the curated 'SQL connection failed' for a connection failure, with the password nowhere in the result *** FAILED ***
+[info] - should surface the guard's message and open NO connection for a guard-rejected query *** FAILED ***
+[info] - should keep the old keyword message for a keyword-bearing query *** FAILED ***
+[info] - should testConnection delegates: guard message first, no connection attempt (resolver never called) *** FAILED ***
+[info] - should return the guard message without connecting for the stored stacked query: SELECT 1; SELECT 2 *** FAILED ***
+[info] - should return the guard message without connecting for the stored stacked query: SET search_path = public; SELECT 1 *** FAILED ***
+[info] - should return the guard INTO message without connecting for a stored SELECT ... INTO *** FAILED ***
+[info] - should keep the old keyword message for a stored keyword query *** FAILED ***
+[info] - should reach fetch and inferSchema through the same re-check *** FAILED ***
+[info] - should read the session setting through BaseConnection (the unwrap path) *** FAILED ***
+[info] - should make execute reject the query after connecting, before preparing it, and create no table *** FAILED ***
+[info] - should make the probe reject it after connecting, with no statement prepared *** FAILED ***
+[info] Total number of tests run: 520
+[info] Tests: succeeded 283, failed 237, canceled 0, ignored 0, pending 0
+[info] *** 237 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SqlConnectorGuardSpec
+[error] 	com.helio.api.routes.sources.DataSourceRoutesSpec
+[error] 	com.helio.domain.connectors.ReadOnlySqlGuardSessionModeSpec

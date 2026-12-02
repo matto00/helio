@@ -1,0 +1,631 @@
+MUTATION comment-masking-block
+  file: ReadOnlySqlLexer.scala
+  change: 'else if (q.startsWith("/*", i)) skipBlockComment()' -> 'else if (false) skipBlockComment()'
+  [info] Tests: succeeded 352, failed 13, canceled 0, ignored 0, pending 0
+  expected-red substring 'keeps accepting': RED
+  failing tests (13):
+    - should [postgresql] does not treat ; inside a literal, quoted identifier or comment as a separator
+    - should [postgresql] accepts a trailing ; and trailing blank statements
+    - should [mysql] does not treat ; inside a literal, quoted identifier or comment as a separator
+    - should [mysql] accepts a trailing ; and trailing blank statements
+    - should [postgresql] nested comments hide a ; the way the server reads them
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ don't */ 1
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ it's a note */ a FROM t
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT a /*+ owner's */ FROM t
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ it's */ 'b */ INTO z' AS c FROM t /* ' */
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ it's */ 'a */ ; b' AS c FROM t -- '
+    - should [postgresql] rejects an unterminated token: SELECT 1 /* abc
+    - should [mysql] rejects an unterminated token: SELECT 1 /* abc
+    ... +1 more
+
+MUTATION comment-masking-line
+  file: ReadOnlySqlLexer.scala
+  change: 'else if (startsLineComment()) skipLineComment()' -> 'else if (false) skipLineComment()'
+  [info] Tests: succeeded 344, failed 21, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1 # note INTO': RED
+  failing tests (21):
+    - should reject the MSSQL evasion SELECT 1 AS [b'], 2 INTO OUTFILE '/x' -- ']
+    - should reject the ]] evasion SELECT 1 AS [a]] '] , 2 INTO OUTFILE '/x' -- '
+    - should reject the ANSI_QUOTES evasion SELECT 1 AS "a\", 2 INTO OUTFILE '/x' -- " (no backslash escape in a "-identifier)
+    - should reject the same evasion under MSSQL, which implies ANSI_QUOTES
+    - should reject SELECT 'a\' INTO OUTFILE '/tmp/x' -- ' (the backslash does not escape the quote)
+    - should reject it when backslash escapes apply (scs=off)
+    - should reject the MSSQL x NO_BACKSLASH_ESCAPES combination evasion by trying every COMBINATION of modelled flags
+    - should reject the postgresql scs=off evasion when the setting is unreadable
+    - should make execute reject the query after connecting, before preparing it, and create no table
+    - should make the probe reject it after connecting, with no statement prepared
+    - should [postgresql] does not treat ; inside a literal, quoted identifier or comment as a separator
+    - should [mysql] does not treat ; inside a literal, quoted identifier or comment as a separator
+    ... +9 more
+
+MUTATION stacked-split
+  file: ReadOnlySqlGuard.scala
+  change: 'if (segments.count(identity) > 1) Left(StackedMessage)' -> 'if (segments.count(identity) > 99) Left(StackedMessage)'
+  [info] Tests: succeeded 353, failed 12, canceled 0, ignored 0, pending 0
+  expected-red substring 'rejects two statements': RED
+  failing tests (12):
+    - should [postgresql] rejects two statements
+    - should [postgresql] rejects a comment-hidden stacked write
+    - should [mysql] rejects two statements
+    - should [mysql] rejects a comment-hidden stacked write
+    - should [mysql] comments do not nest: the first */ ends the comment, exposing the stacked statement
+    - should an unknown dialect is checked under both dialects and rejected if either rejects
+    - should message order: raw keyword check, then executable comment, then lexing, then stacked, leading keyword, INTO
+    - should surface the guard's message and open NO connection for a guard-rejected query
+    - should testConnection delegates: guard message first, no connection attempt (resolver never called)
+    - should return the guard message without connecting for the stored stacked query: SELECT 1; SELECT 2
+    - should return the guard message without connecting for the stored stacked query: SET search_path = public; SELECT 1
+    - should reach fetch and inferSchema through the same re-check
+
+MUTATION leading-denylist
+  file: ReadOnlySqlGuard.scala
+  change: 'if (!leadingDenied.contains(keyword)) Right(())' -> 'if (true) Right(())'
+  [info] Tests: succeeded 255, failed 110, canceled 0, ignored 0, pending 0
+  expected-red substring 'rejects a leading': RED
+  failing tests (110):
+    - should [postgresql] rejects a leading MERGE with the curated message
+    - should [postgresql] rejects a leading COPY with the curated message
+    - should [postgresql] rejects a leading GRANT with the curated message
+    - should [postgresql] rejects a leading REVOKE with the curated message
+    - should [postgresql] rejects a leading REASSIGN with the curated message
+    - should [postgresql] rejects a leading DO with the curated message
+    - should [postgresql] rejects a leading VACUUM with the curated message
+    - should [postgresql] rejects a leading CLUSTER with the curated message
+    - should [postgresql] rejects a leading REINDEX with the curated message
+    - should [postgresql] rejects a leading REFRESH with the curated message
+    - should [postgresql] rejects a leading COMMENT with the curated message
+    - should [postgresql] rejects a leading SECURITY with the curated message
+    ... +98 more
+
+MUTATION into-rule
+  file: ReadOnlySqlGuard.scala
+  change: 'isWord(statement(k), "INTO") && !intoIsColumnLabel' -> 'isWord(statement(k), "INTOX") && !intoIsColumnLabel'
+  [info] Tests: succeeded 296, failed 69, canceled 0, ignored 0, pending 0
+  expected-red substring 'INTO': RED
+  failing tests (69):
+    - should reject the MSSQL evasion SELECT 1 AS [b'], 2 INTO OUTFILE '/x' -- ']
+    - should reject the ]] evasion SELECT 1 AS [a]] '] , 2 INTO OUTFILE '/x' -- '
+    - should treat a backslash in a bracket identifier as an ordinary character
+    - should reject the ANSI_QUOTES evasion SELECT 1 AS "a\", 2 INTO OUTFILE '/x' -- " (no backslash escape in a "-identifier)
+    - should reject the same evasion under MSSQL, which implies ANSI_QUOTES
+    - should reject SELECT 'a\' INTO OUTFILE '/tmp/x' -- ' (the backslash does not escape the quote)
+    - should reject it when backslash escapes apply (scs=off)
+    - should reject the MSSQL x NO_BACKSLASH_ESCAPES combination evasion by trying every COMBINATION of modelled flags
+    - should reject the postgresql scs=off evasion when the setting is unreadable
+    - should [postgresql] rejects SELECT ... INTO with the curated message
+    - should [mysql] rejects SELECT ... INTO with the curated message
+    - should [mysql] rejects: SELECT 1 INTO OUTFILE '/tmp/x'
+    ... +57 more
+
+MUTATION into-exemption-a-AS-removed
+  file: ReadOnlySqlGuard.scala
+  change: '(k >= 1 && isWord(s(k - 1), "AS")) ||' -> 'false ||'
+  [info] Tests: succeeded 363, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1 AS into': RED
+  failing tests (2):
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT 1 AS into
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1 AS into
+
+MUTATION into-exemption-b-qualifier-removed
+  file: ReadOnlySqlGuard.scala
+  change: '(k >= 2 && isPunct(s(k - 1), ".") && isQualifier(s, k - 2)) ||' -> 'false ||'
+  [info] Tests: succeeded 353, failed 12, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT t.into FROM t': RED
+  failing tests (12):
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT (r).into FROM t
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT t.into FROM t
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT arr[1].into FROM a
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT copy.into FROM t AS copy
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT name.into FROM t AS name
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT public.into.into FROM public.into
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT t .into FROM t
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT t.into FROM t
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT copy.into FROM t AS copy
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT name.into FROM t AS name
+    - should [postgresql] a keyword inside literals, identifiers and comments does not trigger the new checks
+    - should [mysql] a keyword inside literals, backtick identifiers and comments does not trigger the new checks
+
+MUTATION into-exemption-b-paren-bracket-removed
+  file: ReadOnlySqlGuard.scala
+  change: 'case TokenKind.Punct       => t.text == ")" || t.text == "]"' -> 'case TokenKind.Punct       => false'
+  [info] Tests: succeeded 363, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring '(r).into': RED
+  failing tests (2):
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT (r).into FROM t
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT arr[1].into FROM a
+
+MUTATION into-exemption-b-number-qualifier-allowed
+  file: ReadOnlySqlGuard.scala
+  change: 'case _                     => false' -> 'case TokenKind.Number      => true\n      case _                     => false'
+  [info] Tests: succeeded 363, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1 .into t': RED
+  failing tests (2):
+    - should [postgresql] rejects: SELECT 1 .into t
+    - should [mysql] rejects: SELECT 1 .into t
+
+MUTATION into-exemption-b-number-abut-rule-removed
+  file: ReadOnlySqlGuard.scala
+  change: 'case TokenKind.Word        => !(k >= 1 && s(k - 1).kind == TokenKind.Number && t.abutsPrevious)' -> 'case TokenKind.Word        => true'
+  [info] Tests: succeeded 362, failed 3, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 2e.into t': RED
+  failing tests (3):
+    - should [postgresql] rejects: SELECT 2e.into t
+    - should [postgresql] rejects: SELECT 1.x.into t
+    - should [mysql] rejects: SELECT 1.x.into t
+
+MUTATION into-exemption-c-xml-removed
+  file: ReadOnlySqlGuard.scala
+  change: '(k >= 3 && isWord(s(k - 1), "NAME")' -> '(false && isWord(s(k - 1), "NAME")'
+  [info] Tests: succeeded 363, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'xmlelement': RED
+  failing tests (2):
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT xmlelement(name into)
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT xmlpi(name into)
+
+MUTATION into-exemption-c-xml-widened
+  file: ReadOnlySqlGuard.scala
+  change: '&& (isWord(s(k - 3), "XMLELEMENT") || isWord(s(k - 3), "XMLPI")))' -> '&& true)'
+  [info] Tests: succeeded 364, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'foo(name into)': RED
+  failing tests (1):
+    - should [postgresql] rejects: SELECT foo(name into)
+
+MUTATION mysql-exec-comment-refusal
+  file: ReadOnlySqlGuard.scala
+  change: 'if (dialect != PostgreSql && executableComment' -> 'if (false && executableComment'
+  [info] Tests: succeeded 347, failed 18, canceled 0, ignored 0, pending 0
+  expected-red substring 'MySQL execut': RED
+  failing tests (18):
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!40001 SQL_NO_CACHE */ * FROM t
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!50000 AS x */
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT '/*!'
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!999999 AS */ INTO OUTFILE '/tmp/x'
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 2 /*M!999999 AS */ INTO OUTFILE '/tmp/x'
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 4 /*!999999 AS */ /*!50000 INTO OUTFILE '/tmp/x' */
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 6 /*!999999 t.*/ INTO OUTFILE '/tmp/x'
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 3 /*!999999 ' */ INTO OUTFILE '/tmp/x' -- '*/
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*M! AS */ INTO OUTFILE '/tmp/x'
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': /*!999999 SELECT */ OPTIMIZE TABLE t
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!1. INTO OUTFILE '/tmp/x' */
+    - should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!1234e1into @v */
+    ... +6 more
+
+MUTATION uppercase-only-E-prefix
+  file: ReadOnlySqlLexer.scala
+  change: '(text == "e" || text == "E") && at(j)' -> '(text == "E") && at(j)'
+  [info] Tests: succeeded 361, failed 4, canceled 0, ignored 0, pending 0
+  expected-red substring "SELECT e'": RED
+  failing tests (4):
+    - should [postgresql] rejects: SELECT 1e'\'' , 2 INTO t -- '
+    - should [postgresql] rejects: SELECT e'\'' AS a, 1 AS b INTO t -- '
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT e'\'' AS a, ' INTO t' AS b
+    - should [postgresql] an uppercase and lowercase E prefix both open an escape string
+
+MUTATION mysql-analyze-select-exemption
+  file: ReadOnlySqlGuard.scala
+  change: 'mysqlAnalyzeIsRead(rest)) Right(())' -> 'false) Right(())'
+  [info] Tests: succeeded 360, failed 5, canceled 0, ignored 0, pending 0
+  expected-red substring 'ANALYZE SELECT * FROM t': RED
+  failing tests (5):
+    - should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE SELECT * FROM t
+    - should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE FORMAT=JSON SELECT a FROM t
+    - should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE (SELECT 1)
+    - should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE VALUES (1)
+    - should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE WITH x AS (SELECT 1 AS a) SELECT a FROM x
+
+MUTATION pg-E-string-boundary
+  file: ReadOnlySqlLexer.scala
+  change: '(text == "e" || text == "E") && at(j)' -> '(text.endsWith("e") || text.endsWith("E")) && at(j)'
+  [info] Tests: succeeded 363, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring "name'": RED
+  failing tests (2):
+    - should [postgresql] rejects: SELECT name'\' AS a, 1 INTO t4 -- '
+    - should [postgresql] an E prefix preceded by an identifier char does not open an escape string
+
+MUTATION mysql-user-variable-token-rule
+  file: ReadOnlySqlLexer.scala
+  change: "while (j < n && (isIdentChar(q.charAt(j)) || q.charAt(j) == '.')) j += 1" -> 'while (j < n && isIdentChar(q.charAt(j))) j += 1'
+  [info] Tests: succeeded 364, failed 3, canceled 0, ignored 0, pending 0
+  expected-red substring '@v.x.': RED
+  failing tests (3):
+    - should [mysql] rejects: SELECT 1, @a.b. INTO OUTFILE '/tmp/x'
+    - should [mysql] rejects: SELECT @v.x. INTO OUTFILE '/tmp/x'
+    - should [mysql] rejects: SELECT 1 FROM t WHERE @v.$. INTO OUTFILE '/tmp/x'
+
+MUTATION pg-underscore-digit-groups
+  file: ReadOnlySqlLexer.scala
+  change: "else if (pg && ch == '_' && k > j" -> "else if (false && ch == '_' && k > j"
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring '1_0into': RED
+  failing tests (1):
+    - should [postgresql] rejects: SELECT 1_0into t
+
+MUTATION pg-dollar-quote-boundary
+  file: ReadOnlySqlLexer.scala
+  change: 'val precededByIdent = i > 0 && isIdentChar(q.charAt(i - 1))\n      var j               = i + 1' -> 'val precededByIdent = false\n      var j               = i + 1'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1$a$': RED
+  failing tests (1):
+    - should [postgresql] rejects: SELECT 1$a$, 2 INTO t -- $a$
+
+MUTATION pg-number-identifier-boundary
+  file: ReadOnlySqlLexer.scala
+  change: '} else if (pg) {' -> '} else if (false) {'
+  [info] Tests: succeeded 362, failed 5, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1into t': RED
+  failing tests (5):
+    - should [postgresql] rejects: SELECT 1into t
+    - should [postgresql] rejects: SELECT x, 2into t FROM y
+    - should [postgresql] rejects: SELECT 2e.into t
+    - should [postgresql] rejects: SELECT 1e'\'' , 2 INTO t -- '
+    - should [postgresql] rejects: SELECT 1_0into t
+
+MUTATION pg-exponent-disabled
+  file: ReadOnlySqlLexer.scala
+  change: "if (j < n && (q.charAt(j) == 'e' || q.charAt(j) == 'E')) {" -> "if (false && j < n && (q.charAt(j) == 'e' || q.charAt(j) == 'E')) {"
+  [info] Tests: succeeded 359, failed 8, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1e1into t': RED
+  failing tests (8):
+    - should [postgresql] rejects: SELECT 1e1into t
+    - should [postgresql] rejects: SELECT 1.e3into t
+    - should [mysql] rejects: SELECT 1e+1into t
+    - should [mysql] rejects: SELECT 1e-1into t
+    - should [mysql] rejects: SELECT 1e1into OUTFILE '/tmp/x'
+    - should [mysql] rejects: SELECT 1e1into @v
+    - should [mysql] rejects: SELECT 1e+1into @v
+    - should [mysql] rejects: SELECT 1.5e1into t
+
+MUTATION exponent-sign-dropped
+  file: ReadOnlySqlLexer.scala
+  change: "if (k < n && (q.charAt(k) == '+' || q.charAt(k) == '-')) k += 1" -> ''
+  [info] Tests: succeeded 364, failed 3, canceled 0, ignored 0, pending 0
+  expected-red substring '1e+1into': RED
+  failing tests (3):
+    - should [mysql] rejects: SELECT 1e+1into t
+    - should [mysql] rejects: SELECT 1e-1into t
+    - should [mysql] rejects: SELECT 1e+1into @v
+
+MUTATION mysql-exponent-branch
+  file: ReadOnlySqlLexer.scala
+  change: 'if (e > j) emit(TokenKind.Number, "0", start, e)\n        else if' -> 'if (false) emit(TokenKind.Number, "0", start, e)\n        else if'
+  [info] Tests: succeeded 362, failed 5, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1e1into OUTFILE': RED
+  failing tests (5):
+    - should [mysql] rejects: SELECT 1e+1into t
+    - should [mysql] rejects: SELECT 1e-1into t
+    - should [mysql] rejects: SELECT 1e1into OUTFILE '/tmp/x'
+    - should [mysql] rejects: SELECT 1e1into @v
+    - should [mysql] rejects: SELECT 1e+1into @v
+
+MUTATION mysql-digit-leading-identifier
+  file: ReadOnlySqlLexer.scala
+  change: 'else if (j < n && isIdentChar(q.charAt(j))) {\n          // mysql' -> 'else if (false) {\n          // mysql'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1into FROM t': RED
+  failing tests (1):
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1into FROM t
+
+MUTATION mysql-qualifier-identifier-no-number-logic
+  file: ReadOnlySqlLexer.scala
+  change: 'if (!pg && lastEnd == i && lastIsQualifiable' -> 'if (false && lastEnd == i && lastIsQualifiable'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 't2.1e1into': RED
+  failing tests (1):
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT t2.1e1into FROM t2
+
+MUTATION mssql-bracket-double-close-dropped
+  file: ReadOnlySqlLexer.scala
+  change: "if (at(j + 1) == ']' && j + 1 < n) j += 2 else result = j + 1" -> 'result = j + 1'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring ']]': RED
+  failing tests (1):
+    - should reject the ]] evasion SELECT 1 AS [a]] '] , 2 INTO OUTFILE '/x' -- '
+
+MUTATION mssql-bracket-lexing-dropped
+  file: ReadOnlySqlLexer.scala
+  change: "case '[' if !pg && m.bracketIdentifiers" -> "case '[' if false"
+  [info] Tests: succeeded 362, failed 5, canceled 0, ignored 0, pending 0
+  expected-red substring 'MSSQL': RED
+  failing tests (5):
+    - should reject the MSSQL evasion SELECT 1 AS [b'], 2 INTO OUTFILE '/x' -- ']
+    - should accept the compat bracket identifiers SELECT [it's] FROM t and SELECT 1 AS [a]]b]
+    - should reject the ]] evasion SELECT 1 AS [a]] '] , 2 INTO OUTFILE '/x' -- '
+    - should reject an unterminated bracket identifier
+    - should reject the MSSQL x NO_BACKSLASH_ESCAPES combination evasion by trying every COMBINATION of modelled flags
+
+MUTATION numeric-trailing-dot
+  file: ReadOnlySqlLexer.scala
+  change: "val start = i\n      var j     = digitsEnd(i)\n      if (j < n && q.charAt(j) == '.') {" -> "val start = i\n      var j     = digitsEnd(i)\n      if (j < n && q.charAt(j) == '.' && isAsciiDigit(at(j + 1))) {"
+  [info] Tests: succeeded 364, failed 3, canceled 0, ignored 0, pending 0
+  expected-red substring 'SELECT 1.x.into t': RED
+  failing tests (3):
+    - should [postgresql] rejects: SELECT 1.e3into t
+    - should [postgresql] rejects: SELECT 1.x.into t
+    - should [mysql] rejects: SELECT 1.x.into t
+
+MUTATION ansi-quotes-backslash-in-dq-identifier
+  file: ReadOnlySqlLexer.scala
+  change: 'case \'"\' if m.doubleQuoteIsIdentifier       => quoted(\'"\', backslash = false,' -> 'case \'"\' if m.doubleQuoteIsIdentifier       => quoted(\'"\', backslash = m.backslashInDouble,'
+  [info] Tests: succeeded 365, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'ANSI_QUOTES evasion': RED
+  failing tests (2):
+    - should reject the ANSI_QUOTES evasion SELECT 1 AS "a\", 2 INTO OUTFILE '/x' -- " (no backslash escape in a "-identifier)
+    - should reject the same evasion under MSSQL, which implies ANSI_QUOTES
+
+MUTATION unreadable-combinations-singles-only
+  file: ReadOnlySqlGuard.scala
+  change: '(ansi, mssql) <- Vector((false, false), (true, false), (true, true))' -> '(ansi, mssql) <- Vector((false, false))'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'COMBINATION': RED
+  failing tests (1):
+    - should reject the MSSQL x NO_BACKSLASH_ESCAPES combination evasion by trying every COMBINATION of modelled flags
+
+MUTATION reader-trusts-mssql-token-only
+  file: SqlSessionMode.scala
+  change: 'ansiQuotes = flags.contains("ANSI_QUOTES") || mssql,' -> 'ansiQuotes = flags.contains("ANSI_QUOTES"),'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'MSSQL token alone': RED
+  failing tests (1):
+    - should not trust the MSSQL token alone: ANSI_QUOTES is implied
+
+MUTATION reader-unmodelled-flag-accepted
+  file: SqlSessionMode.scala
+  change: 'if (unmodelled.nonEmpty) Unmodelled(unmodelled)' -> 'if (false) Unmodelled(unmodelled)'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'unmodelled': RED
+  failing tests (1):
+    - should reject (Unmodelled) a flag the guard does not know, naming it in the reading only
+
+MUTATION session-recheck-skipped-in-execute
+  file: SqlConnectorDriver.scala
+  change: '.checkInSession(config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))\n              .left.foreach(msg => throw SqlQueryRefusedException(msg))' -> '.check("SELECT 1", config.dialect)\n              .left.foreach(msg => throw SqlQueryRefusedException(msg))'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'make execute reject': RED
+  failing tests (1):
+    - should make execute reject the query after connecting, before preparing it, and create no table
+
+MUTATION session-recheck-unwrap-path
+  file: SqlSessionMode.scala
+  change: 'Try(conn.unwrap(classOf[BaseConnection]).getStandardConformingStrings).toOption' -> 'None'
+  [info] Tests: succeeded 366, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'unwrap path': RED
+  failing tests (1):
+    - should read the session setting through BaseConnection (the unwrap path)
+
+MUTATION execute-precheck-removed
+  file: SqlConnectorDriver.scala
+  change: 'ReadOnlySqlGuard.check(config.query, config.dialect).left.foreach(msg => throw SqlQueryRefusedException(msg))' -> '()'
+  [info] Tests: succeeded 364, failed 3, canceled 0, ignored 0, pending 0
+  expected-red substring 'without connecting': RED
+  failing tests (3):
+    - should return the guard message without connecting for the stored stacked query: SELECT 1; SELECT 2
+    - should return the guard message without connecting for the stored stacked query: SET search_path = public; SELECT 1
+    - should return the guard INTO message without connecting for a stored SELECT ... INTO
+
+MUTATION cr1-quoted-ident-qualifier-false
+  file: ReadOnlySqlGuard.scala
+  change: 'case TokenKind.QuotedIdent => true' -> 'case TokenKind.QuotedIdent => false'
+  [info] Tests: succeeded 368, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'into': RED
+  failing tests (2):
+    - should [postgresql] keeps accepting (old accepts AND new accepts): SELECT "t".into FROM (SELECT 1 AS into) AS "t"
+    - should [mysql] keeps accepting (old accepts AND new accepts): SELECT `t`.into FROM t
+
+MUTATION cr2-e-refusal-dropped-escape-opens
+  file: ReadOnlySqlLexer.scala
+  change: "val end = if (i > 0 && isIdentChar(q.charAt(i - 1))) -1 else closeIndex(j, '\\'', backslash = true)" -> "val end = closeIndex(j, '\\'', backslash = true)"
+  [info] Tests: succeeded 369, failed 1, canceled 0, ignored 0, pending 0
+  expected-red substring 'directly after an identifier': RED
+  failing tests (1):
+    - should [postgresql] an e directly after an identifier char is refused as unterminated, not read either way
+
+MUTATION cr2-e-after-ident-emitted-as-word
+  file: ReadOnlySqlLexer.scala
+  change: 'if (end < 0) false else emit(TokenKind.Str, "\'", i, end)\n      } else emit(TokenKind.Word, text, i, j)' -> 'if (i > 0 && isIdentChar(q.charAt(i - 1))) emit(TokenKind.Word, text, i, j) else if (end < 0) false else emit(TokenKind.Str, "\'", i, end)\n      } else emit(TokenKind.Word, text, i, j)'
+  [info] Tests: succeeded 368, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'directly after an identifier': RED
+  failing tests (2):
+    - should [postgresql] rejects: SELECT 1e'\'' , 2 INTO t -- '
+    - should [postgresql] an e directly after an identifier char is refused as unterminated, not read either way
+
+MUTATION cr1-unicode-dashdash-restored
+  file: ReadOnlySqlLexer.scala
+  change: 'isAsciiSpaceOrControl(q.charAt(i + 2))' -> 'Character.isWhitespace(q.charAt(i + 2)) || Character.isISOControl(q.charAt(i + 2))'
+  [info] Tests: succeeded 380, failed 8, canceled 0, ignored 0, pending 0
+  expected-red substring 'hiding an INTO OUTFILE': RED
+  failing tests (8):
+    - should [mysql] rejects --U+2003 hiding an INTO OUTFILE (mid-statement)
+    - should [mysql] rejects --U+2003 hiding an INTO OUTFILE (before FROM)
+    - should [mysql] rejects --U+3000 hiding an INTO OUTFILE (mid-statement)
+    - should [mysql] rejects --U+3000 hiding an INTO OUTFILE (before FROM)
+    - should [mysql] rejects --U+0085 hiding an INTO OUTFILE (mid-statement)
+    - should [mysql] rejects --U+0085 hiding an INTO OUTFILE (before FROM)
+    - should [mysql] rejects --U+1680 hiding an INTO OUTFILE (mid-statement)
+    - should [mysql] rejects --U+1680 hiding an INTO OUTFILE (before FROM)
+
+MUTATION cr2-unicode-whitespace-restored
+  file: ReadOnlySqlLexer.scala
+  change: 'if (isAsciiSpace(c)) { i += 1; true }' -> 'if (Character.isWhitespace(c)) { i += 1; true }'
+  [info] Tests: succeeded 386, failed 2, canceled 0, ignored 0, pending 0
+  expected-red substring 'non-ASCII character as part of an alias': RED
+  failing tests (2):
+    - should [postgresql] keeps accepting a non-ASCII character as part of an alias (old accepts AND new accepts)
+    - should [mysql] keeps accepting a non-ASCII character as part of an alias (old accepts AND new accepts)
+
+MUTATION cr-casefold-unicode-restored
+  file: ReadOnlySqlLexer.scala
+  change: "sb.append(if (c >= 'a' && c <= 'z') (c - 32).toChar else c))\n    sb.toString" -> 'sb.append(c))\n    s.toUpperCase(java.util.Locale.ROOT)'
+  [info] Tests: succeeded 392, failed 15, canceled 0, ignored 0, pending 0
+  expected-red substring 'look-alike': RED
+  failing tests (15):
+    - should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x'
+    - should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t
+    - should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t
+    - should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x'
+    - should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t
+    - should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t
+    - should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x'
+    - should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t
+    - should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t
+    - should [postgresql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT x ınto FROM t
+    - should [postgresql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT ınto FROM t
+    - should [mysql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT x ınto FROM t
+    ... +3 more
+
+MUTATION ws-isAsciiSpace-only-space
+  file: ReadOnlySqlLexer.scala
+  change: "c == ' ' || (c >= '\\t' && c <= '\\r')" -> "c == ' '"
+  [info] Tests: succeeded 409, failed 16, canceled 0, ignored 0, pending 0
+  expected-red substring 'ASCII whitespace': RED
+  failing tests (16):
+    - should [postgresql] rejects a leading tab before the keyword
+    - should [postgresql] rejects a leading LF before the keyword
+    - should [postgresql] rejects a leading CRLF before the keyword
+    - should [postgresql] rejects a leading VT before the keyword
+    - should [postgresql] rejects a leading FF before the keyword
+    - should [mysql] rejects a leading tab before the keyword
+    - should [mysql] rejects a leading LF before the keyword
+    - should [mysql] rejects a leading CRLF before the keyword
+    - should [mysql] rejects a leading VT before the keyword
+    - should [mysql] rejects a leading FF before the keyword
+    - should [postgresql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT 1;\n
+    - should [postgresql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT\ta\r\nFROM t;\t
+    ... +4 more
+
+MUTATION ws-isAsciiSpace-space-tab-lf-only
+  file: ReadOnlySqlLexer.scala
+  change: "c == ' ' || (c >= '\\t' && c <= '\\r')" -> "c == ' ' || c == '\\t' || c == '\\n'"
+  [info] Tests: succeeded 419, failed 6, canceled 0, ignored 0, pending 0
+  expected-red substring 'ASCII whitespace': NOT RED
+  failing tests (6):
+    - should [postgresql] rejects a leading CRLF before the keyword
+    - should [postgresql] rejects a leading VT before the keyword
+    - should [postgresql] rejects a leading FF before the keyword
+    - should [mysql] rejects a leading CRLF before the keyword
+    - should [mysql] rejects a leading VT before the keyword
+    - should [mysql] rejects a leading FF before the keyword
+
+NOTE (cycle 5, TEST-ONLY pass): the ASCII-whitespace cases in ReadOnlySqlGuardSpec ("ASCII whitespace handling (pins on already-correct code)") pin code that was already correct. There is no red-before-fix run; the two mutations above (ws-isAsciiSpace-only-space: 16 red; ws-isAsciiSpace-space-tab-lf-only: 6 red, the CRLF/VT/FF leading-keyword cases; its "NOT RED" label is only the harness substring check, the named tests did fail) are the proof.
+MUTATION surrogate-wire-normalisation-removed
+  file: ReadOnlySqlGuard.scala
+  change: 'val sent = wireText(query)' -> 'val sent = query'
+  [info] Tests: succeeded 433, failed 11, canceled 0, ignored 0, pending 0
+  expected-red substring 'rejects (': RED
+  failing tests (11):
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+    - should [mysql] also checks the normalised text (a lone surrogate is ? on the wire there too)
+
+MUTATION surrogate-wire-normalisation-removed
+  file: ReadOnlySqlGuard.scala
+  change: 'val sent = wireText(query)' -> 'val sent = query'
+  [info] Tests: succeeded 433, failed 11, canceled 0, ignored 0, pending 0
+  expected-red substring 'rejects (': RED
+  failing tests (11):
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- '
+    - should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+    - should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+    - should [mysql] also checks the normalised text (a lone surrogate is ? on the wire there too)
+
+MUTATION escape-nativeSQL-check-removed
+  file: ReadOnlySqlGuard.scala
+  change: 'checkInSession(query, dialect, reading).flatMap(_ => checkInSession(rewrite(query), dialect, reading))' -> 'checkInSession(query, dialect, reading)'
+  [info] Tests: succeeded 451, failed 12, canceled 0, ignored 0, pending 0
+  expected-red substring 'rewritten': RED
+  failing tests (12):
+    - should make execute return the guard message for {oj DO $$BEGIN PERFORM 1; END$$}
+    - should make the probe refuse {oj DO $$BEGIN PERFORM 1; END$$} with no statement prepared
+    - should make execute return the guard message for {oj GRANT SELECT ON pg_class TO PUBLIC}
+    - should make the probe refuse {oj GRANT SELECT ON pg_class TO PUBLIC} with no statement prepared
+    - should make execute return the guard message for {oj SET search_path TO public}
+    - should make the probe refuse {oj SET search_path TO public} with no statement prepared
+    - should make execute return the guard message for {oj COPY (SELECT 1) TO '/dev/null'}
+    - should make the probe refuse {oj COPY (SELECT 1) TO '/dev/null'} with no statement prepared
+    - should [mysql] rejects the driver-rewritten {fn RENAME TABLE a TO b}
+    - should [mysql] rejects the driver-rewritten {fn GRANT SELECT ON db.t TO u}
+    - should [mysql] rejects the driver-rewritten {fn SET GLOBAL general_log = 1}
+    - should [mysql] rejects the driver-rewritten {fn KILL 5}
+
+MUTATION escape-nativeSQL-check-removed-from-execute
+  file: SqlConnectorDriver.scala
+  change: '.checkSentText(config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect), conn.nativeSQL)' -> '.checkInSession(config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))'
+  [info] Tests: succeeded 459, failed 4, canceled 0, ignored 0, pending 0
+  expected-red substring 'execute return the guard message': RED
+  failing tests (4):
+    - should make execute return the guard message for {oj DO $$BEGIN PERFORM 1; END$$}
+    - should make execute return the guard message for {oj GRANT SELECT ON pg_class TO PUBLIC}
+    - should make execute return the guard message for {oj SET search_path TO public}
+    - should make execute return the guard message for {oj COPY (SELECT 1) TO '/dev/null'}
+
+MUTATION pg-split-check-removed
+  file: SqlDriverSendCheck.scala
+  change: 'if (n > 1) Left(ReadOnlySqlGuard.StackedMessage) else Right(())' -> 'Right(())'
+  [info] Tests: succeeded 464, failed 5, canceled 0, ignored 0, pending 0
+  expected-red substring 'stacked-statement message and run nothing': RED
+  failing tests (5):
+    - should make execute return the stacked-statement message and run nothing: SELECT 1 AS x<NBSP>$a$ -- $a$ ; GRANT ALL ON TABLE split_victim TO split_other
+    - should make the probe refuse it with no statement prepared: SELECT 1 AS x<NBSP>$a$ -- $a$ ; GRANT ALL ON TABLE split_victim TO split_other
+    - should make execute return the stacked-statement message and run nothing: SELECT 1 AS x<TIMES>$a$ -- $a$ ; DO $b$BEGIN EXECUTE 'CRE' || 'ATE TABLE split_pwned (x int)'; END$b$
+    - should make the probe refuse it with no statement prepared: SELECT 1 AS x<TIMES>$a$ -- $a$ ; DO $b$BEGIN EXECUTE 'CRE' || 'ATE TABLE split_pwned (x int)'; END$b$
+    - should keep the ASCII control harmless: SELECT 1 AS x$a$ -- $a$ ; GRANT ... is one identifier plus a comment, or refused
+
+MUTATION readonly-txn-removed (guards enabled)
+  [info] Tests: succeeded 39, failed 2, canceled 0, ignored 0, pending 0
+  named test 'refuse a read that calls': RED
+  failing tests (2):
+    - should refuse a read that calls a side-effecting function with the curated read-only message (accepted behaviour change)
+    - should leave nothing behind for every write-through payload, whatever the lexer guard and the split check decide
+
+MUTATION guards-disabled-lexer-and-split (read-only txn ON)
+  [info] Tests: succeeded 19, failed 22, canceled 0, ignored 0, pending 0
+  named test 'leave nothing behind': GREEN
+  failing tests (22):
+    - should surface the guard's message and open NO connection for a guard-rejected query
+    - should keep the old keyword message for a keyword-bearing query
+    - should testConnection delegates: guard message first, no connection attempt (resolver never called)
+    - should return the guard message without connecting for the stored stacked query: SELECT 1; SELECT 2
+    - should return the guard message without connecting for the stored stacked query: SET search_path = public; SELECT 1
+    - should return the guard INTO message without connecting for a stored SELECT ... INTO
+    - should keep the old keyword message for a stored keyword query
+    - should reach fetch and inferSchema through the same re-check
+    - should make execute reject the query after connecting, before preparing it, and create no table
+    - should make the probe reject it after connecting, with no statement prepared
+    - should make execute return the guard message for {oj DO $$BEGIN PERFORM 1; END$$}
+    - should make the probe refuse {oj DO $$BEGIN PERFORM 1; END$$} with no statement prepared
+    - should make execute return the guard message for {oj GRANT SELECT ON pg_class TO PUBLIC}
+    - should make the probe refuse {oj GRANT SELECT ON pg_class TO PUBLIC} with no statement prepared
+
+MUTATION guards-disabled-lexer-and-split AND read-only txn removed
+  [info] Tests: succeeded 17, failed 24, canceled 0, ignored 0, pending 0
+  named test 'leave nothing behind': RED
+  failing tests (24):
+    - should surface the guard's message and open NO connection for a guard-rejected query
+    - should keep the old keyword message for a keyword-bearing query
+    - should testConnection delegates: guard message first, no connection attempt (resolver never called)
+    - should return the guard message without connecting for the stored stacked query: SELECT 1; SELECT 2
+    - should return the guard message without connecting for the stored stacked query: SET search_path = public; SELECT 1
+    - should return the guard INTO message without connecting for a stored SELECT ... INTO
+    - should keep the old keyword message for a stored keyword query
+    - should reach fetch and inferSchema through the same re-check
+    - should make execute reject the query after connecting, before preparing it, and create no table
+    - should make the probe reject it after connecting, with no statement prepared
+    - should make execute return the guard message for {oj DO $$BEGIN PERFORM 1; END$$}
+    - should make the probe refuse {oj DO $$BEGIN PERFORM 1; END$$} with no statement prepared
+    - should make execute return the guard message for {oj GRANT SELECT ON pg_class TO PUBLIC}
+    - should make the probe refuse {oj GRANT SELECT ON pg_class TO PUBLIC} with no statement prepared
+

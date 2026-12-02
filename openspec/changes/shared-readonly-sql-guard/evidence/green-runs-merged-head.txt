@@ -1,0 +1,33 @@
+HEL-547 full gates on the MERGED head 2296dd4b2 (origin/main 0bccee9cf merged in, includes HEL-1928/V151). No code change in this commit.
+
+== backend, sbt -J-Xmx3g testOnly in shards, nice 19 (equivalent coverage of testFull: every package) ==
+-- m-domain
+[info] Suites: completed 170, aborted 0
+[info] Tests: succeeded 4095, failed 0, canceled 0, ignored 0, pending 0
+-- m-svc
+[info] Suites: completed 424, aborted 0
+[info] Tests: succeeded 4188, failed 0, canceled 5, ignored 0, pending 0
+-- m-api
+[info] Suites: completed 243, aborted 0
+[info] Tests: succeeded 3076, failed 0, canceled 0, ignored 0, pending 0
+(5 canceled = measurement-gated tests, HELIO_MEASURE=1, as on main)
+
+== other gates ==
+npm run lint exit=0
+npm run format:check exit=0
+npm run check:scala-quality exit=0
+npm run check:openspec exit=0
+npm run check:spec-structure exit=0
+npm run typecheck exit=0
+Change 'shared-readonly-sql-guard' is valid
+helio-mcp typecheck exit=0
+frontend: npm ci exit=0
+
+== npm test (root jest then frontend jest, HELIO_JEST_MAX_WORKERS=3), exit=0 ==
+Test Suites: 92 passed, 92 total
+Tests:       985 passed, 985 total
+Test Suites: 960 passed, 960 total
+Tests:       11229 passed, 11229 total
+(first pair = root jest incl. helio-mcp, second = frontend)
+
+files-modified.md: every non-evidence file in git diff --name-only 0bccee9cf...HEAD is now listed (added SqlDriverSendCheck, SqlReadOnlyTxn, ReadOnlySqlGuardEscapeSpec and the change-dir artifacts).

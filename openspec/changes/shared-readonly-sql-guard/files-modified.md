@@ -1,0 +1,21 @@
+- `backend/src/main/scala/com/helio/domain/connectors/ReadOnlySqlGuard.scala` — new shared dialect-aware read-only guard (old regex first, `/*!` mysql refusal, masked-token checks: stacked, leading denylist, INTO + exemptions), `check` and `checkInSession`
+- `backend/src/main/scala/com/helio/domain/connectors/ReadOnlySqlLexer.scala` — new hand-written pg/mysql scanner with `EscapeMode` (escape strings, dollar quotes, numbers, user variables, ANSI_QUOTES, MSSQL brackets)
+- `backend/src/main/scala/com/helio/domain/connectors/SqlSessionMode.scala` — session-mode ADT and reader (pg via `BaseConnection` unwrap, mysql full `sql_mode` parse + seam)
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectionProbe.scala` — new shared probe: guard, connect, session re-check, `SELECT 1`, curated failures
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` — remove `checkQuery`; `execute` re-checks before connect and in session mode; `testConnection` delegates to the probe; `SqlQueryRefusedException`
+- `backend/src/main/scala/com/helio/services/sources/SourceService.scala` — 3 callers routed through the guard with `dialect`
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineProposalService.scala` — caller routed through the guard
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineProposalAnalyze.scala` — caller routed through the guard
+- `helio-mcp/src/tools/write.ts` — SQL tool description names the new rules (text only)
+- `helio-mcp/src/helioApi.ts` — comment names the new rules (text only)
+- `backend/src/test/scala/com/helio/domain/connectors/ReadOnlySqlGuardSpec.scala` — compat/evasion/deviation corpus, superset, rule tests
+- `backend/src/test/scala/com/helio/domain/connectors/ReadOnlySqlGuardSessionModeSpec.scala` — session-mode lexing, mysql reader seam, MSSQL/ANSI_QUOTES/NBE combinations
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorGuardSpec.scala` — probe, execute re-check, scs=off session mode on embedded Postgres
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorDriverSpec.scala` — old `checkQuery` tests removed (moved to the guard spec's superset section)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSpec.scala` — route-level create/infer/test guard-rejection tests
+- `openspec/changes/shared-readonly-sql-guard/evidence/` — red run, T1 pre-change proof, mutation runs, green runs (.txt)
+- `openspec/changes/shared-readonly-sql-guard/tasks.md` — tasks ticked
+- `backend/src/main/scala/com/helio/domain/connectors/SqlDriverSendCheck.scala` — judges what the driver sends: escape-rewritten text (`nativeSQL`) and pgjdbc's own statement split
+- `backend/src/main/scala/com/helio/domain/connectors/SqlReadOnlyTxn.scala` — server-enforced read-only transaction (autocommit off, `setReadOnly(true)`, rollback) and the SQLSTATE 25006 mapping
+- `backend/src/test/scala/com/helio/domain/connectors/ReadOnlySqlGuardEscapeSpec.scala` — JDBC escape rewrite cases using Connector/J's real `EscapeProcessor` by reflection
+- `openspec/changes/shared-readonly-sql-guard/` — change artifacts (`.openspec.yaml`, `ticket.md`, `proposal.md`, `design.md`, `specs/**`, `tasks.md`, this file) and `evidence/*.txt`

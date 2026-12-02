@@ -1,0 +1,5 @@
+HEL-547 final-gate round 5 layer 2 RED run (read-only transaction), SqlConnectorGuardSpec on embedded Postgres before the fix. Only nextval escapes the guards today, which is why only that payload shows through; the mutation runs (guards disabled) prove the rest.
+[info] - should refuse a read that calls a side-effecting function with the curated read-only message (accepted behaviour change) *** FAILED ***
+[info] - should leave nothing behind for every write-through payload, whatever the lexer guard and the split check decide *** FAILED ***
+[info] Tests: succeeded 39, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***

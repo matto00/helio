@@ -1,0 +1,42 @@
+HEL-547 GREEN RUNS (after implementation). Commands: sbt -J-Xmx3g testOnly <shard>, nice -n 19
+
+== guard specs + SqlConnectorSpec (green1: FIRST run; the 2 failures were wrong test assumptions about the DEFAULT-mode reading of two MSSQL bracket evasions, fixed in the spec; the post-fix run of ReadOnlySqlGuardSpec + ReadOnlySqlGuardSessionModeSpec + SqlConnectorGuardSpec was 365/365 green, and every mutation run in mutations.txt starts from that green baseline)
+[info] - should reject the MSSQL evasion SELECT 1 AS [b'], 2 INTO OUTFILE '/x' -- '] *** FAILED ***
+[info] - should not open a bracket identifier outside MSSQL mode *** FAILED ***
+[info] Total number of tests run: 371
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 369, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+
+== session-mode + DataSourceRoutesSpec + PipelineAnalyzeProposalRoutesSpec (green2)
+[info] Total number of tests run: 207
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 207, failed 0, canceled 0, ignored 0, pending 0
+
+== SQL-referencing specs part 1 (broad1)
+[info] Total number of tests run: 685
+[info] Suites: completed 21, aborted 0
+[info] Tests: succeeded 685, failed 0, canceled 0, ignored 0, pending 0
+
+== SQL-referencing specs part 2 (broad2)
+[info] Total number of tests run: 315
+[info] Suites: completed 22, aborted 0
+[info] Tests: succeeded 315, failed 0, canceled 0, ignored 0, pending 0
+
+== com.helio.domain/eval/spark/testkit/testsupport (shard-domain)
+[info] Total number of tests run: 3955
+[info] Suites: completed 167, aborted 0
+[info] Tests: succeeded 3955, failed 0, canceled 0, ignored 0, pending 0
+
+== com.helio.infrastructure + com.helio.services (shard-svc)
+[info] Total number of tests run: 4151
+[info] Suites: completed 417, aborted 0
+[info] Tests: succeeded 4151, failed 0, canceled 5, ignored 0, pending 0
+
+== com.helio.api (shard-api)
+[info] Total number of tests run: 3061
+[info] Suites: completed 241, aborted 0
+[info] Tests: succeeded 3061, failed 0, canceled 0, ignored 0, pending 0
+
+== grep -rn checkQuery backend/src/main
+(empty)

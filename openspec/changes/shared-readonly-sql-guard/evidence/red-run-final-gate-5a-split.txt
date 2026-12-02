@@ -1,0 +1,9 @@
+HEL-547 final-gate round 5 layer 1 RED run (pgjdbc statement split), SqlConnectorGuardSpec on embedded Postgres with the real pgjdbc, against 7dee01796 behaviour.
+NOTE: the 'ASCII control' case failed here only because the two earlier failing cases really executed the GRANT and the DO in this throwaway database (side-effect state leaked into its assertion); it is a green control once the split is refused.
+[info] - should make execute return the stacked-statement message and run nothing: SELECT 1 AS x<NBSP>$a$ -- $a$ ; GRANT ALL ON TABLE split_victim TO split_other *** FAILED ***
+[info] - should make the probe refuse it with no statement prepared: SELECT 1 AS x<NBSP>$a$ -- $a$ ; GRANT ALL ON TABLE split_victim TO split_other *** FAILED ***
+[info] - should make execute return the stacked-statement message and run nothing: SELECT 1 AS x<TIMES>$a$ -- $a$ ; DO $b$BEGIN EXECUTE 'CRE' || 'ATE TABLE split_pwned (x int)'; END$b$ *** FAILED ***
+[info] - should make the probe refuse it with no statement prepared: SELECT 1 AS x<TIMES>$a$ -- $a$ ; DO $b$BEGIN EXECUTE 'CRE' || 'ATE TABLE split_pwned (x int)'; END$b$ *** FAILED ***
+[info] - should keep the ASCII control harmless: SELECT 1 AS x$a$ -- $a$ ; GRANT ... is one identifier plus a comment, or refused *** FAILED ***
+[info] Tests: succeeded 31, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
