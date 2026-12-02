@@ -1,0 +1,36 @@
+# HEL-1926 task 1.3: prune phase breakdown BEFORE the rewrite (commit 05f5cf911 = instrumentation only)
+
+## Additive-only check: git diff c735dff76 05f5cf911 -- scripts/ci-prune-sbt-cas.sh (removed lines, excluding the --- header; expect none)
+0
+ scripts/ci-prune-sbt-cas.sh | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+## (a) real local compile of this worktree (sbt compile + Test/compile), report mode, real ~/.cache/sbt (23k cas / 49k ac)
+   NOT CI-shaped: only 59 compile-output links, so the link loop is cheap here (3 runs):
+  cas: total=23495 kept=46 dropped=23449 dangling_links=0 size_kb before=66598408 after=66598408
+  phases_ms: size_before=118ms link_resolve=122ms cas_list=93ms ac_scan=591ms delete=0ms size_after=122ms
+  seconds=2
+  cas: total=23495 kept=46 dropped=23449 dangling_links=0 size_kb before=66598408 after=66598408
+  phases_ms: size_before=119ms link_resolve=120ms cas_list=91ms ac_scan=588ms delete=0ms size_after=124ms
+  seconds=1
+  cas: total=23495 kept=46 dropped=23449 dangling_links=0 size_kb before=66598408 after=66598408
+  phases_ms: size_before=120ms link_resolve=116ms cas_list=98ms ac_scan=606ms delete=0ms size_after=129ms
+  seconds=1
+
+## (b) CI-shaped synthetic fixture (evidence/make-prune-fixture.py DIR 25000): cas=1599 ac=19488 links=27501
+   Counts equal CI run 46668978642 PR shard 0 (cas total=1599 kept=1562 dropped=37; ac total=19488 kept=19478 dropped=10).
+   The link count is an assumption (the CI log does not print it); the fork-per-link cost scales with it.
+### base script (c735dff76) summary:
+prune-sbt-cas mode=report
+  cas: total=1599 kept=1562 dropped=37 dangling_links=0 size_kb before=6588 after=6588
+  ac:  total=19488 kept=19478 dropped=10 size_kb before=80308 after=80308
+  seconds=54
+### instrumented script (05f5cf911) summary:
+prune-sbt-cas mode=report
+  cas: total=1599 kept=1562 dropped=37 dangling_links=0 size_kb before=6588 after=6588
+  ac:  total=19488 kept=19478 dropped=10 size_kb before=80308 after=80308
+  phases_ms: size_before=34ms link_resolve=53485ms cas_list=14ms ac_scan=202ms delete=2ms size_after=33ms
+  seconds=53
+
+## Counts identical base vs 1.2: yes (cas total/kept/dropped/dangling and ac total/kept/dropped lines above are equal)
+## Dominant phase: link_resolve (per-link readlink -f + dirname + basename = 3 forks per link)

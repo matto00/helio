@@ -213,8 +213,15 @@ jobs:
     # HEL-1287: the suite runs as SHARD_COUNT parallel legs of this one job id, so `ci-complete`'s
     # `needs: backend` waits on every leg and sees `failure` if any leg fails. backend/project/TestShards.scala
     # assigns each suite to exactly one shard and fails the leg, naming the suite, if that is ever not true.
-    # HEL-1287 D11: measured legs take 3.4-6.4 min (runs 37382209230, 37387080368: cold 237-385 s); 15 min is ~2.5x the cold worst case.
-    timeout-minutes: 15
+    # HEL-1287 D11: measured legs take 3.4-6.4 min (runs 37382209230, 37387080368: cold 237-385 s).
+    # HEL-1926: 16 min (960 s). Four `backend (0)` legs were cancelled at 900 s after a green "Compile and test" (main
+    # 46708494300, PRs 46668978642 / 46709530217 / 46719330950): the compile-cache prune alone took 107-183 s on every PR
+    # leg and 128-182 s on main shard 0, and the hang-diagnostics selftest (45 s) sat on that same leg. The prune is now
+    # one readlink pass and the selftest runs on the last leg, so the worst projected leg is ~766 s (selftest leg on main:
+    # 48 pre + 47 selftest + 653 worst measured test step + 18 post) -- 900 s cannot leave 150 s there, 960 s leaves ~194 s.
+    # The extra minute is post-step room only: a hang is still stopped by ci-sbt's 660 s deadline (~690 s) and the
+    # 13 min step bound, and 16 min stays under 3x the typical 330-600 s leg.
+    timeout-minutes: 16
     strategy:
       fail-fast: false
       # Equal to the leg count: documents the owner's ~4-leg cap (C6) rather than throttling; a lower value would
@@ -304,20 +311,24 @@ jobs:
         run: |
           scripts/ci-prune-sbt-cas.sh prune
           du -sh ~/.cache/sbt/v2/* backend/target/out
-      # HEL-1339: the diagnostics helper's own selftest needs a JDK (jcmd), so it runs here, in shard 0 only
+      # HEL-1339: the diagnostics helper's own selftest needs a JDK (jcmd), so it runs here, on ONE leg only
       # (node built-ins only: this job has no setup-node). CI-only, like the other selftests (no `.husky/**` change).
-      - name: Selftest sbt hang diagnostics (shard 0)
-        if: matrix.shard == 0
+      # HEL-1926: the LAST leg (matrix.shard == 3, keep in step with `shard: [0, 1, 2, 3]`), not shard 0: shard 0 alone
+      # carries the main-only prune and cache saves, and its 45 s selftest was part of what pushed it past the job bound.
+      - name: Selftest sbt hang diagnostics (last leg)
+        if: matrix.shard == 3
         run: time npm run selftest:ci-sbt
       - name: Compile and test
         # HEL-1339: sbt runs through scripts/ci-sbt.sh: `--server` (one foreground JVM, no sbtn -> background-server
         # handoff, the suspect in two silent hangs) plus an in-step deadline (660 s; step bound 13 min) that captures
         # a thread dump of the recorded sbt JVM, uploaded as an artifact, before failing. 660 + 25 capture + 5 grace
-        # < 780 s step bound. The 900 s job bound must cover pre-steps + 780 s + post-steps. HEL-1425, shard 0 of 10
-        # runs 38015649444..38020588117: pre-steps (job start -> this step, incl. the 41-42 s selftest) 66-87 s;
-        # post-steps (this step's end -> job end) 5-10 s, main-only saves excluded (skipped on failure). Worst
-        # 87 + 780 + 10 = 877 s: about 20 s to spare, less the failure-only diagnostics upload (unmeasured; the JUnit
-        # upload takes 2-3 s). A hang is normally stopped by the 660 s deadline (~690 s), far inside both bounds.
+        # < 780 s step bound. The 960 s job bound must cover pre-steps + 780 s + post-steps. HEL-1926, 13 main and 6 PR
+        # runs of 2026-12-01 (evidence/before-timings.txt in openspec/changes/bound-backend-shard0-job-time): pre-steps
+        # (job start -> this step) 29-90 s on main, plus the 107-183 s prune canary on every PR leg before this change
+        # (one readlink pass now: see ci-prune-sbt-cas.sh) and the 44-47 s selftest on one leg; post-steps 9-21 s,
+        # plus the main-only prune and saves on shard 0 (~10 + ~19 s once the prune is fast). Worst measured test
+        # step 653 s. Worst projected leg ~766 s of 960 s. A hang is normally stopped by the 660 s deadline (~690 s),
+        # far inside both bounds: 690 + ~100 pre + ~20 post stays under 960 s even on a PR leg.
         timeout-minutes: 13
         # HEL-1018: one quoted command -- sbt 2's thin client joins unquoted args into a single
         # (unparseable) command; testFull never serves a cached result.

@@ -11,6 +11,7 @@ import {
   symlinkSync,
   rmSync,
   readdirSync,
+  chmodSync,
 } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -132,6 +133,52 @@ try {
     names(f, "cas").join() === [blob("a", 3), blob("b", 4)].join(),
     names(f, "cas").join(),
   );
+
+  // HEL-1926: a link to a CAS-shaped NAME that lives OUTSIDE v2/cas must not keep the same-named CAS blob. The
+  // blob is only referenced by that outside link, so it has to be pruned (a basename-only match would keep it).
+  f = build();
+  fixtures.push(f);
+  writeFileSync(join(f.cache, "v2", "cas", blob("e", 7)), "e".repeat(7));
+  mkdirSync(join(f.base, "outside"), { recursive: true });
+  writeFileSync(join(f.base, "outside", blob("e", 7)), "not the CAS copy");
+  mkdirSync(join(f.out, "yy"), { recursive: true });
+  symlinkSync(join(f.base, "outside", blob("e", 7)), join(f.out, "yy", "outside-cas-named"));
+  r = run("prune", f);
+  check("CAS-named link outside v2/cas: prune exits 0", r.status === 0, r.stderr + r.stdout);
+  check(
+    "CAS-named link outside v2/cas does not keep the same-named blob",
+    names(f, "cas").join() === [blob("a", 3), blob("b", 4)].join(),
+    names(f, "cas").join(),
+  );
+
+  // HEL-1926 fail-closed: the ONLY link to a CAS blob sits in a directory find cannot read. The prune must abort and
+  // delete nothing, never treat the blob as unreferenced. Skipped as root (permissions do not bind it).
+  if (process.getuid?.() === 0) {
+    process.stdout.write("skip unreadable-OUT_DIR case (running as root)\n");
+  } else {
+    f = build();
+    fixtures.push(f);
+    writeFileSync(join(f.cache, "v2", "cas", blob("g", 8)), "g".repeat(8));
+    const locked = join(f.out, "locked");
+    mkdirSync(locked, { recursive: true });
+    symlinkSync(join(f.cache, "v2", "cas", blob("g", 8)), join(locked, "only-link"));
+    chmodSync(locked, 0o000);
+    try {
+      r = run("prune", f);
+      check(
+        "unreadable OUT_DIR subdirectory: prune exits non-zero",
+        r.status !== 0,
+        `status ${r.status}`,
+      );
+      check(
+        "unreadable OUT_DIR subdirectory: nothing deleted",
+        names(f, "cas").length === 5 && names(f, "ac").length === 5,
+        names(f, "cas").join(),
+      );
+    } finally {
+      chmodSync(locked, 0o755);
+    }
+  }
 
   // refuses (and deletes nothing) when the output references no blob -- e.g. a failed restore
   f = build();
