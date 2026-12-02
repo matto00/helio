@@ -1,0 +1,12 @@
+- `backend/src/main/scala/com/helio/api/routes/pipelines/PipelineRunHistoryRoutes.scala` — new `GET run-history/:runId` branch beside the list route
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunQueries.scala` — `record` (access check first, one constant 404, NUL guard) and the row-to-record mapping shared with `history`
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunService.scala` — delegating `record`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepository.scala` — `findByIdForPipelineInternal` (id AND pipeline_id, primary-key lookup)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRecordRoutesSpec.scala` — new route spec (shape, absent-vs-[], grantees, uniform 404)
+- `backend/src/test/scala/com/helio/api/protocols/PagingSeamSpec.scala` — by-id record equals the shared paging fixtures and the schema
+- `backend/src/test/scala/com/helio/testsupport/PagingRunHarness.scala` — `recordJson` helper
+- `helio-mcp/src/helioApi.ts` — `getPipelineRunRecord`; `pagingStopFields` makes one by-id read, no fallback
+- `helio-mcp/src/pagingRelay.test.ts` — fake answers only the exact by-id path; one-request and older-backend cases
+- `schemas/pipelines/pipeline-run-record.schema.json` — description names the new route
+- `CLAUDE.md`, `docs/agent-native.md` — endpoint documented
+- `openspec/changes/bounded-run-record-read/` — planning artifacts, red/green/mutation/EXPLAIN evidence (`red-*.txt`, `mutations-*.txt`, `explain-run-record.txt`, `green-backend.txt`)

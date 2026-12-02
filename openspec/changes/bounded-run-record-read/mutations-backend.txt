@@ -1,0 +1,16 @@
+=== (b) drop the pipeline_id filter in findByIdForPipelineInternal
+[info] - should answer one byte-identical 404 for stranger, unknown pipeline, unknown run, other-pipeline run and malformed ids *** FAILED ***
+[info]   other-pipeline run: 200 OK was not equal to 404 Not Found (PipelineRunRecordRoutesSpec.scala:169)
+[info] - should refuse the run of a pipeline the caller only reaches through another readable pipeline *** FAILED ***
+[info]   200 OK was not equal to 404 Not Found (PipelineRunRecordRoutesSpec.scala:178)
+[info] Tests: succeeded 3, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+=== (e) stranger message differs from run-not-found
+[info] - should answer one byte-identical 404 for stranger, unknown pipeline, unknown run, other-pipeline run and malformed ids *** FAILED ***
+[info] Tests: succeeded 4, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+=== (a) access check dropped (findByIdShared result ignored: both None and Some proceed to the lookup)
+[info] - should answer one byte-identical 404 for stranger, unknown pipeline, unknown run, other-pipeline run and malformed ids *** FAILED ***
+[info]   stranger: 200 OK was not equal to 404 Not Found (PipelineRunRecordRoutesSpec.scala:169)
+[info] Tests: succeeded 4, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***

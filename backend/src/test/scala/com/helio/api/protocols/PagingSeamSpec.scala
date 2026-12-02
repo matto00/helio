@@ -84,6 +84,24 @@ class PagingSeamSpec extends AnyWordSpec with Matchers with PagingRunHarness {
       fx.fields("truncation").asJsObject.fields("pagingStops") shouldBe JsArray()
     }
 
+    "serve each seeded run's record by id equal to the same committed fixtures, whole value" in {
+      val cases = Seq(
+        ("run-history-clamped.json", "/clamp", pageClamp, None),
+        ("run-history-path-missing.json", "/curmiss", cursorPath, Some("data")),
+        ("run-history-clean.json", "/fits", pageClamp, None)
+      )
+      cases.foreach { case (name, endpoint, paging, selector) =>
+        val (pid, _) = seed(endpoint, paging, selector)
+        val result   = run(pid)
+        val byId     = recordJson(pid, result.runId.get)
+        byId shouldBe historyJson(pid)
+        val ids = Seq(pid.value -> "{{PIPELINE_1}}", result.runId.get -> "{{RUN_1}}")
+        val fx  = Files.readString(dir.resolve(name)).parseJson
+        withClue(s"by-id record for $name differs from the committed fixture: ")(normalise(byId, ids) shouldBe fx)
+        withClue(s"by-id record for $name vs $runSchema: ")(errors(runSchema, byId) shouldBe empty)
+      }
+    }
+
     "write a source list carrying the warning of a clamped source, equal to the committed fixture" in {
       val (pid, ds) = seed("/clamp", pageClamp)
       run(pid)

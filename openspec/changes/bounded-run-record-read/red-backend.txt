@@ -1,0 +1,25 @@
+[info] PagingSeamSpec:
+[info] - should write the run-history record of a clamped run, equal to the committed fixture
+[info] - should write the run-history record of a missing-path run, equal to the committed fixture
+[info] - should write the run-history record of a run with no early stop, with an empty pagingStops
+[info] - should serve each seeded run's record by id equal to the same committed fixtures, whole value *** FAILED ***
+[info] - should write a source list carrying the warning of a clamped source, equal to the committed fixture
+[info] - should write a source list with no warning key for a source that did not stop early
+[info] PipelineRunRecordRoutesSpec:
+[info] - should give the owner exactly the run-history entry for that run, whole-value equal *** FAILED ***
+[info]   Request was rejected (RouteTest.scala:72)
+[info] - should keep the truncation absent-vs-[] rule *** FAILED ***
+[info]   Request was rejected (RouteTest.scala:72)
+[info] - should admit editor and viewer grantees with the owner's body *** FAILED ***
+[info]   Request was rejected (RouteTest.scala:72)
+[info] - should answer one byte-identical 404 for stranger, unknown pipeline, unknown run, other-pipeline run and malformed ids *** FAILED ***
+[info]   Request was rejected (RouteTest.scala:72)
+[info] - should refuse the run of a pipeline the caller only reaches through another readable pipeline *** FAILED ***
+[info]   Request was rejected (RouteTest.scala:72)
+[info] Tests: succeeded 5, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.pipelines.PipelineRunRecordRoutesSpec
+[error] 	com.helio.api.protocols.PagingSeamSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 9 s, cache 93%, 27 disk cache hits, 2 onsite tasks

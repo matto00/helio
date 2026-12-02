@@ -596,6 +596,18 @@ class PipelineRunRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
         .result
     ).map(_.toVector)
 
+  /** ACL-bypassing lookup of ONE run by primary key, scoped to its pipeline: a run recorded against a different
+    * pipeline is `None`, so a caller who can read pipeline A cannot read B's run through A's path (HEL-1939). Safe to
+    * call only after the caller's pipeline access has been confirmed via `PipelineRepository.findByIdShared`,
+    * mirroring `listByPipelineInternal`'s contract. Backs `GET /api/pipelines/:id/run-history/:runId`. */
+  def findByIdForPipelineInternal(pipelineId: PipelineId, runId: String): Future[Option[PipelineRunRow]] =
+    ctx.withSystemContext(
+      runsTable
+        .filter(r => r.id === runId && r.pipelineId === pipelineId.value)
+        .result
+        .headOption
+    )
+
   /** ACL-bypassing lookup of the single most recent run (by `startedAt` desc, any status -- not
    *  just successful) for a pipeline, or `None` for a never-run pipeline (HEL-1174, design.md
    *  Decision 2). Safe to call only after the caller's pipeline access has been confirmed via

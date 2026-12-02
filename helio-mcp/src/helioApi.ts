@@ -413,6 +413,14 @@ export class HelioApi {
     );
   }
 
+  /** HEL-1939: ONE persisted run record by id (`GET /api/pipelines/:id/run-history/:runId`), the same shape
+   *  and access rule as a `getPipelineRunHistory` entry, without reading the pipeline's other runs. */
+  getPipelineRunRecord(pipelineId: string, runId: string): Promise<PipelineRunRecordResponse> {
+    return this.http.get<PipelineRunRecordResponse>(
+      `/api/pipelines/${pathSegment(pipelineId, "pipelineId")}/run-history/${pathSegment(runId, "runId")}`,
+    );
+  }
+
   /** Dry-analyze a not-yet-created `PipelineProposal` (HEL-381,
    *  `POST /api/pipelines/analyze-proposal`) — projects the source/step
    *  schema without writing anything (no ids minted). Thin pass-through,
@@ -929,18 +937,20 @@ export class HelioApi {
     };
   }
 
-  /** HEL-1932: `pagingStops` of the run's persisted record, found by id. Every other case (no run id,
-   *  no match, no recorded value, any error) yields no key. Swallows EVERY error on purpose: the run
-   *  has already completed, so a history failure must never fail or alter its outcome. */
+  /** HEL-1932: `pagingStops` of the run's persisted record. HEL-1939: ONE bounded read of that run's record by id
+   *  (never the pipeline's full history, and no fallback to it when the route is missing: an older backend's 404
+   *  leaves `pagingStops` absent). Every other case (no run id, a record for another id, no recorded value, any
+   *  error) yields no key. Swallows EVERY error on purpose: the run has already completed, so a read failure must
+   *  never fail or alter its outcome. */
   private async pagingStopFields(
     pipelineId: string,
     runId: string | undefined,
   ): Promise<Pick<RunOutcome, "pagingStops">> {
     if (!runId) return {};
     try {
-      const history = await this.getPipelineRunHistory(pipelineId);
-      if (!Array.isArray(history)) return {};
-      const stops = history.find((r) => r.id === runId)?.truncation?.pagingStops;
+      const record = await this.getPipelineRunRecord(pipelineId, runId);
+      if (record?.id !== runId) return {};
+      const stops = record.truncation?.pagingStops;
       return Array.isArray(stops) ? { pagingStops: stops } : {};
     } catch {
       return {};
