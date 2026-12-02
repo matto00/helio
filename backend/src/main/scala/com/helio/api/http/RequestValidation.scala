@@ -76,7 +76,7 @@ object RequestValidation {
     imageFit match {
       case None      => Right(None)
       case Some(fit) if ValidImageFitValues.contains(fit) => Right(Some(fit))
-      case Some(fit) => Left(s"Invalid imageFit value: '$fit'. Valid values: contain, cover, fill")
+      case Some(fit) => Left("Invalid imageFit value. Valid values: contain, cover, fill")
     }
 
   private val ValidDividerOrientationValues = Set("horizontal", "vertical")
@@ -85,14 +85,14 @@ object RequestValidation {
     orientation match {
       case None                                                            => Right(None)
       case Some(o) if ValidDividerOrientationValues.contains(o)           => Right(Some(o))
-      case Some(o) => Left(s"Invalid dividerOrientation value: '$o'. Valid values: horizontal, vertical")
+      case Some(o) => Left("Invalid dividerOrientation value. Valid values: horizontal, vertical")
     }
 
   def validateChartType(chartType: Option[String]): Either[String, Option[String]] =
     chartType match {
       case None                                          => Right(None)
       case Some(t) if ChartTypes.AllSet.contains(t)  => Right(Some(t))
-      case Some(t) => Left(s"Invalid chartType value: '$t'. Valid values: ${ChartTypes.AllList}")
+      case Some(t) => Left(s"Invalid chartType value. Valid values: ${ChartTypes.AllList}")
     }
 
   val ValidTableDensityValues = Set("condensed", "normal", "spacious")
@@ -101,7 +101,7 @@ object RequestValidation {
     density match {
       case None                                            => Right(None)
       case Some(d) if ValidTableDensityValues.contains(d)  => Right(Some(d))
-      case Some(d) => Left(s"Invalid density value: '$d'. Valid values: condensed, normal, spacious")
+      case Some(d) => Left("Invalid density value. Valid values: condensed, normal, spacious")
     }
 
   // HEL-904 task 3.6/3.10a: `validateTimelineSort` removed — `TimelinePanel`/

@@ -45,7 +45,7 @@ final class UserPreferencesRoutes(
   private def validate(body: JsValue): Either[String, PreferencesPatch] = body match {
     case JsObject(fields) =>
       val unknown = fields.keySet.diff(AllowedFields)
-      if (unknown.nonEmpty) Left(s"Unknown preference field: ${unknown.toSeq.sorted.mkString(", ")}")
+      if (unknown.nonEmpty) Left(s"Unknown preference field(s) (${unknown.size})")
       else if (fields.isEmpty) Left("At least one preference field is required")
       else {
         val width: Either[String, Option[Int]] = fields.get("contextListWidth") match {

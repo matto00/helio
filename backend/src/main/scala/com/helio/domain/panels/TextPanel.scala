@@ -1,5 +1,6 @@
 package com.helio.domain.panels
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.domain.model.{DashboardId, Panel, PanelAppearance, PanelId, ResourceMeta, UserId}
 import spray.json._
 import spray.json.DefaultJsonProtocol._
@@ -47,7 +48,7 @@ object TextPanelConfig {
           case None              => None
           case Some(JsNull)      => Some("")
           case Some(JsString(s)) => Some(s)
-          case Some(x)           => deserializationError(s"content must be a string or null, got $x")
+          case Some(x)           => curatedDecodeError(s"content must be a string or null, got ${jsonKindName(x)}")
         }
         Patch(content)
       case _ => Empty

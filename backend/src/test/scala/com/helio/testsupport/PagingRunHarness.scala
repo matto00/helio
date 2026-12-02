@@ -187,6 +187,10 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
   protected def historyJson(pid: PipelineId): JsObject =
     await(service.history(pid, dummyUser)).toOption.get.head.toJson.asJsObject
 
+  /** HEL-1939: one run's record exactly as the by-id route serialises it (same service method the route calls). */
+  protected def recordJson(pid: PipelineId, runId: String): JsObject =
+    await(service.record(pid, runId, dummyUser)).toOption.get.toJson.asJsObject
+
   protected def truncationJson(pid: PipelineId): JsObject = historyJson(pid).fields("truncation").asJsObject
 
   protected def pagingStops(pid: PipelineId): Option[Vector[JsValue]] =

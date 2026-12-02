@@ -43,6 +43,7 @@ import type {
   PipelineContextAnalyzeItemResponse,
   PipelineContextDetailsItemResponse,
   RowCountContractResponse,
+  PagingWarning,
 } from "./types.js";
 
 /** HEL-1619: the most HTTP requests one `buildWorkspaceContext` call keeps in flight at once --
@@ -463,6 +464,8 @@ export interface WorkspaceContext {
      *  the default response. */
     inferredSchema?: Array<{ name: string; type: string }>;
     inferredSchemaFieldCount?: number;
+    /** HEL-1932: relayed verbatim when present: the source's last paged read stopped early, so its rows are incomplete. */
+    pagingWarning?: PagingWarning;
   }>;
   pipelines: Array<{
     id: string;
@@ -765,6 +768,7 @@ export async function buildWorkspaceContext(
         type: s.type,
         tag: s.tag ?? null,
         ...(concise ? { inferredSchemaFieldCount: inferredSchema.length } : { inferredSchema }),
+        ...(s.pagingWarning ? { pagingWarning: s.pagingWarning } : {}),
       };
     }),
     pipelines,

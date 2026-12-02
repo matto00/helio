@@ -1,0 +1,216 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/config.test.ts
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\t/@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      42 |         message = (err as Error).message;
+      43 |       }
+    > 44 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      45 |       expect(message).toContain("userinfo");
+      46 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      47 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/config.test.ts:44:23
+
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:\t//@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      42 |         message = (err as Error).message;
+      43 |       }
+    > 44 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      45 |       expect(message).toContain("userinfo");
+      46 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      47 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/config.test.ts:44:23
+
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      42 |         message = (err as Error).message;
+      43 |       }
+    > 44 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      45 |       expect(message).toContain("userinfo");
+      46 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      47 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/config.test.ts:44:23
+
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      42 |         message = (err as Error).message;
+      43 |       }
+    > 44 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      45 |       expect(message).toContain("userinfo");
+      46 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      47 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/config.test.ts:44:23
+
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      42 |         message = (err as Error).message;
+      43 |       }
+    > 44 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      45 |       expect(message).toContain("userinfo");
+      46 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      47 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/config.test.ts:44:23
+
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:\\\t\\@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      42 |         message = (err as Error).message;
+      43 |       }
+    > 44 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      45 |       expect(message).toContain("userinfo");
+      46 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      47 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/config.test.ts:44:23
+
+FAIL helio-mcp/src/httpConfig.test.ts
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\t/@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      44 |         message = (err as Error).message;
+      45 |       }
+    > 46 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      47 |       expect(message).toContain("userinfo");
+      48 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      49 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/httpConfig.test.ts:46:23
+
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:\t//@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      44 |         message = (err as Error).message;
+      45 |       }
+    > 46 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      47 |       expect(message).toContain("userinfo");
+      48 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      49 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/httpConfig.test.ts:46:23
+
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      44 |         message = (err as Error).message;
+      45 |       }
+    > 46 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      47 |       expect(message).toContain("userinfo");
+      48 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      49 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/httpConfig.test.ts:46:23
+
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      44 |         message = (err as Error).message;
+      45 |       }
+    > 46 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      47 |       expect(message).toContain("userinfo");
+      48 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      49 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/httpConfig.test.ts:46:23
+
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      44 |         message = (err as Error).message;
+      45 |       }
+    > 46 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      47 |       expect(message).toContain("userinfo");
+      48 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      49 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/httpConfig.test.ts:46:23
+
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:\\\t\\@h", naming the variable, never echoing it
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string:    ""
+
+      44 |         message = (err as Error).message;
+      45 |       }
+    > 46 |       expect(message).toContain("HELIO_API_BASE_URL");
+         |                       ^
+      47 |       expect(message).toContain("userinfo");
+      48 |       for (const needle of USERINFO_NEEDLES) expect(message).not.toContain(needle);
+      49 |       expect(message).not.toContain(value);
+
+      at helio-mcp/src/httpConfig.test.ts:46:23
+
+Test Suites: 2 failed, 2 total
+Tests:       12 failed, 80 passed, 92 total
+Snapshots:   0 total
+Time:        4.747 s
+Ran all test suites matching helio-mcp/src/config.test.ts|helio-mcp/src/httpConfig.test.ts.

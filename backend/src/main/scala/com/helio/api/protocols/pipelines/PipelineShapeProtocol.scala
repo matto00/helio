@@ -1,5 +1,6 @@
 package com.helio.api.protocols.pipelines
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.domain.shapes.{OutputContract, RowCountContract, ShapeParamDescriptor, ShapeStepExpansion}
 import com.helio.services.pipelines.PipelineShapeCatalogEntry
@@ -114,10 +115,10 @@ trait PipelineShapeProtocol extends SprayJsonSupport with DefaultJsonProtocol {
         case Some(JsString("at-most-param")) =>
           json.asJsObject.fields.get("paramName") match {
             case Some(JsString(paramName)) => RowCountContract.AtMostParam(paramName)
-            case _ => deserializationError("rowCount kind 'at-most-param' requires a string 'paramName'")
+            case _ => curatedDecodeError("rowCount kind 'at-most-param' requires a string 'paramName'")
           }
         case Some(JsString("unbounded")) => RowCountContract.Unbounded
-        case other => deserializationError(s"Unknown rowCount kind: $other")
+        case other => curatedDecodeError("Unknown rowCount kind")
       }
   }
 

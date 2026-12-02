@@ -1,0 +1,14 @@
+mutation M8 on ['services/proposals/ProposalPanelSupport.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by POST /api/dashboards/validate-proposal controls (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"panel 1 ('t'): controls must be an array, got \"mkw5ba109d44948433094414572015104b5\""}" included substring "mkw5ba109d44948433094414572015104b5" (MalformedBodyNoEchoSpec.scala:203)
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 66, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 9 s, cache 93%, 29 disk cache hits, 2 onsite tasks

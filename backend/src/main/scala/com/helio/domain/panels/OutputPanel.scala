@@ -1,5 +1,6 @@
 package com.helio.domain.panels
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.domain.model.{DashboardId, OutputId, Panel, PanelAppearance, PanelId, ResourceMeta, UserId}
 import spray.json._
 
@@ -56,32 +57,32 @@ object OutputControlSpec {
       case JsObject(fields) =>
         val unknown = fields.keySet -- AllowedKeys
         if (unknown.nonEmpty)
-          deserializationError(s"Unrecognized control attribute(s): ${unknown.toSeq.sorted.mkString(", ")}")
+          curatedDecodeError(s"Unrecognized control attribute(s) (${unknown.size})")
 
         val id = fields.get("id") match {
           case Some(JsString(s)) => s
-          case Some(x)           => deserializationError(s"id must be a string, got $x")
-          case None              => deserializationError("id is required")
+          case Some(x)           => curatedDecodeError(s"id must be a string, got ${jsonKindName(x)}")
+          case None              => curatedDecodeError("id is required")
         }
         val kind = fields.get("kind") match {
           case Some(JsString(s)) => s
-          case Some(x)           => deserializationError(s"kind must be a string, got $x")
-          case None              => deserializationError("kind is required")
+          case Some(x)           => curatedDecodeError(s"kind must be a string, got ${jsonKindName(x)}")
+          case None              => curatedDecodeError("kind is required")
         }
         val column = fields.get("column") match {
           case Some(JsString(s)) => s
-          case Some(x)           => deserializationError(s"column must be a string, got $x")
-          case None              => deserializationError("column is required")
+          case Some(x)           => curatedDecodeError(s"column must be a string, got ${jsonKindName(x)}")
+          case None              => curatedDecodeError("column is required")
         }
         val label = fields.get("label") match {
           case Some(JsString(s)) => s
-          case Some(x)           => deserializationError(s"label must be a string, got $x")
-          case None              => deserializationError("label is required")
+          case Some(x)           => curatedDecodeError(s"label must be a string, got ${jsonKindName(x)}")
+          case None              => curatedDecodeError("label is required")
         }
         val defaultValue = fields.get("defaultValue")
 
         OutputControlSpec(id, kind, column, label, defaultValue)
-      case x => deserializationError(s"control must be an object, got $x")
+      case x => curatedDecodeError(s"control must be an object, got ${jsonKindName(x)}")
     }
   }
 
@@ -96,16 +97,16 @@ object OutputControlSpec {
       case c if c.id.trim.isEmpty =>
         "control id must not be blank"
       case c if !ValidKinds.contains(c.kind) =>
-        s"unknown control kind: '${c.kind}'. Valid values: ${ValidKinds.toSeq.sorted.mkString(", ")}"
+        s"unknown control kind. Valid values: ${ValidKinds.toSeq.sorted.mkString(", ")}"
       case c if c.column.trim.isEmpty =>
-        s"control column must not be blank (control '${c.id}')"
+        "control column must not be blank"
       case c if c.label.trim.isEmpty =>
-        s"control label must not be blank (control '${c.id}')"
+        "control label must not be blank"
     }.toLeft(()).flatMap(_ => duplicateIdCheck(controls.map(_.id)))
 
   def duplicateIdCheck(ids: Vector[String]): Either[String, Unit] =
     ids.groupBy(identity).collectFirst { case (id, occurrences) if occurrences.size > 1 => id } match {
-      case Some(id) => Left(s"duplicate control id: '$id'")
+      case Some(id) => Left("duplicate control id")
       case None     => Right(())
     }
 
@@ -167,7 +168,7 @@ object OutputPanelConfig {
       val controls = fields.get("controls") match {
         case None                 => Vector.empty
         case Some(JsArray(items)) => items.map(_.convertTo[OutputControlSpec])
-        case Some(x)              => deserializationError(s"controls must be an array, got $x")
+        case Some(x)              => curatedDecodeError(s"controls must be an array, got ${jsonKindName(x)}")
       }
       OutputPanelConfig(outputId, controls)
     case _ => Empty
@@ -190,12 +191,12 @@ object OutputPanelConfig {
         val outputId = fields.get("outputId") match {
           case None              => None
           case Some(JsString(s)) => Some(OutputId(s))
-          case Some(x)           => deserializationError(s"outputId must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"outputId must be a string, got ${jsonKindName(x)}")
         }
         val controls = fields.get("controls") match {
           case None                 => None
           case Some(JsArray(items)) => Some(items.map(_.convertTo[OutputControlSpec]))
-          case Some(x)              => deserializationError(s"controls must be an array, got $x")
+          case Some(x)              => curatedDecodeError(s"controls must be an array, got ${jsonKindName(x)}")
         }
         Patch(outputId, controls)
       case _ => Empty

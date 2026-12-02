@@ -28,6 +28,7 @@ import {
 import { pathSegment } from "./pathSegment.js";
 import { computeRunWarnings, type RunWarning } from "./runWarnings.js";
 import type {
+  PagingStop,
   AskDashboardResponse,
   OutputInsightRefreshResponse,
   OutputInsightResponse,
@@ -166,6 +167,9 @@ export interface RunOutcome {
    *  Always present, defaulted to `[]` when nothing was truncated -- never `undefined`, for the
    *  same reason `truncated` is never `undefined` (HEL-861). */
   truncatedReads: TruncatedRead[];
+  /** HEL-1932: paged sources that stopped after page one without an error in THIS run, read from the
+   *  persisted run record. `[]` = recorded, none stopped; ABSENT = not known (never "none"). */
+  pagingStops?: PagingStop[];
   /** HEL-1069: the persisted run id, when the backend reports one. */
   runId?: string;
   /** HEL-1069: step id -> rows that step produced (disabled steps have no entry). Empty when the
@@ -406,6 +410,14 @@ export class HelioApi {
   getPipelineRunHistory(pipelineId: string): Promise<PipelineRunRecordResponse[]> {
     return this.http.get<PipelineRunRecordResponse[]>(
       `/api/pipelines/${pathSegment(pipelineId, "pipelineId")}/run-history`,
+    );
+  }
+
+  /** HEL-1939: ONE persisted run record by id (`GET /api/pipelines/:id/run-history/:runId`), the same shape
+   *  and access rule as a `getPipelineRunHistory` entry, without reading the pipeline's other runs. */
+  getPipelineRunRecord(pipelineId: string, runId: string): Promise<PipelineRunRecordResponse> {
+    return this.http.get<PipelineRunRecordResponse>(
+      `/api/pipelines/${pathSegment(pipelineId, "pipelineId")}/run-history/${pathSegment(runId, "runId")}`,
     );
   }
 
@@ -922,7 +934,28 @@ export class HelioApi {
       truncatedReads: result.truncatedReads ?? [],
       runId: result.runId,
       ...(await this.stepCountFields(pipelineId, summary, result)),
+      ...(await this.pagingStopFields(pipelineId, result.runId)),
     };
+  }
+
+  /** HEL-1932: `pagingStops` of the run's persisted record. HEL-1939: ONE bounded read of that run's record by id
+   *  (never the pipeline's full history, and no fallback to it when the route is missing: an older backend's 404
+   *  leaves `pagingStops` absent). Every other case (no run id, a record for another id, no recorded value, any
+   *  error) yields no key. Swallows EVERY error on purpose: the run has already completed, so a read failure must
+   *  never fail or alter its outcome. */
+  private async pagingStopFields(
+    pipelineId: string,
+    runId: string | undefined,
+  ): Promise<Pick<RunOutcome, "pagingStops">> {
+    if (!runId) return {};
+    try {
+      const record = await this.getPipelineRunRecord(pipelineId, runId);
+      if (record?.id !== runId) return {};
+      const stops = record.truncation?.pagingStops;
+      return Array.isArray(stops) ? { pagingStops: stops } : {};
+    } catch {
+      return {};
+    }
   }
 
   /** HEL-1069: `stepRowCounts`/`stepCountsAvailable`/`warnings` for a run result. Reads the step

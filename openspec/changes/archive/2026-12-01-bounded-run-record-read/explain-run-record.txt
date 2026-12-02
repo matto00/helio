@@ -1,0 +1,13 @@
+CREATE TABLE
+INSERT 0 20000
+ANALYZE
+                                          QUERY PLAN                                           
+-----------------------------------------------------------------------------------------------
+ Limit  (cost=0.41..8.43 rows=1 width=58)
+   ->  Index Scan using pipeline_runs_pkey on pipeline_runs  (cost=0.41..8.43 rows=1 width=58)
+         Index Cond: (id = 'a0000000-0000-0000-0000-000000000000'::text)
+         Filter: (pipeline_id = 'p1'::text)
+(4 rows)
+
+
+Note: helio_hel1939 holds no migrated schema, so the plan above is for a session-local TEMP table with the V24 key shape (id TEXT PRIMARY KEY, pipeline_id TEXT) and 20k rows; it dropped at session end. Result: Index Scan on the primary key, pipeline_id as a filter on the one matched row. No migration.

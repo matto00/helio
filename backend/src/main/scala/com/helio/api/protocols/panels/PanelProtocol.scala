@@ -1,5 +1,6 @@
 package com.helio.api.protocols.panels
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.api.protocols.ResourceProtocol
 import com.helio.api.protocols.ResourceMetaResponse
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
@@ -220,14 +221,14 @@ trait PanelProtocol extends SprayJsonSupport with DefaultJsonProtocol with Resou
     def write(id: PanelId): JsValue = JsString(id.value)
     def read(json: JsValue): PanelId = json match {
       case JsString(s) => PanelId(s)
-      case x           => deserializationError(s"Expected string for PanelId, got $x")
+      case x           => curatedDecodeError(s"Expected string for PanelId, got ${jsonKindName(x)}")
     }
   }
   implicit val panelTypeFormat: JsonFormat[PanelType] = new JsonFormat[PanelType] {
     def write(t: PanelType): JsValue = JsString(PanelType.asString(t))
     def read(json: JsValue): PanelType = json match {
-      case JsString(s) => PanelType.fromString(s).fold(deserializationError(_), identity)
-      case x           => deserializationError(s"Expected string for PanelType, got $x")
+      case JsString(s) => PanelType.fromString(s).fold(curatedDecodeError(_), identity)
+      case x           => curatedDecodeError(s"Expected string for PanelType, got ${jsonKindName(x)}")
     }
   }
 
@@ -291,7 +292,7 @@ trait PanelProtocol extends SprayJsonSupport with DefaultJsonProtocol with Resou
         val obj = json.asJsObject
         val id = obj.fields.get("id") match {
           case Some(JsString(s)) => s
-          case _                 => deserializationError("PanelBatchItem.id is required")
+          case _                 => curatedDecodeError("PanelBatchItem.id is required")
         }
         PanelBatchItem(
           id         = id,
@@ -323,22 +324,22 @@ trait PanelProtocol extends SprayJsonSupport with DefaultJsonProtocol with Resou
     private def readKey(json: JsValue): UUID = json match {
       case JsString(raw) =>
         Try(UUID.fromString(raw)).toOption.filter(_.toString == raw.toLowerCase)
-          .getOrElse(deserializationError("submitKey must be a UUID"))
-      case x => deserializationError(s"submitKey must be a UUID string, got $x")
+          .getOrElse(curatedDecodeError("submitKey must be a UUID"))
+      case x => curatedDecodeError(s"submitKey must be a UUID string, got ${jsonKindName(x)}")
     }
 
     def read(json: JsValue): FormSubmitRequest = json match {
       case JsObject(fields) =>
         val unknown = fields.keySet - "values" - "submitKey"
         if (unknown.nonEmpty)
-          deserializationError(s"Unrecognized submit attribute(s): ${unknown.toSeq.sorted.mkString(", ")}")
+          curatedDecodeError(s"Unrecognized submit attribute(s) (${unknown.size})")
         val key = fields.get("submitKey").map(readKey)
         fields.get("values") match {
           case Some(v: JsObject) => FormSubmitRequest(v, key)
-          case Some(x)           => deserializationError(s"values must be an object, got $x")
-          case None              => deserializationError("values is required")
+          case Some(x)           => curatedDecodeError(s"values must be an object, got ${jsonKindName(x)}")
+          case None              => curatedDecodeError("values is required")
         }
-      case x => deserializationError(s"submit request must be an object, got $x")
+      case x => curatedDecodeError(s"submit request must be an object, got ${jsonKindName(x)}")
     }
   }
 

@@ -318,7 +318,8 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
         "pageParam?, startPage?, pageSizeParam?, pageSize?}` or `{style: 'offset', limit, offsetParam?, limitParam?}`, " +
         "each with an optional `maxRequests` (1..100, default 20; breaching it fails the fetch loudly). Without it a " +
         "source reads ONE request: when the response looks paged the result carries a non-blocking `pagingNotice`. " +
-        "A run that stopped at the row cap after following pages reports `pagesFetched` on its `truncatedReads` entry.",
+        "A run that stopped at the row cap after following pages reports `pagesFetched` on its `truncatedReads` entry. " +
+        "A run whose paged read stopped after page 1 reports `pagingStops` (run_pipeline), and list_data_sources / get_workspace_context show `pagingWarning` on the source.",
       inputSchema: createRestDataSourceSchema,
     },
     ({
@@ -647,7 +648,10 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
         "and empty ([]) when nothing was truncated. truncationNotice is a prose sentence covering the " +
         "same information — read truncatedReads for the machine-readable per-source detail before " +
         "treating a filter/sort/aggregate result as complete. Set dry=true to validate without " +
-        "persisting rows.",
+        "persisting rows. pagingStops lists the paged sources whose read stopped after page 1 without an " +
+        "error in THIS run (the server clamped the page size, or the next-page path was missing); each " +
+        "entry's `reason` is page_size_clamped or next_path_missing and its `message` says what to change. " +
+        "[] means none stopped early; the key ABSENT means not known and is never 'none'.",
       inputSchema: {
         pipelineId: z.string().min(1),
         dry: z.boolean().default(false),

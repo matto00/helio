@@ -1,5 +1,6 @@
 package com.helio.domain.panels
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.domain.model.{DashboardId, DataFieldType, DataSourceId, Panel, PanelAppearance, PanelId, ResourceMeta, UserId}
 import spray.json._
 
@@ -86,48 +87,48 @@ object FormFieldSpec {
       case JsObject(fields) =>
         val unknown = fields.keySet -- AllowedKeys
         if (unknown.nonEmpty)
-          deserializationError(s"Unrecognized form field attribute(s): ${unknown.toSeq.sorted.mkString(", ")}")
+          curatedDecodeError(s"Unrecognized form field attribute(s) (${unknown.size})")
 
         val sourceField = fields.get("sourceField") match {
           case Some(JsString(s)) => s
-          case Some(x)           => deserializationError(s"sourceField must be a string, got $x")
-          case None              => deserializationError("sourceField is required")
+          case Some(x)           => curatedDecodeError(s"sourceField must be a string, got ${jsonKindName(x)}")
+          case None              => curatedDecodeError("sourceField is required")
         }
         val control = fields.get("control") match {
           case Some(JsString(s)) => s
-          case Some(x)           => deserializationError(s"control must be a string, got $x")
-          case None              => deserializationError("control is required")
+          case Some(x)           => curatedDecodeError(s"control must be a string, got ${jsonKindName(x)}")
+          case None              => curatedDecodeError("control is required")
         }
         val label = fields.get("label") match {
           case None              => None
           case Some(JsString(s)) => Some(s)
-          case Some(x)           => deserializationError(s"label must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"label must be a string, got ${jsonKindName(x)}")
         }
         val placeholder = fields.get("placeholder") match {
           case None              => None
           case Some(JsString(s)) => Some(s)
-          case Some(x)           => deserializationError(s"placeholder must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"placeholder must be a string, got ${jsonKindName(x)}")
         }
         val helpText = fields.get("helpText") match {
           case None              => None
           case Some(JsString(s)) => Some(s)
-          case Some(x)           => deserializationError(s"helpText must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"helpText must be a string, got ${jsonKindName(x)}")
         }
         val required = fields.get("required") match {
           case None                 => None
           case Some(JsBoolean(b))   => Some(b)
-          case Some(x)              => deserializationError(s"required must be a boolean, got $x")
+          case Some(x)              => curatedDecodeError(s"required must be a boolean, got ${jsonKindName(x)}")
         }
         val initialValue = fields.get("initialValue")
         val step = fields.get("step") match {
           case None              => None
           case Some(JsNumber(n)) => Some(n.toDouble)
-          case Some(x)           => deserializationError(s"step must be a number, got $x")
+          case Some(x)           => curatedDecodeError(s"step must be a number, got ${jsonKindName(x)}")
         }
         val options = fields.get("options")
 
         FormFieldSpec(sourceField, control, label, placeholder, helpText, required, initialValue, step, options)
-      case x => deserializationError(s"form field must be an object, got $x")
+      case x => curatedDecodeError(s"form field must be an object, got ${jsonKindName(x)}")
     }
   }
 
@@ -165,28 +166,28 @@ object FormSubmitSpec {
       case JsObject(fields) =>
         val unknown = fields.keySet -- AllowedKeys
         if (unknown.nonEmpty)
-          deserializationError(s"Unrecognized submit attribute(s): ${unknown.toSeq.sorted.mkString(", ")}")
+          curatedDecodeError(s"Unrecognized submit attribute(s) (${unknown.size})")
 
         val writeMode = fields.get("writeMode") match {
           case None              => DefaultWriteMode
           case Some(JsString(s)) => s
-          case Some(x)           => deserializationError(s"writeMode must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"writeMode must be a string, got ${jsonKindName(x)}")
         }
         val label = fields.get("label") match {
           case None              => None
           case Some(JsString(s)) => Some(s)
-          case Some(x)           => deserializationError(s"label must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"label must be a string, got ${jsonKindName(x)}")
         }
         val resetOnSuccess = fields.get("resetOnSuccess") match {
           case None               => None
           case Some(JsBoolean(b)) => Some(b)
-          case Some(x)            => deserializationError(s"resetOnSuccess must be a boolean, got $x")
+          case Some(x)            => curatedDecodeError(s"resetOnSuccess must be a boolean, got ${jsonKindName(x)}")
         }
         FormSubmitSpec(writeMode, label, resetOnSuccess)
       // `null` is rejected like any other non-object, for consistency with
       // the strictness elsewhere in this file (evaluation-1.md suggestion) —
       // an explicit `"submit": null` should not silently become `append`.
-      case x => deserializationError(s"submit must be an object, got $x")
+      case x => curatedDecodeError(s"submit must be an object, got ${jsonKindName(x)}")
     }
   }
 
@@ -241,17 +242,17 @@ object FormPanelConfig {
         // (evaluation-1.md CR3).
         val unknown = fields.keySet -- AllowedKeys
         if (unknown.nonEmpty)
-          deserializationError(s"Unrecognized form config attribute(s): ${unknown.toSeq.sorted.mkString(", ")}")
+          curatedDecodeError(s"Unrecognized form config attribute(s) (${unknown.size})")
 
         val dataSourceId = fields.get("dataSourceId") match {
           case Some(JsString(s)) => DataSourceId(s)
           case None              => DataSourceId("")
-          case Some(x)           => deserializationError(s"dataSourceId must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"dataSourceId must be a string, got ${jsonKindName(x)}")
         }
         val fieldList = fields.get("fields") match {
           case Some(JsArray(items)) => items.map(_.convertTo[FormFieldSpec])
           case None                 => Vector.empty
-          case Some(x)              => deserializationError(s"fields must be an array, got $x")
+          case Some(x)              => curatedDecodeError(s"fields must be an array, got ${jsonKindName(x)}")
         }
         val submit = fields.get("submit") match {
           case Some(s) => s.convertTo[FormSubmitSpec]
@@ -290,12 +291,12 @@ object FormPanelConfig {
         val dataSourceId = fields.get("dataSourceId") match {
           case None              => None
           case Some(JsString(s)) => Some(DataSourceId(s))
-          case Some(x)           => deserializationError(s"dataSourceId must be a string, got $x")
+          case Some(x)           => curatedDecodeError(s"dataSourceId must be a string, got ${jsonKindName(x)}")
         }
         val fieldList = fields.get("fields") match {
           case None                 => None
           case Some(JsArray(items)) => Some(items.map(_.convertTo[FormFieldSpec]))
-          case Some(x)              => deserializationError(s"fields must be an array, got $x")
+          case Some(x)              => curatedDecodeError(s"fields must be an array, got ${jsonKindName(x)}")
         }
         val submit = fields.get("submit") match {
           case None    => None

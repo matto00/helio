@@ -1,0 +1,10 @@
+=== (c) relay reverted to the full-history read
+    ✕ relays the page_size_clamped stop verbatim (4 ms)
+    ✕ relays the next_path_missing stop verbatim (1 ms)
+    ✕ relays [] for a recorded run that stopped nowhere (1 ms)
+    ✕ makes exactly one bounded request for the record, and none for the run history (2 ms)
+    ✕ against a backend without the route (404): no key, outcome intact, and no full-history fallback (1 ms)
+Tests:       5 failed, 19 passed, 24 total
+=== (d) relay drops the id check
+    ✕ omits the key when the returned record is for another run id (1 ms)
+Tests:       1 failed, 23 passed, 24 total

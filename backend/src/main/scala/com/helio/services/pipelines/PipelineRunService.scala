@@ -289,6 +289,10 @@ final class PipelineRunService(
   def history(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, Vector[PipelineRunRecord]]] =
     queries.history(pipelineId, user)
 
+  /** Delegates to [[PipelineRunQueries.record]], where the method and its documentation live. */
+  def record(pipelineId: PipelineId, runId: String, user: AuthenticatedUser): Future[Either[ServiceError, PipelineRunRecord]] =
+    queries.record(pipelineId, runId, user)
+
   /** Delegates to [[PipelineRunQueries.latestAssertionsFor]]. The caller must already have confirmed
    *  access to every id (see that method). Empty when no run repository is wired. */
   def latestAssertionsFor(pipelineIds: Set[PipelineId]): Future[Map[PipelineId, AssertionSummary]] =

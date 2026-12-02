@@ -25,7 +25,8 @@ const PAT_PREFIX = "helio_pat_";
 
 /** The authority of a raw URL string, exactly as WHATWG parsing sees it for a special scheme: everything
  *  after the first `:`, minus a leading run of `/` and `\` (possibly none, e.g. `http:@h`), up to the
- *  first `/`, `\`, `?` or `#`. Used only to spot an `@` that `URL` hides when userinfo is empty. */
+ *  first `/`, `\`, `?` or `#`. Used only to spot an `@` that `URL` hides when userinfo is empty. The input
+ *  must already have the ASCII tabs and newlines the parser removes taken out (HEL-1935). */
 function rawAuthority(raw: string): string {
   const afterScheme = raw.slice(raw.indexOf(":") + 1).replace(/^[/\\]+/, "");
   const end = afterScheme.search(/[/\\?#]/);
@@ -51,7 +52,10 @@ export function validateApiBaseUrl(raw: string): string {
   }
   // The raw `@` check catches empty userinfo (`https://@h`), which `URL` reports as empty fields; the
   // parsed-field check is belt-and-braces for the non-empty forms.
-  if (url.username !== "" || url.password !== "" || rawAuthority(raw.trim()).includes("@")) {
+  // The parser removes every ASCII tab and newline before splitting the authority, so the raw scan must too
+  // (`https:/\t/@h`).
+  const parsedText = raw.trim().replace(/[\t\n\r]/g, "");
+  if (url.username !== "" || url.password !== "" || rawAuthority(parsedText).includes("@")) {
     throw new Error(
       `HELIO_API_BASE_URL must not contain userinfo (a user name or password before "@"), ${expected}.`,
     );

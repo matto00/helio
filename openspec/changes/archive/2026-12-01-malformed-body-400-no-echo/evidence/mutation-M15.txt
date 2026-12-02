@@ -1,0 +1,14 @@
+mutation M15 on ['api/routes/auth/UserPreferencesRoutes.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by PATCH /api/users/me/preferences top-level key (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"Unknown preference field: mkwa7f02c01bee04d7db9579dbb08abdd25"}" included substring "mkwa7f02c01bee04d7db9579dbb08abdd25" (MalformedBodyNoEchoSpec.scala:212)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 67, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 11 s, cache 93%, 29 disk cache hits, 2 onsite tasks

@@ -1,5 +1,6 @@
 package com.helio.api.protocols.assistant
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import spray.json._
 
@@ -127,7 +128,7 @@ trait AssistantConversationProtocol extends SprayJsonSupport with DefaultJsonPro
           model = fields.get("model").map {
             case JsNull      => None
             case JsString(m) => Some(m)
-            case _           => deserializationError("model must be a string or null")
+            case _           => curatedDecodeError("model must be a string or null")
           }
         )
       }

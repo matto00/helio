@@ -1,0 +1,297 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 922 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:243:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/http/CuratedDecodeGuardSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Call(file: String, line: Int, name: String, arg: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:111:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:156:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:177:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/infrastructure/persistence/NodePayloadTrimPurgeLockOrderSpec.scala:103:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala:167:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class TwoRootPipeline(pipelineId: String, root1: String, root2: String, source1: String, source2: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/auth/SecretFieldSpec.scala:10:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class FakeConfig(secret: String, other: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:147:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:188:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:211:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:212:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSpec.scala:135:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSpec.scala:204:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSpec.scala:205:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingSpec.scala:241:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Harness(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingSpec.scala:292:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:117:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala:233:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class SeededPipeline(id: String, outputId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSpec.scala:146:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class SeededPipeline(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSpec.scala:203:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class SeededPipeline(id: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] 1 deprecation
+[warn] 107 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 16 deprecations (since Akka HTTP 10.1.11)
+[warn] 125 deprecations in total; re-run with -deprecation for details
+[warn] 50 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+17:22:57,266 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+17:22:57,266 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3cb561a4 - No custom configurators were discovered as a service.
+17:22:57,266 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3cb561a4 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+17:22:57,266 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3cb561a4 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+17:22:57,268 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+17:22:57,270 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/malformed-json-400-no-echo/HEL-1924/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+17:22:57,304 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+17:22:57,306 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4616b806 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+17:22:57,306 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+17:22:57,309 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+17:22:57,310 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4616b806 - value "plain" substituted for "${LOG_APPENDER}"
+17:22:57,310 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+17:22:57,310 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+17:22:57,310 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+17:22:57,314 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+17:22:57,331 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+17:22:57,331 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+17:22:57,331 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+17:22:57,331 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4616b806 - value "INFO" substituted for "${LOG_LEVEL}"
+17:22:57,331 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+17:22:57,332 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4616b806 - value "plain" substituted for "${LOG_APPENDER}"
+17:22:57,332 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+17:22:57,332 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7a4a4ef4 - End of configuration.
+17:22:57,332 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@911870e - Registering current configuration as safe fallback point
+17:22:57,335 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3cb561a4 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+17:22:57.338 INFO  [com-helio-api-http-TopLevelRejectionHandlerNoEchoSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] topLevelRejectionHandler
+[info] - should answer a JSON parse failure with a fixed sentence *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 9 (line 1, position 10), expected '\"':\n{\"a\":\"MKR-handler-unit-7f3a\n         ^\n"}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:34)
+[info] - should answer a shape failure with a fixed sentence plus the declared field path *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nExpected String as JsString, but got \"MKR-handler-unit-7f3a\""}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:44)
+[info] - should answer a missing member with a fixed sentence plus the field path *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nObject is missing required member 'MKR-handler-unit-7f3a'"}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:55)
+[info] - should answer an arbitrary cause with the shape sentence and no input *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nFor input string: \"MKR-handler-unit-7f3a\""}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:66)
+[info] - should sanitise a ValidationRejection that carries a cause *** FAILED ***
+[info]   "{"message":"requirement failed: MKR-handler-unit-7f3a"}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:75)
+[info] - should leave an oversized entity a 413
+[info] - should leave a wrong content type a 415, a wrong method a 405, an unmatched path a 404
+[info] - should keep the precedence of the default handler for mixed rejection lists
+17:22:58.250 INFO  [com-helio-api-http-TopLevelRejectionHandlerNoEchoSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] CuratedDecodeGuardSpec:
+[info] the request-path decode call sites
+[info] - should see the call sites the guard is meant to cover (not vacuous) *** FAILED ***
+[info]   0 was not greater than 40 (CuratedDecodeGuardSpec.scala:109)
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call *** FAILED ***
+[info]   interpolating plain decode errors (use curatedDecodeError with a jsonKindName, or drop the value):
+[info]     com/helio/domain/panels/MarkdownPanel.scala:50  s"content must be a string or null, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:89  s"Unrecognized form field attribute(s): ${unknown.toSeq.sorted.mkString(", ")}"
+[info]     com/helio/domain/panels/FormPanel.scala:93  s"sourceField must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:98  s"control must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:104  s"label must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:109  s"placeholder must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:114  s"helpText must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:119  s"required must be a boolean, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:125  s"step must be a number, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:130  s"form field must be an object, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:168  s"Unrecognized submit attribute(s): ${unknown.toSeq.sorted.mkString(", ")}"
+[info]     com/helio/domain/panels/FormPanel.scala:173  s"writeMode must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:178  s"label must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:183  s"resetOnSuccess must be a boolean, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:189  s"submit must be an object, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:244  s"Unrecognized form config attribute(s): ${unknown.toSeq.sorted.mkString(", ")}"
+[info]     com/helio/domain/panels/FormPanel.scala:249  s"dataSourceId must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:254  s"fields must be an array, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:293  s"dataSourceId must be a string, got $x"
+[info]     com/helio/domain/panels/FormPanel.scala:298  s"fields must be an array, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:59  s"Unrecognized control attribute(s): ${unknown.toSeq.sorted.mkString(", ")}"
+[info]     com/helio/domain/panels/OutputPanel.scala:63  s"id must be a string, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:68  s"kind must be a string, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:73  s"column must be a string, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:78  s"label must be a string, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:84  s"control must be an object, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:170  s"controls must be an array, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:193  s"outputId must be a string, got $x"
+[info]     com/helio/domain/panels/OutputPanel.scala:198  s"controls must be an array, got $x"
+[info]     com/helio/domain/panels/DividerPanel.scala:67  s"orientation must be a string or null, got $x"
+[info]     com/helio/domain/panels/DividerPanel.scala:73  s"weight must be a number or null, got $x"
+[info]     com/helio/domain/panels/DividerPanel.scala:79  s"color must be a string or null, got $x"
+[info]     com/helio/domain/panels/package.scala:20  s"Expected string for OutputId, got $x"
+[info]     com/helio/domain/panels/PanelConfigCodec.scala:36  s"Unknown panel kind for encode: '${other.kind}'"
+[info]     com/helio/domain/panels/PanelConfigCodec.scala:92  s"Unknown panel kind for patch: '${other.kind}'"
+[info]     com/helio/domain/panels/ImagePanel.scala:70  s"imageUrl must be a string or null, got $x"
+[info]     com/helio/domain/panels/ImagePanel.scala:80  s"imageFit must be a string or null, got $x"
+[info]     com/helio/domain/panels/ImagePanel.scala:87  s"caption must be a string or null, got $x"
+[info]     com/helio/domain/panels/TextPanel.scala:50  s"content must be a string or null, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:75  s"seriesColors must be an array of strings or null, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:81  s"legend must be an object or null, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:87  s"tooltip must be an object or null, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:93  s"axisLabels must be an object or null, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:103  s"chartType must be a string or null, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:111  s"seriesColors elements must be strings, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:117  s"legend.show must be a boolean, got ${other.getOrElse(JsNull)}"
+[info]     com/helio/domain/model/ChartAppearance.scala:121  s"legend.position must be a string, got ${other.getOrElse(JsNull)}"
+[info]     com/helio/domain/model/ChartAppearance.scala:129  s"tooltip.enabled must be a boolean, got ${other.getOrElse(JsNull)}"
+[info]     com/helio/domain/model/ChartAppearance.scala:137  s"axisLabels.$axis.show must be a boolean, got ${other.getOrElse(JsNull)}"
+[info]     com/helio/domain/model/ChartAppearance.scala:142  s"axisLabels.$axis.label must be a string or null, got $x"
+[info]     com/helio/domain/model/ChartAppearance.scala:150  s"axisLabels.x must be an object, got ${other.getOrElse(JsNull)}"
+[info]     com/helio/domain/model/ChartAppearance.scala:154  s"axisLabels.y must be an object, got ${other.getOrElse(JsNull)}"
+[info]     com/helio/domain/model/PanelAppearance.scala:44  s"background must be a string or null, got $x"
+[info]     com/helio/domain/model/PanelAppearance.scala:50  s"color must be a string or null, got $x"
+[info]     com/helio/domain/model/PanelAppearance.scala:56  s"transparency must be a number or null, got $x"
+[info]     com/helio/domain/model/PanelAppearance.scala:62  s"chart must be an object or null, got $x"
+[info]     com/helio/infrastructure/persistence/patchsets/PatchSetApplicationRepository.scala:144  s"expected an ISO-8601 instant, got $other"
+[info]     com/helio/infrastructure/persistence/assistant/AssistantConversationRepository.scala:264  s"Unknown ClaudeContentBlock blockType: $other"
+[info]     com/helio/api/protocols/patchsets/PatchSetProtocol.scala:167  s"edit 'op' must be one of ${recognizedOps.mkString(", ")}, got '$op'"
+[info]     com/helio/api/protocols/patchsets/PatchSetProtocol.scala:174  s"edit target.kind must be one of ${PatchSetTargetKinds.AllList}, got '${target.kind}'"
+[info]     com/helio/api/protocols/patchsets/PatchSetProtocol.scala:179  s"edit target.id is required when op is '$op'"
+[info]     com/helio/api/protocols/panels/PanelProtocol.scala:223  s"Expected string for PanelId, got $x"
+[info]     com/helio/api/protocols/panels/PanelProtocol.scala:230  s"Expected string for PanelType, got $x"
+[info]     com/helio/api/protocols/panels/PanelProtocol.scala:327  s"submitKey must be a UUID string, got $x"
+[info]     com/helio/api/protocols/panels/PanelProtocol.scala:334  s"Unrecognized submit attribute(s): ${unknown.toSeq.sorted.mkString(", ")}"
+[info]     com/helio/api/protocols/panels/PanelProtocol.scala:338  s"values must be an object, got $x"
+[info]     com/helio/api/protocols/panels/PanelProtocol.scala:341  s"submit request must be an object, got $x"
+[info]     com/helio/api/protocols/workspace/WorkspaceResourceSearchProtocol.scala:117  s"Unknown or missing WorkspaceResourceDetail resourceType: $other"
+[info]     com/helio/api/protocols/pipelines/PipelineShapeProtocol.scala:120  s"Unknown rowCount kind: $other"
+[info]     com/helio/api/protocols/pipelines/PipelineAnalyzeProtocol.scala:437  s"Unknown analyze step type: $other"
+[info]     com/helio/api/protocols/pipelines/PipelineStepProtocol.scala:440  s"Unknown PipelineStep type: $other"
+[info]     com/helio/api/protocols/proposals/DashboardProposalProtocol.scala:90  s"Unrecognized control attribute(s): ${unknown.toSeq.sorted.mkString(", ")}"
+[info]     com/helio/api/protocols/proposals/DashboardProposalProtocol.scala:93  s"control '$key' must be a string, got $other"
+[info]     com/helio/api/protocols/proposals/DashboardProposalProtocol.scala:102  s"control must be an object, got $other"
+[info]     com/helio/api/protocols/sources/DataSourceProtocol.scala:722  s"Unknown DataSource type: $other"
+[info]   List(Call("com/helio/domain/panels/MarkdownPanel.scala", 50, "deserializationError", "s"content must be a string or null, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 89, "deserializationError", "s"Unrecognized form field attribute(s): ${unknown.toSeq.sorted.mkString(", ")}""), Call("com/helio/domain/panels/FormPanel.scala", 93, "deserializationError", "s"sourceField must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 98, "deserializationError", "s"control must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 104, "deserializationError", "s"label must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 109, "deserializationError", "s"placeholder must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 114, "deserializationError", "s"helpText must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 119, "deserializationError", "s"required must be a boolean, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 125, "deserializationError", "s"step must be a number, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 130, "deserializationError", "s"form field must be an object, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 168, "deserializationError", "s"Unrecognized submit attribute(s): ${unknown.toSeq.sorted.mkString(", ")}""), Call("com/helio/domain/panels/FormPanel.scala", 173, "deserializationError", "s"writeMode must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 178, "deserializationError", "s"label must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 183, "deserializationError", "s"resetOnSuccess must be a boolean, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 189, "deserializationError", "s"submit must be an object, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 244, "deserializationError", "s"Unrecognized form config attribute(s): ${unknown.toSeq.sorted.mkString(", ")}""), Call("com/helio/domain/panels/FormPanel.scala", 249, "deserializationError", "s"dataSourceId must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 254, "deserializationError", "s"fields must be an array, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 293, "deserializationError", "s"dataSourceId must be a string, got $x""), Call("com/helio/domain/panels/FormPanel.scala", 298, "deserializationError", "s"fields must be an array, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 59, "deserializationError", "s"Unrecognized control attribute(s): ${unknown.toSeq.sorted.mkString(", ")}""), Call("com/helio/domain/panels/OutputPanel.scala", 63, "deserializationError", "s"id must be a string, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 68, "deserializationError", "s"kind must be a string, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 73, "deserializationError", "s"column must be a string, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 78, "deserializationError", "s"label must be a string, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 84, "deserializationError", "s"control must be an object, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 170, "deserializationError", "s"controls must be an array, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 193, "deserializationError", "s"outputId must be a string, got $x""), Call("com/helio/domain/panels/OutputPanel.scala", 198, "deserializationError", "s"controls must be an array, got $x""), Call("com/helio/domain/panels/DividerPanel.scala", 67, "deserializationError", "s"orientation must be a string or null, got $x""), Call("com/helio/domain/panels/DividerPanel.scala", 73, "deserializationError", "s"weight must be a number or null, got $x""), Call("com/helio/domain/panels/DividerPanel.scala", 79, "deserializationError", "s"color must be a string or null, got $x""), Call("com/helio/domain/panels/package.scala", 20, "deserializationError", "s"Expected string for OutputId, got $x""), Call("com/helio/domain/panels/PanelConfigCodec.scala", 36, "deserializationError", "s"Unknown panel kind for encode: '${other.kind}'""), Call("com/helio/domain/panels/PanelConfigCodec.scala", 92, "deserializationError", "s"Unknown panel kind for patch: '${other.kind}'""), Call("com/helio/domain/panels/ImagePanel.scala", 70, "deserializationError", "s"imageUrl must be a string or null, got $x""), Call("com/helio/domain/panels/ImagePanel.scala", 80, "deserializationError", "s"imageFit must be a string or null, got $x""), Call("com/helio/domain/panels/ImagePanel.scala", 87, "deserializationError", "s"caption must be a string or null, got $x""), Call("com/helio/domain/panels/TextPanel.scala", 50, "deserializationError", "s"content must be a string or null, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 75, "deserializationError", "s"seriesColors must be an array of strings or null, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 81, "deserializationError", "s"legend must be an object or null, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 87, "deserializationError", "s"tooltip must be an object or null, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 93, "deserializationError", "s"axisLabels must be an object or null, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 103, "deserializationError", "s"chartType must be a string or null, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 111, "deserializationError", "s"seriesColors elements must be strings, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 117, "deserializationError", "s"legend.show must be a boolean, got ${other.getOrElse(JsNull)}""), Call("com/helio/domain/model/ChartAppearance.scala", 121, "deserializationError", "s"legend.position must be a string, got ${other.getOrElse(JsNull)}""), Call("com/helio/domain/model/ChartAppearance.scala", 129, "deserializationError", "s"tooltip.enabled must be a boolean, got ${other.getOrElse(JsNull)}""), Call("com/helio/domain/model/ChartAppearance.scala", 137, "deserializationError", "s"axisLabels.$axis.show must be a boolean, got ${other.getOrElse(JsNull)}""), Call("com/helio/domain/model/ChartAppearance.scala", 142, "deserializationError", "s"axisLabels.$axis.label must be a string or null, got $x""), Call("com/helio/domain/model/ChartAppearance.scala", 150, "deserializationError", "s"axisLabels.x must be an object, got ${other.getOrElse(JsNull)}""), Call("com/helio/domain/model/ChartAppearance.scala", 154, "deserializationError", "s"axisLabels.y must be an object, got ${other.getOrElse(JsNull)}""), Call("com/helio/domain/model/PanelAppearance.scala", 44, "deserializationError", "s"background must be a string or null, got $x""), Call("com/helio/domain/model/PanelAppearance.scala", 50, "deserializationError", "s"color must be a string or null, got $x""), Call("com/helio/domain/model/PanelAppearance.scala", 56, "deserializationError", "s"transparency must be a number or null, got $x""), Call("com/helio/domain/model/PanelAppearance.scala", 62, "deserializationError", "s"chart must be an object or null, got $x""), Call("com/helio/infrastructure/persistence/patchsets/PatchSetApplicationRepository.scala", 144, "deserializationError", "s"expected an ISO-8601 instant, got $other""), Call("com/helio/infrastructure/persistence/assistant/AssistantConversationRepository.scala", 264, "deserializationError", "s"Unknown ClaudeContentBlock blockType: $other""), Call("com/helio/api/protocols/patchsets/PatchSetProtocol.scala", 167, "deserializationError", "s"edit 'op' must be one of ${recognizedOps.mkString(", ")}, got '$op'""), Call("com/helio/api/protocols/patchsets/PatchSetProtocol.scala", 174, "deserializationError", "s"edit target.kind must be one of ${PatchSetTargetKinds.AllList}, got '${target.kind}'""), Call("com/helio/api/protocols/patchsets/PatchSetProtocol.scala", 179, "deserializationError", "s"edit target.id is required when op is '$op'""), Call("com/helio/api/protocols/panels/PanelProtocol.scala", 223, "deserializationError", "s"Expected string for PanelId, got $x""), Call("com/helio/api/protocols/panels/PanelProtocol.scala", 230, "deserializationError", "s"Expected string for PanelType, got $x""), Call("com/helio/api/protocols/panels/PanelProtocol.scala", 327, "deserializationError", "s"submitKey must be a UUID string, got $x""), Call("com/helio/api/protocols/panels/PanelProtocol.scala", 334, "deserializationError", "s"Unrecognized submit attribute(s): ${unknown.toSeq.sorted.mkString(", ")}""), Call("com/helio/api/protocols/panels/PanelProtocol.scala", 338, "deserializationError", "s"values must be an object, got $x""), Call("com/helio/api/protocols/panels/PanelProtocol.scala", 341, "deserializationError", "s"submit request must be an object, got $x""), Call("com/helio/api/protocols/workspace/WorkspaceResourceSearchProtocol.scala", 117, "deserializationError", "s"Unknown or missing WorkspaceResourceDetail resourceType: $other""), Call("com/helio/api/protocols/pipelines/PipelineShapeProtocol.scala", 120, "deserializationError", "s"Unknown rowCount kind: $other""), Call("com/helio/api/protocols/pipelines/PipelineAnalyzeProtocol.scala", 437, "deserializationError", "s"Unknown analyze step type: $other""), Call("com/helio/api/protocols/pipelines/PipelineStepProtocol.scala", 440, "deserializationError", "s"Unknown PipelineStep type: $other""), Call("com/helio/api/protocols/proposals/DashboardProposalProtocol.scala", 90, "deserializationError", "s"Unrecognized control attribute(s): ${unknown.toSeq.sorted.mkString(", ")}""), Call("com/helio/api/protocols/proposals/DashboardProposalProtocol.scala", 93, "deserializationError", "s"control '$key' must be a string, got $other""), Call("com/helio/api/protocols/proposals/DashboardProposalProtocol.scala", 102, "deserializationError", "s"control must be an object, got $other""), Call("com/helio/api/protocols/sources/DataSourceProtocol.scala", 722, "deserializationError", "s"Unknown DataSource type: $other"")) was not empty (CuratedDecodeGuardSpec.scala:118)
+[info] - should pass only literals, jsonKindName and declared constants to curatedDecodeError
+[info] - should reference CuratedDecodeMarker only in the file that defines curatedDecodeError *** FAILED ***
+[info]   List() had size 0 instead of expected size 1 (CuratedDecodeGuardSpec.scala:132)
+[info] [hel1468-guard] ScalaTest summary: failed=8 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 331 milliseconds.
+[info] Total number of tests run: 12
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 4, failed 8, canceled 0, ignored 0, pending 0
+[info] *** 8 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec
+[error] 	com.helio.api.http.CuratedDecodeGuardSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

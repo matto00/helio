@@ -1,0 +1,14 @@
+mutation M5 on ['api/http/TopLevelErrorHandlers.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] MalformedBodyNoEchoSpec:
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] - should sanitise a ValidationRejection that carries a cause *** FAILED ***
+[info]   "{"message":"requirement failed: MKR-handler-unit-7f3a"}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:75)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 66, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 90%, 28 disk cache hits, 3 onsite tasks

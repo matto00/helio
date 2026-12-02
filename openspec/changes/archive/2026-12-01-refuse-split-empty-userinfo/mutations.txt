@@ -1,0 +1,28 @@
+== (a) strip removed (parsedText = raw.trim())
+57:  const parsedText = raw.trim();
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\t/@h", naming the variable, never echoing it
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:\\\t\\@h", naming the variable, never echoing it
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:\t//@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\t/@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:\\\t\\@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:\t//@h", naming the variable, never echoing it
+Tests:       12 failed, 80 passed, 92 total
+
+== (b) strip only \t
+57:  const parsedText = raw.trim().replace(/\t/g, "");
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+  ● loadConfig HELIO_API_BASE_URL › RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+  ● loadHttpConfig › RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+Tests:       6 failed, 86 passed, 92 total
+
+== restored
+Tests:       92 passed, 92 total

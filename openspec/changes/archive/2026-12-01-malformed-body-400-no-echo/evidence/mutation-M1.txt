@@ -1,0 +1,47 @@
+mutation M1 on ['api/http/TopLevelErrorHandlers.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] - should answer a JSON parse failure with a fixed sentence *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 9 (line 1, position 10), expected '\"':\n{\"a\":\"MKR-handler-unit-7f3a\n         ^\n"}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:34)
+[info] - should answer a shape failure with a fixed sentence plus the declared field path *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nExpected String as JsString, but got \"MKR-handler-unit-7f3a\""}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:44)
+[info] - should answer a missing member with a fixed sentence plus the field path *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nObject is missing required member 'MKR-handler-unit-7f3a'"}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:55)
+[info] - should answer an arbitrary cause with the shape sentence and no input *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nFor input string: \"MKR-handler-unit-7f3a\""}" included substring "MKR-handler-unit-7f3a" (TopLevelRejectionHandlerNoEchoSpec.scala:66)
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by session POST /api/dashboards (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 44 (line 1, position 45), expected '\"':\n{\"name\":\"mktf8986badbaf04f4baff5328db4f7389f\n                                            ^\n"}" included substring "mktf8986badbaf04f4baf
+[info] - should not be echoed by session POST /api/dashboards (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nExpected String as JsString, but got [\"mkwbab457a9e53a4d419a6bebea96a2fe6a\"]"}" included substring "mkwbab457a9e53a4d419a6bebea96a2fe6a" (MalformedBodyNoEchoSpec.scala:197)
+[info] - should not be echoed by PAT POST /api/dashboards (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 44 (line 1, position 45), expected '\"':\n{\"name\":\"mktf04f24573de54d4694100464aa710bda\n                                            ^\n"}" included substring "mktf04f24573de54d4694
+[info] - should not be echoed by PAT POST /api/dashboards (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nExpected String as JsString, but got [\"mkw58d2f2418fe24b32b1c0b02ebec21999\"]"}" included substring "mkw58d2f2418fe24b32b1c0b02ebec21999" (MalformedBodyNoEchoSpec.scala:197)
+[info] - should not be echoed by PUT connector credential (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 50 (line 1, position 51), expected '\"':\n{\"credential\":\"mkt373e37328ab54060a544fa655805366f\n                                                  ^\n"}" included substring "mkt373e37
+[info] - should not be echoed by POST /api/panels form config wrong type (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 98 (line 1, position 99), expected '\"':\n{\"dashboardId\":\"0f190c05-0843-4c96-af19-57b193291e7b\",\"title\":\"mkt96934ff367e9409eba44909e0fe7338d\n                                  
+[info] - should not be echoed by PATCH /api/panels/:id appearance wrong type (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 64 (line 1, position 65), expected '\"':\n{\"appearance\":{\"background\":\"mkt016d84f0b4b04071b3293ce964dc1150\n                                                                ^\n"}"
+[info] - should not be echoed by POST /api/patch-sets/preview create-panel patch (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 52 (line 1, position 53), expected '\"':\n{\"edits\":[{\"op\":\"mkt86d27de8c3e94642be624e30445b556e\n                                                    ^\n"}" included substring "mkt
+[info] - should not be echoed by POST /api/pipelines create missing roots (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 44 (line 1, position 45), expected '\"':\n{\"name\":\"mkt3c3e9a561c5b447f89cedc05f748b2ec\n                                            ^\n"}" included substring "mkt3c3e9a561c5b447f89
+[info] - should not be echoed by POST /api/pipelines create wrong-typed name (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nExpected String as JsString, but got [\"mkw4849ffdaf4cc439ea7aaa9786686152f\"]"}" included substring "mkw4849ffdaf4cc439ea7aaa9786686152f" (MalformedBodyNoEchoSpec.scala:197)
+[info] - should not be echoed by PATCH /api/users/me/preferences top-level key (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 37 (line 1, position 38), expected '\"':\n{\"mkt4e3a74c8d3704cdead3374ae678545e4\n                                     ^\n"}" included substring "mkt4e3a74c8d3704cdead3374ae678545e4" 
+[info] - should not be echoed by POST /api/events event name (truncated body) *** FAILED ***
+[info]   application/json>>: "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 56 (line 1, position 57), expected '\"':\n{\"events\":[{\"event\":\"mkt39d28884f3fe41f5ace9cec6fa6c9ff6\n                                                        ^\n"}" included substr
+[info] - should answer a truncated body with a fixed sentence quoting none of the input *** FAILED ***
+[info]   "{"message":"The request content was malformed:\nUnexpected end-of-input at input index 12 (line 1, position 13), expected '\"':\n{\"name\":\"abc\n            ^\n"}" included substring "abc" (MalformedBodyNoEchoSpec.scala:247)
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] [hel1468-guard] ScalaTest summary: failed=17 aborted=0 unreadable=0
+[info] Tests: succeeded 47, failed 17, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 93%, 28 disk cache hits, 2 onsite tasks

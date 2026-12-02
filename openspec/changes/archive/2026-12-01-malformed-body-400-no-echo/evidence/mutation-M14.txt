@@ -1,0 +1,14 @@
+mutation M14 on ['domain/model/model.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by POST /api/dashboards/import unknown panel type (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"Unknown panel type: 'mkw6fd51776ab52446f9c0014bb2f72d20c'. Valid values: text, markdown, image, divider, output, form"}" included substring "mkw6fd51776ab52446f9c0014bb2f72d20c" (MalformedBodyNoEchoSpec.scala:212)
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 67, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 90%, 28 disk cache hits, 3 onsite tasks
