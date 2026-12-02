@@ -358,12 +358,10 @@ export function createFixture(
         type: "csv",
         createdAt: "x",
         updatedAt: "x",
-        inferredSchema: {
-          fields: [
-            { name: "amount", displayName: "Amount", dataType: "number", nullable: false },
-            { name: "label", displayName: "Label", dataType: "string", nullable: true },
-          ],
-        },
+        inferredSchema: [
+          { name: "amount", displayName: "Amount", dataType: "number", nullable: false },
+          { name: "label", displayName: "Label", dataType: "string", nullable: true },
+        ],
       }));
       return json(200, { items, total: items.length, offset: 0, limit: 200 });
     }
