@@ -1,6 +1,0 @@
-- `.github/workflows/ci.yml` — backend job: selftest moved to the last leg, timeout 15 -> 16 min, budget comments restated from measurements
-- `scripts/ci-prune-sbt-cas.sh` — one readlink pass instead of three forks per link; per-phase timing line; opt-in list dump
-- `scripts/ci-prune-sbt-cas.selftest.mjs` — case: CAS-named link outside v2/cas must not keep the blob
-- `scripts/ci-sbt.selftest.mjs` — comment: selftest runs on the last leg
-- `backend/project/test-suite-weights.tsv` — regenerated from 3 recent main runs (measured shard spread 35-53%)
-- `openspec/changes/bound-backend-shard0-job-time/**` — change artifacts and evidence/
