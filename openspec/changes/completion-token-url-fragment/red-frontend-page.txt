@@ -1,0 +1,10 @@
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › reads the exact fixture token from the URL helio-mcp mints, and strips the URL
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › still submits the token it read after the URL has been stripped
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › keeps a legacy ?token= link working and strips it from the URL
+    - Expected  - 1
+    + Received  + 1
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › prefers the fragment token over a query token
+    Expected: "fragment-token"
+    Received: "query-token"
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › tells the human to open the original link again when there is no token
+Tests:       5 failed, 6 passed, 11 total

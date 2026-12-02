@@ -1,0 +1,84 @@
+
+Running 4 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1923-1796173495035-6699@example.test
+[HEL-1300 e2e] throwaway user: hel1010-1796173495637-43738@example.test
+  ✓  1 [dev] › e2e/hel1923-completion-stale-session.spec.ts:21:5 › a completion link opened with a stale session cookie reaches the form and submits (3.2s)
+  ✓  3 [dev] › e2e/hel1923-completion-stale-session.spec.ts:54:5 › the same stale cookie on a protected SPA route still ends on /login (regression) (1.1s)
+  ✘  2 [dev] › e2e/hel1010-completion-token-transport.spec.ts:79:5 › a fragment completion link sends the token in no URL, only in request bodies (22.7s)
+[HEL-1300 e2e] throwaway user: hel1010-1796173518511-2221@example.test
+  ✘  4 [dev] › e2e/hel1010-completion-token-transport.spec.ts:123:5 › a legacy ?token= link still completes and its URL is stripped (7.0s)
+userCleanup: removed 0 of 3 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 3 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1010-completion-token-transport.spec.ts:79:5 › a fragment completion link sends the token in no URL, only in request bodies 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByLabel(/Bearer token value/i)
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toBeVisible" with timeout 20000ms
+      - waiting for getByLabel(/Bearer token value/i)
+
+
+      71 | async function completeForm(page: Page): Promise<void> {
+      72 |   // The field rendered from the lookup (the guard is not vacuous: the lookup succeeded).
+    > 73 |   await expect(page.getByLabel(/Bearer token value/i)).toBeVisible({ timeout: 20_000 });
+         |                                                        ^
+      74 |   await page.getByLabel(/Bearer token value/i).fill("hel1010-test-credential");
+      75 |   await page.getByRole("button", { name: "Submit credential" }).click();
+      76 |   await expect(page.getByText(/Credential submitted/)).toBeVisible({ timeout: 20_000 });
+        at completeForm (/home/matt/Development/helio/.claude/worktrees/bug/completion-token-url-fragment/HEL-1925/e2e/hel1010-completion-token-transport.spec.ts:73:56)
+        at /home/matt/Development/helio/.claude/worktrees/bug/completion-token-url-fragment/HEL-1925/e2e/hel1010-completion-token-transport.spec.ts:91:9
+
+    Error Context: test-results/hel1010-completion-token-t-f7174--URL-only-in-request-bodies-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1010-completion-token-t-f7174--URL-only-in-request-bodies-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1010-completion-token-t-f7174--URL-only-in-request-bodies-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel1010-completion-token-transport.spec.ts:123:5 › a legacy ?token= link still completes and its URL is stripped › address bar still carries the token 
+
+    Error: address bar still carries the token
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "<elided>"
+    Received string:        "http://localhost:7357/connectors/complete?token=<elided>"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      63 | async function expectStripped(page: Page, token: string): Promise<void> {
+      64 |   await expect(page).toHaveURL((url) => url.pathname === COMPLETE_PATH);
+    > 65 |   await expect
+         |   ^
+      66 |     .poll(() => page.url(), { message: "address bar still carries the token" })
+      67 |     .not.toContain(encodeURIComponent(token));
+      68 |   await expect.poll(() => new URL(page.url()).search + new URL(page.url()).hash).toBe("");
+        at expectStripped (/home/matt/Development/helio/.claude/worktrees/bug/completion-token-url-fragment/HEL-1925/e2e/hel1010-completion-token-transport.spec.ts:65:3)
+        at /home/matt/Development/helio/.claude/worktrees/bug/completion-token-url-fragment/HEL-1925/e2e/hel1010-completion-token-transport.spec.ts:131:3
+
+    Error Context: test-results/hel1010-completion-token-t-564f9-tes-and-its-URL-is-stripped-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1010-completion-token-t-564f9-tes-and-its-URL-is-stripped-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1010-completion-token-t-564f9-tes-and-its-URL-is-stripped-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel1010-completion-token-transport.spec.ts:79:5 › a fragment completion link sends the token in no URL, only in request bodies 
+    [dev] › e2e/hel1010-completion-token-transport.spec.ts:123:5 › a legacy ?token= link still completes and its URL is stripped 
+  2 passed (30.8s)

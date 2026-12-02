@@ -1,0 +1,44 @@
+FAIL helio-mcp/src/completionUrlSeam.test.ts
+  createPendingConnector completionUrl (HEL-1925 seam)
+    ✕ mints exactly the fixture URL for the fixture token (3 ms)
+    ✕ puts the token only in the fragment: no query string at all
+
+  ● createPendingConnector completionUrl (HEL-1925 seam) › mints exactly the fixture URL for the fixture token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/connectors/complete#token=seam%2Bfixture%2Ftoken%3Da%2Bb%2Fc%3D%3D"
+    Received: "/connectors/complete?token=seam%2Bfixture%2Ftoken%3Da%2Bb%2Fc%3D%3D"
+
+      37 |       authType: "bearer",
+      38 |     });
+    > 39 |     expect(result.completionUrl).toBe(fixture.completionUrl);
+         |                                  ^
+      40 |   });
+      41 |
+      42 |   it("puts the token only in the fragment: no query string at all", async () => {
+
+      at Object.<anonymous> (helio-mcp/src/completionUrlSeam.test.ts:39:34)
+
+  ● createPendingConnector completionUrl (HEL-1925 seam) › puts the token only in the fragment: no query string at all
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "?"
+    Received string:        "/connectors/complete?token=seam%2Bfixture%2Ftoken%3Da%2Bb%2Fc%3D%3D"
+
+      47 |       authType: "bearer",
+      48 |     });
+    > 49 |     expect(result.completionUrl).not.toContain("?");
+         |                                      ^
+      50 |     expect(result.completionUrl.startsWith("/connectors/complete#token=")).toBe(true);
+      51 |   });
+      52 | });
+
+      at Object.<anonymous> (helio-mcp/src/completionUrlSeam.test.ts:49:38)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        2.324 s, estimated 4 s
+Ran all test suites matching helio-mcp/src/completionUrlSeam.

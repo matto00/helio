@@ -1,0 +1,8 @@
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › keeps a legacy ?token= link working and strips it from the URL
+  ● ConnectorCompletionPage › renders the credential field labeled 'Bearer token value' for a bearer shape
+  ● ConnectorCompletionPage › renders the credential field labeled from the FETCHED auth shape (api_key), never a chooser
+  ● ConnectorCompletionPage › renders the invalid-link message when the shape lookup fails, never a form
+  ● ConnectorCompletionPage › shows the generic invalid-or-expired alert on a rejected submission
+  ● ConnectorCompletionPage › submits ONLY { token, credential } — never the fetched authType
+Tests:       2 passed, 2 total
+Tests:       6 failed, 5 passed, 11 total

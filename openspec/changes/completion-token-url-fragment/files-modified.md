@@ -1,0 +1,9 @@
+- `helio-mcp/src/helioApi.ts` — mint `completionUrl` with `#token=` (fragment); doc comment
+- `helio-mcp/src/tools/connectorHandlers.test.ts` — fake completionUrl uses the fragment form
+- `helio-mcp/src/completionUrlSeam.test.ts` — seam: real createPendingConnector mints the fixture URL
+- `shared-test-fixtures/connectors/completion-url.json` — seam fixture (token with + / =)
+- `frontend/src/features/connectors/ui/ConnectorCompletionPage.tsx` — fragment-first/query-fallback read into state, replace-navigate strip, reopen guidance
+- `frontend/src/features/connectors/ui/ConnectorCompletionPage.test.tsx` — fragment, legacy, strip, seam cases
+- `e2e/hel1010-completion-token-transport.spec.ts` — no token in any request URL; address bar stripped; legacy link
+- `schemas/sources/completion-token-response.schema.json` — description text only
+- `openspec/changes/completion-token-url-fragment/*.txt` — red, green and mutation evidence

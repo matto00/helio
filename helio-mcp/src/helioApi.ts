@@ -479,7 +479,8 @@ export class HelioApi {
    *  `authType: "none"` Connectors. Never carries a credential value; the completion secret
    *  returned here is the token itself, handed to a human out-of-band -- this call never
    *  decrypts or stores a credential. `completionUrl` is a relative path (`/connectors/
-   *  complete?token=...`) -- the caller has no reliable notion of the frontend's own origin, so
+   *  complete#token=...`; HEL-1925: a fragment is never sent in a request) -- the caller has no
+   *  reliable notion of the frontend's own origin, so
    *  the tool's result text (see `connectorHandlers.ts`) tells the human to open it at their
    *  Helio app URL rather than presenting it as a directly-clickable absolute link. */
   createPendingConnector(input: {
@@ -501,7 +502,7 @@ export class HelioApi {
       })
       .then((r) => ({
         connectorId: r.connectorId,
-        completionUrl: `/connectors/complete?token=${encodeURIComponent(r.token)}`,
+        completionUrl: `/connectors/complete#token=${encodeURIComponent(r.token)}`,
         expiresAt: r.expiresAt,
       }));
   }

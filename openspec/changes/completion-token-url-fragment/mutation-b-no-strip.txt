@@ -1,0 +1,5 @@
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › keeps a legacy ?token= link working and strips it from the URL
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › reads the exact fixture token from the URL helio-mcp mints, and strips the URL
+  ● ConnectorCompletionPage › HEL-1925: the token travels in the URL fragment › still submits the token it read after the URL has been stripped
+Tests:       2 passed, 2 total
+Tests:       3 failed, 8 passed, 11 total

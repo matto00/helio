@@ -8,7 +8,7 @@
     "connectorId": { "type": "string" },
     "token": {
       "type": "string",
-      "description": "The raw completion-token secret. Returned ONLY here, exactly once. The client composes the completion URL from this value plus its own frontend origin (e.g. /connectors/complete?token=...) -- never a fully-qualified URL from the backend."
+      "description": "The raw completion-token secret. Returned ONLY here, exactly once. The client composes the completion URL from this value plus its own frontend origin (e.g. /connectors/complete#token=..., the URL fragment, so the token is never sent in a page request) -- never a fully-qualified URL from the backend."
     },
     "expiresAt": { "type": "string", "format": "date-time" }
   },
