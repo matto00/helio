@@ -1,0 +1,21 @@
+# Mutation M2: in backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala
+# replaced: val parsed = retryAfter.flatMap(RestRetry.parseRetryAfterMillis(_, timing.wallMillis()))
+# with:     val parsed: Option[Long] = None
+# specs: com.helio.domain.connectors.RestRetrySpec com.helio.domain.connectors.RestRateLimitRetrySpec
+[info] - should wait the Retry-After plus jitter, retry once and return the recovered rows *** FAILED ***
+[info] - should honor an HTTP-date Retry-After against the wall clock *** FAILED ***
+[info] - should refuse a hostile Retry-After at once, without waiting *** FAILED ***
+[info] - should retry a Retry-After equal to maxWaitSeconds whatever the jitter draw *** FAILED ***
+[info] - should retry the page that was limited and return every page's rows *** FAILED ***
+[info] - should fail page 3 fast, naming the time left, when waits have used the paging budget *** FAILED ***
+[info] - should retry after Retry-After plus jitter and return the recovered response *** FAILED ***
+[info] - should refuse a hostile Retry-After at once, without sleeping *** FAILED ***
+[info] - should retry at the maxWaitSeconds boundary and cap jitter so the draw cannot decide it *** FAILED ***
+[info] - should count waits across retries against maxWaitSeconds *** FAILED ***
+[info] - should refuse a wait that is not shorter than the time left in the paging budget, naming it *** FAILED ***
+[info] Tests: succeeded 28, failed 11, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] 	com.helio.domain.connectors.RestRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 100%, 29 disk cache hits

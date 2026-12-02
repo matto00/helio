@@ -1,0 +1,13 @@
+# Mutation M3: in backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala
+# replaced: if (base > allowance) Future.successful
+# with:     if (false) Future.successful
+# specs: com.helio.domain.connectors.RestRetrySpec com.helio.domain.connectors.RestRateLimitRetrySpec
+[info] - should refuse a hostile Retry-After at once, without sleeping *** FAILED ***
+[info] - should count waits across retries against maxWaitSeconds *** FAILED ***
+[info] - should refuse a hostile Retry-After at once, without waiting *** FAILED ***
+[info] Tests: succeeded 36, failed 3, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] 	com.helio.domain.connectors.RestRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 100%, 29 disk cache hits

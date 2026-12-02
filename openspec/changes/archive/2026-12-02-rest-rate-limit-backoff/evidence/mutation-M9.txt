@@ -1,0 +1,16 @@
+# Mutation M9: in backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+# replaced: case Right(request) => issuer.issuePage(request)
+    }
+
+  /** HEL-826 design.md
+# with:     case Right(request) => retrier(config).issue(request, _ => Right(()), () => Some(30.seconds), () => None)
+    }
+
+  /** HEL-826 design.md
+# specs: com.helio.domain.connectors.RestRetrySpec com.helio.domain.connectors.RestRateLimitRetrySpec
+[info] - should make one request and keep today's 429 text *** FAILED ***
+[info] Tests: succeeded 38, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 28 disk cache hits, 2 onsite tasks

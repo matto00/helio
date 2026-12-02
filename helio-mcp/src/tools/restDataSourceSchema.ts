@@ -90,6 +90,17 @@ export const restPaginationSchema = z.discriminatedUnion("style", [
     .strict(),
 ]);
 
+// HEL-597: `.strict()` so an unknown key inside `rateLimit` fails loudly (the backend rejects it too). Bounds mirror
+// the backend validation and `schemas/sources`.
+export const restRateLimitSchema = z
+  .object({
+    maxRetries: z.number().int().min(0).max(10).optional(),
+    maxWaitSeconds: z.number().int().min(1).max(120).optional(),
+    retryOn503: z.boolean().optional(),
+    minIntervalMs: z.number().int().min(0).max(60000).optional(),
+  })
+  .strict();
+
 export const createRestDataSourceInputSchema = {
   name: z.string().min(1),
   connectorId: z
@@ -114,6 +125,7 @@ export const createRestDataSourceInputSchema = {
   bodyContentType: z.string().optional(),
   rootSelector: z.string().optional(),
   pagination: restPaginationSchema.optional(),
+  rateLimit: restRateLimitSchema.optional(),
   // Explicit, always-rejecting fields (evaluation-1.md cycle 2) — loud, not silent, with a
   // connectorId-naming message better than .strict()'s generic unrecognized-key error.
   auth: rejectCredentialField("auth", CREDENTIAL_REJECT_OPTS),
@@ -127,3 +139,12 @@ export const createRestDataSourceInputSchema = {
 // — an unlisted credential-shaped key (e.g. secret/bearer/authorization/apiSecret/accessToken)
 // or a bare url is now rejected too, not silently dropped.
 export const createRestDataSourceSchema = z.object(createRestDataSourceInputSchema).strict();
+
+/** HEL-597: the REST source tool description's `rateLimit` paragraph. */
+export const REST_RATE_LIMIT_DESCRIPTION =
+  "`rateLimit` (HEL-597) tunes how a pipeline run, dry run, source sample or pipeline preview copes with a rate-limited API: " +
+  "`{maxRetries?, maxWaitSeconds?, retryOn503?, minIntervalMs?}`. By default (also when omitted) an HTTP 429 is retried up to 3 times, " +
+  "honoring `Retry-After` (or exponential backoff with jitter), for at most 60 s of waiting per request, and never past a paged read's 120 s budget; " +
+  "an exhausted or refused retry fails with a curated message. `maxRetries: 0` turns retrying off, `retryOn503: true` also retries 503, and " +
+  "`minIntervalMs` spaces the starts of one read's requests (it paces a single read; concurrent runs are not coordinated). " +
+  "Creating, inferring, testing and previewing the source never retry or throttle.";

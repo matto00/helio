@@ -5,7 +5,7 @@
  * these mirror.
  */
 
-import type { QueryParamsInput, RestPaginationInput } from "./sources.js";
+import type { QueryParamsInput, RestPaginationInput, RestRateLimitInput } from "./sources.js";
 import type { AnalyzeWarning, PipelineAnalyzeResponse } from "./pipelineAnalyze.js";
 
 export type PagingStopReason = "page_size_clamped" | "next_path_missing";
@@ -116,6 +116,7 @@ export interface CreatePipelineRootRequest {
     rootSelector?: string;
     parameters?: Record<string, string>;
     pagination?: RestPaginationInput;
+    rateLimit?: RestRateLimitInput;
   };
   staticConfig?: {
     columns: { name: string; type: string }[];

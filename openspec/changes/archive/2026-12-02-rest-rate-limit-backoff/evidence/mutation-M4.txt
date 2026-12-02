@@ -1,0 +1,13 @@
+# Mutation M4: in backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala
+# replaced:   private def guardedPoolSettings(request: HttpRequest): Either[String, ConnectionPoolSettings] =
+# with:       private val guardMemo = new java.util.concurrent.ConcurrentHashMap[String, Either[String, ConnectionPoolSettings]]()
+  private def guardedPoolSettings(request: HttpRequest): Either[String, ConnectionPoolSettings] =
+    guardMemo.computeIfAbsent(request.uri.authority.toString, _ => guardedPoolSettings0(request))
+  private def guardedPoolSettings0(request: HttpRequest): Either[String, ConnectionPoolSettings] =
+# specs: com.helio.domain.connectors.RestRateLimitRetrySpec
+[info] - should run again before a retry, refusing it with the guard's text and sending no request *** FAILED ***
+[info] Tests: succeeded 18, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 100%, 29 disk cache hits

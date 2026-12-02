@@ -13,6 +13,32 @@
     { "$ref": "#/$defs/ImageSourceResponse" }
   ],
   "$defs": {
+    "RestRateLimit": {
+      "description": "HEL-597: how an engine read (a run, dry run, source sample or pipeline preview) copes with a rate-limited API. An absent object means the defaults; an unknown key inside it is rejected. Create, infer, test and the source preview validate it and never retry or throttle.",
+      "type": "object",
+      "properties": {
+        "maxRetries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Retries of a 429 (and of a 503 when retryOn503). Default 3; 0 disables retrying."
+        },
+        "maxWaitSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120,
+          "description": "Total seconds waited across one request's retries. Default 60."
+        },
+        "retryOn503": { "type": "boolean", "description": "Also retry HTTP 503. Default false." },
+        "minIntervalMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60000,
+          "description": "Minimum milliseconds between the starts of one read's requests (a client-side throttle). Default 0, no throttle."
+        }
+      },
+      "additionalProperties": false
+    },
     "RestPagination": {
       "description": "HEL-1013: how the source pages. One variant per style; an unknown key inside this object is rejected. maxRequests defaults to 20.",
       "oneOf": [
@@ -192,6 +218,7 @@
             "bodyContentType": { "type": "string" },
             "rootSelector": { "type": "string" },
             "pagination": { "$ref": "#/$defs/RestPagination" },
+            "rateLimit": { "$ref": "#/$defs/RestRateLimit" },
             "parameters": { "type": "object", "additionalProperties": { "type": "string" } }
           },
           "additionalProperties": false

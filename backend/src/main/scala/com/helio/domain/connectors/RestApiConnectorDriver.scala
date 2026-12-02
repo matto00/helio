@@ -8,7 +8,6 @@ import com.helio.services.sources.ContentSourceSupport
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.stream.Materializer
-import org.slf4j.LoggerFactory
 import spray.json._
 
 import scala.concurrent.duration._
@@ -51,11 +50,11 @@ class RestApiConnectorDriver(
     resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
     isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
     // HEL-1013: injectable so a test can lower the 120 s paging deadline.
-    pagingTotalTimeout: FiniteDuration = RestPagination.TotalTimeout
+    pagingTotalTimeout: FiniteDuration = RestPagination.TotalTimeout,
+    // HEL-597: the retry/throttle clock, sleep and jitter; tests inject a fake one, production uses the real clock.
+    retryTiming: Option[RestRetryTiming] = None
 )(implicit system: ActorSystem[_])
     extends ConnectorDriver[RestApiConfig] {
-
-  private val log = LoggerFactory.getLogger(getClass)
 
   override val metadata: ConnectorMetadata = RestApiConnectorDriver.metadata
 
@@ -63,6 +62,11 @@ class RestApiConnectorDriver(
   private implicit val mat: Materializer    = Materializer(system)
 
   private val issuer = new RestRequestIssuer(resolveHost, isBlocked)
+  private val timing = retryTiming.getOrElse(RestRetryTiming.live(system))
+
+  /** HEL-597 D3: the engine read's issuer, retrying a rate-limited response and pacing requests per `config.rateLimit`. */
+  private def retrier(config: RestApiConfig): RestRetrier =
+    new RestRetrier(issuer.issueOutcome, timing, config.rateLimit)
 
   /** Resolves `config.connectorId` per `resolveContext` (design.md Decision 11): `Owned`
    *  scopes to the caller (`findByIdOwned`), `Internal` bypasses ownership
@@ -172,32 +176,8 @@ class RestApiConnectorDriver(
    *  empty array, is `Right`; conflating "selector broken" with "selector matched nothing" would
    *  defeat the whole point of this criterion. The curated message names the selector and the
    *  failing segment only — no response body, no header, no credential (HEL-311 convention). */
-  def toRowsEither(json: JsValue, rootSelector: Option[String] = None): Either[String, Vector[JsValue]] = {
-    val target: Either[String, JsValue] = rootSelector match {
-      case None       => Right(json)
-      case Some(path) =>
-        val segments = path.split("\\.").toVector
-        segments.foldLeft[Either[String, JsValue]](Right(json)) {
-          case (Right(obj: JsObject), segment) =>
-            obj.fields.get(segment) match {
-              case Some(next) => Right(next)
-              case None =>
-                log.warn(s"REST source rootSelector '$path' did not match the response shape; yielding zero rows")
-                Left(s"rootSelector '$path' not found: no field '$segment'")
-            }
-          case (Right(_), segment) =>
-            log.warn(s"REST source rootSelector '$path' did not match the response shape; yielding zero rows")
-            Left(s"rootSelector '$path' not found: '$segment' is not an object")
-          case (left @ Left(_), _) => left
-        }
-    }
-    target.map {
-      case JsArray(elements) => elements.toVector
-      case obj: JsObject     => Vector(obj)
-      case other             => Vector(other)
-    }
-  }
-
+  def toRowsEither(json: JsValue, rootSelector: Option[String] = None): Either[String, Vector[JsValue]] =
+    RestRootSelector.rows(json, rootSelector)
 
   /** Issues the same request/auth/header pipeline as `fetch`, but only inspects the response
    *  status — never calls `parseJson` on the body, so a non-JSON 200 response still succeeds. */
@@ -292,10 +272,19 @@ class RestApiConnectorDriver(
       // HEL-1013 D8: `fetchOverride` has no notion of a page, so a wired override keeps today's single call.
       case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext)
       case _ =>
-        fetch(config, resolveContext).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).map { all =>
+        fetchWithRetry(config, resolveContext).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).map { all =>
           FetchOutcome(all.take(maxRows), truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong), pagingCheck = Some(PagingCheck.Clean))
         })
     }
+
+  /** The unpaged ENGINE read (HEL-597 D2): [[fetch]]'s request, retried and throttled; `fetchOverride` replaces it as there. */
+  private def fetchWithRetry(config: RestApiConfig, resolveContext: ConnectorResolveContext): Future[Either[String, JsValue]] =
+    fetchOverride.fold(
+      buildResolvedRequest(config, resolveContext).flatMap {
+        case Left(err)      => Future.successful(Left(err))
+        case Right(request) => retrier(config).issue(request, _ => Right(()), () => Some(30.seconds), () => None).map(_.map(_.json))
+      }
+    )(fn => fn(config))
 
   /** HEL-1013: follows the configured paging up to `maxRows`. A truncated outcome carries `pagesFetched` and no
    *  `availableRowCount` (the total is unknown); any failure on any page fails the whole fetch. */
@@ -317,10 +306,11 @@ class RestApiConnectorDriver(
                 val authShape = ConnectorAuthShape.parse(connector.config)
                 new RestPagedFetch(
                   system,
-                  (req, afterGuard, bodyTimeout) => issuer.issuePage(req, afterGuard, bodyTimeout),
+                  retrier(config).issue,
                   json => toRowsEither(json, config.rootSelector),
                   uri => RestRequestComposer.injectAuthQueryParam(uri, authShape, credentialValue),
-                  pagingTotalTimeout
+                  pagingTotalTimeout,
+                  nowMillis = timing.nowMillis
                 ).fetch(request, pagination, maxRows).map(_.map { paged =>
                   if (paged.truncated) FetchOutcome(paged.rows, truncated = true, availableRowCount = None, pagesFetched = Some(paged.pages), pagingCheck = Some(paged.check))
                   else FetchOutcome(paged.rows, truncated = false, availableRowCount = Some(paged.rows.size.toLong), pagingCheck = Some(paged.check))

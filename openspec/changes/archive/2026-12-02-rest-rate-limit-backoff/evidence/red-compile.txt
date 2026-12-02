@@ -1,0 +1,99 @@
+# Red run: new HEL-597 specs against UNCHANGED main code (sbt Test/compile, exit 1)
+# The specs reference RestRateLimit, RestRetry, RestRetrier, RestRetryTiming, RestApiConfig.rateLimit, RestApiConnectorDriver(retryTiming=...) which do not exist yet.
+[error] backend/src/test/scala/com/helio/api/protocols/pipelines/ProposalRestApiConfigSpec.scala:128:72: value rateLimit is not a member of com.helio.api.protocols.sources.RestApiConfigPayload
+[error]       ProposalRestApiConfig.toRestApiConfigPayload(src.restConfig.get).rateLimit shouldBe Some(rateLimitJson)
+[error] backend/src/test/scala/com/helio/api/protocols/pipelines/ProposalRestApiConfigSpec.scala:138:72: value rateLimit is not a member of com.helio.api.protocols.sources.RestApiConfigPayload
+[error]       ProposalRestApiConfig.toRestApiConfigPayload(src.restConfig.get).rateLimit shouldBe None
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:3:8: object RestRateLimit is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.RestRateLimit
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:12:27: not found: value RestRateLimit
+[error]   private val rateLimit = RestRateLimit(maxRetries = Some(2), maxWaitSeconds = Some(30), retryOn503 = Some(true), minIntervalMs = Some(250))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:12:41: not found: value maxRetries
+[error]   private val rateLimit = RestRateLimit(maxRetries = Some(2), maxWaitSeconds = Some(30), retryOn503 = Some(true), minIntervalMs = Some(250))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:12:63: not found: value maxWaitSeconds
+[error]   private val rateLimit = RestRateLimit(maxRetries = Some(2), maxWaitSeconds = Some(30), retryOn503 = Some(true), minIntervalMs = Some(250))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:12:90: not found: value retryOn503
+[error]   private val rateLimit = RestRateLimit(maxRetries = Some(2), maxWaitSeconds = Some(30), retryOn503 = Some(true), minIntervalMs = Some(250))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:12:115: not found: value minIntervalMs
+[error]   private val rateLimit = RestRateLimit(maxRetries = Some(2), maxWaitSeconds = Some(30), retryOn503 = Some(true), minIntervalMs = Some(250))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:16:66: unknown parameter name: rateLimit
+[error]       val original = RestApiConfig(connectorId = "c1", rateLimit = Some(rateLimit))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:22:66: unknown parameter name: rateLimit
+[error]       val original = RestApiConfig(connectorId = "c1", rateLimit = Some(RestRateLimit(maxRetries = Some(0))))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:27:90: value rateLimit is not a member of com.helio.domain.model.RestApiConfig
+[error]       DataSourceConfigCodec.decodeRest("""{"connectorId":"c1","endpoint":"/x"}""").map(_.rateLimit) shouldBe Right(None)
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:39:97: unknown parameter name: rateLimit
+[error]       val stored = DataSourceConfigCodec.encodeRest(RestApiConfig(connectorId = "c1", rateLimit = Some(rateLimit)))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:49:14: value rateLimit is not a member of com.helio.domain.model.RestApiConfig
+[error]       domain.rateLimit shouldBe Some(rateLimit)
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:50:47: value rateLimit is not a member of com.helio.api.protocols.sources.RestApiConfigPayload
+[error]       RestApiConfigPayload.fromDomain(domain).rateLimit shouldBe Some(RestRateLimit.toJson(rateLimit))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:50:71: not found: value RestRateLimit
+[error]       RestApiConfigPayload.fromDomain(domain).rateLimit shouldBe Some(RestRateLimit.toJson(rateLimit))
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:58:28: value validateRateLimit is not a member of object com.helio.api.protocols.sources.RestApiConfigPayload
+[error]       RestApiConfigPayload.validateRateLimit(payload("""{"minIntervalMs":60001}""")).isLeft shouldBe true
+[error] backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala:59:28: value validateRateLimit is not a member of object com.helio.api.protocols.sources.RestApiConfigPayload
+[error]       RestApiConfigPayload.validateRateLimit(RestApiConfigPayload(connectorId = Some("c1"))) shouldBe Right(None)
+[error] backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverPaginationSpec.scala:113:149: unknown parameter name: retryTiming
+[error]   private lazy val driver = new RestApiConnectorDriver(connectorRepoOpt = Some(repo), resolveHost = resolveHost, isBlocked = isBlocked, retryTiming = Some(retryClock.timing))
+[error] backend/src/test/scala/com/helio/domain/connectors/RestPagedFetchDeadlineSpec.scala:34:8: missing parameter type
+[error]       (_, _, _, _) => Future { calls.incrementAndGet(); Thread.sleep(150); issue() }(executor),
+[error] backend/src/test/scala/com/helio/domain/connectors/RestPagedFetchDeadlineSpec.scala:34:11: missing parameter type
+[error]       (_, _, _, _) => Future { calls.incrementAndGet(); Thread.sleep(150); issue() }(executor),
+[error] backend/src/test/scala/com/helio/domain/connectors/RestPagedFetchDeadlineSpec.scala:34:14: missing parameter type
+[error]       (_, _, _, _) => Future { calls.incrementAndGet(); Thread.sleep(150); issue() }(executor),
+[error] backend/src/test/scala/com/helio/domain/connectors/RestPagedFetchDeadlineSpec.scala:34:17: missing parameter type
+[error]       (_, _, _, _) => Future { calls.incrementAndGet(); Thread.sleep(150); issue() }(executor),
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:106:129: unknown parameter name: retryTiming
+[error]       connectorRepoOpt = Some(repo), resolveHost = resolveHost, isBlocked = isBlocked, pagingTotalTimeout = budget, retryTiming = Some(fake.timing)
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:113:25: not found: type RestRateLimit
+[error]       rateLimit: Option[RestRateLimit] = None,
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:117:40: unknown parameter name: rateLimit
+[error]     pagination = pagination, rateLimit = rateLimit
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:124:10: not found: value RestRateLimit
+[error]     Some(RestRateLimit(Some(maxRetries), Some(maxWait), Some(retryOn503), Some(minInterval)))
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:20:51: not found: type RestRateLimit
+[error]   private def parse(json: String): Either[String, RestRateLimit] = RestRateLimit.parse(json.parseJson)
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:20:68: not found: value RestRateLimit
+[error]   private def parse(json: String): Either[String, RestRateLimit] = RestRateLimit.parse(json.parseJson)
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:29:7: not found: value RestRateLimit
+[error]       RestRateLimit.toJson(RestRateLimit.parse(written).toOption.get) shouldBe written
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:29:28: not found: value RestRateLimit
+[error]       RestRateLimit.toJson(RestRateLimit.parse(written).toOption.get) shouldBe written
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:58:25: not found: value RestRetry
+[error]     def ra(v: String) = RestRetry.parseRetryAfterMillis(v, wall)
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:86:20: not found: value RestRetry
+[error]       (1 to 6).map(RestRetry.backoffBaseMillis) shouldBe Vector(1000L, 2000L, 4000L, 8000L, 16000L, 30000L)
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:87:7: not found: value RestRetry
+[error]       RestRetry.backoffBaseMillis(80) shouldBe 30000L
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:94:21: not found: value PageOutcome
+[error]   private val ok  = PageOutcome.Completed(Right(PageResponse(JsArray(), Nil)))
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:95:79: not found: value PageOutcome
+[error]   private def throttled(retryAfter: Option[String] = None, code: Int = 429) = PageOutcome.Retryable(code, retryAfter)
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:97:39: not found: type PageOutcome
+[error]   private final class Rig(script: Seq[PageOutcome], rateLimit: Option[RestRateLimit] = None, left: () => Option[FiniteDuration] = () => None) {
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:97:71: not found: type RestRateLimit
+[error]   private final class Rig(script: Seq[PageOutcome], rateLimit: Option[RestRateLimit] = None, left: () => Option[FiniteDuration] = () => None) {
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:101:31: not found: type RestRetrier
+[error]     private val retrier = new RestRetrier(
+[error] backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala:3:8: object RestRetryTiming is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.RestRetryTiming
+[error] backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala:28:15: not found: type RestRetryTiming
+[error]   val timing: RestRetryTiming = RestRetryTiming(
+[error] backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala:171:25: not found: type RestRetrier
+[error]       val retrier = new RestRetrier(
+[error] backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala:28:33: not found: value RestRetryTiming
+[error]   val timing: RestRetryTiming = RestRetryTiming(
+[error] backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala:29:5: not found: value nowMillis
+[error]     nowMillis    = () => clock.get,
+[error] backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala:30:5: not found: value wallMillis
+[error]     wallMillis   = () => WallBase + clock.get,
+[error] backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala:31:5: not found: value sleep
+[error]     sleep        = (d: FiniteDuration) => { slept.add(d.toMillis); clock.addAndGet(d.toMillis); Future.unit },
+[error] backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala:32:5: not found: value jitterMillis
+[error]     jitterMillis = bound => math.min(jitter.get, math.max(0L, bound - 1))
+[error] backend/src/test/scala/com/helio/testsupport/PagingRunHarness.scala:117:161: unknown parameter name: retryTiming
+[error]     val driver  = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing))
+[error] 47 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 28 s, cache 94%, 16 disk cache hits, 1 onsite task

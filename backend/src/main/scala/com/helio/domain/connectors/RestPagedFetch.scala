@@ -19,16 +19,19 @@ final case class PagedRows(rows: Vector[JsValue], truncated: Boolean, pages: Int
 /** HEL-1013: the paging loop. Every page is issued through `issue`, the driver's single guarded issuer; this class owns
  *  only the sequencing, the stop conditions, the request bound and the total time budget.
  *
- *  `issue(request, afterGuard, bodyTimeout)` must run the egress guard first, then `afterGuard`, and read a 2xx body
- *  within `bodyTimeout()` (`None` = the deadline has passed: discard the body instead). */
+ *  `issue(request, afterGuard, bodyTimeout, timeLeft)` must run the egress guard first, then `afterGuard`, and read a 2xx
+ *  body within `bodyTimeout()` (`None` = the deadline has passed: discard the body instead). `timeLeft()` is the paging
+ *  budget left, on `nowMillis` (HEL-597: a fake clock in tests; monotonic by default), so a retry can refuse a wait that
+ *  would cross the deadline. */
 final class RestPagedFetch(
     system: ActorSystem[_],
-    issue: (HttpRequest, HttpRequest => Either[String, Unit], () => Option[FiniteDuration]) => Future[Either[String, PageResponse]],
+    issue: (HttpRequest, HttpRequest => Either[String, Unit], () => Option[FiniteDuration], () => Option[FiniteDuration]) => Future[Either[String, PageResponse]],
     toRows: JsValue => Either[String, Vector[JsValue]],
     reapplyAuth: Uri => Uri,
     totalTimeout: FiniteDuration,
     // Test seam: replaces the deadline timer, so a test can prove the checks below hold in the window before it fires.
-    startTimer: Option[(FiniteDuration, Runnable) => Cancellable] = None
+    startTimer: Option[(FiniteDuration, Runnable) => Cancellable] = None,
+    nowMillis: () => Long = RestRetryTiming.monotonicMillis
 )(implicit ec: ExecutionContext) {
 
   private def originOf(uri: Uri): (String, String, Int) = (uri.scheme.toLowerCase, uri.authority.host.address.toLowerCase, uri.effectivePort)
@@ -37,13 +40,13 @@ final class RestPagedFetch(
     if (totalTimeout.toMillis % 1000 == 0) s"${totalTimeout.toSeconds} s" else s"${totalTimeout.toMillis} ms"
 
   def fetch(request: HttpRequest, pagination: RestPagination, cap: Int): Future[Either[String, PagedRows]] = {
-    val deadline  = totalTimeout.fromNow
+    val deadlineAt = nowMillis() + totalTimeout.toMillis
     val hit       = new AtomicBoolean(false)
     val completed = new AtomicInteger(0)
     val result    = Promise[Either[String, PagedRows]]()
     def budgetError = Left(s"Pagination exceeded its $budgetText total time budget after ${completed.get} completed pages")
 
-    def overdue: Boolean = hit.get || deadline.isOverdue()
+    def overdue: Boolean = hit.get || nowMillis() >= deadlineAt
     // HEL-1901: set only while the advisory page-one probe is outstanding; the deadline then completes the fetch with page
     // one (inconclusive) instead of the budget error, so a probe can never turn a fetch that succeeds today into a failure.
     val probingPageOne = new AtomicReference[Option[PagedRows]](None)
@@ -58,8 +61,10 @@ final class RestPagedFetch(
     val sameOrigin: HttpRequest => Either[String, Unit] = r =>
       if (originOf(r.uri) == origin) Right(())
       else Left("The next page is on a different origin than the source, so it was refused to keep credentials from being sent there")
+    val timeLeft: () => Option[FiniteDuration] = () =>
+      Some(if (hit.get) Duration.Zero else math.max(0L, deadlineAt - nowMillis()).millis)
     val bodyTimeout: () => Option[FiniteDuration] = () => {
-      val left = deadline.timeLeft
+      val left = timeLeft().get
       if (left <= Duration.Zero) None else Some(left.min(30.seconds).max(1.millis))
     }
     val maxRequests = pagination.effectiveMaxRequests
@@ -68,7 +73,7 @@ final class RestPagedFetch(
       if (overdue) Future.successful(budgetError)
       else {
         def named(err: String): Left[String, PagedRows] = Left(if (n == 1) err else s"Page $n: $err")
-        issue(req, sameOrigin, bodyTimeout).flatMap {
+        issue(req, sameOrigin, bodyTimeout, timeLeft).flatMap {
           case Left(_) if overdue  => Future.successful(budgetError)
           case Left(err)           => Future.successful(named(err))
           case Right(_) if overdue => Future.successful(budgetError)
@@ -115,7 +120,7 @@ final class RestPagedFetch(
               probing.set(Some(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Inconclusive)))
               if (overdue) done(PagingCheck.Inconclusive)
               else
-                issue(firstReq.withUri(reapplyAuth(uri)), sameOrigin, bodyTimeout).map {
+                issue(firstReq.withUri(reapplyAuth(uri)), sameOrigin, bodyTimeout, timeLeft).map {
                   case Right(probe) if !overdue =>
                     toRows(probe.json) match {
                       case Right(probeRows) if probeRows.nonEmpty && probeRows != rows =>
