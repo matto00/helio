@@ -1,0 +1,34 @@
+=== MUTATION: floor removed from applyPipelineProposal ===
+    ✓ runPipeline (real) requests 120 s at the default configuration (9 ms)
+    ✓ runPipeline (dry) requests 120 s at the default configuration (1 ms)
+    ✓ createCsvDataSource({content}) requests 120 s at the default configuration (2 ms)
+    ✕ applyPipelineProposal requests 120 s at the default configuration (2 ms)
+    ✓ applyCombinedProposal requests 120 s at the default configuration (1 ms)
+    ✓ runPipeline (real) requests the larger configured 200 s (1 ms)
+    ✓ runPipeline (dry) requests the larger configured 200 s (1 ms)
+    ✓ createCsvDataSource({content}) requests the larger configured 200 s
+    ✓ applyPipelineProposal requests the larger configured 200 s (1 ms)
+    ✓ applyCombinedProposal requests the larger configured 200 s (1 ms)
+    ✓ applyProposal (dashboard-only apply) requests 30 s at the default configuration
+    ✓ a plain read (listDataSources) requests 30 s at the default configuration (1 ms)
+    ✓ uploadImage requests 30 s at the default configuration (1 ms)
+    ✓ createCsvDataSource({sourceUrl}) requests 30 s at the default configuration (1 ms)
+Tests:       1 failed, 13 passed, 14 total
+
+=== MUTATION: floor removed from applyCombinedProposal ===
+    ✓ runPipeline (real) requests 120 s at the default configuration (9 ms)
+    ✓ runPipeline (dry) requests 120 s at the default configuration (2 ms)
+    ✓ createCsvDataSource({content}) requests 120 s at the default configuration (5 ms)
+    ✓ applyPipelineProposal requests 120 s at the default configuration (1 ms)
+    ✕ applyCombinedProposal requests 120 s at the default configuration (2 ms)
+    ✓ runPipeline (real) requests the larger configured 200 s (1 ms)
+    ✓ runPipeline (dry) requests the larger configured 200 s (1 ms)
+    ✓ createCsvDataSource({content}) requests the larger configured 200 s (1 ms)
+    ✓ applyPipelineProposal requests the larger configured 200 s (2 ms)
+    ✓ applyCombinedProposal requests the larger configured 200 s (1 ms)
+    ✓ applyProposal (dashboard-only apply) requests 30 s at the default configuration
+    ✓ a plain read (listDataSources) requests 30 s at the default configuration
+    ✓ uploadImage requests 30 s at the default configuration (1 ms)
+    ✓ createCsvDataSource({sourceUrl}) requests 30 s at the default configuration (1 ms)
+Tests:       1 failed, 13 passed, 14 total
+

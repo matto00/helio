@@ -1174,9 +1174,15 @@ export class HelioApi {
    *  read-only, inline-source name/config presence, mutual-exclusivity,
    *  source-fetch failure) is enforced server-side and surfaced as an
    *  ordinary non-2xx response; thin pass-through, mirrors `applyProposal`'s
-   *  style — no client-side re-validation or retry. */
+   *  style — no client-side re-validation or retry. The server runs the new pipeline
+   *  synchronously before answering, so the request gets the 120 s floor (HEL-1927). */
   applyPipelineProposal(proposal: PipelineProposal): Promise<PipelineProposalApplyResponse> {
-    return this.http.post<PipelineProposalApplyResponse>("/api/pipelines/apply-proposal", proposal);
+    return this.http.post<PipelineProposalApplyResponse>(
+      "/api/pipelines/apply-proposal",
+      proposal,
+      undefined,
+      { minTimeoutSeconds: LONG_REQUEST_TIMEOUT_SECONDS },
+    );
   }
 
   /** Apply a combined pipeline+dashboard proposal atomically (HEL-387,
@@ -1187,9 +1193,15 @@ export class HelioApi {
    *  rolling back the pipeline (and its inline source, if any) if the
    *  dashboard phase fails. Thin pass-through, mirrors `applyProposal`'s
    *  style — no client-side re-validation or retry; the sentinel-position
-   *  guardrail is enforced server-side only. */
+   *  guardrail is enforced server-side only. The pipeline phase runs the pipeline
+   *  synchronously, so the request gets the 120 s floor (HEL-1927). */
   applyCombinedProposal(combined: CombinedProposal): Promise<CombinedProposalApplyResponse> {
-    return this.http.post<CombinedProposalApplyResponse>("/api/proposals/apply", combined);
+    return this.http.post<CombinedProposalApplyResponse>(
+      "/api/proposals/apply",
+      combined,
+      undefined,
+      { minTimeoutSeconds: LONG_REQUEST_TIMEOUT_SECONDS },
+    );
   }
 
   /** Bulk-delete every data source, pipeline, and dashboard owned by the caller that carries
