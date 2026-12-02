@@ -10,7 +10,8 @@ import com.helio.services.pipelines.PipelineRunService
 
 import scala.concurrent.ExecutionContext
 
-/** GET `/api/pipelines/:id/run-history` — persisted run history list. */
+/** GET `/api/pipelines/:id/run-history` — persisted run history list; GET `.../run-history/:runId` (HEL-1939) — one run's
+ *  record, the same shape and access rule. */
 final class PipelineRunHistoryRoutes(runService: PipelineRunService, user: AuthenticatedUser)(implicit ec: ExecutionContext)
     extends JsonProtocols {
 
@@ -20,6 +21,11 @@ final class PipelineRunHistoryRoutes(runService: PipelineRunService, user: Authe
         get {
           ServiceResponse.run(runService.history(pipelineId, user))(identity)
         }
-      }
+      } ~
+        path(Segment) { runId =>
+          get {
+            ServiceResponse.run(runService.record(pipelineId, runId, user))(identity)
+          }
+        }
     }
 }

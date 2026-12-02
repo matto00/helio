@@ -54,8 +54,11 @@ const summary: PipelineSummaryResponse = {
 
 const runResult: RunResultResponse = { rows: [], rowCount: 2, runId: "run-1", sourceRowCount: 2 };
 
-/** A path-keyed fake: run-history answers `history` (a value, or a thrown error). */
-function api(opts: { history: unknown | (() => never); result?: RunResultResponse }): {
+const RECORD_PATH = "/api/pipelines/p1/run-history/run-1";
+
+/** A path-keyed fake: ONLY the exact by-id record path answers `record` (a value, or a thrown error); the
+ *  pipeline summary answers its own path; every other path (notably the full `/run-history` list) throws a 404. */
+function api(opts: { record: unknown | (() => never); result?: RunResultResponse }): {
   api: HelioApi;
   paths: string[];
 } {
@@ -64,27 +67,30 @@ function api(opts: { history: unknown | (() => never); result?: RunResultRespons
     post: jest.fn().mockResolvedValue(opts.result ?? runResult),
     get: jest.fn().mockImplementation(async (p: string) => {
       paths.push(p);
-      if (p.endsWith("/run-history")) {
-        if (typeof opts.history === "function") return (opts.history as () => never)();
-        return opts.history;
+      if (p === RECORD_PATH) {
+        if (typeof opts.record === "function") return (opts.record as () => never)();
+        return opts.record;
       }
-      return summary;
+      if (p === "/api/pipelines/p1") return summary;
+      throw new HelioApiError(404, p, "404 Not Found");
     }),
   } as unknown as HelioHttpClient;
   return { api: new HelioApi(http), paths };
 }
 
-describe("run_pipeline relays pagingStops from the persisted run record (HEL-1932)", () => {
+const historyPaths = (paths: string[]) => paths.filter((p) => p.includes("/run-history"));
+
+describe("run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939)", () => {
   it("relays the page_size_clamped stop verbatim", async () => {
     const record = clamped();
-    const outcome = await api({ history: [record] }).api.runPipeline("p1");
+    const outcome = await api({ record }).api.runPipeline("p1");
     expect(outcome.pagingStops).toEqual(record.truncation?.pagingStops);
     expect(outcome.pagingStops?.[0]).toMatchObject({ reason: "page_size_clamped" });
   });
 
   it("relays the next_path_missing stop verbatim", async () => {
     const record = pathMissing();
-    const outcome = await api({ history: [record] }).api.runPipeline("p1");
+    const outcome = await api({ record }).api.runPipeline("p1");
     expect(outcome.pagingStops).toEqual(record.truncation?.pagingStops);
     expect(outcome.pagingStops?.[0]).toMatchObject({ reason: "next_path_missing" });
   });
@@ -92,49 +98,65 @@ describe("run_pipeline relays pagingStops from the persisted run record (HEL-193
   it("relays [] for a recorded run that stopped nowhere", async () => {
     const record = clean();
     expect(record.truncation?.pagingStops).toEqual([]);
-    const outcome = await api({ history: [record] }).api.runPipeline("p1");
+    const outcome = await api({ record }).api.runPipeline("p1");
     expect(outcome.pagingStops).toEqual([]);
   });
 
-  it("finds the record by id, not by position", async () => {
-    const first = { ...clean(), id: "run-0" };
-    const last = { ...clean(), id: "run-2" };
-    const outcome = await api({ history: [first, clamped(), last] }).api.runPipeline("p1");
-    expect(outcome.pagingStops).toHaveLength(1);
+  it("makes exactly one bounded request for the record, and none for the run history", async () => {
+    const { api: a, paths } = api({ record: clamped() });
+    await a.runPipeline("p1");
+    expect(historyPaths(paths)).toEqual([RECORD_PATH]);
   });
 
   it("omits the key when the record has no pagingStops (not recorded)", async () => {
     const record = clean();
     delete (record.truncation as { pagingStops?: PagingStop[] }).pagingStops;
-    const outcome = await api({ history: [record] }).api.runPipeline("p1");
+    const outcome = await api({ record }).api.runPipeline("p1");
     expect(outcome).not.toHaveProperty("pagingStops");
   });
 
   it("omits the key when the record has no truncation at all", async () => {
     const record = clean();
     delete (record as { truncation?: RunTruncationRecord }).truncation;
-    const outcome = await api({ history: [record] }).api.runPipeline("p1");
+    const outcome = await api({ record }).api.runPipeline("p1");
     expect(outcome).not.toHaveProperty("pagingStops");
   });
 
-  it("omits the key when no record matches the run id", async () => {
-    const outcome = await api({ history: [{ ...clamped(), id: "run-9" }] }).api.runPipeline("p1");
+  it("omits the key when the returned record is for another run id", async () => {
+    const outcome = await api({ record: { ...clamped(), id: "run-9" } }).api.runPipeline("p1");
     expect(outcome).not.toHaveProperty("pagingStops");
   });
 
-  it("omits the key, and reads no history, when the result has no runId", async () => {
+  it("omits the key, and reads no record, when the result has no runId", async () => {
     const { api: a, paths } = api({
-      history: [clamped()],
+      record: clamped(),
       result: { rows: [], rowCount: 2, sourceRowCount: 2 },
     });
     const outcome = await a.runPipeline("p1");
     expect(outcome).not.toHaveProperty("pagingStops");
-    expect(paths.some((p) => p.endsWith("/run-history"))).toBe(false);
+    expect(historyPaths(paths)).toEqual([]);
   });
 
-  it("omits the key when the history body is not an array", async () => {
-    const outcome = await api({ history: summary }).api.runPipeline("p1");
+  it("omits the key when the record body is not an object", async () => {
+    const outcome = await api({ record: [clamped()] }).api.runPipeline("p1");
     expect(outcome).not.toHaveProperty("pagingStops");
+  });
+
+  it("against a backend without the route (404): no key, outcome intact, and no full-history fallback", async () => {
+    const { api: a, paths } = api({
+      record: () => {
+        throw new HelioApiError(404, RECORD_PATH, "404 Not Found");
+      },
+    });
+    const outcome = await a.runPipeline("p1");
+    expect(outcome).not.toHaveProperty("pagingStops");
+    expect(outcome).toMatchObject({
+      pipelineId: "p1",
+      status: "succeeded",
+      rowCount: 2,
+      runId: "run-1",
+    });
+    expect(historyPaths(paths)).toEqual([RECORD_PATH]);
   });
 
   it.each([
@@ -142,10 +164,10 @@ describe("run_pipeline relays pagingStops from the persisted run record (HEL-193
     ["an auth failure", () => new HelioApiError(401, "/run-history", "no")],
     ["a plain error", () => new Error("network")],
   ])(
-    "omits the key and leaves the outcome intact when the history read throws %s",
+    "omits the key and leaves the outcome intact when the record read throws %s",
     async (_n, make) => {
       const outcome = await api({
-        history: () => {
+        record: () => {
           throw make();
         },
       }).api.runPipeline("p1");

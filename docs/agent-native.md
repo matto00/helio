@@ -91,7 +91,8 @@ The hook delegates straight to the same synchronous run-lifecycle path
 `POST /api/pipelines/:id/run` and the HEL-415 scheduler use
 (`PipelineRunService.submit`, `trigger_source = "external"`) — there is no
 second run-invocation path, and no async run to poll. Every triggered run is
-readable via the existing `GET /api/pipelines/:id/run-history`, tagged
+readable via the existing `GET /api/pipelines/:id/run-history` (or, for one run by id,
+`GET /api/pipelines/:id/run-history/:runId`, HEL-1939), tagged
 `triggerSource: "external"`. When a **scoped** token authenticated the
 trigger, the run record also carries `triggeredByTokenId` — the audit trail
 this ticket's acceptance criteria ask for; there is no separate audit

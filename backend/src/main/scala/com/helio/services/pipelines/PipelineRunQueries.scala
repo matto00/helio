@@ -6,7 +6,7 @@ import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, TruncatedRead}
 import com.helio.domain.engine.{InProcessPipelineEngine, PipelineRowJson}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
-import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository.PipelineRunAssertionRow
+import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository.{PipelineRunAssertionRow, PipelineRunRow}
 import com.helio.spark.PipelineRunCache
 import org.slf4j.LoggerFactory
 import spray.json._
@@ -100,25 +100,49 @@ private[pipelines] final class PipelineRunQueries(
           // Safe: access confirmed by findByIdShared. Use system context to bypass the
           // V35 pipeline_runs RLS owner-JOIN so grantees can read run records.
           pipelineRunRepo.listByPipelineInternal(pipelineId).flatMap { rows =>
-            Future.traverse(rows) { r =>
-              pipelineRunRepo.listAssertionsByRunInternal(PipelineRunId(r.id)).map { assertionRows =>
-                PipelineRunRecord(
-                  id                 = r.id,
-                  pipelineId         = r.pipelineId,
-                  status             = r.status,
-                  startedAt          = r.startedAt.toString,
-                  completedAt        = r.completedAt.map(_.toString),
-                  rowCount           = r.rowCount,
-                  errorLog           = r.errorLog,
-                  triggerSource      = r.triggerSource,
-                  triggeredByTokenId = r.triggeredByTokenId.map(_.toString),
-                  assertions         = summarizeAssertions(assertionRows),
-                  truncation         = r.truncatedReads.flatMap(parseTruncationRecord)
-                )
-              }
-            }.map(Right(_))
+            Future.traverse(rows)(toRecord).map(Right(_))
           }
       }
+
+  /** HEL-1939: ONE persisted run record by id (`GET /api/pipelines/:id/run-history/:runId`), exactly the entry
+   *  `history` returns for that run (the same [[toRecord]] mapping) under the same access rule: `findByIdShared` runs
+   *  FIRST (owner, editor or viewer grantee), and only then a system-context primary-key lookup scoped to the pipeline
+   *  plus that run's assertions -- no history scan. Every not-readable case (no access, unknown pipeline, unknown or
+   *  malformed run id, a run of another pipeline, no run repository) is the one constant `NotFound`, so the 404 body
+   *  reveals nothing about existence (and, unlike `history`'s message, never echoes the caller's id). */
+  def record(pipelineId: PipelineId, runId: String, user: AuthenticatedUser): Future[Either[ServiceError, PipelineRunRecord]] =
+    // A NUL cannot occur in a text column, so Postgres rejects the bind (a 500); no run can carry one, so it is a miss.
+    if (pipelineRunRepo == null || runId.contains('\u0000')) Future.successful(Left(RunRecordNotFound))
+    else
+      pipelineRepo.findByIdShared(pipelineId, Some(user)).flatMap {
+        case None => Future.successful(Left(RunRecordNotFound))
+        case Some(_) =>
+          // Safe: access confirmed by findByIdShared (system context bypasses the V35 owner-JOIN RLS for grantees).
+          pipelineRunRepo.findByIdForPipelineInternal(pipelineId, runId).flatMap {
+            case None      => Future.successful(Left(RunRecordNotFound))
+            case Some(row) => toRecord(row).map(Right(_))
+          }
+      }
+
+  private val RunRecordNotFound = ServiceError.NotFound("Run not found")
+
+  /** One run row plus its assertions as the wire record; shared by `history` and `record` so the shapes cannot drift. */
+  private def toRecord(r: PipelineRunRow): Future[PipelineRunRecord] =
+    pipelineRunRepo.listAssertionsByRunInternal(PipelineRunId(r.id)).map { assertionRows =>
+      PipelineRunRecord(
+        id                 = r.id,
+        pipelineId         = r.pipelineId,
+        status             = r.status,
+        startedAt          = r.startedAt.toString,
+        completedAt        = r.completedAt.map(_.toString),
+        rowCount           = r.rowCount,
+        errorLog           = r.errorLog,
+        triggerSource      = r.triggerSource,
+        triggeredByTokenId = r.triggeredByTokenId.map(_.toString),
+        assertions         = summarizeAssertions(assertionRows),
+        truncation         = r.truncatedReads.flatMap(parseTruncationRecord)
+      )
+    }
 
   /** HEL-1619: the latest run's [[AssertionSummary]] for each of `pipelineIds` that has run -- equal to
    *  `history(id).head.assertions` per pipeline (same latest-run rule, same [[summarizeAssertions]]) but
