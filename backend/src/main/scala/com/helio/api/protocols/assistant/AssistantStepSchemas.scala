@@ -1,7 +1,7 @@
 package com.helio.api.protocols.assistant
 
 import com.helio.domain.model.PipelineStepKind
-import com.helio.domain.steps.{AggregateStep, CastStep}
+import com.helio.domain.steps.{AggregateStep, CastStep, FilterStep}
 import com.helio.services.pipelines.ProposalStepRules
 import spray.json._
 
@@ -87,14 +87,14 @@ private[protocols] object AssistantStepSchemas {
         "description" -> JsString("Old column name -> new column name."),
         "additionalProperties" -> JsObject("type" -> JsString("string")))),
     "filter" -> obj("filter", "Keeps the rows that satisfy the conditions.",
-      "combinator" -> enumOf(Seq("AND", "OR"), "How the conditions combine; default AND."),
+      "combinator" -> enumOf(FilterStep.SupportedCombinators, "How the conditions combine; default AND."),
       "conditions" -> JsObject(
         "type" -> JsString("array"),
         "items" -> JsObject(
           "type" -> JsString("object"),
           "properties" -> JsObject(
             "field"    -> str("Column to test."),
-            "operator" -> enumOf(Seq("=", "!=", ">", ">=", "<", "<=", "contains", "is null", "is not null"), "Comparison."),
+            "operator" -> enumOf(FilterStep.SupportedOperators, "Comparison."),
             "value"    -> str("Comparison value as text; omit for is null / is not null.")),
           "required" -> JsArray(JsString("field"), JsString("operator")),
           "additionalProperties" -> JsFalse))),

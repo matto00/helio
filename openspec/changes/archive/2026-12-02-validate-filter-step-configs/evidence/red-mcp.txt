@@ -1,0 +1,14 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/stepTypeDocs.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/tools/stepTypeDocs.test.ts[0m:[93m16[0m:[93m77[0m - [91merror[0m[90m TS2307: [0mCannot find module './stepTypeDocs.js' or its corresponding type declarations.
+
+    [7m16[0m import { registerStepTypeDocTools, STEP_TYPE_DOCS, STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
+    [7m  [0m [91m                                                                            ~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.981 s
+Ran all test suites matching helio-mcp/src/tools/stepTypeDocs.test.ts.

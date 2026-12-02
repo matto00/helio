@@ -23,10 +23,10 @@ private[pipelines] final class PipelineStepCreate(
   /** HEL-1069: [[PipelineService.addStep]] plus the ids of existing steps the insert re-parented (empty for a tail
     * attach or a childless anchor). Only the create route consumes the ids; every other caller
     * (patch-set apply/rollback) goes through [[PipelineService.addStep]], which discards them. */
-  def addStepReporting(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser): Future[Either[ServiceError, (PipelineStepResponse, Seq[String])]] = {
+  def addStepReporting(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser, policy: StepConfigWritePolicy = StepConfigWritePolicy.ClientWrite): Future[Either[ServiceError, (PipelineStepResponse, Seq[String])]] = {
     // HEL-1722: every read-only pre-write check (type, config, access, ownership, lane, upsert target, placement, `rejectIfReparents`)
     // lives in `PipelineStepWriteChecks.checkAdd`, which the patch-set resolvers call too; this write then persists.
-    checks.checkAdd(pipelineId, req, user, GraphChecks.Run).flatMap {
+    checks.checkAdd(pipelineId, req, user, GraphChecks.Run, policy).flatMap {
       case Left(err) => Future.successful(Left(err))
       // Editor/owner access confirmed: use the internal insert (no owner-JOIN). `persistNewStep` re-reads and re-resolves
       // placement itself: that resolution is the authoritative one, under the pipeline lock.

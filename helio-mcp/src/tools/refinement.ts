@@ -10,6 +10,7 @@
  *   per-resource PATCH tool calls (`update_panel`, etc.) one-by-one.
  */
 
+import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -82,6 +83,7 @@ export function registerRefinementTools(server: McpServer, api: HelioApi): void 
     {
       title: "Apply a patch set atomically",
       description:
+        STEP_TYPES_PREFIX +
         "Apply an accepted PatchSet via POST /api/patch-sets/apply — the SAME atomic, reviewable " +
         "primitive apply-proposal uses for dashboards, applying every edit in order and rolling " +
         "back everything already applied if a mid-set edit fails (nothing is left half-applied). " +

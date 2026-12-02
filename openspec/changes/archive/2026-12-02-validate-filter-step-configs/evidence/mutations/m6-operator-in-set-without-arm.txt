@@ -1,0 +1,5 @@
+[info] - should be exactly the nine documented operators (the spec's list) *** FAILED ***
+[info] - should keep a row that satisfies it: EVERY member, so an operator with no evaluator arm fails here *** FAILED ***
+[info] - should list exactly the filter operators the engine evaluates, in engine order *** FAILED ***
+[info] Tests: succeeded 16, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***

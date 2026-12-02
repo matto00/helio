@@ -1,0 +1,8 @@
+[info] - should reject the flat {field, operator, value} config without echoing field or value *** FAILED ***
+[info] - should reject an unknown top-level key by count, never by name *** FAILED ***
+[info] - should refuse a flat filter over the stored one without echoing its keys or values *** FAILED ***
+[info] - should reject the flat shape on single-call pipeline create with 422, echoing neither field nor value, creating no pipeline *** FAILED ***
+[info] - should reject a flat config sent over a stored EMPTY filter (decode-then-encode would equal it) *** FAILED ***
+[info] - should report the flat shape a proposal carries, without echoing its keys *** FAILED ***
+[info] Tests: succeeded 36, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***

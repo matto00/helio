@@ -257,14 +257,14 @@ final class PipelineService(
     contextAnalyzeReads.contextAnalyzeForOwner(user)
 
   /** Step creation — requires Editor or Owner. Viewer grantees get 403. */
-  def addStep(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser): Future[Either[ServiceError, PipelineStepResponse]] =
-    addStepReporting(pipelineId, req, user).map(_.map(_._1))
+  def addStep(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser, policy: StepConfigWritePolicy = StepConfigWritePolicy.ClientWrite): Future[Either[ServiceError, PipelineStepResponse]] =
+    addStepReporting(pipelineId, req, user, policy).map(_.map(_._1))
 
-  def addStepReporting(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser): Future[Either[ServiceError, (PipelineStepResponse, Seq[String])]] =
-    stepCreate.addStepReporting(pipelineId, req, user)
+  def addStepReporting(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser, policy: StepConfigWritePolicy = StepConfigWritePolicy.ClientWrite): Future[Either[ServiceError, (PipelineStepResponse, Seq[String])]] =
+    stepCreate.addStepReporting(pipelineId, req, user, policy)
 
-  def updateStep(stepId: PipelineStepId, req: UpdatePipelineStepRequest, user: AuthenticatedUser): Future[Either[ServiceError, PipelineStepResponse]] =
-    stepWrites.updateStep(stepId, req, user)
+  def updateStep(stepId: PipelineStepId, req: UpdatePipelineStepRequest, user: AuthenticatedUser, policy: StepConfigWritePolicy = StepConfigWritePolicy.ClientWrite): Future[Either[ServiceError, PipelineStepResponse]] =
+    stepWrites.updateStep(stepId, req, user, policy)
 
   def deleteStep(stepId: PipelineStepId, user: AuthenticatedUser): Future[Either[ServiceError, DeletePipelineStepResponse]] =
     stepWrites.deleteStep(stepId, user)

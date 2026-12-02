@@ -21,6 +21,7 @@
  * `pipelineProposalHandlers.ts` does for `propose_pipeline`'s warnings.
  */
 
+import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -54,6 +55,7 @@ export function registerCombinedProposalTools(server: McpServer, api: HelioApi):
     {
       title: "Apply a combined pipeline+dashboard proposal",
       description:
+        STEP_TYPES_PREFIX +
         "Apply a source(if inline)+pipeline+run+dashboard+panels proposal atomically via " +
         "POST /api/proposals/apply (HEL-387) — the server applies `pipeline` via the same atomic " +
         "path apply_pipeline_proposal uses, then applies `dashboard` via the same atomic path " +

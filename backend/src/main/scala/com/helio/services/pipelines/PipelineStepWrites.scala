@@ -27,8 +27,8 @@ private[pipelines] final class PipelineStepWrites(
 
   /** Step update — requires Editor or Owner. Viewer grantees get 403. HEL-1722: every read-only pre-write check lives in
     * `PipelineStepWriteChecks.checkUpdate` (shared with the patch-set resolvers); this write then persists. */
-  def updateStep(stepId: PipelineStepId, req: UpdatePipelineStepRequest, user: AuthenticatedUser): Future[Either[ServiceError, PipelineStepResponse]] =
-    checks.checkUpdate(stepId, req, user, GraphChecks.Run).flatMap {
+  def updateStep(stepId: PipelineStepId, req: UpdatePipelineStepRequest, user: AuthenticatedUser, policy: StepConfigWritePolicy = StepConfigWritePolicy.ClientWrite): Future[Either[ServiceError, PipelineStepResponse]] =
+    checks.checkUpdate(stepId, req, user, GraphChecks.Run, policy).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(CheckedUpdate(existing, pipeline, typedConfig)) =>
         // Safe: editor/owner access confirmed. Use internal update.

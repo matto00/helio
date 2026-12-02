@@ -80,6 +80,7 @@ const EXPECTED_TOOL_NAMES = [
   "delete_pipeline",
   "delete_pipeline_schedule",
   "delete_pipeline_step",
+  "describe_step_type",
   "get_dashboard",
   "get_dataset_rows",
   "get_dataset_schema",

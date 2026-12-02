@@ -5,6 +5,7 @@
  * bodies and order unchanged; `write.ts` calls this at the run's original position.
  */
 
+import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
@@ -215,6 +216,7 @@ export function registerWriteEditTools(server: McpServer, api: HelioApi): void {
     {
       title: "Update pipeline step",
       description:
+        STEP_TYPES_PREFIX +
         "Edit an existing pipeline transform step's config and/or position in place " +
         "(PATCH /api/pipeline-steps/:id) — without the delete_pipeline_step + add_pipeline_step " +
         "round trip, which loses the step's original position in the ordering. `config` and " +

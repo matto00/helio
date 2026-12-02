@@ -1,0 +1,2 @@
+    ✕ documents the filter contract: shape, every engine operator, combinators, and value omission (1 ms)
+Tests:       1 failed, 17 passed, 18 total

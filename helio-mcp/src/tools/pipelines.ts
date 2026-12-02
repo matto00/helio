@@ -11,6 +11,7 @@
  * for task 3.3's `parentStepId`, not duplicated here).
  */
 
+import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -65,6 +66,7 @@ export function registerPipelineTools(server: McpServer, api: HelioApi): void {
     {
       title: "Create a pipeline (roots + steps + Outputs, one call)",
       description:
+        STEP_TYPES_PREFIX +
         "Create a pipeline from one or more roots, optionally with transform steps and Outputs, " +
         "all in ONE call (POST /api/pipelines' single-call transactional shape, HEL-906/HEL-913 " +
         "multi-root). `roots` is a NON-EMPTY array; each element is EITHER an existing " +

@@ -1,0 +1,11 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/domain/steps/StepTypeContractSeamSpec.scala:26:80: value SupportedOperators is not a member of object com.helio.domain.steps.FilterStep
+[error]       filter.fields("operators").convertTo[Vector[String]] shouldBe FilterStep.SupportedOperators
+[error]                                                                                ^
+[error] one error found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 4 s, cache 94%, 16 disk cache hits, 1 onsite task

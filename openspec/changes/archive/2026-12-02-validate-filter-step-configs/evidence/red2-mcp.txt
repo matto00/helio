@@ -1,0 +1,142 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/stepTypeDocs.test.ts
+  STEP_TYPE_DOCS
+    ✓ has exactly the backend's authorable step types as keys, both directions (2 ms)
+    ✓ documents every type with non-empty text that names the type (2 ms)
+    ✓ documents the filter contract: shape, every engine operator, combinators, and value omission
+    ✕ quotes, for every type, the example config the backend accepts (fixture-checked) as `Example: {...}` (1 ms)
+    ✓ documents the eight types that had no config doc before HEL-1766 (3 ms)
+  describe_step_type
+    ✓ is registered read-only with a description naming what it returns
+    ✓ returns the full filter contract in the tool RESULT, not only in a description (1 ms)
+    ✕ treats inherited key toString as an unknown type, never as a doc
+    ✕ treats inherited key constructor as an unknown type, never as a doc (1 ms)
+    ✕ treats inherited key __proto__ as an unknown type, never as a doc
+    ✕ treats inherited key hasOwnProperty as an unknown type, never as a doc
+    ✓ answers an unknown type with an error listing every known type (1 ms)
+  step-writing tool descriptions
+    ✓ add_pipeline_step begins with the type list and the lookup pointer
+    ✓ update_pipeline_step begins with the type list and the lookup pointer
+    ✓ propose_pipeline begins with the type list and the lookup pointer
+    ✓ analyze_pipeline_proposal begins with the type list and the lookup pointer
+    ✓ apply_pipeline_proposal begins with the type list and the lookup pointer
+    ✓ create_pipeline begins with the type list and the lookup pointer
+    ✓ apply_combined_proposal begins with the type list and the lookup pointer
+    ✓ apply_patch_set begins with the type list and the lookup pointer
+    ✓ keeps the prefix (type list + pointer) within the client description limit (1 ms)
+    ✓ names exactly the backend's authorable types in the prefix, spelled as the backend spells them
+    ✓ still carries every per-type doc behind the prefix in add_pipeline_step (nothing an existing spec requires is dropped) (1 ms)
+
+  ● STEP_TYPE_DOCS › quotes, for every type, the example config the backend accepts (fixture-checked) as `Example: {...}`
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Example: {\"inputField\":\"review\",\"instruction\":\"Rate the sentiment\",\"outputSchema\":[{\"name\":\"sentiment\",\"type\":\"string\"}]}"
+    Received string:    "analyzewithai → {inputField, instruction, outputSchema: [{name, type}]} — for EVERY row, sends `instruction` plus `inputField`'s content to Claude and appends the declared `outputSchema` columns, strictly enforced against the model's response (a non-conforming response — missing/extra key, wrong JSON type, malformed JSON, or trailing content — fails the WHOLE run with a named reason; a response is never partially applied). `inputField` must be a `string`/`string-body` column. `outputSchema` is an ORDERED array of 1-50 `{name, type}` entries — `type` is one of 'string'|'integer'|'float'|'boolean' (a strict subset; timestamp/string-body/binary-ref are not supported since a model cannot reliably produce them); names must be non-empty, unique, and not equal to `inputField`. With no `ANTHROPIC_API_KEY` configured server-side, the pipeline still saves/analyzes normally but a RUN fails at this step naming 'ai-unavailable' — this op is never auto-run (see the cost/cheapness verdict from analyze_pipeline). Analyze never calls the model — the output schema shown by analyze_pipeline is exactly `outputSchema`'s declared names/types, appended to the input schema in declared order, and never reflects an actual model response. Use analyze_pipeline to see each step's resulting output columns"
+
+      87 |     expect(Object.keys(contract.examples).sort()).toEqual([...contract.stepTypes].sort());
+      88 |     for (const type of contract.stepTypes) {
+    > 89 |       expect(STEP_TYPE_DOCS[type]).toContain(`Example: ${JSON.stringify(contract.examples[type])}`);
+         |                                    ^
+      90 |     }
+      91 |   });
+      92 |
+
+      at Object.<anonymous> (helio-mcp/src/tools/stepTypeDocs.test.ts:89:36)
+
+  ● describe_step_type › treats inherited key toString as an unknown type, never as a doc
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      130 |     async (type) => {
+      131 |       const result = await handlers["describe_step_type"]!({ type });
+    > 132 |       expect(result.isError).toBe(true);
+          |                              ^
+      133 |       expect(typeof result.content[0]!.text).toBe("string");
+      134 |       expect(result.content[0]!.text).toContain("Unknown step type");
+      135 |     },
+
+      at helio-mcp/src/tools/stepTypeDocs.test.ts:132:30
+
+  ● describe_step_type › treats inherited key constructor as an unknown type, never as a doc
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      130 |     async (type) => {
+      131 |       const result = await handlers["describe_step_type"]!({ type });
+    > 132 |       expect(result.isError).toBe(true);
+          |                              ^
+      133 |       expect(typeof result.content[0]!.text).toBe("string");
+      134 |       expect(result.content[0]!.text).toContain("Unknown step type");
+      135 |     },
+
+      at helio-mcp/src/tools/stepTypeDocs.test.ts:132:30
+
+  ● describe_step_type › treats inherited key __proto__ as an unknown type, never as a doc
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      130 |     async (type) => {
+      131 |       const result = await handlers["describe_step_type"]!({ type });
+    > 132 |       expect(result.isError).toBe(true);
+          |                              ^
+      133 |       expect(typeof result.content[0]!.text).toBe("string");
+      134 |       expect(result.content[0]!.text).toContain("Unknown step type");
+      135 |     },
+
+      at helio-mcp/src/tools/stepTypeDocs.test.ts:132:30
+
+  ● describe_step_type › treats inherited key hasOwnProperty as an unknown type, never as a doc
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      130 |     async (type) => {
+      131 |       const result = await handlers["describe_step_type"]!({ type });
+    > 132 |       expect(result.isError).toBe(true);
+          |                              ^
+      133 |       expect(typeof result.content[0]!.text).toBe("string");
+      134 |       expect(result.content[0]!.text).toContain("Unknown step type");
+      135 |     },
+
+      at helio-mcp/src/tools/stepTypeDocs.test.ts:132:30
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 18 passed, 23 total
+Snapshots:   0 total
+Time:        5.153 s
+Ran all test suites matching helio-mcp/src/tools/stepTypeDocs.test.ts.

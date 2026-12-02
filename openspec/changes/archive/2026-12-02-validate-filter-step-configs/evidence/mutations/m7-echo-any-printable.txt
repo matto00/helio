@@ -1,0 +1,3 @@
+[info] - should not echo a token with markup characters, even a short one *** FAILED ***
+[info] Tests: succeeded 18, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***

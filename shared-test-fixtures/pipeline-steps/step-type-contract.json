@@ -1,0 +1,212 @@
+{
+  "comment": "HEL-1766 seam: every step type the backend registry marks authorable (PipelineStepKind.Authorable, sorted; the legacy groupby is excluded) and the filter operators/combinators the engine evaluates (FilterStep.SupportedOperators in engine order, SupportedCombinators). `examples` holds one config per type that the backend accepts (StepTypeContractSeamSpec runs each through the write validator) and that each STEP_TYPE_DOCS entry must quote verbatim. Read by StepTypeContractSeamSpec (backend) and stepTypeDocs.test.ts (helio-mcp).",
+  "stepTypes": [
+    "aggregate",
+    "analyzewithai",
+    "assert",
+    "cast",
+    "chunkbytokencount",
+    "compute",
+    "convertformat",
+    "datebucket",
+    "dedupe",
+    "extractheadings",
+    "fillnull",
+    "filter",
+    "generatetext",
+    "join",
+    "limit",
+    "lookup",
+    "pivot",
+    "rename",
+    "select",
+    "sort",
+    "splittext",
+    "stringops",
+    "union",
+    "unpivot",
+    "upsertsource",
+    "window"
+  ],
+  "filter": {
+    "operators": ["=", "!=", ">", ">=", "<", "<=", "contains", "is null", "is not null"],
+    "combinators": ["AND", "OR"]
+  },
+  "examples": {
+    "aggregate": {
+      "groupBy": [
+        {
+          "name": "team",
+          "type": "string"
+        }
+      ],
+      "aggregations": [
+        {
+          "alias": "total",
+          "fn": "sum",
+          "field": "amount"
+        }
+      ]
+    },
+    "analyzewithai": {
+      "inputField": "review",
+      "instruction": "Rate the sentiment",
+      "outputSchema": [
+        {
+          "name": "sentiment",
+          "type": "string"
+        }
+      ]
+    },
+    "assert": {
+      "rules": [
+        {
+          "kind": "notNull",
+          "field": "id",
+          "params": {},
+          "severity": "error"
+        }
+      ]
+    },
+    "cast": {
+      "casts": {
+        "amount": "double",
+        "day": "timestamp"
+      }
+    },
+    "chunkbytokencount": {
+      "field": "body",
+      "targetTokenCount": 300
+    },
+    "compute": {
+      "column": "total",
+      "expression": "$price * $qty"
+    },
+    "convertformat": {
+      "field": "body",
+      "from": "markdown",
+      "to": "text",
+      "outputField": "body_text"
+    },
+    "datebucket": {
+      "field": "created_at",
+      "granularity": "month",
+      "outputColumn": "month"
+    },
+    "dedupe": {
+      "keys": ["email"],
+      "keep": "first"
+    },
+    "extractheadings": {
+      "field": "body"
+    },
+    "fillnull": {
+      "columns": ["score"],
+      "strategy": "constant",
+      "value": "0"
+    },
+    "filter": {
+      "combinator": "AND",
+      "conditions": [
+        {
+          "field": "status",
+          "operator": "!=",
+          "value": "closed"
+        },
+        {
+          "field": "amount",
+          "operator": ">=",
+          "value": "100"
+        }
+      ]
+    },
+    "generatetext": {
+      "inputField": "review",
+      "instruction": "Summarise in one sentence",
+      "outputField": "summary"
+    },
+    "join": {
+      "secondaryInput": {
+        "kind": "source",
+        "dataSourceId": "SOURCE_ID"
+      },
+      "joinKey": "id",
+      "joinType": "left"
+    },
+    "limit": {
+      "count": 100
+    },
+    "lookup": {
+      "secondaryInput": {
+        "kind": "source",
+        "dataSourceId": "SOURCE_ID"
+      },
+      "sourceKey": "team_id",
+      "lookupKey": "id",
+      "columns": ["team_name"]
+    },
+    "pivot": {
+      "index": ["team"],
+      "column": "quarter",
+      "values": "revenue",
+      "agg": "sum"
+    },
+    "rename": {
+      "renames": {
+        "amount": "total_amount"
+      }
+    },
+    "select": {
+      "fields": ["team", "wins"]
+    },
+    "sort": {
+      "sortBy": [
+        {
+          "field": "wins",
+          "direction": "desc"
+        }
+      ]
+    },
+    "splittext": {
+      "field": "body",
+      "mode": "paragraph"
+    },
+    "stringops": {
+      "operation": "upper",
+      "field": "name",
+      "outputColumn": "name_upper"
+    },
+    "union": {
+      "secondaryInput": {
+        "kind": "source",
+        "dataSourceId": "SOURCE_ID"
+      },
+      "mode": "byName"
+    },
+    "unpivot": {
+      "idVars": ["team"],
+      "valueVars": ["q1", "q2"],
+      "varName": "quarter",
+      "valueName": "revenue"
+    },
+    "upsertsource": {
+      "target": {
+        "kind": "newSource",
+        "name": "Cleaned orders"
+      },
+      "mode": "append"
+    },
+    "window": {
+      "partitionBy": ["team"],
+      "orderBy": [
+        {
+          "field": "week",
+          "direction": "asc"
+        }
+      ],
+      "function": "running_sum",
+      "field": "points",
+      "outputColumn": "running_points"
+    }
+  }
+}
