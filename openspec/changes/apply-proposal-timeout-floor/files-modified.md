@@ -1,4 +1,0 @@
-- `helio-mcp/src/helioApi.ts` — 120 s floor on applyPipelineProposal and applyCombinedProposal
-- `helio-mcp/src/httpClient.longRequestTimeout.test.ts` — floor rows for both apply calls, default row for applyProposal
-- `helio-mcp/README.md` — Request timeouts table/counts/note
-- `openspec/changes/apply-proposal-timeout-floor/` — red/green/mutation run evidence, tasks
