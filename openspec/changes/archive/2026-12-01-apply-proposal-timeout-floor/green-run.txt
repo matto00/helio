@@ -1,0 +1,25 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+PASS helio-mcp/src/httpClient.longRequestTimeout.test.ts
+  calls with the 120 s floor
+    ✓ runPipeline (real) requests 120 s at the default configuration (10 ms)
+    ✓ runPipeline (dry) requests 120 s at the default configuration (2 ms)
+    ✓ createCsvDataSource({content}) requests 120 s at the default configuration (2 ms)
+    ✓ applyPipelineProposal requests 120 s at the default configuration (1 ms)
+    ✓ applyCombinedProposal requests 120 s at the default configuration (2 ms)
+    ✓ runPipeline (real) requests the larger configured 200 s
+    ✓ runPipeline (dry) requests the larger configured 200 s (1 ms)
+    ✓ createCsvDataSource({content}) requests the larger configured 200 s (1 ms)
+    ✓ applyPipelineProposal requests the larger configured 200 s (1 ms)
+    ✓ applyCombinedProposal requests the larger configured 200 s
+  calls without the floor keep the configured timeout
+    ✓ applyProposal (dashboard-only apply) requests 30 s at the default configuration (1 ms)
+    ✓ a plain read (listDataSources) requests 30 s at the default configuration (1 ms)
+    ✓ uploadImage requests 30 s at the default configuration (1 ms)
+    ✓ createCsvDataSource({sourceUrl}) requests 30 s at the default configuration
+
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        4.226 s
+Ran all test suites matching helio-mcp/src/httpClient.longRequestTimeout.test.ts.

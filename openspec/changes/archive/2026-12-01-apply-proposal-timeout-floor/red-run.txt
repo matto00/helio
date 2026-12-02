@@ -1,0 +1,66 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/httpClient.longRequestTimeout.test.ts
+  calls with the 120 s floor
+    ✓ runPipeline (real) requests 120 s at the default configuration (9 ms)
+    ✓ runPipeline (dry) requests 120 s at the default configuration (2 ms)
+    ✓ createCsvDataSource({content}) requests 120 s at the default configuration (3 ms)
+    ✕ applyPipelineProposal requests 120 s at the default configuration (1 ms)
+    ✕ applyCombinedProposal requests 120 s at the default configuration (1 ms)
+    ✓ runPipeline (real) requests the larger configured 200 s
+    ✓ runPipeline (dry) requests the larger configured 200 s (1 ms)
+    ✓ createCsvDataSource({content}) requests the larger configured 200 s (1 ms)
+    ✓ applyPipelineProposal requests the larger configured 200 s (2 ms)
+    ✓ applyCombinedProposal requests the larger configured 200 s (1 ms)
+  calls without the floor keep the configured timeout
+    ✓ applyProposal (dashboard-only apply) requests 30 s at the default configuration (1 ms)
+    ✓ a plain read (listDataSources) requests 30 s at the default configuration
+    ✓ uploadImage requests 30 s at the default configuration (1 ms)
+    ✓ createCsvDataSource({sourceUrl}) requests 30 s at the default configuration (1 ms)
+
+  ● calls with the 120 s floor › applyPipelineProposal requests 120 s at the default configuration
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 120000
+    Received: 30000
+
+      118 |     const settled = pending.catch((e: unknown) => e);
+      119 |     const timer = await firstTimer();
+    > 120 |     expect(timer.ms).toBe(120_000);
+          |                      ^
+      121 |     timer.fire();
+      122 |     const err = await settled;
+      123 |     expect(err).toBeInstanceOf(HelioTimeoutError);
+
+      at helio-mcp/src/httpClient.longRequestTimeout.test.ts:120:22
+
+  ● calls with the 120 s floor › applyCombinedProposal requests 120 s at the default configuration
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 120000
+    Received: 30000
+
+      118 |     const settled = pending.catch((e: unknown) => e);
+      119 |     const timer = await firstTimer();
+    > 120 |     expect(timer.ms).toBe(120_000);
+          |                      ^
+      121 |     timer.fire();
+      122 |     const err = await settled;
+      123 |     expect(err).toBeInstanceOf(HelioTimeoutError);
+
+      at helio-mcp/src/httpClient.longRequestTimeout.test.ts:120:22
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 12 passed, 14 total
+Snapshots:   0 total
+Time:        4.397 s
+Ran all test suites matching helio-mcp/src/httpClient.longRequestTimeout.test.ts.

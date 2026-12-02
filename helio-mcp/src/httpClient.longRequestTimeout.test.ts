@@ -1,6 +1,9 @@
 /**
  * HEL-1912 -- the synchronous pipeline run and the CSV content upload get a 120 s floor
  * (max of the configured timeout and 120 s); every other call keeps the configured timeout.
+ * HEL-1927 -- the two proposal-apply calls that run a pipeline synchronously
+ * (applyPipelineProposal, applyCombinedProposal) join the floor list; the dashboard-only
+ * applyProposal stays on the default.
  *
  * Requests go to a real `node:http` server on 127.0.0.1 that accepts and never answers, through the
  * real global `fetch`. The timer is injected: it records the duration asked for and fires only when
@@ -83,9 +86,21 @@ const longCalls: [string, Call][] = [
     "createCsvDataSource({content})",
     (api) => api.createCsvDataSource({ name: "n", content: "a,b\n1,2\n" }),
   ],
+  [
+    "applyPipelineProposal",
+    (api) => api.applyPipelineProposal({} as Parameters<HelioApi["applyPipelineProposal"]>[0]),
+  ],
+  [
+    "applyCombinedProposal",
+    (api) => api.applyCombinedProposal({} as Parameters<HelioApi["applyCombinedProposal"]>[0]),
+  ],
 ];
 
 const defaultCalls: [string, Call][] = [
+  [
+    "applyProposal (dashboard-only apply)",
+    (api) => api.applyProposal({} as Parameters<HelioApi["applyProposal"]>[0]),
+  ],
   ["a plain read (listDataSources)", (api) => api.listDataSources()],
   [
     "uploadImage",
