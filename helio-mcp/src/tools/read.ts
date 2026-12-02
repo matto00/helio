@@ -107,7 +107,10 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "DataSource → Pipeline → DataType → Panel. Discriminated on `type`. Each entry's `tag` " +
         "(HEL-366, omitted when unset) is its free-form grouping key. Optional `tag` param " +
         "restricts to the caller's sources with an exact tag match — a preview of exactly what " +
-        "teardown_resources would discover for that tag, without deleting anything.",
+        "teardown_resources would discover for that tag, without deleting anything. A REST source " +
+        "carries `pagingWarning` ({reason, message, observedAt}) only while its last paged read stopped " +
+        "early (page_size_clamped or next_path_missing): its rows are then incomplete, and `message` " +
+        "says what to change.",
       inputSchema: {
         limit: z.number().int().positive().max(500).optional(),
         offset: z.number().int().nonnegative().optional(),
@@ -322,7 +325,8 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
       title: "Get workspace context",
       description:
         "One compact snapshot of the whole workspace: data sources (with their inferredSchema, " +
-        "name/type pairs), pipelines (with steps, per-step output columns, and their Outputs — " +
+        "name/type pairs; a REST source also carries `pagingWarning` when its last paged read stopped " +
+        "early, so its rows are incomplete), pipelines (with steps, per-step output columns, and their Outputs — " +
         "id/name/kind/nodeStepId/schema/placements — the panel-bindable surface a create_content_panel " +
         "or place_outputs call targets), dashboards, and the pipelineShapes catalog " +
         "(id/label/description/paramsSchema/outputRowCount/outputDescription for every registered " +

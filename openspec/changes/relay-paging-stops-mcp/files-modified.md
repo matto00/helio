@@ -1,0 +1,8 @@
+- `helio-mcp/src/types.ts` — PagingStop/PagingWarning/RunTruncationRecord types; truncation on run record; pagingWarning on DataSourceResponse
+- `helio-mcp/src/helioApi.ts` — RunOutcome.pagingStops (near :146) and runPipeline relay via private pagingStopFields (near :901); away from HEL-547's region
+- `helio-mcp/src/context.ts` — workspace context carries pagingWarning (full and concise)
+- `helio-mcp/src/tools/read.ts` — list_data_sources / get_workspace_context descriptions
+- `helio-mcp/src/tools/write.ts` — run_pipeline / create_rest_data_source descriptions
+- `helio-mcp/src/pagingRelay.test.ts` — fixture-driven relay, conformance and description tests
+- `openspec/changes/relay-paging-stops-mcp/red-run.txt` — red run recorded before implementation
+- `helio-mcp/src/pagingRelay.test.ts` — cycle 2: assert warned fixture carries pagingWarning (no vacuous pass), middle-position find-by-id, guard label
