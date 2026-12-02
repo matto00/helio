@@ -46,6 +46,8 @@ curl -s -X POST http://localhost:8080/api/tokens \
 | `HELIO_API_BASE_URL`        | no       | `http://localhost:8080` | Base URL of a running backend                                                                                          |
 | `HELIO_API_TIMEOUT_SECONDS` | no       | `30`                    | Per-request time limit, integer 1 to 300; four long calls use at least 120 (see [Request timeouts](#request-timeouts)) |
 
+`HELIO_API_BASE_URL` must be an absolute `http(s)` URL with no query, no fragment and no userinfo (a user name or password before `@`, not even an empty `@`); otherwise the server refuses to start, naming the variable and never its value. Put the secret in `HELIO_PAT`, not in the URL.
+
 ## Request timeouts
 
 Every request to the Helio backend is abandoned after a time limit. The limit is `HELIO_API_TIMEOUT_SECONDS` (integer 1 to 300, default 30), except for four calls that can legitimately run longer. Those get a floor of 120 seconds, and the limit is the larger of the configured value and 120: with the default they wait 120 s, with `HELIO_API_TIMEOUT_SECONDS=200` they wait 200 s.
@@ -154,6 +156,8 @@ server-initiated stream, which the MCP specification permits).
 | `HELIO_MCP_ALLOWED_REDIRECT_HOSTS` | no       | Comma list; unset = any https host. The deploy script defaults to `claude.ai,claude.com`.                                                   |
 
 Bad or missing values exit non-zero naming the variable, never its value. Local run: `npm run dev:http`.
+
+`HELIO_API_BASE_URL` must be an absolute `http(s)` URL with no query, no fragment and no userinfo (a user name or password before `@`, not even an empty `@`); otherwise the server refuses to start, naming the variable and never its value. The same rule applies here.
 
 ### Deploying (owner runs every step)
 
