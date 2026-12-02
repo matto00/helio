@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // HEL-1339 selftest for scripts/ci-sbt.sh, scripts/lib/ci-sbt-diag.sh and the die-path of scripts/e2e-backend.sh.
-// Needs a JDK (jcmd) and bash, nothing from node_modules: it runs in the CI backend job (shard 0, after setup-java),
+// Needs a JDK (jcmd) and bash, nothing from node_modules: it runs in the CI backend job (last matrix leg, after setup-java),
 // which has no setup-node. A stand-in SBT_CMD execs `java Hang.java` (sleeps on main) in a throwaway "backend" dir.
 // Process cleanup only ever signals the PIDs/PGIDs this test recorded or read from the scripts' own pgid file.
 // Scenarios live in scripts/ci-sbt-selftest/ (HEL-1425 split), run in the original (a)-(h) order, then (i) (HEL-1468).

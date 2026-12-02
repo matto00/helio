@@ -1,0 +1,62 @@
+# HEL-1926 task 2.1/3.2: prune equivalence (instrumented 05f5cf911 vs link-resolution rewrite), CI-shaped fixture
+# fixture: evidence/make-prune-fixture.py DIR 25000 (cas 1599, ac 19488, 27501 links incl. relative, chained, non-CAS and a CAS-named file outside v2/cas)
+
+## report mode, byte-compare of the keep / cas_drop / ac_drop lists (PRUNE_SBT_CAS_DUMP_DIR)
+-- old (05f5cf911):
+  cas: total=1599 kept=1562 dropped=37 dangling_links=0 size_kb before=6588 after=6588
+  ac:  total=19488 kept=19478 dropped=10 size_kb before=80308 after=80308
+  phases_ms: size_before=34ms link_resolve=47579ms cas_list=13ms ac_scan=211ms delete=1ms size_after=36ms
+  seconds=48
+-- new (rewrite):
+  cas: total=1599 kept=1562 dropped=37 dangling_links=0 size_kb before=6584 after=6584
+  ac:  total=19488 kept=19478 dropped=10 size_kb before=80308 after=80308
+  phases_ms: size_before=33ms link_resolve=546ms cas_list=14ms ac_scan=212ms delete=2ms size_after=32ms
+  seconds=1
+keep: byte-identical (1562 lines)
+cas_drop: byte-identical (37 lines)
+ac_drop: byte-identical (10 lines)
+
+## prune mode: remaining files after prune are identical
+  cas: total=1599 kept=1562 dropped=37 dangling_links=0 size_kb before=6588 after=6440
+  ac:  total=19488 kept=19478 dropped=10 size_kb before=80308 after=80268
+  seconds=48
+  cas: total=1599 kept=1562 dropped=37 dangling_links=0 size_kb before=6584 after=6436
+  ac:  total=19488 kept=19478 dropped=10 size_kb before=80308 after=80268
+  seconds=0
+v2/cas remaining: identical (1562 files)
+v2/ac remaining: identical (19478 files)
+
+## real local cache (~/.cache/sbt, 23k cas / 49k ac) with this worktree's compile output (59 links), report mode
+keep identical
+cas_drop identical
+ac_drop identical
+
+## Task 3.2 mutation (selftest fixture: link to a sha256-named file OUTSIDE v2/cas)
+-- shipped script:
+ok   CAS-named link outside v2/cas: prune exits 0
+ok   CAS-named link outside v2/cas does not keep the same-named blob
+all prune-sbt-cas checks passed
+-- mutant (CAS-dirname check dropped: keep by basename only):
+FAIL CAS-named link outside v2/cas does not keep the same-named blob -- sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-3,sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+1 check(s) failed
+-- the pre-existing selftest alone did NOT catch it (design skeptic note): elsewhere.txt fails the name filter anyway; the new case is what goes red.
+-- restored:
+all prune-sbt-cas checks passed
+
+## Cycle 2 (evaluation-1 CR1/CR2): fail closed on find errors; prefix via ENVIRON
+-- fresh fixture, report mode, new line vs the old (05f5cf911) dumps above:
+  cas: total=1599 kept=1562 dropped=37 dangling_links=0 size_kb before=6588 after=6588
+  ac:  total=19488 kept=19478 dropped=10 size_kb before=80308 after=80308
+  phases_ms: size_before=33ms link_resolve=631ms cas_list=13ms ac_scan=216ms delete=1ms size_after=35ms
+keep: byte-identical (1562 lines)
+cas_drop: byte-identical (37 lines)
+ac_drop: byte-identical (10 lines)
+-- selftest case 'unreadable OUT_DIR subdirectory' (only link to a CAS blob in a chmod 000 dir; skipped as root):
+   RED against the cycle-1 line (33ba21433):
+FAIL unreadable OUT_DIR subdirectory: prune exits non-zero -- status 0
+FAIL unreadable OUT_DIR subdirectory: nothing deleted -- sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+2 check(s) failed
+   GREEN after the fix:
+ok   unreadable OUT_DIR subdirectory: prune exits non-zero
+ok   unreadable OUT_DIR subdirectory: nothing deleted
+all prune-sbt-cas checks passed

@@ -1,0 +1,35 @@
+# HEL-1926 D4 packing check (runs 46770882519, 46763125663, 46728151741; fresh reports only: testsuite timestamp inside the leg's Compile-and-test window)
+# Result: measured per-shard JUnit spread 35-53% (shards 0 and 3 heavy in all three runs) vs 0.2% predicted -> past the 10% threshold -> weights regenerated (backend/project/test-suite-weights.tsv, 775 -> 830 suites, mean of those 3 runs).
+
+## measured vs predicted (current tsv, before regeneration): shard-packing.py
+run 46770882519
+  shard 0: suites=207 measured=  728.7s predicted=  653.0s step_wall=440s
+  shard 1: suites=206 measured=  455.8s predicted=  652.0s step_wall=290s
+  shard 2: suites=207 measured=  568.9s predicted=  652.0s step_wall=415s
+  shard 3: suites=209 measured=  719.6s predicted=  653.0s step_wall=460s
+  spread (max-min)/mean: measured=44.1% predicted=0.2%
+run 46763125663
+  shard 0: suites=207 measured=  795.8s predicted=  653.0s step_wall=476s
+  shard 1: suites=206 measured=  533.0s predicted=  652.0s step_wall=420s
+  shard 2: suites=207 measured=  455.3s predicted=  652.0s step_wall=295s
+  shard 3: suites=209 measured=  797.5s predicted=  653.0s step_wall=491s
+  spread (max-min)/mean: measured=53.0% predicted=0.2%
+run 46728151741
+  shard 0: suites=206 measured=  659.9s predicted=  654.0s step_wall=371s
+  shard 1: suites=205 measured=  465.6s predicted=  653.0s step_wall=346s
+  shard 2: suites=206 measured=  474.3s predicted=  653.0s step_wall=291s
+  shard 3: suites=208 measured=  636.1s predicted=  654.0s step_wall=371s
+  spread (max-min)/mean: measured=34.8% predicted=0.2%
+
+## hold-out evaluation, current-tsv LPT vs regenerated LPT under a held-out run's measured times: shard-regen-eval.py
+held-out run 46770882519 (weights from 46763125663 46728151741)
+  current tsv LPT : loads=[720, 521, 553, 679] spread=32.1% max=720s
+  regenerated LPT : loads=[635, 550, 643, 645] spread=15.4% max=645s
+held-out run 46763125663 (weights from 46770882519 46728151741)
+  current tsv LPT : loads=[726, 543, 532, 779] spread=38.3% max=779s
+  regenerated LPT : loads=[662, 672, 640, 608] spread=10.0% max=672s
+held-out run 46728151741 (weights from 46770882519 46763125663)
+  current tsv LPT : loads=[653, 477, 461, 645] spread=34.5% max=653s
+  regenerated LPT : loads=[563, 527, 573, 573] spread=8.2% max=573s
+
+## shard assignment after regeneration still an exact partition (TestShards verifies before any test): sbt 'show Test/testGrouping' with HELIO_TEST_SHARD_INDEX=0 and 3, HELIO_TEST_SHARD_COUNT=4: exit 0 both

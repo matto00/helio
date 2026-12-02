@@ -1,0 +1,27 @@
+# HEL-1926 after-timings: PR #1328 run 46792495398 (sha 5af2a7c73, pull_request, attempt 1), job timeout 960 s
+# Extracted with evidence/extract-backend-timings.py; prune lines from the job logs (gh api .../actions/jobs/<id>/logs).
+
+run=46792495398 sha=5af2a7c73 ev=pull_request att=1 backend (0)  concl=success total=424s pre=50s test=362s post=12s slow=[]
+run=46792495398 sha=5af2a7c73 ev=pull_request att=1 backend (1)  concl=success total=382s pre=43s test=327s post=12s slow=[]
+run=46792495398 sha=5af2a7c73 ev=pull_request att=1 backend (2)  concl=success total=472s pre=34s test=423s post=15s slow=[]
+run=46792495398 sha=5af2a7c73 ev=pull_request att=1 backend (3)  concl=success total=434s pre=84s test=337s post=13s slow=[Selftest sbt hang diagnostics (last leg)=44s(success)]
+
+## Canary prune (PR canary step, same input on every leg: cas total=1628 kept=1591 dropped=37, ac total=20165 kept=20155 dropped=10)
+shard 0: step 3 s  seconds=2  phases_ms: size_before=65 link_resolve=1610 cas_list=159 ac_scan=434 delete=202 size_after=61
+shard 1: step 3 s  seconds=2  phases_ms: size_before=73 link_resolve=1374 cas_list=24  ac_scan=299 delete=31  size_after=62
+shard 2: step 3 s  seconds=3  phases_ms: size_before=79 link_resolve=1629 cas_list=32  ac_scan=384 delete=34  size_after=71
+shard 3: step 2 s  seconds=1  phases_ms: size_before=51 link_resolve=764  cas_list=22  ac_scan=239 delete=29  size_after=48
+Before (design/before-timings.txt): 107-183 s per PR leg, with the old per-link fork loop.
+
+## Headroom against 960 s (this run) and D3 checks
+shard 0: 960-424 = 536 s    shard 1: 960-382 = 578 s    shard 2: 960-472 = 488 s    shard 3: 960-434 = 526 s
+D3 prune budget (<= 45 s on every leg): PASS (max 3 s).  D3 headroom (>= 150 s on every leg): PASS (min 488 s).
+Projected worst case (design D3, test step 653 s): selftest leg ~ pre 84 -> measured pre incl. prune ~3 s + selftest 44 s => 48 + 44 + 653 + 15 ~ 760 s, i.e. ~200 s under 960 s.
+Not measured here: the main-only prune + saves on shard 0 (needs a main push); the prune is the same script on the same input shape, so ~3 s is expected.
+
+## Before (PR runs, 6 runs, distinct executions) vs after, per leg (s)
+         before total   before pre   before test   before post   after total  after pre  after test  after post  after prune  link_resolve ms
+shard 0  544-914        184-265      351-649       9-16          424          50         362         12          2            1610
+shard 1  521-748        139-215      372-520       10-14         382          43         327         12          2            1374
+shard 2  607-827        177-226      417-596       13-17         472          34         423         15          3            1629
+shard 3  584-791        164-212      396-570       12-18         434          84         337         13          1            764

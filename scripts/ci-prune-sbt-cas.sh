@@ -23,6 +23,14 @@ out="${OUT_DIR:-$repo/backend/target/out}"
 cas="$cache/v2/cas"
 ac="$cache/v2/ac"
 start=$SECONDS
+# HEL-1926: per-phase wall time (ms) in the summary, so the PR canary reports where the time goes on the real runner.
+phases=""
+lap_prev=${EPOCHREALTIME/./}
+lap() {
+  local now=${EPOCHREALTIME/./}
+  phases="$phases $1=$(((now - lap_prev) / 1000))ms"
+  lap_prev=$now
+}
 
 [ -d "$cas" ] || { echo "prune-sbt-cas: no CAS at $cas -- nothing to do"; exit 0; }
 [ -d "$out" ] || { echo "prune-sbt-cas: no compile output at $out -- refusing to prune" >&2; exit 1; }
@@ -35,16 +43,20 @@ size() { du -sk "$1" 2>/dev/null | cut -f1; }
 cas_before=$(size "$cas")
 ac_before=0
 [ -n "$ac" ] && ac_before=$(size "$ac")
+lap size_before
 
 # 1. Blobs referenced by the compile output: absolute (or resolvable) symlinks pointing into the CAS.
 cas_real="$(readlink -f -- "$cas")"
-find "$out" -type l -print0 | while IFS= read -r -d '' l; do
-  t="$(readlink -f -- "$l" 2>/dev/null || true)"
-  # An if, not `[ ] && cmd`: a non-CAS link must be skipped, not leave the loop (and, via pipefail, the script) failing.
-  if [ -n "$t" ] && [ "$(dirname -- "$t")" = "$cas_real" ]; then
-    basename -- "$t"
-  fi
-done | sort -u >"$work/linked"
+# HEL-1926: one `readlink -f` process per batch of links (not three forks per link: ~51 s for 27k links, and the
+# whole 107-183 s of CI's prune). A link is kept when its resolved target sits directly inside the CAS: the target
+# starts with "<cas_real>/" and the rest is a plain file name with no further slash. Only readlink's per-link failure
+# is tolerated (the `|| true` lives INSIDE the sh -c, so an unresolvable link prints nothing); find's own errors, such
+# as an unreadable directory under OUT_DIR, stay fatal under pipefail, exactly like the per-link loop this replaced:
+# a link we could not see must never let its blob be pruned.
+find "$out" -type l -exec sh -c 'readlink -f -z -- "$@" || true' sh {} + | tr '\0' '\n' |
+  PREFIX="$cas_real/" awk 'index($0, ENVIRON["PREFIX"]) == 1 { n = substr($0, length(ENVIRON["PREFIX"]) + 1); if (n != "" && index(n, "/") == 0) print n }' |
+  sort -u >"$work/linked"
+lap link_resolve
 # Only well-formed names ever become deletion candidates or keep entries.
 grep -E '^sha256-[0-9a-f]+-[0-9]+$' "$work/linked" >"$work/keep" || true
 [ -s "$work/keep" ] || { echo "prune-sbt-cas: compile output references no CAS blob -- refusing to prune" >&2; exit 1; }
@@ -55,6 +67,7 @@ cas_total=$(wc -l <"$work/all")
 cas_drop=$(wc -l <"$work/cas_drop")
 # Dangling = linked but absent from the CAS (reported; a prune never makes it worse).
 dangling=$(comm -13 "$work/all" "$work/keep" | wc -l)
+lap cas_list
 
 # 2. ac entries: keep only if every blob they name (normalised sha256-<hex>/<size> -> sha256-<hex>-<size>) is kept.
 ac_total=0 ac_drop=0
@@ -66,17 +79,28 @@ if [ -n "$ac" ]; then
   awk 'NR==FNR { keep[$1]=1; next } !($2 in keep) { bad[$1]=1 } END { for (f in bad) print f }' \
     "$work/keep" "$work/ac_refs" | sort >"$work/ac_drop"
   ac_drop=$(wc -l <"$work/ac_drop")
+  lap ac_scan
+fi
+
+# HEL-1926: opt-in copy of the decision lists (never set in CI), for the old-vs-new equivalence proof.
+if [ -n "${PRUNE_SBT_CAS_DUMP_DIR:-}" ]; then
+  mkdir -p -- "$PRUNE_SBT_CAS_DUMP_DIR"
+  cp -- "$work/keep" "$work/cas_drop" "$PRUNE_SBT_CAS_DUMP_DIR/"
+  if [ -f "$work/ac_drop" ]; then cp -- "$work/ac_drop" "$PRUNE_SBT_CAS_DUMP_DIR/"; fi
 fi
 
 if [ "$mode" = prune ]; then
   (cd "$cas" && xargs -d '\n' -r rm -f -- <"$work/cas_drop")
   [ -n "$ac" ] && (cd "$ac" && xargs -d '\n' -r rm -f -- <"$work/ac_drop")
 fi
+lap delete
 
 cas_after=$(size "$cas")
 ac_after=0
 [ -n "$ac" ] && ac_after=$(size "$ac")
+lap size_after
 echo "prune-sbt-cas mode=$mode"
 echo "  cas: total=$cas_total kept=$((cas_total - cas_drop)) dropped=$cas_drop dangling_links=$dangling size_kb before=$cas_before after=$cas_after"
 echo "  ac:  total=$ac_total kept=$((ac_total - ac_drop)) dropped=$ac_drop size_kb before=$ac_before after=$ac_after"
+echo "  phases_ms:$phases"
 echo "  seconds=$((SECONDS - start))"
