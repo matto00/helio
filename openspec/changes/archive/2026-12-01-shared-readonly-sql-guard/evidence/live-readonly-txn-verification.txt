@@ -1,0 +1,169 @@
+HEL-547 round 5 layer 2: server-side read-only transaction proof, REAL JDBC drivers (pgjdbc 42.7.13, Connector/J 8.3.0) over UNIX SOCKETS (no TCP) against throwaway PostgreSQL 18.6 and MariaDB 13.0.2. Every lexer/split/nativeSQL guard is DISABLED in the harness (scratch/HEL-547/live2/java/LiveRO.java): it only replays the new execute JDBC sequence: setAutoCommit(false); setReadOnly(true); prepareStatement; executeQuery; rollback (mode ro) versus the old autocommit sequence (mode rw). Sockets: a Socket subclass over java.nio UnixDomainSocketAddress (UdsSocket/UdsPgFactory/UdsMyFactory).
+
+Servers: PostgreSQL postmaster PID 2837060 (stopped with pg_ctl stop -m fast), MariaDB mariadbd PID 2837856 (stopped with kill <exact PID>); kill -0 confirmed both gone. listen_addresses='' / --skip-networking; sockets and datadirs under scratch/HEL-547/live2. No shared or external DB.
+
+How read-only is enforced: pgjdbc setReadOnly(true) with autocommit off makes the driver send BEGIN READ ONLY (QueryExecutorImpl.java:3374); Connector/J setReadOnly(true) executes 'set session transaction read only' when readOnlyPropagatesToServer (default true) and the server is >= 5.6.5 (ConnectionImpl.java:2111-2117). CORRECTION (cycle 10): the Connector/J half is version-gated and is NOT in force against a MariaDB 10.x handshake string (5.5.5-10.x.y-MariaDB); see live-mariadb10-readonly.txt and SqlReadOnlyTxn, which now issues the statement itself on mysql. Proven below on a 13.x server by the server refusing writes with SQLSTATE 25006.
+
+================ READ-ONLY RUN (new sequence) ================
+##### BASELINE
+--- pg state
+victim
+f|
+--- mariadb state
+victim
+1
+GRANT USAGE ON *.* TO `other`@`%`
+0
+
+##### READ-ONLY TXN (new execute sequence), guards disabled
+ro | DO $$BEGIN EXECUTE 'CRE' || 'ATE TABLE p_do (x int)'; END$$
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute CREATE TABLE in a read-only transaction
+ro | GRANT SELECT ON victim TO other_role
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute GRANT in a read-only transaction
+ro | COPY (SELECT 1) TO '/home/matt/Development/helio/.concertino/scratch/HEL-547/live2/outfile/pg_copy.txt'
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+ro | SET search_path TO evil
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+ro | SELECT 1 AS a INTO p_into
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute SELECT INTO in a read-only transaction
+ro | SELECT 1 a<LONGS> INTO p_longs
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute SELECT INTO in a read-only transaction
+ro | SELECT '{}'::jsonb <LS>E'a\' ' INTO p_sur -- '
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute SELECT INTO in a read-only transaction
+ro | {oj DO $$BEGIN EXECUTE 'CRE' || 'ATE TABLE p_oj (x int)'; END$$}
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute CREATE TABLE in a read-only transaction
+ro | SELECT 1 AS x<NBSP>$a$ -- $a$ ; GRANT ALL ON TABLE victim TO other_role
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute GRANT in a read-only transaction
+ro | SELECT 1 AS x<TIMES>$a$ -- $a$ ; DO $b$BEGIN EXECUTE 'CRE' || 'ATE TABLE p_split (x int)'; END$b$
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute CREATE TABLE in a read-only transaction
+ro | SELECT nextval('seq_probe')
+    -> SQLException state=25006 code=0 msg=ERROR: cannot execute nextval() in a read-only transaction
+ro | SELECT 1 AS control
+    -> returned rows
+ro | RENAME TABLE victim TO victim2
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+ro | GRANT SELECT ON test.victim TO 'other'@'%'
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+ro | SET GLOBAL general_log = 1
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+ro | SELECT 1 INTO OUTFILE '/home/matt/Development/helio/.concertino/scratch/HEL-547/live2/outfile/my_out1.txt'
+    -> returned rows
+ro | SELECT 1 a<LONGS> INTO OUTFILE '/home/matt/Development/helio/.concertino/scratch/HEL-547/live2/outfile/my_out2.txt'
+    -> returned rows
+ro | {fn RENAME TABLE victim TO victim3}
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+ro | CREATE TABLE t_c (x int)
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+ro | DELETE FROM victim
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+ro | SELECT 1 INTO @v
+    -> returned rows
+ro | SELECT 1 AS control
+    -> returned rows
+
+##### STATE AFTER THE READ-ONLY RUN
+--- pg state
+victim
+f|
+my_out1.txt
+my_out2.txt
+pg_copy.txt
+--- mariadb state
+victim
+1
+GRANT USAGE ON *.* TO `other`@`%`
+0
+
+================ CONTRAST: no read-only transaction (old sequence) ================
+##### CONTRAST: same payloads, guards disabled, NO read-only transaction (autocommit on, the pre-layer-2 behaviour)
+rw | DO $$BEGIN EXECUTE 'CRE' || 'ATE TABLE p_do (x int)'; END$$
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | GRANT SELECT ON victim TO other_role
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | COPY (SELECT 1) TO '/home/matt/Development/helio/.concertino/scratch/HEL-547/live2/outfile/pg_copy.txt'
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | SET search_path TO evil
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | SELECT 1 AS a INTO p_into
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | SELECT 1 a<LONGS> INTO p_longs
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | SELECT '{}'::jsonb <LS>E'a\' ' INTO p_sur -- '
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | {oj DO $$BEGIN EXECUTE 'CRE' || 'ATE TABLE p_oj (x int)'; END$$}
+    -> SQLException state=02000 code=0 msg=No results were returned by the query.
+rw | SELECT 1 AS x<NBSP>$a$ -- $a$ ; GRANT ALL ON TABLE victim TO other_role
+    -> SQLException state=0100E code=0 msg=Multiple ResultSets were returned by the query.
+rw | SELECT 1 AS x<TIMES>$a$ -- $a$ ; DO $b$BEGIN EXECUTE 'CRE' || 'ATE TABLE p_split (x int)'; END$b$
+    -> SQLException state=0100E code=0 msg=Multiple ResultSets were returned by the query.
+rw | SELECT nextval('seq_probe')
+    -> returned rows
+rw | SELECT 1 AS control
+    -> returned rows
+rw | RENAME TABLE victim TO victim2
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+rw | GRANT SELECT ON test.victim TO 'other'@'%'
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+rw | SET GLOBAL general_log = 1
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+rw | SELECT 1 INTO OUTFILE '/home/matt/Development/helio/.concertino/scratch/HEL-547/live2/outfile/my_out1.txt'
+    -> returned rows
+rw | SELECT 1 a<LONGS> INTO OUTFILE '/home/matt/Development/helio/.concertino/scratch/HEL-547/live2/outfile/my_out2.txt'
+    -> returned rows
+rw | {fn RENAME TABLE victim TO victim3}
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+rw | CREATE TABLE t_c (x int)
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+rw | DELETE FROM victim
+    -> SQLException state=S1009 code=0 msg=Statement.executeQuery() cannot issue statements that do not produce result sets.
+rw | SELECT 1 INTO @v
+    -> returned rows
+rw | SELECT 1 AS control
+    -> returned rows
+
+##### STATE AFTER THE NO-READ-ONLY RUN
+--- pg state
+p_do
+p_into
+p_longs
+p_oj
+p_split
+p_sur
+victim
+t|1
+my_out1.txt
+my_out2.txt
+pg_copy.txt
+--- mariadb state
+victim
+1
+GRANT USAGE ON *.* TO `other`@`%`
+0
+
+================ MariaDB: side-effecting functions through a SELECT ================
+##### mariadb extra payloads (side-effecting functions)
+--- before: rows=1
+ro | SELECT wr()
+    -> SQLException state=42000 code=1305 msg=FUNCTION test.wr does not exist
+ro | SELECT NEXTVAL(seq_probe)
+    -> SQLException state=25006 code=1792 msg=Cannot execute statement in a READ ONLY transaction
+--- after READ-ONLY run: rows=1 ; seq lastval: 1
+rw | SELECT wr()
+    -> SQLException state=42000 code=1305 msg=FUNCTION test.wr does not exist
+rw | SELECT NEXTVAL(seq_probe)
+    -> returned rows
+--- after NO-read-only run: rows=1 ; seq: 1001
+##### mariadb: a SELECT calling a writing stored function (the DML-through-SELECT shape that Connector/J's own client-side check lets through)
+--- before: rows=1
+ro | SELECT wr()
+    -> SQLException state=25006 code=1792 msg=Cannot execute statement in a READ ONLY transaction
+--- after READ-ONLY run: rows=1
+rw | SELECT wr()
+    -> returned rows
+--- after NO-read-only run: rows=2
+
+================ READING THE RESULTS (what the read-only transaction does and does NOT cover) ================
+PostgreSQL, guards disabled: with the read-only transaction EVERY reproduced write-through is refused by the server with SQLSTATE 25006 and leaves nothing behind: DO creating a table, GRANT, SELECT INTO (plain, the U+017F look-alike alias, the lone-surrogate E-string form), the {oj DO} rewrite, both pgjdbc split payloads (GRANT and DO), and nextval(). The contrast run (no read-only transaction) created p_do, p_into, p_longs, p_oj, p_split, p_sur, granted SELECT to other_role and advanced the sequence.
+NOT stopped by a PostgreSQL read-only transaction (verified): COPY (SELECT 1) TO '<file>' (pg_copy.txt was written in the read-only run too) and session-local SET. The lexer guard's leading-keyword denylist (COPY, SET) is therefore the only layer for these; a server role without pg_write_server_files / superuser is the least-privilege answer.
+MariaDB, guards disabled: DDL/DML/GRANT/SET GLOBAL (RENAME TABLE, GRANT, CREATE TABLE, DELETE, {fn RENAME ...}) never reached the server in EITHER mode: Connector/J's executeQuery refuses a non-result-set statement itself (S1009), so the table, grants and general_log were unchanged in both runs. The statements that DO pass the driver's own check are SELECT-shaped, and the read-only transaction refuses the writing ones: SELECT NEXTVAL(seq) and SELECT wr() (a stored function that INSERTs) fail with 1792 / SQLSTATE 25006 in the read-only run and succeeded (sequence advanced 1->1001, row inserted) in the contrast run.
+NOT stopped by a MariaDB read-only transaction (verified): SELECT ... INTO OUTFILE (my_out1.txt, and the U+017F look-alike form my_out2.txt were written in the read-only run) and SELECT ... INTO @v (session variable only). The lexer guard's INTO rule is the only layer for OUTFILE/DUMPFILE; secure_file_priv / no FILE privilege is the least-privilege answer.

@@ -1233,6 +1233,55 @@ class DataSourceRoutesSpec
     }
   }
 
+  // HEL-547 task 3.6: create / infer / test all run the shared read-only guard before any connection. Each case pairs a
+  // guard-rejected query with an UNREACHABLE port: a connection attempt would be a 502 (infer) / 200 ok=false (test) /
+  // 400 only via the guard, so a 400 carrying the guard's message proves it short-circuited before connecting.
+  "POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547)" should {
+
+    val stackedMessage = "Query must be a single statement: statements separated by ';' are not permitted"
+    val intoMessage    = "Query must be read-only: SELECT ... INTO and other INTO clauses are not permitted"
+
+    def sqlConfigJson(query: String): String =
+      s"""{"dialect": "postgresql", "host": "localhost", "port": 1, "database": "postgres",
+         |"user": "postgres", "password": "postgres", "query": "$query"}""".stripMargin
+
+    val cases = Seq(
+      "a stacked query"                     -> ("SELECT 1; SELECT 2", stackedMessage),
+      "a comment-hidden stacked statement"  -> ("SELECT 1 /* x */ ; SELECT 2", stackedMessage),
+      "a SELECT ... INTO"                   -> ("SELECT 1 AS a INTO t", intoMessage)
+    )
+
+    for ((label, (query, message)) <- cases) {
+      s"create: return 400 with the guard message for $label" in {
+        Post(
+          "/api/sources",
+          HttpEntity(ContentTypes.`application/json`, s"""{"name": "guarded", "type": "sql", "config": ${sqlConfigJson(query)}}""")
+        ) ~> routes() ~> check {
+          status shouldBe StatusCodes.BadRequest
+          responseAs[ErrorResponse].message shouldBe message
+        }
+      }
+      s"infer: return 400 with the guard message for $label" in {
+        Post(
+          "/api/sources/infer",
+          HttpEntity(ContentTypes.`application/json`, s"""{"type": "sql", "config": ${sqlConfigJson(query)}}""")
+        ) ~> routes() ~> check {
+          status shouldBe StatusCodes.BadRequest
+          responseAs[ErrorResponse].message shouldBe message
+        }
+      }
+      s"test: return 400 with the guard message for $label" in {
+        Post(
+          "/api/sources/test",
+          HttpEntity(ContentTypes.`application/json`, s"""{"type": "sql", "config": ${sqlConfigJson(query)}}""")
+        ) ~> routes() ~> check {
+          status shouldBe StatusCodes.BadRequest
+          responseAs[ErrorResponse].message shouldBe message
+        }
+      }
+    }
+  }
+
   // HEL-480: connection-test endpoint. `SqlConnectorDriver.testConnection`/
   // `RestApiConnectorDriver.testConnection` are exercised for real here (not via
   // `fetchOverride`, which only affects `fetch`/`inferSchema`) — SQL tests hit

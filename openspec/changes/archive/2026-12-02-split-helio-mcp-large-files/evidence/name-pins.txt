@@ -1,0 +1,28 @@
+## helioApi.ts
+helio-mcp/src/apiTypes/pipelines.ts:31:/** Structural copy of the schema's `TruncatedReadResponse` (types.ts must not import helioApi.ts). */
+backend/src/test/scala/com/helio/services/assistant/CredentialSurfaceEnumerationSpec.scala:84:      "helio-mcp/src/helioApi.ts"                          -> "type-references ConnectorSummary, which has
+## types.ts
+helio-mcp/src/apiTypes/pipelines.ts:31:/** Structural copy of the schema's `TruncatedReadResponse` (types.ts must not import helioApi.ts). */
+backend/src/test/scala/com/helio/services/assistant/CredentialSurfaceEnumerationSpec.scala:83:      "helio-mcp/src/types.ts"                             -> "type-references ConnectorSummary, which has
+## tools/write.ts
+helio-mcp/src/tools/csvDataSourceSchema.test.ts:43:describe("create_csv_data_source tool description (write.ts source text)", () => {
+helio-mcp/src/tools/csvDataSourceSchema.test.ts:44:  const writeTsPath = join(__dirname, "write.ts");
+helio-mcp/src/tools/chartTypeDescriptions.test.ts:47:  const source = readFileSync(resolve(__dirname, "write.ts"), "utf8");
+backend/src/test/scala/com/helio/services/assistant/CredentialSurfaceEnumerationSpec.scala:87:      "helio-mcp/src/tools/write.ts"                       -> "references the rejectCredentialField guard"
+## context.ts
+helio-mcp/src/contextRequestBudget.test.ts:33:/** The documented in-flight cap (context.ts `MAX_IN_FLIGHT`). */
+scripts/check-node-root-encoding.ts.selftest.mjs:56:const CTX = "helio-mcp/src/context.ts";
+scripts/check-node-root-encoding.ts.selftest.mjs:62:  check("(d) real context.ts is clean", scanTextForViolations(CTX, ctxText), []);
+scripts/check-node-root-encoding.ts.selftest.mjs:70:  check("(d) line-shifted context.ts stays green", scanTextForViolations(CTX, shifted), []);
+scripts/check-node-root-encoding.ts.mjs:80:    file: "helio-mcp/src/context.ts",
+backend/src/test/scala/com/helio/services/assistant/CredentialSurfaceEnumerationSpec.scala:85:      "helio-mcp/src/context.ts"                           -> "type-references ConnectorSummary, which has
+## contextBudgetFixture.ts
+helio-mcp/src/requestPathGuard.test.ts:28:    if (name === "contextBudgetFixture.ts") return [];
+## tools/outputs.ts
+## oauth/provider.ts
+## verify.ts
+helio-mcp/scripts/isolatedRun.ts:42:  /** `helio-mcp/` root (holds `scripts/verify.ts`, `dist/`). */
+helio-mcp/scripts/isolatedRun.ts:305:    const child = spawn(join(mcpRoot, "node_modules", ".bin", "tsx"), ["scripts/verify.ts"], {
+helio-mcp/scripts/verifyPayloads.test.ts:94:describe("verify.ts write payloads vs the registered tool input schemas", () => {
+helio-mcp/scripts/verifyPayloads.test.ts:111:describe("verify.ts only makes write calls that have a checked payload", () => {
+helio-mcp/scripts/verifyPayloads.test.ts:112:  const verifySource = readFileSync(join(__dirname, "verify.ts"), "utf8");

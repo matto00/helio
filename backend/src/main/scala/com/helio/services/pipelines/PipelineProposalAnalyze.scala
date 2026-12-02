@@ -6,7 +6,7 @@ import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputReque
 import com.helio.api.protocols.sources.{RestApiConfigPayload, SqlSourceConfigPayload}
 import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, DataSourceKind, EphemeralRestConfig, InferredSchema, OutputKind, PipelineStepKind}
 import com.helio.domain.engine.{AnalyzeSchemaWarnings, PipelineAnalyzeService, SchemaField}
-import com.helio.domain.connectors.{ConnectorResolveContext, RestApiConnectorDriver, SqlConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestApiConnectorDriver, SqlConnectorDriver}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import spray.json._
 
@@ -269,7 +269,7 @@ private[pipelines] final class PipelineProposalAnalyze(
             Future.successful(Left(ServiceError.BadRequest("inline 'sql' source requires a 'config' object")))
           case Some(payload) =>
             val domainConfig = SqlSourceConfigPayload.toDomain(payload)
-            SqlConnectorDriver.checkQuery(domainConfig.query).flatMap(_ => SqlConnectorDriver.validateConfigShape(domainConfig)) match {
+            ReadOnlySqlGuard.check(domainConfig.query, domainConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(domainConfig)) match {
               case Left(err) =>
                 Future.successful(Left(ServiceError.BadRequest(err)))
               case Right(_) =>

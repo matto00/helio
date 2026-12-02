@@ -1,0 +1,30 @@
+# HEL-1945 split notes (executor)
+
+## Added 'export' (import/export-line edits; skeptic-design-2 note 3). Every item is moved code made importable by its sibling:
+- context.ts: export on buildOutputSummariesByPipeline (design D6; the only growth of a facade's export set; function stays in context.ts)
+- contextBuild.ts: none (buildConnectors, fetchAllOutputs moved WITH their sole caller; fetchPlacements stays private in context.ts)
+- contextPipelineDetails.ts: export on fetchContextDetails, warnContextDetailsFallback, fetchContextAnalyze, warnContextAnalyzeFallback, mapAnalyzedSteps
+- contextBudget.ts: export on PLACEHOLDER_TRUNCATION, CONCISE_OMITTED_DETAIL_KINDS (coreSize stays private: only applyBudget uses it)
+- oauth/providerSeals.ts: export on ClientSeal, AccessSeal, RefreshSeal, REVOKED_MESSAGE, newJti, comparableResource (module-private at base; NOT re-exported from provider.ts)
+- contextBudgetFixtureData.ts: export on pid, branched, placedWith, outputId, stepsFor, historyFor (private at base; NOT re-exported from contextBudgetFixture.ts)
+- scripts/verifySupport.ts: export on callToolRetrying, section, hasContent, textOf, parse, isErrorOf, type ToolCallResult (module-private at base; verify.ts imports them)
+- tools/writeResult.ts: export on jsonResult, guarded (module-private at base)
+- helioApi/types.ts: export on RawCreateSourceResponse (module-private at base; NOT re-exported from helioApi.ts)
+
+## Placement choices (skeptic-design-2 notes 4, 5, 6)
+- Real ranges were measured per file from the tree, not taken from the design's estimates (context.ts: buildWorkspaceContext decl at 604 with doc from 590; panelCount 576-588).
+- update_panel doc comment (write.ts 774-779, 'update_panel (HEL-627) is the general edit-in-place sibling of update_panel_appearance above ...'): kept VERBATIM inline in write.ts, directly above the registerWriteEditTools(server, api) call whose first registration is update_panel. It stays in the 751-779 inline block with update_panel_appearance, as design D5 specifies.
+- RawCreateSourceResponse (helioApi.ts:108) has two users (createRestDataSource in helioApi.ts, createSqlDataSource in helioApi/sources.ts), so it lives in helioApi/types.ts (exported there for both; not re-exported by the facade, so HelioApi's public export set is unchanged).
+- CSV_LIKE_TYPES moved to helioApi/sources.ts (sole user listSourceObjects); DEFAULT_CHART_APPEARANCE + withCompleteChartAppearance moved to helioApi/panels.ts (sole user createContentPanel): one definition each.
+- The three trailing banner/removed-method comments inside the HelioApi class travel with the NEXT method (verbatim).
+- context.ts exports: the facade re-exports DEFAULT_BUDGET_BYTES/paginationTruncatedResources/applyBudget/WorkspaceContextTruncation (contextBudget), rankMemoryEntries/buildAgentContext (contextAgent), buildWorkspaceContext (contextBuild) via 'export ... from'; the one ESM cycle is context.ts <-> contextBuild.ts (function-only; proven in context-cycle.txt).
+
+## Module-level state (task 1.6) at head: each singleton still has exactly one definition
+- DEFAULT_BUDGET_BYTES (env read at load): contextBudget.ts only, re-exported by context.ts
+- HelioOAuthProvider.usedCodes (Map, instance field): provider.ts unchanged
+- CSV_LIKE_TYPES: helioApi/sources.ts; DEFAULT_CHART_APPEARANCE: helioApi/panels.ts; AGENT_PREFERENCES_EMPTY: contextAgent.ts; ZERO_ASSERTION_SUMMARY: contextBuild.ts; serverEntry/here: verify.ts
+- No jest.mock path touched (only httpApp.timeout.test.ts uses jest.mock, on ./httpClient.js, which is not split).
+
+## HelioApi method set (88 methods + constructor): equal old/new, no duplicates (89 names incl. constructor-excluded count check: old 89 == new 89)
+
+## Prototype/runtime note: HelioApi methods now live on ancestor prototypes; grep prototype|getOwnPropertyNames|spyOn(api in helio-mcp shows no reflection on HelioApi.prototype; all spyOn/instance uses resolve inherited methods (full jest suite green).

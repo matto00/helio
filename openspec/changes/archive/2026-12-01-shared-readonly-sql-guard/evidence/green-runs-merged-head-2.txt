@@ -1,0 +1,31 @@
+HEL-547 cycle 10 full gates on the merged head b703703b4 (origin/main 03dca957e merged in cleanly, no conflicts: HEL-1924/HEL-1932 overlaps auto-merged; verified by the green gates below).
+
+== backend sbt -J-Xmx3g testOnly shards, nice 19 ==
+-- m-domain
+[info] Suites: completed 171, aborted 0
+[info] Tests: succeeded 4104, failed 0, canceled 0, ignored 0, pending 0
+-- m-svc
+[info] Suites: completed 424, aborted 0
+[info] Tests: succeeded 4188, failed 0, canceled 5, ignored 0, pending 0
+-- m-api
+[info] Suites: completed 247, aborted 0
+[info] Tests: succeeded 3150, failed 0, canceled 0, ignored 0, pending 0
+(5 canceled = measurement-gated tests, HELIO_MEASURE=1)
+
+== other gates ==
+npm run lint exit=0
+npm run format:check exit=0
+npm run check:scala-quality exit=0
+npm run check:openspec exit=0
+npm run check:spec-structure exit=0
+npm run typecheck exit=0
+helio-mcp typecheck exit=0
+frontend npm ci exit=0
+
+== npm test (root jest incl. helio-mcp, then frontend; HELIO_JEST_MAX_WORKERS=3), exit=0 ==
+Test Suites: 93 passed, 93 total
+Tests:       1025 passed, 1025 total
+Test Suites: 960 passed, 960 total
+Tests:       11229 passed, 11229 total
+
+openspec validate of the change is not runnable here (the change is archived); check:openspec and check:spec-structure pass.

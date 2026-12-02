@@ -1,0 +1,1 @@
+EMPTY DIFF: surface-base.json == surface-head.json (cmp exit 0)

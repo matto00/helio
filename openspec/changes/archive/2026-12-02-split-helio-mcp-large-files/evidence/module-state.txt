@@ -1,0 +1,25 @@
+## src/types.ts
+## src/helioApi.ts
+117:const CSV_LIKE_TYPES = new Set(["csv", "static", "dataset"]);
+208:const DEFAULT_CHART_APPEARANCE: Record<string, unknown> = {
+## src/tools/write.ts
+## src/context.ts
+84:const AGENT_PREFERENCES_EMPTY: AgentPreferencesResponse = { extras: {} };
+93:const ZERO_ASSERTION_SUMMARY: AssertionSummaryResponse = {
+241:  const grouped = new Map<string, WorkspaceContextOutputSummary[]>();
+267:    return new Map(response.items.map((item) => [item.pipelineId, item]));
+298:    return new Map(
+325:  const warningsByStep = new Map<string, Array<{ code: string; message: string }>>();
+369:export const DEFAULT_BUDGET_BYTES: number = readDefaultBudgetBytes();
+371:const PLACEHOLDER_TRUNCATION: WorkspaceContextTruncation = {
+383:const CONCISE_OMITTED_DETAIL_KINDS: string[] = [
+583:  const ids = new Set<string>();
+636:        map: new Map<string, WorkspaceContextOutputSummary[]>(),
+720:            const outputIdsByStep = new Map<string, string[]>();
+## src/contextBudgetFixture.ts
+## scripts/verify.ts
+33:const here = dirname(fileURLToPath(import.meta.url));
+34:const serverEntry = resolve(here, "../dist/index.js");
+## src/tools/outputs.ts
+## src/oauth/provider.ts
+102:  private readonly usedCodes = new Map<string, number>();

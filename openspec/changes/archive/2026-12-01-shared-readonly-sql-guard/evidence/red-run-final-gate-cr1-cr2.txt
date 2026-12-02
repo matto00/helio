@@ -1,0 +1,14 @@
+HEL-547 final-gate CR1/CR2 RED run (ReadOnlySqlGuardSpec before the ASCII-only lexer fix)
+[info] - should [mysql] rejects --U+2003 hiding an INTO OUTFILE (mid-statement) *** FAILED ***
+[info] - should [mysql] rejects --U+2003 hiding an INTO OUTFILE (before FROM) *** FAILED ***
+[info] - should [mysql] rejects --U+3000 hiding an INTO OUTFILE (mid-statement) *** FAILED ***
+[info] - should [mysql] rejects --U+3000 hiding an INTO OUTFILE (before FROM) *** FAILED ***
+[info] - should [mysql] rejects --U+0085 hiding an INTO OUTFILE (mid-statement) *** FAILED ***
+[info] - should [mysql] rejects --U+0085 hiding an INTO OUTFILE (before FROM) *** FAILED ***
+[info] - should [mysql] rejects --U+1680 hiding an INTO OUTFILE (mid-statement) *** FAILED ***
+[info] - should [mysql] rejects --U+1680 hiding an INTO OUTFILE (before FROM) *** FAILED ***
+[info] - should [postgresql] keeps accepting a non-ASCII character as part of an alias (old accepts AND new accepts) *** FAILED ***
+[info] - should [mysql] keeps accepting a non-ASCII character as part of an alias (old accepts AND new accepts) *** FAILED ***
+[info] Tests: succeeded 332, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***
+[error] [hel1468-guard] ScalaTest reported 10 failed test(s), but sbt considered the run passed (sbt 2 can lose forked-test result events, HEL-1468). See the failing suite's header line and its `*** FAILED ***` lines earlier in this log.

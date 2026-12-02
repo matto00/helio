@@ -14,7 +14,11 @@ import type { HelioApi } from "../helioApi.js";
 import { HelioApiError } from "../httpClient.js";
 import { buildWorkspaceContext } from "../context.js";
 import type { ConnectorSummary } from "../types.js";
-import { CANONICAL_COLUMN_TYPES_LIST } from "./canonicalColumnTypes.js";
+import {
+  CANONICAL_COLUMN_TYPES_LIST,
+  INFERRED_SCHEMA_TYPES_NOTE,
+  INFERRED_SCHEMA_TYPES_NOTE_SELF,
+} from "./canonicalColumnTypes.js";
 
 /** Serialize any value as a single pretty-printed JSON text block. */
 function jsonResult(value: unknown): CallToolResult {
@@ -110,7 +114,8 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "teardown_resources would discover for that tag, without deleting anything. A REST source " +
         "carries `pagingWarning` ({reason, message, observedAt}) only while its last paged read stopped " +
         "early (page_size_clamped or next_path_missing): its rows are then incomplete, and `message` " +
-        "says what to change.",
+        "says what to change." +
+        INFERRED_SCHEMA_TYPES_NOTE,
       inputSchema: {
         limit: z.number().int().positive().max(500).optional(),
         offset: z.number().int().nonnegative().optional(),
@@ -316,7 +321,8 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "`default` is OMITTED when the field has no declared default (never `null`) — an " +
         "absent `default` and an explicit `null` default are different things. Call this before " +
         "append_dataset_rows/replace_dataset_rows/update_dataset_row if the column order isn't " +
-        "already known.",
+        "already known." +
+        INFERRED_SCHEMA_TYPES_NOTE_SELF,
       inputSchema: { dataSourceId: z.string().min(1) },
     },
     ({ dataSourceId }) => guarded(() => api.getDatasetSchema(dataSourceId)),
@@ -357,7 +363,8 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "carries `warnings` ({code, message}, omitted when none; kept in concise mode too): schema-only " +
         "NON-BLOCKING analyze hints that do not affect whether the pipeline can run — see analyze_pipeline. The omitted " +
         "per-step columns remain obtainable per-pipeline via analyze_pipeline. truncation.applied " +
-        "and truncation.omittedDetailKinds report whether/what was omitted.",
+        "and truncation.omittedDetailKinds report whether/what was omitted." +
+        INFERRED_SCHEMA_TYPES_NOTE,
       inputSchema: { concise: z.boolean().optional() },
     },
     ({ concise }) => guarded(() => buildWorkspaceContext(api, undefined, concise)),

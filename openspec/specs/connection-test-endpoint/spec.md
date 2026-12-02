@@ -13,13 +13,15 @@ running the full, expensive create-plus-fetch flow.
 `type = "sql"` and `RestApiConnectorDriver.testConnection` for `type = "rest_api"`, and respond
 `200 OK` with `{ "ok": true }` when the connector reports success or `{ "ok": false, "error": "<message>"
 }` when it reports failure. The endpoint SHALL NOT call `fetch`, `execute`, or otherwise run the
-connector's query/request beyond what `ConnectorDriver.testConnection` itself performs.
+connector's query/request beyond what `ConnectorDriver.testConnection` itself performs. For `type = "sql"`,
+`testConnection` SHALL run the shared read-only guard on the configured query and a `SELECT 1` probe, never the
+configured query.
 
 #### Scenario: SQL connection test succeeds
 - **WHEN** a client posts `{ "type": "sql", "config": { ...valid connection details... } }` to
   `/api/sources/test`
-- **THEN** the response is `200 OK` with body `{ "ok": true }` and no query from `config.query` was
-  executed against the database
+- **THEN** the response is `200 OK` with body `{ "ok": true }`, a `SELECT 1` probe ran on the connection, and no
+  query from `config.query` was executed against the database
 
 #### Scenario: SQL connection test fails
 - **WHEN** a client posts `{ "type": "sql", "config": { ...unreachable host or bad credentials... } }`

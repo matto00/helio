@@ -1,0 +1,22 @@
+HEL-547 task 3.5 / T1 pre-change proof: OLD SqlConnectorDriver.execute on embedded Postgres (base 35977bf25), sbt testOnly SqlStackedPreChangeProofSpec
+
+[info] SqlStackedPreChangeProofSpec:
+[info] the OLD SqlConnectorDriver.execute on embedded Postgres
+10:23:37.594 ERROR [scala-execution-context-global-42] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+org.postgresql.util.PSQLException: Multiple ResultSets were returned by the query.
+[info] - should fail (as 'SQL execution failed') for the stacked query: SELECT 1; SELECT 2
+[info]   + old execute result for [SELECT 1; SELECT 2] = Left(SQL execution failed) 
+10:23:37.608 ERROR [scala-execution-context-global-42] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+org.postgresql.util.PSQLException: No results were returned by the query.
+[info] - should fail (as 'SQL execution failed') for the stacked query: SET search_path = public; SELECT 1
+[info]   + old execute result for [SET search_path = public; SELECT 1] = Left(SQL execution failed) 
+10:23:37.612 ERROR [scala-execution-context-global-42] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+org.postgresql.util.PSQLException: Multiple ResultSets were returned by the query.
+[info] - should fail (as 'SQL execution failed') for the stacked query: SELECT 1; SET search_path = public
+[info]   + old execute result for [SELECT 1; SET search_path = public] = Left(SQL execution failed) 
+10:23:37.617 ERROR [scala-execution-context-global-42] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+org.postgresql.util.PSQLException: No results were returned by the query.
+[info] - should fail (as 'SQL execution failed') for the stacked query: SET search_path = public; SET search_path = public
+[info]   + old execute result for [SET search_path = public; SET search_path = public] = Left(SQL execution failed) 
+[info] - should succeed for the single statement SELECT 1 (control)
+[info] Tests: succeeded 5, failed 0, canceled 0, ignored 0, pending 0

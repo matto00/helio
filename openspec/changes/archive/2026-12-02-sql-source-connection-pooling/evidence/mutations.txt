@@ -1,0 +1,84 @@
+# HEL-534 mutation runs (task 3.1). Each mutant applied to one line of the implementation, then: sbt testOnly com.helio.domain.connectors.SqlConnectionPool* ; file restored from the git index afterwards.
+
+MUTANT a: skip the read-only begin (reused or not) 
+  red tests: 2
+    [info] - should run, in order, on borrow (no rollback when autocommit is on) and again on return, around the read-only transaction *** FAILED ***
+    [info] - should still refuse a write that bypasses the lexical guard on a reused connection *** FAILED ***
+MUTANT b: skip DISCARD ALL on borrow 
+  red tests: 3
+    [info] - should run, in order, on borrow (no rollback when autocommit is on) and again on return, around the read-only transaction *** FAILED ***
+    [info] - should clear a lock found on an idle connection when it is next borrowed (DISCARD ALL on borrow) *** FAILED ***
+    [info] - should close a connection whose reset fails on borrow, reconnect, and never send the query on the unreset connection *** FAILED ***
+MUTANT b2: skip the whole reset on return 
+  red tests: 4
+    [info] - should run, in order, on borrow (no rollback when autocommit is on) and again on return, around the read-only transaction *** FAILED ***
+    [info] - should leave an idle pooled connection holding no transaction and autocommit on *** FAILED ***
+    [info] - should release a session advisory lock as soon as the read returns, while the connection idles *** FAILED ***
+    [info] - should close, not keep, a connection whose reset on return fails *** FAILED ***
+MUTANT c: skip rollback of a mid-transaction connection 
+  red tests: 2
+    [info] - should run, in order, on borrow (no rollback when autocommit is on) and again on return, around the read-only transaction *** FAILED ***
+    [info] - should roll back a connection that was left mid-transaction before reusing it *** FAILED ***
+MUTANT c2: unconditional rollback in the reset (25P01 when autocommit is on) 
+  red tests: 8
+    [info] - should run, in order, on borrow (no rollback when autocommit is on) and again on return, around the read-only transaction *** FAILED ***
+    [info] - should clear a lock found on an idle connection when it is next borrowed (DISCARD ALL on borrow) *** FAILED ***
+    [info] - should keep and reuse the connection on an ordinary SQL error *** FAILED ***
+    [info] - should cap the number of pools, closing the least-recently-borrowed pool first *** FAILED ***
+    [info] - should run two consecutive reads on one physical connection *** FAILED ***
+    [info] - should reuse one REAL pgjdbc connection (same backend pid) when read through the connect chokepoint *** FAILED ***
+MUTANT d1: key by fingerprint only 
+  red tests: 8
+    [info] - should refuse a borrow whose host now resolves to a blocked address, close the pool and send no query *** FAILED ***
+    [info] - should cap the number of pools, closing the least-recently-borrowed pool first *** FAILED ***
+    [info] - should close a source's pool on evict *** FAILED ***
+    [info] - should reuse one REAL pgjdbc connection (same backend pid) when read through the connect chokepoint *** FAILED ***
+    [info] - should give two sources with byte-identical configs separate connections that are never handed across *** FAILED ***
+    [info] - should key by owner as well as source id *** FAILED ***
+MUTANT d2: key by source id only (no fingerprint check) 
+  red tests: 1
+    [info] - should close the old pool when the stored password changes and not reuse its connection *** FAILED ***
+MUTANT e: pool growth through DriverManager directly 
+  red tests: 1
+    [info] - should reuse one REAL pgjdbc connection (same backend pid) when read through the connect chokepoint *** FAILED ***
+MUTANT f: no per-borrow egress re-check 
+  red tests: 2
+    [info] - should refuse a borrow whose host now resolves to a blocked address, close the pool and send no query *** FAILED ***
+    [info] - should give a pooled read the same refusal message an unpooled read gets *** FAILED ***
+MUTANT g: no idle/lifetime expiry in takeIdle/sweep 
+  red tests: 2
+    [info] - should close a connection idle longer than the idle timeout and open a new one *** FAILED ***
+    [info] - should never keep a connection beyond its maximum lifetime, even when it is used often *** FAILED ***
+MUTANT g2: no lifetime check on return 
+  red tests: 0
+    NO RED (survived)
+MUTANT h: no maxPools cap 
+  red tests: 1
+    [info] - should cap the number of pools, closing the least-recently-borrowed pool first *** FAILED ***
+MUTANT i: reuse a connection whose reset failed 
+  red tests: 1
+    [info] - should close a connection whose reset fails on borrow, reconnect, and never send the query on the unreset connection *** FAILED ***
+MUTANT g2: no lifetime check on return 
+  red tests: 1
+    [info] - should close, not keep, a connection whose maximum lifetime ended while it was serving the read *** FAILED ***
+MUTANT j: pool the mysql dialect 
+  red tests: 1
+    [info] - should never pool a mysql-dialect source *** FAILED ***
+MUTANT k: keep a connection after 57014 
+  red tests: 1
+    [info] - should close the connection on SQLSTATE 57014 (query canceled), so a late cancel cannot hit a later read *** FAILED ***
+MUTANT l: keep a connection after class 08 
+  red tests: 1
+    [info] - should close the connection on SQLSTATE class 08 *** FAILED ***
+
+All 16 mutants (a b b2 c c2 d1 d2 e f g g2 h i j k l) were caught by at least one named test. g2 first SURVIVED (redundant with takeIdle expiry); the test 'close, not keep, a connection whose maximum lifetime ended while it was serving the read' was added and then turned it red. Restored tree re-run green below.
+
+# Cycle 2 (final-gate skeptic CR1 and note b)
+MUTANT m1: refreshSql back to the unpooled inferSchema (refresh-only) 
+  red tests: 2
+    [info] - should reuse one physical connection across two previews and two refreshes *** FAILED ***
+    [info] - should open a fresh connection and create no pool for infer, test-connection and create-time sampling *** FAILED ***
+MUTANT m2: poolFor before the egress re-check (old order) 
+  red tests: 1
+    [info] - should not evict another source's pool when a borrow is refused (re-check runs before the pool is looked up) *** FAILED ***
+Restored tree re-run: SqlConnectionPool* + SqlSourcePoolingServiceSpec: Tests: succeeded 36, failed 0.

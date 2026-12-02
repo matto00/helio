@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.domain.connectors.{ConnectorResolveContext, RestPagination, SqlConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestPagination, SqlConnectorDriver}
 import com.helio.domain.engine.{JsonFlattener, SchemaField}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, InferredFieldResponse, InferredSchemaResponse, PreviewSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest, SqlInferRequest, SqlSourceConfigPayload, TestConnectionResponse}
@@ -82,7 +82,7 @@ final class SourceService(
    *  design.md Decision 3); the connect-time guard remains the actual security boundary. */
   private[services] def validateSqlCreate(request: SqlCreateSourceRequest): Either[ServiceError, SqlSourceConfig] = {
     val sqlConfig = SqlSourceConfigPayload.toDomain(request.config)
-    SqlConnectorDriver.checkQuery(sqlConfig.query).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig))
+    ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig))
       .left.map(ServiceError.BadRequest(_))
       .flatMap(_ => SqlConnectorDriver.checkConfigEgress(sqlConfig, sqlResolveHost, sqlIsBlocked, failOnUnresolvable = false).left.map(ServiceError.BadRequest(_)))
       .map(_ => sqlConfig)
@@ -316,7 +316,7 @@ final class SourceService(
 
   def inferSql(request: SqlInferRequest): Future[Either[ServiceError, InferredSchemaResponse]] = {
     val sqlConfig = SqlSourceConfigPayload.toDomain(request.config)
-    SqlConnectorDriver.checkQuery(sqlConfig.query).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)) match {
+    ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)) match {
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
       case Right(_) =>
         SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map {
@@ -362,7 +362,7 @@ final class SourceService(
 
   def testSql(request: SqlInferRequest): Future[Either[ServiceError, TestConnectionResponse]] = {
     val sqlConfig = SqlSourceConfigPayload.toDomain(request.config)
-    SqlConnectorDriver.checkQuery(sqlConfig.query).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)) match {
+    ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)) match {
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
       case Right(_)  => ConnectionTest.run(SqlConnectorDriver, sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map(Right(_))
     }
@@ -430,7 +430,7 @@ final class SourceService(
     }
 
   private def refreshSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
-    SqlConnectorDriver.inferSchema(source.config, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).flatMap {
+    SqlConnectorDriver.inferSchemaPooled(source, sqlResolveHost, sqlIsBlocked).flatMap {
       case Left(err) =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
@@ -473,7 +473,7 @@ final class SourceService(
     }
 
   private def previewSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
-    SqlConnectorDriver.execute(source.config, maxRows = 10, sqlResolveHost, sqlIsBlocked).map {
+    SqlConnectorDriver.executePooled(source, maxRows = 10, sqlResolveHost, sqlIsBlocked).map {
       case Left(err) =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
