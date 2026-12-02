@@ -1,0 +1,5 @@
+# Red (cycle 2): new throttle-vs-maxWaitSeconds and saturated Retry-After tests against the cycle-1 RestRetry.scala
+[info] - should refuse a throttle wait that exceeds maxWaitSeconds before retrying, without sleeping *** FAILED ***
+[info] - should name a saturated Retry-After as the API sent it *** FAILED ***
+[info] Tests: succeeded 39, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***

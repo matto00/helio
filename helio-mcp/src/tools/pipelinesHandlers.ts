@@ -22,6 +22,7 @@
  * (`create_csv_data_source`) and pass its id via `sourceId`.
  */
 
+import type { RestRateLimitInput } from "../restSourceInputs.js";
 import type { HelioApi, StaticColumn } from "../helioApi.js";
 import type {
   OutputResponse,
@@ -54,7 +55,7 @@ export interface CreatePipelineSourceInput {
    *  `name` when omitted. */
   name?: string;
   /** Inline-source branch -- the per-`type` config payload: rest_api -> {connectorId, endpoint?,
-   *  method?, queryParams?, headers?, body?, bodyContentType?, rootSelector?, pagination?}; sql -> {dialect,
+   *  method?, queryParams?, headers?, body?, bodyContentType?, rootSelector?, pagination?, rateLimit?}; sql -> {dialect,
    *  host, port, database, user, password, query}; static -> {columns, rows}. */
   config?: Record<string, unknown>;
 }
@@ -95,6 +96,7 @@ async function resolveSource(
         bodyContentType: config.bodyContentType as string | undefined,
         rootSelector: config.rootSelector as string | undefined,
         pagination: config.pagination as RestPaginationInput | undefined,
+        rateLimit: config.rateLimit as RestRateLimitInput | undefined,
       });
       return { sourceDataSourceId: result.source.id, createdSourceId: result.source.id };
     }

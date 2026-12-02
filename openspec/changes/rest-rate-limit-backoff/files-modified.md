@@ -1,0 +1,43 @@
+- `backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala` — assistant tool schema text names `rateLimit`
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProposalProtocol.scala` — `ProposalRestApiConfig.rateLimit` carried to the payload
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceConfigCodec.scala` — `jsonFormat13` for the payload
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala` — payload field (jsonFormat13), `validateRateLimit`/`validateTuning`, toDomain/fromDomain
+- `backend/src/main/scala/com/helio/api/protocols/sources/DeniedPipelineResponse.scala` — new: moved out of DataSourceProtocol.scala
+- `backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala` — `retryTiming` ctor param; retrier wired into the paged and unpaged engine reads
+- `backend/src/main/scala/com/helio/domain/connectors/RestPagedFetch.scala` — injected monotonic clock and `timeLeft` as the issue function's 4th argument
+- `backend/src/main/scala/com/helio/domain/connectors/RestRateLimit.scala` — new: `rateLimit` config, parse/toJson, bounds, defaults
+- `backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala` — `issueOutcome` seam returning a body-free Retryable outcome
+- `backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala` — new: retry timing, Retry-After parsing, backoff maths, `RestRetrier` (retry + throttle)
+- `backend/src/main/scala/com/helio/domain/connectors/RestRootSelector.scala` — new: `toRowsEither` body moved out of the driver
+- `backend/src/main/scala/com/helio/domain/model/QueryParams.scala` — new: `QueryParams` moved out of model.scala
+- `backend/src/main/scala/com/helio/domain/model/model.scala` — `RestApiConfig.rateLimit`; `QueryParams` moved out
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineProposalAnalyze.scala` — analyze checks `rateLimit` via `ProposalRateLimit`
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineProposalService.scala` — validate checks `rateLimit` via `ProposalRateLimit`
+- `backend/src/main/scala/com/helio/services/pipelines/ProposalRateLimit.scala` — new: proposal `rateLimit` problem check
+- `backend/src/main/scala/com/helio/services/sources/RestEphemeral.scala` — new: bare-url infer/test carrier moved out of SourceService
+- `backend/src/main/scala/com/helio/services/sources/SourceService.scala` — bare-url create carries `rateLimit`; infer/test validate and drop it
+- `backend/src/test/scala/com/helio/api/protocols/pipelines/ProposalRestApiConfigSpec.scala` — rateLimit carry through the proposal config
+- `backend/src/test/scala/com/helio/api/protocols/sources/RestRateLimitConfigSpec.scala` — new: codec, payload and old-decoder tests
+- `backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverPaginationSpec.scala` — 429-on-page-3 now retries (fake timing)
+- `backend/src/test/scala/com/helio/domain/connectors/RestPagedFetchDeadlineSpec.scala` — 4-argument issue function
+- `backend/src/test/scala/com/helio/domain/connectors/RestPagingEarlyStopSpec.scala` — 4-argument issue function
+- `backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala` — new: real driver against a scripted stub
+- `backend/src/test/scala/com/helio/domain/connectors/RestRetrySpec.scala` — new: parse, delay maths and retrier unit tests
+- `backend/src/test/scala/com/helio/services/pipelines/ProposalRestRateLimitCarryoverSpec.scala` — new: persisted-config carry and 400 cases
+- `backend/src/test/scala/com/helio/services/pipelines/RestRateLimitPreviewSpec.scala` — new: step preview and run retry a 429 once
+- `backend/src/test/scala/com/helio/testsupport/FakeRetryTiming.scala` — new: fake clock, sleep and jitter
+- `backend/src/test/scala/com/helio/testsupport/PagingRunHarness.scala` — fake retry timing and `/ratelimited` stub
+- `helio-mcp/src/chartAppearance.ts` — new: chart appearance helper moved out of helioApi.ts
+- `helio-mcp/src/helioApi.ts` — `rateLimit` forward; chart appearance moved out
+- `helio-mcp/src/restSourceInputs.ts` — new: `RestPaginationInput` and `RestRateLimitInput` types
+- `helio-mcp/src/tools/jsonResult.ts` — new: `jsonResult` moved out of write.ts
+- `helio-mcp/src/tools/pipelinesHandlers.ts` — inline rest_api root forwards `rateLimit`
+- `helio-mcp/src/tools/restDataSourceSchema.ts` — strict `rateLimit` zod schema and tool description text
+- `helio-mcp/src/tools/restRateLimitSeam.test.ts` — new: zod and forwarding seam tests
+- `helio-mcp/src/tools/write.ts` — create_rest_data_source forwards `rateLimit`; description; `jsonResult` moved out
+- `helio-mcp/src/types.ts` — `rateLimit` in restConfig; `RestPaginationInput` moved out
+- `schemas/pipelines/create-pipeline-request.schema.json` — `RestRateLimit` def and field
+- `schemas/pipelines/pipeline-proposal.schema.json` — description names `rateLimit`
+- `schemas/sources/data-source.schema.json` — `RestRateLimit` def and field
+
+Evidence and review artifacts live under `openspec/changes/rest-rate-limit-backoff/` (excluded above).

@@ -20,6 +20,7 @@ import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
+import org.apache.pekko.http.scaladsl.model.headers.RawHeader
 import org.scalatest.{BeforeAndAfterAll, Suite}
 import slick.jdbc.{JdbcBackend, PostgresProfile}
 import spray.json._
@@ -28,7 +29,7 @@ import java.nio.file.Paths
 import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
 import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.jdk.CollectionConverters._
@@ -52,6 +53,11 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
   /** Flipped by a test to make `/toggle` stop clamping (the server fixed its page size). */
   protected val toggleClamps = new AtomicBoolean(true)
 
+  /** HEL-597: `/ratelimited` answers its first request with `429` + `Retry-After: 1`, then serves rows. The driver's retry
+   *  timing is fake, so the retry costs no real time. */
+  protected val limitedHits  = new AtomicInteger(0)
+  protected val retryClock   = new FakeRetryTiming
+
   protected val dummyUser = AuthenticatedUser(UserId("00000000-0000-0000-0000-000000000001"))
 
   protected def objs(ids: Seq[Int]): String = ids.map(i => s"""{"id":$i}""").mkString("[", ",", "]")
@@ -72,6 +78,9 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
       case "/clamp"     => jsonResponse(pageSlice(page, 2, 6))
       case "/toggle"    => jsonResponse(if (toggleClamps.get) pageSlice(page, 2, 6) else pageSlice(page, 4, 6))
       case "/probe404"  => if (page == 1) jsonResponse(pageSlice(1, 2, 6)) else HttpResponse(StatusCodes.NotFound)
+      case "/ratelimited" =>
+        if (limitedHits.getAndIncrement == 0) HttpResponse(StatusCodes.custom(429, "x"), headers = List(RawHeader("Retry-After", "1")))
+        else jsonResponse(objs(Seq(1, 2)))
       case "/fail"      => HttpResponse(StatusCodes.InternalServerError)
       case "/fits"      => jsonResponse(pageSlice(page, 4, 2))
       case "/final"     => jsonResponse(pageSlice(page, 2, 5))
@@ -105,7 +114,7 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
       override def decryptForUse(id: ConnectorCredentialId, ownerId: UserId): Future[Option[String]] = Future.successful(Some("sekret"))
     }
     val blocked = (host: String, addr: java.net.InetAddress) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
-    val driver  = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked)
+    val driver  = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing))
     service = new PipelineRunService(
       new PipelineRepository(ctx, dataSourceRepo), new PipelineStepRepository(ctx), dataSourceRepo, new PipelineRunRepository(ctx),
       new PipelineRunCache(), registry = null, new LocalFileSystem(Paths.get("/")), connector = driver,

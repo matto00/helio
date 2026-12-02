@@ -1,0 +1,21 @@
+# Mutation M8: a retryable response's body is read and echoed into the exhausted message (two production files)
+# in backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala (issueOutcome, retryable branch)
+# replaced: response.discardEntityBytes()
+#           Future.successful(PageOutcome.Retryable(code, PageOutcome.retryAfterOf(response)))
+# with:     RestResponseReads.errorText(response, code).map { t => RestRetry.lastBody = t; PageOutcome.Retryable(code, PageOutcome.retryAfterOf(response)) }
+# in backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala
+# added:    @volatile var lastBody: String = ""   (in object RestRetry)
+# replaced: Future.successful(Left(s"HTTP $code: $what after $times"))
+# with:     Future.successful(Left(s"HTTP $code: $what after $times: ${RestRetry.lastBody}"))
+# specs: RestRetrySpec RestRateLimitRetrySpec
+[info] - should fail with the curated text after exactly 1 + maxRetries requests, never echoing the body *** FAILED ***
+[info] - should be retried when retryOn503 is set, and fail curated when it never recovers *** FAILED ***
+[info] - should name the page when its retries are exhausted *** FAILED ***
+[info] - should stop after maxRetries with the curated text and never read a body *** FAILED ***
+[info] Tests: succeeded 35, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] 	com.helio.domain.connectors.RestRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

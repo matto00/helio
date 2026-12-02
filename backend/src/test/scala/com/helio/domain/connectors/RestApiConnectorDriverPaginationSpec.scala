@@ -4,6 +4,7 @@ import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testkit.HelioRouteTest
+import com.helio.testsupport.FakeRetryTiming
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.Http
@@ -107,7 +108,9 @@ class RestApiConnectorDriverPaginationSpec extends AnyWordSpec with Matchers wit
   private lazy val repo: ConnectorRepository = new ConnectorRepository(null, null) {
     override def findByIdInternal(id: ConnectorId): Future[Option[Connector]] = Future.successful(Some(connector))
   }
-  private lazy val driver = new RestApiConnectorDriver(connectorRepoOpt = Some(repo), resolveHost = resolveHost, isBlocked = isBlocked)
+  // HEL-597: a 429 now backs off, so this spec's driver sleeps on a fake clock instead of for real.
+  private val retryClock = new FakeRetryTiming
+  private lazy val driver = new RestApiConnectorDriver(connectorRepoOpt = Some(repo), resolveHost = resolveHost, isBlocked = isBlocked, retryTiming = Some(retryClock.timing))
   private def driverWithBudget(budget: FiniteDuration) =
     new RestApiConnectorDriver(connectorRepoOpt = Some(repo), resolveHost = resolveHost, isBlocked = isBlocked, pagingTotalTimeout = budget)
 
@@ -210,11 +213,11 @@ class RestApiConnectorDriverPaginationSpec extends AnyWordSpec with Matchers wit
       val result = run(config("/fail500", Some(RestPagination.Link()), Vector("p" -> "1")))
       result shouldBe Left("Page 2: HTTP 500: boom")
     }
-    "fail the whole fetch naming page 3 on a 429 and never retry" in {
+    "fail the whole fetch naming page 3 on a 429 that never clears, after the configured retries (HEL-597)" in {
       cleanLog()
       val result = run(config("/fail429", Some(RestPagination.Link()), Vector("p" -> "1")))
-      result shouldBe Left("Page 3: HTTP 429: slow down")
-      requests should have size 3
+      result shouldBe Left("Page 3: HTTP 429: still rate limited after 3 retries")
+      requests should have size 6
     }
     "fail naming page 2 when its body exceeds the per-response limit" in {
       cleanLog()

@@ -31,7 +31,7 @@ class RestPagedFetchDeadlineSpec extends AnyWordSpec with Matchers with HelioRou
   private def run(issue: () => Either[String, PageResponse], calls: AtomicInteger): Either[String, PagedRows] = {
     val fetch = new RestPagedFetch(
       typedSystem,
-      (_, _, _) => Future { calls.incrementAndGet(); Thread.sleep(150); issue() }(executor),
+      (_, _, _, _) => Future { calls.incrementAndGet(); Thread.sleep(150); issue() }(executor),
       _ => Right(Vector(JsNumber(1))),
       identity,
       50.millis,

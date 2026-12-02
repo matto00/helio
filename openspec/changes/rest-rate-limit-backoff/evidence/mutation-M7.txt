@@ -1,0 +1,12 @@
+# Mutation M7: in backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala
+# replaced: code == 429 || (code == 503 && limit.effectiveRetryOn503))
+# with:     code == 429 || code == 503)
+# specs: com.helio.domain.connectors.RestRetrySpec com.helio.domain.connectors.RestRateLimitRetrySpec
+[info] - should be terminal by default, with today's text *** FAILED ***
+[info] - should pass a retryable predicate that is false for 503 by default, true when opted in, and false everywhere at maxRetries 0 *** FAILED ***
+[info] Tests: succeeded 37, failed 2, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] 	com.helio.domain.connectors.RestRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

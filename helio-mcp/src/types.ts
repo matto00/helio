@@ -9,6 +9,8 @@
  * the server is a thin wrapper and does not reinterpret them.
  */
 
+import type { RestPaginationInput, RestRateLimitInput } from "./restSourceInputs.js";
+export type { RestPaginationInput };
 import type { McpPatchSetTargetKind } from "./tools/patchSetTargetKinds.js";
 import type { OutputKind } from "./tools/outputKinds.js";
 
@@ -456,29 +458,6 @@ export interface QueryParamPair {
 }
 export type QueryParamsInput = QueryParamPair[] | Record<string, string>;
 
-/** HEL-1013: how a REST source pages, mirroring the backend's `RestPagination` and `schemas/sources`'s
- *  `RestPagination` (one variant per style). `maxRequests` is 1..100, default 20. Forward exactly what was
- *  authored: the backend validates and rejects an unknown key inside this object. */
-export type RestPaginationInput =
-  | { style: "link"; maxRequests?: number }
-  | { style: "next_url"; nextUrlPath: string; maxRequests?: number }
-  | { style: "cursor"; cursorPath: string; cursorParam: string; maxRequests?: number }
-  | {
-      style: "page";
-      pageParam?: string;
-      startPage?: number;
-      pageSizeParam?: string;
-      pageSize?: number;
-      maxRequests?: number;
-    }
-  | {
-      style: "offset";
-      limit: number;
-      offsetParam?: string;
-      limitParam?: string;
-      maxRequests?: number;
-    };
-
 /** `POST /api/pipelines`'s `roots[]` element AND `POST /api/pipelines/:id/roots`
  *  (`add_root`)'s request body -- the SAME shape for both (HEL-913 design.md R6, "one shape,
  *  not two"). Mirrors the backend's `CreatePipelineRootRequest` exactly. Exactly one of
@@ -514,6 +493,7 @@ export interface CreatePipelineRootRequest {
     rootSelector?: string;
     parameters?: Record<string, string>;
     pagination?: RestPaginationInput;
+    rateLimit?: RestRateLimitInput;
   };
   staticConfig?: {
     columns: { name: string; type: string }[];

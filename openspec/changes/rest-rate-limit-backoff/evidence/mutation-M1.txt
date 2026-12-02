@@ -1,0 +1,23 @@
+# Mutation M1: in backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala
+# replaced: code => maxRetries > 0 && (code == 429 || (code == 503 && limit.effectiveRetryOn503))
+# with:     code => false
+# specs: com.helio.domain.connectors.RestRetrySpec com.helio.domain.connectors.RestRateLimitRetrySpec
+[info] - should pass a retryable predicate that is false for 503 by default, true when opted in, and false everywhere at maxRetries 0 *** FAILED ***
+[info] - should wait the Retry-After plus jitter, retry once and return the recovered rows *** FAILED ***
+[info] - should honor an HTTP-date Retry-After against the wall clock *** FAILED ***
+[info] - should fall back to growing, jittered backoff for an absent or unparseable Retry-After *** FAILED ***
+[info] - should fail with the curated text after exactly 1 + maxRetries requests, never echoing the body *** FAILED ***
+[info] - should refuse a hostile Retry-After at once, without waiting *** FAILED ***
+[info] - should retry a Retry-After equal to maxWaitSeconds whatever the jitter draw *** FAILED ***
+[info] - should be retried when retryOn503 is set, and fail curated when it never recovers *** FAILED ***
+[info] - should retry the page that was limited and return every page's rows *** FAILED ***
+[info] - should not count a retry against maxRequests *** FAILED ***
+[info] - should name the page when its retries are exhausted *** FAILED ***
+[info] - should fail page 3 fast, naming the time left, when waits have used the paging budget *** FAILED ***
+[info] - should run again before a retry, refusing it with the guard's text and sending no request *** FAILED ***
+[info] Tests: succeeded 26, failed 13, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] 	com.helio.domain.connectors.RestRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 100%, 29 disk cache hits

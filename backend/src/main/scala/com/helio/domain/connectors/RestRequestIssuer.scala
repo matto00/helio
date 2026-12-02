@@ -52,12 +52,25 @@ private[connectors] final class RestRequestIssuer(
       afterGuard: HttpRequest => Either[String, Unit] = _ => Right(()),
       bodyTimeout: () => Option[FiniteDuration] = () => Some(30.seconds)
   ): Future[Either[String, PageResponse]] =
+    issueOutcome(request, afterGuard, bodyTimeout, _ => false).map {
+      case PageOutcome.Completed(result) => result
+      case PageOutcome.Retryable(code, _) => Left(s"HTTP $code")
+    }
+
+  /** [[issuePage]] with HEL-597's seam: a status `retryable` accepts is returned as a [[PageOutcome.Retryable]] with its
+   *  body discarded unread, so no body can reach a message; everything else is exactly [[issuePage]]. */
+  private[connectors] def issueOutcome(
+      request: HttpRequest,
+      afterGuard: HttpRequest => Either[String, Unit],
+      bodyTimeout: () => Option[FiniteDuration],
+      retryable: Int => Boolean
+  ): Future[PageOutcome] =
     guardedPoolSettings(request).flatMap(settings => afterGuard(request).map(_ => settings)) match {
-      case Left(err) => Future.successful(Left(err))
+      case Left(err) => Future.successful(PageOutcome.Completed(Left(err)))
       case Right(settings) =>
         Http(system.classicSystem)
           .singleRequest(request, settings = settings)
-          .flatMap { response =>
+          .flatMap[PageOutcome] { response =>
             // HEL-1877: branch on the status BEFORE reading the body, so a non-2xx body is read only up to
             // `RemoteErrorText.MaxBodyBytes` (then the connection is closed) instead of whole.
             // HEL-879 design.md Decision 3: explicit 2xx-range check, matching
@@ -70,29 +83,34 @@ private[connectors] final class RestRequestIssuer(
               bodyTimeout() match {
                 case None =>
                   response.discardEntityBytes()
-                  Future.successful(Left("Pagination total time budget exceeded"))
+                  Future.successful(PageOutcome.Completed(Left("Pagination total time budget exceeded")))
                 case Some(timeout) =>
                   response.entity.toStrict(timeout, RestResponseReads.maxStrictBytes(system)).map { entity =>
-                    Try(entity.data.utf8String.parseJson).toEither
-                      .map(PageResponse(_, response.headers))
-                      .left
-                      .map { e =>
-                        // HEL-311: keep the curated category prefix, drop the raw
-                        // parser-exception tail; log the cause.
-                        log.error("Failed to parse JSON response from REST source", e)
-                        "Failed to parse JSON response"
-                      }
+                    PageOutcome.Completed(
+                      Try(entity.data.utf8String.parseJson).toEither
+                        .map(PageResponse(_, response.headers))
+                        .left
+                        .map { e =>
+                          // HEL-311: keep the curated category prefix, drop the raw
+                          // parser-exception tail; log the cause.
+                          log.error("Failed to parse JSON response from REST source", e)
+                          "Failed to parse JSON response"
+                        }
+                    )
                   }
               }
+            } else if (retryable(code)) {
+              response.discardEntityBytes()
+              Future.successful(PageOutcome.Retryable(code, PageOutcome.retryAfterOf(response)))
             } else {
-              RestResponseReads.errorText(response, code).map(Left(_))
+              RestResponseReads.errorText(response, code).map(text => PageOutcome.Completed(Left(text)))
             }
           }
           .recover { case e =>
             // HEL-311: keep the "Request failed" category prefix, drop the raw
             // exception tail; log the cause.
             log.error("REST source request failed", e)
-            Left("Request failed")
+            PageOutcome.Completed(Left("Request failed"))
           }
     }
 

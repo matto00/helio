@@ -153,9 +153,9 @@ final class SourceService(
             // HEL-826 evaluation-1.md cycle-2 CR1: the belt-and-braces rejectBodyOnSafeMethod check must run BEFORE
             // anything is persisted — otherwise a rejected GET+body request still persists an orphaned implicit Connector.
             RestApiConfig.rejectBodyOnSafeMethod(request.config.method.getOrElse("GET"), request.config.body)
-              .flatMap(_ => RestApiConfigPayload.validatePagination(request.config)) match {
+              .flatMap(_ => RestApiConfigPayload.validateTuning(request.config)) match {
               case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-              case Right(pagination) =>
+              case Right((pagination, rateLimit)) =>
                 val (baseUrl, endpoint, urlQueryParams) = RestSourceConnectorMigration.splitUrl(url)
                 // HEL-844 design.md D6a: the pairs `splitUrl` pulled off the bare URL's own query string are carried
                 // through (concatenated with any explicit `request.config.queryParams`).
@@ -172,7 +172,8 @@ final class SourceService(
                   rootSelector    = request.config.rootSelector,
                   // HEL-983: the caller-supplied HEL-823 template values must reach the persisted source.
                   parameters      = request.config.parameters.getOrElse(Map.empty),
-                  pagination      = pagination
+                  pagination      = pagination,
+                  rateLimit       = rateLimit
                 )
                 Future.successful(Right(SourceService.RestCreatePlan(restConfig, implicitBaseUrl = Some(baseUrl))))
             }
@@ -347,10 +348,10 @@ final class SourceService(
             }
         }
       case (None, Some(_)) =>
-        toEphemeral(payload) match {
+        RestEphemeral.from(payload) match {
           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
           case Right(ephemeral) =>
-            // HEL-1013 D9: judged on the payload, before `toEphemeral` dropped the (validated, never followed) pagination.
+            // HEL-1013 D9: judged on the payload, before `RestEphemeral.from` dropped the (validated, never followed) pagination.
             val configured = payload.pagination.exists(_ != JsNull)
             connector.inferSchemaEphemeral(ephemeral).map {
               case Left(err)     => Left(ServiceError.BadGateway(err))
@@ -380,7 +381,7 @@ final class SourceService(
           case Right(restConfig) => ConnectionTest.run(connector, restConfig, ConnectorResolveContext.Owned(user)).map(Right(_))
         }
       case (None, Some(_)) =>
-        toEphemeral(payload) match {
+        RestEphemeral.from(payload) match {
           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
           case Right(ephemeral) =>
             connector.testConnectionEphemeral(ephemeral).map {
@@ -389,25 +390,6 @@ final class SourceService(
             }
         }
     }
-
-  // HEL-826 task 2.3b: belt-and-braces guard mirroring the connectorId path's create-time
-  // check (2.3) — the structural guard is buildEphemeralRequest (3.3), this is additive UX.
-  private def toEphemeral(payload: RestApiConfigPayload): Either[String, EphemeralRestConfig] = {
-    val method = payload.method.getOrElse("GET")
-    val body   = payload.body
-    // HEL-1013: validated like create, then dropped -- the ephemeral path never follows pages.
-    RestApiConfigPayload.validatePagination(payload).flatMap(_ => RestApiConfig.rejectBodyOnSafeMethod(method, body)).map { _ =>
-      EphemeralRestConfig(
-        url             = payload.url.getOrElse(""),
-        method          = method,
-        headers         = payload.headers.getOrElse(Map.empty),
-        body            = body,
-        bodyContentType = payload.bodyContentType,
-        rootSelector    = payload.rootSelector
-      )
-    }
-  }
-
 
   /** HEL-904 (design.md line 92): returns the refreshed `DataSource` itself (its
    *  `inferredSchema` column now carries the re-inferred fields) rather than a

@@ -302,7 +302,7 @@ private[pipelines] final class PipelineProposalAnalyze(
             Future.successful(Left(ServiceError.BadRequest("inline 'rest_api' source requires a 'config' object")))
           case Some(payload) =>
             // HEL-1900: a malformed pagination is refused before the connectorId/url split.
-            PipelineProposalService.paginationProblem(payload, address) match {
+            PipelineProposalService.paginationProblem(payload, address).orElse(ProposalRateLimit.problem(payload, address)) match {
               case Some(problem) => Future.successful(Left(problem))
               case None =>
                 Option(connector) match {

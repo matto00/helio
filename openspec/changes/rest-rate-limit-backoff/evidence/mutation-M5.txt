@@ -1,0 +1,11 @@
+# Mutation M5: in backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala
+# replaced: val throttle = if (interval > 0 && lastStart >= 0)
+# with:     val throttle = if (false && interval > 0 && lastStart >= 0)
+# specs: com.helio.domain.connectors.RestRetrySpec com.helio.domain.connectors.RestRateLimitRetrySpec
+[info] - should space the start of every request by minIntervalMs and never delay the first *** FAILED ***
+[info] - should fail with the budget text instead of waiting past the paging deadline *** FAILED ***
+[info] Tests: succeeded 37, failed 2, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestRateLimitRetrySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 90%, 27 disk cache hits, 3 onsite tasks
