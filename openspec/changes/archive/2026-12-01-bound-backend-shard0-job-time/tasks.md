@@ -19,4 +19,4 @@
 
 - [x] 3.1 `npm run selftest:ci-prune-sbt-cas` and `npm run selftest:ci-sbt` pass; any CI check scripts touched pass their selftests
 - [x] 3.2 Add a selftest fixture: a link to a `sha256-<hex>-<n>`-named file OUTSIDE v2/cas; then mutate (drop the CAS-dirname check), show red, restore; record in `evidence/prune-equivalence.txt`
-- [ ] 3.3 After the PR's CI run, extract per-shard timings into `evidence/after-timings.txt` and verify every leg meets design D3's headroom, including the explicit budget: the rewritten prune <= 45 s on every CI leg (shard 3 on a PR carries prune + selftest)
+- [x] 3.3 After the PR's CI run, extract per-shard timings into `evidence/after-timings.txt` and verify every leg meets design D3's headroom, including the explicit budget: the rewritten prune <= 45 s on every CI leg (shard 3 on a PR carries prune + selftest)
