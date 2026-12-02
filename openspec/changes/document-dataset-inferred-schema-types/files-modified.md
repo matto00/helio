@@ -1,6 +1,0 @@
-- `helio-mcp/src/tools/canonicalColumnTypes.ts` — shared materialized-vs-declared note constant
-- `helio-mcp/src/tools/inferredSchemaNote.test.ts` — pins the note in four listed tool descriptions and the schema description
-- `helio-mcp/src/tools/read.ts` — appends the note to list_data_sources, get_dataset_schema, get_workspace_context
-- `helio-mcp/src/tools/write.ts` — appends the note to create_data_source
-- `schemas/sources/data-source.schema.json` — description states the note (description only)
-- `openspec/changes/document-dataset-inferred-schema-types/` — change artifacts and red/green/mutation evidence
