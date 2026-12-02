@@ -1,5 +1,6 @@
 package com.helio.api.protocols.pipelines
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.domain.model.PipelineStepKind
 import com.helio.domain.{AggregateConfig, AnalyzeWithAiConfig, AssertConfig, CastConfig, ChunkByTokenCountConfig, ComputeConfig, ConvertFormatConfig, DateBucketConfig, DedupeConfig, ExtractHeadingsConfig, FillNullConfig, FilterConfig, GenerateTextConfig, GroupByConfig, JoinConfig, LimitConfig, LookupConfig, PivotConfig, RenameConfig, SelectConfig, SortConfig, SplitTextConfig, StringOpsConfig, UnionConfig, UnpivotConfig, UpsertSourceConfig, WindowConfig}
@@ -434,8 +435,8 @@ trait PipelineAnalyzeProtocol
         case Some(JsString(PipelineStepKind.ConvertFormat)) => convertFormatAnalyzeFormat.read(json)
         case Some(JsString(PipelineStepKind.AnalyzeWithAi)) => analyzeWithAiAnalyzeFormat.read(json)
         case Some(JsString(PipelineStepKind.GenerateText)) => generateTextAnalyzeFormat.read(json)
-        case Some(other)                                => deserializationError(s"Unknown analyze step type: $other")
-        case None                                       => deserializationError("Missing 'type' discriminator on analyze step")
+        case Some(other)                                => curatedDecodeError("Unknown analyze step type")
+        case None                                       => curatedDecodeError("Missing 'type' discriminator on analyze step")
       }
   }
 

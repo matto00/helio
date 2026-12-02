@@ -1,5 +1,6 @@
 package com.helio.domain.steps
 
+import com.helio.domain.json.CuratedDecode.jsonKindName
 import spray.json._
 import scala.util.Try
 
@@ -240,14 +241,4 @@ private[steps] object StepCodecUtil {
             s"e.g. $example — got ${jsonKindName(other)}."
         )
     }
-
-  private def jsonKindName(v: JsValue): String = v match {
-    case _: JsArray  => "an array"
-    case _: JsString => "a string"
-    case _: JsNumber => "a number"
-    case _: JsObject => "an object"
-    case JsBoolean(_) => "a boolean"
-    case JsNull       => "null"
-    case _            => "an unexpected shape"
-  }
 }

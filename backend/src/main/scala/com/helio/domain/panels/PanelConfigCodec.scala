@@ -1,5 +1,7 @@
 package com.helio.domain.panels
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
+import com.helio.api.http.BodyDecodeErrors
 import com.helio.domain.model.Panel
 import org.slf4j.LoggerFactory
 import spray.json._
@@ -33,7 +35,7 @@ object PanelConfigCodec {
     case d:  DividerPanel    => d.config.toJson
     case op: OutputPanel     => op.config.toJson
     case f:  FormPanel       => f.config.toJson
-    case other               => deserializationError(s"Unknown panel kind for encode: '${other.kind}'")
+    case other               => curatedDecodeError("Unknown panel kind for encode")
   }
 
 
@@ -81,7 +83,7 @@ object PanelConfigCodec {
 
   private def applyConfigPatchUnsafe(existing: Panel, json: JsValue): Panel = {
     if (!existing.isInstanceOf[OutputPanel] && hasControlsKey(json))
-      deserializationError(OutputControlSpec.OnlyOnOutputPanel)
+      curatedDecodeError(OutputControlSpec.OnlyOnOutputPanel)
     existing match {
       case t:  TextPanel     => t.applyPatch(TextPanelConfig.Patch.decode(json))
       case m:  MarkdownPanel => m.applyPatch(MarkdownPanelConfig.Patch.decode(json))
@@ -89,7 +91,7 @@ object PanelConfigCodec {
       case d:  DividerPanel    => d.applyPatch(DividerPanelConfig.Patch.decode(json))
       case op: OutputPanel     => applyOutputPatch(op, json)
       case f:  FormPanel       => f.applyPatch(FormPanelConfig.Patch.decode(json))
-      case other               => deserializationError(s"Unknown panel kind for patch: '${other.kind}'")
+      case other               => curatedDecodeError("Unknown panel kind for patch")
     }
   }
 
@@ -97,7 +99,7 @@ object PanelConfigCodec {
    *  unrelated edit that omits `controls` (HEL-1189 D4). */
   private def applyOutputPatch(op: OutputPanel, json: JsValue): Panel = {
     val patch = OutputPanelConfig.Patch.decode(json)
-    patch.controls.foreach(cs => OutputControlSpec.validateList(cs).left.foreach(deserializationError(_)))
+    patch.controls.foreach(cs => OutputControlSpec.validateList(cs).left.foreach(curatedDecodeError(_)))
     op.applyPatch(patch)
   }
 
@@ -105,10 +107,11 @@ object PanelConfigCodec {
   private def safe[A](thunk: => A): Either[String, A] =
     try Right(thunk)
     catch {
-      // DeserializationException messages are always curated/static text
-      // authored via `deserializationError(...)` in this package — never a
-      // wrapped raw exception — so they are safe to return to the client.
-      case d: DeserializationException => Left(d.getMessage)
+      // HEL-1924: a decode message reaches the client only through
+      // `BodyDecodeErrors.clientMessage`, which keeps text raised via
+      // `curatedDecodeError(...)` in this package (static, or the JSON kind of
+      // the value) and replaces any other with a fixed sentence.
+      case d: DeserializationException => Left(BodyDecodeErrors.clientMessage(d))
       // Any other Throwable (e.g. a coding bug surfacing as NPE/ClassCastException)
       // is NOT curated and must not reach the client body (HEL-311).
       case e: Throwable =>

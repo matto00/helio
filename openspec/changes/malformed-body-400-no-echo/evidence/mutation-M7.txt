@@ -1,0 +1,8 @@
+mutation M7 on ['domain/model/PanelAppearance.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] MalformedBodyNoEchoSpec:
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 68, failed 0, canceled 0, ignored 0, pending 0

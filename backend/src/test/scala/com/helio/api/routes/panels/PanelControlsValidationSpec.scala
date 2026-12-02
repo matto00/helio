@@ -100,9 +100,9 @@ class PanelControlsValidationSpec extends ApplyProposalSpecBase {
 
   "duplicate control ids (defect 2)" should {
     for ((path, send) <- paths)
-      s"be a 400 naming the id on $path" in {
+      s"be a 400 reporting a duplicate control id (without echoing it) on $path" in {
         val d = createDashboard(s"d-$path")
-        assertBadRequest(send(d, "output", dupControls), "duplicate control id: 'dup'")
+        assertBadRequest(send(d, "output", dupControls), "duplicate control id")
       }
   }
 

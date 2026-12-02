@@ -1,0 +1,14 @@
+mutation M9 on ['services/patchsets/PatchSetApplyResolvers.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by POST /api/patch-sets/preview create-panel patch (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"edit 0: patch does not match the expected shape (Expected String as JsString, but got [\"mkw4182f336b90c4d209e3f3d636a85d801\"])"}" included substring "mkw4182f336b90c4d209e3f3d636a85d801" (MalformedBodyNoEchoSpec.scala:203)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 66, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 93%, 29 disk cache hits, 2 onsite tasks

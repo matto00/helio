@@ -1493,7 +1493,9 @@ class ApiRoutesSpec
       )
       Post("/api/dashboards/import", payload) ~> routes() ~> check {
         status shouldBe StatusCodes.BadRequest
-        responseAs[ErrorResponse].message should include("unknown_type")
+        // HEL-1924: the message keeps the valid list and no longer quotes the client's value.
+        responseAs[ErrorResponse].message should include("Unknown panel type. Valid values")
+        responseAs[ErrorResponse].message should not include "unknown_type"
       }
     }
 

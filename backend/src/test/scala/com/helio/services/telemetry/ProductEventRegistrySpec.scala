@@ -17,7 +17,7 @@ class ProductEventRegistrySpec extends AnyWordSpec with Matchers {
   "validateClientEvent" should {
 
     "reject an unknown event name" in {
-      validate("""{"event":"page_viewed"}""") shouldBe Left("unknown event 'page_viewed'")
+      validate("""{"event":"page_viewed"}""") shouldBe Left("unknown event")
     }
 
     "reject signup_completed, which only the server may emit" in {
@@ -25,7 +25,7 @@ class ProductEventRegistrySpec extends AnyWordSpec with Matchers {
     }
 
     "reject any property on provenance_opened, which allow-lists none" in {
-      rejection("""{"event":"provenance_opened","properties":{"panelId":"x"}}""") should include("unknown property 'panelId'")
+      rejection("""{"event":"provenance_opened","properties":{"panelId":"x"}}""") should (include("unknown property") and not include "panelId")
     }
 
     "reject a known property with the wrong type" in {
@@ -86,7 +86,7 @@ class ProductEventRegistrySpec extends AnyWordSpec with Matchers {
     "be rejected for the same event carrying the old client-only userId field" in {
       events.foreach { e =>
         val withUserId = JsObject(e.asJsObject.fields + ("userId" -> JsString("someone")))
-        ProductEventRegistry.validateClientEvent(withUserId, now) shouldBe Left("unknown field(s): userId")
+        ProductEventRegistry.validateClientEvent(withUserId, now) shouldBe Left("unknown field(s) (1)")
       }
     }
   }

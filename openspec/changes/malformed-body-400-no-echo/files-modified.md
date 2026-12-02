@@ -1,0 +1,65 @@
+- `backend/src/main/scala/com/helio/domain/json/CuratedDecode.scala` — NEW: curatedDecodeError, private CuratedDecodeMarker, isCurated, promoted jsonKindName
+- `backend/src/main/scala/com/helio/api/http/BodyDecodeErrors.scala` — NEW: clientMessage sanitiser (D1)
+- `backend/src/main/scala/com/helio/api/http/TopLevelErrorHandlers.scala` — rejection list sanitised, then unchanged default (D2)
+- `backend/src/main/scala/com/helio/api/http/RequestValidation.scala` — four enum messages drop the quoted value (D4a)
+- `backend/src/main/scala/com/helio/api/routes/sources/{SourcePreviewRoutes,DataSourceRoutes,SourceRoutes,ConnectorEntityRoutes}.scala` — `e.getMessage` -> `BodyDecodeErrors.clientMessage(e)` plus one import line each (HEL-547 sibling: no other edits)
+- `backend/src/main/scala/com/helio/domain/panels/PanelConfigCodec.scala`, `domain/model/PanelAppearance.scala`, `services/proposals/ProposalPanelSupport.scala`, `services/patchsets/PatchSetApplyResolvers.scala` — (c) helpers use clientMessage; ProposalPanelSupport `got ${jsonKindName(x)}`; PanelService:341 left unchanged
+- D3 audit, converted to curatedDecodeError (value echo -> JSON kind, key list -> count, `Unknown ... type: $other` dropped): domain/panels/{MarkdownPanel,TextPanel,ImagePanel,DividerPanel,FormPanel,OutputPanel,package,PanelConfigCodec}.scala, domain/model/{ChartAppearance,PanelAppearance,model}.scala, api/protocols/{patchsets/PatchSetProtocol,panels/PanelProtocol,proposals/DashboardProposalProtocol,sources/DataSourceProtocol,pipelines/PipelineAnalyzeProtocol,pipelines/PipelineProposalProtocol,pipelines/PipelineShapeProtocol,pipelines/PipelineStepProtocol,assistant/AssistantConversationProtocol}.scala
+- D3 sites LEFT as plain deserializationError (no interpolation / not request path), allowlisted in the guard: write-only responses (HomeSummary, DashboardChanges, OutputInsight, OutputHistory, Provenance, DashboardPanelStatus, SourceSample protocols); stored-data readers PatchSetApplicationRepository:144, AssistantConversationRepository:264, WorkspaceResourceSearchProtocol:117
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala` — curated `name is required` / `roots is required`
+- `backend/src/main/scala/com/helio/domain/steps/StepCodecUtil.scala` — private jsonKindName removed, uses the promoted one
+- (f)/D4b: `api/routes/auth/UserPreferencesRoutes.scala`, `api/protocols/auth/DashboardTabsPrefs.scala`, `services/telemetry/ProductEventRegistry.scala` — key/name echoes become counts / fixed text
+- D3a: DividerPanel/ImagePanel/ChartAppearance pass RequestValidation's `err` (curated, safe after D4a); PanelProtocol:229 + `PanelType.fromString` (model.scala) message drops the value; OutputControlSpec.validateList/duplicateIdCheck drop kind/id (`unknown control kind`, `control column/label must not be blank`, `duplicate control id`); PanelConfigCodec constants curated; PatchSetProtocol drops `got '$op'` and `got '${target.kind}'`, keeps the declared lists, `when op is '$op'` stays (op already validated); Unknown panel kind encode/patch drop `${other.kind}`
+- D5: ConnectorCompletionRoutes' scoped handler untouched
+- Tests new: `backend/src/test/scala/com/helio/api/http/{MalformedBodyNoEchoSpec,TopLevelRejectionHandlerNoEchoSpec,CuratedDecodeGuardSpec}.scala`
+- Existing assertions updated (each asserted echoed input): FormPanelSpec (`Unrecognized form config attribute(s) (2)`), PanelTypeSpec (no `'bogus'`), FormPanelRoundTripSpec:149 (count, not `bogusTopLevel`), PanelContentOwnershipSpec:95 (not `content`), ApiRoutesSpec:1496 import invalid panel type (no `unknown_type`), PanelControlsValidationSpec:105 (`duplicate control id` without the id), ProductEventRegistrySpec x3 (`unknown event`, `unknown property` w/o name, `unknown field(s) (1)`)
+- `openspec/changes/malformed-body-400-no-echo/evidence/*.txt` — red run on main, M1-M16 results, final green run
+- Cycle 2 (tests only): `MalformedBodyNoEchoSpec` asserts `(field: edits)`; the two step probes now reach step-config decoding (valid static root, `filter` step with wrong-typed `conditions`, expect 422, curated kind-only message) -- the former "unknown step type" probes reached the semantic `Invalid step type '<x>'` check, which echoes the value and is out of scope (follow-up class); `CuratedDecodeGuardSpec` allowlist entries now name their only permitted extra interpolations; `PanelControlsValidationSpec:103` retitled; evidence `mutation-M17.txt`, `mutation-M18.txt`, `green-cycle2-specs.txt`
+
+## Declared paths (one per line, full path)
+
+- `backend/src/main/scala/com/helio/api/http/BodyDecodeErrors.scala`
+- `backend/src/main/scala/com/helio/api/http/RequestValidation.scala`
+- `backend/src/main/scala/com/helio/api/http/TopLevelErrorHandlers.scala`
+- `backend/src/main/scala/com/helio/api/protocols/assistant/AssistantConversationProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/auth/DashboardTabsPrefs.scala`
+- `backend/src/main/scala/com/helio/api/protocols/panels/PanelProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/patchsets/PatchSetProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineAnalyzeProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProposalProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineShapeProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineStepProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/proposals/DashboardProposalProtocol.scala`
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala`
+- `backend/src/main/scala/com/helio/api/routes/auth/UserPreferencesRoutes.scala`
+- `backend/src/main/scala/com/helio/api/routes/sources/ConnectorEntityRoutes.scala`
+- `backend/src/main/scala/com/helio/api/routes/sources/DataSourceRoutes.scala`
+- `backend/src/main/scala/com/helio/api/routes/sources/SourcePreviewRoutes.scala`
+- `backend/src/main/scala/com/helio/api/routes/sources/SourceRoutes.scala`
+- `backend/src/main/scala/com/helio/domain/json/CuratedDecode.scala`
+- `backend/src/main/scala/com/helio/domain/model/ChartAppearance.scala`
+- `backend/src/main/scala/com/helio/domain/model/PanelAppearance.scala`
+- `backend/src/main/scala/com/helio/domain/model/model.scala`
+- `backend/src/main/scala/com/helio/domain/panels/DividerPanel.scala`
+- `backend/src/main/scala/com/helio/domain/panels/FormPanel.scala`
+- `backend/src/main/scala/com/helio/domain/panels/ImagePanel.scala`
+- `backend/src/main/scala/com/helio/domain/panels/MarkdownPanel.scala`
+- `backend/src/main/scala/com/helio/domain/panels/OutputPanel.scala`
+- `backend/src/main/scala/com/helio/domain/panels/PanelConfigCodec.scala`
+- `backend/src/main/scala/com/helio/domain/panels/TextPanel.scala`
+- `backend/src/main/scala/com/helio/domain/panels/package.scala`
+- `backend/src/main/scala/com/helio/domain/steps/StepCodecUtil.scala`
+- `backend/src/main/scala/com/helio/services/patchsets/PatchSetApplyResolvers.scala`
+- `backend/src/main/scala/com/helio/services/proposals/ProposalPanelSupport.scala`
+- `backend/src/main/scala/com/helio/services/telemetry/ProductEventRegistry.scala`
+- `backend/src/test/scala/com/helio/api/ApiRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/http/CuratedDecodeGuardSpec.scala`
+- `backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala`
+- `backend/src/test/scala/com/helio/api/http/TopLevelRejectionHandlerNoEchoSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/panels/FormPanelRoundTripSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/panels/PanelContentOwnershipSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/panels/PanelControlsValidationSpec.scala`
+- `backend/src/test/scala/com/helio/domain/model/PanelTypeSpec.scala`
+- `backend/src/test/scala/com/helio/domain/panels/FormPanelSpec.scala`
+- `backend/src/test/scala/com/helio/services/telemetry/ProductEventRegistrySpec.scala`

@@ -1,5 +1,6 @@
 package com.helio.api.routes.sources
 
+import com.helio.api.http.BodyDecodeErrors
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
@@ -40,7 +41,7 @@ final class SourceRoutes(
                   ServiceResponse.run(sourceService.createSql(request, user)) { resp =>
                     StatusCodes.Created -> resp
                   }
-                case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else {
               Try(json.convertTo[CreateSourceRequest]) match {
@@ -61,7 +62,7 @@ final class SourceRoutes(
                   ServiceResponse.run(sourceService.createRest(request, user)) { resp =>
                     StatusCodes.Created -> resp
                   }
-                case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             }
           }

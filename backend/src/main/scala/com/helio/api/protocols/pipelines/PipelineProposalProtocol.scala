@@ -1,5 +1,6 @@
 package com.helio.api.protocols.pipelines
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import com.helio.api.protocols.sources.{CsvSourceConfigPayload, DataSourceProtocol, DataSourceResponse, RestApiConfigPayload, SqlSourceConfigPayload, StaticDataPayload}
 import com.helio.domain.model.{DataSourceKind, QueryParams}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
@@ -241,27 +242,27 @@ trait PipelineProposalProtocol
         // as an unknown key -- a tolerant reader here would silently discard
         // the caller's stated sources (design.md D7).
         if (obj.fields.contains("source")) {
-          deserializationError(
+          curatedDecodeError(
             "pipeline proposal 'source' is no longer accepted -- use 'roots' (a non-empty array)"
           )
         }
         val roots = obj.fields
           .get("roots")
           .map(_.convertTo[Vector[PipelineProposalSource]])
-          .getOrElse(deserializationError("pipeline proposal 'roots' is required"))
+          .getOrElse(curatedDecodeError("pipeline proposal 'roots' is required"))
         if (roots.isEmpty) {
-          deserializationError("pipeline proposal 'roots' must be non-empty")
+          curatedDecodeError("pipeline proposal 'roots' must be non-empty")
         }
         PipelineProposal(
           pipelineName = obj.fields
             .get("pipelineName")
             .map(_.convertTo[String])
-            .getOrElse(deserializationError("pipeline proposal 'pipelineName' is required")),
+            .getOrElse(curatedDecodeError("pipeline proposal 'pipelineName' is required")),
           roots = roots,
           steps = obj.fields
             .get("steps")
             .map(_.convertTo[Vector[CreatePipelineTransactionalStepRequest]])
-            .getOrElse(deserializationError("pipeline proposal 'steps' is required")),
+            .getOrElse(curatedDecodeError("pipeline proposal 'steps' is required")),
           outputs = obj.fields
             .get("outputs")
             .map(_.convertTo[Vector[CreatePipelineTransactionalOutputRequest]])

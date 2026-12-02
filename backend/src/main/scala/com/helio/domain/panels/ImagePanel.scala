@@ -1,5 +1,6 @@
 package com.helio.domain.panels
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.api.http.RequestValidation
 import com.helio.domain.model.{DashboardId, Panel, PanelAppearance, PanelId, ResourceMeta, UserId}
 import spray.json._
@@ -67,7 +68,7 @@ object ImagePanelConfig {
           case None              => None
           case Some(JsNull)      => Some("")
           case Some(JsString(s)) => Some(s)
-          case Some(x)           => deserializationError(s"imageUrl must be a string or null, got $x")
+          case Some(x)           => curatedDecodeError(s"imageUrl must be a string or null, got ${jsonKindName(x)}")
         }
         val fit = fields.get("imageFit") match {
           case None              => None
@@ -75,16 +76,16 @@ object ImagePanelConfig {
           case Some(JsString(s)) =>
             RequestValidation.validateImageFit(Some(s)) match {
               case Right(_)  => Some(s)
-              case Left(err) => deserializationError(err)
+              case Left(err) => curatedDecodeError(err)
             }
-          case Some(x)           => deserializationError(s"imageFit must be a string or null, got $x")
+          case Some(x)           => curatedDecodeError(s"imageFit must be a string or null, got ${jsonKindName(x)}")
         }
         val caption = fields.get("caption") match {
           case None                                 => None
           case Some(JsNull)                         => Some(None)
           case Some(JsString(s)) if s.trim.nonEmpty => Some(Some(s))
           case Some(JsString(_))                    => Some(None)
-          case Some(x)                              => deserializationError(s"caption must be a string or null, got $x")
+          case Some(x)                              => curatedDecodeError(s"caption must be a string or null, got ${jsonKindName(x)}")
         }
         Patch(url, fit, caption)
       case _ => Empty

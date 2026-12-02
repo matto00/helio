@@ -1,5 +1,6 @@
 package com.helio.domain.panels
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.api.http.RequestValidation
 import com.helio.domain.model.{DashboardId, Panel, PanelAppearance, PanelId, ResourceMeta, UserId}
 import spray.json._
@@ -62,21 +63,21 @@ object DividerPanelConfig {
           case Some(JsString(s)) =>
             RequestValidation.validateDividerOrientation(Some(s)) match {
               case Right(_)  => Some(s)
-              case Left(err) => deserializationError(err)
+              case Left(err) => curatedDecodeError(err)
             }
-          case Some(x)           => deserializationError(s"orientation must be a string or null, got $x")
+          case Some(x)           => curatedDecodeError(s"orientation must be a string or null, got ${jsonKindName(x)}")
         }
         val weight = fields.get("weight") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(JsNumber(n)) => Some(Some(n.toInt))
-          case Some(x)           => deserializationError(s"weight must be a number or null, got $x")
+          case Some(x)           => curatedDecodeError(s"weight must be a number or null, got ${jsonKindName(x)}")
         }
         val color = fields.get("color") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(JsString(s)) => Some(Some(s))
-          case Some(x)           => deserializationError(s"color must be a string or null, got $x")
+          case Some(x)           => curatedDecodeError(s"color must be a string or null, got ${jsonKindName(x)}")
         }
         Patch(orientation, weight, color)
       case _ => Empty

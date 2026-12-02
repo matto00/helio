@@ -92,7 +92,7 @@ class PanelContentOwnershipSpec extends ApplyProposalSpecBase {
       val (sf, pf) = create(d, "form", formCfg + ""","content":"x"}""")
       sf shouldBe StatusCodes.BadRequest
       info(s"form create with content -> $sf ${pf.compactPrint}")
-      pf.fields.get("message").map(_.convertTo[String]).getOrElse("") should include("content")
+      pf.fields.get("message").map(_.convertTo[String]).getOrElse("") should include("Unrecognized form config attribute")
     }
 
     "never become stored content on update (image, output, divider, form)" in {

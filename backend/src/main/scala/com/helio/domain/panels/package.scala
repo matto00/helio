@@ -1,5 +1,6 @@
 package com.helio.domain
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.domain.model._
 import spray.json._
 
@@ -17,7 +18,7 @@ package object panels {
     def write(id: OutputId): JsValue = JsString(id.value)
     def read(json: JsValue): OutputId = json match {
       case JsString(s) => OutputId(s)
-      case x           => deserializationError(s"Expected string for OutputId, got $x")
+      case x           => curatedDecodeError(s"Expected string for OutputId, got ${jsonKindName(x)}")
     }
   }
 }

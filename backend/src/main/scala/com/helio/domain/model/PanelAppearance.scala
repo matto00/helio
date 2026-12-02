@@ -1,6 +1,7 @@
 package com.helio.domain.model
 
-import com.helio.api.http.RequestValidation
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
+import com.helio.api.http.{BodyDecodeErrors, RequestValidation}
 import org.slf4j.LoggerFactory
 import spray.json._
 
@@ -41,25 +42,25 @@ object PanelAppearance {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(JsString(s)) => Some(Some(RequestValidation.normalizePanelBackground(Some(s))))
-          case Some(x)            => deserializationError(s"background must be a string or null, got $x")
+          case Some(x)            => curatedDecodeError(s"background must be a string or null, got ${jsonKindName(x)}")
         }
         val color = fields.get("color") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(JsString(s)) => Some(Some(RequestValidation.normalizePanelColor(Some(s))))
-          case Some(x)            => deserializationError(s"color must be a string or null, got $x")
+          case Some(x)            => curatedDecodeError(s"color must be a string or null, got ${jsonKindName(x)}")
         }
         val transparency = fields.get("transparency") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(JsNumber(n)) => Some(Some(RequestValidation.normalizeTransparency(Some(n.toDouble))))
-          case Some(x)            => deserializationError(s"transparency must be a number or null, got $x")
+          case Some(x)            => curatedDecodeError(s"transparency must be a number or null, got ${jsonKindName(x)}")
         }
         val chart = fields.get("chart") match {
           case None              => None
           case Some(JsNull)      => Some(None)
           case Some(o: JsObject) => Some(Some(ChartAppearance.Patch.decode(o)))
-          case Some(x)            => deserializationError(s"chart must be an object or null, got $x")
+          case Some(x)            => curatedDecodeError(s"chart must be an object or null, got ${jsonKindName(x)}")
         }
         Patch(background, color, transparency, chart)
       case _ => Empty
@@ -87,13 +88,13 @@ object PanelAppearance {
   /** Decode + merge a wire-shape appearance patch against the panel's stored
    *  appearance in one step, catching malformed shapes as a client-safe
    *  `Left`. `DeserializationException` messages are always curated/static
-   *  text authored via `deserializationError(...)` above — never a wrapped
-   *  raw exception — so they are safe to return to the client. Mirrors
+   *  text authored via `curatedDecodeError(...)` above, which carries no request input;
+   *  `BodyDecodeErrors.clientMessage` replaces any other decode failure with a fixed sentence. Mirrors
    *  `PanelConfigCodec.safe`. */
   def applyPatchJson(json: JsValue, existing: PanelAppearance): Either[String, PanelAppearance] =
     try Right(applyPatch(Patch.decode(json), existing))
     catch {
-      case d: DeserializationException => Left(d.getMessage)
+      case d: DeserializationException => Left(BodyDecodeErrors.clientMessage(d))
       case e: Throwable =>
         log.error("appearance patch decode failed", e)
         Left("appearance patch decode failed")

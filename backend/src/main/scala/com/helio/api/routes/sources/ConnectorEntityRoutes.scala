@@ -1,5 +1,6 @@
 package com.helio.api.routes.sources
 
+import com.helio.api.http.BodyDecodeErrors
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
@@ -79,7 +80,7 @@ final class ConnectorEntityRoutes(
                         ConnectorMeta.fromDomain(connector, count)
                       }
                     case Failure(e) =>
-                      complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                      complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                   }
               }
             },
@@ -99,7 +100,7 @@ final class ConnectorEntityRoutes(
                     ConnectorMeta.fromDomain(connector, count)
                   }
                 case Failure(e) =>
-                  complete(StatusCodes.BadRequest, ErrorResponse(e.getMessage))
+                  complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             }
           }

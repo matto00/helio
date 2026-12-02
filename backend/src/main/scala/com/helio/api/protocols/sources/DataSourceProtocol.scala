@@ -1,5 +1,6 @@
 package com.helio.api.protocols.sources
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.api.protocols.pipelines.{CostReasonResponse, PipelineAnalyzeProtocol}
 import com.helio.domain.connectors.RestPagination
@@ -719,8 +720,8 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
       case Some(JsString(DataSourceKind.Text))    => textSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Pdf))     => pdfSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Image))   => imageSourceResponseFormat.read(json)
-      case Some(other)                            => deserializationError(s"Unknown DataSource type: $other")
-      case None                                   => deserializationError("Missing 'type' discriminator on DataSource")
+      case Some(other)                            => curatedDecodeError("Unknown DataSource type")
+      case None                                   => curatedDecodeError("Missing 'type' discriminator on DataSource")
     }
   }
 

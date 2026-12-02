@@ -1,5 +1,6 @@
 package com.helio.api.protocols.patchsets
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import com.helio.api.protocols.dashboards.{DashboardProtocol, UpdateDashboardRequest}
 import com.helio.api.protocols.panels.{PanelProtocol, UpdatePanelRequest}
 import com.helio.api.protocols.pipelines.{OutputProtocol, PipelineProtocol, PipelineStepProtocol, UpdateOutputRequest, UpdatePipelineRequest, UpdatePipelineStepRequest}
@@ -118,7 +119,7 @@ trait PatchSetProtocol
     def read(json: JsValue): EditTarget = {
       val obj = json.asJsObject
       EditTarget(
-        kind     = obj.fields.get("kind").map(_.convertTo[String]).getOrElse(deserializationError("edit target 'kind' is required")),
+        kind     = obj.fields.get("kind").map(_.convertTo[String]).getOrElse(curatedDecodeError("edit target 'kind' is required")),
         id       = obj.fields.get("id").map(_.convertTo[String]),
         parentId = obj.fields.get("parentId").map(_.convertTo[String]),
         fingerprint = obj.fields.get("fingerprint").map(_.convertTo[String]),
@@ -162,21 +163,21 @@ trait PatchSetProtocol
       val op = obj.fields
         .get("op")
         .map(_.convertTo[String])
-        .getOrElse(deserializationError("edit 'op' is required"))
+        .getOrElse(curatedDecodeError("edit 'op' is required"))
       if (!recognizedOps.contains(op))
-        deserializationError(s"edit 'op' must be one of ${recognizedOps.mkString(", ")}, got '$op'")
+        curatedDecodeError(s"edit 'op' must be one of ${recognizedOps.mkString(", ")}")
 
       val target = obj.fields
         .get("target")
         .map(_.convertTo[EditTarget])
-        .getOrElse(deserializationError("edit 'target' is required"))
+        .getOrElse(curatedDecodeError("edit 'target' is required"))
       if (!recognizedKinds.contains(target.kind))
-        deserializationError(
-          s"edit target.kind must be one of ${PatchSetTargetKinds.AllList}, got '${target.kind}'"
+        curatedDecodeError(
+          s"edit target.kind must be one of ${PatchSetTargetKinds.AllList}"
         )
 
       if ((op == "update" || op == "delete") && target.id.forall(_.trim.isEmpty))
-        deserializationError(s"edit target.id is required when op is '$op'")
+        curatedDecodeError(s"edit target.id is required when op is '$op'")
 
       // HEL-406 design.md D6: HEL-403's carried-over follow-up. A `delete`
       // edit's `patch` is unused (per this file's own header doc); a
@@ -185,7 +186,7 @@ trait PatchSetProtocol
       // before `Edit` is constructed, mirroring the `target.id` enforcement
       // just above (same file, same reader, same error style).
       if (op == "delete" && obj.fields.contains("patch"))
-        deserializationError("edit 'patch' must not be present when op is 'delete'")
+        curatedDecodeError("edit 'patch' must not be present when op is 'delete'")
 
       val patch = obj.fields.get("patch")
 

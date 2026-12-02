@@ -1,0 +1,14 @@
+mutation M2 on ['api/routes/sources/ConnectorEntityRoutes.scala']
+specs: com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec com.helio.api.http.CuratedDecodeGuardSpec com.helio.api.http.MalformedBodyNoEchoSpec
+[info] CuratedDecodeGuardSpec:
+[info] - should interpolate nothing in a plain deserializationError / DeserializationException call
+[info] MalformedBodyNoEchoSpec:
+[info] - should not be echoed by PUT connector credential (marker as the offending value) *** FAILED ***
+[info]   application/json>>: "{"message":"Expected String as JsString, but got [\"mkw895d3c13382643efbfb09f6ac8d687a1\"]"}" included substring "mkw895d3c13382643efbfb09f6ac8d687a1" (MalformedBodyNoEchoSpec.scala:197)
+[info] TopLevelRejectionHandlerNoEchoSpec:
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Tests: succeeded 63, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.api.http.MalformedBodyNoEchoSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 90%, 28 disk cache hits, 3 onsite tasks

@@ -1,5 +1,6 @@
 package com.helio.api.protocols.pipelines
 
+import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.domain._
 import com.helio.domain.model._
@@ -437,8 +438,8 @@ trait PipelineStepProtocol extends SprayJsonSupport with DefaultJsonProtocol {
         case Some(JsString(PipelineStepKind.ConvertFormat)) => convertFormatStepResponseFormat.read(json)
         case Some(JsString(PipelineStepKind.AnalyzeWithAi)) => analyzeWithAiStepResponseFormat.read(json)
         case Some(JsString(PipelineStepKind.GenerateText)) => generateTextStepResponseFormat.read(json)
-        case Some(other)                                => deserializationError(s"Unknown PipelineStep type: $other")
-        case None                                       => deserializationError("Missing 'type' discriminator on PipelineStep")
+        case Some(other)                                => curatedDecodeError("Unknown PipelineStep type")
+        case None                                       => curatedDecodeError("Missing 'type' discriminator on PipelineStep")
       }
   }
 

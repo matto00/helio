@@ -146,8 +146,9 @@ class FormPanelRoundTripSpec extends ApplyProposalSpecBase {
       ).addHeader(sessionCookie).addHeader(csrfHeader) ~> routes ~> check {
         status shouldBe StatusCodes.BadRequest
         val msg = responseAs[String]
-        msg should include("bogusTopLevel")
-        msg should include("submitt")
+        // HEL-1924: the message names the count of unrecognised attributes, never the client's key names.
+        msg should include("Unrecognized form config attribute(s) (2)")
+        msg should not include "bogusTopLevel"
       }
     }
 
