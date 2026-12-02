@@ -1,0 +1,30 @@
+{
+  "completedAt": "2026-01-01T00:00:00Z",
+  "rowCount": 2,
+  "id": "{{RUN_1}}",
+  "assertions": {
+    "errorFailed": 0,
+    "failures": [],
+    "passed": 0,
+    "warnFailed": 0
+  },
+  "status": "succeeded",
+  "startedAt": "2026-01-01T00:00:00Z",
+  "triggerSource": "manual",
+  "truncation": {
+    "pagingStops": [
+      {
+        "rowsRead": 2,
+        "reason": "page_size_clamped",
+        "dataSourceName": "paged-clamp",
+        "requestedPageSize": 4,
+        "message": "Paging stopped after page 1: the server returned 2 rows when 4 were requested, but more rows exist. The server likely limits page size to 2; set pageSize (or limit) to 2 or lower.",
+        "returnedPageSize": 2
+      }
+    ],
+    "primaryAvailableRowCount": 2,
+    "reads": [],
+    "truncated": false
+  },
+  "pipelineId": "{{PIPELINE_1}}"
+}

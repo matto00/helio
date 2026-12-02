@@ -233,3 +233,27 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+/* HEL-1901: the paged-read warning, the warning-surface treatment `panel-inspect-view__truncation-notice` already uses,
+   with the shared `PagingStoppedEarlyBadge` carrying the icon + text. */
+.source-detail-panel__paging-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--app-warning-surface);
+  color: var(--app-text);
+  border-radius: var(--app-radius-sm);
+  font-size: var(--text-xs);
+}
+
+.source-detail-panel__paging-warning .truncated-row-count-badge {
+  margin-left: 0;
+}
+
+.source-detail-panel__paging-warning-observed {
+  color: var(--app-text-muted);
+  white-space: nowrap;
+}

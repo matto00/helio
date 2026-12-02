@@ -5,15 +5,16 @@ import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{HttpHeader, HttpRequest, Uri}
 import spray.json.JsValue
 
-import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
+import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger, AtomicReference}
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future, Promise}
 
 /** One response of a REST request: its parsed body and its headers. */
 final case class PageResponse(json: JsValue, headers: Seq[HttpHeader])
 
-/** The rows of a paged fetch (at most `cap`, already cut) and the number of pages requested. */
-final case class PagedRows(rows: Vector[JsValue], truncated: Boolean, pages: Int)
+/** The rows of a paged fetch (at most `cap`, already cut) and the number of pages requested. `check` (HEL-1901) is the
+ *  page-one early-stop verdict: `Clean` for every ordinary ending. */
+final case class PagedRows(rows: Vector[JsValue], truncated: Boolean, pages: Int, check: PagingCheck = PagingCheck.Clean)
 
 /** HEL-1013: the paging loop. Every page is issued through `issue`, the driver's single guarded issuer; this class owns
  *  only the sequencing, the stop conditions, the request bound and the total time budget.
@@ -43,7 +44,12 @@ final class RestPagedFetch(
     def budgetError = Left(s"Pagination exceeded its $budgetText total time budget after ${completed.get} completed pages")
 
     def overdue: Boolean = hit.get || deadline.isOverdue()
-    val onDeadline = new Runnable { def run(): Unit = { hit.set(true); result.trySuccess(budgetError); () } }
+    // HEL-1901: set only while the advisory page-one probe is outstanding; the deadline then completes the fetch with page
+    // one (inconclusive) instead of the budget error, so a probe can never turn a fetch that succeeds today into a failure.
+    val probingPageOne = new AtomicReference[Option[PagedRows]](None)
+    val onDeadline = new Runnable {
+      def run(): Unit = { hit.set(true); result.trySuccess(probingPageOne.get().map(Right(_)).getOrElse(budgetError)); () }
+    }
     val timer      = startTimer.fold(system.scheduler.scheduleOnce(totalTimeout, onDeadline))(_(totalTimeout, onDeadline))
 
     val firstUri = RestPagination.firstUri(pagination, request.uri)
@@ -76,7 +82,9 @@ final class RestPagedFetch(
                 else
                   RestPagination.next(pagination, firstUri, req.uri, n, page.json, page.headers, rows.size, seen) match {
                     case Left(err)   => Future.successful(Left(s"Page $n: $err"))
-                    case Right(None) => Future.successful(Right(PagedRows(all, truncated = false, pages = n)))
+                    case Right(None) =>
+                      if (n == 1) pageOneEnded(first, all, page, probingPageOne)
+                      else Future.successful(Right(PagedRows(all, truncated = false, pages = n)))
                     case Right(Some(next)) =>
                       if (n >= maxRequests)
                         Future.successful(
@@ -87,6 +95,39 @@ final class RestPagedFetch(
             }
         }
       }
+
+    // HEL-1901: paging ended after page one. Path styles check the response itself; page/offset styles probe once when
+    // page one was short. Never fails the fetch and never returns probe rows.
+    def pageOneEnded(
+        firstReq: HttpRequest,
+        rows: Vector[JsValue],
+        page: PageResponse,
+        probing: AtomicReference[Option[PagedRows]]
+    ): Future[Either[String, PagedRows]] = {
+      def done(check: PagingCheck) = Future.successful(Right(PagedRows(rows, truncated = false, pages = 1, check = check)))
+      RestPagination.pathEarlyStop(pagination, rows.size, page.json, page.headers) match {
+        case Some(stop) => done(PagingCheck.Stopped(stop))
+        case None =>
+          RestPagination.probeUri(pagination, firstUri, rows.size) match {
+            case None => done(PagingCheck.Clean)
+            case Some(_) if maxRequests < 2 => done(PagingCheck.Inconclusive)
+            case Some(uri) =>
+              probing.set(Some(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Inconclusive)))
+              if (overdue) done(PagingCheck.Inconclusive)
+              else
+                issue(firstReq.withUri(reapplyAuth(uri)), sameOrigin, bodyTimeout).map {
+                  case Right(probe) if !overdue =>
+                    toRows(probe.json) match {
+                      case Right(probeRows) if probeRows.nonEmpty && probeRows != rows =>
+                        Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Stopped(RestPagination.clampStop(pagination, rows.size))))
+                      case Right(_) => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Clean))
+                      case Left(_)  => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Inconclusive))
+                    }
+                  case _ => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Inconclusive))
+                }
+          }
+      }
+    }
 
     loop(first, 1, Vector.empty, Set(first.uri.toString)).onComplete { t =>
       timer.cancel()

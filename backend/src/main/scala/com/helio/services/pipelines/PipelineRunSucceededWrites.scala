@@ -4,7 +4,7 @@ import com.helio.domain.insights.InsightRunTrigger
 import com.helio.services.alerts.AlertEvaluationService
 import com.helio.api.protocols.pipelines.TruncatedReadResponse
 import com.helio.api.routes.pipelines.RunStatusEvent
-import com.helio.domain.model.{AssertionResult, AuthenticatedUser, BinaryRef, DataFieldType, DataSourceId, Output, OutputId, PipelineId, PipelineRootId, PipelineRunId, UserId}
+import com.helio.domain.model.{AssertionResult, AuthenticatedUser, BinaryRef, DataFieldType, DataSourceId, Output, PagingStopFact, OutputId, PipelineId, PipelineRootId, PipelineRunId, UserId}
 import com.helio.domain.engine.{NodeKey, NodeOutcome, PipelineRowJson, RootKey, SchemaField, SchemaInferenceEngine, StepKey}
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
 import com.helio.domain.history.{OutputSummaryReducer, PayloadHistoryConfig, PayloadOptIn}
@@ -77,6 +77,7 @@ private[pipelines] final class PipelineRunSucceededWrites(
       assertionResults:   Vector[AssertionResult],
       primaryAvailableRowCount: Option[Long],
       truncatedReads:     Vector[TruncatedReadResponse],
+      pagingStops:        Vector[PagingStopFact],
       pipelineOwnerId:    UserId,
       // HEL-1660: the nodes the run kept frames for; an Output outside it was created mid-run (design.md D3).
       retain:             Set[NodeKey],
@@ -256,7 +257,7 @@ private[pipelines] final class PipelineRunSucceededWrites(
       // HEL-873 (design.md Decision 2/tasks 2.2/2.3): a successful run always writes a non-null
       // value -- `[]` when nothing was truncated -- written in the SAME statement as `rowCount`/
       // `status` on both tables.
-      val truncatedReadsJson = truncatedReadsToJson(primaryAvailableRowCount, truncatedReads)
+      val truncatedReadsJson = truncatedReadsToJson(primaryAvailableRowCount, truncatedReads, pagingStops)
       // HEL-1511 (design.md D4): `last_run_*` is written only when this run's terminal write won, so a run that was
       // reaped between the executor's open-check and here never overwrites the pipeline's last-run fields.
       // HEL-1579 (design.md D9): the engine's per-step counts go to BOTH tables, each in its sibling count's statement.

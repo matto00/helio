@@ -4,6 +4,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardWriteAccessRevoked, DashboardWriteGuard, DashboardWriteSite}
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
 import com.helio.api.protocols.sources.{DataSourceConfigCodec, DatasetFieldDeclarationPayload}
+import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine}
 import com.helio.domain.engine.DatasetSchemaMigration.{FieldEditSpec, MigrationResult, SchemaUpdateRejection}
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -21,6 +22,7 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import scala.collection.mutable.ArrayBuffer
 import scala.concurrent.{ExecutionContext, Future}
+import scala.util.Try
 import scala.collection.mutable
 
 class DataSourceRepository(
@@ -71,7 +73,9 @@ class DataSourceRepository(
             warnOnce(id.value, reason)
             RestApiConfig(connectorId = sentinel)
         }
+        // HEL-1901: the construction line below is the one `RestSourceConstructionSiteSpec` names, so the stored warning is added by `copy` on the next line.
         RestSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
+          .copy(pagingWarning = pagingWarningOf(row))
       case DataSourceKind.Sql =>
         val cfg = DataSourceConfigCodec.decodeSql(row.config)
         SqlSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
@@ -91,6 +95,34 @@ class DataSourceRepository(
         ImageSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
       case other =>
         throw new IllegalStateException(s"Unknown data source type in DB: '$other'")
+    }
+  }
+
+  /** HEL-1901: the stored warning of a REST row; unreadable facts degrade to no warning, never to a failed list. */
+  private def pagingWarningOf(row: DataSourceRow): Option[PagingWarning] =
+    for {
+      raw <- row.pagingWarning
+      at  <- row.pagingObservedAt
+      stop <- Try(PagingEarlyStop.fromFacts(raw.parseJson.asJsObject)).toOption
+    } yield PagingWarning(stop, at)
+
+  /** HEL-1901: sets or clears each REST source's paging warning from a run's conclusive observations, on the privileged
+   *  pool (the run is already authorized; the writer may be an editor and the source is the owner's). A source's
+   *  newest observation per id wins, and the row is only written when that observation is newer than the stored one
+   *  (`paging_observed_at`), so a slow older read can neither resurrect a cleared warning nor clear a newer one. Does not
+   *  touch `updated_at`. A source that is not a REST source (e.g. deleted) matches no row. */
+  def applyPagingObservationsInternal(observations: Seq[PagingObservation]): Future[Unit] = {
+    val newest = observations.groupBy(_.dataSourceId.value).values.map(_.maxBy(_.observedAt)).toVector
+    if (newest.isEmpty) Future.unit
+    else {
+      val writes = newest.map { o =>
+        val facts: Option[String] = o.stop.map(_.toFacts.compactPrint)
+        val at = Timestamp.from(o.observedAt)
+        sqlu"""UPDATE data_sources SET paging_warning = ${facts}::jsonb, paging_observed_at = $at
+               WHERE id = ${o.dataSourceId.value} AND source_type = 'rest_api'
+                 AND (paging_observed_at IS NULL OR paging_observed_at < $at)"""
+      }
+      ctx.withSystemContext(DBIO.sequence(writes)).map(_ => ())
     }
   }
 
@@ -1303,7 +1335,11 @@ object DataSourceRepository {
       updatedAt: Instant,
       ownerId: UUID,
       tag: Option[String] = None,
-      inferredSchema: Vector[SchemaField] = Vector.empty
+      inferredSchema: Vector[SchemaField] = Vector.empty,
+      // HEL-1901 (V151): the facts of a paged read's early stop and when that read was observed; `pagingObservedAt` is
+      // set for clean reads too (the guard against an older observation overwriting a newer one).
+      pagingWarning: Option[String] = None,
+      pagingObservedAt: Option[Instant] = None
   )
 
   // Constructor param renamed `slickTag` (not `tag`) — this table declares its
@@ -1325,7 +1361,10 @@ object DataSourceRepository {
     // for every non-`dataset` source kind.
     def datasetSchema = column[Option[String]]("dataset_schema")
 
-    def * = (id, name, sourceType, config, createdAt, updatedAt, ownerId, tag, inferredSchema).mapTo[DataSourceRow]
+    def pagingWarning    = column[Option[String]]("paging_warning")
+    def pagingObservedAt = column[Option[Instant]]("paging_observed_at")
+
+    def * = (id, name, sourceType, config, createdAt, updatedAt, ownerId, tag, inferredSchema, pagingWarning, pagingObservedAt).mapTo[DataSourceRow]
   }
 
   /** HEL-1074: a single row of `dataset_rows` (a "dataset"-kind source's row payload, one JSONB

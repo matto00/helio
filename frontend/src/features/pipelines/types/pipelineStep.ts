@@ -792,6 +792,22 @@ export interface RunTruncationRecord {
   primaryAvailableRowCount?: number | null;
   reads: TruncatedReadRecord[];
   notice?: string | null;
+  // HEL-1901: one entry per source whose paged read stopped after page one without an error in this run. Absent is
+  // NOT RECORDED (an older run, or a value the server could not read) and renders nothing; `[]` is recorded, none.
+  pagingStops?: PagingStopRecord[];
+}
+
+export type PagingStopReason = "page_size_clamped" | "next_path_missing";
+
+// HEL-1901: `message` is composed by the server when the record is read; show it verbatim.
+export interface PagingStopRecord {
+  dataSourceName: string;
+  reason: PagingStopReason;
+  rowsRead: number;
+  message: string;
+  requestedPageSize?: number;
+  returnedPageSize?: number;
+  path?: string;
 }
 
 /** Every value the backend writes as a run's trigger source (`TriggerSource` in `PipelineRunService.scala`); the run-record

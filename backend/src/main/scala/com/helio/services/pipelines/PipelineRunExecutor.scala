@@ -3,7 +3,7 @@ package com.helio.services.pipelines
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{RunResultResponse, TruncatedReadResponse}
 import com.helio.api.routes.pipelines.RunStatusEvent
-import com.helio.domain.model.{AssertionResult, AssertionSink, AuthenticatedUser, DataSource, DataSourceId, Pipeline, PipelineId, PipelineRunId, PipelineStep, PipelineStepKind, TruncationSink, UserId, WriteBackSink}
+import com.helio.domain.model.{PagingStopFact, AssertionResult, AssertionSink, AuthenticatedUser, DataSource, DataSourceId, Pipeline, PipelineId, PipelineRunId, PipelineStep, PipelineStepKind, TruncationSink, UserId, WriteBackSink}
 import com.helio.services.sources.DataSourceService
 import com.helio.domain.engine.{NodeKey, NodeOutcome, PipelineExecutionBackend, PipelineRowJson, RootKey, RunLimits, SourceReadStats, StepExecutionException, StepKey}
 import com.helio.domain.steps.StepConfigError
@@ -41,7 +41,7 @@ private[pipelines] final class PipelineRunExecutor(
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(classOf[PipelineRunService])
-  import support.{resolveAllRootDataSourcesInternal, truncationFields}
+  import support.{pagingStopFacts, resolveAllRootDataSourcesInternal, truncationFields}
   import terminal.{executeRunFailure, onBlockedRun, onDryRunSuccess, onWriteBackFailure, publish}
   import succeeded.onUnblockedRunSuccess
 
@@ -277,7 +277,17 @@ private[pipelines] final class PipelineRunExecutor(
         }
     }
 
-    runFuture.transformWith {
+    // HEL-1901: every conclusive REST read of the run sets or clears its source's paging warning, whether the run later
+    // succeeds, is blocked or fails. Fire-and-log: a failed write never changes or delays the run's own outcome.
+    def applyPagingObservations(): Unit = {
+      val observations = truncationSink.paging.observations
+      if (observations.nonEmpty)
+        dataSourceRepo.applyPagingObservationsInternal(observations).failed.foreach { ex =>
+          log.warn(s"HEL-1901: recording the paging warning of run ${runId.value} (pipeline $pidStr) failed; the run outcome is unchanged", ex)
+        }
+    }
+
+    runFuture.andThen { case _ => applyPagingObservations() }.transformWith {
       case Failure(ex) =>
         executeRunFailure(pipelineId, runId, pidStr, isDry, user, ownerRun, assertionSink, ex)
       case Success((resultRows, stepCounts, sourceCount, primaryStats, nodeOutcomes, retain)) =>
@@ -348,12 +358,13 @@ private[pipelines] final class PipelineRunExecutor(
         // the caller) -- same tiebreak as `TreeWalkResult.rows`/`primaryStats` above.
         val (truncated, availableRowCount, notice, truncatedReads) =
           truncationFields(roots.head._2.name, sourceCount, primaryStats, truncationSink)
+        val pagingStops = pagingStopFacts(roots.head._2.id, truncationSink)
         val followUp: Future[Either[ServiceError, Option[String]]] =
-          if (isDry) onDryRunSuccess(pipelineId, runId, startAt, pidStr, resultRows.size, user, ownerRun, assertionSink.results, availableRowCount, truncatedReads).map(_ => Right(None))
+          if (isDry) onDryRunSuccess(pipelineId, runId, startAt, pidStr, resultRows.size, user, ownerRun, assertionSink.results, availableRowCount, truncatedReads, pagingStops).map(_ => Right(None))
           else
             onRunSuccess(
               roots.head._2.id, roots.head._1, pipelineId, runId, pidStr, resultRows, jsRows, stepCounts, nodeOutcomes, user, ownerRun, triggerSource,
-              assertionSink.results, availableRowCount, truncatedReads, writeBackSink, pipeline.ownerId, retain, autoRunGeneration
+              assertionSink.results, availableRowCount, truncatedReads, pagingStops, writeBackSink, pipeline.ownerId, retain, autoRunGeneration
             )
         followUp.map {
           case Left(err) => Left(err)
@@ -396,6 +407,7 @@ private[pipelines] final class PipelineRunExecutor(
       assertionResults:   Vector[AssertionResult],
       primaryAvailableRowCount: Option[Long],
       truncatedReads:     Vector[TruncatedReadResponse],
+      pagingStops:        Vector[PagingStopFact],
       // HEL-1100 (design.md Decision 3): the deferred write-back sink populated by the just-
       // completed engine run, and the pipeline OWNER's id (D5: writes always run AS the owner,
       // never the triggering caller -- a grantee-triggered or scheduler-fired run still writes
@@ -413,7 +425,7 @@ private[pipelines] final class PipelineRunExecutor(
     else runState(runId).flatMap {
       // HEL-1511 (design.md D4): the run was reaped as abandoned while this instance stalled. Its late outcome is dropped
       // whole -- no write-back, snapshot, history, alert, assertion or last-run write -- so it cannot overwrite newer data.
-      case RunState.Open => unblockedChain(sourceDataSourceId, lowestRootId, pipelineId, runId, pidStr, resultRows, jsRows, stepCounts, nodeOutcomes, user, ownerRun, triggerSource, assertionResults, primaryAvailableRowCount, truncatedReads, writeBackSink, pipelineOwnerId, retain, autoRunGeneration)
+      case RunState.Open => unblockedChain(sourceDataSourceId, lowestRootId, pipelineId, runId, pidStr, resultRows, jsRows, stepCounts, nodeOutcomes, user, ownerRun, triggerSource, assertionResults, primaryAvailableRowCount, truncatedReads, pagingStops, writeBackSink, pipelineOwnerId, retain, autoRunGeneration)
         // HEL-1518 (design.md D3/D4): a guard trip inside a node's snapshot transaction means the run was finalized
         // or deleted after the early check; it maps exactly like the early check does.
         .recoverWith { case PipelineRunRepository.RunNoLongerOpen(state) => lateFinisher(pipelineId, runId, state) }
@@ -465,6 +477,7 @@ private[pipelines] final class PipelineRunExecutor(
       assertionResults:   Vector[AssertionResult],
       primaryAvailableRowCount: Option[Long],
       truncatedReads:     Vector[TruncatedReadResponse],
+      pagingStops:        Vector[PagingStopFact],
       writeBackSink:      WriteBackSink,
       pipelineOwnerId:    UserId,
       retain:             Set[NodeKey],
@@ -487,7 +500,7 @@ private[pipelines] final class PipelineRunExecutor(
         val errMsg = s"Step (upsertsource): $reason"
         onWriteBackFailure(pipelineId, runId, pidStr, user, ownerRun, assertionResults, errMsg).map(_ => Left(ServiceError.UnprocessableEntity(errMsg)))
       case Right(()) =>
-        onUnblockedRunSuccess(sourceDataSourceId, lowestRootId, pipelineId, runId, pidStr, resultRows, jsRows, stepCounts, nodeOutcomes, user, ownerRun, triggerSource, assertionResults, primaryAvailableRowCount, truncatedReads, pipelineOwnerId, retain, autoRunGeneration).map(Right(_))
+        onUnblockedRunSuccess(sourceDataSourceId, lowestRootId, pipelineId, runId, pidStr, resultRows, jsRows, stepCounts, nodeOutcomes, user, ownerRun, triggerSource, assertionResults, primaryAvailableRowCount, truncatedReads, pagingStops, pipelineOwnerId, retain, autoRunGeneration).map(Right(_))
     }
   }
 

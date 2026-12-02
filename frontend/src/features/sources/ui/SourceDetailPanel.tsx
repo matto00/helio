@@ -18,6 +18,9 @@ import { SourcePreviewSkeleton } from "./SourcePreviewSkeleton";
 import { DatasetRowGrid } from "./DatasetRowGrid";
 import { DatasetSchemaEditor } from "./DatasetSchemaEditor";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
+import { useNow } from "../../../hooks/useNow";
+import { formatRelativeTime } from "../../../utils/formatRelativeTime";
+import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBadge";
 
 interface SourceDetailPanelProps {
   source: DataSource;
@@ -44,6 +47,7 @@ function labelForKind(kind: DataSourceKind): string {
 
 export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
   const dispatch = useAppDispatch();
+  const now = useNow(60_000);
   const [previewRows, setPreviewRows] = useState<Record<string, unknown>[] | null>(null);
   const [previewHeaders, setPreviewHeaders] = useState<string[] | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(false);
@@ -227,6 +231,19 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         )}
       </div>
       {isRenaming ? <InlineError error={renameError} variant="banner" /> : null}
+      {/* HEL-1901: the last conclusive paged read of this source stopped after page one without an error. The server
+          composes the message; the observed time says how fresh the finding is. Icon + text, never colour alone. */}
+      {source.type === "rest_api" && source.pagingWarning ? (
+        <div className="source-detail-panel__paging-warning" role="status">
+          <PagingStoppedEarlyBadge />
+          <span className="source-detail-panel__paging-warning-message">
+            {source.pagingWarning.message}
+          </span>
+          <span className="source-detail-panel__paging-warning-observed">
+            Checked {formatRelativeTime(source.pagingWarning.observedAt, now)}
+          </span>
+        </div>
+      ) : null}
 
       {source.inferredSchema.length > 0 ? (
         <section className="source-detail-panel__schema" aria-label="Inferred schema">

@@ -2,7 +2,7 @@ package com.helio.services.pipelines
 
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.TruncatedReadResponse
-import com.helio.domain.model.{DataSource, Pipeline, PipelineId, TruncatedRead, TruncationSink}
+import com.helio.domain.model.{DataSource, DataSourceId, PagingStopFact, Pipeline, PipelineId, TruncatedRead, TruncationSink}
 import com.helio.domain.engine.{InProcessPipelineEngine, SourceReadStats, StepExecutionException}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -82,8 +82,15 @@ private[pipelines] final class PipelineRunSupport(
     * .truncatedReadResponseFormat` (a trait member, not reachable from this class without mixing
     * the whole trait in). Mirrors [[PipelineRunQueries.parseTruncationRecord]], its read-side
     * inverse. */
-  private[pipelines] def truncatedReadsToJson(primaryAvailableRowCount: Option[Long], reads: Vector[TruncatedReadResponse]): String =
+  private[pipelines] def truncatedReadsToJson(
+      primaryAvailableRowCount: Option[Long],
+      reads: Vector[TruncatedReadResponse],
+      pagingStops: Vector[PagingStopFact]
+  ): String =
     JsObject(
+      "pagingStops" -> JsArray(pagingStops.map { f =>
+        JsObject(f.stop.toFacts.fields ++ Map[String, JsValue]("dataSourceId" -> JsString(f.dataSourceId), "dataSourceName" -> JsString(f.dataSourceName)))
+      }),
       "primaryAvailableRowCount" -> primaryAvailableRowCount.map(JsNumber(_)).getOrElse(JsNull),
       "reads" -> JsArray(reads.map { r =>
         JsObject(
@@ -95,6 +102,15 @@ private[pipelines] final class PipelineRunSupport(
         )
       })
     ).compactPrint
+
+  /** HEL-1901: the run's early stops, one per source (deduplicated by id), the lowest-position root's source first and
+   *  then the rest by data source name. Built from the sink's conclusive observations; a clean read adds nothing. */
+  private[pipelines] def pagingStopFacts(lowestRootSource: DataSourceId, sink: TruncationSink): Vector[PagingStopFact] = {
+    val stops = sink.paging.observations.flatMap(o => o.stop.map(PagingStopFact(o.dataSourceId.value, o.dataSourceName, _)))
+    val unique = stops.foldLeft(Vector.empty[PagingStopFact])((acc, f) => if (acc.exists(_.dataSourceId == f.dataSourceId)) acc else acc :+ f)
+    val (first, rest) = unique.partition(_.dataSourceId == lowestRootSource.value)
+    first ++ rest.sortBy(_.dataSourceName)
+  }
 
   /** HEL-913 task 5.4: every root's `(rootId, DataSource)`, ORDERED by `position` ascending
    *  (R3's tiebreak; `PipelineRepository.listRootDataSourceIdsInternal` already sorts) --

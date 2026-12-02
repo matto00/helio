@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import org.apache.pekko.http.scaladsl.model.{HttpHeader, Uri}
 import spray.json._
 
+import scala.annotation.tailrec
 import scala.concurrent.duration._
 import scala.util.Try
 
@@ -205,6 +206,88 @@ object RestPagination {
         if (rowCount == 0 || rowCount < o.limit) Right(None)
         else Right(Some(Next(withParam(first, o.effectiveOffsetParam, (pageIndex.toLong * o.limit).toString), s"offset:$pageIndex")))
     }
+  }
+
+  // ---- early-stop detection on page one (HEL-1901, pure) -------------------------------------------------------
+
+  sealed trait PathLookup
+  object PathLookup {
+    case object Absent     extends PathLookup
+    case object EmptyValue extends PathLookup
+    final case class Value(v: JsValue) extends PathLookup
+  }
+
+  /** Three-state `valueAt`: a key (or a non-null parent) that does not exist is `Absent`; a present `null`/`""` (also a
+   *  null parent, which says "no more" the same way) is `EmptyValue`, a legitimate end; anything else is a `Value`. */
+  def lookupPath(json: JsValue, path: String): PathLookup = {
+    @tailrec
+    def go(cur: JsValue, segs: List[String]): PathLookup = segs match {
+      case Nil =>
+        cur match {
+          case JsNull      => PathLookup.EmptyValue
+          case JsString("") => PathLookup.EmptyValue
+          case other       => PathLookup.Value(other)
+        }
+      case seg :: rest =>
+        cur match {
+          case JsObject(f) => f.get(seg) match { case Some(n) => go(n, rest); case None => PathLookup.Absent }
+          case JsNull      => PathLookup.EmptyValue
+          case _           => PathLookup.Absent
+        }
+    }
+    go(json, path.split("\\.").toList)
+  }
+
+  private val moreKeys: Set[String] = PagingBodyKeys -- Set("has_more", "hasMore")
+
+  /** True when a page-one response itself says more pages exist: a `Link` `rel="next"` header; otherwise, over the
+   *  top-level object and its `links`/`meta`/`pagination` objects, no `has_more`/`hasMore` equal to `false` (an explicit
+   *  "no more" vetoes) and either `has_more`/`hasMore == true` or a known next key whose value is not null/false/"". */
+  def signalsMorePages(headers: Seq[HttpHeader], json: JsValue): Boolean =
+    linkNext(headers).isDefined || (json match {
+      case top @ JsObject(f) =>
+        val inspected = top +: Seq("links", "meta", "pagination").flatMap(k => f.get(k).collect { case o: JsObject => o })
+        def flags = inspected.flatMap(o => Seq("has_more", "hasMore").flatMap(o.fields.get))
+        if (flags.contains(JsBoolean(false))) false
+        else
+          flags.contains(JsBoolean(true)) || inspected.exists(_.fields.exists {
+            case (k, v) => moreKeys.contains(k) && v != JsNull && v != JsBoolean(false) && v != JsString("")
+          })
+      case _ => false
+    })
+
+  /** The advisory probe request URI for a SHORT, non-empty page one, or `None` when no probe applies (an idiom
+   *  without a page size, an empty page, or a page that was full). `page`: the page after the first with the same size
+   *  parameter; `offset`: the offset right after the rows received. */
+  def probeUri(p: RestPagination, first: Uri, pageOneRowCount: Int): Option[Uri] = p match {
+    case pg: Page if pageOneRowCount > 0 && pg.pageSize.exists(pageOneRowCount < _) =>
+      Some(withParam(first, pg.effectivePageParam, (pg.effectiveStartPage + 1).toString))
+    case o: Offset if pageOneRowCount > 0 && pageOneRowCount < o.limit =>
+      Some(withParam(first, o.effectiveOffsetParam, pageOneRowCount.toString))
+    case _ => None
+  }
+
+  /** `next_path_missing` for a `next_url`/`cursor` source whose configured path is absent from page one while the same
+   *  response signals more pages; `None` otherwise (a present null/"" is a legitimate end). Page one only. */
+  def pathEarlyStop(p: RestPagination, pageOneRowCount: Int, json: JsValue, headers: Seq[HttpHeader]): Option[PagingEarlyStop] = {
+    val path = p match {
+      case n: NextUrl => Some(n.nextUrlPath)
+      case c: Cursor  => Some(c.cursorPath)
+      case _          => None
+    }
+    path.filter(pa => lookupPath(json, pa) == PathLookup.Absent && signalsMorePages(headers, json)).map { pa =>
+      PagingEarlyStop(PagingEarlyStop.NextPathMissing, pageOneRowCount.toLong, path = Some(pa))
+    }
+  }
+
+  /** The `page_size_clamped` stop for a probe that found rows beyond page one. */
+  def clampStop(p: RestPagination, pageOneRowCount: Int): PagingEarlyStop = {
+    val requested = p match {
+      case pg: Page   => pg.pageSize
+      case o: Offset  => Some(o.limit)
+      case _          => None
+    }
+    PagingEarlyStop(PagingEarlyStop.PageSizeClamped, pageOneRowCount.toLong, requestedPageSize = requested, returnedPageSize = Some(pageOneRowCount))
   }
 
   /** The value at a dot path; absent, null and an empty string are all "no value". */

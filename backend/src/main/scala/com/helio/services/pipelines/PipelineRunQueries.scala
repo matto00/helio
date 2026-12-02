@@ -1,7 +1,8 @@
 package com.helio.services.pipelines
 
 import com.helio.services.ServiceError
-import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSummary, LatestRunResponse, PipelineRunRecord, RunResultResponse, RunTruncationRecord, TruncatedReadResponse}
+import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSummary, LatestRunResponse, PipelineRunRecord, PagingStopResponse, RunResultResponse, RunTruncationRecord, TruncatedReadResponse}
+import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, TruncatedRead}
 import com.helio.domain.engine.{InProcessPipelineEngine, PipelineRowJson}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
@@ -187,13 +188,37 @@ private[pipelines] final class PipelineRunQueries(
         truncated                = reads.nonEmpty,
         primaryAvailableRowCount = primaryAvailableRowCount,
         reads                    = reads,
-        notice                   = PipelineRunService.composeTruncationNotice(domainReads, InProcessPipelineEngine.MaxRunRows)
+        notice                   = PipelineRunService.composeTruncationNotice(domainReads, InProcessPipelineEngine.MaxRunRows),
+        pagingStops              = parsePagingStops(obj)
       )
     } match {
       case Success(record) => Some(record)
       case Failure(ex) =>
         log.error(s"HEL-873: pipeline_runs.truncated_reads carried undecodable JSON, treating as not-recorded: $json", ex)
         None
+    }
+
+  /** HEL-1901: the persisted `pagingStops` facts, each recomposed with the current message wording. Its own `Try`: a
+   *  malformed value degrades only this field to absent (not recorded), never the record's truncation facts; a row
+   *  written before this field has no key and reads back absent too. */
+  private def parsePagingStops(obj: JsObject): Option[Vector[PagingStopResponse]] =
+    obj.fields.get("pagingStops").flatMap { v =>
+      Try(v match {
+        case JsArray(es) =>
+          es.map { e =>
+            val stop = PagingEarlyStop.fromFacts(e.asJsObject)
+            PagingStopResponse(
+              e.asJsObject.fields("dataSourceName").convertTo[String], stop.reason, stop.rowsRead, stop.message,
+              stop.requestedPageSize, stop.returnedPageSize, stop.path
+            )
+          }
+        case other => throw new IllegalArgumentException(s"pagingStops must be a JSON array, got: $other")
+      }) match {
+        case Success(entries) => Some(entries)
+        case Failure(ex) =>
+          log.warn(s"HEL-1901: pipeline_runs.truncated_reads carried an unreadable pagingStops value, treating it as not recorded: ${ex.getMessage}")
+          None
+      }
     }
 
   /** Per-run pass/fail-by-severity summary (design.md Decision 1): `failures`

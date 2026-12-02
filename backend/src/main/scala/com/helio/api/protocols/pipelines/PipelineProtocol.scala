@@ -257,7 +257,23 @@ final case class RunTruncationRecord(
     truncated: Boolean,
     primaryAvailableRowCount: Option[Long],
     reads: Vector[TruncatedReadResponse],
-    notice: Option[String]
+    notice: Option[String],
+    // HEL-1901: one entry per source whose paged read stopped after page one without an error. Absent means not recorded,
+    // never an empty array, and an empty array means recorded with none. No parentheses in this comment: the schema
+    // drift check cuts a case class parameter list at the first closing parenthesis.
+    pagingStops: Option[Vector[PagingStopResponse]] = None
+)
+
+/** HEL-1901: one paged REST source that stopped early in a run. `message` is composed when the record is read; the
+ *  source id is persisted for deduplication but never returned. */
+final case class PagingStopResponse(
+    dataSourceName: String,
+    reason: String,
+    rowsRead: Long,
+    message: String,
+    requestedPageSize: Option[Int] = None,
+    returnedPageSize: Option[Int] = None,
+    path: Option[String] = None
 )
 
 /** `runId` (HEL-369) surfaces the persisted run's id so `HookTriggerService`
@@ -424,7 +440,8 @@ trait PipelineProtocol
   // HEL-873: MUST be declared here -- AFTER truncatedReadResponseFormat (RunTruncationRecord's
   // own dependency) and therefore also after (not before) pipelineRunRecordFormat's original
   // declaration point above; moved down for exactly this reason.
-  implicit val runTruncationRecordFormat: RootJsonFormat[RunTruncationRecord] = jsonFormat4(RunTruncationRecord.apply)
+  implicit val pagingStopResponseFormat: RootJsonFormat[PagingStopResponse] = jsonFormat7(PagingStopResponse.apply)
+  implicit val runTruncationRecordFormat: RootJsonFormat[RunTruncationRecord] = jsonFormat5(RunTruncationRecord.apply)
   implicit val pipelineRunRecordFormat: RootJsonFormat[PipelineRunRecord] = jsonFormat11(PipelineRunRecord.apply)
 
   // HEL-906 cycle 10: same declaration-order constraint as above -- both depend on

@@ -200,7 +200,19 @@
         "inferredSchema": {
           "type": "array",
           "items": { "$ref": "#/$defs/InferredFieldResponse" }
-        }
+        },
+        "pagingWarning": { "$ref": "#/$defs/PagingWarningResponse" }
+      },
+      "additionalProperties": false
+    },
+    "PagingWarningResponse": {
+      "type": "object",
+      "description": "HEL-1901: present on a REST source only while the last conclusive paged read stopped after page one without an error (the server clamped the page size, or the configured next-page path was missing from page one). It is set or cleared by a pipeline run that reads the source (dry runs included; previews, backfill and samples never touch it) and an inconclusive read leaves it alone. `message` is composed when read, never stored; `observedAt` is when that read completed.",
+      "required": ["reason", "message", "observedAt"],
+      "properties": {
+        "reason": { "enum": ["page_size_clamped", "next_path_missing"] },
+        "message": { "type": "string" },
+        "observedAt": { "type": "string", "format": "date-time" }
       },
       "additionalProperties": false
     },

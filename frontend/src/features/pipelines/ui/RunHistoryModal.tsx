@@ -6,7 +6,7 @@ import { Modal } from "../../../shared/ui/Modal";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageStatus } from "../../../shared/ui/PageStatus";
 import { StatusChip } from "../../../shared/ui/StatusChip";
-import { TruncatedRowCountBadge } from "./TruncatedRowCountBadge";
+import { PagingStoppedEarlyBadge, TruncatedRowCountBadge } from "./TruncatedRowCountBadge";
 import { RotateCcwClock } from "lucide-react";
 import { triggerSourceLabel } from "../utils/triggerSourceLabel";
 import type { RunHistoryView } from "../hooks/useRunHistory";
@@ -144,6 +144,23 @@ function RunRow({ run }: { run: PipelineRunRecord }) {
           </button>
         )}
       </div>
+      {/* HEL-1901: a paged source that stopped after page one without an error, one line per source with the server's
+          own message. `pagingStops` absent (not recorded) and `[]` (recorded, none) both render nothing. */}
+      {run.truncation?.pagingStops && run.truncation.pagingStops.length > 0 && (
+        <ul className="run-history-modal__paging-stops" aria-label="Paging stopped early">
+          {run.truncation.pagingStops.map((stop, idx) => (
+            <li
+              key={`${stop.dataSourceName}-${stop.reason}-${idx}`}
+              className="run-history-modal__paging-stop"
+            >
+              <PagingStoppedEarlyBadge />
+              <span>
+                {stop.dataSourceName}: {stop.message}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       {expanded && (
         <>
           {run.errorLog && <pre className="run-history-modal__row-error">{run.errorLog}</pre>}
