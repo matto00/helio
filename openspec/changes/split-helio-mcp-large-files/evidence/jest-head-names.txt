@@ -1,0 +1,1011 @@
+401 on /mcp > answers GET and DELETE with 405 + Allow: POST when authorized, 401 when not
+401 on /mcp > answers a missing, tampered or garbage token with WWW-Authenticate
+401 on /mcp > answers an expired access token with 401
+401 on /mcp > refuses an oversized unauthenticated POST with 401, not 413
+CANONICAL_COLUMN_TYPES drift guard > matches the backend's CanonicalWireValues exactly, in content and order
+FamilyClient.create request URL (HEL-1161) > GUARD a prefixed base without a trailing slash keeps its prefix
+FamilyClient.create request URL (HEL-1161) > RED-FIRST a base that is not an absolute URL is unavailable/HelioRequestUrlError, nothing sent
+FamilyClient.create request URL (HEL-1161) > RED-FIRST a trailing-slash prefixed base requests https://h/helio/api/mcp-refresh-families
+FamilyClient.create request URL (HEL-1161) > RED-FIRST rotate keeps the prefix and a trailing-slash base
+FamilyClient.rotate path safety > familyId ".." is refused as unknown with no request
+FamilyClient.rotate path safety > familyId "a/b" is refused as unknown with no request
+GUARD (a): no request URL joins a base with a path > finds none across the real source set
+GUARD (a): no request URL joins a base with a path > matcher does not flag const p = `/api/x/${pathSegment(id)}`;
+GUARD (a): no request URL joins a base with a path > matcher does not flag description:\n  "FULL-REPLACEMENT update (PATCH " +\n  "/api/data-sources/:id/schema) — any field " +\n  `DROPPED. MUST be one of the ${CANONICAL_COLUMN_TYPES_LIST} ` +\n  "canonical types. "
+GUARD (a): no request URL joins a base with a path > matcher flags const u = '/api/x/' + id;
+GUARD (a): no request URL joins a base with a path > matcher flags const u = `${prefix}/api/x/${id}`;
+GUARD (a): no request URL joins a base with a path > matcher flags const u = base + "/api/x";
+GUARD (a): no request URL joins a base with a path > matcher flags const u = this.apiBaseUrl + path + '/api/y';
+GUARD (a): no request URL joins a base with a path > matcher flags fetch(`${apiBaseUrl}/api/tokens`, {
+GUARD (a): no request URL joins a base with a path > matcher flags fetch(`${this.apiBaseUrl}${path}`, {
+GUARD (b): fetch( is allow-listed and fed by buildRequestUrl > familyClient.ts passes buildRequestUrl(...) to fetch(
+GUARD (b): fetch( is allow-listed and fed by buildRequestUrl > httpClient.ts's only fetch( is the default fetchImpl forwarding its url
+GUARD (b): fetch( is allow-listed and fed by buildRequestUrl > matcher finds a fetch( and ignores prose and fetchImpl
+GUARD (b): fetch( is allow-listed and fed by buildRequestUrl > only the three known files call fetch(
+GUARD (b): fetch( is allow-listed and fed by buildRequestUrl > patCheck.ts passes buildRequestUrl(...) to fetch(
+GUARD: request paths interpolate only pathSegment(...) > has no raw interpolation in an /api/ template
+GUARD: request paths interpolate only pathSegment(...) > scans enough sites to not be vacuous
+HEL-1013 pagination forwarding — real HTTP server > an inline rest_api pipeline root sends pagination in the POST /api/sources body
+HEL-1013 pagination forwarding — real HTTP server > sends no pagination key at all when none is given
+HEL-1013 pagination forwarding — real HTTP server > the create_rest_data_source tool handler sends pagination in the POST /api/sources body
+HEL-1013 pagingNotice relay > relays inferredSchema.pagingNotice into the create result
+HEL-1013 pagingNotice relay > reports null when the response carried no notice, or no inferred schema
+HEL-1274 get_output_history + compare documentation > documents compare on add_output, update_output, create_pipeline, propose_pipeline only
+HEL-1274 get_output_history + compare documentation > get_output_history says non-metric values are null and history is thinned, never 'previous run'
+HEL-982 queryParams ordering — real HTTP server, create_rest_data_source > MUTATION-PROOF (group-duplicates): grouping the two `tag` entries together (destroying their non-adjacent interleaving while preserving multiplicity) does not match real output
+HEL-982 queryParams ordering — real HTTP server, create_rest_data_source > MUTATION-PROOF (sort-by-name): sorting the fixture the way a name-sorting handler bug would turns the ordering assertion RED — recorded per design.md's mutation-proof step. This test asserts the MUTATED (wrong) order does NOT match the real handler's output.
+HEL-982 queryParams ordering — real HTTP server, create_rest_data_source > RED-BEFORE-FIX PROOF: the array fixture is rejected by the zod schema pre-fix, so the capability is genuinely unreachable, not merely inconvenient (acceptance criterion 4)
+HEL-982 queryParams ordering — real HTTP server, create_rest_data_source > issues the request body with queryParams as the full ordered array fixture, both duplicate entries present, in AUTHORED order (not alphabetical, not grouped)
+HEL-982 queryParams ordering — real HTTP server, create_rest_data_source > legacy object encoding: forwarded UNCHANGED, proving criterion 3 / D3's no-normalization rule (existing callers sending the object form are unaffected)
+HEL-982 queryParams ordering — real HTTP server, create_rest_data_source > malformed array entry (extra key) fails validation loudly via .strict() on the pair object
+HEL-982 queryParams ordering — real HTTP server, create_rest_data_source > malformed array entry (missing `value`) fails validation loudly, not silently dropped
+HEL-982 queryParams — inline pipeline root (create_pipeline / add_root) > GUARD: the ordered array survives unmodified to the server for an inline rest_api root
+HelioApi dataset rows/schema methods (HEL-1081) > appendDatasetRows POSTs to /rows with a {rows} body
+HelioApi dataset rows/schema methods (HEL-1081) > deleteDatasetRow DELETEs /rows/:rowId with updatedAt as a QUERY parameter, not the body
+HelioApi dataset rows/schema methods (HEL-1081) > getDatasetRows GETs /rows with cursor/limit query params, response parsed verbatim
+HelioApi dataset rows/schema methods (HEL-1081) > getDatasetSchema GETs /schema
+HelioApi dataset rows/schema methods (HEL-1081) > replaceDatasetRows PUTs to /rows with a {rows} body
+HelioApi dataset rows/schema methods (HEL-1081) > updateDatasetRow PATCHes /rows/:rowId with {updatedAt, data} in the BODY
+HelioApi dataset rows/schema methods (HEL-1081) > updateDatasetSchema PATCHes /schema with {fields, confirmDrop}
+HelioApi insight methods (HEL-1747) > askDashboard POSTs {question} to /api/dashboards/:id/ask
+HelioApi insight methods (HEL-1747) > getOutputInsight GETs /api/outputs/:id/insight
+HelioApi insight methods (HEL-1747) > refreshOutputInsight POSTs /api/outputs/:id/insight/refresh with no body
+HelioApi layout methods (HEL-1071) > autoLayoutDashboard forwards `breakpoint` (and omits it from the body when not given)
+HelioApi layout methods (HEL-1071) > autoLayoutDashboard sends expectedLayoutVersion only when given (HEL-1524)
+HelioApi layout methods (HEL-1071) > updateDashboardLayout PATCHes /api/dashboards/:id with ONLY the breakpoints passed (no copy-to-all)
+HelioApi pipeline schedule + dashboard rename methods > deletePipelineSchedule DELETEs /api/pipelines/:id/schedule and returns { deleted: true, pipelineId }
+HelioApi pipeline schedule + dashboard rename methods > getPipelineSchedule GETs /api/pipelines/:id/schedule
+HelioApi pipeline schedule + dashboard rename methods > issues two PUTs to the SAME path on a second call against the same pipeline (upsert, not a create/update fork)
+HelioApi pipeline schedule + dashboard rename methods > setPipelineSchedule PUTs to /api/pipelines/:id/schedule with a body carrying no `enabled` key when omitted
+HelioApi pipeline schedule + dashboard rename methods > updateDashboard PATCHes /api/dashboards/:id with a body of exactly { name }
+HelioApi.analyzePipeline — concise passthrough (HEL-865 design.md D5) > forwards concise=true as a query param when requested
+HelioApi.analyzePipeline — concise passthrough (HEL-865 design.md D5) > omits the concise query param entirely when not requested
+HelioApi.createConnector > POSTs to /api/connectors with authType: none and a literal empty credential
+HelioApi.createConnector > maps the response into a CreateConnectorResult with no credential field
+HelioApi.createConnector > posts a body containing no credential-shaped key other than the literal empty credential
+HelioApi.createCsvDataSource > posts a JSON {name, type: csv, config: {url}} body when sourceUrl is supplied, not multipart
+HelioApi.createCsvDataSource > posts multipart/form-data when content is supplied, unchanged from before HEL-862
+HelioApi.createCsvDataSource > propagates tag on the JSON create path
+HelioApi.createDataSource default forwarding (absent vs explicit null, HEL-1081) > forwards an explicit null default as a real default: null key
+HelioApi.createDataSource default forwarding (absent vs explicit null, HEL-1081) > omits the default key entirely when the column has no default
+HelioApi.deletePipelineStep (HEL-934 removedTailStepCount surfaced) > reads and surfaces removedTailStepCount from the real 200 response body
+HelioApi.deletePipelineStep (HEL-934 removedTailStepCount surfaced) > surfaces removedTailStepCount: 0 for a leaf step with no descendants
+HelioApi.expandPipelineShape (HEL-934 envelope unwrap) > returns [] for a shape that expands to zero steps, without throwing
+HelioApi.expandPipelineShape (HEL-934 envelope unwrap) > unwraps the real {steps, outputs} envelope, returning just the steps array
+HelioApi.getOutputHistory (HEL-1274) > forwards limit and since when supplied
+HelioApi.getOutputHistory (HEL-1274) > sends neither limit nor since when omitted
+HelioApi.getPipelineContextAnalyze > GETs /api/pipelines/context-analyze and returns the body
+HelioApi.runPipeline truncation surfacing (HEL-861) > a complete run (under the cap) is distinguishable from the truncated case above: truncated=false, no notice, truncatedReads present and empty
+HelioApi.runPipeline truncation surfacing (HEL-861) > a secondary-source truncation (primary complete, lookup/join/union secondary truncated) surfaces per-source detail via truncatedReads, and the emitted object carries no old-named field
+HelioApi.runPipeline truncation surfacing (HEL-861) > a truncated run is content-distinguishable: truncated=true, the real available count, and a notice naming both the read and available counts
+HelioApi.runPipeline truncation surfacing (HEL-861) > truncated always defaults to false, never undefined, when the backend omits sourceTruncated entirely
+HelioHttpClient 429 handling > backs off exponentially when the 429 carries no Retry-After
+HelioHttpClient 429 handling > does NOT retry a 429 whose body code is CHAT_LIMIT_REACHED (HEL-1205) and surfaces it with the code
+HelioHttpClient 429 handling > does not retry a 401 — a rejected PAT will not fix itself
+HelioHttpClient 429 handling > does not retry a 409 — a conflict is a real answer, not a throttle
+HelioHttpClient 429 handling > falls back to backoff for a blank Retry-After (HEL-1162)
+HelioHttpClient 429 handling > falls back to backoff for a digit string overflowing to Infinity (guard) Retry-After (HEL-1162)
+HelioHttpClient 429 handling > falls back to backoff for a fractional Retry-After (HEL-1162)
+HelioHttpClient 429 handling > falls back to backoff for a hex Retry-After (HEL-1162)
+HelioHttpClient 429 handling > falls back to backoff for a negative (guard) Retry-After (HEL-1162)
+HelioHttpClient 429 handling > falls back to backoff for a non-numeric (guard) Retry-After (HEL-1162)
+HelioHttpClient 429 handling > falls back to backoff for a whitespace Retry-After (HEL-1162)
+HelioHttpClient 429 handling > gives up after the attempt budget and throws the 429 as a HelioRateLimitError
+HelioHttpClient 429 handling > honours a delta-seconds Retry-After of 0 (HEL-1162)
+HelioHttpClient 429 handling > honours a delta-seconds Retry-After of 3 (HEL-1162)
+HelioHttpClient 429 handling > ignores an unparseable Retry-After and falls back to the backoff schedule
+HelioHttpClient 429 handling > keeps the wait budget at most half of the installed MCP SDK default request timeout (HEL-1349)
+HelioHttpClient 429 handling > never spends more than the wait budget across repeated 429s (HEL-1349)
+HelioHttpClient 429 handling > retries a write, since a rate-limited request was refused before it was processed
+HelioHttpClient 429 handling > retries after the Retry-After delay and returns the eventual success
+HelioHttpClient 429 handling > stays silent when nothing is throttled
+HelioHttpClient 429 handling > still retries a generic rate-limit 429 that has a non-tier code
+HelioHttpClient 429 handling > still returns undefined for a 204 that followed a 429
+HelioHttpClient 429 handling > surfaces a 403 TIER_FORBIDDEN with its code
+HelioHttpClient 429 handling > surfaces a near-timeout Retry-After (59s) at once with its retry-after, no wait, no re-send (HEL-1349)
+HelioHttpClient 429 handling > surfaces an absurd Retry-After immediately instead of sleeping into the same refusal
+HelioHttpClient 429 handling > warns on stderr for every retry, so a throttled run is diagnosable from the log
+HelioHttpClient 429 handling > with a blank Retry-After on every 429 follows the backoff schedule and reports no retry-after (HEL-1162)
+HelioHttpClient 429 handling > with no Retry-After sleeps exactly 1+2+4+8s, then fails with an undefined retry-after (HEL-1349)
+HelioHttpClient normal use > GUARD leaves a normal path unchanged
+HelioHttpClient path prefix > GUARD a root base is unchanged by a trailing slash
+HelioHttpClient path prefix > RED-FIRST base https://h/helio + /api/x requests https://h/helio/api/x
+HelioHttpClient path prefix > RED-FIRST base https://h/helio/ + /api/x requests https://h/helio/api/x
+HelioHttpClient path prefix > RED-FIRST base https://h/helio// + /api/x requests https://h/helio/api/x
+HelioHttpClient path prefix > RED-FIRST keeps the prefix together with a query
+HelioHttpClient per-invocation wait budget (HEL-1381) > an abort during a wait stops waiting and does not re-send
+HelioHttpClient per-invocation wait budget (HEL-1381) > an already-aborted signal never fetches and fails with the cancellation error
+HelioHttpClient per-invocation wait budget (HEL-1381) > inside a scope, two sequential 429(25) requests share one budget: the second throws
+HelioHttpClient per-invocation wait budget (HEL-1381) > outside a scope the same sequence sleeps for both requests (per-request budget preserved)
+HelioHttpClient per-invocation wait budget (HEL-1381) > removes its abort listener after each completed wait (no per-retry leak)
+HelioHttpClient per-invocation wait budget (HEL-1381) > two separate scopes each get their own budget
+HelioHttpClient pre-resolution character check > GUARD /\evil.example/x and /\t/evil.example/x are refused under base https://h/helio
+HelioHttpClient pre-resolution character check > GUARD /\evil.example/x and /\t/evil.example/x are refused under base https://helio.test
+HelioHttpClient pre-resolution character check > RED-FIRST "/api/x y" is refused under a root base
+HelioHttpClient pre-resolution character check > RED-FIRST "/api/x\n" is refused under a root base
+HelioHttpClient pre-resolution character check > RED-FIRST "/api/x\u0000" is refused under a root base
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST "/%2e%2e/x" is refused and sends nothing
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST "/.%2e/x" is refused and sends nothing
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST "/../helio2/x" is refused and sends nothing
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST "/../x" is refused and sends nothing
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST "/api/%2e%2e/%2e%2e/x" is refused and sends nothing
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST "/api/../../tokens" is refused and sends nothing
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST a path that stays inside the prefix after dot-segments is allowed
+HelioHttpClient prefix containment under base https://h/helio > RED-FIRST origin escapes are still refused under a prefixed base
+HelioHttpClient refusals are rejected promises > delete > RED-FIRST "//evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > delete > RED-FIRST "/\\evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > delete > RED-FIRST "/https://evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > delete > RED-FIRST a base that is not an absolute URL (localhost:8080) rejects, not throws
+HelioHttpClient refusals are rejected promises > get > RED-FIRST "//evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > get > RED-FIRST "/\\evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > get > RED-FIRST "/https://evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > get > RED-FIRST a base that is not an absolute URL (localhost:8080) rejects, not throws
+HelioHttpClient refusals are rejected promises > patch > RED-FIRST "//evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > patch > RED-FIRST "/\\evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > patch > RED-FIRST "/https://evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > patch > RED-FIRST a base that is not an absolute URL (localhost:8080) rejects, not throws
+HelioHttpClient refusals are rejected promises > post > RED-FIRST "//evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > post > RED-FIRST "/\\evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > post > RED-FIRST "/https://evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > post > RED-FIRST a base that is not an absolute URL (localhost:8080) rejects, not throws
+HelioHttpClient refusals are rejected promises > postMultipart > RED-FIRST "//evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > postMultipart > RED-FIRST "/\\evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > postMultipart > RED-FIRST "/https://evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > postMultipart > RED-FIRST a base that is not an absolute URL (localhost:8080) rejects, not throws
+HelioHttpClient refusals are rejected promises > put > RED-FIRST "//evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > put > RED-FIRST "/\\evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > put > RED-FIRST "/https://evil.example/x" returns a rejected promise and sends nothing
+HelioHttpClient refusals are rejected promises > put > RED-FIRST a base that is not an absolute URL (localhost:8080) rejects, not throws
+MCP proposal panel schema marks the inert panel-level fields deprecated (HEL-1440) > describes each of the four as deprecated/ignored on propose_dashboard, and no other field that way
+Output kind enums (HEL-1747 D5) > OUTPUT_KINDS equals the backend schema's kind enum
+Output kind enums (HEL-1747 D5) > add_output accepts the insight kind and nothing but the backend's kinds
+Output kind enums (HEL-1747 D5) > add_output with kind insight issues one POST with that kind
+Output kind enums (HEL-1747 D5) > add_outputs_from_shape accepts the insight kind and nothing but the backend's kinds
+Output kind enums (HEL-1747 D5) > analyze_pipeline_proposal accepts the insight kind and nothing but the backend's kinds
+Output kind enums (HEL-1747 D5) > apply_combined_proposal accepts the insight kind and nothing but the backend's kinds
+Output kind enums (HEL-1747 D5) > apply_pipeline_proposal accepts the insight kind and nothing but the backend's kinds
+Output kind enums (HEL-1747 D5) > create_pipeline accepts the insight kind and nothing but the backend's kinds
+Output kind enums (HEL-1747 D5) > no helio-mcp source file re-inlines a kind enum literal
+Output kind enums (HEL-1747 D5) > propose_pipeline accepts the insight kind and nothing but the backend's kinds
+PAT liveness > 401s with invalid_token once a revoked PAT's liveness entry is stale
+PAT liveness > does not 401 on a backend 5xx, 429 or timeout
+a 2xx body read that breaks mid-stream > the backend closes the connection before the declared length -> HelioBodyReadError
+a 2xx body read that breaks mid-stream > the backend resets the connection mid-body -> HelioBodyReadError
+addOutputControlHandler > appends to the panel's existing controls instead of replacing them
+addOutputControlHandler > auto-binds a date-range control to the first column whose controlKinds include it, minting the id
+addOutputControlHandler > picks the FIRST eligible column in schema order when several qualify
+addOutputControlHandler > refuses a non-output panel without writing
+addOutputControlHandler > refuses a panel that is not on the dashboard without writing
+addOutputControlHandler > refuses without writing when no column is eligible for the kind, listing the kinds per column
+addOutputControlHandler > sends an explicit column as-is without consulting the capability contract
+addOutputControlHandler > strips read-time-only attributes from existing controls so the backend's strict decoder accepts the write
+addOutputControlHandler > surfaces the backend's 400 unchanged when the explicit column is ineligible
+addOutputHandler > calls api.createOutput with a CreateOutputRequest built from the input and returns its result
+addOutputHandler > propagates a rejected api.createOutput call (e.g. an ACL rejection) as a rejected promise
+addOutputsFromShapeHandler > adds NOTHING when expand fails -- neither addPipelineStep nor createOutput is called
+addOutputsFromShapeHandler > branches off the pipeline's raw source (parentStepId undefined) when stepId is omitted
+addOutputsFromShapeHandler > creates the Output anchored on stepId itself when expand returns zero steps
+addOutputsFromShapeHandler > defaults outputKind to 'table' when omitted
+addOutputsFromShapeHandler > does not read the step list when stepId is absent
+addOutputsFromShapeHandler > expands the shape, chains each step off the given stepId, then creates the Output on the LAST added step
+addOutputsFromShapeHandler > passes outputKind through when given
+addOutputsFromShapeHandler > sends attachAsTail:true (and no guard) for the first step when stepId already has children; later steps chain plainly
+addPipelineRootHandler > calls api.addPipelineRoot with {sourceId} set from source.sourceId when an existing source is referenced
+addPipelineRootHandler > creates a static inline source first, then the root, using the freshly-created source's id
+addPipelineRootHandler > reports the orphaned inline source id in the thrown error when the add-root call fails
+addPipelineStepHandler (assert config validation, HEL-581) > accepts a config with an empty rules array
+addPipelineStepHandler (assert config validation, HEL-581) > accepts a range rule with neither min nor max set (client-side Zod does not enforce that; the backend's own execute-time check does — design.md Decision 6's 'no shape validation of params' scope line)
+addPipelineStepHandler (assert config validation, HEL-581) > accepts multiple rules of mixed kinds/severities in one config
+addPipelineStepHandler (assert config validation, HEL-581) > adds a well-formed notNull rule and calls the API unchanged
+addPipelineStepHandler (assert config validation, HEL-581) > adds a well-formed range rule (min/max) and calls the API unchanged
+addPipelineStepHandler (assert config validation, HEL-581) > adds a well-formed regex rule and calls the API unchanged
+addPipelineStepHandler (assert config validation, HEL-581) > adds a well-formed rowCountMax rule with NO field and calls the API unchanged
+addPipelineStepHandler (assert config validation, HEL-581) > adds a well-formed rowCountMin rule with NO field and calls the API unchanged
+addPipelineStepHandler (assert config validation, HEL-581) > adds a well-formed unique rule and calls the API unchanged
+addPipelineStepHandler (assert config validation, HEL-581) > passes a non-assert type's config through unchanged, performing no assert validation at all
+addPipelineStepHandler (assert config validation, HEL-581) > rejects a notNull rule missing its required field before any API call
+addPipelineStepHandler (assert config validation, HEL-581) > rejects a notNull rule whose params carries an unexpected extra key (strict rejection)
+addPipelineStepHandler (assert config validation, HEL-581) > rejects a range rule missing its required field before any API call
+addPipelineStepHandler (assert config validation, HEL-581) > rejects a regex rule missing its required field before any API call
+addPipelineStepHandler (assert config validation, HEL-581) > rejects a unique rule missing its required field before any API call
+addPipelineStepHandler (assert config validation, HEL-581) > rejects an invalid rule kind before any API call
+addPipelineStepHandler (assert config validation, HEL-581) > rejects an invalid severity before any API call
+addPipelineStepHandler placement (HEL-1069) > an invalid anchor still fails loudly with the backend's reason
+addPipelineStepHandler placement (HEL-1069) > attachAsTail:false is a deliberate splice: no guard, no tail flag, reparentedStepIds passes through
+addPipelineStepHandler placement (HEL-1069) > attachAsTail:true sends the sibling flag and NOT the guard
+addPipelineStepHandler placement (HEL-1069) > attachAsTail:true with no anchor errors BEFORE any request
+addPipelineStepHandler placement (HEL-1069) > attachAsTail:true with rootId errors BEFORE any request
+addPipelineStepHandler placement (HEL-1069) > omitted attachAsTail sends rejectIfReparents:true for a parentStepId anchor
+addPipelineStepHandler placement (HEL-1069) > omitted attachAsTail sends rejectIfReparents:true for rootId and for no anchor
+addPipelineStepHandler placement (HEL-1069) > surfaces the backend's 422 naming the children that would move
+agent exit criterion: insight Output, cited narrative, ask a dashboard (HEL-1747) > replays the six recorded legs through the real MCP server and refuses anything else
+analyze tools document the non-blocking warnings array (HEL-1235) > analyze_pipeline concise wording matches the payload (HEL-1414)
+analyze tools document the non-blocking warnings array (HEL-1235) > analyze_pipeline names warnings, the three codes, and that they never block or affect canRun
+analyze tools document the non-blocking warnings array (HEL-1235) > analyze_pipeline_proposal names warnings, the three codes, and that they never block or affect canRun
+analyze tools document the non-blocking warnings array (HEL-1235) > get_workspace_context documents per-step warnings as non-blocking (HEL-1414)
+analyzePipelineProposalHandler > calls api.analyzePipelineProposal with the given proposal and returns its result
+analyzePipelineProposalHandler > passes analyze warnings through untouched (HEL-1235)
+analyzePipelineProposalHandler > propagates a rejected api.analyzePipelineProposal call as a rejected promise
+append_dataset_rows / replace_dataset_rows (HEL-1081) > a schema-violating row is rejected VERBATIM — the backend's message text is surfaced unchanged
+append_dataset_rows / replace_dataset_rows (HEL-1081) > happy path: append_dataset_rows calls api.appendDatasetRows and returns its result
+append_dataset_rows / replace_dataset_rows (HEL-1081) > happy path: replace_dataset_rows calls api.replaceDatasetRows with the full new set
+apply tools and the capped run result > apply_combined_proposal describes the 10-row preview and where the full data is
+apply tools and the capped run result > apply_combined_proposal passes the capped run through intact
+apply tools and the capped run result > apply_pipeline_proposal describes the 10-row preview and where the full data is
+apply tools and the capped run result > apply_pipeline_proposal passes the capped run through intact
+applyBudget (HEL-907 design.md Decision 6 — no tiered shed order) > reports applied: false and structuralFloorExceedsBudget: false when the context fits
+applyBudget (HEL-907 design.md Decision 6 — no tiered shed order) > reports structuralFloorExceedsBudget: true, without dropping any resource, when even the slim shape exceeds budget
+applyBudget (HEL-907 design.md Decision 6 — no tiered shed order) > threads paginationTruncatedResources through unchanged
+applyCombinedProposalHandler > calls api.applyCombinedProposal with the given proposal and returns its result
+applyCombinedProposalHandler > propagates a rejected api.applyCombinedProposal call (e.g. a dangling sentinel) as a rejected promise, verbatim
+applyPatchSetHandler > calls api.applyPatchSet with the exact patch set and returns its result verbatim
+applyPatchSetHandler > propagates a rejected api.applyPatchSet call as a rejected promise, verbatim
+applyPipelineProposalHandler > calls api.applyPipelineProposal with the given proposal and returns its result
+applyPipelineProposalHandler > propagates a rejected api.applyPipelineProposal call (e.g. a non-SELECT SQL guardrail) as a rejected promise, verbatim
+apply_patch_set stale-target handling > forwards target.fingerprint to the apply call unchanged
+apply_patch_set stale-target handling > reports a 409 as an error result naming the status and every stale target
+ask_dashboard > issues one POST whose body is exactly {question} and returns the answer
+ask_dashboard > rejects a 2001 characters question before any request
+ask_dashboard > rejects a empty question before any request
+ask_dashboard > surfaces a 422 ASK_UNGROUNDED as a tool error
+ask_dashboard > takes no model argument and documents pin and the error bodies
+assertExactlyOneCsvInput > does not throw when only content is supplied
+assertExactlyOneCsvInput > does not throw when only sourceUrl is supplied
+assertExactlyOneCsvInput > the both-supplied error explicitly states mutual exclusivity, not just presence
+assertExactlyOneCsvInput > throws naming both arguments when BOTH are supplied
+assertExactlyOneCsvInput > throws naming both arguments when NEITHER is supplied
+augmentFetchErrorWithConnectorsHint (HEL-886 design.md Decision 4b(ii)) > appends the /connectors pointer when the message indicates 401
+augmentFetchErrorWithConnectorsHint (HEL-886 design.md Decision 4b(ii)) > appends the /connectors pointer when the message indicates 403
+augmentFetchErrorWithConnectorsHint (HEL-886 design.md Decision 4b(ii)) > leaves a non-401/403 fetchError byte-identical
+augmentFetchErrorWithConnectorsHint (HEL-886 design.md Decision 4b(ii)) > leaves a null fetchError byte-identical
+authorization-server metadata > advertises no grant the token endpoint refuses
+authorization-server metadata > states the grant list explicitly and serves it with CORS
+authorize, callback and token > accepts an omitted redirect_uri at /token but not a different one; refuses a junk refresh token
+authorize, callback and token > completes the flow WITHOUT resource and /mcp then succeeds
+authorize, callback and token > denial redirects with access_denied and state; mints no code
+authorize, callback and token > does not accept an authorization code as an access token
+authorize, callback and token > redirects to the consent page and serves CORS-restricted pending info
+authorize, callback and token > refuses a code issued to another client
+authorize, callback and token > refuses an expired pending request at the callback and the info endpoint
+authorize, callback and token > rejects a wrong verifier and a replayed code
+authorize, callback and token > rejects an invalid, a scoped and an unreachable-backend PAT with an escaped error page
+auto_layout_dashboard precondition (HEL-1524) > forwards an optional expectedLayoutVersion and omits it otherwise
+auto_layout_dashboard precondition (HEL-1524) > surfaces a 409 with the current dashboard and does not retry
+buildListConnectorsResult (HEL-886 design.md Decision 5) > a non-empty list yields exactly one content block and no hint
+buildListConnectorsResult (HEL-886 design.md Decision 5) > an empty list yields the bare-array JSON block plus a hint block naming create_connector
+buildRequestUrl > RED-FIRST keeps the base path prefix, with or without a trailing slash
+buildRequestUrl > RED-FIRST refuses "/%2e%2e/x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/.%2e/x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/../helio2/x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/../x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "//evil.example/x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/\\evil.example/x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/\t/evil.example/x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/api/../../tokens" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/api/x y" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/api/x\u0000" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses "/https://evil.example/x" under base https://h/helio
+buildRequestUrl > RED-FIRST refuses base "" with a typed error
+buildRequestUrl > RED-FIRST refuses base "file:///x" with a typed error
+buildRequestUrl > RED-FIRST refuses base "ftp://h" with a typed error
+buildRequestUrl > RED-FIRST refuses base "helio.test/api" with a typed error
+buildRequestUrl > RED-FIRST refuses base "https://h/#f" with a typed error
+buildRequestUrl > RED-FIRST refuses base "https://h/?" with a typed error
+buildRequestUrl > RED-FIRST refuses base "https://h/?q=1" with a typed error
+buildRequestUrl > RED-FIRST refuses base "localhost:8080" with a typed error
+buildRequestUrl > RED-FIRST sets query parameters and skips undefined ones
+buildSetPipelineScheduleBody > includes `enabled: false` explicitly (the arm a naive truthiness check would drop)
+buildSetPipelineScheduleBody > includes `enabled: true` when explicitly supplied
+buildSetPipelineScheduleBody > omits the `enabled` key entirely when the argument is not supplied
+buildUpdatePanelBody > includes every supplied field simultaneously, in one body
+buildUpdatePanelBody > includes only `appearance` when only `appearance` is supplied
+buildUpdatePanelBody > includes only `config` when only `config` is supplied
+buildUpdatePanelBody > includes only `title` when only `title` is supplied
+buildUpdatePanelBody > includes only `type` when only `type` is supplied
+buildUpdatePanelBody > never drops an argument the caller supplied as an omitted key
+buildUpdatePanelBody > omits every key when no arguments are supplied (fully empty patch)
+buildUpdatePipelineStepBody > includes both `config` and `position` when both are supplied
+buildUpdatePipelineStepBody > includes only `config` when only `config` is supplied
+buildUpdatePipelineStepBody > includes only `position` when only `position` is supplied
+buildUpdatePipelineStepBody > never constructs a `type` key — the builder's own parameter shape has no `type` field
+buildUpdatePipelineStepBody > omits every key when no arguments are supplied (fully empty patch)
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > a step whose full entry lists N columns carries a count of N and no column list in concise mode (task 6.5)
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > also omits per-source inferredSchema by field count in concise mode
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > concise mode fits under budget on the SAME fixture -- both directions proven on one fixture (task 6.3)
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > concise mode retains every source and every pipeline -- omits depth, never breadth (task 6.4)
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > every Output's schema survives concise mode intact (task 6.5)
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > full mode exceeds DEFAULT_BUDGET_BYTES on the realistic fixture (the red arm HEL-907's thinner fixture could never fire)
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > the default response (concise absent) is byte-identical to the explicit full-mode response (task 6.6)
+buildWorkspaceContext — 25-source/43-pipeline realistic fixture (HEL-865) > truncation.applied is true with a populated omission enumeration in concise mode, false with an empty one in full mode (task 6.7)
+buildWorkspaceContext — agentContext wiring (HEL-521, carried forward) > degrades agentContext.preferences to the empty default when getAgentPreferences fails
+buildWorkspaceContext — agentContext wiring (HEL-521, carried forward) > reports agentContext.memory ranked most-recently-used first (rankMemoryEntries)
+buildWorkspaceContext — connectors wiring (HEL-828, carried forward) > degrades connectors to [] when listConnectorInstances rejects
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > degrades a placement's controls to [] when the dashboard export fails, keeping the placement
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > degrades every pipeline's outputs to [] and sets outputsError when the Outputs fetch fails
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > degrades laneTree to [] (without affecting steps/outputs) when the steps read fails
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > degrades one Output's placements to [] when listOutputPanels fails, without failing the whole call
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > exports each distinct dashboard once even when several placements share it
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > fetches every page of Outputs when the caller has more than one page's worth
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > groups Outputs by pipelineId, carrying kind/schema/nodeStepId/placements
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > keeps outputsError through concise mode and a tiny budget
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > lists each placement's controls (id/kind/column/label, no defaultValue) from the hosting dashboard's export
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > omits outputsError entirely when the Outputs fetch succeeds
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > per-step analyze warnings (HEL-1414) > GUARD: concise omittedDetailKinds does not mention warnings
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > per-step analyze warnings (HEL-1414) > GUARD: omits the key when no step has warnings
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > per-step analyze warnings (HEL-1414) > GUARD: treats a response with no warnings field (older server) as none
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > per-step analyze warnings (HEL-1414) > attaches {code,message} warnings to the matching step only (concise=false)
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > per-step analyze warnings (HEL-1414) > attaches {code,message} warnings to the matching step only (concise=true)
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > reports [] for outputs on a pipeline with none yet
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > reports laneTree with id/parentId/rootId/op/outputIds per node
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > reports nodeStepId: null for a source-attached Output (nodeStepId absent on the wire)
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > reports the real rootId (not null) for a root-bound Output on a named root
+buildWorkspaceContext — pipelines carry Outputs, not an implicit output DataType > still degrades steps/stepsError on an analyze failure without dropping outputs
+buildWorkspaceContext — shape (HEL-907 design.md Decision 6) > counts carries only dataSources/pipelines/dashboards, not dataTypes
+buildWorkspaceContext — shape (HEL-907 design.md Decision 6) > defaults a missing inferredSchema to [] (defensive: the contract makes it required)
+buildWorkspaceContext — shape (HEL-907 design.md Decision 6) > has no dataTypes or metrics field on the returned context
+buildWorkspaceContext — shape (HEL-907 design.md Decision 6) > maps a data source's inferredSchema fields to {name, type} pairs
+buildWorkspaceContext — shape (HEL-907 design.md Decision 6) > reports [] for inferredSchema when the source has never had its schema inferred
+builds the per-request client with the configured apiTimeoutSeconds
+caller cancellation reaches the 429 wait through the real SDK (HEL-1381) > aborting callTool mid-wait ends the wait with exactly one fetch
+calls with the 120 s floor > applyCombinedProposal requests 120 s at the default configuration
+calls with the 120 s floor > applyCombinedProposal requests the larger configured 200 s
+calls with the 120 s floor > applyPipelineProposal requests 120 s at the default configuration
+calls with the 120 s floor > applyPipelineProposal requests the larger configured 200 s
+calls with the 120 s floor > createCsvDataSource({content}) requests 120 s at the default configuration
+calls with the 120 s floor > createCsvDataSource({content}) requests the larger configured 200 s
+calls with the 120 s floor > runPipeline (dry) requests 120 s at the default configuration
+calls with the 120 s floor > runPipeline (dry) requests the larger configured 200 s
+calls with the 120 s floor > runPipeline (real) requests 120 s at the default configuration
+calls with the 120 s floor > runPipeline (real) requests the larger configured 200 s
+calls without the floor keep the configured timeout > a plain read (listDataSources) requests 30 s at the default configuration
+calls without the floor keep the configured timeout > applyProposal (dashboard-only apply) requests 30 s at the default configuration
+calls without the floor keep the configured timeout > createCsvDataSource({sourceUrl}) requests 30 s at the default configuration
+calls without the floor keep the configured timeout > uploadImage requests 30 s at the default configuration
+checkPat request URL > GUARD a prefixed base without a trailing slash keeps its prefix
+checkPat request URL > RED-FIRST a base that is not an absolute URL is unknown and sends nothing
+checkPat request URL > RED-FIRST a trailing-slash prefixed base requests https://h/helio/api/tokens
+code exchange issues a refresh token > answers invalid_grant with no tokens when the backend says the PAT is revoked (401)
+code exchange issues a refresh token > issues no refresh token and creates no family for a client without the grant
+code exchange issues a refresh token > reports expires_in 3600 and seals a one-hour access token
+code exchange issues a refresh token > returns a one-hour access token and a sealed refresh token for a refresh-capable client
+code exchange issues a refresh token > seals exp 30 days out when the family outlives that
+code exchange issues a refresh token > seals the canonical resource even when the client sent none, and caps exp at the family expiry
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (400 400)
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (403 403)
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (404 404)
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (429 429)
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (500 500)
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (503 503)
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (hang timeout)
+code exchange issues a refresh token > still issues the access token, without a refresh token, when family creation fails (reset network error)
+compute expression description (MCP side) > documents the date functions' units, UTC semantics and the absence of now()
+compute expression description (MCP side) > is embedded in add_pipeline_step, propose_pipeline and analyze_pipeline_proposal
+compute expression description (MCP side) > names every comparison and boolean operator and literal in the shared fixture
+compute expression description (MCP side) > names exactly the functions in the shared fixture, in both directions
+computeControlWarnings > also checks controls smuggled through config.controls
+computeControlWarnings > fetches each Output's contract once even with several panels
+computeControlWarnings > is silent for an eligible control
+computeControlWarnings > reports an ineligible kind with the backend's message wording
+computeControlWarnings > reports an unknown column the same way
+computeControlWarnings > skips a panel whose Output contract cannot be fetched (the missing-Output warning covers it)
+computePipelineProposalWarnings > HEL-914: reports each root's warning against ITS OWN index, not the first
+computePipelineProposalWarnings > produces no warnings for a valid inline source (type + name + config)
+computePipelineProposalWarnings > produces no warnings for a valid, known sourceId
+computePipelineProposalWarnings > surfaces both a blank-name warning and a blank-config warning together for the same inline source
+computePipelineProposalWarnings > warns when both sourceId and type are set
+computePipelineProposalWarnings > warns when neither sourceId nor type is set
+computePipelineProposalWarnings > warns when sourceId is set but not found among the caller's data sources
+computePipelineProposalWarnings > warns when type is set but name is absent
+computePipelineProposalWarnings > warns when type is set but name is blank
+computePipelineProposalWarnings > warns when type is set but the matching config is absent
+computeProposalWarnings — outputId (Output id) (HEL-223/HEL-907) > omits the outputId check entirely for non-data panel types (e.g. text)
+computeProposalWarnings — outputId (Output id) (HEL-223/HEL-907) > produces no warning for a valid, existing Output id
+computeProposalWarnings — outputId (Output id) (HEL-223/HEL-907) > surfaces one warning per invalid panel across multiple panels
+computeProposalWarnings — outputId (Output id) (HEL-223/HEL-907) > warns and applyReady is false when an output panel has no outputId
+computeProposalWarnings — outputId (Output id) (HEL-223/HEL-907) > warns and applyReady is false when outputId does not resolve to a real Output
+computeProposalWarnings: form dataSourceId (HEL-1148) > does not warn for a form bound to a known dataset source
+computeProposalWarnings: form dataSourceId (HEL-1148) > warns when a form panel has no dataSourceId
+computeProposalWarnings: form dataSourceId (HEL-1148) > warns when dataSourceId is set on a non-form panel
+computeProposalWarnings: form dataSourceId (HEL-1148) > warns when the dataSourceId is not a dataset source in this workspace
+computeRunWarnings > a healthy run yields an empty warnings array
+computeRunWarnings > a root-level step of the primary root with zero rows from a non-empty source warns
+computeRunWarnings > does not warn when the input is itself empty
+computeRunWarnings > skips a malformed join config ("garbage") without throwing
+computeRunWarnings > skips a malformed join config (42) without throwing
+computeRunWarnings > skips a malformed join config (null) without throwing
+computeRunWarnings > skips a malformed join config ({"secondaryInput":"x"}) without throwing
+computeRunWarnings > skips a malformed join config ({"secondaryInput":{"kind":"lane"}}) without throwing
+computeRunWarnings > skips a root-level step of a NON-primary root (sourceRowCount is not its input)
+computeRunWarnings > skips a step with no count entry and never warns from a missing parent entry
+computeRunWarnings > walks past a disabled parent (no count entry) to the nearest counted ancestor
+computeRunWarnings > warns on a zero-row join whose parent is non-empty, naming step, type and input count
+computeRunWarnings > warns when only the LANE input of a join is non-empty
+context-analyze seam: MCP fake body vs the committed schema (HEL-1625 D8) > a body the schema rejects makes buildWorkspaceContext analyze every pipeline per pipeline (why the guard matters)
+context-analyze seam: MCP fake body vs the committed schema (HEL-1625 D8) > the fake body every context test serves conforms to the committed schema
+context-analyze seam: MCP fake body vs the committed schema (HEL-1625 D8) > the fake items equal the fake /analyze bodies' steps and warnings (they cannot drift)
+context-analyze seam: MCP fake body vs the committed schema (HEL-1625 D8) > the schema rejects a renamed key, at the envelope, the item, the step and the warning level (the guard can fail)
+context-details seam: MCP fake body vs the committed schema (HEL-1619 D10a) > a body the schema rejects makes buildWorkspaceContext fall back for every pipeline (why the guard matters)
+context-details seam: MCP fake body vs the committed schema (HEL-1619 D10a) > covers a never-run pipeline (no latestRunAssertions key) and a zero-step pipeline
+context-details seam: MCP fake body vs the committed schema (HEL-1619 D10a) > the fake body every context test serves conforms to the committed schema
+context-details seam: MCP fake body vs the committed schema (HEL-1619 D10a) > the schema rejects a renamed key, at the envelope, the item and the step level (the guard can fail)
+control tool copy states the observed status codes (HEL-1193 C2) > add_output documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > add_output documents the conditionalFormats rule shape
+control tool copy states the observed status codes (HEL-1193 C2) > add_output_control documents the 400 control-not-eligible message and the client-side refusals
+control tool copy states the observed status codes (HEL-1193 C2) > analyze_pipeline_proposal documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > apply_combined_proposal documents controls and the apply-time 400
+control tool copy states the observed status codes (HEL-1193 C2) > apply_combined_proposal documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > apply_patch_set documents the 200-with-failure shape, not an HTTP error
+control tool copy states the observed status codes (HEL-1193 C2) > apply_patch_set documents the 409 PATCH_SET_STALE refusal and to re-propose rather than retry (HEL-1458)
+control tool copy states the observed status codes (HEL-1193 C2) > apply_patch_set documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > apply_pipeline_proposal documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > apply_proposal documents controls and the apply-time 400
+control tool copy states the observed status codes (HEL-1193 C2) > create_pipeline documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > propose_dashboard documents controls and the apply-time 400
+control tool copy states the observed status codes (HEL-1193 C2) > propose_pipeline documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > replace_dashboard_contents documents controls and the apply-time 400
+control tool copy states the observed status codes (HEL-1193 C2) > update_output documents the Output config key set and aggregation shapes
+control tool copy states the observed status codes (HEL-1193 C2) > update_output documents the conditionalFormats rule shape
+control tool copy states the observed status codes (HEL-1193 C2) > update_output_control documents the 400 control-not-eligible message and the client-side refusals
+createConnectorHandler (HEL-886 design.md Decision 2) > an arbitrary unpredicted authType (e.g. oauth) also creates a PENDING Connector, never api.createConnector
+createConnectorHandler (HEL-886 design.md Decision 2) > authType: api_key creates a PENDING Connector, never api.createConnector
+createConnectorHandler (HEL-886 design.md Decision 2) > authType: bearer creates a PENDING Connector via createPendingConnector, never api.createConnector
+createConnectorHandler (HEL-886 design.md Decision 2) > creates a Connector when authType is omitted (defaults to none)
+createConnectorHandler (HEL-886 design.md Decision 2) > creates a Connector when authType: none is explicit
+createConnectorHandler (HEL-886 design.md Decision 2) > every success result carries the constant note (Decision 4b(i))
+createConnectorHandler (HEL-886 design.md Decision 2) > surfaces a backend error verbatim (Decision 6)
+createConnectorSchema > accepts a minimal valid credential-less input
+createConnectorSchema > accepts an authType value outside the predicted enum (validation deferred to the handler)
+createConnectorSchema > accepts an explicit authType: none
+createConnectorSchema > accepts authType: bearer/api_key at the schema layer (refused later, in the handler)
+createConnectorSchema > loudly rejects an extra apiKey field, naming the out-of-band path
+createConnectorSchema > loudly rejects an extra auth field, naming the out-of-band path
+createConnectorSchema > loudly rejects an extra credential field, naming the out-of-band path
+createConnectorSchema > loudly rejects an extra password field, naming the out-of-band path
+createConnectorSchema > loudly rejects an extra token field, naming the out-of-band path
+createConnectorSchema > rejects a __proto__ payload rather than silently accepting/stripping it (regression guard)
+createConnectorSchema > rejects a config envelope key (e.g. config: {authType: bearer}), naming /connectors and the key in issue.keys
+createConnectorSchema > rejects a request missing baseUrl
+createConnectorSchema > rejects a request missing name
+createConnectorSchema > rejects an arbitrary unpredicted key (e.g. secret), naming /connectors and the key in issue.keys
+createConnectorSchema > rejects an empty-string authType
+createConnectorSchema > rejects an unlisted key, naming /connectors in the message and the key in issue.keys
+createConnectorSchema > reports the unrecognized-key issue ALONGSIDE another field's failure, not instead of it
+createConnectorSchema non-object input (zod 3 .strict(MSG) parity) > a non-object input gets zod's type error, not the unrecognized-key message
+createContentPanelHandler > calls api.createContentPanel with the given input and returns its result
+createContentPanelHandler > propagates a rejected api.createContentPanel call as a rejected promise
+createLimiter (HEL-1619 D8) > a new call arriving as a slot frees cannot exceed max (slot hand-off)
+createLimiter (HEL-1619 D8) > does not deadlock when a task awaits a deduped limited call queued behind it (cap 1)
+createLimiter (HEL-1619 D8) > never runs more than max at once, and starts queued work in FIFO order
+createLimiter (HEL-1619 D8) > propagates rejections and releases the slot
+createLimiter (HEL-1619 D8) > rejects a non-positive max
+createPendingConnector completionUrl (HEL-1925 seam) > mints exactly the fixture URL for the fixture token
+createPendingConnector completionUrl (HEL-1925 seam) > puts the token only in the fragment: no query string at all
+createPipelineHandler > calls api.createPipeline with roots: [{sourceId}] set from source.sourceId when an existing source is referenced
+createPipelineHandler > creates a static inline source first, then the pipeline, using the freshly-created source's id
+createPipelineHandler > does NOT call listOutputsByPipeline when no outputs were requested
+createPipelineHandler > does NOT mention an orphaned source when the source was an existing sourceId (nothing was created)
+createPipelineHandler > follows up with listOutputsByPipeline and attaches its result when outputs were requested
+createPipelineHandler > rejects an inline source whose type is csv, naming create_csv_data_source as the workaround
+createPipelineHandler > reports EVERY earlier root's orphaned inline source when a LATER root's resolution fails
+createPipelineHandler > reports the orphaned inline source id in the thrown error when the pipeline-create call fails
+createPipelineHandler > resolves MULTIPLE roots, in order, sending all of them as one roots[] array
+createRestDataSourceSchema > accepts a minimal valid connectorId-only input
+createRestDataSourceSchema > loudly rejects an extra apiKey field, naming connectorId in the error
+createRestDataSourceSchema > loudly rejects an extra auth field, naming connectorId in the error
+createRestDataSourceSchema > loudly rejects an extra credential field, naming connectorId in the error
+createRestDataSourceSchema > loudly rejects an extra password field, naming connectorId in the error
+createRestDataSourceSchema > loudly rejects an extra token field, naming connectorId in the error
+createRestDataSourceSchema > rejects a bare url field rather than silently discarding it
+createRestDataSourceSchema > rejects a request missing connectorId
+createRestDataSourceSchema > rejects a request missing connectorId with a message naming list_connectors and create_connector
+createRestDataSourceSchema > rejects an unlisted credential-shaped key (not one of the 5 named ones) via .strict()
+createRestDataSourceSchema connectorId messages (zod 3 required_error parity) > a missing connectorId gets the custom list_connectors message
+createRestDataSourceSchema connectorId messages (zod 3 required_error parity) > a wrong-type connectorId gets zod's type error, not the custom message
+createRestDataSourceSchema connectorId messages (zod 3 required_error parity) > an empty connectorId still gets the custom message
+createRestDataSourceSchema pagination > accepts {"style":"cursor","cursorPath":"meta.next","cursorParam":"after","maxRequests":100}
+createRestDataSourceSchema pagination > accepts {"style":"link"}
+createRestDataSourceSchema pagination > accepts {"style":"next_url","nextUrlPath":"meta.next"}
+createRestDataSourceSchema pagination > accepts {"style":"offset","limit":25,"offsetParam":"skip","limitParam":"take","maxRequests":1}
+createRestDataSourceSchema pagination > accepts {"style":"page","pageParam":"p","startPage":0,"pageSizeParam":"per","pageSize":50}
+createRestDataSourceSchema pagination > rejects {"style":"bogus"}
+createRestDataSourceSchema pagination > rejects {"style":"cursor","cursorPath":"a"}
+createRestDataSourceSchema pagination > rejects {"style":"link","cursorPath":"a"}
+createRestDataSourceSchema pagination > rejects {"style":"link","maxRequests":0}
+createRestDataSourceSchema pagination > rejects {"style":"link","maxRequests":1.5}
+createRestDataSourceSchema pagination > rejects {"style":"link","maxRequests":101}
+createRestDataSourceSchema pagination > rejects {"style":"link","surprise":true}
+createRestDataSourceSchema pagination > rejects {"style":"next_url"}
+createRestDataSourceSchema pagination > rejects {"style":"offset","limit":0}
+createRestDataSourceSchema pagination > rejects {"style":"offset"}
+createRestDataSourceSchema pagination > rejects {"style":"page","pageSize":0}
+createRestDataSourceSchema pagination > rejects {"style":"page","startPage":1000001}
+createRestDataSourceSchema pagination > rejects {}
+createServer scopes every handler to the shared 429 budget (HEL-1381) > a tool handler runs inside a rate-limit scope
+createServer scopes every handler to the shared 429 budget (HEL-1381) > no non-test src file registers handlers through a form that bypasses the wrapper
+createServer scopes every handler to the shared 429 budget (HEL-1381) > the workspace-context resource read runs inside a rate-limit scope
+create_connector's advertised input schema (HEL-886, skeptic-final-2.md CR1) > advertises a non-empty JSON Schema with the required fields and denylist keys
+create_csv_data_source tool description (write.ts source text) > does NOT describe a caller-supplied filesystem path
+create_csv_data_source tool description (write.ts source text) > names both content and sourceUrl as accepted inputs
+create_csv_data_source tool description (write.ts source text) > states the https-only rule
+create_csv_data_source tool description (write.ts source text) > the input schema makes content optional and adds sourceUrl as optional
+deleteOutputHandler > calls api.deleteOutput and returns its result
+deletePipelineScheduleHandler > propagates a 404 HelioApiError (deleting an absent schedule) rather than resolving to a success value
+deletePipelineScheduleHandler > returns { deleted: true, pipelineId } from api.deletePipelineSchedule
+delete_data_source any-reference conflict (HEL-989, HEL-1252) > documents every reference kind and how to clear each in the tool description
+delete_data_source any-reference conflict (HEL-989, HEL-1252) > surfaces the 409 message naming the referencing pipelines verbatim, never retried
+description contracts (standing requirement 4 — wording is behaviour) > extractCaseClassFields (the drift guard's own parsing logic) > extracts field names, in declaration order, from a Scala case class body
+description contracts (standing requirement 4 — wording is behaviour) > extractCaseClassFields (the drift guard's own parsing logic) > picks up a RENAMED field — proves the guard would go red on lastRunAt becoming previousRunAt
+description contracts (standing requirement 4 — wording is behaviour) > extractCaseClassFields (the drift guard's own parsing logic) > picks up an ADDED field — proves the guard would go red on an 11th Scala field the description never mentions
+description contracts (standing requirement 4 — wording is behaviour) > extractCaseClassFields (the drift guard's own parsing logic) > returns an empty array when the named class is absent (the caller's non-empty guard catches this)
+description contracts (standing requirement 4 — wording is behaviour) > get_pipeline_schedule states the no-schedule case is a 404
+description contracts (standing requirement 4 — wording is behaviour) > get_pipeline_schedule's field enumeration names every field the LIVE PipelineScheduleResponse case class carries (parsed from the Scala source, not a hand-maintained snapshot)
+description contracts (standing requirement 4 — wording is behaviour) > set_pipeline_schedule names both kind values and all four interval units
+description contracts (standing requirement 4 — wording is behaviour) > set_pipeline_schedule states the nextRunAt reset asymmetry: cadence change resets it, enabled-only toggle preserves it
+description contracts (standing requirement 4 — wording is behaviour) > update_dashboard does not advertise appearance or layout as accepted fields
+discarded bodies > a 401 body cancel that never settles does not hang the 401 path
+discarded bodies > a 401 body cancel that rejects does not surface
+discarded bodies > a retried 429 body is fully read before the retry
+discarded bodies > cancels the 401 body before throwing
+discovery and registration > accepts the canonical resource with a trailing slash
+discovery and registration > issues no client secret ({"token_endpoint_auth_method":"client_secret_post"}) and /token works without one
+discovery and registration > issues no client secret ({}) and /token works without one
+discovery and registration > refuses a forged client id without redirecting to the consent page
+discovery and registration > refuses an over-long state and a wrong resource
+discovery and registration > rejects a plain-http non-loopback redirect URI and accepts loopback http
+discovery and registration > rejects hosts outside the allow-list, and re-applies it at authorize
+discovery and registration > serves both protected-resource documents and AS metadata
+duration-format shared fixture (MCP side) > FORMAT_VOCABULARY_DOC equals the fixture sentence exactly
+duration-format shared fixture (MCP side) > OUTPUT_CONFIG_KEYS_DOC ends with the sentence
+duration-format shared fixture (MCP side) > exports exactly the fixture's ordered vocabularies
+filter-capabilities vs step-capabilities tool descriptions (HEL-1193 D1) > each description names the other tool and the id it takes
+form-proposal shared wire fixture (MCP side) > is accepted by the MCP panel schema, dataSourceId included
+form-proposal shared wire fixture (MCP side) > propose_dashboard's handler reports no warnings for a form bound to a known dataset source
+form-proposal shared wire fixture (MCP side) > serializes through the real HelioApi.applyProposal as exactly the fixture bytes
+getOutputAssertionStatusHandler > calls api.getOutputAssertionStatus and returns its result
+getOutputCapabilitiesHandler > calls api.getOutputCapabilities with pipelineId/stepId and returns its result
+getOutputCapabilitiesHandler > propagates a rejected api.getOutputCapabilities call as a rejected promise
+getOutputHandler > calls api.getOutput and returns its result
+getOutputHistoryHandler (HEL-1274) > forwards args and drops points[].summary by default, leaving everything else identical
+getOutputHistoryHandler (HEL-1274) > omits resolved-point series by default and keeps it with includeSummaries (HEL-1277)
+getOutputHistoryHandler (HEL-1274) > propagates a HelioApiError
+getOutputHistoryHandler (HEL-1274) > returns the backend response unchanged with includeSummaries
+getOutputPanelsHandler > calls api.listOutputPanels and returns its result
+getOutputProvenanceHandler > calls api.getOutputProvenance with the output id and returns its result verbatim
+getOutputProvenanceHandler > propagates a HelioApiError (e.g. the 404 for an unreadable Output)
+getOutputRowsHandler > calls api.getOutputRows with pagination and returns its result
+getPipelineScheduleHandler > propagates a 404 HelioApiError (no-schedule case) as a rejected promise, not a converted success value
+getPipelineScheduleHandler > returns the schedule from api.getPipelineSchedule
+get_dashboard (HEL-1785) > follows the panel total with further pages, so a viewer's dashboard is not truncated
+get_dashboard (HEL-1785) > keeps the export for an owner or editor and reports the role
+get_dashboard (HEL-1785) > reads a viewer's panels from /panels, never /export, mapped to the export's panel shape
+get_dataset_rows / get_dataset_schema (HEL-1081, read tools) > get_dataset_rows forwards a NUMERIC cursor and returns nextCursor/total verbatim
+get_dataset_rows / get_dataset_schema (HEL-1081, read tools) > get_dataset_rows: nextCursor is genuinely ABSENT on the last page, not null
+get_dataset_rows / get_dataset_schema (HEL-1081, read tools) > get_dataset_schema happy path returns fields verbatim
+get_output_insight > describes the role-shaped read and that it never renders
+get_output_insight > issues one GET and returns the body unchanged
+get_output_insight > surfaces a 404 as a tool error and issues no other request
+get_workspace_context analyze-batch fallback (HEL-1625 D7) > 404: no stderr line, one analyze per pipeline
+get_workspace_context analyze-batch fallback (HEL-1625 D7) > 500: one stderr line, one analyze per pipeline
+get_workspace_context analyze-batch fallback (HEL-1625 D7) > malformed body (no items array): one stderr line, one analyze per pipeline
+get_workspace_context analyze-batch fallback (HEL-1625 D7) > missing-one: one stderr line 'omitted 2 of 55'; exactly the two absent pipelines are analyzed per pipeline
+get_workspace_context analyze-batch fallback (HEL-1625 D7) > serve: exactly one stderr line (the pipeline whose analysis failed is absent), 'omitted 1 of 55'
+get_workspace_context analyze-batch item without steps (HEL-1827) > analyzes exactly the steps-less and the failing pipeline per pipeline, with one 'omitted 2 of 55' stderr line
+get_workspace_context analyze-batch item without steps (HEL-1827) > concise mode: payload equals the golden
+get_workspace_context analyze-batch item without steps (HEL-1827) > full mode: payload equals the golden (no stepsError for the steps-less pipeline)
+get_workspace_context dashboards (HEL-1785) > lists shared dashboards (include=shared) and carries each entry's accessRole
+get_workspace_context fallback visibility (HEL-1619 D10) > does not warn on a 404 (older server)
+get_workspace_context fallback visibility (HEL-1619 D10) > treats a malformed (wrong envelope key) body as a failure, falls back, and warns
+get_workspace_context fallback visibility (HEL-1619 D10) > warns once on stderr when the batched read fails with a non-404 error
+get_workspace_context fallback visibility (HEL-1619 D10) > warns when the response omits pipelines, and fetches exactly the missing one per pipeline
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, 404 fallback
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, 500 fallback
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, analyze batch 404
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, analyze batch 500
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, analyze batch malformed
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, analyze batch missing one pipeline
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, batched read
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, batched read missing one pipeline
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, batched read, panelCount absent
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > concise mode, both batched reads 404
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, 404 fallback
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, 500 fallback
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, analyze batch 404
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, analyze batch 500
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, analyze batch malformed
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, analyze batch missing one pipeline
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, batched read
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, batched read missing one pipeline
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, batched read, panelCount absent
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > full mode, both batched reads 404
+get_workspace_context payload is byte-identical to the pre-change golden (HEL-1619, C1) > the golden exercises the cases the proof needs
+get_workspace_context reads a listed source's inferredSchema as the wire array (HEL-1940) > a source with no inferred fields reports [] (full) and 0 (concise)
+get_workspace_context reads a listed source's inferredSchema as the wire array (HEL-1940) > concise mode reports the wire field count
+get_workspace_context reads a listed source's inferredSchema as the wire array (HEL-1940) > full mode reports every wire field, in wire order, with its dataType as `type`
+get_workspace_context reads a listed source's inferredSchema as the wire array (HEL-1940) > the fixture is the route's paged body and carries non-empty array schemas
+get_workspace_context relays pagingWarning (HEL-1932) > carries none for a clean source (concise=false)
+get_workspace_context relays pagingWarning (HEL-1932) > carries none for a clean source (concise=true)
+get_workspace_context relays pagingWarning (HEL-1932) > carries the warning from the fixture (concise=false)
+get_workspace_context relays pagingWarning (HEL-1932) > carries the warning from the fixture (concise=true)
+get_workspace_context request budget (HEL-1619, HEL-1625) > 200 pipelines (natural placements) send fewer than 120 requests; the same fixture without the analyze batch sends more
+get_workspace_context request budget (HEL-1619, HEL-1625) > analyze batch answering 404: one more request than the HEL-1619 count of 84, one analyze per pipeline
+get_workspace_context request budget (HEL-1619, HEL-1625) > details 404 (older server) with the analyze batch served: falls back for steps and run-history only
+get_workspace_context request budget (HEL-1619, HEL-1625) > is constant in P: 55 and 200 pipelines with the same placed Outputs, dashboards and absent pipelines send the same count
+get_workspace_context request budget (HEL-1619, HEL-1625) > never has more than MAX_IN_FLIGHT requests in flight, fixed fetches included
+get_workspace_context request budget (HEL-1619, HEL-1625) > sends an analyze request only for the pipeline absent from the batch
+get_workspace_context request budget (HEL-1619, HEL-1625) > sends exactly 8 + 2 + Op + D + A = 31 requests on the 55-pipeline fixture when both batched reads exist
+get_workspace_context request budget (HEL-1619, HEL-1625) > sends no per-pipeline /steps, /run-history or pipeline-summary request, and one placements request per PLACED Output only
+get_workspace_context request budget (HEL-1619, HEL-1625) > sends no placements request for an Output reporting panelCount 0, but still asks when panelCount is absent
+get_workspace_context request budget (HEL-1619, HEL-1625) > the OUTPUTS_PER_PIPELINE x PIPELINE_COUNT fixture really has 110 Outputs (premise: 339 on the unfixed code)
+get_workspace_context under 429s past the retry budget (HEL-1617) > returns an isError rate-limit result when data sources and outputs are both throttled
+helio-mcp chart types vs schemas (GUARD) > /dashboards/dashboard-proposal.schema.json/$defs/ProposalPanel/properties equals the MCP CHART_TYPES
+helio-mcp chart types vs schemas (GUARD) > /outputs/create-output-request.schema.json/properties/config/properties equals the MCP CHART_TYPES
+helio-mcp chart types vs schemas (GUARD) > /outputs/update-output-request.schema.json/properties/config/properties equals the MCP CHART_TYPES
+helio-mcp chart types vs schemas (GUARD) > /panels/panel-appearance-patch.schema.json/properties/chart/properties equals the MCP CHART_TYPES
+helio-mcp chart types vs schemas (GUARD) > /panels/panel-appearance.schema.json/properties/chart/properties equals the MCP CHART_TYPES
+helio-mcp chart types vs schemas (GUARD) > /pipelines/create-pipeline-transactional-output-request.schema.json/properties/config/properties equals the MCP CHART_TYPES
+helio-mcp chart types vs schemas (GUARD) > builds the propose_dashboard panel chartType enum from CHART_TYPES
+helio-mcp chart types vs schemas (GUARD) > finds exactly six chartType enums under schemas/
+helio-mcp patch-set target kinds vs schemas (GUARD) > /patch-set-preview-response.schema.json/$defs/EditPreview/properties equals the MCP PATCH_SET_TARGET_KINDS
+helio-mcp patch-set target kinds vs schemas (GUARD) > /patch-set.schema.json/$defs/EditTarget/properties equals the MCP PATCH_SET_TARGET_KINDS
+helio-mcp patch-set target kinds vs schemas (GUARD) > builds the refinement editTargetSchema kind enum from PATCH_SET_TARGET_KINDS
+helio-mcp patch-set target kinds vs schemas (GUARD) > finds exactly two kind enums under schemas/patch-sets/
+inferredSchema materialized-vs-declared note (HEL-1771) > create_data_source's listed description states the note
+inferredSchema materialized-vs-declared note (HEL-1771) > data-source.schema.json's top-level description states the note
+inferredSchema materialized-vs-declared note (HEL-1771) > get_dataset_schema's listed description states the note
+inferredSchema materialized-vs-declared note (HEL-1771) > get_workspace_context's listed description states the note
+inferredSchema materialized-vs-declared note (HEL-1771) > list_data_sources's listed description states the note
+insight config docs (HEL-1747 D6) > add_output and update_output document the stored-ids rule and that creation does not render
+insight config docs (HEL-1747 D6) > analyze_pipeline_proposal says a non-empty insight reads.outputs is rejected on a new pipeline
+insight config docs (HEL-1747 D6) > apply_combined_proposal says a non-empty insight reads.outputs is rejected on a new pipeline
+insight config docs (HEL-1747 D6) > apply_pipeline_proposal says a non-empty insight reads.outputs is rejected on a new pipeline
+insight config docs (HEL-1747 D6) > create_pipeline says a non-empty insight reads.outputs is rejected on a new pipeline
+insight config docs (HEL-1747 D6) > propose_pipeline says a non-empty insight reads.outputs is rejected on a new pipeline
+insight config docs (HEL-1747 D6) > the keys doc lists the insight keys
+installUnhandledRejectionGuard (HEL-1617) > bounds the logged message to 500 chars
+installUnhandledRejectionGuard (HEL-1617) > logs a stderr line for an Error rejection and does not throw or exit
+installUnhandledRejectionGuard (HEL-1617) > stringifies non-Error reasons
+invocation cancellation > a fetch rejecting because of the cancel maps to the cancellation error
+invocation cancellation > aborts the in-flight fetch and rejects with the cancellation error
+invocation cancellation > an already-aborted signal never fetches
+join-step-config shared fixture (MCP side) > documents both secondaryInput kinds and exactly the supported join types
+join-step-config shared fixture (MCP side) > documents exactly the fixture's top-level keys in the join config shape
+join-step-config shared fixture (MCP side) > does not document the legacy flat rightDataSourceId as a config key
+limitApi > routes method calls through the limiter with the right this, and passes non-functions through
+listOutputsHandler > calls api.listAllOutputs when pipelineId is omitted
+listOutputsHandler > calls api.listOutputsByPipeline when pipelineId is given
+list_dashboards (HEL-1785) > asks the server for shared dashboards and says items carry accessRole
+list_data_sources relays pagingWarning (HEL-1932) > returns the warning on the warned source and none on a clean one
+loadConfig HELIO_API_BASE_URL > GUARD accepts "https://h" as "https://h"
+loadConfig HELIO_API_BASE_URL > GUARD accepts "https://h/helio" as "https://h/helio"
+loadConfig HELIO_API_BASE_URL > GUARD accepts "https://h/helio/" as "https://h/helio"
+loadConfig HELIO_API_BASE_URL > GUARD accepts an @ in the path (not userinfo)
+loadConfig HELIO_API_BASE_URL > GUARD loads the default when unset
+loadConfig HELIO_API_BASE_URL > RED-FIRST never echoes a value carrying userinfo in the message
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "file:///x", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "ftp://h", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "helio.test/api", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "https://h/#", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "https://h/#f", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "https://h/?", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "https://h/?q=1", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects "localhost:8080", naming the variable
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "HTTPS://@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "\u0001https://@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "http:@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https:///ops:pw@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https://:@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https://:pw@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https://@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https://@h\u0001", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https://ops:p%40ss@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https://ops:pw@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https://ops@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https:/\t/@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https:\\\t\\@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST rejects userinfo in "https:\t//@h", naming the variable, never echoing it
+loadConfig HELIO_API_BASE_URL > RED-FIRST treats a blank value as unset and loads the default
+loadConfig HELIO_API_BASE_URL > RED-FIRST trims surrounding whitespace
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > accepts " 45 "
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > accepts "1"
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > accepts "30"
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > accepts "300"
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > defaults to 30 when "  "
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > defaults to 30 when ""
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > defaults to 30 when undefined
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "-1", naming the variable
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "0", naming the variable
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "0x10", naming the variable
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "1.5", naming the variable
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "1e2", naming the variable
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "301", naming the variable
+loadConfig HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "abc", naming the variable
+loadHttpConfig > GUARD accepts an @ in the path (not userinfo)
+loadHttpConfig > GUARD keeps a path prefix and strips trailing slashes
+loadHttpConfig > GUARD rejects a base with no scheme (helio.test/api)
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > accepts "1"
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > accepts "300"
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > accepts "45"
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > defaults to 30 when "  "
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > defaults to 30 when ""
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > defaults to 30 when undefined
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "-1", naming the variable
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "0", naming the variable
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "1.5", naming the variable
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "301", naming the variable
+loadHttpConfig > HELIO_API_TIMEOUT_SECONDS (HEL-1163) > refuses "abc", naming the variable
+loadHttpConfig > RED-FIRST rejects HELIO_API_BASE_URL "ftp://h", naming the variable
+loadHttpConfig > RED-FIRST rejects HELIO_API_BASE_URL "https://h/#f", naming the variable
+loadHttpConfig > RED-FIRST rejects HELIO_API_BASE_URL "https://h/?", naming the variable
+loadHttpConfig > RED-FIRST rejects HELIO_API_BASE_URL "https://h/?q=1", naming the variable
+loadHttpConfig > RED-FIRST rejects HELIO_API_BASE_URL "localhost:8080", naming the variable
+loadHttpConfig > RED-FIRST rejects userinfo in "HTTPS://@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "\u0001https://@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "http:@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https:///ops:pw@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https://:@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https://:pw@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https://@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https://@h\u0001", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https://ops:p%40ss@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https://ops:pw@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https://ops@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https:/\n/@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https:/\r\n/@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https:/\t/@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https:\\\t\\@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https:\r//@h", naming the variable, never echoing it
+loadHttpConfig > RED-FIRST rejects userinfo in "https:\t//@h", naming the variable, never echoing it
+loadHttpConfig > loads defaults
+loadHttpConfig > names HELIO_API_BASE_URL when missing
+loadHttpConfig > names HELIO_APP_URL when missing
+loadHttpConfig > names HELIO_MCP_PUBLIC_URL when missing
+loadHttpConfig > names HELIO_MCP_TOKEN_KEY when missing
+loadHttpConfig > parses the redirect host allow-list and previous key
+loadHttpConfig > rejects a public URL with a path, and a non-https app URL
+loadHttpConfig > rejects a wrong-length key without echoing it
+loadHttpConfig > validates ranges
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD is idempotent on an already masked URL
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "http://ops:pw@h.test:8080/a/b?q=1#f"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https:///ops:pw@h.test/helio"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https://:pw@h.test/x"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https://ops:p%40ss@h.test/x"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https://ops:p@ss@h.test/x"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https://ops:pw@[::1]:8443/helio"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https://ops:pw@h.test/x"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https://ops@h.test/x"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https:/ops:pw@h.test/helio"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https:\\ops:pw@h.test/helio"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD masks "https:ops:pw@h.test/helio"
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD returns "" verbatim
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD returns "/api/dashboards/abc@x" verbatim
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD returns "http://localhost:8080" verbatim
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD returns "https://h.test/helio/" verbatim
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD returns "not a url" verbatim
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD scrub is a no-op for a relative path or a URL without userinfo
+maskUrlUserinfo and scrubUrlUserinfo (HEL-1904) > GUARD scrub replaces user:pw@, user@ and :pw@ text, never a bare username
+model-backed routes > a configured 200 s wins over the 120 s floor
+model-backed routes > a configured value below 120 s never lowers the model-route floor
+model-backed routes > an ordinary POST does not get the floor
+model-backed routes > an ordinary route uses the configured value
+model-backed routes > ask uses 120 s
+model-backed routes > refinements use 120 s
+multi-request tool call through a real MCP client (HEL-1381) > run_pipeline with two 25s Retry-Afters resolves isError naming the rate limit, not -32001
+our own abort keeps its error while the 2xx body is being read > own cancel -> the cancellation error, not HelioBodyReadError
+our own abort keeps its error while the 2xx body is being read > own timeout -> HelioTimeoutError, not HelioBodyReadError
+paginationTruncatedResources > reports [] when every resource's page covers its whole total
+paginationTruncatedResources > reports only the resources whose fetched page is smaller than the reported total
+paging types conform to the schemas (HEL-1932 design D1) > every fixture truncation / pagingStop / pagingWarning sub-object conforms
+paging types conform to the schemas (HEL-1932 design D1) > the declared key lists equal the schema property sets
+parseDatabaseUrl / dedicatedUrl > falls back to userinfo, then DB_USER/DB_PASSWORD, and to the default port
+parseDatabaseUrl / dedicatedUrl > rejects a non-postgres JDBC URL
+parseDatabaseUrl / dedicatedUrl > takes user/password from the query string and keeps it when the database name is swapped
+parseDotEnv > reads KEY=VALUE lines like build.sbt's loadDotEnv and skips comments/blank lines
+parseRateLimitRetryAfterSeconds (HEL-1349) > does not retry a rate-limit error that carries no retry-after
+parseRateLimitRetryAfterSeconds (HEL-1349) > does not retry an error that is not a rate-limit error
+parseRateLimitRetryAfterSeconds (HEL-1349) > extracts the seconds from a HelioRateLimitError tool result text
+patchSetSchema (apply_patch_set's hand-authorable PatchSet shape) > decodes a pipelineStep create edit, preserving target.parentId and patch.attachAsTail
+patchSetSchema (apply_patch_set's hand-authorable PatchSet shape) > decodes an update edit with no parentId, populating it as undefined (never required)
+patchSetSchema (apply_patch_set's hand-authorable PatchSet shape) > decodes every real target.kind the backend accepts, including output (previously missing)
+patchSetSchema (apply_patch_set's hand-authorable PatchSet shape) > keeps target.fingerprint instead of stripping it as an unknown key (HEL-1458)
+patchSetSchema (apply_patch_set's hand-authorable PatchSet shape) > rejects the retired dataType kind, which no longer names a real resource
+patchSetSchema keeps a dashboard layout edit's expectedLayoutVersion (HEL-1524) > keeps target.ref and an output create's parentId instead of stripping them (HEL-1639)
+patchSetSchema keeps a dashboard layout edit's expectedLayoutVersion (HEL-1524) > passes patch.expectedLayoutVersion through to the apply request body
+pathSegment > encodes a space and a percent sign
+pathSegment > names the label and the value in the message
+pathSegment > passes 3f2b8c1e-7a4d-4e0b-9c51-0d6a2f9b1e77 unchanged
+pathSegment > passes abc.def unchanged
+pathSegment > passes dash_1 unchanged
+pathSegment > passes top-n unchanged
+pathSegment > rejects "" with HelioInvalidIdError
+pathSegment > rejects "." with HelioInvalidIdError
+pathSegment > rejects ".." with HelioInvalidIdError
+pathSegment > rejects "1/../../tokens" with HelioInvalidIdError
+pathSegment > rejects "a#b" with HelioInvalidIdError
+pathSegment > rejects "a/b" with HelioInvalidIdError
+pathSegment > rejects "a?b=1" with HelioInvalidIdError
+pathSegment > rejects "a\\b" with HelioInvalidIdError
+pathSegment > rejects "x?force=true" with HelioInvalidIdError
+pathSegment > rejects a non-string
+placeOutputsHandler > calls api.placeOutputs with outputId/title only (w/h stripped) and returns its result
+placeOutputsHandler > defaults the missing dimension to 4 when only one of w/h is given
+placeOutputsHandler > does NOT call auto_layout_dashboard when no item carries a w/h size hint
+placeOutputsHandler > follows up with auto_layout_dashboard ONLY for items that carried a w/h hint, using the newly-created panel ids
+placeOutputsHandler > propagates a rejected api.placeOutputs call (e.g. an unknown outputId) as a rejected promise, never calling auto_layout_dashboard
+place_outputs description (HEL-1304) > names the precedence: panel chartType, else Output config.chartType, else line
+place_outputs description (HEL-1304) > names update_output and update_panel_appearance as the two ways to change it
+place_outputs description (HEL-1304) > no longer claims chartType exists only on the Output
+place_outputs is kind-agnostic (HEL-1747) > places an insight Output by outputId only
+place_outputs pack conflict (HEL-1524) > adds the pack's layoutVersion to the success result
+place_outputs pack conflict (HEL-1524) > names the created panels, says they were not positioned, and carries the dashboard
+previewOutputsHandler > calls api.previewOutputs with pipelineId/outputId and returns its result
+previewOutputsHandler > passes outputId through as undefined when omitted (all-Outputs arm)
+proposeDashboardHandler server dry run > rejects with the backend message when the dry run rejects
+proposeDashboardHandler server dry run > returns the unchanged success shape when the dry run passes, sending the proposal
+proposePatchSetHandler > calls api.proposePatchSet with the given input and returns its result verbatim
+proposePatchSetHandler > never calls api.applyPatchSet — a propose call writes nothing
+proposePatchSetHandler > propagates a rejected api.proposePatchSet call (e.g. a missing/inaccessible target) as a rejected promise, verbatim
+proposePipelineHandler > calls api.listDataSources and returns a warning-free applyReady:true proposal for a valid sourceId
+proposePipelineHandler > propagates a rejected api.listDataSources call as a rejected promise
+proposePipelineHandler > returns applyReady:false with a warning (via computePipelineProposalWarnings) when the sourceId does not resolve
+proposePipelineHandler server dry run (HEL-1638) > rejects with the backend message when the dry run rejects (the tool shell returns it as isError)
+proposePipelineHandler server dry run (HEL-1638) > sends the assembled proposal to validatePipelineProposal before any read
+propose_pipeline description (HEL-1727) > no longer claims SQL is never re-validated at propose time
+propose_pipeline description (HEL-1727) > states that propose dry-runs apply's checks with one live schema fetch per inline rest/sql root
+rate-limited tool call through a real MCP client (HEL-1349) > resolves isError naming the rate limit and 59s, not a -32001 request timeout
+rate-limited workspace context build in a real Node process (HEL-1617) > survives: exit 0, no unhandled rejection, build fails with the rate-limit error
+refresh grant > accepts the canonical resource with a trailing slash
+refresh grant > answers 500 server_error when the backend drops the connection, and the same token works on retry
+refresh grant > answers invalid_grant when the backend says the PAT is gone (401)
+refresh grant > keeps working after a backend 429, and never logs token material
+refresh grant > maps a backend 404 (unknown family) to invalid_grant
+refresh grant > maps a backend 409 (expired) to invalid_grant
+refresh grant > maps an unexpected backend status 400 to 500 server_error
+refresh grant > maps an unexpected backend status 403 to 500 server_error
+refresh grant > maps an unexpected backend status 418 to 500 server_error
+refresh grant > refuses a foreign resource with invalid_target and rotates nothing
+refresh grant > refuses a tampered refresh token
+refresh grant > refuses an access token presented as a refresh token
+refresh grant > refuses an expired refresh token without calling the backend
+refresh grant > refuses another client's refresh token and rotates nothing
+refresh grant > rotates: a new pair works and the old refresh token is refused
+refresh grant > treats reuse as theft: refuses the newest token and revokes the PAT
+refresh-family request bodies match schemas/mcp > create and rotate bodies validate, and carry no other key
+refresh_insight > exposes no trigger argument and documents the asynchronous contract
+refresh_insight > issues one POST with no body and returns {outputId, started}
+registered tool set (HEL-907 tasks.md 3.9/5.3) > does not register any removed tool (no alias left behind)
+registered tool set (HEL-907 tasks.md 3.9/5.3) > has no duplicate tool name (each tool registered exactly once)
+registered tool set (HEL-907 tasks.md 3.9/5.3) > registers EXACTLY the expected tool set — no more, no fewer (evaluator-1 CR4)
+registered tool set (HEL-907 tasks.md 3.9/5.3) > registers the Output/pipeline/placement tools that replaced them
+removeOutputControlHandler > refuses an unknown control id without writing
+removeOutputControlHandler > removes only the matching control
+removePipelineRootHandler > calls api.removePipelineRoot with the given pipelineId/rootId and returns its result
+request timeout > a real fetch that rejects because of our abort maps to the timeout, not the unreachable error
+request timeout > a stalled body read after the headers arrive times out the same way
+request timeout > clears the timer on success (no leaked timer)
+request timeout > clears the timer when the request fails
+request timeout > defaults to 30 seconds when the config sets none
+request timeout > each retry attempt gets its own timer (the 429 sleep is outside the window)
+request timeout > gives fetch a signal that is aborted on timeout; the message names seconds, never the base URL
+request timeout > rejects with HelioTimeoutError exactly when the timer fires at the configured limit
+request timeout > the rejection is a HelioTimeoutError with status 0 and the configured seconds
+retryingOnRateLimit (HEL-1349) > does not sleep past the per-call-site cap
+retryingOnRateLimit (HEL-1349) > returns a non-rate-limit error without retrying
+retryingOnRateLimit (HEL-1349) > sleeps retry-after + 1s and re-calls, returning the eventual success
+retryingOnRateLimit (HEL-1349) > stops after 3 re-calls and returns the last result unchanged
+runPipeline step counts (HEL-1069) > a healthy run carries warnings: [] with counts present
+runPipeline step counts (HEL-1069) > empty stepRowCounts => stepCountsAvailable:false and NO warnings key
+runPipeline step counts (HEL-1069) > returns runId, stepRowCounts and a warning for a zero-row join from a non-empty input
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > against a backend without the route (404): no key, outcome intact, and no full-history fallback
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > makes exactly one bounded request for the record, and none for the run history
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key and leaves the outcome intact when the record read throws a 500
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key and leaves the outcome intact when the record read throws a plain error
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key and leaves the outcome intact when the record read throws an auth failure
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key when the record body is not an object
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key when the record has no pagingStops (not recorded)
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key when the record has no truncation at all
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key when the returned record is for another run id
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > omits the key, and reads no record, when the result has no runId
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > relays [] for a recorded run that stopped nowhere
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > relays the next_path_missing stop verbatim
+run_pipeline relays pagingStops from the persisted run record (HEL-1932, HEL-1939) > relays the page_size_clamped stop verbatim
+seal > never expires a client seal and stores no exp
+seal > opens with the previous key but seals with the current one
+seal > rejects a one-byte tamper
+seal > rejects a seal opened as another kind
+seal > rejects an expired seal and writes exp in seconds
+seal > rejects malformed input
+seal > round-trips a payload
+setPipelineScheduleHandler > calls api.setPipelineSchedule with the correct pipelineId and an enabled-omitted body when enabled is not supplied
+setPipelineScheduleHandler > issues the SAME call shape (same pipelineId, upsert) on a second call against the same pipeline
+setPipelineScheduleHandler > propagates a 400 HelioApiError from a malformed expression as a rejected promise with the backend's message
+size limits and logging > 429s a second large request, including a small gzip, while a slot is held
+size limits and logging > answers 413 above 32 MiB when authorized
+size limits and logging > logs no body fragment for a malformed JSON body
+startup line (HEL-1904) > prints a URL without userinfo exactly as loaded (trailing slashes already stripped)
+startup line (HEL-1904) > refuses to start for a base URL with userinfo https:///ops:pw0rdX@h.test/helio, printing none of it
+startup line (HEL-1904) > refuses to start for a base URL with userinfo https://@h.test/helio, printing none of it
+startup line (HEL-1904) > refuses to start for a base URL with userinfo https://ops:p@ss|w;rd@H.Test:8443/helio, printing none of it
+startup line (HEL-1904) > refuses to start for a base URL with userinfo https://ops:s3cretPW@h.test:8443/helio, printing none of it
+stdio is unchanged > keeps the original HELIO_PAT remediation text when no hint is set
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > GUARD buildRequestUrl gives one URL for 0, 1 and several trailing slashes
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > GUARD handles a 100,000-slash base without pathological time
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > RED-FIRST strips trailing slashes only: "" -> ""
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > RED-FIRST strips trailing slashes only: "/" -> ""
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > RED-FIRST strips trailing slashes only: "////" -> ""
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > RED-FIRST strips trailing slashes only: "a/b/c" -> "a/b/c"
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > RED-FIRST strips trailing slashes only: "https://h" -> "https://h"
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > RED-FIRST strips trailing slashes only: "https://h/" -> "https://h"
+stripTrailingSlashes (HEL-1161 cycle 2, CodeQL js/polynomial-redos) > RED-FIRST strips trailing slashes only: "https://h/helio///" -> "https://h/helio"
+success body > a 204 still resolves undefined without reading the body
+success body > a non-JSON 200 rejects with a HelioApiError carrying the status and URL, not a SyntaxError
+success body > a whitespace-only 200 resolves undefined
+success body > an empty 200 resolves undefined
+tool descriptions name the paging signals (HEL-1932) > create_rest_data_source names pagingWarning
+tool descriptions name the paging signals (HEL-1932) > get_workspace_context names pagingWarning
+tool descriptions name the paging signals (HEL-1932) > list_data_sources names pagingWarning
+tool descriptions name the paging signals (HEL-1932) > run_pipeline names pagingStops and the absent-versus-[] rule
+tool-level path id rejection > a UUID id still reaches the expected URL
+tool-level path id rejection > get_dashboard with a traversal id returns isError and makes no request
+tool-level path id rejection > get_pipeline with a traversal id returns isError and makes no request
+tool-level path id rejection > list_source_objects with a traversal id returns isError and makes no request
+tools > binds each token to its own PAT (two users do not cross)
+tools > initialises
+tools > lists exactly the tools a stdio client sees
+undoPatchSetHandler > calls api.undoPatchSet with the exact applicationId and returns its result verbatim
+undoPatchSetHandler > propagates a nonexistent/unowned applicationId's 404 verbatim
+undoPatchSetHandler > propagates a rejected api.undoPatchSet call (e.g. a conflict) as a rejected promise, verbatim, without attempting a partial undo itself
+updateDashboardHandler > calls api.updateDashboard with exactly the given dashboardId and name
+updateDashboardLayoutHandler > defaults the breakpoint to lg and never copies the items to the other breakpoints
+updateDashboardLayoutHandler > forwards a per-breakpoint `layouts` map as given, naming only what was supplied
+updateDashboardLayoutHandler > propagates the backend's 400 (breakpoint + panel ids) unchanged
+updateDashboardLayoutHandler > rejects `breakpoint` combined with `layouts`, and an empty `layouts`, before any API call
+updateDashboardLayoutHandler > rejects both `items` and `layouts`, or neither, before any API call
+updateDashboardLayoutHandler > sets only the named breakpoint: items + breakpoint xs sends xs alone
+updateOutputControlHandler > clears the default when defaultValue is null
+updateOutputControlHandler > patches only the supplied fields of the matching control and leaves the others untouched
+updateOutputControlHandler > refuses an unknown control id without writing, naming the ids that exist
+updateOutputHandler > calls api.updateOutput with an UpdateOutputRequest and returns its result
+updateOutputHandler > passes config.historyPayloads: true through to the PATCH body unchanged (HEL-1331)
+updateOutputHandler historyPayloadLimits passthrough (HEL-1372) > returns the backend's historyPayloadLimits untouched
+update_dashboard_layout precondition (HEL-1524) > leaves a 409 without a dashboard body as the verbatim HelioApiError
+update_dashboard_layout precondition (HEL-1524) > rejects a call without expectedLayoutVersion before any request is sent
+update_dashboard_layout precondition (HEL-1524) > returns the current dashboard on a 409 and sends exactly one request (no retry)
+update_dashboard_layout precondition (HEL-1524) > sends expectedLayoutVersion in the PATCH body
+update_dataset_row / delete_dataset_row (HEL-1081) > a STALE updatedAt precondition conflict is rejected verbatim, never retried
+update_dataset_row / delete_dataset_row (HEL-1081) > delete_dataset_row happy path calls api.deleteDatasetRow with the query-param updatedAt
+update_dataset_row / delete_dataset_row (HEL-1081) > delete_dataset_row's stale-precondition conflict is also rejected verbatim, never retried
+update_dataset_row / delete_dataset_row (HEL-1081) > happy path: update_dataset_row forwards updatedAt/data and returns the edited row
+update_dataset_schema (HEL-1081) > a destructive edit WITHOUT confirmDrop is rejected verbatim, naming the rejected field
+update_dataset_schema (HEL-1081) > confirmDrop: true is forwarded through when the caller opts into the destructive edit
+update_dataset_schema (HEL-1081) > happy path: rename via previousName forwards unchanged and returns the resulting schema
+update_output description documents config.historyPayloads (HEL-1331) > names the key, both caps, the tier rule, historyPayloadsAvailable and the no-purge opt-out
+update_panel_appearance description (HEL-1304) > says a panel's chartType overrides the Output's
+update_panel_appearance description (HEL-1304) > says clearing chartType with null renders the Output's type, not a fixed line default
+userinfo of the base URL never leaks from a broken body read > a body failure whose text embeds the URL (normalized) is masked in url and message
+userinfo of the base URL never leaks from a broken body read > a body failure whose text embeds the URL (plain) is masked in url and message
+userinfo of the base URL never leaks from a broken body read > a real reset through a fetch wrapper that strips the userinfo masks the url
+userinfo redaction (normalized fixture) > HelioApiError masks the url and scrubs userinfo text out of the message
+userinfo redaction (normalized fixture) > HelioAuthError (a subclass) masks too
+userinfo redaction (normalized fixture) > a network failure names the masked base and leaks nothing
+userinfo redaction (normalized fixture) > a tool result for a failed request leaks nothing
+userinfo redaction (normalized fixture) > the 429 retry warn line and the final error leak nothing
+userinfo redaction (plain fixture) > HelioApiError masks the url and scrubs userinfo text out of the message
+userinfo redaction (plain fixture) > HelioAuthError (a subclass) masks too
+userinfo redaction (plain fixture) > a network failure names the masked base and leaks nothing
+userinfo redaction (plain fixture) > a tool result for a failed request leaks nothing
+userinfo redaction (plain fixture) > the 429 retry warn line and the final error leak nothing
+verify.ts only makes write calls that have a checked payload > calls every exported payload builder
+verify.ts only makes write calls that have a checked payload > has no hand-written write-tool call outside the payload builders
+verify.ts only makes write calls that have a checked payload > lists every exported builder in VERIFY_WRITE_BUILDERS and covers each in the drift cases
+verify.ts write payloads vs the registered tool input schemas > buildAddInvalidParamsCall passes input validation and reaches its handler
+verify.ts write payloads vs the registered tool input schemas > buildAddMetricOutputCall passes input validation and reaches its handler
+verify.ts write payloads vs the registered tool input schemas > buildAddTopNOutputCall passes input validation and reaches its handler
+verify.ts write payloads vs the registered tool input schemas > buildAddUnknownShapeCall passes input validation and reaches its handler
+verify.ts write payloads vs the registered tool input schemas > buildCreatePipelineCall passes input validation and reaches its handler
+verify.ts write payloads vs the registered tool input schemas > buildGetOutputHistoryCall passes input validation and reaches its handler
+verify.ts write payloads vs the registered tool input schemas > buildRunPipelineCall passes input validation and reaches its handler
+verify.ts write payloads vs the registered tool input schemas > sends create_pipeline a non-empty roots array and no retired source field
+write tools on a viewer's dashboard (HEL-1785) > surface the server's 403 and view-only message as a tool error, with no client-side role guess

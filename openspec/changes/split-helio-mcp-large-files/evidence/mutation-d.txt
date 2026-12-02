@@ -1,0 +1,14 @@
+# mutation (d): apiTypes/outputs.ts OutputResponse field pipelineId -> pipelineIdRenamed. Predicted killer: npm run check:helio-mcp-types (tsc) red
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+
+src/context.analyzeSteps.test.ts(50,5): error TS2353: Object literal may only specify known properties, and 'pipelineId' does not exist in type 'OutputResponse'.
+src/context.outputs.test.ts(50,5): error TS2353: Object literal may only specify known properties, and 'pipelineId' does not exist in type 'OutputResponse'.
+src/context.realistic.test.ts(246,9): error TS2353: Object literal may only specify known properties, and 'pipelineId' does not exist in type 'OutputResponse'.
+src/context.ts(118,21): error TS2339: Property 'pipelineId' does not exist on type 'OutputResponse'.
+src/testing/outputsHandlersFakes.ts(53,3): error TS2353: Object literal may only specify known properties, and 'pipelineId' does not exist in type 'OutputResponse'.
+src/tools/pipelinesHandlers.shape.test.ts(35,5): error TS2353: Object literal may only specify known properties, and 'pipelineId' does not exist in type 'OutputResponse'.
+src/tools/pipelinesHandlers.test.ts(215,7): error TS2353: Object literal may only specify known properties, and 'pipelineId' does not exist in type 'OutputResponse'.
+src/tools/proposal.test.ts(25,3): error TS2353: Object literal may only specify known properties, and 'pipelineId' does not exist in type 'OutputResponse'.
+exit: 2
