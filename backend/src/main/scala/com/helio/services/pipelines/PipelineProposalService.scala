@@ -7,7 +7,7 @@ import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineR
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, DataSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest, SqlSourceConfigPayload, StaticDataSourceRequest}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, OutputId, OutputKind, PipelineId, PipelineStep, PipelineStepKind}
-import com.helio.domain.connectors.SqlConnectorDriver
+import com.helio.domain.connectors.{ReadOnlySqlGuard, SqlConnectorDriver}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.api.protocols.pipelines.PipelineSummaryResponse
@@ -307,7 +307,7 @@ final class PipelineProposalService(
           source.sqlConfig match {
             case None      => Left(ServiceError.BadRequest(s"$address.config is required for an inline source"))
             case Some(cfg) =>
-              SqlConnectorDriver.checkQuery(cfg.query).flatMap(_ => SqlConnectorDriver.validateConfigShape(SqlSourceConfigPayload.toDomain(cfg))).left.map(ServiceError.BadRequest(_))
+              ReadOnlySqlGuard.check(cfg.query, cfg.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(SqlSourceConfigPayload.toDomain(cfg))).left.map(ServiceError.BadRequest(_))
           }
       }
   }

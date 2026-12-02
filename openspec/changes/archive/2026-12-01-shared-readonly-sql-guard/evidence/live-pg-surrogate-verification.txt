@@ -1,0 +1,16 @@
+HEL-547 final-gate round 3 live PostgreSQL 18.6 verification (throwaway server, listen_addresses='', unix socket + datadir in scratch/HEL-547/pg18live; no TCP, no external or shared DB)
+== wire bytes (hex) ==
+53454c45435420277b7d273a3a6a736f6e62203f4527615c27202720494e544f20745f65202d2d20270a
+53454c45435420277b7d273a3a6a736f6e62203f24612420272024612420494e544f20745f64202d2d20270a
+== before ==
+0
+SELECT 1
+SELECT 1
+== tables created ==
+t_d
+t_e
+18.6
+
+postmaster PID 1359245 started by pg_ctl, stopped with pg_ctl stop -m fast, kill -0 confirmed gone (no other process started).
+The wire bytes are what String.getBytes(UTF_8) yields for the two skeptic payloads (lone surrogate -> 0x3F); the server created t_e and t_d from them.
+With the fix, ReadOnlySqlGuardSpec 'checks the text the driver sends' rejects those exact queries (U+D800 and U+DC00) under postgresql default and Known(PgSessionMode(true|false)); see green-runs-final-gate-3.txt.

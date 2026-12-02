@@ -30,6 +30,10 @@ final case class SqlEgressRefusedException(refusalMessage: String) extends Runti
  *  so `execute`/`testConnection` surface its non-sensitive message verbatim. */
 final case class SqlConfigRefusedException(refusalMessage: String) extends RuntimeException(refusalMessage)
 
+/** HEL-547: thrown by [[SqlConnectorDriver.execute]] when [[ReadOnlySqlGuard]] refuses the stored query (before
+ *  connecting in the default mode, or after connecting in the session's mode). The message is the guard's curated text. */
+final case class SqlQueryRefusedException(refusalMessage: String) extends RuntimeException(refusalMessage)
+
 object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -51,18 +55,6 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       ConnectorFieldDescriptor(name = "query", label = "Query", secret = false)
     )
   )
-
-
-  private val ddlDmlPattern =
-    """(?i)\b(CREATE|DROP|ALTER|DELETE|INSERT|UPDATE|TRUNCATE)\b""".r
-
-  /** Returns Left with an error message if the query contains DDL/DML keywords,
-   *  Right(()) otherwise. */
-  def checkQuery(query: String): Either[String, Unit] =
-    if (ddlDmlPattern.findFirstIn(query).isDefined)
-      Left("Query contains DDL/DML keywords (CREATE, DROP, ALTER, DELETE, INSERT, UPDATE, TRUNCATE) which are not permitted")
-    else
-      Right(())
 
 
   val supportedDialects: Vector[String] = Vector("postgresql", "mysql")
@@ -181,8 +173,16 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     Future {
       blocking {
         Try {
+          // HEL-547 D6: re-check the stored query (preview, refresh, inferSchema, fetch, pipeline runs all come here),
+          // in the default mode before connecting and in the session's actual mode after, before it is prepared.
+          ReadOnlySqlGuard.check(config.query, config.dialect).left.foreach(msg => throw SqlQueryRefusedException(msg))
           val conn = connect(config, resolveHost, isBlocked)
           try {
+            SqlDriverSendCheck
+              .check(conn, config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))
+              .left.foreach(msg => throw SqlQueryRefusedException(msg))
+            // Defence in depth: the database itself refuses a write (e.g. a side-effecting function) in this transaction.
+            SqlReadOnlyTxn.begin(conn, config.dialect)
             val stmt = conn.prepareStatement(config.query)
             stmt.setQueryTimeout(30)
             stmt.setMaxRows(maxRows)
@@ -216,6 +216,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
             stmt.close()
             rows.toSeq
           } finally {
+            SqlReadOnlyTxn.end(conn)
             conn.close()
           }
         }.toEither.left.map {
@@ -228,6 +229,12 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
           case SqlConfigRefusedException(msg) =>
             log.warn(s"SQL execution refused: $msg")
             msg
+          case SqlQueryRefusedException(msg) =>
+            log.warn(s"SQL execution refused by the read-only guard: $msg")
+            msg
+          case e if SqlReadOnlyTxn.isViolation(e) =>
+            log.warn("SQL execution refused by the database's read-only transaction", e)
+            ReadOnlySqlGuard.ReadOnlyViolationMessage
           case e =>
             // HEL-311: keep the "SQL execution failed" category prefix (not
             // sensitive), drop the raw JDBC/driver message tail, log the cause.
@@ -248,8 +255,10 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     rows.map(row => JsObject(row)).toVector
 
 
-  /** Opens and immediately closes a JDBC connection — no query is executed.
-   *  Uses `scala.concurrent.blocking` on the caller-supplied `ec`, matching `execute`. */
+  /** HEL-547 D7: guards the configured query, opens a connection and runs a `SELECT 1` probe through
+   *  [[SqlConnectionProbe]] -- never the configured query. Uses `scala.concurrent.blocking` on the caller-supplied `ec`,
+   *  matching `execute`. A failure is a curated message ("SQL connection failed" is distinct from `execute`'s
+   *  "SQL execution failed", so log/test consumers can't confuse them). */
   def testConnection(
       config: SqlSourceConfig,
       resolveContext: ConnectorResolveContext,
@@ -258,21 +267,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
   )(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
     Future {
       blocking {
-        Try {
-          connect(config, resolveHost, isBlocked).close()
-        }.toEither.left.map {
-          case SqlEgressRefusedException(msg) =>
-            log.warn(s"SQL connection refused by egress guard: $msg")
-            msg
-          case SqlConfigRefusedException(msg) =>
-            log.warn(s"SQL connection refused: $msg")
-            msg
-          case e =>
-            // Distinct category prefix from `execute`'s "SQL execution failed" so
-            // log/test consumers can't confuse a connection failure with a query failure.
-            log.error("SQL connection failed", e)
-            "SQL connection failed"
-        }
+        SqlConnectionProbe.test(config.query, config.dialect, () => connect(config, resolveHost, isBlocked))
       }
     }
 

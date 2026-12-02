@@ -62,64 +62,6 @@ class SqlConnectorSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll 
     )
 
 
-  "SqlConnectorDriver.checkQuery" should {
-
-    "reject a query containing CREATE (uppercase)" in {
-      SqlConnectorDriver.checkQuery("CREATE TABLE foo (id INT)").isLeft shouldBe true
-    }
-
-    "reject a query containing DROP (uppercase)" in {
-      SqlConnectorDriver.checkQuery("DROP TABLE foo").isLeft shouldBe true
-    }
-
-    "reject a query containing ALTER (uppercase)" in {
-      SqlConnectorDriver.checkQuery("ALTER TABLE foo ADD COLUMN bar TEXT").isLeft shouldBe true
-    }
-
-    "reject a query containing DELETE (uppercase)" in {
-      SqlConnectorDriver.checkQuery("DELETE FROM foo WHERE id = 1").isLeft shouldBe true
-    }
-
-    "reject a query containing INSERT (uppercase)" in {
-      SqlConnectorDriver.checkQuery("INSERT INTO foo VALUES (1)").isLeft shouldBe true
-    }
-
-    "reject a query containing UPDATE (uppercase)" in {
-      SqlConnectorDriver.checkQuery("UPDATE foo SET bar = 1").isLeft shouldBe true
-    }
-
-    "reject a query containing TRUNCATE (uppercase)" in {
-      SqlConnectorDriver.checkQuery("TRUNCATE TABLE foo").isLeft shouldBe true
-    }
-
-    "reject DDL/DML keywords case-insensitively" in {
-      SqlConnectorDriver.checkQuery("create table foo (id int)").isLeft shouldBe true
-      SqlConnectorDriver.checkQuery("drop table foo").isLeft shouldBe true
-      SqlConnectorDriver.checkQuery("Delete From foo").isLeft shouldBe true
-    }
-
-    "accept a plain SELECT query" in {
-      SqlConnectorDriver.checkQuery("SELECT id, name FROM users").isRight shouldBe true
-    }
-
-    "not reject SELECT with UPDATE as an embedded substring in a column name (6.2)" in {
-      SqlConnectorDriver.checkQuery("SELECT updated_at FROM events").isRight shouldBe true
-    }
-
-    "not reject SELECT with DELETE as a substring in a column name" in {
-      SqlConnectorDriver.checkQuery("SELECT deleted_flag FROM records").isRight shouldBe true
-    }
-
-    "not reject SELECT with INSERT as a substring in a column name" in {
-      SqlConnectorDriver.checkQuery("SELECT inserted_by FROM logs").isRight shouldBe true
-    }
-
-    "not reject SELECT with TRUNCATE as a table name prefix" in {
-      SqlConnectorDriver.checkQuery("SELECT truncate_id FROM archive_truncates").isRight shouldBe true
-    }
-  }
-
-
   "SqlConnectorDriver.buildJdbcUrl" should {
 
     "build a PostgreSQL JDBC URL" in {

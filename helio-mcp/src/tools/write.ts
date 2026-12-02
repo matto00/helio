@@ -356,8 +356,11 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
     {
       title: "Create data source (SQL)",
       description:
-        "Create a `sql` data source. `query` MUST be a read-only SELECT — the backend rejects " +
-        "DDL/DML keywords (CREATE, DROP, ALTER, DELETE, INSERT, UPDATE, TRUNCATE) verbatim and no " +
+        "Create a `sql` data source. `query` MUST be a single read-only SELECT — the backend rejects " +
+        "DDL/DML keywords (CREATE, DROP, ALTER, DELETE, INSERT, UPDATE, TRUNCATE) anywhere in the text, " +
+        "more than one statement (`;`-separated), write or session statements (MERGE, COPY, GRANT, SET, " +
+        "...), any INTO clause (`SELECT ... INTO`, `INTO OUTFILE`) and, for a mysql dialect, MySQL " +
+        "executable comments (`/*!`, `/*M!`), verbatim, and no " +
         "source is created if rejected. The backend runs the query once at creation time: on success " +
         "the response includes the re-inferred `inferredSchema`; on failure it returns " +
         "`inferredSchema: null` and a fetchError message. The password is redacted server-side and " +

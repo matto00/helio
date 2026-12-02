@@ -766,7 +766,8 @@ export class HelioApi {
   }
 
   /** Create a `sql` data source. Same create → initial-query → inferredSchema-or-fetchError
-   *  contract as `createRestDataSource`. The backend rejects DDL/DML query keywords and
+   *  contract as `createRestDataSource`. The backend rejects DDL/DML query keywords, more than one statement,
+   *  write/session statements, INTO clauses and (mysql) executable comments, and
    *  redacts the password server-side — neither is re-implemented here. */
   async createSqlDataSource(input: {
     name: string;

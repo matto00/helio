@@ -1,0 +1,17 @@
+HEL-547 final-gate round 4 RED run (JDBC escape rewrite write-through): ReadOnlySqlGuardEscapeSpec (mysql: Connector/J 8.3.0 real EscapeProcessor.escapeSQL via reflection) + SqlConnectorGuardSpec (pg: real pgjdbc nativeSQL on embedded Postgres), before the nativeSQL check
+[info] - should make execute return the guard message for {oj DO $$BEGIN PERFORM 1; END$$} *** FAILED ***
+[info] - should make the probe refuse {oj DO $$BEGIN PERFORM 1; END$$} with no statement prepared *** FAILED ***
+[info] - should make execute return the guard message for {oj GRANT SELECT ON pg_class TO PUBLIC} *** FAILED ***
+[info] - should make the probe refuse {oj GRANT SELECT ON pg_class TO PUBLIC} with no statement prepared *** FAILED ***
+[info] - should make execute return the guard message for {oj SET search_path TO public} *** FAILED ***
+[info] - should make the probe refuse {oj SET search_path TO public} with no statement prepared *** FAILED ***
+[info] - should make execute return the guard message for {oj COPY (SELECT 1) TO '/dev/null'} *** FAILED ***
+[info] - should make the probe refuse {oj COPY (SELECT 1) TO '/dev/null'} with no statement prepared *** FAILED ***
+[info] - should make execute return the guard message for {oj GRANT SELECT ON pg_class TO PUBLIC '}' *** FAILED ***
+[info] - should make the probe refuse {oj GRANT SELECT ON pg_class TO PUBLIC '}' with no statement prepared *** FAILED ***
+[info] - should [mysql] rejects the driver-rewritten {fn RENAME TABLE a TO b} *** FAILED ***
+[info] - should [mysql] rejects the driver-rewritten {fn GRANT SELECT ON db.t TO u} *** FAILED ***
+[info] - should [mysql] rejects the driver-rewritten {fn SET GLOBAL general_log = 1} *** FAILED ***
+[info] - should [mysql] rejects the driver-rewritten {fn KILL 5} *** FAILED ***
+[info] Tests: succeeded 25, failed 14, canceled 0, ignored 0, pending 0
+[info] *** 14 TESTS FAILED ***

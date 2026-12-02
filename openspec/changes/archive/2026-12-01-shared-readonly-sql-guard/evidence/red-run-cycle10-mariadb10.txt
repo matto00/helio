@@ -1,0 +1,8 @@
+HEL-547 cycle 10 RED run: SqlReadOnlyTxnSpec (Connection proxy emulating a 5.5.5-10.11.6-MariaDB server where Connector/J's version gate leaves setReadOnly(true) client-side) + SqlConnectorGuardSpec, before the explicit mysql SET SESSION TRANSACTION READ ONLY. The other new cases (rollback, probe transaction, split-unknown, ASCII control) are pins on already-correct code: they pass here and are proven by the mutations.
+[info] - should issue SET SESSION TRANSACTION READ ONLY itself, after autocommit off and setReadOnly(true), on a 5.5.5-10.x MariaDB *** FAILED ***
+[info] - should verify the server-side flag after the statement *** FAILED ***
+[info] - should fall back to tx_read_only on a MariaDB that predates transaction_read_only *** FAILED ***
+[info] - should fail closed with the curated message when the server flag is not on after the statement *** FAILED ***
+[info] - should fail closed with the curated message, never the driver text, when the statement errors *** FAILED ***
+[info] Tests: succeeded 45, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
