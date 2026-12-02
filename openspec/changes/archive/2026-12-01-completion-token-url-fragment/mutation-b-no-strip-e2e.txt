@@ -1,0 +1,4 @@
+  ✘  1 [dev] › e2e/<elided>.spec.ts:79:5 › a fragment completion link sends the token in no URL, only in request bodies (6.9s)
+  ✘  2 [dev] › e2e/<elided>.spec.ts:123:5 › a legacy ?token= link still completes and its URL is stripped (7.0s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+  2 failed

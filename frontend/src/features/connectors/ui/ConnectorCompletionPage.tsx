@@ -1,11 +1,17 @@
 // HEL-955 design.md D8: the out-of-band completion page -- reached at
-// `/connectors/complete?token=...`, OUTSIDE `ProtectedRoute` (AppRoutes.tsx's public-dashboard
+// `/connectors/complete#token=...`, OUTSIDE `ProtectedRoute` (AppRoutes.tsx's public-dashboard
 // precedent), so an unauthenticated human handed this link never gets redirected to /login.
 // Submission goes through `connectorCompletionService.ts` -- an UNAUTHENTICATED call, never the
 // authenticated `connectorEntityService` thunks. The credential lives in local `useState` for
 // the submit's lifetime only. Mirrors LoginPage.tsx's markup/class conventions (`auth-page`/
 // `auth-card`/`auth-field`/`auth-submit`) since this is the same "unauthenticated standalone
 // form" shape.
+//
+// HEL-1925: the token rides the URL FRAGMENT, which a browser never sends in a request, so it
+// reaches no host's access log (a legacy `?token=` link is still read, for links minted before
+// this change). It is captured into state once, then the history entry is replaced with the bare
+// path so it leaves the address bar and the tab's back/forward entry. In memory only: never
+// written to any storage, so a reload after the strip shows the "open the original link" message.
 //
 // Evaluation-1.md CR4: this page used to collect an "Authentication type" selection and then
 // discard it -- the credential field's label changed to match the human's own selection, but
@@ -16,7 +22,7 @@
 // credential field from IT, not from a form the human fills in and this page then ignores.
 
 import { type FormEvent, useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { TextField } from "../../../shared/ui/index";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
@@ -28,10 +34,36 @@ import "../../auth/ui/auth.css";
 
 type ShapeStatus = { kind: "loading" } | { kind: "loaded"; authType: string } | { kind: "error" };
 
-export function ConnectorCompletionPage() {
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get("token") ?? "";
+const COMPLETION_PATH = "/connectors/complete";
 
+/** The token from the fragment (`#token=`, preferred) or the legacy `?token=` query; "" when absent. */
+function tokenFromLocation(location: { hash: string; search: string }): string {
+  return (
+    new URLSearchParams(location.hash.replace(/^#/, "")).get("token") ||
+    new URLSearchParams(location.search).get("token") ||
+    ""
+  );
+}
+
+export function ConnectorCompletionPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Captured in state: the strip below empties the URL, and the form must keep the token it read.
+  const [token, setToken] = useState(() => tokenFromLocation(location));
+  const incoming = tokenFromLocation(location);
+  // A fragment link opened in a tab already on this page is a same-document navigation (no remount):
+  // adopt the token that arrives after mount instead of stripping it unread.
+  if (incoming !== "" && incoming !== token) setToken(incoming);
+
+  useEffect(() => {
+    if (incoming !== "") navigate({ pathname: COMPLETION_PATH }, { replace: true });
+  }, [incoming, navigate]);
+
+  // Keyed by token so a different token starts from a clean form (shape, credential, submit status).
+  return <CompletionForm key={token} token={token} />;
+}
+
+function CompletionForm({ token }: { token: string }) {
   const [shape, setShape] = useState<ShapeStatus>({ kind: "loading" });
   const [credential, setCredential] = useState("");
   const [submitStatus, setSubmitStatus] = useState<"idle" | "loading" | "success" | "error">(
@@ -81,7 +113,9 @@ export function ConnectorCompletionPage() {
         <h1 className="auth-card__title">Complete Connector setup</h1>
 
         {!token ? (
-          <p className="auth-card__subtitle">This link is missing its completion token.</p>
+          <p className="auth-card__subtitle">
+            This link is missing its completion token. Open the original link again.
+          </p>
         ) : submitStatus === "success" ? (
           <p className="auth-card__subtitle">
             Credential submitted. The Connector is now ready to use — you can close this page.

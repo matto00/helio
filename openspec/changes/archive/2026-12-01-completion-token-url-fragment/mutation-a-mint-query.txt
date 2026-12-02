@@ -1,0 +1,4 @@
+  ● createPendingConnector completionUrl (HEL-1925 seam) › mints exactly the fixture URL for the fixture token
+  ● createPendingConnector completionUrl (HEL-1925 seam) › puts the token only in the fragment: no query string at all
+Tests:       11 passed, 11 total
+Tests:       2 failed, 2 total

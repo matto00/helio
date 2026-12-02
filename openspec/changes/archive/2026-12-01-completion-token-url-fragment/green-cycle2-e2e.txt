@@ -1,0 +1,16 @@
+
+Running 5 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1923-1796175270495-36421@example.test
+[HEL-1300 e2e] throwaway user: hel1010-1796175271145-25353@example.test
+  ✓  2 [dev] › e2e/<elided>.spec.ts:21:5 › a completion link opened with a stale session cookie reaches the form and submits (4.3s)
+  ✓  1 [dev] › e2e/<elided>.spec.ts:79:5 › a fragment completion link sends the token in no URL, only in request bodies (4.9s)
+[HEL-1300 e2e] throwaway user: hel1010-1796175275466-70274@example.test
+  ✓  3 [dev] › e2e/<elided>.spec.ts:54:5 › the same stale cookie on a protected SPA route still ends on /login (regression) (2.1s)
+  ✓  4 [dev] › e2e/<elided>.spec.ts:123:5 › a fragment link opened in a tab already showing the completion page is read, not discarded (2.6s)
+[HEL-1300 e2e] throwaway user: hel1010-1796175278080-99772@example.test
+  ✓  5 [dev] › e2e/<elided>.spec.ts:137:5 › a legacy ?token= link still completes and its URL is stripped (2.3s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+  5 passed (10.6s)

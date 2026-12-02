@@ -43,7 +43,7 @@ function makeFakeApi(): {
       pendingCalls.push(input);
       return {
         connectorId: "conn-pending-1",
-        completionUrl: "/connectors/complete?token=fake-token",
+        completionUrl: "/connectors/complete#token=fake-token",
         expiresAt: "2026-01-01T01:00:00Z",
       };
     },
