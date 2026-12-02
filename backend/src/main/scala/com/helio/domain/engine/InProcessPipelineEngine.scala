@@ -839,7 +839,7 @@ class InProcessPipelineEngine(
             }
         }
     case s: SqlSource =>
-      SqlConnectorDriver.fetch(s.config, maxRunRows, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).flatMap {
+      SqlConnectorDriver.fetchPooled(s, maxRunRows, sqlResolveHost, sqlIsBlocked).flatMap {
         case Left(err)      => Future.failed(new IllegalArgumentException(err))
         case Right(outcome) =>
           Future.successful {

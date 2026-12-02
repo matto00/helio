@@ -1,0 +1,94 @@
+package com.helio.domain.connectors
+
+import com.helio.domain.model.SqlSource
+import org.slf4j.LoggerFactory
+
+import java.net.InetAddress
+import java.sql.{Connection, SQLException}
+import scala.util.{Failure, Success, Try}
+
+/** HEL-534 design D4: the borrow/return protocol for a SAVED postgresql source's pooled connection.
+ *
+ *  Borrow: config-shape and host egress re-check on EVERY borrow (refusal closes the source's pool and throws the same typed
+ *  refusal an unpooled read gets), then an idle connection that passes the reset, else a new physical connection from the
+ *  registry's `opener` (the `SqlConnectorDriver.connect` chokepoint, on this thread). The caller's `body` then runs the shared
+ *  query body (send check, read-only transaction, query).
+ *
+ *  Return: the read-only transaction is rolled back and the same reset runs BEFORE the connection is kept idle, so an idle
+ *  connection holds no lock or transaction on the customer's database. A connection is closed instead of kept when its reset
+ *  fails, its pool is closed, its lifetime is over, the idle deque is full, or the read failed with a SQLSTATE class `08` or `57014`
+ *  (connection trouble / a query cancel that could still land on a later read).
+ *
+ *  The reset is `rollback` (only when autocommit is off: pgjdbc throws 25P01 otherwise), `setReadOnly(false)`,
+ *  `setAutoCommit(true)`, `DISCARD ALL` (which also proves a borrowed connection alive). Session state it cannot clear (PRNG
+ *  seed, dblink/postgres_fdw connections) stays inside one source, credential and owner (design D4a). */
+private[connectors] object SqlPooledAccess {
+
+  private val log = LoggerFactory.getLogger(getClass)
+
+  def withConnection[T](
+      source: SqlSource,
+      resolveHost: String => Try[Array[InetAddress]],
+      isBlocked: (String, InetAddress) => Boolean,
+      registry: SqlPoolRegistry
+  )(body: Connection => T): T = {
+    val config = source.config
+    SqlConnectorDriver.validateConfigShape(config).left.foreach { msg =>
+      registry.discard(source.id, source.ownerId)
+      throw SqlConfigRefusedException(msg)
+    }
+    SqlConnectorDriver.checkConfigEgress(config, resolveHost, isBlocked, failOnUnresolvable = true).left.foreach { msg =>
+      registry.discard(source.id, source.ownerId)
+      throw SqlEgressRefusedException(msg)
+    }
+    val pool = registry.poolFor(source.id, source.ownerId, SqlPoolRegistry.fingerprint(config))
+    val pooled = pool.takeIdle().filter(p => reset(p.conn) || { SqlConnectionPool.closeQuietly(p.conn); false })
+      .getOrElse(PooledConnection(registry.opener(config, resolveHost, isBlocked), registry.clock()))
+    var failure: Option[Throwable] = None
+    try body(pooled.conn)
+    catch { case e: Throwable => failure = Some(e); throw e }
+    finally giveBack(pool, pooled, failure)
+  }
+
+  private def giveBack(pool: SqlConnectionPool, pooled: PooledConnection, failure: Option[Throwable]): Unit = {
+    val kept = Try {
+      failure.forall(!poisonsConnection(_)) && !pool.isClosed && !pool.lifetimeOver(pooled) && {
+        SqlReadOnlyTxn.end(pooled.conn)
+        reset(pooled.conn)
+      } && pool.giveBack(pooled)
+    }.getOrElse(false)
+    if (!kept) SqlConnectionPool.closeQuietly(pooled.conn)
+  }
+
+  /** True when the session was restored to its connection-time state; false (the caller closes it) on any failure. */
+  private[connectors] def reset(conn: Connection): Boolean =
+    Try {
+      if (!conn.getAutoCommit) conn.rollback()
+      conn.setReadOnly(false)
+      conn.setAutoCommit(true)
+      val st = conn.createStatement()
+      try st.execute("DISCARD ALL")
+      finally Try(st.close())
+    } match {
+      case Success(_) => true
+      case Failure(e) =>
+        log.warn(s"SQL pooled connection reset failed (SQLSTATE ${sqlState(e).getOrElse("none")}); closing it")
+        false
+    }
+
+  private def sqlState(e: Throwable): Option[String] = e match {
+    case s: SQLException => Option(s.getSQLState)
+    case _               => None
+  }
+
+  /** SQLSTATE class 08 (connection exception) or 57014 (query canceled) anywhere in the cause/next chain. */
+  private def poisonsConnection(e: Throwable): Boolean = {
+    def walk(t: Throwable, depth: Int): Boolean =
+      depth < 20 && t != null && (t match {
+        case s: SQLException =>
+          Option(s.getSQLState).exists(st => st.startsWith("08") || st == "57014") || walk(s.getNextException, depth + 1) || walk(s.getCause, depth + 1)
+        case other => walk(other.getCause, depth + 1)
+      })
+    walk(e, 0)
+  }
+}

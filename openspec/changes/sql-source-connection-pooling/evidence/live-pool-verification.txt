@@ -1,0 +1,16 @@
+# HEL-534 live proof (task 4.1): real pgjdbc 42.7.13 + the real SqlConnectorDriver.executePooled / SqlPooledAccess / SqlPoolRegistry against a throwaway PostgreSQL 18.6 (listen_addresses='', unix socket under .concertino/scratch/HEL-534/live-pg/, no TCP). Only the TCP layer is substituted (the registry's opener opens the connection over the unix socket); the pooled protocol, reset, read-only transaction and queries are the real code. The harness (scratch/HEL-534/LivePoolProofSpec.scala) is not committed. Run as the throwaway server's superuser (trust auth), so (ii) residual dblink works only because of that.
+LIVE (i) pid1=734624 pid2=734624 physicalConnects=1 idleCount=1
+- should (i) run two reads on one physical connection (same pg_backend_pid, one connect)
+LIVE (ii) search_path before="$user", public after-set_config-read="$user", public
+LIVE (ii) advisory locks held by the idle pooled connection (seen from a 2nd session) = 0; seen by the next read = 0
+LIVE (ii) residual setseed: random() on the pooled connection after a later read = 0.9851677175347999; control sequence after setseed(0.5) = 0.9851677175347999; SEED SURVIVES = true
+LIVE (ii) residual dblink: connect=Right(OK); next read dblink_get_connections()=Right({c1})
+- should (ii) revert session settings, release advisory locks (also while idle); record the documented residuals
+LIVE (iii) reused connection (connects=1); write via function => Left(Query must be read-only: the database refused a write in a read-only transaction); rows written = 0
+- should (iii) refuse a write that bypasses the lexer with 25006 on a reused connection
+LIVE (iv) 12 reads of one query: 1,1,1,1,1,1,1,1,1,1,1,1 connects=1
+- should (iv) run the same query many times across resets with no prepared-statement error
+LIVE (v) connection handed back mid-transaction (autoCommit=false, temp table created)
+LIVE (v) next read: same pid=true (connects=1), temp tables visible=0
+- should (v) roll back a connection returned mid-transaction before it is reused
+Tests: succeeded 5, failed 0, canceled 0, ignored 0, pending 0

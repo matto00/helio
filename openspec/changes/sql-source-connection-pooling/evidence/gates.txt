@@ -1,0 +1,77 @@
+# HEL-534 full gates at head 3acc1bf47 (sbt testFull equivalent: testOnly shards, -J-Xmx3g, nice -n 19, lane DB helio_hel534; each shard's suite/test summary pasted from its sbt output)
+
+## shard domain
+Suites: completed 171, aborted 0
+Tests: succeeded 4112, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.
+
+## shard infra
+- should recover a FAILED inner Future from the executor as an isError tool_result and continue the loop to FinalResponse
+Suites: completed 130, aborted 0
+Tests: succeeded 1276, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.
+
+## shard svc-pipelines
+- should reports accurate passed/warnFailed/errorFailed counts and only the FAILED results' details
+Suites: completed 114, aborted 0
+Tests: succeeded 910, failed 0, canceled 2, ignored 0, pending 0
+All tests passed.
+
+## shard svc-rest
+Suites: completed 183, aborted 0
+Tests: succeeded 2024, failed 0, canceled 3, ignored 0, pending 0
+All tests passed.
+
+## shard api-pipelines
+Suites: completed 90, aborted 0
+Tests: succeeded 1123, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.
+
+## shard api-routes-rest
+Suites: completed 110, aborted 0
+Tests: succeeded 1219, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.
+
+## shard api-rest
+Suites: completed 49, aborted 0
+Tests: succeeded 816, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.
+
+Shard totals: 847 suites, 11480 tests passed, 0 failed, 5 canceled (measurement-gated tests, cancelled on main too).
+
+## frontend / repo gates
+$ npm run lint
+
+> helio@0.7.4 lint
+> eslint . --max-warnings=0
+
+exit=0
+$ npm run format:check
+> prettier . --check
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+$ npm run typecheck
+
+> helio-frontend@0.0.0 typecheck
+> tsc --noEmit
+
+exit=0
+$ npm run check:scala-quality
+check-scala-quality selftest: 105 passed
+Scala file-size warnings:
+
+Scala code-quality check: clean (306 soft warning(s))
+exit=0
+$ npm --prefix frontend run build
+precache  53 entries (2891.50 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-acf3c99e.js
+exit=0
+$ npx openspec validate sql-source-connection-pooling --strict
+Change 'sql-source-connection-pooling' is valid
+exit=0
+
+## frontend jest (pre-commit hook run of the final commit 3acc1bf47): Test Suites: 960 passed, 960 total; Tests: 11230 passed, 11230 total; helio-mcp/root jest: 94 suites, 1030 tests passed.
