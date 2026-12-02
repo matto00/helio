@@ -243,7 +243,9 @@ class SparkJobSubmitter(
             case "is null"     => s"`${c.field}` IS NULL"
             case "is not null" => s"`${c.field}` IS NOT NULL"
             case "contains"    => s"`${c.field}` LIKE '%${v.replace("'", "''")}%'"
-            case op            => s"`${c.field}` $op '${v.replace("'", "''")}'"
+            // HEL-1766: only the engine's own comparison operators are ever interpolated into SQL text.
+            case op if FilterStep.SupportedOperators.contains(op) => s"`${c.field}` $op '${v.replace("'", "''")}'"
+            case op => throw new IllegalArgumentException(s"Unsupported filter operator '${op.take(32)}'")
           }
       }
       if (parts.isEmpty) df

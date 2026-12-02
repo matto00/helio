@@ -191,7 +191,10 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "right-side column collides with an input column and will appear as right_<name>), numeric-op-on-text-field " +
         "(a compute expression uses a text/boolean field, e.g. an uncast CSV column, where a number is required — add a cast step first), " +
         "text-function-on-numeric-field (a trusted integer/float field is passed to length/lower/upper/substring, which need text), " +
-        "literal-type-mismatch (a string literal where a number is required, or a number literal given to a text function). They do " +
+        "literal-type-mismatch (a string literal where a number is required, or a number literal given to a text function), " +
+        "invalid-filter-config (a filter step whose operator is not one the engine evaluates, or whose config is not " +
+        "{combinator, conditions} — such a filter matches nothing or keeps every row; the message names the field path; call " +
+        'describe_step_type({type: "filter"}) for the contract). They do ' +
         "NOT affect canRun, autoRunnable or costVerdict.reasons and never set a validationError; " +
         "the stored inferred schema can be stale, so treat each as a hint to check, not proof. " +
         "These are distinct from propose_pipeline's warnings (strings that drive applyReady) and " +

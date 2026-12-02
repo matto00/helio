@@ -75,6 +75,15 @@ object FilterStep {
    *  match below and by the analyze/run validator — never a copy. */
   val SupportedCombinators: Vector[String] = Vector("AND", "OR")
 
+  /** HEL-1766 D1: the operators `evalCondition` evaluates, owned here and read by every other surface (write-time
+   *  validation, the analyze warning, `AssistantStepSchemas`, `SingleRowShape`, the Spark path, helio-mcp's seam
+   *  fixture). `evalCondition` short-circuits to `false` for anything outside it, so this set and the match below
+   *  cannot drift (`FilterConfigWriteProblemSpec` evaluates every member). There is deliberately no `neq` alias. */
+  val SupportedOperators: Vector[String] =
+    Vector("=", "!=", ">", ">=", "<", "<=", "contains", "is null", "is not null")
+
+  private val SupportedOperatorSet: Set[String] = SupportedOperators.toSet
+
   def apply(rows: Seq[PipelineRowJson.Row], cfg: FilterConfig): Seq[PipelineRowJson.Row] = {
     val conditions = cfg.conditions
     if (conditions.isEmpty) return rows
@@ -100,7 +109,8 @@ object FilterStep {
   }
 
   private def evalCondition(fieldVal: Any, operator: String, value: Option[String]): Boolean =
-    operator match {
+    if (!SupportedOperatorSet.contains(operator)) false
+    else operator match {
       case "is null"     => fieldVal == null
       case "is not null" => fieldVal != null
       // HEL-1408 (D3): a blank CSV cell is null, so an empty needle keeps matching it as before.
@@ -166,5 +176,9 @@ object FilterStep {
      *  filter, changing WHICH ROWS SURVIVE. */
     override def requiredConfigProblems(raw: String): Vector[String] =
       StepCodecUtil.unsupportedEnum(Kind, "combinator", FilterConfig.decode(raw).combinator, SupportedCombinators)
+
+    /** HEL-1766 D2: WRITE-ONLY (like `CastStep`'s, HEL-1436 D4), so analyze and the run gates keep admitting a stored
+     *  config this rejects; analyze reports it as the non-blocking `invalid-filter-config` warning instead. */
+    override def writeConfigProblem(raw: String): Option[String] = FilterConfigProblems.problem(raw)
   }
 }

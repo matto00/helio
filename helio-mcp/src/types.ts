@@ -730,8 +730,7 @@ export interface CostVerdictResponse {
 
 /** HEL-1235: one schema-only, NON-BLOCKING analyze finding — mirrors the backend's
  *  `AnalyzeWarningResponse`. Computed from the inferred schemas with no row reads, so a stale
- *  stored schema can yield a misleading hint (the wording states that it is "inferred"). Never
- *  sets a step's `validationError` and never affects `costVerdict.canRun`/`autoRunnable`/`reasons`.
+ *  stored schema can yield a misleading hint (the wording says "inferred"). Never sets `validationError` or `costVerdict.canRun`/`autoRunnable`/`reasons`.
  *  NOT the same as `propose_pipeline`'s `warnings: string[]` (which drive `applyReady`) or a run's
  *  warnings (`run_pipeline`). `stepId` is the proposal's client step id on the proposal analyze. */
 export interface AnalyzeWarning {
@@ -742,7 +741,8 @@ export interface AnalyzeWarning {
     | "join-column-renamed"
     | "numeric-op-on-text-field"
     | "text-function-on-numeric-field"
-    | "literal-type-mismatch";
+    | "literal-type-mismatch"
+    | "invalid-filter-config";
   message: string;
 }
 

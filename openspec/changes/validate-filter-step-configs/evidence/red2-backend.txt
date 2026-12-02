@@ -1,0 +1,181 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 94 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/main/scala/com/helio/api/ApiRoutes.scala:248:24: Implicit definition should have explicit type (inferred scala.concurrent.ExecutionContextExecutor) [quickfixable]
+[warn]   private implicit val ec = system.executionContext
+[warn]                        ^
+[warn] 1 deprecation (since 1.0.0)
+[warn] 5 deprecations (since 1.1.0)
+[warn] 10 deprecations (since Akka HTTP 10.1.11)
+[warn] 16 deprecations in total; re-run with -deprecation for details
+[warn] 5 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 336 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:243:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:156:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:177:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:188:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:211:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:212:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:117:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala:233:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class SeededPipeline(id: String, outputId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] 1 deprecation
+[warn] 109 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 16 deprecations (since Akka HTTP 10.1.11)
+[warn] 127 deprecations in total; re-run with -deprecation for details
+[warn] 25 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] FilterConfigWriteProblemSpec:
+[info] the engine's operator set
+[info] - should be exactly the nine documented operators (the spec's list)
+[info] - should be accepted on write, every member
+[info] - should keep a row that satisfies it: EVERY member, so an operator with no evaluator arm fails here
+[info] an unknown operator
+[info] - should be rejected naming conditions[i].operator, the token and the supported operators
+[info] - should stay unsupported by the engine: neq matches nothing, it is never an alias of !=
+[info] - should not echo an operator token longer than 32 characters
+[info] - should not echo a non-printable operator token
+[info] - should not echo a token with markup characters, even a short one *** FAILED ***
+[info]   <img src=x> "Invalid 'filter' config: conditions[0].operator '<img src=x>' is not supported; supported operators: =, !=, >, >=, <, <=, contains, is null, is not null" did not include substring "conditions[0].operator is not supported" (FilterConfigWriteProblemSpec.scala:86)
+[info] - should echo a plain short unsupported token
+[info] - should be matched exactly (case and whitespace)
+[info] a wrong shape
+[info] - should reject the flat {field, operator, value} config without echoing field or value
+[info] - should reject an unknown top-level key by count, never by name
+[info] - should reject a condition with no operator
+[info] well-formed incomplete drafts
+[info] - should still be accepted
+[info] the check
+12:21:44,263 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+12:21:44,264 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42c3b937 - No custom configurators were discovered as a service.
+12:21:44,264 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42c3b937 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+12:21:44,264 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42c3b937 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+12:21:44,266 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+12:21:44,268 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+12:21:44,326 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+12:21:44,329 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15d3c6ea - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+12:21:44,329 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+12:21:44,335 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+12:21:44,336 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15d3c6ea - value "plain" substituted for "${LOG_APPENDER}"
+12:21:44,336 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+12:21:44,337 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+12:21:44,337 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+12:21:44,339 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+12:21:44,358 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+12:21:44,358 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+12:21:44,358 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+12:21:44,359 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15d3c6ea - value "INFO" substituted for "${LOG_LEVEL}"
+12:21:44,359 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+12:21:44,359 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15d3c6ea - value "plain" substituted for "${LOG_APPENDER}"
+12:21:44,359 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+12:21:44,359 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@e02882 - End of configuration.
+12:21:44,359 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2a05d1c3 - Registering current configuration as safe fallback point
+12:21:44,362 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42c3b937 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 95 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should be write-only: validateRawConfig, requiredConfigProblems and the analyze/run-gate validator keep admitting a stored neq filter
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] StepTypeContractSeamSpec:
+[info] the shared step-type-contract fixture
+[info] - should list exactly the authorable step types, sorted
+[info] - should list exactly the filter operators the engine evaluates, in engine order
+12:21:45,490 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+12:21:45,492 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2bed3056 - No custom configurators were discovered as a service.
+12:21:45,492 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2bed3056 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+12:21:45,492 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2bed3056 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+12:21:45,495 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+12:21:45,497 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/validate-filter-step-configs/HEL-1766/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+12:21:45,585 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+12:21:45,589 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@400ee118 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+12:21:45,589 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+12:21:45,599 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+12:21:45,601 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@400ee118 - value "plain" substituted for "${LOG_APPENDER}"
+12:21:45,601 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+12:21:45,602 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+12:21:45,602 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+12:21:45,605 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+12:21:45,629 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+12:21:45,629 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+12:21:45,629 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+12:21:45,629 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@400ee118 - value "INFO" substituted for "${LOG_LEVEL}"
+12:21:45,629 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+12:21:45,629 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@400ee118 - value "plain" substituted for "${LOG_APPENDER}"
+12:21:45,630 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+12:21:45,630 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@28fd7460 - End of configuration.
+12:21:45,630 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@184db41a - Registering current configuration as safe fallback point
+12:21:45,633 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2bed3056 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 138 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should carry one example per authorable type that passes the write validator and decodes
+[info] - should list exactly the engine's combinators
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 586 milliseconds.
+[info] Total number of tests run: 19
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 18, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.steps.FilterConfigWriteProblemSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 90%, 27 disk cache hits, 3 onsite tasks

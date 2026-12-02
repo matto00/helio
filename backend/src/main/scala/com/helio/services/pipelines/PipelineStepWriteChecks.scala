@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory
 import spray.json._
 
 import scala.concurrent.{ExecutionContext, Future}
-import scala.util.{Failure, Success}
+import scala.util.{Failure, Success, Try}
 
 /** Whether a step write's graph-dependent checks (the `lane` reference check, placement resolution and the
   * `rejectIfReparents` refusal) run. The service write always passes [[GraphChecks.Run]]; the patch-set resolver passes
@@ -43,14 +43,14 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
   private val log = LoggerFactory.getLogger(classOf[PipelineService])
 
   /** Step create: type, raw config, decode, access, secondary ownership, lane, upsert target, placement, `rejectIfReparents`. */
-  def checkAdd(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser, graph: GraphChecks): Future[Either[ServiceError, CheckedAdd]] =
+  def checkAdd(pipelineId: PipelineId, req: CreatePipelineStepRequest, user: AuthenticatedUser, graph: GraphChecks, policy: StepConfigWritePolicy = StepConfigWritePolicy.ClientWrite): Future[Either[ServiceError, CheckedAdd]] =
     if (!PipelineStepKind.All.contains(req.`type`))
       Future.successful(Left(ServiceError.BadRequest(
         s"Invalid step type '${req.`type`}'. Allowed values: ${PipelineStepKind.All.toSeq.sorted.mkString(", ")}"
       )))
     else
       // HEL-860: the strict write-path check runs before the tolerant decode, so a mistyped config is rejected, not persisted as a no-op.
-      PipelineStep.rawConfigProblem(req.`type`, req.config.compactPrint) match {
+      StepConfigWritePolicy.problem(policy, req.`type`, req.config.compactPrint) match {
         case Some(problem) => Future.successful(Left(ServiceError.UnprocessableEntity(problem)))
         case None =>
           PipelineStepConfigCodec.decode(req.`type`, req.config.compactPrint) match {
@@ -121,7 +121,7 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
 
   /** Step update: step existence and pipeline visibility (the same 404), editor access, type change, and, when `config` is present,
     * raw config, decode, ownership, lane and upsert target. */
-  def checkUpdate(stepId: PipelineStepId, req: UpdatePipelineStepRequest, user: AuthenticatedUser, graph: GraphChecks): Future[Either[ServiceError, CheckedUpdate]] =
+  def checkUpdate(stepId: PipelineStepId, req: UpdatePipelineStepRequest, user: AuthenticatedUser, graph: GraphChecks, policy: StepConfigWritePolicy = StepConfigWritePolicy.ClientWrite): Future[Either[ServiceError, CheckedUpdate]] =
     pipelineStepRepo.findByIdInternal(stepId).flatMap {
       case None => Future.successful(Left(notFound(stepId)))
       case Some(existing) =>
@@ -143,17 +143,23 @@ private[services] final class PipelineStepWriteChecks private[pipelines] (
                   case _ =>
                     req.config match {
                       case None => Future.successful(Right(CheckedUpdate(existing, pipeline, None)))
-                      case Some(cfgJson) => checkUpdateConfig(existing, pipeline, cfgJson, user, graph)
+                      case Some(cfgJson) => checkUpdateConfig(existing, pipeline, cfgJson, user, graph, policy)
                     }
                 }
             }
         }
     }
 
+  /** HEL-1766 D3: a supplied config whose PARSED RAW JSON equals the stored one is a re-save of what is already stored (e.g. an
+    * `update_pipeline_step` that flips `enabled` and echoes the config), so it is judged as a restore. Never a decode/re-encode compare:
+    * a flat `{field, operator, value}` decodes and re-encodes to a stored empty filter and must not slip through. */
+  private def updatePolicy(existing: PipelineStep, cfgJson: JsObject, policy: StepConfigWritePolicy): StepConfigWritePolicy =
+    if (Try(PipelineStepConfigCodec.encode(existing).parseJson).toOption.contains(cfgJson)) StepConfigWritePolicy.RestorePriorStored else policy
+
   private def notFound(stepId: PipelineStepId): ServiceError = ServiceError.NotFound(s"Pipeline step not found: ${stepId.value}")
 
-  private def checkUpdateConfig(existing: PipelineStep, pipeline: Pipeline, cfgJson: JsObject, user: AuthenticatedUser, graph: GraphChecks): Future[Either[ServiceError, CheckedUpdate]] =
-    PipelineStep.rawConfigProblem(existing.kind, cfgJson.compactPrint) match {
+  private def checkUpdateConfig(existing: PipelineStep, pipeline: Pipeline, cfgJson: JsObject, user: AuthenticatedUser, graph: GraphChecks, policy: StepConfigWritePolicy): Future[Either[ServiceError, CheckedUpdate]] =
+    StepConfigWritePolicy.problem(updatePolicy(existing, cfgJson, policy), existing.kind, cfgJson.compactPrint) match {
       case Some(problem) => Future.successful(Left(ServiceError.UnprocessableEntity(problem)))
       case None =>
         PipelineStepConfigCodec.decode(existing.kind, cfgJson.compactPrint) match {

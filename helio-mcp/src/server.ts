@@ -12,6 +12,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { McpServer as McpServerImpl } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { HelioApi } from "./helioApi.js";
 import { registerReadTools } from "./tools/read.js";
+import { registerStepTypeDocTools } from "./tools/stepTypeDocs.js";
 import { registerWriteTools } from "./tools/write.js";
 import { registerProposalTools } from "./tools/proposal.js";
 import { registerPipelineProposalTools } from "./tools/pipelineProposal.js";
@@ -64,6 +65,7 @@ export function createServer(api: HelioApi): McpServer {
   scopeHandlers(server);
 
   registerReadTools(server, api);
+  registerStepTypeDocTools(server);
   registerWriteTools(server, api);
   registerProposalTools(server, api);
   registerPipelineProposalTools(server, api);
