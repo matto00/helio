@@ -1,0 +1,4 @@
+- `helio-mcp/src/config.ts` — strip `[\t\n\r]` before the raw-authority `@` scan in `validateApiBaseUrl`; doc comment
+- `helio-mcp/src/config.test.ts` — six tab/newline/CR cases plus two GUARD (leading/trailing C0) in USERINFO_CASES
+- `helio-mcp/src/httpConfig.test.ts` — same cases for loadHttpConfig
+- `openspec/changes/refuse-split-empty-userinfo/{probes,red-run,mutations}.txt` — evidence

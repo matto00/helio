@@ -17,6 +17,16 @@ const USERINFO_CASES: ReadonlyArray<readonly [string]> = [
   ["http:@h"],
   ["HTTPS://@h"],
   ["https:///ops:pw@h"],
+  // An empty `@` split by a tab/newline the URL parser strips (HEL-1935).
+  ["https:/\t/@h"],
+  ["https:\t//@h"],
+  ["https:/\n/@h"],
+  ["https:\r//@h"],
+  ["https:/\r\n/@h"],
+  ["https:\\\t\\@h"],
+  // GUARD: already refused on main (leading/trailing C0 control survive the JS trim).
+  ["\u0001https://@h"],
+  ["https://@h\u0001"],
 ];
 // Needles that cannot occur in the fixed message (which contains "password", so not "ss" or "p").
 const USERINFO_NEEDLES = ["ops", "pw", "p%40ss", "p@ss"];
