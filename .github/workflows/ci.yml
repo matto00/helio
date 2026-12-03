@@ -39,6 +39,12 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:e2e-types
       - run: npm run check:helio-mcp-types
+      # HEL-1561: the npm tarball holds only dist/ runtime files + README + LICENSE, and the publish workflow's
+      # `helio-mcp-v*` tag filter is disjoint from the app's `v*` release tags.
+      - run: npm run check:helio-mcp-pack:selftest
+      - run: npm run check:helio-mcp-pack
+      - run: npm run check:workflow-tag-namespaces:selftest
+      - run: npm run check:workflow-tag-namespaces
       # HEL-913 task 11b: check:node-root-encoding[:selftest]/[:ts]/[:ts:selftest] existed as
       # runnable npm scripts (5.8b/9.10) but were wired into NOTHING mandatory -- not
       # .husky/pre-commit, not this workflow -- so neither guard ever fired on a real commit or

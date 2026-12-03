@@ -1,0 +1,69 @@
+name: Publish helio-mcp
+
+# HEL-1561: publishes helio-mcp to npm when a `helio-mcp-v<version>` tag is pushed (never on the app's `v*`
+# release tags: scripts/check-workflow-tag-namespaces.mjs proves the two filters are disjoint). The owner adds the
+# `NPM_TOKEN` repository secret and pushes the tag by hand; see docs/deployment.md "Publishing helio-mcp".
+# NOTE: a tag pushed by Actions with the default GITHUB_TOKEN does not trigger workflows; tagging is manual.
+on:
+  push:
+    tags: ["helio-mcp-v*"]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+# A second push of the same tag waits rather than racing the first publish.
+concurrency:
+  group: publish-helio-mcp-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Tag version must equal helio-mcp/package.json version
+        run: |
+          tag_version="${GITHUB_REF_NAME#helio-mcp-v}"
+          pkg_version="$(node -p "require('./helio-mcp/package.json').version")"
+          if [ "$tag_version" != "$pkg_version" ]; then
+            echo "Tag ${GITHUB_REF_NAME} says ${tag_version} but helio-mcp/package.json says ${pkg_version}" >&2
+            exit 1
+          fi
+
+      - name: Tagged commit must be reachable from origin/main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "Commit ${GITHUB_SHA} is not on main; refusing to publish an unmerged commit" >&2
+            exit 1
+          fi
+
+      # helio-mcp's tests run under the root jest/ts-jest config and the checks are root npm scripts.
+      - run: npm ci
+      - run: npm --prefix helio-mcp ci
+      - run: npm run check:helio-mcp-types
+      - run: npx jest --maxWorkers=3 helio-mcp
+      - run: npm run check:helio-mcp-pack:selftest
+      - run: npm run check:helio-mcp-pack
+      - run: npm run check:workflow-tag-namespaces
+
+      - name: Publish with provenance
+        working-directory: helio-mcp
+        # A prerelease version (e.g. 0.2.0-beta.1) goes to the `next` dist-tag, never `latest`.
+        run: |
+          case "$(node -p "require('./package.json').version")" in
+            *-*) npm publish --provenance --access public --tag next ;;
+            *) npm publish --provenance --access public ;;
+          esac
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

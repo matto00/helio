@@ -17,9 +17,8 @@ of the root Helio npm workspace.
 ## Prerequisites
 
 - Node.js ≥ 20 (uses the built-in `fetch`).
-- A running Helio backend (default `http://localhost:8080`).
-- A Personal Access Token (PAT). PATs are the durable agent credential added in
-  HEL-148 Phase 1.
+- A Helio account: the default API is production (`https://api.helioapp.dev`).
+- A Personal Access Token (PAT), the durable agent credential (HEL-148 Phase 1).
 
 ## Creating a PAT
 
@@ -40,11 +39,13 @@ curl -s -X POST http://localhost:8080/api/tokens \
 
 ## Configuration
 
-| Env var                     | Required | Default                 | Notes                                                                                                                 |
-| --------------------------- | -------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `HELIO_PAT`                 | yes      | —                       | `helio_pat_…`; server fails fast if unset or malformed                                                                |
-| `HELIO_API_BASE_URL`        | no       | `http://localhost:8080` | Base URL of a running backend                                                                                         |
-| `HELIO_API_TIMEOUT_SECONDS` | no       | `30`                    | Per-request time limit, integer 1 to 300; six long calls use at least 120 (see [Request timeouts](#request-timeouts)) |
+| Env var                                  | Required | Default                    | Notes                                                                                                                 |
+| ---------------------------------------- | -------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `HELIO_PAT`                              | yes      | —                          | `helio_pat_…`; server fails fast if unset or malformed                                                                |
+| `HELIO_API_BASE_URL`                     | no       | `https://api.helioapp.dev` | Base URL of the backend; set `http://localhost:8080` for a local one                                                  |
+| `HELIO_API_TIMEOUT_SECONDS`              | no       | `30`                       | Per-request time limit, integer 1 to 300; six long calls use at least 120 (see [Request timeouts](#request-timeouts)) |
+| `HELIO_MCP_READ_RESPONSE_CAP_CHARS`      | no       | `25000`                    | Cap on a bounded read tool's text, positive integer (see "Bounded reads")                                             |
+| `WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES` | no       | context's own limit        | Overrides the workspace context's default size budget                                                                 |
 
 `HELIO_API_BASE_URL` must be an absolute `http(s)` URL with no query, no fragment and no userinfo (a user name or password before `@`, not even an empty `@`); otherwise the server refuses to start, naming the variable and never its value. Put the secret in `HELIO_PAT`, not in the URL.
 
@@ -68,15 +69,14 @@ Notes:
 - A client timeout does not cancel work the backend already started. A timed-out `run_pipeline` may still finish and write its rows and update the pipeline's last run. A timed-out CSV upload may still create the source, so list data sources before retrying to avoid a duplicate. A timed-out `apply_pipeline_proposal` or `apply_combined_proposal` may still create the pipeline (and its sources and dashboard) and run it, so list pipelines before retrying to avoid a duplicate.
 - Your MCP client has its own per-request timeout (the MCP SDK default is 60 s), which may be shorter than either limit above and cancel the call first.
 
-## Build & run
+## Run
 
 ```bash
-npm install
-npm run build         # → dist/
-HELIO_PAT=helio_pat_… npm start   # serves MCP over stdio
+HELIO_PAT=helio_pat_… npx -y helio-mcp   # MCP over stdio, against production
 ```
 
-For development without a build step: `HELIO_PAT=helio_pat_… npm run dev`.
+From a clone: `npm install && npm run build`, then `HELIO_API_BASE_URL=http://localhost:8080 npm start`
+(without it, production). Versioning and the hosted connector: [docs/helio-mcp-npm.md](../docs/helio-mcp-npm.md).
 
 ### Wiring into an MCP client
 
@@ -86,16 +86,16 @@ The server speaks MCP over **stdio**. Example client config:
 {
   "mcpServers": {
     "helio": {
-      "command": "node",
-      "args": ["/absolute/path/to/helio-mcp/dist/index.js"],
-      "env": { "HELIO_PAT": "helio_pat_…", "HELIO_API_BASE_URL": "http://localhost:8080" }
+      "command": "npx",
+      "args": ["-y", "helio-mcp"],
+      "env": { "HELIO_PAT": "helio_pat_…" }
     }
   }
 }
 ```
 
-All diagnostic logging goes to **stderr**; stdout carries only the JSON-RPC
-protocol stream.
+Local backend from a clone: `command: node`, `args: [/absolute/path/to/helio-mcp/dist/index.js]` and
+`HELIO_API_BASE_URL=http://localhost:8080` in `env`. Diagnostics go to **stderr**; stdout is JSON-RPC only.
 
 ## HTTP mode: a claude.ai custom connector (HEL-1709)
 

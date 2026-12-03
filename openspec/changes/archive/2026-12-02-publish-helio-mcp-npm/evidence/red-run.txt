@@ -1,0 +1,21 @@
+RED RUN (tests only, no implementation) -- HEL-1561
+command: nice -n 19 npx jest --maxWorkers=3 helio-mcp/src/config.test.ts helio-mcp/src/directInvocation.test.ts helio-mcp/src/binSymlinkLaunch.test.ts helio-mcp/src/licenseFile.test.ts
+
+FAIL helio-mcp/src/config.test.ts
+  TS2459: Module './config.js' declares 'DEFAULT_BASE_URL' locally, but it is not exported.
+FAIL helio-mcp/src/directInvocation.test.ts
+  TS2307: Cannot find module './directInvocation.js'
+FAIL helio-mcp/src/licenseFile.test.ts
+  ENOENT: no such file or directory, open '.../helio-mcp/LICENSE'
+FAIL helio-mcp/src/binSymlinkLaunch.test.ts
+  starts and answers tools/list when launched through the symlink: FAILED
+    "exited without tools/list; stderr: " (current guard `import.meta.url === file://${argv[1]}` is
+    false through the symlink, the server exits silently, as npx does)
+  starts when launched by its real path: PASSED (the guard works only for the real path)
+
+Test Suites: 4 failed, 4 total
+Tests:       2 failed, 1 passed, 3 total
+
+Not run in the red phase: helio-mcp/src/prodFetchGuard.test.ts. With no guard installed its first test
+would send a real request to api.helioapp.dev, which this lane must never do. Its red/mutation proof is
+recorded after the guard exists (evidence/mutations.txt).

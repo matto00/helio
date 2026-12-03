@@ -16,6 +16,7 @@
 
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { loadConfig } from "./config.js";
+import { isDirectInvocation } from "./directInvocation.js";
 import { HelioHttpClient } from "./httpClient.js";
 import { HelioApi } from "./helioApi.js";
 import { createServer } from "./server.js";
@@ -64,7 +65,7 @@ async function main(): Promise<void> {
 }
 
 // Only run when invoked directly (not when imported by the verify harness).
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isDirectInvocation(import.meta.url, process.argv[1])) {
   main().catch((err) => {
     process.stderr.write(`helio-mcp: fatal: ${(err as Error).message}\n`);
     process.exit(1);

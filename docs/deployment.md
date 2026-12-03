@@ -321,6 +321,28 @@ The consent page at `/connect/mcp` talks to the separate `helio-mcp` Cloud Run s
 - The `helio-mcp` service is deployed separately from the backend and the frontend; a frontend
   release does not deploy it, and rolling back one does not roll back the other.
 
+## Publishing helio-mcp to npm (HEL-1561)
+
+The stdio server is published as the npm package `helio-mcp` (user-facing docs: `docs/helio-mcp-npm.md`). It is
+versioned independently of the app (semver; first version `0.1.0`) and published by
+`.github/workflows/publish-helio-mcp.yml` on a `helio-mcp-v<version>` tag, a namespace that cannot collide with the
+app's `v*` release tags (`npm run check:workflow-tag-namespaces` proves it in CI). No release, CD or MCP deploy runs.
+
+One-time setup (the owner): add an npm automation token as the repository secret `NPM_TOKEN`, and confirm the
+production API origin `https://api.helioapp.dev` (the package's default base URL).
+
+To release:
+
+1. Bump `version` in `helio-mcp/package.json` in a PR and merge it.
+2. Tag the merge commit and push: `git tag helio-mcp-v<version> <merge-sha> && git push origin helio-mcp-v<version>`.
+3. The workflow refuses to publish unless the tag version equals `package.json`'s `version` and the commit is on
+   `main`; then it runs typecheck, tests and the tarball check (`npm run check:helio-mcp-pack`) and runs
+   `npm publish --provenance --access public`. A failed run publishes nothing; a version already on npm cannot be
+   republished, so bump again.
+
+Provenance needs the public repository and the `repository` field in `helio-mcp/package.json`. If it fails, drop the
+one `--provenance` flag in the workflow.
+
 ## When to use each
 
 | Scenario                                   | Action                                       |

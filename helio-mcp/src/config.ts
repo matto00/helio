@@ -1,8 +1,8 @@
 /**
  * Runtime configuration, resolved once from the environment.
  *
- * - `HELIO_API_BASE_URL` — base URL of a running Helio backend
- *   (default `http://localhost:8080`).
+ * - `HELIO_API_BASE_URL` — base URL of a Helio backend
+ *   (default `https://api.helioapp.dev`, the production API).
  * - `HELIO_PAT` — a Personal Access Token (`helio_pat_…`) minted via
  *   `POST /api/tokens` (HEL-148 Phase 1). Required; we fail fast with a clear
  *   message when it is absent so the server never starts half-authenticated.
@@ -20,7 +20,9 @@ export interface HelioConfig {
   readonly requestTimeoutSeconds?: number;
 }
 
-const DEFAULT_BASE_URL = "http://localhost:8080";
+/** The production Helio API, targeted when `HELIO_API_BASE_URL` is unset so `npx -y helio-mcp` needs only
+ *  `HELIO_PAT` (HEL-1561). Local development sets `HELIO_API_BASE_URL=http://localhost:8080`. */
+export const DEFAULT_BASE_URL = "https://api.helioapp.dev";
 const PAT_PREFIX = "helio_pat_";
 
 /** The authority of a raw URL string, exactly as WHATWG parsing sees it for a special scheme: everything
