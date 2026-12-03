@@ -1,0 +1,7 @@
+AFTER sizes (same fixture, default args)
+list_data_sources default: 18310
+list_pipelines default: 11434
+get_dataset_rows default: 17865
+get_workspace_context full: 23623
+get_workspace_context concise: 23254
+resource default: 23623

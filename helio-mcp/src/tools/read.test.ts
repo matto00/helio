@@ -53,7 +53,15 @@ describe("get_dataset_rows / get_dataset_schema (HEL-1081, read tools)", () => {
 
     expect(isError).toBe(false);
     expect(calls).toEqual([{ dataSourceId: "ds-1", cursor: 42, limit: 100 }]);
-    expect(JSON.parse(text)).toEqual({ rows: [], nextCursor: 99, total: 500 });
+    // HEL-1765: the original intent (rows, nextCursor and total pass through verbatim) holds; the response now also
+    // carries the effective `limit` and the `page` marker (an empty page the server limited, not the cap).
+    expect(JSON.parse(text)).toMatchObject({
+      rows: [],
+      nextCursor: 99,
+      total: 500,
+      limit: 100,
+      page: { returned: 0, total: 500, cursor: 42, stoppedBy: "limit", next: { cursor: 99 } },
+    });
   });
 
   it("get_dataset_rows: nextCursor is genuinely ABSENT on the last page, not null", async () => {

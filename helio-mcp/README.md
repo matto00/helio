@@ -201,9 +201,9 @@ for large-body slots): a normal `tools/list` must never return `429`.
 | ----------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list_dashboards`       | `GET /api/dashboards`                                             | Paginated dashboard list                                                                                                                                                                                                                 |
 | `get_dashboard`         | `GET /api/dashboards` + `GET /api/dashboards/:id/export`          | One dashboard **with its panels** (composed — see below)                                                                                                                                                                                 |
-| `list_data_sources`     | `GET /api/data-sources`                                           | Data sources (csv/rest_api/sql/static)                                                                                                                                                                                                   |
+| `list_data_sources`     | `GET /api/data-sources`                                           | Data sources (csv/rest_api/sql/static); paged (default 7) and capped, `lean` mode (**HEL-1765**)                                                                                                                                         |
 | `list_source_objects`   | `GET /api/data-sources/:id/preview` or `/api/sources/:id/preview` | Inspect a source's shape (composed — see below)                                                                                                                                                                                          |
-| `list_pipelines`        | `GET /api/pipelines`                                              | Pipeline summaries                                                                                                                                                                                                                       |
+| `list_pipelines`        | `GET /api/pipelines`                                              | Pipeline summaries in a paged envelope (default 12), `lean` mode (**HEL-1765**)                                                                                                                                                          |
 | `get_pipeline`          | `GET /api/pipelines/:id` + `GET /api/pipelines/:id/steps`         | One pipeline **with its steps** (composed)                                                                                                                                                                                               |
 | `analyze_pipeline`      | `GET /api/pipelines/:id/analyze`                                  | Source schema + per-step input/output schema                                                                                                                                                                                             |
 | `list_pipeline_shapes`  | `GET /api/pipeline-shapes`                                        | Smart pipeline shape catalog (id/label/description/paramsSchema/outputContract, **HEL-400**)                                                                                                                                             |
@@ -375,6 +375,29 @@ entirely):
 pipeline's `outputs` is then `[]` and `outputsError` carries the failure message, so an agent can tell "fetch failed"
 from "no Outputs". A failure of the core fetches (sources, dashboards, pipelines, shapes) still fails the call with
 an `isError` rate-limit result.
+
+### Bounded reads (HEL-1765)
+
+`get_workspace_context`, the `helio://workspace/context` resource, `list_data_sources`, `list_pipelines` and
+`get_dataset_rows` never return text longer than **25,000 characters** (`HELIO_MCP_READ_RESPONSE_CAP_CHARS`, a positive
+integer; `WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES` still overrides the context's own limit). A page that would exceed it
+is shortened by whole entities, never by cutting text, and says so in a `page` marker: `returned`, `total`,
+`stoppedBy` (`end` | `limit` | `cap`) and, while more remain, `next` holding the exact arguments of the next call. Only
+two cases exceed the cap, both flagged: one entity that alone is larger (`oversizedEntity: true`), and a context whose
+non-paged sections (agent context, dashboards, shapes, connectors) alone exceed it
+(`truncation.structuralFloorExceedsBudget`).
+
+| Tool                               | Default page              | Paging arguments                                                                   | `lean` item                       |
+| ---------------------------------- | ------------------------- | ---------------------------------------------------------------------------------- | --------------------------------- |
+| `list_data_sources`                | 7 (was the server's 200)  | `limit`, `offset`, `tag`                                                           | `{id, name, type, tag?}`          |
+| `list_pipelines`                   | 12 (was every pipeline)   | `limit`, `offset`, `tag`                                                           | `{id, name, tag?, lastRunStatus}` |
+| `get_dataset_rows`                 | 50 (was the server's 200) | `limit`, `cursor` (a cap-shortened page's `nextCursor` resumes after its last row) | n/a                               |
+| `get_workspace_context` / resource | cap-fitted                | `dataSourceOffset`, `pipelineOffset`, `concise`                                    | n/a                               |
+
+`list_pipelines` now returns an envelope `{items, total, offset, limit, page}` instead of a bare array. The context
+adds data sources first, then pipelines, so a full-mode first page of a large workspace may hold no pipelines: follow
+`truncation.page.next` or pass `concise: true`. Sources beyond the context's own 200-source fetch are reported in
+`paginationTruncatedResources` and read with `list_data_sources` at `offset: 200`.
 
 It is a **client-side fan-out** over existing endpoints, bounded (**HEL-1619**, **HEL-1625**). Call budget, for `P` pipelines,
 `Op` Outputs that have at least one panel and `D` distinct dashboards hosting those panels:

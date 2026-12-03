@@ -5733,10 +5733,22 @@
   "truncation": {
     "applied": true,
     "budgetBytes": 50000000,
-    "estimatedSizeBytes": 62560,
+    "estimatedSizeBytes": 128753,
     "structuralFloorExceedsBudget": false,
     "paginationTruncatedResources": [],
-    "omittedDetailKinds": ["pipelineStepOutputColumns", "dataSourceInferredSchema"]
+    "omittedDetailKinds": ["pipelineStepOutputColumns", "dataSourceInferredSchema"],
+    "page": {
+      "dataSources": {
+        "offset": 0,
+        "returned": 5,
+        "total": 5
+      },
+      "pipelines": {
+        "offset": 0,
+        "returned": 55,
+        "total": 55
+      }
+    }
   },
   "agentContext": {
     "preferences": {
