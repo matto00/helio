@@ -1,0 +1,9 @@
+BASE sizes (chars of the exact text block), fixture src/testing/readSizeFixture.ts: 40 sources, 70 pipelines, 200 rows
+ticket: concise ctx 178K, list_data_sources 87K, list_pipelines 57K, get_dataset_rows 63K
+list_data_sources default: 103076
+list_pipelines default: 61647
+get_dataset_rows default: 71704
+get_workspace_context full: 296152
+get_workspace_context concise: 202744
+resource default: 296152
+ratios vs ticket: sources +18%, pipelines +8%, rows +14%, concise ctx +14% (all within +-25%)

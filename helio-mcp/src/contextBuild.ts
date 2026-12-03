@@ -18,8 +18,8 @@ import {
   PLACEHOLDER_TRUNCATION,
   CONCISE_OMITTED_DETAIL_KINDS,
   paginationTruncatedResources,
-  applyBudget,
 } from "./contextBudget.js";
+import { applyBudget, type ContextPageOffsets } from "./contextPage.js";
 import {
   MAX_IN_FLIGHT,
   buildOutputSummariesByPipeline,
@@ -128,6 +128,7 @@ export async function buildWorkspaceContext(
   unlimitedApi: HelioApi,
   budgetBytes: number = DEFAULT_BUDGET_BYTES,
   concise = false,
+  offsets: ContextPageOffsets = {},
 ): Promise<WorkspaceContext> {
   // HEL-1619: one limiter per call; every request below goes through it (see `MAX_IN_FLIGHT`).
   const api = limitApi(unlimitedApi, createLimiter(MAX_IN_FLIGHT));
@@ -323,5 +324,6 @@ export async function buildWorkspaceContext(
     budgetBytes,
     paginationTruncatedResources(sourcesPage, dashboardsPage),
     concise ? CONCISE_OMITTED_DETAIL_KINDS : [],
+    offsets,
   );
 }

@@ -1,0 +1,46 @@
+## Skeptic Report — design gate (round 1, skeptic-design-1.md)
+
+Reviewed HEAD `aa05383c4e199e9897f770e60bce6a84a6a831d1` (change dir untracked). Spawn-cwd guard: `READY ambient=/home/matt/Development/helio branch=feature/bound-mcp-read-sizes/HEL-1765`.
+
+### What I verified (with evidence)
+
+- **File claims.** `wc -l`: `src/tools/read.ts` 372, `src/contextBuild.ts` 327, `src/contextBudgetFixture.ts` 350 (it is in `src/`, not `src/testing/`), `src/context.realistic.test.ts` 386. `src/testing/serverSurface.ts` exists (design writes `.js`, the import specifier, fine). Claims hold.
+- **Tool wiring.** `read.ts:125` `list_data_sources` passes `limit` through; when undefined, `HelioApi.listDataSources(limit = 200, ...)` (`helioApi/sources.ts:30`) applies its default 200, so the effective page is 200. `read.ts:164` `list_pipelines` takes `tag` only; `helioApi/pipelines.ts:37` returns a bare `PipelineSummaryResponse[]`. `read.ts:310` `get_dataset_rows` passes `cursor`/`limit` through. These match the premise.
+- **Server row paging.** `DataSourceRepository.scala:1046` filters `seq > c`; `:1055` `nextCursor = if (hasMore) page.lastOption.map(_.seq)`, which is the last KEPT row's seq. D6's "cap-shortened nextCursor = last returned row's seq" is correct and resumes exactly at the first dropped row.
+- **Internal callers.** `contextBuild.ts:171` `api.listDataSources()` (default 200), `pipelineProposalHandlers.ts:57` and `proposalHandlers.ts:46` all call `HelioApi` directly. D4 leaves the `HelioApi` default untouched, so they are unaffected. Correct.
+- **Description lengths now** (tsx script `/home/matt/Development/helio/.concertino/scratch/HEL-1765/skeptic-desclen.ts` registering `registerReadTools` on a stub): `list_data_sources` 1162, `list_pipelines` 491, `get_dataset_rows` 568, `get_workspace_context` **3261** (835 chars of headroom under 4096), `analyze_pipeline` 2498. The 2048 `PREFIX_LIMIT` in `stepTypeDocs.test.ts:32` covers only step-writing tools, not these. AC5 is feasible, but `get_workspace_context` is tight (see notes).
+- **Context budget today.** `contextBudget.ts` `applyBudget` only reports: `coreSize` measures COMPACT `JSON.stringify(core)` and excludes `truncation`. Tool and resource then emit PRETTY JSON (`read.ts` `jsonResult` and `server.ts:102`, both `JSON.stringify(x, null, 2)`). Default 200,000 with the `WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES` override.
+- **Coherence of page sizes vs the 25,000 cap** (per-entity size derived from the ticket's numbers): sources 87K/39 ≈ 2.2K each, so 10 ≈ 22K (~89% of the cap, above D4's 80% target, so calibration will likely lower it, which D4 allows). Pipelines 57K/69 ≈ 0.83K, so 20 ≈ 16.5K. Rows 63K/200 ≈ 315 chars, so 50 ≈ 16K. Coherent. Fit-to-cap makes the cap hold regardless.
+- **Existing tests affected** (grep): `context.realistic.test.ts:291-345` (≥6 tests calling `buildWorkspaceContext` with the default budget and asserting `toHaveLength(REALISTIC_PIPELINES)`, `full.pipelines[i]` vs `concise.pipelines[i]`, `concise.estimatedSizeBytes < DEFAULT_BUDGET_BYTES` and `> 150_000`). `context.test.ts:183-199` (structuralFloorExceedsBudget semantics, "without dropping any resource"). `contextRequestBudget.test.ts:131-160` (byte-identical goldens, run with `BIG_BUDGET`). `server.test.ts` (tool list).
+- **Consumers of the `list_pipelines` shape outside `src`:** `helio-mcp/scripts/verifySupport.ts:96-101` parses it as `Array<{id,name,lastRunStatus}>` and iterates it with `for...of`. `docs/agent-native.md:148` is a table row only.
+- **Driver rulings.** Concise structure is unchanged (D7: "Concise omits exactly what it omits today"). HEL-1766 is a non-goal. No backend change. Defaults go in the PR (proposal BREAKING note, AC6). The marker is in the response (D3/D7). All respected.
+
+### Verdict: REFUTE
+
+The design is close and its direction is sound. Five concrete defects remain in the artifacts. Each is cheap to fix now and expensive to discover in an execution cycle.
+
+### Change Requests
+
+1. **Internal contradiction: when may the cap be exceeded?** The spec (`mcp-read-response-bounds`, "Bounded reads never exceed the response cap") says a single oversized entity is "the only case in which the cap is exceeded". D7 says that when "the non-paged sections alone exceed the budget … one source or pipeline is still returned per D2". That is a second case, where agentContext + dashboards + pipelineShapes + connectors exceed the cap with no single oversized entity. Pick one rule and write it in both the spec and D7. Either (a) the spec names this second exceed-case and the flag that marks it (`structuralFloorExceedsBudget: true`), or (b) the non-paged sections are bounded too. An executor writing the spec's test literally will otherwise contradict D7.
+
+2. **Context measurement unit and env override are unspecified.** D2 says "measure the real final text, markers included". D7 says "added while the whole text fits the budget", but the existing budget machinery (`coreSize`) measures compact JSON without `truncation`, while the tool and resource emit pretty-printed JSON, which is materially larger. State explicitly that `contextPage` fits on `JSON.stringify(context, null, 2).length` including `truncation`, the exact text `jsonResult`/`server.ts:102` emit. Also state what `estimatedSizeBytes` now reports. Then resolve D1's "its env var still overrides it for the context only": with `WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES=200000` the context would exceed the read cap, contradicting AC2 ("on any workspace: the cap is enforced") and the spec. Define the context's effective limit (e.g. the env value if set, else the cap) and make the spec's "configured response cap" mean that for the context.
+
+3. **Context paging past the 200 assembled sources is undefined, and can loop.** `buildWorkspaceContext` fetches `api.listDataSources()` with the default limit 200 (`contextBuild.ts:171`), and `counts.dataSources` / `paginationTruncatedResources` use the server `total`. If the page report's `total` / `nextOffset` uses the server total (e.g. 250), then `dataSourceOffset: 200` returns zero sources but still advertises more. The spec's "following next offsets returns every entity" scenario then fails or loops forever. Specify one of two behaviours. (a) Page totals and `next` are computed over the assembled set only, and the >200 remainder stays reported via `paginationTruncatedResources` with a pointer to `list_data_sources`. (b) The build fetches sources starting at `dataSourceOffset`. Add a test for whichever you choose.
+
+4. **Missing consumer of the `list_pipelines` shape change.** `helio-mcp/scripts/verifySupport.ts:96-101` does `parse<Array<...>>(list_pipelines)` and `for (const p of pipelines)`. Against the new `{items,total,offset,limit,page}` envelope this throws at runtime ("not iterable"). `parse<T>` is an unchecked generic, so `npm run typecheck` (which includes `scripts/**`) will not catch it. Add it to proposal Impact and to a task (read `.items`). Also check `scripts/verify.ts:193-215`: it reads `pipelineShapes` from the context, a non-paged section, so it should be unaffected; confirm and note it.
+
+5. **The list of existing tests to change is under-enumerated, with no rule for converting them.** Task 3.1 names only "list_pipelines shape, HEL-865 budget test". At least these will break or change meaning:
+   - `context.realistic.test.ts:291-345`: ≥6 tests that rely on the default budget returning every entity, including the "never breadth" test (`toHaveLength(REALISTIC_SOURCES/PIPELINES)`), `full.pipelines[i]` index comparisons, and `concise < DEFAULT_BUDGET_BYTES` with `> 150_000`.
+   - `context.test.ts:183-199`: `structuralFloorExceedsBudget` semantics are redefined by D7.
+   - `contextRequestBudget.test.ts:131-160`: the byte-identical golden proof.
+   - `server.test.ts`.
+
+   Enumerate them in tasks.md and give the conversion rule: each converted test keeps its original intent. The never-breadth test becomes "follow next offsets, every id exactly once", NOT "pass a 50M budget". Detail-omission tests may pass a large budget explicitly, with a note saying why. The golden diff must be confined to the `truncation` object, because the goldens' purpose (HEL-1619 C1) is entity-level byte identity.
+
+### Non-blocking notes
+
+- 25,000 is not proven to be under Claude Code's file-save threshold, which is unknown and below 57K. The env override mitigates this. Record the after-sizes against it and say so in the PR.
+- `get_workspace_context` has 835 chars of description headroom. Replace the now-false "~25 sources / ~43 pipelines … can exceed this tool's byte budget" sentence rather than appending to it.
+- D8 says "five touched descriptions" but never lists the fifth. Presumably it is the `helio://workspace/context` resource description (`server.ts:86-92`), which should mention the first-page behaviour. Name it.
+- Because D7 fills sources first, page one in full mode on the ticket-scale fixture may contain zero pipelines. That is allowed by the marker, but say so in the description and the PR so agents are not surprised.
+- D7 leaves open whether paging lives inside `buildWorkspaceContext` (keyed on `budgetBytes`) or in the tool/resource wrapper. Either works, but the resource must be covered by the same size test (AC2 already requires this).

@@ -23,7 +23,7 @@ import { registerOutputTools } from "./tools/outputs.js";
 import { registerOutputControlTools } from "./tools/outputControls.js";
 import { registerPipelineTools } from "./tools/pipelines.js";
 import { registerPlacementTools } from "./tools/placements.js";
-import { buildWorkspaceContext } from "./context.js";
+import { buildWorkspaceContext, DEFAULT_BUDGET_BYTES } from "./context.js";
 import { runWithRateLimitScope } from "./httpClient.js";
 
 export const WORKSPACE_CONTEXT_URI = "helio://workspace/context";
@@ -89,7 +89,11 @@ export function createServer(api: HelioApi): McpServer {
         "pipelines (with steps and their Outputs -- kind/schema/placements), dashboards, and " +
         "agentContext (the user's stored agent-authoring preferences plus up to 20 of their " +
         "most-recently-useful memory entries, most-recently-useful first -- fetching it never " +
-        "updates any entry's lastUsedAt). Same payload as get_workspace_context.",
+        "updates any entry's lastUsedAt). Same payload as get_workspace_context, but only its first page " +
+        "(default mode, at most " +
+        DEFAULT_BUDGET_BYTES.toLocaleString("en-US") +
+        " characters): read `truncation.page.next` and call get_workspace_context with " +
+        "dataSourceOffset/pipelineOffset (and concise: true) for the rest.",
       mimeType: "application/json",
     },
     async (uri) => {

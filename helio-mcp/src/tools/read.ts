@@ -11,32 +11,19 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
-import { HelioApiError } from "../httpClient.js";
-import { buildWorkspaceContext } from "../context.js";
+import { jsonResult, guarded, errorResult } from "./toolResult.js";
+import {
+  registerListDataSources,
+  registerListPipelines,
+  registerGetDatasetRows,
+} from "./readLists.js";
+import { buildWorkspaceContext, DEFAULT_BUDGET_BYTES } from "../context.js";
 import type { ConnectorSummary } from "../types.js";
 import {
   CANONICAL_COLUMN_TYPES_LIST,
   INFERRED_SCHEMA_TYPES_NOTE,
   INFERRED_SCHEMA_TYPES_NOTE_SELF,
 } from "./canonicalColumnTypes.js";
-
-/** Serialize any value as a single pretty-printed JSON text block. */
-function jsonResult(value: unknown): CallToolResult {
-  return { content: [{ type: "text", text: JSON.stringify(value, null, 2) }] };
-}
-
-/** Run a producer, converting Helio/other errors into an MCP tool error. */
-async function guarded(produce: () => Promise<unknown>): Promise<CallToolResult> {
-  try {
-    return jsonResult(await produce());
-  } catch (err) {
-    const message =
-      err instanceof HelioApiError
-        ? `${err.name} (status ${err.status}) for ${err.url}: ${err.message}`
-        : `${(err as Error)?.name ?? "Error"}: ${(err as Error)?.message ?? String(err)}`;
-    return { content: [{ type: "text", text: message }], isError: true };
-  }
-}
 
 /** HEL-886 design.md Decision 5: builds `list_connectors`' result -- the JSON payload stays a
  *  bare `ConnectorSummary[]` array (unchanged, so the existing "empty list" spec scenario and
@@ -102,28 +89,7 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
     ({ dashboardId }) => guarded(() => api.getDashboard(dashboardId)),
   );
 
-  server.registerTool(
-    "list_data_sources",
-    {
-      title: "List data sources",
-      description:
-        "List data sources (CSV, REST API, SQL, static) — the roots of the canonical path " +
-        "DataSource → Pipeline → DataType → Panel. Discriminated on `type`. Each entry's `tag` " +
-        "(HEL-366, omitted when unset) is its free-form grouping key. Optional `tag` param " +
-        "restricts to the caller's sources with an exact tag match — a preview of exactly what " +
-        "teardown_resources would discover for that tag, without deleting anything. A REST source " +
-        "carries `pagingWarning` ({reason, message, observedAt}) only while its last paged read stopped " +
-        "early (page_size_clamped or next_path_missing): its rows are then incomplete, and `message` " +
-        "says what to change." +
-        INFERRED_SCHEMA_TYPES_NOTE,
-      inputSchema: {
-        limit: z.number().int().positive().max(500).optional(),
-        offset: z.number().int().nonnegative().optional(),
-        tag: z.string().min(1).optional(),
-      },
-    },
-    ({ limit, offset, tag }) => guarded(() => api.listDataSources(limit, offset, tag)),
-  );
+  registerListDataSources(server, api);
 
   server.registerTool(
     "list_source_objects",
@@ -145,24 +111,7 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
   // in tools/outputs.ts, which calls the route that actually exists
   // (GET /api/pipelines/:id/capabilities?stepId=, HEL-906 task 3.4).
 
-  server.registerTool(
-    "list_pipelines",
-    {
-      title: "List pipelines",
-      description:
-        "List pipelines as summaries (source, last-run status/row-count). Pipelines are the only " +
-        "path that produces panel-bindable Outputs (see get_workspace_context / list_outputs). " +
-        "Use get_pipeline or " +
-        "analyze_pipeline for step detail. Each entry's `tag` (HEL-366, omitted when unset) is its " +
-        "free-form grouping key. Optional `tag` param restricts to the caller's pipelines with an " +
-        "exact tag match — a preview of exactly what teardown_resources would discover for that " +
-        "tag, without deleting anything.",
-      inputSchema: {
-        tag: z.string().min(1).optional(),
-      },
-    },
-    ({ tag }) => guarded(() => api.listPipelines(tag)),
-  );
+  registerListPipelines(server, api);
 
   server.registerTool(
     "get_pipeline",
@@ -247,11 +196,7 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
       try {
         return buildListConnectorsResult(await api.listConnectorInstances());
       } catch (err) {
-        const message =
-          err instanceof HelioApiError
-            ? `${err.name} (status ${err.status}) for ${err.url}: ${err.message}`
-            : `${(err as Error)?.name ?? "Error"}: ${(err as Error)?.message ?? String(err)}`;
-        return { content: [{ type: "text", text: message }], isError: true };
+        return errorResult(err);
       }
     },
   );
@@ -288,27 +233,7 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
     () => guarded(() => api.listPipelineShapes()),
   );
 
-  server.registerTool(
-    "get_dataset_rows",
-    {
-      title: "Get dataset rows (paged)",
-      description:
-        "Read rows of a `dataset` source (GET /api/data-sources/:id/rows), ordered by ascending " +
-        "`seq`. Each row carries id/seq/updatedAt plus its full POSITIONAL `data` array (column " +
-        "order matches get_dataset_schema, never a keyed object). `cursor` is a NUMBER (the " +
-        "previous page's `nextCursor`, itself a row seq — not an opaque string token); omit it for " +
-        "the first page. `nextCursor` is genuinely ABSENT from the response on the last page, " +
-        "never `null` — its presence is exactly how to tell whether more pages remain. `total` is " +
-        "the source's full row count as of this request.",
-      inputSchema: {
-        dataSourceId: z.string().min(1),
-        cursor: z.number().int().nonnegative().optional(),
-        limit: z.number().int().positive().max(500).optional(),
-      },
-    },
-    ({ dataSourceId, cursor, limit }) =>
-      guarded(() => api.getDatasetRows(dataSourceId, cursor, limit)),
-  );
+  registerGetDatasetRows(server, api);
 
   server.registerTool(
     "get_dataset_schema",
@@ -354,19 +279,35 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
         "separate call. Fetching it never updates any memory entry's lastUsedAt (a pure read). " +
         "Read this first to reason about what exists (e.g. which Output is single-row, which shape " +
         "ids are available, or which pipeline already produces a needed field) instead of fanning " +
-        "out many calls yourself. Same payload as the helio://workspace/context resource. On a " +
-        "large workspace (HEL-865: ~25 data sources / ~43 pipelines at realistic per-entity " +
-        "fidelity) the full response can exceed this tool's byte budget. Optional concise: true " +
-        "returns every data source and pipeline entry (no entities dropped) but omits per-step " +
-        "output-column lists and per-source inferredSchema listings, replacing each with its " +
+        "out many calls yourself. Same payload as the helio://workspace/context resource (its first page). " +
+        "PAGED and CAPPED: a response is never longer than " +
+        DEFAULT_BUDGET_BYTES.toLocaleString("en-US") +
+        " characters (two flagged exceptions: one source or pipeline alone larger than that, `truncation.page.oversizedEntity`, and the always-returned sections alone over it, `truncation.structuralFloorExceedsBudget`). The dashboards, pipelineShapes, " +
+        "connectors and agentContext sections are always returned; data sources (from `dataSourceOffset`, default 0) are " +
+        "added first, then pipelines (from `pipelineOffset`, default 0), whole entries only. `truncation.page` reports " +
+        "the slice ({dataSources, pipelines: {offset, returned, total, nextOffset?}}) and, when entries remain, " +
+        "`next: {dataSourceOffset, pipelineOffset}`: call again with exactly those values until `next` is absent to " +
+        "read everything. On a large workspace the first page of a full response may hold sources only (zero " +
+        "pipelines); pass concise: true to fit more entries per page. Optional concise: true " +
+        "omits per-step output-column lists and per-source inferredSchema listings, replacing each with its " +
         "element count — Output schemas are always returned in full either way. Each pipeline step " +
         "carries `warnings` ({code, message}, omitted when none; kept in concise mode too): schema-only " +
         "NON-BLOCKING analyze hints that do not affect whether the pipeline can run — see analyze_pipeline. The omitted " +
         "per-step columns remain obtainable per-pipeline via analyze_pipeline. truncation.applied " +
         "and truncation.omittedDetailKinds report whether/what was omitted." +
         INFERRED_SCHEMA_TYPES_NOTE,
-      inputSchema: { concise: z.boolean().optional() },
+      inputSchema: {
+        concise: z.boolean().optional(),
+        dataSourceOffset: z.number().int().nonnegative().optional(),
+        pipelineOffset: z.number().int().nonnegative().optional(),
+      },
     },
-    ({ concise }) => guarded(() => buildWorkspaceContext(api, undefined, concise)),
+    ({ concise, dataSourceOffset, pipelineOffset }) =>
+      guarded(() =>
+        buildWorkspaceContext(api, undefined, concise, {
+          ...(dataSourceOffset !== undefined ? { dataSourceOffset } : {}),
+          ...(pipelineOffset !== undefined ? { pipelineOffset } : {}),
+        }),
+      ),
   );
 }
