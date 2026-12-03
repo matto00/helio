@@ -9,17 +9,18 @@ stated omission rule and truncation the caller can always detect.
 
 ### Requirement: Concise mode is opt-in and verbose remains the default
 `get_workspace_context` and `analyze_pipeline` SHALL each accept an optional `concise` parameter. When
-`concise` is absent or false, every field the response previously carried SHALL retain its previous value, and
-no entity or per-entity detail SHALL be omitted. The full response additionally carries the omission
-enumeration required below, empty — an additive field, not a change to any existing one. Concise mode SHALL
-never become the default.
+`concise` is absent or false, no per-entity detail SHALL be omitted, and every field an entry carries SHALL retain
+its previous value. The full response carries the omission enumeration required below, empty. Like every bounded
+read, a full `get_workspace_context` response MAY return only a page of data sources and pipelines when the whole
+set would exceed the response cap, and SHALL then report the page and the next offsets (see
+`mcp-read-response-bounds`). Concise mode SHALL never become the default.
 
 #### Scenario: Concise absent returns the unchanged full response
 - **WHEN** `get_workspace_context` is called with no `concise` parameter
-- **THEN** every previously-existing field holds its previous value and nothing is omitted
+- **THEN** every returned entry carries its full detail and nothing is omitted from it
 
 #### Scenario: The full response carries an empty omission enumeration
-- **WHEN** a response omits nothing
+- **WHEN** a response omits no detail
 - **THEN** it carries the omission enumeration present and empty, rather than absent
 
 #### Scenario: Concise requested returns the bounded response
@@ -27,18 +28,18 @@ never become the default.
 - **THEN** the response is the bounded representation, not the full one
 
 ### Requirement: Concise workspace context omits depth, never breadth
-Concise `get_workspace_context` SHALL retain every data source, pipeline, dashboard and Output entry that the
-full response would have returned, and SHALL NOT reduce the number of entities. It SHALL instead omit
-per-entity detail that is not required to bind an Output to a panel: per-step projected column lists on
-pipeline steps, and per-column schema listings on data sources. For each omitted list the response SHALL carry
-that list's element count in place of the list.
+Concise `get_workspace_context` SHALL NOT drop any data source, pipeline, dashboard or Output entry: every entry the
+full response would return SHALL be obtainable, either in the response or by following its reported next offsets
+(`mcp-read-response-bounds`). It SHALL omit per-entity detail that is not required to bind an Output to a panel:
+per-step projected column lists on pipeline steps, and per-column schema listings on data sources. For each omitted
+list the response SHALL carry that list's element count in place of the list.
 
 Each Output's own `schema` SHALL be retained in full, because an Output's schema is the grounding source for a
 field mapping and omitting it would make the tool unusable for its primary purpose.
 
 #### Scenario: All entities survive concise mode
-- **WHEN** a workspace of 25 sources and 43 pipelines is fetched with `concise: true`
-- **THEN** all 25 source entries and all 43 pipeline entries are present
+- **WHEN** a workspace of 25 sources and 43 pipelines is fetched with `concise: true`, following next offsets
+- **THEN** all 25 source entries and all 43 pipeline entries are returned exactly once
 
 #### Scenario: An omitted column list is replaced by its count
 - **WHEN** a pipeline step whose full entry lists 60 projected columns is returned in concise mode
@@ -49,28 +50,30 @@ field mapping and omitting it would make the tool unusable for its primary purpo
 - **THEN** that Output's schema is present in full
 
 ### Requirement: Concise mode brings a realistic workspace under budget
-Concise `get_workspace_context` SHALL produce a response whose measured size is under the configured budget for
-a workspace of at least 25 data sources and 43 pipelines carrying populated lane trees, per-step column
-projections, and Output schemas and placements. The full response for that same workspace SHALL exceed the
-budget, so that the bound is demonstrated in both directions.
+Concise `get_workspace_context` SHALL return more entities per page than the full response on a workspace of at
+least 25 data sources and 43 pipelines carrying populated lane trees, per-step column projections, and Output
+schemas and placements, and each response in either mode SHALL be under the response cap.
 
 #### Scenario: Concise fits and full does not
 - **WHEN** the same realistic 25-source/43-pipeline workspace is measured in both modes
-- **THEN** the concise response is under the budget and the full response is over it
+- **THEN** both first pages are under the cap, the full first page does not hold the whole workspace (it reports a
+  next offset), and the concise first page returns more pipelines than the full one
 
 ### Requirement: Omission is always detectable by the caller
-When concise mode omits anything, the response's truncation report SHALL record that it was applied, and SHALL
-enumerate which kinds of detail were omitted. These fields SHALL always be present rather than absent — a
-response that omitted nothing SHALL report an applied-false state and an empty enumeration, never a missing
-field, so that an omitting response is never indistinguishable from a response with the field unset.
+When concise mode omits anything, or a response returns only a page of data sources or pipelines, the response's
+truncation report SHALL record that it was applied, SHALL enumerate which kinds of detail were omitted, and SHALL
+carry the page report. These fields SHALL always be present rather than absent — a response that omitted nothing
+and returned everything SHALL report an applied-false state, an empty enumeration and no next offsets, never a
+missing field.
 
 #### Scenario: A concise response reports what it omitted
 - **WHEN** a concise response omits per-step column lists
 - **THEN** its truncation report records that truncation was applied and names the omitted detail kinds
 
 #### Scenario: A full response still reports an empty, present truncation state
-- **WHEN** a full response omits nothing
-- **THEN** its truncation report is present with an applied-false state and an empty omission enumeration
+- **WHEN** a full response omits nothing and returns every entity
+- **THEN** its truncation report is present with an applied-false state, an empty omission enumeration and no next
+  offsets
 
 ### Requirement: Concise analyze is reachable from the agent surface
 The `analyze_pipeline` tool SHALL forward a requested concise mode to the pipeline analyze endpoint, so that
@@ -82,8 +85,11 @@ the endpoint's concise per-node projection is obtainable through the agent surfa
   projection is returned
 
 ### Requirement: Tool descriptions state size behaviour
-Both tools' descriptions SHALL state that a concise mode exists, what it omits, and that the full response may
-exceed the budget on a large workspace, so that an agent can predict which mode it needs before calling.
+Both tools' descriptions SHALL state that a concise mode exists, what it omits, and how a large workspace's size is
+handled, so that an agent can predict which mode it needs before calling. `get_workspace_context`'s description SHALL
+state that its response is paged under the response cap (its first full-mode page of a large workspace may hold
+fewer entries, possibly zero pipelines) and how to fetch the rest. `analyze_pipeline`'s description SHALL state that
+the full response may exceed the budget on a large workspace.
 
 #### Scenario: An agent can predict the mode it needs
 - **WHEN** an agent reads either tool's description
