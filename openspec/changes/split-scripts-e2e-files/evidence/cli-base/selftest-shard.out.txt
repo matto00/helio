@@ -1,0 +1,29 @@
+ok - LPT is deterministic and balanced
+ok - unknown file defaults to the median of rows for discovered files; stale rows ignored
+ok - equal weights tie-break by path then lowest leg index
+ok - exact partition passes
+ok - RED mutation: a partition that drops a file is rejected, naming it
+ok - RED mutation: a duplicated or undiscovered file is rejected, naming it
+ok - selection must equal assignment, both directions named
+ok - file arg is anchored, escaped, in /re/ form without g
+ok - out-of-range leg index: CLI refuses with usage and never reaches Playwright
+ok - signal-killed child maps to non-zero
+ok - a file split across two shard reports of one run is weighted by its SUM; median across runs
+ok - filesFromList dedupes and surfaces listing errors
+ok - weights guard: a full set of clean reports passes by default
+ok - RED: a runDir without exactly the default leg count of reports is refused, naming the runDir
+ok - --legs 4 accepts a pre-HEL-1698 four-report run and still refuses 5-of-6 (explicit --legs 6)
+ok - CLI: weights --legs 4 accepts four clean reports; without --legs the dir is refused, naming it
+ok - default leg count equals the ci.yml e2e matrix length (cannot drift)
+ok - RED: missing stats, unexpected > 0 and flaky > 0 are refused, naming runDir and shard
+ok - weights --list: a test whose reported file still contains its title path stays on that file
+ok - weights --list: a test moved by a split is weighted to the single file that now has it; the old file has no row
+ok - weights --list: a reported file that still has the title path wins over another file with the same path
+ok - weights --list: a renamed test in a still-discovered file stays on the reported file
+ok - weights --list: an ambiguous move (title path in several current files, none the reported one) fails naming the test
+ok - weights --list: a result of a deleted file with no match is dropped and named on stderr
+ok - weights --list: the title path is the describe chain plus the title, ignoring the file root suite and the project
+ok - weights --list: re-attributed results are listed on stderr and the header shows the --list form
+ok - weights without --list is unchanged: results stay on the file the report names, same header, nothing on stderr
+ok - parseWeightsArgs reads --list <file> in any position and leaves it out when absent
+28 e2e-shard selftest cases passed

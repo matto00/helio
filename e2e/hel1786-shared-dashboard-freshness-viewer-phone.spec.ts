@@ -1,0 +1,274 @@
+import { expect, test, type Page } from "@playwright/test";
+
+import { evidencePath } from "./support/evidencePath";
+import {
+  CSRF,
+  BASE_URL,
+  RUN,
+  SOURCE_NAME,
+  CHECKED_SOURCE_NAME,
+  TABLE_TITLE,
+  CHECKED_TITLE,
+  BOARD_NAME,
+  type Actor,
+  newActor,
+  postJson,
+  watchNetwork,
+  expectInvariant,
+} from "./support/hel1786-shared-dashboard-freshness";
+
+// HEL-1786 -- a dashboard-only GRANTEE (viewer, then editor: dashboard grants, NO pipeline grant) gets, through
+// `GET /api/dashboards/:id/panel-status` alone:
+//   1. the freshness line (the meta row's refresh fact and source names; the phone "refreshed" caption),
+//   2. the run-finish refresh (a panel re-reads its rows, through the per-panel rows route, when the owner's run commits
+//      new data -- no reload),
+//   3. the "Invalid data" badge on a panel whose Output step failed an error-severity assertion.
+// The invariant is on the REQUESTS (dev's superuser connection hides the RLS refusal): while a grantee views, no request goes
+// to /api/outputs or /api/pipelines, no /api response is an error and nothing is logged as a console error.
+// The run-finish step waits for the status poll (15 s) plus the rows read, so those tests allow 60 s.
+
+let owner: Actor;
+let viewer: Actor;
+let editor: Actor;
+let dashboardId: string;
+let sourceId: string;
+let pipelineId: string;
+let checkedPipelineId: string;
+let tableOutputId: string;
+
+/** What the freshness fact must read right now, from the owner's own view of both pipelines (the dashboard's latest run, and
+ *  its outcome). A wrong "latest item" pick or a wrong status-to-intent mapping on the grantee side makes it differ. */
+async function expectedFactPrefix(): Promise<string> {
+  const runs: { at: number; status: string }[] = [];
+  for (const id of [pipelineId, checkedPipelineId]) {
+    const res = await owner.context.request.get(`/api/pipelines/${id}`);
+    const p = (await res.json()) as { lastRunAt: string | null; lastRunStatus: string | null };
+    if (p.lastRunAt) runs.push({ at: Date.parse(p.lastRunAt), status: p.lastRunStatus ?? "" });
+  }
+  runs.sort((x, y) => y.at - x.at);
+  return runs[0]?.status === "failed" ? "last run failed " : "refreshed ";
+}
+
+async function expectFact(text: () => Promise<string>): Promise<void> {
+  await expect
+    .poll(
+      async () => {
+        const expected = await expectedFactPrefix();
+        return (await text()).startsWith(expected) ? expected : `${expected}<> ${await text()}`;
+      },
+      { timeout: 15_000 },
+    )
+    .toMatch(/^(refreshed|last run failed) $/);
+}
+
+async function runPipeline(id: string): Promise<void> {
+  const run = await owner.context.request.post(`/api/pipelines/${id}/run`, {
+    data: {},
+    headers: CSRF,
+  });
+  expect(run.status(), await run.text()).toBeLessThan(300);
+}
+
+async function rowCount(outputId: string): Promise<number> {
+  const rows = await owner.context.request.get(`/api/outputs/${outputId}/rows`);
+  return rows.status() === 200 ? ((await rows.json()) as { total: number }).total : -1;
+}
+
+test.describe("HEL-1786 dashboard grantees get freshness, run-finish refresh and the invalid badge", () => {
+  test.setTimeout(90_000);
+
+  test.beforeAll(async ({ browser }) => {
+    // The three 30 s polls plus the auto-run settle below (<= ~50 s) exceed a hook's default 30 s project timeout (the describe's 90 s applies to tests, not hooks): give the hook its own budget.
+    test.setTimeout(180_000);
+    owner = await newActor(browser, "owner");
+    viewer = await newActor(browser, "viewer");
+    editor = await newActor(browser, "editor");
+    const api = owner.context.request;
+
+    // Pipeline 2 (the "checked" one): an error-severity range rule. A failing error assertion BLOCKS the run (no snapshot
+    // write), so its Output is first materialized by a clean run, then a violating row is appended and the next run is blocked:
+    // the Output keeps its old rows and is data-invalid (the badge's premise).
+    const checkedSource = await postJson<{ id: string }>(
+      api,
+      "/api/data-sources",
+      {
+        name: CHECKED_SOURCE_NAME,
+        type: "static",
+        columns: [
+          { name: "region", type: "string", required: true },
+          { name: "revenue", type: "integer", required: true },
+        ],
+        rows: [
+          ["Alpha", 150],
+          ["Beta", 160],
+        ],
+      },
+      201,
+    );
+    const checkedPipeline = await postJson<{ id: string }>(
+      api,
+      "/api/pipelines",
+      { name: `HEL1786 checked pipeline ${RUN}`, roots: [{ sourceId: checkedSource.id }] },
+      201,
+    );
+    checkedPipelineId = checkedPipeline.id;
+    const assertStep = await postJson<{ id: string }>(
+      api,
+      `/api/pipelines/${checkedPipeline.id}/steps`,
+      {
+        type: "assert",
+        config: {
+          rules: [{ kind: "range", field: "revenue", params: { min: 120 }, severity: "error" }],
+        },
+      },
+      201,
+    );
+    const checkedOut = await postJson<{ id: string }>(
+      api,
+      `/api/pipelines/${checkedPipeline.id}/outputs`,
+      { kind: "table", name: "HEL1786 checked", config: {}, nodeStepId: assertStep.id },
+      201,
+    );
+    await runPipeline(checkedPipeline.id);
+    await expect.poll(() => rowCount(checkedOut.id), { timeout: 30_000 }).toBe(2);
+    await postJson(
+      api,
+      `/api/data-sources/${checkedSource.id}/rows`,
+      { rows: [["Low", 100]] },
+      [200, 201],
+    );
+    await runPipeline(checkedPipeline.id);
+    await expect
+      .poll(
+        async () => {
+          const res = await api.get(`/api/outputs/${checkedOut.id}/assertion-status`);
+          return res.status() === 200 ? ((await res.json()) as { invalid: boolean }).invalid : null;
+        },
+        { timeout: 30_000 },
+      )
+      .toBe(true);
+    // The violating-row write above armed a HEL-1093 auto-run that the blocked manual run does not cancel (HEL-1739); it fires
+    // on the next scheduler tick after the debounce (<= ~35 s) at a time the test does not control. Its finish flips the
+    // owner's latest run to "failed" while a grantee page only learns of it at its next 15 s poll, which is what raced
+    // `expectFact` (HEL-1812). No route exposes the armed debounce, so wait on observable run history instead: a TERMINAL
+    // run whose triggerSource is "auto-run". After it no further auto-run of this pipeline is armed.
+    await expect
+      .poll(
+        async () => {
+          const res = await api.get(`/api/pipelines/${checkedPipeline.id}/run-history`);
+          if (res.status() !== 200) return `run-history ${res.status()}`;
+          const runs = (await res.json()) as { triggerSource: string; status: string }[];
+          return runs.some(
+            (r) =>
+              r.triggerSource === "auto-run" && (r.status === "succeeded" || r.status === "failed"),
+          );
+        },
+        {
+          timeout: 50_000,
+          message:
+            "the checked pipeline's armed auto-run (5 s debounce + 30 s scheduler tick) never finished",
+        },
+      )
+      .toBe(true);
+
+    // Pipeline 1 (the "live" one): no assertion; the owner appends rows to it and re-runs while a grantee watches. A dataset
+    // write also arms an auto-run (HEL-1093) that a blocked manual run does not cancel (HEL-1739), so which pipeline ran
+    // last is not fixed by the order above: the freshness assertions derive the expected fact from the owner's own view of both
+    // pipelines (`expectedFactPrefix`) instead of assuming one.
+    const source = await postJson<{ id: string }>(
+      api,
+      "/api/data-sources",
+      {
+        name: SOURCE_NAME,
+        type: "static",
+        columns: [
+          { name: "region", type: "string", required: true },
+          { name: "revenue", type: "integer", required: true },
+        ],
+        rows: [
+          ["East", 100],
+          ["West", 150],
+        ],
+      },
+      201,
+    );
+    sourceId = source.id;
+    const pipeline = await postJson<{ id: string }>(
+      api,
+      "/api/pipelines",
+      { name: `HEL1786 pipeline ${RUN}`, roots: [{ sourceId }] },
+      201,
+    );
+    pipelineId = pipeline.id;
+    const tableOut = await postJson<{ id: string }>(
+      api,
+      `/api/pipelines/${pipelineId}/outputs`,
+      { kind: "table", name: "HEL1786 table", config: {} },
+      201,
+    );
+    tableOutputId = tableOut.id;
+    await runPipeline(pipelineId);
+    await expect.poll(() => rowCount(tableOutputId), { timeout: 30_000 }).toBe(2);
+    const dash = await postJson<{ id: string }>(api, "/api/dashboards", { name: BOARD_NAME }, 201);
+    dashboardId = dash.id;
+    await postJson(
+      api,
+      "/api/panels",
+      { dashboardId, title: TABLE_TITLE, type: "output", config: { outputId: tableOutputId } },
+      201,
+    );
+    await postJson(
+      api,
+      "/api/panels",
+      { dashboardId, title: CHECKED_TITLE, type: "output", config: { outputId: checkedOut.id } },
+      201,
+    );
+    // Dashboard-only grants (no pipeline grant): the Output and pipeline routes refuse these users in production.
+    await postJson(
+      api,
+      `/api/dashboards/${dashboardId}/permissions`,
+      { granteeId: viewer.id, role: "viewer" },
+      201,
+    );
+    await postJson(
+      api,
+      `/api/dashboards/${dashboardId}/permissions`,
+      { granteeId: editor.id, role: "editor" },
+      201,
+    );
+  });
+
+  test.afterAll(async () => {
+    for (const a of [owner, viewer, editor]) await a?.context.close();
+  });
+
+  const cell = (page: Page, text: string) => page.getByRole("cell", { name: text, exact: true });
+
+  test("viewer on a phone: the refreshed caption and the Refresh dashboard control", async () => {
+    const context = await viewer.context.browser()!.newContext({
+      baseURL: BASE_URL,
+      viewport: { width: 390, height: 844 },
+      storageState: await viewer.context.storageState(),
+    });
+    const page = await context.newPage();
+    try {
+      const watch = watchNetwork(page);
+      await page.goto(`/dashboards/${dashboardId}`);
+      await expect(page.getByText("Dashboard not found")).toHaveCount(0);
+      await expect(cell(page, "East").first()).toBeVisible();
+      await expectFact(() =>
+        page.locator(".dashboard-refresh-line__text .dashboard-meta-row__refresh").innerText(),
+      );
+      const before = watch.peek().statusReads.length;
+      await page.getByRole("button", { name: "Refresh dashboard" }).click();
+      await page.screenshot({ path: evidencePath("HEL-1786", "viewer-phone.png") });
+      // The button reads the status once, at once (not after the 15 s poll): exactly one more read than just before the click.
+      await expect
+        .poll(() => watch.peek().statusReads.length, { timeout: 10_000 })
+        .toBe(before + 1);
+      expectInvariant(watch.stop());
+    } finally {
+      await context.close();
+    }
+  });
+});

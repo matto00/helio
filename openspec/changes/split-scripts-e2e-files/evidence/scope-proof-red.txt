@@ -1,0 +1,19 @@
+# Scope-proof red demo (design D5(b)). Mutation, in a scratch copy of the hel1632 head files (not the worktree):
+# deleted line 28 of e2e/hel1632-live-output-server-step-and-screenshots.spec.ts, the describe-level test.use({ viewport: { width: 1280, height: 800 } }).
+FAIL e2e/hel1632-live-output.spec.ts: tests base 7 head 7; expect( (tests+hooks+helpers) base 41 head 41 (after removing 2 in identical repeated copies)
+     SCOPE differs: test.describe("HEL-1632 live Output column") :: "a server-only step shows updating,then live;Discard returns to the saved render with zero r  base-scope=[[],["scopeCfg:test.use({viewport:{width: 1280,height: 800}});","scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(({page})=>{counter = attachApiRequestCounter(page);});","hook:test.afterEach(a head-scope=[[],["scopeCfg:test.setTimeout(1500
+     SCOPE differs: test.describe("HEL-1632 live Output column") :: "an Output below an AI step shows its saved data labelled stale"  base-scope=[[],["scopeCfg:test.use({viewport:{width: 1280,height: 800}});","scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(({page})=>{counter = attachApiRequestCounter(page);});","hook:test.afterEach(a head-scope=[[],["scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(
+     SCOPE differs: test.describe("HEL-1632 live Output column") >> for (const theme of ["light", "dark"] as const) >> for (const w of WIDTHS) :: `screenshots $  base-scope=[[],["scopeCfg:test.use({viewport:{width: 1280,height: 800}});","scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(({page})=>{counter = attachApiRequestCounter(page);});","hook:test.afterEach(a head-scope=[[],["scopeCfg:test.setTimeout(1500
+     SCOPE differs: test.describe("HEL-1632 live Output column") >> for (const motion of ["full", "subtle", "off"] as const) :: `screenshot motion ${motion}`  base-scope=[[],["scopeCfg:test.use({viewport:{width: 1280,height: 800}});","scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(({page})=>{counter = attachApiRequestCounter(page);});","hook:test.afterEach(a head-scope=[[],["scopeCfg:test.setTimeout(150000)
+
+TOTAL: 1 original files checked, 1 with tests, 7 tests keyed by (describe/loop headers + title source); differences: 4
+exit=1
+
+# Second mutation (fresh scratch copy): deleted the 3-line test.beforeEach hook (line 31) from e2e/hel1632-live-output-baseline-burst-and-stale.spec.ts
+FAIL e2e/hel1632-live-output.spec.ts: tests base 7 head 7; expect( (tests+hooks+helpers) base 41 head 41 (after removing 2 in identical repeated copies)
+     SCOPE differs: test.describe("HEL-1632 live Output column") :: "one baseline history read at load,then a burst of edits sends nothing and the Output follow  base-scope=[[],["scopeCfg:test.use({viewport:{width: 1280,height: 800}});","scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(({pag
+     SCOPE differs: test.describe("HEL-1632 live Output column") :: "the 10-edit burst with a chart Output on screen keeps the HEL-1631 latency budget;input to   base-scope=[[],["scopeCfg:test.use({viewport:{width: 1280,height: 800}});","scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(({pag
+     SCOPE differs: test.describe("HEL-1632 live Output column") :: "an error above the Output's node keeps the last good render and shows stale"  base-scope=[[],["scopeCfg:test.use({viewport:{width: 1280,height: 800}});","scopeCfg:test.setTimeout(150000);","hook:test.beforeEach(({page})=>{counter =
+
+TOTAL: 1 original files checked, 1 with tests, 7 tests keyed by (describe/loop headers + title source); differences: 3
+exit=1

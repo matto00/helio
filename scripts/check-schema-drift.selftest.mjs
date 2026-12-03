@@ -5,7 +5,7 @@
 // error names the offending kind/field, so a later refactor cannot quietly turn them into no-ops.
 
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -154,7 +154,15 @@ check(
 check(
   "check-schema-drift.mjs hardcodes no panel-kind comparison (no form- or divider-specific exception)",
   () => {
-    const src = readFileSync(join(repoRoot, "scripts/check-schema-drift.mjs"), "utf8");
+    // The entry plus every module under scripts/check-schema-drift/ (the checks live there).
+    const moduleDir = join(repoRoot, "scripts/check-schema-drift");
+    const src = [
+      readFileSync(join(repoRoot, "scripts/check-schema-drift.mjs"), "utf8"),
+      ...readdirSync(moduleDir)
+        .filter((f) => f.endsWith(".mjs"))
+        .sort()
+        .map((f) => readFileSync(join(moduleDir, f), "utf8")),
+    ].join("\n");
     const offending = src.match(/[!=]==?\s*"(form|divider)"|"(form|divider)"\s*[!=]==?/);
     assert(!offending, `hardcoded kind comparison: ${offending?.[0]}`);
   },

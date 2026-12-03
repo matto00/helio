@@ -1,0 +1,107 @@
+### lint
+
+> helio@0.7.4 lint
+> eslint . --max-warnings=0
+
+rc=0
+### typecheck
+
+> helio-frontend@0.0.0 typecheck
+> tsc --noEmit
+
+rc=0
+### check:e2e-types
+
+> helio@0.7.4 check:e2e-types
+> tsc --noEmit -p e2e/tsconfig.json
+
+rc=0
+### format:check
+> prettier . --check
+
+Checking formatting...
+All matched files use Prettier code style!
+rc=0
+### check:schemas:selftest
+ok   the real exemption table gives every entry a reason
+ok   the real script passes against the repository with form on the agent surfaces
+
+check-schema-drift selftest: all cases passed
+rc=0
+### check:e2e-shard:selftest
+ok - weights --list: re-attributed results are listed on stderr and the header shows the --list form
+ok - weights without --list is unchanged: results stay on the file the report names, same header, nothing on stderr
+ok - parseWeightsArgs reads --list <file> in any position and leaves it out when absent
+28 e2e-shard selftest cases passed
+rc=0
+### check:state-contrast:selftest
+  ok - HEL-520 default (hover) stateKind is unchanged: still advisory
+  ok - HEL-520 nothing-changed focus probe still classifies FAIL
+
+35 passed, 0 failed
+rc=0
+### check:e2e-user-cleanup-core:selftest
+  ok - registry: a psql failure keeps the dir and removes nothing
+  ok - registry: a clean run clears the dir and returns the record count
+
+62 passed, 0 failed
+rc=0
+### check:e2e-user-cleanup:selftest
+  PASS  green: reviewed site
+  PASS  the repository's e2e tree is clean
+
+11 passed, 0 failed
+rc=0
+### check:e2e-evidence-paths:selftest
+  PASS  green: reviewed escape hatch
+  PASS  green: the repository itself is clean
+
+16 passed, 0 failed, 16 total
+rc=0
+### check:e2e-slow-results:selftest
+ok - RED: unexpected failures fail
+ok - RED: a report without stats fails
+ok - CLI: green report exits 0; unreadable file exits 1; missing arg exits 2
+6 check-e2e-slow-results selftest cases passed
+rc=0
+### check:e2e-prod-build-projects:selftest
+ok - RED: env set and nothing is listed
+ok - RED: env unset and nothing is listed
+ok - RED: a listing with errors is refused
+11 e2e-prod-build-projects selftest cases passed
+rc=0
+### check:no-credential-leak:selftest
+  ok - parser reports a synthetic extra root pattern (check is not vacuous)
+
+check-no-credential-in-agent-surface.selftest: OK
+rc=0
+### check:openspec:selftest
+  PASS  HEL-1363 no-tasks dir without git: fails closed
+
+21 passed, 0 failed, 21 total (3609ms)
+rc=0
+### check:dependabot:selftest
+  PASS  (f) grouped, correctly ordered, fully covered -> passes
+
+6 passed, 0 failed, 6 total
+rc=0
+### check:no-credential-leak
+> node scripts/check-no-credential-in-agent-surface.mjs
+
+check-no-credential-in-agent-surface: OK (17263 files scanned: 18 assistant-surface, 23 fixture, 238 mcp, 16955 delivery-evidence, 21 docs, 8 notes, 0 violations)
+rc=0
+### check:dependabot
+> node scripts/check-dependabot-groups.mjs
+
+check-dependabot-groups: OK — 5 declared families each resolve to a single group; every production dependency accounted for.
+rc=0
+### check:openspec
+> node scripts/check-openspec-hygiene.mjs
+
+openspec/ is clean
+rc=0
+### check:schemas
+panel-type enums in sync with backend canonical sets (11 surfaces checked)
+panel-kind enum coverage: 7 schema enums/const groups detected, each checked or exempted
+AssistantProposalToolSchemas.scala in sync with schemas/ (14 surfaces checked)
+rc=0

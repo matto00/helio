@@ -1,0 +1,30 @@
+### npm run check:e2e-user-cleanup-core:selftest
+
+62 passed, 0 failed
+### stateContrast
+35 passed, 0 failed
+### eslint e2e/support
+eslint exit=0
+### check:e2e-types
+> helio@0.7.4 check:e2e-types
+> tsc --noEmit -p e2e/tsconfig.json
+
+### format:check
+Checking formatting...
+All matched files use Prettier code style!
+### npm run check:e2e-user-cleanup
+
+E2E user-cleanup check: clean (289 e2e files scanned)
+exit=0
+### npm run check:e2e-user-cleanup:selftest
+
+11 passed, 0 failed
+exit=0
+### npm run check:e2e-evidence-paths
+
+E2E evidence-path check: clean (289 e2e files scanned)
+exit=0
+### npm run check:state-contrast:selftest
+
+35 passed, 0 failed
+exit=0

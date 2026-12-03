@@ -1,0 +1,9 @@
+# moved-code mutant: check-dependabot-groups
+file: scripts/check-dependabot-groups/check.mjs
+mutation: sed -i 's/if (patterns.some((p) => matchesPattern(p, packageName))) return groupName;/if (false) return groupName;/'
+  FAIL  (b) family split across two groups -> fails naming both groups
+  FAIL  (c) dev catch-all declared before the react pattern group captures @types/react*
+  FAIL  (f) grouped, correctly ordered, fully covered -> passes
+3 passed, 3 failed, 6 total
+exit=1
+scripts/check-dependabot-groups/check.mjs: OK

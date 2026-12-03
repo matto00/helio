@@ -1,0 +1,106 @@
+// Weight table parsing, LPT partition and selection checks (moved verbatim from e2e-shard.mjs).
+
+export function median(nums) {
+  if (nums.length === 0) return 0;
+  const s = [...nums].sort((a, b) => a - b);
+  const mid = s.length >> 1;
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+/** Parse `<file>\t<seconds>` rows; `#` comments and blanks ignored. */
+export function parseWeights(text) {
+  const out = new Map();
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const [file, sec] = line.split("\t");
+    const n = Number(sec);
+    if (!file || !Number.isFinite(n) || n < 0)
+      throw new Error(`bad weight row: ${JSON.stringify(raw)}`);
+    out.set(file, n);
+  }
+  return out;
+}
+
+/** Weight per discovered file; unknown = median of table rows for DISCOVERED files. */
+export function resolveWeights(files, table) {
+  const known = files.filter((f) => table.has(f)).map((f) => table.get(f));
+  const fallback = median(known);
+  const weights = new Map();
+  const defaulted = [];
+  for (const f of files) {
+    if (table.has(f)) weights.set(f, table.get(f));
+    else {
+      weights.set(f, fallback);
+      defaulted.push(f);
+    }
+  }
+  const stale = [...table.keys()].filter((f) => !files.includes(f)).sort();
+  return { weights, defaulted: defaulted.sort(), stale };
+}
+
+/** LPT: sort by (-weight, path), give each to the least-loaded leg (ties: lowest index). */
+export function partition(files, weights, count) {
+  const legs = Array.from({ length: count }, () => ({ files: [], load: 0 }));
+  const order = [...files].sort(
+    (a, b) => weights.get(b) - weights.get(a) || (a < b ? -1 : a > b ? 1 : 0),
+  );
+  for (const f of order) {
+    let best = 0;
+    for (let i = 1; i < count; i++) if (legs[i].load < legs[best].load) best = i;
+    legs[best].files.push(f);
+    legs[best].load += weights.get(f);
+  }
+  for (const l of legs) l.files.sort();
+  return legs;
+}
+
+/** Throws naming every file that is missing, duplicated, or not discovered. */
+export function verifyExactlyOnce(files, legs) {
+  const seen = new Map();
+  for (const l of legs) for (const f of l.files) seen.set(f, (seen.get(f) ?? 0) + 1);
+  const disc = new Set(files);
+  const missing = files.filter((f) => !seen.has(f));
+  const dup = [...seen].filter(([, n]) => n > 1).map(([f]) => f);
+  const extra = [...seen.keys()].filter((f) => !disc.has(f));
+  if (missing.length || dup.length || extra.length) {
+    throw new Error(
+      `e2e shard partition is not exact: unassigned=[${missing}] duplicated=[${dup}] not-discovered=[${extra}]`,
+    );
+  }
+}
+
+export function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\/-]/g, "\\$&");
+}
+
+/** Anchored CLI arg for a testDir-relative spec file, in Playwright's `/re/` form (no `g`). */
+export function fileArg(file) {
+  return `/(^|\\/)e2e\\/${escapeRegExp(file)}$/`;
+}
+
+/** Throws naming the difference when the listed selection is not exactly the assignment. */
+export function verifySelection(assigned, listed) {
+  const a = new Set(assigned);
+  const l = new Set(listed);
+  const unexpected = [...l].filter((f) => !a.has(f)).sort();
+  const absent = [...a].filter((f) => !l.has(f)).sort();
+  if (unexpected.length || absent.length) {
+    throw new Error(
+      `e2e selection differs from assignment: would-run-but-unassigned=[${unexpected}] assigned-but-not-selected=[${absent}]`,
+    );
+  }
+}
+
+/** Distinct top-level spec files from a `playwright test --list --reporter=json` document. */
+export function filesFromList(doc) {
+  if (doc.errors?.length)
+    throw new Error(`playwright --list reported errors: ${JSON.stringify(doc.errors)}`);
+  return [...new Set((doc.suites ?? []).map((s) => s.file))].sort();
+}
+
+/** Exit code for a spawned child: signal-killed (null) maps to non-zero. */
+export function exitCodeOf(code, signal) {
+  if (code === null || code === undefined) return signal ? 128 : 1;
+  return code;
+}

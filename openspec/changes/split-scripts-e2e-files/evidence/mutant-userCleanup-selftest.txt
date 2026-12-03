@@ -1,0 +1,11 @@
+## mutant in moved code: e2e/support/userCleanup-selftest/refusals.mjs: replace ["empty record set"] with ["zzz no such text"]
+exit=1
+  FAIL - empty input refused: threw "userCleanup: refusing an empty record set", expected it to name "zzz no such text"
+61 passed, 1 failed
+reverted byte-identical (sha256 equal)
+
+## mutant in moved code: e2e/support/userCleanup-selftest/sql.mjs: replace [sql.includes("u.email <> 'matt@helio.dev'")] with [sql.includes("u.email <> 'nobody@x'")]
+exit=1
+  FAIL - SQL repeats the owner-account exclusion
+61 passed, 1 failed
+reverted byte-identical (sha256 equal)

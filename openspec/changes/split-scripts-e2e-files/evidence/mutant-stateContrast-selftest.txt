@@ -1,0 +1,7 @@
+## mutant in moved code: e2e/support/stateContrast-selftest/mutation-cases.mjs: replace [assertClose(ratio, 1.0, 0.001,] with [assertClose(ratio, 2.0, 0.001,]
+exit=1
+  FAIL - 3.2 light defect (#ffffff on #ffffff) ratio == 1.000: expected ~2, got 1
+  ok - 3.2 light defect classifies FAIL
+  ok - 3.3 dark defect classifies FAIL despite being non-identical
+34 passed, 1 failed
+reverted byte-identical (sha256 equal)

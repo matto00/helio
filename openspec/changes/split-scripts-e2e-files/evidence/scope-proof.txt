@@ -1,0 +1,59 @@
+# Body + scope-chain proof (design D5(b)); tool .concertino/scratch/HEL-1946/proof/scope.mjs (TypeScript AST; base via git show 7ac718671).
+# Key per test: enclosing describe/loop/function headers + SOURCE text of the title expression. Compared per original file: whitespace/comment-normalised test source (params and body), and the ordered scope chain (every enclosing level's test.use / configure / setTimeout / slow / runtime skip / hook sources, per level from file root). expect( counted over test, hook and helper leaf bodies, head minus identical repeated copies.
+OK   scripts/check-no-credential-in-agent-surface.selftest.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   scripts/check-no-credential-in-agent-surface.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/support/state-surface-contrast-guard.ts: tests base 1 head 1; expect( (tests+hooks+helpers) base 29 head 29
+OK   scripts/check-schema-drift.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/hel588-cross-filter-panels.spec.ts: tests base 4 head 4; expect( (tests+hooks+helpers) base 72 head 72
+OK   e2e/hel1572-appearance-preferences.spec.ts: tests base 14 head 14; expect( (tests+hooks+helpers) base 83 head 83
+OK   e2e/hel1444-footnoted-chart-canvas.spec.ts: tests base 4 head 4; expect( (tests+hooks+helpers) base 11 head 11
+OK   e2e/support/hel1583-glass-nav.ts: tests base 10 head 10; expect( (tests+hooks+helpers) base 66 head 66
+OK   e2e/hel1746-ask-ui.spec.ts: tests base 5 head 5; expect( (tests+hooks+helpers) base 86 head 86
+OK   e2e/hel1582-mobile-pipeline-motion-and-states.spec.ts: tests base 7 head 7; expect( (tests+hooks+helpers) base 44 head 44
+OK   e2e/hel1584-motion-surfaces.spec.ts: tests base 5 head 5; expect( (tests+hooks+helpers) base 83 head 83
+OK   e2e/support/modalScrollExtent.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 44 head 44
+OK   e2e/support/hel1582Phone.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 23 head 23
+OK   e2e/hel1780-shared-dashboard-panel-features.spec.ts: tests base 5 head 5; expect( (tests+hooks+helpers) base 63 head 63
+     ALLOWED x5: (18) hook text changed (beforeAll body moved to seedSharedWorld)
+OK   e2e/hel1631-draft-mode.spec.ts: tests base 11 head 11; expect( (tests+hooks+helpers) base 94 head 94 (after removing 2 in identical repeated copies)
+OK   e2e/hel1773-viewer-grantee-dashboard.spec.ts: tests base 8 head 8; expect( (tests+hooks+helpers) base 79 head 79 (after removing 8 in identical repeated copies)
+OK   e2e/hel1579-pipeline-spine-layout.spec.ts: tests base 9 head 9; expect( (tests+hooks+helpers) base 63 head 63 (after removing 2 in identical repeated copies)
+OK   e2e/hel1735-feature-hover.spec.ts: tests base 1 head 1; expect( (tests+hooks+helpers) base 15 head 15
+OK   e2e/hel1582-mobile-pipeline-fit-and-touch.spec.ts: tests base 12 head 12; expect( (tests+hooks+helpers) base 46 head 46
+OK   e2e/hel1574-shell-rail.spec.ts: tests base 13 head 13; expect( (tests+hooks+helpers) base 91 head 91
+OK   e2e/hel1744-insight-panel.spec.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 46 head 46
+OK   e2e/hel1305-chart-time-axis.spec.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 23 head 23
+OK   e2e/hel1306-chart-reference-lines.spec.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 33 head 33
+OK   e2e/hel1311-heatmap-histogram-charts.spec.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 27 head 27
+OK   e2e/hel1023-breakpoint-layout-derivation.spec.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 25 head 25
+OK   e2e/support/userCleanup.selftest.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/hel1090-form-panel-assembled-a11y.spec.ts: tests base 5 head 5; expect( (tests+hooks+helpers) base 55 head 55
+OK   e2e/hel1791-compact-counter-stack-height.spec.ts: tests base 4 head 4; expect( (tests+hooks+helpers) base 29 head 29
+     ALLOWED x2: (15) hook not repeated into a part whose tests use no shared state (body references none of the module lets boardOwner,measurer,board)
+OK   e2e/hel1575-dashboard-tabs-warm-and-palette.spec.ts: tests base 14 head 14; expect( (tests+hooks+helpers) base 71 head 71
+OK   e2e/hel1398-chart-narrow-footnotes.spec.ts: tests base 4 head 4; expect( (tests+hooks+helpers) base 37 head 37
+OK   scripts/check-openspec-hygiene.selftest.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/hel1794-viewer-read-only.spec.ts: tests base 3 head 3; expect( (tests+hooks+helpers) base 29 head 29
+OK   e2e/support/hel1733-draft-outputs-shapes.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 51 head 51
+OK   e2e/hel773-top-anchored-mobile-nav-sheet.spec.ts: tests base 8 head 8; expect( (tests+hooks+helpers) base 47 head 47
+OK   e2e/hel1656-pull-to-refresh.spec.ts: tests base 9 head 9; expect( (tests+hooks+helpers) base 39 head 39
+OK   e2e/support/hel1684-draft-structural.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 32 head 32
+OK   e2e/hel1172-multi-denial-toast.spec.ts: tests base 10 head 10; expect( (tests+hooks+helpers) base 49 head 49
+OK   e2e/hel1573-motion-grid-chart.spec.ts: tests base 4 head 4; expect( (tests+hooks+helpers) base 30 head 30
+OK   e2e/hel1683-regex-main-thread.spec.ts: tests base 3 head 3; expect( (tests+hooks+helpers) base 30 head 30
+OK   scripts/e2e-shard.selftest.mjs: tests base 28 head 28; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/support/focusPresenceProbe.ts: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/hel1608-spine-count-overlap.spec.ts: tests base 5 head 5; expect( (tests+hooks+helpers) base 12 head 12
+OK   scripts/check-dependabot-groups.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   scripts/e2e-shard.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/hel1585-document-never-scrolls.spec.ts: tests base 3 head 3; expect( (tests+hooks+helpers) base 17 head 17
+OK   e2e/hel1615-panel-modal-appearance-save.spec.ts: tests base 1 head 1; expect( (tests+hooks+helpers) base 24 head 24
+OK   e2e/hel1733-draft-outputs-shapes-drafts.spec.ts: tests base 10 head 10; expect( (tests+hooks+helpers) base 49 head 49
+OK   e2e/hel1756-popover-viewport-fit.spec.ts: tests base 8 head 8; expect( (tests+hooks+helpers) base 26 head 26
+OK   e2e/support/stateContrast.selftest.mjs: tests base 0 head 0; expect( (tests+hooks+helpers) base 0 head 0
+OK   e2e/hel1734-draft-roots.spec.ts: tests base 6 head 6; expect( (tests+hooks+helpers) base 60 head 60
+OK   e2e/hel1786-shared-dashboard-freshness.spec.ts: tests base 2 head 2; expect( (tests+hooks+helpers) base 17 head 17 (after removing 1 in identical repeated copies)
+OK   e2e/hel1632-live-output.spec.ts: tests base 7 head 7; expect( (tests+hooks+helpers) base 41 head 41 (after removing 2 in identical repeated copies)
+
+TOTAL: 52 original files checked, 43 with tests, 261 tests keyed by (describe/loop headers + title source); differences: 0
+exit=0

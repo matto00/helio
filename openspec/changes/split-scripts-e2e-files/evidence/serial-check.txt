@@ -1,0 +1,49 @@
+# Serial / shared-state check per spec (design D4), spec batch A
+# Checked: mode "serial", module-level mutable state, beforeAll/afterAll, tests reading state another test wrote.
+
+hel1023-breakpoint-layout-derivation: file-level mode "parallel"; no beforeAll/afterAll; beforeEach/afterEach per test
+  (own user + dashboard). Module-level `loaded` WeakMap is keyed by Page (per-test), not shared state. The two parts
+  repeat the describe shell (setTimeout, beforeEach, afterEach, `let seeded/layouts`). Independent -> safe to split.
+hel1090-form-panel-assembled-a11y: no serial, no module state, no hooks; every test registers its own user and seeds
+  its own source/dashboard (local `let` in each test). Independent.
+hel1172-multi-denial-toast: no serial, no hooks, each test registers its own user. The describe-level AUTH moved to
+  support (shared by both parts). Independent.
+hel1305-chart-time-axis: no describe, no hooks; module-level IDS_FILE is a read-only env value; each test registers its
+  own user. Independent.
+hel1306-chart-reference-lines: same as hel1305. Independent.
+hel1311-heatmap-histogram-charts: same shape (module-level CSRF constant only). Independent.
+hel1398-chart-narrow-footnotes: no hooks, no module-level mutable state; every test seeds its own dashboard and deletes
+  it by exact id. Independent.
+hel1444-footnoted-chart-canvas: no hooks, module state read-only constants; each test seeds its own world. Independent.
+hel1572-appearance-preferences: file-level mode "parallel"; no hooks; every test registers its own user. The helper
+  `findClipped` and `PROBE` have no state. Independent.
+hel1573-motion-grid-chart: file-level mode "parallel"; no hooks; own user per test; screenshots are keyed by name. Independent.
+hel1574-shell-rail: file-level mode "parallel"; no hooks; own user per test. Independent.
+hel1575-dashboard-tabs-warm-and-palette: file-level mode "parallel"; no hooks; own user per test. Independent.
+## Spec batch B
+hel1579-pipeline-spine-layout: no serial mode, no beforeAll/afterAll; describe-level `let counter` is re-assigned in every test's beforeEach and read in afterEach (repeated per part with identical text); own user per test. Independent.
+hel1582-mobile-pipeline-fit-and-touch: no hooks, no module-level state; own user per test. Independent.
+hel1582-mobile-pipeline-motion-and-states: no hooks, no module-level state; own user per test. Independent.
+hel1584-motion-surfaces: file-level mode "parallel"; no hooks; module state is read-only constants; own user per test. Independent.
+hel1585-document-never-scrolls: no hooks; `wheel` is a local of runTour; one user per viewport test. Independent.
+hel1608-spine-count-overlap: no hooks; `covered` is local to a page.evaluate callback; every test seeds its own pipeline. Independent.
+hel1615-panel-modal-appearance-save: a single test (indivisible); `seen` is local to a helper. Independent.
+hel1631-draft-mode: no serial mode; describe-level `let counter` re-assigned in beforeEach (the describe shell is repeated per part); the phone describe stays with the burst/discard/save part; own user per test. Independent.
+hel1632-live-output: no serial mode; `extraOutputId` is local to seed(); `let counter` re-assigned in beforeEach (shell repeated per part); own user per test. Independent.
+hel1656-pull-to-refresh: file-level mode "parallel" (repeated per part); `box` is local to a helper; own user per test. Independent.
+hel1683-regex-main-thread: no hooks, no module-level mutable state; each test seeds its own pipeline. Independent.
+hel1733-draft-outputs-shapes-drafts: no hooks, no module-level mutable state; own user per test. Independent.
+## Spec batch C
+hel1734-draft-roots: no serial mode, no hooks, no module-level mutable state; own user per test. Independent.
+hel1735-feature-hover: no hooks, no module-level mutable state (INSTANCES/DESKTOP_HOVER are read-only constants); touchTests() registers its own describes; own user per test. Independent.
+hel1744-insight-panel: no hooks; one parametrised test (theme x viewport loop) plus one test; own user per test. Independent.
+hel1746-ask-ui: no hooks, no module-level mutable state; own user per test. Independent.
+hel1756-popover-viewport-fit: no hooks, no mutable state; own user per test. Independent.
+hel1773-viewer-grantee-dashboard: describe-level beforeAll seeds one world (users, dashboard, grants) into module-level `let`s, afterAll closes it; no test writes state another test reads (each test acts as its own principal and asserts relative to the seeded world). Tests are dependent on the HOOK, not on each other: the hook, the `let`s it assigns and the describe-level helpers that read them are repeated in each part (each part seeds its own world once per worker, as the original did once per worker).
+hel1786-shared-dashboard-freshness: same shape as hel1773: beforeAll world + module `let`s; the role-refresh loop and the phone test each build on the seeded world only (the fact is computed from the owner's current view, `before + 1` reads are relative). Hook, `let`s and their readers repeated per part.
+hel1791-compact-counter-stack-height: describe-level beforeAll/afterAll seed one shared board for ONLY the editor tests and the per-kind table (module `let`s boardOwner/measurer/board); the owner geometry loop and the status/alert message test each use their own principal and board and read none of it. Hook + `let`s therefore stay in the part holding the editor and per-kind tests; the other part has no hook.
+hel1794-viewer-read-only: no serial mode, no hooks; `release`/`opacity` are locals; own user per test. Independent (top-level describe).
+hel588-cross-filter-panels: file-level mode "parallel" (repeated per part); no hooks; own user per test. Independent.
+hel773-top-anchored-mobile-nav-sheet: file-level mode "parallel" (repeated per part); beforeEach only sets the viewport (describe shell repeated per part); own user per test. Independent.
+hel1780-shared-dashboard-panel-features: NOT SPLIT (ESCALATION raised): beforeAll world (197 lines) + describe-level featurePass (156 lines, calls openShared which reads the mutable `sharedId`) cannot be reconciled with 400 lines in any verbatim split.
+hel1780-shared-dashboard-panel-features: RESOLVED by DRIVER ruling (C9, item 18): not split into parts. The beforeAll body moved to seedSharedWorld() in e2e/support/hel1780-shared-dashboard-panel-features.ts (returns {owner, viewer, editor, dual, sharedId, tablePanelId, ownerId}); the spec (361 lines) keeps featurePass/openShared/tests byte-identical (evidence/hel1780-region-diff.txt). No describe.serial; one world per worker preserved.

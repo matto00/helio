@@ -1,0 +1,72 @@
+# CLI + selftest parity for tasks 2.2-2.4: base captures (evidence/cli-base) vs head, tree root normalised to <ROOT>, '(Nms)' timings normalised
+# credential guard head capture: evidence/cli-head-no-credential.txt (cred-* and unrelated e2e/support selftests are not compared here)
+SAME schema-drift-normal.out
+SAME schema-drift-normal.err
+SAME schema-drift-normal.code
+SAME dependabot-normal.out
+SAME dependabot-normal.err
+SAME dependabot-normal.code
+SAME dependabot-badroot.out
+DIFF dependabot-badroot.err
+SAME dependabot-badroot.code
+SAME hygiene-normal.out
+SAME hygiene-normal.err
+SAME hygiene-normal.code
+SAME shard-plan8.out
+SAME shard-plan8.err
+SAME shard-plan8.code
+SAME shard-plan-default.out
+SAME shard-plan-default.err
+SAME shard-plan-default.code
+SAME shard-plan3.out
+SAME shard-plan3.err
+SAME shard-plan3.code
+SAME shard-plan0.out
+SAME shard-plan0.err
+SAME shard-plan0.code
+SAME shard-noargs.out
+SAME shard-noargs.err
+SAME shard-noargs.code
+SAME shard-run-bad.out
+SAME shard-run-bad.err
+SAME shard-run-bad.code
+SAME shard-run-bad2.out
+SAME shard-run-bad2.err
+SAME shard-run-bad2.code
+SAME shard-weights-noargs.out
+SAME shard-weights-noargs.err
+SAME shard-weights-noargs.code
+SAME shard-weights-badlegs.out
+SAME shard-weights-badlegs.err
+SAME shard-weights-badlegs.code
+SAME shard-weights-nolist.out
+SAME shard-weights-nolist.err
+SAME shard-weights-nolist.code
+SAME selftest-schema-drift.out
+SAME selftest-schema-drift.err
+SAME selftest-schema-drift.code
+SAME selftest-hygiene.out
+SAME selftest-hygiene.err
+SAME selftest-hygiene.code
+SAME selftest-dependabot.out
+SAME selftest-dependabot.err
+SAME selftest-dependabot.code
+SAME selftest-shard.out
+SAME selftest-shard.err
+SAME selftest-shard.code
+
+# plan 8 vs evidence/plan-base.txt
+SAME plan8 vs plan-base
+
+# exit codes head:
+schema-drift-normal 0 (base 0)
+dependabot-normal 0 (base 0)
+dependabot-badroot 1 (base 1)
+hygiene-normal 0 (base 0)
+shard-plan8 0 (base 0)
+selftest-schema-drift 0 (base 0)
+selftest-hygiene 0 (base 0)
+selftest-dependabot 0 (base 0)
+selftest-shard 0 (base 0)
+
+# Allowed difference: dependabot-badroot.err differs only in the stack-trace line numbers of the thrown ENOENT (main at :396/:429 -> :57/:90 in the shorter entry); message, exit code and stdout are identical.

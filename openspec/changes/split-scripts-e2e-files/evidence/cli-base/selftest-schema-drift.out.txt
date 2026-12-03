@@ -1,0 +1,24 @@
+ok   derivation keeps every canonical kind not in the exclusion table (form included)
+ok   the real exclusion table gives divider a stated reason and is itself valid
+ok   an exclusion with an empty reason is rejected, naming the kind
+ok   a stale exclusion (no longer a canonical kind) is rejected, naming the kind
+ok   an excluded kind that is output- or source-bound must be re-decided, so it fails
+ok   a source-bound kind whose wire field is missing from a surface fails, naming surface and field
+ok   wire expressibility passes when every binding field is on every surface
+ok   parseKindSet reads a Scala Set literal and fails loudly when it cannot find or parse one
+ok   check-schema-drift.mjs hardcodes no panel-kind comparison (no form- or divider-specific exception)
+ok   findPanelKindEnums finds a nested panel-kind enum and ignores a one-kind enum
+ok   an unchecked, unexempted panel-kind enum fails, naming file and path
+ok   a checked enum and a reason-exempted enum both pass
+ok   a reasonless, a stale, and a checked-and-exempted exemption each fail
+ok   findPanelKindConstGroups detects a oneOf per-branch const group as one wildcard path
+ok   findPanelKindConstGroups detects an allOf if/then const group (create-panel shape)
+ok   an unchecked, unexempted const group fails coverage, naming file and wildcard path
+ok   the real panel.schema.json and create-panel-request.schema.json each yield a const group
+ok   consts outside a combinator, and a one-kind combinator const group, are ignored
+ok   a nested combinator const group is reported once, by its innermost combinator
+ok   a Windows-style key (panels\x.json) matches the same surface written panels/x.json
+ok   the real exemption table gives every entry a reason
+ok   the real script passes against the repository with form on the agent surfaces
+
+check-schema-drift selftest: all cases passed

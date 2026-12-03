@@ -66,6 +66,7 @@ helio-mcp/.hel956-selftest-secret.ts
 /hel956-selftest-drift-probe/
 /helio-mcp-hel956-selftest-moved/
 /scripts/.hel956-selftest-mutated-surfaces.mjs
+/scripts/.hel956-selftest-mutated-surfaces-mods/
 
 # HEL-993 self-test planted/renamed artifacts (check-no-credential-in-agent-surface.selftest.mjs) —
 # a crashed run must not leave a committable artifact behind.
@@ -78,6 +79,7 @@ frontend/src/features/assistant/.hel993-bfs-importer.ts
 frontend/src/shared/.hel993-bfs-unreadable.ts
 frontend/src/features/assistant/.hel993-locked-dir/
 /scripts/.hel993-selftest-mutated-entry.mjs
+/scripts/.hel993-selftest-mutated-entry-mods/
 
 # HEL-846 self-test/mutation-evidence planted artifacts
 # (check-no-credential-in-agent-surface.selftest.mjs / mutation-evidence.md) —
@@ -88,10 +90,13 @@ frontend/src/features/assistant/.hel993-locked-dir/
 /notes/.hel846-plant.md
 /scripts/.hel846-selftest-mutated-surfaces.mjs
 /scripts/.hel846-selftest-mutated-checks.mjs
+/scripts/.hel846-selftest-mutated-surfaces-mods/
+/scripts/.hel846-selftest-mutated-checks-mods/
 
 # HEL-1369 self-test mutated copy of the credential gate (check-no-credential-in-agent-surface.selftest.mjs) —
 # a crashed run must not leave a committable artifact behind.
 /scripts/.hel1369-selftest-mutated-ignore-set.mjs
+/scripts/.hel1369-selftest-mutated-ignore-set-mods/
 
 # Concertino rendered output (`concertino sync`); setup-worktree.sh copies it into each worktree (CON-253).
 # Run `concertino sync` in the main checkout before starting lanes. Never edit these files by hand.

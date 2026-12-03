@@ -4,7 +4,7 @@ import { registerAndLogin } from "./support/auth";
 // HEL-909 — live verification of the OutputPicker/Panel-sheet replacement for
 // the retired shape-instantiate wizard (`PanelCreationModal`, deleted this
 // change) and the old `PanelDetailModal` field-mapping editors (deleted this
-// change). Mirrors `e2e/hel773-top-anchored-mobile-nav-sheet.spec.ts`'s
+// change). Mirrors the `e2e/hel773-top-anchored-mobile-nav-sheet-*.spec.ts` specs'
 // register-and-login pattern -- run on demand via `npm run e2e`, not part of
 // the pre-commit gates.
 //

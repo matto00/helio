@@ -1,0 +1,8 @@
+# moved-code mutant: check-openspec-hygiene-selftest-module
+file: scripts/check-openspec-hygiene-selftest/degradation-cases.mjs
+mutation: sed -i 's#/reachable from main/#/reachable from nowhere/#; s#complete but in flight/.test(res.stdout)#complete but in flight XX/.test(res.stdout)#'
+  FAIL  2.12 degradation A - unresolvable base ref: fresh change still exempt
+  FAIL  2.13 - invalid OPENSPEC_HYGIENE_STALE_DAYS falls back to the 14d default
+19 passed, 2 failed, 21 total (4568ms)
+exit=1
+scripts/check-openspec-hygiene-selftest/degradation-cases.mjs: OK

@@ -1,0 +1,1 @@
+check-no-credential-in-agent-surface: OK (17143 files scanned: 18 assistant-surface, 23 fixture, 238 mcp, 16835 delivery-evidence, 21 docs, 8 notes, 0 violations)

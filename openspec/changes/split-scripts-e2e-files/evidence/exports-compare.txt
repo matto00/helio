@@ -1,0 +1,39 @@
+# Export lists (resolved through the TypeScript checker) of every split module/facade: base 7ac718671 (git archive in scratch) vs head.
+# Files: the 16 non-spec originals (7 scripts incl. selftests, 9 e2e support modules/selftests); specs export nothing.
+## base
+scripts/check-no-credential-in-agent-surface.selftest.mjs: 
+scripts/check-no-credential-in-agent-surface.mjs: IGNORED_TOP_LEVEL, classifyTopLevelDirs
+e2e/support/state-surface-contrast-guard.ts: AUTH, Backdrop, CHROME_EXCLUDE, CONNECTOR_NAME, CSRF_HEADER, CandidateInfo, Counts, DASH_NAME, DOC_ID_ATTR, ElementResult, MAX_ELEMENTS_PER_VIEW, PIPELINE_NAME, ROUTE_KEYS_HEAVIEST_FIRST, RouteKey, SECOND_DASH_NAME, SOURCE_NAME, Snapshot, THEMES, Theme, assertConnectorControlsCovered, assertPartitioned, awaitSampleRefreshReady, collectCandidates, describeElement, expectRecentRecorded, finishCell, newCell, probeView, readBackdrop, readSnapshot, registerRouteCells, sampleRefreshName, stampDocument
+scripts/check-schema-drift.mjs: 
+e2e/support/hel1583-glass-nav.ts: AUTH, BACKDROPS, Backdrop, Box, CSRF, ContrastRow, FLOORS, Grab, NAV, Rgb, THEMES, contrast, describeGlassNav, grabNav, inkContrast, lum, mean, navGeometry, openAt, px, ringContrast, setBackdrop, setTheme, settleNav
+e2e/support/modalScrollExtent.ts: registerModalScrollSuite
+e2e/support/hel1582Phone.ts: AUTH, CSRF, Rect, SIZES, THEMES, assertFits, navTop, openPipeline, rectOf, registerC8Sweep, registerHeavySweeps, registerMaximalSweep, seedPipeline, sheet, sweepFloor
+e2e/support/userCleanup.selftest.mjs: 
+scripts/check-openspec-hygiene.selftest.mjs: 
+e2e/support/hel1733-draft-outputs-shapes.ts: ACTIONS, AUTH, Action, Body, BodyOutput, CSRF, DRAFT_TEXT, NEW, SAVED_OUTPUT, SEEDED_MAPPING, Seeded, StoredOutput, Theme, Viewport, closeStepSheet, createTable, describeMode, forbidden, openDraft, openPipeline, outputCards, outputNames, outputSheet, pickOption, post, recordApi, saveAndRun, seed, sheetReady, stepMenu, stepSheet
+e2e/support/hel1684-draft-structural.ts: ACTIONS, AUTH, Action, Api, BodyStep, COMPUTE, CSRF, DRAFT_TEXT, FILTER, KEPT_DRAFT_PREFIX, LIMIT, SORT, SeedOptions, Seeded, Theme, Viewport, closeSheet, describeMode, openDraft, openPipeline, pickStep, post, recordApi, rowCount, saveAndRun, seed, setTheme, sheet, stepMenu, stepWrites, titles
+scripts/e2e-shard.selftest.mjs: 
+e2e/support/focusPresenceProbe.ts: AncestorBox, Backdrop, ElementRect, Finding, IndicatorSnapshot, RawIndicator, Verdict, measureOneElement, parseHaloColor, parseHaloSpread, readAncestorClipBoxes, readBackdrop, readIndicatorSnapshot
+scripts/check-dependabot-groups.mjs: DECLARED_FAMILIES, DECLARED_INDEPENDENT, assignGroup, checkDependabotGroups, matchesPattern, parseDependabotYaml
+scripts/e2e-shard.mjs: DEFAULT_E2E_LEGS, EXPECTED_SHARD_REPORTS, SHARD_PROJECT_ARG, attributeFile, currentTests, escapeRegExp, exitCodeOf, fileArg, fileSumsForRun, filesFromList, median, parseWeights, parseWeightsArgs, partition, resolveWeights, validateRunReports, verifyExactlyOnce, verifySelection, weightsFromRuns
+e2e/support/stateContrast.selftest.mjs: 
+## head
+scripts/check-no-credential-in-agent-surface.selftest.mjs: 
+scripts/check-no-credential-in-agent-surface.mjs: IGNORED_TOP_LEVEL, classifyTopLevelDirs
+e2e/support/state-surface-contrast-guard.ts: AUTH, Backdrop, CHROME_EXCLUDE, CONNECTOR_NAME, CSRF_HEADER, CandidateInfo, Counts, DASH_NAME, DOC_ID_ATTR, ElementResult, MAX_ELEMENTS_PER_VIEW, PIPELINE_NAME, ROUTE_KEYS_HEAVIEST_FIRST, RouteKey, SECOND_DASH_NAME, SOURCE_NAME, Snapshot, THEMES, Theme, assertConnectorControlsCovered, assertPartitioned, awaitSampleRefreshReady, collectCandidates, describeElement, expectRecentRecorded, finishCell, newCell, probeView, readBackdrop, readSnapshot, registerRouteCells, sampleRefreshName, stampDocument
+scripts/check-schema-drift.mjs: 
+e2e/support/hel1583-glass-nav.ts: AUTH, BACKDROPS, Backdrop, Box, CSRF, ContrastRow, FLOORS, Grab, NAV, Rgb, THEMES, contrast, describeGlassNav, grabNav, inkContrast, lum, mean, navGeometry, openAt, px, ringContrast, setBackdrop, setTheme, settleNav
+e2e/support/modalScrollExtent.ts: registerModalScrollSuite
+e2e/support/hel1582Phone.ts: AUTH, CSRF, Rect, SIZES, THEMES, assertFits, navTop, openPipeline, rectOf, registerC8Sweep, registerHeavySweeps, registerMaximalSweep, seedPipeline, sheet, sweepFloor
+e2e/support/userCleanup.selftest.mjs: 
+scripts/check-openspec-hygiene.selftest.mjs: 
+e2e/support/hel1733-draft-outputs-shapes.ts: ACTIONS, AUTH, Action, Body, BodyOutput, CSRF, DRAFT_TEXT, NEW, SAVED_OUTPUT, SEEDED_MAPPING, Seeded, StoredOutput, Theme, Viewport, closeStepSheet, createTable, describeMode, forbidden, openDraft, openPipeline, outputCards, outputNames, outputSheet, pickOption, post, recordApi, saveAndRun, seed, sheetReady, stepMenu, stepSheet
+e2e/support/hel1684-draft-structural.ts: ACTIONS, AUTH, Action, Api, BodyStep, COMPUTE, CSRF, DRAFT_TEXT, FILTER, KEPT_DRAFT_PREFIX, LIMIT, SORT, SeedOptions, Seeded, Theme, Viewport, closeSheet, describeMode, openDraft, openPipeline, pickStep, post, recordApi, rowCount, saveAndRun, seed, setTheme, sheet, stepMenu, stepWrites, titles
+scripts/e2e-shard.selftest.mjs: 
+e2e/support/focusPresenceProbe.ts: AncestorBox, Backdrop, ElementRect, Finding, IndicatorSnapshot, RawIndicator, Verdict, measureOneElement, parseHaloColor, parseHaloSpread, readAncestorClipBoxes, readBackdrop, readIndicatorSnapshot
+scripts/check-dependabot-groups.mjs: DECLARED_FAMILIES, DECLARED_INDEPENDENT, assignGroup, checkDependabotGroups, matchesPattern, parseDependabotYaml
+scripts/e2e-shard.mjs: DEFAULT_E2E_LEGS, EXPECTED_SHARD_REPORTS, SHARD_PROJECT_ARG, attributeFile, currentTests, escapeRegExp, exitCodeOf, fileArg, fileSumsForRun, filesFromList, median, parseWeights, parseWeightsArgs, partition, resolveWeights, validateRunReports, verifyExactlyOnce, verifySelection, weightsFromRuns
+e2e/support/stateContrast.selftest.mjs: 
+## diff base vs head (full lines)
+EXPORTS IDENTICAL for 16 files
+## also: npm run check:e2e-types green (see commit hook)
