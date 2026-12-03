@@ -14,4 +14,4 @@
 
 ## Notes
 
-<!-- Anything reviewers should know: trade-offs, follow-ups, out of scope items. Delete if not needed. -->
+<!-- Anything reviewers should know: trade-offs, follow-ups, out of scope items. Follow-ups are filed per CONTRIBUTING.md `## Follow-ups`. Delete if not needed. -->

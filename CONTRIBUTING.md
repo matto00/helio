@@ -21,7 +21,7 @@ Before starting work on anything non-trivial, open an issue or comment on an exi
 
 - Optimize for readability and performance — they're usually not in conflict
 - Keep changes focused; avoid unrelated refactors in the same PR
-- Prefer small, composable units over large files or functions. Soft budgets: **~250 lines per source file**, **~80 lines for an aggregator/index file**. If a file you're editing crosses ~400 lines, propose a split in the PR description rather than adding to it
+- Prefer small, composable units over large files or functions. Soft budgets: **~250 lines per source file**, **~80 lines for an aggregator/index file**. A change that pushes a source file past ~400 lines splits it in the same PR, as does a change that grows a source file already over the limit (see **Follow-ups**, rule 1); over-limit files a PR does not grow are the file-length cleanup epic's backlog
 - Never commit secrets, credentials, or `.env` files
 
 ### Comments
@@ -233,7 +233,7 @@ npm run check:no-credential-leak # Credential-shaped strings in agent/delivery s
 npm test                   # Frontend Jest suite
 ```
 
-The `check:scala-quality` script enforces the **Imports & Qualifiers** rule mechanically — any inline `com.helio.X`, `spray.json.X`, `java.sql.X`, `java.time.X`, `java.util.X` (e.g. `java.util.UUID`), any `scala.X` (e.g. `scala.util.Try`, `scala.collection.mutable.X`), `org.apache.pekko.X`, etc. that isn't a top-of-file `import` or a `package` declaration will fail the commit. File-size warnings (~250 lines per source, ~80 for aggregators) are informational only.
+The `check:scala-quality` script enforces the **Imports & Qualifiers** rule mechanically — any inline `com.helio.X`, `spray.json.X`, `java.sql.X`, `java.time.X`, `java.util.X` (e.g. `java.util.UUID`), any `scala.X` (e.g. `scala.util.Try`, `scala.collection.mutable.X`), `org.apache.pekko.X`, etc. that isn't a top-of-file `import` or a `package` declaration will fail the commit. The file-size warnings (~250 lines per source, ~80 for aggregators) are informational for the script, not for you: the ~400-line limit still binds (see **Follow-ups**, rule 1).
 
 Backend tests are not in the Husky chain by default — run them yourself before pushing backend changes:
 
@@ -340,6 +340,26 @@ on `DEV_PORT`, runs the tagged tests and stops its own preview server on every e
 the dev server first with `scripts/concertino/stop-servers.sh <WORKTREE_PATH> <DEV_PORT> <BACKEND_PORT>` (which also stops the
 backend, so start it again) or set `DEV_PORT` to a free port. The full local suite is both commands.
 
+## Follow-ups
+
+A follow-up is a gap, defect or idea found while working a ticket that the ticket's own acceptance criteria do not
+cover. These five rules (owner, 2026-12-02) say where it goes. They are binding for every agent and are stated only here.
+
+1. **Fix it now.** Lint errors, scan findings and file-length issues are fixed in the current PR, never filed as
+   follow-ups. A change that pushes a file past the line limit gets split in the same PR. Files already too long are
+   covered by the file-length cleanup epic. The limit applies to source files; Markdown docs are not source files. A file
+   already over the limit that the PR does not grow is the epic's. One the PR grows is split in the PR.
+2. **Size in Concertino rounds.** A round is one executor fix plus evaluator re-check cycle. 1 or 2 rounds goes in the
+   current PR (especially on the same code). More than 2 becomes a follow-up linked to the ticket that found it: the
+   `Follow-up` label and a `relatedTo` link to that ticket (see `.claude/commands/linear-create-ticket.md`).
+3. **Placement ladder** (stop at the first fit): blocks the current release goal, so the current version; polishes or
+   fixes something shipped, so the next minor; new capability or bigger rework, so a later major; unclear, so the plain
+   backlog with no project, skimmed weekly. Readiness and security follow-ups (hardening, scans, release hygiene) go in
+   the standing Readiness project, "Helio — Platform Readiness".
+4. **Assigned queue first.** Follow-ups are picked up right behind the assigned queue. Only a follow-up that blocks a
+   release goal can jump ahead.
+5. **Stale close.** A follow-up untouched for 14 calendar days is closed with a one-line reason.
+
 ## Pull Request Expectations
 
 - Keep PRs reasonably scoped — one concern per PR
@@ -358,7 +378,7 @@ The same standards apply to AI agents (Claude Code, Copilot, etc.) contributing 
 - Read this document before making non-trivial edits
 - Follow the **Imports & Qualifiers** rule strictly — agents often inline fully-qualified names by reflex; don't
 - Honor the file-size soft budgets; prefer proactive decomposition over letting a file grow
-- Keep refactors **behavior-preserving**: a structural change is not the place to also fix bugs, add features, or "improve" defaults. Flag latent issues as separate spinoff tickets
+- Keep refactors **behavior-preserving**: a structural change is not the place to also fix bugs, add features, or "improve" defaults. Size a latent issue by the **Follow-ups** policy (rule 2): 1-2 rounds is fixed in the same PR as its own clearly labelled commit, so the refactor commit itself stays behavior-preserving; more than 2 becomes a follow-up
 - Verify config/topology facts against the repo before writing them into a doc, even when a ticket states them plainly. A claim inherited from a ticket has not been checked by anyone — see **Documentation**
 - Never use `--no-verify` to bypass a real gate failure. The only acceptable use is an environmental hook breakage (e.g., Husky cannot resolve `.git` in a worktree), and even then the situation must be called out explicitly in the commit body
 

@@ -307,6 +307,12 @@ Concertino change or `concertino.config.json` edit. A stale or missing render ma
 - Keep changes focused on the requested task; avoid unrelated refactors unless requested.
 - Keep schema updates in the same change as related client/server code.
 
+### Follow-ups
+
+Follow-ups follow a binding five-rule policy in `CONTRIBUTING.md` (`## Follow-ups`): fix it now, size in Concertino
+rounds, placement ladder, assigned queue first, stale close. Readiness and security follow-ups go in the standing
+"Helio — Platform Readiness" project.
+
 ### Frontend
 
 - Use Redux for shared application state; keep components primarily presentational.

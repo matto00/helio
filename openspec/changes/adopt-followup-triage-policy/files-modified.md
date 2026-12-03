@@ -1,0 +1,8 @@
+- `CONTRIBUTING.md` — new `## Follow-ups` (five rules); rewrote ~400-line, "informational only" and spinoff sentences
+- `CLAUDE.md` — `### Follow-ups` pointer (titles only) naming "Helio — Platform Readiness"
+- `.claude/commands/linear-create-ticket.md` — follow-ups placed by the placement ladder; checklist updated
+- `.github/PULL_REQUEST_TEMPLATE.md` — Notes pointer to the policy
+- `.cursor/rules/agent-workflow.mdc` — one-line pointer
+- `.cursor/skills/linear-ticket-delivery/SKILL.md` — pointer beside "follow-up notes"
+- `openspec/changes/adopt-followup-triage-policy/specs/backend-file-size-compliance/spec.md` — MODIFIED delta: parenthetical no longer cites the removed "must propose a split" trigger
+- `openspec/changes/adopt-followup-triage-policy/**` — tasks, evidence (grep-before/after, reconciliation), pr-notes, this file

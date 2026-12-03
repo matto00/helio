@@ -23,6 +23,7 @@ Apply these rules to all agent-assisted changes in this repository.
 - Respect pre-commit policy: lint, format, and tests are expected to pass.
 - If a bypass is used (`git commit -n`), call it out explicitly and follow with a fix commit.
 - Do not introduce secrets into code, config, tests, logs, or commits.
+- File follow-ups per the policy in `CONTRIBUTING.md` (`## Follow-ups`).
 - Call out security and performance impacts in change summaries.
 
 ## Frontend Rules
