@@ -6,7 +6,6 @@ import com.helio.domain.json.CuratedDecode.curatedDecodeError
 import spray.json._
 import scala.collection.mutable
 
-
 /** `steps`/`outputs` (HEL-906 task 3.1, additive): the single-call transactional pipeline
  *  creation shape. `steps` are built in array order; each carries a request-scoped `clientId`
  *  (never persisted) so a later step's `parentStepId` can target an EARLIER step in the SAME
@@ -139,7 +138,6 @@ final case class PipelineSummaryResponse(
     definition: Option[JsValue] = None
 )
 
-
 final case class RunSubmitResponse(runId: String)
 final case class RunStatusResponse(
     runId: String,
@@ -232,7 +230,8 @@ final case class TruncatedReadResponse(
     rowsRead: Long,
     availableRowCount: Option[Long],
     // HEL-1013: `Some(n)` only for a paged read that stopped at the cap; omitted on the wire when absent.
-    pagesFetched: Option[Int] = None
+    pagesFetched: Option[Int],
+    rowCap: Int // HEL-1012: the cap this read was held to, always present
 )
 
 /** The persisted three-state truncation signal on a `PipelineRunRecord` (HEL-873, design.md
@@ -435,7 +434,7 @@ trait PipelineProtocol
   // protocol trait initialize in declaration order, so declaring this after runResultResponseFormat
   // compiles but yields a null implicit at runtime.
   implicit val truncatedReadResponseFormat: RootJsonFormat[TruncatedReadResponse] =
-    jsonFormat4(TruncatedReadResponse.apply)
+    jsonFormat5(TruncatedReadResponse.apply)
   implicit val runResultResponseFormat: RootJsonFormat[RunResultResponse] = jsonFormat12(RunResultResponse.apply)
 
   // HEL-873: MUST be declared here -- AFTER truncatedReadResponseFormat (RunTruncationRecord's

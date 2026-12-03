@@ -1,0 +1,15 @@
+S1 16MiB sleeper-shaped single document          in-permit     82.5 MB  post-release     46.4 MB  body 16384 KiB, 12906 elements, values counted 271027, kept 12906
+S2 16MiB of 25000 flat objects                   in-permit     78.6 MB  post-release     46.6 MB  body 16162 KiB, 25000 elements, values counted 250001, kept 25000
+S5a 16MiB tiny objects (over budget)             in-permit     18.0 MB  post-release      0.0 MB  body 16384 KiB, 2097152 elements, values counted 750001, REFUSED by scan (never parsed)
+S5b 16MiB one-digit numbers (over budget)        in-permit     18.0 MB  post-release      0.0 MB  body 16384 KiB, 8388608 elements, values counted 750001, REFUSED by scan (never parsed)
+S5a-budget tiny objects at budget                in-permit     78.5 MB  post-release      4.7 MB  body 2929 KiB, 374999 elements, values counted 749999, kept 25000
+S5b-budget one-digit numbers at budget           in-permit     59.0 MB  post-release      1.8 MB  body 1464 KiB, 749999 elements, values counted 750000, kept 25000
+S5d-budget 4-field objects at budget             in-permit    105.0 MB  post-release     16.2 MB  body 3808 KiB, 149999 elements, values counted 749996, kept 25000
+S5e-budget 10-field objects at budget            in-permit    118.6 MB  post-release     39.1 MB  body 4128 KiB, 68181 elements, values counted 749992, kept 25000
+S5f-budget short strings at budget               in-permit     57.2 MB  post-release      1.6 MB  body 2929 KiB, 749999 elements, values counted 750000, kept 25000
+S5g-budget nested arrays at budget               in-permit     51.7 MB  post-release      3.2 MB  body 1464 KiB, 374999 elements, values counted 749999, kept 25000
+S5a@8MiB tiny objects (today, no scan)           in-permit    216.8 MB  post-release      4.7 MB  body 8192 KiB, 1048576 elements, values counted -1, kept 25000
+S5b@8MiB one-digit numbers (today, no scan)      in-permit    326.9 MB  post-release      1.8 MB  body 8192 KiB, 4194304 elements, values counted -1, kept 25000
+S3 paged 25000 rows, 8MiB pages                  in-permit    105.9 MB  post-release     89.9 MB  4 pages of ~8 MiB, max values/page 135514, 25000 rows, kept 25000
+S7 paged 25000 rows, 16MiB pages                 in-permit    121.9 MB  post-release     89.9 MB  2 pages of ~16 MiB, max values/page 271027, 25000 rows, kept 25000
+S4 sql 25000 rows x 10 cols                      in-permit     43.4 MB  post-release     43.4 MB  25001 rows x 10 columns x 20 chars

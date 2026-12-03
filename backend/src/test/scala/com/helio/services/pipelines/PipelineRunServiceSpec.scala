@@ -8,7 +8,7 @@ import com.helio.services.ServiceError
 import com.helio.services.pipelines.PipelineRunService
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.ai.{AiStepClient, AiStepFailure, AiStepRequest}
-import com.helio.domain.engine.SchemaField
+import com.helio.domain.engine.{SchemaField, SourceReadLimits}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import com.helio.domain._
@@ -104,7 +104,7 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
       )))
     else if (config.connectorId == RestAtCapUrl)
       Future.successful(Right(JsArray(
-        (1 to InProcessPipelineEngine.MaxRunRows).map(i => JsObject("id" -> JsNumber(i))).toVector
+        (1 to SourceReadLimits.DefaultRowCap).map(i => JsObject("id" -> JsNumber(i))).toVector
       )))
     else if (config.connectorId == RestHeterogeneousUrl)
       Future.successful(Right(JsArray(Vector(heterogeneousRow0, heterogeneousRow1))))
@@ -1805,7 +1805,7 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
       persisted.parseJson shouldBe PipelineRunService.EmptyTruncationJson.parseJson
     }
 
-    // evaluation-1.md CR2: a source of EXACTLY `InProcessPipelineEngine.MaxRunRows` rows -- the
+    // evaluation-1.md CR2: a source of EXACTLY `SourceReadLimits.DefaultRowCap` rows -- the
     // true at-cap boundary, not a duplicate of the "well under any cap" complete-run test above.
     "a source at EXACTLY the row cap persists as complete, not truncated (the true at-cap boundary)" in {
       val dsId = seedRestDs(RestAtCapUrl)
@@ -1813,7 +1813,7 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
 
       val result = await(service.submit(pid, isDry = false, dummyUser))
       result shouldBe a[Right[_, _]]
-      result.toOption.get.sourceRowCount shouldBe InProcessPipelineEngine.MaxRunRows.toLong
+      result.toOption.get.sourceRowCount shouldBe SourceReadLimits.DefaultRowCap.toLong
       // Live-result parity with the persisted assertions below -- the boundary must read the
       // same both ways.
       result.toOption.get.sourceTruncated shouldBe false
@@ -2214,7 +2214,7 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
 
     "the unknown-total branch says the total is not known and names no total figure" in {
       val notice = PipelineRunService.composeTruncationNotice(
-        Vector(TruncatedRead("db", 1000L, None)), cap = 1000
+        Vector(TruncatedRead("db", 1000L, None, None, SourceReadLimits.DefaultRowCap))
       )
       notice shouldBe defined
       notice.get should include("not known")
@@ -2227,7 +2227,7 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
 
     "the known-total branch names both the read count and the available total" in {
       val notice = PipelineRunService.composeTruncationNotice(
-        Vector(TruncatedRead("db", 1000L, Some(3303L))), cap = 1000
+        Vector(TruncatedRead("db", 1000L, Some(3303L), None, SourceReadLimits.DefaultRowCap))
       )
       notice shouldBe defined
       notice.get should include("1000")
@@ -2236,7 +2236,7 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
     }
 
     "returns None when nothing was truncated" in {
-      PipelineRunService.composeTruncationNotice(Vector.empty, cap = 1000) shouldBe None
+      PipelineRunService.composeTruncationNotice(Vector.empty) shouldBe None
     }
   }
 

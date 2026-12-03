@@ -103,7 +103,12 @@ describe("HelioApi.runPipeline truncation surfacing (HEL-861)", () => {
         "including any filter, sort, or aggregate — describe only that partial population, not the " +
         "full source.",
       truncatedReads: [
-        { dataSourceName: "Sleeper Projections 2026", rowsRead: 1000, availableRowCount: 3114 },
+        {
+          dataSourceName: "Sleeper Projections 2026",
+          rowsRead: 1000,
+          availableRowCount: 3114,
+          rowCap: 1000,
+        },
       ],
     };
     const api = new HelioApi(fakeHttp(runResult));
@@ -115,7 +120,12 @@ describe("HelioApi.runPipeline truncation surfacing (HEL-861)", () => {
     expect(outcome.primarySourceRowCount).toBe(100);
     expect(outcome.primaryAvailableRowCount).toBe(100);
     expect(outcome.truncatedReads).toEqual([
-      { dataSourceName: "Sleeper Projections 2026", rowsRead: 1000, availableRowCount: 3114 },
+      {
+        dataSourceName: "Sleeper Projections 2026",
+        rowsRead: 1000,
+        availableRowCount: 3114,
+        rowCap: 1000,
+      },
     ]);
     // The per-source entry is what actually proves loss — 3114 available strictly exceeds the
     // 1000 rows read, unlike the (deliberately still-equal) primary scalars above.

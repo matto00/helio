@@ -64,9 +64,13 @@
         "pagesFetched": {
           "type": "integer",
           "description": "HEL-1013: present only for a paged read that stopped at the row cap; the number of pages fetched. Absent for a single-request truncation."
+        },
+        "rowCap": {
+          "type": "integer",
+          "description": "HEL-1012: the row cap this read was held to: the source's own rowCap, or the default 1000. Always present; a record written before this field existed reads as 1000."
         }
       },
-      "required": ["dataSourceName", "rowsRead"],
+      "required": ["dataSourceName", "rowsRead", "rowCap"],
       "additionalProperties": false
     },
     "RunTruncationRecord": {

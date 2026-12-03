@@ -1,0 +1,32 @@
+Mutation M14h: stored maxResponseBytes check removed from the engine pre-read check
+File: backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
+--- replaced:
+checkMaxResponseBytesRange(n).map(_ => cap).left
+--- with:
+Right(cap).left
+Tests run: com.helio.services.pipelines.RowCapRunSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should return more than 1000 rows and report no truncation (R1)
+[info] - should return more than 1000 rows from a paged read (R1 paged)
+[info] - should cap at exactly 1000, truncated, reporting rowCap 1000 (R2)
+[info] - should report the override live, in the notice, and in the persisted run record (R4)
+[info] - should report the override of a truncated SECONDARY read (R4 secondary)
+[info] - should read a persisted entry written before rowCap existed as the default cap 1000 (R4 legacy)
+[info] - should list the source but fail every read naming the source and the ceiling (R3b)
+[info] - should fail every read naming the source and the field, as a stored rowCap does *** FAILED ***
+[info]   "Pipeline execution failed" did not include substring "paged-rows10" (RowCapRunSpec.scala:129)
+[info] - should let a 9 MiB body through when raised and refuse it at the default (R5)
+[info] - should refuse an opt-in read with the busy error while the only permit is held, and let a default read proceed (R6)
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order)
+[info] - should be refused with the value-budget error when it holds too many JSON values (R8)
+[info] - should admit a Sleeper-shaped document of about 14 MiB (R8)
+19:00:52.634 WARN  [paging-run-harness-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `e
+[info] - should read every row of the Sleeper-shaped document with rowCap 25000 and the body limit at the ceiling, untruncated (spec scenario)
+[info] - should leave a default-limit dense body unscanned and unaffected (R8 default)
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.RowCapRunSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 6 s, cache 93%, 27 disk cache hits, 2 onsite tasks

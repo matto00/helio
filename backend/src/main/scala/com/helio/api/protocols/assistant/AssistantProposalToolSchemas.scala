@@ -1,5 +1,6 @@
 package com.helio.api.protocols.assistant
 
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.{OutputKind, PipelineStepKind}
 import com.helio.domain.panels.{ChartTypes, OutputBindingSpec}
 import com.helio.domain.patchsets.PatchSetTargetKinds
@@ -203,7 +204,7 @@ private[protocols] trait AssistantProposalToolSchemas {
         "type" -> JsString("object"),
         "description" -> JsString(
           "Inline-source branch — the per-kind config payload selected by type: rest_api " +
-            "{connectorId, endpoint?, method?, queryParams?, headers?, pagination?, rateLimit?} (pagination is the " +
+            s"{connectorId, endpoint?, method?, queryParams?, headers?, pagination?, rateLimit?, rowCap?, maxResponseBytes?} (rowCap 1..${SourceReadLimits.RowCapCeiling} raises the default run row cap, maxResponseBytes up to ${SourceReadLimits.MaxResponseBytesCeiling} bytes raises the default body limit; pagination is the " +
             "REST source's paging config, e.g. {\"style\":\"page\",\"pageSize\":100}; omit it for an unpaged API; rateLimit is {maxRetries?, maxWaitSeconds?, retryOn503?, minIntervalMs?}, a 429 retry and optional request throttle, omit it for the defaults; " +
             "connectorId must reference an " +
             "already-created Connector; auth lives on the Connector, never here — a bare 'url' legacy " +
@@ -216,7 +217,7 @@ private[protocols] trait AssistantProposalToolSchemas {
             "actual key value — you are never given a key to leak, and the review UI renders this " +
             "string as display-only instructions, never as a value that can flow anywhere near the " +
             "credential itself; " +
-            "sql {dialect, host, port, database, user, password, query}; " +
+            "sql {dialect, host, port, database, user, password, query, rowCap?}; " +
             "static {columns, rows}."
         )
       ),
@@ -582,11 +583,11 @@ private[protocols] trait AssistantProposalToolSchemas {
         "type" -> JsString("object"),
         "description" -> JsString(
           "The per-kind config payload selected by type: rest_api {connectorId, endpoint?, method?, " +
-            "queryParams?, headers?, pagination?, rateLimit?} (connectorId must reference an already-created Connector; " +
+            "queryParams?, headers?, pagination?, rateLimit?, rowCap?, maxResponseBytes?} (connectorId must reference an already-created Connector; " +
             "auth lives on the Connector, never here); " +
-            "sql {dialect, host, port, database, user, password, query}. Must be the EXACT config " +
+            "sql {dialect, host, port, database, user, password, query, rowCap?}. Must be the EXACT config " +
             "you intend to pass to propose_pipeline/propose_combined's inline source, pagination " +
-            "and rateLimit included — verification is by exact equality."
+            "and rateLimit, rowCap and maxResponseBytes included — verification is by exact equality."
         )
       )
     ),
@@ -605,7 +606,6 @@ private[protocols] trait AssistantProposalToolSchemas {
         "or an inline csv/static source.",
     inputSchema = TestConnectionSchema
   )
-
 
   val proposeDashboardTool: ClaudeTool = ClaudeTool(
     name = "propose_dashboard",

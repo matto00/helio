@@ -55,8 +55,8 @@ export interface CreatePipelineSourceInput {
    *  `name` when omitted. */
   name?: string;
   /** Inline-source branch -- the per-`type` config payload: rest_api -> {connectorId, endpoint?,
-   *  method?, queryParams?, headers?, body?, bodyContentType?, rootSelector?, pagination?, rateLimit?}; sql -> {dialect,
-   *  host, port, database, user, password, query}; static -> {columns, rows}. */
+   *  method?, queryParams?, headers?, body?, bodyContentType?, rootSelector?, pagination?, rateLimit?, rowCap?, maxResponseBytes?}; sql -> {dialect,
+   *  host, port, database, user, password, query, rowCap?}; static -> {columns, rows}. */
   config?: Record<string, unknown>;
 }
 
@@ -97,6 +97,8 @@ async function resolveSource(
         rootSelector: config.rootSelector as string | undefined,
         pagination: config.pagination as RestPaginationInput | undefined,
         rateLimit: config.rateLimit as RestRateLimitInput | undefined,
+        rowCap: config.rowCap as number | undefined,
+        maxResponseBytes: config.maxResponseBytes as number | undefined,
       });
       return { sourceDataSourceId: result.source.id, createdSourceId: result.source.id };
     }
@@ -110,6 +112,7 @@ async function resolveSource(
         user: config.user as string,
         password: config.password as string,
         query: config.query as string,
+        rowCap: config.rowCap as number | undefined,
       });
       return { sourceDataSourceId: result.source.id, createdSourceId: result.source.id };
     }

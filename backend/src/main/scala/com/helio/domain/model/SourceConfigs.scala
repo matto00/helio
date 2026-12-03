@@ -1,0 +1,96 @@
+package com.helio.domain.model
+
+import com.helio.domain.connectors.{RestPagination, RestRateLimit}
+import org.apache.pekko.http.scaladsl.model.{ContentType, ContentTypes}
+
+/** The REST and SQL source configs, moved out of `model.scala` unchanged (HEL-1012 D8) so that file does not grow. */
+final case class SqlSourceConfig(
+    dialect: String,
+    host: String,
+    port: Int,
+    database: String,
+    user: String,
+    password: String,
+    query: String,
+    // HEL-1012: per-source row cap; `None` is `SourceReadLimits.DefaultRowCap`. Range-checked at write and again at read time, never clamped.
+    rowCap: Option[Int] = None
+)
+
+
+/** HEL-822: `RestApiConfig` no longer carries a host or credential — both live on the
+ *  referenced Connector (`connectorId`). `auth` is removed entirely (not defaulted, not
+ *  left as a vestigial `Option`) so "no credential remains on the source" is enforced by
+ *  the type itself. `endpoint` is joined onto the Connector's `baseUrl` at fetch time
+ *  (`RestApiConnectorDriver.buildRequest`, design.md Decision 3) via a normalizing join.
+ *  `headers` here are source-level and merge OVER the Connector's config-level defaults —
+ *  source wins on key collision (design.md Decision 4). `body` is a structural placeholder
+ *  for HEL-826 — carried through wire<->domain but not given request-body-shaping semantics
+ *  by this ticket. `parameters` (HEL-823) holds source-level static template values resolved
+ *  against `{{name}}` placeholders in `endpoint`/`queryParams`/`headers`/`body` by
+ *  `TemplateInterpolator`; never merged with the Connector's decrypted credential
+ *  (design.md Decision 4). NOT secret storage — stored as plaintext in `data_sources.config`
+ *  JSONB and echoed back unredacted on read (`RestApiConfigPayload.hasSecrets` declares no
+ *  secret fields); credentials belong on the Connector, never in `parameters`. */
+final case class RestApiConfig(
+    connectorId: String,
+    endpoint: String = "",
+    method: String = "GET",
+    queryParams: QueryParams = QueryParams.empty,
+    headers: Map[String, String] = Map.empty,
+    body: Option[String] = None,
+    bodyContentType: Option[String] = None,
+    rootSelector: Option[String] = None,
+    parameters: Map[String, String] = Map.empty,
+    // HEL-1013: how the source pages; `None` is today's single request.
+    pagination: Option[RestPagination] = None,
+    // HEL-597: how an engine read copes with a rate-limited API; `None` is the defaults (retry a 429, no throttle).
+    rateLimit: Option[RestRateLimit] = None,
+    // HEL-1012: per-source row cap and 2xx body limit; `None` is `SourceReadLimits.DefaultRowCap` and the server default. Range-checked at write and at read time.
+    rowCap: Option[Int] = None,
+    maxResponseBytes: Option[Long] = None
+)
+
+object RestApiConfig {
+
+  /** HEL-826 design.md Decision 3 — the safety guard for a body on a safe HTTP method.
+   *  Called ONLY at the two request-issuing choke points (`buildResolvedRequest`,
+   *  `buildEphemeralRequest`), plus belt-and-braces at create-time in `SourceService` —
+   *  NEVER from `RestApiConfigPayload.toDomain`/`decodeRest` (decode-is-total invariant). */
+  def rejectBodyOnSafeMethod(method: String, body: Option[String]): Either[String, Unit] =
+    if (body.isDefined && Set("GET", "HEAD").contains(method.toUpperCase)) {
+      Left(s"A request body cannot be sent with a $method request")
+    } else {
+      Right(())
+    }
+
+  /** HEL-826 design.md Decision 2/3 — the single place `bodyContentType` is parsed.
+   *  Defaults to `application/json` when unset; an unparseable explicit value is a `Left`.
+   *  Called ONLY at the two request-issuing choke points, never from `toDomain`. */
+  def parseBodyContentType(bodyContentType: Option[String]): Either[String, ContentType] =
+    bodyContentType match {
+      case None      => Right(ContentTypes.`application/json`)
+      case Some(raw) =>
+        ContentType.parse(raw) match {
+          case Right(ct)   => Right(ct)
+          case Left(errors) =>
+            Left(s"Invalid bodyContentType '$raw': ${errors.map(_.summary).mkString(", ")}")
+        }
+    }
+}
+
+/** HEL-822 design.md Decision 1c: a distinct, never-persisted carrier for a bare-`url`
+ *  `infer`/`test` (or inline pipeline-proposal) request — used only as the in-memory
+ *  argument to `RestApiConnectorDriver.fetchEphemeral`/`inferSchemaEphemeral`/
+ *  `testConnectionEphemeral`. Never implements or extends `RestApiConfig`, never
+ *  round-trips through `DataSourceConfigCodec`, never reachable from `ConnectorRepository`/
+ *  `DataSourceRepository`. */
+final case class EphemeralRestConfig(
+    url: String,
+    method: String = "GET",
+    headers: Map[String, String] = Map.empty,
+    body: Option[String] = None,
+    bodyContentType: Option[String] = None,
+    rootSelector: Option[String] = None,
+    // HEL-1012: the validated per-source 2xx body limit of an infer/test/preview request.
+    maxResponseBytes: Option[Long] = None
+)

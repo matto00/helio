@@ -1,0 +1,29 @@
+Mutation M14f: fetchExtract extracts AFTER the permit is released (M11 variant for preview)
+File: backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+--- replaced:
+    limited(config) { limit =>
+      fetchOverride.fold(fetchFirstPage(config, resolveContext, limit).map(_.map(_.json)))(fn => fn(config)).map(_.flatMap(extract))
+    }
+--- with:
+    limited(config) { limit =>
+      fetchOverride.fold(fetchFirstPage(config, resolveContext, limit).map(_.map(_.json)))(fn => fn(config))
+    }.map(_.flatMap(extract))
+Tests run: com.helio.services.sources.RowCapReadPathsSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should read a 9 MiB body when opted in and refuse it at the default
+[info] - should fail with the busy error while the only permit is held
+[info] - should extract its head of rows inside the permit: ACQUIRED, the request, EXTRACT, then RELEASED *** FAILED ***
+[info]   Vector("ACQUIRED", "/body9mib", "RELEASED", "EXTRACT") was not equal to Vector("ACQUIRED", "/body9mib", "EXTRACT", "RELEASED") (RowCapReadPathsSpec.scala:68)
+[info] - should infer a 9 MiB body when opted in and refuse it at the default (inferSchema)
+[info] - should dry-run the schema of an inline root over a 9 MiB body when opted in (inferSchemaForConnector)
+[info] - should test the connection to a 9 MiB body when opted in
+19:00:18.067 WARN  [paging-run-harness-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `e
+[info] - should admit a 9 MiB body when opted in and refuse it at the default
+[info] - should fail with the busy error while the only permit is held
+[info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapReadPathsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 6 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,0 +1,32 @@
+grep -rnw 1000 backend/src/main/scala (run on the final tree), then each hit explained
+backend/src/main/scala/com/helio/services/patchsets/RefinementEditShape.scala:181:      "frameSize 1..1000 and frameUnit rows|days):\n" + WindowStepExample
+backend/src/main/scala/com/helio/services/pipelines/draftpreview/DraftPreviewLimits.scala:21:  val MaxResponseRows: Int = 1000
+backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala:163:  /** Rows returned, at most (owner ruling D, `head-1000-manual-refresh`). Its own constan
+backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala:164:  val SampleMax: Int = 1000
+backend/src/main/scala/com/helio/domain/steps/WindowStep.scala:24: *  positive `Int`). `frameSize` (1..1000) and `frameUnit` (`rows`, the default,
+backend/src/main/scala/com/helio/domain/steps/WindowStep.scala:119:  val MaxFrameSize: Int = 1000
+backend/src/main/scala/com/helio/domain/history/PayloadHistoryConfig.scala:38:  val DefaultMaxRows: Int  = 1000
+backend/src/main/scala/com/helio/domain/connectors/RestRetry.scala:83:    if (millis % 1000 == 0) s"${millis / 1000} s" else "%.1f s".formatLocal(Locale.ROOT, millis / 10
+backend/src/main/scala/com/helio/infrastructure/storage/GcsFileSystem.scala:48:  def list(prefix: String, cursor: Option[String] = None, pageSize: Int = 1000): Future[Lis
+backend/src/main/scala/com/helio/domain/connectors/RestPagedFetch.scala:40:    if (totalTimeout.toMillis % 1000 == 0) s"${totalTimeout.toSeconds} s" else s"${totalTimeout
+backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala:11:  /** The row cap of a REST or SQL source that sets none: exactly 1000 (HEL-861 / HEL-1012). */
+backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala:12:  val DefaultRowCap: Int = 1000
+backend/src/main/scala/com/helio/infrastructure/storage/LocalFileSystem.scala:93:  def list(prefix: String, cursor: Option[String] = None, pageSize: Int = 1000): Future[L
+backend/src/main/scala/com/helio/infrastructure/storage/FileSystem.scala:12:  def list(prefix: String, cursor: Option[String] = None, pageSize: Int = 1000): Future[ListPa
+backend/src/main/scala/com/helio/api/routes/pipelines/PipelineRunNotifyBus.scala:227:            val notifications = conn.asInstanceOf[PGConnection].getNotifications(1000
+
+Row-cap definition: ONLY backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala:12 (`DefaultRowCap`). No call site holds a row-cap 1000: the engine, PipelineRunSupport, PipelineRunQueries (legacy default), CreateSourceEnvelope and the notice read SourceReadLimits.
+The old name InProcessPipelineEngine.MaxRunRows is deleted: `grep -rn MaxRunRows backend/src` (below) finds only a prose comment in PipelineRunServiceSpec, no code.
+
+Pre-existing, separately owned 1000s (unchanged by this change):
+- RefinementEditShape.scala:181          prose in a model prompt (window frameSize 1..1000)
+- DraftPreviewLimits.scala:21            MaxResponseRows of the draft preview (HEL-1630)
+- SourceSampleService.scala:164          SampleMax, the sample route's own head size (its doc comment no longer claims equality with the run cap)
+- WindowStep.scala:119                   MaxFrameSize of the window step
+- RestRetry.scala:83, RestPagedFetch.scala:40   millisecond-to-second conversions
+- GcsFileSystem.scala:48, LocalFileSystem.scala:93, FileSystem.scala:12   storage list pageSize
+- PayloadHistoryConfig.scala:38          DefaultMaxRows of history payloads (HEL-1276)
+- PipelineRunNotifyBus.scala:227         getNotifications(1000)
+
+grep -rn MaxRunRows backend/src (final tree):
+backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSpec.scala:68:  // .MaxRunRows` rows -- the true at-cap boundary the no-false-positives acceptance criterion

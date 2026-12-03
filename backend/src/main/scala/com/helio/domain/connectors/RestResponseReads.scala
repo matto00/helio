@@ -28,11 +28,10 @@ object RestResponseReads {
       .readBodyPrefix(response.entity.dataBytes, RemoteErrorText.MaxBodyBytes, 30.seconds)
       .map(prefix => RemoteErrorText.cap(s"HTTP $code: ${prefix.utf8String}"))
 
-  /** HEL-1877: a connection test needs only the status of a 2xx, but a body over the 2xx limit (or slower than 30 s)
+  /** HEL-1877: a connection test needs only the status of a 2xx, but a body over the 2xx limit, the source's own `maxResponseBytes` or the server default (or slower than 30 s)
    *  still reports `Request failed`, as `toStrict` did. The body is counted, never held; a declared Content-Length over
    *  the limit fails at once and the entity is cancelled (releasing the connection) without being read. */
-  def countWithinLimit(entity: ResponseEntity)(implicit system: ActorSystem[_], mat: Materializer, ec: ExecutionContext): Future[Unit] = {
-    val limit = maxStrictBytes(system)
+  def countWithinLimit(entity: ResponseEntity, limit: Long)(implicit mat: Materializer, ec: ExecutionContext): Future[Unit] = {
     entity.contentLengthOption match {
       case Some(length) if length > limit =>
         entity.dataBytes.runWith(Sink.cancelled)

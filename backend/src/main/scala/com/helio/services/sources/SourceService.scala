@@ -81,11 +81,10 @@ final class SourceService(
    *  dry run runs the SAME function `createSql` calls. Disallowed/Invalid are fatal, Unresolvable is tolerated (HEL-952
    *  design.md Decision 3); the connect-time guard remains the actual security boundary. */
   private[services] def validateSqlCreate(request: SqlCreateSourceRequest): Either[ServiceError, SqlSourceConfig] = {
-    val sqlConfig = SqlSourceConfigPayload.toDomain(request.config)
-    ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig))
+    SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(sqlConfig =>
+      ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)).map(_ => sqlConfig))
       .left.map(ServiceError.BadRequest(_))
-      .flatMap(_ => SqlConnectorDriver.checkConfigEgress(sqlConfig, sqlResolveHost, sqlIsBlocked, failOnUnresolvable = false).left.map(ServiceError.BadRequest(_)))
-      .map(_ => sqlConfig)
+      .flatMap(sqlConfig => SqlConnectorDriver.checkConfigEgress(sqlConfig, sqlResolveHost, sqlIsBlocked, failOnUnresolvable = false).left.map(ServiceError.BadRequest(_)).map(_ => sqlConfig))
   }
 
   def createSql(request: SqlCreateSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
@@ -155,7 +154,7 @@ final class SourceService(
             RestApiConfig.rejectBodyOnSafeMethod(request.config.method.getOrElse("GET"), request.config.body)
               .flatMap(_ => RestApiConfigPayload.validateTuning(request.config)) match {
               case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-              case Right((pagination, rateLimit)) =>
+              case Right((pagination, rateLimit, rowCap, maxResponseBytes)) =>
                 val (baseUrl, endpoint, urlQueryParams) = RestSourceConnectorMigration.splitUrl(url)
                 // HEL-844 design.md D6a: the pairs `splitUrl` pulled off the bare URL's own query string are carried
                 // through (concatenated with any explicit `request.config.queryParams`).
@@ -173,7 +172,9 @@ final class SourceService(
                   // HEL-983: the caller-supplied HEL-823 template values must reach the persisted source.
                   parameters      = request.config.parameters.getOrElse(Map.empty),
                   pagination      = pagination,
-                  rateLimit       = rateLimit
+                  rateLimit       = rateLimit,
+                  rowCap          = rowCap,
+                  maxResponseBytes = maxResponseBytes
                 )
                 Future.successful(Right(SourceService.RestCreatePlan(restConfig, implicitBaseUrl = Some(baseUrl))))
             }
@@ -316,10 +317,9 @@ final class SourceService(
 
 
   def inferSql(request: SqlInferRequest): Future[Either[ServiceError, InferredSchemaResponse]] = {
-    val sqlConfig = SqlSourceConfigPayload.toDomain(request.config)
-    ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)) match {
+    SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(c => ReadOnlySqlGuard.check(c.query, c.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(c)).map(_ => c)) match {
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-      case Right(_) =>
+      case Right(sqlConfig) =>
         SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map {
           case Left(err)     => Left(ServiceError.BadGateway(err))
           case Right(schema) => Right(toInferredSchema(schema))
@@ -362,10 +362,9 @@ final class SourceService(
 
 
   def testSql(request: SqlInferRequest): Future[Either[ServiceError, TestConnectionResponse]] = {
-    val sqlConfig = SqlSourceConfigPayload.toDomain(request.config)
-    ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)) match {
+    SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(c => ReadOnlySqlGuard.check(c.query, c.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(c)).map(_ => c)) match {
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-      case Right(_)  => ConnectionTest.run(SqlConnectorDriver, sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map(Right(_))
+      case Right(sqlConfig) => ConnectionTest.run(SqlConnectorDriver, sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map(Right(_))
     }
   }
 
@@ -468,40 +467,23 @@ final class SourceService(
     }
 
   private def previewRest(source: RestSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
-    connector.fetch(source.config, ConnectorResolveContext.Owned(user)).map {
-      case Left(err) =>
-        // HEL-311: `err` is already a generic, curated category message
-        // (RestApiConnectorDriver logs the raw cause server-side) — pass through
-        // as-is rather than double-wrapping with a redundant prefix.
-        Left(ServiceError.BadGateway(err))
-      case Right(json) =>
-        // HEL-599 design.md D5: this is the 4th `toRows` call site — a broken `rootSelector`
-        // must surface here too, reusing the existing HEL-311 `BadGateway` pass-through rather
-        // than a new error channel (this is the surface a user configuring a selector actually
-        // looks at, so a silent empty success here is exactly the bug being fixed).
-        connector.toRowsEither(json, source.config.rootSelector) match {
-          case Left(err) => Left(ServiceError.BadGateway(err))
-          case Right(jsRows) =>
-            // design.md D6: preview stays in `JsValue` space (never routes through
-            // `jsRowToRow`), so it needs its own flatten to keep it in agreement with the
-            // advertised schema and the executed rows — otherwise this fix would create a
-            // *new* three-way divergence on a user-facing surface. Non-object rows (a bare
-            // scalar/array REST root) pass through unchanged, same as `jsRowToRow`'s fallback.
-            //
-            // HEL-1015 design D1/D6: classify over the FULL `jsRows` batch and only THEN
-            // `take(10)` for display -- ordering, not logic. Classifying over the 10 displayed
-            // rows would re-create the three-way divergence this comment already warns about,
-            // because inference (`SchemaInferenceEngine`) always classifies over the full batch.
-            val mapPaths = JsonFlattener.detectMapPaths(jsRows.collect { case o: JsObject => o })
-            val normalizedRows: Vector[JsValue] = jsRows.take(10).map {
-              case obj: JsObject => JsonFlattener.flattenJsObject(obj, mapPaths)
-              case other         => other
-            }
-            // HEL-904: companion-type computed fields are retired (ticket.md item 8).
-            Right(PreviewSourceResponse(normalizedRows, Vector.empty))
-        }
+    // HEL-1012 D5: the head of rows is extracted INSIDE the large-read permit (`fetchExtract`), so the full body and parsed document are
+    // released only once the 10 displayed rows exist. HEL-311: a `Left` is already a curated category message, passed through as-is.
+    connector.fetchExtract(source.config, ConnectorResolveContext.Owned(user))(json => connector.toRowsEither(json, source.config.rootSelector).map(previewHead)).map {
+      case Left(err)   => Left(ServiceError.BadGateway(err))
+      case Right(rows) => Right(PreviewSourceResponse(rows, Vector.empty))
     }
 
+  /** HEL-599 D5 / HEL-1015 D1/D6: the 10 displayed rows, flattened over the classification of the FULL batch (classifying only the displayed rows
+   *  would re-create the three-way divergence with inference, which always classifies over the full batch). A broken `rootSelector` is a `Left`
+   *  upstream. Non-object rows pass through unchanged, as in `jsRowToRow`. */
+  private def previewHead(jsRows: Vector[JsValue]): Vector[JsValue] = {
+    val mapPaths = JsonFlattener.detectMapPaths(jsRows.collect { case o: JsObject => o })
+    jsRows.take(10).map {
+      case obj: JsObject => JsonFlattener.flattenJsObject(obj, mapPaths)
+      case other         => other
+    }
+  }
 
   /** HEL-904 (design.md line 92): writes the re-inferred schema straight onto the source's own
    *  `inferred_schema` column via `DataSourceRepository.upsertInferredSchema` — there is no

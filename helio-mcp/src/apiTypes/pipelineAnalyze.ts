@@ -154,5 +154,7 @@ export interface RunResultResponse {
     availableRowCount?: number;
     /** HEL-1013: present only for a paged read that stopped at the row cap; the pages fetched. */
     pagesFetched?: number;
+    /** HEL-1012: the row cap this read was held to (the source's `rowCap`, else the default 1000). */
+    rowCap: number;
   }[];
 }

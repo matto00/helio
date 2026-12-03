@@ -1,0 +1,26 @@
+Mutation M17: propose-time bare-url root: the shared ephemeral builder drops maxResponseBytes (RestEphemeral.build, used by PipelineProposalAnalyze and bare-url infer/test)
+File: backend/src/main/scala/com/helio/services/sources/RestEphemeral.scala
+--- replaced:
+maxResponseBytes = RestApiConfigPayload.validateLimits(payload).toOption.flatMap(_._2)
+--- with:
+maxResponseBytes = None
+Tests run: com.helio.services.sources.RowCapReadPathsSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should read a 9 MiB body when opted in and refuse it at the default
+[info] - should fail with the busy error while the only permit is held
+[info] - should extract its head of rows inside the permit: ACQUIRED, the request, EXTRACT, then RELEASED
+[info] - should infer a 9 MiB body when opted in and refuse it at the default (inferSchema)
+[info] - should dry-run the schema of an inline root over a 9 MiB body when opted in (inferSchemaForConnector)
+[info] - should test the connection to a 9 MiB body when opted in
+[info] - should admit a 9 MiB body when opted in and refuse it at the default *** FAILED ***
+[info]   false was not equal to true (RowCapReadPathsSpec.scala:92)
+21:12:54.161 WARN  [paging-run-harness-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `e
+[info] - should fail with the busy error while the only permit is held *** FAILED ***
+[info]   "Request failed" did not include substring "Server busy with other large REST reads" (RowCapReadPathsSpec.scala:99)
+[info] Tests: succeeded 6, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapReadPathsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 5 s, cache 93%, 27 disk cache hits, 2 onsite tasks

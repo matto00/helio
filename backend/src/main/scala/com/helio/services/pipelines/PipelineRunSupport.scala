@@ -3,7 +3,7 @@ package com.helio.services.pipelines
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.TruncatedReadResponse
 import com.helio.domain.model.{DataSource, DataSourceId, PagingStopFact, Pipeline, PipelineId, TruncatedRead, TruncationSink}
-import com.helio.domain.engine.{InProcessPipelineEngine, SourceReadStats, StepExecutionException}
+import com.helio.domain.engine.{SourceReadLimitException, SourceReadStats, StepExecutionException}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import org.slf4j.LoggerFactory
@@ -36,6 +36,7 @@ private[pipelines] final class PipelineRunSupport(
     case see: StepExecutionException if see.isStepConfigError =>
       ServiceError.StepConfigInvalid(see.stepId, see.stepKind, see.reason, see.getMessage)
     case see: StepExecutionException => ServiceError.UnprocessableEntity(see.getMessage)
+    case limit: SourceReadLimitException => ServiceError.UnprocessableEntity(limit.getMessage)
     case _                           => ServiceError.UnprocessableEntity("Pipeline execution failed")
   }
 
@@ -52,7 +53,7 @@ private[pipelines] final class PipelineRunSupport(
       sink: TruncationSink
   ): (Boolean, Option[Long], Option[String], Vector[TruncatedReadResponse]) = {
     val primaryRead =
-      if (primaryStats.truncated) Vector(TruncatedRead(primaryName, primaryRowsRead, primaryStats.availableRowCount, primaryStats.pagesFetched))
+      if (primaryStats.truncated) Vector(TruncatedRead(primaryName, primaryRowsRead, primaryStats.availableRowCount, primaryStats.pagesFetched, primaryStats.rowCap))
       else Vector.empty
     // Task 3.1a dedupe MUST be order-preserving, primary first — `groupBy(...).values` returns
     // hash-ordered results, which would let a multi-source notice name its sources in a different
@@ -60,12 +61,12 @@ private[pipelines] final class PipelineRunSupport(
     val allReads = (primaryRead ++ sink.reads).foldLeft(Vector.empty[TruncatedRead]) { (acc, read) =>
       if (acc.exists(_.dataSourceName == read.dataSourceName)) acc else acc :+ read
     }
-    val notice = PipelineRunService.composeTruncationNotice(allReads, InProcessPipelineEngine.MaxRunRows)
+    val notice = PipelineRunService.composeTruncationNotice(allReads)
     (
       allReads.nonEmpty,
       primaryStats.availableRowCount,
       notice,
-      allReads.map(r => TruncatedReadResponse(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched))
+      allReads.map(r => TruncatedReadResponse(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap))
     )
   }
 
@@ -98,7 +99,7 @@ private[pipelines] final class PipelineRunSupport(
             "dataSourceName"    -> JsString(r.dataSourceName),
             "rowsRead"          -> JsNumber(r.rowsRead),
             "availableRowCount" -> r.availableRowCount.map(JsNumber(_)).getOrElse(JsNull)
-          ) ++ r.pagesFetched.map(n => "pagesFetched" -> (JsNumber(n): JsValue))
+          ) ++ r.pagesFetched.map(n => "pagesFetched" -> (JsNumber(n): JsValue)) + ("rowCap" -> JsNumber(r.rowCap))
         )
       })
     ).compactPrint

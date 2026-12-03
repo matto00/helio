@@ -1,0 +1,36 @@
+Mutation M6: large-read permit never acquired
+File: backend/src/main/scala/com/helio/domain/connectors/LargeReadGate.scala
+--- replaced:
+    if (limit <= systemDefault) run(read)
+--- with:
+    if (true) run(read)
+Tests run: com.helio.services.pipelines.RowCapRunSpec com.helio.domain.connectors.LargeReadGateSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should run a read at or below the system default without a permit, even with every permit held
+[info] - should fail a large read with the busy error after the wait while the only permit is held *** FAILED ***
+[info]   Right(1) was not equal to Left("Server busy with other large REST reads; try again shortly") (LargeReadGateSpec.scala:32)
+[info] - should release exactly once on success, failure and a thrown read
+[info] - should hand a freed permit to a waiting read *** FAILED ***
+[info]   true was not equal to false (LargeReadGateSpec.scala:49)
+[info] - should return more than 1000 rows and report no truncation (R1)
+[info] - should return more than 1000 rows from a paged read (R1 paged)
+[info] - should cap at exactly 1000, truncated, reporting rowCap 1000 (R2)
+[info] - should report the override live, in the notice, and in the persisted run record (R4)
+[info] - should report the override of a truncated SECONDARY read (R4 secondary)
+[info] - should read a persisted entry written before rowCap existed as the default cap 1000 (R4 legacy)
+[info] - should list the source but fail every read naming the source and the ceiling (R3b)
+[info] - should let a 9 MiB body through when raised and refuse it at the default (R5)
+[info] - should refuse an opt-in read with the busy error while the only permit is held, and let a default read proceed (R6) *** FAILED ***
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order)
+[info] - should be refused with the value-budget error when it holds too many JSON values (R8)
+[info] - should admit a Sleeper-shaped document of about 14 MiB (R8)
+[info] - should leave a default-limit dense body unscanned and unaffected (R8 default)
+17:39:17.459 WARN  [paging-run-harness-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `e
+[info] Tests: succeeded 14, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.RowCapRunSpec
+[error] 	com.helio.domain.connectors.LargeReadGateSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 8 s, cache 93%, 27 disk cache hits, 2 onsite tasks

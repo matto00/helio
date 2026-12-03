@@ -1,0 +1,20 @@
+Mutation M8c: write path skips validation: a proposal REST root skips validateLimits
+File: backend/src/main/scala/com/helio/services/pipelines/ProposalRateLimit.scala
+--- replaced:
+.flatMap(_ => RestApiConfigPayload.validateLimits(payload))
+--- with:
+
+Tests run: com.helio.services.sources.RowCapWritePathsSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should refuse a bad rowCap or maxResponseBytes on a connectorId config and on a bare url config
+[info] - should refuse a bad rowCap on create (validateSqlCreate), infer and test
+[info] - should refuse a bad limit on a connectorId config and on a bare url config
+[info] - should refuse a bad limit, addressed like a bad rateLimit *** FAILED ***
+[info]   "" did not include substring "roots[0].config" (RowCapWritePathsSpec.scala:79)
+[info] Tests: succeeded 3, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapWritePathsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

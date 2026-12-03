@@ -1,0 +1,22 @@
+Mutation M8a: write path skips validation: validateSqlCreate decodes unchecked
+File: backend/src/main/scala/com/helio/services/sources/SourceService.scala
+--- replaced:
+SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(sqlConfig =>
+      ReadOnlySqlGuard
+--- with:
+Right(SqlSourceConfigPayload.toDomain(request.config)).flatMap(sqlConfig =>
+      ReadOnlySqlGuard
+Tests run: com.helio.services.sources.RowCapWritePathsSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should refuse a bad rowCap or maxResponseBytes on a connectorId config and on a bare url config
+[info] - should refuse a bad rowCap on create (validateSqlCreate), infer and test *** FAILED ***
+[info]   "Unsupported SQL dialect 'postgres': supported dialects are postgresql, mysql" did not include substring "rowCap" (RowCapWritePathsSpec.scala:38)
+[info] - should refuse a bad limit on a connectorId config and on a bare url config
+[info] - should refuse a bad limit, addressed like a bad rateLimit
+[info] Tests: succeeded 3, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapWritePathsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

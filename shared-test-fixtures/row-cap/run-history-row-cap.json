@@ -1,0 +1,29 @@
+{
+  "completedAt": "2026-01-01T00:00:00Z",
+  "rowCount": 1200,
+  "id": "{{RUN_1}}",
+  "assertions": {
+    "errorFailed": 0,
+    "failures": [],
+    "passed": 0,
+    "warnFailed": 0
+  },
+  "status": "succeeded",
+  "startedAt": "2026-01-01T00:00:00Z",
+  "triggerSource": "manual",
+  "truncation": {
+    "pagingStops": [],
+    "truncated": true,
+    "notice": "Source \"paged-rows1500\" truncated: this run read the first 1200 rows returned, out of 1500 available, because of the 1200-row run cap. Results computed from this run — including any filter, sort, or aggregate — describe only that partial population, not the full source.",
+    "reads": [
+      {
+        "availableRowCount": 1500,
+        "dataSourceName": "paged-rows1500",
+        "rowCap": 1200,
+        "rowsRead": 1200
+      }
+    ],
+    "primaryAvailableRowCount": 1500
+  },
+  "pipelineId": "{{PIPELINE_1}}"
+}

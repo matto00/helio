@@ -219,6 +219,18 @@
             "rootSelector": { "type": "string" },
             "pagination": { "$ref": "#/$defs/RestPagination" },
             "rateLimit": { "$ref": "#/$defs/RestRateLimit" },
+            "rowCap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25000,
+              "description": "HEL-1012: this source's row cap for a pipeline run; absent means the default 1000. Over 25000 or not an integer is a 400, never clamped."
+            },
+            "maxResponseBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16777216,
+              "description": "HEL-1012: this source's 2xx response body limit in bytes; absent means the server default (8 MiB). Over 16777216 is a 400, never clamped. A value above the default also bounds the body by a JSON value count (see the source-read-limits spec)."
+            },
             "parameters": { "type": "object", "additionalProperties": { "type": "string" } }
           },
           "additionalProperties": false
@@ -262,7 +274,13 @@
             "database": { "type": "string" },
             "user": { "type": "string" },
             "password": { "type": "string" },
-            "query": { "type": "string" }
+            "query": { "type": "string" },
+            "rowCap": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25000,
+              "description": "HEL-1012: this source's row cap for a pipeline run; absent means the default 1000. Over 25000 or not an integer is a 400, never clamped."
+            }
           },
           "additionalProperties": false
         },

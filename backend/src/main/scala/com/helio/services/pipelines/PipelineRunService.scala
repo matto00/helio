@@ -343,7 +343,8 @@ object PipelineRunService {
       "that partial population, not the full source."
 
   /** One truncated source's clause, per design.md Decision 4's exact wording (both branches). */
-  private def truncationReadClause(read: TruncatedRead, cap: Int): String =
+  private def truncationReadClause(read: TruncatedRead): String = {
+    val cap = read.rowCap
     (read.availableRowCount, read.pagesFetched) match {
       case (None, Some(pages)) =>
         s"""Source "${read.dataSourceName}" truncated: this run read the first ${read.rowsRead} """ +
@@ -355,15 +356,16 @@ object PipelineRunService {
         s"""Source "${read.dataSourceName}" truncated: this run read the first ${read.rowsRead} """ +
           s"""rows returned because of the $cap-row run cap, and more rows exist (the total is not known)."""
     }
+  }
 
   /** HEL-861 (design D4/task 3.2): the ONE server-side notice composer, so the API, MCP, and UI
    *  surfaces all read the identical, already-correct sentence rather than each composing their
    *  own wording that could drift. `None` when nothing was truncated. When more than one source
    *  was truncated, each is named with its own read/available counts, followed once by the
    *  shared consequence sentence. */
-  def composeTruncationNotice(reads: Vector[TruncatedRead], cap: Int): Option[String] =
+  def composeTruncationNotice(reads: Vector[TruncatedRead]): Option[String] =
     if (reads.isEmpty) None
-    else Some((reads.map(truncationReadClause(_, cap)) :+ truncationConsequenceSentence).mkString(" "))
+    else Some((reads.map(truncationReadClause) :+ truncationConsequenceSentence).mkString(" "))
 }
 
 /** Service-side projection of a cached run's status. Translated by routes

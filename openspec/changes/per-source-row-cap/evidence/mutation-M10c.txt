@@ -1,0 +1,15 @@
+Mutation M10c: an MCP forwarder drops the field: the standalone create_sql_data_source handler omits rowCap
+File: helio-mcp/src/tools/writePipelineSteps.ts
+--- replaced:
+          query,
+          rowCap,
+        }),
+--- with:
+          query,
+        }),
+Tests run: helio-mcp/src/tools/rowCapSeam.test.ts
+RESULT: RED (mutation caught)
+--- output (filtered):
+    ✕ the standalone create_sql_data_source tool handler sends rowCap (8 ms)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 19 passed, 20 total

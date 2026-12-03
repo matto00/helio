@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceResponse, FieldOverridePayload, InferredFieldResponse, InferredSchemaResponse}
 import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema}
 import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestPagination}
-import com.helio.domain.engine.InProcessPipelineEngine
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 
 import java.net.InetAddress
@@ -67,7 +67,7 @@ object CreateSourceEnvelope {
               )
             }).toVector, pagingNotice = pagingNotice(schema))),
             fetchError   = None,
-            rowCapNotice = rowCapNotice(schema)
+            rowCapNotice = rowCapNotice(schema, SourceReadLimits.rowCap(source).getOrElse(SourceReadLimits.DefaultRowCap))
           )
         }
     }
@@ -77,19 +77,19 @@ object CreateSourceEnvelope {
     RestPagination.noticeFor(schema.looksPaged)
 
   /** HEL-861 (design D6): a forward-looking advisory composed generically from whatever the
-   *  connector's `inferSchema` measured -- reads `InProcessPipelineEngine.MaxRunRows` directly
-   *  (never a literal `1000`) so the cap can never desynchronize from the message. `None` when the
+   *  connector's `inferSchema` measured -- compares against the created source's EFFECTIVE
+   *  cap (`SourceReadLimits.rowCap`: its `rowCap` or the default, never a literal) so the cap can never desynchronize from the message. `None` when the
    *  connector couldn't measure a total (SQL) or the total is under the cap. No second fetch --
    *  this is composed purely from the already-computed `schema.observedRowCount`. */
-  private def rowCapNotice(schema: InferredSchema): Option[String] =
+  private def rowCapNotice(schema: InferredSchema, cap: Int): Option[String] =
     schema.observedRowCount.collect {
-      case count if count > InProcessPipelineEngine.MaxRunRows =>
+      case count if count > cap =>
         // HEL-861 (skeptic-final-1, non-blocking item a): "already holds" overstated a
         // point-in-time inference measurement as a standing fact -- a REST source can grow
         // or shrink between inference and any later run. "held ... when its schema was
         // inferred" says only what was actually measured.
         s"This source held $count rows when its schema was inferred, more than the " +
-          s"${InProcessPipelineEngine.MaxRunRows}-row run cap. Pipeline runs over this source " +
-          s"will be truncated to ${InProcessPipelineEngine.MaxRunRows} rows."
+          s"$cap-row run cap. Pipeline runs over this source " +
+          s"will be truncated to $cap rows."
     }
 }

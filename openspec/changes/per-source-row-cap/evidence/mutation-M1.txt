@@ -1,0 +1,54 @@
+Mutation M1: engine ignores the source's rowCap and reads the default (REST run, SQL run and the unit specs)
+File: backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala
+--- replaced:
+    configured.fold[Either[String, Int]](Right(DefaultRowCap))(n =>
+--- with:
+    Option.empty[Int].fold[Either[String, Int]](Right(DefaultRowCap))(n =>
+Tests run: com.helio.services.pipelines.RowCapRunSpec com.helio.domain.engine.SourceReadLimitsSpec com.helio.domain.engine.SqlSourceRowCapSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should return more than 1000 rows and report no truncation (R1) *** FAILED ***
+[info]   1000 was not equal to 1500 (RowCapRunSpec.scala:59)
+[info] - should return more than 1000 rows from a paged read (R1 paged) *** FAILED ***
+[info]   1000 was not equal to 1500 (RowCapRunSpec.scala:66)
+[info] - should cap at exactly 1000, truncated, reporting rowCap 1000 (R2)
+[info] - should report the override live, in the notice, and in the persisted run record (R4) *** FAILED ***
+[info]   1000 was not equal to 1200 (RowCapRunSpec.scala:84)
+[info] - should report the override of a truncated SECONDARY read (R4 secondary) *** FAILED ***
+[info]   1000 was not equal to 1200 (RowCapRunSpec.scala:96)
+[info] - should read a persisted entry written before rowCap existed as the default cap 1000 (R4 legacy)
+[info] - should list the source but fail every read naming the source and the ceiling (R3b) *** FAILED ***
+[info] - should let a 9 MiB body through when raised and refuse it at the default (R5)
+[info] - should refuse an opt-in read with the busy error while the only permit is held, and let a default read proceed (R6)
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***
+[info]   1000 was not equal to 1500 (RowCapRunSpec.scala:150)
+[info] - should be refused with the value-budget error when it holds too many JSON values (R8)
+[info] - should admit a Sleeper-shaped document of about 14 MiB (R8)
+18:04:52.090 WARN  [paging-run-harness-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `e
+[info] - should leave a default-limit dense body unscanned and unaffected (R8 default)
+[info] - should define the default cap once as 1000 and the ceiling as 25000
+[info] - should accept an integer JSON number and reject a string, a float, a boolean and a non-int
+[info] - should NOT range check (a stored 25001 parses)
+[info] - should reject outside 1..25000 naming the field and never clamp (R3)
+[info] - should reject a maxResponseBytes of 0 or over the ceiling, naming the field
+[info] - should reject every bad rowCap and maxResponseBytes with a message naming the field (R3)
+[info] - should accept and carry in-range values, and echo them back
+[info] - should range check a SQL rowCap at write (toDomainChecked) and carry it
+[info] - should decode a stored REST rowCap of 25001 as Right, keeping the value (type-only)
+[info] - should fail the READ of such a source, naming the source and the ceiling, never clamping *** FAILED ***
+[info] - should treat a stored rowCap of the wrong JSON type as a degenerate SQL config
+[info] - should decode a stored SQL rowCap of 25001 keeping the value
+[info] - should default an absent rowCap to 1000 and an absent maxResponseBytes to the system default *** FAILED ***
+[info]   Right(1000) was not equal to Right(2000) (SourceReadLimitsSpec.scala:120)
+[info] - should return more than 1000 rows with a rowCap above 1000, untruncated (R1 SQL) *** FAILED ***
+[info] - should truncate at its rowCap and report that cap *** FAILED ***
+[info] - should cap at exactly 1000 with no rowCap (R2 SQL)
+[info] - should fail the read naming the source and the ceiling for a stored rowCap over it (R3b SQL) *** FAILED ***
+[info] Tests: succeeded 19, failed 11, canceled 0, ignored 0, pending 0
+[info] *** 11 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.RowCapRunSpec
+[error] 	com.helio.domain.engine.SourceReadLimitsSpec
+[error] 	com.helio.domain.engine.SqlSourceRowCapSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 8 s, cache 93%, 27 disk cache hits, 2 onsite tasks

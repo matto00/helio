@@ -16,7 +16,11 @@ import {
   createConnectorHandler,
 } from "./connectorHandlers.js";
 import { assertExactlyOneCsvInput } from "./csvDataSourceSchema.js";
-import { createRestDataSourceSchema, REST_RATE_LIMIT_DESCRIPTION } from "./restDataSourceSchema.js";
+import {
+  createRestDataSourceSchema,
+  REST_RATE_LIMIT_DESCRIPTION,
+  REST_READ_LIMITS_DESCRIPTION,
+} from "./restDataSourceSchema.js";
 import { guarded } from "./writeResult.js";
 import { registerWriteSourceTools } from "./writeSources.js";
 import { registerWritePipelineStepTools } from "./writePipelineSteps.js";
@@ -115,7 +119,9 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
         "source reads ONE request: when the response looks paged the result carries a non-blocking `pagingNotice`. " +
         "A run that stopped at the row cap after following pages reports `pagesFetched` on its `truncatedReads` entry. " +
         "A run whose paged read stopped after page 1 reports `pagingStops` (run_pipeline), and list_data_sources / get_workspace_context show `pagingWarning` on the source. " +
-        REST_RATE_LIMIT_DESCRIPTION,
+        REST_RATE_LIMIT_DESCRIPTION +
+        " " +
+        REST_READ_LIMITS_DESCRIPTION,
       inputSchema: createRestDataSourceSchema,
     },
     ({
@@ -130,6 +136,8 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
       rootSelector,
       pagination,
       rateLimit,
+      rowCap,
+      maxResponseBytes,
     }) =>
       guarded(async () => {
         const result = await api.createRestDataSource({
@@ -144,6 +152,8 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
           rootSelector,
           pagination,
           rateLimit,
+          rowCap,
+          maxResponseBytes,
         });
         return { ...result, fetchError: augmentFetchErrorWithConnectorsHint(result.fetchError) };
       }),

@@ -307,7 +307,7 @@ final class PipelineProposalService(
           source.sqlConfig match {
             case None      => Left(ServiceError.BadRequest(s"$address.config is required for an inline source"))
             case Some(cfg) =>
-              ReadOnlySqlGuard.check(cfg.query, cfg.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(SqlSourceConfigPayload.toDomain(cfg))).left.map(ServiceError.BadRequest(_))
+              SqlSourceConfigPayload.toDomainChecked(cfg).flatMap(c => ReadOnlySqlGuard.check(c.query, c.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(c))).left.map(ServiceError.BadRequest(_))
           }
       }
   }

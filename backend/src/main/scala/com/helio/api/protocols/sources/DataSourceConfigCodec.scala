@@ -16,8 +16,8 @@ import spray.json._
 object DataSourceConfigCodec extends DefaultJsonProtocol {
 
   private implicit val csvCfgFmt: RootJsonFormat[CsvSourceConfigPayload] = jsonFormat2(CsvSourceConfigPayload.apply)
-  private implicit val sqlCfgFmt: RootJsonFormat[SqlSourceConfigPayload] = jsonFormat7(SqlSourceConfigPayload.apply)
-  private implicit val restCfgFmt: RootJsonFormat[RestApiConfigPayload]  = jsonFormat13(RestApiConfigPayload.apply)
+  private implicit val sqlCfgFmt: RootJsonFormat[SqlSourceConfigPayload] = jsonFormat8(SqlSourceConfigPayload.apply)
+  private implicit val restCfgFmt: RootJsonFormat[RestApiConfigPayload]  = jsonFormat15(RestApiConfigPayload.apply)
 
   /** Decode CSV-source config. `sourceUrl` (HEL-862) is absent-tolerant —
    *  every pre-existing stored CSV config has no `sourceUrl` key at all
@@ -62,7 +62,7 @@ object DataSourceConfigCodec extends DefaultJsonProtocol {
         val obj = json match { case o: JsObject => o; case _ => JsObject.empty }
         obj.fields.get("connectorId").collect { case JsString(s) if s.trim.nonEmpty => s.trim } match {
           case Some(_) =>
-            try RestApiConfigPayload.toDomain(json.convertTo[RestApiConfigPayload].copy(url = None))
+            try RestApiConfigPayload.toDomainStored(json.convertTo[RestApiConfigPayload].copy(url = None))
             catch {
               case _: DeserializationException => Left("malformed: could not decode rest_api config")
             }
