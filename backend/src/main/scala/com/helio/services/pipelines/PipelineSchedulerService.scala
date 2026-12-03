@@ -1,7 +1,7 @@
 package com.helio.services.pipelines
 
 import com.helio.api.routes.pipelines.PipelineRunRegistry
-import com.helio.domain.model.{AuditSource, AuthenticatedUser, PipelineSchedule}
+import com.helio.domain.model.{AuditSource, AuthenticatedUser, PipelineId, PipelineSchedule}
 import com.helio.domain.util.{Clock, CronSchedule}
 import com.helio.services.insights.InsightTickPass
 import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
@@ -82,6 +82,11 @@ final class PipelineSchedulerService(
         autoRunDebounceRepo, staleClaimAfterSeconds, runRepo, pipelineRepo, pipelineRunService, autoRunTriggerService
       )
     )
+
+  /** HEL-1167: the deadline wake's entry point -- claims and fires ONE pipeline's write-armed debounce row if it is due,
+   *  returning how many rows it claimed. A no-op (0) when the debounce repo is not wired. Never the tick's pass. */
+  def fireDueAutoRun(pipelineId: PipelineId, now: Instant): Future[Int] =
+    autoRunFirer.fold(Future.successful(0))(_.processAutoRunDebounceFor(pipelineId, now))
 
   // HEL-1511: reaps orphaned non-terminal runs at the top of every tick; the bound is the run service's own config.
   private val orphanReaper = new OrphanedRunReaper(runRepo, pipelineRunService.guardConfig.staleRunAfterSeconds, registry)

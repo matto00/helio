@@ -152,7 +152,10 @@ object Main {
       // DataSourceService's row-mutation methods, via AutoRunTriggerService) and
       // PipelineSchedulerService (the claim-and-fire tick pass) below -- mirrors
       // pipelineRunGuardRepo's own single-instance-shared-across-both-sites wiring.
-      val autoRunDebounceRepo = new PipelineAutoRunDebounceRepository(ctx)
+      // HEL-1167: the arming instance wakes at the row's fire_at (design.md D2); the actor is spawned below, after the scheduler
+      // service it fires through, and bound into this holder -- a notification before that is dropped (the tick is the backstop).
+      val autoRunDeadlineWake = new AutoRunDeadlineWake
+      val autoRunDebounceRepo = new PipelineAutoRunDebounceRepository(ctx, autoRunDeadlineWake.notifyArmed _)
       // HEL-1271: per-Output summary history; ApiRoutes wires it into PipelineRunService's snapshot
       // write. Constructed here (not inside ApiRoutes) so the retention leaf can schedule against it.
       val outputHistoryRepo = new OutputHistoryRepository(ctx)
@@ -318,6 +321,10 @@ object Main {
         insightTickPass = apiRoutes.insightRenderService
       )
       context.spawn(PipelineSchedulerActor(pipelineSchedulerService, schedulerTickInterval), "pipeline-scheduler")
+      // HEL-1167: the real system clock -- the write path's fire_at comes from Instant.now().
+      autoRunDeadlineWake.set(
+        context.spawn(AutoRunWakeActor(pipelineSchedulerService.fireDueAutoRun _, SystemClock), "auto-run-deadline-wake")
+      )
       // HEL-1511: the liveness heartbeat is its own 30 s timer (the scheduler tick is stalled for a long scheduled
       // run's whole duration) and stamps exactly the runs the run service's tracker says this process is executing.
       context.spawn(

@@ -1,0 +1,23 @@
+# red run against the no-op skeleton (commit 05c70a913), sbt testOnly of the three wake specs; exit 1
+[info] AutoRunTwoInstanceDeadlineSpec:
+[info] - should submit exactly one run at the deadline for ten writes split across both within two seconds (5 trials)
+[info] - should give exactly one run when a held claim is raced by the other instance's wake pass
+[info] AutoRunDeadlineWakeLatencySpec:
+[info] - should submit a write's auto-run within debounce + 1.5 s of the write, with no scheduler tick (5 trials) *** FAILED ***
+[info]   trial 1: no auto-run was submitted within debounce + 1.5 s of the write (the tick is not running): 0 was not equal to 1 (AutoRunDeadlineWakeLatencySpec.scala:35)
+[info] - should never fail upsertDebounce when it throws
+[info] - should be invoked by a write but NOT by a guard-rejection re-arm *** FAILED ***
+[info]   0 was not equal to 1 (AutoRunDeadlineWakeLatencySpec.scala:68)
+[info] AutoRunWakeScopeSpec:
+[info] - should not be shortened by a wake for an unrelated pipeline, nor by a wake for the re-armed pipeline itself
+[info] - should not claim a due, eligible, write-armed row of an unrelated pipeline
+[info] - should queue a Fire that arrives during an in-flight pass and run exactly one follow-up pass after it completes *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [30 seconds]
+[info]   at com.helio.testsupport.AutoRunWakeFixture.await(AutoRunWakeFixture.scala:79)
+[info]   at com.helio.testsupport.AutoRunWakeFixture.await$(AutoRunWakeFixture.scala:79)
+[info]   at com.helio.services.pipelines.AutoRunWakeScopeSpec.await(AutoRunWakeScopeSpec.scala:18)
+[info]   at com.helio.services.pipelines.AutoRunWakeScopeSpec.$anonfun$new$9(AutoRunWakeScopeSpec.scala:99)
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Tests: succeeded 5, failed 3, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] elapsed time: 80 s (0:01:20.0), cache 90%, 27 disk cache hits, 3 onsite tasks
