@@ -20,7 +20,7 @@ import scala.io.Source
  *     equality WRONG for exactly that reason. The per-row scope above stays correct and unchanged.
  *     The relation that DOES hold whole-array post-HEL-858 is D6's three-sided subset + union +
  *     no-duplicates property, a different assertion from the equality here — asserted separately
- *     in `SchemaInferenceEngineSpec`'s `assertAgreement` tests (3.8a/3.8b), not in this file.
+ *     in `SchemaInferenceEngineWideningSpec`'s `assertAgreement` tests (3.8a/3.8b), not in this file.
  *  2. Negative control (task 5.3): the pre-fix shape must be gone — no column whose value is
  *     JSON text starting with `{`, and no top-level `stats`/`player` column coexisting with its
  *     own dotted children.

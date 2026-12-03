@@ -1,0 +1,79 @@
+Line counts after the split (wc -l of the working tree at the split commit), paths under backend/src/test/scala/com/helio/
+Rule: every resulting file at or under 400 lines.
+
+  179 domain/connectors/ReadOnlySqlGuardCharsAndMessagesSpec.scala
+  103 domain/connectors/ReadOnlySqlGuardLexicalSpec.scala
+  132 domain/connectors/ReadOnlySqlGuardSpec.scala
+   47 domain/connectors/ReadOnlySqlGuardSpecSupport.scala
+  156 domain/engine/AnalyzeSchemaWarningsJoinSpec.scala
+  185 domain/engine/AnalyzeSchemaWarningsLookupSpec.scala
+  204 domain/engine/AnalyzeSchemaWarningsSpec.scala
+   50 domain/engine/AnalyzeSchemaWarningsTestSupport.scala
+  221 domain/engine/ExpressionEvaluatorEvaluateSpec.scala
+  183 domain/engine/ExpressionEvaluatorFunctionsSpec.scala
+  248 domain/engine/ExpressionEvaluatorRefsAndCoalesceSpec.scala
+  230 domain/engine/ExpressionEvaluatorSpec.scala
+    9 domain/engine/ExpressionEvaluatorTestSupport.scala
+  398 domain/engine/InProcessPipelineEngineConnectorsSpec.scala
+  234 domain/engine/InProcessPipelineEngineDatePivotSpec.scala
+  278 domain/engine/InProcessPipelineEngineLoadRowsSpec.scala
+  330 domain/engine/InProcessPipelineEngineRowOpsSpec.scala
+  305 domain/engine/InProcessPipelineEngineSpec.scala
+  108 domain/engine/InProcessPipelineEngineSpecSupport.scala
+  343 domain/engine/InProcessPipelineEngineStringOpsSpec.scala
+  361 domain/engine/InProcessPipelineEngineTextCsvSpec.scala
+  188 domain/engine/InProcessPipelineEngineTreeWalkRootsSpec.scala
+  291 domain/engine/InProcessPipelineEngineTreeWalkSpec.scala
+   39 domain/engine/InProcessPipelineEngineTreeWalkSupport.scala
+  345 domain/engine/InProcessPipelineEngineUnionLookupSpec.scala
+  325 domain/engine/InProcessPipelineEngineWindowJoinSpec.scala
+  302 domain/engine/PipelineAnalyzeServiceComputeAggregateSpec.scala
+  196 domain/engine/PipelineAnalyzeServiceGroupByCoverageSpec.scala
+  230 domain/engine/PipelineAnalyzeServiceNodesSpec.scala
+  320 domain/engine/PipelineAnalyzeServiceReshapeSpec.scala
+  258 domain/engine/PipelineAnalyzeServiceSpec.scala
+   18 domain/engine/PipelineAnalyzeServiceTestSupport.scala
+  336 domain/engine/PipelineAnalyzeServiceTextOpsSpec.scala
+  188 domain/engine/SchemaInferenceEngineCsvSpec.scala
+  267 domain/engine/SchemaInferenceEngineSpec.scala
+  336 domain/engine/SchemaInferenceEngineWideningSpec.scala
+  140 domain/steps/AggregateStepPercentileSpec.scala
+  255 domain/steps/AggregateStepSpec.scala
+   34 domain/steps/AggregateStepTestSupport.scala
+  177 domain/steps/ConvertFormatStepFailureSpec.scala
+  131 domain/steps/ConvertFormatStepMarkdownSpec.scala
+  196 domain/steps/ConvertFormatStepSpec.scala
+    8 domain/steps/ConvertFormatTestSupport.scala
+  206 domain/steps/PipelineStepEnumCoercionSpec.scala
+   87 domain/steps/PipelineStepKindRegistrySpec.scala
+  239 domain/steps/PipelineStepRequiredConfigSpec.scala
+   47 domain/steps/PipelineStepRequiredConfigSupport.scala
+  284 spark/SparkJobSubmitterSpec.scala
+  171 spark/SparkJobSubmitterSubmitSpec.scala
+   43 spark/SparkStaticDatasetSupport.scala
+  361 testsupport/DraftRaceFixture.scala
+   54 testsupport/DraftRaceTypes.scala
+
+Largest: 398 domain/engine/InProcessPipelineEngineConnectorsSpec.scala. Files over 400: none.
+Before: 12 files, 9,867 lines (line-counts-before.txt). After: 52 files, 10,376 lines (the 12 originals, rewritten in place, plus 40 new files).
+
+Breakdown of the 40 new files: 29 new spec classes and 11 support files (ten *Support / *TestSupport traits and objects, and DraftRaceTypes).
+
+Files touched by a ONE-LINE reference update only (D7: a comment/scaladoc/doc pointer to a test that moved). Their size is unchanged by this change (not grown), and several are pre-existing over-limit files outside wave 4a:
+  307 backend/src/main/scala/com/helio/domain/engine/AnalyzeSchemaWarnings.scala
+  272 backend/src/main/scala/com/helio/domain/engine/ExpressionEvaluator.scala
+  360 backend/src/main/scala/com/helio/domain/engine/PipelineAnalyzeService.scala
+  424 backend/src/main/scala/com/helio/domain/model/PipelineStep.scala
+  485 api/protocols/pipelines/PipelineStepConfigCodecSpec.scala
+  731 api/routes/pipelines/PipelineAnalyzeRoutesSpec.scala
+  104 domain/engine/NestedJsonFlatteningSymmetrySpec.scala
+   92 domain/shapes/SingleRowShapeEngineSpec.scala
+  174 domain/steps/ChunkByTokenCountStepSpec.scala
+   87 domain/steps/ExtractHeadingsStepSpec.scala
+  130 domain/steps/SplitTextStepSpec.scala
+  199 infrastructure/persistence/DatasetRowsReaderBehaviorPreservingSpec.scala
+  200 infrastructure/persistence/ResourceTagMigrationSpec.scala
+ 2737 services/pipelines/PipelineRunServiceSpec.scala
+  docs/live-draft-preview.md (line pointer only)
+
+backend/project/test-suite-weights.tsv: data file, 831 lines before, 862 after (10 rows replaced by 41 rows + 1 comment line).

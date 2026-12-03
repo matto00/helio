@@ -8,7 +8,7 @@ import org.scalatest.wordspec.AnyWordSpec
 /** Standalone unit-test spec for the `chunkbytokencount` op's chunking logic
  *  (HEL-221 — third per-step spec file, mirrors `ExtractHeadingsStepSpec`'s
  *  standalone structure; see design.md decision 10). Full-engine round-trip
- *  coverage lives alongside the other kinds in `InProcessPipelineEngineSpec`.
+ *  coverage lives alongside the other kinds in `InProcessPipelineEngineTextCsvSpec`.
  *
  *  Also locks in the `jtokkit:1.1.0` API surface (decision 4): `Encoding.encode`
  *  returns an `IntArrayList` with no slice/sublist method, so chunking copies

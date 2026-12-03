@@ -1,0 +1,57 @@
+Redistribution of tests from each replaced suite to its new suites (counts are JUnit testcases from the full sharded runs)
+
+com.helio.domain.engine.InProcessPipelineEngineSpec: 193 tests -> 193 tests in 9 suites
+      31  com.helio.domain.engine.InProcessPipelineEngineSpec
+      19  com.helio.domain.engine.InProcessPipelineEngineDatePivotSpec
+      21  com.helio.domain.engine.InProcessPipelineEngineWindowJoinSpec
+      14  com.helio.domain.engine.InProcessPipelineEngineUnionLookupSpec
+      27  com.helio.domain.engine.InProcessPipelineEngineRowOpsSpec
+      29  com.helio.domain.engine.InProcessPipelineEngineStringOpsSpec
+      22  com.helio.domain.engine.InProcessPipelineEngineTextCsvSpec
+      11  com.helio.domain.engine.InProcessPipelineEngineLoadRowsSpec
+      19  com.helio.domain.engine.InProcessPipelineEngineConnectorsSpec
+com.helio.domain.engine.InProcessPipelineEngineTreeWalkSpec: 28 tests -> 28 tests in 2 suites
+      20  com.helio.domain.engine.InProcessPipelineEngineTreeWalkSpec
+       8  com.helio.domain.engine.InProcessPipelineEngineTreeWalkRootsSpec
+com.helio.domain.engine.PipelineAnalyzeServiceSpec: 138 tests -> 138 tests in 6 suites
+      28  com.helio.domain.engine.PipelineAnalyzeServiceSpec
+      23  com.helio.domain.engine.PipelineAnalyzeServiceComputeAggregateSpec
+      31  com.helio.domain.engine.PipelineAnalyzeServiceTextOpsSpec
+      32  com.helio.domain.engine.PipelineAnalyzeServiceReshapeSpec
+      15  com.helio.domain.engine.PipelineAnalyzeServiceNodesSpec
+       9  com.helio.domain.engine.PipelineAnalyzeServiceGroupByCoverageSpec
+com.helio.domain.engine.ExpressionEvaluatorSpec: 117 tests -> 117 tests in 4 suites
+      33  com.helio.domain.engine.ExpressionEvaluatorSpec
+      35  com.helio.domain.engine.ExpressionEvaluatorEvaluateSpec
+      29  com.helio.domain.engine.ExpressionEvaluatorRefsAndCoalesceSpec
+      20  com.helio.domain.engine.ExpressionEvaluatorFunctionsSpec
+com.helio.domain.engine.SchemaInferenceEngineSpec: 68 tests -> 68 tests in 3 suites
+      31  com.helio.domain.engine.SchemaInferenceEngineSpec
+      13  com.helio.domain.engine.SchemaInferenceEngineWideningSpec
+      24  com.helio.domain.engine.SchemaInferenceEngineCsvSpec
+com.helio.domain.engine.AnalyzeSchemaWarningsSpec: 70 tests -> 70 tests in 3 suites
+      34  com.helio.domain.engine.AnalyzeSchemaWarningsSpec
+      20  com.helio.domain.engine.AnalyzeSchemaWarningsJoinSpec
+      16  com.helio.domain.engine.AnalyzeSchemaWarningsLookupSpec
+com.helio.domain.steps.PipelineStepRequiredConfigSpec: 32 tests -> 32 tests in 3 suites
+      15  com.helio.domain.steps.PipelineStepRequiredConfigSpec
+      12  com.helio.domain.steps.PipelineStepEnumCoercionSpec
+       5  com.helio.domain.steps.PipelineStepKindRegistrySpec
+com.helio.domain.steps.ConvertFormatStepSpec: 69 tests -> 69 tests in 3 suites
+      24  com.helio.domain.steps.ConvertFormatStepSpec
+      19  com.helio.domain.steps.ConvertFormatStepMarkdownSpec
+      26  com.helio.domain.steps.ConvertFormatStepFailureSpec
+com.helio.domain.steps.AggregateStepSpec: 34 tests -> 34 tests in 2 suites
+      17  com.helio.domain.steps.AggregateStepSpec
+      17  com.helio.domain.steps.AggregateStepPercentileSpec
+com.helio.spark.SparkJobSubmitterSpec: 17 tests -> 17 tests in 2 suites
+      15  com.helio.spark.SparkJobSubmitterSpec
+       2  com.helio.spark.SparkJobSubmitterSubmitSpec
+com.helio.domain.connectors.ReadOnlySqlGuardSpec: 398 tests -> 398 tests in 3 suites
+     202  com.helio.domain.connectors.ReadOnlySqlGuardSpec
+      90  com.helio.domain.connectors.ReadOnlySqlGuardLexicalSpec
+     106  com.helio.domain.connectors.ReadOnlySqlGuardCharsAndMessagesSpec
+
+Twelve-file set (DraftRaceFixture is not a suite): 1164 tests before, 1164 after; suites 875 -> 904 over the whole run.
+Every suite outside these eleven is unchanged in name and count between the two full runs:
+    suites whose count differs and are not in the table above: 0 []

@@ -1,0 +1,28 @@
+Baseline procedure (base a6aaa3a54, before any split commit)
+
+Each recorded run (affected set + 8 shards) was started via a wrapper that, before the run:
+  - listed backend/target/**/test-reports (one directory each time:
+    target/out/jvm/scala-2.13.15/helio-backend/test-reports) and MOVED it aside into scratch,
+  - ran: nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false "<command>" with the full output captured,
+  - copied the XML reports the run produced into a per-run scratch dir.
+An earlier attempt of the affected set was aborted and discarded (the testOnly arguments were passed as separate
+sbt commands, which ran an unsharded testFull; it was stopped by exact PID and its output is not used anywhere).
+
+Commands:
+  affected set : testOnly <the 11 spec classes of the twelve files + DraftSaveRaceSpec DraftSaveRootsRaceSpec
+                 DraftSaveSetRaceSpec DraftSaveDeadlockSpec>   (DraftRaceFixture is not a suite)
+  full         : HELIO_TEST_SHARD_COUNT=8 HELIO_TEST_SHARD_INDEX=0..7 testFull (exact partition, run one after another)
+
+Wall time (seconds, incl. sbt load; compile was warm after the first run) and exit status:
+  affected 58 exit 0 | shard0 171 | shard1 222 | shard2 221 | shard3 208 | shard4 191 | shard5 210 | shard6 201 | shard7 249 (all exit 0)
+
+Cross-check per run (see baseline-*-summary.txt): XML suite count == sum of ScalaTest "Suites: completed N" in the log;
+XML testcase count == sum of "Total number of tests run: N" + canceled tests (ScalaTest cancelled tests are written
+to the JUnit XML as testcases but are not counted in "tests run"; shards 1, 2 and 6 carry 1, 1 and 3 canceled
+tests); failed = 0 and aborted = 0 everywhere; each log has exactly one summary block (only one summary printed
+per sbt invocation, which already aggregates the forked groups); both "loading project definition" and "set current
+project" lines in every log name this worktree, and no other worktree path appears (MISTAKES.md project-path check).
+
+Full-name record: the JUnit testcase name (<subject> [when ..] should <title>) without class name, sorted.
+Totals: 11,690 testcases over 875 suites in 8 shards (11,682 distinct names; 8 names repeat across different suites,
+the multiset is what is compared).

@@ -1,0 +1,14 @@
+Line counts at base a6aaa3a54 (re-measured with wc -l under backend/src/test/scala/com/helio)
+  406 testsupport/DraftRaceFixture.scala
+  414 domain/steps/AggregateStepSpec.scala
+  434 domain/connectors/ReadOnlySqlGuardSpec.scala
+  463 spark/SparkJobSubmitterSpec.scala
+  485 domain/steps/ConvertFormatStepSpec.scala
+  493 domain/engine/InProcessPipelineEngineTreeWalkSpec.scala
+  547 domain/steps/PipelineStepRequiredConfigSpec.scala
+  569 domain/engine/AnalyzeSchemaWarningsSpec.scala
+  768 domain/engine/SchemaInferenceEngineSpec.scala
+  856 domain/engine/ExpressionEvaluatorSpec.scala
+ 1593 domain/engine/PipelineAnalyzeServiceSpec.scala
+ 2839 domain/engine/InProcessPipelineEngineSpec.scala
+ 9867 total

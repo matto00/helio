@@ -23,7 +23,7 @@ import scala.io.Source
  *  require, against the REAL `hel904-real-dump.sql` fixture -- not a mock, not a hand-built
  *  fixture, and not merely rows this test itself inserted.
  *
- *  Every other spec touching `readDatasetRows` either mocks it (`InProcessPipelineEngineSpec`,
+ *  Every other spec touching `readDatasetRows` either mocks it (`InProcessPipelineEngine*Spec`,
  *  `SparkJobSubmitterSpec`), only reads back rows `insertDatasetSource` itself wrote
  *  (`DataSourceRepositorySpec`), or checks raw table content without calling any reader
  *  (`FlywayNonSuperuserMigrationSpec`, for one source). This spec is the missing piece: it loads

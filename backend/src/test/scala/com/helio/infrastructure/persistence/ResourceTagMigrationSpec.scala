@@ -33,7 +33,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *  per the task's own wording is tested here via the repository layer's
  *  read/update/delete (the operations that could plausibly interact with a
  *  new column on the same rows). Pipeline analyze/run are exhaustively
- *  covered elsewhere (`PipelineAnalyzeServiceSpec`, `InProcessPipelineEngineSpec`)
+ *  covered elsewhere (`PipelineAnalyzeService*Spec`, `InProcessPipelineEngine*Spec`)
  *  and neither code path reads or writes the `tag` column at all — a purely
  *  additive, nullable column addition has no plausible interaction with
  *  either, so re-proving analyze/run here would be redundant, not more

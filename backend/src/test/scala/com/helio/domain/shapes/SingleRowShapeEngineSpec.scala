@@ -18,7 +18,7 @@ import scala.concurrent.{Await, ExecutionContext}
 /** HEL-393 — end-to-end coverage proving `SingleRowShape.expand`'s output actually executes to one
  *  row through the real engine (spec.md "single-row expansion is valid against the existing step
  *  decode path", scenarios "aggregate-mode expansion executes to one row" / "filter-mode expansion
- *  executes to one row"). Mirrors `InProcessPipelineEngineSpec`'s `makeStep`/`run` pattern, narrowed
+ *  executes to one row"). Mirrors `InProcessPipelineEngineSpecSupport`'s `makeStep`/`run` pattern, narrowed
  *  to the two step kinds `single-row` expands to (`aggregate`, `filter`, `limit`). */
 class SingleRowShapeEngineSpec extends AnyWordSpec with Matchers {
 
@@ -27,7 +27,7 @@ class SingleRowShapeEngineSpec extends AnyWordSpec with Matchers {
   private val engine                        = new InProcessPipelineEngine(fileSystem)
 
   /** Build a typed PipelineStep from (kind, configJson) by round-tripping through the codec —
-   *  mirrors `InProcessPipelineEngineSpec.makeStep`, narrowed to the step kinds this spec exercises. */
+   *  mirrors `InProcessPipelineEngineSpecSupport.makeStep`, narrowed to the step kinds this spec exercises. */
   private def makeStep(kind: String, config: JsObject): PipelineStep = {
     val now = Instant.now()
     val cfg = PipelineStepConfigCodec.decode(kind, config.compactPrint).get

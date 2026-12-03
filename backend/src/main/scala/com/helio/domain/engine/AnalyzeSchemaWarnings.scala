@@ -79,7 +79,7 @@ object AnalyzeSchemaWarnings {
 
   /** Runtime-equality families of the declared canonical types, as `JoinStep` indexes them (a raw
    *  `Map[Any, _]` lookup: a `String` never equals a number, while Int/Long/Double/BigDecimal match
-   *  each other -- probed in `AnalyzeSchemaWarningsSpec`). `None` = run-time class not pinned
+   *  each other -- probed in `AnalyzeSchemaWarningsLookupSpec`). `None` = run-time class not pinned
    *  (`timestamp` may be a String or an instant, `binary-ref`): never warn. */
   private def family(t: String): Option[String] = t match {
     case "string" | "string-body" => Some("string")

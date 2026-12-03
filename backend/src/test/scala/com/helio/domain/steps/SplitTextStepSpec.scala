@@ -6,11 +6,11 @@ import org.scalatest.wordspec.AnyWordSpec
 /** Standalone unit-test spec for the `splittext` op's split logic (HEL-219 —
  *  first per-step spec file; see design.md decision 10). No `CastStepSpec`/
  *  `GroupByStepSpec` precedent exists — those kinds' behavior is only
- *  exercised inside `InProcessPipelineEngineSpec`'s `makeStep` fixtures. This
+ *  exercised inside `InProcessPipelineEngineTextCsvSpec`'s `makeStep` fixtures. This
  *  spec is intentionally standalone (not engine-wired) so the split
  *  functions and row-shaping logic can be tested in isolation; full-engine
  *  round-trip coverage lives alongside the other 10 kinds in
- *  `InProcessPipelineEngineSpec`. */
+ *  `InProcessPipelineEngineTextCsvSpec`. */
 class SplitTextStepSpec extends AnyWordSpec with Matchers {
 
   "SplitTextStep.splitParagraphs" should {
