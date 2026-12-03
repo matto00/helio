@@ -22,6 +22,11 @@ export const PUBLISH_WORKFLOW = "publish-helio-mcp.yml";
 export const PUBLISH_TAG = "helio-mcp-v0.1.0";
 export const APP_TAGS = ["v0.10.0", "v1.0.0", "v0.7.4"];
 
+/** A character as a literal in a RegExp: every regex metacharacter, backslash included, is escaped. */
+function escapeLiteral(c) {
+  return c.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
+}
+
 /** One GitHub tag-filter glob as a RegExp. Throws on a construct it does not model (fail closed). */
 export function globToRegExp(glob) {
   let re = "";
@@ -42,9 +47,10 @@ export function globToRegExp(glob) {
       re += `[${glob.slice(i + 1, end).replace(/\\/g, "\\\\")}]`;
       i = end;
     } else if (c === "\\") {
-      re += `\\${glob[i + 1] ?? ""}`;
+      // GitHub: a backslash makes the next character literal.
+      re += escapeLiteral(glob[i + 1] ?? "\\");
       i++;
-    } else re += c.replace(/[.^$|(){}/]/g, "\\$&");
+    } else re += escapeLiteral(c);
   }
   return new RegExp(`^${re}$`);
 }

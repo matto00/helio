@@ -26,6 +26,28 @@ assert.equal(tagFilterMatches(["v1?"], "v1"), true);
 assert.equal(tagFilterMatches(["v1+"], "v111"), true);
 assert.throws(() => globToRegExp("[abc"));
 
+// a metacharacter in a pattern matches only literally (CodeQL js/incomplete-sanitization)
+assert.equal(
+  tagFilterMatches(["a\\d"], "a5"),
+  false,
+  "backslash-d is a literal d, not a digit class",
+);
+assert.equal(tagFilterMatches(["a\\d"], "ad"), true);
+assert.equal(
+  tagFilterMatches(["a\\\\b"], "a\\b"),
+  true,
+  "escaped backslash is one literal backslash",
+);
+assert.equal(tagFilterMatches(["v1.0"], "v1x0"), false, ". is literal");
+assert.equal(tagFilterMatches(["v{2}"], "vv"), false, "{2} is literal");
+assert.equal(tagFilterMatches(["v{2}"], "v{2}"), true);
+assert.equal(tagFilterMatches(["a|b"], "a"), false, "| is literal");
+assert.equal(tagFilterMatches(["(a)"], "a"), false, "() are literal");
+assert.equal(tagFilterMatches(["a^b$"], "a^b$"), true, "^ and $ are literal");
+assert.equal(tagFilterMatches(["a]"], "a]"), true, "] is literal");
+assert.equal(tagFilterMatches(["a\\*"], "a*"), true, "escaped * is a literal star");
+assert.equal(tagFilterMatches(["a\\*"], "azz"), false);
+
 const publish = { on: { push: { tags: ["helio-mcp-v*"] } } };
 const cd = { on: { push: { tags: ["v*"] } } };
 const ci = { on: { push: { branches: ["main"] }, pull_request: { branches: ["main"] } } };
