@@ -1,17 +1,15 @@
-import {
-  expect,
-  test,
-  type APIRequestContext,
-  type Browser,
-  type BrowserContext,
-  type Locator,
-  type Page,
-} from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { currentUserId, registerUser, type Credentials } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { setUserTierForTest } from "./support/historySeed";
-import { seedInsightRender } from "./support/insightSeed";
+import {
+  BASE_URL,
+  LOADED_ROWS,
+  NAMES,
+  REGIONS,
+  TOTAL_ROWS,
+  seedSharedWorld,
+  type Actor,
+} from "./support/hel1780-shared-dashboard-panel-features";
 
 // HEL-1780 (child 2 of HEL-1773) -- a dashboard GRANTEE (viewer, editor, and a user who also holds a pipeline grant)
 // gets the panel features that the per-panel routes can serve, on a dashboard they do not own:
@@ -26,53 +24,6 @@ import { seedInsightRender } from "./support/insightSeed";
 // panels' attribution), and dev's superuser connection hides what RLS would refuse -- so the proof here is the REQUESTS;
 // the RLS proof is the helio_app run recorded with the backend spec.
 // Insight renders are rows inserted directly (support/insightSeed.ts): no model is ever called (ANTHROPIC_API_KEY empty).
-
-const CSRF = { "X-Helio-Requested-With": "1" };
-const DEV_PORT = process.env.DEV_PORT ?? "5173";
-const BASE_URL = `http://localhost:${DEV_PORT}`;
-const RUN = Date.now();
-
-const NAMES = {
-  shared: `HEL1780 shared board ${RUN}`,
-  table: `HEL1780 table ${RUN}`,
-  chart: `HEL1780 chart ${RUN}`,
-  metric: `HEL1780 metric ${RUN}`,
-  insight: `HEL1780 insight ${RUN}`,
-  viewerOwn: `HEL1780 viewer own ${RUN}`,
-  dualOwn: `HEL1780 dual own ${RUN}`,
-};
-const REGIONS = ["East", "West", "North"];
-const TOTAL_ROWS = 250;
-const LOADED_ROWS = 200;
-
-interface Actor {
-  context: BrowserContext;
-  page: Page;
-  id: string;
-  credentials: Credentials;
-}
-
-async function newActor(browser: Browser, label: string): Promise<Actor> {
-  const context = await browser.newContext({ baseURL: BASE_URL });
-  const credentials = await registerUser(context.request, {
-    prefix: "hel1780",
-    label,
-    displayName: "HEL1780",
-  });
-  const id = await currentUserId(context.request);
-  return { context, page: await context.newPage(), id, credentials };
-}
-
-async function postJson<T>(
-  request: APIRequestContext,
-  url: string,
-  data: unknown,
-  status: number,
-): Promise<T> {
-  const res = await request.post(url, { data, headers: CSRF });
-  expect(res.status(), `${url}: ${await res.text()}`).toBe(status);
-  return (await res.json()) as T;
-}
 
 /** Everything a non-owner's window must NOT contain, plus the per-panel rows requests (to assert what they carry). */
 function watchNetwork(page: Page) {
@@ -131,201 +82,8 @@ let ownerId: string;
 
 test.describe("HEL-1780 grantees get panel features through per-panel routes", () => {
   test.beforeAll(async ({ browser }) => {
-    owner = await newActor(browser, "owner");
-    viewer = await newActor(browser, "viewer");
-    editor = await newActor(browser, "editor");
-    dual = await newActor(browser, "dual");
-    ownerId = owner.id;
-    // An insight Output needs a beta/owner pipeline owner (the public API cannot change a tier).
-    setUserTierForTest(owner.id, "beta");
-    const api = owner.context.request;
-
-    const rows = (amountBase: number) =>
-      Array.from({ length: TOTAL_ROWS }, (_, i) => [
-        REGIONS[i % 3],
-        `team-${i % 2 === 0 ? "a" : "b"}`,
-        amountBase + i,
-      ]);
-    const source = await postJson<{ id: string }>(
-      api,
-      "/api/data-sources",
-      {
-        name: `HEL1780 source ${RUN}`,
-        type: "static",
-        columns: [
-          { name: "region", type: "string", required: true },
-          { name: "team", type: "string", required: true },
-          { name: "amount", type: "integer", required: true },
-        ],
-        rows: rows(1000),
-      },
-      201,
-    );
-    const pipeline = await postJson<{ id: string }>(
-      api,
-      "/api/pipelines",
-      { name: `HEL1780 pipeline ${RUN}`, roots: [{ sourceId: source.id }] },
-      201,
-    );
-    const mk = (body: unknown) =>
-      postJson<{ id: string }>(api, `/api/pipelines/${pipeline.id}/outputs`, body, 201);
-    const table = await mk({
-      kind: "table",
-      name: "HEL1780 table out",
-      config: { fieldMapping: {}, columnOrder: ["region", "team", "amount"] },
-    });
-    const chart = await mk({
-      kind: "chart",
-      name: "HEL1780 chart out",
-      config: { chartType: "pie", fieldMapping: { xAxis: "region", yAxis: "amount" } },
-    });
-    const metric = await mk({
-      kind: "metric",
-      name: "HEL1780 metric out",
-      config: {
-        fieldMapping: {},
-        aggregation: { value: "amount", agg: "sum" },
-        format: "integer",
-        compare: "previous_run",
-      },
-    });
-    const insight = await mk({ kind: "insight", name: "HEL1780 insight out", config: {} });
-
-    const run = async () => {
-      const res = await api.post(`/api/pipelines/${pipeline.id}/run`, { data: {}, headers: CSRF });
-      expect(res.status(), await res.text()).toBe(200);
-    };
-    await run();
-    const put = await api.put(`/api/data-sources/${source.id}/rows`, {
-      data: { rows: rows(2000) },
-      headers: CSRF,
-    });
-    expect(put.status(), await put.text()).toBe(200);
-    await run(); // two runs: the metric has a previous run to compare with and a sparkline
-    await expect
-      .poll(
-        async () => {
-          const res = await api.get(`/api/outputs/${table.id}/rows`);
-          return res.status() === 200 ? ((await res.json()) as { total: number }).total : -1;
-        },
-        { timeout: 30_000 },
-      )
-      .toBe(TOTAL_ROWS);
-
-    const dash = await postJson<{ id: string }>(
-      api,
-      "/api/dashboards",
-      { name: NAMES.shared },
-      201,
-    );
-    sharedId = dash.id;
-    const panel = (title: string, outputId: string, controls?: unknown[]) =>
-      postJson<{ id: string }>(
-        api,
-        "/api/panels",
-        {
-          dashboardId: sharedId,
-          title,
-          type: "output",
-          config: controls ? { outputId, controls } : { outputId },
-        },
-        201,
-      );
-    // The ONE control is on `team`: `amount` and `region` are NOT control columns (client-side sort/filter/cross-filter).
-    const tablePanel = await panel(NAMES.table, table.id, [
-      { id: "team-ctl", kind: "dropdown", column: "team", label: "Team" },
-    ]);
-    tablePanelId = tablePanel.id;
-    const chartPanel = await panel(NAMES.chart, chart.id);
-    const metricPanel = await panel(NAMES.metric, metric.id);
-    const insightPanel = await panel(NAMES.insight, insight.id);
-    await postJson(
-      api,
-      `/api/dashboards/${sharedId}/auto-layout`,
-      {
-        items: [
-          { panelId: tablePanel.id, w: 6, h: 6 },
-          { panelId: chartPanel.id, w: 5, h: 5 },
-          { panelId: metricPanel.id, w: 4, h: 3 },
-          { panelId: insightPanel.id, w: 6, h: 4 },
-        ],
-      },
-      200,
-    );
-    seedInsightRender({
-      insightOutputId: insight.id,
-      pipelineId: pipeline.id,
-      userId: owner.id,
-      markdown: "Orders hold three regions [c1].",
-      citations: [{ id: "c1", outputId: table.id, field: "region", number: 3 }],
-    });
-
-    // Dashboard-only grants through the real route, with an explicit granteeId.
-    for (const [who, role] of [
-      [viewer, "viewer"],
-      [editor, "editor"],
-      [dual, "viewer"],
-    ] as const) {
-      await postJson(
-        api,
-        `/api/dashboards/${sharedId}/permissions`,
-        { granteeId: who.id, role },
-        201,
-      );
-    }
-    // The dual user ALSO holds a pipeline grant (S2: the dashboard role decides on a non-owned dashboard).
-    await postJson(
-      api,
-      `/api/pipelines/${pipeline.id}/permissions`,
-      { granteeId: dual.id, role: "editor" },
-      201,
-    );
-
-    // The viewer and the dual user each own one dashboard binding an Output of their OWN (different from the shared ones),
-    // so a switch shared -> owned -> shared can attribute every request unambiguously.
-    for (const [who, name] of [
-      [viewer, NAMES.viewerOwn],
-      [dual, NAMES.dualOwn],
-    ] as const) {
-      const wapi = who.context.request;
-      const wsource = await postJson<{ id: string }>(
-        wapi,
-        "/api/data-sources",
-        {
-          name: `HEL1780 own source ${who.id}`,
-          type: "static",
-          columns: [{ name: "city", type: "string", required: true }],
-          rows: [["Oslo"]],
-        },
-        201,
-      );
-      const wpipe = await postJson<{ id: string }>(
-        wapi,
-        "/api/pipelines",
-        { name: `HEL1780 own pipeline ${who.id}`, roots: [{ sourceId: wsource.id }] },
-        201,
-      );
-      const wout = await postJson<{ id: string }>(
-        wapi,
-        `/api/pipelines/${wpipe.id}/outputs`,
-        { kind: "table", name: "HEL1780 own table", config: {} },
-        201,
-      );
-      const wrun = await wapi.post(`/api/pipelines/${wpipe.id}/run`, { data: {}, headers: CSRF });
-      expect(wrun.status(), await wrun.text()).toBe(200);
-      const wdash = await postJson<{ id: string }>(wapi, "/api/dashboards", { name }, 201);
-      await postJson(
-        wapi,
-        "/api/panels",
-        {
-          dashboardId: wdash.id,
-          title: `${name} panel`,
-          type: "output",
-          config: { outputId: wout.id },
-        },
-        201,
-      );
-    }
+    ({ owner, viewer, editor, dual, sharedId, tablePanelId, ownerId } =
+      await seedSharedWorld(browser));
   });
 
   test.afterAll(async () => {

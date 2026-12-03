@@ -1,0 +1,5 @@
+check-schema-drift: raw recursive walk found 202 entries under <ROOT>/schemas
+schemas in sync with JsonProtocols (167 checked across 69 protocol files)
+panel-type enums in sync with backend canonical sets (11 surfaces checked)
+panel-kind enum coverage: 7 schema enums/const groups detected, each checked or exempted
+AssistantProposalToolSchemas.scala in sync with schemas/ (14 surfaces checked)

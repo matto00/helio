@@ -1,0 +1,37 @@
+  ok - 3.2 light defect (#ffffff on #ffffff) ratio == 1.000
+  ok - 3.2 light defect classifies FAIL
+  ok - 3.3 dark defect (#232019 on #262320) ratio ~= 1.040
+  ok - 3.3 dark defect is NOT identical (proves !== would wrongly pass)
+  ok - 3.3 dark defect classifies FAIL despite being non-identical
+  ok - 3.4 light soft-on-strong ratio ~= 1.179
+  ok - 3.4 light soft-on-strong classifies PASS
+  ok - 3.4 dark soft-on-strong ratio ~= 1.167
+  ok - 3.4 dark soft-on-strong classifies PASS
+  ok - 3.4 threshold not merely 'fails everything' (both themes pass here)
+  ok - 3.5 light theme passes
+  ok - 3.5 dark theme fails and is distinguishable by name from light
+  ok - 3.6 nothing-changed element classifies FAIL
+  ok - 3.6 shadow-only element classifies ADVISORY, not FAIL
+  ok - 3.9 composited result is opaque
+  ok - 3.9 naive (uncomposited) reading overstates the difference vs. composited
+  ok - 3.9 THE decisive case: passes naively but fails once correctly composited
+  ok - compositeStack result is opaque (floor reached)
+  ok - compositeStack blends translucent parent over opaque grandparent
+  ok - compositeStack does NOT equal the raw (unblended) parent rgba (first-non-transparent would be wrong)
+  ok - 3.10 pseudo-element-expressed state classified same as any background change
+  ok - CONTRAST_THRESHOLD == 1.10 (design.md D3)
+  ok - classifyState throws on un-composited stateColor rather than mis-scoring
+  ok - parseColor('transparent') has alpha 0
+  ok - parseColor opaque rgb() defaults alpha to 1
+  ok - parseColor('color(srgb ...)') scales r to 0-255
+  ok - parseColor('color(srgb ...)') defaults alpha to 1 when omitted
+  ok - parseColor('color(srgb ... / a)') reads explicit alpha
+  ok - parseColor throws on a mid-transition oklab(...) read rather than guessing (design.md D4/2.7)
+  ok - compositeOver fully-transparent top yields the bottom colour unchanged
+  ok - HEL-520 focus-only outline change is NOT advisory (was advisory pre-change)
+  ok - HEL-520 conforming focus ring classifies PASS
+  ok - HEL-520 non-conforming focus ring classifies FAIL, not advisory
+  ok - HEL-520 default (hover) stateKind is unchanged: still advisory
+  ok - HEL-520 nothing-changed focus probe still classifies FAIL
+
+35 passed, 0 failed

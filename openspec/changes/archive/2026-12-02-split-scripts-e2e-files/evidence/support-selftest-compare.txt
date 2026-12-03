@@ -1,0 +1,4 @@
+stateContrast selftest: output IDENTICAL (37 lines), exit 0 both
+userCleanup selftest: output IDENTICAL (64 lines), exit 0 both
+base here = /x/e2e/support
+head here = /x/e2e/support

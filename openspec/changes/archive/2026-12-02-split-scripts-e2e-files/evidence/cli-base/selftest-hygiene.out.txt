@@ -1,0 +1,25 @@
+check-openspec-hygiene.selftest: running fixture cases against a real subprocess
+
+  PASS  2.6 FIRES - escaped: complete change committed on base branch
+  PASS  2.7 FIRES - stale (tracked): backdated author date on a branch absent from base
+  PASS  2.8 FIRES - stale (untracked): never committed, dir AND every entry backdated
+  PASS  2.9 FIRES - rebase does not reset the clock (%at vs %ct control)
+  PASS  2.10 DOES NOT FIRE - in flight: feature branch, committed now, absent from base (AC1)
+  PASS  2.11 DOES NOT FIRE - freshly written, never committed, mtime now
+  PASS  2.12 degradation A - unresolvable base ref: staleness alone (stderr notice)
+  PASS  2.12 degradation A - unresolvable base ref: fresh change still exempt
+  PASS  2.12 degradation B - non-git directory: reports unconditionally (stderr notice)
+  PASS  2.12 degradation B - non-git directory: reports the complete change
+  PASS  2.12 degradation C - predicate fails outright (dangling origin/main): unknown -> reports (stderr notice)
+  PASS  2.12 degradation C - predicate fails outright: exit 1, reported
+  PASS  2.13 rule 2 preserved - stray file in openspec/changes/
+  PASS  2.13 rule 3 preserved - leftover files-modified.md in an archived change
+  PASS  2.13 / 1.12 - missing archive/ directory does not crash
+  PASS  2.13 - no fully-checked change present emits no exempt diagnostic
+  PASS  2.13 - invalid OPENSPEC_HYGIENE_STALE_DAYS falls back to the 14d default
+  PASS  HEL-1363 gitignored-only no-tasks dir: exits 0
+  PASS  HEL-1363 gitignored-only no-tasks dir: stderr notice names the directory
+  PASS  HEL-1363 no-tasks dir with a committable file: still fails
+  PASS  HEL-1363 no-tasks dir without git: fails closed
+
+21 passed, 0 failed, 21 total (3140ms)

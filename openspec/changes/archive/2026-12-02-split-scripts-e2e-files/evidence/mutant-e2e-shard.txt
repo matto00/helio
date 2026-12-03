@@ -1,0 +1,6 @@
+# moved-code mutant: e2e-shard
+file: scripts/e2e-shard/partition.mjs
+mutation: sed -i 's/const dup = \[...seen\].filter((\[, n\]) => n > 1)/const dup = [...seen].filter(([, n]) => n > 99)/'
+AssertionError [ERR_ASSERTION]: expected a throw
+exit=1
+scripts/e2e-shard/partition.mjs: OK

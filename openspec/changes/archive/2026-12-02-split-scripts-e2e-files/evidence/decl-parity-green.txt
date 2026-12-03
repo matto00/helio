@@ -1,0 +1,17 @@
+# Green demos (design D5(e))
+## 1. single-describe spec split: hel1794-viewer-read-only.spec.ts (top-level describe)
+### e2e/hel1794-viewer-read-only.spec.ts
+  head set (3): hel1794-viewer-read-only-scan-self-test-and-editor.spec.ts, hel1794-viewer-read-only-viewer-flow.spec.ts, support/hel1794-viewer-read-only.ts
+  leaves base 19, head 19; expect( over leaf bodies: base 29, head 29 minus 0 in repeated copies = 29: EQUAL
+  ZERO differences
+
+SUMMARY
+e2e/hel1794-viewer-read-only.spec.ts: zero differences; expect( 29/29
+
+TOTAL files 1; unmatched differences 0
+exit=0
+
+## 2. credential selftest try/finally split (leaves under the try and finally chains only)
+scripts/check-no-credential-in-agent-surface.selftest.mjs: leaves under try/finally: base 309, head 309; chains seen: try | finally; multiset differences: 0 (after removing the 6 call-site leaves runFixtureCases(); runHel956Cases(); runHel993Cases(); runHel846Cases(); runHel996Cases(); runHel1369Cases(); -- item (2): the entry calls each wrapper once, in the original order, inside the same try)
+new wrapper functions inlined into the try block: runFixtureCases, runHel956Cases, runHel993Cases, runHel846Cases, runHel996Cases, runHel1369Cases
+ordered sequence of try/finally leaves equal base vs head (execution order preserved): true

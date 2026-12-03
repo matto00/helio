@@ -1,0 +1,143 @@
+# Spec batch A: resulting parts (wc -l after Prettier) and list comparison
+# (per original; support/ file receives helpers shared by two or more parts)
+234 e2e/hel1023-breakpoint-layout-derivation-invalid-states.spec.ts
+116 e2e/hel1023-breakpoint-layout-derivation-valid-layout.spec.ts
+222 e2e/hel1090-form-panel-assembled-a11y-aria-live.spec.ts
+208 e2e/hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts
+228 e2e/hel1172-multi-denial-toast-overflow-fade.spec.ts
+242 e2e/hel1172-multi-denial-toast-rows-and-alignment.spec.ts
+323 e2e/hel1305-chart-time-axis-dashboard.spec.ts
+152 e2e/hel1305-chart-time-axis-narrow-labels.spec.ts
+167 e2e/hel1306-chart-reference-lines-editor.spec.ts
+301 e2e/hel1306-chart-reference-lines-render.spec.ts
+146 e2e/hel1311-heatmap-histogram-charts-editor.spec.ts
+393 e2e/hel1311-heatmap-histogram-charts-render.spec.ts
+237 e2e/hel1398-chart-narrow-footnotes-geometry.spec.ts
+210 e2e/hel1398-chart-narrow-footnotes-measure.spec.ts
+159 e2e/hel1444-footnoted-chart-canvas-inline-control.spec.ts
+337 e2e/hel1444-footnoted-chart-canvas-widths.spec.ts
+235 e2e/hel1572-appearance-preferences-density-numerals.spec.ts
+201 e2e/hel1572-appearance-preferences-motion-tap-targets.spec.ts
+158 e2e/hel1572-appearance-preferences-type-style-no-flash.spec.ts
+180 e2e/hel1572-appearance-preferences-type-style-saves.spec.ts
+220 e2e/hel1573-motion-grid-chart-entrance.spec.ts
+244 e2e/hel1573-motion-grid-chart-grid.spec.ts
+298 e2e/hel1574-shell-rail-folders-and-phone.spec.ts
+267 e2e/hel1574-shell-rail-rail-and-list.spec.ts
+126 e2e/hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts
+239 e2e/hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts
+180 e2e/hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts
+269 e2e/support/hel1023-breakpoint-layout-derivation.ts
+112 e2e/support/hel1090-form-panel-assembled-a11y.ts
+6 e2e/support/hel1172-multi-denial-toast.ts
+98 e2e/support/hel1305-chart-time-axis.ts
+109 e2e/support/hel1306-chart-reference-lines.ts
+14 e2e/support/hel1311-heatmap-histogram-charts.ts
+64 e2e/support/hel1398-chart-narrow-footnotes.ts
+242 e2e/support/hel1444-footnoted-chart-canvas.ts
+32 e2e/support/hel1572-appearance-preferences.ts
+2 e2e/support/hel1573-motion-grid-chart.ts
+2 e2e/support/hel1574-shell-rail.ts
+
+playwright --list (dev) reduced with reduce-list.mjs vs evidence/list-before-dev.txt: IDENTICAL (1151 lines)
+playwright --list (HELIO_E2E_PROD_BUILD=1) reduced vs evidence/list-before-prod.txt: IDENTICAL (6 lines)
+npm run check:e2e-types: green; eslint e2e --max-warnings=0: green; prettier --check e2e: green;
+check:e2e-user-cleanup: clean; check:e2e-evidence-paths: clean
+Verbatim sanity: trimmed non-blank line multiset of each base spec is contained in the union of its parts + support
+  file (ignoring import lines and a leading 'export'); only openAt's signature differs, by Prettier reflow of the
+  added 'export' keyword.
+
+## Spec batch B (hel1579, hel1582-fit-and-touch, hel1582-motion-and-states, hel1584, hel1585, hel1608, hel1615, hel1631, hel1632, hel1656, hel1683, hel1733-drafts)
+   232 e2e/hel1579-pipeline-spine-layout-layout-and-accent.spec.ts
+   289 e2e/hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts
+   326 e2e/hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts
+   267 e2e/hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts
+   371 e2e/hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts
+   339 e2e/hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts
+   332 e2e/hel1584-motion-surfaces-grid-entrance-and-feedback.spec.ts
+   309 e2e/hel1584-motion-surfaces-surface-matrix.spec.ts
+    48 e2e/hel1585-document-never-scrolls-guard-preconditions.spec.ts
+   291 e2e/hel1585-document-never-scrolls-route-tour.spec.ts
+   107 e2e/hel1608-spine-count-overlap-compact-row-and-mode.spec.ts
+   260 e2e/hel1608-spine-count-overlap-menu-and-markers.spec.ts
+   283 e2e/hel1615-panel-modal-appearance-save-modal-save.spec.ts
+   250 e2e/hel1631-draft-mode-burst-discard-save.spec.ts
+   256 e2e/hel1631-draft-mode-server-step-and-navigation.spec.ts
+   137 e2e/hel1632-live-output-baseline-burst-and-stale.spec.ts
+   137 e2e/hel1632-live-output-server-step-and-screenshots.spec.ts
+   124 e2e/hel1656-pull-to-refresh-motion-levels-and-screenshots.spec.ts
+   281 e2e/hel1656-pull-to-refresh-per-size-pull.spec.ts
+   165 e2e/hel1683-regex-main-thread-catastrophic-pattern.spec.ts
+   144 e2e/hel1683-regex-main-thread-long-cells.spec.ts
+   236 e2e/hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts
+   197 e2e/hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts
+   110 e2e/support/hel1579-pipeline-spine-layout.ts
+    29 e2e/support/hel1584-motion-surfaces.ts
+   100 e2e/support/hel1585-document-never-scrolls.ts
+    90 e2e/support/hel1608-spine-count-overlap.ts
+   145 e2e/support/hel1615-panel-modal-appearance-save.ts
+   140 e2e/support/hel1631-draft-mode.ts
+   180 e2e/support/hel1632-live-output.ts
+   102 e2e/support/hel1656-pull-to-refresh.ts
+   183 e2e/support/hel1683-regex-main-thread.ts
+     7 e2e/support/hel1733-draft-outputs-shapes-drafts.ts
+
+playwright --list (dev) reduced with reduce-list.mjs vs evidence/list-before-dev.txt: IDENTICAL (1151 lines)
+playwright --list (HELIO_E2E_PROD_BUILD=1) reduced vs evidence/list-before-prod.txt: IDENTICAL (6 lines)
+npm run check:e2e-types: green; eslint e2e --max-warnings=0: green; prettier --check e2e: green;
+check:e2e-user-cleanup: clean; check:e2e-evidence-paths: clean
+Structural differences beyond D5(e) items 1-12 (reported to the orchestrator):
+  - hel1615: one indivisible test (259 lines) plus 141 lines of helpers; the helpers moved to the new support module and the test is the single part (-modal-save).
+  - hel1733-drafts: createOnStepOne (shared by both parts) is the only helper in its new support module; the other support modules it imports are the existing facade, untouched.
+  - support-module exports: 'export' added to each moved declaration a part imports (D5(e) item 4 class); relative import paths inside the new support modules rewritten from ./support/x to ./x (same targets).
+
+## Spec batch C (hel1734, hel1735, hel1744, hel1746, hel1756, hel1773, hel1786, hel1791, hel1794, hel588, hel773; hel1780 pending an escalation)
+119 e2e/hel1734-draft-roots-add-and-remove.spec.ts
+155 e2e/hel1734-draft-roots-discard-keep-and-screenshots.spec.ts
+287 e2e/hel1735-feature-hover-desktop-hover.spec.ts
+102 e2e/hel1735-feature-hover-row-actions-reveal.spec.ts
+82 e2e/hel1735-feature-hover-touch-tap.spec.ts
+386 e2e/hel1744-insight-panel-author-and-public-viewer.spec.ts
+83 e2e/hel1744-insight-panel-free-tier-upsell.spec.ts
+223 e2e/hel1746-ask-ui-dashboard-drawer.spec.ts
+155 e2e/hel1746-ask-ui-output-sheet-and-narrow.spec.ts
+187 e2e/hel1746-ask-ui-viewer-free-and-errors.spec.ts
+201 e2e/hel1756-popover-viewport-fit-appearance-editor.spec.ts
+218 e2e/hel1756-popover-viewport-fit-provenance-popover.spec.ts
+375 e2e/hel1773-viewer-grantee-dashboard-editor-owner-stranger.spec.ts
+367 e2e/hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts
+296 e2e/hel1786-shared-dashboard-freshness-role-refresh.spec.ts
+274 e2e/hel1786-shared-dashboard-freshness-viewer-phone.spec.ts
+122 e2e/hel1791-compact-counter-stack-height-editor-and-per-kind.spec.ts
+176 e2e/hel1791-compact-counter-stack-height-owner-geometry-and-messages.spec.ts
+143 e2e/hel1794-viewer-read-only-scan-self-test-and-editor.spec.ts
+316 e2e/hel1794-viewer-read-only-viewer-flow.spec.ts
+284 e2e/hel588-cross-filter-panels-fullscreen-inspect.spec.ts
+357 e2e/hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts
+210 e2e/hel588-cross-filter-panels-truncation-disclosure.spec.ts
+223 e2e/hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts
+268 e2e/hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts
+183 e2e/support/hel1734-draft-roots.ts
+144 e2e/support/hel1735-feature-hover.ts
+102 e2e/support/hel1744-insight-panel.ts
+194 e2e/support/hel1746-ask-ui.ts
+1 e2e/support/hel1756-popover-viewport-fit.ts
+109 e2e/support/hel1773-viewer-grantee-dashboard.ts
+97 e2e/support/hel1786-shared-dashboard-freshness.ts
+261 e2e/support/hel1791-compact-counter-stack-height.ts
+60 e2e/support/hel1794-viewer-read-only.ts
+38 e2e/support/hel588-cross-filter-panels.ts
+18 e2e/support/hel773-top-anchored-mobile-nav-sheet.ts
+
+playwright --list (dev) reduced with reduce-list.mjs vs evidence/list-before-dev.txt: IDENTICAL (1151 lines)
+playwright --list (HELIO_E2E_PROD_BUILD=1) reduced vs evidence/list-before-prod.txt: IDENTICAL (6 lines)
+npm run check:e2e-types: green; eslint e2e --max-warnings=0: green; prettier --check e2e: green;
+check:e2e-user-cleanup: clean; check:e2e-evidence-paths: clean; check:e2e-prod-build-projects: clean
+Structural differences beyond D5(e) items 1-14 (reported to the orchestrator):
+  - (15) hel1773, hel1786, hel1791: a describe-level beforeAll/afterAll world with module-level `let`s cannot move to a support module (assignments through an import are illegal), so the hook, the `let`s it assigns and the describe-level helpers that read them are repeated per part with identical text; a `let` a part assigns but never reads carries one `eslint-disable-next-line @typescript-eslint/no-unused-vars` comment line above its declaration (hel1773: 3 in total, hel1786: none). hel1791 keeps the hook in ONE part only (the other part's tests use no shared state).
+  - (16) describe-level helpers that capture no describe or module state are hoisted verbatim (de-indented by two spaces, `export` added) into the NEW support module so two parts share one copy: hel1773 (panelTitle, notFoundOf, tableCell, panelMenuItems), hel1791 (openStack, expectInside, checkCounterCard).
+  - (17) hel1744: single parametrised test (352 lines) kept whole as one part; its single-part helpers (popoverFacts, expectPopoverOpenWithFocus, RICH_MARKDOWN, expectRichMarkdown, VIEWPORTS) moved to the new support module to fit 400 (same class as item 13).
+  - (12 class) describe shells, file-level configure and header comments repeated per part with identical text.
+  - support-module exports: 'export' added to each moved declaration a part imports; relative imports rewritten ./support/x -> ./x.
+
+hel1780-shared-dashboard-panel-features (driver ruling C9, item 18): e2e/hel1780-shared-dashboard-panel-features.spec.ts 603 -> 361 lines; NEW e2e/support/hel1780-shared-dashboard-panel-features.ts 273 lines. --list dev 1151 and prod 6 identical to base (evidence/list-compare.txt).

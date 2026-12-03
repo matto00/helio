@@ -171,7 +171,7 @@ test.describe("HEL-1094 SSE fan-out panel refresh (real backend, default tick in
     expect(afterFirstText).not.toBe(beforeFirstText);
 
     // Task 3.4 (C4) -- COMPUTED accessible state, not markup presence. `interestingOnly: false`
-    // per hel1090-form-panel-assembled-a11y.spec.ts's own documented CDP-scoped-root workaround.
+    // per the hel1090-form-panel-assembled-a11y specs' own documented CDP-scoped-root workaround.
     const statusHandle = await statusRegion.elementHandle();
     expect(statusHandle).not.toBeNull();
     const axSnapshotAfterFirst = await page.accessibility.snapshot({

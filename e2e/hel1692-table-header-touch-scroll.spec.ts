@@ -9,7 +9,7 @@ import { waitForPanelGrid, waitForPanelStack } from "./support/panelGridReady";
 // reported bug (a drag from a `touch-action: none` column-resize handle cannot scroll the page) did NOT reproduce in
 // Chromium: 8/8 drags scrolled, including under CPU throttle (owner ruling: ship `pan-y` as a guard; iOS WebKit is
 // untested). Driven by REAL touch input (CDP Input.dispatchTouchEvent; Playwright's touchscreen only taps), as
-// e2e/hel1656-pull-to-refresh.spec.ts does.
+// the hel1656-pull-to-refresh specs do.
 //
 //  - G1 static: every element on the handle's hit chain permits a vertical pan (failable: restore `none` on the handle).
 //  - G2 behavioural: a vertical drag from a handle, and from header text, scrolls the page (failable by touch-action

@@ -1,0 +1,69 @@
+# hel1780 region diffs (base 7ac718671 vs head). Empty diff output = byte-identical.
+## 1. watchNetwork + expectInvariant (base line 77 to before 'let owner')
+IDENTICAL
+## 2. test.afterAll through end of file (afterAll, card, cell, openShared, featurePass, all tests, seedFreeOfSharedIds, sharedIds)
+IDENTICAL
+## 3. module lets + describe header
+## 4. head file beforeAll hook (the one changed leaf)
+    ({ owner, viewer, editor, dual, sharedId, tablePanelId, ownerId } =
+      await seedSharedWorld(browser));
+  });
+
+## 5. base beforeAll body vs head seedSharedWorld body (whitespace-insensitive, -w)
+1,5c1,6
+<     owner = await newActor(browser, "owner");
+<     viewer = await newActor(browser, "viewer");
+<     editor = await newActor(browser, "editor");
+<     dual = await newActor(browser, "dual");
+<     ownerId = owner.id;
+---
+> export async function seedSharedWorld(browser: Browser): Promise<SharedWorld> {
+>   const owner = await newActor(browser, "owner");
+>   const viewer = await newActor(browser, "viewer");
+>   const editor = await newActor(browser, "editor");
+>   const dual = await newActor(browser, "dual");
+>   const ownerId = owner.id;
+82,88c83,84
+<     const dash = await postJson<{ id: string }>(
+<       api,
+<       "/api/dashboards",
+<       { name: NAMES.shared },
+<       201,
+<     );
+<     sharedId = dash.id;
+---
+>   const dash = await postJson<{ id: string }>(api, "/api/dashboards", { name: NAMES.shared }, 201);
+>   const sharedId = dash.id;
+105c101
+<     tablePanelId = tablePanel.id;
+---
+>   const tablePanelId = tablePanel.id;
+195a192,193
+>   return { owner, viewer, editor, dual, sharedId, tablePanelId, ownerId };
+> }
+## 6. moved helpers/constants (base lines 30-76) vs support module
+3c3
+< const BASE_URL = `http://localhost:${DEV_PORT}`;
+---
+> export const BASE_URL = `http://localhost:${DEV_PORT}`;
+6c6
+< const NAMES = {
+---
+> export const NAMES = {
+15,17c15,17
+< const REGIONS = ["East", "West", "North"];
+< const TOTAL_ROWS = 250;
+< const LOADED_ROWS = 200;
+---
+> export const REGIONS = ["East", "West", "North"];
+> export const TOTAL_ROWS = 250;
+> export const LOADED_ROWS = 200;
+19c19
+< interface Actor {
+---
+> export interface Actor {
+## 7. why the seeded world is unchanged
+RUN/NAMES/REGIONS/TOTAL_ROWS/LOADED_ROWS/CSRF/BASE_URL are module-level in the new support module, evaluated once per worker process exactly as they were in the spec module (one world per worker). seedSharedWorld is called from the same test.beforeAll (inside the same describe) once per worker; the spec's lets receive the returned objects; test.afterAll still closes owner/viewer/editor/dual contexts. The body statements (api calls, values, order) are unchanged apart from the const declarations (item 5 diff above) and the return.
+## 3. (rerun) module lets + describe header: base 124-132 vs head 75-83
+IDENTICAL
+## 1b/2b. note: sections 1 and 2 above use head start lines from grep; their IDENTICAL result is for the full span

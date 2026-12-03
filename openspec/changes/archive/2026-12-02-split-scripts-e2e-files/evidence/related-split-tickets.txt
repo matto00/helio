@@ -1,0 +1,20 @@
+Related split tickets for files in scope of HEL-1946 (orchestrator search, 2026-12-02)
+
+Checked:
+- HEL-1946's Linear relations (get_issue includeRelations): relatedTo = HEL-1849 only. No blocks/blockedBy/duplicates.
+- HEL-1849 (Backlog, label Follow-up): "Viewer read-only e2e: scan inside the allow-listed disclosures, and split the
+  spec under 400 lines". Split scope = e2e/hel1794-viewer-read-only.spec.ts (492 lines at base 7ac718671), which is
+  in this wave's 36 specs. Remaining non-split scope: item 1 (expand both disclosures before scanning; planted-control
+  mutation) -> HEL-1849 would be trimmed to that, not closed.
+- Local follow-up records (.concertino/runs/*/events.jsonl ticket.filed with "split" in the triage field): HEL-1733,
+  HEL-1734 only, both from HEL-1684 and both already delivered (not open split tickets for these files).
+
+Not checked (limitation): no agent in this run has a Linear issue-search tool (only get_issue by id), so open
+tickets that name an in-scope file without a relation to HEL-1946 cannot be enumerated here. The driver must run that
+search before closing/trimming anything.
+
+Action: none taken on any ticket. Listed for the driver in a follow-up escalation at Delivery.
+
+Resolution (2026-12-02): raised to the driver as sub-question 2 of the planning escalation; answered
+"acknowledged" (escalation.answered in .concertino/runs/HEL-1946/events.jsonl). The driver trims HEL-1849 after
+merge. No ticket other than HEL-1946 was changed by this run.

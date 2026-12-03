@@ -1,0 +1,31 @@
+Full e2e suite at head (72b0f2b3d), project dev, 2 workers, lane DB helio_hel1946, servers on 7378/10285 via start-servers.sh.
+Run as playwright --shard=k/8 one at a time (native sharding, not e2e-shard.mjs).
+
+shard 1/8: 145 passed
+shard 2/8: 142 passed, 1 skipped
+shard 3/8: 142 passed, 2 skipped
+shard 4/8: 144 passed
+shard 5/8: 149 passed
+shard 6/8: 138 passed, 6 skipped, 9 failed (titles below)
+shard 7/8: 129 passed, 4 skipped
+shard 8/8: 140 passed
+No flaky (retry-passed) tests reported.
+
+shard 6 failures, none on the C11 list:
+ 1 hel1743-insight-refresh.spec.ts:39 "insight refresh: ... (keyless backend)"       expected "failed", got "ok"
+ 2 hel1744-insight-panel-author-and-public-viewer.spec.ts:37 (light phone)          "Orders hold three regions" not visible
+ 3 hel1744-...:37 (dark desktop)                                                       same
+ 4-7 hel1746-ask-ui-dashboard-drawer.spec.ts:53 (light desktop/light phone/dark desktop/dark phone)  "The last update failed" not visible
+ 8 hel1750-actions-menu-viewport-fit.spec.ts:102 "rail: no phantom page scroll ... (1280x400, dark)"
+ 9 hel1752-output-editor-footer-fit.spec.ts:265 "confirm delete keeps its full label inside its button" (375px, light)
+
+Isolated rerun of those five spec files (one run, 2 workers): 13 passed, 8 failed.
+ - hel1750 :102 and hel1752 :265 PASSED on rerun (load flakes in the full run).
+ - hel1743, hel1744 (now light phone, dark desktop, dark phone), hel1746 (all 4) fail again, every one a test
+   that assumes a keyless backend (no model key: insight render / ask end in a failed state).
+Assessment: environmental, not the split. hel1743-insight-refresh.spec.ts is not touched by this change (0 hits in
+git diff 7ac718671 for hel1743/1750/1752) and fails with the same keyless assumption (backend answered "ok").
+The lane backend evidently has a model key configured; its env was not inspected (driver brief C1). Not
+verified against base (the worktree must not be switched); reported to the orchestrator.
+
+Servers stopped with stop-servers.sh; ss shows nothing listening on 7378/10285. DB helio_hel1946 kept.

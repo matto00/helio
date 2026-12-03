@@ -1,0 +1,6 @@
+# moved-code mutant: e2e-shard-selftest-case
+file: scripts/e2e-shard-selftest/partition-cases.mjs
+mutation: sed -i 's/assert.equal(one\[0\].load, 130);/assert.equal(one[0].load, 131);/'
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+exit=1
+scripts/e2e-shard-selftest/partition-cases.mjs: OK

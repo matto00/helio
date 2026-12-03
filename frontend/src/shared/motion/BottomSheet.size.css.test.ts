@@ -3,7 +3,7 @@ import path from "path";
 
 // HEL-1746 task 3.0. Jest maps `*.css` to a stub (jest.config.cjs), so no jsdom render can observe the phone sheet's width:
 // a test that only reads class names would pass vacuously. This guard reads the CSS source instead, and the real width
-// (the sheet fills the viewport at phone width) is asserted in a real browser by `e2e/hel1746-ask-ui.spec.ts`.
+// (the sheet fills the viewport at phone width) is asserted in a real browser by `e2e/hel1746-ask-ui-*.spec.ts`.
 //
 // The contract: `BottomSheet` passes a `size` to `Modal` (above 768px the dialog takes that size), and at or below 768px
 // `.ui-modal.bottom-sheet` (two classes, specificity 0,2,0) sets width/max-width 100% and so beats every single-class

@@ -1,0 +1,352 @@
+# Declaration-level parity over every split file (design D5(e)). Tool: .concertino/scratch/HEL-1946/proof/decl-parity.mjs + lib.mjs (TypeScript AST; base read with git show 7ac718671).
+# Method: recursive flatten through describe callbacks, for/for-of loops, if/else, try/catch/finally, blocks and test-registering functions; each leaf keyed by (scope chain = source text of every enclosing header, printer-normalised leaf source: comments, whitespace, trailing commas and a leading 'export' ignored). Multiset compare of base vs the head set (entry/facade + parts + every new module/support module). Functions INTRODUCED by the split and called at statement level are inlined at the call site (chain transparent) and their call sites/returns reported as plumbing leaves. A difference is ALLOWED only if a generic rule derives it (named item) or a per-file allowance names it; everything else prints UNMATCHED.
+# Reading guide: 'ALLOWED' lines name the D5(e) item. 'UNMATCHED ... [probable cause]' lines are NOT claimed as allowed: they are findings for the driver.
+### scripts/check-no-credential-in-agent-surface.selftest.mjs
+  head set (9): scripts/check-no-credential-in-agent-surface.selftest.mjs, scripts/check-no-credential-in-agent-surface-selftest/fixture-cases.mjs, scripts/check-no-credential-in-agent-surface-selftest/harness.mjs, scripts/check-no-credential-in-agent-surface-selftest/hel1369-cases.mjs, scripts/check-no-credential-in-agent-surface-selftest/hel846-cases.mjs, scripts/check-no-credential-in-agent-surface-selftest/hel956-cases.mjs, scripts/check-no-credential-in-agent-surface-selftest/hel993-cases.mjs, scripts/check-no-credential-in-agent-surface-selftest/hel996-cases.mjs, scripts/check-no-credential-in-agent-surface-selftest/paths.mjs
+  leaves base 391, head 402; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (2)/(7)/(9)/(10) new function runFixtureCases() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function runHel956Cases() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function runHel993Cases() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function runHel846Cases() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function runHel996Cases() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function runHel1369Cases() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (3) import.meta.url path for repoRoot recomputed one directory deeper; resolved to the same absolute path <repo root>
+  ALLOWED x6: (2)/(7) call site of a new wrapper function in the entry/module (head-only plumbing leaf)
+  UNMATCHED base-only: [] const selfPath = fileURLToPath(import.meta.url); [probable cause: (3)-variant, path built from repoRoot instead of import.meta.url; not literally in D5(e)]
+  UNMATCHED base-only: [] function removeHel846MutatedScripts(){if(existsSync(hel846MutatedSurfacesScriptPath))rmSync(hel846MutatedSurfacesScriptPath);if(existsSync(hel846MutatedChecksSc [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED base-only: [] function removeHel993MutatedEntryScript(){if(existsSync(hel993MutatedEntryScriptPath))rmSync(hel993MutatedEntryScriptPath);} [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED base-only: [] function removeMutatedScript(){if(existsSync(mutatedScriptPath))rmSync(mutatedScriptPath);} [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED base-only: [] function runMutatedScript(find,replace,destPath = mutatedScriptPath){const source = readFileSync(scriptPath,"utf8");const occurrences = source.split(find).lengt [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED base-only: [] function removeMutatedIgnoreSetScript(){if(existsSync(mutatedIgnoreSetScriptPath))rmSync(mutatedIgnoreSetScriptPath);} [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED base-only: [if(failures > 0)] console.error(`\ncheck-no-credential-in-agent-surface.selftest: FAIL(${failures}failure(s))`); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED base-only: [if(failures > 0)] process.exit(1); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED base-only: [else:if(failures > 0):if(skippedCases.length > 0)] const skipSummary = `${skippedCases.length}case(s)skipped: ${skippedCases.join(";")}`; [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED base-only: [else:if(failures > 0):if(skippedCases.length > 0) >> if(process.env.CI)] console.error(`\ncheck-no-credential-in-agent-surface.selftest: FATAL SKIP IN CI(${skipSummary})-- ` + `a skipped case can never be reported as coverage in a me [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED base-only: [else:if(failures > 0):if(skippedCases.length > 0) >> if(process.env.CI)] process.exit(1); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED base-only: [else:if(failures > 0):if(skippedCases.length > 0)] console.log(`\ncheck-no-credential-in-agent-surface.selftest: OK WITH SKIPS(${skipSummary})`); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED base-only: [else:else:if(failures > 0):if(skippedCases.length > 0)] console.log("\ncheck-no-credential-in-agent-surface.selftest: OK"); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface.selftest.mjs): [if(getFailures()> 0)] console.error(`\ncheck-no-credential-in-agent-surface.selftest: FAIL(${getFailures()}failure(s))`); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface.selftest.mjs): [if(getFailures()> 0)] process.exit(1); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface.selftest.mjs): [else:if(getFailures()> 0):if(skippedCases.length > 0)] const skipSummary = `${skippedCases.length}case(s)skipped: ${skippedCases.join(";")}`; [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface.selftest.mjs): [else:if(getFailures()> 0):if(skippedCases.length > 0) >> if(process.env.CI)] console.error(`\ncheck-no-credential-in-agent-surface.selftest: FATAL SKIP IN CI(${skipSummary})-- ` + `a skipped case can never be reported as coverage in a me [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface.selftest.mjs): [else:if(getFailures()> 0):if(skippedCases.length > 0) >> if(process.env.CI)] process.exit(1); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface.selftest.mjs): [else:if(getFailures()> 0):if(skippedCases.length > 0)] console.log(`\ncheck-no-credential-in-agent-surface.selftest: OK WITH SKIPS(${skipSummary})`); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface.selftest.mjs): [else:else:if(getFailures()> 0):if(skippedCases.length > 0)] console.log("\ncheck-no-credential-in-agent-surface.selftest: OK"); [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function removeHel846MutatedScripts(){removeMutatedCopy(hel846MutatedSurfacesScriptPath);removeMutatedCopy(hel846MutatedChecksScriptPath);} [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function removeHel993MutatedEntryScript(){removeMutatedCopy(hel993MutatedEntryScriptPath);} [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function removeMutatedScript(){removeMutatedCopy(mutatedScriptPath);} [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function mutatedModsDir(destPath){if(!destPath.endsWith(".mjs")|| dirname(destPath)!== join(repoRoot,"scripts")){throw new Error(`mutatedModsDir: not a mutated- [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function removeMutatedCopy(destPath){if(existsSync(destPath))rmSync(destPath);const modsDir = mutatedModsDir(destPath);if(existsSync(modsDir))rmSync(modsDir,{re [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] const guardModulesDir = join(repoRoot,"scripts/check-no-credential-in-agent-surface"); [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] const MODULE_SPECIFIER_PREFIX = "./check-no-credential-in-agent-surface/"; [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function runMutatedScript(find,replace,destPath = mutatedScriptPath){const entry ={file: scriptPath,text: readFileSync(scriptPath,"utf8")};const modules = readd [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function removeMutatedIgnoreSetScript(){removeMutatedCopy(mutatedIgnoreSetScriptPath);} [probable cause: C8/D2 option R harness retarget; not a numbered D5(e) item]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/harness.mjs): [] function getFailures(){return failures;} [probable cause: (5)-variant, `failures` counter read through getFailures(); not literally in D5(e)]
+  UNMATCHED head-only (scripts/check-no-credential-in-agent-surface-selftest/paths.mjs): [] const selfPath = join(repoRoot,"scripts/check-no-credential-in-agent-surface.selftest.mjs"); [probable cause: (3)-variant, path built from repoRoot instead of import.meta.url; not literally in D5(e)]
+### scripts/check-no-credential-in-agent-surface.mjs
+  head set (6): scripts/check-no-credential-in-agent-surface.mjs, scripts/check-no-credential-in-agent-surface/checks.mjs, scripts/check-no-credential-in-agent-surface/collect.mjs, scripts/check-no-credential-in-agent-surface/constants.mjs, scripts/check-no-credential-in-agent-surface/coverage.mjs, scripts/check-no-credential-in-agent-surface/run.mjs
+  leaves base 50, head 50; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (3) import.meta.url path for repoRoot recomputed one directory deeper; resolved to the same absolute path <repo root>
+### e2e/support/state-surface-contrast-guard.ts
+  head set (8): support/state-surface-contrast-guard.ts, support/state-surface-contrast-guard/backdrop.ts, support/state-surface-contrast-guard/cell.ts, support/state-surface-contrast-guard/constants.ts, support/state-surface-contrast-guard/finish.ts, support/state-surface-contrast-guard/partition.ts, support/state-surface-contrast-guard/probe.ts, support/state-surface-contrast-guard/routes.ts
+  leaves base 33, head 33; expect( over leaf bodies: base 29, head 29 minus 0 in repeated copies = 29: EQUAL
+  ZERO differences
+### scripts/check-schema-drift.mjs
+  head set (7): scripts/check-schema-drift.mjs, scripts/check-schema-drift/assistant-parity.mjs, scripts/check-schema-drift/assistant-scala.mjs, scripts/check-schema-drift/case-classes.mjs, scripts/check-schema-drift/panel-types.mjs, scripts/check-schema-drift/parse.mjs, scripts/check-schema-drift/paths.mjs
+  leaves base 111, head 121; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (2)/(7)/(9)/(10) new function collectCaseClasses() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function checkSchemaFiles() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function checkPanelTypes() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function checkAssistantToolParity() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function createAssistantScala() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (3) import.meta.url path for repoRoot recomputed one directory deeper; resolved to the same absolute path <repo root>
+  ALLOWED x5: (2)/(7) call site of a new wrapper function in the entry/module (head-only plumbing leaf)
+  ALLOWED x5: (7) `return` of a new wrapper function (head-only plumbing leaf)
+### e2e/hel588-cross-filter-panels.spec.ts
+  head set (4): hel588-cross-filter-panels-fullscreen-inspect.spec.ts, hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts, hel588-cross-filter-panels-truncation-disclosure.spec.ts, support/hel588-cross-filter-panels.ts
+  leaves base 11, head 15; expect( over leaf bodies: base 72, head 72 minus 0 in repeated copies = 72: EQUAL
+  ALLOWED x4: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1572-appearance-preferences.spec.ts
+  head set (5): hel1572-appearance-preferences-density-numerals.spec.ts, hel1572-appearance-preferences-motion-tap-targets.spec.ts, hel1572-appearance-preferences-type-style-no-flash.spec.ts, hel1572-appearance-preferences-type-style-saves.spec.ts, support/hel1572-appearance-preferences.ts
+  leaves base 31, head 34; expect( over leaf bodies: base 83, head 83 minus 0 in repeated copies = 83: EQUAL
+  ALLOWED x3: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1444-footnoted-chart-canvas.spec.ts
+  head set (3): hel1444-footnoted-chart-canvas-inline-control.spec.ts, hel1444-footnoted-chart-canvas-widths.spec.ts, support/hel1444-footnoted-chart-canvas.ts
+  leaves base 24, head 24; expect( over leaf bodies: base 11, head 11 minus 0 in repeated copies = 11: EQUAL
+  ZERO differences
+### e2e/support/hel1583-glass-nav.ts
+  head set (7): support/hel1583-glass-nav.ts, support/hel1583-glass-nav/basics.ts, support/hel1583-glass-nav/contrast.ts, support/hel1583-glass-nav/describe.ts, support/hel1583-glass-nav/icon.ts, support/hel1583-glass-nav/menus.ts, support/hel1583-glass-nav/tabs.ts
+  leaves base 33, head 36; expect( over leaf bodies: base 66, head 66 minus 0 in repeated copies = 66: EQUAL
+  ALLOWED x1: (2)/(7)/(9)/(10) new function glassNavTabsTests() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function glassNavIconTests() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function glassNavMenuTests() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x3: (2)/(7) call site of a new wrapper function in the entry/module (head-only plumbing leaf)
+### e2e/hel1746-ask-ui.spec.ts
+  head set (4): hel1746-ask-ui-dashboard-drawer.spec.ts, hel1746-ask-ui-output-sheet-and-narrow.spec.ts, hel1746-ask-ui-viewer-free-and-errors.spec.ts, support/hel1746-ask-ui.ts
+  leaves base 22, head 23; expect( over leaf bodies: base 86, head 86 minus 0 in repeated copies = 86: EQUAL
+  ALLOWED x1: (12)/(15) describe-level declaration repeated per part (identical text)
+### e2e/hel1582-mobile-pipeline-motion-and-states.spec.ts
+  head set (2): hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts, hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts
+  leaves base 13, head 14; expect( over leaf bodies: base 44, head 44 minus 0 in repeated copies = 44: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1584-motion-surfaces.spec.ts
+  head set (3): hel1584-motion-surfaces-grid-entrance-and-feedback.spec.ts, hel1584-motion-surfaces-surface-matrix.spec.ts, support/hel1584-motion-surfaces.ts
+  leaves base 21, head 23; expect( over leaf bodies: base 83, head 83 minus 0 in repeated copies = 83: EQUAL
+  ALLOWED x2: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/support/modalScrollExtent.ts
+  head set (5): support/modalScrollExtent.ts, support/modalScrollExtent/cases.ts, support/modalScrollExtent/measure.ts, support/modalScrollExtent/seed.ts, support/modalScrollExtent/suite.ts
+  leaves base 33, head 33; expect( over leaf bodies: base 44, head 44 minus 0 in repeated copies = 44: EQUAL
+  ZERO differences
+### e2e/support/hel1582Phone.ts
+  head set (6): support/hel1582Phone.ts, support/hel1582Phone/c8.ts, support/hel1582Phone/floor.ts, support/hel1582Phone/maximal.ts, support/hel1582Phone/seed.ts, support/hel1582Phone/sweeps.ts
+  leaves base 20, head 22; expect( over leaf bodies: base 23, head 23 minus 0 in repeated copies = 23: EQUAL
+  ALLOWED x1: (2)/(7)/(9)/(10) new function registerC8Test() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x1: (2)/(7)/(9)/(10) new function registerMaximalTest() inlined at its call site; its leaves keep the base scope chain
+  ALLOWED x2: (2)/(7) call site of a new wrapper function in the entry/module (head-only plumbing leaf)
+### e2e/hel1780-shared-dashboard-panel-features.spec.ts
+  head set (2): hel1780-shared-dashboard-panel-features.spec.ts, support/hel1780-shared-dashboard-panel-features.ts
+  leaves base 34, head 36; expect( over leaf bodies: base 63, head 63 minus 0 in repeated copies = 63: EQUAL
+  ALLOWED x2: (18) the beforeAll hook is the one changed leaf
+  ALLOWED x1: (18) new support type for the returned world
+  ALLOWED x1: (18) new support function holding the moved body
+### e2e/hel1631-draft-mode.spec.ts
+  head set (3): hel1631-draft-mode-burst-discard-save.spec.ts, hel1631-draft-mode-server-step-and-navigation.spec.ts, support/hel1631-draft-mode.ts
+  leaves base 32, head 37; expect( over leaf bodies: base 94, head 96 minus 2 in repeated copies = 94: EQUAL
+  ALLOWED x2: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x1: (12)/(15) describe-level declaration repeated per part (identical text)
+  ALLOWED x2: (12)/(15) hook repeated per part (identical text)
+### e2e/hel1773-viewer-grantee-dashboard.spec.ts
+  head set (3): hel1773-viewer-grantee-dashboard-editor-owner-stranger.spec.ts, hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts, support/hel1773-viewer-grantee-dashboard.ts
+  leaves base 43, head 56; expect( over leaf bodies: base 79, head 87 minus 8 in repeated copies = 79: EQUAL
+  ALLOWED x11: (12)/(15) describe-level declaration repeated per part (identical text)
+  ALLOWED x2: (12)/(15) hook repeated per part (identical text)
+  ALLOWED x4: (16) state-free describe-level helper hoisted into the NEW support module
+### e2e/hel1579-pipeline-spine-layout.spec.ts
+  head set (3): hel1579-pipeline-spine-layout-layout-and-accent.spec.ts, hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts, support/hel1579-pipeline-spine-layout.ts
+  leaves base 17, head 21; expect( over leaf bodies: base 63, head 65 minus 2 in repeated copies = 63: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x1: (12)/(15) describe-level declaration repeated per part (identical text)
+  ALLOWED x2: (12)/(15) hook repeated per part (identical text)
+### e2e/hel1735-feature-hover.spec.ts
+  head set (4): hel1735-feature-hover-desktop-hover.spec.ts, hel1735-feature-hover-row-actions-reveal.spec.ts, hel1735-feature-hover-touch-tap.spec.ts, support/hel1735-feature-hover.ts
+  leaves base 19, head 19; expect( over leaf bodies: base 15, head 15 minus 0 in repeated copies = 15: EQUAL
+  ZERO differences
+### e2e/hel1582-mobile-pipeline-fit-and-touch.spec.ts
+  head set (2): hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts, hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts
+  leaves base 13, head 14; expect( over leaf bodies: base 46, head 46 minus 0 in repeated copies = 46: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1574-shell-rail.spec.ts
+  head set (3): hel1574-shell-rail-folders-and-phone.spec.ts, hel1574-shell-rail-rail-and-list.spec.ts, support/hel1574-shell-rail.ts
+  leaves base 17, head 18; expect( over leaf bodies: base 91, head 91 minus 0 in repeated copies = 91: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1744-insight-panel.spec.ts
+  head set (3): hel1744-insight-panel-author-and-public-viewer.spec.ts, hel1744-insight-panel-free-tier-upsell.spec.ts, support/hel1744-insight-panel.ts
+  leaves base 9, head 9; expect( over leaf bodies: base 46, head 46 minus 0 in repeated copies = 46: EQUAL
+  ZERO differences
+### e2e/hel1305-chart-time-axis.spec.ts
+  head set (3): hel1305-chart-time-axis-dashboard.spec.ts, hel1305-chart-time-axis-narrow-labels.spec.ts, support/hel1305-chart-time-axis.ts
+  leaves base 18, head 18; expect( over leaf bodies: base 23, head 23 minus 0 in repeated copies = 23: EQUAL
+  ZERO differences
+### e2e/hel1306-chart-reference-lines.spec.ts
+  head set (3): hel1306-chart-reference-lines-editor.spec.ts, hel1306-chart-reference-lines-render.spec.ts, support/hel1306-chart-reference-lines.ts
+  leaves base 18, head 18; expect( over leaf bodies: base 33, head 33 minus 0 in repeated copies = 33: EQUAL
+  ZERO differences
+### e2e/hel1311-heatmap-histogram-charts.spec.ts
+  head set (3): hel1311-heatmap-histogram-charts-editor.spec.ts, hel1311-heatmap-histogram-charts-render.spec.ts, support/hel1311-heatmap-histogram-charts.ts
+  leaves base 15, head 15; expect( over leaf bodies: base 27, head 27 minus 0 in repeated copies = 27: EQUAL
+  ZERO differences
+### e2e/hel1023-breakpoint-layout-derivation.spec.ts
+  head set (3): hel1023-breakpoint-layout-derivation-invalid-states.spec.ts, hel1023-breakpoint-layout-derivation-valid-layout.spec.ts, support/hel1023-breakpoint-layout-derivation.ts
+  leaves base 37, head 43; expect( over leaf bodies: base 25, head 25 minus 0 in repeated copies = 25: EQUAL
+  ALLOWED x2: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x2: (12)/(15) describe-level declaration repeated per part (identical text)
+  ALLOWED x2: (12)/(15) hook repeated per part (identical text)
+### e2e/support/userCleanup.selftest.mjs
+  head set (9): support/userCleanup.selftest.mjs, support/userCleanup-selftest/delete-registry.mjs, support/userCleanup-selftest/harness.mjs, support/userCleanup-selftest/post-commit.mjs, support/userCleanup-selftest/refusals.mjs, support/userCleanup-selftest/registry-read.mjs, support/userCleanup-selftest/scrub.mjs, support/userCleanup-selftest/sql.mjs, support/userCleanup-selftest/uploads.mjs
+  leaves base 140, head 139; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (3) import.meta.url path for here recomputed one directory deeper; resolved to the same absolute path e2e/support
+  ALLOWED x1: (5) module-level `let` counters became the exported `counts` object
+  ALLOWED x3: (5) `counts.` qualifier on a counter reference (leaf identical otherwise)
+### e2e/hel1090-form-panel-assembled-a11y.spec.ts
+  head set (3): hel1090-form-panel-assembled-a11y-aria-live.spec.ts, hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts, support/hel1090-form-panel-assembled-a11y.ts
+  leaves base 16, head 17; expect( over leaf bodies: base 55, head 55 minus 0 in repeated copies = 55: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1791-compact-counter-stack-height.spec.ts
+  head set (3): hel1791-compact-counter-stack-height-editor-and-per-kind.spec.ts, hel1791-compact-counter-stack-height-owner-geometry-and-messages.spec.ts, support/hel1791-compact-counter-stack-height.ts
+  leaves base 29, head 30; expect( over leaf bodies: base 29, head 29 minus 0 in repeated copies = 29: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x3: (16) state-free describe-level helper hoisted into the NEW support module
+### e2e/hel1575-dashboard-tabs-warm-and-palette.spec.ts
+  head set (3): hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts, hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts, hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts
+  leaves base 17, head 20; expect( over leaf bodies: base 71, head 71 minus 0 in repeated copies = 71: EQUAL
+  ALLOWED x3: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1398-chart-narrow-footnotes.spec.ts
+  head set (3): hel1398-chart-narrow-footnotes-geometry.spec.ts, hel1398-chart-narrow-footnotes-measure.spec.ts, support/hel1398-chart-narrow-footnotes.ts
+  leaves base 14, head 14; expect( over leaf bodies: base 37, head 37 minus 0 in repeated copies = 37: EQUAL
+  ZERO differences
+### scripts/check-openspec-hygiene.selftest.mjs
+  head set (5): scripts/check-openspec-hygiene.selftest.mjs, scripts/check-openspec-hygiene-selftest/degradation-cases.mjs, scripts/check-openspec-hygiene-selftest/gitignored-cases.mjs, scripts/check-openspec-hygiene-selftest/harness.mjs, scripts/check-openspec-hygiene-selftest/history-cases.mjs
+  leaves base 38, head 37; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (3) import.meta.url path for scriptPath recomputed one directory deeper; resolved to the same absolute path scripts/check-openspec-hygiene.mjs
+  ALLOWED x1: (5) module-level `let` counters became the exported `counts` object
+  ALLOWED x2: (5) `counts.` qualifier on a counter reference (leaf identical otherwise)
+### e2e/hel1794-viewer-read-only.spec.ts
+  head set (3): hel1794-viewer-read-only-scan-self-test-and-editor.spec.ts, hel1794-viewer-read-only-viewer-flow.spec.ts, support/hel1794-viewer-read-only.ts
+  leaves base 19, head 19; expect( over leaf bodies: base 29, head 29 minus 0 in repeated copies = 29: EQUAL
+  ZERO differences
+### e2e/support/hel1733-draft-outputs-shapes.ts
+  head set (6): support/hel1733-draft-outputs-shapes.ts, support/hel1733-draft-outputs-shapes/actions.ts, support/hel1733-draft-outputs-shapes/base.ts, support/hel1733-draft-outputs-shapes/mode.ts, support/hel1733-draft-outputs-shapes/save.ts, support/hel1733-draft-outputs-shapes/ui.ts
+  leaves base 37, head 37; expect( over leaf bodies: base 51, head 51 minus 0 in repeated copies = 51: EQUAL
+  ZERO differences
+### e2e/hel773-top-anchored-mobile-nav-sheet.spec.ts
+  head set (3): hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts, hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts, support/hel773-top-anchored-mobile-nav-sheet.ts
+  leaves base 13, head 15; expect( over leaf bodies: base 47, head 47 minus 0 in repeated copies = 47: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x1: (12)/(15) hook repeated per part (identical text)
+### e2e/hel1656-pull-to-refresh.spec.ts
+  head set (3): hel1656-pull-to-refresh-motion-levels-and-screenshots.spec.ts, hel1656-pull-to-refresh-per-size-pull.spec.ts, support/hel1656-pull-to-refresh.ts
+  leaves base 25, head 27; expect( over leaf bodies: base 39, head 39 minus 0 in repeated copies = 39: EQUAL
+  ALLOWED x2: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/support/hel1684-draft-structural.ts
+  head set (6): support/hel1684-draft-structural.ts, support/hel1684-draft-structural/actions.ts, support/hel1684-draft-structural/base.ts, support/hel1684-draft-structural/mode.ts, support/hel1684-draft-structural/save.ts, support/hel1684-draft-structural/ui.ts
+  leaves base 38, head 38; expect( over leaf bodies: base 32, head 32 minus 0 in repeated copies = 32: EQUAL
+  ZERO differences
+### e2e/hel1172-multi-denial-toast.spec.ts
+  head set (3): hel1172-multi-denial-toast-overflow-fade.spec.ts, hel1172-multi-denial-toast-rows-and-alignment.spec.ts, support/hel1172-multi-denial-toast.ts
+  leaves base 16, head 17; expect( over leaf bodies: base 49, head 49 minus 0 in repeated copies = 49: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x1: (11) describe-level constant used by two parts moved to the NEW support module
+### e2e/hel1573-motion-grid-chart.spec.ts
+  head set (3): hel1573-motion-grid-chart-entrance.spec.ts, hel1573-motion-grid-chart-grid.spec.ts, support/hel1573-motion-grid-chart.ts
+  leaves base 9, head 11; expect( over leaf bodies: base 30, head 30 minus 0 in repeated copies = 30: EQUAL
+  ALLOWED x2: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1683-regex-main-thread.spec.ts
+  head set (3): hel1683-regex-main-thread-catastrophic-pattern.spec.ts, hel1683-regex-main-thread-long-cells.spec.ts, support/hel1683-regex-main-thread.ts
+  leaves base 31, head 33; expect( over leaf bodies: base 30, head 30 minus 0 in repeated copies = 30: EQUAL
+  ALLOWED x2: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### scripts/e2e-shard.selftest.mjs
+  head set (5): scripts/e2e-shard.selftest.mjs, scripts/e2e-shard-selftest/harness.mjs, scripts/e2e-shard-selftest/partition-cases.mjs, scripts/e2e-shard-selftest/report-cases.mjs, scripts/e2e-shard-selftest/weights-cases.mjs
+  leaves base 45, head 45; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (3) import.meta.url path for here recomputed one directory deeper; resolved to the same absolute path scripts
+  ALLOWED x1: (5) module-level `let` counters became the exported `counts` object
+  ALLOWED x2: (5) `counts.` qualifier on a counter reference (leaf identical otherwise)
+### e2e/support/focusPresenceProbe.ts
+  head set (5): support/focusPresenceProbe.ts, support/focusPresenceProbe/backdrop.ts, support/focusPresenceProbe/measure.ts, support/focusPresenceProbe/readers.ts, support/focusPresenceProbe/types.ts
+  leaves base 15, head 15; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ZERO differences
+### e2e/hel1608-spine-count-overlap.spec.ts
+  head set (3): hel1608-spine-count-overlap-compact-row-and-mode.spec.ts, hel1608-spine-count-overlap-menu-and-markers.spec.ts, support/hel1608-spine-count-overlap.ts
+  leaves base 17, head 17; expect( over leaf bodies: base 12, head 12 minus 0 in repeated copies = 12: EQUAL
+  ZERO differences
+### scripts/check-dependabot-groups.mjs
+  head set (4): scripts/check-dependabot-groups.mjs, scripts/check-dependabot-groups/check.mjs, scripts/check-dependabot-groups/declared.mjs, scripts/check-dependabot-groups/yaml.mjs
+  leaves base 18, head 18; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ZERO differences
+### scripts/e2e-shard.mjs
+  head set (5): scripts/e2e-shard.mjs, scripts/e2e-shard/attribute.mjs, scripts/e2e-shard/commands.mjs, scripts/e2e-shard/partition.mjs, scripts/e2e-shard/reports.mjs
+  leaves base 39, head 39; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (3) import.meta.url path for WEIGHTS_PATH recomputed one directory deeper; resolved to the same absolute path e2e/shard-weights.tsv
+### e2e/hel1585-document-never-scrolls.spec.ts
+  head set (3): hel1585-document-never-scrolls-guard-preconditions.spec.ts, hel1585-document-never-scrolls-route-tour.spec.ts, support/hel1585-document-never-scrolls.ts
+  leaves base 20, head 20; expect( over leaf bodies: base 17, head 17 minus 0 in repeated copies = 17: EQUAL
+  ZERO differences
+### e2e/hel1615-panel-modal-appearance-save.spec.ts
+  head set (2): hel1615-panel-modal-appearance-save-modal-save.spec.ts, support/hel1615-panel-modal-appearance-save.ts
+  leaves base 13, head 13; expect( over leaf bodies: base 24, head 24 minus 0 in repeated copies = 24: EQUAL
+  ZERO differences
+### e2e/hel1733-draft-outputs-shapes-drafts.spec.ts
+  head set (3): hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts, hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts, support/hel1733-draft-outputs-shapes-drafts.ts
+  leaves base 20, head 20; expect( over leaf bodies: base 49, head 49 minus 0 in repeated copies = 49: EQUAL
+  ZERO differences
+### e2e/hel1756-popover-viewport-fit.spec.ts
+  head set (3): hel1756-popover-viewport-fit-appearance-editor.spec.ts, hel1756-popover-viewport-fit-provenance-popover.spec.ts, support/hel1756-popover-viewport-fit.ts
+  leaves base 17, head 17; expect( over leaf bodies: base 26, head 26 minus 0 in repeated copies = 26: EQUAL
+  ZERO differences
+### e2e/support/stateContrast.selftest.mjs
+  head set (5): support/stateContrast.selftest.mjs, support/stateContrast-selftest/composite-cases.mjs, support/stateContrast-selftest/focus-cases.mjs, support/stateContrast-selftest/harness.mjs, support/stateContrast-selftest/mutation-cases.mjs
+  leaves base 95, head 94; expect( over leaf bodies: base 0, head 0 minus 0 in repeated copies = 0: EQUAL
+  ALLOWED x1: (5) module-level `let` counters became the exported `counts` object
+  ALLOWED x3: (5) `counts.` qualifier on a counter reference (leaf identical otherwise)
+### e2e/hel1734-draft-roots.spec.ts
+  head set (3): hel1734-draft-roots-add-and-remove.spec.ts, hel1734-draft-roots-discard-keep-and-screenshots.spec.ts, support/hel1734-draft-roots.ts
+  leaves base 29, head 30; expect( over leaf bodies: base 60, head 60 minus 0 in repeated copies = 60: EQUAL
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+### e2e/hel1786-shared-dashboard-freshness.spec.ts
+  head set (3): hel1786-shared-dashboard-freshness-role-refresh.spec.ts, hel1786-shared-dashboard-freshness-viewer-phone.spec.ts, support/hel1786-shared-dashboard-freshness.ts
+  leaves base 33, head 49; expect( over leaf bodies: base 17, head 18 minus 1 in repeated copies = 17: EQUAL
+  ALLOWED x13: (12)/(15) describe-level declaration repeated per part (identical text)
+  ALLOWED x1: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x2: (12)/(15) hook repeated per part (identical text)
+### e2e/hel1632-live-output.spec.ts
+  head set (3): hel1632-live-output-baseline-burst-and-stale.spec.ts, hel1632-live-output-server-step-and-screenshots.spec.ts, support/hel1632-live-output.ts
+  leaves base 25, head 30; expect( over leaf bodies: base 41, head 43 minus 2 in repeated copies = 41: EQUAL
+  ALLOWED x2: D4 repeated file-level test.use/configure/setTimeout (identical text per part)
+  ALLOWED x1: (12)/(15) describe-level declaration repeated per part (identical text)
+  ALLOWED x2: (12)/(15) hook repeated per part (identical text)
+
+SUMMARY
+scripts/check-no-credential-in-agent-surface.selftest.mjs: UNMATCHED 31; expect( 0/0
+scripts/check-no-credential-in-agent-surface.mjs: allowed differences only; expect( 0/0
+e2e/support/state-surface-contrast-guard.ts: zero differences; expect( 29/29
+scripts/check-schema-drift.mjs: allowed differences only; expect( 0/0
+e2e/hel588-cross-filter-panels.spec.ts: allowed differences only; expect( 72/72
+e2e/hel1572-appearance-preferences.spec.ts: allowed differences only; expect( 83/83
+e2e/hel1444-footnoted-chart-canvas.spec.ts: zero differences; expect( 11/11
+e2e/support/hel1583-glass-nav.ts: allowed differences only; expect( 66/66
+e2e/hel1746-ask-ui.spec.ts: allowed differences only; expect( 86/86
+e2e/hel1582-mobile-pipeline-motion-and-states.spec.ts: allowed differences only; expect( 44/44
+e2e/hel1584-motion-surfaces.spec.ts: allowed differences only; expect( 83/83
+e2e/support/modalScrollExtent.ts: zero differences; expect( 44/44
+e2e/support/hel1582Phone.ts: allowed differences only; expect( 23/23
+e2e/hel1780-shared-dashboard-panel-features.spec.ts: allowed differences only; expect( 63/63
+e2e/hel1631-draft-mode.spec.ts: allowed differences only; expect( 94/94
+e2e/hel1773-viewer-grantee-dashboard.spec.ts: allowed differences only; expect( 79/79
+e2e/hel1579-pipeline-spine-layout.spec.ts: allowed differences only; expect( 63/63
+e2e/hel1735-feature-hover.spec.ts: zero differences; expect( 15/15
+e2e/hel1582-mobile-pipeline-fit-and-touch.spec.ts: allowed differences only; expect( 46/46
+e2e/hel1574-shell-rail.spec.ts: allowed differences only; expect( 91/91
+e2e/hel1744-insight-panel.spec.ts: zero differences; expect( 46/46
+e2e/hel1305-chart-time-axis.spec.ts: zero differences; expect( 23/23
+e2e/hel1306-chart-reference-lines.spec.ts: zero differences; expect( 33/33
+e2e/hel1311-heatmap-histogram-charts.spec.ts: zero differences; expect( 27/27
+e2e/hel1023-breakpoint-layout-derivation.spec.ts: allowed differences only; expect( 25/25
+e2e/support/userCleanup.selftest.mjs: allowed differences only; expect( 0/0
+e2e/hel1090-form-panel-assembled-a11y.spec.ts: allowed differences only; expect( 55/55
+e2e/hel1791-compact-counter-stack-height.spec.ts: allowed differences only; expect( 29/29
+e2e/hel1575-dashboard-tabs-warm-and-palette.spec.ts: allowed differences only; expect( 71/71
+e2e/hel1398-chart-narrow-footnotes.spec.ts: zero differences; expect( 37/37
+scripts/check-openspec-hygiene.selftest.mjs: allowed differences only; expect( 0/0
+e2e/hel1794-viewer-read-only.spec.ts: zero differences; expect( 29/29
+e2e/support/hel1733-draft-outputs-shapes.ts: zero differences; expect( 51/51
+e2e/hel773-top-anchored-mobile-nav-sheet.spec.ts: allowed differences only; expect( 47/47
+e2e/hel1656-pull-to-refresh.spec.ts: allowed differences only; expect( 39/39
+e2e/support/hel1684-draft-structural.ts: zero differences; expect( 32/32
+e2e/hel1172-multi-denial-toast.spec.ts: allowed differences only; expect( 49/49
+e2e/hel1573-motion-grid-chart.spec.ts: allowed differences only; expect( 30/30
+e2e/hel1683-regex-main-thread.spec.ts: allowed differences only; expect( 30/30
+scripts/e2e-shard.selftest.mjs: allowed differences only; expect( 0/0
+e2e/support/focusPresenceProbe.ts: zero differences; expect( 0/0
+e2e/hel1608-spine-count-overlap.spec.ts: zero differences; expect( 12/12
+scripts/check-dependabot-groups.mjs: zero differences; expect( 0/0
+scripts/e2e-shard.mjs: allowed differences only; expect( 0/0
+e2e/hel1585-document-never-scrolls.spec.ts: zero differences; expect( 17/17
+e2e/hel1615-panel-modal-appearance-save.spec.ts: zero differences; expect( 24/24
+e2e/hel1733-draft-outputs-shapes-drafts.spec.ts: zero differences; expect( 49/49
+e2e/hel1756-popover-viewport-fit.spec.ts: zero differences; expect( 26/26
+e2e/support/stateContrast.selftest.mjs: allowed differences only; expect( 0/0
+e2e/hel1734-draft-roots.spec.ts: allowed differences only; expect( 60/60
+e2e/hel1786-shared-dashboard-freshness.spec.ts: allowed differences only; expect( 17/17
+e2e/hel1632-live-output.spec.ts: allowed differences only; expect( 41/41
+
+TOTAL files 52; unmatched differences 31
+exit=1
+
+## Files modified but NOT split (comment-only repoints): leaf multiset base vs head
+e2e/hel1094-sse-fan-out-panel-refresh.spec.ts: leaf multiset differences 0 (comments ignored)
+e2e/hel1692-table-header-touch-scroll.spec.ts: leaf multiset differences 0 (comments ignored)
+e2e/hel909-output-picker-panel-sheet.spec.ts: leaf multiset differences 0 (comments ignored)
+e2e/support/gridProcessedWidth.ts: leaf multiset differences 0 (comments ignored)
+e2e/support/hel1573-motion-primitives.ts: leaf multiset differences 0 (comments ignored)
+scripts/check-schema-drift.selftest.mjs: leaf multiset differences 2 (comments ignored)
+      ## check("check-schema-drift.mjs hardcodes no panel-kind comparison(no form- or divider-specific exception)",()=>{const src = readFileSync(join(repoRoot,"scripts/check-schema-drif
+      ## check("check-schema-drift.mjs hardcodes no panel-kind comparison(no form- or divider-specific exception)",()=>{const moduleDir = join(repoRoot,"scripts/check-schema-drift");con

@@ -1,0 +1,6 @@
+prod-build | HEL-1631 draft mode (live) > a burst of client-evaluable edits sends no request of any kind and updates counts and rows within 50 ms each (the first edit within 100 ms)
+prod-build | HEL-1632 live Output column > the 10-edit burst with a chart Output on screen keeps the HEL-1631 latency budget; input to live-output update measured
+prod-build | HEL-1683 client regex main-thread guard (live) > a catastrophic extractRegex pattern in a draft never blocks the main thread for more than 100 ms
+prod-build | HEL-1683 client regex main-thread guard (live) > a single-quantifier pattern over long cells is declined to the server and never blocks the main thread
+prod-build | HEL-1683 client regex main-thread guard (live) > a start-anchored pattern over long cells is evaluated on the client without blocking the main thread
+prod-build-guard | baseURL serves a production build, not the Vite dev server

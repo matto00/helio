@@ -16,7 +16,7 @@ import { waitForPanelGrid } from "./panelGridReady";
 
 // HEL-1573 -- the shared motion primitives in a REAL browser (jsdom reads every token as 0 and cannot prove motion
 // timing): staggered entrance (dashboard list), layout slide (dashboard list FLIP), crossfade (panel body), indicator
-// slide (app rail + segmented control), panel-grid reflow timing (HEL-1032; see hel1573-motion-grid-chart.spec.ts).
+// slide (app rail + segmented control), panel-grid reflow timing (HEL-1032; see the hel1573-motion-grid-chart specs).
 //
 // Every test records, from inside the page, each animation/transition the browser actually starts (CSS animations,
 // CSS transitions, Web Animations) with its resolved duration and whether it moves anything, then asserts per Motion
@@ -39,7 +39,7 @@ export const isPrimitive = (r: MotionRecord) => PRIMITIVE_TARGET.test(r.target);
 export const byName = (records: MotionRecord[], name: string) =>
   records.filter((r) => r.name === name);
 /** The dashboard list rows' stagger (this spec's subject). The panel cards enter on the emphasized token since HEL-1584 (their
- *  own spec, hel1584-motion-surfaces.spec.ts), which is a different `motion-enter` record on a different target. */
+ *  own spec, the hel1584-motion-surfaces specs), which is a different `motion-enter` record on a different target. */
 export const rowEnters = (records: MotionRecord[]) =>
   byName(records, "motion-enter").filter((r) => r.target.includes("dashboard-list__item"));
 

@@ -15,7 +15,7 @@ import { settleTransitions } from "./settleTransitions";
  * Expected width: the caller passes the grid CONTAINER width it expects, never read from the DOM.
  * `containerWidthForViewport` derives it from a viewport width (container = viewport - 352 above the phone
  * breakpoint: the 56px rail, the 248px default context list and 48px of page padding; viewport - 40 at the phone
- * shell; see the header of hel1023-breakpoint-layout-derivation.spec.ts, which instead lists its containers
+ * shell; see the header of the hel1023-breakpoint-layout-derivation specs (repeated in each part), which instead lists its containers
  * explicitly). A user who resized or collapsed the list changes the first number.
  *
  * Below 768 (`panelGridConfig.breakpoints.sm`) the phone stack replaces RGL, and it swaps in only

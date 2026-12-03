@@ -1,0 +1,14 @@
+# Red demo (design D5(e)): one mutation inside a MOVED helper. In a scratch copy of the hel1744 head files
+# (scratch root, not the worktree), line 16 of e2e/support/hel1744-insight-panel.ts (a helper moved there from the spec)
+# had its first `expect(` replaced by `void (`. The same decl-parity tool then runs with --root on the scratch copy.
+### e2e/hel1744-insight-panel.spec.ts
+  head set (3): hel1744-insight-panel-author-and-public-viewer.spec.ts, hel1744-insight-panel-free-tier-upsell.spec.ts, support/hel1744-insight-panel.ts
+  leaves base 9, head 9; expect( over leaf bodies: base 46, head 45 minus 0 in repeated copies = 45: DIFFER
+  UNMATCHED base-only: [] async function api<T>(request: APIRequestContext,method: "post" | "get",url: string,data: unknown,status: number): Promise<T>{const res = method === "post" ? aw
+  UNMATCHED head-only (e2e/support/hel1744-insight-panel.ts): [] async function api<T>(request: APIRequestContext,method: "post" | "get",url: string,data: unknown,status: number): Promise<T>{const res = method === "post" ? aw
+
+SUMMARY
+e2e/hel1744-insight-panel.spec.ts: UNMATCHED 3; expect( 46/45
+
+TOTAL files 1; unmatched differences 3
+exit=1

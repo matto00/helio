@@ -1,0 +1,113 @@
+# Final grep of each removed spec's full file name (git grep -nF --untracked, excluding openspec/changes/archive and this change directory)
+# Allowed exceptions: (a) e2e/shard-weights.tsv rows (regenerated in task 5.4); (b) scripts/check-e2e-prod-build-projects.selftest.mjs synthetic fixture strings (lines 49-63, untouched)
+# hel1780-shared-dashboard-panel-features.spec.ts is NOT removed yet (escalation pending), so it is not listed here
+
+== hel1023-breakpoint-layout-derivation.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:9:hel1023-breakpoint-layout-derivation.spec.ts	114
+== hel1090-form-panel-assembled-a11y.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:17:hel1090-form-panel-assembled-a11y.spec.ts	44
+== hel1172-multi-denial-toast.spec.ts
+  non-allowed hits: 0
+== hel1305-chart-time-axis.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:28:hel1305-chart-time-axis.spec.ts	76
+== hel1306-chart-reference-lines.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:29:hel1306-chart-reference-lines.spec.ts	90
+== hel1311-heatmap-histogram-charts.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:31:hel1311-heatmap-histogram-charts.spec.ts	100
+== hel1398-chart-narrow-footnotes.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:39:hel1398-chart-narrow-footnotes.spec.ts	126
+== hel1444-footnoted-chart-canvas.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:40:hel1444-footnoted-chart-canvas.spec.ts	152
+== hel1572-appearance-preferences.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:47:hel1572-appearance-preferences.spec.ts	120
+== hel1573-motion-grid-chart.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:48:hel1573-motion-grid-chart.spec.ts	52
+== hel1574-shell-rail.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:51:hel1574-shell-rail.spec.ts	135
+== hel1575-dashboard-tabs-warm-and-palette.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:56:hel1575-dashboard-tabs-warm-and-palette.spec.ts	178
+== hel1579-pipeline-spine-layout.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:62:hel1579-pipeline-spine-layout.spec.ts	167
+== hel1582-mobile-pipeline-fit-and-touch.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:63:hel1582-mobile-pipeline-fit-and-touch.spec.ts	162
+== hel1582-mobile-pipeline-motion-and-states.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:64:hel1582-mobile-pipeline-motion-and-states.spec.ts	188
+== hel1584-motion-surfaces.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:75:hel1584-motion-surfaces.spec.ts	214
+== hel1585-document-never-scrolls.spec.ts
+  non-allowed hits: 0
+== hel1608-spine-count-overlap.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:77:hel1608-spine-count-overlap.spec.ts	96
+== hel1615-panel-modal-appearance-save.spec.ts
+  non-allowed hits: 0
+== hel1631-draft-mode.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:79:hel1631-draft-mode.spec.ts	76
+  allowed: scripts/check-e2e-prod-build-projects.selftest.mjs:49:  "hel1631-draft-mode.spec.ts",
+  allowed: scripts/check-e2e-prod-build-projects.selftest.mjs:54:      file: "hel1631-draft-mode.spec.ts",
+  allowed: scripts/check-e2e-prod-build-projects.selftest.mjs:57:      specs: [spec("hel1631-draft-mode.spec.ts", "a burst", "prod-build", ["prod-build"])],
+  allowed: scripts/check-e2e-prod-build-projects.selftest.mjs:62:const burstDev = top("hel1631-draft-mode.spec.ts", [
+  allowed: scripts/check-e2e-prod-build-projects.selftest.mjs:63:  spec("hel1631-draft-mode.spec.ts", "a burst", "dev", ["prod-build"]),
+== hel1632-live-output.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:80:hel1632-live-output.spec.ts	136
+== hel1656-pull-to-refresh.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:86:hel1656-pull-to-refresh.spec.ts	137
+== hel1683-regex-main-thread.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:100:hel1683-regex-main-thread.spec.ts	14
+== hel1733-draft-outputs-shapes-drafts.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:109:hel1733-draft-outputs-shapes-drafts.spec.ts	139
+== hel1734-draft-roots.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:111:hel1734-draft-roots.spec.ts	94
+== hel1735-feature-hover.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:112:hel1735-feature-hover.spec.ts	135
+== hel1744-insight-panel.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:115:hel1744-insight-panel.spec.ts	97
+== hel1746-ask-ui.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:116:hel1746-ask-ui.spec.ts	151
+== hel1756-popover-viewport-fit.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:120:hel1756-popover-viewport-fit.spec.ts	133
+== hel1773-viewer-grantee-dashboard.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:125:hel1773-viewer-grantee-dashboard.spec.ts	34
+== hel1786-shared-dashboard-freshness.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:138:hel1786-shared-dashboard-freshness.spec.ts	40
+== hel1791-compact-counter-stack-height.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:140:hel1791-compact-counter-stack-height.spec.ts	84
+== hel1794-viewer-read-only.spec.ts
+  non-allowed hits: 0
+== hel588-cross-filter-panels.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:146:hel588-cross-filter-panels.spec.ts	49
+== hel773-top-anchored-mobile-nav-sheet.spec.ts
+  non-allowed hits: 0
+  allowed: e2e/shard-weights.tsv:147:hel773-top-anchored-mobile-nav-sheet.spec.ts	74
+
+== hel1780-shared-dashboard-panel-features.spec.ts
+  NOT removed: the spec stays one file (361 lines after the driver-ruled move of its 197-line beforeAll body into e2e/support/hel1780-shared-dashboard-panel-features.ts, 273 lines), so the name keeps its meaning and no reference is repointed. Diff proof: evidence/hel1780-region-diff.txt.

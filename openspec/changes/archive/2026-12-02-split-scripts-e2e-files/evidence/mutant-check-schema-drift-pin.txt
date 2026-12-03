@@ -1,0 +1,7 @@
+== plant === "form" in moved module scripts/check-schema-drift/panel-types.mjs
+13:FAIL check-schema-drift.mjs hardcodes no panel-kind comparison (no form- or divider-specific exception)
+27:FAIL the real script passes against the repository with form on the agent surfaces
+41:2 check-schema-drift selftest case(s) failed
+exit=1
+scripts/check-schema-drift/panel-types.mjs: OK
+?? scripts/check-schema-drift/panel-types.mjs

@@ -1,0 +1,363 @@
+== selftest-cred exit=0 lines=167
+case: pre-existing tree is green before any planting
+  ok - baseline exits 0
+case: planted fake bcrypt hash under backend/src/test/resources -> FAIL
+  ok - planted bcrypt hash fails the gate
+  ok - failure names the planted file and 'bcrypt hash'
+case: removing the planted bcrypt hash -> PASS
+  ok - gate passes again after removal
+case: planted real-looking email under backend/src/test/resources -> FAIL
+  ok - planted non-placeholder email fails the gate
+  ok - failure names the planted file and 'non-placeholder domain'
+case: removing the planted email -> PASS
+  ok - gate passes again after removal
+case: the repo's established dummy bcrypt value + example.invalid -> PASS
+  ok - allow-listed dummy hash + placeholder domain does not fail
+case: baseline is green before planting an mcp secret literal
+  ok - baseline exits 0
+case: planted credential-shaped literal under helio-mcp/ -> FAIL
+  ok - planted mcp secret literal fails the gate
+  ok - failure names the planted file and the credential-shaped-literal message
+case: removing the planted mcp secret literal -> PASS
+  ok - gate passes again after removal
+case: planted real-looking email under helio-mcp/ -> FAIL
+  ok - planted non-placeholder email on mcp surface fails the gate
+  ok - failure names the planted file and 'non-placeholder domain'
+case: removing the planted mcp email -> PASS
+  ok - gate passes again after removal
+case: baseline is green before planting the drift probe directory
+  ok - baseline exits 0
+case: planted unacknowledged top-level directory -> FAIL (coverage drift)
+  ok - planted top-level directory fails the gate
+  ok - failure names the directory and the COVERAGE DRIFT message
+case: removing the drift probe directory -> PASS
+  ok - gate passes again after removal
+case: baseline is green before renaming helio-mcp/ aside
+  ok - baseline exits 0
+case: helio-mcp/ renamed aside -> FAIL (vacuous surface), not coverage drift
+  ok - mcp surface matching zero files fails the gate
+  ok - failure names the mcp surface and the VACUOUS SURFACE message
+case: restoring helio-mcp/ -> PASS
+  ok - gate passes again after restoring helio-mcp/
+case: SURFACES entry with an unrecognized check name -> throws (CR1)
+  ok - unrecognized check name crashes the mutated copy
+  ok - error names the unrecognized check
+case: SURFACES entry with an empty checks array -> throws (CR1)
+  ok - empty checks array crashes the mutated copy
+  ok - error names the empty "checks" array
+case: SURFACES entry with a duplicate id -> throws (CR2)
+  ok - duplicate id crashes the mutated copy
+  ok - error names the duplicate id
+case: mutation harness with a no-op replacement -> still green
+  ok - no-op-mutated copy still passes
+case: baseline is green before planting an unreadable mcp file
+  ok - baseline exits 0
+case: planted credential-shaped literal under helio-mcp/, chmod 000 -> FAIL
+  ok - unreadable planted file fails the gate (never reported as scanned)
+  ok - failure names the unreadable file and 'cannot read file'
+case: restoring mode and removing the unreadable file -> PASS
+  ok - gate passes again after removal
+case: baseline is green before planting an unlistable directory
+  ok - baseline exits 0
+case: planted unlistable directory under the assistant surface -> FAIL
+  ok - unlistable directory fails the gate
+  ok - failure names the directory and 'cannot list directory'
+case: restoring mode and removing the locked directory -> PASS
+  ok - gate passes again after removal
+case: baseline is green before replacing helio-mcp/ with an all-unreadable stand-in
+  ok - baseline exits 0
+case: helio-mcp/ replaced by a directory with one unreadable file -> FAIL (access, not bare vacuity)
+  ok - surface whose only file is unreadable fails the gate
+  ok - failure names the unreadable file AND still reports VACUOUS SURFACE, access before vacuity
+case: restoring helio-mcp/ -> PASS
+  ok - gate passes again after restoring helio-mcp/
+case: baseline is green before planting a transitive banned-import chain
+  ok - baseline exits 0
+case: planted assistant-surface module transitively importing ConnectorCredentialField -> FAIL
+  ok - transitive banned import fails the gate
+  ok - failure names the importer file and the banned module and chain
+case: removing the planted import-graph chain -> PASS
+  ok - gate passes again after removal
+case: baseline is green before planting a 'credential' property
+  ok - baseline exits 0
+case: planted assistant-surface module declaring a 'credential' property -> FAIL
+  ok - planted 'credential' property fails the gate
+  ok - failure names the file, line, and 'credential'
+case: removing the planted 'credential' property module -> PASS
+  ok - gate passes again after removal
+case: baseline is green before planting a BFS-unreadable imported module
+  ok - baseline exits 0
+case: planted assistant-surface module importing an unreadable module -> FAIL (incomplete walk)
+  ok - unreadable imported module fails the gate
+  ok - failure names the unreadable imported module and the import-graph walk
+case: restoring mode and removing the BFS files -> PASS
+  ok - gate passes again after removal
+case: entry comparison forced false -> non-zero exit, not a silent zero exit (CR-entry)
+  ok - forced-false entry comparison does not exit 0 silently
+  ok - diagnostic states main() never ran
+case: mutation harness with a no-op replacement (entry guard) -> still green
+  ok - no-op-mutated copy still passes
+case: baseline is green before planting a vendor-prefix secret under openspec/
+  ok - baseline exits 0
+case: planted vendor-prefix credential under openspec/ -> FAIL
+  ok - planted vendor-prefix credential under openspec/ fails the gate
+  ok - failure names the planted file and the vendor-prefixed message, never the matched value
+case: removing the planted openspec/ vendor-prefix credential -> PASS
+  ok - gate passes again after removal
+case: baseline is green before planting a vendor-prefix secret under docs/
+  ok - baseline exits 0
+case: planted vendor-prefix credential under docs/ -> FAIL
+  ok - planted vendor-prefix credential under docs/ fails the gate
+  ok - failure names the planted file and the vendor-prefixed message, never the matched value
+case: removing the planted docs/ vendor-prefix credential -> PASS
+  ok - gate passes again after removal
+case: baseline is green before planting a vendor-prefix secret under notes/
+  ok - baseline exits 0
+case: planted vendor-prefix credential under notes/ -> FAIL
+  ok - planted vendor-prefix credential under notes/ fails the gate
+  ok - failure names the planted file and the vendor-prefixed message, never the matched value
+case: removing the planted notes/ vendor-prefix credential -> PASS
+  ok - gate passes again after removal
+case: baseline is green before planting a high-entropy named secret
+  ok - baseline exits 0
+case: planted high-entropy API_KEY value under openspec/ -> FAIL
+  ok - planted high-entropy named secret fails the gate
+  ok - failure names the planted file, identifier and 'high-entropy', never the matched value
+case: removing the planted high-entropy secret -> PASS
+  ok - gate passes again after removal
+case: high-entropy value carrying the 'dummy' marker -> PASS
+  ok - hyphenated marker exempts the planted value
+case: high-entropy value carrying an underscore-separated marker -> PASS
+  ok - underscore-separated marker is normalized and exempts the planted value
+case: removing '_'->'-' normalization on a mutated copy -> the same underscore marker goes red
+  ok - removing normalization turns the underscore-marker case red
+case: removing the marker-convention plant -> PASS
+  ok - gate passes again after removal
+case: removing the delivery-evidence (openspec) SURFACES entry on a mutated copy -> plant undetected, coverage drift instead
+  ok - removing the surface entry still fails (coverage drift), but never names the plant
+case: removing 'deliverySecret' from the delivery-evidence checks array on a mutated copy -> plant undetected, gate still passes
+  ok - removing the check from the checks array silently stops detecting the plant
+case: removing 'deliverySecret' from the needsText disjunction on a mutated copy -> plant undetected, gate still passes
+  ok - removing deliverySecret from needsText silently stops detecting the plant
+case: notes surface root pointed at a nonexistent path on a mutated copy -> FAIL
+  ok - nonexistent surface root fails vacuously, naming the surface and root
+case: notes surface declares an unrecognized check name -> throws
+  ok - unrecognized check name crashes the mutated copy
+  ok - error names the unrecognized check
+case: docs/notes surfaces declare a duplicate id -> throws
+  ok - duplicate id crashes the mutated copy
+  ok - error names the duplicate id
+case: forced skip with CI set -> hard failure naming the skip and the fatal branch
+  ok - forced skip with CI set exits non-zero
+  ok - output names the synthetic skipped case
+  ok - output carries the fatal-skip-in-CI token
+case: forced skip with CI cleared -> non-fatal, still names the skip
+  ok - forced skip with CI cleared exits zero
+  ok - output still names the synthetic skipped case
+case: e2e-evidence/ present (planted only if absent) -> real gate PASS
+  ok - real gate exits 0 with e2e-evidence/ present
+  ok - real gate does not mention e2e-evidence
+case: mutated gate without the e2e-evidence entry -> FAIL (pre-fix behavior)
+  ok - mutated gate exits 1
+  ok - mutated gate names COVERAGE DRIFT for e2e-evidence
+case: .gitignore root directory patterns match IGNORED_TOP_LEVEL
+  ok - every root-level .gitignore directory is in IGNORED_TOP_LEVEL
+  ok - every IGNORED_TOP_LEVEL name is a root-level .gitignore directory pattern
+  ok - parser reports a synthetic extra root pattern (check is not vacuous)
+
+check-no-credential-in-agent-surface.selftest: OK
+== selftest-dependabot exit=0 lines=10
+check-dependabot-groups.selftest: running fixture cases
+
+  PASS  (a) ungrouped family -> fails naming the family as split/ungrouped
+  PASS  (b) family split across two groups -> fails naming both groups
+  PASS  (c) dev catch-all declared before the react pattern group captures @types/react*
+  PASS  (d) declared member absent from the manifest -> fails as a stale declaration
+  PASS  (e) production package on neither the family table nor the independent allowlist -> fails naming it
+  PASS  (f) grouped, correctly ordered, fully covered -> passes
+
+6 passed, 0 failed, 6 total
+== selftest-hygiene exit=0 lines=25
+check-openspec-hygiene.selftest: running fixture cases against a real subprocess
+
+  PASS  2.6 FIRES - escaped: complete change committed on base branch
+  PASS  2.7 FIRES - stale (tracked): backdated author date on a branch absent from base
+  PASS  2.8 FIRES - stale (untracked): never committed, dir AND every entry backdated
+  PASS  2.9 FIRES - rebase does not reset the clock (%at vs %ct control)
+  PASS  2.10 DOES NOT FIRE - in flight: feature branch, committed now, absent from base (AC1)
+  PASS  2.11 DOES NOT FIRE - freshly written, never committed, mtime now
+  PASS  2.12 degradation A - unresolvable base ref: staleness alone (stderr notice)
+  PASS  2.12 degradation A - unresolvable base ref: fresh change still exempt
+  PASS  2.12 degradation B - non-git directory: reports unconditionally (stderr notice)
+  PASS  2.12 degradation B - non-git directory: reports the complete change
+  PASS  2.12 degradation C - predicate fails outright (dangling origin/main): unknown -> reports (stderr notice)
+  PASS  2.12 degradation C - predicate fails outright: exit 1, reported
+  PASS  2.13 rule 2 preserved - stray file in openspec/changes/
+  PASS  2.13 rule 3 preserved - leftover files-modified.md in an archived change
+  PASS  2.13 / 1.12 - missing archive/ directory does not crash
+  PASS  2.13 - no fully-checked change present emits no exempt diagnostic
+  PASS  2.13 - invalid OPENSPEC_HYGIENE_STALE_DAYS falls back to the 14d default
+  PASS  HEL-1363 gitignored-only no-tasks dir: exits 0
+  PASS  HEL-1363 gitignored-only no-tasks dir: stderr notice names the directory
+  PASS  HEL-1363 no-tasks dir with a committable file: still fails
+  PASS  HEL-1363 no-tasks dir without git: fails closed
+
+21 passed, 0 failed, 21 total (3140ms)
+== selftest-schema-drift exit=0 lines=24
+ok   derivation keeps every canonical kind not in the exclusion table (form included)
+ok   the real exclusion table gives divider a stated reason and is itself valid
+ok   an exclusion with an empty reason is rejected, naming the kind
+ok   a stale exclusion (no longer a canonical kind) is rejected, naming the kind
+ok   an excluded kind that is output- or source-bound must be re-decided, so it fails
+ok   a source-bound kind whose wire field is missing from a surface fails, naming surface and field
+ok   wire expressibility passes when every binding field is on every surface
+ok   parseKindSet reads a Scala Set literal and fails loudly when it cannot find or parse one
+ok   check-schema-drift.mjs hardcodes no panel-kind comparison (no form- or divider-specific exception)
+ok   findPanelKindEnums finds a nested panel-kind enum and ignores a one-kind enum
+ok   an unchecked, unexempted panel-kind enum fails, naming file and path
+ok   a checked enum and a reason-exempted enum both pass
+ok   a reasonless, a stale, and a checked-and-exempted exemption each fail
+ok   findPanelKindConstGroups detects a oneOf per-branch const group as one wildcard path
+ok   findPanelKindConstGroups detects an allOf if/then const group (create-panel shape)
+ok   an unchecked, unexempted const group fails coverage, naming file and wildcard path
+ok   the real panel.schema.json and create-panel-request.schema.json each yield a const group
+ok   consts outside a combinator, and a one-kind combinator const group, are ignored
+ok   a nested combinator const group is reported once, by its innermost combinator
+ok   a Windows-style key (panels\x.json) matches the same surface written panels/x.json
+ok   the real exemption table gives every entry a reason
+ok   the real script passes against the repository with form on the agent surfaces
+
+check-schema-drift selftest: all cases passed
+== selftest-shard exit=0 lines=29
+ok - LPT is deterministic and balanced
+ok - unknown file defaults to the median of rows for discovered files; stale rows ignored
+ok - equal weights tie-break by path then lowest leg index
+ok - exact partition passes
+ok - RED mutation: a partition that drops a file is rejected, naming it
+ok - RED mutation: a duplicated or undiscovered file is rejected, naming it
+ok - selection must equal assignment, both directions named
+ok - file arg is anchored, escaped, in /re/ form without g
+ok - out-of-range leg index: CLI refuses with usage and never reaches Playwright
+ok - signal-killed child maps to non-zero
+ok - a file split across two shard reports of one run is weighted by its SUM; median across runs
+ok - filesFromList dedupes and surfaces listing errors
+ok - weights guard: a full set of clean reports passes by default
+ok - RED: a runDir without exactly the default leg count of reports is refused, naming the runDir
+ok - --legs 4 accepts a pre-HEL-1698 four-report run and still refuses 5-of-6 (explicit --legs 6)
+ok - CLI: weights --legs 4 accepts four clean reports; without --legs the dir is refused, naming it
+ok - default leg count equals the ci.yml e2e matrix length (cannot drift)
+ok - RED: missing stats, unexpected > 0 and flaky > 0 are refused, naming runDir and shard
+ok - weights --list: a test whose reported file still contains its title path stays on that file
+ok - weights --list: a test moved by a split is weighted to the single file that now has it; the old file has no row
+ok - weights --list: a reported file that still has the title path wins over another file with the same path
+ok - weights --list: a renamed test in a still-discovered file stays on the reported file
+ok - weights --list: an ambiguous move (title path in several current files, none the reported one) fails naming the test
+ok - weights --list: a result of a deleted file with no match is dropped and named on stderr
+ok - weights --list: the title path is the describe chain plus the title, ignoring the file root suite and the project
+ok - weights --list: re-attributed results are listed on stderr and the header shows the --list form
+ok - weights without --list is unchanged: results stay on the file the report names, same header, nothing on stderr
+ok - parseWeightsArgs reads --list <file> in any position and leaves it out when absent
+28 e2e-shard selftest cases passed
+== selftest-statecontrast exit=0 lines=37
+  ok - 3.2 light defect (#ffffff on #ffffff) ratio == 1.000
+  ok - 3.2 light defect classifies FAIL
+  ok - 3.3 dark defect (#232019 on #262320) ratio ~= 1.040
+  ok - 3.3 dark defect is NOT identical (proves !== would wrongly pass)
+  ok - 3.3 dark defect classifies FAIL despite being non-identical
+  ok - 3.4 light soft-on-strong ratio ~= 1.179
+  ok - 3.4 light soft-on-strong classifies PASS
+  ok - 3.4 dark soft-on-strong ratio ~= 1.167
+  ok - 3.4 dark soft-on-strong classifies PASS
+  ok - 3.4 threshold not merely 'fails everything' (both themes pass here)
+  ok - 3.5 light theme passes
+  ok - 3.5 dark theme fails and is distinguishable by name from light
+  ok - 3.6 nothing-changed element classifies FAIL
+  ok - 3.6 shadow-only element classifies ADVISORY, not FAIL
+  ok - 3.9 composited result is opaque
+  ok - 3.9 naive (uncomposited) reading overstates the difference vs. composited
+  ok - 3.9 THE decisive case: passes naively but fails once correctly composited
+  ok - compositeStack result is opaque (floor reached)
+  ok - compositeStack blends translucent parent over opaque grandparent
+  ok - compositeStack does NOT equal the raw (unblended) parent rgba (first-non-transparent would be wrong)
+  ok - 3.10 pseudo-element-expressed state classified same as any background change
+  ok - CONTRAST_THRESHOLD == 1.10 (design.md D3)
+  ok - classifyState throws on un-composited stateColor rather than mis-scoring
+  ok - parseColor('transparent') has alpha 0
+  ok - parseColor opaque rgb() defaults alpha to 1
+  ok - parseColor('color(srgb ...)') scales r to 0-255
+  ok - parseColor('color(srgb ...)') defaults alpha to 1 when omitted
+  ok - parseColor('color(srgb ... / a)') reads explicit alpha
+  ok - parseColor throws on a mid-transition oklab(...) read rather than guessing (design.md D4/2.7)
+  ok - compositeOver fully-transparent top yields the bottom colour unchanged
+  ok - HEL-520 focus-only outline change is NOT advisory (was advisory pre-change)
+  ok - HEL-520 conforming focus ring classifies PASS
+  ok - HEL-520 non-conforming focus ring classifies FAIL, not advisory
+  ok - HEL-520 default (hover) stateKind is unchanged: still advisory
+  ok - HEL-520 nothing-changed focus probe still classifies FAIL
+
+35 passed, 0 failed
+== selftest-usercleanup exit=0 lines=64
+  ok - empty input refused
+  ok - non-UUID id refused
+  ok - SQL-shaped id refused
+  ok - system user id refused
+  ok - duplicate id refused
+  ok - duplicate email refused
+  ok - quote in email refused
+  ok - backslash in email refused
+  ok - whitespace in email refused
+  ok - control char in email refused
+  ok - owner account refused
+  ok - real-domain account refused
+  ok - lookalike domain refused
+  ok - SQL carries both recorded ids
+  ok - SQL carries both recorded emails
+  ok - SQL has no UUID other than the recorded ids and the system-user exclusion
+  ok - SQL has no email literal other than the recorded ones and the owner exclusion
+  ok - SQL has no /\bLIKE\b/i predicate
+  ok - SQL has no /\bILIKE\b/i predicate
+  ok - SQL has no /\bSIMILAR\b/i predicate
+  ok - SQL has no /~/ predicate
+  ok - SQL has no /\bnow\s*\(/i predicate
+  ok - SQL has no /\binterval\b/i predicate
+  ok - SQL has no /\bcurrent_(date|timestamp)\b/i predicate
+  ok - SQL repeats the e2e-domain refusal
+  ok - SQL repeats the owner-account exclusion
+  ok - SQL repeats the system-user exclusion
+  ok - guard matches on exact id AND exact email
+  ok - SQL asserts the matched count equals the recorded count
+  ok - SQL asserts the deleted count equals the recorded count
+  ok - SQL locks the doomed rows FOR UPDATE
+  ok - SQL sets a lock_timeout
+  ok - SQL is one transaction
+  ok - user delete selects by id only
+  ok - every DELETE is scoped to the doomed set
+  ok - registry read returns both of this run's records
+  ok - a sibling run directory's id never reaches the SQL
+  ok - scrubSecrets removes the URL, user and password
+  ok - a forced psql failure throws
+  ok - the thrown message carries no URL, user or password
+  ok - root: home default when nothing is set
+  ok - root: .env-only HELIO_UPLOADS_ROOT is honoured
+  ok - root: process env overrides .env
+  ok - root: HELIO_UPLOADS_DIR is the fallback when ROOT is unset in both
+  ok - root: ROOT in .env beats DIR in process env (per-key merge, ROOT first)
+  ok - root: result is absolute and normalized
+  ok - folder paths: exactly assistant-conversations/<id> per validated record
+  ok - folder paths: an unvalidated id never reaches a path
+  ok - run: psql commits before any folder is removed
+  ok - run: removes exactly the built folders under the resolved root
+  ok - run: logs one numbers-only line
+  ok - run: a failed delete removes no folder
+  ok - run: a symlinked folder is skipped, not followed
+  ok - run: the .env uploads root is used when the process env has none
+  ok - run: a failing folder is counted, the other is still attempted, nothing escapes
+  ok - run: the log line carries the failed count and no path or id
+  ok - run: a root-resolution failure after the commit counts every folder as failed
+  ok - registry: a failed folder removal still removes the registry dir, then throws count-only
+  ok - registry: a second run on the cleared dir returns 0 without calling psql
+  ok - registry: a root-resolution failure counts all as failed and still clears the dir
+  ok - registry: a psql failure keeps the dir and removes nothing
+  ok - registry: a clean run clears the dir and returns the record count
+
+62 passed, 0 failed

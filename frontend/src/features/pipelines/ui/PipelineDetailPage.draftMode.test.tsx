@@ -1,7 +1,7 @@
 // HEL-1631: the desktop pipeline page in draft mode. Editing a step makes a client-only draft; counts and the preview recompute
 // in the browser; nothing is written until Save & run, whose every outcome is covered here (a started run, a refused run, a
 // stale base, a cascade confirmation, a validation failure, Undo and its refusal). The phone's draft slot is covered in
-// PipelineMobileLayout.test.tsx; the zero-request guarantee over a real network in e2e/hel1631-draft-mode.spec.ts.
+// PipelineMobileLayout.test.tsx; the zero-request guarantee over a real network in e2e/hel1631-draft-mode-burst-discard-save.spec.ts.
 
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 

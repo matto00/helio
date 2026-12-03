@@ -1,5 +1,5 @@
 // HEL-1746 D3/D6: the dashboard drawer's focus contract and size. Layout and width are NOT asserted here (jest stubs CSS):
-// the 540px dialog above 768px and the full-width sheet at phone width are asserted in e2e/hel1746-ask-ui.spec.ts.
+// the 540px dialog above 768px and the full-width sheet at phone width are asserted in e2e/hel1746-ask-ui-dashboard-drawer.spec.ts.
 import { act, fireEvent, screen } from "@testing-library/react";
 import { useState } from "react";
 

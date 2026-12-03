@@ -1,0 +1,1 @@
+check-dependabot-groups: OK — 5 declared families each resolve to a single group; every production dependency accounted for.
