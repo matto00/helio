@@ -73,7 +73,8 @@ describe.each(FIXTURES)("userinfo redaction ($name fixture)", ({ base }) => {
     const err = (await client.get("/api/x").catch((e: unknown) => e)) as HelioApiError;
     expect(err).toBeInstanceOf(HelioApiError);
     expect(err.message).toBe(
-      `Could not reach the Helio backend at ${MASKED_BASE}. Is it running? ` +
+      `Could not reach the Helio API at ${MASKED_BASE}. Check HELIO_API_BASE_URL and your network connection; ` +
+        `for a local backend, check that it is running. ` +
         `(Request cannot be constructed from a URL that includes userinfo: ${MASKED_BASE}/api/x)`,
     );
     expect(err.url).toBe(`${MASKED_BASE}/api/x`);

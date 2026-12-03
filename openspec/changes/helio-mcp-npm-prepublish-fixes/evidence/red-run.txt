@@ -1,0 +1,33 @@
+RED RUN (before any implementation) -- HEL-1960, worktree only
+
+== jest: npx jest --maxWorkers=2 helio-mcp/src/licenseFile helio-mcp/src/readmeLinks helio-mcp/src/connectionFailureMessage  (exit 1)
+FAIL helio-mcp/src/readmeLinks.test.ts
+  has no relative link that leaves the package and no absolute link to a missing file
+    Received: [
+      "../docs/agent-native.md: relative link leaves helio-mcp/",
+      "../docs/helio-mcp-npm.md: relative link leaves helio-mcp/",
+    ]
+FAIL helio-mcp/src/connectionFailureMessage.test.ts
+  names the URL, HELIO_API_BASE_URL and the network, and does not stop at 'Is it running?'
+    Expected substring: "HELIO_API_BASE_URL"
+    Received string: "Could not reach the Helio backend at https://api.helioapp.dev. Is it running? (fetch failed)"
+FAIL helio-mcp/src/licenseFile.test.ts
+  declares GPL-3.0-only in helio-mcp and the repository root
+    Expected: "GPL-3.0-only"  Received: "SEE LICENSE IN LICENSE"
+  describes a server that builds and edits, and names how to run it  (fails on the description text itself)
+    Expected substring: not "read +"
+    Received string: "Model Context Protocol server exposing Helio's REST API as agent tools (read + workspace context). Run with: npx -y helio-mcp (needs HELIO_PAT)."
+Tests: 4 failed, 3 passed, 7 total  (the 3 passing are the LICENSE-identical test, the link-shape guard and the no-PAT-hint guard, which hold on unfixed code)
+
+== node scripts/check-workflow-tag-namespaces.selftest.mjs  (exit 1)
+AssertionError [ERR_ASSERTION]: Missing expected exception.   (check-workflow-tag-namespaces.selftest.mjs:30, globToRegExp("v[^0]*") did not throw)
+
+== node scripts/check-helio-mcp-pack.selftest.mjs  (exit 1)
+SyntaxError: The requested module './check-helio-mcp-pack.mjs' does not provide an export named 'orphanDistPaths'
+
+== Stale-dist proof, UNFIXED check, planted helio-mcp/dist/zzOrphan.js in the worktree, repoRoot passed explicitly
+$ node scripts/check-helio-mcp-pack.mjs <WORKTREE>   (exit 0)
+check-helio-mcp-pack: OK (tarball holds only package.json, README.md, LICENSE and dist/**/*.js)
+$ (cd helio-mcp && npm pack --dry-run --json --ignore-scripts) | grep path.*dist/zz
+"path": "dist/zzOrphan.js"
+=> the old check accepts a tarball listing that contains a file with no source (RED).

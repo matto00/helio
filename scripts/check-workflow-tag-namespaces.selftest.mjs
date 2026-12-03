@@ -26,6 +26,13 @@ assert.equal(tagFilterMatches(["v1?"], "v1"), true);
 assert.equal(tagFilterMatches(["v1+"], "v111"), true);
 assert.throws(() => globToRegExp("[abc"));
 
+// HEL-1960: bracket negation is not GitHub filter syntax; reject it rather than guess its meaning
+assert.throws(() => globToRegExp("v[^0]*"), /bracket negation/);
+assert.throws(() => globToRegExp("v[!0]*"), /bracket negation/);
+assert.throws(() => tagFilterMatches(["!v[^0]*"], "v1"), /bracket negation/);
+assert.equal(tagFilterMatches(["v[0-9]*"], "v1"), true, "a plain class still works");
+assert.equal(tagFilterMatches(["v[a^]"], "v^"), true, "^ not first in a class is a member");
+
 // a metacharacter in a pattern matches only literally (CodeQL js/incomplete-sanitization)
 assert.equal(
   tagFilterMatches(["a\\d"], "a5"),
