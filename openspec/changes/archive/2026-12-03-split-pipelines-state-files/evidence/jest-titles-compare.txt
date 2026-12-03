@@ -1,0 +1,31 @@
+# Pre-declared added titles: 5 categories x 3 new CSS parts (tokenAuditSweep it.each(SWEPT_FILES)), all passed = 15. Actual diff (base vs head multisets):
+      1 > HEL-439 token audit sweep — color (hex/rgb/rgba) > features/pipelines/ui/PipelineDetailPage.base.css has no unexpected raw color (hex/rgb/rgba) literal | passed
+      1 > HEL-439 token audit sweep — color (hex/rgb/rgba) > features/pipelines/ui/PipelineDetailPage.stepConfigs.css has no unexpected raw color (hex/rgb/rgba) literal | passed
+      1 > HEL-439 token audit sweep — color (hex/rgb/rgba) > features/pipelines/ui/PipelineDetailPage.stepConfigsMore.css has no unexpected raw color (hex/rgb/rgba) literal | passed
+      1 > HEL-439 token audit sweep — font-family > features/pipelines/ui/PipelineDetailPage.base.css has no unexpected raw font-family literal | passed
+      1 > HEL-439 token audit sweep — font-family > features/pipelines/ui/PipelineDetailPage.stepConfigs.css has no unexpected raw font-family literal | passed
+      1 > HEL-439 token audit sweep — font-family > features/pipelines/ui/PipelineDetailPage.stepConfigsMore.css has no unexpected raw font-family literal | passed
+      1 > HEL-439 token audit sweep — font-size > features/pipelines/ui/PipelineDetailPage.base.css has no unexpected raw font-size literal | passed
+      1 > HEL-439 token audit sweep — font-size > features/pipelines/ui/PipelineDetailPage.stepConfigs.css has no unexpected raw font-size literal | passed
+      1 > HEL-439 token audit sweep — font-size > features/pipelines/ui/PipelineDetailPage.stepConfigsMore.css has no unexpected raw font-size literal | passed
+      1 > HEL-439 token audit sweep — font-weight > features/pipelines/ui/PipelineDetailPage.base.css has no unexpected raw font-weight literal | passed
+      1 > HEL-439 token audit sweep — font-weight > features/pipelines/ui/PipelineDetailPage.stepConfigs.css has no unexpected raw font-weight literal | passed
+      1 > HEL-439 token audit sweep — font-weight > features/pipelines/ui/PipelineDetailPage.stepConfigsMore.css has no unexpected raw font-weight literal | passed
+      1 > HEL-439 token audit sweep — spacing (margin/padding/gap) > features/pipelines/ui/PipelineDetailPage.base.css has no unexpected raw spacing (margin/padding/gap) literal | passed
+      1 > HEL-439 token audit sweep — spacing (margin/padding/gap) > features/pipelines/ui/PipelineDetailPage.stepConfigs.css has no unexpected raw spacing (margin/padding/gap) literal | passed
+      1 > HEL-439 token audit sweep — spacing (margin/padding/gap) > features/pipelines/ui/PipelineDetailPage.stepConfigsMore.css has no unexpected raw spacing (margin/padding/gap) literal | passed
+
+# removed/renamed base titles: 0; added titles outside the pre-declared set: 0
+# per-original grouped compare (split-map.txt):
+EQUAL frontend/src/features/pipelines/hooks/usePipelineDetailPage.analyze.test.tsx base=8 head=8
+EQUAL frontend/src/features/pipelines/state/pipelinesSlice.test.ts base=80 head=80
+EQUAL frontend/src/features/pipelines/state/stepNarrowing.test.ts base=54 head=54
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.createPlacement.test.tsx base=11 head=11
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx base=12 head=12
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx base=25 head=25
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.runHistory.test.tsx base=11 head=11
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.spine.test.tsx base=43 head=43
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.spineEditing.test.tsx base=35 head=35
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.switch.test.tsx base=17 head=17
+EQUAL frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx base=130 head=130
+base: suites=1000 tests=11264 passed=11264; head: suites=1040 tests=11279 passed=11279; groups differing=0

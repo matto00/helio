@@ -33,8 +33,28 @@ export interface NetworkViolation {
 export const NETWORK_ALLOWLIST: Readonly<Record<string, string>> = {
   // Drain after the owning lane merges: delete the entry and mock the file's calls (follow-up ticket).
   "src/features/pipelines/ui/PipelineDetailPage.test.tsx": "HEL-1579",
+  // HEL-1966 split `PipelineDetailPage.test.tsx` by test group; each part listed here issues requests as the base file did.
+  "src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.stepRemoval.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.rootReorder.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.analyzeSuppression.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.toggleDuplicate.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.insertAtPosition.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.truncation.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.runLifecycle.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.editSource.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.startFromShape.test.tsx": "HEL-1579",
   "src/features/pipelines/ui/PipelineDetailPage.creatingStep.test.tsx": "HEL-1579",
   "src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx": "HEL-1579",
+  // HEL-1966 split `PipelineDetailPage.draftCreate.test.tsx` by test group; every part issues the requests it did there.
+  "src/features/pipelines/ui/PipelineDetailPage.draftCreate.saveDuringCreate.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.draftCreate.inlineError.test.tsx": "HEL-1579",
+  "src/features/pipelines/ui/PipelineDetailPage.draftCreate.enableToggle.test.tsx": "HEL-1579",
   "src/features/pipelines/ui/PipelineDetailPage.reorderGuard.test.tsx": "HEL-1579",
   "src/features/pipelines/ui/PipelineDetailPage.stepsError.test.tsx": "HEL-1579",
 };

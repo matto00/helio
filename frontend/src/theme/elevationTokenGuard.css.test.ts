@@ -278,7 +278,7 @@ const BORDER_RADIUS_EXCEPTIONS: Pin[] = [
     note: "sub-scale — D2 default LEAVE",
   },
   {
-    file: "features/pipelines/ui/PipelineDetailPage.css",
+    file: "features/pipelines/ui/PipelineDetailPage.base.css",
     declaration: "border-radius: 4px;",
     count: 1,
     note: "sub-scale — D2 default LEAVE",

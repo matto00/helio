@@ -14,7 +14,7 @@ import {
 // HEL-1735: every other feature stylesheet under `frontend/src/` (app shell, dashboards, sources, home, panels, landing,
 // ...) applies its hover effects only on hover-capable pointers, so a touch tap never leaves a feature control painted
 // hovered. Together with `shared/sharedHoverGating.css.test.ts` (HEL-1675, everything under `shared/`) and
-// `features/pipelines/ui/pipelineHoverGating.css.test.ts` (HEL-1668, the nine files in `PIPELINE_GUARDED_FILES`) this
+// `features/pipelines/ui/pipelineHoverGating.css.test.ts` (HEL-1668, the twelve files in `PIPELINE_GUARDED_FILES`) this
 // partitions every stylesheet: the walk here takes whatever those two do not, so a new stylesheet is covered with no
 // list to update. A hover REVEAL (a hover that makes a control visible or reachable, not a repaint) may stay ungated
 // only on the named allowlist below.

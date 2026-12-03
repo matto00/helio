@@ -1,0 +1,9 @@
+# Visual spot-check against the running app (lane DB, ports 7398/10305; scratch Playwright script, NOT the shared MCP browser: no browser MCP tool was available to this executor). Screenshots in scratch: .concertino/scratch/HEL-1966/visual/*.png
+# Pipelines list and the pipeline detail page (3-step pipeline, run once), desktop 1280x800 and phone 390x844, light and dark; head only (base was not run side by side: the built CSS is byte-identical to base and the DOM source is unchanged).
+desktop light: data-theme=light pageerrors=0 title=vis-pipe · Data Pipelines · Helio h1/h2=Data Pipelines|Data Pipelines: vis-pipe|Step 1
+Filter rows
+phone light: data-theme=light pageerrors=0 title=Data Pipelines · Helio h1/h2=Data Pipelines|Edit step|Add step
+desktop dark: data-theme=dark pageerrors=0 title=vis-pipe · Data Pipelines · Helio h1/h2=Data Pipelines|Data Pipelines: vis-pipe|Step 1
+Filter rows
+phone dark: data-theme=dark pageerrors=0 title=Data Pipelines · Helio h1/h2=Data Pipelines|Edit step|Add step
+Observed: step spine, focused step editor, preview table, run controls and header render correctly in both themes; phone layout shows Steps/Preview/Runs tabs, step list, floating Dry run/Run pipeline pills. No page errors. A 'a step in this pipeline has a problem' banner appears for the compute step on this seed (data/analyze behaviour, unrelated to the split; not investigated).

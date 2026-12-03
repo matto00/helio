@@ -1,0 +1,24 @@
+| File (under features/pipelines/) | Before | After | Resulting parts (lines) |
+|---|---:|---:|---|
+| types/pipelineStep.ts | 838 | 15 | pipelineStepConfigs.ts (217), pipelineStepUnion.ts (239), pipelineStepAnalyze.ts (180), pipelineStepWire.ts (256) |
+| state/stepNarrowing.ts | 877 | 273 | stepNarrowingOpTypes.ts (89), stepNarrowingDefaults.ts (153), stepNarrowingConfigOf.ts (278), stepNarrowingConfigOfMore.ts (177) |
+| hooks/useStepCardState.characterization.fixtures.ts | 836 | 380 | useStepCardState.characterization.handlerCasesShared.ts (15), useStepCardState.characterization.handlerCasesA.ts (215), useStepCardState.characterization.handlerCasesB.ts (251) |
+| state/outputsSlice.ts | 464 | 397 | outputsState.ts (81) |
+| services/pipelineService.ts | 437 | 247 | pipelineServiceRuns.ts (104), pipelineServiceAccess.ts (117) |
+| state/pipelineDraft.ts | 431 | 322 | pipelineDraftCompare.ts (127) |
+| hooks/usePipelineDraft.ts | 411 | 244 | usePipelineDraftMutators.ts (228) |
+| state/pipelinesSlice.ts | 404 | 353 | pipelinesScheduleReducers.ts (64) |
+| ui/PipelineDetailPage.css | 799 | 5 | PipelineDetailPage.base.css (257), PipelineDetailPage.stepConfigs.css (239), PipelineDetailPage.stepConfigsMore.css (301) |
+| hooks/usePipelineDetailPage.analyze.test.tsx | 407 | 364 | usePipelineDetailPage.analyze.runCompletion.test.tsx (234) |
+| state/pipelinesSlice.test.ts | 1489 | 364 | pipelinesSlice.fetchById.test.ts (341), pipelinesSlice.schedule.test.ts (305), pipelinesSlice.submitRun.test.ts (356), pipelinesSlice.switchGuards.test.ts (199), pipelinesSliceHelpers.ts (21) |
+| state/stepNarrowing.test.ts | 831 | 397 | stepNarrowing.iconDrift.test.ts (122), stepNarrowing.upsertSource.test.ts (330) |
+| ui/PipelineDetailPage.createPlacement.test.tsx | 681 | 373 | PipelineDetailPageCreatePlacementHelpers.tsx (60), PipelineDetailPage.createPlacement.createdIdDelta.test.tsx (283), PipelineDetailPage.createPlacement.differentGaps.test.tsx (372), PipelineDetailPage.createPlacement.immediateInsert.test.tsx (367), PipelineDetailPage.createPlacement.inFlightDuplicate.test.tsx (376), PipelineDetailPage.createPlacement.sameGap.test.tsx (381) |
+| ui/PipelineDetailPage.draftCreate.test.tsx | 611 | 355 | PipelineDetailPageDraftCreateHelpers.tsx (41), PipelineDetailPage.draftCreate.enableToggle.test.tsx (345), PipelineDetailPage.draftCreate.inlineError.test.tsx (373), PipelineDetailPage.draftCreate.saveDuringCreate.test.tsx (380) |
+| ui/PipelineDetailPage.draftMode.test.tsx | 805 | 352 | PipelineDetailPageDraftModeHelpers.tsx (40), PipelineDetailPage.draftMode.afterSave.test.tsx (205), PipelineDetailPage.draftMode.saveReload.test.tsx (345), PipelineDetailPage.draftMode.save.test.tsx (346) |
+| ui/PipelineDetailPage.test.tsx | 3992 | 363 | PipelineDetailPageFixtures.tsx (321), PipelineDetailPageMockFactories.ts (33), PipelineDetailPage.aiDraftCreate.test.tsx (381), PipelineDetailPage.analyzeSuppression.test.tsx (342), PipelineDetailPage.cancelConfirmation.test.tsx (251), PipelineDetailPage.editSource.test.tsx (298), PipelineDetailPage.insertAtPosition.test.tsx (377), PipelineDetailPage.metaBar.test.tsx (375), PipelineDetailPage.renameBeforeunload.test.tsx (332), PipelineDetailPage.rootReorder.test.tsx (341), PipelineDetailPage.runLifecycle.test.tsx (291), PipelineDetailPage.scheduleBar.test.tsx (205), PipelineDetailPage.startFromShape.test.tsx (265), PipelineDetailPage.stepPreview.test.tsx (306), PipelineDetailPage.stepRemoval.test.tsx (323), PipelineDetailPage.toggleDuplicate.test.tsx (367), PipelineDetailPage.truncation.test.tsx (325) |
+| ui/PipelineDetailPage.runHistory.test.tsx | 414 | 289 | PipelineDetailPageRunHistoryHelpers.tsx (102), PipelineDetailPage.runHistory.onDemand.test.tsx (148) |
+| ui/PipelineDetailPage.spineEditing.test.tsx | 769 | 312 | PipelineDetailPageSpineEditingHelpers.tsx (21), PipelineDetailPage.spineEditing.preview.test.tsx (355), PipelineDetailPage.spineEditing.reorder.test.tsx (340) |
+| ui/PipelineDetailPage.switch.test.tsx | 581 | 354 | PipelineDetailPageSwitchHelpers.tsx (33), PipelineDetailPage.switch.lateFetch.test.tsx (361), PipelineDetailPage.switch.removeRoot.test.tsx (230) |
+| ui/PipelineDetailPage.spine.test.tsx | 741 | 398 | PipelineDetailPage.spine.header.test.tsx (178), PipelineDetailPage.spine.lanesSources.test.tsx (390) |
+
+Excluded: state/__fixtures__/nodeCapabilitiesParity.json (data fixture, 1107 lines, read whole by its test).

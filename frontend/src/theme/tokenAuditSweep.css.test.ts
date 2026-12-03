@@ -60,6 +60,9 @@ const SWEPT_FILES = [
   "features/dashboards/ui/DashboardAppearanceEditor.css",
   "features/panels/ui/ImagePanel.css",
   "features/pipelines/ui/PipelineDetailPage.css",
+  "features/pipelines/ui/PipelineDetailPage.base.css",
+  "features/pipelines/ui/PipelineDetailPage.stepConfigs.css",
+  "features/pipelines/ui/PipelineDetailPage.stepConfigsMore.css",
   "features/pipelines/ui/PipelinesPage.css",
   "features/pipelines/ui/RunHistoryModal.css",
   "features/settings/ui/AgentMemoryList.css",
@@ -181,9 +184,11 @@ const SPACING_BASELINE: BaselineEntry[] = [
   // optical tweaks of the step editors, re-found at their new lines (each line is byte-identical to its pre-change
   // counterpart: `gap: 4px`).
   // HEL-1668 wrapped the file's :hover rules in @media (hover: hover), shifting these three down by 4, 4 and 10.
-  { file: "features/pipelines/ui/PipelineDetailPage.css", line: 182 },
-  { file: "features/pipelines/ui/PipelineDetailPage.css", line: 240 },
-  { file: "features/pipelines/ui/PipelineDetailPage.css", line: 396 },
+  // HEL-1966 split the file into ordered parts: the three entries follow their `gap: 4px` lines (byte-identical) to
+  // `PipelineDetailPage.base.css` lines 182 and 240 and `PipelineDetailPage.stepConfigs.css` line 138 (396 - 258).
+  { file: "features/pipelines/ui/PipelineDetailPage.base.css", line: 182 },
+  { file: "features/pipelines/ui/PipelineDetailPage.base.css", line: 240 },
+  { file: "features/pipelines/ui/PipelineDetailPage.stepConfigs.css", line: 138 },
   { file: "features/pipelines/ui/RunHistoryModal.css", line: 170 },
   { file: "features/sources/ui/AddSourceModal.css", line: 148 },
   { file: "features/sources/ui/AddSourceModal.css", line: 262 },

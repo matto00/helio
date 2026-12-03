@@ -12,11 +12,7 @@ import {
   submitPipelineRun,
   updatePipeline,
 } from "./pipelinesThunks";
-import {
-  deletePipelineSchedule,
-  fetchPipelineSchedule,
-  savePipelineSchedule,
-} from "./pipelineScheduleThunks";
+import { addScheduleCases } from "./pipelinesScheduleReducers";
 import { initialState, type PipelinesState } from "./pipelinesState";
 
 // The thunks and state type moved out of this file (HEL-1501); re-exported so the module's public
@@ -339,55 +335,8 @@ const pipelinesSlice = createSlice({
         const pid = action.meta.arg;
         state.analyzeStatus[pid] = "failed";
         state.analyzeError[pid] = action.payload ?? "Failed to analyze pipeline.";
-      })
-      .addCase(fetchPipelineSchedule.pending, (state, action) => {
-        const pid = action.meta.arg;
-        state.scheduleStatus[pid] = "loading";
-        state.scheduleError[pid] = null;
-      })
-      .addCase(fetchPipelineSchedule.fulfilled, (state, action) => {
-        const { pipelineId, schedule } = action.payload;
-        state.schedule[pipelineId] = schedule;
-        state.scheduleStatus[pipelineId] = "succeeded";
-        state.scheduleError[pipelineId] = null;
-      })
-      .addCase(fetchPipelineSchedule.rejected, (state, action) => {
-        const pid = action.meta.arg;
-        state.scheduleStatus[pid] = "failed";
-        state.scheduleError[pid] = action.payload ?? "Failed to load pipeline schedule.";
-      })
-      .addCase(savePipelineSchedule.pending, (state) => {
-        state.scheduleSaveStatus = "loading";
-        state.scheduleSaveError = null;
-      })
-      .addCase(savePipelineSchedule.fulfilled, (state, action) => {
-        const { pipelineId, schedule } = action.payload;
-        state.schedule[pipelineId] = schedule;
-        state.scheduleStatus[pipelineId] = "succeeded";
-        state.scheduleError[pipelineId] = null;
-        state.scheduleSaveStatus = "succeeded";
-        state.scheduleSaveError = null;
-      })
-      .addCase(savePipelineSchedule.rejected, (state, action) => {
-        state.scheduleSaveStatus = "failed";
-        state.scheduleSaveError = action.payload ?? "Failed to save pipeline schedule.";
-      })
-      .addCase(deletePipelineSchedule.pending, (state) => {
-        state.scheduleSaveStatus = "loading";
-        state.scheduleSaveError = null;
-      })
-      .addCase(deletePipelineSchedule.fulfilled, (state, action) => {
-        const { pipelineId } = action.payload;
-        state.schedule[pipelineId] = null;
-        state.scheduleStatus[pipelineId] = "succeeded";
-        state.scheduleError[pipelineId] = null;
-        state.scheduleSaveStatus = "succeeded";
-        state.scheduleSaveError = null;
-      })
-      .addCase(deletePipelineSchedule.rejected, (state, action) => {
-        state.scheduleSaveStatus = "failed";
-        state.scheduleSaveError = action.payload ?? "Failed to clear pipeline schedule.";
       });
+    addScheduleCases(builder);
   },
 });
 

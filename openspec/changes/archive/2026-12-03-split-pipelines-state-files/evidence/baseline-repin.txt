@@ -1,0 +1,7 @@
+SPACING_BASELINE re-pin (each line text is 'gap: 4px;', byte-identical to base):
+base PipelineDetailPage.css:182 -> PipelineDetailPage.base.css:182
+base PipelineDetailPage.css:240 -> PipelineDetailPage.base.css:240
+base PipelineDetailPage.css:396 -> PipelineDetailPage.stepConfigs.css:138 (396-258)
+  gap: 4px;
+  gap: 4px;
+  gap: 4px;

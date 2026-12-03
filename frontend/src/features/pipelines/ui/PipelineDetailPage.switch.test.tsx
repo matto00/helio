@@ -6,18 +6,7 @@ import { useEffect } from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
-
 import { ThemeProvider } from "../../../theme/ThemeProvider";
-import { sourcesReducer } from "../../sources/state/sourcesSlice";
-import { sourceSamplesReducer } from "../../sources/state/sourceSamplesSlice";
-import { authReducer } from "../../auth/state/authSlice";
-import { dashboardsReducer } from "../../dashboards/state/dashboardsSlice";
-import { layoutHistoryReducer } from "../../layout/state/layoutHistorySlice";
-import { panelsReducer } from "../../panels/state/panelsSlice";
-import { toastsReducer } from "../../toasts/state/toastsSlice";
-import { fetchPipelineById, pipelinesReducer, submitPipelineRun } from "../state/pipelinesSlice";
-import { outputsReducer } from "../state/outputsSlice";
 import { OverlayProvider } from "../../../shared/chrome/OverlayProvider";
 import { PipelineDetailPage } from "./PipelineDetailPage";
 import {
@@ -27,16 +16,14 @@ import {
   getPipelineSchedule,
   getPipelineStepCatalog,
   getPipelineSteps,
-  addPipelineRoot,
-  removePipelineRoot,
-  runPipeline,
   updatePipelineStep,
   deletePipelineStep,
 } from "../services/pipelineService";
 import { httpClient } from "../../../services/httpClient";
 import type { PipelineStep, PipelineSummary } from "../types/pipelineStep";
 import { installPhoneShell } from "./pipelineDetailPageTestUtils";
-import { stepRows, stubDialogMethods } from "./pipelineMobileTestKit";
+import { stubDialogMethods } from "./pipelineMobileTestKit";
+import { makeStore, stepButtons } from "../test/PipelineDetailPageSwitchHelpers";
 
 jest.mock("../../../services/httpClient", () => ({
   httpClient: { get: jest.fn(), post: jest.fn(), patch: jest.fn(), delete: jest.fn() },
@@ -152,25 +139,6 @@ function Nav() {
   return null;
 }
 
-function makeStore() {
-  return configureStore({
-    reducer: {
-      auth: authReducer,
-      dashboards: dashboardsReducer,
-      layoutHistory: layoutHistoryReducer,
-      panels: panelsReducer,
-      sources: sourcesReducer,
-      sourceSamples: sourceSamplesReducer,
-      pipelines: pipelinesReducer,
-      outputs: outputsReducer,
-      toasts: toastsReducer,
-    } as never,
-    preloadedState: {
-      sources: { items: [], status: "succeeded" as const, error: null },
-    } as never,
-  });
-}
-
 function renderAt(path: string) {
   const store = makeStore();
   render(
@@ -190,17 +158,6 @@ function renderAt(path: string) {
   );
   return store;
 }
-
-/** Ids `getPipelineById` was called with after the first `since` calls (A's own mount call is
- *  legitimately before the switch, so the no-refetch assertions scope to calls after it). */
-const getPipelineByIdIdsSince = (since: number) =>
-  jest
-    .mocked(getPipelineById)
-    .mock.calls.slice(since)
-    .map((c) => c[0]);
-
-/** The phone Steps tab's step rows (every step in this file is a limit step). */
-const stepButtons = () => stepRows();
 
 let aSteps: PipelineStep[];
 beforeEach(() => {
@@ -393,189 +350,5 @@ describe("PipelineDetailPage -- in-app pipeline switch (HEL-1483)", () => {
     await waitFor(() => expect(screen.getByText("Pipeline B")).toBeInTheDocument());
     expect(screen.queryByText("Couldn't load this pipeline")).toBeNull();
     await waitFor(() => expect(stepButtons()).toHaveLength(1));
-  });
-
-  it("does not show A's name while B's pipeline is still loading (D5c)", async () => {
-    jest
-      .mocked(getPipelineById)
-      .mockImplementation((id: string) =>
-        id === "B" ? new Promise<PipelineSummary>(() => {}) : Promise.resolve(pipelineOf(id)),
-      );
-    renderAt("/pipelines/A");
-    await waitFor(() => expect(stepButtons()).toHaveLength(3));
-    act(() => navigateTo("/pipelines/B"));
-    expect(screen.queryByText("Pipeline A")).toBeNull();
-    expect(stepButtons()).toHaveLength(0);
-    // Let B's mount fetches (steps, analyze, ...) land inside act, not after the test returns.
-    await act(async () => {});
-    expect(screen.queryByText("Pipeline A")).toBeNull();
-  });
-
-  it("A's late run result does not land on B (D5b)", async () => {
-    let resolveRun: (v: unknown) => void = () => {};
-    jest.mocked(runPipeline).mockImplementation(
-      () =>
-        new Promise((r) => {
-          resolveRun = r;
-        }) as never,
-    );
-    const store = renderAt("/pipelines/A");
-    await waitFor(() => expect(stepButtons()).toHaveLength(3));
-    let pending: Promise<unknown> = Promise.resolve();
-    act(() => {
-      pending = store.dispatch(submitPipelineRun({ pipelineId: "A" }) as never) as never;
-    });
-    act(() => navigateTo("/pipelines/B"));
-    await waitFor(() => expect(screen.getByText("Pipeline B")).toBeInTheDocument());
-    await act(async () => {
-      resolveRun({ rowCount: 1, rows: [{ x: 1 }], stepRowCounts: { a1: 1 }, sourceRowCount: 1 });
-      await pending;
-    });
-    const s = store.getState().pipelines;
-    expect(s.runStatus).toBeNull();
-    expect(s.runResult).toBeNull();
-    expect(s.runStepRowCounts).toEqual({});
-  });
-
-  // Skeptic final-gate CR1: A's root add/remove continuation resolves AFTER the switch. Its page is
-  // unmounted, so it must issue no refetch of A (`mountedRef` gate in
-  // `usePipelineRootAndToggleActions`); B's page converges to B's own data.
-  it("B converges to its own pipeline and steps when A's add-root continuation resolves after the switch, with no refetch of A", async () => {
-    let resolveAdd: (v: unknown) => void = () => {};
-    jest.mocked(addPipelineRoot).mockImplementation(
-      () =>
-        new Promise((r) => {
-          resolveAdd = r;
-        }) as never,
-    );
-    renderAt("/pipelines/A");
-    await waitFor(() => expect(stepButtons()).toHaveLength(3));
-    const addRootOnA = mockHeader.props!.onAddRoot;
-    act(() => addRootOnA("src-1"));
-    const callsAtSwitch = jest.mocked(getPipelineById).mock.calls.length;
-    // Hold B's own pipeline response so A's late refetch lands while B's is outstanding.
-    let resolveB: (p: PipelineSummary) => void = () => {};
-    jest.mocked(getPipelineById).mockImplementation((id: string) =>
-      id === "B"
-        ? new Promise<PipelineSummary>((r) => {
-            resolveB = r;
-          })
-        : Promise.resolve(pipelineOf(id)),
-    );
-    act(() => navigateTo("/pipelines/B"));
-    await act(async () => {
-      resolveAdd({});
-    });
-    await act(async () => {
-      resolveB(pipelineOf("B"));
-    });
-    await waitFor(() => expect(screen.getByText("Pipeline B")).toBeInTheDocument());
-    await waitFor(() => expect(stepButtons()).toHaveLength(1));
-    expect(screen.queryByLabelText("Loading pipeline")).toBeNull();
-    expect(getPipelineByIdIdsSince(callsAtSwitch)).not.toContain("A");
-  });
-
-  it("B converges when A's remove-root continuation resolves after the switch, with no refetch of A", async () => {
-    let resolveRemove: (v: unknown) => void = () => {};
-    jest.mocked(removePipelineRoot).mockImplementation(
-      () =>
-        new Promise((r) => {
-          resolveRemove = r;
-        }) as never,
-    );
-    renderAt("/pipelines/A");
-    await waitFor(() => expect(stepButtons()).toHaveLength(3));
-    const removeRootOnA = mockHeader.props!.onRemoveRoot;
-    act(() => removeRootOnA("root-A"));
-    const callsAtSwitch = jest.mocked(getPipelineById).mock.calls.length;
-    let resolveB: (p: PipelineSummary) => void = () => {};
-    jest.mocked(getPipelineById).mockImplementation((id: string) =>
-      id === "B"
-        ? new Promise<PipelineSummary>((r) => {
-            resolveB = r;
-          })
-        : Promise.resolve(pipelineOf(id)),
-    );
-    act(() => navigateTo("/pipelines/B"));
-    await act(async () => {
-      resolveRemove({ removedStepCount: 0, removedOutputCount: 0 });
-    });
-    await act(async () => {
-      resolveB(pipelineOf("B"));
-    });
-    await waitFor(() => expect(screen.getByText("Pipeline B")).toBeInTheDocument());
-    await waitFor(() => expect(stepButtons()).toHaveLength(1));
-    expect(screen.queryByLabelText("Loading pipeline")).toBeNull();
-    expect(getPipelineByIdIdsSince(callsAtSwitch)).not.toContain("A");
-  });
-
-  // Evaluator cycle 3 CR1: B fully loaded, then A's root continuation resolves after the switch. A's
-  // page is unmounted, so it issues no refetch of A (which would supersede the singleton); B's
-  // editor must stay mounted (no page skeleton), so B's unsaved edit survives in its draft.
-  it.each(["add-root", "remove-root"])(
-    "keeps B's editor (and its pending edit) when A's %s continuation resolves after the switch, with no refetch of A",
-    async (name) => {
-      let resolveRoot: (v: unknown) => void = () => {};
-      const held = new Promise((r) => {
-        resolveRoot = r;
-      });
-      jest.mocked(addPipelineRoot).mockImplementation(() => held as never);
-      jest.mocked(removePipelineRoot).mockImplementation(() => held as never);
-      renderAt("/pipelines/A");
-      await waitFor(() => expect(stepButtons()).toHaveLength(3));
-      const start =
-        name === "add-root"
-          ? mockHeader.props!.onAddRoot.bind(null, "src-1")
-          : mockHeader.props!.onRemoveRoot.bind(null, "root-A");
-      act(() => start());
-      const callsAtSwitch = jest.mocked(getPipelineById).mock.calls.length;
-      act(() => navigateTo("/pipelines/B"));
-      await waitFor(() => expect(stepButtons()).toHaveLength(1));
-      fireEvent.click(stepButtons()[0]);
-      fireEvent.change(await screen.findByRole("spinbutton", { name: /row limit/i }), {
-        target: { value: "55" },
-      });
-      // With B's draft open: A's continuation resolves (and, unmounted, refetches nothing).
-      await act(async () => {
-        resolveRoot({ removedStepCount: 0, removedOutputCount: 0 });
-      });
-      expect(getPipelineByIdIdsSince(callsAtSwitch)).not.toContain("A");
-      expect(screen.queryByLabelText("Loading pipeline")).toBeNull();
-      expect(screen.getByRole("spinbutton", { name: /row limit/i })).toHaveValue(55);
-      expect(screen.getByText("Draft · unsaved changes")).toBeInTheDocument();
-      expect(updatePipelineStep).not.toHaveBeenCalled();
-    },
-  );
-
-  // Pins the per-mount `ownPipeline` keep on its own (no root continuation involved): a foreign
-  // fetchPipelineById(A) landing on the store while B is loaded and mid-edit must not swap B's editor
-  // for the page skeleton, show A, or drop B's unsaved edit.
-  it("keeps B's editor and pending edit when a foreign fetchPipelineById(A) resolves on the store", async () => {
-    const store = renderAt("/pipelines/A");
-    await waitFor(() => expect(stepButtons()).toHaveLength(3));
-    act(() => navigateTo("/pipelines/B"));
-    await waitFor(() => expect(stepButtons()).toHaveLength(1));
-    fireEvent.click(stepButtons()[0]);
-    fireEvent.change(await screen.findByRole("spinbutton", { name: /row limit/i }), {
-      target: { value: "66" },
-    });
-    // Hold B's convergence refetch so the singleton stays on A for the assertions below.
-    jest
-      .mocked(getPipelineById)
-      .mockImplementation((id: string) =>
-        id === "B" ? new Promise<PipelineSummary>(() => {}) : Promise.resolve(pipelineOf(id)),
-      );
-    // With B's draft open: another request for A lands on the shared store.
-    await act(async () => {
-      await store.dispatch(fetchPipelineById("A") as never);
-    });
-    expect(store.getState().pipelines.currentPipeline?.id).toBe("A");
-    expect(screen.queryByLabelText("Loading pipeline")).toBeNull();
-    expect(screen.queryByText("Pipeline A")).toBeNull();
-    expect(screen.getByText("Pipeline B")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Loading pipeline")).toBeNull();
-    expect(screen.getByRole("spinbutton", { name: /row limit/i })).toHaveValue(66);
-    expect(screen.getByText("Draft · unsaved changes")).toBeInTheDocument();
-    expect(updatePipelineStep).not.toHaveBeenCalled();
   });
 });

@@ -1,0 +1,24 @@
+# Mock-handle identity (scratch probe frontend jest config rootDir=worktree, probe file in scratch): for each of the 20 jest.mocked handles, jest.requireMock(path).fn === the mocked module's export === jest.mocked(export); the fixtures helper imported BEFORE the mocked service (the order that would expose a forked registry).
+runPipeline identical=true
+fetchRunHistory identical=true
+getPipelineById identical=true
+getPipelineSteps identical=true
+updatePipeline identical=true
+updatePipelineStep identical=true
+createPipelineStep identical=true
+deletePipelineStep identical=true
+analyzePipeline identical=true
+fetchStepPreview identical=true
+getPipelineSchedule identical=true
+putPipelineSchedule identical=true
+getPipelineShapeCatalog identical=true
+getPipelineStepCatalog identical=true
+expandPipelineShape identical=true
+reorderPipelineSteps identical=true
+updatePipelineStepEnabled identical=true
+duplicatePipelineStep identical=true
+listPipelinePermissions identical=true
+removePipelineRoot identical=true
+factory module import/re-export lines: 0
+# Dependency walk: PipelineDetailPageMockFactories.ts has 0 import or re-export lines, so it reaches no mocked path directly or transitively.
+# Other helper (Fixtures) imports the page, reducers etc. and, transitively, the mocked pipelineService: it is not required inside any jest.mock factory (CR1).

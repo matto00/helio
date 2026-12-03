@@ -1,0 +1,239 @@
+/* ── Step config: Select fields ─────────────────────────────────────────── */
+.pipeline-detail-page__select-fields-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 4px var(--space-3);
+}
+
+.pipeline-detail-page__select-fields-item {
+  display: flex;
+}
+
+.pipeline-detail-page__select-fields-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* HEL-830: 4px 6px -> 4px, dense checkbox-label control */
+  padding: var(--space-1);
+  border-radius: var(--app-radius-sm);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  color: var(--app-text);
+  user-select: none;
+  transition: background-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .pipeline-detail-page__select-fields-label:hover {
+    background: var(--app-surface-soft);
+  }
+}
+
+.pipeline-detail-page__select-fields-checkbox {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--app-accent);
+}
+
+/* ── Step config: Filter rows ───────────────────────────────────────────── */
+.pipeline-detail-page__filter-config {
+  display: flex;
+  flex-direction: column;
+  /* HEL-830: 10px -> 8px, dense field-stack gap */
+  gap: var(--space-2);
+}
+
+.pipeline-detail-page__filter-combinator {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  /* HEL-830: 6px -> 4px, dense inline control cluster */
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+.pipeline-detail-page__filter-combinator-label {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+.pipeline-detail-page__filter-combinator-btn {
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition),
+    color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .pipeline-detail-page__filter-combinator-btn:hover {
+    border-color: var(--app-border-strong);
+    color: var(--app-text);
+  }
+}
+
+.pipeline-detail-page__filter-combinator-btn--active {
+  background: var(--app-accent-surface);
+  border-color: var(--app-accent);
+  color: var(--app-accent-text);
+}
+
+.pipeline-detail-page__filter-conditions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pipeline-detail-page__filter-condition-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 1.2fr) auto;
+  /* HEL-830: 6px -> 4px, dense grid-row gap */
+  gap: var(--space-1);
+  align-items: center;
+}
+
+/* F-208: the remove-button recipe formerly here now lives on the shared
+ * `.pipeline-detail-page__row-remove-btn` class (see below) — FilterConfig
+ * was the last of two call sites still duplicating it under its own name. */
+.pipeline-detail-page__filter-add-btn {
+  align-self: flex-start;
+  /* HEL-830: 5px 10px -> 4px 8px, matches compact button padding idiom */
+  padding: var(--space-1) var(--space-2);
+  border: 1px dashed color-mix(in srgb, var(--app-accent) 35%, transparent);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-accent-text);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-style var(--app-transition);
+}
+
+@media (hover: hover) {
+  .pipeline-detail-page__filter-add-btn:hover {
+    background: var(--app-accent-surface);
+    border-style: solid;
+  }
+}
+
+.pipeline-detail-page__filter-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--app-error);
+}
+
+/* ── Step config: Sort rows ─────────────────────────────────────────────── */
+.pipeline-detail-page__sort-config {
+  display: flex;
+  flex-direction: column;
+  /* HEL-830: 10px -> 8px, dense field-stack gap */
+  gap: var(--space-2);
+}
+
+.pipeline-detail-page__sort-config-empty {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+.pipeline-detail-page__sort-config-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  /* HEL-830: 6px -> 4px, dense list-stack gap */
+  gap: var(--space-1);
+  counter-reset: sort-key;
+}
+
+.pipeline-detail-page__sort-config-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  align-items: center;
+  /* HEL-830: 6px -> 4px, dense grid-row gap */
+  gap: var(--space-1);
+}
+
+.pipeline-detail-page__sort-config-index {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pipeline-detail-page__sort-config-direction-btn {
+  display: inline-flex;
+  align-items: center;
+  /* HEL-830: 6px -> 4px, dense icon+label control */
+  gap: var(--space-1);
+  height: var(--control-sm);
+  /* HEL-830: 10px -> 8px, matches this control's compact sizing */
+  padding: 0 var(--space-2);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  transition:
+    border-color var(--app-transition),
+    background-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .pipeline-detail-page__sort-config-direction-btn:hover {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface-soft);
+  }
+}
+
+/* F-208: the remove-button recipe formerly here now lives on the shared
+ * `.pipeline-detail-page__row-remove-btn` class (see below) — SortConfig
+ * was the last of two call sites still duplicating it under its own name. */
+.pipeline-detail-page__sort-config-add-btn {
+  align-self: flex-start;
+  /* HEL-830: 5px 10px -> 4px 8px, matches compact button padding idiom */
+  padding: var(--space-1) var(--space-2);
+  border: 1px dashed color-mix(in srgb, var(--app-accent) 35%, transparent);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-accent-text);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-style var(--app-transition);
+}
+
+@media (hover: hover) {
+  .pipeline-detail-page__sort-config-add-btn:hover:not(:disabled) {
+    background: var(--app-accent-surface);
+    border-style: solid;
+  }
+}
+
+.pipeline-detail-page__sort-config-add-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

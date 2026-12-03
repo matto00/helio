@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { MutableRefObject, SetStateAction } from "react";
+import type { MutableRefObject } from "react";
 
-import { newClientId } from "../state/draftOps";
-import type { DraftAnchor, DraftOp, DraftOutputNode } from "../state/draftOps";
-import type { OutputEdit } from "../state/draftOutputs";
 import {
   EMPTY_OVERLAY,
   baseSignature,
@@ -12,19 +9,12 @@ import {
   pruneOverlay,
   rebaseOverlay,
   replayOverlay,
-  withConfig,
-  withDeleted,
-  withEnabled,
-  withOp,
-  withOps,
-  withOutputEdit,
-  withRootAdd,
-  withRootRemove,
   type DraftOverlay,
 } from "../state/pipelineDraft";
 import { readKeptDraft, writeKeptDraft } from "../state/keptDraft";
+import { usePipelineDraftMutators } from "./usePipelineDraftMutators";
 import type { Output } from "../types/output";
-import type { PipelineRoot, PipelineStepConfig } from "../types/pipelineStep";
+import type { PipelineRoot } from "../types/pipelineStep";
 import type { Step } from "../types/step";
 
 /** Why a structural control is unavailable while a draft exists (design.md D2, owner ruling `block-during-draft-recommended`). */
@@ -173,178 +163,21 @@ export function usePipelineDraft({
   }, [droppedNow, pipelineId, baseStepsRef, outputsLoaded, restoredTick, outs]);
   const clearDropped = useCallback(() => setDroppedCount(0), []);
 
-  const setOverlayIfEditable = useCallback((update: SetStateAction<DraftOverlay>) => {
-    if (editableRef.current) setOverlay(update);
-  }, []);
-  const setConfig = useCallback(
-    (stepId: string, config: PipelineStepConfig) => {
-      setOverlayIfEditable((prev) =>
-        withConfig(baseStepsRef.current, prev, stepId, config, staleRestoredRef.current, outs()),
-      );
-    },
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  const setEnabled = useCallback(
-    (stepId: string, enabled: boolean) => {
-      setOverlayIfEditable((prev) =>
-        withEnabled(baseStepsRef.current, prev, stepId, enabled, staleRestoredRef.current, outs()),
-      );
-    },
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  const deleteStep = useCallback(
-    (stepId: string) => {
-      setOverlayIfEditable((prev) =>
-        withDeleted(baseStepsRef.current, prev, stepId, staleRestoredRef.current, outs()),
-      );
-    },
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  const insertStep = useCallback(
-    (type: string, config: PipelineStepConfig, anchor: DraftAnchor) =>
-      setOverlayIfEditable((prev) =>
-        withOp(
-          baseStepsRef.current,
-          prev,
-          { kind: "insert", clientId: newClientId(), type, config, anchor },
-          staleRestoredRef.current,
-          outs(),
-        ),
-      ),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  const addLaneStep = useCallback(
-    (type: string, config: PipelineStepConfig, parent: string) =>
-      setOverlayIfEditable((prev) =>
-        withOp(
-          baseStepsRef.current,
-          prev,
-          { kind: "lane", clientId: newClientId(), type, config, parent },
-          staleRestoredRef.current,
-          outs(),
-        ),
-      ),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  /** A copy of the step as the draft shows it now (its kind, edited config and enabled flag are captured in the op). */
-  const duplicateStep = useCallback(
-    (stepId: string) =>
-      setOverlayIfEditable((prev) => {
-        const source = replayOverlay(baseStepsRef.current, prev).steps.find((s) => s.id === stepId);
-        if (!source) return prev;
-        return withOp(
-          baseStepsRef.current,
-          prev,
-          {
-            kind: "duplicate",
-            clientId: newClientId(),
-            of: stepId,
-            type: source.opType.id,
-            config: source.config,
-            enabled: source.enabled,
-          },
-          staleRestoredRef.current,
-          outs(),
-        );
-      }),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  const reorderTrunk = useCallback(
-    (rootId: string, trunk: string[]) =>
-      setOverlayIfEditable((prev) =>
-        withOp(
-          baseStepsRef.current,
-          prev,
-          { kind: "reorder", rootId, trunk },
-          staleRestoredRef.current,
-          outs(),
-        ),
-      ),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  /** HEL-1733: an Output created on `node`; returns its client id. */
-  const createOutput = useCallback(
-    (
-      node: DraftOutputNode,
-      outputKind: string,
-      name: string,
-      config: Record<string, unknown>,
-    ): string => {
-      const clientId = newClientId();
-      setOverlayIfEditable((prev) =>
-        withOp(
-          baseStepsRef.current,
-          prev,
-          { kind: "outputCreate", clientId, node, outputKind, name, config },
-          staleRestoredRef.current,
-          outs(),
-        ),
-      );
-      return clientId;
-    },
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  /** Records the WHOLE resulting name/config of a saved or created Output. */
-  const editOutput = useCallback(
-    (outputId: string, edit: OutputEdit) =>
-      setOverlayIfEditable((prev) =>
-        withOutputEdit(
-          baseStepsRef.current,
-          prev,
-          outputId,
-          edit,
-          staleRestoredRef.current,
-          outs(),
-        ),
-      ),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  const deleteOutput = useCallback(
-    (outputId: string) =>
-      setOverlayIfEditable((prev) =>
-        withOp(
-          baseStepsRef.current,
-          prev,
-          { kind: "outputDelete", outputId },
-          staleRestoredRef.current,
-          outs(),
-        ),
-      ),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  /** HEL-1734: adds `sourceId` to the draft as a new last root; returns the draft root's client id. */
-  const addRoot = useCallback(
-    (sourceId: string, dataSourceName: string): string => {
-      const clientId = newClientId();
-      setOverlayIfEditable((prev) =>
-        withRootAdd(
-          baseStepsRef.current,
-          prev,
-          { kind: "rootAdd", clientId, sourceId, dataSourceName },
-          staleRestoredRef.current,
-          outs(),
-        ),
-      );
-      return clientId;
-    },
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  /** HEL-1734: removes a root (saved, or one the draft added) from the draft. */
-  const removeRoot = useCallback(
-    (rootId: string) =>
-      setOverlayIfEditable((prev) =>
-        withRootRemove(baseStepsRef.current, prev, rootId, staleRestoredRef.current, outs()),
-      ),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
-  /** Several ops in ONE update (a shape, the aggregate tail): never half in the draft, one render, one kept-draft write. */
-  const appendOps = useCallback(
-    (ops: DraftOp[]) =>
-      setOverlayIfEditable((prev) =>
-        withOps(baseStepsRef.current, prev, ops, staleRestoredRef.current, outs()),
-      ),
-    [baseStepsRef, outs, setOverlayIfEditable],
-  );
+  const {
+    setConfig,
+    setEnabled,
+    deleteStep,
+    insertStep,
+    addLaneStep,
+    duplicateStep,
+    reorderTrunk,
+    createOutput,
+    editOutput,
+    deleteOutput,
+    addRoot,
+    removeRoot,
+    appendOps,
+  } = usePipelineDraftMutators({ setOverlay, editableRef, baseStepsRef, staleRestoredRef, outs });
   const discard = useCallback(() => {
     keptOutputsBaseRef.current = null;
     outputsBaseJudgedRef.current = true;

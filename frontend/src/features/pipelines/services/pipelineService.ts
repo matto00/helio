@@ -1,26 +1,37 @@
 import { invalidateAll, invalidatePipeline } from "../../panels/state/outputFreshness";
 import type {
-  AssertionSummary,
-  GrantRole,
-  PermissionGrant,
   Pipeline,
-  PipelineAnalyzeResponse,
-  PipelineRunRecord,
   PipelineStep,
   PipelineStepConfig,
   PipelineRoot,
   PipelineStepKind,
   PipelineSummary,
   RemovePipelineRootResponse,
-  RunStatusResponse,
 } from "../types/pipelineStep";
-import type { PipelineSchedule, PutPipelineScheduleRequest } from "../types/pipelineSchedule";
-import type {
-  ExpandPipelineShapeResponse,
-  PipelineShapeCatalogEntry,
-} from "../types/pipelineShape";
-import type { PipelineStepCatalog } from "../types/pipelineStepCatalog";
 import { httpClient } from "../../../services/httpClient";
+
+// HEL-1966: the run/analyze/preview calls and the permission/schedule/catalog calls live in sibling modules
+// and are re-exported here, so every importer (and every `jest.mock` of this path) keeps this module.
+export {
+  runPipeline,
+  fetchRunStatus,
+  normalizeRunRecord,
+  fetchRunHistory,
+  analyzePipeline,
+  fetchStepPreview,
+} from "./pipelineServiceRuns";
+export type { RunResult, StepPreviewResponse } from "./pipelineServiceRuns";
+export {
+  listPipelinePermissions,
+  grantPipelinePermission,
+  revokePipelinePermission,
+  getPipelineSchedule,
+  putPipelineSchedule,
+  deletePipelineSchedule,
+  getPipelineShapeCatalog,
+  expandPipelineShape,
+  getPipelineStepCatalog,
+} from "./pipelineServiceAccess";
 
 export async function getPipelines(): Promise<PipelineSummary[]> {
   const response = await httpClient.get<PipelineSummary[]>("/api/pipelines");
@@ -233,205 +244,4 @@ export async function reorderPipelineSteps(
   );
   invalidatePipeline(pipelineId);
   return response.data.map(normalizePipelineStep);
-}
-
-export interface RunResult {
-  rowCount: number;
-  rows: Record<string, unknown>[];
-  stepRowCounts: Record<string, number>;
-  sourceRowCount: number;
-  /** HEL-861: `true` when this run's source read (or a join/union/lookup secondary source read)
-   *  was capped by the backend's 1000-row run limit — the run's rowCount/results describe only a
-   *  partial population, not the full source. */
-  sourceTruncated?: boolean;
-  sourceAvailableRowCount?: number;
-  /** Server-composed, ready-to-render sentence explaining exactly what was read vs. what exists.
-   *  Render verbatim — do not re-derive wording client-side. */
-  truncationNotice?: string;
-  /** HEL-1696: `rows` is a preview of at most 10 rows; `rowCount` is the true total and this is `true` when they differ.
-   *  Optional so a client tolerates an older server that never sends it. */
-  rowsTruncated?: boolean;
-}
-
-export async function runPipeline(pipelineId: string, dryRun?: boolean): Promise<RunResult> {
-  const url = dryRun
-    ? `/api/pipelines/${pipelineId}/run?dry=true`
-    : `/api/pipelines/${pipelineId}/run`;
-  const response = await httpClient.post<RunResult>(url);
-  invalidatePipeline(pipelineId);
-  return response.data;
-}
-
-export async function fetchRunStatus(
-  pipelineId: string,
-  runId: string,
-): Promise<RunStatusResponse> {
-  const response = await httpClient.get<RunStatusResponse>(
-    `/api/pipelines/${pipelineId}/runs/${runId}`,
-  );
-  return response.data;
-}
-
-/** Zero-valued fallback for a run's `assertions` summary — mirrors the
- *  backend's own `AssertionSummary()` default (HEL-576, design.md Decision 1). */
-const EMPTY_ASSERTION_SUMMARY: AssertionSummary = {
-  passed: 0,
-  warnFailed: 0,
-  errorFailed: 0,
-  failures: [],
-};
-
-/** HEL-417: `triggerSource` is server-side-defaulted and non-optional in the
- *  Scala wire shape, so a compliant backend always sends it — but normalize
- *  defensively at this boundary anyway (a legacy/mocked response omitting the
- *  field would otherwise surface as `undefined` in the UI) rather than trust
- *  every caller to special-case it, mirroring `normalizeSchedule`'s
- *  Option=None-omission precedent above. `assertions` (HEL-576) gets the same
- *  defensive treatment. */
-export function normalizeRunRecord(run: PipelineRunRecord): PipelineRunRecord {
-  return {
-    ...run,
-    triggerSource: run.triggerSource ?? "manual",
-    // The route omits these when unset (no explicit nulls on the wire); the client type is `T | null`.
-    completedAt: run.completedAt ?? null,
-    rowCount: run.rowCount ?? null,
-    errorLog: run.errorLog ?? null,
-    assertions: run.assertions ?? EMPTY_ASSERTION_SUMMARY,
-  };
-}
-
-export async function fetchRunHistory(pipelineId: string): Promise<PipelineRunRecord[]> {
-  const response = await httpClient.get<PipelineRunRecord[]>(
-    `/api/pipelines/${pipelineId}/run-history`,
-  );
-  return response.data.map(normalizeRunRecord);
-}
-
-export async function analyzePipeline(pipelineId: string): Promise<PipelineAnalyzeResponse> {
-  const response = await httpClient.get<PipelineAnalyzeResponse>(
-    `/api/pipelines/${pipelineId}/analyze`,
-  );
-  return response.data;
-}
-
-export interface StepPreviewResponse {
-  rows: Record<string, unknown>[];
-  rowCount: number;
-}
-
-export async function fetchStepPreview(
-  pipelineId: string,
-  stepId: string,
-): Promise<StepPreviewResponse> {
-  const response = await httpClient.get<StepPreviewResponse>(
-    `/api/pipelines/${pipelineId}/steps/${stepId}/preview`,
-  );
-  return response.data;
-}
-
-/** List all sharing grants for a pipeline. Owner-only. */
-export async function listPipelinePermissions(pipelineId: string): Promise<PermissionGrant[]> {
-  const response = await httpClient.get<{ items: PermissionGrant[] }>(
-    `/api/pipelines/${pipelineId}/permissions`,
-  );
-  return response.data.items;
-}
-
-/** Grant a role to a user on a pipeline. Owner-only. */
-export async function grantPipelinePermission(
-  pipelineId: string,
-  granteeId: string,
-  role: GrantRole,
-): Promise<PermissionGrant> {
-  const response = await httpClient.post<PermissionGrant>(
-    `/api/pipelines/${pipelineId}/permissions`,
-    { granteeId, role },
-  );
-  return response.data;
-}
-
-/** Revoke a user's grant on a pipeline. Owner-only. */
-export async function revokePipelinePermission(
-  pipelineId: string,
-  granteeId: string,
-): Promise<void> {
-  await httpClient.delete(`/api/pipelines/${pipelineId}/permissions/${granteeId}`);
-}
-
-/** spray-json's default `Option` formatter omits `None` fields from the wire
- *  entirely rather than serializing `null` (documented codebase gotcha) — the
- *  backend's `nextRunAt`/`lastRunAt` are `Option[String]`, so an unset value
- *  deserializes as `undefined`, not `null`. Normalize both to `string | null`
- *  here, at the service boundary, so no caller has to special-case
- *  `undefined` vs `null` (and the declared `PipelineSchedule` type stays
- *  accurate to what callers actually receive). */
-function normalizeSchedule(schedule: PipelineSchedule): PipelineSchedule {
-  return {
-    ...schedule,
-    nextRunAt: schedule.nextRunAt ?? null,
-    lastRunAt: schedule.lastRunAt ?? null,
-  };
-}
-
-/** GET /api/pipelines/:id/schedule. Callers handle the 404 "no schedule" case
- *  (see `fetchPipelineSchedule` thunk in `pipelinesSlice.ts`) — this function
- *  lets the axios rejection propagate rather than swallowing it here. */
-export async function getPipelineSchedule(pipelineId: string): Promise<PipelineSchedule> {
-  const response = await httpClient.get<PipelineSchedule>(`/api/pipelines/${pipelineId}/schedule`);
-  return normalizeSchedule(response.data);
-}
-
-/** PUT /api/pipelines/:id/schedule — creates or replaces the pipeline's schedule (upsert). */
-export async function putPipelineSchedule(
-  pipelineId: string,
-  request: PutPipelineScheduleRequest,
-): Promise<PipelineSchedule> {
-  const response = await httpClient.put<PipelineSchedule>(
-    `/api/pipelines/${pipelineId}/schedule`,
-    request,
-  );
-  return normalizeSchedule(response.data);
-}
-
-/** DELETE /api/pipelines/:id/schedule. */
-export async function deletePipelineSchedule(pipelineId: string): Promise<void> {
-  await httpClient.delete(`/api/pipelines/${pipelineId}/schedule`);
-}
-
-/** GET /api/pipeline-shapes — the registry of smart-pipeline-shape kinds
- *  (`passthrough`, `single-row`, `top-n`, `time-series`, `pivot-matrix` at
- *  time of writing). Registry-style reference data, not app state — mirrors
- *  `connectorService.listConnectors()`'s direct-service-call pattern (no
- *  Redux slice). */
-export async function getPipelineShapeCatalog(): Promise<PipelineShapeCatalogEntry[]> {
-  const response = await httpClient.get<PipelineShapeCatalogEntry[]>("/api/pipeline-shapes");
-  return response.data;
-}
-
-/** POST /api/pipeline-shapes/:id/expand — turns a shape id + params into a
- *  `{steps, outputs?}` payload (HEL-908 design.md Decision 11 — NOT a bare
- *  step array; verified against `ExpandPipelineShapeResponse`). Lets a
- *  non-2xx response (422 invalid params, 404 unknown shape id) propagate as
- *  an axios rejection rather than swallowing it here, matching
- *  `getPipelineSchedule`'s "callers handle it" precedent —
- *  `ShapePickerModal` surfaces the message inline (design.md Decision 6 /
- *  HEL-336 defect guard). */
-export async function expandPipelineShape(
-  shapeId: string,
-  params: Record<string, unknown>,
-): Promise<ExpandPipelineShapeResponse> {
-  const response = await httpClient.post<ExpandPipelineShapeResponse>(
-    `/api/pipeline-shapes/${shapeId}/expand`,
-    { params },
-  );
-  return response.data;
-}
-
-/** GET /api/pipeline-step-catalog (HEL-1136 design.md Decision 2) — the registry of add-step
- *  kinds the palette renders, server-grouped/described/authorability-flagged. Registry-style
- *  reference data, not app state — a direct service call with no Redux slice, mirroring
- *  `getPipelineShapeCatalog` immediately above. */
-export async function getPipelineStepCatalog(): Promise<PipelineStepCatalog> {
-  const response = await httpClient.get<PipelineStepCatalog>("/api/pipeline-step-catalog");
-  return response.data;
 }

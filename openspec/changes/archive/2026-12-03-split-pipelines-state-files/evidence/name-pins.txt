@@ -1,0 +1,102 @@
+## PipelineDetailPage.css
+frontend/src/shared/ui/disclosureSummary.css.test.ts:20:    expect(read("../../features/pipelines/ui/PipelineDetailPage.css")).not.toContain(
+frontend/src/theme/tokenAuditSweep.css.test.ts:62:  "features/pipelines/ui/PipelineDetailPage.css",
+frontend/src/theme/tokenAuditSweep.css.test.ts:150:  // detail-page__add-tail-row`, shifting every PipelineDetailPage.css
+frontend/src/theme/tokenAuditSweep.css.test.ts:154:  // HEL-706 shifted every PipelineDetailPage.css entry below line ~434 down
+frontend/src/theme/tokenAuditSweep.css.test.ts:168:  // HEL-1109 shifted every PipelineDetailPage.css baseline entry below line
+frontend/src/theme/tokenAuditSweep.css.test.ts:180:  // HEL-1582 retired the river view's rules from PipelineDetailPage.css: three off-scale literals survive, all <=4px
+frontend/src/theme/tokenAuditSweep.css.test.ts:184:  { file: "features/pipelines/ui/PipelineDetailPage.css", line: 182 },
+frontend/src/theme/tokenAuditSweep.css.test.ts:185:  { file: "features/pipelines/ui/PipelineDetailPage.css", line: 240 },
+frontend/src/theme/tokenAuditSweep.css.test.ts:186:  { file: "features/pipelines/ui/PipelineDetailPage.css", line: 396 },
+frontend/src/theme/elevationTokenGuard.css.test.ts:254:// PipelineDetailPage.css's two `border-radius: var(--radius-sm)` declarations
+frontend/src/theme/elevationTokenGuard.css.test.ts:259:// that cannot expire is a permanent hole, and this one expired on schedule. HEL-1582 deleted PipelineDetailPage.css's
+frontend/src/theme/elevationTokenGuard.css.test.ts:281:    file: "features/pipelines/ui/PipelineDetailPage.css",
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.binding.css:46:     the app uses (see PipelineDetailPage.css / PipelineScheduleDialog.css)
+frontend/src/features/pipelines/ui/TruncatedRowCountBadge.css:2:   truncation banner already establishes (PipelineDetailPage.css's
+frontend/src/features/pipelines/ui/PipelineDetailPage.tsx:13:import "./PipelineDetailPage.css";
+frontend/src/features/pipelines/ui/PipelineDetailSkeleton.tsx:8: * uses; the band's geometry lives in `PipelineDetailPage.css`.
+frontend/src/features/pipelines/ui/PipelineDetailPage.css.test.ts:5:// Static guard for what is left of PipelineDetailPage.css after the river view and its footer were retired
+frontend/src/features/pipelines/ui/PipelineDetailPage.css.test.ts:10:const css = fs.readFileSync(path.join(__dirname, "PipelineDetailPage.css"), "utf-8");
+frontend/src/features/pipelines/ui/PipelineDetailPage.css.test.ts:14:  if (at === -1) throw new Error(`No @media (${preludeSubstring}) in PipelineDetailPage.css`);
+frontend/src/features/pipelines/ui/PipelineDetailPage.css.test.ts:27:describe("PipelineDetailPage.css", () => {
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.css:124: * PipelineDetailPage.css uses for its own confirm-danger button. */
+frontend/src/test/cssHoverGating.ts:98:  "features/pipelines/ui/PipelineDetailPage.css",
+DESIGN.md:1811:  input, `PipelineDetailPage.css`'s footer input — which carries TWO
+## PipelineDetailPage.test
+frontend/src/services/classifyRequestError.test.ts:6: *  `PipelineDetailPage.test.tsx` uses. */
+frontend/src/features/pipelines/hooks/usePipelineDetailPage.analyze.test.tsx:9:// stuck-guard watchdog live in `ui/PipelineDetailPage.test.tsx`.
+frontend/src/features/pipelines/hooks/usePipelineDetailPage.analyze.test.tsx:220:  // `PipelineDetailPage.test.tsx` "fires analyzePipeline exactly once on open".)
+frontend/src/features/pipelines/ui/stepConfigs/addPipelineStepConfigParity.test.tsx:16:// wire-shape assertions `PipelineDetailPage.test.tsx` already makes against
+frontend/src/test/networkGuard.ts:35:  "src/features/pipelines/ui/PipelineDetailPage.test.tsx": "HEL-1579",
+## pipelinesSlice.test
+frontend/src/features/settings/state/settingsSlice.test.ts:2:// `pipelinesSlice.test.ts`'s structure.
+frontend/src/features/dashboards/state/dashboardsSlice.test.ts:776:// suite is what should have caught it, and now does. Mirrors `pipelinesSlice.test.ts`'s own
+## stepNarrowing.test
+frontend/src/features/pipelines/state/stepNarrowing.test.ts:1:// stepNarrowing.test.ts — HEL-384: union's picker inclusion, default config
+frontend/src/features/pipelines/hooks/useStepCardState.test.ts:106:// `stepNarrowing.test.ts` only covers the READ direction (unionConfigOf/lookupConfigOf). A regression here would put a
+## PipelineDetailPage.draftMode
+frontend/src/features/pipelines/hooks/useStepCardState.test.ts:6:// saved (see PipelineDetailPage.draftMode.test.tsx), not per keystroke. `onLimitChange` stands in for the 26 handlers, all of
+frontend/src/features/pipelines/ui/PipelineDetailPage.spineEditing.test.tsx:395:  // until Save & run (PipelineDetailPage.draftMode.test.tsx covers a refused save).
+## PipelineDetailPage.spineEditing
+## PipelineDetailPage.spine.test
+## PipelineDetailPage.createPlacement
+## PipelineDetailPage.draftCreate
+frontend/src/test/networkGuard.ts:37:  "src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx": "HEL-1579",
+## PipelineDetailPage.switch
+## PipelineDetailPage.runHistory
+frontend/src/features/pipelines/ui/PipelineDetailPage.runHistory.test.tsx:1:// PipelineDetailPage.runHistory.test.tsx — HEL-1354.
+## usePipelineDetailPage.analyze
+frontend/src/features/pipelines/hooks/usePipelineDetailPage.analyze.test.tsx:1:// usePipelineDetailPage.analyze.test.tsx -- HEL-1478 characterization (T2, T3, T4).
+## useStepCardState.characterization.fixtures
+frontend/src/features/pipelines/hooks/useStepCardState.characterization.fixtures.ts:1:// useStepCardState.characterization.fixtures.ts -- HEL-1484: the data tables of
+frontend/src/features/pipelines/hooks/useStepCardState.characterization.test.ts:21:} from "./useStepCardState.characterization.fixtures";
+## jest.mock of originals
+# services/pipelineService: 90 files
+# state/outputsSlice: 1 files
+# state/pipelinesSlice: 0 files
+# state/stepNarrowing: 0 files
+# state/pipelineDraft: 0 files
+# hooks/usePipelineDraft: 0 files
+# types/pipelineStep: 0 files
+## session allowlist
+129:    id: "features/pipelines/evaluator/evaluatePipeline.ts#LIST_PRODUCERS",
+133:    id: "features/pipelines/evaluator/expression/compile.ts#cache",
+137:    id: "features/pipelines/evaluator/expression/interpreter.ts#TEXT_ARG_FUNCTIONS",
+141:    id: "features/pipelines/evaluator/expression/parser.ts#KEYWORDS",
+145:    id: "features/pipelines/evaluator/javaRegexClass.ts#ESCAPED_META",
+149:    id: "features/pipelines/evaluator/javaRegexClass.ts#SIMPLE_ESCAPES",
+153:    id: "features/pipelines/evaluator/javaRegex.ts#cache",
+157:    id: "features/pipelines/evaluator/regexInputCost.ts#bmpTables",
+162:    id: "features/pipelines/evaluator/scalaGroup.ts#f32",
+166:    id: "features/pipelines/evaluator/scalaGroup.ts#f64",
+170:    id: "features/pipelines/evaluator/scalaGroup.ts#i32of32",
+174:    id: "features/pipelines/evaluator/scalaGroup.ts#u32of64",
+178:    id: "features/pipelines/evaluator/steps/exactSum.ts#bits",
+182:    id: "features/pipelines/evaluator/steps/exactSum.ts#f64",
+186:    id: "features/pipelines/evaluator/steps/window.ts#FIELD_REQUIRED",
+190:    id: "features/pipelines/hooks/usePipelineAnalyzeLookups.ts#EMPTY_ANALYZE_COLUMNS",
+195:    id: "features/pipelines/hooks/usePipelineAnalyzeLookups.ts#EMPTY_ANALYZE_SCHEMA",
+200:    id: "features/pipelines/hooks/usePipelineAnalyzeLookups.ts#EMPTY_ANALYZE_WARNINGS",
+205:    id: "features/pipelines/hooks/usePipelineDetailPage.ts#EMPTY_ROOTS",
+210:    id: "features/pipelines/hooks/usePipelineDraftFrames.ts#NO_SOURCES",
+215:    id: "features/pipelines/hooks/usePipelineRunEvents.ts#TERMINAL_STATUSES",
+219:    id: "features/pipelines/hooks/useRunHistory.ts#NO_RUNS",
+224:    id: "features/pipelines/hooks/useRunHistory.ts#openTokenCounter",
+228:    id: "features/pipelines/hooks/useSavedOutputRows.ts#listeners",
+233:    id: "features/pipelines/services/draftPreviewCaps.ts#encoder",
+237:    id: "features/pipelines/services/draftPreviewTestSupport.ts#encoder",
+241:    id: "features/pipelines/state/draftEvaluation.ts#columnTypeCache",
+246:    id: "features/pipelines/state/draftPreviewRequest.ts#encoded",
+251:    id: "features/pipelines/state/draftPreviewRequest.ts#frameIds",
+256:    id: "features/pipelines/state/draftPreviewRequest.ts#nextFrameId",
+260:    id: "features/pipelines/state/outputsSlice.ts#EMPTY_OUTPUTS",
+265:    id: "features/pipelines/state/stepNarrowing.ts#AI_STEP_KINDS",
+269:    id: "features/pipelines/state/stepNarrowing.ts#stepCounter",
+273:    id: "features/pipelines/ui/StepCardFocused.tsx#EMPTY_ALL_STEPS",
+278:    id: "features/pipelines/ui/StepOpEditor.tsx#EMPTY_ALL_STEPS",
+283:    id: "features/pipelines/ui/outputEditor/useOutputKindState.ts#NO_IDS",
+288:    id: "features/pipelines/ui/stepConfigs/AggregateConfig.tsx#NUMERIC_TYPES",
+292:    id: "features/pipelines/ui/stepConfigs/FilterConfig.tsx#NUMERIC_TYPES",
+296:    id: "features/pipelines/ui/stepConfigs/FilterConfig.tsx#UNARY_OPERATORS",
+
+## cycle 2 (D5): hooks/usePipelineDetailPage.analyze.test.tsx:9 and .runCompletion.test.tsx:9 cited the stuck-guard watchdog in ui/PipelineDetailPage.test.tsx; repointed to ui/PipelineDetailPage.analyzeSuppression.test.tsx (line-neutral). The :227 citation (fires analyzePipeline exactly once on open) stays valid: that test is still in PipelineDetailPage.test.tsx.

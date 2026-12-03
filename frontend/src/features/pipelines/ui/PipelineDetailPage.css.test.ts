@@ -1,13 +1,13 @@
-import fs from "fs";
 import path from "path";
 import { expectTapExpander } from "../../../shared/ui/tapTargetTestUtils";
+import { readCssWithImports } from "../../../test/readCssWithImports";
 
 // Static guard for what is left of PipelineDetailPage.css after the river view and its footer were retired
 // (HEL-1582): the step editors' shared styles and the loading placeholder. The phone page's own touch floor is
 // guarded in `mobile/PipelineMobile.css.test.ts`; the river footer / step-card header assertions that lived here
 // were removed with those controls.
 
-const css = fs.readFileSync(path.join(__dirname, "PipelineDetailPage.css"), "utf-8");
+const css = readCssWithImports(path.join(__dirname, "PipelineDetailPage.css"));
 
 function findMediaBlock(source: string, preludeSubstring: string): string {
   const at = source.indexOf(`@media (${preludeSubstring})`);

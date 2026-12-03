@@ -1,0 +1,15 @@
+## Arm 1: delete the delegating jest.mock("../services/pipelineService") statement from part PipelineDetailPage.metaBar.test.tsx (the only mocked path in the base file: 1 jest.mock)
+<stdin>:4: DeprecationWarning: 'count' is passed as positional argument
+FAIL src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx
+Tests:       0 total
+## Arm 2: helper factory returns a rejected promise for getPipelineById (PipelineDetailPageMockFactories.ts)
+Tests:       29 passed, 29 total
+## Arm 3: in part metaBar re-declare handle getPipelineByIdMock as a fresh jest.fn() instead of jest.mocked(getPipelineById)
+37:const getPipelineByIdMock = jest.mocked(getPipelineById);
+FAIL src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx (10.176 s)
+Tests:       10 failed, 7 passed, 17 total
+## Arm 2 (retry; the first plant, a rejecting getPipelineById, is overwritten by each test's own mockResolvedValue so it stayed green: not a valid arm)
+## Arm 2b: helper factory returns getPipelineStepCatalog: undefined instead of jest.fn()
+FAIL src/features/pipelines/ui/PipelineDetailPage.test.tsx
+FAIL src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx
+Tests:       0 total

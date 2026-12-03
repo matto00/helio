@@ -1,0 +1,34 @@
+npm run check:ci-complete-needs -> exit 0
+npm run check:cloud-run-cpu -> exit 0
+npm run check:cloud-run-cpu:selftest -> exit 0
+npm run check:dependabot -> exit 0
+npm run check:dependabot:selftest -> exit 0
+npm run check:e2e-evidence-paths -> exit 0
+npm run check:e2e-evidence-paths:selftest -> exit 0
+npm run check:e2e-shard:selftest -> exit 0
+npm run check:e2e-types -> exit 0
+npm run check:e2e-user-cleanup -> exit 0
+npm run check:e2e-user-cleanup-core:selftest -> exit 0
+npm run check:e2e-user-cleanup:selftest -> exit 0
+npm run check:eslint-ts-rules -> exit 0
+npm run check:eslint-ts-rules:selftest -> exit 0
+npm run check:helio-mcp-types -> exit 0
+npm run check:no-credential-leak -> exit 0
+npm run check:no-credential-leak:selftest -> exit 0
+npm run check:openspec -> exit 0
+npm run check:openspec:selftest -> exit 0 (rerun with TMPDIR=<outside any git tree>; exit 1 with TMPDIR under the scratch git tree is environmental)
+npm run check:prune-orphan-conversations:selftest -> exit 0
+npm run check:repo-integrity -> exit 0
+npm run check:scala-quality -> exit 0
+npm run check:schemas -> exit 0
+npm run check:spec-structure -> exit 0
+npm run check:test-temp-dir-hygiene -> exit 0
+npm run check:test-temp-dir-hygiene:selftest -> exit 0
+npm run check:tokens -> exit 0
+npm run check:tokens:selftest -> exit 0
+npm run format:check -> exit 0
+npm run lint -> exit 0
+npm run typecheck -> exit 0
+  dist/sw.js
+  dist/workbox-acf3c99e.js
+build exit 0

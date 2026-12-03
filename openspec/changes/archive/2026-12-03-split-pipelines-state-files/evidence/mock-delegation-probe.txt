@@ -1,0 +1,5 @@
+# Hoisting and the require form under ts-jest (frontend/jest.config.cjs preset ts-jest), proven on the first part before the other parts were generated
+1. Part ui/PipelineDetailPage.test.tsx (first part) with the delegating jest.mock('../services/pipelineService', () => require('../test/PipelineDetailPageMockFactories').pipelineServiceMock()) placed AFTER its imports: all of its tests pass (14 parts / 130 tests green: see jest-titles-compare.txt). If ts-jest did not hoist the call above the import of ../services/pipelineService, the imported handles would be real functions and every jest.mocked(...).mockResolvedValue would throw.
+2. ts-jest accepts a factory whose body only calls require(...) (no out-of-scope-variable error).
+3. Counter-proof: pin-red-mock-delegation.txt arm 1 (statement deleted -> part fails to run, 0 tests) and arm 3 (fresh jest.fn handle -> 10 failures) show the delegating statement and the module's own handles are what intercept.
+4. jest --listTests at head lists no path under features/pipelines/test/ (count 0): the helpers are not test files.

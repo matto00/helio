@@ -1,0 +1,5 @@
+Built CSS (hash-stripped, all emitted .css files concatenated) base vs head:
+IDENTICAL (cmp exit 0)
+openspec/changes/split-pipelines-state-files/evidence/css-build-head.txt:TOTAL 19520b33f04e499dd47d15c91e1599fa2139c655907a9f5c88dab355da3a017f 379353
+openspec/changes/split-pipelines-state-files/evidence/css-build-base.txt:TOTAL 19520b33f04e499dd47d15c91e1599fa2139c655907a9f5c88dab355da3a017f 379353
+Source concatenation: PipelineDetailPage.base.css + stepConfigs.css + stepConfigsMore.css is byte-identical to the base PipelineDetailPage.css apart from the one blank line between parts that Prettier removes at each part end (cmp exit 0 of the parts joined with one blank line).

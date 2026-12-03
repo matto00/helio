@@ -1,0 +1,3183 @@
+{
+  "outputsActions": {
+    "r": {
+      "resetRunScopedState": "outputs/resetRunScopedState",
+      "outputsReplaced": "outputs/outputsReplaced"
+    },
+    "p": {
+      "fetchOutputs": [
+        "outputs/fetchOutputs",
+        "outputs/fetchOutputs/pending",
+        "outputs/fetchOutputs/fulfilled",
+        "outputs/fetchOutputs/rejected"
+      ],
+      "fetchAllOutputs": [
+        "outputs/fetchAllOutputs",
+        "outputs/fetchAllOutputs/pending",
+        "outputs/fetchAllOutputs/fulfilled",
+        "outputs/fetchAllOutputs/rejected"
+      ],
+      "createOutput": [
+        "outputs/createOutput",
+        "outputs/createOutput/pending",
+        "outputs/createOutput/fulfilled",
+        "outputs/createOutput/rejected"
+      ],
+      "updateOutput": [
+        "outputs/updateOutput",
+        "outputs/updateOutput/pending",
+        "outputs/updateOutput/fulfilled",
+        "outputs/updateOutput/rejected"
+      ],
+      "deleteOutput": [
+        "outputs/deleteOutput",
+        "outputs/deleteOutput/pending",
+        "outputs/deleteOutput/fulfilled",
+        "outputs/deleteOutput/rejected"
+      ],
+      "fetchNodeCapabilities": [
+        "outputs/fetchNodeCapabilities",
+        "outputs/fetchNodeCapabilities/pending",
+        "outputs/fetchNodeCapabilities/fulfilled",
+        "outputs/fetchNodeCapabilities/rejected"
+      ],
+      "previewOutput": [
+        "outputs/previewOutput",
+        "outputs/previewOutput/pending",
+        "outputs/previewOutput/fulfilled",
+        "outputs/previewOutput/rejected"
+      ],
+      "previewUnsavedOutputStep": [
+        "outputs/previewUnsavedOutputStep",
+        "outputs/previewUnsavedOutputStep/pending",
+        "outputs/previewUnsavedOutputStep/fulfilled",
+        "outputs/previewUnsavedOutputStep/rejected"
+      ]
+    }
+  },
+  "pipelinesActions": {
+    "r": {
+      "clearRunState": "pipelines/clearRunState",
+      "setRunStatus": "pipelines/setRunStatus",
+      "setCreatePipelineModalOpen": "pipelines/setCreatePipelineModalOpen",
+      "draftSaveRunPending": "pipelines/draftSaveRunPending",
+      "draftSaveRunSettled": "pipelines/draftSaveRunSettled",
+      "pipelineStepsReplaced": "pipelines/pipelineStepsReplaced",
+      "pipelineRootsReplaced": "pipelines/pipelineRootsReplaced"
+    },
+    "p": {
+      "analyzePipeline": [
+        "pipelines/analyzePipeline",
+        "pipelines/analyzePipeline/pending",
+        "pipelines/analyzePipeline/fulfilled",
+        "pipelines/analyzePipeline/rejected"
+      ],
+      "applyPipelineProposal": [
+        "pipelines/applyPipelineProposal",
+        "pipelines/applyPipelineProposal/pending",
+        "pipelines/applyPipelineProposal/fulfilled",
+        "pipelines/applyPipelineProposal/rejected"
+      ],
+      "createPipeline": [
+        "pipelines/createPipeline",
+        "pipelines/createPipeline/pending",
+        "pipelines/createPipeline/fulfilled",
+        "pipelines/createPipeline/rejected"
+      ],
+      "deletePipeline": [
+        "pipelines/deletePipeline",
+        "pipelines/deletePipeline/pending",
+        "pipelines/deletePipeline/fulfilled",
+        "pipelines/deletePipeline/rejected"
+      ],
+      "fetchPipelineById": [
+        "pipelines/fetchPipelineById",
+        "pipelines/fetchPipelineById/pending",
+        "pipelines/fetchPipelineById/fulfilled",
+        "pipelines/fetchPipelineById/rejected"
+      ],
+      "fetchPipelineRunHistory": [
+        "pipelines/fetchPipelineRunHistory",
+        "pipelines/fetchPipelineRunHistory/pending",
+        "pipelines/fetchPipelineRunHistory/fulfilled",
+        "pipelines/fetchPipelineRunHistory/rejected"
+      ],
+      "fetchPipelineSteps": [
+        "pipelines/fetchPipelineSteps",
+        "pipelines/fetchPipelineSteps/pending",
+        "pipelines/fetchPipelineSteps/fulfilled",
+        "pipelines/fetchPipelineSteps/rejected"
+      ],
+      "fetchPipelines": [
+        "pipelines/fetchPipelines",
+        "pipelines/fetchPipelines/pending",
+        "pipelines/fetchPipelines/fulfilled",
+        "pipelines/fetchPipelines/rejected"
+      ],
+      "submitPipelineRun": [
+        "pipelines/submitPipelineRun",
+        "pipelines/submitPipelineRun/pending",
+        "pipelines/submitPipelineRun/fulfilled",
+        "pipelines/submitPipelineRun/rejected"
+      ],
+      "updatePipeline": [
+        "pipelines/updatePipeline",
+        "pipelines/updatePipeline/pending",
+        "pipelines/updatePipeline/fulfilled",
+        "pipelines/updatePipeline/rejected"
+      ],
+      "deletePipelineSchedule": [
+        "pipelines/deletePipelineSchedule",
+        "pipelines/deletePipelineSchedule/pending",
+        "pipelines/deletePipelineSchedule/fulfilled",
+        "pipelines/deletePipelineSchedule/rejected"
+      ],
+      "fetchPipelineSchedule": [
+        "pipelines/fetchPipelineSchedule",
+        "pipelines/fetchPipelineSchedule/pending",
+        "pipelines/fetchPipelineSchedule/fulfilled",
+        "pipelines/fetchPipelineSchedule/rejected"
+      ],
+      "savePipelineSchedule": [
+        "pipelines/savePipelineSchedule",
+        "pipelines/savePipelineSchedule/pending",
+        "pipelines/savePipelineSchedule/fulfilled",
+        "pipelines/savePipelineSchedule/rejected"
+      ]
+    }
+  },
+  "outputsInitial": {
+    "byPipeline": {},
+    "listStatus": {},
+    "listError": {},
+    "capabilities": {},
+    "capabilitiesStatus": {},
+    "previewByKey": {},
+    "previewStatus": {},
+    "previewError": {},
+    "previewRequestToken": {},
+    "saveStatus": "idle",
+    "saveError": null,
+    "allItems": [],
+    "allStatus": "idle",
+    "allError": null
+  },
+  "pipelinesInitial": {
+    "items": [],
+    "status": "idle",
+    "error": null,
+    "errorKind": null,
+    "createStatus": "idle",
+    "createError": null,
+    "runId": null,
+    "runStatus": null,
+    "runError": null,
+    "runIsDry": null,
+    "runHistory": {},
+    "runHistoryStatus": {},
+    "runHistoryRequestId": {},
+    "runHistoryOpenId": {},
+    "runHistoryLoadedOpenId": {},
+    "currentPipeline": null,
+    "currentPipelineStatus": "idle",
+    "currentPipelineRequestedId": null,
+    "currentPipelineError": null,
+    "currentPipelineErrorKind": null,
+    "steps": {},
+    "stepsStatus": {},
+    "stepsError": {},
+    "updateStatus": "idle",
+    "updateError": null,
+    "runResult": null,
+    "runRowCount": null,
+    "runStepRowCounts": {},
+    "runSourceRowCount": null,
+    "runPipelineId": null,
+    "runSourceTruncated": false,
+    "runSourceAvailableRowCount": null,
+    "runTruncationNotice": null,
+    "analyzeResult": {},
+    "analyzeStatus": {},
+    "analyzeError": {},
+    "createModalOpen": false,
+    "schedule": {},
+    "scheduleStatus": {},
+    "scheduleError": {},
+    "scheduleSaveStatus": "idle",
+    "scheduleSaveError": null
+  },
+  "opTypes": [
+    {
+      "id": "select",
+      "label": "Select fields",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "rename",
+      "label": "Rename column",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "filter",
+      "label": "Filter rows",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "compute",
+      "label": "Compute column",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "aggregate",
+      "label": "Group & aggregate",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "cast",
+      "label": "Cast type",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "limit",
+      "label": "Limit rows",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "sort",
+      "label": "Sort rows",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "splittext",
+      "label": "Split text",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "extractheadings",
+      "label": "Extract headings",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "chunkbytokencount",
+      "label": "Chunk by token count",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "datebucket",
+      "label": "Date bucket",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "pivot",
+      "label": "Pivot (long → wide)",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "window",
+      "label": "Window (rank / running / rolling)",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "unpivot",
+      "label": "Unpivot (wide → long)",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "dedupe",
+      "label": "Dedupe rows",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "fillnull",
+      "label": "Fill null / impute",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "stringops",
+      "label": "String operation",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "union",
+      "label": "Union / append rows",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "lookup",
+      "label": "Lookup / enrich",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "join",
+      "label": "Join tables",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "assert",
+      "label": "Assert / validate",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "upsertsource",
+      "label": "Write to source",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "convertformat",
+      "label": "Convert format",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "analyzewithai",
+      "label": "Analyze with AI",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    },
+    {
+      "id": "generatetext",
+      "label": "Generate text",
+      "icon": {
+        "render": "fn:({ className, ...props }, ref) => react.createElement(Icon, {\n      ref,\n      icon: iconData,\n      className,\n      ...props\n    })"
+      }
+    }
+  ],
+  "stepIcons": [
+    "select",
+    "rename",
+    "filter",
+    "compute",
+    "aggregate",
+    "cast",
+    "limit",
+    "sort",
+    "splittext",
+    "extractheadings",
+    "chunkbytokencount",
+    "datebucket",
+    "pivot",
+    "window",
+    "unpivot",
+    "dedupe",
+    "fillnull",
+    "stringops",
+    "union",
+    "lookup",
+    "join",
+    "assert",
+    "upsertsource",
+    "convertformat",
+    "analyzewithai",
+    "generatetext"
+  ],
+  "defaults": {
+    "select": {
+      "fields": []
+    },
+    "rename": {
+      "renames": {}
+    },
+    "filter": {
+      "combinator": "AND",
+      "conditions": []
+    },
+    "compute": {
+      "column": "",
+      "expression": "",
+      "type": "number"
+    },
+    "aggregate": {
+      "groupBy": [],
+      "aggregations": []
+    },
+    "cast": {
+      "casts": {}
+    },
+    "limit": {
+      "count": 100
+    },
+    "sort": {
+      "sortBy": []
+    },
+    "splittext": {
+      "field": "",
+      "mode": "paragraph",
+      "headingLevel": 1,
+      "indexField": "segmentIndex"
+    },
+    "extractheadings": {
+      "field": "",
+      "indexField": "headingIndex",
+      "levelField": "headingLevel"
+    },
+    "chunkbytokencount": {
+      "field": "",
+      "targetTokenCount": 500,
+      "encoding": "o200k_base",
+      "indexField": "chunkIndex",
+      "tokenCountField": "tokenCount"
+    },
+    "datebucket": {
+      "field": "",
+      "granularity": "day"
+    },
+    "pivot": {
+      "index": [],
+      "column": "",
+      "values": "",
+      "agg": "sum"
+    },
+    "window": {
+      "partitionBy": [],
+      "orderBy": [],
+      "function": "row_number",
+      "outputColumn": ""
+    },
+    "unpivot": {
+      "idVars": [],
+      "valueVars": [],
+      "varName": "variable",
+      "valueName": "value"
+    },
+    "dedupe": {
+      "keys": [],
+      "keep": "first"
+    },
+    "fillnull": {
+      "columns": [],
+      "strategy": "constant",
+      "value": null
+    },
+    "stringops": {
+      "operation": "trim",
+      "field": "",
+      "outputColumn": "",
+      "pattern": null,
+      "separator": null,
+      "index": null,
+      "fields": null
+    },
+    "union": {
+      "secondaryInput": {
+        "kind": "source",
+        "dataSourceId": ""
+      },
+      "mode": "byPosition"
+    },
+    "lookup": {
+      "secondaryInput": {
+        "kind": "source",
+        "dataSourceId": ""
+      },
+      "sourceKey": "",
+      "lookupKey": "",
+      "columns": []
+    },
+    "join": {
+      "secondaryInput": {
+        "kind": "source",
+        "dataSourceId": ""
+      },
+      "joinKey": "",
+      "joinType": "inner"
+    },
+    "assert": {
+      "rules": []
+    },
+    "upsertsource": {
+      "mode": "append"
+    },
+    "convertformat": {
+      "field": ""
+    },
+    "analyzewithai": {
+      "inputField": "",
+      "instruction": "",
+      "outputSchema": []
+    },
+    "generatetext": {
+      "inputField": "",
+      "instruction": "",
+      "outputField": ""
+    }
+  },
+  "fixtures": {
+    "EXPECTED_KEYS": [
+      "selectedFields",
+      "renames",
+      "casts",
+      "filterConfig",
+      "computeConfig",
+      "aggregateConfig",
+      "limitCount",
+      "sortConfig",
+      "splitTextConfig",
+      "extractHeadingsConfig",
+      "chunkByTokenCountConfig",
+      "dateBucketConfig",
+      "pivotConfig",
+      "windowConfig",
+      "unpivotConfig",
+      "dedupeConfig",
+      "fillNullConfig",
+      "stringOpsConfig",
+      "unionConfig",
+      "lookupConfig",
+      "joinConfig",
+      "assertConfig",
+      "upsertSourceConfig",
+      "convertFormatConfig",
+      "analyzeWithAiConfig",
+      "generateTextConfig",
+      "onFieldToggle",
+      "onRenameChange",
+      "onCastChange",
+      "onFilterChange",
+      "onComputeChange",
+      "onAggregateChange",
+      "onLimitChange",
+      "onSortChange",
+      "onSplitTextChange",
+      "onExtractHeadingsChange",
+      "onChunkByTokenCountChange",
+      "onDateBucketChange",
+      "onPivotChange",
+      "onWindowChange",
+      "onUnpivotChange",
+      "onDedupeChange",
+      "onFillNullChange",
+      "onStringOpsChange",
+      "onUnionChange",
+      "onLookupChange",
+      "onJoinChange",
+      "onAssertChange",
+      "onUpsertSourceChange",
+      "onConvertFormatChange",
+      "onAnalyzeWithAiChange",
+      "onGenerateTextChange"
+    ],
+    "HANDLER_CASES": [
+      {
+        "name": "onFieldToggle (add)",
+        "handler": "onFieldToggle",
+        "args": [
+          "a",
+          true
+        ],
+        "payload": {
+          "fields": [
+            "a"
+          ]
+        },
+        "captures": false,
+        "valueKey": "selectedFields",
+        "local": [
+          "a"
+        ]
+      },
+      {
+        "name": "onRenameChange",
+        "handler": "onRenameChange",
+        "args": [
+          "a",
+          "b"
+        ],
+        "payload": {
+          "renames": {
+            "a": "b"
+          }
+        },
+        "captures": false,
+        "valueKey": "renames",
+        "local": {
+          "a": "b"
+        }
+      },
+      {
+        "name": "onCastChange",
+        "handler": "onCastChange",
+        "args": [
+          "a",
+          "int"
+        ],
+        "payload": {
+          "casts": {
+            "a": "int"
+          }
+        },
+        "captures": true,
+        "valueKey": "casts",
+        "local": {
+          "a": "int"
+        }
+      },
+      {
+        "name": "onFilterChange",
+        "handler": "onFilterChange",
+        "args": [
+          {
+            "combinator": "OR",
+            "conditions": [
+              {
+                "field": "a",
+                "operator": "=",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "payload": {
+          "combinator": "OR",
+          "conditions": [
+            {
+              "field": "a",
+              "operator": "=",
+              "value": "1"
+            }
+          ]
+        },
+        "captures": false,
+        "valueKey": "filterConfig",
+        "local": {
+          "combinator": "OR",
+          "conditions": [
+            {
+              "field": "a",
+              "operator": "=",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      {
+        "name": "onComputeChange",
+        "handler": "onComputeChange",
+        "args": [
+          {
+            "column": "c",
+            "expression": "a + 1",
+            "type": "number"
+          }
+        ],
+        "payload": {
+          "column": "c",
+          "expression": "a + 1",
+          "type": "number"
+        },
+        "captures": false,
+        "valueKey": "computeConfig",
+        "local": {
+          "column": "c",
+          "expression": "a + 1",
+          "type": "number"
+        }
+      },
+      {
+        "name": "onAggregateChange",
+        "handler": "onAggregateChange",
+        "args": [
+          {
+            "groupBy": [
+              "g"
+            ],
+            "aggregations": []
+          }
+        ],
+        "payload": {
+          "groupBy": [
+            "g"
+          ],
+          "aggregations": []
+        },
+        "captures": false,
+        "valueKey": "aggregateConfig",
+        "local": {
+          "groupBy": [
+            "g"
+          ],
+          "aggregations": []
+        }
+      },
+      {
+        "name": "onLimitChange",
+        "handler": "onLimitChange",
+        "args": [
+          {
+            "count": 9
+          }
+        ],
+        "payload": {
+          "count": 9
+        },
+        "captures": false,
+        "valueKey": "limitCount",
+        "local": 9
+      },
+      {
+        "name": "onSortChange",
+        "handler": "onSortChange",
+        "args": [
+          {
+            "sortBy": [
+              {
+                "field": "a",
+                "direction": "desc"
+              }
+            ]
+          }
+        ],
+        "payload": {
+          "sortBy": [
+            {
+              "field": "a",
+              "direction": "desc"
+            }
+          ]
+        },
+        "captures": false,
+        "valueKey": "sortConfig",
+        "local": [
+          {
+            "field": "a",
+            "direction": "desc"
+          }
+        ]
+      },
+      {
+        "name": "onSplitTextChange",
+        "handler": "onSplitTextChange",
+        "args": [
+          {
+            "field": "t",
+            "mode": "heading",
+            "headingLevel": 2,
+            "indexField": "i"
+          }
+        ],
+        "payload": {
+          "field": "t",
+          "mode": "heading",
+          "headingLevel": 2,
+          "indexField": "i"
+        },
+        "captures": false,
+        "valueKey": "splitTextConfig",
+        "local": {
+          "field": "t",
+          "mode": "heading",
+          "headingLevel": 2,
+          "indexField": "i"
+        }
+      },
+      {
+        "name": "onExtractHeadingsChange",
+        "handler": "onExtractHeadingsChange",
+        "args": [
+          {
+            "field": "t",
+            "indexField": "hi",
+            "levelField": "hl"
+          }
+        ],
+        "payload": {
+          "field": "t",
+          "indexField": "hi",
+          "levelField": "hl"
+        },
+        "captures": false,
+        "valueKey": "extractHeadingsConfig",
+        "local": {
+          "field": "t",
+          "indexField": "hi",
+          "levelField": "hl"
+        }
+      },
+      {
+        "name": "onChunkByTokenCountChange",
+        "handler": "onChunkByTokenCountChange",
+        "args": [
+          {
+            "field": "t",
+            "targetTokenCount": 100,
+            "encoding": "cl100k_base",
+            "indexField": "ci",
+            "tokenCountField": "tc"
+          }
+        ],
+        "payload": {
+          "field": "t",
+          "targetTokenCount": 100,
+          "encoding": "cl100k_base",
+          "indexField": "ci",
+          "tokenCountField": "tc"
+        },
+        "captures": false,
+        "valueKey": "chunkByTokenCountConfig",
+        "local": {
+          "field": "t",
+          "targetTokenCount": 100,
+          "encoding": "cl100k_base",
+          "indexField": "ci",
+          "tokenCountField": "tc"
+        }
+      },
+      {
+        "name": "onDateBucketChange (outputColumn set)",
+        "handler": "onDateBucketChange",
+        "args": [
+          {
+            "field": "d",
+            "granularity": "month",
+            "outputColumn": "m"
+          }
+        ],
+        "payload": {
+          "field": "d",
+          "granularity": "month",
+          "outputColumn": "m"
+        },
+        "captures": false,
+        "valueKey": "dateBucketConfig",
+        "local": {
+          "field": "d",
+          "granularity": "month",
+          "outputColumn": "m"
+        }
+      },
+      {
+        "name": "onDateBucketChange (blank outputColumn is omitted -> undefined)",
+        "handler": "onDateBucketChange",
+        "args": [
+          {
+            "field": "d",
+            "granularity": "week",
+            "outputColumn": ""
+          }
+        ],
+        "payload": {
+          "field": "d",
+          "granularity": "week"
+        },
+        "captures": false,
+        "valueKey": "dateBucketConfig",
+        "local": {
+          "field": "d",
+          "granularity": "week",
+          "outputColumn": ""
+        }
+      },
+      {
+        "name": "onPivotChange",
+        "handler": "onPivotChange",
+        "args": [
+          {
+            "index": [
+              "i"
+            ],
+            "column": "c",
+            "values": "v",
+            "agg": "avg"
+          }
+        ],
+        "payload": {
+          "index": [
+            "i"
+          ],
+          "column": "c",
+          "values": "v",
+          "agg": "avg"
+        },
+        "captures": true,
+        "valueKey": "pivotConfig",
+        "local": {
+          "index": [
+            "i"
+          ],
+          "column": "c",
+          "values": "v",
+          "agg": "avg"
+        }
+      },
+      {
+        "name": "onWindowChange (lag uses field and offset)",
+        "handler": "onWindowChange",
+        "args": [
+          {
+            "partitionBy": [
+              "p"
+            ],
+            "orderBy": [
+              {
+                "field": "o",
+                "direction": "asc"
+              }
+            ],
+            "function": "lag",
+            "field": "f",
+            "outputColumn": "out",
+            "offset": 3
+          }
+        ],
+        "payload": {
+          "partitionBy": [
+            "p"
+          ],
+          "orderBy": [
+            {
+              "field": "o",
+              "direction": "asc"
+            }
+          ],
+          "function": "lag",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        },
+        "captures": true,
+        "valueKey": "windowConfig",
+        "local": {
+          "partitionBy": [
+            "p"
+          ],
+          "orderBy": [
+            {
+              "field": "o",
+              "direction": "asc"
+            }
+          ],
+          "function": "lag",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        }
+      },
+      {
+        "name": "onWindowChange (running_sum uses field, omits offset)",
+        "handler": "onWindowChange",
+        "args": [
+          {
+            "partitionBy": [],
+            "orderBy": [],
+            "function": "running_sum",
+            "field": "f",
+            "outputColumn": "out",
+            "offset": 3
+          }
+        ],
+        "payload": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "running_sum",
+          "field": "f",
+          "outputColumn": "out"
+        },
+        "captures": true,
+        "valueKey": "windowConfig",
+        "local": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "running_sum",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        }
+      },
+      {
+        "name": "onWindowChange (rank family omits field and offset)",
+        "handler": "onWindowChange",
+        "args": [
+          {
+            "partitionBy": [],
+            "orderBy": [],
+            "function": "row_number",
+            "field": "f",
+            "outputColumn": "out",
+            "offset": 3
+          }
+        ],
+        "payload": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "row_number",
+          "outputColumn": "out"
+        },
+        "captures": true,
+        "valueKey": "windowConfig",
+        "local": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "row_number",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        }
+      },
+      {
+        "name": "onUnpivotChange",
+        "handler": "onUnpivotChange",
+        "args": [
+          {
+            "idVars": [
+              "i"
+            ],
+            "valueVars": [
+              "v"
+            ],
+            "varName": "vn",
+            "valueName": "vl"
+          }
+        ],
+        "payload": {
+          "idVars": [
+            "i"
+          ],
+          "valueVars": [
+            "v"
+          ],
+          "varName": "vn",
+          "valueName": "vl"
+        },
+        "captures": false,
+        "valueKey": "unpivotConfig",
+        "local": {
+          "idVars": [
+            "i"
+          ],
+          "valueVars": [
+            "v"
+          ],
+          "varName": "vn",
+          "valueName": "vl"
+        }
+      },
+      {
+        "name": "onDedupeChange",
+        "handler": "onDedupeChange",
+        "args": [
+          {
+            "keys": [
+              "k"
+            ],
+            "keep": "last"
+          }
+        ],
+        "payload": {
+          "keys": [
+            "k"
+          ],
+          "keep": "last"
+        },
+        "captures": false,
+        "valueKey": "dedupeConfig",
+        "local": {
+          "keys": [
+            "k"
+          ],
+          "keep": "last"
+        }
+      },
+      {
+        "name": "onFillNullChange",
+        "handler": "onFillNullChange",
+        "args": [
+          {
+            "columns": [
+              "c"
+            ],
+            "strategy": "constant",
+            "value": 0
+          }
+        ],
+        "payload": {
+          "columns": [
+            "c"
+          ],
+          "strategy": "constant",
+          "value": 0
+        },
+        "captures": true,
+        "valueKey": "fillNullConfig",
+        "local": {
+          "columns": [
+            "c"
+          ],
+          "strategy": "constant",
+          "value": 0
+        }
+      },
+      {
+        "name": "onStringOpsChange (trim)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "trim",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "trim",
+          "field": "f",
+          "outputColumn": "o"
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "trim",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onStringOpsChange (split uses separator and index)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "split",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "split",
+          "field": "f",
+          "outputColumn": "o",
+          "separator": "s",
+          "index": 2
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "split",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onStringOpsChange (concat blanks field, uses separator and fields)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "concat",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "concat",
+          "field": "",
+          "outputColumn": "o",
+          "separator": "s",
+          "fields": [
+            "x"
+          ]
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "concat",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onStringOpsChange (extractRegex uses pattern)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "extractRegex",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "extractRegex",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p"
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "extractRegex",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onUnionChange",
+        "handler": "onUnionChange",
+        "args": [
+          {
+            "secondary": {
+              "kind": "source",
+              "dataSourceId": "ds-1"
+            },
+            "mode": "byName"
+          }
+        ],
+        "payload": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "mode": "byName"
+        },
+        "captures": true,
+        "valueKey": "unionConfig",
+        "local": {
+          "secondary": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "mode": "byName"
+        }
+      },
+      {
+        "name": "onLookupChange",
+        "handler": "onLookupChange",
+        "args": [
+          {
+            "secondary": {
+              "kind": "source",
+              "dataSourceId": "ds-1"
+            },
+            "sourceKey": "sk",
+            "lookupKey": "lk",
+            "columns": [
+              "c"
+            ]
+          }
+        ],
+        "payload": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "sourceKey": "sk",
+          "lookupKey": "lk",
+          "columns": [
+            "c"
+          ]
+        },
+        "captures": true,
+        "valueKey": "lookupConfig",
+        "local": {
+          "secondary": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "sourceKey": "sk",
+          "lookupKey": "lk",
+          "columns": [
+            "c"
+          ]
+        }
+      },
+      {
+        "name": "onJoinChange",
+        "handler": "onJoinChange",
+        "args": [
+          {
+            "secondary": {
+              "kind": "source",
+              "dataSourceId": "ds-1"
+            },
+            "joinKey": "jk",
+            "joinType": "left"
+          }
+        ],
+        "payload": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "joinKey": "jk",
+          "joinType": "left"
+        },
+        "captures": true,
+        "valueKey": "joinConfig",
+        "local": {
+          "secondary": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "joinKey": "jk",
+          "joinType": "left"
+        }
+      },
+      {
+        "name": "onAssertChange",
+        "handler": "onAssertChange",
+        "args": [
+          {
+            "rules": [
+              {
+                "kind": "notNull",
+                "field": "f",
+                "params": {},
+                "severity": "error"
+              }
+            ]
+          }
+        ],
+        "payload": {
+          "rules": [
+            {
+              "kind": "notNull",
+              "field": "f",
+              "params": {},
+              "severity": "error"
+            }
+          ]
+        },
+        "captures": false,
+        "valueKey": "assertConfig",
+        "local": {
+          "rules": [
+            {
+              "kind": "notNull",
+              "field": "f",
+              "params": {},
+              "severity": "error"
+            }
+          ]
+        }
+      },
+      {
+        "name": "onUpsertSourceChange",
+        "handler": "onUpsertSourceChange",
+        "args": [
+          {
+            "target": {
+              "kind": "existingSource",
+              "dataSourceId": "ds-9"
+            },
+            "mode": "replace"
+          }
+        ],
+        "payload": {
+          "target": {
+            "kind": "existingSource",
+            "dataSourceId": "ds-9"
+          },
+          "mode": "replace"
+        },
+        "captures": true,
+        "valueKey": "upsertSourceConfig",
+        "local": {
+          "target": {
+            "kind": "existingSource",
+            "dataSourceId": "ds-9"
+          },
+          "mode": "replace"
+        }
+      }
+    ],
+    "EMIT_CASES": [
+      {
+        "name": "onConvertFormatChange (outputField set)",
+        "handler": "onConvertFormatChange",
+        "args": [
+          {
+            "field": "f",
+            "from": "csv",
+            "to": "json",
+            "outputField": "o"
+          }
+        ],
+        "payload": {
+          "field": "f",
+          "from": "csv",
+          "to": "json",
+          "outputField": "o"
+        },
+        "captures": false,
+        "valueKey": "convertFormatConfig",
+        "local": {
+          "field": "f",
+          "from": "csv",
+          "to": "json",
+          "outputField": "o"
+        }
+      },
+      {
+        "name": "onConvertFormatChange (blank outputField -> undefined)",
+        "handler": "onConvertFormatChange",
+        "args": [
+          {
+            "field": "f",
+            "from": "csv",
+            "to": "json",
+            "outputField": ""
+          }
+        ],
+        "payload": {
+          "field": "f",
+          "from": "csv",
+          "to": "json"
+        },
+        "captures": false,
+        "valueKey": "convertFormatConfig",
+        "local": {
+          "field": "f",
+          "from": "csv",
+          "to": "json",
+          "outputField": ""
+        }
+      },
+      {
+        "name": "onAnalyzeWithAiChange",
+        "handler": "onAnalyzeWithAiChange",
+        "args": [
+          {
+            "inputField": "i",
+            "instruction": "do it",
+            "outputSchema": []
+          }
+        ],
+        "payload": {
+          "inputField": "i",
+          "instruction": "do it",
+          "outputSchema": []
+        },
+        "captures": false,
+        "valueKey": "analyzeWithAiConfig",
+        "local": {
+          "inputField": "i",
+          "instruction": "do it",
+          "outputSchema": []
+        }
+      },
+      {
+        "name": "onGenerateTextChange",
+        "handler": "onGenerateTextChange",
+        "args": [
+          {
+            "inputField": "i",
+            "instruction": "write",
+            "outputField": "o"
+          }
+        ],
+        "payload": {
+          "inputField": "i",
+          "instruction": "write",
+          "outputField": "o"
+        },
+        "captures": false,
+        "valueKey": "generateTextConfig",
+        "local": {
+          "inputField": "i",
+          "instruction": "write",
+          "outputField": "o"
+        }
+      }
+    ],
+    "ALL_CASES": [
+      {
+        "name": "onFieldToggle (add)",
+        "handler": "onFieldToggle",
+        "args": [
+          "a",
+          true
+        ],
+        "payload": {
+          "fields": [
+            "a"
+          ]
+        },
+        "captures": false,
+        "valueKey": "selectedFields",
+        "local": [
+          "a"
+        ]
+      },
+      {
+        "name": "onRenameChange",
+        "handler": "onRenameChange",
+        "args": [
+          "a",
+          "b"
+        ],
+        "payload": {
+          "renames": {
+            "a": "b"
+          }
+        },
+        "captures": false,
+        "valueKey": "renames",
+        "local": {
+          "a": "b"
+        }
+      },
+      {
+        "name": "onCastChange",
+        "handler": "onCastChange",
+        "args": [
+          "a",
+          "int"
+        ],
+        "payload": {
+          "casts": {
+            "a": "int"
+          }
+        },
+        "captures": true,
+        "valueKey": "casts",
+        "local": {
+          "a": "int"
+        }
+      },
+      {
+        "name": "onFilterChange",
+        "handler": "onFilterChange",
+        "args": [
+          {
+            "combinator": "OR",
+            "conditions": [
+              {
+                "field": "a",
+                "operator": "=",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "payload": {
+          "combinator": "OR",
+          "conditions": [
+            {
+              "field": "a",
+              "operator": "=",
+              "value": "1"
+            }
+          ]
+        },
+        "captures": false,
+        "valueKey": "filterConfig",
+        "local": {
+          "combinator": "OR",
+          "conditions": [
+            {
+              "field": "a",
+              "operator": "=",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      {
+        "name": "onComputeChange",
+        "handler": "onComputeChange",
+        "args": [
+          {
+            "column": "c",
+            "expression": "a + 1",
+            "type": "number"
+          }
+        ],
+        "payload": {
+          "column": "c",
+          "expression": "a + 1",
+          "type": "number"
+        },
+        "captures": false,
+        "valueKey": "computeConfig",
+        "local": {
+          "column": "c",
+          "expression": "a + 1",
+          "type": "number"
+        }
+      },
+      {
+        "name": "onAggregateChange",
+        "handler": "onAggregateChange",
+        "args": [
+          {
+            "groupBy": [
+              "g"
+            ],
+            "aggregations": []
+          }
+        ],
+        "payload": {
+          "groupBy": [
+            "g"
+          ],
+          "aggregations": []
+        },
+        "captures": false,
+        "valueKey": "aggregateConfig",
+        "local": {
+          "groupBy": [
+            "g"
+          ],
+          "aggregations": []
+        }
+      },
+      {
+        "name": "onLimitChange",
+        "handler": "onLimitChange",
+        "args": [
+          {
+            "count": 9
+          }
+        ],
+        "payload": {
+          "count": 9
+        },
+        "captures": false,
+        "valueKey": "limitCount",
+        "local": 9
+      },
+      {
+        "name": "onSortChange",
+        "handler": "onSortChange",
+        "args": [
+          {
+            "sortBy": [
+              {
+                "field": "a",
+                "direction": "desc"
+              }
+            ]
+          }
+        ],
+        "payload": {
+          "sortBy": [
+            {
+              "field": "a",
+              "direction": "desc"
+            }
+          ]
+        },
+        "captures": false,
+        "valueKey": "sortConfig",
+        "local": [
+          {
+            "field": "a",
+            "direction": "desc"
+          }
+        ]
+      },
+      {
+        "name": "onSplitTextChange",
+        "handler": "onSplitTextChange",
+        "args": [
+          {
+            "field": "t",
+            "mode": "heading",
+            "headingLevel": 2,
+            "indexField": "i"
+          }
+        ],
+        "payload": {
+          "field": "t",
+          "mode": "heading",
+          "headingLevel": 2,
+          "indexField": "i"
+        },
+        "captures": false,
+        "valueKey": "splitTextConfig",
+        "local": {
+          "field": "t",
+          "mode": "heading",
+          "headingLevel": 2,
+          "indexField": "i"
+        }
+      },
+      {
+        "name": "onExtractHeadingsChange",
+        "handler": "onExtractHeadingsChange",
+        "args": [
+          {
+            "field": "t",
+            "indexField": "hi",
+            "levelField": "hl"
+          }
+        ],
+        "payload": {
+          "field": "t",
+          "indexField": "hi",
+          "levelField": "hl"
+        },
+        "captures": false,
+        "valueKey": "extractHeadingsConfig",
+        "local": {
+          "field": "t",
+          "indexField": "hi",
+          "levelField": "hl"
+        }
+      },
+      {
+        "name": "onChunkByTokenCountChange",
+        "handler": "onChunkByTokenCountChange",
+        "args": [
+          {
+            "field": "t",
+            "targetTokenCount": 100,
+            "encoding": "cl100k_base",
+            "indexField": "ci",
+            "tokenCountField": "tc"
+          }
+        ],
+        "payload": {
+          "field": "t",
+          "targetTokenCount": 100,
+          "encoding": "cl100k_base",
+          "indexField": "ci",
+          "tokenCountField": "tc"
+        },
+        "captures": false,
+        "valueKey": "chunkByTokenCountConfig",
+        "local": {
+          "field": "t",
+          "targetTokenCount": 100,
+          "encoding": "cl100k_base",
+          "indexField": "ci",
+          "tokenCountField": "tc"
+        }
+      },
+      {
+        "name": "onDateBucketChange (outputColumn set)",
+        "handler": "onDateBucketChange",
+        "args": [
+          {
+            "field": "d",
+            "granularity": "month",
+            "outputColumn": "m"
+          }
+        ],
+        "payload": {
+          "field": "d",
+          "granularity": "month",
+          "outputColumn": "m"
+        },
+        "captures": false,
+        "valueKey": "dateBucketConfig",
+        "local": {
+          "field": "d",
+          "granularity": "month",
+          "outputColumn": "m"
+        }
+      },
+      {
+        "name": "onDateBucketChange (blank outputColumn is omitted -> undefined)",
+        "handler": "onDateBucketChange",
+        "args": [
+          {
+            "field": "d",
+            "granularity": "week",
+            "outputColumn": ""
+          }
+        ],
+        "payload": {
+          "field": "d",
+          "granularity": "week"
+        },
+        "captures": false,
+        "valueKey": "dateBucketConfig",
+        "local": {
+          "field": "d",
+          "granularity": "week",
+          "outputColumn": ""
+        }
+      },
+      {
+        "name": "onPivotChange",
+        "handler": "onPivotChange",
+        "args": [
+          {
+            "index": [
+              "i"
+            ],
+            "column": "c",
+            "values": "v",
+            "agg": "avg"
+          }
+        ],
+        "payload": {
+          "index": [
+            "i"
+          ],
+          "column": "c",
+          "values": "v",
+          "agg": "avg"
+        },
+        "captures": true,
+        "valueKey": "pivotConfig",
+        "local": {
+          "index": [
+            "i"
+          ],
+          "column": "c",
+          "values": "v",
+          "agg": "avg"
+        }
+      },
+      {
+        "name": "onWindowChange (lag uses field and offset)",
+        "handler": "onWindowChange",
+        "args": [
+          {
+            "partitionBy": [
+              "p"
+            ],
+            "orderBy": [
+              {
+                "field": "o",
+                "direction": "asc"
+              }
+            ],
+            "function": "lag",
+            "field": "f",
+            "outputColumn": "out",
+            "offset": 3
+          }
+        ],
+        "payload": {
+          "partitionBy": [
+            "p"
+          ],
+          "orderBy": [
+            {
+              "field": "o",
+              "direction": "asc"
+            }
+          ],
+          "function": "lag",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        },
+        "captures": true,
+        "valueKey": "windowConfig",
+        "local": {
+          "partitionBy": [
+            "p"
+          ],
+          "orderBy": [
+            {
+              "field": "o",
+              "direction": "asc"
+            }
+          ],
+          "function": "lag",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        }
+      },
+      {
+        "name": "onWindowChange (running_sum uses field, omits offset)",
+        "handler": "onWindowChange",
+        "args": [
+          {
+            "partitionBy": [],
+            "orderBy": [],
+            "function": "running_sum",
+            "field": "f",
+            "outputColumn": "out",
+            "offset": 3
+          }
+        ],
+        "payload": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "running_sum",
+          "field": "f",
+          "outputColumn": "out"
+        },
+        "captures": true,
+        "valueKey": "windowConfig",
+        "local": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "running_sum",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        }
+      },
+      {
+        "name": "onWindowChange (rank family omits field and offset)",
+        "handler": "onWindowChange",
+        "args": [
+          {
+            "partitionBy": [],
+            "orderBy": [],
+            "function": "row_number",
+            "field": "f",
+            "outputColumn": "out",
+            "offset": 3
+          }
+        ],
+        "payload": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "row_number",
+          "outputColumn": "out"
+        },
+        "captures": true,
+        "valueKey": "windowConfig",
+        "local": {
+          "partitionBy": [],
+          "orderBy": [],
+          "function": "row_number",
+          "field": "f",
+          "outputColumn": "out",
+          "offset": 3
+        }
+      },
+      {
+        "name": "onUnpivotChange",
+        "handler": "onUnpivotChange",
+        "args": [
+          {
+            "idVars": [
+              "i"
+            ],
+            "valueVars": [
+              "v"
+            ],
+            "varName": "vn",
+            "valueName": "vl"
+          }
+        ],
+        "payload": {
+          "idVars": [
+            "i"
+          ],
+          "valueVars": [
+            "v"
+          ],
+          "varName": "vn",
+          "valueName": "vl"
+        },
+        "captures": false,
+        "valueKey": "unpivotConfig",
+        "local": {
+          "idVars": [
+            "i"
+          ],
+          "valueVars": [
+            "v"
+          ],
+          "varName": "vn",
+          "valueName": "vl"
+        }
+      },
+      {
+        "name": "onDedupeChange",
+        "handler": "onDedupeChange",
+        "args": [
+          {
+            "keys": [
+              "k"
+            ],
+            "keep": "last"
+          }
+        ],
+        "payload": {
+          "keys": [
+            "k"
+          ],
+          "keep": "last"
+        },
+        "captures": false,
+        "valueKey": "dedupeConfig",
+        "local": {
+          "keys": [
+            "k"
+          ],
+          "keep": "last"
+        }
+      },
+      {
+        "name": "onFillNullChange",
+        "handler": "onFillNullChange",
+        "args": [
+          {
+            "columns": [
+              "c"
+            ],
+            "strategy": "constant",
+            "value": 0
+          }
+        ],
+        "payload": {
+          "columns": [
+            "c"
+          ],
+          "strategy": "constant",
+          "value": 0
+        },
+        "captures": true,
+        "valueKey": "fillNullConfig",
+        "local": {
+          "columns": [
+            "c"
+          ],
+          "strategy": "constant",
+          "value": 0
+        }
+      },
+      {
+        "name": "onStringOpsChange (trim)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "trim",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "trim",
+          "field": "f",
+          "outputColumn": "o"
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "trim",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onStringOpsChange (split uses separator and index)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "split",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "split",
+          "field": "f",
+          "outputColumn": "o",
+          "separator": "s",
+          "index": 2
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "split",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onStringOpsChange (concat blanks field, uses separator and fields)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "concat",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "concat",
+          "field": "",
+          "outputColumn": "o",
+          "separator": "s",
+          "fields": [
+            "x"
+          ]
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "concat",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onStringOpsChange (extractRegex uses pattern)",
+        "handler": "onStringOpsChange",
+        "args": [
+          {
+            "operation": "extractRegex",
+            "field": "f",
+            "outputColumn": "o",
+            "pattern": "p",
+            "separator": "s",
+            "index": 2,
+            "fields": [
+              "x"
+            ]
+          }
+        ],
+        "payload": {
+          "operation": "extractRegex",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p"
+        },
+        "captures": false,
+        "valueKey": "stringOpsConfig",
+        "local": {
+          "operation": "extractRegex",
+          "field": "f",
+          "outputColumn": "o",
+          "pattern": "p",
+          "separator": "s",
+          "index": 2,
+          "fields": [
+            "x"
+          ]
+        }
+      },
+      {
+        "name": "onUnionChange",
+        "handler": "onUnionChange",
+        "args": [
+          {
+            "secondary": {
+              "kind": "source",
+              "dataSourceId": "ds-1"
+            },
+            "mode": "byName"
+          }
+        ],
+        "payload": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "mode": "byName"
+        },
+        "captures": true,
+        "valueKey": "unionConfig",
+        "local": {
+          "secondary": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "mode": "byName"
+        }
+      },
+      {
+        "name": "onLookupChange",
+        "handler": "onLookupChange",
+        "args": [
+          {
+            "secondary": {
+              "kind": "source",
+              "dataSourceId": "ds-1"
+            },
+            "sourceKey": "sk",
+            "lookupKey": "lk",
+            "columns": [
+              "c"
+            ]
+          }
+        ],
+        "payload": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "sourceKey": "sk",
+          "lookupKey": "lk",
+          "columns": [
+            "c"
+          ]
+        },
+        "captures": true,
+        "valueKey": "lookupConfig",
+        "local": {
+          "secondary": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "sourceKey": "sk",
+          "lookupKey": "lk",
+          "columns": [
+            "c"
+          ]
+        }
+      },
+      {
+        "name": "onJoinChange",
+        "handler": "onJoinChange",
+        "args": [
+          {
+            "secondary": {
+              "kind": "source",
+              "dataSourceId": "ds-1"
+            },
+            "joinKey": "jk",
+            "joinType": "left"
+          }
+        ],
+        "payload": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "joinKey": "jk",
+          "joinType": "left"
+        },
+        "captures": true,
+        "valueKey": "joinConfig",
+        "local": {
+          "secondary": {
+            "kind": "source",
+            "dataSourceId": "ds-1"
+          },
+          "joinKey": "jk",
+          "joinType": "left"
+        }
+      },
+      {
+        "name": "onAssertChange",
+        "handler": "onAssertChange",
+        "args": [
+          {
+            "rules": [
+              {
+                "kind": "notNull",
+                "field": "f",
+                "params": {},
+                "severity": "error"
+              }
+            ]
+          }
+        ],
+        "payload": {
+          "rules": [
+            {
+              "kind": "notNull",
+              "field": "f",
+              "params": {},
+              "severity": "error"
+            }
+          ]
+        },
+        "captures": false,
+        "valueKey": "assertConfig",
+        "local": {
+          "rules": [
+            {
+              "kind": "notNull",
+              "field": "f",
+              "params": {},
+              "severity": "error"
+            }
+          ]
+        }
+      },
+      {
+        "name": "onUpsertSourceChange",
+        "handler": "onUpsertSourceChange",
+        "args": [
+          {
+            "target": {
+              "kind": "existingSource",
+              "dataSourceId": "ds-9"
+            },
+            "mode": "replace"
+          }
+        ],
+        "payload": {
+          "target": {
+            "kind": "existingSource",
+            "dataSourceId": "ds-9"
+          },
+          "mode": "replace"
+        },
+        "captures": true,
+        "valueKey": "upsertSourceConfig",
+        "local": {
+          "target": {
+            "kind": "existingSource",
+            "dataSourceId": "ds-9"
+          },
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "onConvertFormatChange (outputField set)",
+        "handler": "onConvertFormatChange",
+        "args": [
+          {
+            "field": "f",
+            "from": "csv",
+            "to": "json",
+            "outputField": "o"
+          }
+        ],
+        "payload": {
+          "field": "f",
+          "from": "csv",
+          "to": "json",
+          "outputField": "o"
+        },
+        "captures": false,
+        "valueKey": "convertFormatConfig",
+        "local": {
+          "field": "f",
+          "from": "csv",
+          "to": "json",
+          "outputField": "o"
+        }
+      },
+      {
+        "name": "onConvertFormatChange (blank outputField -> undefined)",
+        "handler": "onConvertFormatChange",
+        "args": [
+          {
+            "field": "f",
+            "from": "csv",
+            "to": "json",
+            "outputField": ""
+          }
+        ],
+        "payload": {
+          "field": "f",
+          "from": "csv",
+          "to": "json"
+        },
+        "captures": false,
+        "valueKey": "convertFormatConfig",
+        "local": {
+          "field": "f",
+          "from": "csv",
+          "to": "json",
+          "outputField": ""
+        }
+      },
+      {
+        "name": "onAnalyzeWithAiChange",
+        "handler": "onAnalyzeWithAiChange",
+        "args": [
+          {
+            "inputField": "i",
+            "instruction": "do it",
+            "outputSchema": []
+          }
+        ],
+        "payload": {
+          "inputField": "i",
+          "instruction": "do it",
+          "outputSchema": []
+        },
+        "captures": false,
+        "valueKey": "analyzeWithAiConfig",
+        "local": {
+          "inputField": "i",
+          "instruction": "do it",
+          "outputSchema": []
+        }
+      },
+      {
+        "name": "onGenerateTextChange",
+        "handler": "onGenerateTextChange",
+        "args": [
+          {
+            "inputField": "i",
+            "instruction": "write",
+            "outputField": "o"
+          }
+        ],
+        "payload": {
+          "inputField": "i",
+          "instruction": "write",
+          "outputField": "o"
+        },
+        "captures": false,
+        "valueKey": "generateTextConfig",
+        "local": {
+          "inputField": "i",
+          "instruction": "write",
+          "outputField": "o"
+        }
+      }
+    ],
+    "RESYNC_ROWS": [
+      {
+        "op": "select",
+        "valueKey": "selectedFields",
+        "helper": "fn:function selectedFieldsOf(step) {\n    return step.opType.id === \"select\" ? step.config.fields : [];\n}",
+        "a": {
+          "fields": [
+            "x"
+          ]
+        },
+        "b": {
+          "fields": [
+            "y",
+            "z"
+          ]
+        }
+      },
+      {
+        "op": "rename",
+        "valueKey": "renames",
+        "helper": "fn:function renamesOf(step) {\n    return step.opType.id === \"rename\" ? step.config.renames : {};\n}",
+        "a": {
+          "renames": {
+            "a": "b"
+          }
+        },
+        "b": {
+          "renames": {
+            "c": "d"
+          }
+        }
+      },
+      {
+        "op": "cast",
+        "valueKey": "casts",
+        "helper": "fn:function castsOf(step) {\n    return step.opType.id === \"cast\" ? step.config.casts : {};\n}",
+        "a": {
+          "casts": {
+            "a": "int"
+          }
+        },
+        "b": {
+          "casts": {
+            "b": "string"
+          }
+        }
+      },
+      {
+        "op": "filter",
+        "valueKey": "filterConfig",
+        "helper": "fn:function filterConfigOf(step) {\n    if (step.opType.id !== \"filter\")\n        return { combinator: \"AND\", conditions: [] };\n    const cfg = step.config;\n    return {\n        combinator: cfg.combinator === \"OR\" ? \"OR\" : \"AND\",\n        conditions: (cfg.conditions ?? []),\n    };\n}",
+        "a": {
+          "combinator": "AND",
+          "conditions": []
+        },
+        "b": {
+          "combinator": "OR",
+          "conditions": [
+            {
+              "field": "a",
+              "operator": "=",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      {
+        "op": "compute",
+        "valueKey": "computeConfig",
+        "helper": "fn:function computeConfigOf(step) {\n    const empty = { column: \"\", expression: \"\", type: \"number\" };\n    if (step.opType.id !== \"compute\")\n        return empty;\n    const cfg = step.config;\n    return {\n        column: cfg.column ?? \"\",\n        expression: cfg.expression ?? \"\",\n        type: cfg.type ?? \"number\",\n    };\n}",
+        "a": {
+          "column": "a",
+          "expression": "1",
+          "type": "number"
+        },
+        "b": {
+          "column": "b",
+          "expression": "2",
+          "type": "string"
+        }
+      },
+      {
+        "op": "limit",
+        "valueKey": "limitCount",
+        "helper": "fn:function limitCountOf(step) {\n    if (step.opType.id !== \"limit\")\n        return 100;\n    const cfg = step.config;\n    return typeof cfg.count === \"number\" && cfg.count > 0 ? cfg.count : 100;\n}",
+        "a": {
+          "count": 5
+        },
+        "b": {
+          "count": 7
+        }
+      },
+      {
+        "op": "aggregate",
+        "valueKey": "aggregateConfig",
+        "helper": "fn:function aggregateConfigOf(step) {\n    if (step.opType.id !== \"aggregate\")\n        return { groupBy: [], aggregations: [] };\n    const cfg = step.config;\n    return {\n        groupBy: cfg.groupBy,\n        aggregations: cfg.aggregations,\n    };\n}",
+        "a": {
+          "groupBy": [
+            "a"
+          ],
+          "aggregations": []
+        },
+        "b": {
+          "groupBy": [
+            "b"
+          ],
+          "aggregations": []
+        }
+      },
+      {
+        "op": "sort",
+        "valueKey": "sortConfig",
+        "helper": "fn:function sortConfigOf(step) {\n    if (step.opType.id !== \"sort\")\n        return [];\n    const cfg = step.config;\n    return Array.isArray(cfg.sortBy) ? cfg.sortBy : [];\n}",
+        "a": {
+          "sortBy": [
+            {
+              "field": "a",
+              "direction": "asc"
+            }
+          ]
+        },
+        "b": {
+          "sortBy": [
+            {
+              "field": "b",
+              "direction": "desc"
+            }
+          ]
+        }
+      },
+      {
+        "op": "splittext",
+        "valueKey": "splitTextConfig",
+        "helper": "fn:function splitTextConfigOf(step) {\n    const empty = {\n        field: \"\",\n        mode: \"paragraph\",\n        headingLevel: 1,\n        indexField: \"segmentIndex\",\n    };\n    if (step.opType.id !== \"splittext\")\n        return empty;\n    const cfg = step.config;\n    return {\n        field: cfg.field ?? \"\",\n        mode: cfg.mode === \"heading\" ? \"heading\" : \"paragraph\",\n        headingLevel: typeof cfg.headingLevel === \"number\" && cfg.headingLevel > 0 ? cfg.headingLevel : 1,\n        indexField: cfg.indexField ?? \"segmentIndex\",\n    };\n}",
+        "a": {
+          "field": "a",
+          "mode": "paragraph",
+          "headingLevel": 1,
+          "indexField": "i"
+        },
+        "b": {
+          "field": "b",
+          "mode": "heading",
+          "headingLevel": 2,
+          "indexField": "j"
+        }
+      },
+      {
+        "op": "extractheadings",
+        "valueKey": "extractHeadingsConfig",
+        "helper": "fn:function extractHeadingsConfigOf(step) {\n    const empty = {\n        field: \"\",\n        indexField: \"headingIndex\",\n        levelField: \"headingLevel\",\n    };\n    if (step.opType.id !== \"extractheadings\")\n        return empty;\n    const cfg = step.config;\n    return {\n        field: cfg.field ?? \"\",\n        indexField: cfg.indexField ?? \"headingIndex\",\n        levelField: cfg.levelField ?? \"headingLevel\",\n    };\n}",
+        "a": {
+          "field": "a",
+          "indexField": "i",
+          "levelField": "l"
+        },
+        "b": {
+          "field": "b",
+          "indexField": "j",
+          "levelField": "m"
+        }
+      },
+      {
+        "op": "chunkbytokencount",
+        "valueKey": "chunkByTokenCountConfig",
+        "helper": "fn:function chunkByTokenCountConfigOf(step) {\n    const empty = {\n        field: \"\",\n        targetTokenCount: 500,\n        encoding: \"o200k_base\",\n        indexField: \"chunkIndex\",\n        tokenCountField: \"tokenCount\",\n    };\n    if (step.opType.id !== \"chunkbytokencount\")\n        return empty;\n    const cfg = step.config;\n    return {\n        field: cfg.field ?? \"\",\n        targetTokenCount: typeof cfg.targetTokenCount === \"number\" && cfg.targetTokenCount > 0\n            ? cfg.targetTokenCount\n            : 500,\n        encoding: cfg.encoding === \"cl100k_base\" ? \"cl100k_base\" : \"o200k_base\",\n        indexField: cfg.indexField ?? \"chunkIndex\",\n        tokenCountField: cfg.tokenCountField ?? \"tokenCount\",\n    };\n}",
+        "a": {
+          "field": "a",
+          "targetTokenCount": 100,
+          "encoding": "o200k_base",
+          "indexField": "i",
+          "tokenCountField": "t"
+        },
+        "b": {
+          "field": "b",
+          "targetTokenCount": 200,
+          "encoding": "cl100k_base",
+          "indexField": "j",
+          "tokenCountField": "u"
+        }
+      },
+      {
+        "op": "datebucket",
+        "valueKey": "dateBucketConfig",
+        "helper": "fn:function dateBucketConfigOf(step) {\n    const empty = { field: \"\", granularity: \"day\", outputColumn: \"\" };\n    if (step.opType.id !== \"datebucket\")\n        return empty;\n    const cfg = step.config;\n    const granularity = DateBucketConfig_1.DATE_BUCKET_GRANULARITIES.includes(cfg.granularity)\n        ? cfg.granularity\n        : \"day\";\n    return {\n        field: cfg.field ?? \"\",\n        granularity,\n        outputColumn: cfg.outputColumn ?? \"\",\n    };\n}",
+        "a": {
+          "field": "a",
+          "granularity": "day",
+          "outputColumn": "o"
+        },
+        "b": {
+          "field": "b",
+          "granularity": "month",
+          "outputColumn": "p"
+        }
+      },
+      {
+        "op": "pivot",
+        "valueKey": "pivotConfig",
+        "helper": "fn:function pivotConfigOf(step) {\n    const empty = { index: [], column: \"\", values: \"\", agg: \"sum\" };\n    if (step.opType.id !== \"pivot\")\n        return empty;\n    const cfg = step.config;\n    const agg = PivotConfig_1.PIVOT_AGG_FNS.includes(cfg.agg) ? cfg.agg : \"sum\";\n    return {\n        index: Array.isArray(cfg.index) ? cfg.index : [],\n        column: cfg.column ?? \"\",\n        values: cfg.values ?? \"\",\n        agg,\n    };\n}",
+        "a": {
+          "index": [
+            "a"
+          ],
+          "column": "c",
+          "values": "v",
+          "agg": "sum"
+        },
+        "b": {
+          "index": [
+            "b"
+          ],
+          "column": "d",
+          "values": "w",
+          "agg": "avg"
+        }
+      },
+      {
+        "op": "window",
+        "valueKey": "windowConfig",
+        "helper": "fn:function windowConfigOf(step) {\n    const empty = {\n        partitionBy: [],\n        orderBy: [],\n        function: \"row_number\",\n        field: \"\",\n        outputColumn: \"\",\n        offset: 1,\n        frameSize: null,\n        frameUnit: \"rows\",\n    };\n    if (step.opType.id !== \"window\")\n        return empty;\n    const cfg = step.config;\n    const fn = WindowConfig_1.WINDOW_FUNCTIONS.includes(cfg.function)\n        ? cfg.function\n        : \"row_number\";\n    return {\n        partitionBy: Array.isArray(cfg.partitionBy) ? cfg.partitionBy : [],\n        orderBy: Array.isArray(cfg.orderBy) ? cfg.orderBy : [],\n        function: fn,\n        field: cfg.field ?? \"\",\n        outputColumn: cfg.outputColumn ?? \"\",\n        offset: typeof cfg.offset === \"number\" && cfg.offset > 0 ? cfg.offset : 1,\n        frameSize: typeof cfg.frameSize === \"number\" && cfg.frameSize > 0 ? cfg.frameSize : null,\n        frameUnit: cfg.frameUnit === \"days\" ? \"days\" : \"rows\",\n    };\n}",
+        "a": {
+          "partitionBy": [
+            "a"
+          ],
+          "orderBy": [],
+          "function": "row_number",
+          "field": "",
+          "outputColumn": "o",
+          "offset": 1,
+          "frameSize": null,
+          "frameUnit": "rows"
+        },
+        "b": {
+          "partitionBy": [
+            "b"
+          ],
+          "orderBy": [],
+          "function": "lag",
+          "field": "f",
+          "outputColumn": "p",
+          "offset": 2,
+          "frameSize": null,
+          "frameUnit": "rows"
+        }
+      },
+      {
+        "op": "unpivot",
+        "valueKey": "unpivotConfig",
+        "helper": "fn:function unpivotConfigOf(step) {\n    const empty = {\n        idVars: [],\n        valueVars: [],\n        varName: \"variable\",\n        valueName: \"value\",\n    };\n    if (step.opType.id !== \"unpivot\")\n        return empty;\n    const cfg = step.config;\n    return {\n        idVars: Array.isArray(cfg.idVars) ? cfg.idVars : [],\n        valueVars: Array.isArray(cfg.valueVars) ? cfg.valueVars : [],\n        varName: cfg.varName ?? \"variable\",\n        valueName: cfg.valueName ?? \"value\",\n    };\n}",
+        "a": {
+          "idVars": [
+            "a"
+          ],
+          "valueVars": [
+            "b"
+          ],
+          "varName": "v",
+          "valueName": "w"
+        },
+        "b": {
+          "idVars": [
+            "c"
+          ],
+          "valueVars": [
+            "d"
+          ],
+          "varName": "x",
+          "valueName": "y"
+        }
+      },
+      {
+        "op": "dedupe",
+        "valueKey": "dedupeConfig",
+        "helper": "fn:function dedupeConfigOf(step) {\n    const empty = { keys: [], keep: \"first\" };\n    if (step.opType.id !== \"dedupe\")\n        return empty;\n    const cfg = step.config;\n    return {\n        keys: Array.isArray(cfg.keys) ? cfg.keys : [],\n        keep: cfg.keep === \"last\" ? \"last\" : \"first\",\n    };\n}",
+        "a": {
+          "keys": [
+            "a"
+          ],
+          "keep": "first"
+        },
+        "b": {
+          "keys": [
+            "b"
+          ],
+          "keep": "last"
+        }
+      },
+      {
+        "op": "fillnull",
+        "valueKey": "fillNullConfig",
+        "helper": "fn:function fillNullConfigOf(step) {\n    const empty = { columns: [], strategy: \"constant\", value: null };\n    if (step.opType.id !== \"fillnull\")\n        return empty;\n    const cfg = step.config;\n    const strategy = FillNullConfig_1.FILL_NULL_STRATEGIES.includes(cfg.strategy)\n        ? cfg.strategy\n        : \"constant\";\n    return {\n        columns: Array.isArray(cfg.columns) ? cfg.columns : [],\n        strategy,\n        value: cfg.value ?? null,\n    };\n}",
+        "a": {
+          "columns": [
+            "a"
+          ],
+          "strategy": "constant",
+          "value": 0
+        },
+        "b": {
+          "columns": [
+            "b"
+          ],
+          "strategy": "constant",
+          "value": 1
+        }
+      },
+      {
+        "op": "stringops",
+        "valueKey": "stringOpsConfig",
+        "helper": "fn:function stringOpsConfigOf(step) {\n    const empty = {\n        operation: \"trim\",\n        field: \"\",\n        outputColumn: \"\",\n        pattern: \"\",\n        separator: \"\",\n        index: 0,\n        fields: [],\n    };\n    if (step.opType.id !== \"stringops\")\n        return empty;\n    const cfg = step.config;\n    const operation = StringOpsConfig_1.STRING_OPS_OPERATIONS.includes(cfg.operation)\n        ? cfg.operation\n        : \"trim\";\n    return {\n        operation,\n        field: cfg.field ?? \"\",\n        outputColumn: cfg.outputColumn ?? \"\",\n        pattern: cfg.pattern ?? \"\",\n        separator: cfg.separator ?? \"\",\n        index: typeof cfg.index === \"number\" ? cfg.index : 0,\n        fields: Array.isArray(cfg.fields) ? cfg.fields : [],\n    };\n}",
+        "a": {
+          "operation": "trim",
+          "field": "a",
+          "outputColumn": "o"
+        },
+        "b": {
+          "operation": "split",
+          "field": "b",
+          "outputColumn": "p",
+          "separator": ",",
+          "index": 1
+        }
+      },
+      {
+        "op": "union",
+        "valueKey": "unionConfig",
+        "helper": "fn:function unionConfigOf(step) {\n    const empty = { secondary: DEFAULT_SECONDARY_INPUT, mode: \"byPosition\" };\n    if (step.opType.id !== \"union\")\n        return empty;\n    const cfg = step.config;\n    // HEL-912: the narrowed UI value now carries the full discriminated\n    // `secondary` arm straight through (source OR lane) -- the HEL-911\n    // \"degrade lane-kind to empty string\" branch this replaced silently\n    // DISCARDED a stored lane reference on any subsequent edit; see\n    // design.md Decision 4.\n    return {\n        secondary: cfg.secondaryInput ?? DEFAULT_SECONDARY_INPUT,\n        mode: cfg.mode === \"byName\" ? \"byName\" : \"byPosition\",\n    };\n}",
+        "a": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-a"
+          },
+          "mode": "byPosition"
+        },
+        "b": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-b"
+          },
+          "mode": "byName"
+        }
+      },
+      {
+        "op": "lookup",
+        "valueKey": "lookupConfig",
+        "helper": "fn:function lookupConfigOf(step) {\n    const empty = {\n        secondary: DEFAULT_SECONDARY_INPUT,\n        sourceKey: \"\",\n        lookupKey: \"\",\n        columns: [],\n    };\n    if (step.opType.id !== \"lookup\")\n        return empty;\n    const cfg = step.config;\n    // HEL-912: same full-passthrough widening as unionConfigOf above.\n    return {\n        secondary: cfg.secondaryInput ?? DEFAULT_SECONDARY_INPUT,\n        sourceKey: cfg.sourceKey ?? \"\",\n        lookupKey: cfg.lookupKey ?? \"\",\n        columns: Array.isArray(cfg.columns) ? cfg.columns : [],\n    };\n}",
+        "a": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-a"
+          },
+          "sourceKey": "a",
+          "lookupKey": "b",
+          "columns": []
+        },
+        "b": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-b"
+          },
+          "sourceKey": "c",
+          "lookupKey": "d",
+          "columns": [
+            "e"
+          ]
+        }
+      },
+      {
+        "op": "join",
+        "valueKey": "joinConfig",
+        "helper": "fn:function joinConfigOf(step) {\n    const empty = {\n        secondary: DEFAULT_SECONDARY_INPUT,\n        joinKey: \"\",\n        joinType: \"inner\",\n    };\n    if (step.opType.id !== \"join\")\n        return empty;\n    const cfg = step.config;\n    // Full passthrough (HEL-958): a stored lane reference, an unknown joinType or a joinKey absent\n    // from the input schema must survive narrowing so the editor can show it and never rewrite it.\n    return {\n        secondary: cfg.secondaryInput ?? DEFAULT_SECONDARY_INPUT,\n        joinKey: cfg.joinKey ?? \"\",\n        joinType: cfg.joinType ?? \"inner\",\n    };\n}",
+        "a": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-a"
+          },
+          "joinKey": "a",
+          "joinType": "inner"
+        },
+        "b": {
+          "secondaryInput": {
+            "kind": "source",
+            "dataSourceId": "ds-b"
+          },
+          "joinKey": "b",
+          "joinType": "left"
+        }
+      },
+      {
+        "op": "assert",
+        "valueKey": "assertConfig",
+        "helper": "fn:function assertConfigOf(step) {\n    const empty = { rules: [] };\n    if (step.opType.id !== \"assert\")\n        return empty;\n    const cfg = step.config;\n    return {\n        rules: Array.isArray(cfg.rules)\n            ? cfg.rules.map((r) => ({\n                kind: r.kind ?? \"\",\n                field: r.field ?? \"\",\n                params: r.params ?? {},\n                severity: r.severity ?? \"warn\",\n            }))\n            : [],\n    };\n}",
+        "a": {
+          "rules": []
+        },
+        "b": {
+          "rules": [
+            {
+              "kind": "notNull",
+              "field": "f",
+              "params": {},
+              "severity": "error"
+            }
+          ]
+        }
+      },
+      {
+        "op": "upsertsource",
+        "valueKey": "upsertSourceConfig",
+        "helper": "fn:function upsertSourceConfigOf(step) {\n    const empty = { target: undefined, mode: \"append\" };\n    if (step.opType.id !== \"upsertsource\")\n        return empty;\n    const cfg = step.config;\n    return {\n        target: isUnconfiguredUpsertTarget(cfg.target) ? undefined : cfg.target,\n        mode: cfg.mode === \"replace\" ? \"replace\" : \"append\",\n    };\n}",
+        "a": {
+          "target": {
+            "kind": "existingSource",
+            "dataSourceId": "ds-a"
+          },
+          "mode": "append"
+        },
+        "b": {
+          "target": {
+            "kind": "existingSource",
+            "dataSourceId": "ds-b"
+          },
+          "mode": "replace"
+        }
+      },
+      {
+        "op": "convertformat",
+        "valueKey": "convertFormatConfig",
+        "helper": "fn:function convertFormatConfigOf(step) {\n    const empty = { field: \"\" };\n    if (step.opType.id !== \"convertformat\")\n        return empty;\n    const cfg = step.config;\n    return {\n        field: cfg.field ?? \"\",\n        from: cfg.from,\n        to: cfg.to,\n        outputField: cfg.outputField ?? undefined,\n    };\n}",
+        "a": {
+          "field": "a",
+          "from": "csv",
+          "to": "json"
+        },
+        "b": {
+          "field": "b",
+          "from": "json",
+          "to": "csv",
+          "outputField": "o"
+        }
+      },
+      {
+        "op": "analyzewithai",
+        "valueKey": "analyzeWithAiConfig",
+        "helper": "fn:function analyzeWithAiConfigOf(step) {\n    const empty = { inputField: \"\", instruction: \"\", outputSchema: [] };\n    if (step.opType.id !== \"analyzewithai\")\n        return empty;\n    const cfg = step.config;\n    return {\n        inputField: cfg.inputField ?? \"\",\n        instruction: cfg.instruction ?? \"\",\n        outputSchema: Array.isArray(cfg.outputSchema) ? cfg.outputSchema : [],\n    };\n}",
+        "a": {
+          "inputField": "a",
+          "instruction": "x",
+          "outputSchema": []
+        },
+        "b": {
+          "inputField": "b",
+          "instruction": "y",
+          "outputSchema": []
+        }
+      },
+      {
+        "op": "generatetext",
+        "valueKey": "generateTextConfig",
+        "helper": "fn:function generateTextConfigOf(step) {\n    const empty = { inputField: \"\", instruction: \"\", outputField: \"\" };\n    if (step.opType.id !== \"generatetext\")\n        return empty;\n    const cfg = step.config;\n    return {\n        inputField: cfg.inputField ?? \"\",\n        instruction: cfg.instruction ?? \"\",\n        outputField: cfg.outputField ?? \"\",\n    };\n}",
+        "a": {
+          "inputField": "a",
+          "instruction": "x",
+          "outputField": "o"
+        },
+        "b": {
+          "inputField": "b",
+          "instruction": "y",
+          "outputField": "p"
+        }
+      }
+    ],
+    "SECONDARY": {
+      "kind": "source",
+      "dataSourceId": "ds-1"
+    }
+  },
+  "keys": {
+    "svc": [
+      "addPipelineRoot",
+      "analyzePipeline",
+      "createPipeline",
+      "createPipelineStep",
+      "deletePipeline",
+      "deletePipelineSchedule",
+      "deletePipelineStep",
+      "duplicatePipelineStep",
+      "expandPipelineShape",
+      "fetchPipelines",
+      "fetchRunHistory",
+      "fetchRunStatus",
+      "fetchStepPreview",
+      "getPipelineById",
+      "getPipelineSchedule",
+      "getPipelineShapeCatalog",
+      "getPipelineStepCatalog",
+      "getPipelineSteps",
+      "getPipelines",
+      "grantPipelinePermission",
+      "listPipelinePermissions",
+      "normalizeRunRecord",
+      "putPipelineSchedule",
+      "removePipelineRoot",
+      "reorderPipelineSteps",
+      "revokePipelinePermission",
+      "runPipeline",
+      "updatePipeline",
+      "updatePipelineStep",
+      "updatePipelineStepEnabled"
+    ],
+    "draft": [
+      "EMPTY_OVERLAY",
+      "applyOverlay",
+      "baseSignature",
+      "definitionMatchesBase",
+      "deleteStep",
+      "hasDraft",
+      "isOverlayEmpty",
+      "jsonEqual",
+      "normalizeOutputForCompare",
+      "normalizeStepForCompare",
+      "outputsOnRemovedSteps",
+      "outputsSignature",
+      "overlayHasOutputChange",
+      "pruneOverlay",
+      "rebaseOverlay",
+      "removalOf",
+      "removedStepIds",
+      "replayOverlay",
+      "toDraftOutputs",
+      "toDraftSteps",
+      "withConfig",
+      "withDeleted",
+      "withEnabled",
+      "withOp",
+      "withOps",
+      "withOutputEdit",
+      "withRootAdd",
+      "withRootRemove"
+    ],
+    "sn": [
+      "DEFAULT_STEP_ICON",
+      "MAX_OUTPUT_SCHEMA_ENTRIES",
+      "OP_TYPES",
+      "OUTPUT_SCHEMA_FIELD_TYPES",
+      "STEP_ICONS",
+      "SUPPORTED_CONVERT_FORMAT_PAIRS",
+      "aggregateConfigOf",
+      "analyzeWithAiConfigOf",
+      "assertConfigOf",
+      "castsOf",
+      "chunkByTokenCountConfigOf",
+      "computeConfigOf",
+      "convertFormatConfigOf",
+      "dateBucketConfigOf",
+      "dedupeConfigOf",
+      "defaultConfigFor",
+      "extractHeadingsConfigOf",
+      "fillNullConfigOf",
+      "filterConfigOf",
+      "generateTextConfigOf",
+      "isAiStepKind",
+      "isCompleteAiStepConfig",
+      "isTempStepId",
+      "isUnconfiguredUpsertTarget",
+      "isUnsupportedOpType",
+      "joinConfigOf",
+      "limitCountOf",
+      "lookupConfigOf",
+      "makeStep",
+      "pipelineStepToStep",
+      "pivotConfigOf",
+      "renamesOf",
+      "requiresCompleteConfigForCreate",
+      "resolveDraftFallbackSchema",
+      "selectedFieldsOf",
+      "sortConfigOf",
+      "splitTextConfigOf",
+      "stringOpsConfigOf",
+      "unionConfigOf",
+      "unpivotConfigOf",
+      "unsupportedOpType",
+      "upsertSourceConfigOf",
+      "windowConfigOf"
+    ],
+    "outS": [
+      "EMPTY_OUTPUTS",
+      "createOutput",
+      "deleteOutput",
+      "fetchAllOutputs",
+      "fetchNodeCapabilities",
+      "fetchOutputs",
+      "outputsReducer",
+      "outputsReplaced",
+      "previewOutput",
+      "previewUnsavedOutputStep",
+      "resetRunScopedState",
+      "selectAllOutputs",
+      "selectAllOutputsStatus",
+      "selectNodeCapabilities",
+      "selectOutputPreview",
+      "selectOutputsByStepId",
+      "selectOutputsForPipeline",
+      "selectOutputsForStep",
+      "selectPreviewRowCountByOutputId",
+      "selectUnsavedStepPreview",
+      "updateOutput"
+    ],
+    "pipS": [
+      "analyzePipeline",
+      "applyPipelineProposal",
+      "clearRunState",
+      "createPipeline",
+      "deletePipeline",
+      "deletePipelineSchedule",
+      "draftSaveRunPending",
+      "draftSaveRunSettled",
+      "fetchPipelineById",
+      "fetchPipelineRunHistory",
+      "fetchPipelineSchedule",
+      "fetchPipelineSteps",
+      "fetchPipelines",
+      "pipelineRootsReplaced",
+      "pipelineStepsReplaced",
+      "pipelinesReducer",
+      "savePipelineSchedule",
+      "setCreatePipelineModalOpen",
+      "setRunStatus",
+      "submitPipelineRun",
+      "updatePipeline"
+    ],
+    "fx": [
+      "ALL_CASES",
+      "EMIT_CASES",
+      "EXPECTED_KEYS",
+      "HANDLER_CASES",
+      "RESYNC_ROWS",
+      "SECONDARY"
+    ]
+  },
+  "emptyOverlay": {
+    "version": 4,
+    "ops": [],
+    "configs": {},
+    "enabled": {},
+    "outputEdits": {}
+  }
+}

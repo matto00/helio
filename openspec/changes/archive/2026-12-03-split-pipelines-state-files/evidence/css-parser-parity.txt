@@ -1,0 +1,3 @@
+extractRules base=93 head=93 equal=true
+parseRules   base=93 head=93 equal=true
+RED arm (imports then a rule in the entry): extractRules 92 vs base 93 equal=false; parseRules 92 vs base 93 equal=false
