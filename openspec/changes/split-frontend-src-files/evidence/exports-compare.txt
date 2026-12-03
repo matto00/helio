@@ -1,0 +1,32 @@
+export-surface compare (D6c): export lists (name, value|type) of the six originals are IDENTICAL at base and head;
+the only differences are NEW internal importer modules of the originals (listed below), no existing importer file changed.
+
+40c40
+< # importers (31)
+---
+> # importers (32)
+65a66
+> frontend/src/features/panels/ui/panelListGates.ts
+146c147
+< # importers (130)
+---
+> # importers (136)
+165a167
+> frontend/src/features/panels/hooks/panelQueryReplay.ts
+173a176
+> frontend/src/features/panels/hooks/usePanelDataTypes.ts
+187a191
+> frontend/src/features/panels/state/panelContentThunks.ts
+189a194
+> frontend/src/features/panels/state/panelPageThunk.ts
+195a201
+> frontend/src/features/panels/state/panelsSliceState.ts
+247a254
+> frontend/src/features/panels/ui/panelListGates.ts
+294c301
+< # importers (8)
+---
+> # importers (10)
+298a306,307
+> frontend/src/features/panels/state/panelsLifecycleCases.ts
+> frontend/src/features/panels/state/panelsPageCases.ts

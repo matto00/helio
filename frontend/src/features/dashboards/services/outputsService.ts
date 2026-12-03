@@ -15,7 +15,7 @@ export interface OutputSummary {
 
 /** `GET /api/outputs` (HEL-906 cycle 7) — every Output the caller owns,
  *  across every pipeline. Paginated; fetches every page (mirrors
- *  `helio-mcp/src/context.ts`'s own `fetchAllOutputs` precedent) so a
+ *  `helio-mcp/src/contextBuild.ts`'s own `fetchAllOutputs` precedent) so a
  *  workspace with more than one page's worth of Outputs still resolves every
  *  binding correctly. */
 export async function fetchOutputs(): Promise<OutputSummary[]> {

@@ -1,0 +1,245 @@
+{
+  "actionTypes": {
+    "accumulatePanelUpdate": "panels/accumulatePanelUpdate",
+    "clearPendingPanelUpdates": "panels/clearPendingPanelUpdates",
+    "clearSentPendingPanelUpdates": "panels/clearSentPendingPanelUpdates",
+    "resetPanelSaveState": "panels/resetPanelSaveState",
+    "resetPanelPagination": "panels/resetPanelPagination",
+    "panelQueryRecorded": "panels/panelQueryRecorded",
+    "panelsRestored": "panels/panelsRestored",
+    "paginationHydrated": "panels/paginationHydrated",
+    "restoreStarted": "panels/restoreStarted",
+    "restoreFinished": "panels/restoreFinished",
+    "setPanelCreationModalOpen": "panels/setPanelCreationModalOpen",
+    "selectDataPoint": "panels/selectDataPoint",
+    "clearSelection": "panels/clearSelection",
+    "setCrossFilter": "panels/setCrossFilter",
+    "clearCrossFilter": "panels/clearCrossFilter",
+    "markDashboardPanelsStale": "panels/markDashboardPanelsStale"
+  },
+  "thunkPrefixes": {
+    "fetchPanels": [
+      "panels/fetchPanels",
+      "panels/fetchPanels/pending",
+      "panels/fetchPanels/fulfilled",
+      "panels/fetchPanels/rejected"
+    ],
+    "createPanel": [
+      "panels/createPanel",
+      "panels/createPanel/pending",
+      "panels/createPanel/fulfilled",
+      "panels/createPanel/rejected"
+    ],
+    "updatePanelTitle": [
+      "panels/updatePanelTitle",
+      "panels/updatePanelTitle/pending",
+      "panels/updatePanelTitle/fulfilled",
+      "panels/updatePanelTitle/rejected"
+    ],
+    "swapPanelOutput": [
+      "panels/swapPanelOutput",
+      "panels/swapPanelOutput/pending",
+      "panels/swapPanelOutput/fulfilled",
+      "panels/swapPanelOutput/rejected"
+    ],
+    "deletePanel": [
+      "panels/deletePanel",
+      "panels/deletePanel/pending",
+      "panels/deletePanel/fulfilled",
+      "panels/deletePanel/rejected"
+    ],
+    "duplicatePanel": [
+      "panels/duplicatePanel",
+      "panels/duplicatePanel/pending",
+      "panels/duplicatePanel/fulfilled",
+      "panels/duplicatePanel/rejected"
+    ],
+    "updatePanelAppearance": [
+      "panels/updatePanelAppearance",
+      "panels/updatePanelAppearance/pending",
+      "panels/updatePanelAppearance/fulfilled",
+      "panels/updatePanelAppearance/rejected"
+    ],
+    "updatePanelTextContent": [
+      "panels/updatePanelTextContent",
+      "panels/updatePanelTextContent/pending",
+      "panels/updatePanelTextContent/fulfilled",
+      "panels/updatePanelTextContent/rejected"
+    ],
+    "updatePanelMarkdownContent": [
+      "panels/updatePanelMarkdownContent",
+      "panels/updatePanelMarkdownContent/pending",
+      "panels/updatePanelMarkdownContent/fulfilled",
+      "panels/updatePanelMarkdownContent/rejected"
+    ],
+    "updatePanelImage": [
+      "panels/updatePanelImage",
+      "panels/updatePanelImage/pending",
+      "panels/updatePanelImage/fulfilled",
+      "panels/updatePanelImage/rejected"
+    ],
+    "updatePanelDivider": [
+      "panels/updatePanelDivider",
+      "panels/updatePanelDivider/pending",
+      "panels/updatePanelDivider/fulfilled",
+      "panels/updatePanelDivider/rejected"
+    ],
+    "updatePanelForm": [
+      "panels/updatePanelForm",
+      "panels/updatePanelForm/pending",
+      "panels/updatePanelForm/fulfilled",
+      "panels/updatePanelForm/rejected"
+    ],
+    "updatePanelOutputControls": [
+      "panels/updatePanelOutputControls",
+      "panels/updatePanelOutputControls/pending",
+      "panels/updatePanelOutputControls/fulfilled",
+      "panels/updatePanelOutputControls/rejected"
+    ],
+    "updatePanelsBatch": [
+      "panels/updatePanelsBatch",
+      "panels/updatePanelsBatch/pending",
+      "panels/updatePanelsBatch/fulfilled",
+      "panels/updatePanelsBatch/rejected"
+    ],
+    "fetchPanelPage": [
+      "panels/fetchPanelPage",
+      "panels/fetchPanelPage/pending",
+      "panels/fetchPanelPage/fulfilled",
+      "panels/fetchPanelPage/rejected"
+    ]
+  },
+  "crossFilterEqRejected": "cross-filter-eq-rejected",
+  "factories": {
+    "output": {
+      "outputId": "",
+      "controls": []
+    },
+    "text": {
+      "content": ""
+    },
+    "markdown": {
+      "content": ""
+    },
+    "image": {
+      "imageUrl": "",
+      "imageFit": "contain"
+    },
+    "divider": {
+      "orientation": "horizontal"
+    },
+    "form": {
+      "dataSourceId": "",
+      "fields": [],
+      "submit": {
+        "writeMode": "append"
+      }
+    },
+    "emptyOutputConfig": {
+      "outputId": "",
+      "controls": []
+    },
+    "emptyTextConfig": {
+      "content": ""
+    },
+    "emptyMarkdownConfig": {
+      "content": ""
+    },
+    "emptyImageConfig": {
+      "imageUrl": "",
+      "imageFit": "contain"
+    },
+    "emptyDividerConfig": {
+      "orientation": "horizontal"
+    },
+    "emptyFormConfig": {
+      "dataSourceId": "",
+      "fields": [],
+      "submit": {
+        "writeMode": "append"
+      }
+    }
+  },
+  "initial": {
+    "items": [],
+    "loadedDashboardId": null,
+    "status": "idle",
+    "error": null,
+    "pendingPanelUpdates": {},
+    "lastSavedAt": null,
+    "paginationState": {},
+    "interactionState": {},
+    "crossFilter": null,
+    "staleDashboardId": null,
+    "panelCreationModalOpen": false,
+    "latestFetchRequestId": {},
+    "restoringDashboardId": null,
+    "itemsOrigin": "network",
+    "loadId": 0,
+    "panelSaveSeq": 0
+  },
+  "exportKeys": {
+    "slice": [
+      "accumulatePanelUpdate",
+      "buildBatchRequest",
+      "clearCrossFilter",
+      "clearPendingPanelUpdates",
+      "clearSelection",
+      "clearSentPendingPanelUpdates",
+      "createPanel",
+      "deletePanel",
+      "duplicatePanel",
+      "fetchPanelPage",
+      "fetchPanels",
+      "markDashboardPanelsStale",
+      "paginationHydrated",
+      "panelQueryRecorded",
+      "panelsMatchDashboard",
+      "panelsReducer",
+      "panelsRestored",
+      "resetPanelPagination",
+      "resetPanelSaveState",
+      "restoreFinished",
+      "restoreStarted",
+      "selectDataPoint",
+      "setCrossFilter",
+      "setPanelCreationModalOpen",
+      "updatePanelAppearance",
+      "updatePanelDivider",
+      "updatePanelForm",
+      "updatePanelImage",
+      "updatePanelMarkdownContent",
+      "updatePanelOutputControls",
+      "updatePanelTextContent",
+      "updatePanelTitle",
+      "updatePanelsBatch"
+    ],
+    "thunks": [
+      "CROSS_FILTER_EQ_REJECTED",
+      "createPanel",
+      "deletePanel",
+      "duplicatePanel",
+      "fetchPanelPage",
+      "fetchPanels",
+      "swapPanelOutput",
+      "updatePanelAppearance",
+      "updatePanelDivider",
+      "updatePanelForm",
+      "updatePanelImage",
+      "updatePanelMarkdownContent",
+      "updatePanelOutputControls",
+      "updatePanelTextContent",
+      "updatePanelTitle",
+      "updatePanelsBatch"
+    ],
+    "types": [
+      "emptyConfigForKind",
+      "emptyDividerConfig",
+      "emptyFormConfig",
+      "emptyImageConfig",
+      "emptyMarkdownConfig",
+      "emptyOutputConfig",
+      "emptyTextConfig"
+    ]
+  }
+}

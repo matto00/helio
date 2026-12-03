@@ -1,0 +1,42 @@
+Name-pin search (design D5), base 64a64faed. Search: basename and path of each of the 26 files across frontend/src,
+frontend/*.*, scripts, e2e, .github, package.json, .husky, DESIGN.md, CONTRIBUTING.md, MISTAKES.md, docs (archive,
+superpowers and this change excluded). Raw hits: name-pins-raw.txt in scratch (116 lines).
+
+WORKING pins (a test or guard reads the file TEXT by path) -> repointed in the CSS/source groups, each with a proof-red:
+- ui/PanelContent.css: ui/PanelContent.metricSecondaryText.css.test.ts:10, ui/PanelContent.truncationNoteStyle.test.ts:10,
+  ui/panelCardStyle.tones.test.ts:25 -> read the entry plus every part, concatenated in @import order.
+- ui/grid/PanelGrid.css: ui/grid/PanelGrid.css.test.ts:8, theme/motionTokenGuard.css.test.ts:169-171 (key
+  features/panels/ui/grid/PanelGrid.css) -> read the entry plus every part.
+- state/crossFilterTrigger.sourceScan.test.ts:34-38 lists the production files that mention setCrossFilter
+  (panelsSlice.ts, PanelInspectView.tsx): satisfied by keeping setCrossFilter in panelsSlice.ts; not edited.
+- scripts/check-tokens.mjs:93 ALLOWLIST "--dashboard-grid-background-override" -> features/panels/ui/PanelList.tsx:
+  the inline style stays in PanelList.tsx (or the allow-list follows it).
+- ui/unchangedPathCases.ts:18 reads ui/chartUnchangedPath.main.snapshot.json (not split, unchanged).
+- focusRingTokenGuard (theme/focusRingTokenGuard.css.test.ts) and test/cssHoverGating.ts parse every stylesheet in the
+  tree: a part is scanned like any file; the group key ${relFile}::${selectorBase} means all rules of one selector base
+  stay in one part (D3 cut-point rule). The :777 key is a synthetic mutation-arm key, not a real exemption.
+- shared/session/sessionResetGuard.test.ts keys module-level state as file#identifier: stays green with no edit
+  (verified at head by the full suite).
+
+COMMENT / DOC pins (no text read; only line-number citations are updated, D5):
+- ui/renderers/columnFormatting.test.ts:99 cites usePanelData.ts:87-92 (line citation: updated if the lines move).
+- features/sources/ui/SourcesPage.tsx:145 cites PanelList.tsx:193-197 (updated if the lines move).
+- utils/README.md:17, features/panels/README.md:3-5, types/models.ts:7: name the entry file, no line number: stay true.
+- ui/PanelContent.css:396 cites PanelGrid.css:28-30: inside a split stylesheet, left verbatim by D3.
+- every other hit (comments naming PanelList.tsx, panelsSlice.ts, panelThunks.ts, usePanelData.ts, PanelContent.css,
+  PanelGrid.css, *.test.tsx files by name): the entry file still exists and still exports/contains everything: left alone.
+
+e2e references to unit test file names (hel1095..spec.ts:11, hel572..spec.ts:9) are comments naming original test
+files; the original names stay as one of the parts.
+
+HANDLING (task 3.2/4.x):
+- CSS text reads repointed to read the entry plus every part through frontend/src/test/readCssWithImports.ts:
+  PanelContent.metricSecondaryText.css.test.ts, PanelContent.truncationNoteStyle.test.ts, panelCardStyle.tones.test.ts,
+  grid/PanelGrid.css.test.ts, theme/motionTokenGuard.css.test.ts:171. Each shown red: pin-red-css-entry-only.txt (entry only ->
+  the readers fail) and pin-red-planted.txt (a violation planted in a MOVED part fails the repointed reader; motionTokenGuard and
+  PanelGrid.css.test fail on a literal 180ms in PanelGrid.cardChrome.css).
+- Whole-tree CSS guards (focusRingTokenGuard, motionTokenGuard "no CSS file", cssHoverGating family) walk every `.css` file: parts are
+  scanned; parser parity in css-parser-parity.txt (extractRules and parseRules multisets equal base; RED arm shown).
+- crossFilterTrigger.sourceScan.test.ts and sessionResetGuard.test.ts: green, not edited. scripts/check-tokens.mjs:93: PanelList.tsx
+  still sets --dashboard-grid-background-override (allow-list unchanged).
+- Line citations: see allowed-diffs.txt (SourcesPage.tsx:145 updated; columnFormatting.test.ts:99 stale at base, untouched).

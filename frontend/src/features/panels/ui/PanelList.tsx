@@ -1,12 +1,10 @@
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useContainerWidth } from "react-grid-layout";
-import { LayoutDashboard, LayoutGrid, TriangleAlert } from "lucide-react";
 import { useLocation } from "react-router-dom";
 
 import "./PanelList.css";
 import { defaultDashboardLayout } from "../../dashboards/state/dashboardLayout";
-import { updateUserPreferences } from "../../auth/state/authSlice";
 import { useCreateDashboardAction } from "../../dashboards/hooks/useCreateDashboardAction";
 import { useDashboardViewStamp } from "../../dashboards/hooks/useDashboardViewStamp";
 import { useOnboardingHost } from "../../onboarding/hooks/useOnboardingHost";
@@ -20,20 +18,22 @@ import {
 } from "../../dashboards/state/dashboardAccess";
 import { DashboardChipRow } from "../../dashboards/ui/DashboardChipRow";
 import { DashboardRefreshLine } from "../../../app/dashboardMeta/DashboardRefreshLine";
-import { useIsPhoneShell } from "../../../app/shell/useIsPhoneShell";
 import { CrossFilterIndicator } from "./CrossFilterIndicator";
 import { PanelGrid } from "./grid/PanelGrid";
 import { PanelGridSkeleton } from "./grid/PanelGridSkeleton";
 import { panelGridConfig } from "./grid/panelGridConfig";
 import { OutputPicker } from "./OutputPicker";
+import { PanelListEmptyStates } from "./PanelListEmptyStates";
+import { PanelListZoomWidget } from "./PanelListZoomWidget";
+import { derivePanelListGates } from "./panelListGates";
+import { usePanelListZoom } from "./usePanelListZoom";
 import { useCreatePanelAction } from "../hooks/useCreatePanelAction";
 import { usePipelineFedFlagSync } from "../hooks/usePipelineFedFlagSync";
-import { fetchPanels, panelsMatchDashboard, setPanelCreationModalOpen } from "../state/panelsSlice";
+import { fetchPanels, setPanelCreationModalOpen } from "../state/panelsSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { StatusMessage } from "../../../shared/chrome/StatusMessage";
 import { PhoneDashboardRefreshProvider } from "./grid/pullRefreshRegistry";
 import { Crossfade } from "../../../shared/ui/Crossfade";
-import { EmptyState } from "../../../shared/ui/EmptyState";
 import { resolveDashboardGridBackground } from "../../../theme/appearance";
 import { useTheme } from "../../../theme/ThemeProvider";
 import { useDashboardAppearancePreview } from "../../dashboards/hooks/dashboardAppearancePreviewContext";
@@ -115,165 +115,30 @@ export function PanelList() {
   const selectedDashboard =
     dashboards.find((dashboard) => dashboard.id === selectedDashboardId) ?? null;
 
-  // HEL-528 design.md D11/D12 + HEL-548 D2 — the grid's initial-load
-  // skeleton. Now widened to admit the `idle` pre-dispatch frame TOO — but
-  // only when `staleDashboardId` (HEL-548 D1) says a fetch has NOT yet been
-  // dispatched for `selectedDashboardId`. Before D1's discriminator, `idle`
-  // was ambiguous between two states that must render differently: no
-  // dashboard selected (handled by the empty-state branch below, unaffected —
-  // gated out by `selectedDashboardId !== null`) or right after a delete
-  // empties the current dashboard's panels with no refetch scheduled (the
-  // TERMINAL state — must render the "No panels yet" empty state, not a
-  // skeleton). `staleDashboardId !== selectedDashboardId` is what tells the
-  // pre-dispatch frame (fetch provably coming, per D2's proof) apart from
-  // that terminal state (no fetch coming — `staleDashboardId ===
-  // selectedDashboardId`), so this is NOT the widening HEL-528 task 2.4b
-  // forbade: 2.4b's bare-`idle` gate could not make that distinction and so
-  // parked a permanent skeleton over the terminal state; this one excludes
-  // the terminal state by construction. `items[0].dashboardId !==
-  // selectedDashboardId` is the D12 half: `fetchPanels.pending` does not
-  // clear `items`, so a dashboard switch needs its own check beyond "no
-  // items" or the PREVIOUS dashboard's panels would keep rendering under the
-  // new dashboard's layout while the fetch is still in flight.
-  // HEL-1575 task 4.5(6): while a lazy warm restore reads the browser store (at most 500 ms), `status` is
-  // still "succeeded" with the PREVIOUS dashboard's items, which would otherwise render neither the grid
-  // nor this skeleton.
-  const showPanelGridSkeleton =
-    selectedDashboardId !== null &&
-    (status === "loading" ||
-      restoringDashboardId === selectedDashboardId ||
-      (status === "idle" && staleDashboardId !== selectedDashboardId)) &&
-    !panelsMatchDashboard(items, selectedDashboardId);
+  const {
+    showPanelGridSkeleton,
+    showBootstrapSkeleton,
+    contentGateOpen,
+    wouldShowZeroDashboardEmptyState,
+    wouldShowZeroPanelEmptyState,
+    wouldShowSharedOnlyEmptyState,
+    showFirstRunDropZone,
+    onboardingSupersedesEmptyState,
+  } = derivePanelListGates({
+    selectedDashboardId,
+    status,
+    restoringDashboardId,
+    staleDashboardId,
+    items,
+    dashboards,
+    dashboardsStatus,
+    ownsNoDashboard,
+    stepByStep,
+    onboardingVisible,
+  });
 
-  // HEL-528 evaluation-1.md CR3 — the dashboards fetch itself (`App.tsx`'s
-  // unconditional `fetchDashboards()` mount effect) has not resolved yet, so
-  // `dashboards.length === 0` below cannot be trusted to mean "this user has
-  // zero dashboards" — it is equally true of every user, for the ~50-100ms a
-  // cold boot's dashboards fetch is in flight. Rendering the "No dashboards
-  // yet" + "New dashboard" CTA hero in that window is a false claim to a user
-  // who may have dozens of dashboards, which the requester's rule 6 forbids
-  // ("never flash empty content before the skeleton"); falling through to a
-  // bare `null` would trip rule 6's other half ("never render nothing during
-  // load"). Reuses the grid skeleton's own placeholder markup below: with no
-  // dashboard selected there is no saved layout to read, so
-  // `defaultDashboardLayout` (already the existing fallback) drives D10's
-  // "empty saved layout" branch — the same generic 3-card placeholder a
-  // brand-new dashboard's own grid would show. `dashboards.length === 0` is
-  // required too, D4-style: once at least one dashboard is already known,
-  // a later refetch (`status` flips to "loading" again with `items` still
-  // populated) must keep rendering the already-resolved ladder below, not
-  // flash back to this placeholder.
-  const showBootstrapSkeleton =
-    selectedDashboardId === null &&
-    dashboards.length === 0 &&
-    (dashboardsStatus === "idle" || dashboardsStatus === "loading");
-
-  // HEL-554 D5/D6, tasks 4.2/2.13 — mirrors the two conditions below that
-  // decide whether the zero-dashboard / zero-panel `EmptyState` would render
-  // at all, absent the checklist. Reused twice: to suppress those two
-  // `EmptyState`s while the checklist visibly occupies their region (D5 —
-  // "keyed off the SAME visible value the surface renders on"), and to pick
-  // the checklist's own Primary-vs-Secondary emphasis (D6) — Primary only in
-  // the placement where no EmptyState (and so no other Primary) already
-  // occupies this region; Secondary once the checklist sits above a
-  // skeleton or a real, populated grid instead.
-  const contentGateOpen = !(showPanelGridSkeleton || showBootstrapSkeleton);
-  const wouldShowZeroDashboardEmptyState =
-    contentGateOpen &&
-    status !== "loading" &&
-    status !== "failed" &&
-    selectedDashboardId === null &&
-    dashboards.length === 0;
-  const wouldShowZeroPanelEmptyState =
-    contentGateOpen &&
-    selectedDashboardId !== null &&
-    items.length === 0 &&
-    (status === "succeeded" || staleDashboardId === selectedDashboardId);
-  // HEL-1209 — a settled-empty workspace lands on the drop zone, which supersedes both the
-  // checklist and the plain "No dashboards yet" empty state.
-  // HEL-1782 (owner ruling 2): the same drop zone for a user who owns nothing, has shared dashboards listed and no dashboard
-  // open, in place of "No dashboard open"; an owner keeps that state.
-  const wouldShowSharedOnlyEmptyState =
-    contentGateOpen &&
-    status !== "loading" &&
-    status !== "failed" &&
-    selectedDashboardId === null &&
-    dashboards.length > 0 &&
-    ownsNoDashboard;
-  // A shared-only user's drop zone yields only to a checklist that is actually visible: once "Set up step by step" has
-  // been chosen and the checklist is then dismissed, the drop zone returns instead of leaving the pane blank. (A user with
-  // no dashboard at all keeps `!stepByStep`: after a dismissal they fall back to "No dashboards yet".)
-  const showFirstRunDropZone =
-    dashboardsStatus === "succeeded" &&
-    ((wouldShowZeroDashboardEmptyState && !stepByStep) ||
-      (wouldShowSharedOnlyEmptyState && !(stepByStep && onboardingVisible)));
-  const onboardingSupersedesEmptyState =
-    onboardingVisible &&
-    (wouldShowZeroDashboardEmptyState ||
-      wouldShowZeroPanelEmptyState ||
-      wouldShowSharedOnlyEmptyState);
-
-  // HEL-1583 D2 — zoom is desktop chrome: the phone shell renders no widget, ignores a saved level (effective 1.0,
-  // the saved value is neither written nor cleared) and ignores the ctrl/meta-wheel gesture.
-  const isPhoneShell = useIsPhoneShell();
-
-  const savedZoomLevel =
-    !isPhoneShell && selectedDashboardId && currentUser?.preferences?.zoomLevels
-      ? (currentUser.preferences.zoomLevels[selectedDashboardId] ?? 1.0)
-      : 1.0;
-
-  const [localZoomOverride, setLocalZoomOverride] = useState<{
-    dashboardId: string | null;
-    value: number;
-  } | null>(null);
-
-  const zoomLevel = isPhoneShell
-    ? 1.0
-    : localZoomOverride?.dashboardId === selectedDashboardId
-      ? localZoomOverride.value
-      : savedZoomLevel;
-
-  // Styles the single, always-mounted `.panel-list__zoom-container` below
-  // (see its render-site comment — skeptic-final-1.md CR1) so a saved zoom
-  // level other than 1 does not displace the swap between its skeleton and
-  // resolved-grid children — D10/D11/D12.
-  const zoomContainerStyle = {
-    "--zoom-level": zoomLevel,
-    transform: `scale(${zoomLevel})`,
-    transformOrigin: "top left",
-    height: `${100 / zoomLevel}%`,
-    width: `${100 / zoomLevel}%`,
-  } as CSSProperties;
-
-  const handleZoomChange = useCallback(
-    (delta: number) => {
-      if (!selectedDashboardId || isPhoneShell) {
-        return;
-      }
-      const newZoom = Math.min(2.0, Math.max(0.5, zoomLevel + delta));
-      setLocalZoomOverride({ dashboardId: selectedDashboardId, value: newZoom });
-      dispatch(
-        updateUserPreferences({
-          fields: ["zoomLevel"],
-          user: { zoomLevel: newZoom, dashboardId: selectedDashboardId },
-        }),
-      );
-    },
-    [selectedDashboardId, zoomLevel, dispatch, isPhoneShell],
-  );
-
-  function handleZoomReset() {
-    if (!selectedDashboardId) {
-      return;
-    }
-    setLocalZoomOverride({ dashboardId: selectedDashboardId, value: 1.0 });
-    dispatch(
-      updateUserPreferences({
-        fields: ["zoomLevel"],
-        user: { zoomLevel: 1.0, dashboardId: selectedDashboardId },
-      }),
-    );
-  }
+  const { isPhoneShell, zoomLevel, zoomContainerStyle, handleZoomChange, handleZoomReset } =
+    usePanelListZoom({ selectedDashboardId, currentUser, dispatch });
 
   // HEL-548 D5a — reset the panel-creation modal's flag on unmount. Unlike
   // `useState`, a Redux flag outlives this component: open the modal →
@@ -352,39 +217,11 @@ export function PanelList() {
             </>
           ) : null}
           {selectedDashboardId && !isPhoneShell ? (
-            <div role="group" aria-label="Zoom controls" className="panel-list__zoom-widget">
-              <button
-                type="button"
-                className="panel-list__zoom-button"
-                aria-label="Zoom out"
-                title="Zoom out"
-                onClick={() => handleZoomChange(-0.1)}
-                disabled={zoomLevel <= 0.5}
-              >
-                −
-              </button>
-              <span className="panel-list__zoom-level">{Math.round(zoomLevel * 100)}%</span>
-              <button
-                type="button"
-                className="panel-list__zoom-button"
-                aria-label="Zoom in"
-                title="Zoom in"
-                onClick={() => handleZoomChange(0.1)}
-                disabled={zoomLevel >= 2.0}
-              >
-                +
-              </button>
-              <button
-                type="button"
-                className="panel-list__zoom-reset"
-                aria-label="Reset zoom"
-                title="Reset zoom"
-                onClick={handleZoomReset}
-                disabled={zoomLevel === 1.0}
-              >
-                Reset
-              </button>
-            </div>
+            <PanelListZoomWidget
+              zoomLevel={zoomLevel}
+              onZoomChange={handleZoomChange}
+              onZoomReset={handleZoomReset}
+            />
           ) : null}
           {panelCreationModalOpen && selectedDashboardId ? (
             <OutputPicker
@@ -496,92 +333,20 @@ export function PanelList() {
               ) : null}
             </Crossfade>
           </div>
-          {contentGateOpen ? (
-            <>
-              {wouldShowZeroDashboardEmptyState && !onboardingVisible && !showFirstRunDropZone
-                ? // HEL-548 D6/D6a/task 3.3 (HEL-770 absorbed) — conditional
-                  // error intent, applied within this ONE branch: a failed
-                  // create renders the error-title/-icon/role="alert" treatment
-                  // (parity with HEL-539's five `intent="error"` siblings),
-                  // carrying the thunk's own (now-specific, D6) rejection
-                  // message. With no failure present the ordinary first-run
-                  // empty state stays exactly as neutral as before — unchanged,
-                  // no role="alert". The CTA is the same `New dashboard` /
-                  // `Creating…` action either way, so a failed attempt can be
-                  // retried from the same surface.
-                  //
-                  // HEL-554 D5 — suppressed (the `!onboardingVisible` guard above)
-                  // whenever the checklist supersedes this region; the checklist
-                  // carries the same "never blank"/CTA/announced-error guarantees
-                  // itself (`frontend-panel-empty-state`'s modified requirement).
-                  (() => {
-                    const createDashboardError = createDashboardAction.error;
-                    return createDashboardError !== null ? (
-                      <EmptyState
-                        intent="error"
-                        icon={<TriangleAlert />}
-                        title="Couldn't create dashboard"
-                        description={createDashboardError}
-                        cta={createDashboardAction.cta}
-                      />
-                    ) : (
-                      <EmptyState
-                        icon={<LayoutDashboard />}
-                        title="No dashboards yet"
-                        description="Create your first dashboard to start adding panels."
-                        cta={createDashboardAction.cta}
-                      />
-                    );
-                  })()
-                : null}
-              {/* D5 — NOT suppressed by `onboardingVisible`: dashboards exist
-              once this branch can render, so it is never a first-run state
-              and has no CTA of its own to double up with the checklist. */}
-              {status !== "loading" &&
-              status !== "failed" &&
-              selectedDashboardId === null &&
-              dashboards.length > 0 &&
-              !wouldShowSharedOnlyEmptyState ? (
-                <EmptyState
-                  icon={<LayoutDashboard />}
-                  title="No dashboard open"
-                  description="Choose a dashboard from the list, or press ⌘K."
-                />
-              ) : null}
-              {/* HEL-548 D1/D2/task 2.3 — admits the terminal (post-delete)
-              state alongside the resolved-succeeded one:
-              `staleDashboardId === selectedDashboardId` means
-              `markDashboardPanelsStale` invalidated THIS dashboard with no
-              refetch scheduled (deletePanel's terminal case). Closes the §7
-              gap HEL-528 design.md D11 traced and assigned to this ticket —
-              deleting a dashboard's last panel used to render nothing at
-              all, permanently. `selectedDashboardId !== null` is hoisted
-              into the gate itself (previously only guarded the cta) so a
-              CTA-less hero can never render in a state this branch already
-              excludes.
-
-              HEL-554 D5 — suppressed while the checklist supersedes this
-              region too (including this exact post-delete state — the
-              modified `frontend-panel-empty-state` spec's own scenario). */}
-              {wouldShowZeroPanelEmptyState && !onboardingVisible ? (
-                accessRole === "viewer" ? (
-                  // HEL-1773: a viewer cannot add a panel, so the empty state offers no action.
-                  <EmptyState
-                    icon={<LayoutGrid />}
-                    title="No panels yet"
-                    description="This dashboard has no panels yet."
-                  />
-                ) : (
-                  <EmptyState
-                    icon={<LayoutGrid />}
-                    title="No panels yet"
-                    description="Add a panel to start building your dashboard."
-                    cta={createPanelAction.cta}
-                  />
-                )
-              ) : null}
-            </>
-          ) : null}
+          <PanelListEmptyStates
+            contentGateOpen={contentGateOpen}
+            wouldShowZeroDashboardEmptyState={wouldShowZeroDashboardEmptyState}
+            wouldShowSharedOnlyEmptyState={wouldShowSharedOnlyEmptyState}
+            wouldShowZeroPanelEmptyState={wouldShowZeroPanelEmptyState}
+            onboardingVisible={onboardingVisible}
+            showFirstRunDropZone={showFirstRunDropZone}
+            createDashboardAction={createDashboardAction}
+            createPanelAction={createPanelAction}
+            status={status}
+            selectedDashboardId={selectedDashboardId}
+            dashboards={dashboards}
+            accessRole={accessRole}
+          />
         </section>
       </PhoneDashboardRefreshProvider>
     </DashboardAccessProvider>

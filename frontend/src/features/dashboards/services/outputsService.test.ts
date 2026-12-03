@@ -1,5 +1,5 @@
 // Unit coverage for `fetchOutputs`'s pagination loop (HEL-907 task 4.1) --
-// mirrors `helio-mcp/src/context.ts`'s own `fetchAllOutputs` test coverage
+// mirrors `helio-mcp/src/contextBuild.ts`'s own `fetchAllOutputs` test coverage
 // for the same shape of function.
 
 import { httpClient } from "../../../services/httpClient";

@@ -1,0 +1,8 @@
+Visual spot-check (design D6g) and e2e (D6h) at head, lane DB helio_hel1947, ports 7379/10286
+
+Visual: scratch spec visual/visual.spec.ts (seeds a dashboard with a markdown, a text and a table output panel on the lane DB) screenshots light/dark x desktop 1440x900 / phone 390x844 on the running dev server:
+  /home/matt/Development/helio/.concertino/scratch/HEL-1947/visual/vis-{light,dark}-{desktop,phone}.png (4 images). Viewed: light desktop and dark phone render the card chrome, titles, footers, markdown/text/table bodies, filter row and zoom widget as expected. The public share view and the form/detail-modal screens are covered by the e2e below (real browser, both themes, computed-style assertions); built CSS is byte-identical to base (css-build-compare.txt).
+
+e2e: the 57 selected specs (e2e-selection.txt), Playwright 2 workers, in 6 chunks: 32+33+(30 passed, 1 skipped)+(37 passed, 8 failed)+49+34.
+  The 8 failures (hel1743-insight-refresh, hel1744-insight-panel-author-and-public-viewer x3, hel1746-ask-ui-dashboard-drawer x4) expect a KEYLESS backend (ANTHROPIC_API_KEY empty); start-servers.sh had started the backend with the ambient key, so the insight render returned 'ok' instead of 'failed'. Environmental, not the diff.
+  Backend restarted per the brief's exception (stop-servers.sh, scripts/e2e-backend.sh lane-start with the lane DATABASE_URL, DB_USER, ANTHROPIC_API_KEY empty, start-servers.sh): the same three spec files re-run: 9 passed. Final: every selected spec passes; no C11 flake hit.

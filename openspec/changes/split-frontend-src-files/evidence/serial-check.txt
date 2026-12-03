@@ -1,0 +1,127 @@
+### frontend/src/features/panels/ui/renderers/TableRenderer.test.tsx
+11:jest.mock("../../../pipelines/services/outputService", () => ({
+59:  afterEach(() => jest.restoreAllMocks());
+121:  beforeEach(() => {
+125:  afterEach(() => jest.useRealTimers());
+320:  beforeEach(() => {
+323:  afterEach(() => jest.useRealTimers());
+930:  beforeEach(() => {
+934:  afterEach(() => jest.useRealTimers());
+1255:  beforeEach(() => {
+1259:  afterEach(() => jest.useRealTimers());
+### frontend/src/features/panels/ui/form/FormPanelView.test.tsx
+21:jest.mock("../../../sources/services/dataSourceService", () => ({
+26:jest.mock("../../services/panelService", () => ({
+31:jest.mock("../../../pipelines/services/pipelineService", () => ({
+79:  beforeEach(() => {
+362:  beforeEach(() => {
+1212:  beforeEach(() => {
+### frontend/src/features/panels/state/panelsSlice.test.ts
+### frontend/src/features/panels/ui/PanelList.test.tsx
+15:beforeEach(() => {
+24:jest.mock("./grid/PanelGrid", () => {
+54:jest.mock("../services/panelService", () => ({
+60:jest.mock("../../dashboards/services/dashboardService", () => ({
+66:jest.mock("../../pipelines/services/pipelineService", () => ({
+75:jest.mock("../../sources/services/dataSourceService", () => ({
+82:jest.mock("../../auth/services/authService", () => ({
+129:  beforeEach(() => {
+### frontend/src/features/panels/ui/grid/PanelGrid.test.tsx
+18:jest.mock("../../services/panelStatusService", () => ({
+24:jest.mock("../../../pipelines/services/outputService", () => ({
+41:jest.mock("react-grid-layout", () => {
+50:jest.mock("react-grid-layout/core", () => ({
+59:jest.mock("../../hooks/usePanelData", () => ({
+71:jest.mock("../../hooks/usePanelPolling", () => ({
+75:jest.mock("../../services/panelService", () => ({
+86:jest.mock("../../../dashboards/services/dashboardService", () => ({
+140:  beforeEach(() => {
+151:  afterEach(() => {
+### frontend/src/features/panels/ui/OutputPicker.test.tsx
+14:jest.mock("../services/panelService", () => ({
+20:jest.mock("../../pipelines/services/outputService", () => ({
+25:jest.mock("../../pipelines/services/pipelineService", () => ({
+93:  beforeEach(() => {
+### frontend/src/features/panels/ui/detailModal/PanelDetailModal.test.tsx
+22:ownDashboardsInThisFile("d1", "dashboard-1");
+24:jest.mock("../../services/panelService", () => ({
+37:jest.mock("../../../pipelines/services/outputService", () => ({
+44:jest.mock("../../../sources/services/dataSourceService", () => ({
+152:  beforeEach(() => {
+514:  beforeEach(() => {
+591:  beforeEach(() => {
+### frontend/src/features/panels/services/pipelineRunFanout.test.ts
+40:  let latestRunCallIndex = 0;
+100:let originalFetch: typeof global.fetch;
+102:beforeEach(() => {
+106:afterEach(() => {
+108:  jest.useRealTimers();
+### frontend/src/features/panels/ui/form/FormFieldControl.test.tsx
+### frontend/src/features/panels/hooks/usePanelSortFilter.test.ts
+23:jest.mock("../../pipelines/services/outputService", () => ({
+66:  beforeEach(() => {
+453:  beforeEach(() => {
+### frontend/src/features/panels/ui/PanelCard.crossFilterServer.test.tsx
+22:ownDashboardsInThisFile("dashboard-1");
+28:jest.mock("../hooks/usePanelPolling", () => ({ usePanelPolling: jest.fn() }));
+29:jest.mock("../hooks/usePanelRunRefresh", () => ({ usePanelRunRefresh: jest.fn() }));
+30:jest.mock("../../pipelines/services/outputService", () => ({
+47:let allRows: Row[] = [];
+60:  let rows = allRows;
+104:beforeEach(() => {
+105:  jest.clearAllMocks();
+### frontend/src/features/panels/ui/PanelContent.test.tsx
+15:jest.mock("../history/outputHistoryService", () => ({
+23:jest.mock("../insight/insightService", () => ({
+28:let capturedChartProps: ChartPanelProps | null = null;
+30:jest.mock("./ChartPanel", () => ({
+37:jest.mock("../../pipelines/services/outputService", () => ({
+41:jest.mock("../../sources/services/dataSourceService", () => ({
+48:beforeEach(() => {
+### frontend/src/features/panels/insight/InsightPanelBody.test.tsx
+18:jest.mock("../../../services/httpClient", () => ({
+21:jest.mock("../services/pipelineRunFanout", () => ({
+24:jest.mock("../provenance/provenanceTelemetry", () => ({ onProvenanceOpened: jest.fn() }));
+26:jest.mock("./InsightMarkdown", () => ({
+147:beforeEach(() => {
+148:  jest.clearAllMocks();
+### frontend/src/features/panels/ui/PanelCard.crossFilter.test.tsx
+15:ownDashboardsInThisFile("dashboard-1");
+19:jest.mock("../history/outputHistoryService", () => ({
+37:jest.mock("echarts-for-react/lib/core", () => ({
+48:jest.mock("./echartsCore", () => ({ __esModule: true, default: {} }));
+50:jest.mock("../hooks/usePanelData", () => ({ usePanelData: jest.fn() }));
+51:jest.mock("../hooks/usePanelPolling", () => ({ usePanelPolling: jest.fn() }));
+52:jest.mock("../hooks/usePanelRunRefresh", () => ({ usePanelRunRefresh: jest.fn() }));
+53:jest.mock("../../pipelines/services/outputService", () => ({
+101:beforeEach(() => {
+102:  jest.clearAllMocks();
+275:  beforeEach(() => {
+327:  beforeEach(() => {
+### frontend/src/features/panels/ui/buildChartOption.timeAxis.test.ts
+19:beforeAll(() => {
+### frontend/src/features/panels/hooks/usePanelData.test.ts
+16:jest.mock("../../pipelines/services/outputService");
+57:  let resolve!: (value: Awaited<ReturnType<typeof outputService.getOutputRows>>) => void;
+65:  beforeEach(() => {
+### frontend/src/features/panels/ui/PanelCardHeader.refreshFullscreen.test.tsx
+21:ownDashboardsInThisFile("d1", "dashboard-1");
+26:jest.mock("../hooks/usePanelData", () => ({
+52:jest.mock("../hooks/usePanelPolling", () => ({
+63:jest.mock("../hooks/usePanelRunRefresh", () => ({
+67:jest.mock("../../pipelines/services/outputService", () => ({
+80:jest.mock("../services/panelService", () => ({
+112:  beforeEach(() => {
+159:  beforeEach(() => {
+264:  beforeEach(() => {
+### frontend/src/features/panels/hooks/usePanelData.restoreMarker.test.tsx
+43:jest.mock("../../dashboards/services/publicDashboardService");
+44:jest.mock("../../pipelines/services/outputService", () => ({
+49:jest.mock("../../toasts/hooks/useToast", () => ({ useToast: () => ({ push: jest.fn() }) }));
+50:jest.mock("../services/panelService", () => ({ fetchPanels: jest.fn() }));
+51:jest.mock("../../dashboards/tabs/dashboardChangesService", () => ({
+54:jest.mock("../../auth/services/authService", () => ({
+102:let resolveMeta: (config: Record<string, unknown>) => void = () => undefined;
+182:beforeEach(async () => {
+202:afterEach(() => {
+292:  beforeEach(() => {

@@ -142,7 +142,7 @@ export function SourcesPage() {
     void dispatch(fetchSourceReferences());
   }, [dispatch]);
 
-  // HEL-554 D4/task 3.4 — mirrors `PanelList.tsx:193-197`'s identical
+  // HEL-554 D4/task 3.4 — mirrors `PanelList.tsx:152-156`'s identical
   // cleanup for `panelCreationModalOpen`. `addModalOpen` is a Redux flag, so
   // (unlike `useState`) it outlives this component: open the modal -> Ctrl/
   // Cmd+K -> navigate away -> `SourcesPage` unmounts with the flag still

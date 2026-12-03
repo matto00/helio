@@ -1,0 +1,12 @@
+plant 1 (PanelGrid.cardChrome.css gets a literal 180ms duration): motionTokenGuard and PanelGrid.css.test fail:
+
+FAIL src/features/panels/ui/PanelContent.metricSecondaryText.css.test.ts
+  ● metric unit and label secondary-text contrast › .panel-content__metric-unit uses the shared mix token, still relative to currentColor
+Tests:       1 failed, 19 passed, 20 total
+--- plant 3 (tone-success selector renamed in layout part, truncation-note rules renamed in compact part)
+  ● consumers read the per-panel variant with the theme token as fallback › metric figure success
+FAIL src/features/panels/ui/panelCardStyle.tones.test.ts
+Tests:       1 failed, 15 passed, 16 total
+--- plant 4 (a standalone nowrap truncation-note rule appended to the compact part)
+FAIL src/features/panels/ui/PanelContent.truncationNoteStyle.test.ts
+Tests:       1 failed, 6 passed, 7 total

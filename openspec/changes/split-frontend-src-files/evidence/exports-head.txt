@@ -1,0 +1,322 @@
+## ui/PanelList.tsx
+PanelList value
+# importers (2)
+frontend/src/app/AppRoutes.tsx
+frontend/src/features/dashboards/ui/DashboardRoute.tsx
+## state/panelsSlice.ts
+accumulatePanelUpdate value
+buildBatchRequest value
+clearCrossFilter value
+clearPendingPanelUpdates value
+clearSelection value
+clearSentPendingPanelUpdates value
+createPanel value
+deletePanel value
+duplicatePanel value
+fetchPanelPage value
+fetchPanels value
+markDashboardPanelsStale value
+paginationHydrated value
+panelQueryRecorded value
+panelsMatchDashboard value
+panelsReducer value
+panelsRestored value
+resetPanelPagination value
+resetPanelSaveState value
+restoreFinished value
+restoreStarted value
+selectDataPoint value
+setCrossFilter value
+setPanelCreationModalOpen value
+updatePanelAppearance value
+updatePanelDivider value
+updatePanelForm value
+updatePanelImage value
+updatePanelMarkdownContent value
+updatePanelOutputControls value
+updatePanelTextContent value
+updatePanelTitle value
+updatePanelsBatch value
+# importers (32)
+frontend/src/app/App.tsx
+frontend/src/features/ask/hooks/useAskPin.ts
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.ts
+frontend/src/features/dashboards/tabs/warm/warmListeners.ts
+frontend/src/features/dashboards/tabs/warm/warmRestore.ts
+frontend/src/features/onboarding/ui/OnboardingChecklist.tsx
+frontend/src/features/panels/hooks/useCreatePanelAction.tsx
+frontend/src/features/panels/hooks/usePanelCardInspect.ts
+frontend/src/features/panels/hooks/usePanelData.ts
+frontend/src/features/panels/hooks/usePanelSortFilter.ts
+frontend/src/features/panels/hooks/usePanelUpdatesFlush.ts
+frontend/src/features/panels/state/panelsSettled.ts
+frontend/src/features/panels/ui/CrossFilterIndicator.tsx
+frontend/src/features/panels/ui/PanelCard.tsx
+frontend/src/features/panels/ui/PanelCardBody.tsx
+frontend/src/features/panels/ui/PanelFullscreenOverlay.tsx
+frontend/src/features/panels/ui/PanelInspectView.tsx
+frontend/src/features/panels/ui/PanelList.tsx
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.tsx
+frontend/src/features/panels/ui/editors/DividerEditor.tsx
+frontend/src/features/panels/ui/editors/FormEditor.tsx
+frontend/src/features/panels/ui/editors/ImageEditor.tsx
+frontend/src/features/panels/ui/editors/MarkdownEditor.tsx
+frontend/src/features/panels/ui/editors/TextContentEditor.tsx
+frontend/src/features/panels/ui/grid/usePanelTitleEditing.ts
+frontend/src/features/panels/ui/panelListGates.ts
+frontend/src/features/patchSets/state/patchSetsSlice.ts
+frontend/src/features/pipelines/ui/pipelineSpineTestKit.tsx
+frontend/src/features/toasts/state/toastListeners.ts
+frontend/src/store/store.ts
+frontend/src/test/renderWithStore.tsx
+frontend/src/test/tabsTestStore.ts
+## hooks/usePanelData.ts
+PanelDataResult type
+UsePanelDataOptions type
+usePanelData value
+# importers (6)
+frontend/src/features/panels/hooks/usePanelCardInspect.ts
+frontend/src/features/panels/ui/PanelCard.tsx
+frontend/src/features/panels/ui/PanelCardBody.tsx
+frontend/src/features/panels/ui/PanelFullscreenOverlay.tsx
+frontend/src/features/panels/ui/detailModal/usePanelDetailData.ts
+frontend/src/features/panels/ui/grid/MobilePanelStack.tsx
+## types/panel.ts
+AggFn type
+BarChartOptions type
+ChartAggregation type
+ChartAppearance type
+ChartAxisLabel type
+ChartAxisLabels type
+ChartLegend type
+ChartTooltip type
+ChartTypeOptionsMap type
+CrossFilterEq type
+DividerOrientation type
+DividerPanel type
+DividerPanelConfig type
+FieldValidationError type
+FormFieldControl type
+FormFieldSpec type
+FormPanel type
+FormPanelConfig type
+FormSubmitRequest type
+FormSubmitResponse type
+FormSubmitSpec type
+HistogramChartOptions type
+ImageFit type
+ImagePanel type
+ImagePanelConfig type
+LineChartOptions type
+MappedPanelData type
+MarkdownPanel type
+MarkdownPanelConfig type
+MetricAggregation type
+OutputControlDateRangeValue type
+OutputControlDefaultValue type
+OutputControlKind type
+OutputControlNumericRangeValue type
+OutputControlSpec type
+OutputPanel type
+OutputPanelConfig type
+Panel type
+PanelAppearance type
+PanelAppearancePatch type
+PanelBatchItem type
+PanelConfig type
+PanelFetchError type
+PanelKind type
+PanelLastQuery type
+PanelPaginationState type
+PanelType type
+PanelUpdateFields type
+PieChartOptions type
+ScatterChartOptions type
+SelectionDescriptor type
+TextPanel type
+TextPanelConfig type
+UpdatePanelsBatchRequest type
+UpdatePanelsBatchResponse type
+emptyConfigForKind value
+emptyDividerConfig value
+emptyFormConfig value
+emptyImageConfig value
+emptyMarkdownConfig value
+emptyOutputConfig value
+emptyTextConfig value
+# importers (136)
+frontend/src/app/dashboardMeta/DashboardMetaRow.tsx
+frontend/src/app/dashboardMeta/DashboardRefreshLine.tsx
+frontend/src/features/ask/ui/AskAnswerCard.tsx
+frontend/src/features/dashboards/services/publicDashboardService.ts
+frontend/src/features/dashboards/state/dashboardLayout.ts
+frontend/src/features/dashboards/state/repairPatch.ts
+frontend/src/features/dashboards/state/tidyLayout.ts
+frontend/src/features/dashboards/tabs/warm/warmCache.ts
+frontend/src/features/dashboards/tabs/warm/warmCapture.ts
+frontend/src/features/dashboards/tabs/warm/warmRestore.ts
+frontend/src/features/dashboards/tabs/warm/warmStore.ts
+frontend/src/features/dashboards/tabs/warm/warmValidity.ts
+frontend/src/features/dashboards/types/dashboard.ts
+frontend/src/features/dashboards/types/proposal.ts
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.tsx
+frontend/src/features/dashboards/ui/PublicFormPreview.tsx
+frontend/src/features/dashboards/ui/PublicPanelBody.tsx
+frontend/src/features/dashboards/ui/PublicPanelGrid.tsx
+frontend/src/features/panels/history/chartOverlay.ts
+frontend/src/features/panels/hooks/panelQueryReplay.ts
+frontend/src/features/panels/hooks/useCrossFilterAnnouncement.ts
+frontend/src/features/panels/hooks/useCrossFilterServerOps.ts
+frontend/src/features/panels/hooks/useCrossFilteredPanelData.ts
+frontend/src/features/panels/hooks/useDashboardMeta.ts
+frontend/src/features/panels/hooks/useLayoutSave.ts
+frontend/src/features/panels/hooks/useOutputPickerData.ts
+frontend/src/features/panels/hooks/usePanelCardInspect.ts
+frontend/src/features/panels/hooks/usePanelData.ts
+frontend/src/features/panels/hooks/usePanelDataTypes.ts
+frontend/src/features/panels/hooks/usePanelSortFilter.ts
+frontend/src/features/panels/hooks/usePanelStatus.ts
+frontend/src/features/panels/hooks/usePanelUpdatesFlush.ts
+frontend/src/features/panels/hooks/usePublicPanelData.ts
+frontend/src/features/panels/hooks/useStoredLayoutRepair.ts
+frontend/src/features/panels/hooks/useViewerControls.ts
+frontend/src/features/panels/provenance/PanelProvenance.tsx
+frontend/src/features/panels/services/panelService.ts
+frontend/src/features/panels/state/applyPanelReadScopes.ts
+frontend/src/features/panels/state/dashboardMeta.ts
+frontend/src/features/panels/state/formConfigValidation.ts
+frontend/src/features/panels/state/formFieldValidation.ts
+frontend/src/features/panels/state/formSubmission.ts
+frontend/src/features/panels/state/outputControlEligibility.ts
+frontend/src/features/panels/state/panelContentThunks.ts
+frontend/src/features/panels/state/panelControlColumns.ts
+frontend/src/features/panels/state/panelNarrowing.ts
+frontend/src/features/panels/state/panelPageThunk.ts
+frontend/src/features/panels/state/panelPayloads.ts
+frontend/src/features/panels/state/panelPlacement.ts
+frontend/src/features/panels/state/panelRowsReuse.ts
+frontend/src/features/panels/state/panelThunks.ts
+frontend/src/features/panels/state/panelsSettled.ts
+frontend/src/features/panels/state/panelsSlice.ts
+frontend/src/features/panels/state/panelsSliceState.ts
+frontend/src/features/panels/state/splitForPanelScope.ts
+frontend/src/features/panels/state/viewerControlValues.ts
+frontend/src/features/panels/ui/ChartOutputPanel.tsx
+frontend/src/features/panels/ui/ChartPanel.tsx
+frontend/src/features/panels/ui/MetricOutputPanel.tsx
+frontend/src/features/panels/ui/OutputPanelContent.tsx
+frontend/src/features/panels/ui/OutputPicker.tsx
+frontend/src/features/panels/ui/OutputViewerControlBar.tsx
+frontend/src/features/panels/ui/PanelCard.tsx
+frontend/src/features/panels/ui/PanelCardBody.tsx
+frontend/src/features/panels/ui/PanelCardHeader.tsx
+frontend/src/features/panels/ui/PanelContent.tsx
+frontend/src/features/panels/ui/PanelFullscreenOverlay.tsx
+frontend/src/features/panels/ui/buildChartOption.ts
+frontend/src/features/panels/ui/chartDataOptions.ts
+frontend/src/features/panels/ui/chartOverlayOption.ts
+frontend/src/features/panels/ui/chartTimeDataOptions.ts
+frontend/src/features/panels/ui/controlResultCountText.ts
+frontend/src/features/panels/ui/detailModal/OutputPanelSection.tsx
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.tsx
+frontend/src/features/panels/ui/detailModal/renderSubtypeEditor.tsx
+frontend/src/features/panels/ui/detailModal/usePanelDetailData.ts
+frontend/src/features/panels/ui/detailModal/usePanelDetailEditState.ts
+frontend/src/features/panels/ui/editors/ChartAggregationFields.tsx
+frontend/src/features/panels/ui/editors/ChartDisplayFields.tsx
+frontend/src/features/panels/ui/editors/DividerEditor.tsx
+frontend/src/features/panels/ui/editors/FormEditor.tsx
+frontend/src/features/panels/ui/editors/FormFieldRow.tsx
+frontend/src/features/panels/ui/editors/ImageEditor.tsx
+frontend/src/features/panels/ui/editors/MarkdownEditor.tsx
+frontend/src/features/panels/ui/editors/OutputControlRow.tsx
+frontend/src/features/panels/ui/editors/OutputControlsEditor.tsx
+frontend/src/features/panels/ui/editors/TextContentEditor.tsx
+frontend/src/features/panels/ui/editors/useFormEditorState.ts
+frontend/src/features/panels/ui/editors/useOutputControlsEditorState.ts
+frontend/src/features/panels/ui/form/CompactCounterFormBody.tsx
+frontend/src/features/panels/ui/form/FormFieldControl.tsx
+frontend/src/features/panels/ui/form/FormPanelView.tsx
+frontend/src/features/panels/ui/form/MultiFieldFormBody.tsx
+frontend/src/features/panels/ui/form/compactCounter.ts
+frontend/src/features/panels/ui/form/useCompactCounterSubmit.ts
+frontend/src/features/panels/ui/form/useFormPanelValues.ts
+frontend/src/features/panels/ui/grid/DesktopPanelGrid.tsx
+frontend/src/features/panels/ui/grid/MobilePanelStack.tsx
+frontend/src/features/panels/ui/grid/PanelGrid.tsx
+frontend/src/features/panels/ui/grid/mobilePanelHeights.ts
+frontend/src/features/panels/ui/grid/panelGridConfig.ts
+frontend/src/features/panels/ui/grid/panelGridSkeletonStubs.ts
+frontend/src/features/panels/ui/grid/useGridLayoutInteraction.ts
+frontend/src/features/panels/ui/grid/usePanelDetailState.ts
+frontend/src/features/panels/ui/heatmapHistogramOptions.ts
+frontend/src/features/panels/ui/outputRenderInputs.ts
+frontend/src/features/panels/ui/panelListGates.ts
+frontend/src/features/panels/ui/referenceMarksOption.ts
+frontend/src/features/panels/ui/renderers/ChartRenderer.tsx
+frontend/src/features/panels/ui/renderers/CollectionRenderer.tsx
+frontend/src/features/panels/ui/renderers/DividerRenderer.tsx
+frontend/src/features/panels/ui/renderers/FormRenderer.tsx
+frontend/src/features/panels/ui/renderers/ImageRenderer.tsx
+frontend/src/features/panels/ui/renderers/MetricRenderer.tsx
+frontend/src/features/panels/ui/resolvePanelChartType.ts
+frontend/src/features/panels/ui/timeAxisTestSupport.ts
+frontend/src/features/panels/ui/useChartClickHandler.ts
+frontend/src/features/panels/ui/useChartOption.ts
+frontend/src/features/pipelines/ui/outputEditor/OutputKindConfigCard.tsx
+frontend/src/features/pipelines/ui/outputEditor/OutputKindFields.tsx
+frontend/src/features/pipelines/ui/outputEditor/OutputPreviewPane.tsx
+frontend/src/features/pipelines/ui/outputEditor/buildOutputConfig.ts
+frontend/src/features/pipelines/ui/outputEditor/outputConfigTypes.ts
+frontend/src/features/pipelines/ui/outputEditor/useOutputKindState.ts
+frontend/src/test/panelFixtures.ts
+frontend/src/test/publicPanelsResult.ts
+frontend/src/test/remountFixtures.tsx
+frontend/src/test/renderWithStore.tsx
+frontend/src/test/tabsTestStore.ts
+frontend/src/test/warmFixtures.ts
+frontend/src/theme/appearance.ts
+frontend/src/utils/aggregate.ts
+frontend/src/utils/chartAppearance.ts
+frontend/src/utils/chartClickSelection.ts
+frontend/src/utils/chartTimePlan.ts
+frontend/src/utils/chartTypeOptions.ts
+## state/panelThunks.ts
+CROSS_FILTER_EQ_REJECTED value
+createPanel value
+deletePanel value
+duplicatePanel value
+fetchPanelPage value
+fetchPanels value
+swapPanelOutput value
+updatePanelAppearance value
+updatePanelDivider value
+updatePanelForm value
+updatePanelImage value
+updatePanelMarkdownContent value
+updatePanelOutputControls value
+updatePanelTextContent value
+updatePanelTitle value
+updatePanelsBatch value
+# importers (10)
+frontend/src/features/dashboards/tabs/warm/warmListeners.ts
+frontend/src/features/panels/hooks/useLayoutSave.ts
+frontend/src/features/panels/hooks/usePanelData.ts
+frontend/src/features/panels/hooks/usePanelSortFilter.ts
+frontend/src/features/panels/state/panelsLifecycleCases.ts
+frontend/src/features/panels/state/panelsPageCases.ts
+frontend/src/features/panels/state/panelsSlice.ts
+frontend/src/features/panels/ui/DatasetStep.tsx
+frontend/src/features/panels/ui/OutputPicker.tsx
+frontend/src/features/panels/ui/editors/OutputControlsEditor.tsx
+## ui/buildChartOption.ts
+BuildChartOptionParams type
+COMPACT_AXIS_LABEL_FONT_SIZE value
+COMPACT_GRID_INSET_PX value
+COMPACT_LEGEND_CLEARANCE_HORIZONTAL_PX value
+COMPACT_LEGEND_CLEARANCE_VERTICAL_PX value
+buildChartOption value
+defaultOption value
+# importers (2)
+frontend/src/features/panels/ui/timeAxisTestSupport.ts
+frontend/src/features/panels/ui/useChartOption.ts

@@ -1,55 +1,14 @@
-import { configureStoreOwning } from "../../../test/configureOwnedStore";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import type { PropsWithChildren } from "react";
-import { createElement } from "react";
-import { Provider } from "react-redux";
-
-import { panelsReducer } from "../state/panelsSlice";
 import * as outputService from "../../pipelines/services/outputService";
 import { makeOutputPanel, makeTextPanel } from "../../../test/panelFixtures";
-import type { Panel } from "../types/panel";
 import { usePanelData } from "./usePanelData";
-
-// HEL-1780 D1: the dashboards this file's panels belong to are held as owned by the caller (explicitly, per file).
-const configureStore = configureStoreOwning("d1", "dashboard-1");
+import { makeStore, wrapper } from "../test/usePanelDataHelpers";
 
 jest.mock("../../pipelines/services/outputService");
 
 const mockGetOutputRows = outputService.getOutputRows as jest.MockedFunction<
   typeof outputService.getOutputRows
 >;
-
-function makeStore(panel?: Panel) {
-  return configureStore({
-    reducer: {
-      panels: panelsReducer,
-    } as never,
-    preloadedState: panel
-      ? ({
-          panels: {
-            items: [panel],
-            loadedDashboardId: "d1",
-            status: "succeeded",
-            error: null,
-            pendingPanelUpdates: {},
-            lastSavedAt: null,
-            paginationState: {},
-            // HEL-1027 skeptic-final-1.md CR2 — `fetchPanelPage.pending` now writes
-            // `latestFetchRequestId[panelId]` unconditionally; an absent field here (unlike the
-            // other omitted-but-never-WRITTEN `PanelsState` fields this fixture already skips)
-            // throws at runtime instead of silently reading as `undefined`.
-            latestFetchRequestId: {},
-          },
-        } as never)
-      : undefined,
-  });
-}
-
-function wrapper(store: ReturnType<typeof makeStore>) {
-  return function Wrapper({ children }: PropsWithChildren) {
-    return createElement(Provider, { store } as never, children);
-  };
-}
 
 /** A manually-resolvable promise, for controlling exactly when a mocked
  *  `getOutputRows` call settles (HEL-579 tasks 1.2/1.4). */
@@ -362,64 +321,6 @@ describe("usePanelData", () => {
         await Promise.resolve();
       });
       await waitFor(() => expect(result.current.isRefreshing).toBe(false));
-    });
-  });
-
-  // HEL-1190 design.md D3/D4 (task 5.3) — the optional `controlFilterOps` param `PanelDetailModal`
-  // threads through directly (no sibling `usePanelSortFilter` layer on that path).
-  describe("controlFilterOps (HEL-1190, task 5.3)", () => {
-    it("composes into the dispatched request's filter", async () => {
-      mockGetOutputRows.mockResolvedValue({
-        items: [{ region: "east" }],
-        total: 1,
-        offset: 0,
-        limit: 200,
-        materialized: true,
-      });
-      const panel = makeOutputPanel({ id: "p1", config: { outputId: "out-1" } });
-      const store = makeStore(panel);
-
-      renderHook(() => usePanelData(panel, [{ column: "region", op: "eq", value: "east" }]), {
-        wrapper: wrapper(store),
-      });
-
-      await waitFor(() =>
-        expect(mockGetOutputRows).toHaveBeenCalledWith("out-1", 0, 200, undefined, {
-          ops: [{ column: "region", op: "eq", value: "east" }],
-        }),
-      );
-    });
-
-    it("a control change re-dispatches a fresh fetch (treated as a new fetch key)", async () => {
-      mockGetOutputRows.mockResolvedValue({
-        items: [],
-        total: 0,
-        offset: 0,
-        limit: 200,
-        materialized: true,
-      });
-      const panel = makeOutputPanel({ id: "p1", config: { outputId: "out-1" } });
-      const store = makeStore(panel);
-
-      const { rerender } = renderHook(
-        ({ ops }: { ops: Parameters<typeof usePanelData>[1] }) => usePanelData(panel, ops),
-        {
-          wrapper: wrapper(store),
-          initialProps: {
-            ops: [{ column: "region", op: "eq", value: "east" }] as Parameters<
-              typeof usePanelData
-            >[1],
-          },
-        },
-      );
-      await waitFor(() => expect(mockGetOutputRows).toHaveBeenCalledTimes(1));
-
-      rerender({ ops: [{ column: "region", op: "eq", value: "west" }] });
-      await waitFor(() => expect(mockGetOutputRows).toHaveBeenCalledTimes(2));
-
-      expect(mockGetOutputRows).toHaveBeenLastCalledWith("out-1", 0, 200, undefined, {
-        ops: [{ column: "region", op: "eq", value: "west" }],
-      });
     });
   });
 });

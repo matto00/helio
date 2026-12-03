@@ -1,0 +1,195 @@
+/* HEL-1576: a minimum-height (4-row) card is 244px at the 12px gutter (262px at the old 18px one). The chart
+   canvas floors of HEL-1398/HEL-1444 are measured on that card, so it takes a tighter vertical rhythm: 12px
+   block padding (was up to 20px) and an 8px gap (was 12px), which returns 24px to the content. Only the
+   minimum height is affected; `data-short-card` is set by `DesktopPanelGrid` from the resolved layout. */
+.react-grid-item[data-short-card] > .panel-grid-card {
+  padding-block: var(--space-3);
+  gap: var(--space-2);
+}
+
+/* HEL-1576: panels move only while layout edit mode is on, so the drag handle is not shown (and is out
+   of the tab order and the accessibility tree) otherwise. React Grid Layout stops rendering the resize
+   handles itself when `resizeConfig.enabled` is false. */
+.panel-grid:not(.panel-grid--editing) .panel-grid-card__handle {
+  display: none;
+}
+
+.panel-grid-card__delete-confirm-btn {
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--app-error) 60%, transparent);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-error);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .panel-grid-card__delete-confirm-btn:hover {
+    background: var(--app-error-surface);
+    border-color: var(--app-error);
+  }
+}
+
+/* Delete-cancel button: HEL-718 (skeptic-final-1.md Change Request 1) --
+   migrated onto the shared IconButton primitive (`shared/ui/IconButton.css`,
+   `variant="secondary"` `size="xs"`); its recipe lived here as
+   `.panel-grid-card__delete-cancel-btn` prior to this change. Grepped for
+   other consumers before deleting -- none found (`SourceDetailPanel.css`'s
+   and `DashboardList.css`'s own `*__delete-cancel-btn` classes are
+   independent, differently-named recipes, not this one). */
+
+/* Footer meta: quiet mono annotations, not shouting badges.
+   F-049: was `color-mix(in srgb, currentColor 60%, transparent)`, layering
+   opacity dimming on top of the card's already-full-strength text color —
+   axe measured 4.4:1 (light) / passable-but-uncontrolled in dark. Using the
+   theme's vetted muted token directly keeps this at a guaranteed >=4.5:1
+   instead of an ad hoc opacity blend. */
+.panel-grid-card__footer {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  color: var(--app-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+
+/* F-220: no container chrome (no border/padding/pill) — the type badge reads
+   as the same "plain quiet mono text" as its `.panel-grid-card__footer`
+   sibling (the Updated-date span), instead of one fact getting a bordered
+   chip treatment the other doesn't. */
+.panel-grid-card__type-badge {
+  /* F-049: was `color-mix(in srgb, currentColor 70%, transparent)` —
+     axe measured 2.59:1 (light) / 3.7:1 (dark), both AA failures. */
+  color: var(--app-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* HEL-576: informational "invalid data" badge — the panel's bound DataType's
+ * latest pipeline run had an error-severity assertion failure. Unlike the
+ * plain type badge above, this one is a deliberate warning callout, so it
+ * keeps its own chip container (border/padding/pill) rather than inheriting
+ * the plain-text treatment. */
+.panel-grid-card__type-badge--invalid {
+  /* HEL-830: 7px -> 8px, matches sibling chip/badge recipe */
+  padding: 2px var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--app-error) 40%, transparent);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-error-surface);
+  color: var(--app-error);
+}
+
+.panel-grid-card__title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-grid-card__freshness {
+  margin: var(--space-1) 0 0;
+  color: color-mix(in srgb, currentColor 55%, transparent);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.ui-input.panel-grid-card__title-input {
+  display: inline-block;
+  min-height: auto;
+  gap: 0;
+  width: 100%;
+  padding: 2px 0;
+  border: none;
+  border-bottom: 1px solid var(--app-accent);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: inherit;
+}
+
+@media (hover: hover) {
+  .ui-input.panel-grid-card__title-input:hover:not(:disabled):not(:focus) {
+    border-color: transparent;
+    border-bottom-color: var(--app-accent);
+  }
+}
+
+/* HEL-1050 D8: repointed from --app-accent-strong (Yellow measured 2.78:1,
+ * failing the 3:1 floor) to --app-focus-ring-color. This is a strict
+ * improvement — it conforms against every theme surface and all 8 accent
+ * presets — but NOT a closure: this indicator renders against the panel
+ * card's background, which is a user-chosen colour/transparency
+ * (buildPanelSurface), not one of the ten literal surfaces
+ * deriveFocusRingColor is derived against. A user-chosen panel background
+ * near the derived ring colour can still fall below 3:1. That residual is
+ * a known, named non-conformance owned by HEL-1051. */
+.ui-input.panel-grid-card__title-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-bottom-color: var(--app-focus-ring-color);
+}
+
+@media (max-width: 768px) {
+  .panel-grid-shell,
+  .panel-grid {
+    min-height: 540px;
+  }
+
+  .panel-grid-card {
+    gap: var(--space-3);
+  }
+
+  .panel-grid-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@container panel-card (max-width: 219px) {
+  .panel-grid-card {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .panel-grid-card__title {
+    font-size: var(--text-sm);
+  }
+}
+
+@container panel-card (max-height: 179px) {
+  .panel-grid-card {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .panel-grid-card__title {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Container Query: Spacious (>= 420px wide and >= 280px tall) */
+
+@container panel-card (min-width: 420px) and (min-height: 280px) {
+  .panel-grid-card {
+    padding: var(--space-5);
+  }
+
+  .panel-grid-card__title {
+    font-size: var(--text-lg);
+  }
+}
