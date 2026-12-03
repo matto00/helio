@@ -1,0 +1,27 @@
+- `helio-mcp/src/config.ts` — DEFAULT_BASE_URL exported, now https://api.helioapp.dev
+- `helio-mcp/src/config.test.ts` — default is production, override still wins
+- `helio-mcp/src/directInvocation.ts` — shared symlink-safe isDirectInvocation(metaUrl, argv1)
+- `helio-mcp/src/directInvocation.test.ts` — symlink, plain path, missing argv1, unresolvable, other module
+- `helio-mcp/src/index.ts` — entry guard uses isDirectInvocation
+- `helio-mcp/src/http.ts` — same guard fix
+- `helio-mcp/src/binSymlinkLaunch.test.ts` — builds the entry itself, launches via bin symlink, drives initialize/tools/list
+- `helio-mcp/src/testing/blockProdFetch.ts` — jest setup: fetch to api.helioapp.dev rejects
+- `helio-mcp/src/prodFetchGuard.test.ts` — proves the guard
+- `helio-mcp/src/licenseFile.test.ts` — LICENSE byte-identity with the root
+- `helio-mcp/LICENSE` — verbatim copy of root GPLv3 LICENSE
+- `helio-mcp/package.json` — publishable: no private, files allow-list, license, repository, publishConfig, prepack
+- `helio-mcp/tsconfig.build.json` — exclude test-only context budget fixtures from dist
+- `helio-mcp/README.md` — npx config, env var table (no net line growth)
+- `docs/agent-native.md` — npx config (no net line growth)
+- `docs/helio-mcp-npm.md` — new: npx config, env vars, hosted connector, versioning
+- `docs/deployment.md` — publish procedure
+- `jest.config.cjs` — setupFiles wires the prod fetch guard
+- `package.json` — check:helio-mcp-pack / check:workflow-tag-namespaces scripts
+- `scripts/check-helio-mcp-pack.mjs` — tarball allow-list check (+ `.selftest.mjs`)
+- `scripts/check-workflow-tag-namespaces.mjs` — tag filter disjointness check (+ `.selftest.mjs`)
+- `scripts/check-helio-mcp-pack.selftest.mjs` — selftest for the tarball allow-list check
+- `scripts/check-workflow-tag-namespaces.selftest.mjs` — selftest for the tag-namespace check
+- `.github/workflows/publish-helio-mcp.yml` — tag-driven npm publish with provenance; prerelease versions publish under the `next` dist-tag (cycle 2)
+- `docs/helio-mcp-npm.md` / `helio-mcp/README.md` — cycle 2: fixed the deployment.md anchor; from-a-clone run line states the localhost override (README still 564 lines)
+- `.github/workflows/ci.yml` — runs both checks and selftests
+- `openspec/changes/publish-helio-mcp-npm/` — tasks, evidence/ (red-run, mutations, pack-dry-run, npx-proof)

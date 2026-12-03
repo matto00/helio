@@ -241,12 +241,12 @@ a sibling lane when its `stepId` already has children. `run_pipeline` returns
 ### MCP server (`helio-mcp/`)
 
 ```bash
-cd helio-mcp && npm install && npm run build
-HELIO_PAT=helio_pat_… node dist/index.js     # MCP over stdio
+HELIO_PAT=helio_pat_… npx -y helio-mcp     # MCP over stdio, against production
 ```
 
-Wire it into an MCP client with `command: node`, `args: [dist/index.js]`, and
-`HELIO_PAT` in `env`. See `helio-mcp/README.md` for the full tool catalog.
+Wire it into an MCP client with `command: npx`, `args: ["-y", "helio-mcp"]`, and
+`HELIO_PAT` in `env` (local backend: also `HELIO_API_BASE_URL=http://localhost:8080`).
+Tool catalog: `helio-mcp/README.md`; npm details: `docs/helio-mcp-npm.md`.
 
 ### Shell scripts (`scripts/agent/`)
 

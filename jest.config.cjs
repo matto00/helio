@@ -40,6 +40,8 @@ module.exports = {
   // `helio` / `helio-mcp` / `helio-frontend` package.json names. Only
   // `modulePathIgnorePatterns` keeps them out of the module map entirely.
   modulePathIgnorePatterns: ["<rootDir>/.claude/worktrees/", "<rootDir>/.concertino/"],
+  // HEL-1561: every collected test is a helio-mcp test; none may reach the production API host.
+  setupFiles: ["<rootDir>/helio-mcp/src/testing/blockProdFetch.ts"],
   moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json"],
   moduleNameMapper: { "^(\\.{1,2}/.*)\\.js$": "$1" },
   // HEL-907 evaluator-final round 3: every test file this config actually

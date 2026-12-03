@@ -1,0 +1,30 @@
+NPX FROM TARBALL, OUTSIDE THE CLONE -- HEL-1561 (task 4.6, design D10). No request left the machine.
+
+Setup (all under /home/matt/Development/helio/.concertino/scratch/HEL-1561/npx-proof/):
+  - `npm pack --pack-destination pack/` in helio-mcp (prepack built dist) -> pack/helio-mcp-0.1.0.tgz (104 files)
+  - the worktree's helio-mcp/dist was then MOVED away (mv, to worktree-dist-moved/); afterwards
+    `ls helio-mcp/dist` in the worktree: "No such file or directory"
+  - cwd = npx-proof/run (fresh, empty), npm cache = npx-proof/cache, only HELIO_PAT set (a dummy value, never sent anywhere)
+  - NODE_OPTIONS=--import=npx-proof/stub-fetch.mjs replaces global fetch with a recorder that refuses every request
+  - command: npx -y --package=<abs>/helio-mcp-0.1.0.tgz helio-mcp   (the bare-path form `npx -y <tgz>` is run by npx as a
+    shell command and fails with "Permission denied"; --package installs the same tarball and runs its `helio-mcp` bin
+    through node_modules/.bin, the symlink launch the entry guard fix is for)
+  - driver (drive.mjs) sends initialize, notifications/initialized, tools/list over stdio
+
+A. only HELIO_PAT
+  tools/list answered: tool count = 80   (first: list_dashboards, get_dashboard, list_data_sources)
+  stderr:
+    helio-mcp: targeting https://api.helioapp.dev
+    helio-mcp: ready (stdio)
+  recorded fetch requests: none
+
+B. HELIO_API_BASE_URL=http://localhost:8080
+  tools/list answered: tool count = 80
+  stderr:
+    helio-mcp: targeting http://localhost:8080
+    helio-mcp: ready (stdio)
+  recorded fetch requests: none
+
+Executed entry (found under the npx cache; readlink -f is itself):
+  /home/matt/Development/helio/.concertino/scratch/HEL-1561/npx-proof/cache/_npx/b4c90676cf85e049/node_modules/helio-mcp/dist/index.js
+  This is under the npx cache, not the worktree; the worktree had no helio-mcp/dist at the time.
