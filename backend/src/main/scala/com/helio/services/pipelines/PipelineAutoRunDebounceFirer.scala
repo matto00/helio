@@ -44,6 +44,18 @@ private[pipelines] final class PipelineAutoRunDebounceFirer(
       }.map(_ => ())
     }
 
+  /** HEL-1167 (design.md D3): the deadline wake's pass for ONE pipeline: [[PipelineAutoRunDebounceRepository.claimDueForPipeline]]
+   *  then the SAME per-row handling the tick uses. Returns how many rows it claimed (0 or 1). */
+  def processAutoRunDebounceFor(pipelineId: PipelineId, now: Instant): Future[Int] =
+    autoRunDebounceRepo.claimDueForPipeline(pipelineId, now, staleClaimAfter = now.minusSeconds(staleClaimAfterSeconds)).flatMap { claimed =>
+      Future.traverse(claimed) { case ClaimedAutoRun(pid, claimedAt, writer) =>
+        processAutoRunClaim(pid, claimedAt, writer, now).recover { case ex =>
+          log.error(s"PipelineSchedulerService: unexpected failure processing auto-run claim for pipeline ${pid.value}", ex)
+          ()
+        }
+      }.map(_ => claimed.size)
+    }
+
   /** HEL-1504: what happens to the claim after one fire attempt.
    *  - an active run on the pipeline: the claim is handed back un-deleted ([[PipelineAutoRunDebounceRepository.unclaim]]),
    *    so the write stays pending and fires once that run completes (same-pipeline overlap, as

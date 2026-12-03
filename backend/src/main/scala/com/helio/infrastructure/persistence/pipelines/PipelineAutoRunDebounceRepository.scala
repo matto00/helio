@@ -7,6 +7,8 @@ import slick.jdbc.PostgresProfile.api._
 import java.sql.Timestamp
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
+import scala.util.control.NonFatal
+import org.slf4j.LoggerFactory
 
 /** Persistence for the dataset-write auto-run debounce state (HEL-1093 design.md Decision 1) --
  *  `pipeline_auto_run_debounce` (V110) has one row per pipeline with a pending debounce window.
@@ -23,7 +25,14 @@ import scala.concurrent.{ExecutionContext, Future}
  *  `hasActiveRunInternal` overlap guard) -- a single `UPDATE ... RETURNING` statement, which
  *  Postgres serializes per matched row: two concurrent claims targeting the same pipeline_id
  *  serialize on that row, and the second one's `WHERE` no longer matches once the first commits. */
-class PipelineAutoRunDebounceRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
+class PipelineAutoRunDebounceRepository(
+    ctx: DbContext,
+    /** HEL-1167 (design.md D1): told after a write arms a row, so the arming instance can wake at `fireAt`. Defaulted to a
+     *  no-op so fixtures need not state it. Never invoked by a guard re-arm. */
+    onArmed: (PipelineId, Instant) => Unit = (_, _) => ()
+)(implicit ec: ExecutionContext) {
+
+  private val log = LoggerFactory.getLogger(getClass)
 
   /** Forward-only UPSERT (design.md Decision 2): pushes `fire_at` forward to
    *  `max(current fire_at, fireAt)` and resets `claimed_at` to `NULL` unconditionally. The
@@ -46,7 +55,30 @@ class PipelineAutoRunDebounceRepository(ctx: DbContext)(implicit ec: ExecutionCo
                    guard_retry_count = 0,
                    write_generation = EXCLUDED.write_generation,
                    triggered_by_user_id = EXCLUDED.triggered_by_user_id"""
-    ).map(_ => ())
+    ).map { _ =>
+      // HEL-1167 (design.md D1): inside this `.map` so the listener runs only after the upsert succeeded; a throwing
+      // listener must never fail the write (HEL-1096 awaits this future for the write response).
+      try onArmed(pipelineId, fireAt)
+      catch { case NonFatal(ex) => log.warn(s"Auto-run armed-row listener failed for pipeline ${pipelineId.value}", ex) }
+    }
+  }
+
+  /** HEL-1167 (design.md D3): [[claimDue]]'s single atomic statement narrowed to ONE pipeline's write-armed row
+   *  (`guard_retry_count = 0`), so a deadline wake never claims another pipeline's row or a guard re-armed row (those stay
+   *  tick-owned). Same exclusivity: a row claimed by any pass is not returned again until released or stale. */
+  def claimDueForPipeline(pipelineId: PipelineId, now: Instant, staleClaimAfter: Instant): Future[Vector[ClaimedAutoRun]] = {
+    val nowTs   = Timestamp.from(now)
+    val staleTs = Timestamp.from(staleClaimAfter)
+    ctx.withSystemContext(
+      sql"""UPDATE pipeline_auto_run_debounce
+            SET claimed_at = $nowTs
+            WHERE pipeline_id = ${pipelineId.value}
+              AND guard_retry_count = 0
+              AND fire_at <= $nowTs
+              AND (claimed_at IS NULL OR claimed_at < $staleTs)
+            RETURNING pipeline_id, claimed_at, triggered_by_user_id::text"""
+        .as[(String, Timestamp, Option[String])]
+    ).map(_.map { case (pid, claimedAt, writer) => ClaimedAutoRun(PipelineId(pid), claimedAt.toInstant, writer.map(UserId(_))) }.toVector)
   }
 
   /** HEL-1739 (design.md D2): the pending row's current write generation, read as its own statement
