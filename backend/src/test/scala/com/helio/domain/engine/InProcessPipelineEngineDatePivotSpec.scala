@@ -9,7 +9,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
 /** Per-op engine behaviour: datebucket and pivot (split out of InProcessPipelineEngineSpec). */
-class InProcessPipelineEngineDatePivotSpec extends AnyWordSpec with Matchers with HelioRouteTest  with InProcessPipelineEngineSpecSupport {
+class InProcessPipelineEngineDatePivotSpec extends AnyWordSpec with Matchers with HelioRouteTest with InProcessPipelineEngineSpecSupport {
 
   "InProcessPipelineEngine" should {
 

@@ -18,7 +18,7 @@ import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, Future}
 
 /** Per-op engine behaviour: fillnull and stringops, plus the InProcessExecutionBackend parity check (split out of InProcessPipelineEngineSpec). */
-class InProcessPipelineEngineStringOpsSpec extends AnyWordSpec with Matchers with HelioRouteTest  with InProcessPipelineEngineSpecSupport {
+class InProcessPipelineEngineStringOpsSpec extends AnyWordSpec with Matchers with HelioRouteTest with InProcessPipelineEngineSpecSupport {
 
   "InProcessPipelineEngine" should {
 

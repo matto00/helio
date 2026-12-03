@@ -30,4 +30,4 @@
 - [x] 3.3 Commit the per-test body check and per-file non-test line check (C2), every difference explained
 - [x] 3.4 Commit `evidence/line-counts-after.txt`: every touched or new file at or under 400 lines
 - [x] 3.5 `check:scala-quality`, the source-scanning guard specs (D5.4), summary guard and pre-commit hook green
-- [ ] 3.6 After the PR's first green CI: refresh EVERY touched weights row from that run (D6); record shard step times
+- [x] 3.6 After the PR's first green CI: refresh EVERY touched weights row from that run (D6); record shard step times

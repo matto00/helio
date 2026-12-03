@@ -9,7 +9,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
 /** Per-op engine behaviour: select, aggregate, limit, sort and dedupe (split out of InProcessPipelineEngineSpec). */
-class InProcessPipelineEngineRowOpsSpec extends AnyWordSpec with Matchers with HelioRouteTest  with InProcessPipelineEngineSpecSupport {
+class InProcessPipelineEngineRowOpsSpec extends AnyWordSpec with Matchers with HelioRouteTest with InProcessPipelineEngineSpecSupport {
 
   "InProcessPipelineEngine" should {
 

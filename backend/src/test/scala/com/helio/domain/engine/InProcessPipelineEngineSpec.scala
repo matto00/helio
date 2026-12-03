@@ -9,7 +9,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
 /** Per-op engine behaviour: rename, filter, compute, groupby and cast. */
-class InProcessPipelineEngineSpec extends AnyWordSpec with Matchers with HelioRouteTest  with InProcessPipelineEngineSpecSupport {
+class InProcessPipelineEngineSpec extends AnyWordSpec with Matchers with HelioRouteTest with InProcessPipelineEngineSpecSupport {
 
   // 6.1 Unit tests for each of the 6 op types
 

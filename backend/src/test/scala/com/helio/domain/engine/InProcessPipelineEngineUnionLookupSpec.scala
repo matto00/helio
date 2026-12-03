@@ -16,7 +16,7 @@ import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, Future}
 
 /** Per-op engine behaviour: union, lookup and multi-step runs (split out of InProcessPipelineEngineSpec). */
-class InProcessPipelineEngineUnionLookupSpec extends AnyWordSpec with Matchers with HelioRouteTest  with InProcessPipelineEngineSpecSupport {
+class InProcessPipelineEngineUnionLookupSpec extends AnyWordSpec with Matchers with HelioRouteTest with InProcessPipelineEngineSpecSupport {
 
   "InProcessPipelineEngine" should {
 

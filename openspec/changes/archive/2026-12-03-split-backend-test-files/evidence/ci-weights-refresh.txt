@@ -1,0 +1,54 @@
+Weights refresh from CI run 47200181699 (task 3.6, design D6)
+
+Per-leg "Compile and test" step times (from the jobs API), and fresh JUnit reports extracted with backend/project/extract-fresh-junit.py:
+  backend (0): 20:51:05Z -> 20:59:12Z = 487 s   fresh reports 217
+  backend (1): 20:50:57Z -> 20:58:40Z = 463 s   fresh reports 228
+  backend (2): 20:51:05Z -> 20:57:41Z = 396 s   fresh reports 230
+  backend (3): 20:51:44Z -> 20:59:37Z = 473 s   fresh reports 229
+  fresh total 904 = the 904 suites the local sharded run discovered (875 before the split + 29); no suite missing.
+
+Rows refreshed: the 40 suite rows this change added (every touched row; the 10 removed names have no row). New weight = measured suite time + 1.0 s, 3 decimals; file stays sorted. No touched suite was missing from the fresh reports, so no estimate was kept.
+
+  suite                                                              first-pass est -> refreshed  (measured s, leg)
+domain.connectors.ReadOnlySqlGuardCharsAndMessagesSpec             est   1.027 ->   1.027  (measured 0.027 s, leg 3)
+domain.connectors.ReadOnlySqlGuardLexicalSpec                      est   1.021 ->   1.021  (measured 0.021 s, leg 1)
+domain.connectors.ReadOnlySqlGuardSpec                             est   1.051 ->   1.051  (measured 0.051 s, leg 0)
+domain.engine.AnalyzeSchemaWarningsJoinSpec                        est   1.028 ->   1.028  (measured 0.028 s, leg 2)
+domain.engine.AnalyzeSchemaWarningsLookupSpec                      est   1.043 ->   1.043  (measured 0.043 s, leg 3)
+domain.engine.AnalyzeSchemaWarningsSpec                            est   1.028 ->   1.028  (measured 0.028 s, leg 0)
+domain.engine.ExpressionEvaluatorEvaluateSpec                      est   1.010 ->   1.010  (measured 0.010 s, leg 1)
+domain.engine.ExpressionEvaluatorFunctionsSpec                     est   1.055 ->   1.055  (measured 0.055 s, leg 1)
+domain.engine.ExpressionEvaluatorRefsAndCoalesceSpec               est   1.021 ->   1.021  (measured 0.021 s, leg 3)
+domain.engine.ExpressionEvaluatorSpec                              est   1.024 ->   1.024  (measured 0.024 s, leg 0)
+domain.engine.InProcessPipelineEngineConnectorsSpec                est   1.100 ->   1.100  (measured 0.100 s, leg 3)
+domain.engine.InProcessPipelineEngineDatePivotSpec                 est   1.018 ->   1.018  (measured 0.018 s, leg 2)
+domain.engine.InProcessPipelineEngineLoadRowsSpec                  est   1.045 ->   1.045  (measured 0.045 s, leg 3)
+domain.engine.InProcessPipelineEngineRowOpsSpec                    est   1.015 ->   1.015  (measured 0.015 s, leg 1)
+domain.engine.InProcessPipelineEngineSpec                          est   1.031 ->   1.031  (measured 0.031 s, leg 2)
+domain.engine.InProcessPipelineEngineStringOpsSpec                 est   1.033 ->   1.033  (measured 0.033 s, leg 1)
+domain.engine.InProcessPipelineEngineTextCsvSpec                   est   1.114 ->   1.114  (measured 0.114 s, leg 2)
+domain.engine.InProcessPipelineEngineTreeWalkRootsSpec             est   1.015 ->   1.015  (measured 0.015 s, leg 2)
+domain.engine.InProcessPipelineEngineTreeWalkSpec                  est   1.016 ->   1.016  (measured 0.016 s, leg 0)
+domain.engine.InProcessPipelineEngineUnionLookupSpec               est   1.035 ->   1.035  (measured 0.035 s, leg 3)
+domain.engine.InProcessPipelineEngineWindowJoinSpec                est   1.053 ->   1.053  (measured 0.053 s, leg 1)
+domain.engine.PipelineAnalyzeServiceComputeAggregateSpec           est   1.033 ->   1.033  (measured 0.033 s, leg 3)
+domain.engine.PipelineAnalyzeServiceGroupByCoverageSpec            est   1.016 ->   1.016  (measured 0.016 s, leg 2)
+domain.engine.PipelineAnalyzeServiceNodesSpec                      est   1.028 ->   1.028  (measured 0.028 s, leg 3)
+domain.engine.PipelineAnalyzeServiceReshapeSpec                    est   1.023 ->   1.023  (measured 0.023 s, leg 2)
+domain.engine.PipelineAnalyzeServiceSpec                           est   1.032 ->   1.032  (measured 0.032 s, leg 2)
+domain.engine.PipelineAnalyzeServiceTextOpsSpec                    est   1.013 ->   1.013  (measured 0.013 s, leg 0)
+domain.engine.SchemaInferenceEngineCsvSpec                         est   1.019 ->   1.019  (measured 0.019 s, leg 0)
+domain.engine.SchemaInferenceEngineSpec                            est   1.015 ->   1.015  (measured 0.015 s, leg 0)
+domain.engine.SchemaInferenceEngineWideningSpec                    est   1.085 ->   1.085  (measured 0.085 s, leg 3)
+domain.steps.AggregateStepPercentileSpec                           est   1.010 ->   1.010  (measured 0.010 s, leg 3)
+domain.steps.AggregateStepSpec                                     est   1.008 ->   1.008  (measured 0.008 s, leg 2)
+domain.steps.ConvertFormatStepFailureSpec                          est   1.017 ->   1.017  (measured 0.017 s, leg 3)
+domain.steps.ConvertFormatStepMarkdownSpec                         est   1.009 ->   1.009  (measured 0.009 s, leg 2)
+domain.steps.ConvertFormatStepSpec                                 est   1.024 ->   1.024  (measured 0.024 s, leg 1)
+domain.steps.PipelineStepEnumCoercionSpec                          est   1.010 ->   1.010  (measured 0.010 s, leg 0)
+domain.steps.PipelineStepKindRegistrySpec                          est   1.005 ->   1.005  (measured 0.005 s, leg 2)
+domain.steps.PipelineStepRequiredConfigSpec                        est   1.020 ->   1.020  (measured 0.020 s, leg 0)
+spark.SparkJobSubmitterSpec                                        est   8.163 ->   8.163  (measured 7.163 s, leg 2)
+spark.SparkJobSubmitterSubmitSpec                                  est  12.012 ->  12.012  (measured 11.012 s, leg 3)
+
+Notes: the two Spark suites moved the most (SparkJobSubmitterSpec 10.552 -> 8.163, SparkJobSubmitterSubmitSpec 8.577 -> 12.012, sum 19.1 -> 20.2 against the original 18.129 row); every other refreshed row is about 1.0 to 1.1 s.

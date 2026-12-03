@@ -10,7 +10,7 @@ import java.time.Instant
 import com.helio.domain.steps.SecondaryInput
 
 /** ADT-shape tests for the CS2c-3a PipelineStep trait (NOT sealed: the compiler does not check
- *  matches over it). Per-step behavior is exercised by [[InProcessPipelineEngineSpec]]; this
+ *  matches over it). Per-step behavior is exercised by the `InProcessPipelineEngine*Spec` family; this
  *  spec focuses on the shape itself: `kind` correctness, the `allSubtypes` /
  *  `PipelineStepKind.All` parity (the test that fails when a registered kind is missing from
  *  `allSubtypes`), and a runtime kind mapping for each listed subtype. */

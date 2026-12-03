@@ -16,7 +16,7 @@ import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, Future}
 
 /** Per-op engine behaviour: window, unpivot and join (split out of InProcessPipelineEngineSpec). */
-class InProcessPipelineEngineWindowJoinSpec extends AnyWordSpec with Matchers with HelioRouteTest  with InProcessPipelineEngineSpecSupport {
+class InProcessPipelineEngineWindowJoinSpec extends AnyWordSpec with Matchers with HelioRouteTest with InProcessPipelineEngineSpecSupport {
 
   "InProcessPipelineEngine" should {
 

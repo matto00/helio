@@ -12,7 +12,7 @@ import scala.concurrent.Await
 /** HEL-905 (P1.2): the tree-walk engine's own coverage -- parity for tail-free pipelines
  *  (AC1/design.md Decision 9), tail-from-parent-frame semantics (AC2/Decision 2), the Phase-1
  *  `InvalidGraph` pre-flight (AC/Decision 8), and the disabled-step in-place splice (Decision 7).
- *  Separate from the pre-existing 2600+ line `InProcessPipelineEngineSpec` (source-loading /
+ *  Separate from the pre-existing `InProcessPipelineEngine*Spec` family (source-loading /
  *  step-evaluation coverage) -- this file is scoped to the new tree-walk contract only. */
 class InProcessPipelineEngineTreeWalkSpec extends AnyWordSpec with Matchers with InProcessPipelineEngineTreeWalkSupport {
 
