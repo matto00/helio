@@ -1,0 +1,2 @@
+  ● SpineRunStatus stale stream (HEL-1643) › a stream that dropped before any event (sseStatus null) while the POST shows queued reads reconnecting
+Tests:       1 failed, 7 passed, 8 total

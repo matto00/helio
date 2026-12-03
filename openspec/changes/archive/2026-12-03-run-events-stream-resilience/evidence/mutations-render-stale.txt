@@ -1,0 +1,8 @@
+== mutation: no-marker
+Tests:       2 failed, 10 passed, 12 total
+== mutation: no-redux-wins
+Tests:       3 failed, 9 passed, 12 total
+== mutation: no-clear
+Tests:       3 failed, 9 passed, 12 total
+== mutation: level-triggered
+Tests:       1 failed, 11 passed, 12 total

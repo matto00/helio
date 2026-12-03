@@ -1,0 +1,3 @@
+end-socket: status 200
+end-socket: chunk "event: run-status\ndata: {}\n\n"
+end-socket: OBSERVED (client aborted) after 512 ms

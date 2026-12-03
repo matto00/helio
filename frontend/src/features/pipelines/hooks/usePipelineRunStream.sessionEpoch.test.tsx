@@ -24,6 +24,7 @@ function setup() {
       setSseActive,
       draftSaveInFlightRef: { current: false },
       refreshRunHistoryAfterRun,
+      runStatus: null,
     }),
   );
   const onTerminal = jest.mocked(usePipelineRunEvents).mock.calls[0][0].onTerminal!;

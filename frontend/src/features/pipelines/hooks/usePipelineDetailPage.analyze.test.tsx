@@ -362,10 +362,10 @@ describe("usePipelineDetailPage analyze dispatch / render count / run-completion
     expect(previewed.sort()).toEqual(["o1", "o2"]);
   });
 
-  // T4 (SSE path): a run already in flight when the page mounted finishes via the stream's
-  // terminal event; `onTerminal` previews every loaded Output (read through `allOutputsRef`).
+  // T4 (SSE path): a run whose terminal arrives only on the stream (its POST never settles: a settled POST
+  // closes the stream, HEL-1643 D5); `onTerminal` previews every loaded Output (read through `allOutputsRef`).
   it("T4 run completion (SSE onTerminal): a terminal event previews every loaded Output", async () => {
-    runMock.mockResolvedValue({ rowCount: 0, rows: [], stepRowCounts: {}, sourceRowCount: 0 });
+    runMock.mockReturnValue(new Promise(() => undefined));
     const originalFetch = global.fetch;
     const encoder = new TextEncoder();
     let enqueue: (c: Uint8Array) => void = () => undefined;

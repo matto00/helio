@@ -88,6 +88,7 @@ const pipelineHeaderNoopProps = {
     sseStatus: null,
     sseRowCount: null,
     sseErrorLog: null,
+    sseStale: false,
     runStatus: null,
     runError: null,
     runIsDry: null,

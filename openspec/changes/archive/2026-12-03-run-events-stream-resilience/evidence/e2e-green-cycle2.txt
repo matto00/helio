@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel1643-run-events-reconnect.spec.ts:21:5 › a dropped run-events stream shows 'reconnecting', a reconnect clears it, and the chip settles
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 passed (6.6s)

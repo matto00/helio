@@ -1,0 +1,100 @@
+// HEL-1643 repro probe. usage: node probe.mjs <setup|streams> ...
+import http from "node:http";
+import fs from "node:fs";
+
+const DEV = 7075;
+const BE = 9982;
+const STATE = "/home/matt/Development/helio/.concertino/scratch/HEL-1643/state.json";
+const CSRF = { "X-Helio-Requested-With": "1", "Content-Type": "application/json" };
+const t0 = Date.now();
+const ts = () => ((Date.now() - t0) / 1000).toFixed(1).padStart(6) + "s";
+const log = (...a) => console.log(ts(), ...a);
+
+function req(port, method, path, body, cookie) {
+  return new Promise((resolve, reject) => {
+    const r = http.request(
+      { port, host: port === DEV ? "localhost" : "127.0.0.1", method, path, headers: { ...CSRF, ...(cookie ? { Cookie: cookie } : {}) } },
+      (res) => {
+        let b = "";
+        res.on("data", (c) => (b += c));
+        res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body: b }));
+      },
+    );
+    r.on("error", reject);
+    if (body) r.write(JSON.stringify(body));
+    r.end();
+  });
+}
+
+async function setup() {
+  const email = `hel1643-${Date.now()}@example.com`;
+  const reg = await req(BE, "POST", "/api/auth/register", { email, password: "correcthorsebattery1", displayName: "HEL-1643" });
+  log("register", reg.status);
+  const cookie = (reg.headers["set-cookie"] ?? []).map((c) => c.split(";")[0]).join("; ");
+  const src = JSON.parse((await req(BE, "POST", "/api/data-sources", { name: "hel1643 src", type: "static", columns: [{ name: "amount", type: "integer" }], rows: [[10], [20], [30]] }, cookie)).body);
+  const pl = await req(BE, "POST", "/api/pipelines", { name: "hel1643 pipe", roots: [{ sourceId: src.id }] }, cookie);
+  log("pipeline", pl.status);
+  const pipeline = JSON.parse(pl.body);
+  fs.writeFileSync(STATE, JSON.stringify({ email, cookie, pipelineId: pipeline.id, sourceId: src.id }));
+  log("saved", email, pipeline.id);
+}
+
+// open a raw stream; resolves with a handle. Logs everything with a label.
+function open(label, port, st, onEnd) {
+  const info = { label, bytes: 0, done: false, lastData: Date.now() };
+  const r = http.get(
+    { port, host: port === DEV ? "localhost" : "127.0.0.1", path: `/api/pipelines/${st.pipelineId}/run-events`, headers: { Cookie: st.cookie, Accept: "text/event-stream" } },
+    (res) => {
+      log(label, "HEADERS", res.statusCode, res.headers["content-type"] ?? "", res.headers["transfer-encoding"] ?? "");
+      res.on("data", (c) => {
+        info.bytes += c.length;
+        info.lastData = Date.now();
+        log(label, "DATA", JSON.stringify(c.toString().slice(0, 160)));
+      });
+      res.on("end", () => { info.done = true; log(label, "END (clean)", "complete=" + res.complete); onEnd?.("end", res.statusCode); });
+      res.on("error", (e) => { info.done = true; log(label, "RES-ERROR", e.code ?? e.message); onEnd?.("error", res.statusCode); });
+      res.on("aborted", () => log(label, "ABORTED"));
+      res.on("close", () => { info.done = true; log(label, "CLOSE complete=" + res.complete); });
+      if (res.statusCode !== 200) res.on("data", () => {});
+    },
+  );
+  r.on("error", (e) => { info.done = true; log(label, "REQ-ERROR", e.code ?? e.message); onEnd?.("error", 0); });
+  info.req = r;
+  return info;
+}
+
+// fanout-like retrying client on the proxy path: 1s,2s,4s... cap 30s, logs each outcome.
+function retrying(label, port, st) {
+  let attempt = 0;
+  const go = () => {
+    const h = open(`${label}#${attempt}`, port, st, (kind, status) => {
+      const d = Math.min(30000, 1000 * 2 ** attempt);
+      attempt++;
+      log(label, `outcome=${kind} status=${status}; retry in ${d}ms`);
+      setTimeout(go, d);
+    });
+  };
+  go();
+}
+
+const [mode, ...rest] = process.argv.slice(2);
+if (mode === "setup") await setup();
+else if (mode === "streams") {
+  const st = JSON.parse(fs.readFileSync(STATE, "utf8"));
+  const holdSec = parseInt(rest[0] ?? "100");
+  const runAt = parseInt(rest[1] ?? "-1"); // seconds, -1 none
+  const retryProxy = rest[2] === "retry";
+  const proxy = open("PROXY ", DEV, st);
+  const direct = open("DIRECT", BE, st);
+  if (retryProxy) retrying("PROXY-RETRY", DEV, st);
+  if (runAt >= 0)
+    setTimeout(async () => {
+      const r = await req(BE, "POST", `/api/pipelines/${st.pipelineId}/run`, {}, st.cookie);
+      log("RUN POST", r.status, r.body.slice(0, 120));
+    }, runAt * 1000);
+  const tick = setInterval(() => {
+    const s = (i) => (i ? `${i.label.trim()}: done=${i.done} bytes=${i.bytes} idle=${((Date.now() - i.lastData) / 1000).toFixed(0)}s` : "");
+    log("STATUS", s(proxy), "|", s(direct));
+  }, 10000);
+  setTimeout(() => { clearInterval(tick); log("HOLD OVER, exiting"); process.exit(0); }, holdSec * 1000);
+}

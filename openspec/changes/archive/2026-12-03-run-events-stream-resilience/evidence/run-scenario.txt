@@ -1,0 +1,19 @@
+   0.0s PROXY  REQ-ERROR ECONNREFUSED
+   0.1s DIRECT HEADERS 200 text/event-stream; charset=UTF-8 chunked
+   5.1s DIRECT DATA "event: run-status\ndata: {\"status\":\"queued\",\"runId\":\"24b07675-df85-428f-99f3-d110694f1537\"}\n\n"
+   5.1s DIRECT DATA "event: run-status\ndata: {\"status\":\"running\",\"runId\":\"24b07675-df85-428f-99f3-d110694f1537\"}\n\n"
+   5.1s DIRECT DATA "event: run-status\ndata: {\"rowCount\":3,\"nodeKind\":\"root\",\"status\":\"node-progress\",\"nodeId\":\"e6870e7e-9d1e-4610-8b7f-522090465ceb\",\"runId\":\"24b07675-df85-428f-99f"
+   5.2s DIRECT DATA "event: run-status\ndata: {\"status\":\"succeeded\",\"rowCount\":3,\"runId\":\"24b07675-df85-428f-99f3-d110694f1537\"}\n\n"
+   5.2s DIRECT END (clean) complete=true
+   5.2s DIRECT CLOSE complete=true
+   5.2s RUN POST 200 {"blocked":false,"rowCount":3,"rows":[{"amount":10.0},{"amount":20.0},{"amount":30.0}],"rowsTruncated":false,"runId":"24
+  10.0s STATUS PROXY: done=true bytes=0 idle=10s | DIRECT: done=true bytes=471 idle=5s
+  20.0s STATUS PROXY: done=true bytes=0 idle=20s | DIRECT: done=true bytes=471 idle=15s
+  30.0s STATUS PROXY: done=true bytes=0 idle=30s | DIRECT: done=true bytes=471 idle=25s
+  40.0s STATUS PROXY: done=true bytes=0 idle=40s | DIRECT: done=true bytes=471 idle=35s
+  50.0s STATUS PROXY: done=true bytes=0 idle=50s | DIRECT: done=true bytes=471 idle=45s
+  60.0s STATUS PROXY: done=true bytes=0 idle=60s | DIRECT: done=true bytes=471 idle=55s
+  70.0s STATUS PROXY: done=true bytes=0 idle=70s | DIRECT: done=true bytes=471 idle=65s
+  80.0s STATUS PROXY: done=true bytes=0 idle=80s | DIRECT: done=true bytes=471 idle=75s
+  90.0s STATUS PROXY: done=true bytes=0 idle=90s | DIRECT: done=true bytes=471 idle=85s
+ 100.0s HOLD OVER, exiting

@@ -1,0 +1,13 @@
+Tests:       12 failed, 3 passed, 15 total
+  ● usePipelineRunEvents reconnect (HEL-1643) › a 401 from run-events is permanent: stale, no further attempt
+  ● usePipelineRunEvents reconnect (HEL-1643) › a 403 from run-events is permanent: stale, no further attempt
+  ● usePipelineRunEvents reconnect (HEL-1643) › a 404 from run-events is permanent: stale, no further attempt
+  ● usePipelineRunEvents reconnect (HEL-1643) › a reconnect whose run record is terminal applies it, fires onTerminal once and does not reopen the stream
+  ● usePipelineRunEvents reconnect (HEL-1643) › a stream that ends mid-run sets stale, keeps the status, and reconnects after the 1 s backoff
+  ● usePipelineRunEvents reconnect (HEL-1643) › a stream that fails mid-run sets stale, keeps the status, and reconnects after the 1 s backoff
+  ● usePipelineRunEvents reconnect (HEL-1643) › backs off 1 s then 2 s while the stream keeps failing, via the fanout's computeRetryDelayMs
+  ● usePipelineRunEvents reconnect (HEL-1643) › does not read a record when no run id was observed
+  ● usePipelineRunEvents reconnect (HEL-1643) › fires onTerminal exactly once when the stream and the record both report the terminal
+  ● usePipelineRunEvents reconnect (HEL-1643) › re-activation resets stale, the connection error and the previous run's fields
+  ● usePipelineRunEvents reconnect (HEL-1643) › reconciles the newest run id seen on the stream
+  ● usePipelineRunEvents reconnect (HEL-1643) › subscribes before it reconciles: a terminal published right after the record read is not lost

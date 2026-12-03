@@ -1,0 +1,5 @@
+  ● abortOnUpstreamDrop (HEL-1643) › leaves the response alone when the upstream finished normally
+Tests:       1 failed, 2 passed, 3 total
+  ● abortOnUpstreamDrop (HEL-1643) › destroys the browser-side response when the upstream closes before the response completed
+Tests:       1 failed, 2 passed, 3 total
+destroy: HANG (no end, no error, no abort within 6000 ms) after 6000 ms
