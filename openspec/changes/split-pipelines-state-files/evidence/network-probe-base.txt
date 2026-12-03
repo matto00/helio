@@ -1,0 +1,6 @@
+# Network probe at base (D4). Base files allowlisted in test/networkGuard.ts NETWORK_ALLOWLIST:
+#   PipelineDetailPage.test.tsx (HEL-1579), PipelineDetailPage.draftCreate.test.tsx (HEL-1579).
+# Full base jest (jest-titles-base.txt) is green: 11264 passed, so each of the two base files made >= 1 request
+# (the guard fails an allowlisted file in afterAll with zero requests, and fails a non-allowlisted file on any request).
+# Per-part split is decided empirically at head: a part of an allowlisted original that fails with
+# "made no network request" gets no entry; one that fails "Unmocked network request" gets one. Results recorded in allowed-diffs.txt.

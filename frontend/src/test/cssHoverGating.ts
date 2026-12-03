@@ -92,10 +92,14 @@ export function mixedGatedRules(files: FileRules[]): string[] {
   return out;
 }
 
-/** The pipeline page's nine stylesheets (HEL-1668), paths relative to `frontend/src/`. Its guard reads these and the
+/** The pipeline page's twelve stylesheets (HEL-1668; `PipelineDetailPage.css` is an import-only entry over three parts,
+ *  HEL-1966), paths relative to `frontend/src/`. Its guard reads these and the
  *  feature-wide guard (HEL-1735) excludes them, so the three guards partition every stylesheet with no gap. */
 export const PIPELINE_GUARDED_FILES = [
   "features/pipelines/ui/PipelineDetailPage.css",
+  "features/pipelines/ui/PipelineDetailPage.base.css",
+  "features/pipelines/ui/PipelineDetailPage.stepConfigs.css",
+  "features/pipelines/ui/PipelineDetailPage.stepConfigsMore.css",
   "features/pipelines/ui/StepCardFocused.css",
   "features/pipelines/ui/OutputSchemaDisclosure.css",
   "features/pipelines/ui/mobile/PipelineMobile.css",

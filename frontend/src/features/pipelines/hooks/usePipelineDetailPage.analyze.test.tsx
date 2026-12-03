@@ -5,8 +5,8 @@
 //  - T2: when the debounced re-analyze effect dispatches `analyzePipeline` (and when it must not).
 //  - T3: how many times the host renders for an open plus one edit (guards "no extra render").
 //  - T4: a finished run (HTTP path and SSE `onTerminal` path) refreshes every loaded Output's preview.
-// Cases already pinned elsewhere are cited, not duplicated: F-105 open-with-persisted-steps and the
-// stuck-guard watchdog live in `ui/PipelineDetailPage.test.tsx`.
+// Cases already pinned elsewhere are cited, not duplicated: F-105 open-with-persisted-steps lives in
+// `ui/PipelineDetailPage.test.tsx`, the stuck-guard watchdog in `ui/PipelineDetailPage.analyzeSuppression.test.tsx`.
 
 import { act, renderHook } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -360,48 +360,5 @@ describe("usePipelineDetailPage analyze dispatch / render count / run-completion
     });
     const previewed = jest.mocked(previewOutputs).mock.calls.map((c) => c[1]);
     expect(previewed.sort()).toEqual(["o1", "o2"]);
-  });
-
-  // T4 (SSE path): a run whose terminal arrives only on the stream (its POST never settles: a settled POST
-  // closes the stream, HEL-1643 D5); `onTerminal` previews every loaded Output (read through `allOutputsRef`).
-  it("T4 run completion (SSE onTerminal): a terminal event previews every loaded Output", async () => {
-    runMock.mockReturnValue(new Promise(() => undefined));
-    const originalFetch = global.fetch;
-    const encoder = new TextEncoder();
-    let enqueue: (c: Uint8Array) => void = () => undefined;
-    const stream = new ReadableStream<Uint8Array>({
-      start(ctrl) {
-        enqueue = (c) => ctrl.enqueue(c);
-      },
-    });
-    global.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      headers: { get: () => "text/event-stream" },
-      body: stream,
-    } as unknown as Response);
-    try {
-      jest.useRealTimers();
-      const { result } = renderPage({ preloadSteps: true });
-      await act(async () => {
-        await new Promise((r) => setTimeout(r, 50));
-      });
-      expect(result.current.allOutputs).toHaveLength(2);
-      await act(async () => {
-        void result.current.handleRunPipeline();
-        await new Promise((r) => setTimeout(r, 50));
-      });
-      jest.mocked(previewOutputs).mockClear();
-      await act(async () => {
-        enqueue(
-          encoder.encode(`event: run-status\ndata: ${JSON.stringify({ status: "succeeded" })}\n\n`),
-        );
-        await new Promise((r) => setTimeout(r, 100));
-      });
-      const previewed = jest.mocked(previewOutputs).mock.calls.map((c) => c[1]);
-      expect(previewed.sort()).toEqual(expect.arrayContaining(["o1", "o2"]));
-    } finally {
-      global.fetch = originalFetch;
-    }
   });
 });

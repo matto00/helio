@@ -1,0 +1,257 @@
+.pipeline-detail-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.pipeline-detail-page__river {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+}
+
+.pipeline-detail-page__river-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* skeptic-final-1.md non-blocking note — `PipelineDetailSkeleton` reuses this
+ * shared wrapper, but its three ribbon placeholders have no border/divider of
+ * their own (unlike each real ribbon's `.pipeline-detail-page__step-section`),
+ * so the real class's `gap: 0` fused them into one undifferentiated block
+ * instead of reading as three steps. Scoped to the skeleton only via an
+ * additional modifier class — the real river's `gap: 0` (which real adjacent
+ * step-sections may rely on for a touching/connected look) is untouched. */
+.pipeline-detail-page__river-inner--skeleton {
+  gap: var(--space-2);
+}
+
+/* The page-level loading skeleton's header band: the pipeline name and the status line. */
+.pipeline-detail-page__skeleton-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--app-border-subtle);
+}
+
+.pipeline-detail-page__ribbon {
+  width: 100%;
+  height: 50px;
+  display: block;
+}
+
+.pipeline-detail-page__step-card-move-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+/* The "Move output field up/down" buttons of the AI step's output-schema table sit in the focused editor, a
+   `--app-surface` card: the hover rung is soft in light, strong in dark (HEL-866, DESIGN.md §3). */
+@media (hover: hover) {
+  .pipeline-detail-page__step-card-move-btn:hover:not(:disabled) {
+    background: var(--app-surface-soft);
+    color: var(--app-text);
+  }
+}
+
+@media (hover: hover) {
+  :root[data-theme="dark"] .pipeline-detail-page__step-card-move-btn:hover:not(:disabled) {
+    background: var(--app-surface-strong);
+  }
+}
+
+/* HEL-706 — `isDuplicating` disables this button while its own duplicate
+   request is in flight; matches the pre-existing `move-btn:disabled` rule
+   above (same group, same HEL-866 reasoning) so the pending state reads as
+   genuinely inert instead of visually identical to enabled. */
+.pipeline-detail-page__step-card-move-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pipeline-detail-page__step-card-desc {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.pipeline-detail-page__step-card-diff {
+  display: flex;
+  flex-wrap: wrap;
+  /* HEL-830: 6px -> 4px, dense diff-chip cluster */
+  gap: var(--space-1);
+}
+
+.pipeline-detail-page__step-card-diff-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  /* HEL-830: 7px -> 8px, matches sibling chip/badge recipe */
+  padding: 2px var(--space-2);
+  border-radius: var(--app-radius-sm);
+}
+
+.pipeline-detail-page__step-card-diff-chip--added {
+  background: var(--app-accent-surface);
+  color: var(--app-accent-text);
+  border: 1px solid var(--app-accent-mid);
+}
+
+.pipeline-detail-page__step-card-diff-chip--removed {
+  text-decoration: line-through;
+  background: var(--app-error-surface);
+  color: var(--app-error);
+  border: 1px solid color-mix(in srgb, var(--app-error) 35%, transparent);
+}
+
+.pipeline-detail-page__step-card-diff-chip--changed {
+  background: var(--app-accent-dim);
+  color: var(--app-accent-text);
+  border: 1px solid var(--app-accent-mid);
+}
+
+.pipeline-detail-page__step-card-diff-chip--renamed {
+  background: var(--app-warning-surface);
+  color: var(--app-warning);
+  border: 1px solid color-mix(in srgb, var(--app-warning) 35%, transparent);
+}
+
+.pipeline-detail-page__footer-schema {
+  display: flex;
+  align-items: center;
+  /* HEL-830: 5px -> 4px, dense inline chip cluster */
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.pipeline-detail-page__footer-schema-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  /* HEL-830: 6px -> 8px, chip/badge padding reads compressed at 4px */
+  padding: 1px var(--space-2);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-soft);
+  color: var(--app-text-muted);
+  border: 1px solid var(--app-border-subtle);
+}
+
+/* Step-config primitive inputs/selects now use the shared ui-input /
+ * ui-select__trigger classes (see ui/inputs.css). The only thing scoped to
+ * this page is the checkbox accent so it tracks the user's accent. */
+.pipeline-detail-page input[type="checkbox"],
+.pipeline-detail-page input[type="radio"] {
+  accent-color: var(--app-accent);
+}
+
+/* Step-config row layout: stack label above input, full-width inputs.
+ * Without this, the raw <label>/<input> pairs flow inline and the inputs
+ * shrink to content width, producing the cramped "pill" look. */
+.pipeline-detail-page__compute-config,
+.pipeline-detail-page__limit-config,
+.pipeline-detail-page__splittext-config,
+/* HEL-1109: the three new step cards reuse the same field-stack rhythm as
+ * every existing config -- no new layout primitive. */
+.pipeline-detail-page__convertformat-config,
+.pipeline-detail-page__analyzewithai-config,
+.pipeline-detail-page__generatetext-config {
+  display: flex;
+  flex-direction: column;
+  /* HEL-830: 10px -> 8px, dense field-stack gap */
+  gap: var(--space-2);
+}
+
+.pipeline-detail-page__compute-field,
+.pipeline-detail-page__limit-config-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pipeline-detail-page__compute-label,
+.pipeline-detail-page__limit-config-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--app-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pipeline-detail-page__compute-fields-hint {
+  display: flex;
+  flex-wrap: wrap;
+  /* HEL-830: 6px -> 4px, dense hint-chip cluster */
+  gap: var(--space-1);
+  align-items: center;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+/* ── Step config: Write to source (upsertsource, HEL-1102) ──────────────── */
+.pipeline-detail-page__upsertsource-config {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pipeline-detail-page__upsertsource-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pipeline-detail-page__upsertsource-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.pipeline-detail-page__upsertsource-radio-option--disabled {
+  color: var(--app-text-muted);
+  cursor: not-allowed;
+}
+
+.pipeline-detail-page__upsertsource-radio-note {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.pipeline-detail-page__compute-fields-hint-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pipeline-detail-page__compute-fields-hint-item {
+  /* HEL-830: 6px -> 8px, chip/badge padding reads compressed at 4px */
+  padding: 1px var(--space-2);
+  /* HEL-442 D2: sub-scale, below the 6px floor — a deliberate LEAVE. This is
+   * a micro-badge with 1px vertical padding; --app-radius-sm (6px) would be
+   * a visibly rounder pill shape than the compact chip this is meant to be. */
+  border-radius: 4px;
+  background: var(--app-surface-soft);
+  color: var(--app-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+}

@@ -1,0 +1,528 @@
+## state/stepNarrowing.ts
+AnalyzeWithAiConfigValue type
+ConvertFormatConfigValue type
+DEFAULT_STEP_ICON value
+DraftFallbackAnalyzeEntry type
+GenerateTextConfigValue type
+MAX_OUTPUT_SCHEMA_ENTRIES value
+OP_TYPES value
+OUTPUT_SCHEMA_FIELD_TYPES value
+STEP_ICONS value
+SUPPORTED_CONVERT_FORMAT_PAIRS value
+aggregateConfigOf value
+analyzeWithAiConfigOf value
+assertConfigOf value
+castsOf value
+chunkByTokenCountConfigOf value
+computeConfigOf value
+convertFormatConfigOf value
+dateBucketConfigOf value
+dedupeConfigOf value
+defaultConfigFor value
+extractHeadingsConfigOf value
+fillNullConfigOf value
+filterConfigOf value
+generateTextConfigOf value
+isAiStepKind value
+isCompleteAiStepConfig value
+isTempStepId value
+isUnconfiguredUpsertTarget value
+isUnsupportedOpType value
+joinConfigOf value
+limitCountOf value
+lookupConfigOf value
+makeStep value
+pipelineStepToStep value
+pivotConfigOf value
+renamesOf value
+requiresCompleteConfigForCreate value
+resolveDraftFallbackSchema value
+selectedFieldsOf value
+sortConfigOf value
+splitTextConfigOf value
+stringOpsConfigOf value
+unionConfigOf value
+unpivotConfigOf value
+unsupportedOpType value
+upsertSourceConfigOf value
+windowConfigOf value
+# importers (35)
+frontend/src/features/panels/provenance/provenanceLabels.ts
+frontend/src/features/pipelines/hooks/draftSaveRequest.ts
+frontend/src/features/pipelines/hooks/stepCardOpHandlers.ts
+frontend/src/features/pipelines/hooks/stepCardStateTypes.ts
+frontend/src/features/pipelines/hooks/usePipelineAnalyzeLookups.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftAdopt.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftCreate.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftRouting.ts
+frontend/src/features/pipelines/hooks/usePipelineLaneStepCreation.ts
+frontend/src/features/pipelines/hooks/usePipelineRootAndToggleActions.ts
+frontend/src/features/pipelines/hooks/usePipelineStepCreation.ts
+frontend/src/features/pipelines/hooks/usePipelineStepMutations.ts
+frontend/src/features/pipelines/hooks/usePipelineStepStructure.ts
+frontend/src/features/pipelines/hooks/usePipelineStepsSeed.ts
+frontend/src/features/pipelines/hooks/useStepCardEditorState.ts
+frontend/src/features/pipelines/hooks/useStepCardPersist.ts
+frontend/src/features/pipelines/hooks/useStepCardState.characterization.fixtures.ts
+frontend/src/features/pipelines/state/applyCreatedStep.ts
+frontend/src/features/pipelines/state/draftEvaluation.ts
+frontend/src/features/pipelines/state/draftNodeSchema.ts
+frontend/src/features/pipelines/state/draftOps.ts
+frontend/src/features/pipelines/state/insertAnchor.ts
+frontend/src/features/pipelines/ui/StepCardFocused.tsx
+frontend/src/features/pipelines/ui/StepOpEditor.tsx
+frontend/src/features/pipelines/ui/StepPalette.tsx
+frontend/src/features/pipelines/ui/mobile/MobilePipelineHeader.tsx
+frontend/src/features/pipelines/ui/outputEditor/outputSheetDraft.ts
+frontend/src/features/pipelines/ui/spine/PipelineSpine.tsx
+frontend/src/features/pipelines/ui/spine/SpineStepRow.tsx
+frontend/src/features/pipelines/ui/spine/StepPreviewTable.tsx
+frontend/src/features/pipelines/ui/spine/useSpineStepActions.tsx
+frontend/src/features/pipelines/ui/stepConfigs/AnalyzeWithAiConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/ConvertFormatConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/UpsertSourceConfig.tsx
+frontend/src/features/pipelines/utils/proposalLaneGraph.ts
+## types/pipelineStep.ts
+AggregateAnalyzeStep type
+AggregateConfig type
+AggregateField type
+AggregateStep type
+Aggregation type
+AnalyzeStepResult type
+AnalyzeWarning type
+AnalyzeWarningCode type
+AnalyzeWithAiAnalyzeStep type
+AnalyzeWithAiConfig type
+AnalyzeWithAiStep type
+AssertAnalyzeStep type
+AssertConfig type
+AssertRule type
+AssertStep type
+AssertionFailureDetail type
+AssertionSummary type
+CastAnalyzeStep type
+CastConfig type
+CastStep type
+ChunkByTokenCountAnalyzeStep type
+ChunkByTokenCountConfig type
+ChunkByTokenCountStep type
+ComputeAnalyzeStep type
+ComputeConfig type
+ComputeStep type
+ConciseAnalyzeNode type
+ConvertFormatAnalyzeStep type
+ConvertFormatConfig type
+ConvertFormatFrom type
+ConvertFormatStep type
+ConvertFormatTo type
+CostReason type
+CostVerdict type
+DateBucketAnalyzeStep type
+DateBucketConfig type
+DateBucketStep type
+DedupeAnalyzeStep type
+DedupeConfig type
+DedupeStep type
+ExtractHeadingsAnalyzeStep type
+ExtractHeadingsConfig type
+ExtractHeadingsStep type
+FillNullAnalyzeStep type
+FillNullConfig type
+FillNullStep type
+FillNullStrategy type
+FilterAnalyzeStep type
+FilterCondition type
+FilterConfig type
+FilterStep type
+GenerateTextAnalyzeStep type
+GenerateTextConfig type
+GenerateTextStep type
+GrantRole type
+GroupByAnalyzeStep type
+GroupByConfig type
+GroupByStep type
+JoinAnalyzeStep type
+JoinConfig type
+JoinStep type
+LimitAnalyzeStep type
+LimitConfig type
+LimitStep type
+LookupAnalyzeStep type
+LookupConfig type
+LookupStep type
+OutputSchemaField type
+OutputSchemaFieldType type
+PagingStopReason type
+PagingStopRecord type
+PermissionGrant type
+Pipeline type
+PipelineAnalyzeResponse type
+PipelineCallerRole type
+PipelineRoot type
+PipelineRunRecord type
+PipelineStep type
+PipelineStepConfig type
+PipelineStepKind type
+PipelineSummary type
+PivotAnalyzeStep type
+PivotConfig type
+PivotStep type
+RemovePipelineRootResponse type
+RenameAnalyzeStep type
+RenameConfig type
+RenameStep type
+RootSourceSchema type
+RunStatus type
+RunStatusResponse type
+RunTruncationRecord type
+SchemaField type
+SecondaryInput type
+SelectAnalyzeStep type
+SelectConfig type
+SelectStep type
+SortAnalyzeStep type
+SortConfig type
+SortKey type
+SortStep type
+SplitTextAnalyzeStep type
+SplitTextConfig type
+SplitTextStep type
+StringOpsAnalyzeStep type
+StringOpsConfig type
+StringOpsOperation type
+StringOpsStep type
+TRIGGER_SOURCES value
+TriggerSource type
+TruncatedReadRecord type
+UnionAnalyzeStep type
+UnionConfig type
+UnionMode type
+UnionStep type
+UnpivotAnalyzeStep type
+UnpivotConfig type
+UnpivotStep type
+UpsertMode type
+UpsertSourceAnalyzeStep type
+UpsertSourceConfig type
+UpsertSourceStep type
+UpsertTarget type
+WindowAnalyzeStep type
+WindowConfig type
+WindowFunction type
+WindowStep type
+# importers (100)
+frontend/src/features/panels/hooks/useDashboardMeta.ts
+frontend/src/features/panels/state/dashboardMeta.ts
+frontend/src/features/pipelines/hooks/draftSaveRequest.ts
+frontend/src/features/pipelines/hooks/useAnalyzePipeline.ts
+frontend/src/features/pipelines/hooks/useDraftNodeCapabilities.ts
+frontend/src/features/pipelines/hooks/useLiveSampleState.ts
+frontend/src/features/pipelines/hooks/usePipelineAnalyzeLookups.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailAnalyze.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailPage.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailSaveWiring.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailStepActions.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailUiState.ts
+frontend/src/features/pipelines/hooks/usePipelineDirtyAndOwner.ts
+frontend/src/features/pipelines/hooks/usePipelineDraft.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftAdopt.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftCreate.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftFrames.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftPresentation.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftRouting.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftSave.ts
+frontend/src/features/pipelines/hooks/usePipelineLaneStepCreation.ts
+frontend/src/features/pipelines/hooks/usePipelinePageLoad.ts
+frontend/src/features/pipelines/hooks/usePipelineRunRole.ts
+frontend/src/features/pipelines/hooks/usePipelineRunStream.ts
+frontend/src/features/pipelines/hooks/usePipelineShapeInstantiation.ts
+frontend/src/features/pipelines/hooks/usePipelineStepCreation.ts
+frontend/src/features/pipelines/hooks/usePipelineStepMutations.ts
+frontend/src/features/pipelines/hooks/usePipelineStepStructure.ts
+frontend/src/features/pipelines/hooks/usePipelineStepsSeed.ts
+frontend/src/features/pipelines/hooks/useRunHistory.ts
+frontend/src/features/pipelines/hooks/useStepCardPersist.ts
+frontend/src/features/pipelines/hooks/useStepCardState.ts
+frontend/src/features/pipelines/services/denyReasonCopy.ts
+frontend/src/features/pipelines/services/draftSaveService.ts
+frontend/src/features/pipelines/services/pipelineRunRecordService.ts
+frontend/src/features/pipelines/services/pipelineService.ts
+frontend/src/features/pipelines/state/applyCreatedStep.ts
+frontend/src/features/pipelines/state/draftColumnOrder.ts
+frontend/src/features/pipelines/state/draftEvaluation.ts
+frontend/src/features/pipelines/state/draftNodeSchema.ts
+frontend/src/features/pipelines/state/draftOps.ts
+frontend/src/features/pipelines/state/draftRoots.ts
+frontend/src/features/pipelines/state/draftSchemaFields.ts
+frontend/src/features/pipelines/state/draftSelection.ts
+frontend/src/features/pipelines/state/laneLayout.ts
+frontend/src/features/pipelines/state/pipelineDraft.ts
+frontend/src/features/pipelines/state/pipelinesSlice.ts
+frontend/src/features/pipelines/state/pipelinesState.ts
+frontend/src/features/pipelines/state/pipelinesThunks.ts
+frontend/src/features/pipelines/state/schemaDiff.ts
+frontend/src/features/pipelines/state/stepNarrowing.ts
+frontend/src/features/pipelines/state/summarizeStepConfig.ts
+frontend/src/features/pipelines/types/draftSave.ts
+frontend/src/features/pipelines/types/pipelineProposal.ts
+frontend/src/features/pipelines/types/pipelineShape.ts
+frontend/src/features/pipelines/types/step.ts
+frontend/src/features/pipelines/ui/OutputSchemaDisclosure.tsx
+frontend/src/features/pipelines/ui/PipelineListTable.tsx
+frontend/src/features/pipelines/ui/PipelineShareDialog.tsx
+frontend/src/features/pipelines/ui/PipelinesPage.tsx
+frontend/src/features/pipelines/ui/RunHistoryModal.tsx
+frontend/src/features/pipelines/ui/StepCardWarnings.tsx
+frontend/src/features/pipelines/ui/StepOpEditor.tsx
+frontend/src/features/pipelines/ui/StepSchemaDiffChips.tsx
+frontend/src/features/pipelines/ui/mobile/MobilePreviewTab.tsx
+frontend/src/features/pipelines/ui/outputEditor/OutputEditorSheet.tsx
+frontend/src/features/pipelines/ui/outputEditor/buildOutputConfig.ts
+frontend/src/features/pipelines/ui/outputEditor/outputSheetDraft.ts
+frontend/src/features/pipelines/ui/pipelineSpineTestKit.tsx
+frontend/src/features/pipelines/ui/proposalReview/PipelineProposalSummary.tsx
+frontend/src/features/pipelines/ui/spine/PipelineSpine.tsx
+frontend/src/features/pipelines/ui/spine/SpineSourceCard.tsx
+frontend/src/features/pipelines/ui/spine/SpineStatusStrip.tsx
+frontend/src/features/pipelines/ui/spine/StepPreviewTable.tsx
+frontend/src/features/pipelines/ui/spine/useSpineStepActions.tsx
+frontend/src/features/pipelines/ui/stepCardTypes.ts
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/AnalyzeWithAiConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/AssertConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/ChunkByTokenCountConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/ConvertFormatConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/ExtractHeadingsConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/FilterConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/GenerateTextConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/JoinConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/LookupConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/PivotConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/SecondaryInputPicker.tsx
+frontend/src/features/pipelines/ui/stepConfigs/SplitTextConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/StringOpsConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/UnionConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/UnpivotConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/UpsertSourceConfig.tsx
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.tsx
+frontend/src/features/pipelines/utils/proposalLaneGraph.ts
+frontend/src/features/pipelines/utils/triggerSourceLabel.ts
+frontend/src/features/sources/hooks/useSourceSampleAccess.ts
+frontend/src/features/sources/state/sourceSamplesSlice.ts
+frontend/src/features/sources/types/dataSource.ts
+frontend/src/test/renderWithStore.tsx
+## hooks/useStepCardState.characterization.fixtures.ts
+ALL_CASES value
+EMIT_CASES value
+EXPECTED_KEYS value
+HANDLER_CASES value
+HandlerCase type
+RESYNC_ROWS value
+ResyncRow type
+SECONDARY value
+# importers (0)
+## state/outputsSlice.ts
+AsyncStatus type
+EMPTY_OUTPUTS value
+OutputsState type
+createOutput value
+deleteOutput value
+fetchAllOutputs value
+fetchNodeCapabilities value
+fetchOutputs value
+outputsReducer value
+outputsReplaced value
+previewOutput value
+previewUnsavedOutputStep value
+resetRunScopedState value
+selectAllOutputs value
+selectAllOutputsStatus value
+selectNodeCapabilities value
+selectOutputPreview value
+selectOutputsByStepId value
+selectOutputsForPipeline value
+selectOutputsForStep value
+selectPreviewRowCountByOutputId value
+selectUnsavedStepPreview value
+updateOutput value
+# importers (19)
+frontend/src/features/ask/hooks/useAskPin.ts
+frontend/src/features/commandPalette/useResourceIndexing.ts
+frontend/src/features/dashboards/tabs/warm/warmListeners.ts
+frontend/src/features/pipelines/hooks/useOutputImmediateActions.ts
+frontend/src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailPage.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftAdopt.ts
+frontend/src/features/pipelines/hooks/usePipelineOutputSheets.ts
+frontend/src/features/pipelines/hooks/usePipelinePageLoad.ts
+frontend/src/features/pipelines/hooks/usePipelinePreviewCache.ts
+frontend/src/features/pipelines/hooks/usePipelineRunAndSaveActions.ts
+frontend/src/features/pipelines/hooks/usePipelineRunStream.ts
+frontend/src/features/pipelines/hooks/usePipelineStepStructure.ts
+frontend/src/features/pipelines/ui/outputEditor/useInsightEditorState.ts
+frontend/src/features/pipelines/ui/outputEditor/useOutputSheetNode.ts
+frontend/src/features/pipelines/ui/pipelineSpineTestKit.tsx
+frontend/src/store/store.ts
+frontend/src/test/conditionalFormatsEditorHarness.tsx
+frontend/src/test/renderWithStore.tsx
+## services/pipelineService.ts
+CreatePipelinePayload type
+CreatedPipelineStep type
+RunResult type
+StepPreviewResponse type
+addPipelineRoot value
+analyzePipeline value
+createPipeline value
+createPipelineStep value
+deletePipeline value
+deletePipelineSchedule value
+deletePipelineStep value
+duplicatePipelineStep value
+expandPipelineShape value
+fetchPipelines value
+fetchRunHistory value
+fetchRunStatus value
+fetchStepPreview value
+getPipelineById value
+getPipelineSchedule value
+getPipelineShapeCatalog value
+getPipelineStepCatalog value
+getPipelineSteps value
+getPipelines value
+grantPipelinePermission value
+listPipelinePermissions value
+normalizeRunRecord value
+putPipelineSchedule value
+removePipelineRoot value
+reorderPipelineSteps value
+revokePipelinePermission value
+runPipeline value
+updatePipeline value
+updatePipelineStep value
+updatePipelineStepEnabled value
+# importers (19)
+frontend/src/features/panels/hooks/useDashboardMeta.ts
+frontend/src/features/panels/insight/usePipelineOwnership.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftCreate.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftPresentation.ts
+frontend/src/features/pipelines/hooks/usePipelineLaneStepCreation.ts
+frontend/src/features/pipelines/hooks/usePipelineRootAndToggleActions.ts
+frontend/src/features/pipelines/hooks/usePipelineShapeInstantiation.ts
+frontend/src/features/pipelines/hooks/usePipelineStepCreation.ts
+frontend/src/features/pipelines/hooks/usePipelineStepMutations.ts
+frontend/src/features/pipelines/hooks/usePipelineStepStructure.ts
+frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts
+frontend/src/features/pipelines/services/pipelineRunRecordService.ts
+frontend/src/features/pipelines/services/runToUpdate.ts
+frontend/src/features/pipelines/state/pipelineScheduleThunks.ts
+frontend/src/features/pipelines/state/pipelinesThunks.ts
+frontend/src/features/pipelines/ui/PipelineShareDialog.tsx
+frontend/src/features/pipelines/ui/StepPalette.tsx
+frontend/src/features/pipelines/ui/shapes/ShapePickerModal.tsx
+frontend/src/features/pipelines/ui/spine/StepPreviewTable.tsx
+## state/pipelineDraft.ts
+DraftOverlay type
+EMPTY_OVERLAY value
+applyOverlay value
+baseSignature value
+definitionMatchesBase value
+deleteStep value
+hasDraft value
+isOverlayEmpty value
+jsonEqual value
+normalizeOutputForCompare value
+normalizeStepForCompare value
+outputsOnRemovedSteps value
+outputsSignature value
+overlayHasOutputChange value
+pruneOverlay value
+rebaseOverlay value
+removalOf value
+removedStepIds value
+replayOverlay value
+toDraftOutputs value
+toDraftSteps value
+withConfig value
+withDeleted value
+withEnabled value
+withOp value
+withOps value
+withOutputEdit value
+withRootAdd value
+withRootRemove value
+# importers (5)
+frontend/src/features/pipelines/hooks/draftSaveRequest.ts
+frontend/src/features/pipelines/hooks/usePipelineDraft.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftSave.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftUndo.ts
+frontend/src/features/pipelines/state/keptDraft.ts
+## hooks/usePipelineDraft.ts
+DRAFT_BLOCK_REASON value :: "Save or discard your draft first"
+OutputsStatus type :: any
+PipelineDraft type :: any
+usePipelineDraft value :: ({ baseSteps, baseStepsRef, baseOutputs, outputsStatus, pipelineId, ready, editable, }: { baseSteps: Step[]; baseStepsRef: MutableRefObject<Step[]>; baseOutputs: Output[]; outputsStatus: OutputsStatus; pipelineId?: string | undefined; ready: boolean; editable: boolean; }) => { ...; }
+# importers (8)
+frontend/src/features/pipelines/hooks/usePipelineDetailAnalyze.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailPage.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailSaveWiring.ts
+frontend/src/features/pipelines/hooks/usePipelineDetailStepActions.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftRouting.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftSave.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftSettle.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftUndo.ts
+## state/pipelinesSlice.ts
+FetchRunHistoryArg type
+PipelinesState type
+analyzePipeline value
+applyPipelineProposal value
+clearRunState value
+createPipeline value
+deletePipeline value
+deletePipelineSchedule value
+draftSaveRunPending value
+draftSaveRunSettled value
+fetchPipelineById value
+fetchPipelineRunHistory value
+fetchPipelineSchedule value
+fetchPipelineSteps value
+fetchPipelines value
+pipelineRootsReplaced value
+pipelineStepsReplaced value
+pipelinesReducer value
+savePipelineSchedule value
+setCreatePipelineModalOpen value
+setRunStatus value
+submitPipelineRun value
+updatePipeline value
+# importers (31)
+frontend/src/app/App.tsx
+frontend/src/app/shell/ScheduledContextList.tsx
+frontend/src/features/commandPalette/useResourceIndexing.ts
+frontend/src/features/dashboards/tabs/warm/warmListeners.ts
+frontend/src/features/onboarding/hooks/useOnboardingHost.ts
+frontend/src/features/onboarding/ui/OnboardingChecklist.tsx
+frontend/src/features/panels/hooks/useOutputPickerData.ts
+frontend/src/features/pipelines/hooks/useAnalyzePipeline.ts
+frontend/src/features/pipelines/hooks/useCreatePipelineAction.tsx
+frontend/src/features/pipelines/hooks/usePipelineAnalyzeDeferWatchdog.ts
+frontend/src/features/pipelines/hooks/usePipelineClearRunOnLeave.ts
+frontend/src/features/pipelines/hooks/usePipelineDebouncedAnalyze.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftAdopt.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftSave.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftSettle.ts
+frontend/src/features/pipelines/hooks/usePipelineDraftUndo.ts
+frontend/src/features/pipelines/hooks/usePipelinePageLoad.ts
+frontend/src/features/pipelines/hooks/usePipelineRootAndToggleActions.ts
+frontend/src/features/pipelines/hooks/usePipelineRunAndSaveActions.ts
+frontend/src/features/pipelines/hooks/usePipelineSourceScheduleActions.ts
+frontend/src/features/pipelines/hooks/usePipelineStepStructure.ts
+frontend/src/features/pipelines/hooks/useRunHistory.ts
+frontend/src/features/pipelines/state/outputsSlice.ts
+frontend/src/features/pipelines/ui/CreatePipelineModal.tsx
+frontend/src/features/pipelines/ui/PipelinesPage.tsx
+frontend/src/features/pipelines/ui/pipelineSpineTestKit.tsx
+frontend/src/features/pipelines/ui/proposalReview/PipelineProposalReviewPage.tsx
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.tsx
+frontend/src/features/toasts/state/toastListeners.ts
+frontend/src/store/store.ts
+frontend/src/test/renderWithStore.tsx

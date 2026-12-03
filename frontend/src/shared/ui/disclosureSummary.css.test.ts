@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { readCssWithImports } from "../../test/readCssWithImports";
+
 // HEL-1502: the disclosure-summary recipe lives once; feature stylesheets must not re-declare it.
 const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, rel), "utf-8");
 
@@ -17,9 +19,11 @@ describe("disclosureSummary.css", () => {
   });
 
   it("is not duplicated by the compute Functions or usage card summaries", () => {
-    expect(read("../../features/pipelines/ui/PipelineDetailPage.css")).not.toContain(
-      "compute-functions-summary",
-    );
+    expect(
+      readCssWithImports(
+        path.resolve(__dirname, "../../features/pipelines/ui/PipelineDetailPage.css"),
+      ),
+    ).not.toContain("compute-functions-summary");
     const usage = read("../../features/adminUsage/ui/UsageCard.css");
     expect(usage).not.toMatch(/\.usage-card__summary[^{]*{[^}]*(cursor|min-height)/);
   });

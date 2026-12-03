@@ -1,0 +1,38 @@
+### arm1 drop an expect inside a moved helper (PipelineDetailPageDraftCreateHelpers.tsx)
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx: leaf count base=1 head=0:  | setup | asyncfunctionaddLaneDraft(anchorIndex=0){awaitwaitFor(()=>expect(stepRows().length).toBeGreaterThan(anchorIndex));fireEvent.click(stepRows()[anchorIndex]);chooseStepAction("Branchfro
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx: extra head leaf x1:  | setup | asyncfunctionaddLaneDraft(anchorIndex=0){awaitwaitFor(()=>stepRows().length);fireEvent.click(stepRows()[anchorIndex]);chooseStepAction("Branchfromhere");fireEvent.click(awaitscreen.findByR
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx: expect( count base=54 head=53
+PARITY RED (3)
+### arm2 delete a file-level jest.mock from one part (cancelConfirmation) while the other parts keep it
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx [file]: missing jest leaf: jest.mock("../services/pipelineService", () => ({   fetchPipelines: jest.fn(),   runPipeli
+PARITY RED (1)
+### arm3 delete the re-opened describe's beforeEach from one part (aiDraftCreate)
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx: extra head leaf x1:  >> describe("PipelineDetailPage") | setup | void(()=>{runPipelineMock.mockResolvedValue({rowCount:0,rows:[],stepRowCounts:{},sourceRowCount:0,});fetchRunHistoryMock.mockResolvedValue([]);getPipelineByIdMock.moc
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx [ >> describe("PipelineDetailPage")]: setup leaf out of order or absent in base: void (() => {
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx [ >> describe("PipelineDetailPage")]: missing hook leaf: beforeEach(() => {     runPipelineMock.mockResolvedValue({       rowCount: 0,       rows: 
+PARITY RED (3)
+### arm4 delete a needed declaration (ownedPipeline) a part neither repeats nor imports (metaBar)
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx: leaf count base=1 head=0:  >> describe("PipelineDetailPage—Sharemenuitem(HEL-719)") | setup | constownedPipeline:PipelineSummary={...defaultPipeline,ownerId:"user-1"};
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx [ >> describe("PipelineDetailPage—Sharemenuitem(HEL-719)")]: declaration ownedPipeline neither repeated nor imported but referenced
+PARITY RED (2)
+### arm5 delete the file-level beforeEach/afterEach pair (restorePhoneShell) from one part (metaBar)
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx [file]: missing hook leaf: beforeEach(() => {   restorePhoneShell = installPhoneShell(); });
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx [file]: missing hook leaf: afterEach(() => {   restorePhoneShell(); });
+PARITY RED (2)
+### arm6i add one statement before the return in the helper factory
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx: D4a check (c: zero parameters and a single return statement) fired for jest.mock("../services/pipelineService", () =>   require("../test/PipelineDetailPageMockFa
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.analyzeSuppression.test.tsx: D4a check (c: zero parameters and a single return statement) fired for jest.mock("../services/pipelineService", () =>   require("../test/PipelineDetailPageMockFa
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx: D4a check (c: zero parameters and a single return statement) fired for jest.mock("../services/pipelineService", () =>   require("../test/PipelineDetailPageMockFa
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.editSource.test.tsx: D4a check (c: zero parameters and a single return statement) fired for jest.mock("../services/pipelineService", () =>   require("../test/PipelineDetailPageMockFa
+### arm6ii change one delegating call's arrow body (spread adding extra: jest.fn())
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx: D4a check (b: second argument normalises to () => require("<rel>").<name>()) fired for jest.mock("../services/pipelineService", () =>   ({ ...require("../test/PipelineDetailPage
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx: extra head leaf x1:  | setup | jest.mock("../services/pipelineService",()=>({...require("../test/PipelineDetailPageMockFactories").pipelineServiceMock(),extra:jest.fn()}),);
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx [file]: setup leaf out of order or absent in base: jest.mock("../services/pipelineService", () =>
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx [file]: missing jest leaf: jest.mock("../services/pipelineService", () => ({   fetchPipelines: jest.fn(),   runPipeli
+### arm6iii delete the unreferenced key addPipelineRoot from the helper factory's returned object
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx: D4a check (c: returned expression equals the base factory's returned expression (source text incl. comments, parenthesised base unwrapped)) fired for jest.mock("../services/pipelineService", () =>   require("../test/P
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.analyzeSuppression.test.tsx: D4a check (c: returned expression equals the base factory's returned expression (source text incl. comments, parenthesised base unwrapped)) fired for jest.mock("../services/pipelineService", () =>   require("../t
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx: D4a check (c: returned expression equals the base factory's returned expression (source text incl. comments, parenthesised base unwrapped)) fired for jest.mock("../services/pipelineService", () =>   require("../t
+FAIL frontend/src/features/pipelines/ui/PipelineDetailPage.editSource.test.tsx: D4a check (c: returned expression equals the base factory's returned expression (source text incl. comments, parenthesised base unwrapped)) fired for jest.mock("../services/pipelineService", () =>   require("../test/Pipe
+### restored: baseline parity
+PARITY GREEN

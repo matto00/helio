@@ -1,0 +1,14 @@
+# e2e at head (lane DB helio_hel1966, ports 7398/10305, backend restarted keyless, Playwright --workers=2, one chunk at a time). 123 specs in 11 chunks.
+chunk 00:   44 passed (2.8m) exit 0 
+chunk 01:   34 passed (4.2m) exit 0 
+chunk 02:   43 passed (3.3m) exit 0 
+chunk 03:   1 skipped   51 passed (4.0m) exit 0 
+chunk 04:   54 passed (2.8m) exit 0 
+chunk 05:   70 passed (4.9m) exit 0 
+chunk 06:   6 skipped   80 passed (3.2m) exit 0 
+chunk 07:   31 passed (2.3m) exit 0 
+chunk 08:   36 passed (1.7m) exit 0 
+chunk 09:   9 passed (56.5s) exit 0 
+chunk k:   25 passed (1.5m) exit 0 
+Failures: none, so no C11 title comparison was needed. Skipped tests (7) are test.skip/conditional skips in the specs (not investigated).
+Not run: e2e specs outside the 123-spec grep list (the CI runs the full suite).

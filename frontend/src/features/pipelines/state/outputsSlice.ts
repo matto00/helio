@@ -4,8 +4,6 @@ import {
   createSlice,
   type PayloadAction,
 } from "@reduxjs/toolkit";
-import { isAxiosError } from "axios";
-
 import type { RootState } from "../../../store/store";
 import {
   createOutput as createOutputRequest,
@@ -22,7 +20,6 @@ import {
 // action and reset the preview cache the instant a new run starts, without
 // requiring every dispatch call site to remember a second dispatch. One-way
 // dependency (pipelinesSlice does not import outputsSlice), so no cycle.
-import { extractStepConfigError } from "../services/stepConfigError";
 import { draftSaveRunPending, submitPipelineRun } from "./pipelinesSlice";
 import type {
   CreateOutputPayload,
@@ -32,81 +29,17 @@ import type {
   RunResult,
   UpdateOutputPayload,
 } from "../types/output";
+import {
+  capabilitiesCacheKey,
+  extractErrorMessage,
+  initialState,
+  previewFailureMessage,
+  type AsyncStatus,
+  type OutputsState,
+} from "./outputsState";
 
-/** Matches `pipelinesSlice.ts`'s existing error-extraction pattern (design D4):
- *  the backend's `ErrorResponse(message)` always uses the `message` field name. */
-function extractErrorMessage(err: unknown, fallback: string): string {
-  if (isAxiosError(err) && typeof err.response?.data?.message === "string") {
-    return err.response.data.message;
-  }
-  return fallback;
-}
-
-/** HEL-1147: a step-configuration 422 surfaces its clean `reason`; every other failure keeps this
- *  slice's own extraction. */
-function previewFailureMessage(err: unknown, fallback: string): string {
-  return extractStepConfigError(err)?.reason ?? extractErrorMessage(err, fallback);
-}
-
-export type AsyncStatus = "idle" | "loading" | "succeeded" | "failed";
-
-/** Capabilities cache is keyed by `${pipelineId}:${stepId ?? "root"}` — one
- *  entry per node, shared by every Output sheet/rail chip open against that
- *  node. */
-function capabilitiesCacheKey(pipelineId: string, stepId?: string): string {
-  return `${pipelineId}:${stepId ?? "root"}`;
-}
-
-interface OutputsState {
-  byPipeline: Record<string, Output[]>;
-  listStatus: Record<string, AsyncStatus>;
-  listError: Record<string, string | null>;
-
-  capabilities: Record<string, NodeCapabilities>;
-  capabilitiesStatus: Record<string, AsyncStatus>;
-
-  /** Preview cache keyed by `outputId` for saved Outputs, or `step:<stepId>`
-   *  for an unsaved Output previewing its target step (design.md decision
-   *  5/6a). Shared by rail thumbnails and the Output sheet via
-   *  `usePipelinePreviewCache`. */
-  previewByKey: Record<string, RunResult>;
-  previewStatus: Record<string, AsyncStatus>;
-  previewError: Record<string, string | null>;
-
-  /** Monotonically increasing token per preview key — a stale in-flight
-   *  request's `.then` compares its captured token against the latest before
-   *  writing the cache, so an out-of-order response never clobbers a newer
-   *  one (HEL-681). */
-  previewRequestToken: Record<string, number>;
-
-  saveStatus: AsyncStatus;
-  saveError: string | null;
-
-  /** HEL-503 design.md D3 — every Output the caller owns, ACROSS all pipelines, populated via
-   *  the existing paginating client `listAllOutputs()`. `byPipeline` is per-pipeline and is NOT
-   *  sufficient for a global index: reading it would mean issuing one fetch per pipeline (or
-   *  silently searching only whichever pipelines happen to already be loaded). */
-  allItems: Output[];
-  allStatus: AsyncStatus;
-  allError: string | null;
-}
-
-const initialState: OutputsState = {
-  byPipeline: {},
-  listStatus: {},
-  listError: {},
-  capabilities: {},
-  capabilitiesStatus: {},
-  previewByKey: {},
-  previewStatus: {},
-  previewError: {},
-  previewRequestToken: {},
-  saveStatus: "idle",
-  saveError: null,
-  allItems: [],
-  allStatus: "idle",
-  allError: null,
-};
+// HEL-1966: the state shape, `initialState` and the error helpers live in `outputsState.ts`.
+export type { AsyncStatus };
 
 export const fetchOutputs = createAsyncThunk<
   { pipelineId: string; outputs: Output[] },

@@ -1,0 +1,14 @@
+## tokenAuditSweep: plant 'gap: 7px;' in stepConfigs part
+  ● HEL-439 token audit sweep — spacing (margin/padding/gap) › features/pipelines/ui/PipelineDetailPage.stepConfigs.css has no unexpected raw spacing (margin/padding/gap) literal
+Tests:       1 failed, 55 passed, 56 total
+## elevationTokenGuard: plant second 'border-radius: 4px;' in base part
+  ● elevation token guard (HEL-442) › every pinned border-radius exception still matches its exact pinned count (no stale radius exceptions)
+Tests:       1 failed, 4 passed, 5 total
+## pipelineHoverGating: non-hover selector inside @media (hover: hover) of a part
+  ● pipeline page hover gating (HEL-1668) › no gated rule mixes a :hover selector with a non-hover one
+Tests:       1 failed, 3 passed, 4 total
+Tests:       5 passed, 5 total
+## disclosureSummary: plant compute-functions-summary in a part
+  ● disclosureSummary.css › is not duplicated by the compute Functions or usage card summaries
+Tests:       1 failed, 1 passed, 2 total
+cp: '/dev/null' and '/dev/null' are the same file

@@ -1,0 +1,12 @@
+OK   frontend/src/features/pipelines/hooks/usePipelineDetailPage.analyze.test.tsx base-leaves=29 expect=33/33 parts=2 helpers=0
+OK   frontend/src/features/pipelines/state/pipelinesSlice.test.ts base-leaves=122 expect=169/169 parts=5 helpers=1
+OK   frontend/src/features/pipelines/state/stepNarrowing.test.ts base-leaves=68 expect=71/71 parts=3 helpers=0
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.createPlacement.test.tsx base-leaves=50 expect=43/43 parts=6 helpers=1
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx base-leaves=42 expect=54/54 parts=4 helpers=1
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx base-leaves=56 expect=135/135 parts=4 helpers=1
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx base-leaves=231 expect=318/318 parts=16 helpers=2
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.runHistory.test.tsx base-leaves=27 expect=51/51 parts=2 helpers=1
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.spineEditing.test.tsx base-leaves=64 expect=92/92 parts=3 helpers=1
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.switch.test.tsx base-leaves=40 expect=75/75 parts=3 helpers=1
+OK   frontend/src/features/pipelines/ui/PipelineDetailPage.spine.test.tsx base-leaves=63 expect=126/126 parts=3 helpers=0
+PARITY GREEN

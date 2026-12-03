@@ -1,0 +1,30 @@
+# Allowed differences from base (sources). Everything else moved verbatim.
+types/pipelineStep.ts -> pipelineStepConfigs.ts (10-224), pipelineStepUnion.ts (226-434), pipelineStepAnalyze.ts (436-585), pipelineStepWire.ts (587-838).
+  Facade is `export * from` the four (re-exports types and the TRIGGER_SOURCES value). Added import lines in each part. Header comment note in the facade.
+state/stepNarrowing.ts -> stepNarrowingOpTypes.ts (OP_TYPES/STEP_ICONS/DEFAULT_STEP_ICON), stepNarrowingDefaults.ts (defaultConfigFor),
+  stepNarrowingConfigOf.ts (selectedFieldsOf..windowConfigOf), stepNarrowingConfigOfMore.ts (DEFAULT_SECONDARY_INPUT, unionConfigOf..assertConfigOf).
+  Session-pinned stepCounter, AI_STEP_KINDS (and makeStep, isTempStepId, the AI predicates) stay in stepNarrowing.ts. Facade re-export lines + import lines only.
+hooks/useStepCardState.characterization.fixtures.ts -> ...handlerCasesShared.ts (HandlerCase, SECONDARY), ...handlerCasesA.ts (elements 1-n), ...handlerCasesB.ts.
+  Facade line: export const HANDLER_CASES: HandlerCase[] = [...HANDLER_CASES_A, ...HANDLER_CASES_B]; part shells `export const HANDLER_CASES_A/B: HandlerCase[] = [ ... ];`.
+services/pipelineService.ts -> pipelineServiceRuns.ts (runs/history/analyze/preview), pipelineServiceAccess.ts (permissions/schedule/shape/catalog). Facade re-exports.
+  No sibling calls another's moved function; fetchPipelines->getPipelines stays in the facade. 90 test files jest.mock the facade path; production importers unchanged.
+state/pipelineDraft.ts -> pipelineDraftCompare.ts (toDraftSteps, toDraftOutputs, stableJson, normalize*ForCompare, baseSignature, outputsSignature, definitionMatchesBase). Facade re-exports.
+state/outputsSlice.ts -> outputsState.ts (OutputsState, AsyncStatus, initialState, extractErrorMessage, previewFailureMessage, capabilitiesCacheKey; `export` added on each).
+  DEVIATION from design D2 (thunks to outputsThunks.ts): thunks `previewOutput`/`previewUnsavedOutputStep` call `outputsSlice.actions.bumpPreviewToken`, so moving them would
+  create a value import cycle slice <-> thunks; the state/helper move alone brings the file to 3xx lines (see line-counts-after). Thunks, selectors, EMPTY_OUTPUTS stay in outputsSlice.ts.
+state/pipelinesSlice.ts -> pipelinesScheduleReducers.ts: addScheduleCases(builder) holds the 12 schedule addCase calls, called last in extraReducers (original order kept; no addMatcher).
+hooks/usePipelineDraft.ts -> usePipelineDraftMutators.ts (setOverlayIfEditable..appendOps, 13 callbacks). Plumbing: params {setOverlay, editableRef, baseStepsRef, staleRestoredRef, outs};
+  deps arrays gain `staleRestoredRef` (and setOverlayIfEditable gains [editableRef, setOverlay]) because exhaustive-deps no longer sees them as refs/stable; return object of the 13 callbacks;
+  call `usePipelineDraftMutators({...})` at the same position the callbacks were declared (hook order unchanged: useCallback x14 in the same sequence). usePipelineDraft return object unchanged.
+
+# Stylesheet
+ui/PipelineDetailPage.css (799) -> import-only entry (header comment + 3 @import) over PipelineDetailPage.base.css (1-258), .stepConfigs.css (259-498), .stepConfigsMore.css (499-799): concatenation identical modulo the 2 blank lines Prettier strips at part ends.
+Pins edited: test/cssHoverGating.ts PIPELINE_GUARDED_FILES (+3 parts, "twelve"), featureHoverGating.css.test.ts comment, tokenAuditSweep SWEPT_FILES (+3) and SPACING_BASELINE (3 re-pins),
+  elevationTokenGuard BORDER_RADIUS_EXCEPTIONS file -> .base.css, PipelineDetailPage.css.test.ts and disclosureSummary.css.test.ts read via readCssWithImports. Proof-red: pin-reds-css.txt.
+
+# D4a (ui/PipelineDetailPage.test.tsx, owner ruling)
+- test/PipelineDetailPageMockFactories.ts: one exported zero-parameter function `pipelineServiceMock()` with a single `return { ... };` whose object is the base jest.mock factory's returned expression (comments verbatim). Imports: none.
+- every part: `jest.mock("../services/pipelineService", () => require("../test/PipelineDetailPageMockFactories").pipelineServiceMock());` replaces the base jest.mock call (path byte-identical, two arguments). No handle is a mock-prefixed const passed into a factory: per-handle rewiring list is EMPTY.
+- test/PipelineDetailPageFixtures.tsx: every never-reassigned file-level declaration of the base file moved verbatim with `export` added (axiosError, stepCatalogFixture, emptyAnalyzeResponse, defaultPipeline, SourceItem, PipelinesPreloadedState, makeStore, renderDetailPage, renderDetailPageSettled, openPipelineActionsMenu, openRunHistory, ...).
+- No statement is added to any part (cycle 2): the describes that relied on the main describe's beforeAll/leaked analyze default sit in parts that re-open describe("PipelineDetailPage") with its hooks verbatim and a main test ahead of them (cancelConfirmation, renameBeforeunload, stepPreview, scheduleBar).
+- usePipelineDetailPage.analyze.test.tsx and .runCompletion.test.tsx: header comment at :8-9 repointed (line-neutral): F-105 stays in ui/PipelineDetailPage.test.tsx, the stuck-guard watchdog is in ui/PipelineDetailPage.analyzeSuppression.test.tsx; runCompletion header rewritten to describe T4 only.

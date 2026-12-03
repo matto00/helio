@@ -1,0 +1,12 @@
+Export lists (name + value/type, and usePipelineDraft export types) of the 8 original source modules: IDENTICAL at base and head.
+Importer lists differ only by the new sibling modules (count of PRE-EXISTING importer files changed: 0):
+> # importers (107)
+> frontend/src/features/pipelines/hooks/usePipelineDraftMutators.ts
+> frontend/src/features/pipelines/services/pipelineServiceAccess.ts
+> frontend/src/features/pipelines/services/pipelineServiceRuns.ts
+> frontend/src/features/pipelines/state/pipelineDraftCompare.ts
+> frontend/src/features/pipelines/state/stepNarrowingConfigOf.ts
+> frontend/src/features/pipelines/state/stepNarrowingConfigOfMore.ts
+> frontend/src/features/pipelines/state/stepNarrowingDefaults.ts
+> # importers (6)
+> frontend/src/features/pipelines/hooks/usePipelineDraftMutators.ts
