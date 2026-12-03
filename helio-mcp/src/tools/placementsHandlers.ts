@@ -25,6 +25,9 @@ export interface PlaceOutputsItem {
    *  the newly-placed panels fall back to their auto/default position. */
   w?: number;
   h?: number;
+  /** Optional appearance (same shape as `update_panel_appearance`), created with the panel in the
+   *  same batch request (HEL-1312). */
+  appearance?: Record<string, unknown>;
 }
 
 /** `place_outputs(dashboardId, items)` — creates one `output`-kind placement panel per item
@@ -41,7 +44,11 @@ export async function placeOutputsHandler(
 ): Promise<{ panels: PanelResponse[]; layoutVersion?: number }> {
   const created = await api.placeOutputs(
     input.dashboardId,
-    input.items.map((item) => ({ outputId: item.outputId, title: item.title })),
+    input.items.map((item) => ({
+      outputId: item.outputId,
+      title: item.title,
+      ...(item.appearance ? { appearance: item.appearance } : {}),
+    })),
   );
 
   const sizedItems = input.items
@@ -86,7 +93,7 @@ export function createContentPanelHandler(
   input: {
     dashboardId: string;
     title?: string;
-    type: "text" | "markdown" | "image" | "divider";
+    type: "text" | "markdown" | "image" | "divider" | "form";
     config?: Record<string, unknown>;
     appearance?: Record<string, unknown>;
   },

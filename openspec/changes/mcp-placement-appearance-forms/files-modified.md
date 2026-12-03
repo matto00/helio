@@ -1,0 +1,16 @@
+- `helio-mcp/src/helioApi/placementAppearance.ts` — new: placement chart-appearance completion (backend default base, no chartType, nulls dropped)
+- `helio-mcp/src/helioApi/panels.ts` — placeOutputs forwards per-item appearance; createContentPanel accepts form
+- `helio-mcp/src/helioApi/dashboards.ts` — updateDashboard takes an input object (name and/or appearance)
+- `helio-mcp/src/tools/placements.ts` — place_outputs appearance schema, create_content_panel form type; descriptions
+- `helio-mcp/src/tools/placementsHandlers.ts` — forward appearance, form type
+- `helio-mcp/src/tools/scheduleTools.ts` — UPDATE_DASHBOARD_DESCRIPTION rewritten, handler validates name/appearance
+- `helio-mcp/src/tools/writeEdits.ts` — update_dashboard schema (optional name, strict appearance), stale comment
+- `helio-mcp/src/helioApi.placementsAppearance.test.ts` — tests (red-first, drift guards, description caps, tool-schema guard)
+- `helio-mcp/src/helioApi.test.ts` — tests (red-first, drift guards, description caps, tool-schema guard)
+- `helio-mcp/src/tools/placementsDescriptions.test.ts` — tests (red-first, drift guards, description caps, tool-schema guard)
+- `helio-mcp/src/tools/placementsHandlers.test.ts` — tests (red-first, drift guards, description caps, tool-schema guard)
+- `helio-mcp/src/tools/placementsToolSchema.test.ts` — tests (red-first, drift guards, description caps, tool-schema guard)
+- `helio-mcp/src/tools/scheduleTools.handlers.test.ts` — tests (red-first, drift guards, description caps, tool-schema guard)
+- `helio-mcp/src/tools/scheduleTools.test.ts` — tests (red-first, drift guards, description caps, tool-schema guard)
+- `docs/agent-native.md` — capability table: form panels, per-item appearance, update_dashboard row
+- `openspec/changes/mcp-placement-appearance-forms/` — tasks, enumeration, red run evidence
