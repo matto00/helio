@@ -1,0 +1,5 @@
+Mutation results (helio-mcp/src/tools/movePanels* specs, 23 tests; each mutation restored afterwards)
+M1 same-panel guard disabled (`changed.length > 99`): 2 failed (named-panel moved, named-panel deleted surfaced)
+M2 attempt bound 3 -> 5: 2 failed (handler "stops after 3 PATCHes", seam attempts_exhausted)
+M3 unnamed panels dropped from the written breakpoint: 10 failed (patch semantics, retry, seam)
+M4 live-panel check removed: 2 failed (handler ghost id, seam unknown id)

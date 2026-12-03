@@ -41,6 +41,8 @@ export interface PanelResponse {
   ownerId: string;
   config: unknown;
   dataAsOf: string | null;
+  /** HEL-1525: the dashboard's layout version after this create; HEL-1768: the pack's when sized. */
+  layoutVersion?: number;
 }
 
 /** Per-panel grid placement in a proposal (optional). */
