@@ -1,0 +1,1358 @@
+AggregateStep median/percentile/count_distinct should accept an upper-case fn name
+AggregateStep median/percentile/count_distinct should compute per group when grouped
+AggregateStep median/percentile/count_distinct should compute percentile with linear interpolation (p90 of 1..10 is 9.1)
+AggregateStep median/percentile/count_distinct should compute the median of an odd and an even count
+AggregateStep median/percentile/count_distinct should count distinct non-null values, with 1L and 1.0 counting once and "1" distinct from 1
+AggregateStep median/percentile/count_distinct should exclude NaN from median/percentile
+AggregateStep median/percentile/count_distinct should keep infinity: [Inf, Inf] at a fractional position is Inf, not NaN
+AggregateStep median/percentile/count_distinct should let numeric strings participate and ignore nulls and non-numeric values
+AggregateStep median/percentile/count_distinct should return min and max for percentile p=0 and p=100
+AggregateStep median/percentile/count_distinct should return null/null/0 for a group whose field is entirely null
+AggregateStep median/percentile/count_distinct should round-trip a config without p byte-identically
+AggregateStep median/percentile/count_distinct should throw StepConfigError for invalid aggregation configs, on empty and non-empty input
+AggregateStep median/percentile/count_distinct should yield null/null/0 for empty input with empty groupBy
+AggregateStep median/percentile/count_distinct should yield zero rows for empty input with non-empty groupBy
+AggregateStep.apply should collapse all rows to one output row when groupBy is empty
+AggregateStep.apply should handle single-row input for avg
+AggregateStep.apply should handle single-row input for count
+AggregateStep.apply should handle single-row input for min and max
+AggregateStep.apply should handle single-row input for sum
+AggregateStep.apply should produce correct sum per group for multi-group input
+AggregateStep.apply should return 0.0 for sum of an all-null field
+AggregateStep.apply should return 0L for count of an all-null field
+AggregateStep.apply should return count as Long, consistent with inferred integer type
+AggregateStep.apply should return empty Seq when rows input is empty AND groupBy is non-empty
+AggregateStep.apply should return exactly one row with count=0 when rows AND groupBy are both empty
+AggregateStep.apply should return null for avg of an all-null field
+AggregateStep.apply should return null for max of an all-null field
+AggregateStep.apply should return null for max on a string-typed field (toDouble yields no numerics)
+AggregateStep.apply should return null for min of an all-null field
+AggregateStep.apply should return null for min on a string-typed field (toDouble yields no numerics)
+AggregateStep.apply should return one row with null for sum/avg/min/max when rows AND groupBy are both empty
+AggregateStep.companion.validateRawConfig should accept median, count_distinct, percentile with p, and upper-case PERCENTILE with p
+AggregateStep.companion.validateRawConfig should leave a malformed (non-numeric p) config to the decode-mismatch message
+AggregateStep.companion.validateRawConfig should reject each invalid aggregation, joining all problems
+CSV <-> JSON round trip should csv -> json -> csv reproduces a non-alphabetical, more-than-4-column header exactly
+CSV <-> JSON round trip should csv -> json -> csv reproduces the canonical form, every cell byte-identical
+CSV <-> JSON round trip should json -> csv -> json is structurally equal (same keys, order, string values)
+CSV <-> JSON round trip should json -> csv -> json preserves a non-alphabetical, more-than-4-key order
+CSV <-> JSON round trip should property: round trip holds over generated CSV-safe string cells
+ConvertFormatConfig.decode should outputField defaults to field when absent
+ConvertFormatConfig.decode should outputField is honored when present and distinct
+ConvertFormatConfig.decode should tolerantly decode a legacy/unconfigured row without throwing
+ConvertFormatConfig.pairError (write-path) should accepts every supported pair
+ConvertFormatConfig.pairError (write-path) should does not reject a partially-configured draft (either key absent)
+ConvertFormatConfig.pairError (write-path) should rejects a cross pair
+ConvertFormatConfig.pairError (write-path) should rejects from == to
+ConvertFormatStep.apply (csv -> json) should converts simple CSV to a JSON array of string-valued objects, keys in header order
+ConvertFormatStep.apply (csv -> json) should empty string converts to an empty array
+ConvertFormatStep.apply (csv -> json) should handles CRLF row separators identically to LF
+ConvertFormatStep.apply (csv -> json) should handles commas, doubled quotes and an embedded newline inside a quoted field
+ConvertFormatStep.apply (csv -> json) should header-only CSV converts to an empty array (documented lossy case)
+ConvertFormatStep.apply (json -> csv) should an empty array converts to an empty string
+ConvertFormatStep.apply (json -> csv) should converts an array of string-valued objects to header + rows, no trailing newline
+ConvertFormatStep.apply (json -> csv) should header follows the first object's own key order, not alphabetical, with more than 4 keys
+ConvertFormatStep.apply (json -> csv) should quotes a field iff it contains a comma, quote, CR or LF, doubling internal quotes
+ConvertFormatStep.apply failure reasons should a CSV-loaded blank (null) is treated as empty text, not field-missing
+ConvertFormatStep.apply failure reasons should csv-malformed on a duplicate header name
+ConvertFormatStep.apply failure reasons should csv-malformed on a ragged row (column count mismatch)
+ConvertFormatStep.apply failure reasons should csv-malformed on an empty header name
+ConvertFormatStep.apply failure reasons should csv-malformed on an unterminated quoted field
+ConvertFormatStep.apply failure reasons should field-missing when the field is absent
+ConvertFormatStep.apply failure reasons should field-not-string when the field holds a non-string value
+ConvertFormatStep.apply failure reasons should json-inconsistent-keys when objects do not share the same key set
+ConvertFormatStep.apply failure reasons should json-malformed on a trailing comment after an otherwise-valid array
+ConvertFormatStep.apply failure reasons should json-malformed on a whitespace-only string
+ConvertFormatStep.apply failure reasons should json-malformed on an empty string
+ConvertFormatStep.apply failure reasons should json-malformed on an extra trailing closing bracket
+ConvertFormatStep.apply failure reasons should json-malformed on trailing garbage after an otherwise-valid array
+ConvertFormatStep.apply failure reasons should json-malformed on unparseable JSON
+ConvertFormatStep.apply failure reasons should json-nested-value when a cell holds an array
+ConvertFormatStep.apply failure reasons should json-nested-value when a cell holds an object
+ConvertFormatStep.apply failure reasons should json-non-string-value when a cell holds a boolean
+ConvertFormatStep.apply failure reasons should json-non-string-value when a cell holds a number
+ConvertFormatStep.apply failure reasons should json-non-string-value when a cell holds null
+ConvertFormatStep.apply failure reasons should json-not-array-of-objects when an array element is not an object
+ConvertFormatStep.apply failure reasons should json-not-array-of-objects when the top-level value is not an array
+ConvertFormatStep.apply failure reasons should no rows are emitted on failure -- the whole run fails on the first bad row
+ConvertFormatStep.apply row shape should each input row yields exactly one output row (three in, three out)
+ConvertFormatStep.apply row shape should outputField defaults to field, overwriting it in place
+ConvertFormatStep.apply row shape should passes through other row fields unchanged and writes to outputField
+ConvertFormatStep.companion.requiredConfigProblems should flags a missing field
+ConvertFormatStep.companion.requiredConfigProblems should flags an unsupported pair
+ConvertFormatStep.companion.requiredConfigProblems should is empty for a fully valid config
+DataFieldType.asString should return canonical lowercase strings
+ExpressionEvaluator (dotted $-references) should added scope regression: .5 and 1.05 are unaffected by the trailing-dot wording change
+ExpressionEvaluator (dotted $-references) should added scope regression: a standalone malformed number literal (1.2.3, no preceding $-ref) keeps its existing message unchanged
+ExpressionEvaluator (dotted $-references) should added scope: a doubled dot after a $-reference names an incomplete dotted reference, not a number literal
+ExpressionEvaluator (dotted $-references) should added scope: a trailing dot after a $-reference names an incomplete dotted reference, not a number literal
+ExpressionEvaluator (dotted $-references) should evaluate: a dotted reference is not split into a prefix when only the prefix column exists
+ExpressionEvaluator (dotted $-references) should evaluate: a dotted reference resolves to the flattened column of that exact name
+ExpressionEvaluator (dotted $-references) should evaluate: a literal dotted column colliding with a nested path resolves to the flattener's single deduplicated column
+ExpressionEvaluator (dotted $-references) should evaluate: a multi-segment dotted reference resolves against a row keyed with all segments
+ExpressionEvaluator (dotted $-references) should evaluate: source computed field over a flattened row
+ExpressionEvaluator (dotted $-references) should inferType: resolves a dotted reference's type from the field-type map
+ExpressionEvaluator (dotted $-references) should regression: $stats. and $a..b are parse errors
+ExpressionEvaluator (dotted $-references) should regression: .5 and 1.05 still lex as number literals; $amount * .5 evaluates correctly
+ExpressionEvaluator (dotted $-references) should regression: 1.2.3 still fails as an invalid number literal
+ExpressionEvaluator (dotted $-references) should regression: a dotted-reference parse failure does not trigger the legacy fallback
+ExpressionEvaluator (dotted $-references) should regression: bare (non-$) stats.pts_ppr still fails to parse — a dot does not become an operator
+ExpressionEvaluator (dotted $-references) should regression: legacy bare-identifier price * quantity still evaluates unchanged
+ExpressionEvaluator (dotted $-references) should validate (strict): accepts a dotted reference present in the schema
+ExpressionEvaluator (dotted $-references) should validateTolerant: accepts a dotted reference present in the schema
+ExpressionEvaluator coalesce should infer the common type of its arguments
+ExpressionEvaluator coalesce should infer/apply parity for same-type string and numeric-mix cases
+ExpressionEvaluator coalesce should leave null propagation intact for concat of a null part
+ExpressionEvaluator coalesce should not evaluate arguments after the first non-null one
+ExpressionEvaluator coalesce should propagate an error in a reached argument
+ExpressionEvaluator coalesce should reject a numeric/text mix at inference, naming coalesce and the concat workaround
+ExpressionEvaluator coalesce should require at least 2 arguments
+ExpressionEvaluator coalesce should return an empty string selected as a non-null value unchanged
+ExpressionEvaluator coalesce should return null when every argument is null
+ExpressionEvaluator coalesce should return the first non-null value
+ExpressionEvaluator coalesce should supply a fallback for a null field
+ExpressionEvaluator numeric functions should a numeric string argument is a TypeError (strict, like - * /)
+ExpressionEvaluator numeric functions should abs returns the absolute value
+ExpressionEvaluator numeric functions should ceil rounds toward positive infinity
+ExpressionEvaluator numeric functions should floor rounds toward negative infinity
+ExpressionEvaluator numeric functions should infer/apply parity: every numeric function infers float and evaluates to a JsNumber
+ExpressionEvaluator numeric functions should inferType still errors on an unknown field inside a numeric function
+ExpressionEvaluator numeric functions should mod by zero is a DivisionByZero error
+ExpressionEvaluator numeric functions should mod returns the floored remainder (sign follows the divisor)
+ExpressionEvaluator numeric functions should null propagates through every numeric function
+ExpressionEvaluator numeric functions should round passes a non-finite value through unchanged instead of throwing
+ExpressionEvaluator numeric functions should round ties go away from zero
+ExpressionEvaluator numeric functions should round to digits uses the decimal value
+ExpressionEvaluator numeric functions should round with 0.0 digits is accepted as a whole number
+ExpressionEvaluator numeric functions should round with fractional digits is a TypeError
+ExpressionEvaluator numeric functions should round with huge digits is clamped and does not blow up
+ExpressionEvaluator numeric functions should round with negative digits rounds to tens/hundreds
+ExpressionEvaluator numeric functions should wrong arity is a parse error
+ExpressionEvaluator.SupportedFunctions should dispatcher -> list: no probed name the parser accepts is missing from the list
+ExpressionEvaluator.SupportedFunctions should list -> dispatcher: every listed name parses with some arity
+ExpressionEvaluator.SupportedFunctions should list every supported function in the unknown-function message
+ExpressionEvaluator.evaluate should coerce a number to string when the other + operand is a string ($-prefixed)
+ExpressionEvaluator.evaluate should concat joins multiple $-prefixed arguments as strings
+ExpressionEvaluator.evaluate should concatenate a number and a string
+ExpressionEvaluator.evaluate should concatenate two string literals with +
+ExpressionEvaluator.evaluate should dividing by a string field is a TypeError
+ExpressionEvaluator.evaluate should evaluate a legacy bare-identifier string-concat expression
+ExpressionEvaluator.evaluate should evaluate a stored bare-identifier expression identically to its pre-change output
+ExpressionEvaluator.evaluate should evaluate addition of two numbers
+ExpressionEvaluator.evaluate should evaluate division
+ExpressionEvaluator.evaluate should evaluate multiplication
+ExpressionEvaluator.evaluate should evaluate nested parenthesised expression
+ExpressionEvaluator.evaluate should evaluate operator precedence (* before +)
+ExpressionEvaluator.evaluate should evaluate subtraction
+ExpressionEvaluator.evaluate should keep + numeric when both operands are numbers (not string concatenation)
+ExpressionEvaluator.evaluate should length on a non-string argument is a TypeError
+ExpressionEvaluator.evaluate should length returns the character count as a number
+ExpressionEvaluator.evaluate should lower and upper change case
+ExpressionEvaluator.evaluate should lower on a non-string argument is a TypeError
+ExpressionEvaluator.evaluate should multiplying a string field is a TypeError
+ExpressionEvaluator.evaluate should propagate null from a field as JsNull
+ExpressionEvaluator.evaluate should propagate null through a function call argument
+ExpressionEvaluator.evaluate should resolve a numeric $-prefixed field reference
+ExpressionEvaluator.evaluate should resolve a string $-prefixed field reference
+ExpressionEvaluator.evaluate should resolve multi-column arithmetic with a numeric constant
+ExpressionEvaluator.evaluate should return DivisionByZero error for division by zero
+ExpressionEvaluator.evaluate should return ParseError for empty expression
+ExpressionEvaluator.evaluate should return ParseError for malformed expression
+ExpressionEvaluator.evaluate should return TypeError when subtracting a string from a number
+ExpressionEvaluator.evaluate should return UnknownField error for missing $-prefixed field reference
+ExpressionEvaluator.evaluate should still reject the same bare-identifier expression under strict validate()
+ExpressionEvaluator.evaluate should substring clamps an out-of-range end index rather than erroring
+ExpressionEvaluator.evaluate should substring clamps an out-of-range start index to the string length (empty result, no error)
+ExpressionEvaluator.evaluate should substring extracts a range
+ExpressionEvaluator.evaluate should substring on a non-string first argument is a TypeError
+ExpressionEvaluator.evaluate should subtracting a string field is a TypeError (numeric ops are strict)
+ExpressionEvaluator.inferType should infer number for + when both operands are numbers
+ExpressionEvaluator.inferType should infer number for an arithmetic expression
+ExpressionEvaluator.inferType should infer number for length
+ExpressionEvaluator.inferType should infer string for + when either operand is a string
+ExpressionEvaluator.inferType should infer string for a concat call
+ExpressionEvaluator.inferType should infer string for substring/lower/upper
+ExpressionEvaluator.inferType should return Left for an unresolvable field reference
+ExpressionEvaluator.parseProblem should GUARD: agree with evaluate on parseability across strict-valid, legacy-only, unparseable, and empty expressions
+ExpressionEvaluator.parseProblem should report a non-empty message for the production expression 'stats.adp_ppr - stats.pts_ppr'
+ExpressionEvaluator.parseProblem should return None for a legacy bare-identifier expression that fails strict validate but parses under parseLegacy
+ExpressionEvaluator.parseProblem should return None for a strict, $-prefixed expression
+ExpressionEvaluator.parseProblem should return None for an empty expression's caller-visible predicate (parse() itself still reports a problem, callers short-circuit on trim.isEmpty first)
+ExpressionEvaluator.validate should accept a simple arithmetic expression with $-prefixed known fields
+ExpressionEvaluator.validate should accept concat with $-prefixed refs and a string literal
+ExpressionEvaluator.validate should accept lower/upper/length with one argument
+ExpressionEvaluator.validate should accept numeric literals without any field references
+ExpressionEvaluator.validate should accept parenthesised expressions with $-prefixed refs
+ExpressionEvaluator.validate should accept string concatenation with a string literal and $-prefixed refs
+ExpressionEvaluator.validate should accept substring with three arguments
+ExpressionEvaluator.validate should allow a function call nested inside arithmetic (functions bind like a factor)
+ExpressionEvaluator.validate should reject a bare identifier unconditionally, even when it matches a known field
+ExpressionEvaluator.validate should reject an empty expression
+ExpressionEvaluator.validate should reject an expression that references an unknown $-prefixed field
+ExpressionEvaluator.validate should reject an expression with a syntax error (extra operator)
+ExpressionEvaluator.validate should reject an unknown function name
+ExpressionEvaluator.validate should reject an unterminated string literal
+ExpressionEvaluator.validate should reject concat called with zero arguments
+ExpressionEvaluator.validate should reject lower called with two arguments
+ExpressionEvaluator.validate should reject substring called with the wrong arity
+ExpressionEvaluator.validateTolerant should accept a bare identifier that matches a known field (today's DataTypeService behavior)
+ExpressionEvaluator.validateTolerant should reject a bare identifier that does not match a known field
+ExpressionEvaluator.validateTolerant should reject a genuine syntax error regardless of $ prefix
+ExpressionEvaluator.validateTolerant should still accept the new $-prefixed grammar
+InProcessExecutionBackend should produce the same rows/stepCounts/sourceRowCount/primaryStats as the direct engine calls (task 4.3)
+InProcessPipelineEngine should DefaultRowCap: the row cap is exactly 1000 (task 7.5 — catches a future change to the bound)
+InProcessPipelineEngine should FilterStep: an `=` condition over string-valued CSV-shaped rows matches identically regardless of the column's declared type (HEL-893 6.5)
+InProcessPipelineEngine should PipelineRowJson.jsValueToAny: a JSON integer-shaped number materializes as Double, not Int (retained divergence, HEL-893 D5)
+InProcessPipelineEngine should aggregate: computes avg of a numeric column per group
+InProcessPipelineEngine should aggregate: computes min and max of a numeric column
+InProcessPipelineEngine should aggregate: counts non-null values per group
+InProcessPipelineEngine should aggregate: empty groupBy collapses all rows into one group
+InProcessPipelineEngine should aggregate: groups and sums a numeric column
+InProcessPipelineEngine should aggregate: malformed config — missing aggregations key yields empty agg map
+InProcessPipelineEngine should aggregate: malformed config — missing groupBy key treats all rows as one group
+InProcessPipelineEngine should aggregate: null-safe — skips null values for sum/avg/min/max
+InProcessPipelineEngine should assert: an assert step records its AssertionResults into a caller-supplied AssertionSink
+InProcessPipelineEngine should assert: execute()'s delegation (.map(_._1)) is unaffected by the new optional parameter
+InProcessPipelineEngine should assert: existing callers with no assertionSink argument are unaffected (fresh, discarded sink)
+InProcessPipelineEngine should cast: converts column to boolean via casts map
+InProcessPipelineEngine should cast: converts column to double via casts map
+InProcessPipelineEngine should cast: converts column to integer via casts map
+InProcessPipelineEngine should cast: converts column to long via casts map
+InProcessPipelineEngine should cast: empty casts map is a no-op
+InProcessPipelineEngine should cast: field absent from casts map passes through unchanged
+InProcessPipelineEngine should cast: invalid value yields null
+InProcessPipelineEngine should chunkbytokencount: cl100k_base encoding round trips via the full engine
+InProcessPipelineEngine should chunkbytokencount: empty-string field value drops the row (engine round trip)
+InProcessPipelineEngine should chunkbytokencount: long content emits multiple chunk rows via the full engine round trip
+InProcessPipelineEngine should chunkbytokencount: null field value drops the row (engine round trip)
+InProcessPipelineEngine should chunkbytokencount: passes through other row fields unchanged
+InProcessPipelineEngine should compute: adds a new column from expression
+InProcessPipelineEngine should compute: arithmetic with multiply and parentheses
+InProcessPipelineEngine should compute: division by zero produces null for that row
+InProcessPipelineEngine should compute: tolerates extra 'type' key in unified config shape
+InProcessPipelineEngine should compute: unknown field reference produces null for that row
+InProcessPipelineEngine should datebucket: an all-unparseable input fails execution instead of silently yielding null
+InProcessPipelineEngine should datebucket: floors to day
+InProcessPipelineEngine should datebucket: floors to the Monday of the ISO week (week boundary policy: Monday, not Sunday)
+InProcessPipelineEngine should datebucket: floors to the first of the month
+InProcessPipelineEngine should datebucket: floors to the start of the quarter
+InProcessPipelineEngine should datebucket: floors to the start of the year
+InProcessPipelineEngine should datebucket: outputColumn writes to a new field, preserving the source field
+InProcessPipelineEngine should datebucket: parses epoch-milliseconds input (magnitude > 10 digits)
+InProcessPipelineEngine should datebucket: parses epoch-seconds input
+InProcessPipelineEngine should datebucket: unsupported granularity fails at execute time with a descriptive error
+InProcessPipelineEngine should dedupe: key-set dedupe with keep=first keeps the first occurrence per key
+InProcessPipelineEngine should dedupe: key-set dedupe with keep=last keeps the last occurrence per key, at its original position
+InProcessPipelineEngine should dedupe: missing keep field defaults to first
+InProcessPipelineEngine should dedupe: null values for a key field collapse together
+InProcessPipelineEngine should dedupe: preserves the relative order of surviving rows (stable filter)
+InProcessPipelineEngine should dedupe: whole-row distinct removes exact-duplicate rows, preserving first-seen order
+InProcessPipelineEngine should executeWithStepCounts: a non-IllegalArgumentException failure names the step but not the throwable's own message
+InProcessPipelineEngine should executeWithStepCounts: a union step reading a truncated secondary source records it into the caller's truncationSink, even when the primary is under the cap (task 7.6b)
+InProcessPipelineEngine should executeWithStepCounts: an IllegalArgumentException failure is wrapped in a StepExecutionException naming the step id, kind, and the original message
+InProcessPipelineEngine should executeWithStepCounts: an already-wrapped StepExecutionException is not double-wrapped
+InProcessPipelineEngine should extractheadings: mixed-level headings emit one row per heading via the full engine round trip
+InProcessPipelineEngine should extractheadings: no heading lines drops the row (engine round trip)
+InProcessPipelineEngine should extractheadings: null field value drops the row (engine round trip)
+InProcessPipelineEngine should extractheadings: passes through other row fields unchanged
+InProcessPipelineEngine should fillnull: all-null column stays null under a statistic strategy
+InProcessPipelineEngine should fillnull: columns not listed are untouched
+InProcessPipelineEngine should fillnull: constant strategy fills only null cells
+InProcessPipelineEngine should fillnull: constant strategy treats a missing key as null
+InProcessPipelineEngine should fillnull: constant strategy without a value fails with a descriptive error
+InProcessPipelineEngine should fillnull: forwardFill carries the last non-null value in original row order
+InProcessPipelineEngine should fillnull: forwardFill leaves a leading null region null
+InProcessPipelineEngine should fillnull: mean strategy imputes the column mean of non-null values
+InProcessPipelineEngine should fillnull: median strategy imputes the column median of non-null values
+InProcessPipelineEngine should fillnull: mode strategy imputes the most frequent value, ties broken by first-encountered
+InProcessPipelineEngine should fillnull: unsupported strategy fails with a descriptive error naming the invalid value
+InProcessPipelineEngine should filter: != operator excludes matching rows
+InProcessPipelineEngine should filter: < operator keeps rows where field is less than value
+InProcessPipelineEngine should filter: <= operator keeps rows where field is less than or equal to value
+InProcessPipelineEngine should filter: = operator keeps matching rows
+InProcessPipelineEngine should filter: > operator keeps rows where field is greater than value
+InProcessPipelineEngine should filter: >= operator keeps rows where field is greater than or equal to value
+InProcessPipelineEngine should filter: AND combinator requires all conditions to pass
+InProcessPipelineEngine should filter: OR combinator passes rows matching any condition
+InProcessPipelineEngine should filter: contains operator checks substring on field value
+InProcessPipelineEngine should filter: empty conditions array passes all rows
+InProcessPipelineEngine should filter: is not null operator keeps rows where field is not null
+InProcessPipelineEngine should filter: is null operator keeps rows where field is null
+InProcessPipelineEngine should filter: missing field is treated as null (passes is null, fails comparisons)
+InProcessPipelineEngine should groupby: counts rows per group
+InProcessPipelineEngine should groupby: groups and sums a column
+InProcessPipelineEngine should join op: left join retains unmatched left rows
+InProcessPipelineEngine should join op: performs inner join on joinKey
+InProcessPipelineEngine should limit: count = 0 is a no-op and returns all rows
+InProcessPipelineEngine should limit: count greater than total rows returns all rows
+InProcessPipelineEngine should limit: truncates output to N rows
+InProcessPipelineEngine should loadRows + downstream Output re-inference: a CSV source's Output-level schema agrees with its source-level schema after HEL-893 (was a contradiction before)
+InProcessPipelineEngine should loadRows: CSV source reads filePath from the canonical 'path' config key
+InProcessPipelineEngine should loadRows: CSV source with no path config raises a diagnostic error (no 'key not found')
+InProcessPipelineEngine should loadRows: ImageSource with corrupt bytes raises a diagnostic error (not a raw exception)
+InProcessPipelineEngine should loadRows: ImageSource with no path config raises a diagnostic error
+InProcessPipelineEngine should loadRows: ImageSource yields exactly one row with content/filename/sizeBytes/mimeType/width/height keys
+InProcessPipelineEngine should loadRows: PdfSource with no path config raises a diagnostic error
+InProcessPipelineEngine should loadRows: PdfSource yields one row per page with correct pageNumber/pageCount/content/characterCount
+InProcessPipelineEngine should loadRows: RestSource fetches via the connector and converts rows with jsRowToRow
+InProcessPipelineEngine should loadRows: RestSource with a broken rootSelector fails the run rather than yielding zero rows
+InProcessPipelineEngine should loadRows: RestSource with a connector fetch failure fails with the connector's own message
+InProcessPipelineEngine should loadRows: RestSource with a nested JSON response materialises dotted columns via jsRowToRow
+InProcessPipelineEngine should loadRows: RestSource with no connector configured (null) fails fast with a diagnostic error, not an NPE
+InProcessPipelineEngine should loadRows: SqlSource fetches via SqlConnectorDriver and converts rows with jsRowToRow
+InProcessPipelineEngine should loadRows: SqlSource with an unreachable database fails with the connector's own message
+InProcessPipelineEngine should loadRows: TextSource with no path config raises a diagnostic error
+InProcessPipelineEngine should loadRows: TextSource yields exactly one row with content/filename/sizeBytes keys
+InProcessPipelineEngine should loadRows: a URL-backed CSV source fails the run with a message naming the source and the reason, on a failing fetch
+InProcessPipelineEngine should loadRows: a URL-backed CSV source re-fetches via the seam and reflects CHANGED upstream content across two runs
+InProcessPipelineEngine should loadRows: a numeric-looking CSV column materializes as String, matching its declared schema (HEL-893)
+InProcessPipelineEngine should loadRows: a snapshot-backed (no sourceUrl) CSV source reads the file and never calls the seam
+InProcessPipelineEngine should loadRows: a static source's numeric column materializes as Double, matching its registered `float` schema (HEL-893)
+InProcessPipelineEngine should loadRows: a stored CSV exactly at the row cap still loads
+InProcessPipelineEngine should loadRows: a stored CSV over the row cap fails with the limits message instead of materializing
+InProcessPipelineEngine should loadRows: constructing the engine with the DEFAULT (unconfigured) seam does not throw, and a URL-backed CSV run fails 'not configured'
+InProcessPipelineEngine should loadRowsWithStats: a REST source with exactly 1000 rows is NOT truncated — no false positives (task 7.2)
+InProcessPipelineEngine should loadRowsWithStats: a REST source with more rows than the cap reports truncated with the true total (task 7.1)
+InProcessPipelineEngine should loadRowsWithStats: a SQL source with more rows than the cap proves truncation but reports no total (task 7.3)
+InProcessPipelineEngine should loadRowsWithStats: an uncapped source kind (static) always reports not truncated (task 7.4)
+InProcessPipelineEngine should lookup op: column collision — left value kept, reference value exposed as right_<name> (HEL-1250)
+InProcessPipelineEngine should lookup op: duplicate reference keys use the first match, row count unchanged
+InProcessPipelineEngine should lookup op: matching row is enriched with only the named columns
+InProcessPipelineEngine should lookup op: missing secondaryInput dataSourceId fails at execute time
+InProcessPipelineEngine should lookup op: only named columns are brought in, other reference fields dropped
+InProcessPipelineEngine should lookup op: unmatched row is null-filled, not dropped (left join)
+InProcessPipelineEngine should lookup op: unresolvable secondaryInput dataSourceId fails at execute time, naming the id
+InProcessPipelineEngine should multi-step: applies steps in order
+InProcessPipelineEngine should pivot: avg agg averages numeric values
+InProcessPipelineEngine should pivot: basic pivot with sum
+InProcessPipelineEngine should pivot: count agg counts non-null values cells
+InProcessPipelineEngine should pivot: first agg returns the raw (un-coerced) values cell of the first matching row
+InProcessPipelineEngine should pivot: max agg returns the maximum numeric value
+InProcessPipelineEngine should pivot: min agg returns the minimum numeric value
+InProcessPipelineEngine should pivot: rows with a null column value don't block their index group's output row
+InProcessPipelineEngine should pivot: unsupported agg fails at execute time with a descriptive error
+InProcessPipelineEngine should pivot: value column wins on collision with an index field name
+InProcessPipelineEngine should rename: empty renames map is a no-op
+InProcessPipelineEngine should rename: renames a single column via renames map
+InProcessPipelineEngine should rename: renames multiple columns in a single step
+InProcessPipelineEngine should rename: silently ignores a missing source field
+InProcessPipelineEngine should select: retains a dotted column produced by nested-JSON flattening
+InProcessPipelineEngine should select: retains only specified fields
+InProcessPipelineEngine should select: returns empty maps when fields list is empty
+InProcessPipelineEngine should select: silently omits missing fields
+InProcessPipelineEngine should sort: empty sortBy array is a no-op
+InProcessPipelineEngine should sort: multi-column sort — primary key takes precedence
+InProcessPipelineEngine should sort: nulls sort last for ascending direction
+InProcessPipelineEngine should sort: nulls sort last for descending direction
+InProcessPipelineEngine should sort: sorts rows ascending by a string column
+InProcessPipelineEngine should sort: sorts rows descending by a string column
+InProcessPipelineEngine should splittext: heading mode round trip via config decode/engine execution
+InProcessPipelineEngine should splittext: null field value drops the row (engine round trip)
+InProcessPipelineEngine should splittext: paragraph mode emits one row per segment via the full engine round trip
+InProcessPipelineEngine should stringops: a null/missing source field yields null for single-field operations
+InProcessPipelineEngine should stringops: concat joins named fields with a separator
+InProcessPipelineEngine should stringops: concat treats a missing/null field as an empty string, not whole-output null
+InProcessPipelineEngine should stringops: extractRegex extracts the first capturing group
+InProcessPipelineEngine should stringops: extractRegex pattern without a capturing group fails at execute time
+InProcessPipelineEngine should stringops: extractRegex with no match yields null
+InProcessPipelineEngine should stringops: lower converts to lowercase
+InProcessPipelineEngine should stringops: outputColumn distinct from field appends a new column, preserving the source field
+InProcessPipelineEngine should stringops: row count is unchanged by the op
+InProcessPipelineEngine should stringops: split missing index fails at execute time before any row is processed
+InProcessPipelineEngine should stringops: split missing separator fails at execute time before any row is processed
+InProcessPipelineEngine should stringops: split takes an indexed segment
+InProcessPipelineEngine should stringops: split with a negative index yields null
+InProcessPipelineEngine should stringops: split with an out-of-bounds index yields null
+InProcessPipelineEngine should stringops: trim removes leading/trailing whitespace
+InProcessPipelineEngine should stringops: unsupported operation fails at execute time
+InProcessPipelineEngine should stringops: upper converts to uppercase
+InProcessPipelineEngine should union op: byName aligns on column names and backfills missing columns with null
+InProcessPipelineEngine should union op: byName with identical column sets behaves like byPosition (no null backfill)
+InProcessPipelineEngine should union op: byPosition appends rows with no column reconciliation
+InProcessPipelineEngine should union op: missing secondaryInput dataSourceId fails at execute time
+InProcessPipelineEngine should union op: unresolvable secondaryInput dataSourceId fails at execute time, naming the id
+InProcessPipelineEngine should union op: unsupported mode fails at execute time, naming the value and supported modes
+InProcessPipelineEngine should unknown op fails at the codec boundary (compile-time exhaustive in the engine)
+InProcessPipelineEngine should unpivot: basic unpivot with two value columns
+InProcessPipelineEngine should unpivot: default varName/valueName apply when omitted from config
+InProcessPipelineEngine should unpivot: empty valueVars produces zero output rows per input row
+InProcessPipelineEngine should unpivot: missing idVars or valueVars field yields null, not a dropped row
+InProcessPipelineEngine should unpivot: row count multiplies by the number of valueVars
+InProcessPipelineEngine should unpivot: valueName collides with an idVars field name — valueName wins
+InProcessPipelineEngine should window: a null partitionBy field value is a valid partition key
+InProcessPipelineEngine should window: empty partitionBy collapses all rows into a single partition
+InProcessPipelineEngine should window: lag and lead at partition edges emit null
+InProcessPipelineEngine should window: lag and lead read a neighboring row's field value within the partition
+InProcessPipelineEngine should window: lag/lead offset defaults to 1 when absent
+InProcessPipelineEngine should window: non-positive offset fails with a descriptive error
+InProcessPipelineEngine should window: outputColumn overwrites an existing field of the same name
+InProcessPipelineEngine should window: rank and dense_rank handle ties per standard SQL semantics
+InProcessPipelineEngine should window: row_number assigns 1-based sequential positions per partition, preserving original row order
+InProcessPipelineEngine should window: running_sum accumulates numeric values in partition order
+InProcessPipelineEngine should window: running_sum without a field fails with a descriptive error
+InProcessPipelineEngine should window: running_sum's non-numeric or absent field values contribute 0 (parity with aggregate's sum)
+InProcessPipelineEngine should window: unsupported function fails at execute time with a descriptive error
+Output create (OutputRepository.insertInternal) should save-first control: be a violation without output.create
+Output create (OutputRepository.insertInternal) should save-first: be excluded from the save's window
+Output create (OutputRepository.insertInternal) should writer-first control: be a violation without output.create
+Output create (OutputRepository.insertInternal) should writer-first: be excluded from the save's window
+Output delete (OutputRepository.deleteWithPanelsInternal) should save-first control: be a violation without output.delete,save.outputs
+Output delete (OutputRepository.deleteWithPanelsInternal) should save-first: be excluded from the save's window
+Output delete (OutputRepository.deleteWithPanelsInternal) should writer-first control: be a violation without output.delete,save.outputs
+Output delete (OutputRepository.deleteWithPanelsInternal) should writer-first: be excluded from the save's window
+Output update (OutputRepository.updateOwned) should save-first control: be a violation without save.outputs
+Output update (OutputRepository.updateOwned) should save-first: be excluded from the save's window
+Output update (OutputRepository.updateOwned) should writer-first control: be a violation without save.outputs
+Output update (OutputRepository.updateOwned) should writer-first: be excluded from the save's window
+PipelineAnalyzeService.analyze should aggregate — count fn always yields integer type
+PipelineAnalyzeService.analyze should aggregate — each invalid-p / unsupported-fn case yields exactly ONE validationError naming the problem
+PipelineAnalyzeService.analyze should aggregate — groupBy field with a non-canonical legacy type (double/long/date) is canonicalized (HEL-906 cycle 4)
+PipelineAnalyzeService.analyze should aggregate — groupBy fields plus alias fields in outputSchema
+PipelineAnalyzeService.analyze should aggregate — inferred type matches the runtime value type apply produces, for every supported fn and declared field type (HEL-1310 parity)
+PipelineAnalyzeService.analyze should aggregate — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should aggregate — median/percentile infer float and count_distinct infers integer, case-insensitively
+PipelineAnalyzeService.analyze should aggregate — min/max infer float for string- and timestamp-declared fields too (HEL-1407)
+PipelineAnalyzeService.analyze should aggregate — min/max infer float regardless of the source field type (apply returns Doubles)
+PipelineAnalyzeService.analyze should analyzewithai — a non-string input field is flagged at analyze time
+PipelineAnalyzeService.analyze should analyzewithai — accepts a string-body input field too
+PipelineAnalyzeService.analyze should analyzewithai — an invalid config (empty instruction) is flagged before inference runs
+PipelineAnalyzeService.analyze should analyzewithai — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should analyzewithai — unknown input field is flagged at analyze time
+PipelineAnalyzeService.analyze should analyzewithai — valid string field appends the declared columns in declared order
+PipelineAnalyzeService.analyze should assert — empty rules produces identity output schema and no validationError
+PipelineAnalyzeService.analyze should assert — identity output schema, no validationError for a well-formed config
+PipelineAnalyzeService.analyze should assert — invalid kind produces a validationError naming the kind, output schema unchanged
+PipelineAnalyzeService.analyze should assert — invalid severity produces a validationError naming the severity, output schema unchanged
+PipelineAnalyzeService.analyze should assert — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should assert — missing field on a field-required rule produces a validationError
+PipelineAnalyzeService.analyze should assert — problems across multiple rules are aggregated into one validationError, not short-circuited on the first
+PipelineAnalyzeService.analyze should assert — rowCountMax rule is not checked against field, no validationError from an absent field
+PipelineAnalyzeService.analyze should assert — rowCountMin rule is not checked against field, no validationError from an absent field
+PipelineAnalyzeService.analyze should assert — unknown field on a notNull rule produces a validationError naming the field, output schema unchanged
+PipelineAnalyzeService.analyze should cast — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should cast — non-canonical legacy target types (double/long/date) are canonicalized (HEL-895/638/906 cycle 3)
+PipelineAnalyzeService.analyze should cast — retypes fields per config.casts map
+PipelineAnalyzeService.analyze should chunkbytokencount — indexField/tokenCountField collision with existing fields replaces them (last write wins)
+PipelineAnalyzeService.analyze should chunkbytokencount — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should chunkbytokencount — missing indexField/tokenCountField config defaults to 'chunkIndex'/'tokenCount'
+PipelineAnalyzeService.analyze should chunkbytokencount — non-string-body field is flagged at analyze time
+PipelineAnalyzeService.analyze should chunkbytokencount — unknown field is flagged at analyze time
+PipelineAnalyzeService.analyze should chunkbytokencount — valid string-body field appends indexField and tokenCountField as integer
+PipelineAnalyzeService.analyze should compute — a "double" wire type in the fallback path is canonicalized to float (HEL-895/638/906 cycle 3)
+PipelineAnalyzeService.analyze should compute — a legacy bare-identifier expression is flagged with a validationError but still appends the wire-typed field
+PipelineAnalyzeService.analyze should compute — an unknown $-prefixed field reference is flagged with a validationError and falls back to the wire type
+PipelineAnalyzeService.analyze should compute — an unresolved dotted reference produces a validationError that names the whole dotted reference, states it is matched as a literal flattened column (not a path), and does not imply traversal was attempted
+PipelineAnalyzeService.analyze should compute — appends the declared output field to the schema (unified config shape)
+PipelineAnalyzeService.analyze should compute — computed field is visible to downstream steps
+PipelineAnalyzeService.analyze should compute — infers output field type from the expression, ignoring a stale wire type
+PipelineAnalyzeService.analyze should compute — malformed config (empty JSON) produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should compute — malformed config (missing column key) produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should compute — mixed numeric/text coalesce surfaces a validationError naming coalesce (HEL-1423)
+PipelineAnalyzeService.analyze should compute — numeric functions infer float with no validationError (HEL-1315)
+PipelineAnalyzeService.analyze should compute — same-type coalesce has no validationError and infers the common type (HEL-1423)
+PipelineAnalyzeService.analyze should compute — single-field-reference expression infers the referenced field's type
+PipelineAnalyzeService.analyze should compute — unknown function surfaces the supported-function listing as validationError (HEL-1315)
+PipelineAnalyzeService.analyze should convertformat — a distinct outputField is appended as string-body, input field untouched
+PipelineAnalyzeService.analyze should convertformat — an unsupported pair is flagged at analyze time
+PipelineAnalyzeService.analyze should convertformat — inferConvertFormat's own unsupported-pair message when invoked directly (bypassing the write-path hook)
+PipelineAnalyzeService.analyze should convertformat — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should convertformat — non-string-body field is flagged at analyze time
+PipelineAnalyzeService.analyze should convertformat — unknown field is flagged at analyze time
+PipelineAnalyzeService.analyze should convertformat — valid string-body field and supported pair sets outputField as string-body
+PipelineAnalyzeService.analyze should datebucket — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should datebucket — new outputColumn is appended, source field type unchanged
+PipelineAnalyzeService.analyze should datebucket — overwrite case: resolved output field is retyped timestamp (HEL-895/638), no duplicate
+PipelineAnalyzeService.analyze should dedupe — identity: outputSchema equals inputSchema
+PipelineAnalyzeService.analyze should extractheadings — indexField/levelField collision with existing fields replaces them (last write wins)
+PipelineAnalyzeService.analyze should extractheadings — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should extractheadings — missing indexField/levelField config defaults to 'headingIndex'/'headingLevel'
+PipelineAnalyzeService.analyze should extractheadings — non-string-body field is flagged at analyze time
+PipelineAnalyzeService.analyze should extractheadings — unknown field is flagged at analyze time
+PipelineAnalyzeService.analyze should extractheadings — valid string-body field appends indexField and levelField as integer
+PipelineAnalyzeService.analyze should fillnull — analyze-time validation: constant strategy without value is reported
+PipelineAnalyzeService.analyze should fillnull — analyze-time validation: unsupported strategy is reported before any run
+PipelineAnalyzeService.analyze should fillnull — identity: outputSchema equals inputSchema
+PipelineAnalyzeService.analyze should filter — identity: outputSchema equals inputSchema
+PipelineAnalyzeService.analyze should limit — identity: outputSchema equals inputSchema
+PipelineAnalyzeService.analyze should lookup — a same-named field is kept and the looked-up column is appended as right_<name> (HEL-1250)
+PipelineAnalyzeService.analyze should lookup — appends the requested columns typed string, no validationError
+PipelineAnalyzeService.analyze should lookup — empty columns is a no-op, outputSchema equals inputSchema
+PipelineAnalyzeService.analyze should malformed config step treats as identity so downstream steps get prior schema
+PipelineAnalyzeService.analyze should pivot — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should pivot — multiple index fields all carry their looked-up types
+PipelineAnalyzeService.analyze should pivot — output schema is index-only, no false validation error
+PipelineAnalyzeService.analyze should pivot — unknown column field yields a real validation error
+PipelineAnalyzeService.analyze should pivot — unknown index field yields a real validation error
+PipelineAnalyzeService.analyze should pivot — unknown values field yields a real validation error
+PipelineAnalyzeService.analyze should rename cascade — renamed field is visible to downstream step
+PipelineAnalyzeService.analyze should rename — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should rename — replaces field names per config.renames map
+PipelineAnalyzeService.analyze should return an empty result for an empty step list
+PipelineAnalyzeService.analyze should select — empty fields list produces empty outputSchema
+PipelineAnalyzeService.analyze should select — filters fields present in config.fields
+PipelineAnalyzeService.analyze should select — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should sort — identity: outputSchema equals inputSchema
+PipelineAnalyzeService.analyze should splittext — indexField collision with an existing field replaces it (last write wins)
+PipelineAnalyzeService.analyze should splittext — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should splittext — missing indexField config defaults to 'segmentIndex'
+PipelineAnalyzeService.analyze should splittext — non-string-body field is flagged at analyze time
+PipelineAnalyzeService.analyze should splittext — unknown field is flagged at analyze time
+PipelineAnalyzeService.analyze should splittext — valid string-body field appends indexField as integer
+PipelineAnalyzeService.analyze should stringops — analyze-time validation: a valid operation still infers its outputSchema
+PipelineAnalyzeService.analyze should stringops — analyze-time validation: unsupported operation is reported before any run
+PipelineAnalyzeService.analyze should stringops — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should stringops — new outputColumn is appended, typed string
+PipelineAnalyzeService.analyze should stringops — outputColumn replaces an existing field of a different name (collision rule)
+PipelineAnalyzeService.analyze should stringops — overwrite case: outputColumn == field retypes in place, no duplicate
+PipelineAnalyzeService.analyze should union — identity passthrough: outputSchema equals inputSchema, no validationError
+PipelineAnalyzeService.analyze should unknown op produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should unpivot — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should unpivot — mixed valueVars types fall back to string for valueName
+PipelineAnalyzeService.analyze should unpivot — output schema is idVars + varName(string) + valueName(common type), no false validation error
+PipelineAnalyzeService.analyze should unpivot — unknown idVars field yields a real validation error
+PipelineAnalyzeService.analyze should unpivot — unknown valueVars field yields a real validation error
+PipelineAnalyzeService.analyze should window — an unrecognized function is now reported as a validationError at analyze time
+PipelineAnalyzeService.analyze should window — appends outputColumn with canonical float type for running_sum (HEL-895/638)
+PipelineAnalyzeService.analyze should window — appends outputColumn with integer type for row_number/rank/dense_rank
+PipelineAnalyzeService.analyze should window — infers lag/lead output type from field's declared type in the input schema
+PipelineAnalyzeService.analyze should window — lag/lead falls back to string type when field is absent from the input schema
+PipelineAnalyzeService.analyze should window — malformed config produces validationError and identity outputSchema
+PipelineAnalyzeService.analyze should window — outputColumn replaces an existing field of the same name (collision rule)
+PipelineAnalyzeService.analyzeNodes should a lane reference the config never resolves (source-kind secondaryInput) still degrades to the documented best-effort passthrough
+PipelineAnalyzeService.analyzeNodes should a root-level node resolves against ITS OWN root's schema under the multi-root overload, not a shared fallback
+PipelineAnalyzeService.analyzeNodes should a rootId naming a root absent from sourceSchemasByRoot resolves to an empty schema, not another root's
+PipelineAnalyzeService.analyzeNodes should a source-kind union secondary absent from the supplied map passes through
+PipelineAnalyzeService.analyzeNodes should a source-kind union secondary whose schema is supplied appends its secondary-only fields after the parent's
+PipelineAnalyzeService.analyzeNodes should a source-kind union secondary with an empty dataSourceId passes through even if the map has an empty-id entry
+PipelineAnalyzeService.analyzeNodes should a tail's input schema is its own parent's output schema, not the pipeline's raw source
+PipelineAnalyzeService.analyzeNodes should groupby — a groupBy column absent from the input schema falls back to best-effort string, not a confidently wrong type
+PipelineAnalyzeService.analyzeNodes should groupby — a mixed/upper-case aggFunction ('SUM') still projects sum_amount: float, not string (skeptic CR3)
+PipelineAnalyzeService.analyzeNodes should groupby — a valid step reports no validationError (AC1, was 'Unknown op: groupby')
+PipelineAnalyzeService.analyzeNodes should groupby — count over a float column still projects count_<col>: integer -- type follows the FUNCTION, not the input column
+PipelineAnalyzeService.analyzeNodes should groupby — multi-column groupBy projects key fields in config order, typed from the input schema by name
+PipelineAnalyzeService.analyzeNodes should groupby — sum over a float column projects sum_<col>: float, matching GroupByStep.apply's actual emitted rows
+PipelineAnalyzeService.analyzeNodes should join rejoin: schema is both inputs; a colliding secondary column is projected as right_<name>, the left column untouched (HEL-1236)
+PipelineAnalyzeService.analyzeNodes should join with no dispatch case before this ticket now projects a schema instead of 'Unknown op' (evaluation-1.md CR3)
+PipelineAnalyzeService.analyzeNodes should lookup rejoin: a requested column's REAL type is pulled from the resolved lane schema, not the 'string' placeholder
+PipelineAnalyzeService.analyzeNodes should project a tail's schema independently of the trunk -- a tail's select drops a column the trunk keeps
+PipelineAnalyzeService.analyzeNodes should returns an empty map for an empty step list
+PipelineAnalyzeService.analyzeNodes should secondarySourceIdOf / sourceDependencyOf: union is covered by both, lookup only by the first
+PipelineAnalyzeService.analyzeNodes should union rejoin genuinely merges a field the parent lane does not have (proves both-input derivation, not passthrough)
+PipelineAnalyzeService.analyzeNodes should union rejoin: a lane-kind secondaryInput's schema is projected alongside the parent lane's (both inputs, not the parent alone)
+PipelineAnalyzeService.inferOutputSchema coverage guard should every kind in PipelineStep.Registry has an inferOutputSchema branch reachable by direct invocation
+PipelineAnalyzeService.inferOutputSchema coverage guard should no kind is exempted -- every registered kind has an achievable direct-invocation probe
+PipelineAnalyzeService.inferOutputSchema coverage guard should the exemptions map is a subset of the registry
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT 1;\n
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT t.\ninto FROM t
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT\ta\r\nFROM t;\t
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECTaFROM t
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] rejects a leading CRLF before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] rejects a leading FF before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] rejects a leading LF before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] rejects a leading VT before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [mysql] rejects a leading tab before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT 1;\n
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT t.\ninto FROM t
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECT\ta\r\nFROM t;\t
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] keeps accepting ASCII whitespace (old accepts AND new accepts): SELECTaFROM t
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] rejects a leading CRLF before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] rejects a leading FF before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] rejects a leading LF before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] rejects a leading VT before the keyword
+ReadOnlySqlGuard ASCII whitespace handling (pins on already-correct code) should [postgresql] rejects a leading tab before the keyword
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] a keyword inside literals, backtick identifiers and comments does not trigger the new checks
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1 AS into
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] keeps accepting (old accepts AND new accepts): SELECT `t`.into FROM t
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] keeps accepting (old accepts AND new accepts): SELECT copy.into FROM t AS copy
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] keeps accepting (old accepts AND new accepts): SELECT name.into FROM t AS name
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] keeps accepting (old accepts AND new accepts): SELECT t.into FROM t
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] rejects SELECT ... INTO with the curated message
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] rejects: SELECT 1 INTO @v
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] rejects: SELECT 1 INTO DUMPFILE '/tmp/x'
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [mysql] rejects: SELECT 1 INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] a keyword inside literals, identifiers and comments does not trigger the new checks
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT "t".into FROM (SELECT 1 AS into) AS "t"
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT (r).into FROM t
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT 1 /*! note */
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT 1 AS into
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT arr[1].into FROM a
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT copy.into FROM t AS copy
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT name.into FROM t AS name
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT public.into.into FROM public.into
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT t .into FROM t
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT t.into FROM t
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT xmlelement(name into)
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] keeps accepting (old accepts AND new accepts): SELECT xmlpi(name into)
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] rejects SELECT ... INTO with the curated message
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] rejects: SELECT foo(name into)
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] rejects: SELECT name INTO t9 FROM a
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] rejects: SELECT xmlforest(name) INTO t FROM a
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] rejects: WITH a AS (SELECT 1) MERGE INTO t USING a ON true WHEN MATCHED THEN DO NOTHING
+ReadOnlySqlGuard INTO rule (D4) and its exemptions should [postgresql] still rejects an INTO inside a literal-free query that merely follows an exempt one
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [mysql] also checks the normalised text (a lone surrogate is ? on the wire there too)
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [mysql] keeps accepting a surrogate-free or valid-pair query unchanged: SELECT '😀' AS e
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [mysql] keeps accepting a surrogate-free or valid-pair query unchanged: SELECT 1 AS 😀 FROM t
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [mysql] keeps accepting a surrogate-free or valid-pair query unchanged: SELECT a FROM t
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] keeps accepting a surrogate-free or valid-pair query unchanged: SELECT '😀' AS e
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] keeps accepting a surrogate-free or valid-pair query unchanged: SELECT 1 AS 😀 FROM t
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] keeps accepting a surrogate-free or valid-pair query unchanged: SELECT a FROM t
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (default mode): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=false): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>$a$ ' $a$ INTO t_d -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+D800>E'a\' ' INTO t_e -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>$a$ ' $a$ INTO t_d -- '
+ReadOnlySqlGuard checks the text the driver sends (UTF-8 round trip; lone surrogates become ?) should [postgresql] rejects (session scs=true): SELECT '{}'::jsonb <U+DC00>E'a\' ' INTO t_e -- '
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT x ınto FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT ınto FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] never folds multi-character or look-alike expansions into keywords: SELECT x ﬁ FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] never folds multi-character or look-alike expansions into keywords: SELECT ß AS a FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] never folds multi-character or look-alike expansions into keywords: ſet x
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x'
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [mysql] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x'
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [oracle] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT x ınto FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] keeps accepting a dotless-i identifier (old accepts AND new accepts): SELECT ınto FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] never folds multi-character or look-alike expansions into keywords: SELECT x ﬁ FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] never folds multi-character or look-alike expansions into keywords: SELECT ß AS a FROM t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] never folds multi-character or look-alike expansions into keywords: ſet x
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO OUTFILE '/x'
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT 1 aſ INTO t
+ReadOnlySqlGuard keywords match ASCII-only (final-gate round 2 CR1/CR2) should [postgresql] rejects a non-ASCII look-alike of AS before INTO: SELECT x aſ INTO OUTFILE '/x' FROM (SELECT 42 AS x) t
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] accepts an unreserved new keyword used as a column or after the first word
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] keeps CHECK TABLE, CHECKSUM TABLE and CALL accepted
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] keeps SHOW, EXPLAIN, VALUES, TABLE and WITH accepted
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading BEGIN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading CHECKPOINT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading CLOSE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading CLUSTER with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading COMMENT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading COMMIT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading COPY with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading DEALLOCATE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading DECLARE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading DISCARD with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading DO with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading EXECUTE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading FETCH with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading FLUSH with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading GRANT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading HANDLER with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading IMPORT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading INSTALL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading KILL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading LISTEN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading LOAD with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading LOCK with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading MERGE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading MOVE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading NOTIFY with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading OPTIMIZE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading PREPARE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading PURGE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading REASSIGN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading REFRESH with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading REINDEX with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading RELEASE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading RENAME with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading REPAIR with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading REPLACE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading RESET with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading RESIGNAL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading REVOKE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading ROLLBACK with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading SAVEPOINT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading SECURITY with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading SET with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading SHUTDOWN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading SIGNAL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading START with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading UNINSTALL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading UNLISTEN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading UNLOCK with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading USE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading VACUUM with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [mysql] rejects a leading keyword regardless of case and after a leading (
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] accepts an unreserved new keyword used as a column or after the first word
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] keeps SHOW, EXPLAIN, VALUES, TABLE and WITH accepted
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects ANALYZE (no result set)
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading BEGIN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading CHECKPOINT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading CLOSE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading CLUSTER with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading COMMENT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading COMMIT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading COPY with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading DEALLOCATE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading DECLARE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading DISCARD with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading DO with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading EXECUTE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading FETCH with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading FLUSH with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading GRANT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading HANDLER with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading IMPORT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading INSTALL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading KILL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading LISTEN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading LOAD with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading LOCK with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading MERGE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading MOVE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading NOTIFY with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading OPTIMIZE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading PREPARE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading PURGE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading REASSIGN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading REFRESH with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading REINDEX with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading RELEASE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading RENAME with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading REPAIR with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading REPLACE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading RESET with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading RESIGNAL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading REVOKE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading ROLLBACK with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading SAVEPOINT with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading SECURITY with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading SET with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading SHUTDOWN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading SIGNAL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading START with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading UNINSTALL with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading UNLISTEN with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading UNLOCK with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading USE with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading VACUUM with the curated message
+ReadOnlySqlGuard leading keyword denylist (D4) should [postgresql] rejects a leading keyword regardless of case and after a leading (
+ReadOnlySqlGuard messages and ordering (D5) should a CTE and basic selects are accepted in every dialect
+ReadOnlySqlGuard messages and ordering (D5) should an unknown dialect is checked under both dialects and rejected if either rejects
+ReadOnlySqlGuard messages and ordering (D5) should message order: raw keyword check, then executable comment, then lexing, then stacked, leading keyword, INTO
+ReadOnlySqlGuard messages and ordering (D5) should never echo the query text in any rejection
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] /*+ ... */ and ordinary comments stay accepted
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': /*!50000 OPTIMIZE TABLE t */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': /*!999999 SELECT */ OPTIMIZE TABLE t
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT '/*!'
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!1. INTO OUTFILE '/tmp/x' */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!1234e1into @v */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!40001 SQL_NO_CACHE */ * FROM t
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!500001. INTO OUTFILE '/tmp/x' */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT /*!500001e1into OUTFILE '/tmp/x' */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!100000into OUTFILE '/tmp/x' */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!50000 AS x */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*!999999 AS */ INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 1 /*M! AS */ INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 2 /*M!100000into OUTFILE '/tmp/x' */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 2 /*M!999999 AS */ INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 3 /*!999999 ' */ INTO OUTFILE '/tmp/x' -- '*/
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 4 /*!999999 AS */ /*!50000 INTO OUTFILE '/tmp/x' */
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [mysql] rejects with 'Query contains a MySQL executable commen...': SELECT 6 /*!999999 t.*/ INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should [postgresql] a comment that starts with ! is an ordinary comment, even around an INTO-free query
+ReadOnlySqlGuard mysql executable comments (OWNER-APPROVED back-compat DEVIATION, D2/D5) should an UNKNOWN dialect is refused the same way, after the old keyword check
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] --x (no whitespace after the dashes) is code, not a comment
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] a double-quoted string takes backslash escapes by default (the INTO is inside the literal)
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] a single-quoted string takes backslash escapes by default (the INTO is inside the literal)
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE (SELECT 1)
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE FORMAT=JSON SELECT a FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE SELECT * FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE VALUES (1)
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): ANALYZE WITH x AS (SELECT 1 AS a) SELECT a FROM x
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 'a\' x INTO y' AS a FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 'it''s' FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ don't */ 1
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ it's */ 'a */ ; b' AS c FROM t -- '
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ it's */ 'b */ INTO z' AS c FROM t /* ' */
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT /*+ it's a note */ a FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1 # note INTO
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1 -- note INTO
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1 --x
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT @@session.sql_mode
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT @a.b FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT @x := 1
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT `a``b` FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT a /*+ owner's */ FROM t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: ANALYZE LOCAL TABLE t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: ANALYZE NO_WRITE_TO_BINLOG TABLE t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: ANALYZE SELECT 1 INTO @v
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: ANALYZE TABLE t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: OPTIMIZE TABLE t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: REASSIGN OWNED BY a TO b
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: REPAIR TABLE t
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: SELECT 1 FROM t WHERE @v.$. INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: SELECT 1, @a.b. INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: SELECT @v. INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: SELECT @v./* c */INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: SELECT @v.x. INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: SELECT @vé. INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard mysql lexical rules (D2) should [mysql] rejects: SELECT a, @v. INTO OUTFILE '/tmp/x' FROM t
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] keeps accepting a non-ASCII character as part of an alias (old accepts AND new accepts)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+0085 hiding an INTO OUTFILE (before FROM)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+0085 hiding an INTO OUTFILE (mid-statement)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+00A0 hiding an INTO OUTFILE (before FROM)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+00A0 hiding an INTO OUTFILE (mid-statement)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+1680 hiding an INTO OUTFILE (before FROM)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+1680 hiding an INTO OUTFILE (mid-statement)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+2003 hiding an INTO OUTFILE (before FROM)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+2003 hiding an INTO OUTFILE (mid-statement)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+3000 hiding an INTO OUTFILE (before FROM)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] rejects --U+3000 hiding an INTO OUTFILE (mid-statement)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] still treats ASCII-whitespace -- as a comment after a U+0085 char elsewhere
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] still treats ASCII-whitespace -- as a comment after a U+00A0 char elsewhere
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] still treats ASCII-whitespace -- as a comment after a U+1680 char elsewhere
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] still treats ASCII-whitespace -- as a comment after a U+2003 char elsewhere
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [mysql] still treats ASCII-whitespace -- as a comment after a U+3000 char elsewhere
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [postgresql] a non-ASCII space after -- is still a comment (pg -- is unconditional)
+ReadOnlySqlGuard non-ASCII characters are identifier characters, never whitespace (final-gate CR1/CR2) should [postgresql] keeps accepting a non-ASCII character as part of an alias (old accepts AND new accepts)
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 0x1F FROM t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1einto FROM t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT 1into FROM t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] keeps accepting (old accepts AND new accepts): SELECT t2.1e1into FROM t2
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT .5 INTO @v
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1 .into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1. INTO OUTFILE '/tmp/x'
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1.5e1into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1.5into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1.x.into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1e+1into @v
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1e+1into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1e-1into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1e1into @v
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [mysql] rejects: SELECT 1e1into OUTFILE '/tmp/x'
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] 1_0. is a number (pg 16+) so the following INTO is a SELECT INTO
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT 1 AS x, 1_000 AS y, 1.5 AS z, 1e5 AS w, .5 AS v FROM t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT 1_0.5 AS a FROM t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT .5into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1 .into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1$a$, 2 INTO t -- $a$
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1. INTO t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1.5into t FROM y
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1.e3into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1.x.into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1_0. INTO t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1_0.5 AS a, 2_0. INTO t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1_0into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1e'\'' , 2 INTO t -- '
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1e+1into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1e-1into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1e1into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 1into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT 2e.into t
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT a, 1_000. INTO t FROM y
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT a, 2. INTO t FROM y
+ReadOnlySqlGuard numeric literal tokenisation (both dialects, D2) should [postgresql] rejects: SELECT x, 2into t FROM y
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] a dollar quote preceded by an identifier char does not open a quote
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] a dollar tag may not start with a digit ($1 is a parameter)
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] a standard literal does not take backslash escapes in the default mode
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] an E prefix preceded by an identifier char does not open an escape string
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] an e directly after an identifier char is refused as unterminated, not read either way
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] an uppercase and lowercase E prefix both open an escape string
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT "a""b" FROM t
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT $$ ; into $$ AS x, $tag$ skip-free ; INTO $tag$ AS y
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT $1 FROM t WHERE a = $2
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT 'it''s INTO' AS a
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT U&'d\0061t' AS x
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] keeps accepting (old accepts AND new accepts): SELECT e'\'' AS a, ' INTO t' AS b
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] rejects: SELECT $1, 2 INTO t FROM y
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] rejects: SELECT 1 AS x$a$, 2 INTO t2 FROM y -- $a$
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] rejects: SELECT E'\'' AS a, 1 AS b INTO t -- '
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] rejects: SELECT e'\'' AS a, 1 AS b INTO t -- '
+ReadOnlySqlGuard postgresql string and identifier boundaries (D2) should [postgresql] rejects: SELECT name'\' AS a, 1 INTO t4 -- '
+ReadOnlySqlGuard stacked statements (D3) should [mysql] accepts a trailing ; and trailing blank statements
+ReadOnlySqlGuard stacked statements (D3) should [mysql] comments do not nest: the first */ ends the comment, exposing the stacked statement
+ReadOnlySqlGuard stacked statements (D3) should [mysql] does not treat ; inside a literal, quoted identifier or comment as a separator
+ReadOnlySqlGuard stacked statements (D3) should [mysql] rejects SET ...; SELECT
+ReadOnlySqlGuard stacked statements (D3) should [mysql] rejects a comment-hidden stacked write
+ReadOnlySqlGuard stacked statements (D3) should [mysql] rejects two statements
+ReadOnlySqlGuard stacked statements (D3) should [postgresql] accepts a trailing ; and trailing blank statements
+ReadOnlySqlGuard stacked statements (D3) should [postgresql] does not treat ; inside a literal, quoted identifier or comment as a separator
+ReadOnlySqlGuard stacked statements (D3) should [postgresql] nested comments hide a ; the way the server reads them
+ReadOnlySqlGuard stacked statements (D3) should [postgresql] rejects SET ...; SELECT
+ReadOnlySqlGuard stacked statements (D3) should [postgresql] rejects a comment-hidden stacked write
+ReadOnlySqlGuard stacked statements (D3) should [postgresql] rejects two statements
+ReadOnlySqlGuard superset of the old keyword check should [mysql] keeps accepting word-boundary look-alikes: SELECT deleted_flag FROM records
+ReadOnlySqlGuard superset of the old keyword check should [mysql] keeps accepting word-boundary look-alikes: SELECT id, name FROM users
+ReadOnlySqlGuard superset of the old keyword check should [mysql] keeps accepting word-boundary look-alikes: SELECT inserted_by FROM logs
+ReadOnlySqlGuard superset of the old keyword check should [mysql] keeps accepting word-boundary look-alikes: SELECT truncate_id FROM archive_truncates
+ReadOnlySqlGuard superset of the old keyword check should [mysql] keeps accepting word-boundary look-alikes: SELECT updated_at FROM events
+ReadOnlySqlGuard superset of the old keyword check should [mysql] rejects SELECT 1 /*!50000 DELETE */ with the OLD message (raw regex runs first)
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: ALTER TABLE foo ADD COLUMN bar TEXT
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: CREATE TABLE foo (id INT)
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: DELETE FROM foo WHERE id = 1
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: DROP TABLE foo
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: Delete From foo
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: INSERT INTO foo VALUES (1)
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: SELECT "update" FROM t
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: SELECT 'please delete me' AS note
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: SELECT 1 -- delete
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: SELECT 1 /* drop */
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: TRUNCATE TABLE foo
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: UPDATE foo SET bar = 1
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: create table foo (id int)
+ReadOnlySqlGuard superset of the old keyword check should [mysql] still rejects with the identical old message: drop table foo
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: ALTER TABLE foo ADD COLUMN bar TEXT
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: CREATE TABLE foo (id INT)
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: DELETE FROM foo WHERE id = 1
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: DROP TABLE foo
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: Delete From foo
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: INSERT INTO foo VALUES (1)
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: SELECT "update" FROM t
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: SELECT 'please delete me' AS note
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: SELECT 1 -- delete
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: SELECT 1 /* drop */
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: TRUNCATE TABLE foo
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: UPDATE foo SET bar = 1
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: create table foo (id int)
+ReadOnlySqlGuard superset of the old keyword check should [oracle] still rejects with the identical old message: drop table foo
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] keeps accepting word-boundary look-alikes: SELECT deleted_flag FROM records
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] keeps accepting word-boundary look-alikes: SELECT id, name FROM users
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] keeps accepting word-boundary look-alikes: SELECT inserted_by FROM logs
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] keeps accepting word-boundary look-alikes: SELECT truncate_id FROM archive_truncates
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] keeps accepting word-boundary look-alikes: SELECT updated_at FROM events
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: ALTER TABLE foo ADD COLUMN bar TEXT
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: CREATE TABLE foo (id INT)
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: DELETE FROM foo WHERE id = 1
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: DROP TABLE foo
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: Delete From foo
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: INSERT INTO foo VALUES (1)
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: SELECT "update" FROM t
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: SELECT 'please delete me' AS note
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: SELECT 1 -- delete
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: SELECT 1 /* drop */
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: TRUNCATE TABLE foo
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: UPDATE foo SET bar = 1
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: create table foo (id int)
+ReadOnlySqlGuard superset of the old keyword check should [postgresql] still rejects with the identical old message: drop table foo
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [mysql] rejects an unterminated backtick identifier
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [mysql] rejects an unterminated token: SELECT "abc
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [mysql] rejects an unterminated token: SELECT 'abc
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [mysql] rejects an unterminated token: SELECT 1 /* abc
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [postgresql] rejects an unterminated dollar quote and unterminated nested comment
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [postgresql] rejects an unterminated token: SELECT "abc
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [postgresql] rejects an unterminated token: SELECT 'abc
+ReadOnlySqlGuard unterminated input (D2 fail closed) should [postgresql] rejects an unterminated token: SELECT 1 /* abc
+SchemaInferenceEngine CSV head reading should give byte-input inference and preview identical results to the String input, including multi-byte text
+SchemaInferenceEngine CSV head reading should infer shallow nullability from JsNull and absent keys (HEL-1424)
+SchemaInferenceEngine CSV head reading should not treat the trailing empty line after a final newline as a data row
+SchemaInferenceEngine CSV head reading should parse the same header and rows as the eager split for LF, CRLF and bare-CR files
+SchemaInferenceEngine CSV head reading should report an all-blank column as nullable (HEL-1424)
+SchemaInferenceEngine CSV head reading should return empty headers and rows for an empty file and a blank header line
+SchemaInferenceEngine CSV head reading should see a blank beyond the first hundred data rows (HEL-1424)
+SchemaInferenceEngine CSV head reading should skip blank and whitespace-only lines but still mark a blank CELL nullable (HEL-1424)
+SchemaInferenceEngine CSV head reading should stop reading after maxRows non-empty rows
+SchemaInferenceEngine.displayName should convert camelCase to title case
+SchemaInferenceEngine.displayName should convert dot-separated path to title case
+SchemaInferenceEngine.displayName should convert snake_case to title case
+SchemaInferenceEngine.displayName should handle mixed snake and camel
+SchemaInferenceEngine.displayName should handle single-word names
+SchemaInferenceEngine.fromCsv should accept CRLF line endings
+SchemaInferenceEngine.fromCsv should handle a CSV with only a header row
+SchemaInferenceEngine.fromCsv should infer StringType (was BooleanType) when all values are true/false (case-insensitive)
+SchemaInferenceEngine.fromCsv should infer StringType (was FloatType) when column contains a decimal
+SchemaInferenceEngine.fromCsv should infer StringType (was IntegerType) when all values are whole numbers
+SchemaInferenceEngine.fromCsv should infer StringType (was TimestampType) when all values match a date pattern
+SchemaInferenceEngine.fromCsv should infer StringType for mixed values
+SchemaInferenceEngine.fromCsv should mark a ragged short row's missing trailing column nullable (agrees with JSON's absence rule)
+SchemaInferenceEngine.fromCsv should mark field nullable when any cell is empty
+SchemaInferenceEngine.fromCsv should not mark field nullable when no empty cells
+SchemaInferenceEngine.fromCsv should parse quoted field containing a comma as a single field
+SchemaInferenceEngine.fromCsv should return empty schema for empty CSV
+SchemaInferenceEngine.fromCsv should sample every row, not only the first 100 (HEL-1424)
+SchemaInferenceEngine.fromCsv should unescape double-quotes inside quoted fields
+SchemaInferenceEngine.fromCsv should use header row as field names
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should characterise the existing WR-only fixture's field-NAME set (unaffected by this ticket)
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should emit both a scalar path and its subtree path on a cross-row leaf-vs-subtree collision
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should hold the three-sided agreement property on heterogeneous shapes and cross-row collisions (fix-dependent)
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should hold the three-sided agreement property on inputs where it already held pre-fix
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should include a nested path even when the first element lacks it
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should infer a nullable StringType for a path that is null in every sampled object
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should infer an identical schema regardless of row order (reversed and shuffled)
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should infer identical (name, type, nullable) triples regardless of row order over a heterogeneous array
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should infer the full stats.rec* family from the live mixed-position Sleeper fixture
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should mark stats.rec nullable and player_id non-nullable on the live mixed-position Sleeper fixture
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should pin the WR-only fixture's full field-by-field schema (name, type, nullable)
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should still collapse a within-object literal-dotted-key vs nested-path collision to one field
+SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening) should widen types across sampled values per the JSON lattice
+SchemaInferenceEngine.fromJson should agrees with PipelineRowJson.jsRowToRow on which value wins a dotted-key collision
+SchemaInferenceEngine.fromJson should collapses a literal dotted key colliding with a nested path to exactly one field
+SchemaInferenceEngine.fromJson should distinguish all three encodings (absent / explicit null / present-but-empty) in one test
+SchemaInferenceEngine.fromJson should flatten nested objects with dot notation
+SchemaInferenceEngine.fromJson should infer FloatType for numbers with decimal
+SchemaInferenceEngine.fromJson should infer IntegerType (not StringType) for a field that is integral in some rows and absent from the rest
+SchemaInferenceEngine.fromJson should infer IntegerType for whole numbers
+SchemaInferenceEngine.fromJson should infer StringType (not widened) for a field that is a string in some rows and absent from the rest
+SchemaInferenceEngine.fromJson should infer TimestampType from ISO-8601 date string
+SchemaInferenceEngine.fromJson should infer TimestampType from ISO-8601 datetime string
+SchemaInferenceEngine.fromJson should infer fields from a root JsObject with mixed types
+SchemaInferenceEngine.fromJson should infer union of keys from a root JsArray
+SchemaInferenceEngine.fromJson should keep StringType for non-timestamp strings
+SchemaInferenceEngine.fromJson should keep every key non-nullable for a single root JsObject whose values are all non-null
+SchemaInferenceEngine.fromJson should mark a field nullable when it is present in only 1 of 100 sampled rows
+SchemaInferenceEngine.fromJson should mark field nullable when any object has null for that key
+SchemaInferenceEngine.fromJson should mark field nullable when merely absent from some sampled objects (ABSENT encoding)
+SchemaInferenceEngine.fromJson should not mark field nullable when every sampled object supplies an empty string (PRESENT-BUT-EMPTY encoding)
+SchemaInferenceEngine.fromJson should return empty schema for empty JsArray
+SchemaInferenceEngine.fromJson should return empty schema for non-object/array root
+SchemaInferenceEngine.inferSchemaFromRows should derive field names, types, and nullability from arbitrary supplied rows (HEL-473 task 4.4)
+SchemaInferenceEngine.inferSchemaFromRows should produce output identical to fromJson(JsArray(rows)) for a Vector of row objects
+SchemaInferenceEngine.inferSchemaFromRows should produce output identical to fromJson(JsArray(rows)) for a single-row Vector (mirrors a JsObject root)
+SchemaInferenceEngine.inferSchemaFromRows should produce output identical to fromJson(JsArray(rows)) for an empty Vector
+SchemaInferenceEngine.inferSchemaFromRows should produce output identical to fromJson(JsArray(rows)) when rows contain non-object elements
+The ANALYZE surface (PipelineAnalyzeService) should combine a required-value failure with a draft failure on the same step into one message
+The ANALYZE surface (PipelineAnalyzeService) should report a compute step whose column and expression are both empty, and fall back to the input schema
+The ANALYZE surface (PipelineAnalyzeService) should report a compute step with an unparseable expression, and fall back to the input schema
+The ANALYZE surface (PipelineAnalyzeService) should report a join step whose joinKey is empty
+The ANALYZE surface (PipelineAnalyzeService) should report only the enum failure (once) when a clearly invalid enum value accompanies a missing required value (HEL-1416)
+The RUN surface (InProcessPipelineEngine) should GUARD: a compute step with a parseable expression over divide-by-zero and null-operand rows — those rows are null, others compute, run succeeds
+The RUN surface (InProcessPipelineEngine) should GUARD: a fully-configured compute step still produces its column and value
+The RUN surface (InProcessPipelineEngine) should GUARD: an empty expression is reported as missing configuration, not a parse error
+The RUN surface (InProcessPipelineEngine) should GUARD: still RUN a stringops concat step with an empty field, because concat reads `fields` instead
+The RUN surface (InProcessPipelineEngine) should fail a compute step whose column is empty, naming the step and the field, instead of writing a field named ""
+The RUN surface (InProcessPipelineEngine) should fail a compute step whose expression is empty, naming the field
+The RUN surface (InProcessPipelineEngine) should fail a compute step whose expression is unparseable under either grammar, naming the step, kind, and parse error
+The RUN surface (InProcessPipelineEngine) should fail a join step whose joinKey is empty, naming the step and the field
+The RUN surface (InProcessPipelineEngine) should fail a stringops step whose outputColumn is empty
+The RUN surface (InProcessPipelineEngine) should fail a window step whose outputColumn is empty, rather than appending a column named ""
+The analyze surface's wrong-type handling (task 7.4b) should report a wrong-TYPE key rather than swallowing it into an empty problem set
+The step-kind registry should GUARD: accept the picker's empty `{}` seed config on EVERY kind except analyzewithai and generatetext (HEL-1106/HEL-1107 design.md D1/D2)
+The step-kind registry should analyzewithai rejects the picker's empty `{}` seed config, naming the missing fields (HEL-1106 design.md D1)
+The step-kind registry should generatetext rejects the picker's empty `{}` seed config, naming the missing fields (HEL-1107 design.md D2)
+The step-kind registry should hold exactly the 27 kinds the HEL-814 enumeration plus HEL-1100's upsertsource, HEL-1105's convertformat, HEL-1106's analyzewithai and HEL-1107's generatetext cover
+The step-kind registry should reject a wrong-TYPE top-level config on EVERY kind, naming that kind
+a concurrent mix of the save and every participant, repeated should never raise 40P01
+a dataset append racing a root-adding save should SaveFirst control without lock (0): no wait is observed
+a dataset append racing a root-adding save should SaveFirst: wait on the source row, commit both, no deadlock
+a dataset append racing a root-adding save should WriterFirst control without lock (0): no wait is observed
+a dataset append racing a root-adding save should WriterFirst: wait on the source row, commit both, no deadlock
+a node-snapshot transaction against the save should deadlock when the save locks Outputs by id on a node whose position order is the reverse of its id order
+a node-snapshot transaction against the save should not deadlock: the save locks Outputs by (position, id), the order the snapshot inserts its history points in
+a panel create against the save should deadlock when the save takes the pipeline row and the Outputs before the panels (the section-8.3 earlier order)
+a panel create against the save should not deadlock: the save locks panels and dashboards first, as a create does (dashboard before Output)
+a root remove against the save should deadlock when the removal takes the pipeline row before the panels
+a root remove against the save should not deadlock: the removal locks the panels before the pipeline row, as the save does
+a root-adding save against a source delete of a source the pipeline already roots should deadlock when the save takes the pipeline row before the added source (the opposite order)
+a root-adding save against a source delete of a source the pipeline already roots should not deadlock: the save key-shares the added source before it takes the pipeline row, as the delete takes the source first
+a source delete racing a root add on the same source and a draft save should be a violation when the source delete does not lock the source row first (the set-membership race)
+a source delete racing a root add on the same source and a draft save should be a violation when the source delete takes no pipeline lock at all
+a source delete racing a root add on the same source and a draft save should never commit inside the save's window, and never deadlock
+a source delete racing a save that adds that source should save-first control without lock (0): the delete commits inside the save's window and the save then fails
+a source delete racing a save that adds that source should save-first: serialise on the source row, the save committing and the delete then cascading the new root away
+a source delete racing a save that adds that source should writer-first control without lock (0): the save does NOT answer the clean 404; it fails inside the transaction on the foreign key
+a source delete racing a save that adds that source should writer-first: answer 404 Data source not found (never a 500), write nothing and leave no root on the deleted source
+a step delete against the save should deadlock when the delete takes the pipeline row before the panels
+a step delete against the save should not deadlock: the delete locks the panels before the pipeline row, as the save does
+a workspace teardown against a source delete on one of its sources should deadlock when the teardown takes the panels before the source rows (the order it had)
+a workspace teardown against a source delete on one of its sources should not deadlock: the teardown locks its source rows first, as a source delete does
+a workspace teardown racing a root add on a tagged source and a draft save should be a violation when the teardown locks no source row first (it deletes the new root away)
+a workspace teardown racing a root add on a tagged source and a draft save should refuse to delete once the root exists (it re-checks after locking the source) and never commit inside the save's window
+alert rule delete (AlertRuleRepository.delete) should save-first control: be a violation without save.rules
+alert rule delete (AlertRuleRepository.delete) should save-first: be excluded from the save's window
+alert rule delete (AlertRuleRepository.delete) should writer-first control: be a violation without save.rules
+alert rule delete (AlertRuleRepository.delete) should writer-first: be excluded from the save's window
+alert rule insert (AlertRuleRepository.insert) should save-first control: be a violation without save.outputs
+alert rule insert (AlertRuleRepository.insert) should save-first: be excluded from the save's window
+alert rule insert (AlertRuleRepository.insert) should writer-first control: be a violation without save.outputs
+alert rule insert (AlertRuleRepository.insert) should writer-first: be excluded from the save's window
+alert rule update (AlertRuleRepository.update) should save-first control: be a violation without save.rules
+alert rule update (AlertRuleRepository.update) should save-first: be excluded from the save's window
+alert rule update (AlertRuleRepository.update) should writer-first control: be a violation without save.rules
+alert rule update (AlertRuleRepository.update) should writer-first: be excluded from the save's window
+an Output delete against the save should deadlock when the delete holds the Output and cascades into rules the save already holds
+an Output delete against the save should not deadlock: the delete takes the pipeline row first, as the save does
+applyStep when op is cast should cast a column to a new data type
+applyStep when op is compute should add a computed column
+applyStep when op is filter should filter rows by typed conditions
+applyStep when op is groupby should group and aggregate with sum
+applyStep when op is groupby should support avg, min, max functions
+applyStep when op is groupby should throw for unknown aggFunction
+applyStep when op is join with a column-name collision should keep the left column, surface the right as right_<name>, and keep the key once
+applyStep when op is join with a column-name collision should name the renamed columns exactly as JoinColumnNaming does for the in-process engine
+applyStep when op is rename should rename a column
+applyStep when op is select (not yet supported on Spark path) should throw IllegalArgumentException with a descriptive message
+chunkbytokencount.encoding and splittext.mode should GUARD: a case-variant encoding and mode are honoured, not reported as unsupported
+chunkbytokencount.encoding and splittext.mode should be reported by ANALYZE and fail the RUN when unknown (5.3 sweep)
+collectRows should return one map per row with all field names
+dashboard contents replace (DashboardRepository.replaceContents) should save-first control: be a violation without save.panels,save.outputs
+dashboard contents replace (DashboardRepository.replaceContents) should save-first: be excluded from the save's window
+dashboard contents replace (DashboardRepository.replaceContents) should writer-first control: be a violation without save.panels,save.outputs
+dashboard contents replace (DashboardRepository.replaceContents) should writer-first: be excluded from the save's window
+dashboard delete (DashboardRepository.delete) should save-first control: be a violation without save.panels
+dashboard delete (DashboardRepository.delete) should save-first: be excluded from the save's window
+dashboard delete (DashboardRepository.delete) should writer-first control: be a violation without save.panels
+dashboard delete (DashboardRepository.delete) should writer-first: be excluded from the save's window
+dashboard duplicate (DashboardRepository.duplicate) should save-first control: be a violation without save.outputs
+dashboard duplicate (DashboardRepository.duplicate) should save-first: be excluded from the save's window
+dashboard duplicate (DashboardRepository.duplicate) should writer-first control: be a violation without save.outputs
+dashboard duplicate (DashboardRepository.duplicate) should writer-first: be excluded from the save's window
+dashboard import (DashboardRepository.importSnapshot) should save-first control: be a violation without save.outputs
+dashboard import (DashboardRepository.importSnapshot) should save-first: be excluded from the save's window
+dashboard import (DashboardRepository.importSnapshot) should writer-first control: be a violation without save.outputs
+dashboard import (DashboardRepository.importSnapshot) should writer-first: be excluded from the save's window
+dedupe.keep should accept LAST on ANALYZE and actually keep the last matching row on RUN
+dedupe.keep should be reported by ANALYZE when it is bogus, naming the value and the supported set
+dedupe.keep should fail the RUN when it is bogus, rather than silently keeping the first row
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: Output create (OutputRepository.insertInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: Output delete (OutputRepository.deleteWithPanelsInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: schedule delete (PipelineScheduleRepository.delete)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: schedule upsert (PipelineScheduleRepository.upsert)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: step PATCH (PipelineStepRepository.updateInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: step attach as tail (PipelineStepRepository.attachTailInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: step delete (PipelineStepRepository.deleteInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: step insert (PipelineStepRepository.insertInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: step insert at index (PipelineStepRepository.insertAtInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: step reorder (PipelineStepRepository.reorderInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: step splice (PipelineStepRepository.spliceInsertAtInternal)
+every single-pipeline writer, run after a racer deleted the pipeline, should write nothing: trunk reorder (PipelineStepRepository.reorderTrunkInternal)
+execute should produce a PipelineExecutionOutcome matching the source data and documented approximations
+executeTree should a cycle (lane referencing its own ancestor) is rejected at run time (11.5, run-time arm)
+executeTree should a lane node with its own further-nested lane child (formerly rejected as an illegal tail grandchild) evaluates the whole chain
+executeTree should a lane reference naming a step that does not exist is rejected at run time (11.12, existence arm)
+executeTree should a lane reference to a disabled node resolves to its pass-through incoming frame (item 9)
+executeTree should a lane reference to a mid-lane, non-materialized node resolves to its post-evaluation frame (11.4)
+executeTree should a node with two lane children (formerly 'two position-0 children') evaluates BOTH independently, never drops one
+executeTree should attribute a failing step identically (step id, kind, and message) between executeTree and executeWithStepCounts (AC1, widened)
+executeTree should be byte-identical to executeWithStepCounts for a multi-step trunk, including a disabled step (AC1, widened)
+executeTree should be byte-identical to executeWithStepCounts for a tail-free (pure trunk) pipeline (AC1)
+executeTree should determinism: the same graph run twice produces identical order and counts (11.7)
+executeTree should diamond: one lane referenced by two separate rejoins is evaluated exactly once (11.3)
+executeTree should evaluate a tail from its parent node's frame, not the trunk's continuation frame
+executeTree should join between two lanes produces the expected rows (11.2)
+executeTree should record a NodeOutcome for every node in a multi-step tail chain, not just the terminal one
+executeTree should record a NodeOutcome for the pipeline root and every trunk node
+executeTree should result.rows is the trunk terminal's frame even when the trunk terminal itself has a tail
+executeTree should result.rows is the untouched source frame when the root has only a position>=1 child (no trunk at all)
+executeTree should skip a disabled node with a tail child, tail evaluates from the pass-through frame
+executeTree should skip a disabled trunk step in place, chain unbroken
+executeTree should two lanes off one node evaluate independently and rejoin via union (11.1)
+executeTree with more than one root (HEL-913 R4/R10) should a lane rejoin can cross roots: a step in root B can reference a lane step in root A
+executeTree with more than one root (HEL-913 R4/R10) should result.rows agrees with trunkOfRoot(lowestPositionedRoot).lastOption, never an arbitrary root's terminal frame
+executeTree with more than one root (HEL-913 R4/R10) should seed each root's own frame and walk each root's trunk independently
+filter.combinator should GUARD: a lowercase 'or' is honoured as OR on the RUN surface
+filter.combinator should be reported by ANALYZE when it is XOR, naming the value and the supported set
+filter.combinator should fail the RUN when it is XOR, rather than silently applying AND
+join column rename should not warn for the join key itself or for non-colliding columns
+join column rename should not warn when the left input is name-incomplete
+join column rename should not warn when the secondary is unresolved
+join column rename should warn for a lookup column that collides with an input column
+join column rename should warn when both lanes carry the same non-key column and leave the projection untouched
+join key type mismatch should (f) be suppressed when a side is type-incomplete (lookup placeholder column as the key)
+join key type mismatch should (h) be suppressed after an aggregate whose informational group-by type says integer
+join key type mismatch should RED (HEL-1436): trust a cast to float (CastStep emits Double) and warn against a string key
+join key type mismatch should be suppressed after a compute (its projected type is not proven to equal the run-time class)
+join key type mismatch should be suppressed after a fillnull (constant fill writes the raw string regardless of the column type)
+join key type mismatch should not warn between integer and float keys (they match at run time)
+join key type mismatch should not warn for a timestamp key (its run-time class is not pinned)
+join key type mismatch should not warn for an unresolved secondary
+join key type mismatch should not warn when key types match
+join key type mismatch should report a missing left key as field-not-in-input-schema, not a type mismatch
+join key type mismatch should report a missing right key against the secondary schema
+join key type mismatch should stay quiet when the left side is name-incomplete
+join key type mismatch should trust a cast to integer (CastStep emits Int) and warn against a string key
+join key type mismatch should warn for a string key (CSV) joined to an integer key
+join key type mismatch should warn when the secondary is a resolved source-kind schema
+join runtime value equality (probe backing the type families) should match every numeric class pair (Int, Long, Double, BigDecimal) through the real JoinStep index
+join runtime value equality (probe backing the type families) should never match a String against a number or boolean
+limit.count should GUARD: a zero, negative, or absent count stays a blessed no-op on both surfaces
+limit.count should be reported by ANALYZE when it is not representable, naming count
+limit.count should the RUN surface is knowingly NOT covered for this one value — decode narrows it before the run path can see it
+loadDataFrame should does not truncate a fractional value when the declared column type is derived from SchemaInferenceEngine.fromJson (HEL-858 AC3)
+loadDataFrame should load a static DataSource into a DataFrame
+loadDataFrame should throw for unsupported rest_api source type
+lookup key type mismatch (HEL-1414) should GUARD: keep a source-secondary lookup's output type-untrusted for a downstream join
+lookup key type mismatch (HEL-1414) should GUARD: not warn for an unresolved source secondary
+lookup key type mismatch (HEL-1414) should GUARD: not warn when key families match (integer vs float)
+lookup key type mismatch (HEL-1414) should GUARD: not warn when the input types are untrusted (after a compute)
+lookup key type mismatch (HEL-1414) should warn for a lane secondary whose lookupKey family differs from the sourceKey
+lookup key type mismatch (HEL-1414) should warn for a source secondary whose lookupKey family differs from the sourceKey
+lookup key type mismatch (HEL-1414) should warn when the lookupKey is absent from a lane secondary
+lookup key type mismatch (HEL-1414) should warn when the lookupKey is absent from a source secondary
+lookup over a source secondary column rename (HEL-1414) should warn for a requested column colliding with an input column
+lookup warning wording (HEL-1465) should GUARD: leave the join missing-key wording unchanged
+lookup warning wording (HEL-1465) should call a missing input-side field the match field
+lookup warning wording (HEL-1465) should call a missing secondary-side field the reference match field
+lookup warning wording (HEL-1465) should name the fields by the card labels in the type-mismatch message
+missing referenced field should (a) not warn for a secondary-only column after a union with an UNRESOLVED source-kind secondary
+missing referenced field should (b) not warn for a right-side column after a join with an unresolvable source secondary
+missing referenced field should (c) not warn for a source column after an empty root feeds a column-adding step
+missing referenced field should (d) not warn for a descendant of a step with a validationError
+missing referenced field should (e) an aggregate under an incomplete input resets name-completeness (its child DOES warn)
+missing referenced field should (g) not warn for a data-derived column after a pivot
+missing referenced field should a union with a RESOLVED source-kind secondary is name-complete: warns on a column in neither input, not on a source-only one
+missing referenced field should cap the available-field list
+missing referenced field should check aggregate reference variant #13
+missing referenced field should check aggregate reference variant #14
+missing referenced field should check cast reference variant #5
+missing referenced field should check datebucket reference variant #6
+missing referenced field should check dedupe reference variant #2
+missing referenced field should check fillnull reference variant #10
+missing referenced field should check filter reference variant #0
+missing referenced field should check groupby reference variant #15
+missing referenced field should check groupby reference variant #16
+missing referenced field should check lookup reference variant #17
+missing referenced field should check rename reference variant #4
+missing referenced field should check select reference variant #3
+missing referenced field should check sort reference variant #1
+missing referenced field should check stringops reference variant #11
+missing referenced field should check stringops reference variant #12
+missing referenced field should check window reference variant #7
+missing referenced field should check window reference variant #8
+missing referenced field should check window reference variant #9
+missing referenced field should emit one warning per distinct missing field
+missing referenced field should never treat a 'no field' value as a reference
+missing referenced field should not double-report an op whose analyze path already errors on an unknown field
+missing referenced field should not warn for a disabled step
+missing referenced field should not warn for a step that carries a validationError
+missing referenced field should not warn for output-only names (aliases, new column names)
+missing referenced field should not warn when the input schema is empty
+missing referenced field should warn for count(amount) over a step whose output is (category,total) -- the HEL-1069 shape
+ordering should be by step position, then id, then code
+panel batch create (PanelRepository.insertBatchPlaced) should save-first control: be a violation without save.outputs
+panel batch create (PanelRepository.insertBatchPlaced) should save-first: be excluded from the save's window
+panel batch create (PanelRepository.insertBatchPlaced) should writer-first control: be a violation without save.outputs
+panel batch create (PanelRepository.insertBatchPlaced) should writer-first: be excluded from the save's window
+panel create (PanelRepository.insertPlaced) should save-first control: be a violation without save.outputs
+panel create (PanelRepository.insertPlaced) should save-first: be excluded from the save's window
+panel create (PanelRepository.insertPlaced) should writer-first control: be a violation without save.outputs
+panel create (PanelRepository.insertPlaced) should writer-first: be excluded from the save's window
+panel delete (PanelRepository.delete) should save-first control: be a violation without save.panels
+panel delete (PanelRepository.delete) should save-first: be excluded from the save's window
+panel delete (PanelRepository.delete) should writer-first control: be a violation without save.panels
+panel delete (PanelRepository.delete) should writer-first: be excluded from the save's window
+panel duplicate (PanelRepository.duplicate) should save-first control: be a violation without save.panels,save.outputs
+panel duplicate (PanelRepository.duplicate) should save-first: be excluded from the save's window
+panel duplicate (PanelRepository.duplicate) should writer-first control: be a violation without save.panels,save.outputs
+panel duplicate (PanelRepository.duplicate) should writer-first: be excluded from the save's window
+panel output swap, batch (PanelRepository.batchUpdate) should save-first control: be a violation without save.panels,save.outputs
+panel output swap, batch (PanelRepository.batchUpdate) should save-first: be excluded from the save's window
+panel output swap, batch (PanelRepository.batchUpdate) should writer-first control: be a violation without save.panels,save.outputs
+panel output swap, batch (PanelRepository.batchUpdate) should writer-first: be excluded from the save's window
+panel output swap, single (PanelRepository.applyPatch) should save-first control: be a violation without save.panels,save.outputs
+panel output swap, single (PanelRepository.applyPatch) should save-first: be excluded from the save's window
+panel output swap, single (PanelRepository.applyPatch) should writer-first control: be a violation without save.panels,save.outputs
+panel output swap, single (PanelRepository.applyPatch) should writer-first: be excluded from the save's window
+pipeline delete (PipelineRepository.delete) should save-first: be excluded from the save's window
+pipeline delete (PipelineRepository.delete) should writer-first: be excluded from the save's window
+pipeline rename (PipelineRepository.updateName) should save-first control: be a violation without save.pipeline
+pipeline rename (PipelineRepository.updateName) should save-first: be excluded from the save's window
+pipeline rename (PipelineRepository.updateName) should writer-first control: be a violation without save.pipeline
+pipeline rename (PipelineRepository.updateName) should writer-first: be excluded from the save's window
+root add (PipelineRootRepository.add) should save-first control: be a violation without root.add
+root add (PipelineRootRepository.add) should save-first: be excluded from the save's window
+root add (PipelineRootRepository.add) should writer-first control: be a violation without root.add
+root add (PipelineRootRepository.add) should writer-first: be excluded from the save's window
+root add (standalone) vs a root-REMOVING save should save-first control: be a violation without the protecting site
+root add (standalone) vs a root-REMOVING save should save-first: be excluded from the save's window
+root add (standalone) vs a root-REMOVING save should writer-first control: be a violation without the protecting site
+root add (standalone) vs a root-REMOVING save should writer-first: be excluded from the save's window
+root add by an editor grantee (PipelineRootRepository.add) should save-first control: be a violation without root.add
+root add by an editor grantee (PipelineRootRepository.add) should save-first: be excluded from the save's window
+root add by an editor grantee (PipelineRootRepository.add) should writer-first control: be a violation without root.add
+root add by an editor grantee (PipelineRootRepository.add) should writer-first: be excluded from the save's window
+root remove (PipelineRootRepository.removeRoot: cascade, removeAction, compactPositions; privileged, as owner and editor run it) should save-first control: be a violation without root.remove
+root remove (PipelineRootRepository.removeRoot: cascade, removeAction, compactPositions; privileged, as owner and editor run it) should save-first: be excluded from the save's window
+root remove (PipelineRootRepository.removeRoot: cascade, removeAction, compactPositions; privileged, as owner and editor run it) should writer-first control: be a violation without root.remove
+root remove (PipelineRootRepository.removeRoot: cascade, removeAction, compactPositions; privileged, as owner and editor run it) should writer-first: be excluded from the save's window
+root remove (standalone) vs a root-ADDING save should save-first control: be a violation without the protecting site
+root remove (standalone) vs a root-ADDING save should save-first: be excluded from the save's window
+root remove (standalone) vs a root-ADDING save should writer-first control: be a violation without the protecting site
+root remove (standalone) vs a root-ADDING save should writer-first: be excluded from the save's window
+schedule delete (PipelineScheduleRepository.delete) should save-first control: be a violation without schedule.delete
+schedule delete (PipelineScheduleRepository.delete) should save-first: be excluded from the save's window
+schedule delete (PipelineScheduleRepository.delete) should writer-first control: be a violation without schedule.delete
+schedule delete (PipelineScheduleRepository.delete) should writer-first: be excluded from the save's window
+schedule upsert (PipelineScheduleRepository.upsert) should save-first control: be a violation without schedule.upsert
+schedule upsert (PipelineScheduleRepository.upsert) should save-first: be excluded from the save's window
+schedule upsert (PipelineScheduleRepository.upsert) should writer-first control: be a violation without schedule.upsert
+schedule upsert (PipelineScheduleRepository.upsert) should writer-first: be excluded from the save's window
+source delete (DataSourceRepository.delete) should save-first control: be a violation without source.delete.pipelines
+source delete (DataSourceRepository.delete) should save-first: be excluded from the save's window
+source delete (DataSourceRepository.delete) should writer-first control: be a violation without source.delete.pipelines
+source delete (DataSourceRepository.delete) should writer-first: be excluded from the save's window
+source delete by a source owner who cannot see the pipeline (RLS) should save-first control: be a violation without source.delete.pipelines
+source delete by a source owner who cannot see the pipeline (RLS) should save-first: be excluded from the save's window
+source delete by a source owner who cannot see the pipeline (RLS) should writer-first control: be a violation without source.delete.pipelines
+source delete by a source owner who cannot see the pipeline (RLS) should writer-first: be excluded from the save's window
+source delete of a removed root's source vs a root-REMOVING save should save-first control: be a violation without the protecting site
+source delete of a removed root's source vs a root-REMOVING save should save-first: be excluded from the save's window
+source delete of a removed root's source vs a root-REMOVING save should writer-first control: be a violation without the protecting site
+source delete of a removed root's source vs a root-REMOVING save should writer-first: be excluded from the save's window
+step PATCH (PipelineStepRepository.updateInternal) should save-first control: be a violation without step.update
+step PATCH (PipelineStepRepository.updateInternal) should save-first: be excluded from the save's window
+step PATCH (PipelineStepRepository.updateInternal) should writer-first control: be a violation without step.update
+step PATCH (PipelineStepRepository.updateInternal) should writer-first: be excluded from the save's window
+step attach as tail (PipelineStepRepository.attachTailInternal) should save-first control: be a violation without step.attach
+step attach as tail (PipelineStepRepository.attachTailInternal) should save-first: be excluded from the save's window
+step attach as tail (PipelineStepRepository.attachTailInternal) should writer-first control: be a violation without step.attach
+step attach as tail (PipelineStepRepository.attachTailInternal) should writer-first: be excluded from the save's window
+step delete (PipelineStepRepository.deleteInternal) should save-first control: be a violation without step.delete
+step delete (PipelineStepRepository.deleteInternal) should save-first: be excluded from the save's window
+step delete (PipelineStepRepository.deleteInternal) should writer-first control: be a violation without step.delete
+step delete (PipelineStepRepository.deleteInternal) should writer-first: be excluded from the save's window
+step delete of a step the save moved (PipelineStepRepository.deleteInternal) should save-first: be excluded from the save's window
+step delete of a step the save moved (PipelineStepRepository.deleteInternal) should writer-first: be excluded from the save's window
+step delete whose removal set the save grew (PipelineStepRepository.deleteInternal retry) should save-first: be excluded from the save's window
+step delete whose removal set the save grew (PipelineStepRepository.deleteInternal retry) should writer-first: be excluded from the save's window
+step insert (PipelineStepRepository.insertInternal) should save-first control: be a violation without step.insert
+step insert (PipelineStepRepository.insertInternal) should save-first: be excluded from the save's window
+step insert (PipelineStepRepository.insertInternal) should writer-first control: be a violation without step.insert
+step insert (PipelineStepRepository.insertInternal) should writer-first: be excluded from the save's window
+step insert at index (PipelineStepRepository.insertAtInternal) should save-first control: be a violation without step.insertAt
+step insert at index (PipelineStepRepository.insertAtInternal) should save-first: be excluded from the save's window
+step insert at index (PipelineStepRepository.insertAtInternal) should writer-first control: be a violation without step.insertAt
+step insert at index (PipelineStepRepository.insertAtInternal) should writer-first: be excluded from the save's window
+step reorder (PipelineStepRepository.reorderInternal) should save-first control: be a violation without step.reorder
+step reorder (PipelineStepRepository.reorderInternal) should save-first: be excluded from the save's window
+step reorder (PipelineStepRepository.reorderInternal) should writer-first control: be a violation without step.reorder
+step reorder (PipelineStepRepository.reorderInternal) should writer-first: be excluded from the save's window
+step splice (PipelineStepRepository.spliceInsertAtInternal) should save-first control: be a violation without step.splice
+step splice (PipelineStepRepository.spliceInsertAtInternal) should save-first: be excluded from the save's window
+step splice (PipelineStepRepository.spliceInsertAtInternal) should writer-first control: be a violation without step.splice
+step splice (PipelineStepRepository.spliceInsertAtInternal) should writer-first: be excluded from the save's window
+submit when the Spark job fails should call updateLastRun with 'failed' and persist a generic errorLog (no raw exception text)
+submit when the Spark job succeeds should call updateLastRun with 'succeeded' and persist a succeeded run record
+text -> markdown -> text round trip should CRLF and CR line endings normalize to LF
+text -> markdown -> text round trip should Markdown-significant characters survive (headings, emphasis, links, leading spaces)
+text -> markdown -> text round trip should a line ending in one literal backslash before a newline
+text -> markdown -> text round trip should a line ending in three literal backslashes before a newline
+text -> markdown -> text round trip should a line ending in two literal backslashes before a newline
+text -> markdown -> text round trip should a line of only spaces and tabs is fully encoded and round-trips
+text -> markdown -> text round trip should a literal &#32; and &#9; in the input survive
+text -> markdown -> text round trip should a text that is exactly one backslash
+text -> markdown -> text round trip should blank lines are preserved as paragraph breaks
+text -> markdown -> text round trip should leading and trailing spaces and tabs
+text -> markdown -> text round trip should plain text with no special characters
+text -> markdown -> text round trip should property: round trip holds over generated strings (normalized to LF)
+textToMarkdown (intermediate Markdown output) should a Markdown-significant character is backslash-escaped
+textToMarkdown (intermediate Markdown output) should a blank line between two lines is preserved as bare newlines, not a hard break
+textToMarkdown (intermediate Markdown output) should a heading-like line is escaped, not rendered as a real ATX heading
+textToMarkdown (intermediate Markdown output) should leading and trailing spaces become &#32; tokens
+textToMarkdown (intermediate Markdown output) should leading and trailing tabs become &#9; tokens
+textToMarkdown (intermediate Markdown output) should three non-empty lines each get their own hard break
+textToMarkdown (intermediate Markdown output) should two adjacent non-empty lines are joined with a backslash hard break (\ + \n)
+the alert evaluator against the save should deadlock when the save locks the Outputs before the alert rules
+the alert evaluator against the save should not deadlock: the save locks the alert rules before the Outputs, the order the evaluator's FK checks take them
+the engine should surface a convertformat failure through StepExecutionException carrying the named reason, not the opaque fallback
+the lane path (design.md R5/R11) should a failing rejoin step's path traverses its LANE edge when the lane's root is lower-positioned than its own (task 6.2a)
+the lane path (design.md R5/R11) should failure in the second of two sibling lanes: the path names the FAILING lane, not the first sibling
+the lane path (design.md R5/R11) should failure in the second root's own lane names THAT root, not the first root
+the lane path (design.md R5/R11) should single-root chain: names every ancestor id from the root to the failing step
+the lane path (design.md R5/R11) should single-root parity: a one-root pipeline's walk is byte-identical whether passed as a Vector of one or via the legacy single-frame shape (5.5a)
+the upsert write-back rewrite against a save that changes the same step's upsert target should deadlock when the rewrite locks the step row first and the advisory lock after
+the upsert write-back rewrite against a save that changes the same step's upsert target should not deadlock: the rewrite takes the cycle advisory lock before the step row, as the save does
+trunk reorder (PipelineStepRepository.reorderTrunkInternal) should save-first control: be a violation without step.reorderTrunk
+trunk reorder (PipelineStepRepository.reorderTrunkInternal) should save-first: be excluded from the save's window
+trunk reorder (PipelineStepRepository.reorderTrunkInternal) should writer-first control: be a violation without step.reorderTrunk
+trunk reorder (PipelineStepRepository.reorderTrunkInternal) should writer-first: be excluded from the save's window
+upsert target rewrite (StepRepository.rewriteUpsertTargetAction via applyWriteBacks) should save-first control: be a violation without rewriteUpsert.pipeline
+upsert target rewrite (StepRepository.rewriteUpsertTargetAction via applyWriteBacks) should save-first: be excluded from the save's window
+upsert target rewrite (StepRepository.rewriteUpsertTargetAction via applyWriteBacks) should writer-first control: be a violation without rewriteUpsert.pipeline
+upsert target rewrite (StepRepository.rewriteUpsertTargetAction via applyWriteBacks) should writer-first: be excluded from the save's window

@@ -346,7 +346,7 @@ object PipelineAnalyzeService {
 
   // HEL-872 (design.md Decision 4): widened from object-private to
   // `private[engine]` for exactly one reason -- the registry-vs-dispatch
-  // coverage guard in `PipelineAnalyzeServiceSpec` must call this directly,
+  // coverage guard in `PipelineAnalyzeServiceGroupByCoverageSpec` must call this directly,
   // never through `analyze`/`analyzeNodes` (which short-circuit on
   // `validateStepConfig` and never reach inference on a rejected config).
   // Not a general API; do not widen further or call from outside that guard.

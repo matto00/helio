@@ -402,7 +402,7 @@ object PipelineStepKind {
    *  completeness check). Registry-driven tests catch some missed sites at
    *  test time: `PipelineStepSpec` (pins this set to a literal list),
    *  `PipelineStepRepositorySpec` (inserts and decodes a row of every kind,
-   *  so the CHECK constraint and row mapping), `PipelineAnalyzeServiceSpec`
+   *  so the CHECK constraint and row mapping), `PipelineAnalyzeServiceGroupByCoverageSpec`
    *  (an `inferOutputSchema` branch per kind), `PipelineCostEstimatorSpec`,
    *  `PipelineStepCatalogServiceSpec`, `PipelineStepSecondSourceGuardSpec`,
    *  `PatchSetPreviewProjectionStepsRegistryGuardSpec` (a patch-set preview projection arm per kind),

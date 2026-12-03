@@ -1,0 +1,38 @@
+After-split proof (working tree = the split commit), same procedure and shard count as the baseline
+
+Procedure: identical to baseline-procedure.txt. Before every recorded run the backend/target test-reports directory was
+moved aside; every log was cross-checked against its XML (after-full-shards-summary.txt: suites and testcases match the
+ScalaTest summary, testcases = tests run + cancelled, failed 0, aborted 0, own-worktree project paths, no foreign path).
+The weights file used for the shard partition is the updated one (D6 first pass), so shard membership differs from the
+baseline; only sums are compared.
+
+Runs (wall seconds, all exit 0): affected set 63 | shards 0..7: 197, 180, 211, 206, 184, 196, 218, 197.
+Baseline for comparison:         affected 58 | shards 0..7: 171, 222, 221, 208, 191, 210, 201, 249.
+Longest shard before 249 s, after 218 s; sum of shard times before 1,673 s, after 1,589 s. Shard count 8, each shard well
+under the 600 s tool timeout.
+
+Totals
+  full run     : 11,690 testcases before and after (11,682 distinct names; 8 names repeat across different suites, the multiset
+                 is what is compared); suites 875 before, 904 after (+29 = 11 spec files became 40 spec classes, one of them,
+                 ReadOnlySqlGuardSpec, kept its name) -- see redistribution-table.txt (1,164 tests in the eleven replaced
+                 suites before and after, no other suite changed count).
+  affected set : 1,358 tests before and after; 15 suites before, 44 after.
+  Cancelled tests: 5 before (shards 1, 2, 6 carried 1, 1, 3) and 5 after (shards 1, 6, 7 carry 1, 3, 1; membership moved
+  with the new weights): each is counted in the XML as a testcase in both runs, so the testcase totals are equal.
+
+Name multiset diff: `diff` of the sorted full test names (testcase name, no class) is EMPTY for both runs:
+  sha256 baseline-full names  : 83851bcf592dd345ec444ad7c1974c3c5b0874d2ee1ca6899adfdae859ab2a34
+  sha256 after-full names     : 83851bcf592dd345ec444ad7c1974c3c5b0874d2ee1ca6899adfdae859ab2a34
+  sha256 baseline-affected    : 50dc3d0406c1777f99f9e3ed534e1c979cc874347651eb81dca7173dc38ec688
+  sha256 after-affected       : 50dc3d0406c1777f99f9e3ed534e1c979cc874347651eb81dca7173dc38ec688
+  (the sorted name lists are baseline-full-names.txt and baseline-affected-names.txt; the after lists are byte-identical)
+
+Guards (all in the after full run, all green; XML failures=0 errors=0):
+  inline-`org.scalatest.` name rule: `npm run check:scala-quality` -> "clean (313 soft warning(s))" (soft-budget warnings only,
+    no error), `npm run check:test-temp-dir-hygiene` -> clean. The new support traits import org.scalatest types.
+  RouteTestBaseGuardSpec 4/4, EmbeddedPostgresStartGuardSpec 9/9, RlsTestRoleGrantsGuardSpec 8/8, OwnerIdGuardSpec 6/6,
+  ScalaTestSummaryGuardSpec 8/8; the hel1468 run-outcome guard printed `failed=0 aborted=0 unreadable=0` in all 8 shard logs.
+  The pre-commit hook (husky: eslint, tsc, prettier, scala quality, jest) ran on each commit.
+
+Not a "suite": testsupport/DraftRaceFixture (an abstract class) -- covered through its four consumers DraftSaveRaceSpec,
+DraftSaveRootsRaceSpec, DraftSaveSetRaceSpec, DraftSaveDeadlockSpec, which are in the affected set and unchanged.

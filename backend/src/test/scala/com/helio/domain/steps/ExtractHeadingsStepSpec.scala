@@ -6,7 +6,7 @@ import org.scalatest.wordspec.AnyWordSpec
 /** Standalone unit-test spec for the `extractheadings` op's extraction logic
  *  (HEL-220 — second per-step spec file, mirrors `SplitTextStepSpec`'s
  *  standalone structure; see design.md decision 10). Full-engine round-trip
- *  coverage lives alongside the other kinds in `InProcessPipelineEngineSpec`. */
+ *  coverage lives alongside the other kinds in `InProcessPipelineEngineTextCsvSpec`. */
 class ExtractHeadingsStepSpec extends AnyWordSpec with Matchers {
 
   "ExtractHeadingsStep.extractHeadings" should {

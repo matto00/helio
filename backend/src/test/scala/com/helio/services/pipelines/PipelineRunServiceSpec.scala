@@ -1028,7 +1028,7 @@ class PipelineRunServiceSpec extends AnyWordSpec with Matchers with BeforeAndAft
     // this test's assertion just as well. The lazy-construction property is
     // proven elsewhere: by the fixture's own construction with no `system`
     // succeeding at all (`beforeAll` above, not aborting the suite), and
-    // explicitly by `InProcessPipelineEngineSpec`'s
+    // explicitly by `InProcessPipelineEngineLoadRowsSpec`'s
     // `noException should be thrownBy new InProcessPipelineEngine(fileSystem)`
     // test. What THIS test actually discriminates: a URL-backed CSV run under
     // a service constructed without an ActorSystem fails as an ordinary,

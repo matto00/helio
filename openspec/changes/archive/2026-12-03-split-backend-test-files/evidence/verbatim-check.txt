@@ -1,0 +1,69 @@
+== domain/steps/AggregateStepSpec: static tests original=34 new=34 identical title+body=34 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=39 new=41
+   ONLY IN NEW x1: /** AggregateStep median / percentile / count_distinct and raw-config validation (split out of AggregateStepSpec). */
+   ONLY IN NEW x1: /** Test helpers shared by the AggregateStep specs. */
+== domain/steps/ConvertFormatStepSpec: static tests original=69 new=69 identical title+body=69 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=58 new=61
+   ONLY IN NEW x1: /** Failure reasons, row shape and the engine surface of the `convertformat` op (split out of ConvertFormatStepSpec). */
+   ONLY IN NEW x1: /** The `cfg` builder shared by the ConvertFormatStep specs. */
+   ONLY IN NEW x1: /** The text <-> Markdown conversions of the `convertformat` op (split out of ConvertFormatStepSpec). */
+== domain/steps/PipelineStepRequiredConfigSpec: static tests original=32 new=32 identical title+body=32 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=192 new=195
+   ONLY IN NEW x1: /** HEL-814 section 7.4 — enum and numeric coercion, on both surfaces (split out of PipelineStepRequiredConfigSpec). */
+   ONLY IN NEW x1: /** The engine, fixture rows and RUN/ANALYZE probes shared by the PipelineStepRequiredConfig specs. */
+   ONLY IN NEW x1: /** The step-kind registry drift guard (split out of PipelineStepRequiredConfigSpec). */
+== domain/connectors/ReadOnlySqlGuardSpec: static tests original=29 new=29 identical title+body=29 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=217 new=222
+   ONLY IN NEW x2: *  (split out of ReadOnlySqlGuardSpec). */
+   ONLY IN NEW x1: /** Dialect names, expected messages and the dialect-tagged test registrars shared by the ReadOnlySqlGuard specs. */
+   ONLY IN NEW x1: /** ReadOnlySqlGuard character-set handling, executable comments, fail-closed input and message ordering
+   ONLY IN NEW x1: /** ReadOnlySqlGuard lexical rules: numeric literals, postgresql string and identifier boundaries, mysql lexing
+== spark/SparkJobSubmitterSpec: static tests original=17 new=17 identical title+body=17 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=142 new=146
+   ONLY IN NEW x1: *  stops its own submitter, so this class keeps no shared Spark session or lifecycle hook. */
+   ONLY IN NEW x1: /** The implicit `ExecutionContext` and the static-dataset fixture shared by the SparkJobSubmitter specs. */
+   ONLY IN NEW x1: /** `SparkJobSubmitter.submit` against an embedded Postgres (split out of SparkJobSubmitterSpec). Each case builds and
+   ONLY IN NEW x1: // In-memory payloads the `staticDs` helper stashes for each test; the mock DataSourceRepository serves them back.
+== domain/engine/InProcessPipelineEngineTreeWalkSpec: static tests original=28 new=28 identical title+body=28 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=71 new=73
+   ONLY IN NEW x1: /** Multi-root walks and the lane path in failures (split out of InProcessPipelineEngineTreeWalkSpec). */
+   ONLY IN NEW x1: /** The engine, repositories and step builders shared by the InProcessPipelineEngine tree-walk specs. */
+== domain/engine/AnalyzeSchemaWarningsSpec: static tests original=52 new=52 identical title+body=52 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=117 new=120
+   ONLY IN NEW x1: /** Builders and field-code constants shared by the AnalyzeSchemaWarnings specs. */
+   ONLY IN NEW x1: /** Join key type mismatch and join column rename warnings (split out of AnalyzeSchemaWarningsSpec). */
+   ONLY IN NEW x1: /** Lookup warnings, ordering and the join runtime value-equality probe (split out of AnalyzeSchemaWarningsSpec). */
+== domain/engine/SchemaInferenceEngineSpec: static tests original=68 new=68 identical title+body=68 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=126 new=126
+== domain/engine/ExpressionEvaluatorSpec: static tests original=117 new=117 identical title+body=117 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=78 new=82
+   ONLY IN NEW x1: /** Dotted $-references and coalesce (split out of ExpressionEvaluatorSpec). */
+   ONLY IN NEW x1: /** ExpressionEvaluator.evaluate (split out of ExpressionEvaluatorSpec). */
+   ONLY IN NEW x1: /** Numeric functions and the supported-function drift guard (split out of ExpressionEvaluatorSpec). */
+   ONLY IN NEW x1: /** The row builder shared by the ExpressionEvaluator specs. */
+== domain/engine/PipelineAnalyzeServiceSpec: static tests original=132 new=132 identical title+body=132 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=137 new=147
+   ONLY IN NEW x3: "PipelineAnalyzeService.analyze" should {
+   ONLY IN NEW x1: "PipelineAnalyzeService.analyzeNodes" should {
+   ONLY IN NEW x1: /** The field, step and base-schema fixtures shared by the PipelineAnalyzeService specs. */
+   ONLY IN NEW x1: /** analyze: compute and aggregate steps (split out of PipelineAnalyzeServiceSpec). */
+   ONLY IN NEW x1: /** analyze: reshaping steps, validation messages, cascades and unknown ops (split out of PipelineAnalyzeServiceSpec). */
+   ONLY IN NEW x1: /** analyze: text and document-shaping steps (split out of PipelineAnalyzeServiceSpec). */
+   ONLY IN NEW x1: /** analyzeNodes groupby projection and the inferOutputSchema coverage guard (split out of PipelineAnalyzeServiceSpec). */
+   ONLY IN NEW x1: /** analyzeNodes: tails, rejoins and multi-root resolution (split out of PipelineAnalyzeServiceSpec). */
+== domain/engine/InProcessPipelineEngineSpec: static tests original=193 new=193 identical title+body=193 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=194 new=212
+   ONLY IN NEW x8: "InProcessPipelineEngine" should {
+   ONLY IN NEW x1: /** Engine, fixtures and builders shared by the InProcessPipelineEngine specs (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** Per-op engine behaviour: datebucket and pivot (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** Per-op engine behaviour: fillnull and stringops, plus the InProcessExecutionBackend parity check (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** Per-op engine behaviour: rename, filter, compute, groupby and cast. */
+   ONLY IN NEW x1: /** Per-op engine behaviour: select, aggregate, limit, sort and dedupe (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** Per-op engine behaviour: text ops, then loadRows over CSV sources (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** Per-op engine behaviour: union, lookup and multi-step runs (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** Per-op engine behaviour: window, unpivot and join (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** loadRows over REST and SQL sources, step-failure wrapping and truncation reporting; owns the EmbeddedPostgres lifecycle (split out of InProcessPipelineEngineSpec). */
+   ONLY IN NEW x1: /** loadRows over URL-backed CSV, text, pdf and image sources (split out of InProcessPipelineEngineSpec). */
+== testsupport/DraftRaceFixture: static tests original=0 new=0 identical title+body=0 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=332 new=332
+TOTAL static tests: original=771 identical=771

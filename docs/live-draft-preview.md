@@ -39,7 +39,7 @@ database path is cold (section 6), plus ~6-9 ms of evaluation for 500 rows, plus
 - **Expression language.** Scala only: `domain/engine/Expression*.scala` is 1,409 lines; the contract is
   `docs/compute-expression-grammar.md` (424 lines). Column references need `$` (`$duration_s`), the grammar is strict,
   and `round` rounds half away from zero on the decimal form (`round(-2.5)` = `-3`, `round(2.675, 2)` = `2.68`:
-  grammar doc line 235; `ExpressionEvaluatorSpec.scala:637-645`). The only cross-language artifact is a name list
+  grammar doc line 235; `ExpressionEvaluatorFunctionsSpec.scala:38-46`). The only cross-language artifact is a name list
   (`shared-test-fixtures/compute-expression-functions.json`, 15 functions, read by `ComputeExpressionFunctionsSeamSpec`
   and `computeFunctionReference.test.ts`): no TypeScript evaluator exists.
 - **Preview endpoints.** `GET /api/pipelines/:id/steps/:stepId/preview` and `POST /api/pipelines/:id/preview`

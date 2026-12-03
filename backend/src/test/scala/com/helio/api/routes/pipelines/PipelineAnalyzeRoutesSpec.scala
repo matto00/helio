@@ -502,7 +502,7 @@ class PipelineAnalyzeRoutesSpec
     // could not be checked here. That was already half-false (HEL-911 gave `join` a dispatch
     // case) and is now wholly false -- `groupby` has one too (this ticket). Assert the positive
     // path through the REAL route end to end (validateStepConfig -> dispatch), the route-level
-    // counterpart to PipelineAnalyzeServiceSpec's direct-invocation AC1 test.
+    // counterpart to PipelineAnalyzeServiceGroupByCoverageSpec's direct-invocation AC1 test.
     "return 200 with no validationError for a valid groupby step" in {
       cleanPipelines()
       val sourceFields = """[{"name":"order_id","displayName":"Order ID","dataType":"string","nullable":false},{"name":"amount","displayName":"Amount","dataType":"number","nullable":false}]"""

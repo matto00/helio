@@ -74,7 +74,7 @@ object ExpressionEvaluator {
 
 
   /** Every function name `checkArity`/`applyFn` accepts, alphabetical. Drives the unknown-function
-   *  message; `ExpressionEvaluatorSpec` probes it against the dispatcher in both directions. */
+   *  message; `ExpressionEvaluatorFunctionsSpec` probes it against the dispatcher in both directions. */
   private[engine] val SupportedFunctions: Vector[String] =
     Vector(
       "abs", "add_days", "ceil", "coalesce", "concat", "date_trunc", "floor", "if", "length", "lower", "mod", "round",

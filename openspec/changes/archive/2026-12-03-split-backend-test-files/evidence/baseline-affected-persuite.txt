@@ -1,0 +1,15 @@
+19	com.helio.api.routes.pipelines.DraftSaveDeadlockSpec
+150	com.helio.api.routes.pipelines.DraftSaveRaceSpec
+20	com.helio.api.routes.pipelines.DraftSaveRootsRaceSpec
+5	com.helio.api.routes.pipelines.DraftSaveSetRaceSpec
+398	com.helio.domain.connectors.ReadOnlySqlGuardSpec
+70	com.helio.domain.engine.AnalyzeSchemaWarningsSpec
+117	com.helio.domain.engine.ExpressionEvaluatorSpec
+193	com.helio.domain.engine.InProcessPipelineEngineSpec
+28	com.helio.domain.engine.InProcessPipelineEngineTreeWalkSpec
+138	com.helio.domain.engine.PipelineAnalyzeServiceSpec
+68	com.helio.domain.engine.SchemaInferenceEngineSpec
+34	com.helio.domain.steps.AggregateStepSpec
+69	com.helio.domain.steps.ConvertFormatStepSpec
+32	com.helio.domain.steps.PipelineStepRequiredConfigSpec
+17	com.helio.spark.SparkJobSubmitterSpec
