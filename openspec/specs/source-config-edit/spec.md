@@ -1,0 +1,187 @@
+# source-config-edit Specification
+
+## Purpose
+Lets the owner of an existing REST or SQL data source change its read settings and request fields in place,
+validated exactly like create, without deleting and recreating the source.
+
+## Requirements
+
+### Requirement: The owner can patch a REST or SQL source's config
+
+`PATCH /api/data-sources/:id` SHALL accept an optional `config` object alongside the optional `name`. For a `rest_api`
+source the editable keys SHALL be `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes`, `endpoint`, `method`,
+`queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector` and `parameters`. For a `sql` source they SHALL be
+`rowCap` and `query`. A key absent from `config` SHALL keep its stored value. An explicit `null` on an optional key SHALL
+clear it, so a cleared `rowCap`, `maxResponseBytes`, `pagination` or `rateLimit` falls back to its default. The next run
+of any pipeline reading the source SHALL use the new config.
+
+#### Scenario: Adding pagination to an existing REST source
+
+- **WHEN** the owner patches a REST source with `config: {pagination: {style: "link"}}`
+- **THEN** the response is `200`, the stored config carries that pagination, and every other stored key is unchanged
+
+#### Scenario: An unrelated edit keeps a source without pagination
+
+- **WHEN** the owner patches a REST source that has no `pagination` with `config: {rowCap: 5000}`
+- **THEN** the stored config still has no `pagination` key and its `rowCap` is 5000
+
+#### Scenario: Null resets a limit to the default
+
+- **WHEN** the owner patches a source whose `rowCap` is 5000 with `config: {rowCap: null}`
+- **THEN** the stored config has no `rowCap` and the next run reads at the default cap of 1000
+
+#### Scenario: The next run uses the new row cap
+
+- **WHEN** the owner raises a SQL source's `rowCap` to 2000 and a pipeline reading it then runs
+- **THEN** that run reads up to 2000 rows from the source
+
+### Requirement: A config edit is validated exactly like create
+
+The merged config (stored values overlaid with the patch) SHALL be validated by the same rules source create applies,
+including pagination, rate-limit, row-cap and body-limit ranges, the body-on-GET rule and, for SQL, the read-only query
+guard. A failure SHALL be a `400` whose message names the field, SHALL write nothing, and SHALL NOT clamp any value.
+A key that exists but is fixed after create (`connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`,
+`password`) SHALL be a `400` naming it; any other unknown key SHALL be a `400` naming it. `config` on a source type other
+than `rest_api` or `sql` SHALL be a `400`. `null` on `endpoint`, `method` or `query` SHALL be a `400` naming the field.
+
+#### Scenario: Out-of-range row cap is refused
+
+- **WHEN** the owner patches a REST source with `config: {rowCap: 25001}`
+- **THEN** the response is `400` naming `rowCap` and its range, and the stored config is unchanged
+
+#### Scenario: Wrong type is refused
+
+- **WHEN** the owner patches a REST source with `config: {maxResponseBytes: "big"}`
+- **THEN** the response is `400` naming `maxResponseBytes`
+
+#### Scenario: A create-only field is refused
+
+- **WHEN** the owner patches a REST source with `config: {connectorId: "other"}`, or a SQL source with
+  `config: {host: "db.example"}`
+- **THEN** the response is `400` naming that field as not changeable after create, and nothing is written
+
+#### Scenario: A write query is refused
+
+- **WHEN** the owner patches a SQL source with `config: {query: "DELETE FROM t"}`
+- **THEN** the response is `400` with the same message create gives, and the stored query is unchanged
+
+#### Scenario: A wrongly typed structured field is a 400, not a 500
+
+- **WHEN** the owner patches a REST source with `config: {headers: 5}`
+- **THEN** the response is `400` naming `headers`, and nothing is written
+
+#### Scenario: An empty config is refused
+
+- **WHEN** the owner patches a REST source with `config: {}`
+- **THEN** the response is `400`, and nothing is written
+
+#### Scenario: A stored limit over a lowered ceiling blocks a config edit but not a rename
+
+- **WHEN** a source's stored `rowCap` is above the current ceiling and the owner patches `config: {endpoint: "/v2"}`
+- **THEN** the response is `400` naming `rowCap`; a PATCH with only `name` on the same source still succeeds
+
+### Requirement: A data-shaping edit re-infers the schema
+
+When a patch changes the value of `endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`,
+`rootSelector` or `parameters` (REST) or `query` (SQL), the server SHALL save the edit and then re-infer the source's
+schema with the new config. On success the stored inferred schema SHALL be replaced. On a fetch failure the edit SHALL
+stay saved, the previous inferred schema SHALL be kept, and the response SHALL carry `fetchError`. An edit that changes
+only `pagination`, `rateLimit`, `rowCap` or `maxResponseBytes` SHALL NOT fetch from the source. A response to a PATCH
+with `config` SHALL have the create response shape `{source, inferredSchema?, fetchError?, rowCapNotice?}`; a PATCH
+without `config` SHALL return the data source as before.
+
+#### Scenario: Endpoint change re-infers
+
+- **WHEN** the owner changes a REST source's `endpoint` and the new endpoint returns rows with a new column
+- **THEN** the response carries `inferredSchema` with that column and the listed source's schema includes it
+
+#### Scenario: Failed fetch keeps the edit and the old schema
+
+- **WHEN** the owner changes a REST source's `endpoint` to one that returns `500`
+- **THEN** the response is `200` with `fetchError`, the new endpoint is stored, and the previous schema is kept
+
+#### Scenario: Re-inference re-detects column types
+
+- **WHEN** a REST source was created with the numeric column `amount` overridden to type `string`, and the owner changes
+  the endpoint to one that still returns numeric `amount`
+- **THEN** the re-inferred schema types `amount` as detected from the new data (numeric), not `string`
+
+#### Scenario: Tuning-only edit does not fetch
+
+- **WHEN** the owner patches only `rowCap`
+- **THEN** no request is made to the source and the response has neither `inferredSchema` nor `fetchError`
+
+### Requirement: A paging or row-cap edit clears a stale paging warning
+
+When a config edit changes `pagination` or `rowCap` on a REST source, the source's stored paging warning SHALL be
+cleared, and an observation from a read that finished before the edit SHALL NOT restore it, even when written after the
+edit. A later run SHALL set a new warning if it still applies. (A read still in flight across the edit is a stated
+limitation: it may restore the warning until the next run.)
+
+#### Scenario: Fixing pagination clears the warning
+
+- **WHEN** a REST source shows a paging warning and the owner patches its `pagination`
+- **THEN** the listed source has no paging warning
+
+#### Scenario: An older run cannot restore the cleared warning
+
+- **WHEN** an observation whose read finished before the edit is written after the edit
+- **THEN** the paging warning stays cleared
+
+### Requirement: Config edits are owner-only and never expose or overwrite secrets
+
+Only the source's owner SHALL patch it. An editor or viewer grantee, a stranger and an unknown id SHALL get the same
+`404` body. A response SHALL redact the source exactly as a list read does (a SQL password shows as `***`). Because the
+SQL password is not editable, no request SHALL change it. Audit and log lines for an edit SHALL name changed keys only,
+never their values. Refinement patch-sets SHALL NOT be able to carry `config`.
+
+#### Scenario: A grantee gets the unknown-id response
+
+- **WHEN** a user with an editor grant on the source patches its `config`
+- **THEN** the response is the same `404` an unknown id gets, and nothing is written
+
+#### Scenario: SQL password survives an edit
+
+- **WHEN** the owner patches a SQL source's `query`
+- **THEN** the response shows the password as `***` and the stored password is unchanged
+
+#### Scenario: A refinement cannot patch config
+
+- **WHEN** a refinement patch-set's dataSource update carries `config` (or any key other than `name`)
+- **THEN** the whole patch-set is refused with a curated decode error that names `config` when `config` is present, any other extra key is refused without being echoed back, and the source's config is unchanged
+
+### Requirement: The source detail panel edits REST and SQL settings
+
+The source detail panel SHALL offer "Edit settings" to the owner of a `rest_api` or `sql` source. The REST form SHALL
+edit every REST editable field, prefilled with the stored config (including `rowCap`, `maxResponseBytes` and
+`rateLimit`), with the connector shown but not editable; the SQL form SHALL edit `query` and `rowCap`, with the
+connection fields shown but not editable. On save the client SHALL send exactly the keys whose controls the user
+changed, with a cleared optional field sent as `null`; saving an untouched form SHALL send no request. Before saving any data-shaping change, the UI SHALL ask for confirmation that says the
+source is re-read and its column types re-detected, and, when pipelines read the source, how many. A returned `fetchError` SHALL be shown, and a `400` message SHALL be shown on the form.
+
+#### Scenario: Save sends only changed keys
+
+- **WHEN** the owner opens Edit settings on a REST source and changes only the row cap
+- **THEN** the PATCH body is `{config: {rowCap: <n>}}`
+
+#### Scenario: Untouched save sends nothing
+
+- **WHEN** the owner opens Edit settings and saves without changing anything
+- **THEN** no request is sent and no confirmation is shown
+
+#### Scenario: An endpoint edit leaves stored values alone
+
+- **WHEN** a REST source has a stored `rowCap`, `rateLimit`, duplicate-free headers and a `parameters` entry no
+  placeholder references, and the owner changes only the endpoint
+- **THEN** the PATCH body is `{config: {endpoint: "<new>"}}` and nothing else
+
+#### Scenario: Warning before a shaping change on a used source
+
+- **WHEN** the owner changes the endpoint of a source that two pipelines read and presses Save
+- **THEN** a confirmation names 2 pipelines and says column types are re-detected, and nothing is sent until it is
+  confirmed
+
+#### Scenario: Tuning-only save needs no confirmation
+
+- **WHEN** the owner changes only the row cap of a source that two pipelines read and presses Save
+- **THEN** the PATCH is sent with no confirmation

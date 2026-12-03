@@ -1,0 +1,65 @@
+HEL-1907 task 6.1 mutations. Each mutation was applied to the committed implementation (52cbfc4fc), the named spec was run, the result
+recorded here, and the mutation reverted (git status clean afterwards). Backend: `sbt -J-Xmx3g "testOnly <spec>"`; frontend: jest.
+
+1. allowlist (SourceConfigEditService.keyError returns no error for create-only/unknown keys)
+   SourceConfigEditSpec: 3 failed: "name a create-only key as not changeable, and write nothing", "name an unknown key",
+   "SQL: refuse a connection field and a rowCap out of range".
+
+2. merge-from-stored (overlay on `{connectorId}` only instead of the stored payload)
+   SourceConfigEditSpec: 5 failed: "keep every key it does not name, and set the named one", "refuse every config edit while a stored limit
+   is over the ceiling ...", "SQL: edit the query and the row cap, keep the password ...", "SQL: refuse a write query ...", "SQL: refuse a
+   connection field and a rowCap out of range".
+
+3. create-validator reuse (RestApiConfigPayload.toDomainStored, the stored-decode lenient path, instead of SourceConfigValidation.rest)
+   SourceConfigEditSpec: 3 failed: "refuse out-of-range or wrongly typed values naming the field, never clamping", "refuse a body on a GET
+   exactly as create does", "refuse every config edit while a stored limit is over the ceiling ...".
+
+4. decode -> 400 (a DeserializationException is rethrown instead of mapped to a 400 naming the key)
+   SourceConfigEditSpec + SourceConfigEditRoutesSpec: 2 failed: "refuse out-of-range or wrongly typed values naming the field, never
+   clamping" (headers: 5), "answer a malformed config with a 400 that never echoes the value".
+
+5. shaping-vs-tuning (every edit counts as shaping)
+   SourceConfigEditReinferSpec: 2 failed: "not fetch when the shaping value is unchanged", "a tuning-only edit should make no request ...".
+
+6. no type overrides on re-infer (the stored types are passed to CreateSourceEnvelope.build as overrides)
+   SourceConfigEditReinferSpec: 1 failed: "re-detect a column type that was overridden at create".
+
+7. paging clear (clearWarning is a no-op)
+   SourceConfigEditReinferSpec: 3 failed: "be cleared by a pagination edit and not restored by a read that finished before it", "be cleared by
+   a rowCap edit, but kept by an edit of neither pagination nor rowCap", "be set again by a later run that still stops early".
+
+8. route delegation (DataSourceRoutes' PATCH reverted to the name-only `entity(as[UpdateDataSourceRequest])` handler)
+   SourceConfigEditRoutesSpec (real ApiRoutes): 4 failed: "apply a config patch and answer with the create response shape", "still rename a
+   source whose stored rowCap is over the ceiling, and refuse a config edit of it", "answer a malformed config with a 400 ...", "write requests
+   and responses equal to the committed fixtures".
+
+9. password untouched (the stored SQL payload is built with password "***", the redacted read-back form)
+   SourceConfigEditSpec: 1 failed: "SQL: edit the query and the row cap, keep the password stored and show it masked".
+
+10. owner-only (findByIdInternal instead of findByIdOwned)
+   SourceConfigEditSpec + SourceConfigEditRoutesSpec: 1 failed: "give a stranger and an unknown id the same 404 as a rename, and write
+   nothing" (service level). NOTE: the real-ApiRoutes "identical 404 body" test stays GREEN under this mutation, because the app pool's
+   RLS refuses the later write for a non-owner. That test is a guard of the response body, not the owner check; the service-level test is
+   the one that proves owner-only.
+
+11. refinement refusal (PatchSetProtocol decodes a dataSource update with `convertTo[UpdateDataSourceRequest]` again, silently dropping
+   extra keys)
+   PatchSetDataSourceNameOnlySpec: 3 failed: "refuse a config key with a curated decode error that names it", "refuse any other extra key as
+   a whole", "refuse a config-only patch".
+
+12. dirty-only client body (buildConfigPatch ignores the touched set and serialises every control)
+   editSourceSettings.test.ts + EditSourceSettings.test.tsx: 21 failed of 43, among them "sends nothing for an untouched form", "sends only
+   the endpoint when only the endpoint was touched, whatever else is stored", "sends no request and shows no confirmation for an untouched
+   save", "sends only the endpoint for an endpoint edit, after confirming with the pipeline count", and all four shared-fixture requests.
+
+14. (cycle 3, skeptic CR1) connector resolution removed (EditSourceSettingsRest never finds the connector in state.connectors.items)
+   EditSourceSettings.test.tsx: "shows the connector as name (kind) once the list resolves, and the id while it loads or when it is not
+   found" went red. The "not in the list" fallback test stays green under it, by design (it pins the fallback, not the resolution).
+
+15. (cycle 3, skeptic note) stale-banner clearing removed (the effect on form.touched is a no-op)
+   EditSourceSettings.test.tsx: "retires the saved-but-unread notice once the form is touched again" went red.
+
+13. (cycle 2, evaluation CR1) rebase after a saved-with-fetchError response (EditSourceSettings no longer calls `form.rebase(result.source)`)
+   EditSourceSettings.test.tsx: "treats a saved edit as the new baseline: a later tuning save sends only its own key, with no re-read
+   confirm" went red (the second save re-sent the endpoint and showed the re-detect confirm). A second test also went red in that run
+   because of a leaked mockResolvedValueOnce; the REST beforeEach now calls patchMock.mockReset().

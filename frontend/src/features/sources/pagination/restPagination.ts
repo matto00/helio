@@ -182,6 +182,19 @@ export const REST_PAGINATION_STYLES: RestPaginationStyleSpec[] = [
   },
 ];
 
+/** HEL-1907: the inverse of [[buildRestPagination]], so the edit form can prefill a stored block. Values are the text the form shows;
+ *  `buildRestPagination(parseRestPagination(body))` equals `body`. */
+export function parseRestPagination(
+  body: RestPaginationBody | null | undefined,
+): RestPaginationFormState {
+  if (!body) return EMPTY_REST_PAGINATION_STATE;
+  const values: Record<string, string> = {};
+  for (const [name, value] of Object.entries(body)) {
+    if (name !== "style" && value !== undefined && value !== null) values[name] = String(value);
+  }
+  return { style: body.style, values };
+}
+
 /** Strict decimal grammar: rejects "0x10", "1e2", "2.5" and "2.0" (the server accepts a superset). */
 const DECIMAL_INTEGER = /^[+-]?\d+$/;
 

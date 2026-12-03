@@ -1,0 +1,18 @@
+HEL-1907 task 1.2/1.3 RED run (frontend), before any implementation. The modules under test do not exist yet, so each suite fails to
+compile (ts-jest diagnostics), which is the red.
+
+Command (cwd frontend/, after `npm ci`):
+  nice -n 19 npx jest --maxWorkers=3 --testPathPatterns="parseRestPagination|editSourceSettings|sourceConfigEditService|EditSourceSettings"
+Exit: 1
+Test Suites: 4 failed, 4 total
+Tests:       0 total
+
+  src/features/sources/editSettings/editSourceSettings.test.ts:8:10 - error TS2305: Module '"../pagination/restPagination"' has no exported member 'parseRestPagination'.
+  src/features/sources/editSettings/editSourceSettings.test.ts:15:8 - error TS2307: Cannot find module './editSourceSettings' or its corresponding type declarations.
+  src/features/sources/services/sourceConfigEditService.test.ts:8:35 - error TS2307: Cannot find module './sourceConfigEditService' or its corresponding type declarations.
+  src/features/sources/pagination/parseRestPagination.test.ts:7:3 - error TS2305: Module '"./restPagination"' has no exported member 'parseRestPagination'.
+  src/features/sources/ui/EditSourceSettings.test.tsx:8:35 - error TS2307: Cannot find module '../services/sourceConfigEditService' or its corresponding type declarations.
+  src/features/sources/ui/EditSourceSettings.test.tsx:10:36 - error TS2307: Cannot find module './EditSourceSettings' or its corresponding type declarations.
+
+The seam tests (editSourceSettings.test.ts, sourceConfigEditService.test.ts) also read shared-test-fixtures/source-config-edit/*.json,
+which the backend spec writes once the server half is green (HEL1907_WRITE_FIXTURE=1); they do not exist yet.

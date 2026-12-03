@@ -58,6 +58,8 @@ final class SourceService(
 
 
   private val log = LoggerFactory.getLogger(classOf[SourceService])
+  /** HEL-1907: the owner's config merge-patch over this service's own deps. */
+  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked)
 
   /** HEL-1475: lets `PipelineService` build its [[InlineSourceCleanup]] over the SAME connector repository this service
    *  synthesizes implicit Connectors through. */
@@ -80,12 +82,8 @@ final class SourceService(
   /** HEL-1638: createSql's pre-insert checks (query shape, config shape, create-time egress), extracted so the propose-time
    *  dry run runs the SAME function `createSql` calls. Disallowed/Invalid are fatal, Unresolvable is tolerated (HEL-952
    *  design.md Decision 3); the connect-time guard remains the actual security boundary. */
-  private[services] def validateSqlCreate(request: SqlCreateSourceRequest): Either[ServiceError, SqlSourceConfig] = {
-    SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(sqlConfig =>
-      ReadOnlySqlGuard.check(sqlConfig.query, sqlConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(sqlConfig)).map(_ => sqlConfig))
-      .left.map(ServiceError.BadRequest(_))
-      .flatMap(sqlConfig => SqlConnectorDriver.checkConfigEgress(sqlConfig, sqlResolveHost, sqlIsBlocked, failOnUnresolvable = false).left.map(ServiceError.BadRequest(_)).map(_ => sqlConfig))
-  }
+  private[services] def validateSqlCreate(request: SqlCreateSourceRequest): Either[ServiceError, SqlSourceConfig] =
+    SourceConfigValidation.sql(request.config, sqlResolveHost, sqlIsBlocked)
 
   def createSql(request: SqlCreateSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
     validateSqlCreate(request) match {
@@ -127,21 +125,17 @@ final class SourceService(
         case (None, None) =>
           Future.successful(Left(ServiceError.BadRequest("Missing required fields: connectorId or url")))
         case (Some(_), None) =>
-          RestApiConfigPayload.toDomain(request.config) match {
+          // HEL-826 design.md Decision 3 — belt-and-braces create-time UX check inside `SourceConfigValidation.rest`; the
+          // authoritative guard lives at buildResolvedRequest/buildEphemeralRequest.
+          SourceConfigValidation.rest(request.config) match {
             case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-            case Right(restConfig) =>
-              // HEL-826 design.md Decision 3 — belt-and-braces create-time UX check; the
-              // authoritative guard lives at buildResolvedRequest/buildEphemeralRequest.
-              RestApiConfig.rejectBodyOnSafeMethod(restConfig.method, restConfig.body) match {
-                case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-                case Right(()) => checkConnectorKind(restConfig.connectorId, user).flatMap {
-                  case Left(err) => Future.successful(Left(err))
-                  case Right(()) => checkConnectorPending(restConfig.connectorId, user).map {
-                    case Left(err) => Left(err)
-                    case Right(()) => Right(SourceService.RestCreatePlan(restConfig, implicitBaseUrl = None))
-                  }
-                }
+            case Right(restConfig) => checkConnectorKind(restConfig.connectorId, user).flatMap {
+              case Left(err) => Future.successful(Left(err))
+              case Right(()) => checkConnectorPending(restConfig.connectorId, user).map {
+                case Left(err) => Left(err)
+                case Right(()) => Right(SourceService.RestCreatePlan(restConfig, implicitBaseUrl = None))
               }
+            }
           }
         case (None, Some(url)) =>
           // HEL-822 design.md Decision 1 (revised, round-2 CR4): a bare-`url` create synthesizes an implicit no-auth

@@ -1,0 +1,163 @@
+package com.helio.services.sources
+
+import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, PatchDataSourceRequest, RestApiConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
+import com.helio.domain.connectors.{RestApiConnectorDriver, SqlConnectorDriver}
+import com.helio.domain.model._
+import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.services.ServiceError
+import com.helio.services.audit.AuditService
+import org.slf4j.LoggerFactory
+import spray.json._
+
+import java.net.InetAddress
+import java.time.Instant
+import scala.concurrent.{ExecutionContext, Future}
+import scala.util.control.NonFatal
+import scala.util.{Failure, Success, Try}
+
+/** HEL-1907 (design.md D2-D5): the owner's config merge-patch of a REST or SQL source.
+ *
+ *  The patch is overlaid on the STORED config (never on a client-supplied or redacted copy, so an unnamed key, a missing `pagination`
+ *  and the SQL password all keep their stored values), decoded, and validated by the same rules create applies
+ *  ([[SourceConfigValidation]]). The edit is written in ONE `dataSourceRepo.update` together with a rename. A data-shaping change then
+ *  re-infers the schema exactly as create does, with NO type overrides (the types are re-detected); a fetch failure, or an exception
+ *  inside inference, keeps the saved edit and the previous schema and is reported as `fetchError`. */
+final class SourceConfigEditService(
+    dataSourceRepo: DataSourceRepository,
+    connector:      RestApiConnectorDriver,
+    auditService:   AuditService,
+    sqlResolveHost: String => Try[Array[InetAddress]],
+    sqlIsBlocked:   (String, InetAddress) => Boolean
+)(implicit ec: ExecutionContext) {
+  import SourceConfigEditService._
+
+  private val log = LoggerFactory.getLogger(classOf[SourceConfigEditService])
+
+  def patch(id: DataSourceId, req: PatchDataSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
+    req.config match {
+      case None => Future.successful(Left(ServiceError.BadRequest("config is required")))
+      case Some(cfg) =>
+        // The request-only check first, before the ownership lookup, so a blank name is the same 400 here as on a rename.
+        DataSourceService.validateUpdate(UpdateDataSourceRequest(req.name)) match {
+          case Left(err) => Future.successful(Left(err))
+          case Right(()) =>
+            dataSourceRepo.findByIdOwned(id, user).flatMap {
+              case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+              case Some(source) =>
+                plan(source, req.name.map(_.trim).getOrElse(source.name), cfg) match {
+                  case Left(err)   => Future.successful(Left(err))
+                  case Right(plan) => apply(plan, user)
+                }
+            }
+        }
+    }
+
+  private def plan(source: DataSource, newName: String, patch: JsObject): Either[ServiceError, Plan] = {
+    val now = Instant.now()
+    source match {
+      case r: RestSource =>
+        edit[RestApiConfigPayload](patch, RestEditable, RestApiConfigPayload.fromDomain(r.config)).flatMap { case (payload, changed) =>
+          SourceConfigValidation.rest(payload).left.map(ServiceError.BadRequest(_)).map { config =>
+            Plan(r.copy(name = newName, config = config, updatedAt = now), changed, changed.exists(RestShaping), changed.exists(WarningKeys))
+          }
+        }
+      case s: SqlSource =>
+        edit[SqlSourceConfigPayload](patch, SqlEditable, SqlSourceConfigPayload.fromDomain(s.config)).flatMap { case (payload, changed) =>
+          SourceConfigValidation.sql(payload, sqlResolveHost, sqlIsBlocked).map { config =>
+            Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.contains("query"), clearsWarning = false)
+          }
+        }
+      case _ => Left(ServiceError.BadRequest("config can only be edited on rest_api and sql sources"))
+    }
+  }
+
+  /** Steps 2-5 of D2: key allowlist, overlay on the stored payload, decode (a type error names the offending key, never a 500). Returns
+   *  the merged payload and the names of the keys whose value actually differs from the stored one. */
+  private def edit[P](patch: JsObject, editable: Set[String], stored: P)(implicit fmt: RootJsonFormat[P]): Either[ServiceError, (P, Vector[String])] = {
+    val storedJson = stored.toJson.asJsObject
+    keyError(patch, editable).map(m => Left(ServiceError.BadRequest(m))).getOrElse {
+      val merged = overlay(storedJson, patch)
+      Try(merged.convertTo[P]) match {
+        case Success(payload) => Right(payload -> patch.fields.keys.toVector.sorted.filter(k => merged.fields.get(k) != storedJson.fields.get(k)))
+        case Failure(_: DeserializationException) =>
+          val bad = patch.fields.keys.toVector.sorted.find(k => Try(overlay(storedJson, JsObject(k -> patch.fields(k))).convertTo[P]).isFailure)
+          Left(ServiceError.BadRequest(bad.fold("the stored config could not be read")(k => s"$k has an invalid value or type")))
+        case Failure(other) => throw other
+      }
+    }
+  }
+
+  private def apply(plan: Plan, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
+    dataSourceRepo.update(plan.updated, user).flatMap {
+      case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+      case Some(saved) =>
+        recordAudit(saved, plan.changed, user)
+        clearWarning(saved, plan).flatMap(_ => if (plan.shaping) reinfer(saved, plan.updated.updatedAt, user) else Future.successful(plain(saved))).map(Right(_))
+    }
+
+  private def plain(saved: DataSource): CreateSourceResponse = CreateSourceResponse(DataSourceResponse.fromDomain(saved), None, None)
+
+  /** D5: a changed `pagination` or `rowCap` clears the stored paging warning and stamps the edit instant, so a read that finished BEFORE
+   *  the edit cannot restore it even when written after. Two writes, not one transaction: a failure here only leaves a stale warning
+   *  until the next run. */
+  private def clearWarning(saved: DataSource, plan: Plan): Future[Unit] =
+    if (!plan.clearsWarning) Future.unit
+    else
+      dataSourceRepo.applyPagingObservationsInternal(Seq(PagingObservation(saved.id, saved.name, None, plan.updated.updatedAt))).recover {
+        case NonFatal(e) => log.warn(s"paging-warning clear failed for source ${saved.id.value}: ${e.getMessage}")
+      }
+
+  /** D3: the create path's own envelope, no overrides. A `Left` is already `fetchError`; an exception becomes one too. */
+  private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser): Future[CreateSourceResponse] =
+    Future.unit.flatMap { _ =>
+      saved match {
+        case r: RestSource => CreateSourceEnvelope.build(connector, r.config, r, now, dataSourceRepo, user)
+        case s: SqlSource  => CreateSourceEnvelope.build(SqlConnectorDriver, s.config, s, now, dataSourceRepo, user, resolveHost = sqlResolveHost, isBlocked = sqlIsBlocked)
+        case other         => Future.successful(plain(other))
+      }
+    }.recover {
+      case NonFatal(e) =>
+        log.warn(s"re-inference after a config edit failed for source ${saved.id.value}: ${e.getClass.getSimpleName}")
+        CreateSourceResponse(DataSourceResponse.fromDomain(saved), None, Some("The source could not be read after the edit; the previous schema was kept"))
+    }
+
+  /** Key NAMES only, never values (design.md D6). */
+  private def recordAudit(saved: DataSource, changed: Vector[String], user: AuthenticatedUser): Unit =
+    if (auditService != null)
+      auditService.record(Some(user.id), user.tokenId, user.source, "data_source.update", "data_source", Some(saved.id.value), JsObject("changedKeys" -> JsArray(changed.map(JsString(_)))))
+}
+
+object SourceConfigEditService {
+  private final case class Plan(updated: DataSource, changed: Vector[String], shaping: Boolean, clearsWarning: Boolean)
+
+  private val RestEditable: Set[String] =
+    Set("pagination", "rateLimit", "rowCap", "maxResponseBytes", "endpoint", "method", "queryParams", "headers", "body", "bodyContentType", "rootSelector", "parameters")
+  private val SqlEditable: Set[String]  = Set("rowCap", "query")
+  /** Fixed once the source exists: the connector and every SQL connection field (the password is never client-writable). */
+  private val CreateOnly: Set[String]   = Set("connectorId", "url", "auth", "dialect", "host", "port", "database", "user", "password")
+  private val NotNullable: Set[String]  = Set("endpoint", "method", "query")
+  private val RestShaping: Set[String]  = Set("endpoint", "method", "queryParams", "headers", "body", "bodyContentType", "rootSelector", "parameters")
+  private val WarningKeys: Set[String]  = Set("pagination", "rowCap")
+
+  /** The very formats create decodes its body with, so an edit can never read a config differently than create does. */
+  private object Formats extends DataSourceProtocol
+  private implicit val restFormat: RootJsonFormat[RestApiConfigPayload]  = Formats.restApiConfigPayloadFormat
+  private implicit val sqlFormat: RootJsonFormat[SqlSourceConfigPayload] = Formats.sqlSourceConfigPayloadFormat
+
+  /** `null` removes an optional key; anything else replaces it. */
+  private def overlay(stored: JsObject, patch: JsObject): JsObject =
+    JsObject(patch.fields.foldLeft(stored.fields) {
+      case (acc, (k, JsNull)) => acc - k
+      case (acc, (k, v))      => acc.updated(k, v)
+    })
+
+  /** The first problem with the patch's key set, as a client-safe sentence (key names are matched against fixed sets before they are echoed). */
+  private def keyError(patch: JsObject, editable: Set[String]): Option[String] =
+    if (patch.fields.isEmpty) Some("config must name at least one field")
+    else {
+      val keys = patch.fields.keys.toVector.sorted
+      keys.find(CreateOnly).map(k => s"$k cannot be changed after the source is created")
+        .orElse(keys.find(!editable(_)).map(k => s"unknown config field $k"))
+        .orElse(keys.find(k => NotNullable(k) && patch.fields(k) == JsNull).map(k => s"$k must not be null"))
+    }
+}

@@ -1,0 +1,45 @@
+{
+  "inferredSchema": {
+    "fields": [
+      {
+        "dataType": "integer",
+        "displayName": "Id",
+        "name": "id",
+        "nullable": false
+      },
+      {
+        "dataType": "string",
+        "displayName": "Name",
+        "name": "name",
+        "nullable": false
+      }
+    ]
+  },
+  "source": {
+    "config": {
+      "connectorId": "c-x",
+      "endpoint": "/named",
+      "method": "GET",
+      "rowCap": 2000
+    },
+    "createdAt": "2026-01-01T00:00:00Z",
+    "id": "{{SOURCE_1}}",
+    "inferredSchema": [
+      {
+        "dataType": "integer",
+        "displayName": "id",
+        "name": "id",
+        "nullable": false
+      },
+      {
+        "dataType": "string",
+        "displayName": "name",
+        "name": "name",
+        "nullable": false
+      }
+    ],
+    "name": "rest-src",
+    "type": "rest_api",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  }
+}

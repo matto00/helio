@@ -135,6 +135,15 @@ trait PatchSetProtocol
   private val recognizedKinds = PatchSetTargetKinds.AllSet
   private val recognizedOps = Set("update", "delete", "create")
 
+  /** HEL-1907 (design.md D1): `PATCH /api/data-sources/:id` now takes `config`, but a refinement's dataSource update stays name-only. An extra
+   *  key used to be silently dropped by `jsonFormat1`; it now refuses the whole patch-set. The message names `config` (a fixed word) and never
+   *  echoes any other key, so no request input reaches the client. */
+  private def dataSourceNameOnly(patch: JsValue): UpdateDataSourceRequest = patch match {
+    case o: JsObject if o.fields.contains("config")          => curatedDecodeError("a dataSource update patch may carry only 'name'; 'config' cannot be edited by a refinement")
+    case o: JsObject if !o.fields.keySet.subsetOf(Set("name")) => curatedDecodeError("a dataSource update patch may carry only 'name'")
+    case other                                                => other.convertTo[UpdateDataSourceRequest]
+  }
+
   /** Hand-written (not `jsonFormatN`) so the reader can validate `op`/
    *  `target.kind`, enforce non-blank `target.id` for `op: update`/`delete`
    *  (design.md D3), and dispatch the shared `"patch"` wire key into the ONE
@@ -196,7 +205,7 @@ trait PatchSetProtocol
             target.kind match {
               case "panel"        => (patch.map(_.convertTo[UpdatePanelRequest]), None, None, None, None, None, None)
               case "dashboard"    => (None, patch.map(_.convertTo[UpdateDashboardRequest]), None, None, None, None, None)
-              case "dataSource"   => (None, None, patch.map(_.convertTo[UpdateDataSourceRequest]), None, None, None, None)
+              case "dataSource"   => (None, None, patch.map(dataSourceNameOnly), None, None, None, None)
               case "pipeline"     => (None, None, None, patch.map(_.convertTo[UpdatePipelineRequest]), None, None, None)
               case "pipelineStep" =>
                 (None, None, None, None, patch.map(_.convertTo[UpdatePipelineStepRequest]), None, None)

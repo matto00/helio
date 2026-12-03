@@ -291,13 +291,35 @@ export class HelioApiSources extends HelioApiPanels {
   // encoding before calling these methods, so each method itself is a pure
   // pass-through, same as every other method on this class.
 
-  /** `PATCH /api/data-sources/:id`. Rename-only (design.md D1) — the
-   *  backend's `UpdateDataSourceRequest` has no other mutable field. */
-  updateDataSource(dataSourceId: string, name: string): Promise<DataSourceResponse> {
-    return this.http.patch<DataSourceResponse>(
-      `/api/data-sources/${pathSegment(dataSourceId, "dataSourceId")}`,
-      { name },
-    );
+  /** `PATCH /api/data-sources/:id` (HEL-1907). A body with no `config` is the rename it always was and returns the data source; with
+   *  `config` (a merge-patch of a REST/SQL source's settings, already validated by `buildUpdateDataSourceBody`) the backend answers the
+   *  create envelope, normalized exactly like `createRestDataSource`'s (an absent `Option` becomes `null`). */
+  updateDataSource(
+    dataSourceId: string,
+    body: { name: string; config?: undefined },
+  ): Promise<DataSourceResponse>;
+  updateDataSource(
+    dataSourceId: string,
+    body: { name?: string; config: Record<string, unknown> },
+  ): Promise<CreateSourceResult>;
+  updateDataSource(
+    dataSourceId: string,
+    body: { name?: string; config?: Record<string, unknown> },
+  ): Promise<DataSourceResponse | CreateSourceResult>;
+  async updateDataSource(
+    dataSourceId: string,
+    body: { name?: string; config?: Record<string, unknown> },
+  ): Promise<DataSourceResponse | CreateSourceResult> {
+    const path = `/api/data-sources/${pathSegment(dataSourceId, "dataSourceId")}`;
+    if (body.config === undefined) return this.http.patch<DataSourceResponse>(path, body);
+    const raw = await this.http.patch<RawCreateSourceResponse>(path, body);
+    return {
+      source: raw.source,
+      inferredSchema: raw.inferredSchema ?? null,
+      rowCapNotice: raw.rowCapNotice ?? null,
+      pagingNotice: raw.inferredSchema?.pagingNotice ?? null,
+      fetchError: raw.fetchError ?? null,
+    };
   }
 
   /** `DELETE /api/data-sources/:id`. HEL-989: a 409 (nothing deleted) whenever ANY pipeline roots

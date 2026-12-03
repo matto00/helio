@@ -1,0 +1,62 @@
+HEL-1907 task 1.1/1.3 RED run (backend), before any implementation.
+
+Setup: the specs compile against a throw-only skeleton (SourceConfigEditProtocol.scala is real; SourceConfigEditService.patch
+is `Future.failed(NotImplementedError)`; SourceService.configEdit is the lazy val that returns it). Without the skeleton the
+first run is a compile failure: "object PatchDataSourceRequest is not a member of package com.helio.api.protocols.sources"
+and "value configEdit is not a member of SourceService" (6 errors), which is also red.
+
+Command (cwd backend/):
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.sources.SourceConfigEditSpec \
+    com.helio.services.sources.SourceConfigEditReinferSpec com.helio.api.SourceConfigEditRoutesSpec \
+    com.helio.api.protocols.patchsets.PatchSetDataSourceNameOnlySpec"
+Exit: 1
+[info] Tests: succeeded 3, failed 34, canceled 0, ignored 0, pending 0
+
+FAILED (34):
+ SourceConfigEditReinferSpec
+  - a data-shaping edit should save, re-infer and replace the stored schema
+  - ... keep the edit and the previous schema, and report fetchError, when the fetch fails
+  - ... report an exception thrown by inference as fetchError, with the edit saved
+  - ... re-detect a column type that was overridden at create
+  - ... not fetch when the shaping value is unchanged
+  - a tuning-only edit should make no request to the source and carry neither inferredSchema nor fetchError
+  - the paging warning should be cleared by a pagination edit and not restored by a read that finished before it
+  - ... be cleared by a rowCap edit, but kept by an edit of neither pagination nor rowCap
+  - ... be set again by a later run that still stops early
+  - the next run should read at the new row cap
+ SourceConfigEditSpec
+  - keep every key it does not name, and set the named one
+  - leave a source that has no pagination without it when another key is edited
+  - reset a tuning key to its default on null
+  - store a name and a config together in one response
+  - refuse a blank name and write nothing
+  - refuse an empty config
+  - name a create-only key as not changeable, and write nothing
+  - name an unknown key
+  - refuse out-of-range or wrongly typed values naming the field, never clamping
+  - refuse a body on a GET exactly as create does
+  - refuse every config edit while a stored limit is over the ceiling, but accept a patch that also fixes it
+  - keep an endpoint that tries to leave the connector host on the connector host
+  - give a stranger and an unknown id the same 404 as a rename, and write nothing
+  - be refused for a source type with no editable config
+  - SQL: edit the query and the row cap, keep the password stored and show it masked
+  - SQL: refuse a write query with the message create gives, and keep the stored query
+  - SQL: refuse a connection field and a rowCap out of range
+ PatchSetDataSourceNameOnlySpec
+  - refuse a config key with a curated decode error that names it
+  - refuse any other extra key as a whole
+  - refuse a config-only patch
+ SourceConfigEditRoutesSpec (real ApiRoutes; today's name-only PATCH handler is what answers)
+  - apply a config patch and answer with the create response shape
+      TreeSet("config", "createdAt", "id", "inferredSchema", "name", "type", "updatedAt") did not contain element "source"
+  - still rename a source whose stored rowCap is over the ceiling, and refuse a config edit of it
+  - answer a malformed config with a 400 that never echoes the value
+      200 OK was not equal to 400 Bad Request
+  - the source-config-edit wire (server half): write requests and responses equal to the committed fixtures
+
+PASSED on the unchanged code (3), by design guards of behaviour that must NOT change, not red proofs:
+  - PatchSetDataSourceNameOnlySpec: still decode a name-only patch
+  - SourceConfigEditRoutesSpec: answer a name-only patch with the data source itself, as before
+  - SourceConfigEditRoutesSpec: give an editor grantee, a stranger and an unknown id the identical 404 body
+    (the existing rename route is already owner-only; this pins that the new handler keeps it. Mutation "owner-only" in 6.1
+    is what proves it can fail.)

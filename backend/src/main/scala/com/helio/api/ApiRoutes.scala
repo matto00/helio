@@ -1052,7 +1052,7 @@ final class ApiRoutes(
                   new PanelRoutes(panelService, authenticatedUser).routes,
                   new PermissionRoutes(permissionService, authenticatedUser).routes,
                   new ShareTokenRoutes(shareTokenService, authenticatedUser).routes,
-                  new DataSourceRoutes(dataSourceService, authenticatedUser, Some(csvUploadGate)).routes,
+                  new DataSourceRoutes(dataSourceService, authenticatedUser, Some(csvUploadGate), Some(sourceService.configEdit)).routes,
                   // HEL-505 (design.md Decision 6): the tighter per-user rate limit is threaded
                   // IN to each route class and applied AFTER its own internal path match, never
                   // wrapped externally around the whole `.routes` value -- an external wrap here
