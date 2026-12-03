@@ -68,10 +68,18 @@ export const DELETE_PIPELINE_SCHEDULE_DESCRIPTION =
   "deleted, only its schedule. Returns { deleted: true, pipelineId }.";
 
 export const UPDATE_DASHBOARD_DESCRIPTION =
-  "Rename an existing dashboard (PATCH /api/dashboards/:id). Name-only — this tool does not " +
-  "accept `appearance` or `layout`; layout has its own dedicated tools (update_dashboard_layout, " +
-  "auto_layout_dashboard). The dashboard's id is unchanged by a rename, so any saved link built " +
-  "from the id keeps resolving. Returns the updated dashboard.";
+  "Update an existing dashboard's name and/or appearance (PATCH /api/dashboards/:id). Accepts " +
+  "`dashboardId` (required), `name` (optional, non-empty) and `appearance` (optional object " +
+  "`{background, gridBackground}`, each a CSS colour string); at least one of `name`/" +
+  "`appearance` is required, and only the fields you supply are sent. The backend REPLACES the " +
+  "whole appearance: a missing key would silently reset to `transparent`, so `appearance` " +
+  "requires BOTH `background` and `gridBackground`; to change only one, read the current values " +
+  "first with get_dashboard (its `appearance`) and send both. A blank string means the default " +
+  "`transparent`. Appearance is the same stored field the web UI edits, so a UI change is visible " +
+  "through get_dashboard and vice versa. This tool does not accept `layout`; layout has its own " +
+  "dedicated tools (update_dashboard_layout, auto_layout_dashboard). The dashboard's id is " +
+  "unchanged by a rename, so any saved link built from the id keeps resolving. Returns the " +
+  "updated dashboard.";
 
 export function getPipelineScheduleHandler(
   api: HelioApi,
@@ -110,8 +118,32 @@ export function deletePipelineScheduleHandler(
 
 export function updateDashboardHandler(
   api: HelioApi,
-  dashboardId: string,
-  name: string,
+  input: {
+    dashboardId: string;
+    name?: string;
+    appearance?: { background: string; gridBackground: string };
+  },
 ): Promise<DashboardResponse> {
-  return api.updateDashboard(dashboardId, name);
+  const { dashboardId, name, appearance } = input;
+  if (name === undefined && appearance === undefined) {
+    return Promise.reject(
+      new Error("update_dashboard needs at least one of `name` or `appearance`."),
+    );
+  }
+  if (appearance !== undefined) {
+    for (const key of ["background", "gridBackground"] as const) {
+      if (typeof appearance[key] !== "string") {
+        return Promise.reject(
+          new Error(
+            `update_dashboard: appearance requires both background and gridBackground (missing ${key}); ` +
+              "the backend replaces the whole appearance.",
+          ),
+        );
+      }
+    }
+  }
+  return api.updateDashboard(dashboardId, {
+    ...(name !== undefined ? { name } : {}),
+    ...(appearance !== undefined ? { appearance } : {}),
+  });
 }

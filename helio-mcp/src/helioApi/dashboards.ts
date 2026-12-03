@@ -91,15 +91,19 @@ export class HelioApiDashboards extends HelioApiBase {
     );
   }
 
-  /** `PATCH /api/dashboards/:id`, name-only (design.md D7) — mirrors
-   *  `updateDataSource`/`updatePipeline`'s inline-body convention. `layout`
-   *  has its own dedicated tools (`update_dashboard_layout`,
-   *  `auto_layout_dashboard`); dashboard `appearance` is unexposed over MCP
-   *  entirely today (a separate gap, not this method's concern). */
-  updateDashboard(dashboardId: string, name: string): Promise<DashboardResponse> {
+  /** `PATCH /api/dashboards/:id` with only the supplied keys (design.md D7; HEL-883 adds
+   *  `appearance`). The backend REPLACES the whole appearance, so callers pass both keys.
+   *  `layout` has its own dedicated tools (`update_dashboard_layout`, `auto_layout_dashboard`). */
+  updateDashboard(
+    dashboardId: string,
+    input: { name?: string; appearance?: { background: string; gridBackground: string } },
+  ): Promise<DashboardResponse> {
+    const body: Record<string, unknown> = {};
+    if (input.name !== undefined) body.name = input.name;
+    if (input.appearance !== undefined) body.appearance = input.appearance;
     return this.http.patch<DashboardResponse>(
       `/api/dashboards/${pathSegment(dashboardId, "dashboardId")}`,
-      { name },
+      body,
     );
   }
 

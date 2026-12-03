@@ -211,14 +211,26 @@ describe("description contracts (standing requirement 4 — wording is behaviour
     });
   });
 
-  it("update_dashboard does not advertise appearance or layout as accepted fields", () => {
-    // Negative lookbehind excludes the description's own legitimate "does not
-    // accept `appearance`" wording from tripping this guard, while still
-    // catching an affirmative "accept(s) `appearance`"/"accept(s) appearance"
-    // anywhere else in the string (backtick/quote-tolerant, per CR2).
-    expect(UPDATE_DASHBOARD_DESCRIPTION).not.toMatch(/(?<!not )accepts?\s+[`'"]?appearance/i);
-    expect(UPDATE_DASHBOARD_DESCRIPTION).not.toMatch(/(?<!not )accepts?\s+[`'"]?layout/i);
-    expect(UPDATE_DASHBOARD_DESCRIPTION).toContain("does not accept");
+  it("update_dashboard names exactly the fields it accepts, the replace semantics and the return shape", () => {
+    const d = UPDATE_DASHBOARD_DESCRIPTION;
+    for (const field of ["dashboardId", "name", "appearance", "background", "gridBackground"]) {
+      expect(d).toContain(field);
+    }
+    // Replace semantics: both keys required, an omitted one would reset to transparent.
+    expect(d).toMatch(/REPLACES/);
+    expect(d).toMatch(/transparent/);
+    expect(d).toMatch(/get_dashboard/);
+    expect(d).toMatch(/Returns the updated dashboard/);
+    // Layout stays on its dedicated tools and is never advertised as accepted.
+    expect(d).not.toMatch(/(?<!not )accepts?\s+[`'"]?layout/i);
+    expect(d).toMatch(/does not accept `layout`/);
+    // The old claim that appearance is unexposed must be gone.
+    expect(d).not.toMatch(/Name-only/);
+    expect(d).not.toMatch(/does not accept `appearance`/);
+  });
+
+  it("update_dashboard description fits Claude Code's 4096-character cap", () => {
+    expect(UPDATE_DASHBOARD_DESCRIPTION.length).toBeLessThanOrEqual(4096);
   });
 
   it("set_pipeline_schedule states the nextRunAt reset asymmetry: cadence change resets it, enabled-only toggle preserves it", () => {

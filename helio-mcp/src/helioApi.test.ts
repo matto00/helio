@@ -106,7 +106,7 @@ describe("HelioApi pipeline schedule + dashboard rename methods", () => {
 
   it("updateDashboard PATCHes /api/dashboards/:id with a body of exactly { name }", async () => {
     const { api, calls } = harness();
-    await api.updateDashboard("dash-1", "New Name");
+    await api.updateDashboard("dash-1", { name: "New Name" });
 
     expect(calls[0]?.init.method).toBe("PATCH");
     expect(calls[0]?.url).toBe("https://helio.test/api/dashboards/dash-1");
