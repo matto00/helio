@@ -1,0 +1,6 @@
+PanelContent: extractRules base=66 head=66 equal=true
+PanelContent: parseRules   base=51 head=51 equal=true
+PanelContent: RED arm (imports then a rule in the entry): extractRules 65 vs base 66 equal=false; parseRules 50 vs base 51 equal=false
+PanelGrid: extractRules base=46 head=46 equal=true
+PanelGrid: parseRules   base=45 head=45 equal=true
+PanelGrid: RED arm (imports then a rule in the entry): extractRules 45 vs base 46 equal=false; parseRules 44 vs base 45 equal=false

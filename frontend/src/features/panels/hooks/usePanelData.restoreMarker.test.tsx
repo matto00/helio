@@ -2,82 +2,74 @@
 // Output has no run baseline and, after a reload, no metadata at mount) reuses that window, and makes ZERO rows requests across
 // its whole first mount -- before and after the scoped metadata resolves -- for a persisted default sort, a persisted column
 // filter and a URL control filter. The host below mirrors `PanelCard` + `PanelCardBody`: the same three hooks wired the same way.
-import { act, render, waitFor } from "@testing-library/react";
-import { StrictMode, useRef, type RefObject } from "react";
-import { Provider } from "react-redux";
-
-import { dash, makeTabsStore, tab } from "../../../test/tabsTestStore";
-import { makeOutputPanel } from "../../../test/panelFixtures";
-import { storedEntry, storedWindow } from "../../../test/warmFixtures";
+import { act, waitFor } from "@testing-library/react";
 import {
   fetchPublicOutputMeta,
   fetchPublicPanelRows,
 } from "../../dashboards/services/publicDashboardService";
-import {
-  clearWarmState,
-  getWarmStore,
-  setWarmStoreForTests,
-} from "../../dashboards/tabs/warm/warmCache";
-import { showDashboardPanels } from "../../dashboards/tabs/warm/showDashboardPanels";
+import { clearWarmState, setWarmStoreForTests } from "../../dashboards/tabs/warm/warmCache";
 import { MemoryWarmStore } from "../../dashboards/tabs/warm/warmStore";
 import {
   getOutputById,
   getOutputRows,
-  isFilterActive,
   type OutputRowsFilter,
   type OutputRowsFilterOp,
 } from "../../pipelines/services/outputService";
 import { invalidateOutput, release, resetOutputFreshness, retain } from "../state/outputFreshness";
-import { fetchOutputMeta, scopeOutputToPanel, unscopeOutput } from "../state/outputMetaCache";
-import { getOutputId } from "../state/panelNarrowing";
+import { scopeOutputToPanel, unscopeOutput } from "../state/outputMetaCache";
 import { isReusable } from "../state/panelRowsReuse";
 import { clearRestoreMarkers, hasRestoreMarker, markRestored } from "../state/restoreMarkers";
 import { resetRunBaselines } from "../services/pipelineRunFanout";
-import { useAppSelector } from "../../../hooks/reduxHooks";
-import { useOutputMeta } from "./useOutputMeta";
-import { usePanelData } from "./usePanelData";
-import { usePanelSortFilter } from "./usePanelSortFilter";
-import type { Panel, PanelLastQuery } from "../types/panel";
+import type { PanelLastQuery } from "../types/panel";
 import { settledWindow } from "../../../test/warmFixtures";
+import {
+  CAPTURED,
+  restoreViaStoredCopy,
+  mount,
+  settle,
+} from "../test/usePanelDataRestoreMarkerHelpers";
 
 jest.mock("../../dashboards/services/publicDashboardService");
+
 jest.mock("../../pipelines/services/outputService", () => ({
   ...jest.requireActual("../../pipelines/services/outputService"),
   getOutputRows: jest.fn(),
   getOutputById: jest.fn(),
 }));
+
 jest.mock("../../toasts/hooks/useToast", () => ({ useToast: () => ({ push: jest.fn() }) }));
+
 jest.mock("../services/panelService", () => ({ fetchPanels: jest.fn() }));
+
 jest.mock("../../dashboards/tabs/dashboardChangesService", () => ({
   fetchDashboardChanges: jest.fn(),
 }));
+
 jest.mock("../../auth/services/authService", () => ({
   patchDashboardTabsRequest: jest.fn().mockResolvedValue(undefined),
 }));
 
 const publicRows = jest.mocked(fetchPublicPanelRows);
+
 const publicMeta = jest.mocked(fetchPublicOutputMeta);
+
 const outputRows = jest.mocked(getOutputRows);
+
 const outputById = jest.mocked(getOutputById);
 
-const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
-const CAPTURED = Date.now() - 20 * 60_000;
-const TEAM_CONTROL = { id: "c1", kind: "dropdown" as const, column: "team", label: "Team" };
-const panel = makeOutputPanel({
-  id: "pa1",
-  dashboardId: "a",
-  config: { outputId: "o1", controls: [TEAM_CONTROL] },
-});
-
 const OPS: OutputRowsFilterOp[] = [{ column: "team", op: "eq", value: "red" }];
+
 interface Variant {
   name: string;
   lastQuery: PanelLastQuery;
   config: Record<string, unknown>;
   ops: OutputRowsFilterOp[];
 }
+
 const sortAsc = { column: "team", direction: "asc" as const };
+
 const colFilter: OutputRowsFilter = { columns: { team: "red" } };
+
 const VARIANTS: Variant[] = [
   {
     name: "a persisted default columnSort",
@@ -100,84 +92,6 @@ const VARIANTS: Variant[] = [
 ];
 
 let resolveMeta: (config: Record<string, unknown>) => void = () => undefined;
-
-/** `PanelCard` (owns `usePanelData`) rendering `PanelCardBody` (owns `useOutputMeta` + `usePanelSortFilter`): the child's effects
- *  run BEFORE the parent's, which is what lets the child take the mount decision over when the Output metadata is already held. */
-function Body({
-  panel: livePanel,
-  ops,
-  mountOwnership,
-}: {
-  panel: Panel;
-  ops: OutputRowsFilterOp[];
-  mountOwnership: RefObject<boolean>;
-}) {
-  const outputId = getOutputId(livePanel);
-  const { output } = useOutputMeta(outputId);
-  usePanelSortFilter(
-    livePanel.id,
-    livePanel.dashboardId,
-    outputId,
-    output,
-    ops,
-    null,
-    mountOwnership,
-  );
-  return null;
-}
-
-function Host({ ops }: { ops: OutputRowsFilterOp[] }) {
-  const mountOwnership = useRef(false);
-  const livePanel = useAppSelector((s) => s.panels.items.find((p) => p.id === panel.id) ?? panel);
-  usePanelData(livePanel, [], null, { mountOwnership });
-  return <Body panel={livePanel} ops={ops} mountOwnership={mountOwnership} />;
-}
-
-async function restoreViaStoredCopy(window: PanelLastQuery) {
-  const harness = makeTabsStore({
-    dashboards: [dash("b"), { ...dash("a"), accessRole: "viewer" }],
-    tabs: [tab("a", ago(60_000)), tab("b", ago(1_000))],
-    activeId: "a",
-    selected: "a",
-    panels: { items: [], loadedDashboardId: "b" },
-    changeSignals: {
-      a: { dashboardId: "a", contentUpdatedAt: ago(3_600_000), dataUpdatedAt: null, outputs: [] },
-    },
-  });
-  await getWarmStore().write(
-    storedEntry({
-      dashboardId: "a",
-      contentCapturedAt: CAPTURED,
-      lastViewedAt: Date.now() - 30_000,
-      panels: [panel],
-      rows: { pa1: { ...storedWindow("o1", CAPTURED + 1_000, 0), lastQuery: window } },
-      readScope: "panel",
-    }),
-  );
-  await harness.dispatch(showDashboardPanels("a"));
-  expect(harness.getState().panels.loadedDashboardId).toBe("a");
-  return harness;
-}
-
-function mount(
-  harness: Awaited<ReturnType<typeof restoreViaStoredCopy>>,
-  ops = [] as OutputRowsFilterOp[],
-  strict = false,
-) {
-  const tree = (
-    <Provider store={harness.store as never}>
-      <Host ops={ops} />
-    </Provider>
-  );
-  return render(strict ? <StrictMode>{tree}</StrictMode> : tree);
-}
-
-async function settle() {
-  await act(async () => {
-    await new Promise((r) => setTimeout(r, 0));
-    await new Promise((r) => setTimeout(r, 0));
-  });
-}
 
 beforeEach(async () => {
   await clearWarmState();
@@ -324,86 +238,4 @@ describe("isReusable for a per-panel-scoped Output (D3b)", () => {
     expect(isReusable(entry, query, "pa1")).toBe(false);
     release("o1");
   });
-});
-
-// Final-gate CR1: after a marker reuse, the rows on screen must correspond to the query the card shows. The card's own
-// `activeSort`/`activeFilter` are reseeded from the Output's persisted defaults on every mount, so a window captured under an
-// interactive sort/filter (or a default removed since) must be corrected when the card has no terms.
-describe("a marker reuse never leaves rows that disagree with the card's query (final-gate CR1)", () => {
-  const SERVER_VARIANTS: Array<[string, PanelLastQuery]> = [
-    [
-      "an interactive column filter on a CONTROL column",
-      { outputId: "o1", filter: { columns: { team: "red" } }, crossFilterEq: null },
-    ],
-    [
-      "an interactive sort on a CONTROL column",
-      { outputId: "o1", sort: { column: "team", direction: "asc" }, crossFilterEq: null },
-    ],
-    [
-      "a persisted default sort that was REMOVED after the capture",
-      { outputId: "o1", sort: { column: "team", direction: "desc" }, crossFilterEq: null },
-    ],
-  ];
-
-  it.each(SERVER_VARIANTS)(
-    "(i) %s: exactly one per-panel rows request, and the window ends unsorted and unfiltered",
-    async (_name, lastQuery) => {
-      const harness = await restoreViaStoredCopy(lastQuery);
-      mount(harness);
-      await settle();
-      await act(async () => resolveMeta({}));
-      await waitFor(() => expect(publicRows).toHaveBeenCalledTimes(1));
-      await settle();
-      expect(publicRows).toHaveBeenCalledTimes(1);
-      const after = harness.getState().panels.paginationState.pa1.lastQuery;
-      expect(after?.sort).toBeUndefined();
-      expect(isFilterActive(after?.filter)).toBe(false);
-    },
-  );
-
-  it.each([
-    [
-      "a sort on a NON-control column",
-      {
-        outputId: "o1",
-        sort: { column: "revenue", direction: "asc" as const },
-        crossFilterEq: null,
-      },
-    ],
-    [
-      "a column filter on a NON-control column",
-      { outputId: "o1", filter: { columns: { revenue: "9" } }, crossFilterEq: null },
-    ],
-  ] as Array<[string, PanelLastQuery]>)(
-    "(ii) %s: no rows request (client-only), and the recorded query is the card's",
-    async (_name, lastQuery) => {
-      const harness = await restoreViaStoredCopy(lastQuery);
-      mount(harness);
-      await settle();
-      await act(async () => resolveMeta({}));
-      await settle();
-      expect(publicRows).not.toHaveBeenCalled();
-      const after = harness.getState().panels.paginationState.pa1.lastQuery;
-      expect(after?.sort).toBeUndefined();
-      expect(isFilterActive(after?.filter)).toBe(false);
-    },
-  );
-
-  it.each(SERVER_VARIANTS)(
-    "(iii) memory path, metadata held at mount, %s: exactly one request",
-    async (_name, lastQuery) => {
-      const harness = await restoreViaStoredCopy(lastQuery);
-      const held = fetchOutputMeta("o1"); // the scoped read a previous card of this Output left behind
-      resolveMeta({});
-      await held;
-      retain("o1");
-      mount(harness);
-      await waitFor(() => expect(publicRows).toHaveBeenCalledTimes(1));
-      await settle();
-      expect(publicRows).toHaveBeenCalledTimes(1);
-      const after = harness.getState().panels.paginationState.pa1.lastQuery;
-      expect(after?.sort).toBeUndefined();
-      expect(isFilterActive(after?.filter)).toBe(false);
-    },
-  );
 });

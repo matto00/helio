@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { getPanelCardStyle } from "./PanelCard";
+import { readCssWithImports } from "../../../test/readCssWithImports";
 
 const base = { background: "transparent", color: "inherit", transparency: 0 };
 const asVars = (s: object) => s as Record<string, string>;
@@ -22,7 +23,7 @@ describe("getPanelCardStyle readable variants (HEL-1490)", () => {
 
 describe("consumers read the per-panel variant with the theme token as fallback", () => {
   const root = path.resolve(__dirname);
-  const panelContent = fs.readFileSync(path.join(root, "PanelContent.css"), "utf8");
+  const panelContent = readCssWithImports(path.join(root, "PanelContent.css"));
   const table = fs.readFileSync(path.join(root, "renderers/TableRenderer.css"), "utf8");
   it.each(["success", "warning", "error"])("metric figure %s", (t) => {
     expect(panelContent).toMatch(

@@ -1,0 +1,18 @@
+  ● consumers read the per-panel variant with the theme token as fallback › delta up/down/flat
+  ● consumers read the per-panel variant with the theme token as fallback › metric figure error
+  ● consumers read the per-panel variant with the theme token as fallback › metric figure success
+  ● consumers read the per-panel variant with the theme token as fallback › metric figure warning
+FAIL src/features/panels/ui/grid/PanelGrid.css.test.ts
+FAIL src/features/panels/ui/panelCardStyle.tones.test.ts
+FAIL src/features/panels/ui/PanelContent.metricSecondaryText.css.test.ts
+FAIL src/features/panels/ui/PanelContent.truncationNoteStyle.test.ts
+  ● metric unit and label secondary-text contrast › .panel-content__metric-label uses the shared mix token, still relative to currentColor
+  ● metric unit and label secondary-text contrast › .panel-content__metric-unit uses the shared mix token, still relative to currentColor
+  ● PanelGrid.css reconciles the vendor grid timing (HEL-1032) › brings cards in with the entrance keyframe on the CARD, token-timed, with its own stagger cap (HEL-1584 D4)
+  ● PanelGrid.css reconciles the vendor grid timing (HEL-1032) › keeps the item transition list at exactly transform, width, height, the vendor cssTransforms list, in order
+  ● PanelGrid.css reconciles the vendor grid timing (HEL-1032) › lifts a dragged card by the lift token, with a shadow, on the inner card (HEL-1584 D2)
+  ● PanelGrid.css reconciles the vendor grid timing (HEL-1032) › re-asserts every vendor transition:none state above the timing rules that would otherwise tie or win
+  ● PanelGrid.css reconciles the vendor grid timing (HEL-1032) › resizing raises the shadow only: no scale
+  ● PanelGrid.css reconciles the vendor grid timing (HEL-1032) › settles the card back on the overshoot curve and the move token (HEL-1584 D2)
+  ● PanelGrid.css reconciles the vendor grid timing (HEL-1032) › times the container height, the items and the placeholder from the move token and the ease-out curve
+Tests:       14 failed, 15 passed, 29 total

@@ -1,12 +1,14 @@
 import fs from "fs";
 import path from "path";
+import { readCssWithImports } from "../../../../test/readCssWithImports";
 
 // HEL-1032 / HEL-1573 (C2): the grid's timing comes from one move-duration token, and every override of the vendor
 // react-grid-layout CSS wins by selector specificity, never by import order. Static assertions: jsdom evaluates no cascade.
 
-const css = fs
-  .readFileSync(path.join(__dirname, "PanelGrid.css"), "utf-8")
-  .replace(/\/\*[\s\S]*?\*\//g, "");
+const css = readCssWithImports(path.join(__dirname, "PanelGrid.css")).replace(
+  /\/\*[\s\S]*?\*\//g,
+  "",
+);
 const vendor = fs.readFileSync(
   path.join(__dirname, "../../../../../node_modules/react-grid-layout/css/styles.css"),
   "utf-8",

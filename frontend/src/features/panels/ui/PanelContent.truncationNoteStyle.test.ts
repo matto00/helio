@@ -1,5 +1,5 @@
-import { readFileSync } from "fs";
 import { join } from "path";
+import { readCssWithImports } from "../../../test/readCssWithImports";
 
 // HEL-1358 skeptic-final-1 CR1 — STRUCTURAL guard only (jsdom does no layout): the truncation note
 // must share the annotation's 2-line-clamp rule and never be forced to one line, so the total is not
@@ -7,7 +7,7 @@ import { join } from "path";
 // e2e does). HEL-1398 item 3: the standalone-rule match runs on comment-stripped CSS and anchors the
 // selector at a rule boundary, so a rule that follows a comment (or a `}`) is still caught while the
 // shared `a,\n.note {` list and the `a + .note {` join are not.
-const css = readFileSync(join(__dirname, "PanelContent.css"), "utf8");
+const css = readCssWithImports(join(__dirname, "PanelContent.css"));
 
 const stripComments = (source: string) => source.replace(/\/\*[\s\S]*?\*\//g, "");
 

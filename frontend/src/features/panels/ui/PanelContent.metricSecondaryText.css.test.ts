@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { readCssWithImports } from "../../../test/readCssWithImports";
 
 // HEL-1490 item 2 -- the metric unit and label are currentColor-relative secondary text. The default-theme
 // mix measured 4.40:1 in light. This guard recomputes contrast from the token values in theme.css
@@ -7,7 +8,7 @@ import { join } from "node:path";
 // stay one shade. The running-app computed-style measurement is the authoritative evidence.
 const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, "");
 const themeCss = strip(readFileSync(join(__dirname, "../../../theme/theme.css"), "utf8"));
-const panelCss = strip(readFileSync(join(__dirname, "PanelContent.css"), "utf8"));
+const panelCss = strip(readCssWithImports(join(__dirname, "PanelContent.css")));
 
 function block(theme: "light" | "dark"): string {
   const re = new RegExp(`:root\\[data-theme="${theme}"\\]\\s*\\{([\\s\\S]*?)\\n\\}`);

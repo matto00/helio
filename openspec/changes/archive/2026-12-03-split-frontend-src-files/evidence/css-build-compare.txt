@@ -1,0 +1,13 @@
+CSS identity (design D6f)
+
+1. Part concatenation (entry is import-only; parts in @import order joined by ONE blank line equal the base file byte for byte; Prettier forbids a trailing/leading blank line in a part, so the one blank line between rules at each cut is the only difference from a bare concatenation):
+   PanelContent.layout.css (base 1-255) + blank + PanelContent.compact.css (base 257-534) == base PanelContent.css (534 lines): cmp equal
+   PanelGrid.layout.css (base 1-207) + blank + PanelGrid.cardChrome.css (base 209-403) == base PanelGrid.css (403 lines): cmp equal
+   (cut points: PanelContent between .panel-content__text-live's predecessor and itself; PanelGrid before the HEL-1576 short-card comment; the .ui-input.panel-grid-card__title-input rules (base 317-353) stay together in cardChrome)
+
+2. Parser parity: see css-parser-parity.txt
+
+3. Built CSS (npm run build in this worktree, base before any edit vs head; hash names stripped):
+   base TOTAL: TOTAL 19520b33f04e499dd47d15c91e1599fa2139c655907a9f5c88dab355da3a017f 379353
+   head TOTAL: TOTAL 19520b33f04e499dd47d15c91e1599fa2139c655907a9f5c88dab355da3a017f 379353
+   per-file digests equal; the full hash-stripped CSS is byte-identical (cmp).

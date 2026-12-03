@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "react-redux";
 
 import { fetchPanelPage } from "../state/panelsSlice";
@@ -11,93 +11,18 @@ import {
   hasRestoreMarker,
   useConsumeRestoreMarkerOnUnmount,
 } from "../state/restoreMarkers";
-import type {
-  CrossFilterEq,
-  MappedPanelData,
-  Panel,
-  PanelLastQuery,
-  SelectionDescriptor,
-} from "../types/panel";
+import type { CrossFilterEq, Panel } from "../types/panel";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import type { RootState } from "../../../store/store";
 import type { RequestErrorKind } from "../../../services/classifyRequestError";
-import type {
-  OutputRowsFilter,
-  OutputRowsFilterOp,
-  OutputRowsSort,
-} from "../../pipelines/services/outputService";
+import type { OutputRowsFilterOp } from "../../pipelines/services/outputService";
 import { recordsToPanelRows } from "../ui/outputRenderInputs";
+import { replayableQuery } from "./panelQueryReplay";
+import type { PanelDataResult, UsePanelDataOptions } from "./usePanelDataTypes";
+import { useRefreshQueue } from "./useRefreshQueue";
 
-export interface PanelDataResult {
-  data: MappedPanelData | null;
-  rawRows: string[][] | null;
-  headers: string[] | null;
-  isLoading: boolean;
-  error: string | null;
-  /** Classification of `error` — `null` when there is no error. */
-  errorKind: RequestErrorKind | null;
-  noData: boolean;
-  /** HEL-946 Bug C(2): true when `noData` is caused by the bound Output's
-   *  node never having been materialized by a successful pipeline run, as
-   *  opposed to a node that ran and legitimately returned zero rows.
-   *  Always `false` while `noData` is `false`. */
-  neverMaterialized: boolean;
-  /** HEL-451 design D4: whether MORE rows exist upstream than are currently
-   *  loaded (`paginationEntry?.hasMore`) — branch-independent, unlike
-   *  `usingPagination && paginationHasMore` (HEL-448's original predicate),
-   *  which is derived from props a `rawRows`-only caller never receives.
-   *  Both `rawRows` and any pagination props below are derived from this
-   *  SAME `paginationEntry`, so this is true on either branch. See
-   *  `PanelDetailModal.tsx`/`PanelCard.tsx`'s `rowsTruncated` wiring. */
-  rowsTruncated: boolean;
-  /** HEL-1351 design D2 — the loaded row RECORDS `rawRows` is derived from (typed values, `null`
-   *  kept), for an aggregated chart Output to group client-side. `null` while nothing is loaded. */
-  paginationRows?: Record<string, unknown>[] | null;
-  /** HEL-1705 H — the window's column order (the Output's schema names, then other keys by code point); absent for a window
-   *  with none (an older server or warm copy), which renders as before. */
-  columns?: string[];
-  /** Reset the fetch-deduplication key and trigger a fresh data fetch. A
-   *  no-op while a fetch for the current key is already in flight (design.md
-   *  D2) — guards the manual-refresh, poll, and SSE-fan-out callers uniformly
-   *  since all three ultimately call this same closure. */
-  refresh: () => void;
-  /** HEL-1738: like `refresh`, but a call made while a request is in flight queues exactly ONE refresh,
-   *  sent once that request settles (repeat calls coalesce), instead of being dropped. With nothing in
-   *  flight it is `refresh`. `isRefreshing` stays true from the queueing until the queued request
-   *  settles. Always supplied by `usePanelData`. Used only by the dashboard refresh round; poll, SSE and the per-panel control keep `refresh`. */
-  queueRefresh: () => void;
-  /** HEL-579 design.md D3: true while ANY fetch (first load or refresh) is
-   *  pending for `paginationEntry`. Distinct from `isLoading`, which stays
-   *  `false` once a panel has data — `isLoading` gates the full skeleton,
-   *  this gates the Refresh control's spinner so a refresh of already-loaded
-   *  data never re-triggers the skeleton. */
-  isRefreshing: boolean;
-}
-
-/** Fetches rows for an output-kind panel's bound Output
- *  (`GET /api/outputs/:id/rows`). Non-output panels never fetch.
- *
- *  HEL-1190 design.md D3/D4 (task 5.3) — `controlFilterOps`, when passed, composes into every
- *  dispatch this hook makes and is folded into the fetch-DEDUPLICATION key itself, so a control
- *  change (not just an output-id change) is treated as needing a fresh fetch. Used directly by
- *  `PanelDetailModal` (which has no sibling `usePanelSortFilter` layering to piggyback on, unlike
- *  `PanelCardBody`'s desktop-grid/mobile-stack path — see that hook's own doc comment for why
- *  composition happens THERE instead for that path). Defaults to `[]` so every pre-existing call
- *  site (none of which passed a 2nd arg) keeps compiling and behaving identically.
- *
- *  HEL-1191 design.md D9a-i/D9a-ii — `crossFilterEq` is the dashboard cross-filter's server-side
- *  `eq` term, a SEPARATE parameter (never concatenated into `controlFilterOps`, C4) that joins the
- *  fetch key and every dispatch. When NEITHER explicit argument is given (the ops-less hosts
- *  `PanelCard`/`MobilePanelStack`, which own no Output), the mount dispatch and `refresh()` REPLAY
- *  the panel's own `paginationState.lastQuery` instead of dispatching an unfiltered read that
- *  would silently drop a server-applied filter/sort — see `replayableQuery` below for the rules. */
-export interface UsePanelDataOptions {
-  /** HEL-1392 design.md D2 — set by the host card's child (`usePanelSortFilter`) when it owns the
-   *  mount's page-0 request (it has a persisted sort/filter default, a URL control op or a
-   *  cross-filter term to apply). This hook then makes no mount request of its own. Only the
-   *  ops-less hosts (`PanelCard`, the phone stack) pass it; `PanelDetailModal` never does. */
-  mountOwnership?: RefObject<boolean>;
-}
+// The result and options types moved to `usePanelDataTypes.ts` (file-length split); still importable from here.
+export type { PanelDataResult, UsePanelDataOptions } from "./usePanelDataTypes";
 
 export function usePanelData(
   panel: Panel,
@@ -132,74 +57,19 @@ export function usePanelData(
     kind: RequestErrorKind;
   } | null>(null);
 
-  // HEL-579 design.md D2: mutated SYNCHRONOUSLY INLINE at the two points this
-  // hook actually starts/settles a fetch -- never mirrored from Redux state
-  // via a second `useEffect`, which would lag the real dispatch by a full
-  // render-plus-passive-effect-flush cycle and fail to close a same-tick
-  // double-activation race. This is the single guard shared by all three
-  // `refresh()` callers (manual button, `usePanelPolling`, and the HEL-1094
-  // SSE fan-out) -- one `usePanelData` instance per panel, so one ref covers
-  // all three uniformly.
-  const inFlightRef = useRef(false);
-  const replayFullQueryRef = useRef(false);
-  // HEL-1392 design.md D2/D8 — set when this mount's first decision was "the child owns the
-  // request"; the effect's re-run for the same key and refresh token (StrictMode's dev double run,
-  // or a render that has not yet seen the entry) must not send the stripped query after all.
-  const ownershipSkippedKey = useRef<{ key: string; token: number } | null>(null);
-
-  // HEL-1738 design D2 -- the one queued refresh. `queuedRef` is the synchronous truth (repeat calls
-  // are no-ops); `queued` mirrors it for `isRefreshing` and is cleared only right after the queued
-  // dispatch (never at drain time) so `isRefreshing` has no false gap between the two requests.
-  const queuedRef = useRef(false);
-  const mountedRef = useRef(false);
-  // The latest request THIS hook dispatched; a newer `latestFetchRequestId` that differs is someone else's (a sort/filter refetch, load-more, the detail modal).
-  const ownRequestIdRef = useRef<string | null>(null);
-  const [queued, setQueued] = useState(false);
-
-  const startRefresh = useCallback(() => {
-    inFlightRef.current = true;
-    prevFetchKey.current = null;
-    // design.md D9a-i/C4 — a refresh (manual/poll/SSE) replays the FULL last query; a plain
-    // mount/remount replays only the URL/Redux-held terms (see `replayableQuery`).
-    replayFullQueryRef.current = true;
-    setErrorForKey(null);
-    setRefreshToken((t) => t + 1);
-  }, []);
-
-  const refresh = useCallback(() => {
-    if (inFlightRef.current) return;
-    startRefresh();
-  }, [startRefresh]);
-
-  const queueRefresh = useCallback(() => {
-    if (!inFlightRef.current) {
-      startRefresh();
-      return;
-    }
-    queuedRef.current = true;
-    setQueued(true);
-  }, [startRefresh]);
-
-  // Called wherever `inFlightRef` falls to false: sends the queued refresh, if any, synchronously
-  // (so `inFlightRef` is true again before any other caller can enter).
-  const drain = useCallback(() => {
-    if (!queuedRef.current || !mountedRef.current) return;
-    queuedRef.current = false;
-    startRefresh();
-  }, [startRefresh]);
-
-  const dropQueued = useCallback(() => {
-    queuedRef.current = false;
-    setQueued(false);
-  }, []);
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-      queuedRef.current = false;
-    };
-  }, []);
+  const {
+    inFlightRef,
+    replayFullQueryRef,
+    ownershipSkippedKey,
+    queuedRef,
+    ownRequestIdRef,
+    queued,
+    setQueued,
+    refresh,
+    queueRefresh,
+    drain,
+    dropQueued,
+  } = useRefreshQueue({ prevFetchKeyRef: prevFetchKey, setErrorForKey, setRefreshToken });
 
   // HEL-1783 D3b -- a warm-restore marker is a ONE-MOUNT right to reuse the restored window; only the hosts that own a mount
   // request (`mountOwnership`: the card and the phone stack) ever read it.
@@ -241,7 +111,7 @@ export function usePanelData(
       });
       unsubscribeWait.current = unsubscribe;
     },
-    [store, panel.id, drain],
+    [store, panel.id, drain, inFlightRef],
   );
 
   const waitForOwnedRequest = useCallback(
@@ -480,48 +350,5 @@ export function usePanelData(
     refresh,
     queueRefresh,
     isRefreshing,
-  };
-}
-
-/** design.md D9a-i — the query an ops-less host may replay from `paginationState.lastQuery`:
- *  (0) a refresh replays the whole query, a mount only the terms that outlive the component;
- *  (1) only when it was recorded for the panel's CURRENT Output (`paginationState` is keyed by
- *  panel and is not reset on a rebind); (2) its `crossFilterEq` only while it still equals the
- *  live `state.panels.crossFilter` (and this panel isn't the originating one) — a cross-filter
- *  cleared or changed while the panel was unmounted must never replay a stale `eq`. */
-function replayableQuery(
-  lastQuery: PanelLastQuery | undefined,
-  outputId: string,
-  panelId: string,
-  activeCrossFilter: SelectionDescriptor | null,
-  full: boolean,
-): {
-  sort?: OutputRowsSort;
-  filter?: OutputRowsFilter;
-  crossFilterEq: CrossFilterEq | null;
-} | null {
-  if (!lastQuery || lastQuery.outputId !== outputId) return null;
-  const eq = lastQuery.crossFilterEq;
-  const stillActive =
-    eq !== null &&
-    activeCrossFilter !== null &&
-    activeCrossFilter.panelId !== panelId &&
-    activeCrossFilter.dimension === eq.column &&
-    activeCrossFilter.value === eq.value;
-  if (full) {
-    return {
-      sort: lastQuery.sort,
-      filter: lastQuery.filter,
-      crossFilterEq: stillActive ? eq : null,
-    };
-  }
-  // A mount/remount: the table's own sort/column-filter live in `usePanelSortFilter`'s local state,
-  // which does NOT survive a remount (it re-seeds from the Output's persisted defaults), so
-  // replaying them would desync the rows from the remounted table's controls. Only the terms held
-  // OUTSIDE component state (viewer-control ops in the URL, the Redux cross-filter) replay.
-  const controlOps = lastQuery.filter?.ops;
-  return {
-    filter: controlOps && controlOps.length > 0 ? { ops: controlOps } : undefined,
-    crossFilterEq: stillActive ? eq : null,
   };
 }

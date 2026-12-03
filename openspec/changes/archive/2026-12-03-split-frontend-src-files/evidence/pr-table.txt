@@ -1,0 +1,31 @@
+| File (under features/panels/) | Before | After | Resulting parts (lines) |
+|---|---:|---:|---|
+| ui/chartUnchangedPath.main.snapshot.json | 4051 | 4051 | not split (JSON data fixture, driver ruling) |
+| ui/renderers/TableRenderer.test.tsx | 1463 | 305 | ui/renderers/TableRenderer.columnFiltering.test.tsx (279), ui/renderers/TableRenderer.filterPersistence.test.tsx (334), ui/renderers/TableRenderer.pinnedColumns.test.tsx (228), ui/renderers/TableRenderer.sortFilterCallbacks.test.tsx (355) |
+| ui/form/FormPanelView.test.tsx | 1262 | 311 | ui/form/FormPanelView.compactCounterConcurrent.test.tsx (296), ui/form/FormPanelView.compactCounterReconcile.test.tsx (307), ui/form/FormPanelView.compactCounterStale.test.tsx (240), ui/form/FormPanelView.compactCounter.test.tsx (329), test/FormPanelViewHelpers.tsx (33) |
+| state/panelsSlice.test.ts | 1097 | 322 | state/panelsSlice.appearanceMerge.test.ts (96), state/panelsSlice.crossFilter.test.ts (361), state/panelsSlice.staleResponses.test.ts (332), test/panelsSliceHelpers.ts (17) |
+| ui/PanelList.test.tsx | 1073 | 333 | ui/PanelList.errorStates.test.tsx (226), ui/PanelList.gridSkeleton.test.tsx (331), ui/PanelList.zoomGesture.test.tsx (263), ui/PanelList.zoom.test.tsx (314), test/PanelListHelpers.tsx (23) |
+| ui/grid/PanelGrid.test.tsx | 872 | 264 | ui/grid/PanelGrid.detailModal.test.tsx (293), ui/grid/PanelGrid.layoutFlushOnUnmount.test.tsx (300), ui/grid/PanelGrid.phoneStack.test.tsx (293), ui/grid/PanelGrid.updateFlush.test.tsx (255), test/PanelGridHelpers.tsx (17) |
+| ui/OutputPicker.test.tsx | 664 | 273 | ui/OutputPicker.datasetStep.test.tsx (177), ui/OutputPicker.keyboardFocus.test.tsx (311), test/OutputPickerHelpers.tsx (57) |
+| ui/detailModal/PanelDetailModal.test.tsx | 656 | 329 | ui/detailModal/PanelDetailModal.imageEditorUpload.test.tsx (87), ui/detailModal/PanelDetailModal.keepEditing.test.tsx (370), test/PanelDetailModalHelpers.tsx (20) |
+| ui/PanelList.tsx | 589 | 354 | ui/usePanelListZoom.ts (83), ui/PanelListZoomWidget.tsx (46), ui/panelListGates.ts (138), ui/PanelListEmptyStates.tsx (124) |
+| services/pipelineRunFanout.test.ts | 588 | 308 | services/pipelineRunFanout.scopedRefetch.test.ts (344), test/pipelineRunFanoutHelpers.ts (25) |
+| state/panelsSlice.ts | 580 | 245 | state/panelsSliceState.ts (96), state/panelsLifecycleCases.ts (145), state/panelsPageCases.ts (122) |
+| ui/form/FormFieldControl.test.tsx | 545 | 334 | ui/form/FormFieldControl.unfitControl.test.tsx (191), test/FormFieldControlHelpers.tsx (30) |
+| hooks/usePanelSortFilter.test.ts | 535 | 273 | hooks/usePanelSortFilter.controlFilterOps.test.ts (241), test/usePanelSortFilterHelpers.ts (46) |
+| ui/PanelContent.css | 534 | 3 | ui/PanelContent.layout.css (255), ui/PanelContent.compact.css (278) |
+| hooks/usePanelData.ts | 527 | 354 | hooks/usePanelDataTypes.ts (75), hooks/panelQueryReplay.ts (45), hooks/useRefreshQueue.ts (110) |
+| types/panel.ts | 520 | 247 | types/panelChart.ts (107), types/panelConfigs.ts (137), types/panelFetchState.ts (85) |
+| ui/PanelCard.crossFilterServer.test.tsx | 512 | 357 | ui/PanelCard.crossFilterServer.eqRejected.test.tsx (321), test/PanelCardCrossFilterServerHelpers.tsx (5) |
+| ui/PanelContent.test.tsx | 481 | 339 | ui/PanelContent.chartAnnotation.test.tsx (175), test/PanelContentHelpers.tsx (16) |
+| state/panelThunks.ts | 479 | 200 | state/panelContentThunks.ts (130), state/panelPageThunk.ts (172) |
+| insight/InsightPanelBody.test.tsx | 465 | 271 | insight/InsightPanelBody.refresh.test.tsx (210), test/InsightPanelBodyHelpers.tsx (77) |
+| ui/PanelCard.crossFilter.test.tsx | 438 | 327 | ui/PanelCard.crossFilter.gridVsInspect.test.tsx (265) |
+| ui/buildChartOption.timeAxis.test.ts | 436 | 346 | ui/buildChartOption.timeAxis.guardEveryChart.test.ts (101), test/buildChartOptionTimeAxisHelpers.ts (5) |
+| ui/buildChartOption.ts | 427 | 323 | ui/chartCompactPass.ts (148) |
+| hooks/usePanelData.test.ts | 425 | 326 | hooks/usePanelData.controlFilterOps.test.ts (75), test/usePanelDataHelpers.ts (41) |
+| hooks/usePanelData.restoreMarker.test.tsx | 409 | 241 | hooks/usePanelData.restoreMarker.markerReuse.test.tsx (160), test/usePanelDataRestoreMarkerHelpers.tsx (109) |
+| ui/PanelCardHeader.refreshFullscreen.test.tsx | 409 | 240 | ui/PanelCardHeader.refreshFullscreen.fullscreenFocus.test.tsx (262) |
+| ui/grid/PanelGrid.css | 403 | 3 | ui/grid/PanelGrid.layout.css (207), ui/grid/PanelGrid.cardChrome.css (195) |
+
+Largest file under features/panels/ after (excluding the JSON fixture): 393 lines.

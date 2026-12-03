@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { readCssWithImports } from "../test/readCssWithImports";
 
 // Motion guard for HEL-441 (motion/transition token system).
 //
@@ -167,7 +168,7 @@ describe("motion token guard (HEL-441)", () => {
 
   it("PanelGrid.css carries no literal duration any more (HEL-1032 closed by HEL-1573)", () => {
     const abs = path.join(SRC_ROOT, "features/panels/ui/grid/PanelGrid.css");
-    const text = fs.readFileSync(abs, "utf-8");
+    const text = readCssWithImports(abs);
     expect(findHits(abs, "features/panels/ui/grid/PanelGrid.css", text)).toEqual([]);
     expect(stripComments(text)).not.toMatch(/\b180ms\b/);
   });

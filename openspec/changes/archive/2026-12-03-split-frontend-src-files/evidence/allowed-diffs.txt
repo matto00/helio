@@ -1,0 +1,85 @@
+Source-module parity (design D6 e2) -- every difference between the base text and the split text, six modules.
+Method: multiset of trimmed non-empty lines, base file vs facade + new modules (scratch linediff.mjs); no base line is
+missing at head except the ones listed under "removed"; every added line is import, re-export, wrapper or plumbing below.
+
+== ui/buildChartOption.ts (HEL-1885) -> ui/chartCompactPass.ts
+Moved range (base lines 56-70 and 325-421): COMPACT_LEGEND_CLEARANCE_HORIZONTAL_PX, COMPACT_LEGEND_CLEARANCE_VERTICAL_PX,
+COMPACT_LEGEND_ITEM_SIZE_PX, legendSide, and the compact pass from the "F-026 -- a pie's own outer data-labels" comment
+through the end of `if (effectiveCompact && !isPie) { ... }`. Locals the range declares (hideLegendForMeasuredSize,
+legendOpt, compactLegendShown, side, clearance, inset, bottomInset) move with it. Locals it reads and does not declare
+(the parameters, nothing recomputed): built, effectiveCompact, overlayApplied, isPie, measuredPieLegendOverlap, chartType.
+Added: `applyCompactMode(built, { effectiveCompact, overlayApplied, isPie, measuredPieLegendOverlap, chartType }): EChartsOption`
+(param destructuring, the `return built;`), the call `built = applyCompactMode(built, {...})` at the point the range stood
+(after applyReferenceMarks, before applyValueAxisSplitCap), `export { COMPACT_LEGEND_CLEARANCE_* } from "./chartCompactPass"`,
+imports. The caller uses `built` afterwards (the value-axis split cap). `chartType: ChartType` (utils/chartTypes).
+Unused imports removed from buildChartOption.ts: categoryLabelLineHeight, categoryXLabelMargin, compactHeatmapVisualMap,
+HEATMAP_COMPACT_CLEARANCE_PX.
+
+== types/panel.ts -> panelChart.ts, panelConfigs.ts, panelFetchState.ts
+Verbatim declaration moves (no added `export`: every moved type was already exported). Added: the facade `export type {...}
+from` blocks, the facade imports it still needs (PanelAppearance, the per-kind configs, PanelKind, PanelConfig), the
+`import type` lines of each new module. The `empty*Config` factories and `emptyConfigForKind` stay together in panel.ts.
+
+== state/panelThunks.ts -> panelContentThunks.ts, panelPageThunk.ts
+Verbatim thunk moves (typePrefix strings untouched). Added: facade re-exports, per-module imports, `createAsyncThunk` import
+in each module. Removed from the facade imports (moved with their thunks): CrossFilterEq, DividerOrientation,
+FormPanelConfig, ImageFit, OutputControlSpec, UpdatePanelsBatch*, the fetchPanelPage-only service/store imports.
+
+== state/panelsSlice.ts -> panelsSliceState.ts, panelsLifecycleCases.ts, panelsPageCases.ts
+`PanelsState` (now `export interface`), `withPendingOverlay`, `replacePanelFromServer` (now `export function`) moved verbatim.
+The `extraReducers` addCase chain moved verbatim, in order: cases markDashboardPanelsStale ... importDashboard into
+`addPanelLifecycleCases(builder)`, the three fetchPanelPage cases into `addPanelPageCases(builder)`; the slice calls them
+in that order. Shell lines (`export function ...(builder: ActionReducerMapBuilder<PanelsState>): void {`, `builder`, the
+closing `;`/`}`) are the only added code. `setCrossFilter` is defined only in panelsSlice.ts (sourceScan test green).
+
+== hooks/usePanelData.ts -> usePanelDataTypes.ts, panelQueryReplay.ts, useRefreshQueue.ts
+PanelDataResult and UsePanelDataOptions (with their doc comments) moved verbatim to usePanelDataTypes.ts and re-exported as
+types; `replayableQuery` moved verbatim to panelQueryReplay.ts (`export function`). The refresh-guard plumbing (base
+lines 135-202: inFlightRef, replayFullQueryRef, ownershipSkippedKey, queuedRef, mountedRef, ownRequestIdRef, queued,
+startRefresh, refresh, queueRefresh, drain, dropQueued, the mounted effect) moved verbatim into `useRefreshQueue`, called at
+the same position (same hook sequence: 6 useRef, 1 useState, 5 useCallback, 1 useEffect). Plumbing:
+- parameters `{ prevFetchKeyRef, setErrorForKey, setRefreshToken }` (the hook's own state `startRefresh` writes); the call
+  passes `prevFetchKeyRef: prevFetchKey`.
+- react-hooks lint on the extracted code (no lint-disable): the ref parameter is renamed `prevFetchKeyRef` (the rule
+  requires the Ref suffix) so `prevFetchKeyRef.current = null;` replaces `prevFetchKey.current = null;`, and
+  `startRefresh`'s dependency array `[]` becomes `[prevFetchKeyRef, setErrorForKey, setRefreshToken]` (all stable).
+- in usePanelData.ts, `subscribeWait`'s dependency array gains `inFlightRef` (now a destructured value, stable).
+- the returned object `{ inFlightRef, replayFullQueryRef, ownershipSkippedKey, queuedRef, ownRequestIdRef, queued, setQueued,
+  refresh, queueRefresh, drain, dropQueued }` and the destructuring of it in the hook body.
+Hook-call order, signature and return shape of usePanelData are unchanged.
+
+== ui/PanelList.tsx -> usePanelListZoom.ts, PanelListZoomWidget.tsx, panelListGates.ts, PanelListEmptyStates.tsx
+- usePanelListZoom (base 216-276 verbatim): params `{ selectedDashboardId, currentUser, dispatch }`, returns
+  `{ isPhoneShell, zoomLevel, zoomContainerStyle, handleZoomChange, handleZoomReset }`; called where the code stood
+  (same hooks: useIsPhoneShell, useState, useCallback). The unmount-reset effect and the wheel effect stay in PanelList.
+- derivePanelListGates (base 118-214 verbatim, a pure function, no hooks): params are the locals the range reads
+  (selectedDashboardId, status, restoringDashboardId, staleDashboardId, items, dashboards, dashboardsStatus, ownsNoDashboard,
+  stepByStep, onboardingVisible); returns the eight flags the render reads.
+- PanelListZoomWidget (base 355-387): `handleZoomChange(` -> `onZoomChange(` and `onClick={handleZoomReset}` ->
+  `onClick={onZoomReset}` (props); the `-0.1`/`0.1` arguments unchanged.
+- PanelListEmptyStates (base 499-584): the `{contentGateOpen ? (...) : null}` expression becomes the component's return
+  (`return contentGateOpen ? (...) : null;`); props are the render's values (listed in the signature).
+The `--dashboard-grid-background-override` inline style stays in PanelList.tsx (scripts/check-tokens.mjs allow-list unchanged).
+
+== line-number citations updated (D5)
+- features/sources/ui/SourcesPage.tsx:145 `PanelList.tsx:193-197` -> `PanelList.tsx:152-156` (the unmount-cleanup effect;
+  the base citation was already stale, the effect stood at base 287-291).
+- features/panels/ui/renderers/columnFormatting.test.ts:99 cites `usePanelData.ts:87-92`: stale at base (the stringify
+  boundary lives in outputRenderInputs.ts); left alone, not pointing at moved code.
+- Inside the split stylesheets: left verbatim by D3 (PanelContent.css:396 cites PanelGrid.css:28-30).
+
+== test files (D4/D6b): differences beyond the move itself
+- PanelContent.chartAnnotation.test.tsx carries one added comment line above the repeated `let capturedChartProps`:
+  `// eslint-disable-next-line @typescript-eslint/no-unused-vars -- ...`. The ChartPanel mock factory (repeated verbatim, as
+  the design requires) assigns it, but only PanelContent.test.tsx's tests read it; lint reports it unused in this part.
+  A comment is outside the parity key (leading trivia), so the declaration text is byte-identical to base.
+- The four CSS-reading tests (PanelGrid.css.test.ts, panelCardStyle.tones.test.ts, PanelContent.metricSecondaryText.css.test.ts,
+  PanelContent.truncationNoteStyle.test.ts) read the stylesheet through `readCssWithImports(...)` (new
+  frontend/src/test/readCssWithImports.ts) instead of `readFileSync(...)`, and motionTokenGuard.css.test.ts:171 likewise: the only
+  edited lines; these are the intended D5 repoints (decl-parity-report.txt lists them as the only reds, pin-red-*.txt shows each red).
+- Splitter-generated parts keep every statement's text and leading comments; import lines are pruned to the names a part uses;
+  an (M) helper gets `export` on each moved declaration and its relative import specifiers rebased to features/panels/test/.
+- Order dependence found at base: PanelDetailModal.test.tsx's "PanelDetailModal -- form panel" tests read the
+  `fetchDatasetSchemaMock.mockResolvedValue` set by the first describe's beforeEach (not reset between files' describes), so that
+  unit stays in a part that re-opens that describe (PanelDetailModal.keepEditing.test.tsx), ahead of the Image-editor describe it
+  followed at base. Reported as a follow-up candidate (hidden inter-describe state), not fixed.

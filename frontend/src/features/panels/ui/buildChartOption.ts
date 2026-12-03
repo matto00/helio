@@ -15,6 +15,7 @@ import { applyChartTypeOptions } from "../../../utils/chartTypeOptions";
 import type { GroupedAggregate } from "../../../utils/aggregate";
 import { COMPACT_AXIS_LABEL_FONT_SIZE, COMPACT_GRID_INSET_PX } from "./compactChartMetrics";
 import { applyValueAxisSplitCap } from "./valueAxisLabels";
+import { applyCompactMode } from "./chartCompactPass";
 import { buildAggregateDataOption, buildDataOption } from "./chartDataOptions";
 import type { ChartOverlay } from "../history/chartOverlay";
 import { applyChartOverlay } from "./chartOverlayOption";
@@ -27,13 +28,9 @@ import { resolveChartPlan } from "../../../utils/chartTimePlan";
 import { applyTimeAxisTooltip, plottedInstants } from "./timeAxisOption";
 import {
   applyHeatmapTheme,
-  categoryLabelLineHeight,
   categoryLabelShowAll,
-  categoryXLabelMargin,
   categoryXLabelShowAll,
   fontSizeOf,
-  compactHeatmapVisualMap,
-  HEATMAP_COMPACT_CLEARANCE_PX,
   mergeHeatmapYAxis,
   showsEveryCategoryLabel,
 } from "./heatmapHistogramOptions";
@@ -53,21 +50,10 @@ export const defaultOption: EChartsOption = {
 
 export { COMPACT_AXIS_LABEL_FONT_SIZE, COMPACT_GRID_INSET_PX };
 
-/** HEL-1351 design D6 — extra grid inset on the legend's side when a compact chart keeps its legend
- *  because an overlay is drawn: a one-row 10px legend (horizontal) or a narrow label column
- *  (vertical, for a left/right legend). Just enough to clear it, never the full default margins. */
-export const COMPACT_LEGEND_CLEARANCE_HORIZONTAL_PX = 22;
-export const COMPACT_LEGEND_CLEARANCE_VERTICAL_PX = 90;
-const COMPACT_LEGEND_ITEM_SIZE_PX = 10;
-
-/** The side of the grid a (non-pie) legend sits on, from the keys `legendPositionProps` sets. */
-function legendSide(
-  legend: Record<string, unknown> | undefined,
-): "top" | "bottom" | "left" | "right" {
-  if (legend?.bottom !== undefined) return "bottom";
-  if (legend?.orient === "vertical") return legend.right !== undefined ? "right" : "left";
-  return "top";
-}
+export {
+  COMPACT_LEGEND_CLEARANCE_HORIZONTAL_PX,
+  COMPACT_LEGEND_CLEARANCE_VERTICAL_PX,
+} from "./chartCompactPass";
 
 /** Inputs to `buildChartOption` — the appearance/data/compact inputs the
  *  original inline `useMemo` closed over, plus the already-resolved
@@ -322,103 +308,13 @@ export function buildChartOption({
     !effectiveCompact,
   );
 
-  // F-026 — a pie's own outer data-labels extend well outside its donut
-  // radius, so a top/bottom legend collides with them at a *taller*
-  // measured height than the generic compact tier below is set for.
-  // Independent of `effectiveCompact` so a default-sized (`h: 4`) pie
-  // panel clears the collision even though it's well above the generic
-  // small-chart threshold.
-  //
-  // HEL-1351 design D6 — a compact chart that actually DRAWS an overlay keeps its legend (the
-  // overlay's label is otherwise reachable only through the tooltip): the legend then follows the
-  // panel's own appearance (an explicit `show: false` stays hidden), in compact form below.
-  const hideLegendForMeasuredSize =
-    (effectiveCompact && !overlayApplied) || (isPie && measuredPieLegendOverlap);
-
-  if (hideLegendForMeasuredSize) {
-    built = { ...built, legend: { ...(built.legend as object), show: false } };
-  }
-
-  const legendOpt = built.legend as Record<string, unknown> | undefined;
-  const compactLegendShown = effectiveCompact && overlayApplied && legendOpt?.show !== false;
-  if (compactLegendShown) {
-    built = {
-      ...built,
-      legend: {
-        ...legendOpt,
-        type: "scroll",
-        itemWidth: COMPACT_LEGEND_ITEM_SIZE_PX,
-        itemHeight: COMPACT_LEGEND_ITEM_SIZE_PX,
-        textStyle: {
-          ...(legendOpt?.textStyle as object | undefined),
-          fontSize: COMPACT_AXIS_LABEL_FONT_SIZE,
-        },
-      },
-    };
-  }
-
-  if (effectiveCompact && !isPie) {
-    const side = legendSide(legendOpt);
-    const clearance =
-      side === "left" || side === "right"
-        ? COMPACT_LEGEND_CLEARANCE_VERTICAL_PX
-        : COMPACT_LEGEND_CLEARANCE_HORIZONTAL_PX;
-    const inset = (edge: typeof side) =>
-      COMPACT_GRID_INSET_PX + (compactLegendShown && side === edge ? clearance : 0);
-    // The heatmap's colour scale sits under the grid; keep its room in compact mode too.
-    const bottomInset = chartType === "heatmap" ? HEATMAP_COMPACT_CLEARANCE_PX : inset("bottom");
-    if (chartType === "heatmap") {
-      built = compactHeatmapVisualMap(built, COMPACT_AXIS_LABEL_FONT_SIZE);
-    }
-    built = {
-      ...built,
-      // F-028 — an explicit small inset + `containLabel` so ECharts
-      // reserves only the space the (shrunk) axis labels/names actually
-      // need, instead of its own default percentage-based grid margins,
-      // which ate nearly the whole plot area on a ~140px-tall mobile
-      // chart canvas.
-      grid: {
-        ...(built.grid as object),
-        top: inset("top"),
-        right: inset("right"),
-        bottom: bottomInset,
-        left: inset("left"),
-        containLabel: true,
-      },
-      xAxis: {
-        ...(built.xAxis as object),
-        axisLabel: {
-          ...(built.xAxis as { axisLabel?: object } | undefined)?.axisLabel,
-          fontSize: COMPACT_AXIS_LABEL_FONT_SIZE,
-          // The normal-mode lineHeight/textMargin inherited through the spread are sized for the 12px font.
-          ...(showsEveryCategoryLabel(chartType)
-            ? {
-                lineHeight: categoryLabelLineHeight(COMPACT_AXIS_LABEL_FONT_SIZE),
-                textMargin: categoryXLabelMargin(COMPACT_AXIS_LABEL_FONT_SIZE),
-              }
-            : {}),
-        },
-        nameTextStyle: {
-          ...(built.xAxis as { nameTextStyle?: object } | undefined)?.nameTextStyle,
-          fontSize: COMPACT_AXIS_LABEL_FONT_SIZE,
-        },
-      },
-      yAxis: {
-        ...(built.yAxis as object),
-        axisLabel: {
-          ...(built.yAxis as { axisLabel?: object } | undefined)?.axisLabel,
-          fontSize: COMPACT_AXIS_LABEL_FONT_SIZE,
-          ...(chartType === "heatmap"
-            ? { lineHeight: categoryLabelLineHeight(COMPACT_AXIS_LABEL_FONT_SIZE) }
-            : {}),
-        },
-        nameTextStyle: {
-          ...(built.yAxis as { nameTextStyle?: object } | undefined)?.nameTextStyle,
-          fontSize: COMPACT_AXIS_LABEL_FONT_SIZE,
-        },
-      },
-    };
-  }
+  built = applyCompactMode(built, {
+    effectiveCompact,
+    overlayApplied,
+    isPie,
+    measuredPieLegendOverlap,
+    chartType,
+  });
 
   // HEL-1444 -- a short canvas gets fewer value-axis labels instead of overprinted ones.
   if (!isPie) built = applyValueAxisSplitCap(built, valueAxisSplitCap);
