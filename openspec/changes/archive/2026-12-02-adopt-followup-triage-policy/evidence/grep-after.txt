@@ -1,0 +1,88 @@
+# pattern: follow-up|Follow-up|followup|triage|v0\.12|Readiness|spinoff|~400|400 lines|propose a split|informational only (git grep -nE, case-sensitive)
+# tree: working tree (tracked files)
+# paths: CLAUDE.md CONTRIBUTING.md MISTAKES.md concertino.config.json .claude/commands/*.md .cursor/** .github/PULL_REQUEST_TEMPLATE.md openspec/specs/** docs/*.md (top-level only)
+.claude/commands/linear-create-ticket.md:44:- Origin, when the description reads like a spinoff ("found while working…", "noticed in…") but names no ticket — see step 3a
+.claude/commands/linear-create-ticket.md:60:- **Follow-up** — a spinoff: a gap, defect or idea found while working ticket X that X's own acceptance criteria do not need. Origin ticket X is required.
+.claude/commands/linear-create-ticket.md:61:- **Scope addition** — something an original-scope ticket _cannot be delivered without_ (a blocker found when checking a premise), or something the owner ad
+.claude/commands/linear-create-ticket.md:63:This matters because `createdAt` alone cannot separate them, and a follow-up filed without a marker is invisible to anyone auditing the board later.
+.claude/commands/linear-create-ticket.md:98:- (**Follow-up only**) these two lines, verbatim, so provenance is queryable independently of any event log:
+.claude/commands/linear-create-ticket.md:101:  origin_kind: followup
+.claude/commands/linear-create-ticket.md:107:- Follow-up → label `Follow-up`, and `relatedTo: ["HEL-N"]` for the origin ticket.
+.claude/commands/linear-create-ticket.md:127:**Project** — a **follow-up** is placed by the placement ladder, `CONTRIBUTING.md` `## Follow-ups` rule 3 (read it before choosing; Readiness and security 
+.claude/commands/linear-create-ticket.md:157:- [ ] A follow-up's project follows the placement ladder (not the area rule); a follow-up carries `origin_kind: followup`, `origin_ticket`, the `Follow-up`
+.cursor/rules/agent-workflow.mdc:26:- File follow-ups per the policy in `CONTRIBUTING.md` (`## Follow-ups`).
+.cursor/skills/linear-ticket-delivery/SKILL.md:163:- risks, limitations, or follow-up notes (file follow-ups per `CONTRIBUTING.md` `## Follow-ups`)
+.github/PULL_REQUEST_TEMPLATE.md:17:<!-- Anything reviewers should know: trade-offs, follow-ups, out of scope items. Follow-ups are filed per CONTRIBUTING.md `## Follow-ups`. Delete if not needed. -->
+CLAUDE.md:310:### Follow-ups
+CLAUDE.md:312:Follow-ups follow a binding five-rule policy in `CONTRIBUTING.md` (`## Follow-ups`): fix it now, size in Concertino
+CLAUDE.md:313:rounds, placement ladder, assigned queue first, stale close. Readiness and security follow-ups go in the standing
+CLAUDE.md:314:"Helio — Platform Readiness" project.
+CONTRIBUTING.md:24:- Prefer small, composable units over large files or functions. Soft budgets: **~250 lines per source file**, **~80 lines for an aggregator/index file**. A change that pushes a sour
+CONTRIBUTING.md:165:alerts, and the manual triage runbook all live in
+CONTRIBUTING.md:236:The `check:scala-quality` script enforces the **Imports & Qualifiers** rule mechanically — any inline `com.helio.X`, `spray.json.X`, `java.sql.X`, `java.time.X`, `java.util.X` (e.g
+CONTRIBUTING.md:343:## Follow-ups
+CONTRIBUTING.md:345:A follow-up is a gap, defect or idea found while working a ticket that the ticket's own acceptance criteria do not
+CONTRIBUTING.md:349:   follow-ups. A change that pushes a file past the line limit gets split in the same PR. Files already too long are
+CONTRIBUTING.md:353:   current PR (especially on the same code). More than 2 becomes a follow-up linked to the ticket that found it: the
+CONTRIBUTING.md:354:   `Follow-up` label and a `relatedTo` link to that ticket (see `.claude/commands/linear-create-ticket.md`).
+CONTRIBUTING.md:357:   backlog with no project, skimmed weekly. Readiness and security follow-ups (hardening, scans, release hygiene) go in
+CONTRIBUTING.md:358:   the standing Readiness project, "Helio — Platform Readiness".
+CONTRIBUTING.md:359:4. **Assigned queue first.** Follow-ups are picked up right behind the assigned queue. Only a follow-up that blocks a
+CONTRIBUTING.md:361:5. **Stale close.** A follow-up untouched for 14 calendar days is closed with a one-line reason.
+CONTRIBUTING.md:381:- Keep refactors **behavior-preserving**: a structural change is not the place to also fix bugs, add features, or "improve" defaults. Size a latent issue by the **Follow-ups** poli
+MISTAKES.md:523:> follow-up is warranted, or if we should just continue to the next step. [...] it's
+concertino.config.json:11:    "followUpLabel": "Follow-up"
+docs/agent-native.md:114:(`DELETE /api/tokens/:id`, already supported). A follow-up ticket can add
+docs/agent-native.md:171:| Place Output(s)             | `POST /api/panels/batch` (per-item `appearance`; + auto-layout follow-up)    | `place_outputs`                                                 
+docs/agent-native.md:232:> as current — fixing them is tracked as follow-up work, not done as part of
+docs/contrast-audit.md:282:1.78-3.71:1 shortfall for several presets... tracked as a spinoff", with no
+docs/dependency-management.md:4:triaged. Covers what actually ships (epic HEL-434: HEL-452 backend CVE
+docs/dependency-management.md:165:## Manual triage runbook
+docs/live-draft-preview.md:5:behaviour. Follow-up implementation is HEL-1581 (scope: "HEL-1581 scope check" at the end).
+docs/live-draft-preview.md:540:**Editor root add / remove (C5).** Both run on the application pool and the service accepts an editor, but RLS makes an editor's root change impossible, so there is no e
+docs/superpowers/plans/2026-08-28-release-versioning-and-rulesets.md:453:workflow is a tracked follow-up, not bundled here."
+docs/superpowers/plans/2026-08-28-release-versioning-and-rulesets.md:1033:## Follow-ups (not in this plan)
+docs/superpowers/specs/2026-08-28-release-versioning-and-rulesets-design.md:194:becomes safe. Simplifying or retiring that workflow is a **follow-up**, not bundled
+docs/superpowers/specs/2026-08-28-release-versioning-and-rulesets-design.md:304:   auto-merge workaround is a deliberate follow-up.
+docs/superpowers/specs/2026-08-30-pipelines-outputs-remodel-design.md:267:## Appendix A — Linear triage (from the 2026-08-30 pass over 340 open tickets)
+docs/superpowers/specs/2026-08-30-pipelines-outputs-remodel-design.md:281:## Resolved follow-ups (2026-08-30)
+docs/superpowers/specs/2026-09-10-interactive-data-writeback-design.md:72:   general a11y sweep (HEL-353) defers to v0.12, but v0.8 introduces the largest
+docs/user-reference-inventory.md:106:These are follow-ups for HEL-1301's account-deletion design. V119 itself never reaches any of this on deploy: its guard
+openspec/specs/authoring-conversation-state/spec.md:103:#### Scenario: A completed turn keeps the drawer open for a follow-up, not an automatic hand-off
+openspec/specs/authoring-conversation-state/spec.md:106:  the input ready for a follow-up message, rather than automatically navigating to the review route
+openspec/specs/authoring-conversation-state/spec.md:109:- **WHEN** a user submits a follow-up message in an open conversation
+openspec/specs/backend-file-size-compliance/spec.md:47:scans `backend/src/test/scala`. (~400 lines is CONTRIBUTING.md's separate "must propose
+openspec/specs/chat-message-rendering/spec.md:91:### Requirement: A turn signals when the assistant asked a follow-up or hit the hop cap
+openspec/specs/chat-message-rendering/spec.md:117:- **THEN** the resulting assistant turn renders with a visually distinct "asking a follow-up"
+openspec/specs/dashboard-export-import/spec.md:11:The system SHALL expose `GET /api/dashboards/:id/export` that returns a self-contained JSON snapshot of the dashboard. The snapshot SHALL include the 
+openspec/specs/dataset-row-grid/spec.md:47:`updatedAt` precondition, a `409` response) SHALL trigger a follow-up fetch of the row's current
+openspec/specs/dataset-row-grid/spec.md:55:- **THEN** the grid fetches the row's current value (a follow-up request — the `409` response
+openspec/specs/dataset-row-grid/spec.md:61:- **THEN** the grid's follow-up fetch finds the row absent, shows "row was already deleted", and
+openspec/specs/dataset-write-auto-run/spec.md:227:#### Scenario: Several writes during one in-flight run still produce one follow-up run
+openspec/specs/dataset-write-auto-run/spec.md:230:- **THEN** exactly one follow-up run is submitted after the in-flight run completes, not one per
+openspec/specs/echarts-chart-panel/spec.md:73:so the panel renders with that chart type/axes/colors immediately, without a follow-up manual edit.
+openspec/specs/form-panel-type/spec.md:233:This is a knowingly incomplete path, accepted deliberately and tracked as a separate follow-up
+openspec/specs/home-page/spec.md:245:Known accepted residual (not a requirement): In data-first order (dashboards list and summary arriving before the web fonts), Sans, light and dark, the run timelin
+openspec/specs/markdown-panel/spec.md:42:at creation time, so the panel renders the proposed content immediately without a follow-up manual
+openspec/specs/mcp-output-tools/spec.md:89:created panel carries it with no follow-up appearance call. The tool SHALL NOT set the placement's chart type
+openspec/specs/mcp-output-tools/spec.md:101:- **THEN** the tool sends one batch request whose item carries that appearance, makes no follow-up appearance call,
+openspec/specs/mcp-panel-composition-tools/spec.md:129:- **WHEN** `place_outputs` creates panels and its follow-up auto-layout returns 409
+openspec/specs/mobile-touch-target-verification/spec.md:50:and, for a newly-discovered violation, a follow-up ticket id) for controls intentionally exempt from
+openspec/specs/nested-json-flattening/spec.md:15:in an expression. Admitting `.` into the expression lexer is out of scope here and is filed as a follow-up
+openspec/specs/panel-detail-modal-css-structure/spec.md:4:Keeps the panel-detail modal stylesheets within the design system and file-size budget: spacing uses exact DESIGN.md `--space-*` tokens, no sp
+openspec/specs/panel-detail-modal-css-structure/spec.md:9:CSS file exceeds the ~400-line soft budget. All files introduced by the split SHALL also
+openspec/specs/panel-detail-modal-css-structure/spec.md:15:- **THEN** each `PanelDetailModal*.css` file SHALL be at or under ~400 lines
+openspec/specs/panel-detail-modal-css-structure/spec.md:20:- **THEN** each new file SHALL be at or under ~400 lines
+openspec/specs/pipeline-run-execution/spec.md:185:`openspec/specs/pipeline-run-execution/spec.md` requirement exactly for archival merge; a follow-up
+openspec/specs/pipeline-shape-instantiation-ui/spec.md:51:HEL-731 is dormant until a backend follow-up (filed at delivery time) adds it; the two scenarios
+openspec/specs/pipeline-steps-persistence/spec.md:268:consumer at runtime**; it is a contract-shape change with no functional-break follow-up filed for
+openspec/specs/public-dashboards/spec.md:8:public-dashboard frontend viewer exists in this codebase yet (tracked as a follow-up ticket).
+openspec/specs/refinement-chat-surface/spec.md:23:#### Scenario: A completed turn keeps the drawer open for a follow-up
+openspec/specs/refinement-chat-surface/spec.md:25:- **THEN** the drawer appends the turn to the visible thread and stays open, ready for a follow-up
+openspec/specs/refinement-chat-surface/spec.md:42:### Requirement: A chart-create with an implied Output does not mistarget a follow-up edit
+openspec/specs/refinement-chat-surface/spec.md:43:When a refinement turn creates a chart implying a new Output, a subsequent follow-up edit turn in
+openspec/specs/refinement-chat-surface/spec.md:47:#### Scenario: A follow-up edit after an implied-Output chart-create targets the right panel
+openspec/specs/refinement-chat-surface/spec.md:49:  follow-up edit referring to "the chart I just made"
+openspec/specs/resource-tagging/spec.md:31:ever needed. No ticket is currently filed for that read-side follow-up._
+openspec/specs/rest-api-connector/spec.md:437:scope here, carried as a follow-up. The refusal at Connector create/update time is unaffected and remains a 400-class
+openspec/specs/state-surface-contrast-guard/spec.md:97:hover design is deferred to a follow-up; its focus state SHALL still be measured. An element is stamped only once it is visible and enabled, so a
