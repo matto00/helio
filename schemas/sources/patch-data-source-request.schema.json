@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/patch-data-source-request.schema.json",
+  "title": "PatchDataSourceRequest",
+  "description": "HEL-1907: request body of `PATCH /api/data-sources/:id`. `name` renames (unchanged). `config`, for a `rest_api` or `sql` source only, is a merge-patch over the STORED config: an absent key keeps its stored value; an explicit `null` clears an optional key, so a cleared `rowCap`, `maxResponseBytes`, `pagination` or `rateLimit` falls back to its default (`null` on `endpoint`, `method` or `query` is a 400). The merged config is validated by the same rules source create applies; a failure is a 400 naming the field and nothing is written, never clamped. Fixed after create (a 400 naming the key): `connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`, `password`. A change to a data-shaping key (`endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector`, `parameters`, SQL `query`) re-infers the schema and re-detects every column type; the response then has the create response shape (`create-source-response.schema.json`). Owner only; an editor or viewer grantee, a stranger and an unknown id get the same 404. Refinement patch-sets stay name-only. At least one of `name` or `config` makes the request meaningful; `config: {}` is a 400.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "config": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "endpoint": { "type": "string" },
+        "method": { "type": "string" },
+        "queryParams": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["name", "value"],
+            "properties": { "name": { "type": "string" }, "value": { "type": "string" } },
+            "additionalProperties": false
+          }
+        },
+        "headers": { "type": ["object", "null"], "additionalProperties": { "type": "string" } },
+        "body": { "type": ["string", "null"] },
+        "bodyContentType": { "type": ["string", "null"] },
+        "rootSelector": { "type": ["string", "null"] },
+        "parameters": { "type": ["object", "null"], "additionalProperties": { "type": "string" } },
+        "pagination": {
+          "oneOf": [{ "$ref": "data-source.schema.json#/$defs/RestPagination" }, { "type": "null" }]
+        },
+        "rateLimit": {
+          "oneOf": [{ "$ref": "data-source.schema.json#/$defs/RestRateLimit" }, { "type": "null" }]
+        },
+        "rowCap": { "type": ["integer", "null"], "minimum": 1, "maximum": 25000 },
+        "maxResponseBytes": { "type": ["integer", "null"], "minimum": 1, "maximum": 16777216 },
+        "query": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

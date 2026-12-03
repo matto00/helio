@@ -17,6 +17,7 @@ import { EmptySchemaAffordance } from "./EmptySchemaAffordance";
 import { SourcePreviewSkeleton } from "./SourcePreviewSkeleton";
 import { DatasetRowGrid } from "./DatasetRowGrid";
 import { DatasetSchemaEditor } from "./DatasetSchemaEditor";
+import { EditSourceSettings } from "./EditSourceSettings";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import { useNow } from "../../../hooks/useNow";
 import { formatRelativeTime } from "../../../utils/formatRelativeTime";
@@ -72,6 +73,7 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
   const [renameInvalid, setRenameInvalid] = useState(false);
   const [renameStatus, setRenameStatus] = useState<"idle" | "saving">("idle");
   const [renameError, setRenameError] = useState<string | null>(null);
+  const [isEditingSettings, setIsEditingSettings] = useState(false);
   const renameInputRef = useRef<HTMLInputElement>(null);
 
   // Selecting a different source while mid-rename must not leave a stale
@@ -80,6 +82,7 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
   useEffect(() => {
     setIsRenaming(false);
     setRenameError(null);
+    setIsEditingSettings(false);
   }, [source.id]);
 
   useEffect(() => {
@@ -219,6 +222,16 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             Preview button (which would only duplicate/shadow the editable grid) is hidden here. */}
         {source.type !== "dataset" && (
           <div className="source-detail-panel__header-actions">
+            {(source.type === "rest_api" || source.type === "sql") && (
+              <button
+                type="button"
+                className="source-detail-panel__preview-btn"
+                aria-expanded={isEditingSettings}
+                onClick={() => setIsEditingSettings((open) => !open)}
+              >
+                Edit settings
+              </button>
+            )}
             <button
               type="button"
               className="source-detail-panel__preview-btn"
@@ -231,6 +244,14 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         )}
       </div>
       {isRenaming ? <InlineError error={renameError} variant="banner" /> : null}
+      {/* HEL-1907: the owner edits a REST/SQL source's settings in place; keyed by id so a different source never inherits a form. */}
+      {isEditingSettings && (source.type === "rest_api" || source.type === "sql") ? (
+        <EditSourceSettings
+          key={source.id}
+          source={source}
+          onClose={() => setIsEditingSettings(false)}
+        />
+      ) : null}
       {/* HEL-1901: the last conclusive paged read of this source stopped after page one without an error. The server
           composes the message; the observed time says how fresh the finding is. Icon + text, never colour alone. */}
       {source.type === "rest_api" && source.pagingWarning ? (

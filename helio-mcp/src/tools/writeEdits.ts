@@ -19,6 +19,11 @@ import {
   UPDATE_DASHBOARD_DESCRIPTION,
   updateDashboardHandler,
 } from "./scheduleTools.js";
+import {
+  UPDATE_DATA_SOURCE_DESCRIPTION,
+  updateDataSourceConfigSchema,
+  updateDataSourceHandler,
+} from "./updateDataSource.js";
 import { buildUpdatePanelBody, buildUpdatePipelineStepBody } from "./updateSchemas.js";
 import { guarded } from "./writeResult.js";
 
@@ -123,19 +128,15 @@ export function registerWriteEditTools(server: McpServer, api: HelioApi): void {
   server.registerTool(
     "update_data_source",
     {
-      title: "Update data source (rename)",
-      description:
-        "Rename an existing data source (PATCH /api/data-sources/:id). Rename-only — the backend's " +
-        "update surface for a data source has no other mutable field today; there is no way to edit " +
-        "connection config (CSV/REST/SQL) in place via this tool, only its name. `name` is required " +
-        "(there is nothing else to patch, so an all-omitted call would be a pointless no-op). " +
-        "Returns the updated data source.",
+      title: "Update data source (rename and/or edit REST/SQL settings)",
+      description: UPDATE_DATA_SOURCE_DESCRIPTION,
       inputSchema: {
         dataSourceId: z.string().min(1),
-        name: z.string().min(1),
+        name: z.string().min(1).optional(),
+        config: updateDataSourceConfigSchema.optional(),
       },
     },
-    ({ dataSourceId, name }) => guarded(() => api.updateDataSource(dataSourceId, name)),
+    (args) => updateDataSourceHandler(api, args),
   );
 
   server.registerTool(

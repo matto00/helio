@@ -12,7 +12,7 @@ import com.helio.api._
 import com.helio.api.protocols.IdParsing.DataSourceIdSegment
 import com.helio.api.protocols.sources.{CsvLimitsResponse, DataSourceReferenceSummaryResponse, DataSourceReferencesResponse, DataSourceDeleteConflictPanelResponse, DataSourceDeleteConflictPipelineResponse, DatasetSchemaResponse, DatasetSchemaUpdateResponse, RowListResponse, RowPatchRequest, RowResponse, RowWriteRequest, RowWriteResponse, SchemaUpdateConflictResponse, UpdateDatasetSchemaRequest}
 import com.helio.domain.model._
-import com.helio.services.sources.{CsvLimits, DataSourceDeleteError, DataSourceSchemaUpdateError, DataSourceService}
+import com.helio.services.sources.{CsvLimits, DataSourceDeleteError, DataSourceSchemaUpdateError, DataSourceService, SourceConfigEditService}
 import spray.json._
 
 import scala.concurrent.{ExecutionContextExecutor, Future}
@@ -25,10 +25,14 @@ import scala.util.{Failure, Success, Try}
 final class DataSourceRoutes(
     dataSourceService: DataSourceService,
     user: AuthenticatedUser,
-    uploadGate: Option[CsvUploadGate] = None
+    uploadGate: Option[CsvUploadGate] = None,
+    configEdit: Option[SourceConfigEditService] = None
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
+
+  /** HEL-1907: owns `PATCH /api/data-sources/:id` (rename and config), so no handler here can shadow `config`. */
+  private val configEditRoutes = new SourceConfigEditRoutes(dataSourceService, configEdit, user)
 
   private implicit val executionContext: ExecutionContextExecutor = system.executionContext
   private implicit val mat: Materializer                         = SystemMaterializer(system).materializer
@@ -150,11 +154,7 @@ final class DataSourceRoutes(
         },
         path(DataSourceIdSegment) { sourceId =>
           concat(
-            patch {
-              entity(as[UpdateDataSourceRequest]) { req =>
-                ServiceResponse.run(dataSourceService.update(sourceId, req, user))(DataSourceResponse.fromDomain)
-              }
-            },
+            patch { configEditRoutes.patch(sourceId) },
             delete {
               completeDelete(dataSourceService.delete(sourceId, user))
             }

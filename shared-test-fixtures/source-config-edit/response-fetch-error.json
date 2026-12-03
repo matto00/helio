@@ -1,0 +1,17 @@
+{
+  "fetchError": "HTTP 500",
+  "source": {
+    "config": {
+      "connectorId": "c-x",
+      "endpoint": "/fail",
+      "method": "GET",
+      "rowCap": 2000
+    },
+    "createdAt": "2026-01-01T00:00:00Z",
+    "id": "{{SOURCE_1}}",
+    "inferredSchema": [],
+    "name": "rest-src",
+    "type": "rest_api",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  }
+}
