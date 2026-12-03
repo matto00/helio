@@ -333,6 +333,25 @@ Every dashboard an agent reads (`list_dashboards`, `get_dashboard`) and every la
   `failure: "This dashboard's layout was changed elsewhere; the layout was not saved."` (no dashboard in the body).
   Match on that `failure`, re-read with `get_dashboard`, rebuild the layout patch, and resubmit with the new version.
 
+### Moving panels without the full layout (HEL-1768)
+
+- `move_panels` changes only the `x`/`y`/`w`/`h` you name for the panels you name, for one breakpoint (`items`,
+  default `lg`) or several (`layouts`). Every other panel keeps its stored placement and unnamed breakpoints are not
+  sent (the backend may still strip placements of panels that no longer exist). No `layoutVersion` or panel list is
+  needed: the tool reads the live layout and writes against its version. A panel absent from a named breakpoint needs
+  all four fields; every named id must be a live panel of the dashboard (else an error, nothing written).
+- If another writer changes the layout meanwhile, the tool re-applies only your named changes to the new layout and
+  retries, at most 3 writes. If a panel you named was changed by someone else, or the attempts run out, it returns
+  an `{error: "layout_conflict"}` result with `reason` (`named_panel_changed`, `attempts_exhausted` or
+  `version_mismatch`), `attempts`, `currentLayoutVersion`, `dashboard` and `nextStep`; re-plan and call `move_panels` again. An optional
+  `expectedLayoutVersion` makes the call strict: one attempt, no retry.
+- The server validates geometry. Because the whole named breakpoint is rewritten, an existing overlap between other
+  panels in it also fails (400) and names them. `get_dashboard` finds the dashboard in the first 200 listed, as
+  elsewhere.
+- `create_content_panel` accepts optional `w`/`h` (12-column units; the other defaults to 4) and sizes the new panel
+  through `auto_layout_dashboard`; the result carries the resulting `layoutVersion`. Without them the panel lands at
+  the bottom at the default size. Use `auto_layout_dashboard` to arrange several panels at once.
+
 Plus one **resource**: `helio://workspace/context` — the same payload as
 `get_workspace_context`, so an MCP client can attach it as ambient context.
 

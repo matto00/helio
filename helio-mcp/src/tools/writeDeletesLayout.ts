@@ -13,6 +13,7 @@ import {
   updateDashboardLayoutHandler,
   type LayoutBreakpoint,
 } from "./layoutHandlers.js";
+import { registerMovePanelsTool } from "./movePanels.js";
 import { guarded } from "./writeResult.js";
 
 export function registerWriteLayoutTools(server: McpServer, api: HelioApi): void {
@@ -114,7 +115,8 @@ export function registerWriteLayoutTools(server: McpServer, api: HelioApi): void
         "carrying the current `dashboard` (with its newer `layoutVersion`): recompute against " +
         "`dashboard.layout` and call again with that version. The write is never retried for you. " +
         "Returns the updated dashboard (including its new `layoutVersion`). " +
-        "Create + bind panels first, then call this with their ids.",
+        "Create + bind panels first, then call this with their ids. To move or resize only some " +
+        "panels without sending the full list or a version, use move_panels.",
       inputSchema: {
         dashboardId: z.string().min(1),
         expectedLayoutVersion: z.number().int().min(0),
@@ -189,4 +191,6 @@ export function registerWriteLayoutTools(server: McpServer, api: HelioApi): void
         api.autoLayoutDashboard(dashboardId, items, cols, breakpoint, expectedLayoutVersion),
       ),
   );
+
+  registerMovePanelsTool(server, api);
 }

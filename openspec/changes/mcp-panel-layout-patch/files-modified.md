@@ -1,0 +1,10 @@
+- `helio-mcp/src/tools/movePanelsHandler.ts` — new: read, live-panel check, patch named items, CAS write, guarded rebase-retry, post-write check
+- `helio-mcp/src/tools/movePanels.ts` — new: move_panels registration and conflict result
+- `helio-mcp/src/tools/writeDeletesLayout.ts` — registers move_panels; update_dashboard_layout description points at it
+- `helio-mcp/src/tools/placements.ts` — create_content_panel w/h; description pointers (trailing sentences)
+- `helio-mcp/src/tools/placementsHandlers.ts` — sized create_content_panel via single-panel auto-layout
+- `helio-mcp/src/apiTypes/panels.ts` — PanelResponse.layoutVersion?
+- `helio-mcp/src/server.test.ts` — expected tool list gains move_panels
+- `helio-mcp/src/tools/movePanelsHandler.test.ts`, `movePanelsSeam.test.ts` — specs (red first)
+- `helio-mcp/scripts/movePanelsSeam.ts` — live seam probe with deterministic competing write
+- `helio-mcp/README.md` — documents move_panels and content-panel sizing

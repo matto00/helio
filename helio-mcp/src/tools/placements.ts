@@ -57,7 +57,9 @@ export function registerPlacementTools(server: McpServer, api: HelioApi): void {
         "batch request — no follow-up update_panel_appearance call. A partial `chart` is completed " +
         "with the backend defaults and never sets a chartType unless you supply `chart.chartType` " +
         "(otherwise the Output's chart type applies); a null chart key is treated as omitted. " +
-        "Returns every created panel, with ids, in the same order supplied.",
+        "Returns every created panel, with ids, in the same order supplied. To arrange or size " +
+        "several panels at once use auto_layout_dashboard; to move or resize individual panels " +
+        "use move_panels.",
       inputSchema: {
         dashboardId: z.string().min(1),
         items: z
@@ -102,18 +104,24 @@ export function registerPlacementTools(server: McpServer, api: HelioApi): void {
         "`appearance` is an optional passthrough (same shape as update_panel_appearance) — " +
         "background/color/transparency; its `chart` sub-object has no meaningful effect on a " +
         "content panel (there is no chart-shaped kind to decorate here). Returns the created " +
-        "panel.",
+        "panel. Optional `w`/`h` (12-column units; the other defaults to 4) size the new panel " +
+        "(otherwise it lands at the bottom at a small default size), and the result then carries " +
+        "the current `layoutVersion`. To arrange several panels use auto_layout_dashboard; to " +
+        "move or resize afterwards use move_panels. `w`/`h` are raised or clamped to the panel kind's " +
+        "readable min/max, so the stored size may differ from what you asked for.",
       inputSchema: {
         dashboardId: z.string().min(1),
         title: z.string().optional(),
         type: z.enum(["text", "markdown", "image", "divider", "form"]),
         config: z.record(z.string(), z.unknown()).optional(),
         appearance: z.record(z.string(), z.unknown()).optional(),
+        w: z.number().int().positive().optional(),
+        h: z.number().int().positive().optional(),
       },
     },
-    ({ dashboardId, title, type, config, appearance }) =>
+    ({ dashboardId, title, type, config, appearance, w, h }) =>
       guarded(() =>
-        createContentPanelHandler(api, { dashboardId, title, type, config, appearance }),
+        createContentPanelHandler(api, { dashboardId, title, type, config, appearance, w, h }),
       ),
   );
 }

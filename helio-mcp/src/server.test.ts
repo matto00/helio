@@ -104,6 +104,7 @@ const EXPECTED_TOOL_NAMES = [
   "list_pipelines",
   "list_pipeline_shapes",
   "list_source_objects",
+  "move_panels",
   "place_outputs",
   "preview_outputs",
   "propose_dashboard",
