@@ -1,0 +1,20 @@
+GREEN + MUTATION RUNS -- HEL-1960 (worktree only; repoRoot passed explicitly to the pack check)
+
+== After the fix
+jest licenseFile/readmeLinks/connectionFailureMessage/userinfoRedaction: 4 suites passed, 17 tests passed
+node scripts/check-workflow-tag-namespaces.selftest.mjs -> OK (exit 0)
+node scripts/check-workflow-tag-namespaces.mjs -> OK (exit 0)
+node scripts/check-helio-mcp-pack.selftest.mjs -> OK (exit 0)
+Planted helio-mcp/dist/zzOrphan.js, ran node scripts/check-helio-mcp-pack.mjs <WORKTREE> -> OK (exit 0);
+  the clean-before-build removed the plant: `npm pack --dry-run --json` listing has 0 zzOrphan entries.
+npm pack --dry-run non-dist paths: LICENSE, README.md, package.json only.
+helio-mcp/README.md: 583 lines (main: 583).
+
+== Mutations (each fix reverted in turn, test run, fix restored)
+licence + description reverted      -> licenseFile.test.ts FAIL (2 failed)
+README links reverted               -> readmeLinks.test.ts FAIL (1 failed)
+connection-error wording reverted   -> connectionFailureMessage.test.ts + userinfoRedaction.test.ts FAIL (3 failed)
+bracket-negation rejection reverted -> selftest AssertionError: Missing expected exception (exit 1)
+orphanDistPaths/pack script reverted-> selftest SyntaxError: no export orphanDistPaths (exit 1)
+clean (rmSync) removed only, orphan planted in dist -> check-helio-mcp-pack: packed file has no source under helio-mcp/src: dist/zzOrphan.js (exit 1)
+  (so the orphan detector independently catches a surviving stale file)

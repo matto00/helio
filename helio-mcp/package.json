@@ -1,8 +1,8 @@
 {
   "name": "helio-mcp",
   "version": "0.1.0",
-  "description": "Model Context Protocol server exposing Helio's REST API as agent tools (read + workspace context). Run with: npx -y helio-mcp (needs HELIO_PAT).",
-  "license": "SEE LICENSE IN LICENSE",
+  "description": "Model Context Protocol server for Helio: tools to read, build and edit dashboards, panels, pipelines, data sources and Outputs. Run with: npx -y helio-mcp (needs HELIO_PAT).",
+  "license": "GPL-3.0-only",
   "homepage": "https://github.com/matto00/helio/tree/main/helio-mcp#readme",
   "bugs": "https://github.com/matto00/helio/issues",
   "repository": {

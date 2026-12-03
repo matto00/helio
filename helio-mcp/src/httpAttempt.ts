@@ -76,7 +76,7 @@ export async function attemptOnce(
       throw new HelioApiError(
         0,
         url,
-        `Could not reach the Helio backend at ${displayBaseUrl}. Is it running? (${String(
+        `Could not reach the Helio API at ${displayBaseUrl}. Check HELIO_API_BASE_URL and your network connection; for a local backend, check that it is running. (${String(
           (cause as Error)?.message ?? cause,
         )})`,
       );

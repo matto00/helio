@@ -7,8 +7,8 @@
 // Usage: node check-helio-mcp-pack.mjs [repoRoot]
 
 import { execFileSync } from "node:child_process";
-import { realpathSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readdirSync, realpathSync, rmSync } from "node:fs";
+import { join, dirname, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const REQUIRED = ["package.json", "README.md", "LICENSE", "dist/index.js"];
@@ -32,6 +32,37 @@ export function classifyPackPaths(paths) {
   return { rejected, missing };
 }
 
+/**
+ * HEL-1960: packed `dist/<p>.js` paths with no `src/<p>.ts` in `sourcePaths` (paths relative to helio-mcp/, e.g.
+ * `src/tools/read.ts`). `tsc` never deletes an output whose source was removed or excluded, so such a file is a
+ * leftover of an earlier build, not part of this one.
+ */
+export function orphanDistPaths(packed, sourcePaths) {
+  const sources = new Set(sourcePaths);
+  const orphans = [];
+  for (const raw of packed) {
+    const p = raw.replace(/^package\//, "");
+    if (!DIST_JS_RE.test(p)) continue;
+    if (!sources.has(`src/${p.slice("dist/".length, -".js".length)}.ts`)) orphans.push(p);
+  }
+  return orphans;
+}
+
+/** Every file under `dir`, as paths relative to `base` using `/`. */
+function walkFiles(dir, base) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const abs = join(dir, e.name);
+    return e.isDirectory()
+      ? walkFiles(abs, base)
+      : [
+          abs
+            .slice(base.length + 1)
+            .split(sep)
+            .join("/"),
+        ];
+  });
+}
+
 /** Parse `npm pack --json` output into the list of packed file paths. */
 export function packedPaths(jsonText) {
   const parsed = JSON.parse(jsonText);
@@ -44,15 +75,29 @@ export function packedPaths(jsonText) {
 function main() {
   const repoRoot = process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), "..");
   const cwd = join(repoRoot, "helio-mcp");
-  // Build first, then pack with scripts ignored, so the listing is of exactly this fresh build.
-  execFileSync("npm", ["run", "build"], { cwd, stdio: ["ignore", "ignore", "inherit"] });
+  // Build from an empty dist/, then pack with scripts ignored, so the listing is of exactly this fresh build.
+  // NOTE: this deletes <repoRoot>/helio-mcp/dist. A user-level helio MCP server may run from the MAIN checkout's
+  // dist, so run this in a lane worktree (pass its path as repoRoot), not in the main checkout.
+  rmSync(join(cwd, "dist"), { recursive: true, force: true });
+  try {
+    execFileSync("npm", ["run", "build"], { cwd, stdio: ["ignore", "ignore", "inherit"] });
+  } catch (err) {
+    console.error(
+      "check-helio-mcp-pack: the build failed after helio-mcp/dist was removed; rebuild it with `npm --prefix helio-mcp run build`",
+    );
+    throw err;
+  }
   const out = execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
     cwd,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "inherit"],
   });
-  const { rejected, missing } = classifyPackPaths(packedPaths(out));
-  if (rejected.length || missing.length) {
+  const packed = packedPaths(out);
+  const { rejected, missing } = classifyPackPaths(packed);
+  const orphans = orphanDistPaths(packed, walkFiles(join(cwd, "src"), cwd));
+  if (rejected.length || missing.length || orphans.length) {
+    for (const p of orphans)
+      console.error(`check-helio-mcp-pack: packed file has no source under helio-mcp/src: ${p}`);
     for (const p of rejected)
       console.error(`check-helio-mcp-pack: path not allowed in the tarball: ${p}`);
     for (const p of missing) console.error(`check-helio-mcp-pack: required path missing: ${p}`);

@@ -3,8 +3,8 @@
 A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes
 Helio's REST API as agent tools: **read tools, write/composition tools, and a
 workspace-context resource**, all authenticated with a Personal Access Token.
-For the bigger picture (auth model, the canonical path, the shell-script twin,
-and the proposal→review→apply flow) see [`docs/agent-native.md`](../docs/agent-native.md).
+For the bigger picture (auth model, the canonical path, the shell-script twin, and the
+proposal→review→apply flow) see [`docs/agent-native.md`](https://github.com/matto00/helio/blob/main/docs/agent-native.md).
 
 The server is a **thin wrapper**: every tool is a typed call to an existing
 Helio endpoint. It adds no business logic — where a capability the brief named
@@ -22,15 +22,15 @@ of the root Helio npm workspace.
 
 ## Creating a PAT
 
-Log in to Helio, then mint a token (the raw value is shown **once**):
+In the Helio web app, open **Settings** and create a token under **Personal access tokens**; copy it (it is shown **once**).
+For a local development backend you can mint one with the API instead:
 
 ```bash
-# 1. Get a session token (or use your browser's stored one)
 SESSION=$(curl -s -X POST http://localhost:8080/api/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"you@example.com","password":"…"}' | jq -r .token)
 
-# 2. Mint a PAT
+# Mint a PAT
 curl -s -X POST http://localhost:8080/api/tokens \
   -H "Authorization: Bearer $SESSION" -H 'Content-Type: application/json' \
   -d '{"name":"fable-mcp"}' | jq -r .token
@@ -76,7 +76,7 @@ HELIO_PAT=helio_pat_… npx -y helio-mcp   # MCP over stdio, against production
 ```
 
 From a clone: `npm install && npm run build`, then `HELIO_API_BASE_URL=http://localhost:8080 npm start`
-(without it, production). Versioning and the hosted connector: [docs/helio-mcp-npm.md](../docs/helio-mcp-npm.md).
+(without it, production). Versioning and the hosted connector: [docs/helio-mcp-npm.md](https://github.com/matto00/helio/blob/main/docs/helio-mcp-npm.md).
 
 ### Wiring into an MCP client
 

@@ -79,7 +79,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "type": "commonjs",
   "overrides": {
     "@babel/core": "^7.29.6",

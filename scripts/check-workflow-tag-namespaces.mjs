@@ -44,6 +44,10 @@ export function globToRegExp(glob) {
     } else if (c === "[") {
       const end = glob.indexOf("]", i);
       if (end === -1) throw new Error(`pattern "${glob}": unterminated [`);
+      if (glob[i + 1] === "^" || glob[i + 1] === "!")
+        throw new Error(
+          `pattern "${glob}": bracket negation ([^...] / [!...]) is not GitHub filter syntax`,
+        );
       re += `[${glob.slice(i + 1, end).replace(/\\/g, "\\\\")}]`;
       i = end;
     } else if (c === "\\") {

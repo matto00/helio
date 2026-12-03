@@ -1,0 +1,91 @@
+## MODIFIED Requirements
+
+### Requirement: Tarball contents
+
+The packed npm tarball SHALL contain only `package.json`, `README.md`, `LICENSE` and compiled runtime files under
+`dist/`; it SHALL NOT contain `src/`, tests, `scripts/`, `e2e/`, fixtures or any `.env*` file. The contents check
+SHALL judge a build made from an empty `dist/`, so a compiled file left over from an earlier build can never pass it,
+and SHALL fail when a packed `dist/` file has no corresponding source file under `helio-mcp/src/`.
+
+#### Scenario: Contents check
+
+- **WHEN** the contents check runs `npm pack --dry-run --json` in `helio-mcp/`
+- **THEN** it passes only if every listed path is on the allow-list, and fails naming any other path
+
+#### Scenario: Stale dist from an earlier build
+
+- **WHEN** `helio-mcp/dist/` holds a `.js` file whose source no longer exists (or is excluded from the build) and the
+  contents check runs
+- **THEN** that file is not in the judged tarball listing, and the check's verdict is the same as on a fresh clone
+
+#### Scenario: Packed file with no source
+
+- **WHEN** a packed path `dist/<p>.js` has no `src/<p>.ts` file in the package source tree
+- **THEN** the check fails naming that path
+
+## ADDED Requirements
+
+### Requirement: Package metadata
+
+`helio-mcp/package.json` and the repository root `package.json` SHALL both declare `"license": "GPL-3.0-only"`, and
+`helio-mcp/LICENSE` SHALL stay byte-identical to the root `LICENSE`. The helio-mcp `description` SHALL describe the
+server as able to build and edit Helio workspaces (not read-only) and SHALL name how to run it (`npx -y helio-mcp`).
+
+#### Scenario: Licence fields
+
+- **WHEN** the test suite reads both `package.json` files
+- **THEN** each `license` is exactly `GPL-3.0-only`
+
+#### Scenario: Description
+
+- **WHEN** the test suite reads `helio-mcp/package.json`
+- **THEN** the description names `npx -y helio-mcp` and does not describe the server as read-only
+
+### Requirement: Package page links
+
+Every link in `helio-mcp/README.md` that points outside `helio-mcp/` SHALL be an absolute
+`https://github.com/matto00/helio/blob/main/<path>` (or `/tree/main/<path>`) URL whose `<path>` exists in the
+repository; the README SHALL contain no relative link that leaves the package.
+
+#### Scenario: Relative link outside the package
+
+- **WHEN** the README contains a link such as `../docs/helio-mcp-npm.md`
+- **THEN** the README test fails naming the link
+
+#### Scenario: Absolute link to a missing file
+
+- **WHEN** the README links `https://github.com/matto00/helio/blob/main/docs/does-not-exist.md`
+- **THEN** the README test fails naming the link
+
+### Requirement: Creating a PAT on the package page
+
+The README SHALL first tell a production user to create a token in the Helio web app's Settings page,
+"Personal access tokens" section, and SHALL keep the API commands for a local development backend, labelled as such.
+
+#### Scenario: Production reader
+
+- **WHEN** a user reads the README's PAT section on npmjs.com
+- **THEN** the first instruction names the web app's Settings page and its "Personal access tokens" section
+
+### Requirement: Connection failure message
+
+When a request to the Helio API fails before any HTTP response (DNS, refused connection, network), the tool error
+SHALL name the configured base URL (masked as today), SHALL tell the user to check `HELIO_API_BASE_URL` and their
+network connection, and SHALL mention checking that the backend is running only as the local-backend case. It SHALL
+NOT suggest the PAT, since a reachable server answers a bad PAT with a 401.
+
+#### Scenario: Production user offline
+
+- **WHEN** the server targets `https://api.helioapp.dev` and the fetch rejects with a network error
+- **THEN** the error text names the URL, `HELIO_API_BASE_URL` and the network, and does not end at "Is it running?"
+
+### Requirement: Tag filter check fails closed on undefined bracket syntax
+
+The workflow tag-namespace check SHALL reject (fail with an error naming the pattern) a tag filter pattern containing
+a bracket expression whose first character is `^` or `!`, because GitHub's filter syntax does not define bracket
+negation; it SHALL NOT interpret such a pattern as a negated class.
+
+#### Scenario: Caret bracket
+
+- **WHEN** a workflow's `tags` filter contains `v[^0]*`
+- **THEN** the check fails naming that pattern
