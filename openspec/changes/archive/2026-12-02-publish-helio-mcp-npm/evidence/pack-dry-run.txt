@@ -1,0 +1,21 @@
+TARBALL CONTENTS -- HEL-1561 (task 4.4)
+
+command: cd helio-mcp && npm pack --dry-run --json --ignore-scripts   (after a fresh `npm run build`)
+result:  helio-mcp@0.1.0  files: 104  size: 186011 bytes  unpacked: 601173 bytes
+non-dist files: LICENSE, README.md, package.json
+dist files: 101, every one a compiled .js file; 0 non-.js (no .map, no .d.ts, no tsbuildinfo)
+Absent: src/, scripts/, e2e/, Dockerfile, tsconfig*, package-lock.json, *.test.*, __golden__, testing/, .env*.
+
+Finding fixed in this change: the first pack listed dist/contextBudgetFixture.js and dist/contextBudgetFixtureData.js
+(test-only fixtures, imported only by tests and scripts, compiled because tsconfig.build.json did not exclude them).
+They are now excluded in helio-mcp/tsconfig.build.json and the pack check rejects any dist path containing "Fixture".
+
+command: npm run check:helio-mcp-pack
+result:  check-helio-mcp-pack: OK (tarball holds only package.json, README.md, LICENSE and dist/**/*.js)
+
+NEGATIVE CHECK: npm run check:helio-mcp-pack:selftest -> "check-helio-mcp-pack selftest: OK". It appends each of
+  src/config.ts, .env, dist/.env, dist/config.test.js, dist/__golden__/context.js, dist/testing/harness.js,
+  dist/index.js.map, dist/contextBudgetFixture.js, dist/index.d.ts, scripts/verify.ts, e2e/sleeper-rebuild.ts,
+  tsconfig.json, package-lock.json, Dockerfile
+to the good list and asserts each is reported as rejected, and that removing any of package.json, README.md, LICENSE,
+dist/index.js is reported missing.

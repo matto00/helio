@@ -1,0 +1,24 @@
+# note: first run with h:3 stored h=5 (backend clamps markdown to its readable minimum); re-run with h:6
+# HEL-1768 move_panels seam check  base=http://localhost:10107
+user 163a54bf-4d31-43bb-99d1-db29d4b62d14 hel1768-seam-1796269041103-15f71a@example.test (throwaway)
+PASS  setup: A,B,C placed in lg
+PASS  move_panels without a version succeeds
+PASS  one PATCH sent, lg only
+PASS  A moved to y=3 keeping x/w/h
+PASS  B and C untouched
+PASS  result carries the new layoutVersion
+PASS  retry after a concurrent unnamed move succeeds
+PASS  two PATCHes (first was a real 409)
+PASS  rival's move of C survived
+PASS  A got its requested size
+PASS  named panel changed -> layout_conflict named_panel_changed
+PASS  one PATCH only, rival's A placement stored
+PASS  unknown id refused, no PATCH
+PASS  deleted id refused, no PATCH
+PASS  sized panel created with layoutVersion
+PASS  sized panel is 12x6 in lg
+PASS  A (existing) kept its placement
+seam userCleanup: removed 0 of 1 conversation folders, 0 failed
+PASS  conversation folders removed with no failure
+PASS  throwaway user deleted by exact (id, email)
+RESULT: GREEN

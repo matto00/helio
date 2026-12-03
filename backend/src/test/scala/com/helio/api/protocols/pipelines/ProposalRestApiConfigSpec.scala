@@ -115,4 +115,27 @@ class ProposalRestApiConfigSpec extends AnyWordSpec with Matchers with PipelineP
       ProposalRestApiConfig.toRestApiConfigPayload(src.restConfig.get).pagination shouldBe None
     }
   }
+
+  // HEL-597: `rateLimit` is carried like `pagination`, so a proposal- or assistant-authored root cannot silently drop it.
+  private val rateLimitJson = """{"maxRetries":2,"maxWaitSeconds":30,"retryOn503":true,"minIntervalMs":250}""".parseJson
+
+  private val rateLimitedRoot =
+    s"""{"type":"rest_api","name":"Limited","config":{"url":"https://api.example.com/items","rateLimit":$rateLimitJson}}""".parseJson
+
+  "A proposal REST root carrying rateLimit (HEL-597)" should {
+    "keep the identical rateLimit JsValue through toRestApiConfigPayload" in {
+      val src = rateLimitedRoot.convertTo[PipelineProposalSource]
+      ProposalRestApiConfig.toRestApiConfigPayload(src.restConfig.get).rateLimit shouldBe Some(rateLimitJson)
+    }
+
+    "keep rateLimit when the proposal source is re-serialised" in {
+      val again = rateLimitedRoot.convertTo[PipelineProposalSource].toJson
+      again.asJsObject.fields("config").asJsObject.fields.get("rateLimit") shouldBe Some(rateLimitJson)
+    }
+
+    "carry no rateLimit key when none was sent" in {
+      val src = """{"type":"rest_api","config":{"url":"https://api.example.com/items"}}""".parseJson.convertTo[PipelineProposalSource]
+      ProposalRestApiConfig.toRestApiConfigPayload(src.restConfig.get).rateLimit shouldBe None
+    }
+  }
 }

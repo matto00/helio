@@ -167,8 +167,9 @@ Output on a dashboard.
 | Run pipeline                | `POST /api/pipelines/:id/run` (synchronous)                                  | `run_pipeline`                                                           |
 | External trigger            | `POST /api/hooks/run` (HEL-369; scoped-or-unscoped PAT)                      | — (external scheduler, not MCP)                                          |
 | Create dashboard            | `POST /api/dashboards`                                                       | `create_dashboard`                                                       |
-| Place Output(s)             | `POST /api/panels/batch` (+ best-effort auto-layout follow-up)               | `place_outputs`                                                          |
-| Create content panel        | `POST /api/panels` (text/markdown/image/divider — no data binding)           | `create_content_panel`                                                   |
+| Update dashboard            | `PATCH /api/dashboards/:id` (`name`, `appearance`; layout has its own tools) | `update_dashboard` (read back via `get_dashboard`)                       |
+| Place Output(s)             | `POST /api/panels/batch` (per-item `appearance`; + auto-layout follow-up)    | `place_outputs`                                                          |
+| Create content/form panel   | `POST /api/panels` (text/markdown/image/divider; `form` is source-bound)     | `create_content_panel`                                                   |
 | Panel appearance            | `PATCH /api/panels/:id`                                                      | `update_panel_appearance`                                                |
 
 Three endpoints named in the original design do not exist on `main`; the tools
@@ -190,7 +191,7 @@ absent, verified by an exact-tool-name-set test
 
 | Old tool                                                                            | Status / replacement                                                                                                                                                                                   |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `create_panel` / `create_panels`                                                    | → `place_outputs` (data panels) / `create_content_panel` (text/markdown/image/divider)                                                                                                                 |
+| `create_panel` / `create_panels`                                                    | → `place_outputs` (data panels) / `create_content_panel` (text/markdown/image/divider/form)                                                                                                            |
 | `bind_panel`                                                                        | → `place_outputs` (a panel is created ALREADY bound to an Output; there is no separate bind step)                                                                                                      |
 | `create_bound_panel`                                                                | removed outright — its backend route (`POST /api/panels/bound`) no longer exists                                                                                                                       |
 | `get_panel_capabilities`                                                            | → `get_output_capabilities(pipelineId, stepId?)`                                                                                                                                                       |
@@ -240,12 +241,12 @@ a sibling lane when its `stepId` already has children. `run_pipeline` returns
 ### MCP server (`helio-mcp/`)
 
 ```bash
-cd helio-mcp && npm install && npm run build
-HELIO_PAT=helio_pat_… node dist/index.js     # MCP over stdio
+HELIO_PAT=helio_pat_… npx -y helio-mcp     # MCP over stdio, against production
 ```
 
-Wire it into an MCP client with `command: node`, `args: [dist/index.js]`, and
-`HELIO_PAT` in `env`. See `helio-mcp/README.md` for the full tool catalog.
+Wire it into an MCP client with `command: npx`, `args: ["-y", "helio-mcp"]`, and
+`HELIO_PAT` in `env` (local backend: also `HELIO_API_BASE_URL=http://localhost:8080`).
+Tool catalog: `helio-mcp/README.md`; npm details: `docs/helio-mcp-npm.md`.
 
 ### Shell scripts (`scripts/agent/`)
 

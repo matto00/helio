@@ -81,7 +81,8 @@ export interface AnalyzeWarning {
     | "join-column-renamed"
     | "numeric-op-on-text-field"
     | "text-function-on-numeric-field"
-    | "literal-type-mismatch";
+    | "literal-type-mismatch"
+    | "invalid-filter-config";
   message: string;
 }
 

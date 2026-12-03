@@ -17,9 +17,8 @@ of the root Helio npm workspace.
 ## Prerequisites
 
 - Node.js ≥ 20 (uses the built-in `fetch`).
-- A running Helio backend (default `http://localhost:8080`).
-- A Personal Access Token (PAT). PATs are the durable agent credential added in
-  HEL-148 Phase 1.
+- A Helio account: the default API is production (`https://api.helioapp.dev`).
+- A Personal Access Token (PAT), the durable agent credential (HEL-148 Phase 1).
 
 ## Creating a PAT
 
@@ -40,11 +39,13 @@ curl -s -X POST http://localhost:8080/api/tokens \
 
 ## Configuration
 
-| Env var                     | Required | Default                 | Notes                                                                                                                 |
-| --------------------------- | -------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `HELIO_PAT`                 | yes      | —                       | `helio_pat_…`; server fails fast if unset or malformed                                                                |
-| `HELIO_API_BASE_URL`        | no       | `http://localhost:8080` | Base URL of a running backend                                                                                         |
-| `HELIO_API_TIMEOUT_SECONDS` | no       | `30`                    | Per-request time limit, integer 1 to 300; six long calls use at least 120 (see [Request timeouts](#request-timeouts)) |
+| Env var                                  | Required | Default                    | Notes                                                                                                                 |
+| ---------------------------------------- | -------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `HELIO_PAT`                              | yes      | —                          | `helio_pat_…`; server fails fast if unset or malformed                                                                |
+| `HELIO_API_BASE_URL`                     | no       | `https://api.helioapp.dev` | Base URL of the backend; set `http://localhost:8080` for a local one                                                  |
+| `HELIO_API_TIMEOUT_SECONDS`              | no       | `30`                       | Per-request time limit, integer 1 to 300; six long calls use at least 120 (see [Request timeouts](#request-timeouts)) |
+| `HELIO_MCP_READ_RESPONSE_CAP_CHARS`      | no       | `25000`                    | Cap on a bounded read tool's text, positive integer (see "Bounded reads")                                             |
+| `WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES` | no       | context's own limit        | Overrides the workspace context's default size budget                                                                 |
 
 `HELIO_API_BASE_URL` must be an absolute `http(s)` URL with no query, no fragment and no userinfo (a user name or password before `@`, not even an empty `@`); otherwise the server refuses to start, naming the variable and never its value. Put the secret in `HELIO_PAT`, not in the URL.
 
@@ -68,15 +69,14 @@ Notes:
 - A client timeout does not cancel work the backend already started. A timed-out `run_pipeline` may still finish and write its rows and update the pipeline's last run. A timed-out CSV upload may still create the source, so list data sources before retrying to avoid a duplicate. A timed-out `apply_pipeline_proposal` or `apply_combined_proposal` may still create the pipeline (and its sources and dashboard) and run it, so list pipelines before retrying to avoid a duplicate.
 - Your MCP client has its own per-request timeout (the MCP SDK default is 60 s), which may be shorter than either limit above and cancel the call first.
 
-## Build & run
+## Run
 
 ```bash
-npm install
-npm run build         # → dist/
-HELIO_PAT=helio_pat_… npm start   # serves MCP over stdio
+HELIO_PAT=helio_pat_… npx -y helio-mcp   # MCP over stdio, against production
 ```
 
-For development without a build step: `HELIO_PAT=helio_pat_… npm run dev`.
+From a clone: `npm install && npm run build`, then `HELIO_API_BASE_URL=http://localhost:8080 npm start`
+(without it, production). Versioning and the hosted connector: [docs/helio-mcp-npm.md](../docs/helio-mcp-npm.md).
 
 ### Wiring into an MCP client
 
@@ -86,16 +86,16 @@ The server speaks MCP over **stdio**. Example client config:
 {
   "mcpServers": {
     "helio": {
-      "command": "node",
-      "args": ["/absolute/path/to/helio-mcp/dist/index.js"],
-      "env": { "HELIO_PAT": "helio_pat_…", "HELIO_API_BASE_URL": "http://localhost:8080" }
+      "command": "npx",
+      "args": ["-y", "helio-mcp"],
+      "env": { "HELIO_PAT": "helio_pat_…" }
     }
   }
 }
 ```
 
-All diagnostic logging goes to **stderr**; stdout carries only the JSON-RPC
-protocol stream.
+Local backend from a clone: `command: node`, `args: [/absolute/path/to/helio-mcp/dist/index.js]` and
+`HELIO_API_BASE_URL=http://localhost:8080` in `env`. Diagnostics go to **stderr**; stdout is JSON-RPC only.
 
 ## HTTP mode: a claude.ai custom connector (HEL-1709)
 
@@ -201,12 +201,13 @@ for large-body slots): a normal `tools/list` must never return `429`.
 | ----------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list_dashboards`       | `GET /api/dashboards`                                             | Paginated dashboard list                                                                                                                                                                                                                 |
 | `get_dashboard`         | `GET /api/dashboards` + `GET /api/dashboards/:id/export`          | One dashboard **with its panels** (composed — see below)                                                                                                                                                                                 |
-| `list_data_sources`     | `GET /api/data-sources`                                           | Data sources (csv/rest_api/sql/static)                                                                                                                                                                                                   |
+| `list_data_sources`     | `GET /api/data-sources`                                           | Data sources (csv/rest_api/sql/static); paged (default 7) and capped, `lean` mode (**HEL-1765**)                                                                                                                                         |
 | `list_source_objects`   | `GET /api/data-sources/:id/preview` or `/api/sources/:id/preview` | Inspect a source's shape (composed — see below)                                                                                                                                                                                          |
-| `list_pipelines`        | `GET /api/pipelines`                                              | Pipeline summaries                                                                                                                                                                                                                       |
+| `list_pipelines`        | `GET /api/pipelines`                                              | Pipeline summaries in a paged envelope (default 12), `lean` mode (**HEL-1765**)                                                                                                                                                          |
 | `get_pipeline`          | `GET /api/pipelines/:id` + `GET /api/pipelines/:id/steps`         | One pipeline **with its steps** (composed)                                                                                                                                                                                               |
 | `analyze_pipeline`      | `GET /api/pipelines/:id/analyze`                                  | Source schema + per-step input/output schema                                                                                                                                                                                             |
 | `list_pipeline_shapes`  | `GET /api/pipeline-shapes`                                        | Smart pipeline shape catalog (id/label/description/paramsSchema/outputContract, **HEL-400**)                                                                                                                                             |
+| `describe_step_type`    | _(none; read-only lookup)_                                        | One step type's full config contract (keys, allowed values, example), pinned to the backend's authorable types and the filter engine's operators (**HEL-1766**)                                                                          |
 | `get_workspace_context` | fan-out (see below)                                               | One compact snapshot of the whole workspace (**HEL-222**), now including `pipelineShapes` (**HEL-400**), source `inferredSchema`, and pipeline `outputs[]` (kind/schema/placements) instead of an implicit output DataType (**HEL-907**) |
 
 The Output/pipeline/placement tool families (`add_output`/`update_output`/`delete_output`/`list_outputs`/`get_output_rows`/`preview_outputs`/`get_output_capabilities`, `add_outputs_from_shape`, `place_outputs`/`create_content_panel`) added by HEL-906/HEL-907 are not yet documented in this catalog table — a known gap, flagged rather than silently left stale; see `src/tools/outputs.ts`/`src/tools/pipelines.ts`/`src/tools/placements.ts` for their descriptions in the meantime.
@@ -332,6 +333,25 @@ Every dashboard an agent reads (`list_dashboards`, `get_dashboard`) and every la
   `failure: "This dashboard's layout was changed elsewhere; the layout was not saved."` (no dashboard in the body).
   Match on that `failure`, re-read with `get_dashboard`, rebuild the layout patch, and resubmit with the new version.
 
+### Moving panels without the full layout (HEL-1768)
+
+- `move_panels` changes only the `x`/`y`/`w`/`h` you name for the panels you name, for one breakpoint (`items`,
+  default `lg`) or several (`layouts`). Every other panel keeps its stored placement and unnamed breakpoints are not
+  sent (the backend may still strip placements of panels that no longer exist). No `layoutVersion` or panel list is
+  needed: the tool reads the live layout and writes against its version. A panel absent from a named breakpoint needs
+  all four fields; every named id must be a live panel of the dashboard (else an error, nothing written).
+- If another writer changes the layout meanwhile, the tool re-applies only your named changes to the new layout and
+  retries, at most 3 writes. If a panel you named was changed by someone else, or the attempts run out, it returns
+  an `{error: "layout_conflict"}` result with `reason` (`named_panel_changed`, `attempts_exhausted` or
+  `version_mismatch`), `attempts`, `currentLayoutVersion`, `dashboard` and `nextStep`; re-plan and call `move_panels` again. An optional
+  `expectedLayoutVersion` makes the call strict: one attempt, no retry.
+- The server validates geometry. Because the whole named breakpoint is rewritten, an existing overlap between other
+  panels in it also fails (400) and names them. `get_dashboard` finds the dashboard in the first 200 listed, as
+  elsewhere.
+- `create_content_panel` accepts optional `w`/`h` (12-column units; the other defaults to 4) and sizes the new panel
+  through `auto_layout_dashboard`; the result carries the resulting `layoutVersion`. Without them the panel lands at
+  the bottom at the default size. Use `auto_layout_dashboard` to arrange several panels at once.
+
 Plus one **resource**: `helio://workspace/context` — the same payload as
 `get_workspace_context`, so an MCP client can attach it as ambient context.
 
@@ -374,6 +394,29 @@ entirely):
 pipeline's `outputs` is then `[]` and `outputsError` carries the failure message, so an agent can tell "fetch failed"
 from "no Outputs". A failure of the core fetches (sources, dashboards, pipelines, shapes) still fails the call with
 an `isError` rate-limit result.
+
+### Bounded reads (HEL-1765)
+
+`get_workspace_context`, the `helio://workspace/context` resource, `list_data_sources`, `list_pipelines` and
+`get_dataset_rows` never return text longer than **25,000 characters** (`HELIO_MCP_READ_RESPONSE_CAP_CHARS`, a positive
+integer; `WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES` still overrides the context's own limit). A page that would exceed it
+is shortened by whole entities, never by cutting text, and says so in a `page` marker: `returned`, `total`,
+`stoppedBy` (`end` | `limit` | `cap`) and, while more remain, `next` holding the exact arguments of the next call. Only
+two cases exceed the cap, both flagged: one entity that alone is larger (`oversizedEntity: true`), and a context whose
+non-paged sections (agent context, dashboards, shapes, connectors) alone exceed it
+(`truncation.structuralFloorExceedsBudget`).
+
+| Tool                               | Default page              | Paging arguments                                                                   | `lean` item                       |
+| ---------------------------------- | ------------------------- | ---------------------------------------------------------------------------------- | --------------------------------- |
+| `list_data_sources`                | 7 (was the server's 200)  | `limit`, `offset`, `tag`                                                           | `{id, name, type, tag?}`          |
+| `list_pipelines`                   | 12 (was every pipeline)   | `limit`, `offset`, `tag`                                                           | `{id, name, tag?, lastRunStatus}` |
+| `get_dataset_rows`                 | 50 (was the server's 200) | `limit`, `cursor` (a cap-shortened page's `nextCursor` resumes after its last row) | n/a                               |
+| `get_workspace_context` / resource | cap-fitted                | `dataSourceOffset`, `pipelineOffset`, `concise`                                    | n/a                               |
+
+`list_pipelines` now returns an envelope `{items, total, offset, limit, page}` instead of a bare array. The context
+adds data sources first, then pipelines, so a full-mode first page of a large workspace may hold no pipelines: follow
+`truncation.page.next` or pass `concise: true`. Sources beyond the context's own 200-source fetch are reported in
+`paginationTruncatedResources` and read with `list_data_sources` at `offset: 200`.
 
 It is a **client-side fan-out** over existing endpoints, bounded (**HEL-1619**, **HEL-1625**). Call budget, for `P` pipelines,
 `Op` Outputs that have at least one panel and `D` distinct dashboards hosting those panels:

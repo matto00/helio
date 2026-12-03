@@ -1,0 +1,5 @@
+[info] - should be accepted on write *** FAILED ***
+[info] - should keep a row that satisfies it *** FAILED ***
+[info] - should be rejected naming conditions[i].operator, the token and the supported operators *** FAILED ***
+[info] Tests: succeeded 39, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***

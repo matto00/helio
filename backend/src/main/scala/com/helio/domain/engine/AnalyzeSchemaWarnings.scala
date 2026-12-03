@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.engine.PipelineAnalyzeService.{AnalyzedStep, NodeStepInput}
 import com.helio.domain.steps.{
-  AggregateConfig, CastConfig, CastStep, ComputeConfig, DateBucketConfig, DedupeConfig, FillNullConfig, FilterConfig, GroupByConfig, JoinColumnNaming, JoinConfig,
+  AggregateConfig, CastConfig, CastStep, ComputeConfig, DateBucketConfig, DedupeConfig, FillNullConfig, FilterConfig, FilterConfigProblems, FilterStep, GroupByConfig, JoinColumnNaming, JoinConfig,
   LookupConfig, RenameConfig, SelectConfig, SortConfig, StringOpsConfig, WindowConfig, WindowStep
 }
 
@@ -39,6 +39,9 @@ object AnalyzeSchemaWarnings {
   val FieldNotInInputSchema: String = "field-not-in-input-schema"
   val JoinKeyTypeMismatch: String   = "join-key-type-mismatch"
   val JoinColumnRenamed: String     = "join-column-renamed"
+  /** HEL-1766: a `filter` config the write surfaces now reject (unknown operator, wrong shape). Non-blocking: a stored one
+   *  keeps loading and running exactly as before; the empty `{combinator, conditions: []}` default is never reported. */
+  val InvalidFilterConfig: String   = "invalid-filter-config"
   val NumericOpOnTextField: String       = ComputeTypeWarnings.NumericOpOnTextField
   val TextFunctionOnNumericField: String = ComputeTypeWarnings.TextFunctionOnNumericField
   val LiteralTypeMismatch: String        = ComputeTypeWarnings.LiteralTypeMismatch
@@ -161,6 +164,7 @@ object AnalyzeSchemaWarnings {
           }
         }
 
+        if (step.op == FilterStep.Kind) FilterConfigProblems.problem(step.config).foreach(msg => out += a.position -> Warning(step.id, InvalidFilterConfig, msg))
         if (step.op == "join") joinWarnings(step, a, in, sec).foreach(w => out += a.position -> w)
         if (step.op == "lookup") {
           lookupKeyWarnings(step, a, in, sec).foreach(w => out += a.position -> w)

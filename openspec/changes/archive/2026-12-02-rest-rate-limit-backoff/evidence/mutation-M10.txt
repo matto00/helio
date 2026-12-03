@@ -1,0 +1,9 @@
+# Mutation M10: in helio-mcp/src/helioApi.ts
+# replaced:         rateLimit: input.rateLimit,
+
+# with:     
+# specs: x
+    ✕ the create_rest_data_source tool handler sends rateLimit in the POST /api/sources body (22 ms)
+    ✕ HelioApi.createRestDataSource sends rateLimit (5 ms)
+    ✕ an inline rest_api pipeline root sends rateLimit (5 ms)
+Tests:       3 failed, 14 passed, 17 total

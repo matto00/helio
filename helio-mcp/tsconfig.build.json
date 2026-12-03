@@ -2,5 +2,13 @@
   "extends": "./tsconfig.json",
   "compilerOptions": { "types": ["node"] },
   "include": ["src/**/*.ts"],
-  "exclude": ["dist", "node_modules", "src/**/*.test.ts", "src/testing/**", "src/**/__golden__/**"]
+  "exclude": [
+    "dist",
+    "node_modules",
+    "src/**/*.test.ts",
+    "src/testing/**",
+    "src/**/__golden__/**",
+    "src/contextBudgetFixture.ts",
+    "src/contextBudgetFixtureData.ts"
+  ]
 }

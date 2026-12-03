@@ -1,0 +1,230 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/placementsHandlers.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/tools/placementsHandlers.test.ts[0m:[93m189[0m:[93m27[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'appearance' does not exist in type 'PlaceOutputsItem'.
+
+    [7m189[0m         { outputId: "o1", appearance: { chart: { legend: { show: false, position: "top" } } } },
+    [7m   [0m [91m                          ~~~~~~~~~~[0m
+    [96mhelio-mcp/src/tools/placementsHandlers.test.ts[0m:[93m207[0m:[93m58[0m - [91merror[0m[90m TS2322: [0mType '"form"' is not assignable to type '"markdown" | "text" | "image" | "divider"'.
+
+    [7m207[0m       createContentPanelHandler(api, { dashboardId: "d", type: "form", config: {} }),
+    [7m   [0m [91m                                                         ~~~~[0m
+
+      [96mhelio-mcp/src/tools/placementsHandlers.ts[0m:[93m89[0m:[93m5[0m
+        [7m89[0m     type: "text" | "markdown" | "image" | "divider";
+        [7m  [0m [96m    ~~~~[0m
+        The expected type comes from property 'type' which is declared here on type '{ dashboardId: string; title?: string | undefined; type: "markdown" | "text" | "image" | "divider"; config?: Record<string, unknown> | undefined; appearance?: Record<string, unknown> | undefined; }'
+
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/helioApi.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/helioApi.test.ts[0m:[93m109[0m:[93m41[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; }' is not assignable to parameter of type 'string'.
+
+    [7m109[0m     await api.updateDashboard("dash-1", { name: "New Name" });
+    [7m   [0m [91m                                        ~~~~~~~~~~~~~~~~~~~~[0m
+
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/scheduleTools.test.ts
+  ● description contracts (standing requirement 4 — wording is behaviour) › update_dashboard names exactly the fields it accepts, the replace semantics and the return shape
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "dashboardId"
+    Received string:    "Rename an existing dashboard (PATCH /api/dashboards/:id). Name-only — this tool does not accept `appearance` or `layout`; layout has its own dedicated tools (update_dashboard_layout, auto_layout_dashboard). The dashboard's id is unchanged by a rename, so any saved link built from the id keeps resolving. Returns the updated dashboard."
+
+      215 |     const d = UPDATE_DASHBOARD_DESCRIPTION;
+      216 |     for (const field of ["dashboardId", "name", "appearance", "background", "gridBackground"]) {
+    > 217 |       expect(d).toContain(field);
+          |                 ^
+      218 |     }
+      219 |     // Replace semantics: both keys required, an omitted one would reset to transparent.
+      220 |     expect(d).toMatch(/REPLACES/);
+
+      at Object.<anonymous> (helio-mcp/src/tools/scheduleTools.test.ts:217:17)
+
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/scheduleTools.handlers.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/tools/scheduleTools.handlers.test.ts[0m:[93m185[0m:[93m26[0m - [91merror[0m[90m TS2554: [0mExpected 3 arguments, but got 2.
+
+    [7m185[0m     const result = await updateDashboardHandler(api, { dashboardId: "dash-1", name: "Renamed" });
+    [7m   [0m [91m                         ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96mhelio-mcp/src/tools/scheduleTools.ts[0m:[93m114[0m:[93m3[0m
+        [7m114[0m   name: string,
+        [7m   [0m [96m  ~~~~~~~~~~~~[0m
+        An argument for 'name' was not provided.
+    [96mhelio-mcp/src/tools/scheduleTools.handlers.test.ts[0m:[93m199[0m:[93m11[0m - [91merror[0m[90m TS2554: [0mExpected 3 arguments, but got 2.
+
+    [7m199[0m     await updateDashboardHandler(api, { dashboardId: "dash-1", appearance });
+    [7m   [0m [91m          ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96mhelio-mcp/src/tools/scheduleTools.ts[0m:[93m114[0m:[93m3[0m
+        [7m114[0m   name: string,
+        [7m   [0m [96m  ~~~~~~~~~~~~[0m
+        An argument for 'name' was not provided.
+    [96mhelio-mcp/src/tools/scheduleTools.handlers.test.ts[0m:[93m205[0m:[93m18[0m - [91merror[0m[90m TS2554: [0mExpected 3 arguments, but got 2.
+
+    [7m205[0m     await expect(updateDashboardHandler(api, { dashboardId: "dash-1" })).rejects.toThrow(
+    [7m   [0m [91m                 ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96mhelio-mcp/src/tools/scheduleTools.ts[0m:[93m114[0m:[93m3[0m
+        [7m114[0m   name: string,
+        [7m   [0m [96m  ~~~~~~~~~~~~[0m
+        An argument for 'name' was not provided.
+    [96mhelio-mcp/src/tools/scheduleTools.handlers.test.ts[0m:[93m213[0m:[93m7[0m - [91merror[0m[90m TS2554: [0mExpected 3 arguments, but got 2.
+
+    [7m213[0m       updateDashboardHandler(api, {
+    [7m   [0m [91m      ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+      [96mhelio-mcp/src/tools/scheduleTools.ts[0m:[93m114[0m:[93m3[0m
+        [7m114[0m   name: string,
+        [7m   [0m [96m  ~~~~~~~~~~~~[0m
+        An argument for 'name' was not provided.
+
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/helioApi.placementsAppearance.test.ts
+  ● Test suite failed to run
+
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m39[0m:[93m57[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'appearance' does not exist in type '{ outputId: string; title?: string | undefined; }'.
+
+    [7m39[0m     await api.placeOutputs("dash-1", [{ outputId: "o1", appearance: { background: "#fff" } }]);
+    [7m  [0m [91m                                                        ~~~~~~~~~~[0m
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m48[0m:[93m25[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'appearance' does not exist in type '{ outputId: string; title?: string | undefined; }'.
+
+    [7m48[0m       { outputId: "o1", appearance: { background: "#fff", chart: { legend } } },
+    [7m  [0m [91m                        ~~~~~~~~~~[0m
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m61[0m:[93m25[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'appearance' does not exist in type '{ outputId: string; title?: string | undefined; }'.
+
+    [7m61[0m       { outputId: "o1", appearance: { chart: { chartType: "bar" } } },
+    [7m  [0m [91m                        ~~~~~~~~~~[0m
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m70[0m:[93m25[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'appearance' does not exist in type '{ outputId: string; title?: string | undefined; }'.
+
+    [7m70[0m       { outputId: "o1", appearance: { chart: { legend: null, chartType: null, tooltip: null } } },
+    [7m  [0m [91m                        ~~~~~~~~~~[0m
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m81[0m:[93m55[0m - [91merror[0m[90m TS2322: [0mType '"form"' is not assignable to type '"text" | "markdown" | "image" | "divider"'.
+
+    [7m81[0m     await api.createContentPanel({ dashboardId: "d1", type: "form", title: "F", config });
+    [7m  [0m [91m                                                      ~~~~[0m
+
+      [96mhelio-mcp/src/helioApi/panels.ts[0m:[93m139[0m:[93m5[0m
+        [7m139[0m     type: "text" | "markdown" | "image" | "divider";
+        [7m   [0m [96m    ~~~~[0m
+        The expected type comes from property 'type' which is declared here on type '{ dashboardId: string; title?: string | undefined; type: "text" | "markdown" | "image" | "divider"; config?: Record<string, unknown> | undefined; appearance?: Record<string, unknown> | undefined; }'
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m92[0m:[93m41[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; }' is not assignable to parameter of type 'string'.
+
+    [7m92[0m     await api.updateDashboard("dash-1", { name: "N" });
+    [7m  [0m [91m                                        ~~~~~~~~~~~~~[0m
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m98[0m:[93m41[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ appearance: { background: string; gridBackground: string; }; }' is not assignable to parameter of type 'string'.
+
+    [7m98[0m     await api.updateDashboard("dash-1", { appearance });
+    [7m  [0m [91m                                        ~~~~~~~~~~~~~~[0m
+    [96mhelio-mcp/src/helioApi.placementsAppearance.test.ts[0m:[93m105[0m:[93m41[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ name: string; appearance: { background: string; gridBackground: string; }; }' is not assignable to parameter of type 'string'.
+
+    [7m105[0m     await api.updateDashboard("dash-1", { name: "N", appearance });
+    [7m   [0m [91m                                        ~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+PASS helio-mcp/src/tools/chartTypeDescriptions.test.ts
+FAIL helio-mcp/src/tools/placementsDescriptions.test.ts
+  ● place_outputs description (HEL-1312) › documents the per-item appearance and that it never sets chartType
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /`appearance`/
+    Received string:  "Create a placement panel for each of one or more Outputs on ONE dashboard, in a single all-or-nothing call (POST /api/panels/batch) — replaces create_panel/create_panels/bind_panel/create_bound_panel for the data-bound case. Each item's `outputId` MUST be a real, existing Output id (create it first with create_pipeline's outputs[], add_output, or add_outputs_from_shape) — a placement carries ONLY `config.outputId`; there is no fieldMapping/aggregation on a panel anymore, that all lives on the Output itself (update_output to change it). A placement also stores no chart type, so a chart renders with the chart type resolved as: the panel's own appearance.chart.chartType if set, else the Output's config.chartType, else line. Change it for every placement with update_output (config.chartType), or for one panel with update_panel_appearance ({chart: {chartType}}). Optional per-item `w`/`h` (12-column grid units) position that item via a follow-up auto_layout_dashboard call — omit both on an item to leave it at its auto/default position; if only one of w/h is given the other defaults to 4. Returns every created panel, with ids, in the same order supplied."
+
+      32 |
+      33 |   it("documents the per-item appearance and that it never sets chartType", () => {
+    > 34 |     expect(description).toMatch(/`appearance`/);
+         |                         ^
+      35 |     expect(description).toMatch(/update_panel_appearance/);
+      36 |     expect(description).toMatch(/never sets? (a )?chartType|no chartType unless/i);
+      37 |   });
+
+      at Object.<anonymous> (helio-mcp/src/tools/placementsDescriptions.test.ts:34:25)
+
+  ● create_content_panel description (HEL-1312) › accepts form in the type enum
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "form"
+    Received array: ["text", "markdown", "image", "divider"]
+
+      50 |
+      51 |   it("accepts form in the type enum", () => {
+    > 52 |     expect(typeValues).toContain("form");
+         |                        ^
+      53 |   });
+      54 |
+      55 |   it("no longer says content panels have no data binding", () => {
+
+      at Object.<anonymous> (helio-mcp/src/tools/placementsDescriptions.test.ts:52:24)
+
+  ● create_content_panel description (HEL-1312) › no longer says content panels have no data binding
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /no data binding/i
+    Received string:      "Create ONE panel with no data binding — text/markdown/image/divider only (use place_outputs for a data-bound panel instead). config by type:
+    • text/markdown — `content` (literal/static text). In markdown `content`, reference an uploaded image with the `helio://uploads/image/<id>` scheme (get <id> from upload_image).
+    • image — `imageUrl` (use an uploaded image's served `url`, or its `helio://uploads/image/<id>` ref), optional `imageFit` (contain|cover|fill), and optional `caption` (static string) rendered as a strip beneath the image; omit it for no caption.
+    • divider — optional `orientation` (horizontal|vertical, default horizontal), `weight`, `color`.
+    `appearance` is an optional passthrough (same shape as update_panel_appearance) — background/color/transparency; its `chart` sub-object has no meaningful effect on a content panel (there is no chart-shaped kind to decorate here). Returns the created panel."
+
+      54 |
+      55 |   it("no longer says content panels have no data binding", () => {
+    > 56 |     expect(description).not.toMatch(/no data binding/i);
+         |                             ^
+      57 |     expect(description).not.toMatch(/text\/markdown\/image\/divider only/);
+      58 |   });
+      59 |
+
+      at Object.<anonymous> (helio-mcp/src/tools/placementsDescriptions.test.ts:56:29)
+
+  ● create_content_panel description (HEL-1312) › documents the form wire: config.dataSourceId, fields, submit, never a top-level dataSourceId
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "config.dataSourceId"
+    Received string:    "Create ONE panel with no data binding — text/markdown/image/divider only (use place_outputs for a data-bound panel instead). config by type:
+    • text/markdown — `content` (literal/static text). In markdown `content`, reference an uploaded image with the `helio://uploads/image/<id>` scheme (get <id> from upload_image).
+    • image — `imageUrl` (use an uploaded image's served `url`, or its `helio://uploads/image/<id>` ref), optional `imageFit` (contain|cover|fill), and optional `caption` (static string) rendered as a strip beneath the image; omit it for no caption.
+    • divider — optional `orientation` (horizontal|vertical, default horizontal), `weight`, `color`.
+    `appearance` is an optional passthrough (same shape as update_panel_appearance) — background/color/transparency; its `chart` sub-object has no meaningful effect on a content panel (there is no chart-shaped kind to decorate here). Returns the created panel."
+
+      59 |
+      60 |   it("documents the form wire: config.dataSourceId, fields, submit, never a top-level dataSourceId", () => {
+    > 61 |     expect(description).toContain("config.dataSourceId");
+         |                         ^
+      62 |     expect(description).toMatch(/fields/);
+      63 |     expect(description).toMatch(/submit/);
+      64 |     expect(description).toMatch(/writeMode/);
+
+      at Object.<anonymous> (helio-mcp/src/tools/placementsDescriptions.test.ts:61:25)
+
+Test Suites: 6 failed, 1 passed, 7 total
+Tests:       5 failed, 20 passed, 25 total
+Snapshots:   0 total
+Time:        5.45 s
+Ran all test suites matching helio-mcp/src/helioApi.placementsAppearance|helio-mcp/src/tools/placementsHandlers|helio-mcp/src/tools/placementsDescriptions|helio-mcp/src/tools/scheduleTools|helio-mcp/src/helioApi.test|helio-mcp/src/tools/chartTypeDescriptions.

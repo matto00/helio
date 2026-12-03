@@ -2,12 +2,11 @@ package com.helio.api.protocols.sources
 
 import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
-import com.helio.api.protocols.pipelines.{CostReasonResponse, PipelineAnalyzeProtocol}
-import com.helio.domain.connectors.RestPagination
+import com.helio.api.protocols.pipelines.PipelineAnalyzeProtocol
+import com.helio.domain.connectors.{RestPagination, RestRateLimit}
 import com.helio.domain.model._
 import com.helio.domain.engine.SchemaField
 import com.helio.services.auth.{HasSecrets, SecretField, SecretRedaction}
-import com.helio.services.pipelines.EvaluatedPipeline
 import com.helio.services.sources.{RowListResult, RowMutationResult, RowWriteResult}
 import spray.json._
 
@@ -220,7 +219,9 @@ final case class RestApiConfigPayload(
     // secret fields); never put a credential here, it belongs on the Connector.
     parameters: Option[Map[String, String]] = None,
     // HEL-1013: the raw paging config, validated by `RestApiConfigPayload.toDomain` / `validatePagination`.
-    pagination: Option[JsValue] = None
+    pagination: Option[JsValue] = None,
+    // HEL-597: the raw rate-limit config, validated by `RestApiConfigPayload.toDomain` / `validateRateLimit`.
+    rateLimit: Option[JsValue] = None
 )
 
 final case class TextSourceConfigPayload(path: String, sourceUrl: Option[String])
@@ -298,30 +299,6 @@ final case class RowWriteRequest(rows: Vector[Vector[JsValue]])
 /** One affected row's `id`/`seq`/`updatedAt` -- `updatedAt` is per-ROW (not just the source's),
  *  since HEL-1078's precondition binds to the ROW's `updated_at` (design.md D6). */
 final case class RowWriteRowResponse(id: String, seq: Long, updatedAt: String)
-
-/** HEL-1096 (design.md D1): one downstream pipeline this write denied auto-run for, that the
- *  writing user has at least a viewer grant on -- an invisible denial never reaches this type at
- *  all (`AutoRunTriggerService.handleDenied` drops it before it's returned). `reasons` reuses the
- *  SAME `CostReasonResponse` wire shape `costVerdict.reasons` already carries on the analyze
- *  response (`pipeline-analyze-api`), so the frontend's deny-copy mapping (design.md D6) has one
- *  shape to key off regardless of which surface it's rendering. `canRun` mirrors
- *  `POST /api/pipelines/:id/run`'s own owner-or-editor-grantee check. */
-final case class DeniedPipelineResponse(
-    pipelineId: String,
-    name: String,
-    reasons: Vector[CostReasonResponse],
-    canRun: Boolean
-)
-
-object DeniedPipelineResponse {
-  def fromDomain(d: EvaluatedPipeline.Denied): DeniedPipelineResponse =
-    DeniedPipelineResponse(
-      pipelineId = d.pipelineId.value,
-      name       = d.name,
-      reasons    = d.reasons.map(r => CostReasonResponse(r.code, r.detail, r.stepId)),
-      canRun     = d.canRun
-    )
-}
 
 /** Response body for both row-write routes: the affected rows (append: newly appended only;
  *  replace: the full new set) plus the source's resulting `updatedAt`. `deniedPipelines`
@@ -582,6 +559,17 @@ object RestApiConfigPayload {
       case Some(json)          => RestPagination.parse(json).map(Some(_))
     }
 
+  /** HEL-597: a present `rateLimit` must parse; also called for infer/test requests, which never retry or throttle. */
+  def validateRateLimit(p: RestApiConfigPayload): Either[String, Option[RestRateLimit]] =
+    p.rateLimit match {
+      case None | Some(JsNull) => Right(None)
+      case Some(json)          => RestRateLimit.parse(json).map(Some(_))
+    }
+
+  /** Both optional read-tuning configs of a REST source, validated together (pagination first). */
+  def validateTuning(p: RestApiConfigPayload): Either[String, (Option[RestPagination], Option[RestRateLimit])] =
+    validatePagination(p).flatMap(pagination => validateRateLimit(p).map(pagination -> _))
+
   def toDomain(p: RestApiConfigPayload): Either[String, RestApiConfig] =
     if (p.auth.isDefined)
       Left("auth is not accepted on a REST source — auth lives on the referenced Connector")
@@ -595,7 +583,7 @@ object RestApiConfigPayload {
           if (cid.isEmpty || ReservedConnectorIds.contains(cid))
             Left("Connector not found")
           else
-            validatePagination(p).map(pagination =>
+            validatePagination(p).flatMap(pagination => validateRateLimit(p).map(rateLimit =>
               RestApiConfig(
                 connectorId = cid,
                 endpoint    = p.endpoint.getOrElse(""),
@@ -606,9 +594,10 @@ object RestApiConfigPayload {
                 bodyContentType = p.bodyContentType,
                 rootSelector    = p.rootSelector,
                 parameters      = p.parameters.getOrElse(Map.empty),
-                pagination      = pagination
+                pagination      = pagination,
+                rateLimit       = rateLimit
               )
-            )
+            ))
       }
 
   def fromDomain(c: RestApiConfig): RestApiConfigPayload =
@@ -624,7 +613,8 @@ object RestApiConfigPayload {
       rootSelector    = c.rootSelector,
       auth            = None,
       parameters      = if (c.parameters.isEmpty) None else Some(c.parameters),
-      pagination      = c.pagination.map(RestPagination.toJson)
+      pagination      = c.pagination.map(RestPagination.toJson),
+      rateLimit       = c.rateLimit.map(RestRateLimit.toJson)
     )
 
   /** No secret fields remain on this payload (HEL-822 task 1.5) — auth/credential material
@@ -670,7 +660,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val csvSourceUrlRequestFormat: RootJsonFormat[CsvSourceUrlRequest]             = jsonFormat4(CsvSourceUrlRequest.apply)
   implicit val sqlSourceConfigPayloadFormat: RootJsonFormat[SqlSourceConfigPayload]   = jsonFormat7(SqlSourceConfigPayload.apply)
   implicit val restApiAuthPayloadFormat: RootJsonFormat[RestApiAuthPayload]           = jsonFormat5(RestApiAuthPayload.apply)
-  implicit val restApiConfigPayloadFormat: RootJsonFormat[RestApiConfigPayload]       = jsonFormat12(RestApiConfigPayload.apply)
+  implicit val restApiConfigPayloadFormat: RootJsonFormat[RestApiConfigPayload]       = jsonFormat13(RestApiConfigPayload.apply)
   implicit val fieldOverridePayloadFormat: RootJsonFormat[FieldOverridePayload]       = jsonFormat3(FieldOverridePayload.apply)
   implicit val textSourceConfigPayloadFormat: RootJsonFormat[TextSourceConfigPayload]       = jsonFormat2(TextSourceConfigPayload.apply)
   implicit val textSourceUrlConfigPayloadFormat: RootJsonFormat[TextSourceUrlConfigPayload] = jsonFormat1(TextSourceUrlConfigPayload.apply)

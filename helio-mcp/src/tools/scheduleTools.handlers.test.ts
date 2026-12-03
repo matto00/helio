@@ -170,19 +170,50 @@ describe("deletePipelineScheduleHandler", () => {
 });
 
 describe("updateDashboardHandler", () => {
-  it("calls api.updateDashboard with exactly the given dashboardId and name", async () => {
-    let calledArgs: [string, string] | undefined;
+  const appearance = { background: "#111", gridBackground: "#222" };
+
+  it("calls api.updateDashboard with the dashboardId and exactly the supplied fields", async () => {
+    let calledArgs: unknown[] | undefined;
     const response = { id: "dash-1", name: "Renamed" } as unknown as DashboardResponse;
     const api = makeFakeApi({
-      updateDashboard: async (dashboardId: string, name: string) => {
-        calledArgs = [dashboardId, name];
+      updateDashboard: async (...args: unknown[]) => {
+        calledArgs = args;
         return response;
       },
     });
 
-    const result = await updateDashboardHandler(api, "dash-1", "Renamed");
+    const result = await updateDashboardHandler(api, { dashboardId: "dash-1", name: "Renamed" });
 
-    expect(calledArgs).toEqual(["dash-1", "Renamed"]);
+    expect(calledArgs).toEqual(["dash-1", { name: "Renamed" }]);
     expect(result).toBe(response);
+  });
+
+  it("passes an appearance-only update", async () => {
+    let calledArgs: unknown[] | undefined;
+    const api = makeFakeApi({
+      updateDashboard: async (...args: unknown[]) => {
+        calledArgs = args;
+        return {};
+      },
+    });
+    await updateDashboardHandler(api, { dashboardId: "dash-1", appearance });
+    expect(calledArgs).toEqual(["dash-1", { appearance }]);
+  });
+
+  it("rejects neither name nor appearance before any request", async () => {
+    const api = makeFakeApi();
+    await expect(updateDashboardHandler(api, { dashboardId: "dash-1" })).rejects.toThrow(
+      /name.*appearance/,
+    );
+  });
+
+  it("rejects an appearance missing a key before any request", async () => {
+    const api = makeFakeApi();
+    await expect(
+      updateDashboardHandler(api, {
+        dashboardId: "dash-1",
+        appearance: { background: "#111" } as unknown as typeof appearance,
+      }),
+    ).rejects.toThrow(/gridBackground/);
   });
 });

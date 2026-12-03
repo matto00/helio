@@ -3,7 +3,7 @@ package com.helio.services.patchsets
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineStepRequest, PipelineStepConfigCodec, UpdateOutputRequest, UpdatePipelineRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.panels.{CreatePanelRequest, PanelAppearancePayload, PanelResponse, UpdatePanelRequest}
 import com.helio.services.panels.LayoutWritePolicy
-import com.helio.services.pipelines.OutputConfigWritePolicy
+import com.helio.services.pipelines.{OutputConfigWritePolicy, StepConfigWritePolicy}
 import com.helio.services.sources.InlineSourceCleanup
 import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutItemPayload, DashboardLayoutPatchPayload, DashboardResponse, UpdateDashboardRequest}
 import com.helio.api.protocols.sources.{DataSourceResponse, UpdateDataSourceRequest}
@@ -158,7 +158,7 @@ private[services] object PatchSetApplyRollback {
 
       // ── pipelineStep (HEL-914 task 5.2: create added) ─────────────────
       case ResolvedAction.PipelineStepUpdate(id, _, prior) =>
-        services.pipelineService.updateStep(id, fullPipelineStepInverse(prior), user).map {
+        services.pipelineService.updateStep(id, fullPipelineStepInverse(prior), user, StepConfigWritePolicy.RestorePriorStored).map {
           case Right(step) => edit.toOutcome("rolledBack", resultingState = Some(pipelineStepResponseFormat.write(step)))
           case Left(err)   => logFailure(edit, err.message); edit.toOutcome("unrecoverable")
         }
@@ -256,7 +256,7 @@ private[services] object PatchSetApplyRollback {
       user: AuthenticatedUser,
       services: PatchSetApplyServices
   )(implicit ec: ExecutionContext): Future[EditOutcome] =
-    services.pipelineService.addStep(prior.pipelineId, pipelineStepCreateRequestFromPrior(prior), user).flatMap {
+    services.pipelineService.addStep(prior.pipelineId, pipelineStepCreateRequestFromPrior(prior), user, StepConfigWritePolicy.RestorePriorStored).flatMap {
       case Left(err) =>
         logFailure(edit, err.message)
         Future.successful(edit.toOutcome("unrecoverable"))

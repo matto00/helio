@@ -124,7 +124,7 @@ For each ticket, create it in Linear with:
 - "someday", "low priority", "minor" → Low
 - Default when unclear → Medium
 
-**Project** — assign based on description area:
+**Project** — a **follow-up** is placed by the placement ladder, `CONTRIBUTING.md` `## Follow-ups` rule 3 (read it before choosing; Readiness and security follow-ups go in "Helio — Platform Readiness"). Original work is assigned by description area:
 
 - UI/frontend/visual/component → assign to current active frontend project
 - API/backend/server/database → assign to current active backend project
@@ -154,7 +154,7 @@ Before creating, verify each ticket satisfies:
 - [ ] Scope is achievable in one worktree session (for single tickets)
 - [ ] Bug tickets include: observed behavior, expected behavior, reproduction steps
 - [ ] Not a duplicate of an existing open ticket (or user confirmed)
-- [ ] A follow-up carries `origin_kind: followup`, `origin_ticket`, the `Follow-up` label and a `relatedTo` link; a scope addition carries the `Scope addition` label, a `parentId`, and any `blocks` — verified by reading the ticket back
+- [ ] A follow-up's project follows the placement ladder (not the area rule); a follow-up carries `origin_kind: followup`, `origin_ticket`, the `Follow-up` label and a `relatedTo` link; a scope addition carries the `Scope addition` label, a `parentId`, and any `blocks` — verified by reading the ticket back
 
 ---
 

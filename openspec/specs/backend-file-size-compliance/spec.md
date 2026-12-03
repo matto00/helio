@@ -2,7 +2,9 @@
 
 ## Purpose
 Defines file-size budget limits for backend service and repository files, ensuring no single file grows past the 300L (service) / 250L (repository) soft budget or the 400L hard BLOCKER threshold.
+
 ## Requirements
+
 ### Requirement: Repository and service files SHALL not exceed file-size budgets
 Service files SHALL be ≤300L. Non-service backend files (repositories) SHALL be ≤250L.
 All files introduced by this split SHALL also respect these budgets.
@@ -44,8 +46,8 @@ No API contracts, response shapes, or test expectations SHALL change.
 The `DashboardApplyProposalSpec.scala` route-level test suite SHALL be split into
 cohesive sibling spec files so that no single file exceeds the ~250-line soft budget
 enforced by `npm run check:scala-quality` (`scripts/check-scala-quality.mjs`), which
-scans `backend/src/test/scala`. (~400 lines is CONTRIBUTING.md's separate "must propose
-a split" trigger, not the post-split target.) The split SHALL be behavior-preserving:
+scans `backend/src/test/scala`. (~400 lines is CONTRIBUTING.md's limit past which a change
+must split the file in the same PR, see `## Follow-ups` rule 1, not the post-split target.) The split SHALL be behavior-preserving:
 every test case moves verbatim with
 its exact description string and body, no test semantics are added, removed, or
 altered, and shared fixture setup (embedded-Postgres + real-RLS pools, seeded data,
@@ -69,4 +71,3 @@ production code, schema, migration, or API contract SHALL change.
 
 - **WHEN** `sbt test` is run before and after the split
 - **THEN** the total number of executed tests SHALL be identical and all SHALL pass
-

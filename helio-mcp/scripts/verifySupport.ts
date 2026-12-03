@@ -94,9 +94,10 @@ export async function runReadChecks(client: Client): Promise<void> {
   }
 
   section("list_pipelines");
-  const pipelines = parse<Array<{ id: string; name: string; lastRunStatus: string | null }>>(
-    await callToolRetrying(client, { name: "list_pipelines", arguments: {} }),
-  );
+  // HEL-1765: a paged envelope `{items, total, offset, limit, page}`, no longer a bare array.
+  const pipelines = parse<{
+    items: Array<{ id: string; name: string; lastRunStatus: string | null }>;
+  }>(await callToolRetrying(client, { name: "list_pipelines", arguments: {} })).items;
   for (const p of pipelines)
     process.stdout.write(`  • ${p.name} (${p.id}) lastRun=${p.lastRunStatus ?? "none"}\n`);
 

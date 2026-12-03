@@ -5778,10 +5778,22 @@
   "truncation": {
     "applied": false,
     "budgetBytes": 50000000,
-    "estimatedSizeBytes": 63997,
+    "estimatedSizeBytes": 134477,
     "structuralFloorExceedsBudget": false,
     "paginationTruncatedResources": [],
-    "omittedDetailKinds": []
+    "omittedDetailKinds": [],
+    "page": {
+      "dataSources": {
+        "offset": 0,
+        "returned": 5,
+        "total": 5
+      },
+      "pipelines": {
+        "offset": 0,
+        "returned": 55,
+        "total": 55
+      }
+    }
   },
   "agentContext": {
     "preferences": {

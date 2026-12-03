@@ -190,7 +190,7 @@ function listFake(body: unknown): FakeFetch {
   };
 }
 
-// Guard, not a red: list_data_sources is a verbatim pass-through, so no source mutation can fail it.
+// Guard, not a red: list_data_sources relays each source unchanged (paging and lean aside), so no source mutation can fail it.
 describe("list_data_sources relays pagingWarning (HEL-1932)", () => {
   it("returns the warning on the warned source and none on a clean one", async () => {
     const warned = warningList();

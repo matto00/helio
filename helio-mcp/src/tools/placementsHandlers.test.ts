@@ -173,3 +173,38 @@ describe("createContentPanelHandler", () => {
     ).rejects.toThrow(HelioApiError);
   });
 });
+
+describe("placeOutputsHandler appearance (HEL-1312)", () => {
+  it("forwards a per-item appearance to api.placeOutputs and omits the key when absent", async () => {
+    let calledWith: unknown;
+    const api = makeFakeApi({
+      placeOutputs: async (_d: string, items: unknown) => {
+        calledWith = items;
+        return { panels: [panel("p1", "A"), panel("p2", "B")] };
+      },
+    });
+    await placeOutputsHandler(api, {
+      dashboardId: "dash-1",
+      items: [
+        { outputId: "o1", appearance: { chart: { legend: { show: false, position: "top" } } } },
+        { outputId: "o2" },
+      ],
+    });
+    const items = calledWith as [Record<string, unknown>, Record<string, unknown>];
+    expect(items[0].appearance).toEqual({ chart: { legend: { show: false, position: "top" } } });
+    expect(Object.keys(items[1])).not.toContain("appearance");
+  });
+});
+
+describe("createContentPanelHandler form (HEL-1312)", () => {
+  it("passes a form type and config through and propagates a backend 400 unchanged", async () => {
+    const api = makeFakeApi({
+      createContentPanel: async () => {
+        throw new HelioApiError(400, "/api/panels", "dataSourceId is required");
+      },
+    });
+    await expect(
+      createContentPanelHandler(api, { dashboardId: "d", type: "form", config: {} }),
+    ).rejects.toMatchObject({ status: 400, message: "dataSourceId is required" });
+  });
+});

@@ -2,7 +2,7 @@ package com.helio.services.patchsets
 
 import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.{LayoutWritePolicy, PanelService}
-import com.helio.services.pipelines.{LegacyOutputFormat, PipelineService}
+import com.helio.services.pipelines.{LegacyOutputFormat, PipelineService, StepConfigWritePolicy}
 import com.helio.services.sources.DataSourceService
 import com.helio.api.protocols.dashboards.DashboardResponse
 import com.helio.api.protocols.sources.{DataSourceResponse, UpdateDataSourceRequest}
@@ -103,7 +103,7 @@ private[patchsets] final class PatchSetUndoRestorers(
       case Some(json) =>
         val fields = json.asJsObject.fields
         val idStr  = fields.get("id").map(_.convertTo[String]).getOrElse("")
-        pipelineService.updateStep(PipelineStepId(idStr), PatchSetUndoInverse.fullPipelineStepInverse(json), user).map {
+        pipelineService.updateStep(PipelineStepId(idStr), PatchSetUndoInverse.fullPipelineStepInverse(json), user, StepConfigWritePolicy.RestorePriorStored).map {
           case Right(step) =>
             Right(EditUndoOutcome(edit.index, "restored", None, Some(pipelineStepResponseFormat.write(step))))
           case Left(err) => Left(restoreFailed(edit, err.message))
@@ -137,7 +137,7 @@ private[patchsets] final class PatchSetUndoRestorers(
         val fields        = stepJson.asJsObject.fields
         val pipelineIdStr = fields.get("pipelineId").map(_.convertTo[String]).getOrElse("")
         val positionOpt   = fields.get("position").map(_.convertTo[Int])
-        pipelineService.addStep(PipelineId(pipelineIdStr), PatchSetUndoInverse.pipelineStepCreateRequestFromResponse(stepJson), user).flatMap {
+        pipelineService.addStep(PipelineId(pipelineIdStr), PatchSetUndoInverse.pipelineStepCreateRequestFromResponse(stepJson), user, StepConfigWritePolicy.RestorePriorStored).flatMap {
           case Left(err) => Future.successful(Left(restoreFailed(edit, err.message)))
           case Right(created) =>
             val repositionF = positionOpt match {

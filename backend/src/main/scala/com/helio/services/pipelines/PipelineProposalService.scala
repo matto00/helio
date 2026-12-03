@@ -322,7 +322,7 @@ final class PipelineProposalService(
    *  Connector synthesis, unchanged by this ticket). */
   private[services] def validateRestConfig(cfg: ProposalRestApiConfig, address: String = "source"): Either[ServiceError, Unit] = {
     val presentCount = Vector(cfg.connectorId, cfg.url, cfg.newConnector).count(_.isDefined)
-    if (presentCount == 1) paginationProblem(cfg, address).toLeft(())
+    if (presentCount == 1) paginationProblem(cfg, address).orElse(ProposalRateLimit.problem(cfg, address)).toLeft(())
     else Left(ServiceError.BadRequest(
       s"$address.config: exactly one of connectorId, url, or newConnector is required for a rest_api source"
     ))

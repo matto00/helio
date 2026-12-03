@@ -7,6 +7,7 @@ import { pathSegment } from "../pathSegment.js";
 import type { PanelResponse, UpdatePanelRequest } from "../types.js";
 import type { ImageUploadOutcome } from "./types.js";
 import { HelioApiDashboards } from "./dashboards.js";
+import { placementAppearance } from "./placementAppearance.js";
 
 /** Complete default `ChartAppearance`, mirroring the backend's
  *  `ChartAppearance.Default` (`backend/.../domain/model.scala`) and the
@@ -113,7 +114,7 @@ export class HelioApiPanels extends HelioApiDashboards {
    *  (no fieldMapping/aggregation on the panel itself anymore -- that lives on the Output). */
   placeOutputs(
     dashboardId: string,
-    items: Array<{ outputId: string; title?: string }>,
+    items: Array<{ outputId: string; title?: string; appearance?: Record<string, unknown> }>,
   ): Promise<{ panels: PanelResponse[] }> {
     const body = {
       dashboardId,
@@ -121,14 +122,18 @@ export class HelioApiPanels extends HelioApiDashboards {
         title: item.title,
         type: "output",
         config: { outputId: item.outputId },
+        // HEL-1312: per-item appearance rides the same batch request (the backend's
+        // CreatePanelBatchItem already carries it); absent when not supplied.
+        ...(item.appearance ? { appearance: placementAppearance(item.appearance) } : {}),
       })),
     };
     return this.http.post<{ panels: PanelResponse[] }>("/api/panels/batch", body);
   }
 
-  /** Create ONE content panel (`text`/`markdown`/`image`/`divider` -- no data binding at all).
+  /** Create ONE non-Output panel (`text`/`markdown`/`image`/`divider`, or a source-bound `form`).
    *  `config` is the subtype's create-time config (text/markdown `{content}`; image
-   *  `{imageUrl, imageFit?, caption?}`; divider `{orientation?, weight?, color?}`). `appearance`
+   *  `{imageUrl, imageFit?, caption?}`; divider `{orientation?, weight?, color?}`; form
+   *  `{dataSourceId, fields?, submit?}`, validated by the backend, never here). `appearance`
    *  (HEL-305 create channel), when given, has its `chart` sub-object (if any) completed against
    *  the full default `ChartAppearance` the same way the retired `createPanel` always did -- a
    *  bare `{chart: {chartType}}` fails the backend's non-optional `ChartAppearance`
@@ -136,7 +141,7 @@ export class HelioApiPanels extends HelioApiDashboards {
   createContentPanel(input: {
     dashboardId: string;
     title?: string;
-    type: "text" | "markdown" | "image" | "divider";
+    type: "text" | "markdown" | "image" | "divider" | "form";
     config?: Record<string, unknown>;
     appearance?: Record<string, unknown>;
   }): Promise<PanelResponse> {

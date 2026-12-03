@@ -1,10 +1,10 @@
 /**
- * The response-size budget: `applyBudget` and the truncation record it writes.
+ * The response-size budget: the truncation record (HEL-1765: paging is in `contextPage.ts`).
  *
  * Split from `context.ts` (HEL-1945), moved verbatim; `context.ts` re-exports the public names.
  */
 
-import type { WorkspaceContext } from "./context.js";
+import { READ_RESPONSE_CAP_CHARS } from "./responseCap.js";
 
 export interface WorkspaceContextTruncation {
   applied: boolean;
@@ -18,16 +18,36 @@ export interface WorkspaceContextTruncation {
    *  `helioApi.ts:104-137`), so an omitting response is never indistinguishable from one with the
    *  field unset. Empty for every full-mode response. */
   omittedDetailKinds: string[];
+  /** HEL-1765: which slice of the assembled data sources and pipelines this response holds, and how to fetch the rest.
+   *  ALWAYS present. */
+  page: WorkspaceContextPage;
 }
 
-/** Env-var-overridable default budget (design.md D8/D9 precedent, carried
- *  forward) — same value and same env-var name as before. `200000` (~200K
- *  UTF-16 code units) if unset or unparseable. */
+/** One paged section's slice: `offset`/`returned` of the ASSEMBLED set (`total`), `nextOffset` only while more remain. */
+export interface WorkspaceContextPageSection {
+  offset: number;
+  returned: number;
+  total: number;
+  nextOffset?: number;
+}
+
+export interface WorkspaceContextPage {
+  dataSources: WorkspaceContextPageSection;
+  pipelines: WorkspaceContextPageSection;
+  /** The exact `get_workspace_context` arguments of the next page; absent when everything was returned. */
+  next?: { dataSourceOffset: number; pipelineOffset: number };
+  note?: string;
+  /** Set when one source or pipeline alone made the response exceed the budget (the second flagged over-cap case). */
+  oversizedEntity?: true;
+}
+
+/** The context's effective byte limit (HEL-1765 D1): `WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES` when set to a positive
+ *  integer (an explicit operator choice), else the shared read response cap. */
 function readDefaultBudgetBytes(): number {
   const raw = process.env["WORKSPACE_CONTEXT_DEFAULT_BUDGET_BYTES"];
-  if (raw === undefined) return 200_000;
+  if (raw === undefined) return READ_RESPONSE_CAP_CHARS;
   const parsed = Number(raw);
-  return Number.isFinite(parsed) && Number.isInteger(parsed) ? parsed : 200_000;
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : READ_RESPONSE_CAP_CHARS;
 }
 export const DEFAULT_BUDGET_BYTES: number = readDefaultBudgetBytes();
 
@@ -38,6 +58,10 @@ export const PLACEHOLDER_TRUNCATION: WorkspaceContextTruncation = {
   structuralFloorExceedsBudget: false,
   paginationTruncatedResources: [],
   omittedDetailKinds: [],
+  page: {
+    dataSources: { offset: 0, returned: 0, total: 0 },
+    pipelines: { offset: 0, returned: 0, total: 0 },
+  },
 };
 
 /** HEL-865 design.md D2: the fixed set of detail kinds concise mode omits — per-step projected
@@ -61,42 +85,4 @@ export function paginationTruncatedResources(
   if (sourcesPage.items.length < sourcesPage.total) result.push("dataSources");
   if (dashboardsPage.items.length < dashboardsPage.total) result.push("dashboards");
   return result;
-}
-
-/** The CORE context's serialized size — every field of `context` EXCEPT
- *  `truncation` itself (avoids a field describing a size that includes its
- *  own not-yet-known serialized length). */
-function coreSize(context: WorkspaceContext): number {
-  const { truncation: _truncation, ...core } = context;
-  return JSON.stringify(core).length;
-}
-
-/** Measures `context`'s serialized size against `budgetBytes` and reports the
- *  outcome (design.md Decision 6): no tiered shedding — the new,
- *  types/metrics-free shape (schema-only Outputs, no sample rows/column
- *  stats/join hints) is expected to be well under cap without a separate
- *  truncation strategy, verified by the 25-source/43-pipeline fixture test.
- *  `structuralFloorExceedsBudget: true` reports the (expected-never) case
- *  where even this already-slim shape exceeds `budgetBytes` — resources are
- *  never dropped to chase the budget further, mirroring the prior tiered
- *  system's D5 structural-floor contract at its own now-single tier. */
-export function applyBudget(
-  context: WorkspaceContext,
-  budgetBytes: number,
-  paginationTruncated: string[],
-  omittedDetailKinds: string[] = [],
-): WorkspaceContext {
-  const size = coreSize(context);
-  const exceeds = size > budgetBytes;
-  return {
-    ...context,
-    truncation: {
-      applied: omittedDetailKinds.length > 0,
-      budgetBytes,
-      estimatedSizeBytes: size,
-      structuralFloorExceedsBudget: exceeds,
-      paginationTruncatedResources: paginationTruncated,
-      omittedDetailKinds,
-    },
-  };
 }

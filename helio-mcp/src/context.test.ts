@@ -175,6 +175,10 @@ describe("applyBudget (HEL-907 design.md Decision 6 — no tiered shed order)", 
       structuralFloorExceedsBudget: false,
       paginationTruncatedResources: [],
       omittedDetailKinds: [],
+      page: {
+        dataSources: { offset: 0, returned: 0, total: 0 },
+        pipelines: { offset: 0, returned: 0, total: 0 },
+      },
     },
     agentContext: { preferences: { extras: {} }, memory: [] },
     connectors: [],
@@ -193,6 +197,24 @@ describe("applyBudget (HEL-907 design.md Decision 6 — no tiered shed order)", 
     expect(result.truncation.structuralFloorExceedsBudget).toBe(true);
     expect(result.dataSources).toEqual(minimalContext.dataSources);
     expect(result.pipelines).toEqual(minimalContext.pipelines);
+  });
+
+  it("HEL-1765: the floor is the non-paged sections alone; one source is still returned when any remain", () => {
+    // Moved from "even the slim shape exceeds budget": paging means entities can now be left for the next page, so the
+    // flag reports only that the always-returned sections exceed the budget.
+    const withSources: WorkspaceContext = {
+      ...minimalContext,
+      counts: { dataSources: 2, pipelines: 0, dashboards: 0 },
+      dataSources: [
+        { id: "a", name: "A", type: "csv", tag: null, inferredSchema: [] },
+        { id: "b", name: "B", type: "csv", tag: null, inferredSchema: [] },
+      ],
+    };
+    const result = applyBudget(withSources, 1, []);
+
+    expect(result.truncation.structuralFloorExceedsBudget).toBe(true);
+    expect(result.dataSources.map((s) => s.id)).toEqual(["a"]);
+    expect(result.truncation.page.next).toEqual({ dataSourceOffset: 1, pipelineOffset: 0 });
   });
 
   it("threads paginationTruncatedResources through unchanged", () => {

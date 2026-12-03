@@ -1,0 +1,13 @@
+# Green runs after implementation (sbt testOnly, exit 0, lane DB helio_hel597)
+## t1
+[info] Tests: succeeded 61, failed 0, canceled 0, ignored 0, pending 0
+## t2
+[info] Tests: succeeded 330, failed 0, canceled 0, ignored 0, pending 0
+## t3
+[info] Tests: succeeded 4720, failed 0, canceled 3, ignored 0, pending 0
+## t4
+[info] Tests: succeeded 1207, failed 0, canceled 2, ignored 0, pending 0
+## helio-mcp jest
+Test Suites: 90 passed, 90 total
+Tests:       1023 passed, 1023 total
+## check:schemas / lint / format / scala-quality / openspec: all pass (see run)

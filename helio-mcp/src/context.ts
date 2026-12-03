@@ -43,12 +43,13 @@ import type { WorkspaceContextTruncation } from "./contextBudget.js";
 
 /** HEL-1945: the budget, agent-context, pipeline-details and `buildWorkspaceContext` code lives in `context*.ts`
  *  siblings and is re-exported here, so every importer keeps `./context.js`. */
-export {
-  DEFAULT_BUDGET_BYTES,
-  paginationTruncatedResources,
-  applyBudget,
+export { DEFAULT_BUDGET_BYTES, paginationTruncatedResources } from "./contextBudget.js";
+export { applyBudget } from "./contextPage.js";
+export type {
+  WorkspaceContextTruncation,
+  WorkspaceContextPage,
+  WorkspaceContextPageSection,
 } from "./contextBudget.js";
-export type { WorkspaceContextTruncation } from "./contextBudget.js";
 export { rankMemoryEntries, buildAgentContext } from "./contextAgent.js";
 export { buildWorkspaceContext } from "./contextBuild.js";
 

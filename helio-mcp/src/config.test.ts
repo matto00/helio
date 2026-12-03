@@ -1,5 +1,5 @@
 /** HEL-1161 -- `HELIO_API_BASE_URL` is validated once, when the configuration loads. */
-import { loadConfig } from "./config.js";
+import { DEFAULT_BASE_URL, loadConfig } from "./config.js";
 
 const PAT = "helio_pat_abc";
 const env = (base?: string): Record<string, string | undefined> => ({
@@ -77,11 +77,16 @@ describe("loadConfig HELIO_API_BASE_URL", () => {
   });
 
   it("RED-FIRST treats a blank value as unset and loads the default", () => {
-    expect(loadConfig(env("  ")).baseUrl).toBe("http://localhost:8080");
+    expect(loadConfig(env("  ")).baseUrl).toBe("https://api.helioapp.dev");
   });
 
-  it("GUARD loads the default when unset", () => {
-    expect(loadConfig(env(undefined)).baseUrl).toBe("http://localhost:8080");
+  it("RED-FIRST loads the production default when unset (HEL-1561)", () => {
+    expect(DEFAULT_BASE_URL).toBe("https://api.helioapp.dev");
+    expect(loadConfig(env(undefined)).baseUrl).toBe("https://api.helioapp.dev");
+  });
+
+  it("GUARD an explicit override still wins over the production default", () => {
+    expect(loadConfig(env("http://localhost:8080")).baseUrl).toBe("http://localhost:8080");
   });
 
   it("RED-FIRST trims surrounding whitespace", () => {

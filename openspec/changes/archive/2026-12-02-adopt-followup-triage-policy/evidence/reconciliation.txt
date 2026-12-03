@@ -1,0 +1,29 @@
+Reconciliation of every hit in grep-before.txt / grep-after.txt (HEL-1955)
+
+BEFORE hits
+CONTRIBUTING.md:24      RECONCILED  "propose a split in the PR description" contradicted rule 1; now split in the same PR, including a PR that grows an already-over-limit source file; only over-limit files the PR does not grow are the file-length cleanup epic's (matches rule 1).
+CONTRIBUTING.md:165     UNRELATED   "manual triage runbook" is about alert triage, not follow-up triage.
+CONTRIBUTING.md:361     RECONCILED  "separate spinoff tickets" had no size test (contradicted rule 2); now sized by rule 2, 1-2 rounds fixed in the PR as its own labelled commit.
+MISTAKES.md:523         UNRELATED   Quote about the driver deciding whether a follow-up is warranted; consistent with the policy (no change).
+concertino.config.json:11  UNRELATED  Only the label name `Follow-up`; no policy text.
+linear-create-ticket.md:44,60,61,63,98,101,107  UNRELATED  Describe how a follow-up is marked/linked (label, origin_kind, relatedTo); rule 2 reuses that convention.
+linear-create-ticket.md:157 RECONCILED  Acceptance checklist now also requires ladder-based project for a follow-up.
+linear-create-ticket.md:127 (Project by area, not in grep pattern) RECONCILED  follow-ups point to CONTRIBUTING.md rule 3 (no second copy of the ladder); area rule kept for original work.
+CONTRIBUTING.md:236 (not in pattern: "informational only") RECONCILED  now says the ~400 limit still binds.
+.cursor/skills/linear-ticket-delivery/SKILL.md:163  RECONCILED  pointer added.
+.github/PULL_REQUEST_TEMPLATE.md:17  RECONCILED  pointer added.
+
+Added by this change (new in grep-after.txt)
+CLAUDE.md:310-314, CONTRIBUTING.md:343-361 (## Follow-ups, the one statement of the five rules), CONTRIBUTING.md:381, linear-create-ticket.md:127, .cursor/rules/agent-workflow.mdc:26 (under Workflow Rules), CONTRIBUTING.md:24/236 rewrites: policy text or pointers; CLAUDE.md carries titles only.
+
+Lines that say "avoid unrelated refactors" (not matched by the grep pattern)
+CONTRIBUTING.md:23, CLAUDE.md:307, .cursor/rules/agent-workflow.mdc:18  UNRELATED  They keep a change focused on its requested task and ban drive-by refactors. Rule 2 folds a small fix of a finding on the same code into the PR; that is a fix to a finding, not an unrelated refactor, and the policy is the "request" for it. No contradiction.
+
+WIDENED SCOPE (cycle 3): openspec/specs/** and top-level docs/*.md, plus patterns "propose a split|informational only".
+grep-before.txt is regenerated from base 176c5473e with git grep; grep-after.txt from the working tree's tracked files.
+openspec/specs/backend-file-size-compliance/spec.md:47  RECONCILED  quoted the removed CONTRIBUTING.md "must propose a split" trigger. Fixed by a MODIFIED-requirement delta in this change (specs/backend-file-size-compliance/spec.md); the main spec file is updated when the change is archived, so grep-after.txt (main spec, unarchived) still shows the old line.
+openspec/specs/panel-detail-modal-css-structure/spec.md:4,9,15,20  UNRELATED  A CSS-file split requirement at ~400 lines; says split, consistent with rule 1.
+openspec/specs/** other hits (authoring-conversation-state, chat-message-rendering, dashboard-export-import, dataset-row-grid, dataset-write-auto-run, echarts-chart-panel, form-panel-type, home-page, markdown-panel, mcp-output-tools, mcp-panel-composition-tools, mobile-touch-target-verification, nested-json-flattening, pipeline-run-execution, pipeline-shape-instantiation-ui, pipeline-steps-persistence, public-dashboards, refinement-chat-surface, resource-tagging, rest-api-connector, state-surface-contrast-guard)  UNRELATED  "follow-up" in the sense of a follow-up message, request, fetch, run or edit, or a historical note that something was deferred. None states a rule on filing, sizing, placing or closing follow-up tickets.
+docs/*.md hits (agent-native, contrast-audit, dependency-management, live-draft-preview, user-reference-inventory, superpowers/plans|specs/*)  UNRELATED  Historical design/plan/audit records mentioning deferred work, ticket triage in a different sense (dependency CVE triage runbook), or v0.12 as a past scope target. Not agent instructions and none states a filing, sizing, placement or closing rule.
+
+Result: no remaining repo doc contradicts the five rules.

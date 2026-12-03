@@ -1,18 +1,17 @@
 package com.helio.services.pipelines.draft
 
 import com.helio.api.protocols.pipelines.{DraftOutputRequest, DraftRootRequest, DraftSaveRequest, DraftStepRequest, PipelineStepConfigCodec}
-import com.helio.domain.model.{OutputId, OutputKind, PipelineStep, PipelineStepKind}
+import com.helio.domain.model.{OutputId, OutputKind, PipelineStepKind}
 import com.helio.domain.outputs.InsightReadsCheck
 import com.helio.domain.steps.{UpsertSourceConfig, UpsertTarget}
 import com.helio.infrastructure.persistence.pipelines.OutputRepository.OutputRow
 import com.helio.infrastructure.persistence.pipelines.PipelineStepRepository.PipelineStepRow
 import com.helio.infrastructure.persistence.pipelines.{DefinitionRows, OutputWrite, RootWrite, StepWrite}
 import com.helio.services.ServiceError
-import com.helio.services.pipelines.{OutputConfigValidation, OutputConfigWritePolicy, OutputService, PipelineCreatePreflight}
+import com.helio.services.pipelines.{OutputConfigValidation, OutputConfigWritePolicy, OutputService}
 import spray.json._
 
 import scala.annotation.tailrec
-import scala.util.{Failure, Success, Try}
 
 /** A created or content-changed step, with its decoded config, for the ownership checks that need the database. */
 final case class CheckedConfig(draftKey: String, stepId: String, typedConfig: Any)
@@ -74,7 +73,7 @@ final case class DraftPlan(
  *  step of this pipeline is then a step to recreate under that very id. A public request never sets it. */
 object DraftDiff {
 
-  private final case class Resolved(req: DraftStepRequest, key: String, id: String, created: Boolean)
+  private[draft] final case class Resolved(req: DraftStepRequest, key: String, id: String, created: Boolean)
 
   private def bad(message: String): Left[ServiceError, Nothing] = Left(ServiceError.BadRequest(message))
 
@@ -94,7 +93,7 @@ object DraftDiff {
       clientIds   = resolved.collect { case r if r.req.clientId.isDefined => r.req.clientId.get -> r.id }.toMap
       parents    <- resolveParents(resolved, byId, clientIds, finalRoots.toSet, rootPlan.clientRoots)
       _          <- requireAcyclic(resolved, parents)
-      normalized <- normalizeSteps(resolved, curSteps, clientIds)
+      normalized <- DraftStepConfigs.normalize(resolved, curSteps, clientIds, restoring = allowExplicitIds)
       survivors   = resolved.filter(!_.created)
       removed     = curSteps.keySet -- survivors.map(_.id)
       finalSteps  = resolved.map(r => toWrite(r, parents(r.id), normalized(r.id)))
@@ -105,7 +104,7 @@ object DraftDiff {
       val creates   = orderParentsFirst(resolved.filter(_.created).map(r => finalById(r.id)))
       val changed = survivors.map(r => (curSteps(r.id), finalById(r.id)))
       val relinks = changed.collect { case (cur, fin) if cur.parentStepId != fin.parentStepId || cur.rootId != fin.rootId || cur.position != fin.position => fin }
-      val contentChanged = changed.filter { case (cur, fin) => cur.enabled != fin.enabled || !sameConfig(cur.config, fin.config) }
+      val contentChanged = changed.filter { case (cur, fin) => cur.enabled != fin.enabled || !DraftStepConfigs.sameConfig(cur.config, fin.config) }
       val contentUpdates = contentChanged.map(_._2)
       val checkedIds     = (creates.map(_.id) ++ contentUpdates.map(_.id)).toSet
       val checked = resolved.filter(r => checkedIds.contains(r.id)).flatMap { r =>
@@ -268,46 +267,6 @@ object DraftDiff {
     )
   }
 
-  /** The stored `config` text each step would have: validated (strict, then decode) and lane clientIds rewritten to real ids,
-   *  then encoded. A surviving step whose draft config is the stored config is not re-validated (an unchanged legacy config
-   *  must still save), but any step whose config differs, and every new step, is. */
-  private def normalizeSteps(
-      steps: Vector[Resolved],
-      curSteps: Map[String, PipelineStepRow],
-      clientIds: Map[String, String]
-  ): Either[ServiceError, Map[String, String]] =
-    sequence(steps.map { r =>
-      val rawDraft = r.req.config.compactPrint
-      curSteps.get(r.id) match {
-        case Some(cur) if !r.created && cur.op != r.req.`type` =>
-          bad(s"Step '${r.key}': cannot change type from '${cur.op}' to '${r.req.`type`}'; remove it and add a new step")
-        case Some(cur) if !r.created && sameConfig(cur.config, rawDraft) =>
-          Right(r.id -> cur.config)
-        case Some(cur) if !r.created =>
-          validatedConfig(r, rawDraft, clientIds).map { encoded =>
-            // Semantically unchanged (the stored text is an older encoding of the same typed config): keep the stored text.
-            val storedAgain = PipelineStepConfigCodec.decode(cur.op, cur.config).toOption.flatMap(c => Try(PipelineStepConfigCodec.encodeConfig(c)).toOption)
-            r.id -> (if (storedAgain.exists(sameConfig(_, encoded))) cur.config else encoded)
-          }
-        case _ => validatedConfig(r, rawDraft, clientIds).map(r.id -> _)
-      }
-    }).map(_.toMap)
-
-  private def validatedConfig(r: Resolved, raw: String, clientIds: Map[String, String]): Either[ServiceError, String] =
-    PipelineStep.rawConfigProblem(r.req.`type`, raw) match {
-      case Some(problem) => bad(s"Step '${r.key}': $problem")
-      case None =>
-        PipelineStepConfigCodec.decode(r.req.`type`, raw) match {
-          case Failure(_) => bad(s"Step '${r.key}': Invalid '${r.req.`type`}' config")
-          case Success(typed) =>
-            PipelineCreatePreflight.rewriteLaneClientId(typed, id => clientIds.get(id).orElse(Some(id))).left.map(unresolved =>
-              ServiceError.BadRequest(s"Step '${r.key}': lane reference '$unresolved' does not resolve"): ServiceError
-            ).flatMap(rewritten => Try(PipelineStepConfigCodec.encodeConfig(rewritten)).toEither.left.map(_ =>
-              ServiceError.BadRequest(s"Step '${r.key}': Invalid '${r.req.`type`}' config"): ServiceError
-            ))
-        }
-    }
-
   /** A lane reference must name a step of the final tree (a removed target would leave it dangling). */
   private def requireLaneTargetsExist(finalSteps: Vector[StepWrite], byId: Map[String, Resolved]): Either[ServiceError, Unit] =
     finalSteps.view.flatMap { w =>
@@ -328,12 +287,6 @@ object DraftDiff {
     // Entry points: created steps whose parent is an existing step or a root.
     created.filter(w => w.parentStepId.forall(p => !ids.contains(p))).flatMap(visit)
   }
-
-  private def sameConfig(storedOrEncoded: String, other: String): Boolean =
-    (Try(storedOrEncoded.parseJson), Try(other.parseJson)) match {
-      case (Success(a), Success(b)) => a == b
-      case _                        => storedOrEncoded == other
-    }
 
   private def upsertsToExistingSource(typed: Any): Boolean = typed match {
     case UpsertSourceConfig(UpsertTarget.ExistingSource(id), _) => id.trim.nonEmpty

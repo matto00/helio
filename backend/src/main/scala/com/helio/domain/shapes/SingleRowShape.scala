@@ -46,8 +46,7 @@ object SingleRowShape extends PipelineShape {
 
   private val SupportedFns: Set[String] = Set("sum", "avg", "min", "max", "count")
 
-  private val SupportedOperators: Set[String] =
-    Set("=", "!=", ">", ">=", "<", "<=", "contains", "is null", "is not null")
+  private val SupportedOperators: Set[String] = FilterStep.SupportedOperators.toSet
 
   private val SupportedCombinators: Set[String] = Set("AND", "OR")
 

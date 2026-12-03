@@ -1,0 +1,53 @@
+=== MUTATION: disable fit (fitToCap keeps everything)
+  ● a cap-shortened row page resumes after its last row › nextCursor is the seq of the last returned row, so the next call starts at the first dropped row
+  ● an explicit large limit is still capped › get_dataset_rows {"dataSourceId":"dsrc-rows-0001","limit":500}
+  ● an explicit large limit is still capped › list_data_sources {"limit":500}
+  ● an explicit large limit is still capped › list_pipelines {"limit":500}
+  ● fitToCap (HEL-1765 D2) › keeps one entity and flags it when that entity alone exceeds the cap
+  ● fitToCap (HEL-1765 D2) › keeps the longest prefix whose rendered envelope, marker included, fits
+  ● one oversized entity is still returned and flagged › get_dataset_rows
+  ● one oversized entity is still returned and flagged › list_data_sources
+  ● one oversized entity is still returned and flagged › list_pipelines
+Tests:       10 failed, 44 passed, 54 total
+  ● the in-response marker › a cap-shortened list reports stoppedBy cap
+=== MUTATION: drop marker (no page.next / note on lists)
+  ● one oversized entity is still returned and flagged › list_data_sources
+  ● paging through every page returns every entity exactly once › list_data_sources (default, lean, and an explicit large limit)
+  ● paging through every page returns every entity exactly once › list_data_sources with a tag filter pages over the filtered set
+  ● paging through every page returns every entity exactly once › list_pipelines (default, lean, and an explicit large limit)
+Tests:       6 failed, 48 passed, 54 total
+  ● the in-response marker › a cap-shortened list reports stoppedBy cap
+  ● the in-response marker › a shortened list says why it stopped, the counts and the exact next arguments
+=== MUTATION: wrong nextCursor (rows: server cursor instead of last returned seq)
+  ● a cap-shortened row page resumes after its last row › nextCursor is the seq of the last returned row, so the next call starts at the first dropped row
+  ● one oversized entity is still returned and flagged › get_dataset_rows
+  ● paging through every page returns every entity exactly once › get_dataset_rows (default and an explicit large limit, which the cap shortens)
+Tests:       3 failed, 51 passed, 54 total
+=== MUTATION: ignore offsets (context)
+  ● context floors and the 200-source fetch › more than 200 sources: paging ends after the 200 assembled and names list_data_sources offset 200
+  ● get_workspace_context pages under the cap › following the next offsets returns every source and pipeline exactly once ({})
+  ● get_workspace_context pages under the cap › following the next offsets returns every source and pipeline exactly once ({"concise":true})
+  ● get_workspace_context pages under the cap › offsets are honoured: a later offset starts at that entity
+Tests:       4 failed, 50 passed, 54 total
+=== MUTATION: ignore offsets (list_pipelines slice)
+  ● list_pipelines pages with limit and offset › an offset past the end is a complete empty page
+  ● list_pipelines pages with limit and offset › lean offset 20 limit 20 returns pipelines 21-40
+  ● list_pipelines pages with limit and offset › returns the requested slice of the server's order with the envelope
+  ● paging through every page returns every entity exactly once › list_pipelines (default, lean, and an explicit large limit)
+Tests:       4 failed, 50 passed, 54 total
+=== MUTATION: disable fit (context: fits() always true)
+  ● bounded reads stay under the response cap with default arguments (ticket-scale workspace) › get_workspace_context {}
+  ● bounded reads stay under the response cap with default arguments (ticket-scale workspace) › get_workspace_context {"concise":true}
+  ● bounded reads stay under the response cap with default arguments (ticket-scale workspace) › the helio://workspace/context resource
+  ● context floors and the 200-source fetch › oversized non-paged sections are flagged and one entity is still returned
+  ● get_workspace_context pages under the cap › following the next offsets returns every source and pipeline exactly once ({})
+  ● get_workspace_context pages under the cap › following the next offsets returns every source and pipeline exactly once ({"concise":true})
+  ● get_workspace_context pages under the cap › the first page reports the page, the next offsets and a note, and applied is true
+  ● get_workspace_context pages under the cap › the resource returns the first page in default mode, under the cap
+Tests:       8 failed, 35 passed, 43 total
+=== MUTATION (cycle 2): context oversized flag never set (oversized = false)
+  ● context floors and the 200-source fetch › one oversized source alone exceeding the cap is returned and flagged (not a floor overflow)
+Tests:       1 failed, 44 passed, 45 total
+=== MUTATION (cycle 2): applied ignores the page (applied: omittedDetailKinds.length > 0)
+  ● get_workspace_context pages under the cap › full mode: a short page reports applied true with no omitted detail, on the first and a later page
+Tests:       1 failed, 44 passed, 45 total

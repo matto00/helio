@@ -1,14 +1,36 @@
 {
   "name": "helio-mcp",
   "version": "0.1.0",
-  "private": true,
-  "description": "Model Context Protocol server exposing Helio's REST API as agent tools (read + workspace context). Standalone — not part of the root npm workspace.",
+  "description": "Model Context Protocol server exposing Helio's REST API as agent tools (read + workspace context). Run with: npx -y helio-mcp (needs HELIO_PAT).",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/matto00/helio/tree/main/helio-mcp#readme",
+  "bugs": "https://github.com/matto00/helio/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matto00/helio.git",
+    "directory": "helio-mcp"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "helio",
+    "dashboards"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/**/*.tsbuildinfo"
+  ],
   "type": "module",
   "bin": {
     "helio-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",

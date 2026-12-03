@@ -5,6 +5,7 @@
  * bodies and order unchanged; `write.ts` calls this at the run's original position.
  */
 
+import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
@@ -57,7 +58,7 @@ export function registerWriteEditTools(server: McpServer, api: HelioApi): void {
       inputSchema: {
         panelId: z.string().min(1),
         title: z.string().optional(),
-        // Unlike create_content_panel's `type` enum (text/markdown/image/divider only -- no
+        // Unlike create_content_panel's `type` enum (text/markdown/image/divider/form -- no
         // "output", which place_outputs creates instead), this tool's `type` validates against an
         // EXISTING panel's stored kind, so "output" is included here.
         type: z.enum(["output", "text", "markdown", "image", "divider", "form"]).optional(),
@@ -157,14 +158,18 @@ export function registerWriteEditTools(server: McpServer, api: HelioApi): void {
   server.registerTool(
     "update_dashboard",
     {
-      title: "Update dashboard (rename)",
+      title: "Update dashboard (name and/or appearance)",
       description: UPDATE_DASHBOARD_DESCRIPTION,
       inputSchema: {
         dashboardId: z.string().min(1),
-        name: z.string().min(1),
+        name: z.string().min(1).optional(),
+        appearance: z
+          .strictObject({ background: z.string(), gridBackground: z.string() })
+          .optional(),
       },
     },
-    ({ dashboardId, name }) => guarded(() => updateDashboardHandler(api, dashboardId, name)),
+    ({ dashboardId, name, appearance }) =>
+      guarded(() => updateDashboardHandler(api, { dashboardId, name, appearance })),
   );
 
   server.registerTool(
@@ -215,6 +220,7 @@ export function registerWriteEditTools(server: McpServer, api: HelioApi): void {
     {
       title: "Update pipeline step",
       description:
+        STEP_TYPES_PREFIX +
         "Edit an existing pipeline transform step's config and/or position in place " +
         "(PATCH /api/pipeline-steps/:id) — without the delete_pipeline_step + add_pipeline_step " +
         "round trip, which loses the step's original position in the ordering. `config` and " +

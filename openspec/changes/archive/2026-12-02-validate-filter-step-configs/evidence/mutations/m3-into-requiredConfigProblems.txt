@@ -1,0 +1,15 @@
+[info] - should be write-only: validateRawConfig, requiredConfigProblems and the analyze/run-gate validator keep admitting a stored neq filter *** FAILED ***
+[info] - should write back a stored neq filter over the current one *** FAILED ***
+[info] - should re-create a deleted stored neq filter under its original id *** FAILED ***
+[info] - should name conditions[1].operator for a stored unknown operator *** FAILED ***
+[info] - should report the flat shape a proposal carries, without echoing its keys *** FAILED ***
+[info] - should never become a blocking validation error *** FAILED ***
+[info] - should restore an EDITED stored neq filter with its neq configuration, reported as restored *** FAILED ***
+[info] - should recreate a DELETED stored neq filter with its neq configuration, reported as recreated *** FAILED ***
+[info] - should put an edited stored neq filter back, not leave it unrecoverable *** FAILED ***
+[info] - should re-create a deleted stored neq filter with its neq configuration, not leave it unrecoverable *** FAILED ***
+[info] - should restore its neq configuration *** FAILED ***
+[info] - should accept the STORED config echoed back unchanged alongside enabled=false *** FAILED ***
+[info] - should keep loading, stay runnable (no validationError, no step-config-invalid reason) and only WARN in analyze *** FAILED ***
+[info] Tests: succeeded 29, failed 13, canceled 0, ignored 0, pending 0
+[info] *** 13 TESTS FAILED ***

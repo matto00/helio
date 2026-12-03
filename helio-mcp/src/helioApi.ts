@@ -27,6 +27,7 @@ import type {
   CreateSourceResult,
   QueryParamsInput,
   RestPaginationInput,
+  RestRateLimitInput,
 } from "./types.js";
 import type { RawCreateSourceResponse } from "./helioApi/types.js";
 import { HelioApiProposals } from "./helioApi/proposals.js";
@@ -151,6 +152,7 @@ export class HelioApi extends HelioApiProposals {
     bodyContentType?: string;
     rootSelector?: string;
     pagination?: RestPaginationInput;
+    rateLimit?: RestRateLimitInput;
   }): Promise<CreateSourceResult> {
     const raw = await this.http.post<RawCreateSourceResponse>("/api/sources", {
       name: input.name,
@@ -165,6 +167,7 @@ export class HelioApi extends HelioApiProposals {
         bodyContentType: input.bodyContentType,
         rootSelector: input.rootSelector,
         pagination: input.pagination,
+        rateLimit: input.rateLimit,
       },
     });
     return {

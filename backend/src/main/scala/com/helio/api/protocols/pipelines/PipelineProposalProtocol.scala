@@ -62,7 +62,9 @@ final case class ProposalRestApiConfig(
     rootSelector: Option[String] = None,
     parameters: Option[Map[String, String]] = None,
     // HEL-1900: the raw paging config (HEL-1013), carried unchanged to the created source and validated by `RestApiConfigPayload.validatePagination`.
-    pagination: Option[JsValue] = None
+    pagination: Option[JsValue] = None,
+    // HEL-597: the raw rate-limit config, carried unchanged like `pagination` and validated by `RestApiConfigPayload.validateRateLimit`.
+    rateLimit: Option[JsValue] = None
 )
 
 /** `retrievalInstructions` is model-authored prose describing where a human
@@ -103,7 +105,8 @@ object ProposalRestApiConfig {
       bodyContentType = cfg.bodyContentType,
       rootSelector    = cfg.rootSelector,
       parameters      = cfg.parameters,
-      pagination      = cfg.pagination
+      pagination      = cfg.pagination,
+      rateLimit       = cfg.rateLimit
     )
 }
 
@@ -167,7 +170,7 @@ trait PipelineProposalProtocol
   implicit val newConnectorDraftFormat: RootJsonFormat[NewConnectorDraft] =
     jsonFormat6(NewConnectorDraft.apply)
   implicit val proposalRestApiConfigFormat: RootJsonFormat[ProposalRestApiConfig] =
-    jsonFormat12(ProposalRestApiConfig.apply)
+    jsonFormat13(ProposalRestApiConfig.apply)
 
   /** Hand-written (not `jsonFormatN`) so the writer can pick whichever of the
    *  four per-kind `Option` fields is populated and serialize *that one* to

@@ -21,6 +21,7 @@
  * that module's docstring for the TS2589 reasoning).
  */
 
+import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import { COMPUTE_EXPRESSION_DOC } from "./computeExpression.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
@@ -120,6 +121,7 @@ export function registerPipelineProposalTools(server: McpServer, api: HelioApi):
     {
       title: "Propose a pipeline (no writes)",
       description:
+        STEP_TYPES_PREFIX +
         "Assemble a pipeline proposal (roots[] + a tree of transform steps + zero-or-more Outputs) " +
         "and return it as JSON WITHOUT writing anything — mirrors propose_dashboard for the " +
         "canonical Source → Pipeline → Output → Panel path. `roots` is a non-empty array; each " +
@@ -171,6 +173,7 @@ export function registerPipelineProposalTools(server: McpServer, api: HelioApi):
     {
       title: "Dry-analyze a pipeline proposal (no writes)",
       description:
+        STEP_TYPES_PREFIX +
         "Project the output schema of a pipeline proposal WITHOUT creating anything " +
         "(POST /api/pipelines/analyze-proposal, HEL-381) — pass the same arguments " +
         "propose_pipeline returns under `.proposal` (or hand-assemble them directly; " +
@@ -181,7 +184,7 @@ export function registerPipelineProposalTools(server: McpServer, api: HelioApi):
         "analyze_pipeline returns for an existing pipeline, projected here for a not-yet-created " +
         "one (no ids exist yet, since nothing is persisted). `warnings` ({stepId, code, message}, " +
         "stepId = the proposal's client step id) are schema-only, NON-BLOCKING findings " +
-        "(field-not-in-input-schema, join-key-type-mismatch -- join OR lookup keys --, join-column-renamed, numeric-op-on-text-field, text-function-on-numeric-field, literal-type-mismatch) computed from " +
+        "(field-not-in-input-schema, join-key-type-mismatch -- join OR lookup keys --, join-column-renamed, numeric-op-on-text-field, text-function-on-numeric-field, literal-type-mismatch, invalid-filter-config -- a filter with an unsupported operator or a non-{combinator, conditions} config) computed from " +
         "the inferred schemas; they never set a validationError, they do NOT affect canRun (or block apply/run), and are distinct from " +
         "propose_pipeline's warnings strings (which drive applyReady) and from run warnings. " +
         "A `compute` step's config is " +
@@ -208,6 +211,7 @@ export function registerPipelineProposalTools(server: McpServer, api: HelioApi):
     {
       title: "Apply a pipeline proposal",
       description:
+        STEP_TYPES_PREFIX +
         "Apply an accepted pipeline proposal via POST /api/pipelines/apply-proposal (HEL-383) — " +
         "the server validates and creates the source (if inline)/pipeline/steps atomically through " +
         "the existing services, then runs the pipeline synchronously; nothing is created if any " +

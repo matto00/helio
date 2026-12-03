@@ -5,6 +5,7 @@
  * untouched. Configuration is `loadHttpConfig`'s; see helio-mcp/README.md.
  */
 
+import { isDirectInvocation } from "./directInvocation.js";
 import { loadHttpConfig } from "./httpConfig.js";
 import { createHttpApp } from "./httpApp.js";
 import { installUnhandledRejectionGuard } from "./unhandledRejectionGuard.js";
@@ -27,7 +28,7 @@ function main(): void {
 }
 
 // Only run when invoked directly (not when imported by tests).
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isDirectInvocation(import.meta.url, process.argv[1])) {
   try {
     main();
   } catch (err) {

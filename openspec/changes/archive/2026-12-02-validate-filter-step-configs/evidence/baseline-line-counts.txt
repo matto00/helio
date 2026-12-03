@@ -1,0 +1,9 @@
+1186 helio-mcp/src/tools/write.ts
+192 backend/src/main/scala/com/helio/services/pipelines/PipelineStepWriteChecks.scala
+443 backend/src/main/scala/com/helio/services/pipelines/draft/DraftDiff.scala
+170 backend/src/main/scala/com/helio/domain/steps/FilterStep.scala
+303 backend/src/main/scala/com/helio/domain/engine/AnalyzeSchemaWarnings.scala
+227 backend/src/main/scala/com/helio/services/pipelines/PipelineStepWrites.scala
+96 backend/src/main/scala/com/helio/services/pipelines/PipelineStepCreate.scala
+166 backend/src/main/scala/com/helio/api/protocols/assistant/AssistantStepSchemas.scala
+195 backend/src/main/scala/com/helio/domain/shapes/SingleRowShape.scala

@@ -160,7 +160,7 @@ PR must include:
 - the Linear issue link
 - summary of behavioral changes
 - test plan
-- risks, limitations, or follow-up notes
+- risks, limitations, or follow-up notes (file follow-ups per `CONTRIBUTING.md` `## Follow-ups`)
 
 ### 12. Update Linear throughout the lifecycle
 

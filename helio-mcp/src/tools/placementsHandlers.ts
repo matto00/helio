@@ -25,6 +25,9 @@ export interface PlaceOutputsItem {
    *  the newly-placed panels fall back to their auto/default position. */
   w?: number;
   h?: number;
+  /** Optional appearance (same shape as `update_panel_appearance`), created with the panel in the
+   *  same batch request (HEL-1312). */
+  appearance?: Record<string, unknown>;
 }
 
 /** `place_outputs(dashboardId, items)` — creates one `output`-kind placement panel per item
@@ -41,7 +44,11 @@ export async function placeOutputsHandler(
 ): Promise<{ panels: PanelResponse[]; layoutVersion?: number }> {
   const created = await api.placeOutputs(
     input.dashboardId,
-    input.items.map((item) => ({ outputId: item.outputId, title: item.title })),
+    input.items.map((item) => ({
+      outputId: item.outputId,
+      title: item.title,
+      ...(item.appearance ? { appearance: item.appearance } : {}),
+    })),
   );
 
   const sizedItems = input.items
@@ -81,15 +88,35 @@ export async function placeOutputsHandler(
   return created;
 }
 
-export function createContentPanelHandler(
+/** Create ONE content panel; with `w`/`h` (HEL-1768) a follow-up single-panel `auto_layout_dashboard`
+ *  sizes it (no precondition, same reasoning as `placeOutputsHandler`), and the result's
+ *  `layoutVersion` is the pack's. A pack conflict names the created panel as not positioned. */
+export async function createContentPanelHandler(
   api: HelioApi,
   input: {
     dashboardId: string;
     title?: string;
-    type: "text" | "markdown" | "image" | "divider";
+    type: "text" | "markdown" | "image" | "divider" | "form";
     config?: Record<string, unknown>;
     appearance?: Record<string, unknown>;
+    w?: number;
+    h?: number;
   },
 ): Promise<PanelResponse> {
-  return api.createContentPanel(input);
+  const { w, h, ...createInput } = input;
+  const created = await api.createContentPanel(createInput);
+  if (w === undefined && h === undefined) return created;
+  try {
+    const packed = await api.autoLayoutDashboard(input.dashboardId, [
+      { panelId: created.id, w: w ?? 4, h: h ?? 4 },
+    ]);
+    return typeof packed?.layoutVersion === "number"
+      ? { ...created, layoutVersion: packed.layoutVersion }
+      : created;
+  } catch (err) {
+    if (err instanceof HelioLayoutConflictError) {
+      throw new PlaceOutputsPackConflictError(err, [created.id]);
+    }
+    throw err;
+  }
 }

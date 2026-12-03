@@ -52,7 +52,14 @@ export function registerPlacementTools(server: McpServer, api: HelioApi): void {
         "({chart: {chartType}}). Optional per-item `w`/`h` (12-column grid units) " +
         "position that item via a follow-up auto_layout_dashboard call — omit both on an item to " +
         "leave it at its auto/default position; if only one of w/h is given the other defaults to " +
-        "4. Returns every created panel, with ids, in the same order supplied.",
+        "4. Each item may carry an optional `appearance` (same shape as update_panel_appearance: " +
+        "background/color/transparency and a partial `chart`), created with the panel in the same " +
+        "batch request — no follow-up update_panel_appearance call. A partial `chart` is completed " +
+        "with the backend defaults and never sets a chartType unless you supply `chart.chartType` " +
+        "(otherwise the Output's chart type applies); a null chart key is treated as omitted. " +
+        "Returns every created panel, with ids, in the same order supplied. To arrange or size " +
+        "several panels at once use auto_layout_dashboard; to move or resize individual panels " +
+        "use move_panels.",
       inputSchema: {
         dashboardId: z.string().min(1),
         items: z
@@ -62,6 +69,7 @@ export function registerPlacementTools(server: McpServer, api: HelioApi): void {
               title: z.string().optional(),
               w: z.number().int().positive().optional(),
               h: z.number().int().positive().optional(),
+              appearance: z.record(z.string(), z.unknown()).optional(),
             }),
           )
           .min(1),
@@ -73,10 +81,10 @@ export function registerPlacementTools(server: McpServer, api: HelioApi): void {
   server.registerTool(
     "create_content_panel",
     {
-      title: "Create a content panel (text/markdown/image/divider)",
+      title: "Create a content or form panel (text/markdown/image/divider/form)",
       description:
-        "Create ONE panel with no data binding — text/markdown/image/divider only (use " +
-        "place_outputs for a data-bound panel instead). config by type:\n" +
+        "Create ONE non-Output panel: text/markdown/image/divider content, or a source-bound " +
+        "`form` (use place_outputs for an Output-bound panel instead). config by type:\n" +
         "• text/markdown — `content` (literal/static text). In markdown `content`, reference an " +
         "uploaded image with the `helio://uploads/image/<id>` scheme (get <id> from upload_image).\n" +
         "• image — `imageUrl` (use an uploaded image's served `url`, or its " +
@@ -84,21 +92,36 @@ export function registerPlacementTools(server: McpServer, api: HelioApi): void {
         "`caption` (static string) rendered as a strip beneath the image; omit it for no caption.\n" +
         "• divider — optional `orientation` (horizontal|vertical, default horizontal), `weight`, " +
         "`color`.\n" +
+        "• form — `config.dataSourceId` (an existing dataset source you own; it goes INSIDE " +
+        "`config`, never at the top level), `fields` (array of `{sourceField, control, label?, placeholder?, " +
+        "helpText?, required?, initialValue?, step?, options?}`; only those keys. Each " +
+        "`sourceField` must be a column the dataset declares and `control` (REQUIRED) is one of " +
+        "text|textarea|number|date|select|checkbox|file|counter), and optional `submit` " +
+        '(`{writeMode: "append", label?, resetOnSuccess?}`; only those keys). Omitting `fields` ' +
+        "is accepted (an empty form). An invalid config is an error naming the backend's status " +
+        "and reason: 400 for a bad config (missing `dataSourceId`, undeclared field, invalid " +
+        "control, non-dataset source), 404 for an unknown or unowned source; no panel is created.\n" +
         "`appearance` is an optional passthrough (same shape as update_panel_appearance) — " +
         "background/color/transparency; its `chart` sub-object has no meaningful effect on a " +
         "content panel (there is no chart-shaped kind to decorate here). Returns the created " +
-        "panel.",
+        "panel. Optional `w`/`h` (12-column units; the other defaults to 4) size the new panel " +
+        "(otherwise it lands at the bottom at a small default size), and the result then carries " +
+        "the current `layoutVersion`. To arrange several panels use auto_layout_dashboard; to " +
+        "move or resize afterwards use move_panels. `w`/`h` are raised or clamped to the panel kind's " +
+        "readable min/max, so the stored size may differ from what you asked for.",
       inputSchema: {
         dashboardId: z.string().min(1),
         title: z.string().optional(),
-        type: z.enum(["text", "markdown", "image", "divider"]),
+        type: z.enum(["text", "markdown", "image", "divider", "form"]),
         config: z.record(z.string(), z.unknown()).optional(),
         appearance: z.record(z.string(), z.unknown()).optional(),
+        w: z.number().int().positive().optional(),
+        h: z.number().int().positive().optional(),
       },
     },
-    ({ dashboardId, title, type, config, appearance }) =>
+    ({ dashboardId, title, type, config, appearance, w, h }) =>
       guarded(() =>
-        createContentPanelHandler(api, { dashboardId, title, type, config, appearance }),
+        createContentPanelHandler(api, { dashboardId, title, type, config, appearance, w, h }),
       ),
   );
 }

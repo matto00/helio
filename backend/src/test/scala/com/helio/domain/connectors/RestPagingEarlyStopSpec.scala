@@ -47,7 +47,7 @@ class RestPagingEarlyStopSpec extends AnyWordSpec with Matchers with HelioRouteT
     val seen = new ConcurrentLinkedQueue[String]()
     val fetch = new RestPagedFetch(
       typedSystem,
-      (req, _, _) => { seen.add(req.uri.toString); serve(req.uri) },
+      (req, _, _, _) => { seen.add(req.uri.toString); serve(req.uri) },
       toRows,
       identity,
       timeout,
@@ -149,7 +149,7 @@ class RestPagingEarlyStopSpec extends AnyWordSpec with Matchers with HelioRouteT
       val seen = new ConcurrentLinkedQueue[String]()
       val fetch = new RestPagedFetch(
         typedSystem,
-        (req, _, _) => {
+        (req, _, _, _) => {
           seen.add(req.uri.toString)
           if (seen.size == 1) ok(rowsJson(1, 2)) else { probeStarted.success(()); Promise[Either[String, PageResponse]]().future }
         },
@@ -170,7 +170,7 @@ class RestPagingEarlyStopSpec extends AnyWordSpec with Matchers with HelioRouteT
       val seen = new ConcurrentLinkedQueue[String]()
       val fetch = new RestPagedFetch(
         typedSystem,
-        (req, _, _) => {
+        (req, _, _, _) => {
           seen.add(req.uri.toString)
           if (seen.size == 1) ok(rowsJson(1, 2)) else { secondStarted.success(()); Promise[Either[String, PageResponse]]().future }
         },

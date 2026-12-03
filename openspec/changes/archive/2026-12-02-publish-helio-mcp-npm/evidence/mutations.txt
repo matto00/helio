@@ -1,0 +1,16 @@
+MUTATION EVIDENCE -- HEL-1561
+
+1. Prod fetch guard (helio-mcp/src/testing/blockProdFetch.ts)
+   Mutation: realFetch replaced by a stub that rejects "MUTATION-STUB: no network" (so no request can leave the
+   machine) and the host check disabled (`if (false && ...)`).
+   Result: prodFetchGuard.test.ts -> Tests: 2 failed, 1 passed
+     "Expected pattern: /api\.helioapp\.dev/  Received message: MUTATION-STUB: no network"
+   Mutation reverted; with the guard restored all 3 pass.
+
+2. Entry guard: the unmutated pre-change guard is the mutant. evidence/red-run.txt shows the symlink launch
+   failing on it (real-path launch passing) and the unit helper test absent.
+
+3. LICENSE identity: evidence/red-run.txt shows the test failing with the file missing; it asserts byte equality
+   with the root LICENSE.
+
+4. Default URL: evidence/red-run.txt (config.test.ts did not compile against the old unexported localhost default).
