@@ -51,7 +51,7 @@
         },
         "config": {
           "type": "object",
-          "description": "Inline-source branch — the per-type config payload selected by `type`: csv -> {path}; rest_api -> {connectorId | url | newConnector, endpoint?, method?, queryParams?, headers?, body?, bodyContentType?, rootSelector?, parameters?, pagination?, rateLimit?} (pagination is the REST source's `RestPagination` object and rateLimit its `RestRateLimit` object, see schemas/sources/data-source.schema.json, both kept unchanged on the created source); sql -> {dialect, host, port, database, user, password, query}; static -> {columns, rows}. A single shared property regardless of `type`, matching CreatePipelineStepRequest's config and DataSourceResponse's per-subtype config convention."
+          "description": "Inline-source branch — the per-type config payload selected by `type`: csv -> {path}; rest_api -> {connectorId | url | newConnector, endpoint?, method?, queryParams?, headers?, body?, bodyContentType?, rootSelector?, parameters?, pagination?, rateLimit?, rowCap?, maxResponseBytes?} (rowCap 1..25000 and maxResponseBytes 1..16777216 are this source's HEL-1012 limits; pagination is the REST source's `RestPagination` object and rateLimit its `RestRateLimit` object, see schemas/sources/data-source.schema.json, both kept unchanged on the created source); sql -> {dialect, host, port, database, user, password, query, rowCap?}; static -> {columns, rows}. A single shared property regardless of `type`, matching CreatePipelineStepRequest's config and DataSourceResponse's per-subtype config convention."
         },
         "clientId": {
           "type": "string",

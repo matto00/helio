@@ -1,0 +1,15 @@
+Mutation M10d: an MCP forwarder drops the field: the create_rest_data_source handler omits maxResponseBytes
+File: helio-mcp/src/tools/write.ts
+--- replaced:
+          rowCap,
+          maxResponseBytes,
+        });
+--- with:
+          rowCap,
+        });
+Tests run: helio-mcp/src/tools/rowCapSeam.test.ts
+RESULT: RED (mutation caught)
+--- output (filtered):
+    ✕ the create_rest_data_source tool handler sends rowCap and maxResponseBytes (32 ms)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 19 passed, 20 total

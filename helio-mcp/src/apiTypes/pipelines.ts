@@ -34,6 +34,8 @@ export interface RunTruncationRead {
   rowsRead: number;
   availableRowCount?: number;
   pagesFetched?: number;
+  /** HEL-1012: the row cap this read was held to (the source's `rowCap`, else the default 1000). */
+  rowCap: number;
 }
 
 /** HEL-873/HEL-1901: the persisted truncation record on a run-history entry. `pagingStops` absent
@@ -103,6 +105,8 @@ export interface CreatePipelineRootRequest {
     user: string;
     password: string;
     query: string;
+    /** HEL-1012: row cap 1..25000 (default 1000). */
+    rowCap?: number;
   };
   restConfig?: {
     connectorId?: string;
@@ -117,6 +121,9 @@ export interface CreatePipelineRootRequest {
     parameters?: Record<string, string>;
     pagination?: RestPaginationInput;
     rateLimit?: RestRateLimitInput;
+    /** HEL-1012: row cap 1..25000 (default 1000) and 2xx body limit in bytes 1..16777216 (default 8 MiB). */
+    rowCap?: number;
+    maxResponseBytes?: number;
   };
   staticConfig?: {
     columns: { name: string; type: string }[];

@@ -101,6 +101,11 @@ export const restRateLimitSchema = z
   })
   .strict();
 
+/** HEL-1012: per-source row cap (default 1000, ceiling 25000) and 2xx body limit (default 8 MiB, ceiling 16 MiB); bounds mirror the backend, which
+ *  rejects anything out of range with a 400 and never clamps. */
+export const rowCapSchema = z.number().int().min(1).max(25000);
+export const maxResponseBytesSchema = z.number().int().min(1).max(16777216);
+
 export const createRestDataSourceInputSchema = {
   name: z.string().min(1),
   connectorId: z
@@ -126,6 +131,8 @@ export const createRestDataSourceInputSchema = {
   rootSelector: z.string().optional(),
   pagination: restPaginationSchema.optional(),
   rateLimit: restRateLimitSchema.optional(),
+  rowCap: rowCapSchema.optional(),
+  maxResponseBytes: maxResponseBytesSchema.optional(),
   // Explicit, always-rejecting fields (evaluation-1.md cycle 2) — loud, not silent, with a
   // connectorId-naming message better than .strict()'s generic unrecognized-key error.
   auth: rejectCredentialField("auth", CREDENTIAL_REJECT_OPTS),
@@ -148,3 +155,10 @@ export const REST_RATE_LIMIT_DESCRIPTION =
   "an exhausted or refused retry fails with a curated message. `maxRetries: 0` turns retrying off, `retryOn503: true` also retries 503, and " +
   "`minIntervalMs` spaces the starts of one read's requests (it paces a single read; concurrent runs are not coordinated). " +
   "Creating, inferring, testing and previewing the source never retry or throttle.";
+
+/** HEL-1012: the REST source tool description's `rowCap` / `maxResponseBytes` paragraph. */
+export const REST_READ_LIMITS_DESCRIPTION =
+  "`rowCap` (HEL-1012, 1..25000, default 1000) raises how many rows a pipeline run reads from this source; a run cut at the cap reports it on " +
+  "`truncatedReads[].rowCap`. `maxResponseBytes` (1..16777216, default 8 MiB) raises the largest single response body the source accepts; a " +
+  "value above the default also refuses a body holding more than 750,000 JSON values, and only one such large read runs at a time per server " +
+  "(a busy server fails the read: retry shortly). A value out of range is a 400, never clamped.";

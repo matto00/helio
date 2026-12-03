@@ -1,0 +1,15 @@
+Mutation M10a: an MCP forwarder drops the field: HelioApi.createRestDataSource omits rowCap
+File: helio-mcp/src/helioApi.ts
+--- replaced:
+        rowCap: input.rowCap,
+
+--- with:
+
+Tests run: helio-mcp/src/tools/rowCapSeam.test.ts
+RESULT: RED (mutation caught)
+--- output (filtered):
+    ✕ the create_rest_data_source tool handler sends rowCap and maxResponseBytes (34 ms)
+    ✕ HelioApi.createRestDataSource sends both (7 ms)
+    ✕ an inline rest_api pipeline root sends both (6 ms)
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 17 passed, 20 total

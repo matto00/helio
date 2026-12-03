@@ -153,6 +153,8 @@ export class HelioApi extends HelioApiProposals {
     rootSelector?: string;
     pagination?: RestPaginationInput;
     rateLimit?: RestRateLimitInput;
+    rowCap?: number;
+    maxResponseBytes?: number;
   }): Promise<CreateSourceResult> {
     const raw = await this.http.post<RawCreateSourceResponse>("/api/sources", {
       name: input.name,
@@ -168,6 +170,8 @@ export class HelioApi extends HelioApiProposals {
         rootSelector: input.rootSelector,
         pagination: input.pagination,
         rateLimit: input.rateLimit,
+        rowCap: input.rowCap,
+        maxResponseBytes: input.maxResponseBytes,
       },
     });
     return {

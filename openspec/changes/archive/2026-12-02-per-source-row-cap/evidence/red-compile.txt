@@ -1,0 +1,83 @@
+Red run 1 (before any implementation): sbt Test/compile against the planned API fails. Tests: SourceReadLimitsSpec, JsonValueScanSpec, LargeReadGateSpec, RowCapRunSpec (R1-R6, R8, R3b), PagingRunHarness extension. 82 error lines below.
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:21:22: not found: type LargeReadGate
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:21:36: not found: value permits
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:21:49: not found: value acquireTimeout
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:29:22: not found: type LargeReadGate
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:29:36: not found: value permits
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:29:49: not found: value acquireTimeout
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:37:22: not found: type LargeReadGate
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:37:36: not found: value permits
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:37:49: not found: value acquireTimeout
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:45:22: not found: type LargeReadGate
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:45:36: not found: value permits
+[error] backend/src/test/scala/com/helio/domain/connectors/LargeReadGateSpec.scala:45:49: not found: value acquireTimeout
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:19:24: value DefaultRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:26:24: value parseRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:27:24: value parseRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:28:24: value parseRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:29:24: value parseRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:30:24: value parseRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:31:24: value parseMaxResponseBytes is not a member of object com.helio.domain.engine.SourceRead
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:32:24: value parseMaxResponseBytes is not a member of object com.helio.domain.engine.SourceRead
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:36:24: value parseRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:37:24: value parseRowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:44:37: value checkRowCapRange is not a member of object com.helio.domain.engine.SourceReadLimit
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:48:24: value checkRowCapRange is not a member of object com.helio.domain.engine.SourceReadLimit
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:49:24: value checkRowCapRange is not a member of object com.helio.domain.engine.SourceReadLimit
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:53:24: value checkMaxResponseBytesRange is not a member of object com.helio.domain.engine.Sourc
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:54:24: value checkMaxResponseBytesRange is not a member of object com.helio.domain.engine.Sourc
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:55:24: value checkMaxResponseBytesRange is not a member of object com.helio.domain.engine.Sourc
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:64:56: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:65:62: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:68:66: unknown parameter name: maxResponseBytes
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:69:72: unknown parameter name: maxResponseBytes
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:74:64: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:74:105: unknown parameter name: maxResponseBytes
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:78:14: value rowCap is not a member of com.helio.api.protocols.sources.RestApiConfigPayload
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:79:14: value maxResponseBytes is not a member of com.helio.api.protocols.sources.RestApiConfigP
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:84:30: value toDomainChecked is not a member of object com.helio.api.protocols.sources.SqlSourc
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:84:62: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:85:30: value toDomainChecked is not a member of object com.helio.api.protocols.sources.SqlSourc
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:85:62: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:86:30: value toDomainChecked is not a member of object com.helio.api.protocols.sources.SqlSourc
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:86:62: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:87:30: value toDomainChecked is not a member of object com.helio.api.protocols.sources.SqlSourc
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:95:11: value rowCap is not a member of com.helio.domain.model.RestApiConfig
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:96:11: value maxResponseBytes is not a member of com.helio.domain.model.RestApiConfig
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:100:70: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:101:35: value rowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:103:24: value bodyLimit is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:103:85: unknown parameter name: maxResponseBytes
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:113:44: value rowCap is not a member of com.helio.domain.model.SqlSourceConfig
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:119:24: value rowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:120:24: value rowCap is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:120:83: unknown parameter name: rowCap
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:121:24: value bodyLimit is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:122:24: value bodyLimit is not a member of object com.helio.domain.engine.SourceReadLimits
+[error] backend/src/test/scala/com/helio/domain/engine/SourceReadLimitsSpec.scala:122:85: unknown parameter name: maxResponseBytes
+[error] backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSpec.scala:2216:62: not enough arguments for method composeTruncationNotice: (reads: Vector[com.hel
+[error] Unspecified value parameter cap.
+[error] backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSpec.scala:2229:62: not enough arguments for method composeTruncationNotice: (reads: Vector[com.hel
+[error] Unspecified value parameter cap.
+[error] backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSpec.scala:2239:49: not enough arguments for method composeTruncationNotice: (reads: Vector[com.hel
+[error] Unspecified value parameter cap.
+[error] backend/src/test/scala/com/helio/services/pipelines/RowCapRunSpec.scala:3:8: object LargeReadGate is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.LargeReadGate
+[error] backend/src/test/scala/com/helio/services/pipelines/RowCapRunSpec.scala:21:35: not found: type LargeReadGate
+[error]   private val recordingGate = new LargeReadGate(permits = 1, acquireTimeout = 300.millis) {
+[error] backend/src/test/scala/com/helio/services/pipelines/RowCapRunSpec.scala:32:41: not found: type LargeReadGate
+[error]   override protected def largeReadGate: LargeReadGate = recordingGate
+[error] backend/src/test/scala/com/helio/testsupport/PagingRunHarness.scala:6:8: object LargeReadGate is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.{LargeReadGate, RestApiConnectorDriver}
+[error] backend/src/test/scala/com/helio/testsupport/PagingRunHarness.scala:106:32: not found: type LargeReadGate
+[error]   protected def largeReadGate: LargeReadGate = LargeReadGate.shared
+[error] backend/src/test/scala/com/helio/services/pipelines/RowCapRunSpec.scala:71:34: value rowCap is not a member of com.helio.api.protocols.pipelines.TruncatedReadResponse
+[error] backend/src/test/scala/com/helio/services/pipelines/RowCapRunSpec.scala:80:34: value rowCap is not a member of com.helio.api.protocols.pipelines.TruncatedReadResponse
+[error] backend/src/test/scala/com/helio/services/pipelines/RowCapRunSpec.scala:91:17: value rowCap is not a member of com.helio.api.protocols.pipelines.TruncatedReadResponse
+[error] backend/src/test/scala/com/helio/testsupport/PagingRunHarness.scala:106:48: not found: value LargeReadGate
+[error]   protected def largeReadGate: LargeReadGate = LargeReadGate.shared
+[error] backend/src/test/scala/com/helio/testsupport/PagingRunHarness.scala:127:202: unknown parameter name: largeReadGate
+[error]     val driver  = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing), largeReadGate = largeReadGate)
+[error] 69 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 5 s, cache 94%, 16 disk cache hits, 1 onsite task

@@ -1,5 +1,6 @@
 package com.helio.domain.connectors
 
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.services.sources.ContentSourceSupport
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.Http
@@ -41,8 +42,11 @@ private[connectors] final class RestRequestIssuer(
       ContentSourceSupport.pinnedPoolSettings(pinnedAddress)
     }
 
-  private[connectors] def issueAndParse(request: HttpRequest): Future[Either[String, JsValue]] =
-    issuePage(request).map(_.map(_.json))
+  /** The server's default 2xx body limit; a source's own `maxResponseBytes` above it is an opt-in read (HEL-1012). */
+  private[connectors] val defaultLimit: Long = RestResponseReads.maxStrictBytes(system)
+
+  private[connectors] def issueAndParse(request: HttpRequest, limit: Long = defaultLimit): Future[Either[String, JsValue]] =
+    issuePage(request, limit = limit).map(_.map(_.json))
 
   /** The one guarded request issuer for a REST fetch (HEL-1013 C3): the HEL-879 guard runs first, then `afterGuard`
    *  (the paging same-origin check), then the request is sent pinned to the validated address. `bodyTimeout` bounds the
@@ -50,16 +54,17 @@ private[connectors] final class RestRequestIssuer(
   private[connectors] def issuePage(
       request: HttpRequest,
       afterGuard: HttpRequest => Either[String, Unit] = _ => Right(()),
-      bodyTimeout: () => Option[FiniteDuration] = () => Some(30.seconds)
+      bodyTimeout: () => Option[FiniteDuration] = () => Some(30.seconds),
+      limit: Long = defaultLimit
   ): Future[Either[String, PageResponse]] =
-    issueOutcome(request, afterGuard, bodyTimeout, _ => false).map {
+    issueOutcome(limit)(request, afterGuard, bodyTimeout, _ => false).map {
       case PageOutcome.Completed(result) => result
       case PageOutcome.Retryable(code, _) => Left(s"HTTP $code")
     }
 
   /** [[issuePage]] with HEL-597's seam: a status `retryable` accepts is returned as a [[PageOutcome.Retryable]] with its
    *  body discarded unread, so no body can reach a message; everything else is exactly [[issuePage]]. */
-  private[connectors] def issueOutcome(
+  private[connectors] def issueOutcome(limit: Long)(
       request: HttpRequest,
       afterGuard: HttpRequest => Either[String, Unit],
       bodyTimeout: () => Option[FiniteDuration],
@@ -85,8 +90,11 @@ private[connectors] final class RestRequestIssuer(
                   response.discardEntityBytes()
                   Future.successful(PageOutcome.Completed(Left("Pagination total time budget exceeded")))
                 case Some(timeout) =>
-                  response.entity.toStrict(timeout, RestResponseReads.maxStrictBytes(system)).map { entity =>
-                    PageOutcome.Completed(
+                  response.entity.toStrict(timeout, limit).map { entity =>
+                    // HEL-1012 D11: an opt-in body is counted (no String, no AST) BEFORE it is decoded and parsed.
+                    if (limit > defaultLimit && JsonValueScan.count(entity.data, SourceReadLimits.MaxJsonValues) > SourceReadLimits.MaxJsonValues)
+                      PageOutcome.Completed(Left(SourceReadLimits.TooManyValuesMessage))
+                    else PageOutcome.Completed(
                       Try(entity.data.utf8String.parseJson).toEither
                         .map(PageResponse(_, response.headers))
                         .left
@@ -114,7 +122,7 @@ private[connectors] final class RestRequestIssuer(
           }
     }
 
-  private[connectors] def issueTest(request: HttpRequest): Future[Either[String, Unit]] =
+  private[connectors] def issueTest(request: HttpRequest, limit: Long = defaultLimit): Future[Either[String, Unit]] =
     guardedPoolSettings(request) match {
       case Left(err) => Future.successful(Left(err))
       case Right(settings) =>
@@ -122,7 +130,7 @@ private[connectors] final class RestRequestIssuer(
           .singleRequest(request, settings = settings)
           .flatMap { response =>
             val code = response.status.intValue()
-            if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity).map(_ => Right(()))
+            if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity, limit).map(_ => Right(()))
             else RestResponseReads.errorText(response, code).map(Left(_))
           }
           .recover { case e =>

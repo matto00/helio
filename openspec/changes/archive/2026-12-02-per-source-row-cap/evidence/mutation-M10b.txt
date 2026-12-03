@@ -1,0 +1,19 @@
+Mutation M10b: an MCP forwarder drops the field: the inline sql pipeline root omits rowCap
+File: helio-mcp/src/tools/pipelinesHandlers.ts
+--- replaced:
+        rowCap: config.rowCap as number | undefined,
+      });
+      return { sourceDataSourceId: result.source.id, createdSourceId: result.source.id };
+    }
+    default:
+--- with:
+      });
+      return { sourceDataSourceId: result.source.id, createdSourceId: result.source.id };
+    }
+    default:
+Tests run: helio-mcp/src/tools/rowCapSeam.test.ts
+RESULT: RED (mutation caught)
+--- output (filtered):
+    ✕ an inline sql pipeline root sends rowCap (9 ms)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 19 passed, 20 total

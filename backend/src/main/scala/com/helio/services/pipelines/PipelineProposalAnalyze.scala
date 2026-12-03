@@ -1,10 +1,10 @@
 package com.helio.services.pipelines
 
 import com.helio.services.ServiceError
-import com.helio.services.sources.{ContentSourceSupport, SourceService}
+import com.helio.services.sources.{ContentSourceSupport, RestEphemeral, SourceService}
 import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, OutputAnalyzeResponse, PipelineAnalyzeProposalResponse, PipelineProposal, PipelineProposalSource, ProposalRestApiConfig, RootSourceSchemaResponse}
 import com.helio.api.protocols.sources.{RestApiConfigPayload, SqlSourceConfigPayload}
-import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, DataSourceKind, EphemeralRestConfig, InferredSchema, OutputKind, PipelineStepKind}
+import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, DataSourceKind, InferredSchema, OutputKind, PipelineStepKind}
 import com.helio.domain.engine.{AnalyzeSchemaWarnings, PipelineAnalyzeService, SchemaField}
 import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestApiConnectorDriver, SqlConnectorDriver}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -268,11 +268,10 @@ private[pipelines] final class PipelineProposalAnalyze(
           case None =>
             Future.successful(Left(ServiceError.BadRequest("inline 'sql' source requires a 'config' object")))
           case Some(payload) =>
-            val domainConfig = SqlSourceConfigPayload.toDomain(payload)
-            ReadOnlySqlGuard.check(domainConfig.query, domainConfig.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(domainConfig)) match {
+            SqlSourceConfigPayload.toDomainChecked(payload).flatMap(c => ReadOnlySqlGuard.check(c.query, c.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(c)).map(_ => c)) match {
               case Left(err) =>
                 Future.successful(Left(ServiceError.BadRequest(err)))
-              case Right(_) =>
+              case Right(domainConfig) =>
                 // HEL-952 design.md Decision 4a: reuses the SAME sqlResolveHost/sqlIsBlocked
                 // override `sourceService` was constructed with (Option-guarded — this
                 // constructor param is nullable, matching every other optional collaborator in
@@ -324,14 +323,7 @@ private[pipelines] final class PipelineProposalAnalyze(
                             }
                         }
                       case (None, Some(url)) =>
-                        val ephemeral = EphemeralRestConfig(
-                          url             = url,
-                          method          = payload.method.getOrElse("GET"),
-                          headers         = payload.headers.getOrElse(Map.empty),
-                          body            = payload.body,
-                          bodyContentType = payload.bodyContentType,
-                          rootSelector    = payload.rootSelector
-                        )
+                        val ephemeral = RestEphemeral.build(ProposalRestApiConfig.toRestApiConfigPayload(payload))
                         c.inferSchemaEphemeral(ephemeral).map {
                           case Left(err)     => Left(ServiceError.BadGateway(err))
                           case Right(schema) => Right((name, toSchemaFields(schema)))

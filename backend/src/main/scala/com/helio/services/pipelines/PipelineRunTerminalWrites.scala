@@ -4,7 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{RunResultResponse, TruncatedReadResponse}
 import com.helio.api.routes.pipelines.{PipelineRunRegistry, RunStatusEvent}
 import com.helio.domain.model.{AssertionResult, AssertionSink, AuthenticatedUser, PagingStopFact, Pipeline, PipelineId, PipelineRunId}
-import com.helio.domain.engine.StepExecutionException
+import com.helio.domain.engine.{SourceReadLimitException, StepExecutionException}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
 import org.slf4j.LoggerFactory
 import java.time.Instant
@@ -104,6 +104,7 @@ private[pipelines] final class PipelineRunTerminalWrites(
     // falls through to the generic constant.
     val errMsg = ex match {
       case see: StepExecutionException => see.getMessage
+      case limit: SourceReadLimitException => limit.getMessage
       case _                           => "Pipeline execution failed"
     }
     def failWork(): Future[Unit] =

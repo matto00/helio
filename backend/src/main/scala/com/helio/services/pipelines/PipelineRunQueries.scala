@@ -4,7 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{AssertionFailureDetail, AssertionSummary, LatestRunResponse, PipelineRunRecord, PagingStopResponse, RunResultResponse, RunTruncationRecord, TruncatedReadResponse}
 import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.model.{AuthenticatedUser, Pipeline, PipelineId, PipelineRunId, TruncatedRead}
-import com.helio.domain.engine.{InProcessPipelineEngine, PipelineRowJson}
+import com.helio.domain.engine.{PipelineRowJson, SourceReadLimits}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository}
 import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository.{PipelineRunAssertionRow, PipelineRunRow}
 import com.helio.spark.PipelineRunCache
@@ -204,15 +204,18 @@ private[pipelines] final class PipelineRunQueries(
           pagesFetched = readObj.fields.get("pagesFetched").flatMap {
             case JsNull => None
             case other  => Some(other.convertTo[Int])
-          }
+          },
+          // HEL-1012: an entry written before rowCap existed was cut at the default cap, which was the only cap then. This default is that
+          // legacy cap; a future change to the default must NOT reuse it for old records.
+          rowCap = readObj.fields.get("rowCap").map(_.convertTo[Int]).getOrElse(SourceReadLimits.DefaultRowCap)
         )
       }.toVector
-      val domainReads = reads.map(r => TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched))
+      val domainReads = reads.map(r => TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap))
       RunTruncationRecord(
         truncated                = reads.nonEmpty,
         primaryAvailableRowCount = primaryAvailableRowCount,
         reads                    = reads,
-        notice                   = PipelineRunService.composeTruncationNotice(domainReads, InProcessPipelineEngine.MaxRunRows),
+        notice                   = PipelineRunService.composeTruncationNotice(domainReads),
         pagingStops              = parsePagingStops(obj)
       )
     } match {

@@ -258,6 +258,7 @@ export class HelioApiSources extends HelioApiPanels {
     user: string;
     password: string;
     query: string;
+    rowCap?: number;
   }): Promise<CreateSourceResult> {
     const raw = await this.http.post<RawCreateSourceResponse>("/api/sources", {
       name: input.name,
@@ -270,6 +271,7 @@ export class HelioApiSources extends HelioApiPanels {
         user: input.user,
         password: input.password,
         query: input.query,
+        rowCap: input.rowCap,
       },
     });
     return {

@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.api.protocols.pipelines.PipelineStepConfigCodec
 import com.helio.api.protocols.sources.SourceSampleResponse
 import com.helio.domain.connectors.RestApiConnectorDriver
-import com.helio.domain.engine.{InProcessPipelineEngine, PipelineAnalyzeService}
+import com.helio.domain.engine.{InProcessPipelineEngine, PipelineAnalyzeService, SourceReadLimitException}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
@@ -145,6 +145,9 @@ final class SourceSampleService(
           .recover {
             case _: NoSuchFileException =>
               Left(ServiceError.NotFound("Data file not found; the source may need to be re-uploaded"))
+            case e: SourceReadLimitException =>
+              // HEL-1012: a read refused by a source limit; the message names the source and the limit (502, like every refused source read).
+              Left(ServiceError.BadGateway(e.getMessage))
             case e: IllegalArgumentException if e.getClass == classOf[IllegalArgumentException] =>
               // The engine's curated failures: source name/id and the reason, never rows or credentials.
               Left(ServiceError.BadGateway(e.getMessage))
@@ -160,7 +163,7 @@ final class SourceSampleService(
 
 object SourceSampleService {
 
-  /** Rows returned, at most (owner ruling D, `head-1000-manual-refresh`). Equal to the engine's run cap. */
+  /** Rows returned, at most (owner ruling D, `head-1000-manual-refresh`). Its own constant, not the run cap: a source's `rowCap` (HEL-1012) may be above or below it. The sample reads through the engine at the source's effective cap and returns at most this many rows. */
   val SampleMax: Int = 1000
 
   /** A pipeline id worth a lookup: non-blank, bounded, and free of control characters (a NUL would make Postgres

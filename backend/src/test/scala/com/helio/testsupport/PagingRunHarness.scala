@@ -3,7 +3,7 @@ package com.helio.testsupport
 import com.helio.api.JsonProtocols
 import com.helio.api.protocols.pipelines.RunResultResponse
 import com.helio.api.protocols.sources.DataSourceResponse
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{LargeReadGate, RestApiConnectorDriver}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
@@ -12,7 +12,7 @@ import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSo
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.services.pipelines.PipelineRunService
-import com.helio.services.sources.ContentSourceSupport
+import com.helio.services.sources.{ContentSourceSupport, SourceService}
 import com.helio.spark.PipelineRunCache
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -28,7 +28,7 @@ import spray.json._
 import java.nio.file.Paths
 import java.time.Instant
 import java.util.UUID
-import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.{ConcurrentHashMap, ConcurrentLinkedQueue}
 import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
 import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future}
@@ -49,6 +49,9 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
   protected var db: JdbcBackend.Database           = _
   protected var service: PipelineRunService        = _
   protected var dataSourceRepo: DataSourceRepository = _
+  protected var driver: RestApiConnectorDriver       = _
+  /** HEL-1012: the source service over the same driver, for the preview, infer, test and dry-run read paths. */
+  protected var sourceService: SourceService         = _
 
   /** Flipped by a test to make `/toggle` stop clamping (the server fixed its page size). */
   protected val toggleClamps = new AtomicBoolean(true)
@@ -69,8 +72,15 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
     objs(from to math.min(total, from + perPage - 1))
   }
 
+  /** HEL-1012: bodies a test registers per path (`/rows`), served before the fixed routes; a `page` query param is passed to the function. */
+  protected val extraBodies = new ConcurrentHashMap[String, Int => String]()
+
   private def handle(req: HttpRequest): Future[HttpResponse] = {
     log.add(req.uri.path.toString + "?" + req.uri.rawQueryString.getOrElse(""))
+    Option(extraBodies.get(req.uri.path.toString)).fold(handleFixed(req))(f => Future.successful(jsonResponse(f(req.uri.query().get("page").fold(1)(_.toInt)))))
+  }
+
+  private def handleFixed(req: HttpRequest): Future[HttpResponse] = {
     val q    = req.uri.query()
     val page = q.get("page").fold(1)(_.toInt)
     val off  = q.get("offset").fold(0)(_.toInt)
@@ -95,6 +105,9 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
     Future.successful(response)
   }
 
+  /** HEL-1012: the large-read permit pool the driver under test uses; a test overrides it to shorten the wait or record the permit's scope. */
+  protected def largeReadGate: LargeReadGate = LargeReadGate.shared
+
   private def connector(id: String): Connector =
     Connector(ConnectorId(id), dummyUser.id, id, DataSourceKind.RestApi, s"http://localhost:$port", "{}", Some(ConnectorCredentialId("cred")), Instant.EPOCH, Instant.EPOCH)
 
@@ -109,12 +122,14 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
     dataSourceRepo = new DataSourceRepository(ctx)
     val connectorRepo = new ConnectorRepository(null, null) {
       override def findByIdInternal(id: ConnectorId): Future[Option[Connector]] = Future.successful(Some(connector(id.value)))
+      override def findByIdOwned(id: ConnectorId, user: AuthenticatedUser): Future[Option[Connector]] = Future.successful(Some(connector(id.value)))
     }
     val credentialRepo = new ConnectorCredentialRepository(null, null) {
       override def decryptForUse(id: ConnectorCredentialId, ownerId: UserId): Future[Option[String]] = Future.successful(Some("sekret"))
     }
     val blocked = (host: String, addr: java.net.InetAddress) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
-    val driver  = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing))
+    driver = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing), largeReadGate = largeReadGate)
+    sourceService = new SourceService(dataSourceRepo, driver, connectorRepo = connectorRepo)
     service = new PipelineRunService(
       new PipelineRepository(ctx, dataSourceRepo), new PipelineStepRepository(ctx), dataSourceRepo, new PipelineRunRepository(ctx),
       new PipelineRunCache(), registry = null, new LocalFileSystem(Paths.get("/")), connector = driver,
@@ -132,21 +147,25 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
 
   private val OwnerId = "00000000-0000-0000-0000-000000000001"
 
-  private def insertSource(endpoint: String, pagination: Option[String], rootSelector: Option[String]): String = {
+  private def insertSource(endpoint: String, pagination: Option[String], rootSelector: Option[String], extraConfig: String = ""): String = {
     import PostgresProfile.api._
     val dsId   = UUID.randomUUID().toString
     val paging = pagination.fold("")(p => s""","pagination":$p""")
     val root   = rootSelector.fold("")(r => s""","rootSelector":"$r"""")
-    val config = s"""{"connectorId":"c-plain","endpoint":"$endpoint","queryParams":[]$paging$root}"""
+    val config = s"""{"connectorId":"c-plain","endpoint":"$endpoint","queryParams":[]$paging$root$extraConfig}"""
     await(db.run(sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)
              VALUES ($dsId, ${"paged-" + endpoint.drop(1)}, 'rest_api', $config, $OwnerId::uuid, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')"""))
     dsId
   }
 
   /** A one-root pipeline over a REST source; its single step is a no-op `limit`. */
-  protected def seed(endpoint: String, pagination: String, rootSelector: Option[String] = None): (PipelineId, DataSourceId) = {
+  protected def seed(endpoint: String, pagination: String, rootSelector: Option[String] = None): (PipelineId, DataSourceId) =
+    seedWith(endpoint, Some(pagination), rootSelector, "")
+
+  /** HEL-1012: [[seed]] with an optional pagination and extra raw config members (e.g. `,"rowCap":2000`), written to the stored config verbatim. */
+  protected def seedWith(endpoint: String, pagination: Option[String], rootSelector: Option[String], extraConfig: String): (PipelineId, DataSourceId) = {
     import PostgresProfile.api._
-    val dsId   = insertSource(endpoint, Some(pagination), rootSelector)
+    val dsId   = insertSource(endpoint, pagination, rootSelector, extraConfig)
     val pid    = UUID.randomUUID().toString
     val stepId = UUID.randomUUID().toString
     await(db.run(DBIO.seq(
@@ -159,10 +178,10 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
   }
 
   /** A pipeline whose only step is a `join` against a second REST source (the secondary), which is not a root. */
-  protected def seedJoin(primaryEndpoint: String, primaryPaging: String, secondaryEndpoint: String, secondaryPaging: String): (PipelineId, DataSourceId, DataSourceId) = {
+  protected def seedJoin(primaryEndpoint: String, primaryPaging: String, secondaryEndpoint: String, secondaryPaging: String, primaryExtra: String = "", secondaryExtra: String = ""): (PipelineId, DataSourceId, DataSourceId) = {
     import PostgresProfile.api._
-    val primary   = insertSource(primaryEndpoint, Some(primaryPaging), None)
-    val secondary = insertSource(secondaryEndpoint, Some(secondaryPaging), None)
+    val primary   = insertSource(primaryEndpoint, Some(primaryPaging), None, primaryExtra)
+    val secondary = insertSource(secondaryEndpoint, Some(secondaryPaging), None, secondaryExtra)
     val pid       = UUID.randomUUID().toString
     val stepId    = UUID.randomUUID().toString
     val cfg       = s"""{"joinKey":"id","joinType":"left","secondaryInput":{"kind":"source","dataSourceId":"$secondary"}}"""

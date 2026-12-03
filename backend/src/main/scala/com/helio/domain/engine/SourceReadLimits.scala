@@ -1,0 +1,102 @@
+package com.helio.domain.engine
+
+import com.helio.domain.connectors.LargeReadGate
+import com.helio.domain.model.{DataSource, RestApiConfig, RestSource, SqlSource}
+import spray.json.{JsNull, JsNumber, JsValue}
+
+/** HEL-1012 D1: the one home of every source-read limit. `DefaultRowCap` is the only definition of the default row cap: the engine, the
+ *  truncation notice, `CreateSourceEnvelope` and the persisted-record reader all read it from here. */
+object SourceReadLimits {
+
+  /** The row cap of a REST or SQL source that sets none: exactly 1000 (HEL-861 / HEL-1012). */
+  val DefaultRowCap: Int = 1000
+
+  /** The per-source row-cap ceiling (owner ruling 2026-12-02). */
+  val RowCapCeiling: Int = 25000
+
+  /** The per-source `maxResponseBytes` ceiling: covers the 14.6 MB (13.9 MiB) Sleeper dictionary (D4, `measurements.md`). */
+  val MaxResponseBytesCeiling: Long = 16L * 1024L * 1024L
+
+  /** D11: the JSON-value budget of an opt-in (raised body limit) 2xx body, from `LargeReadHeapSpec` (`measurements.md`). */
+  val MaxJsonValues: Long = 750000L
+
+  /** D5: concurrent opt-in reads per instance: max(1, min(4, floor(192 MB / worst in-permit))), `measurements.md`. */
+  val LargeReadPermits: Int = 1
+
+  /** D11: the curated error of an opt-in body over [[MaxJsonValues]]; the engine names the source (see [[forSource]]). */
+  val TooManyValuesMessage: String = s"The response holds too many JSON values (more than $MaxJsonValues); select fewer records or narrow the response"
+
+  /** Names the source in a limit error (the value budget); every other connector error passes through unchanged. */
+  def forSource(sourceName: String, err: String): String =
+    if (err == TooManyValuesMessage) s"""Source "$sourceName": $err""" else err
+
+  /** True for the curated messages of a read refused by a limit (never carries a response body or a credential): the engine raises these
+   *  as a [[SourceReadLimitException]], which the run reports as is instead of the generic "Pipeline execution failed". */
+  def isLimitError(err: String): Boolean =
+    err == TooManyValuesMessage || err == LargeReadGate.BusyMessage
+
+  private val RowCapRange   = s"rowCap must be an integer from 1 to $RowCapCeiling"
+  private val BytesRange    = s"maxResponseBytes must be an integer from 1 to $MaxResponseBytesCeiling"
+
+  private def integral(v: JsValue): Option[BigInt] = v match {
+    case JsNumber(n) if n.isWhole => Some(n.toBigInt)
+    case _                        => None
+  }
+
+  /** Type only: an integer JSON number that fits an `Int`. A range check is [[checkRowCapRange]]. */
+  def parseRowCap(v: JsValue): Either[String, Int] =
+    integral(v).filter(n => n.isValidInt).map(_.toInt).toRight(RowCapRange)
+
+  /** Type only: an integer JSON number that fits a `Long`. A range check is [[checkMaxResponseBytesRange]]. */
+  def parseMaxResponseBytes(v: JsValue): Either[String, Long] =
+    integral(v).filter(n => n.isValidLong).map(_.toLong).toRight(BytesRange)
+
+  def checkRowCapRange(n: Int): Either[String, Int] =
+    if (n >= 1 && n <= RowCapCeiling) Right(n) else Left(RowCapRange)
+
+  def checkMaxResponseBytesRange(n: Long): Either[String, Long] =
+    if (n >= 1L && n <= MaxResponseBytesCeiling) Right(n) else Left(BytesRange)
+
+  /** Write-time: parse then range check, for an optional wire value. */
+  def validatedRowCap(raw: Option[JsValue]): Either[String, Option[Int]] =
+    raw.filter(_ != JsNull).fold[Either[String, Option[Int]]](Right(None))(v => parseRowCap(v).flatMap(checkRowCapRange).map(Some(_)))
+
+  def validatedMaxResponseBytes(raw: Option[JsValue]): Either[String, Option[Long]] =
+    raw.filter(_ != JsNull).fold[Either[String, Option[Long]]](Right(None))(v => parseMaxResponseBytes(v).flatMap(checkMaxResponseBytesRange).map(Some(_)))
+
+  /** The effective row cap of a REST or SQL source: its `rowCap` or [[DefaultRowCap]]. A stored value outside the range (the ceiling may
+   *  have been lowered since it was written) is a `Left` naming the source and the ceiling: the read fails, the value is never clamped. */
+  def rowCap(ds: DataSource): Either[String, Int] = {
+    val configured = ds match {
+      case r: RestSource => r.config.rowCap
+      case s: SqlSource  => s.config.rowCap
+      case _             => None
+    }
+    configured.fold[Either[String, Int]](Right(DefaultRowCap))(n =>
+      checkRowCapRange(n).left.map(msg => s"""Source "${ds.name}" has a stored rowCap of $n, which is outside the allowed range: $msg""")
+    )
+  }
+
+  /** Everything the engine checks BEFORE it reads a source: the effective row cap, and for a REST source that its stored `maxResponseBytes` (if any) is
+   *  still in range. A stored value over a later-lowered ceiling is a `Left` naming the source, so the run fails curated (a [[SourceReadLimitException]])
+   *  without reaching the driver, whose own range check is then only a backstop. Returns the effective row cap. */
+  def readLimits(ds: DataSource): Either[String, Int] =
+    rowCap(ds).flatMap { cap =>
+      ds match {
+        case r: RestSource =>
+          r.config.maxResponseBytes.fold[Either[String, Int]](Right(cap))(n =>
+            checkMaxResponseBytesRange(n).map(_ => cap).left.map(msg => s"""Source "${ds.name}" has a stored maxResponseBytes of $n, which is outside the allowed range: $msg""")
+          )
+        case _ => Right(cap)
+      }
+    }
+
+  /** The effective 2xx body limit of a REST config: its `maxResponseBytes` or `systemDefault`; a stored value out of range is a `Left`. */
+  def bodyLimit(config: RestApiConfig, systemDefault: Long): Either[String, Long] =
+    config.maxResponseBytes.fold[Either[String, Long]](Right(systemDefault))(n =>
+      checkMaxResponseBytesRange(n).left.map(msg => s"A stored maxResponseBytes of $n is outside the allowed range: $msg")
+    )
+}
+
+/** A read refused by a source limit (HEL-1012): its message names the source and the limit and is safe to show a client. */
+final class SourceReadLimitException(message: String) extends IllegalArgumentException(message)

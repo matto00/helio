@@ -11,6 +11,7 @@ import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
 import { addPipelineStepHandler } from "./assertSchemas.js";
 import { guarded } from "./writeResult.js";
+import { rowCapSchema } from "./restDataSourceSchema.js";
 
 export function registerWritePipelineStepTools(server: McpServer, api: HelioApi): void {
   server.registerTool(
@@ -37,11 +38,22 @@ export function registerWritePipelineStepTools(server: McpServer, api: HelioApi)
         user: z.string().min(1),
         password: z.string(),
         query: z.string().min(1),
+        rowCap: rowCapSchema.optional(),
       },
     },
-    ({ name, dialect, host, port, database, user, password, query }) =>
+    ({ name, dialect, host, port, database, user, password, query, rowCap }) =>
       guarded(() =>
-        api.createSqlDataSource({ name, dialect, host, port, database, user, password, query }),
+        api.createSqlDataSource({
+          name,
+          dialect,
+          host,
+          port,
+          database,
+          user,
+          password,
+          query,
+          rowCap,
+        }),
       ),
   );
 

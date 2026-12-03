@@ -1,0 +1,25 @@
+Mutation M15: SourceSampleService has no SourceReadLimitException case (limit errors collapse to 'Failed to read source')
+File: backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala
+--- replaced:
+            case e: SourceReadLimitException =>
+--- with:
+            case e: java.io.EOFException =>
+Tests run: com.helio.services.sources.RowCapCreateAndSampleSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should keep both on the bare-url plan
+[info] - should store both through a connectorId create and read them back
+[info] - should store it and read it back
+[info] - should name the value budget when an opt-in body holds too many JSON values *** FAILED ***
+[info]   "Failed to read source" did not include substring "too many JSON values" (RowCapCreateAndSampleSpec.scala:69)
+[info] - should say the server is busy while the only permit is held *** FAILED ***
+[info]   "Failed to read source" did not include substring "Server busy with other large REST reads" (RowCapCreateAndSampleSpec.scala:76)
+[info] - should name the source and the ceiling for a stored rowCap over it *** FAILED ***
+[info]   "Failed to read source" did not include substring "paged-rows10" (RowCapCreateAndSampleSpec.scala:82)
+[info] - should still sample a plain source
+[info] Tests: succeeded 4, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapCreateAndSampleSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 5 s, cache 93%, 27 disk cache hits, 2 onsite tasks

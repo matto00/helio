@@ -1,0 +1,136 @@
+# source-read-limits Specification
+
+## Purpose
+Defines the per-source read limits a `rest_api` or `sql` source may declare (a row cap and, for REST, a response body
+limit), their hard ceilings, how they are validated, and the bound on concurrent large reads, so an operator can raise
+a limit where it is safe without any source exceeding a fixed ceiling.
+
+## Requirements
+
+### Requirement: A REST or SQL source may declare its own row cap
+
+A `rest_api` or `sql` source config SHALL accept an optional integer `rowCap`. When present, it is the source's
+effective row cap: a pipeline run (dry runs included) reads at most that many rows from the source, and pagination
+stops at it. When absent, the effective row cap SHALL be exactly 1000, unchanged from before this capability.
+
+The hard ceiling SHALL be 25,000. `rowCap` SHALL be an integer from 1 to 25,000 inclusive.
+
+#### Scenario: A source with an override returns more than 1000 rows
+- **WHEN** a pipeline runs over a REST source with `rowCap: 5000` whose response holds 3,000 rows
+- **THEN** the run reads all 3,000 rows and reports no truncation
+
+#### Scenario: A source without an override still caps at exactly 1000
+- **WHEN** a pipeline runs over a REST source with no `rowCap` whose response holds 1,500 rows
+- **THEN** the run reads exactly 1,000 rows and reports the read as truncated
+
+#### Scenario: A SQL source honours its override
+- **WHEN** a pipeline runs over a SQL source with `rowCap: 2000` whose query returns 2,500 rows
+- **THEN** the run reads exactly 2,000 rows and reports the read as truncated with a cap of 2,000
+
+### Requirement: An out-of-range limit fails loudly at every write path
+
+A `rowCap` or `maxResponseBytes` outside its allowed range, or of the wrong JSON type, SHALL be rejected with a `400`
+whose message names the field and its allowed range. The value SHALL NOT be clamped, rounded, or silently dropped.
+This SHALL hold at every path that writes or validates a REST or SQL source config: source create, REST infer and
+test, pipeline create with an inline root, pipeline root writes and dry runs, agent pipeline proposals with inline
+sources, and the in-app assistant's proposal tool. The limits are set at source creation; there is no route that changes
+them on an existing source.
+
+#### Scenario: A row cap over the ceiling is refused
+- **WHEN** a client creates a REST source with `rowCap: 25001`
+- **THEN** the response is `400` naming `rowCap` and the 25,000 ceiling, and no source is written
+
+#### Scenario: A zero or negative row cap is refused
+- **WHEN** a client creates a SQL source with `rowCap: 0`
+- **THEN** the response is `400` naming `rowCap` and its range
+
+#### Scenario: An inline pipeline root over the ceiling is refused
+- **WHEN** a client creates a pipeline whose inline REST root has `rowCap: 100000`
+- **THEN** the response is `400` naming `rowCap`, and neither the pipeline nor the source is written
+
+#### Scenario: A stored value above the ceiling fails the read loudly
+- **WHEN** a stored source config carries a `rowCap` above the current ceiling (written before the ceiling was lowered)
+- **THEN** the source is still listed, and a run over it fails with an error naming the source and the ceiling, and
+  does not read at a clamped cap
+
+### Requirement: A REST source may declare its own response body limit
+
+A `rest_api` source config SHALL accept an optional integer `maxResponseBytes`. When present, it bounds the bytes of
+each 2xx response body (each page, when paging) read for that source at every read path (run, create, infer, test,
+preview, sample). When absent, the limit SHALL be the server's existing per-response limit (Pekko
+`max-to-strict-bytes`, 8 MiB by default), unchanged.
+
+The hard ceiling SHALL be a fixed code constant chosen from a recorded heap measurement of the worst case (a body at the
+ceiling parsed into rows at the 25,000-row ceiling). A body over the source's limit SHALL fail the read with the same
+curated error a body over 8 MiB produces today.
+
+#### Scenario: A large single document is read when the source opts in
+- **WHEN** a REST source with `maxResponseBytes` at the ceiling and `rowCap: 25000` reads a single ~14.6 MB JSON document
+  of 11,000 rows
+- **THEN** the run reads all 11,000 rows and reports no truncation
+
+#### Scenario: A source that does not opt in keeps the default limit
+- **WHEN** a REST source with no `maxResponseBytes` receives a 9 MiB 2xx body
+- **THEN** the read fails with the existing curated oversize error
+
+#### Scenario: A body limit over the ceiling is refused
+- **WHEN** a client creates a REST source with `maxResponseBytes` one byte over the ceiling
+- **THEN** the response is `400` naming `maxResponseBytes` and the ceiling
+
+### Requirement: An opt-in body is bounded by its JSON value count
+
+When a REST source's effective body limit exceeds the server default, each 2xx body SHALL be checked, before it is
+parsed, against a fixed budget of JSON values, using a scan that does not build the parsed document. A body over the
+budget SHALL fail the read with an error naming the source and saying the response holds too many JSON values; rows SHALL
+NOT be silently dropped. The budget SHALL be a code constant chosen from a recorded heap measurement so every opt-in
+worst case stays within a quarter of the production heap. Reads at the default body limit SHALL NOT be scanned.
+
+#### Scenario: A dense opt-in body is refused loudly
+- **WHEN** a source with a raised `maxResponseBytes` receives a body holding more JSON values than the budget
+- **THEN** the read fails naming the source and the value budget, and no rows are produced
+
+#### Scenario: A realistic large document passes
+- **WHEN** a source with `maxResponseBytes` at the ceiling receives a ~14.6 MB document of ~11,000 objects
+- **THEN** the read succeeds
+
+#### Scenario: Default-limit reads are not scanned
+- **WHEN** a source with no `maxResponseBytes` receives a dense body under 8 MiB
+- **THEN** the read behaves exactly as before this capability
+
+### Requirement: Concurrent large reads are bounded per instance
+
+A REST read whose effective body limit exceeds the server default SHALL hold one of a fixed number of per-instance
+large-read permits from before its first request until its rows have been produced or it has failed, across every page
+and retry of that read (one permit per read). The permit count SHALL be derived from the recorded
+heap measurement so that the permits' worst cases together fit within a quarter of the production heap. A read that
+cannot obtain a permit within a bounded wait SHALL fail with an error saying the server is busy with other large reads;
+it SHALL NOT proceed without a permit. Reads at the default body limit SHALL NOT take a permit.
+
+#### Scenario: Reads beyond the permit count wait, then fail loudly
+- **WHEN** more large reads than there are permits are started at once on one instance and none finishes within the
+  bounded wait
+- **THEN** each read without a permit fails with the busy error, and no more than the permit count are ever reading at
+  once
+
+#### Scenario: Default-limit reads are unaffected
+- **WHEN** every large-read permit is held
+- **THEN** a REST read with no `maxResponseBytes` proceeds immediately
+
+### Requirement: Limits reach the server from every client
+
+A `rowCap` or `maxResponseBytes` supplied to any helio-mcp tool that creates a REST or SQL source (standalone, inline
+pipeline root, or proposal) SHALL reach the backend request unchanged; no client SHALL accept the field and drop it.
+
+#### Scenario: An MCP-created source keeps its row cap
+- **WHEN** an agent creates a SQL source through helio-mcp with `rowCap: 5000`
+- **THEN** the backend request body carries `rowCap: 5000`
+
+### Requirement: Effective limits are derived in one place
+
+The effective row cap and body limit of a source SHALL be derived by one shared definition, located with the default
+run row cap. No reader of a source (the engine, run-result truncation reporting, persisted run history, create-time
+advisories, the source sample) SHALL restate the default cap or ceiling as a literal.
+
+#### Scenario: No new literal
+- **WHEN** the backend sources are searched for the literal `1000` used as a row cap
+- **THEN** the only definition is the default run row cap constant

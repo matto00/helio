@@ -1,0 +1,23 @@
+Mutation M16c: connectorId create drops rowCap (RestApiConfigPayload.build)
+File: backend/src/main/scala/com/helio/api/protocols/sources/SourceConfigPayloads.scala
+--- replaced:
+                rowCap          = rowCap,
+--- with:
+                rowCap          = None,
+Tests run: com.helio.services.sources.RowCapCreateAndSampleSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should keep both on the bare-url plan
+[info] - should store both through a connectorId create and read them back *** FAILED ***
+[info]   None was not equal to Some(2000) (RowCapCreateAndSampleSpec.scala:51)
+[info] - should store it and read it back
+[info] - should name the value budget when an opt-in body holds too many JSON values
+[info] - should say the server is busy while the only permit is held
+[info] - should name the source and the ceiling for a stored rowCap over it *** FAILED ***
+[info] - should still sample a plain source
+[info] Tests: succeeded 5, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapCreateAndSampleSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 5 s, cache 93%, 27 disk cache hits, 2 onsite tasks

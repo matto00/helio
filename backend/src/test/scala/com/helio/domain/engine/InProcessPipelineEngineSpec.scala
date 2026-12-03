@@ -2652,8 +2652,8 @@ class InProcessPipelineEngineSpec extends AnyWordSpec with Matchers with HelioRo
 
     // ── HEL-861: truncation reporting (design D1-D9, tasks 7.1-7.6b) ─────────
 
-    "MaxRunRows: the row cap is exactly 1000 (task 7.5 — catches a future change to the bound)" in {
-      InProcessPipelineEngine.MaxRunRows shouldBe 1000
+    "DefaultRowCap: the row cap is exactly 1000 (task 7.5 — catches a future change to the bound)" in {
+      SourceReadLimits.DefaultRowCap shouldBe 1000
     }
 
     "loadRowsWithStats: a REST source with more rows than the cap reports truncated with the true total (task 7.1)" in {

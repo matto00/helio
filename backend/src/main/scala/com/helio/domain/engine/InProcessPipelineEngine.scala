@@ -65,7 +65,7 @@ object StepExecutionException {
 /** Per-read truncation stats (HEL-861, design D5) — `SourceReadStats(false, None)` for every
  *  uncapped kind (static/CSV/text/PDF/image), which is factually correct: those paths apply no
  *  cap. REST and SQL populate it from their `FetchOutcome`. */
-final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None)
+final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None, rowCap: Int = SourceReadLimits.DefaultRowCap)
 
 /** HEL-905 (design.md Decision 8): the Phase-1 graph invariant was violated by the given step
  *  tree, identified by the offending node's id string (`"root"` for the virtual pipeline root)
@@ -109,12 +109,6 @@ final case class TreeWalkResult(
 )
 
 object InProcessPipelineEngine {
-
-  /** The pipeline-run row cap (HEL-861, design D9), defined exactly once here so that both the
-   *  engine instance (`maxRunRows`) and `CreateSourceEnvelope.build` — which has no engine
-   *  reference and no way to obtain one — read the same value rather than a duplicated literal.
-   *  Unchanged in value from before this ticket: 1000. */
-  val MaxRunRows: Int = 1000
 
   /** HEL-911 (design.md Engine contract item 6): the `stepId` a `lane`-kind
    *  `secondaryInput` on `step` names, if any. `None` for every other step kind and for
@@ -226,7 +220,8 @@ class InProcessPipelineEngine(
    *  `SqlConnectorDriver.inferSchema`'s 100-row sample because a real run is the
    *  one place a REST/SQL pipeline actually produces its panel-bindable
    *  data. */
-  private val maxRunRows: Int = InProcessPipelineEngine.MaxRunRows
+  private def withRowCap[A](ds: DataSource)(f: Int => Future[A]): Future[A] =
+    SourceReadLimits.readLimits(ds).fold(err => Future.failed(new SourceReadLimitException(err)), f)
 
   def execute(
       rows: Seq[Row],
@@ -680,7 +675,7 @@ class InProcessPipelineEngine(
     loadRowsWithStats(ds, dataSourceRepo).map(_._1)
 
   /** Load the initial rows for a pipeline's source data source, plus whether the read was
-   *  truncated by `maxRunRows` and the true total when known (HEL-861, design D5). Static /
+   *  truncated by `SourceReadLimits.rowCap` and the true total when known (HEL-861, design D5). Static /
    *  CSV / text / PDF / image are uncapped and always report `SourceReadStats(false, None)`. */
   def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository, pagingSink: PagingSink = PagingSink.discard): Future[(Seq[Row], SourceReadStats)] = ds match {
     case s: DatasetSource =>
@@ -821,8 +816,8 @@ class InProcessPipelineEngine(
           )
         )
       else
-        connector.fetch(r.config, maxRunRows, ConnectorResolveContext.Internal).flatMap {
-          case Left(err)      => Future.failed(new IllegalArgumentException(err))
+        withRowCap(r) { cap => connector.fetch(r.config, cap, ConnectorResolveContext.Internal).flatMap {
+          case Left(err)      => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(r.name, err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
             // HEL-1901: a conclusive read is observed (set or clear); an inconclusive one records nothing.
             outcome.pagingCheck.foreach {
@@ -835,18 +830,18 @@ class InProcessPipelineEngine(
               // pass that same set to every row -- classifying over a subset would let this
               // consumer disagree with `SchemaInferenceEngine`, which infers over the same batch.
               val mapPaths = JsonFlattener.detectMapPaths(outcome.rows.collect { case o: JsObject => o })
-              (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, outcome.pagesFetched, outcome.pagingCheck))
+              (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, outcome.pagesFetched, outcome.pagingCheck, cap))
             }
-        }
+        } }
     case s: SqlSource =>
-      SqlConnectorDriver.fetchPooled(s, maxRunRows, sqlResolveHost, sqlIsBlocked).flatMap {
+      withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked).flatMap {
         case Left(err)      => Future.failed(new IllegalArgumentException(err))
         case Right(outcome) =>
           Future.successful {
             val mapPaths = JsonFlattener.detectMapPaths(outcome.rows.collect { case o: JsObject => o })
-            (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount))
+            (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap))
           }
-      }
+      } }
     case other =>
       Future.failed(
         new IllegalArgumentException(
@@ -875,7 +870,7 @@ class InProcessPipelineEngine(
       loadSource = (ds: DataSource) =>
         loadRowsWithStats(ds, dataSourceRepo, pagingSink).map { case (rows, stats) =>
           if (stats.truncated)
-            truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched))
+            truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched, stats.rowCap))
           rows
         },
       assertionSink = assertionSink,

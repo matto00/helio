@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "inferredSchema": [],
+      "config": {
+        "method": "GET",
+        "connectorId": "c-plain",
+        "rowCap": 2000,
+        "endpoint": "/rows1500",
+        "maxResponseBytes": 10485760
+      },
+      "id": "{{SOURCE_1}}",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "type": "rest_api",
+      "name": "paged-rows1500",
+      "updatedAt": "2026-01-01T00:00:00Z"
+    }
+  ]
+}

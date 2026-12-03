@@ -3,10 +3,9 @@ package com.helio.api.protocols.sources
 import com.helio.domain.json.CuratedDecode.{curatedDecodeError}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import com.helio.api.protocols.pipelines.PipelineAnalyzeProtocol
-import com.helio.domain.connectors.{RestPagination, RestRateLimit}
 import com.helio.domain.model._
 import com.helio.domain.engine.SchemaField
-import com.helio.services.auth.{HasSecrets, SecretField, SecretRedaction}
+import com.helio.services.auth.SecretRedaction
 import com.helio.services.sources.{RowListResult, RowMutationResult, RowWriteResult}
 import spray.json._
 
@@ -177,53 +176,6 @@ final case class CsvSourceConfigPayload(path: String, sourceUrl: Option[String] 
 final case class CsvSourceUrlConfigPayload(url: String)
 final case class CsvSourceUrlRequest(name: String, `type`: String, config: CsvSourceUrlConfigPayload, tag: Option[String] = None)
 
-final case class SqlSourceConfigPayload(
-    dialect: String,
-    host: String,
-    port: Int,
-    database: String,
-    user: String,
-    password: String,
-    query: String
-)
-
-final case class RestApiAuthPayload(
-    `type`: String,
-    token: Option[String],
-    name: Option[String],
-    value: Option[String],
-    in: Option[String]
-)
-
-/** HEL-822: wire shape carries BOTH halves of design.md Decision 1's dual-support —
- *  `connectorId` (the new path) OR `url` (the legacy bare-URL path), as sibling `Option`
- *  fields; exactly one must be present (`RestApiConfigPayload.toDomain` enforces this).
- *  `auth` is retained here ONLY so a request that still carries it can be detected and
- *  rejected (400) — it is never populated by `fromDomain`/never round-tripped into a
- *  response; auth material lives entirely on the referenced Connector now. */
-final case class RestApiConfigPayload(
-    connectorId: Option[String] = None,
-    url: Option[String] = None,
-    endpoint: Option[String] = None,
-    method: Option[String] = None,
-    queryParams: Option[QueryParams] = None,
-    headers: Option[Map[String, String]] = None,
-    body: Option[String] = None,
-    bodyContentType: Option[String] = None,
-    rootSelector: Option[String] = None,
-    auth: Option[JsValue] = None,
-    // HEL-823: `Option[Map[String,String]] = None`, NOT a bare `Map` with a Scala default —
-    // spray-json 1.3.6 never consults case-class defaults, only `Option` tolerates a missing
-    // field (design.md Decision 2a). Every pre-existing stored config blob lacks this key.
-    // NOT secret storage — round-trips unredacted on every read (`hasSecrets` below declares no
-    // secret fields); never put a credential here, it belongs on the Connector.
-    parameters: Option[Map[String, String]] = None,
-    // HEL-1013: the raw paging config, validated by `RestApiConfigPayload.toDomain` / `validatePagination`.
-    pagination: Option[JsValue] = None,
-    // HEL-597: the raw rate-limit config, validated by `RestApiConfigPayload.toDomain` / `validateRateLimit`.
-    rateLimit: Option[JsValue] = None
-)
-
 final case class TextSourceConfigPayload(path: String, sourceUrl: Option[String])
 final case class TextSourceUrlConfigPayload(url: String)
 final case class TextSourceUrlRequest(name: String, `type`: String, config: TextSourceUrlConfigPayload, tag: Option[String] = None)
@@ -245,7 +197,7 @@ final case class CreateSourceRequest(
 )
 /** `rowCapNotice` (HEL-861, design D6): a forward-looking advisory -- populated when the
  *  connector's inference measured a true row total AND that total exceeds
- *  `InProcessPipelineEngine.MaxRunRows` -- that a run over this source will be truncated. Not a
+ *  `SourceReadLimits.DefaultRowCap` or the source's own `rowCap` -- that a run over this source will be truncated. Not a
  *  report that creation itself applied a cap (it does not; create-time caps are much smaller and
  *  distinct). `None` when the total is unknown (SQL) or under the cap. */
 final case class CreateSourceResponse(
@@ -494,138 +446,6 @@ object DataSourceResponse {
   }
 }
 
-object SqlSourceConfigPayload {
-  def toDomain(p: SqlSourceConfigPayload): SqlSourceConfig =
-    SqlSourceConfig(
-      dialect  = p.dialect,
-      host     = p.host,
-      port     = p.port,
-      database = p.database,
-      user     = p.user,
-      password = p.password,
-      query    = p.query
-    )
-
-  def fromDomain(c: SqlSourceConfig): SqlSourceConfigPayload =
-    SqlSourceConfigPayload(
-      dialect  = c.dialect,
-      host     = c.host,
-      port     = c.port,
-      database = c.database,
-      user     = c.user,
-      password = c.password,
-      query    = c.query
-    )
-
-  /** Declares `password` as the one secret field on this payload — `get` returns `None` for an
-   *  empty password (preserving the existing "no spurious redaction of an unset password"
-   *  exemption) and `Some(value)` otherwise. */
-  implicit val hasSecrets: HasSecrets[SqlSourceConfigPayload] = HasSecrets(
-    Set(
-      SecretField[SqlSourceConfigPayload](
-        name = "password",
-        get  = p => if (p.password.isEmpty) None else Some(p.password),
-        set  = (p, v) => p.copy(password = v)
-      )
-    )
-  )
-}
-
-object RestApiConfigPayload {
-
-  /** Reserved `connectorId` values that can never arise from client input at this decode
-   *  boundary (design.md Decision 1c revised, round-3 CR2/CR3 — task 2a.2a): the sentinels
-   *  `DataSourceRepository.rowToDomain` synthesizes for an undecoded/malformed stored row.
-   *  Rejecting them here closes the bypass structurally, not by convention. */
-  val ReservedConnectorIds: Set[String] = Set("__unmigrated__", "__malformed__")
-
-  /** Create/update path only (design.md Decision 1c revised — NOT used for `infer`/`test`,
-   *  which resolve a bare `url` ephemerally instead, never through this method). Enforces:
-   *  - a request carrying an `auth` field is rejected (400) — auth lives on the Connector now.
-   *  - exactly one of `connectorId`/`url` must be present (the ambiguity guard, design.md
-   *    Decision 1 revised).
-   *  - a present `connectorId` is structurally validated (non-empty, not a reserved sentinel)
-   *    before it ever reaches `findByIdOwned`.
-   *
-   *  A bare `url` (no `connectorId`) is intentionally NOT resolved here — this method has no
-   *  repository/user access to synthesize the implicit Connector design.md Decision 1
-   *  describes; callers needing that dual-support (`SourceService.createRest`,
-   *  `PipelineProposalAnalyze.resolveInlineSourceSchema`) branch on `p.url` themselves before ever
-   *  reaching this method's `connectorId`-only success path. */
-  /** HEL-1013: a present `pagination` must parse; also called for infer/test requests, which never follow it. */
-  def validatePagination(p: RestApiConfigPayload): Either[String, Option[RestPagination]] =
-    p.pagination match {
-      case None | Some(JsNull) => Right(None)
-      case Some(json)          => RestPagination.parse(json).map(Some(_))
-    }
-
-  /** HEL-597: a present `rateLimit` must parse; also called for infer/test requests, which never retry or throttle. */
-  def validateRateLimit(p: RestApiConfigPayload): Either[String, Option[RestRateLimit]] =
-    p.rateLimit match {
-      case None | Some(JsNull) => Right(None)
-      case Some(json)          => RestRateLimit.parse(json).map(Some(_))
-    }
-
-  /** Both optional read-tuning configs of a REST source, validated together (pagination first). */
-  def validateTuning(p: RestApiConfigPayload): Either[String, (Option[RestPagination], Option[RestRateLimit])] =
-    validatePagination(p).flatMap(pagination => validateRateLimit(p).map(pagination -> _))
-
-  def toDomain(p: RestApiConfigPayload): Either[String, RestApiConfig] =
-    if (p.auth.isDefined)
-      Left("auth is not accepted on a REST source — auth lives on the referenced Connector")
-    else
-      (p.connectorId, p.url) match {
-        case (Some(_), Some(_)) => Left("provide exactly one of connectorId or url")
-        case (None, None)       => Left("Missing required fields: connectorId or url")
-        case (None, Some(_))    => Left("legacy-url: caller must resolve the implicit Connector")
-        case (Some(cidRaw), None) =>
-          val cid = cidRaw.trim
-          if (cid.isEmpty || ReservedConnectorIds.contains(cid))
-            Left("Connector not found")
-          else
-            validatePagination(p).flatMap(pagination => validateRateLimit(p).map(rateLimit =>
-              RestApiConfig(
-                connectorId = cid,
-                endpoint    = p.endpoint.getOrElse(""),
-                method      = p.method.getOrElse("GET"),
-                queryParams     = p.queryParams.getOrElse(QueryParams.empty),
-                headers         = p.headers.getOrElse(Map.empty),
-                body            = p.body,
-                bodyContentType = p.bodyContentType,
-                rootSelector    = p.rootSelector,
-                parameters      = p.parameters.getOrElse(Map.empty),
-                pagination      = pagination,
-                rateLimit       = rateLimit
-              )
-            ))
-      }
-
-  def fromDomain(c: RestApiConfig): RestApiConfigPayload =
-    RestApiConfigPayload(
-      connectorId     = Some(c.connectorId),
-      url             = None,
-      endpoint        = if (c.endpoint.isEmpty) None else Some(c.endpoint),
-      method          = Some(c.method),
-      queryParams     = if (c.queryParams.pairs.isEmpty) None else Some(c.queryParams),
-      headers         = if (c.headers.isEmpty) None else Some(c.headers),
-      body            = c.body,
-      bodyContentType = c.bodyContentType,
-      rootSelector    = c.rootSelector,
-      auth            = None,
-      parameters      = if (c.parameters.isEmpty) None else Some(c.parameters),
-      pagination      = c.pagination.map(RestPagination.toJson),
-      rateLimit       = c.rateLimit.map(RestRateLimit.toJson)
-    )
-
-  /** No secret fields remain on this payload (HEL-822 task 1.5) — auth/credential material
-   *  lives entirely on the referenced Connector, resolved separately via
-   *  `ConnectorCredentialRepository.decryptForUse`, never echoed on a `DataSource` response.
-   *  Kept (empty) rather than removed so `DataSourceResponse.fromDomain`'s
-   *  `SecretRedaction.redact` call keeps compiling unchanged — a `HasSecrets[Config]` instance
-   *  must exist in implicit scope for any redacted config type. */
-  implicit val hasSecrets: HasSecrets[RestApiConfigPayload] = HasSecrets(Set.empty)
-}
-
 // `DataSourceConfigCodec` lives in `DataSourceConfigCodec.scala` — used by
 // the repository to encode/decode the stored config JSON blob.
 
@@ -658,9 +478,9 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val csvSourceConfigPayloadFormat: RootJsonFormat[CsvSourceConfigPayload]   = jsonFormat2(CsvSourceConfigPayload.apply)
   implicit val csvSourceUrlConfigPayloadFormat: RootJsonFormat[CsvSourceUrlConfigPayload] = jsonFormat1(CsvSourceUrlConfigPayload.apply)
   implicit val csvSourceUrlRequestFormat: RootJsonFormat[CsvSourceUrlRequest]             = jsonFormat4(CsvSourceUrlRequest.apply)
-  implicit val sqlSourceConfigPayloadFormat: RootJsonFormat[SqlSourceConfigPayload]   = jsonFormat7(SqlSourceConfigPayload.apply)
+  implicit val sqlSourceConfigPayloadFormat: RootJsonFormat[SqlSourceConfigPayload]   = jsonFormat8(SqlSourceConfigPayload.apply)
   implicit val restApiAuthPayloadFormat: RootJsonFormat[RestApiAuthPayload]           = jsonFormat5(RestApiAuthPayload.apply)
-  implicit val restApiConfigPayloadFormat: RootJsonFormat[RestApiConfigPayload]       = jsonFormat13(RestApiConfigPayload.apply)
+  implicit val restApiConfigPayloadFormat: RootJsonFormat[RestApiConfigPayload]       = jsonFormat15(RestApiConfigPayload.apply)
   implicit val fieldOverridePayloadFormat: RootJsonFormat[FieldOverridePayload]       = jsonFormat3(FieldOverridePayload.apply)
   implicit val textSourceConfigPayloadFormat: RootJsonFormat[TextSourceConfigPayload]       = jsonFormat2(TextSourceConfigPayload.apply)
   implicit val textSourceUrlConfigPayloadFormat: RootJsonFormat[TextSourceUrlConfigPayload] = jsonFormat1(TextSourceUrlConfigPayload.apply)

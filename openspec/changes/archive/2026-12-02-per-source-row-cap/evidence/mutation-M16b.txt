@@ -1,0 +1,27 @@
+Mutation M16b: bare-url create drops maxResponseBytes
+File: backend/src/main/scala/com/helio/services/sources/SourceService.scala
+--- replaced:
+                  maxResponseBytes = maxResponseBytes
+                )
+                Future.successful(Right(SourceService.RestCreatePlan
+--- with:
+                  maxResponseBytes = None
+                )
+                Future.successful(Right(SourceService.RestCreatePlan
+Tests run: com.helio.services.sources.RowCapCreateAndSampleSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should keep both on the bare-url plan *** FAILED ***
+[info]   None was not equal to Some(10485760) (RowCapCreateAndSampleSpec.scala:43)
+[info] - should store both through a connectorId create and read them back
+[info] - should store it and read it back
+[info] - should name the value budget when an opt-in body holds too many JSON values
+[info] - should say the server is busy while the only permit is held
+[info] - should name the source and the ceiling for a stored rowCap over it
+[info] - should still sample a plain source
+[info] Tests: succeeded 6, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapCreateAndSampleSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,0 +1,26 @@
+Mutation M14b: inferSchema (create/infer via connectorId) reads at the server default
+File: backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+--- replaced:
+firstPageForInference(config, resolveContext, limit)
+--- with:
+firstPageForInference(config, resolveContext, issuer.defaultLimit)
+Tests run: com.helio.services.sources.RowCapReadPathsSpec
+RESULT: RED (mutation caught)
+--- output (filtered):
+[info] - should read a 9 MiB body when opted in and refuse it at the default
+[info] - should fail with the busy error while the only permit is held
+[info] - should extract its head of rows inside the permit: ACQUIRED, the request, EXTRACT, then RELEASED
+[info] - should infer a 9 MiB body when opted in and refuse it at the default (inferSchema) *** FAILED ***
+[info]   false was not equal to true (RowCapReadPathsSpec.scala:74)
+[info] - should dry-run the schema of an inline root over a 9 MiB body when opted in (inferSchemaForConnector)
+[info] - should test the connection to a 9 MiB body when opted in
+18:59:11.052 WARN  [paging-run-harness-pekko.actor.default-dispatcher-13] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `
+[info] - should admit a 9 MiB body when opted in and refuse it at the default
+[info] - should fail with the busy error while the only permit is held
+18:59:11.531 WARN  [paging-run-harness-pekko.actor.default-dispatcher-14] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `
+[info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.RowCapReadPathsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 5 s, cache 93%, 27 disk cache hits, 2 onsite tasks
