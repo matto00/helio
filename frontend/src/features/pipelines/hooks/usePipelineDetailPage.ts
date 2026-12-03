@@ -88,6 +88,7 @@ export function usePipelineDetailPage() {
     setSseActive: editor.setSseActive,
     draftSaveInFlightRef,
     refreshRunHistoryAfterRun,
+    runStatus: own.runStatus,
   });
 
   const { retryPipelineLoad, retryStepsLoad } = usePipelineStepsSeed({

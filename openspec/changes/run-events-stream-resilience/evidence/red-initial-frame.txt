@@ -1,0 +1,4 @@
+[info] - should send a comment frame as soon as it opens, so a buffering proxy flushes the response headers at once *** FAILED ***
+[info]   false was not equal to true (PipelineRunStreamHeartbeatSpec.scala:84)
+[info] Tests: succeeded 2, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***

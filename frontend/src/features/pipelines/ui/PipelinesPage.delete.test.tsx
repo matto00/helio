@@ -117,6 +117,7 @@ describe("Data Pipelines overview: Delete row action (HEL-1574, owner ruling 202
           sseStatus: null,
           sseRowCount: null,
           sseErrorLog: null,
+          sseStale: false,
           runStatus: null,
           runError: null,
           runIsDry: null,

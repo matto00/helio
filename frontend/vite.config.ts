@@ -5,6 +5,7 @@ import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { visualizer } from "rollup-plugin-visualizer";
 
+import { abortOnUpstreamDrop } from "./src/devProxy/abortOnUpstreamDrop";
 import { planNumbersPlugin } from "./src/landing/planNumbersPlugin";
 import { shellRoutingPlugin } from "./src/landing/shellRoutingPlugin";
 import {
@@ -85,9 +86,25 @@ export default defineConfig({
   server: {
     port: parseInt(process.env.PORT ?? "5173"),
     strictPort: true,
+    // Dev and `vite preview` proxy (`preview` inherits this table, so it is NOT a proxy-free path).
+    // HEL-1643, two behaviours worth knowing when run-status looks broken locally:
+    //  - Vite answers `502` ITSELF when the backend is unreachable before response headers were sent
+    //    (a backend restart, or an idle SSE stream the backend cut: http-proxy only flushes headers
+    //    with the first body byte). Such a `502` has no backend log line; it is not a server defect.
+    //  - After headers were sent, an upstream drop was not propagated at all: the browser's stream hung.
+    //    `abortOnUpstreamDrop` destroys the browser response so the drop is visible to the client.
+    // `changeOrigin` is explicit because the object form does not imply it as the string form does.
     proxy: {
-      "/api": `http://localhost:${backendPort}`,
-      "/health": `http://localhost:${backendPort}`,
+      "/api": {
+        target: `http://localhost:${backendPort}`,
+        changeOrigin: true,
+        configure: abortOnUpstreamDrop,
+      },
+      "/health": {
+        target: `http://localhost:${backendPort}`,
+        changeOrigin: true,
+        configure: abortOnUpstreamDrop,
+      },
     },
   },
 });

@@ -1,0 +1,2 @@
+Tests:       1 failed, 15 passed, 16 total
+  ● usePipelineRunEvents reconnect (HEL-1643) › resets the backoff once a stream is validated: fail (1 s), fail (2 s), connect, drop, then retry after 1 s

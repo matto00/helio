@@ -1,0 +1,55 @@
+   0.2s DIRECT HEADERS 200 text/event-stream; charset=UTF-8 chunked
+   0.2s DIRECT DATA ":\n\n"
+   0.2s PROXY  HEADERS 200 text/event-stream; charset=UTF-8 chunked
+   0.2s PROXY  DATA ":\n\n"
+   0.2s PROXY-RETRY#0 HEADERS 200 text/event-stream; charset=UTF-8 chunked
+   0.2s PROXY-RETRY#0 DATA ":\n\n"
+  10.0s STATUS PROXY: done=false bytes=3 idle=10s | DIRECT: done=false bytes=3 idle=10s
+  15.2s DIRECT DATA ":\n\n"
+  15.2s PROXY-RETRY#0 DATA ":\n\n"
+  15.2s PROXY  DATA ":\n\n"
+  20.0s STATUS PROXY: done=false bytes=6 idle=5s | DIRECT: done=false bytes=6 idle=5s
+  30.0s STATUS PROXY: done=false bytes=6 idle=15s | DIRECT: done=false bytes=6 idle=15s
+  30.2s DIRECT DATA ":\n\n"
+  30.2s PROXY  DATA ":\n\n"
+  30.2s PROXY-RETRY#0 DATA ":\n\n"
+  40.0s STATUS PROXY: done=false bytes=9 idle=10s | DIRECT: done=false bytes=9 idle=10s
+  45.2s DIRECT DATA ":\n\n"
+  45.2s PROXY  DATA ":\n\n"
+  45.2s PROXY-RETRY#0 DATA ":\n\n"
+  50.0s STATUS PROXY: done=false bytes=12 idle=5s | DIRECT: done=false bytes=12 idle=5s
+  60.0s STATUS PROXY: done=false bytes=12 idle=15s | DIRECT: done=false bytes=12 idle=15s
+  60.2s DIRECT DATA ":\n\n"
+  60.2s PROXY-RETRY#0 DATA ":\n\n"
+  60.2s PROXY  DATA ":\n\n"
+  70.0s DIRECT REQ-ERROR ECONNRESET
+  70.0s DIRECT ABORTED
+  70.0s DIRECT RES-ERROR ECONNRESET
+  70.0s DIRECT CLOSE complete=false
+  70.0s STATUS PROXY: done=false bytes=15 idle=10s | DIRECT: done=true bytes=15 idle=10s
+  70.0s PROXY  ABORTED
+  70.0s PROXY  RES-ERROR ECONNRESET
+  70.0s PROXY  CLOSE complete=false
+  70.0s PROXY-RETRY#0 ABORTED
+  70.0s PROXY-RETRY#0 RES-ERROR ECONNRESET
+  70.0s PROXY-RETRY outcome=error status=200; retry in 1000ms
+  70.0s PROXY-RETRY#0 CLOSE complete=false
+  71.0s PROXY-RETRY#1 HEADERS 502 text/plain chunked
+  71.0s PROXY-RETRY#1 END (clean) complete=true
+  71.0s PROXY-RETRY outcome=end status=502; retry in 2000ms
+  71.0s PROXY-RETRY#1 CLOSE complete=true
+  73.0s PROXY-RETRY#2 HEADERS 502 text/plain chunked
+  73.0s PROXY-RETRY#2 END (clean) complete=true
+  73.0s PROXY-RETRY outcome=end status=502; retry in 4000ms
+  73.0s PROXY-RETRY#2 CLOSE complete=true
+  77.0s PROXY-RETRY#3 HEADERS 502 text/plain chunked
+  77.0s PROXY-RETRY#3 END (clean) complete=true
+  77.0s PROXY-RETRY outcome=end status=502; retry in 8000ms
+  77.0s PROXY-RETRY#3 CLOSE complete=true
+  80.0s STATUS PROXY: done=true bytes=15 idle=20s | DIRECT: done=true bytes=15 idle=20s
+  85.0s PROXY-RETRY#4 HEADERS 502 text/plain chunked
+  85.0s PROXY-RETRY#4 END (clean) complete=true
+  85.0s PROXY-RETRY outcome=end status=502; retry in 16000ms
+  85.0s PROXY-RETRY#4 CLOSE complete=true
+  90.0s STATUS PROXY: done=true bytes=15 idle=30s | DIRECT: done=true bytes=15 idle=30s
+ 100.0s HOLD OVER, exiting

@@ -35,6 +35,7 @@ function setup(inFlight: boolean) {
       setSseActive: jest.fn(),
       draftSaveInFlightRef: { current: inFlight },
       refreshRunHistoryAfterRun: jest.fn(),
+      runStatus: null,
     }),
   );
   return dispatch;

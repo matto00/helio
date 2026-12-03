@@ -1,0 +1,18 @@
+   0.1s DIRECT HEADERS 200 text/event-stream; charset=UTF-8 chunked
+  10.0s STATUS PROXY: done=false bytes=0 idle=10s | DIRECT: done=false bytes=0 idle=10s
+  20.0s STATUS PROXY: done=false bytes=0 idle=20s | DIRECT: done=false bytes=0 idle=20s
+  30.0s STATUS PROXY: done=false bytes=0 idle=30s | DIRECT: done=false bytes=0 idle=30s
+  40.0s STATUS PROXY: done=false bytes=0 idle=40s | DIRECT: done=false bytes=0 idle=40s
+  50.0s STATUS PROXY: done=false bytes=0 idle=50s | DIRECT: done=false bytes=0 idle=50s
+  60.0s STATUS PROXY: done=false bytes=0 idle=60s | DIRECT: done=false bytes=0 idle=60s
+  60.2s DIRECT REQ-ERROR ECONNRESET
+  60.2s DIRECT ABORTED
+  60.2s DIRECT RES-ERROR ECONNRESET
+  60.2s DIRECT CLOSE complete=false
+  60.2s PROXY  HEADERS 502 text/plain chunked
+  60.2s PROXY  END (clean) complete=true
+  60.2s PROXY  CLOSE complete=true
+  70.0s STATUS PROXY: done=true bytes=0 idle=70s | DIRECT: done=true bytes=0 idle=70s
+  80.0s STATUS PROXY: done=true bytes=0 idle=80s | DIRECT: done=true bytes=0 idle=80s
+  90.0s STATUS PROXY: done=true bytes=0 idle=90s | DIRECT: done=true bytes=0 idle=90s
+ 100.0s HOLD OVER, exiting

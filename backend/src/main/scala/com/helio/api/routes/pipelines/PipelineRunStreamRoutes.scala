@@ -9,11 +9,29 @@ import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.pipelines.PipelineRunService
 import org.slf4j.LoggerFactory
 
+import org.apache.pekko.stream.scaladsl.Source
+import org.apache.pekko.util.ByteString
+
 import scala.concurrent.ExecutionContext
+import scala.concurrent.duration.{DurationInt, FiniteDuration}
 import scala.util.{Failure, Success}
 
+/** HEL-1643: keep-alive for an idle run-events subscription. One frame is also sent as soon as the stream opens, so
+ *  a buffering proxy (Vite's dev proxy forwards headers only with the first body byte) flushes the response headers
+ *  at once instead of looking hung until the first heartbeat. An SSE comment frame (a line starting with `:`) is
+ *  ignored by every SSE parser; sending one whenever the stream has been quiet for `Interval` keeps the server's
+ *  connection idle-timeout (Pekko default 60 s) from cutting a subscription that has no run in flight. */
+object RunEventsHeartbeat {
+  val Interval: FiniteDuration = 15.seconds
+  val Frame: ByteString        = ByteString(":\n\n")
+}
+
 /** GET `/api/pipelines/:id/run-events` — SSE stream of run status events. */
-final class PipelineRunStreamRoutes(runService: PipelineRunService, user: AuthenticatedUser)(implicit ec: ExecutionContext)
+final class PipelineRunStreamRoutes(
+    runService: PipelineRunService,
+    user: AuthenticatedUser,
+    heartbeatInterval: FiniteDuration = RunEventsHeartbeat.Interval
+)(implicit ec: ExecutionContext)
     extends JsonProtocols {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -41,7 +59,10 @@ final class PipelineRunStreamRoutes(runService: PipelineRunService, user: Authen
               if (registry == null)
                 complete(StatusCodes.ServiceUnavailable, ErrorResponse("SSE registry not available"))
               else {
-                val byteSource = registry.subscribe(pipelineId.value).map(RunStatusEvent.toSseBytes)
+                val byteSource = registry.subscribe(pipelineId.value)
+                  .map(RunStatusEvent.toSseBytes)
+                  .keepAlive(heartbeatInterval, () => RunEventsHeartbeat.Frame)
+                  .prepend(Source.single(RunEventsHeartbeat.Frame))
                 complete(HttpResponse(entity = HttpEntity.Chunked.fromData(sseContentType, byteSource)))
               }
           }

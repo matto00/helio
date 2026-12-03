@@ -1,0 +1,9 @@
+  ● SpineRunStatus stale stream (HEL-1643) › a failed run POST wins over a queued stream
+  ● SpineRunStatus stale stream (HEL-1643) › a stale queued status reads 'Queued… (reconnecting)'
+  ● SpineRunStatus stale stream (HEL-1643) › a stale running status reads 'Running… (reconnecting)' with a reconnecting accessible name
+  ● SpineRunStatus stale stream (HEL-1643) › a succeeded run POST wins over a running stream (stale=false): no reconnecting marker
+  ● SpineRunStatus stale stream (HEL-1643) › a succeeded run POST wins over a running stream (stale=true): no reconnecting marker
+Tests:       8 failed, 4 passed, 12 total
+  ● usePipelineRunStream clears sseActive on a redux terminal (HEL-1643) › closes a non-stale stream whose status is still non-terminal (including null)
+  ● usePipelineRunStream clears sseActive on a redux terminal (HEL-1643) › closes a stale stream when the redux result becomes failed
+  ● usePipelineRunStream clears sseActive on a redux terminal (HEL-1643) › closes a stale stream when the redux result becomes succeeded

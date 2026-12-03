@@ -194,6 +194,7 @@ describe("fail-closed role defaults (HEL-1839): a component not told the role of
         sseStatus: null,
         sseRowCount: null,
         sseErrorLog: null,
+        sseStale: false,
         runStatus: null,
         runError: null,
         runIsDry: null,

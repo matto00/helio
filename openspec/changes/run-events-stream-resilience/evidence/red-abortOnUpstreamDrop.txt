@@ -1,0 +1,20 @@
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=abortOnUpstreamDrop
+FAIL src/devProxy/abortOnUpstreamDrop.test.ts
+  ● abortOnUpstreamDrop (HEL-1643) › destroys the browser-side response when the upstream closes before the response completed
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+    Expected number of calls: 1
+    Received number of calls: 0
+      26 |     proxyRes.emit("close");
+      27 |
+    > 28 |     expect(res.destroy).toHaveBeenCalledTimes(1);
+         |                         ^
+      29 |   });
+      30 |
+      31 |   it("leaves the response alone when the upstream finished normally", () => {
+      at Object.<anonymous> (src/devProxy/abortOnUpstreamDrop.test.ts:28:25)
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        3.608 s
+Ran all test suites matching abortOnUpstreamDrop.

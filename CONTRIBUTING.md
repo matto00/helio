@@ -283,6 +283,22 @@ slower than uncapped (the frontend jest step: ~40 s -> ~49 s measured), in excha
 (11.4-12.0 GB -> 4.1-4.9 GB). If you add a new local test/dev entry point that spawns workers or a JVM, cap it the same
 way (gate on `CI`, omit the key rather than set it to CI's value, and add the override row here).
 
+## Dev proxy and streamed responses (HEL-1643)
+
+`npm run dev` and `vite preview` (so `e2e:prod-build` too: it is not a proxy-free path) forward `/api` and `/health`
+through Vite's proxy (`frontend/vite.config.ts`). Two behaviours matter when live run status looks broken locally:
+
+- **A `502` from `/api/pipelines/:id/run-events` with no backend log line is Vite's own answer**, not a server defect.
+  http-proxy answers `502` itself whenever the upstream request errors before response headers were sent: a backend
+  restart (ECONNREFUSED while the run-status fanout retries with 1 s, 2 s, 4 s, ... backoff), or an idle stream the server
+  closed (headers are only flushed with the first body byte). The backend sends an SSE comment frame when a subscription opens
+  (so the proxy flushes headers at once) and every 15 s after, below Pekko's 60 s idle-timeout.
+- **An upstream drop after headers used to hang the browser's stream** (no end, no error): the proxy never ended the
+  browser-side response. `frontend/src/devProxy/abortOnUpstreamDrop.ts` destroys it when the upstream closes incomplete, so
+  the drop is a network error the run-status clients already retry. To see it, run
+  `node frontend/scripts/dev-proxy-drop-probe.mjs [destroy|end-socket]` (loads the real proxy config against a fake upstream
+  on free ports; exit 0 when the client observed the drop, 1 on a hang).
+
 ## Frontend CI jest timing capture (HEL-1601)
 
 The CI `frontend` job records per-test timing and 1 Hz runner load around its `npm test` step, to locate an

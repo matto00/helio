@@ -1,0 +1,3 @@
+destroy: status 200
+destroy: chunk "event: run-status\ndata: {}\n\n"
+destroy: OBSERVED (client aborted) after 525 ms

@@ -11,6 +11,8 @@ export interface SpineRunState {
   sseStatus: RunStatusEventData["status"] | null;
   sseRowCount: number | null;
   sseErrorLog: string | null;
+  /** HEL-1643: the run-events stream is down, so a non-terminal `sseStatus` may be out of date. */
+  sseStale: boolean;
   runStatus: string | null;
   runError: string | null;
   runIsDry: boolean | null;
@@ -25,7 +27,14 @@ export function SpineRunStatus({
   run: SpineRunState;
   lastRunStatus: "succeeded" | "failed" | null;
 }) {
-  const displayStatus = run.sseStatus ?? run.runStatus;
+  // HEL-1643 (design D5): a terminal run POST result means the watched run is over (every page-initiated run resets
+  // redux to `queued` on `pending`), so it wins over a stream status that is still non-terminal -- stale or not.
+  const sseInFlight = run.sseStatus === "queued" || run.sseStatus === "running";
+  const runPostTerminal = run.runStatus === "succeeded" || run.runStatus === "failed";
+  const displayStatus =
+    sseInFlight && runPostTerminal ? run.runStatus : (run.sseStatus ?? run.runStatus);
+  // A stale stream cannot be trusted to still say `running`: say so (visible label and accessible name).
+  const reconnecting = run.sseStale && (displayStatus === "queued" || displayStatus === "running");
   if (displayStatus !== null) {
     // A Save & run settles with no run response in hand (`runRowCount` stays null): the count is then not claimed.
     const displayRowCount = run.sseRowCount ?? run.runRowCount;
@@ -33,12 +42,12 @@ export function SpineRunStatus({
     return (
       <span
         className={`spine-header__run-status spine-header__run-status--${displayStatus}`}
-        aria-label={`Run status: ${displayStatus}`}
+        aria-label={`Run status: ${displayStatus}${reconnecting ? ", live updates reconnecting" : ""}`}
         // The label ellipsizes in a narrow header; a failed run's full error stays reachable here (HEL-1582).
         title={displayStatus === "failed" && displayErrorLog ? displayErrorLog : undefined}
       >
-        {displayStatus === "queued" && "Queued…"}
-        {displayStatus === "running" && "Running…"}
+        {displayStatus === "queued" && `Queued…${reconnecting ? " (reconnecting)" : ""}`}
+        {displayStatus === "running" && `Running…${reconnecting ? " (reconnecting)" : ""}`}
         {displayStatus === "succeeded" &&
           (run.runIsDry
             ? `Preview: ${displayRowCount ?? 0} rows`

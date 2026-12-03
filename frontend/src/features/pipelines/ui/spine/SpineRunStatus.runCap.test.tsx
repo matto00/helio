@@ -32,6 +32,7 @@ function runStateAfterRun(isDry: boolean): SpineRunState {
     sseStatus: null,
     sseRowCount: null,
     sseErrorLog: null,
+    sseStale: false,
     runStatus: p.runStatus,
     runError: p.runError,
     runIsDry: isDry,

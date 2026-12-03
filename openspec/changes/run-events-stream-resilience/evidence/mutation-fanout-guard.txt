@@ -1,0 +1,2 @@
+  ● fanout: a clean non-terminal end is retried (GUARD, HEL-1643) › reopens the stream after the 1 s backoff when it ends with no terminal event
+Tests:       1 failed, 1 total

@@ -1530,10 +1530,11 @@ describe("PipelineDetailPage", () => {
   // non-replaying subscribe racing a run that finishes first --
   // `PipelineRunStreamRoutes.scala`), `sseActive` stays true forever and the
   // deferral guard would suppress every future edit's analyze permanently.
-  // This models exactly that: the run submission itself succeeds (so
-  // `sseActive` is set true the ordinary way), but no SSE terminal event
-  // ever arrives to clear it -- this test never touches the SSE layer at
-  // all, which is the point. Fake timers let `MAX_ANALYZE_DEFER_MS` (15s)
+  // This models exactly that: the run is submitted (so `sseActive` is set
+  // true the ordinary way) but never settles and no SSE terminal event ever
+  // arrives to clear it -- this test never touches the SSE layer at all,
+  // which is the point. (A POST that settles terminal now closes the stream
+  // itself, HEL-1643 D5, so the POST stays pending here.) Fake timers let `MAX_ANALYZE_DEFER_MS` (15s)
   // elapse without a real 15s wait.
   it("a step edit deferred by a run whose SSE stream never terminates eventually dispatches anyway", async () => {
     getPipelineStepsMock.mockResolvedValue([
@@ -1558,12 +1559,10 @@ describe("PipelineDetailPage", () => {
     ]);
     reorderPipelineStepsMock.mockResolvedValue([]);
     fetchRunHistoryMock.mockResolvedValue([]);
-    runPipelineMock.mockResolvedValue({
-      rowCount: 0,
-      rows: [],
-      stepRowCounts: {},
-      sourceRowCount: 0,
-    });
+    // HEL-1643: a run POST that SETTLES now closes the stream (redux terminal, design D5), which bounds the
+    // deferral on its own. The bound this test locks is for a run that stays in flight with no terminal event, so
+    // the POST itself never settles here.
+    runPipelineMock.mockReturnValue(new Promise(() => undefined));
 
     jest.useFakeTimers();
     try {
@@ -1574,9 +1573,9 @@ describe("PipelineDetailPage", () => {
       });
       const callsBeforeEdit = analyzePipelineMock.mock.calls.length;
 
-      // Submit a Dry run -- `submitPipelineRun` itself resolves normally
-      // (this is not a submit FAILURE, which already clears `sseActive` via
-      // the existing catch), but no SSE onTerminal event ever follows.
+      // Submit a Dry run -- `submitPipelineRun` never settles (this is not a
+      // submit FAILURE, which already clears `sseActive` via the existing
+      // catch) and no SSE onTerminal event ever follows.
       fireEvent.click(screen.getByRole("button", { name: "Dry run" }));
       await act(async () => {
         await Promise.resolve();

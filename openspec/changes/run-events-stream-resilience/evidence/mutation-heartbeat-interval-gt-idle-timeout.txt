@@ -1,0 +1,4 @@
+[info] - should stay open past the idle-timeout with heartbeats, then still deliver the terminal event and complete *** FAILED ***
+[info]   closed early (completed=false, failed=true, chunks=List()): 0 was not equal to 1 (PipelineRunStreamHeartbeatSpec.scala:98)
+[info] Tests: succeeded 1, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***

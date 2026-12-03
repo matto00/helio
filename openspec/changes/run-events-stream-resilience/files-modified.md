@@ -1,0 +1,33 @@
+- `backend/src/main/scala/com/helio/api/routes/pipelines/PipelineRunStreamRoutes.scala` — SSE comment heartbeat (15 s `keepAlive`) and an opening comment frame; interval is a constructor parameter
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunStreamHeartbeatSpec.scala` — real-server idle-timeout test (red on main), opening-frame test, interval bound; `withServer` always unbinds
+- `CONTRIBUTING.md` — "Dev proxy and streamed responses": the proxy-answered 502 and the hang-after-headers fix
+- `e2e/hel1643-run-events-reconnect.spec.ts` — Playwright: dropped stream shows reconnecting, real reconnect clears it, chip settles
+- `frontend/scripts/dev-proxy-drop-probe.mjs` — real-Vite before/after probe for an after-headers upstream drop (free ports)
+- `frontend/vite.config.ts` — `/api` and `/health` proxy entries in object form with `abortOnUpstreamDrop` and an explanatory comment
+- `frontend/src/devProxy/abortOnUpstreamDrop.ts` — proxy `configure` hook destroying the browser response when the upstream closes incomplete
+- `frontend/src/devProxy/abortOnUpstreamDrop.test.ts` — unit test with EventEmitter fakes (incomplete close destroys, complete does not)
+- `frontend/src/features/panels/services/pipelineRunFanout.cleanEnd.test.ts` — GUARD: fanout retries after a clean non-terminal end
+- `frontend/src/features/pipelines/hooks/runEventsSseReader.ts` — SSE parse loop extracted from the hook (ignores comment frames)
+- `frontend/src/features/pipelines/hooks/usePipelineRunEvents.ts` — reconnect with backoff, `stale`, subscribe-then-reconcile, per-run onTerminal dedup, reset on activation
+- `frontend/src/features/pipelines/hooks/usePipelineRunEvents.reconnect.test.ts` — reconnect, backoff and its reset, reconcile race, dedup, permanent statuses, cancel, reset cases
+- `frontend/src/features/pipelines/hooks/usePipelineRunStream.ts` — clears `sseActive` when the redux run result becomes terminal (edge-triggered)
+- `frontend/src/features/pipelines/hooks/usePipelineRunStream.reduxTerminal.test.ts` — tests for the redux-terminal clear, including the new-run case
+- `frontend/src/features/pipelines/hooks/usePipelineDetailPage.ts` — passes `own.runStatus` to the run stream
+- `frontend/src/features/pipelines/hooks/usePipelineRunStream.test.ts` — adds the new `runStatus` argument
+- `frontend/src/features/pipelines/hooks/usePipelineRunStream.sessionEpoch.test.tsx` — adds the new `runStatus` argument
+- `frontend/src/features/pipelines/hooks/usePipelineDetailPage.analyze.test.tsx` — T4 keeps the run POST pending so the terminal arrives only on the stream (D5/D7)
+- `frontend/src/features/pipelines/services/pipelineRunRecordService.ts` — `fetchRunRecord` for GET run-history/:runId
+- `frontend/src/features/pipelines/services/pipelineService.ts` — exports `normalizeRunRecord`
+- `frontend/src/features/pipelines/ui/spine/SpineRunStatus.tsx` — reconnecting marker and label; terminal run POST result wins over a non-terminal stream status
+- `frontend/src/features/pipelines/ui/spine/SpineRunStatus.stale.test.tsx` — stale marker, redux-wins and null-status cases
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineLayout.tsx` — passes `sseData.stale` into the header run state
+- `frontend/src/features/pipelines/ui/mobile/MobilePipelineHeader.tsx` — passes `sseData.stale` into the run chip
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx` — deferral-bound test keeps the run POST pending; comments updated
+- `frontend/src/features/pipelines/ui/PipelinesPage.delete.test.tsx` — fixture gains `sseStale`
+- `frontend/src/features/pipelines/ui/failClosedRoleDefaults.test.tsx` — fixture gains `sseStale`
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx` — fixture gains `sseStale` (net line count unchanged)
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineHeader.viewer.test.tsx` — fixture gains `sseStale`
+- `frontend/src/features/pipelines/ui/spine/SpineRunStatus.runCap.test.tsx` — fixture gains `sseStale`
+- `frontend/src/test/rawElementGuardHel440.test.tsx` — fixture gains `sseStale`
+- `openspec/changes/run-events-stream-resilience/` — change artifacts, evidence and repro write-up
+- `frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx` — queued-chip assertion tolerates the reconnecting suffix (no stream in that test; net line count unchanged)

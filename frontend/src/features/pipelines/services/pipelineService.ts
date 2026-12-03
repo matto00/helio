@@ -288,7 +288,7 @@ const EMPTY_ASSERTION_SUMMARY: AssertionSummary = {
  *  every caller to special-case it, mirroring `normalizeSchedule`'s
  *  Option=None-omission precedent above. `assertions` (HEL-576) gets the same
  *  defensive treatment. */
-function normalizeRunRecord(run: PipelineRunRecord): PipelineRunRecord {
+export function normalizeRunRecord(run: PipelineRunRecord): PipelineRunRecord {
   return {
     ...run,
     triggerSource: run.triggerSource ?? "manual",

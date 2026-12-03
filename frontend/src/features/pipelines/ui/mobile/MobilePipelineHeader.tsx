@@ -178,6 +178,7 @@ export function MobilePipelineHeader({
               sseStatus: page.sseData.status,
               sseRowCount: page.sseData.rowCount,
               sseErrorLog: page.sseData.errorLog,
+              sseStale: page.sseData.stale,
               runStatus: page.runStatus,
               runError: page.runError,
               runIsDry: page.runIsDry,

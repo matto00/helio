@@ -448,7 +448,7 @@ describe("draft mode: Save & run", () => {
       fireEvent.click(saveButton());
     });
     expect(store.getState().pipelines.runStatus).toBe("queued");
-    expect(screen.getByLabelText("Run status: queued")).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Run status: queued/)).toBeInTheDocument();
     expect(saveButton()).toBeDisabled();
     expect(screen.getByRole("button", { name: "Discard draft" })).toBeDisabled();
     await act(async () =>

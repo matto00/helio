@@ -1,0 +1,14 @@
+Running 1 test using 1 worker
+[1/1] [dev] › e2e/hel1643-run-events-reconnect.spec.ts:19:5 › a dropped run-events stream shows 'reconnecting', a reconnect clears it, and the chip settles
+  1) [dev] › e2e/hel1643-run-events-reconnect.spec.ts:19:5 › a dropped run-events stream shows 'reconnecting', a reconnect clears it, and the chip settles 
+    Test timeout of 25000ms exceeded.
+    Error Context: test-results/hel1643-run-events-reconne-6d58e-ars-it-and-the-chip-settles-dev/error-context.md
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1643-run-events-reconne-6d58e-ars-it-and-the-chip-settles-dev/trace.zip
+    Usage:
+        npx playwright show-trace test-results/hel1643-run-events-reconne-6d58e-ars-it-and-the-chip-settles-dev/trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+  1 failed
+    [dev] › e2e/hel1643-run-events-reconnect.spec.ts:19:5 › a dropped run-events stream shows 'reconnecting', a reconnect clears it, and the chip settles 

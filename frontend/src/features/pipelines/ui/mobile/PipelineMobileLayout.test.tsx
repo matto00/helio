@@ -174,24 +174,23 @@ describe("phone header", () => {
   });
 
   it("a failed run's full error stays reachable from the status label's title", () => {
+    const error = "disk full while writing the snapshot";
     renderWithStore(
       <SpineRunStatus
         run={{
           sseStatus: null,
           sseRowCount: null,
           sseErrorLog: null,
+          sseStale: false,
           runStatus: "failed",
-          runError: "disk full while writing the snapshot",
+          runError: error,
           runIsDry: false,
           runRowCount: null,
         }}
         lastRunStatus={null}
       />,
     );
-    expect(screen.getByLabelText("Run status: failed")).toHaveAttribute(
-      "title",
-      "disk full while writing the snapshot",
-    );
+    expect(screen.getByLabelText("Run status: failed")).toHaveAttribute("title", error);
   });
 });
 

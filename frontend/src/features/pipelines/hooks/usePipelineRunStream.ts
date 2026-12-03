@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
@@ -11,6 +11,7 @@ import type { useAppDispatch } from "../../../hooks/reduxHooks";
 import { usePipelineRunEvents } from "./usePipelineRunEvents";
 import type { RunStatusEventData } from "./usePipelineRunEvents";
 import type { useRunHistory } from "./useRunHistory";
+import type { RunStatus } from "../types/pipelineStep";
 
 type UsePipelineRunStreamArgs = {
   id: string | undefined;
@@ -20,6 +21,8 @@ type UsePipelineRunStreamArgs = {
   /** True from the moment a Save & run is posted until its response has been processed. */
   draftSaveInFlightRef: MutableRefObject<boolean>;
   refreshRunHistoryAfterRun: ReturnType<typeof useRunHistory>["refreshRunHistoryAfterRun"];
+  /** The redux run result (the synchronous run POST's outcome), watched for a transition to terminal (HEL-1643 D5). */
+  runStatus: RunStatus | null;
 };
 
 /**
@@ -34,6 +37,7 @@ export function usePipelineRunStream({
   setSseActive,
   draftSaveInFlightRef,
   refreshRunHistoryAfterRun,
+  runStatus,
 }: UsePipelineRunStreamArgs) {
   // HEL-1810: sign-out unmounts the pipeline page, so one mount belongs to one session.
   const startEpoch = useRef(getSessionEpoch());
@@ -85,5 +89,27 @@ export function usePipelineRunStream({
       // `undefined` and the dispatch was unreachable dead code.
     },
   });
+
+  // HEL-1643 (design D5/D7): when the run POST's redux result BECOMES terminal while the stream is stale or still
+  // non-terminal (`null` included), the watched run is over -- close the stream rather than hold an idle,
+  // reconnecting one for the page's life. Edge-triggered: a leftover terminal never closes a NEW run's stream.
+  // The page already refreshes previews and run history when the POST settles, so `onTerminal` not firing for
+  // this run loses nothing.
+  const previousRunStatus = useRef(runStatus);
+  const sseStatusRef = useRef(sseData.status);
+  useEffect(() => {
+    sseStatusRef.current = sseData.status;
+  });
+  useEffect(() => {
+    const before = previousRunStatus.current;
+    previousRunStatus.current = runStatus;
+    if (runStatus === before) return;
+    if (runStatus !== "succeeded" && runStatus !== "failed") return;
+    const sseStatus = sseStatusRef.current;
+    if (sseStatus === null || sseStatus === "queued" || sseStatus === "running") {
+      setSseActive(false);
+    }
+  }, [runStatus, setSseActive]);
+
   return sseData;
 }
