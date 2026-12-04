@@ -1,0 +1,24 @@
+# CI failure 1 (PR e2e (3): hel1573 motion primitives, "stagger delays" expected [0,40,80,120,160], received [0])
+
+## Reproduction (lane servers 7399/10306, lane DB exported, Playwright 2 workers)
+- RED at head 5306427cb: `npx playwright test e2e/hel1573-motion-primitives-full-subtle.spec.ts` -> 2 failed (light and dark, :207 "stagger delays"), 2 passed.
+- GREEN at base: the same command with base `DashboardList.tsx` (git show 0af9138a6) swapped in (it imports no new sibling) -> 4 passed.
+
+## Root cause (probe)
+`let rowIndex = 0` stays in `DashboardList`, but the K3 `DashboardListGroups` called `renderRow` (which does `stagger.itemProps(rowIndex++)`) while the CHILD rendered. React.StrictMode (the real root, `main.tsx`) renders each component function twice, so the second child render continued the counter from 5..9, past `initialCount` (5), and `useStaggeredEntrance` returns delay index 0 for every `index >= initialCount`. At base the rows were rendered inside the list's own render, which restarts `rowIndex` on each render.
+Probe: new `DashboardList.strictMode.test.tsx` (StrictMode, 6 dashboards) is RED at the pre-fix head (`--motion-index` all "0" after the first row) and GREEN after the fix. The existing `DashboardList.motion.test.tsx` renders without StrictMode, which is why jest never saw it.
+
+## Fix
+`DashboardListGroups` (the `dashboard-list__groups` element) moves back into `DashboardList.tsx` verbatim, so `renderRow` and `rowIndex++` run in the list's own render again, exactly as at base. `useStaggeredEntrance` untouched. `DashboardListSections.tsx` loses the component and its imports. `DashboardList.tsx` is 328 lines. After the fix: tsc, eslint, prettier clean, `frontend/src/features/dashboards/ui` jest 162 passed, `hel1573-motion-primitives-full-subtle` + `-off-reduce-snap` 9 passed (light and dark, full mode).
+
+## Why the checks missed it
+- jest and the D6(e3) DOM probe: no StrictMode in the test render, and the probe records `innerHTML` after the final render. Under non-strict rendering the child renders once, so the indices were right (0..n-1). StrictMode double render is only visible in the dev server, which the e2e specs exercise.
+- local e2e selection: it was built by grepping `e2e/*.spec.ts` for screen selectors; the hel1573 specs register their assertions from `e2e/support/hel1573-motion-primitives.ts`, whose body names no selector the grep used, so they were not selected.
+
+## Audit of the other split components
+Grep of every new/changed non-test source for render-time mutable counters (`let x = ...`, `++`) and motion hooks (`useStaggeredEntrance`, `useLayoutSlide`): only DashboardList (`rowIndex`, `useDashboardListView`) matches. DatasetRowGrid, AddSourceModal, OutputEditorSheet, PipelineScheduleDialog and OutputKindFields have no render-time counter and no motion hook; their K3 subcomponents are pure and their K2 hooks hold hooks or plain functions only. `DashboardListRow` now receives `entrance` computed in the list's render. Regression guard added: `DashboardList.strictMode.test.tsx`.
+
+## Widened e2e selection (every e2e spec naming the touched screens, plus every spec importing an e2e/support body that does)
+- 34 support bodies matched; 114 specs selected (e2e-selection.txt had 92). Previously run: 91. The 21 not run before (23 minus the two keyless specs) ran now: hel1573 x4, hel1574-rail-and-list, hel1575 x7, hel1583-refresh-line-no-shift, hel1584-surface-matrix, hel1631-server-step-and-navigation, hel1646-skeleton-refresh-slot, hel1735 desktop-hover and touch-tap, hel1905-deleted-output-preview, state-surface-contrast-guard narrow x2: 29 + 29 + 48 passed, 0 failed (after the fix).
+- Not run here: hel1744-insight-panel-author-and-public-viewer and hel1746-ask-ui-output-sheet-and-narrow (keyless backend needed; the evaluator ran hel1744 keyless in cycle 1, 4 passed).
+- Servers stopped with stop-servers.sh.

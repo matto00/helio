@@ -1,9 +1,6 @@
-import type { ChangeEvent, Dispatch, FormEvent, ReactElement, SetStateAction } from "react";
+import type { ChangeEvent, Dispatch, FormEvent, SetStateAction } from "react";
 import { FolderPlus, X } from "lucide-react";
 
-import type { Dashboard } from "../types/dashboard";
-import type { DashboardFolder } from "../types/dashboardFolder";
-import { DashboardFolderGroup } from "./DashboardFolderGroup";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { IconButton } from "../../../shared/ui/IconButton";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
@@ -187,60 +184,5 @@ export function DashboardCreateForm({
             the createDashboard.rejected toast can be removed (task 3.6). */}
       <InlineError error={createError} variant="banner" />
     </form>
-  );
-}
-
-export function DashboardListGroups({
-  folders,
-  unfiledItems,
-  renderRow,
-  folderGroups,
-  revealedFolderIds,
-  setRevealedFolderIds,
-  unfiledTotal,
-}: {
-  folders: DashboardFolder[];
-  unfiledItems: Dashboard[];
-  renderRow: (dashboard: Dashboard) => ReactElement;
-  folderGroups: { folder: DashboardFolder; dashboards: Dashboard[]; total: number }[];
-  revealedFolderIds: ReadonlySet<string>;
-  setRevealedFolderIds: Dispatch<SetStateAction<ReadonlySet<string>>>;
-  unfiledTotal: number;
-}) {
-  return (
-    <div className="dashboard-list__groups">
-      {folders.length === 0 ? (
-        <ul className="dashboard-list__items">{unfiledItems.map(renderRow)}</ul>
-      ) : (
-        <>
-          {folderGroups.map(({ folder, dashboards, total }) => (
-            <DashboardFolderGroup
-              key={folder.id}
-              folder={folder}
-              count={total}
-              expanded={!folder.collapsed || revealedFolderIds.has(folder.id)}
-              onToggle={() =>
-                setRevealedFolderIds((ids) => {
-                  const next = new Set(ids);
-                  next.delete(folder.id);
-                  return next;
-                })
-              }
-            >
-              <ul className="dashboard-list__items">{dashboards.map(renderRow)}</ul>
-            </DashboardFolderGroup>
-          ))}
-          {unfiledItems.length > 0 && (
-            <section className="dashboard-list__folder" aria-label="Unfiled">
-              <h3 className="dashboard-list__folder-static-title">
-                <span className="dashboard-list__folder-name">Unfiled</span>
-                <span className="dashboard-list__folder-count">{unfiledTotal}</span>
-              </h3>
-              <ul className="dashboard-list__items">{unfiledItems.map(renderRow)}</ul>
-            </section>
-          )}
-        </>
-      )}
-    </div>
   );
 }

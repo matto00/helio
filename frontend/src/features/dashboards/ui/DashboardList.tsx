@@ -13,11 +13,11 @@ import { escapeAttributeSelectorValue } from "./DashboardListHelpers";
 import { useDashboardListState } from "./useDashboardListState";
 import { useDashboardListFilter, useDashboardListFolders } from "./useDashboardListView";
 import { DashboardListRow } from "./DashboardListRow";
+import { DashboardFolderGroup } from "./DashboardFolderGroup";
 import {
   DashboardCreateForm,
   DashboardFolderCreateForm,
   DashboardListFilter,
-  DashboardListGroups,
   DashboardListHeader,
 } from "./DashboardListSections";
 
@@ -273,15 +273,40 @@ export function DashboardList() {
             />
           )
         ) : (
-          <DashboardListGroups
-            folders={folders}
-            unfiledItems={unfiledItems}
-            renderRow={renderRow}
-            folderGroups={folderGroups}
-            revealedFolderIds={revealedFolderIds}
-            setRevealedFolderIds={setRevealedFolderIds}
-            unfiledTotal={unfiledTotal}
-          />
+          <div className="dashboard-list__groups">
+            {folders.length === 0 ? (
+              <ul className="dashboard-list__items">{unfiledItems.map(renderRow)}</ul>
+            ) : (
+              <>
+                {folderGroups.map(({ folder, dashboards, total }) => (
+                  <DashboardFolderGroup
+                    key={folder.id}
+                    folder={folder}
+                    count={total}
+                    expanded={!folder.collapsed || revealedFolderIds.has(folder.id)}
+                    onToggle={() =>
+                      setRevealedFolderIds((ids) => {
+                        const next = new Set(ids);
+                        next.delete(folder.id);
+                        return next;
+                      })
+                    }
+                  >
+                    <ul className="dashboard-list__items">{dashboards.map(renderRow)}</ul>
+                  </DashboardFolderGroup>
+                ))}
+                {unfiledItems.length > 0 && (
+                  <section className="dashboard-list__folder" aria-label="Unfiled">
+                    <h3 className="dashboard-list__folder-static-title">
+                      <span className="dashboard-list__folder-name">Unfiled</span>
+                      <span className="dashboard-list__folder-count">{unfiledTotal}</span>
+                    </h3>
+                    <ul className="dashboard-list__items">{unfiledItems.map(renderRow)}</ul>
+                  </section>
+                )}
+              </>
+            )}
+          </div>
         )
       }
       {buildOwn !== null && normalizedQuery.length === 0 ? (
