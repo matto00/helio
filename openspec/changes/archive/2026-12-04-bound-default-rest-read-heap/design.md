@@ -354,6 +354,20 @@ the orchestrator). The PR describes it in its own section.
   and the prod heap is now 1,536 MB. The `pipeline-run-memory-bounds` and `pipeline-draft-preview-api` spec scenarios
   describe how those budgets were measured (under a 768 MB heap) and remain true, so they are not edited.
 
+## Gate-Chain Implications Checklist
+
+Scope: `scripts/check-cloud-run-cpu.mjs` and `scripts/check-cloud-run-cpu.selftest.mjs`, run by `.husky/pre-commit` as `npm run check:cloud-run-cpu` and `npm run check:cloud-run-cpu:selftest` (and by `ci.yml`). Both already ran in the hook before this change; HEL-1961 added the `--memory=2Gi` rules and the memory-parity check to them.
+
+**What does it execute?** `node scripts/check-cloud-run-cpu.mjs` reads `.github/workflows/cd-backend.yml`, `infra/deploy-backend.sh` and `infra/deploy-mcp.sh` as text and compares their `flags:` values and `gcloud run deploy` tokens against the required flags. It runs no subprocess, no network call, no git command and no gcloud. The selftest imports the checker and runs its functions over mutated copies of those three files held in memory; its one filesystem fixture is a temporary directory holding a copy of the MCP deploy script.
+
+**What environment does it inherit, and from where?** Only what the hook gives `npm run` (the user's shell `PATH` and `node`). It reads no environment variable of its own and no `.env` file. It ignores `GIT_DIR` and every other git variable because it never runs git. The repository root is `process.argv[2]` or derived from the script's own file location (`import.meta.url`), not from the current directory, so it does not depend on the hook's cwd.
+
+**Does it write anything outside its own sandbox?** The checker writes nothing (stdout and stderr only). The selftest creates one directory under the OS temp dir (`mkdtempSync(tmpdir()/check-cpu-...)`), writes a copy of `infra/deploy-mcp.sh` into it and removes it in a `finally`-style cleanup (`rmSync`). It writes nothing in the repository or any worktree.
+
+**Does it behave differently from a linked worktree than from a main checkout?** No. Paths resolve from the script's own location, so a linked worktree reads that worktree's three files, exactly as a main checkout reads its own. The scripts use no git state, so a linked worktree's inherited `GIT_DIR` cannot reach them.
+
+**What happens on its first run?** There is no state to initialise: no cache, no lock, no generated file. The first run reads the three files and either prints `check-cloud-run-cpu OK` (exit 0) or lists each problem and exits 1. The selftest's first run creates and removes its temp directory and prints a PASS or FAIL line per case, exiting 1 if any failed. The isolation transcripts for both scripts are in the run's gate-chain evidence.
+
 ## Migration Plan
 
 No data migration. Ships with the next release; rollback is reverting the PR (the flag and the pool go together).
