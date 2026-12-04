@@ -4,6 +4,8 @@
 # rows refreshed from CI run 47271805013 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 23 suites of the wave 4c test-file split (services/{pipelines,proposals,alerts,auth}); all other rows unchanged.
 # rows refreshed from CI run 47314588915 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 28 suites of the wave 4d test-file split (services/{patchsets,workspace,assistant,sources}); all other rows unchanged.
 # rows refreshed from CI run 47349786402 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 33 suites of the wave 4e test-file split (api root, http, protocols, routes/{auth,dashboards,mcp,panels,patchsets}); all other rows unchanged.
+# rows set by the wave 4f test-file split (HEL-1977) first pass: (original weight - 1.0) * runtime test-count share + max(1.0, locally measured per-class beforeAll setup); refreshed from the PR's CI run at delivery.
+# rows refreshed from CI run 47403093842 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 29 suites of the wave 4f test-file split (api/routes/{pipelines,sources}); all other rows unchanged
 DevEnvSpec	1.015
 ScalaTestSummaryGuardSpec	1.012
 com.helio.api.ApiRoutesAclAndMeSpec	13.408
@@ -190,12 +192,19 @@ com.helio.api.routes.pipelines.OutputHistoryRoutesSpec	2.735
 com.helio.api.routes.pipelines.OutputInsightRoleAndRefreshRoutesSpec	7.439
 com.helio.api.routes.pipelines.OutputInsightRoutesSpec	5.951
 com.helio.api.routes.pipelines.OutputReferenceMarksSeamSpec	1.761
-com.helio.api.routes.pipelines.OutputRoutesSpec	9.896
+com.helio.api.routes.pipelines.OutputRoutesCapabilitiesSpec	3.311
+com.helio.api.routes.pipelines.OutputRoutesOpsListPreviewSpec	3.284
+com.helio.api.routes.pipelines.OutputRoutesPatchAndRowsSpec	1.874
+com.helio.api.routes.pipelines.OutputRoutesRowsSortSpec	3.533
+com.helio.api.routes.pipelines.OutputRoutesSortFilterSpec	1.934
+com.helio.api.routes.pipelines.OutputRoutesSpec	3.126
 com.helio.api.routes.pipelines.OutputWriteGrantPatchSetRlsSpec	1.622
-com.helio.api.routes.pipelines.PipelineAclSpec	1.933
+com.helio.api.routes.pipelines.PipelineAclSpec	1.876
 com.helio.api.routes.pipelines.PipelineAnalyzeCanRunRoutesSpec	2.005
-com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesSpec	1.581
-com.helio.api.routes.pipelines.PipelineAnalyzeRoutesSpec	3.256
+com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesSpec	1.807
+com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesValidationSpec	1.727
+com.helio.api.routes.pipelines.PipelineAnalyzeRoutesSpec	2.124
+com.helio.api.routes.pipelines.PipelineAnalyzeRoutesValidatorsSpec	2.807
 com.helio.api.routes.pipelines.PipelineAnalyzeUpsertGranteeGuardSpec	1.414
 com.helio.api.routes.pipelines.PipelineApplyProposalRemoteErrorCapSpec	1.557
 com.helio.api.routes.pipelines.PipelineApplyProposalRollbackSpec	2.291
@@ -212,20 +221,27 @@ com.helio.api.routes.pipelines.PipelineCreateOrphanSourceRoutesSpec	1.317
 com.helio.api.routes.pipelines.PipelineCreateStepConfigRoutesSpec	2.009
 com.helio.api.routes.pipelines.PipelineCycleRouteStatusSpec	1.300
 com.helio.api.routes.pipelines.PipelineRootEditorGuardsRlsSpec	1.299
-com.helio.api.routes.pipelines.PipelineRootRoutesSpec	1.800
+com.helio.api.routes.pipelines.PipelineRootRoutesSpec	2.801
 com.helio.api.routes.pipelines.PipelineRunCrossInstanceSpec	3.116
 com.helio.api.routes.pipelines.PipelineRunHistorySchemaSpec	1.375
 com.helio.api.routes.pipelines.PipelineRunNotifyBusSpec	1.008
 com.helio.api.routes.pipelines.PipelineRunRegistrySpec	1.013
 com.helio.api.routes.pipelines.PipelineRunResponseCapSpec	1.487
-com.helio.api.routes.pipelines.PipelineRunRoutesSpec	5.105
+com.helio.api.routes.pipelines.PipelineRunRoutesEventsAlertsSpec	4.071
+com.helio.api.routes.pipelines.PipelineRunRoutesPersistenceSpec	3.049
+com.helio.api.routes.pipelines.PipelineRunRoutesSpec	2.383
 com.helio.api.routes.pipelines.PipelineScheduleListRoutesSpec	1.742
 com.helio.api.routes.pipelines.PipelineScheduleRoutesSpec	2.186
 com.helio.api.routes.pipelines.PipelineShapeRoutesSpec	1.039
 com.helio.api.routes.pipelines.PipelineStepCatalogRoutesSpec	1.008
 com.helio.api.routes.pipelines.PipelineStepReparentRoutesSpec	1.539
 com.helio.api.routes.pipelines.PipelineStepRootIdPlacementRoutesSpec	1.939
-com.helio.api.routes.pipelines.PipelineStepRoutesSpec	7.507
+com.helio.api.routes.pipelines.PipelineStepRoutesEnabledDuplicateSpec	2.021
+com.helio.api.routes.pipelines.PipelineStepRoutesJoinUnionLookupSpec	2.942
+com.helio.api.routes.pipelines.PipelineStepRoutesPositionSpec	2.251
+com.helio.api.routes.pipelines.PipelineStepRoutesReorderSpec	2.482
+com.helio.api.routes.pipelines.PipelineStepRoutesSpec	2.309
+com.helio.api.routes.pipelines.PipelineStepRoutesValidationSpec	3.890
 com.helio.api.routes.pipelines.ProvenanceRoutesSpec	1.129
 com.helio.api.routes.pipelines.RunResponseChunkedRoutesSpec	1.486
 com.helio.api.routes.pipelines.SseReconnectGapProbeSpec	2.364
@@ -263,7 +279,14 @@ com.helio.api.routes.sources.ConnectorEntityRoutesSpec	1.498
 com.helio.api.routes.sources.ConnectorRoutesSpec	1.007
 com.helio.api.routes.sources.CsvUploadLimitsRoutesSpec	5.230
 com.helio.api.routes.sources.DataSourceDeleteAutoConnectorRoutesSpec	1.156
-com.helio.api.routes.sources.DataSourceRoutesSpec	41.355
+com.helio.api.routes.sources.DataSourceRoutesConnectionStaticSpec	4.461
+com.helio.api.routes.sources.DataSourceRoutesDeleteInferSpec	8.787
+com.helio.api.routes.sources.DataSourceRoutesImageRefreshDeleteSpec	6.947
+com.helio.api.routes.sources.DataSourceRoutesRowEditSpec	8.909
+com.helio.api.routes.sources.DataSourceRoutesRowsAppendSpec	7.440
+com.helio.api.routes.sources.DataSourceRoutesRowsSchemaSpec	8.718
+com.helio.api.routes.sources.DataSourceRoutesSchemaPatchSpec	6.361
+com.helio.api.routes.sources.DataSourceRoutesSpec	8.369
 com.helio.api.routes.sources.SourceSampleRoutesSpec	3.756
 com.helio.api.routes.sources.SourceScopedSampleRoutesSpec	9.492
 com.helio.api.routes.sources.UploadRoutesSpec	4.599

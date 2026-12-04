@@ -252,7 +252,7 @@ class PipelineRunServiceTreeWalkSpec extends AnyWordSpec with Matchers with Befo
     // 14-step/10k-row pipeline (15x node_snapshots rows, ~14x table size, ~2x run wall-clock;
     // see PR #525) ruled out making every run snapshot every node. HEL-947's backfill instead
     // happens ONLY at Output create/edit time, targeted at the single node in question --
-    // covered by OutputRoutesSpec's "created AFTER its node already ran" test, not here.
+    // covered by OutputRoutesRowsSortSpec's "created AFTER its node already ran" test, not here.
     "only materialized nodes appear in node_snapshots after a run" in {
       val dsId = seedDsWithData()
       val pid  = seedPipeline(dsId)

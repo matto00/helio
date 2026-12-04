@@ -1,0 +1,31 @@
+HEL-1977 name-pinned references (design D7). `git grep -nw <original name> HEAD` (the base tree, before the split) for each of the eight originals, whole repo excluding
+openspec/changes/archive; hits inside the eight files themselves are not listed. Settled: scripts/check-node-root-encoding.mjs reads NO spec file (its TARGET_FILES are four main-code
+persistence files; the PipelineRunRoutesSpec hit at line 79 is a comment).
+
+EDITED (pointer to a test or helper that moved; comment-only, no behaviour change, no file grows past 400):
+  backend/src/main/scala/com/helio/api/routes/pipelines/PipelineRunLatestRoutes.scala:31   PipelineRunRoutesSpec's makeRoutes -> PipelineRunRoutesSupport's
+  backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala:62,128       OutputRoutesSpec's preview tests -> OutputRoutesOpsListPreviewSpec
+  openspec/specs/pipeline-preview-api/spec.md:54                                            same pointer fix (no requirement change, no delta)
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSeedSupport.scala:264   PipelineRunRoutesSpec.seedDsImage -> PipelineRunRoutesSupport.seedDsImage
+  backend/src/test/scala/com/helio/api/routes/hooks/HookRoutesSpec.scala:153                PipelineRunRoutesSpec.seedPipelineWithDtId -> PipelineRunRoutesSupport.seedPipelineWithDtId
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTreeWalkSpec.scala:255  the "created AFTER its node already ran" test -> OutputRoutesRowsSortSpec
+  backend/src/test/scala/com/helio/services/pipelines/OutputFilterCapabilitySpec.scala:10    coverage "in OutputRoutesSpec" -> the OutputRoutes*Spec classes (SortFilter, Capabilities)
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/MultiRootIsolationSpec.scala:131  "multi-root ambiguity" tests -> OutputRoutesOpsListPreviewSpec
+  backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRepositoryRunTransactionallyRlsSpec.scala:66  role setup now in OutputRoutesSupport
+  backend/src/test/scala/com/helio/api/protocols/pipelines/PipelineStepConfigCodecSpec.scala:270  PipelineAnalyzeRoutesSpec -> PipelineAnalyzeRoutesValidatorsSpec (cast rejection test)
+  backend/src/test/scala/com/helio/services/pipelines/PipelineCreateTransactionalSupport.scala:79  PipelineStepRoutesSpec.scala's six tests -> the six POST/PATCH tests in PipelineStepRoutesJoinUnionLookupSpec.scala (five) and PipelineStepRoutesReorderSpec.scala (one)
+  backend/src/test/scala/com/helio/domain/steps/ComputeStepSpec.scala:9                      PipelineStepRoutesSpec -> PipelineStepRoutesValidationSpec
+  backend/src/test/scala/com/helio/domain/engine/ExpressionEvaluatorSpec.scala:174           PipelineStepRoutesSpec -> PipelineStepRoutesValidationSpec
+  backend/project/test-suite-weights.tsv                                                      the eight original rows replaced by the 29 new rows (task 2.10)
+
+LEFT (names a class that still exists and still holds the thing named, or sits inside a moved test body that must stay verbatim, or is historical):
+  OutputRoutesSpec.scala:816,1383 (comments inside moved test text; the `testOnly *OutputRoutesSpec -- -z "task 7.1"` example at base line 1383 now selects nothing, left verbatim per C7),
+  PipelineCapabilitiesRoutesSpec.scala:42,45,52 (cites a "triad" comment that no OutputRoutes file contains at the base or now: already stale before this change, left; candidate follow-up triage), PipelineServiceCoverageGapsSpec.scala:27 (PipelineAnalyzeProposalRoutesSpec and
+  PipelineAclSpec still hold what it cites), ApiTokenAuthSupport.scala:173, HookRoutesSpec.scala:39,43, PipelineRunServiceSpec.scala:29 (general "modelled after" mentions), WorkspaceContextServiceSpec.scala:25,
+  UploadRoutesSpec.scala:39, SqlConnectorEgressGuardSpec.scala:154, V100ZeroRootGuardNonSuperuserSpec.scala:34 (patterns of the class that keeps its name),
+  PipelineAnalyzeProposalRoutesSpec.scala:39,331 and PipelineAnalyzeRoutesSpec.scala:565,579 (moved-test comments, verbatim), PipelineCreateTransactionalLanesAndRootsSpec.scala:160,
+  scripts/check-node-root-encoding.mjs:79 (comment; reads no spec file), notes/comment-corpus-analysis.md:152 (historical note).
+
+FILES TOUCHED OUTSIDE backend/src/test: backend/project/test-suite-weights.tsv, backend/src/main/scala/com/helio/api/routes/pipelines/PipelineRunLatestRoutes.scala,
+backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala, openspec/specs/pipeline-preview-api/spec.md (plus this change's own openspec/changes files).
+No Flyway migration edited. No .github/workflows, scripts/, frontend/, e2e/, helio-mcp/ hit.

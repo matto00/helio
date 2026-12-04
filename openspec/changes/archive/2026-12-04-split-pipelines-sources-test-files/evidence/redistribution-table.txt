@@ -1,0 +1,39 @@
+old suite (tests) -> new test classes (tests); support traits hold no tests
+com.helio.api.routes.pipelines.PipelineRootRoutesSpec (15) -> 1 class(es), sum 15 OK
+    PipelineRootRoutesSpec: 15
+com.helio.api.routes.pipelines.PipelineAclSpec (25) -> 1 class(es), sum 25 OK
+    PipelineAclSpec: 25
+com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesSpec (19) -> 2 class(es), sum 19 OK
+    PipelineAnalyzeProposalRoutesSpec: 10
+    PipelineAnalyzeProposalRoutesValidationSpec: 9
+com.helio.api.routes.pipelines.PipelineAnalyzeRoutesSpec (28) -> 2 class(es), sum 28 OK
+    PipelineAnalyzeRoutesSpec: 15
+    PipelineAnalyzeRoutesValidatorsSpec: 13
+com.helio.api.routes.pipelines.PipelineRunRoutesSpec (54) -> 3 class(es), sum 54 OK
+    PipelineRunRoutesSpec: 25
+    PipelineRunRoutesPersistenceSpec: 16
+    PipelineRunRoutesEventsAlertsSpec: 13
+com.helio.api.routes.pipelines.OutputRoutesSpec (107) -> 6 class(es), sum 107 OK
+    OutputRoutesSpec: 22
+    OutputRoutesPatchAndRowsSpec: 17
+    OutputRoutesRowsSortSpec: 16
+    OutputRoutesSortFilterSpec: 16
+    OutputRoutesCapabilitiesSpec: 14
+    OutputRoutesOpsListPreviewSpec: 22
+com.helio.api.routes.pipelines.PipelineStepRoutesSpec (93) -> 6 class(es), sum 93 OK
+    PipelineStepRoutesSpec: 18
+    PipelineStepRoutesJoinUnionLookupSpec: 20
+    PipelineStepRoutesReorderSpec: 15
+    PipelineStepRoutesPositionSpec: 9
+    PipelineStepRoutesEnabledDuplicateSpec: 15
+    PipelineStepRoutesValidationSpec: 16
+com.helio.api.routes.sources.DataSourceRoutesSpec (161) -> 8 class(es), sum 161 OK
+    DataSourceRoutesSpec: 23
+    DataSourceRoutesImageRefreshDeleteSpec: 23
+    DataSourceRoutesDeleteInferSpec: 26
+    DataSourceRoutesConnectionStaticSpec: 17
+    DataSourceRoutesRowsAppendSpec: 15
+    DataSourceRoutesRowsSchemaSpec: 23
+    DataSourceRoutesSchemaPatchSpec: 17
+    DataSourceRoutesRowEditSpec: 17
+TOTAL base 502 after 502

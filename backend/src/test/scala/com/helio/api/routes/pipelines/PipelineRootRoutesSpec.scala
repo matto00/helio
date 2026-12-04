@@ -2,21 +2,18 @@ package com.helio.api.routes.pipelines
 
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
-
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Route
-import com.helio.domain.model.{AuthenticatedUser, DataSourceId, OutputKind, PipelineId, UserId}
+import com.helio.domain.model.{AuthenticatedUser, DataSourceId, OutputKind, PipelineId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
-import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineRepository, PipelineRootRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.api._
 import com.helio.api.protocols.pipelines.{CreatePipelineRootRequest, PipelineRootSummaryResponse, RemovePipelineRootResponse}
 import com.helio.api.protocols.sources.{StaticColumnPayload, StaticDataPayload}
 import com.helio.services.pipelines.PipelineService
-import com.helio.services.sources.{DataSourceService, SourceService}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
@@ -26,10 +23,8 @@ import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile
 import spray.json._
-
 import java.nio.file.Files
 import java.util.UUID
-import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.concurrent.duration.DurationInt
 
 /** HEL-913 task 7.4/7.5 -- `POST`/`DELETE /api/pipelines/:id/roots[/:rootId]`. R6 (add:
@@ -42,107 +37,8 @@ class PipelineRootRoutesSpec
     with Matchers
     with HelioRouteTest
     with JsonProtocols
-    with BeforeAndAfterAll with TempDirectorySupport {
-
-  private implicit val typedSystem: ActorSystem[Nothing] = system.toTyped
-  private def routeEc: ExecutionContext                  = typedSystem.executionContext
-
-  private var embeddedPostgres: EmbeddedPostgres    = _
-  private var db: JdbcBackend.Database              = _
-  private var stepRepo: PipelineStepRepository      = _
-  private var pipelineRepo: PipelineRepository      = _
-  private var dataSourceRepo: DataSourceRepository  = _
-  private var rootRepo: PipelineRootRepository      = _
-  private var outputRepo: OutputRepository          = _
-
-  override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
-    Flyway.configure()
-      .dataSource(embeddedPostgres.getJdbcUrl("postgres", "postgres"), "postgres", "postgres")
-      .locations("classpath:db/migration")
-      .load().migrate()
-    db             = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
-    val ctx        = new DbContext(db, db)(routeEc)
-    dataSourceRepo = new DataSourceRepository(ctx)(routeEc)
-    stepRepo       = new PipelineStepRepository(ctx)(routeEc)
-    pipelineRepo   = new PipelineRepository(ctx, dataSourceRepo)(routeEc)
-    rootRepo       = new PipelineRootRepository(ctx)(routeEc)
-    outputRepo     = new OutputRepository(ctx)(routeEc)
-  }
-
-  override def afterAll(): Unit = {
-    db.close(); embeddedPostgres.close(); super.afterAll()
-  }
-
-  private def await[T](f: Future[T]): T = Await.result(f, 10.seconds)
-
-  private val ownerId = UUID.randomUUID().toString
-  private val owner   = AuthenticatedUser(UserId(ownerId))
-
-  private def seedUser(id: String): Unit = {
-    import PostgresProfile.api._
-    await(db.run(
-      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($id::uuid, ${s"u-$id@helio.test"}, now())
-             ON CONFLICT DO NOTHING"""
-    ))
-  }
-
-  /** Seed a pipeline with one root, owned by `ownerId`. Returns (pipelineId, rootId). */
-  private def seedPipelineWithOneRoot(): (String, String) = {
-    import PostgresProfile.api._
-    seedUser(ownerId)
-    val dsId = UUID.randomUUID().toString
-    val pid  = UUID.randomUUID().toString
-    val rid  = UUID.randomUUID().toString
-    val cfg  = """{"columns":[],"rows":[]}"""
-    await(db.run(DBIO.seq(
-      sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)
-               VALUES ($dsId, 'ds', 'dataset', $cfg, $ownerId::uuid, now(), now())""",
-      sqlu"""INSERT INTO pipelines (id, name, owner_id, created_at, updated_at) VALUES ($pid, 'p', $ownerId::uuid, now(), now())""",
-      sqlu"""INSERT INTO pipeline_roots (id, pipeline_id, data_source_id, position) VALUES ($rid, $pid, $dsId, 0)"""
-    )))
-    (pid, rid)
-  }
-
-  /** Owns and returns a fresh DataSource id, so a test can `add_root` against a real,
-   *  caller-owned source (R8). */
-  private def seedOwnedDataSource(): String = {
-    import PostgresProfile.api._
-    val dsId = UUID.randomUUID().toString
-    val cfg  = """{"columns":[],"rows":[]}"""
-    await(db.run(
-      sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)
-               VALUES ($dsId, 'ds2', 'dataset', $cfg, $ownerId::uuid, now(), now())"""
-    ))
-    dsId
-  }
-
-  private def routes: Route = {
-    implicit val ec: ExecutionContext = routeEc
-    val fs                = new LocalFileSystem(newTempDir("pipeline-root-routes-spec"))
-    val dataSourceService = new DataSourceService(dataSourceRepo, fs)
-    // Task 7.1a's inline "static" branch only ever touches `dataSourceService`; `connector` is
-    // never dereferenced by that branch, so `null` is safe here (mirrors this file's other
-    // nullable-optional wiring for collaborators a given test doesn't exercise).
-    val sourceService = new SourceService(dataSourceRepo, connector = null)
-    val service = new PipelineService(
-      pipelineRepo, stepRepo, dataSourceRepo, outputRepo = outputRepo, pipelineRootRepo = rootRepo,
-      sourceService = sourceService, dataSourceService = dataSourceService
-    )
-    new PipelineRoutes(service, owner).routes
-  }
-
-  private def countRows(sql: String): Int = {
-    import PostgresProfile.api._
-    await(db.run(sql"#$sql".as[Int])).head
-  }
-
-  /** Fires `POST /pipelines/:id/roots` for side effect (setup fixtures that need a second root
-   *  added through the real HTTP path, not a raw SQL insert) and asserts it succeeded. */
-  private def addRootViaApi(pid: String, sourceId: String): Unit =
-    Post(s"/pipelines/$pid/roots", CreatePipelineRootRequest(sourceId = Some(sourceId))) ~> routes ~> check {
-      status shouldEqual StatusCodes.Created
-    }
+    with BeforeAndAfterAll with TempDirectorySupport
+    with PipelineRootRoutesSupport {
 
   "POST /pipelines/:id/roots" should {
     "append a second root and return its summary (R6)" in {

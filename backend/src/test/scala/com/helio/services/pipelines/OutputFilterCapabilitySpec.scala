@@ -7,7 +7,7 @@ import org.scalatest.wordspec.AnyWordSpec
 /** HEL-1188 task 1.1 — pure-function coverage for `OutputFilterCapability`'s TYPE-based gate
  *  (design.md D2 point 1) and its `Operator` wire mapping. The cardinality-based gate (D2 point 2)
  *  and `buildContract`/`eqInEligibleColumn` need `node_snapshots` data and are covered against a
- *  real EmbeddedPostgres instance in `OutputRoutesSpec` instead (this file's own fixture would be
+ *  real EmbeddedPostgres instance in the `OutputRoutes*Spec` classes (`OutputRoutesSortFilterSpec`, `OutputRoutesCapabilitiesSpec`) instead (this file's own fixture would be
  *  a second, redundant DB harness for the same coverage). */
 class OutputFilterCapabilitySpec extends AnyWordSpec with Matchers {
   import OutputFilterCapability.Operator._

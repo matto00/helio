@@ -1,0 +1,8 @@
+107	com.helio.api.routes.pipelines.OutputRoutesSpec
+25	com.helio.api.routes.pipelines.PipelineAclSpec
+19	com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesSpec
+28	com.helio.api.routes.pipelines.PipelineAnalyzeRoutesSpec
+15	com.helio.api.routes.pipelines.PipelineRootRoutesSpec
+54	com.helio.api.routes.pipelines.PipelineRunRoutesSpec
+93	com.helio.api.routes.pipelines.PipelineStepRoutesSpec
+161	com.helio.api.routes.sources.DataSourceRoutesSpec

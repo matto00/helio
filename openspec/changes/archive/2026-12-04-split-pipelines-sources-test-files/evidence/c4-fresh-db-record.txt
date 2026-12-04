@@ -1,0 +1,36 @@
+HEL-1977 per-new-class DB-state record (C4 / design D3). Every new class owns a fresh EmbeddedPostgres + Flyway (its support trait's beforeAll) and its own
+close in afterAll. The first test of every non-first class now runs on a DB that holds nothing an earlier test wrote. For each class: what its tests read,
+and why none depends on rows another test wrote. "inverse risk" (a count that can only shrink, or a "no row" assertion that becomes vacuous) is checked too.
+Baseline facts this relies on: baseline-shape.txt. Result check: the (name, outcome) multiset is identical before/after (after-proof-summary.txt), and the
+full-name multiset proves every test still ran; no escalation (C9) was needed because no class had to be kept together over the line limit.
+
+PipelineRootRoutesSpec, PipelineAclSpec: single class each, same DB lifecycle as before; tests order unchanged. Nothing to record.
+
+PipelineAnalyzeProposalRoutesSpec (cleanAll(): pipeline_steps, pipelines, data_sources):
+  ...ValidationSpec (tests 428-704). Its first tests: "reject a structurally invalid proposal" and "return 400 (not 500) when an inline sql source's type ..." send a
+  body that is rejected before any DB read (literal "nonexistent" source id / absent config); the later tests all begin with cleanAll(); the last class block is a pure
+  serialisation test. The whole-table helpers dataSourceCount()/pipelineCount()/pipelineStepCount() are used only by the first-class test at base line 189, which begins
+  with cleanAll(), so they stay with it. Inverse risk: none (no count assertion in this class).
+PipelineAnalyzeRoutesSpec (cleanPipelines(): pipeline_steps, pipelines):
+  ...ValidatorsSpec (tests 400-730). Every test but the final two starts with cleanPipelines() and seeds its own uuid pipeline/data source; the final two are
+  pure serialisation tests of PipelineAnalyzeResponse (no DB). data_sources rows are not cleaned by cleanPipelines() in the original either, and no test reads
+  data_sources as a list.
+
+PipelineRunRoutesSpec (never cleans): each test builds its own PipelineRunCache and seeds fresh UUID data sources/pipelines; every read is scoped to the test's own pid
+  (run-history, runs/latest, listByPipeline, node_snapshots by pid, SELECT ... WHERE pipeline_id = pid, findActiveByRule(ruleId of its own rule)); the unknown-pipeline
+  tests use the literal "nonexistent" id (no earlier write can turn it into a hit). The fixed owner id 00000000-...-001 is shared, but no test reads an owner-wide list or count.
+  ...PersistenceSpec (597-921) and ...EventsAlertsSpec (922-1260) therefore see an empty DB without any assertion change. Inverse risk: "no run yet" assertions are by own pid.
+OutputRoutesSpec (never cleans): every test builds newSharedPipeline() / newTwoRootPipelineWithDistinctContent() (fresh uuid pipeline, source, grants) and reads by that pipeline's/Output's ids.
+  Watch item `GET /outputs` (owner list, shared `owner`): the five tests (lean-list block, now in ...OpsListPreviewSpec) assert `names should contain allOf` / `items.find(_.id == out.id)`
+  / `find(_.name == "bound-out")` over outputs THEY create in the same test, so earlier Outputs of `owner` are irrelevant (and an absent earlier row cannot make them vacuous: each needs its own row).
+  "respects offset/limit" asserts size 1 for limit=1 over its own three. The NodeSnapshotRepository / safe_numeric / hostile-column blocks (...RowsSortSpec) use per-test pipelines or SQL functions,
+  and the RED probe uses a random-named probe table. The shared users (owner/grantee/other) are seeded by every class's own beforeAll.
+PipelineStepRoutesSpec (cleanSteps(): pipeline_steps only): 81 of 93 tests start with cleanSteps() + seedPipeline() (fresh uuid); the other twelve are literal unknown-id 404s or seed their own uuid
+  pipeline/steps and read by it (base lines 452, 479, 513, 538, 548, 575, 581, 587, 593, 1123, 1653, 1725). pipelines/pipeline_roots/data_sources written by an earlier test survived cleanSteps()
+  in the original; no test reads them by a non-random id or as a list, so a fresh DB changes nothing. viewerUser is seeded (UserSeeding.seedUsers) in each class's beforeAll via the support trait;
+  grantViewer() is `ON CONFLICT DO NOTHING`.
+DataSourceRoutesSpec (cleanDb() = TRUNCATE data_sources RESTART IDENTITY CASCADE): 126 of the 152 static tests (this count includes the HEL-1252 reference-kind loop literal: its 4 runtime tests each begin with cleanDb(); only the 9 SQL-guard loop tests do not) begin with cleanDb(), which resets the table family (data_sources and everything that FK-reaches it)
+  to empty - exactly what a fresh DB is; so a fresh DB is the state they already ran against, except for tables CASCADE does not reach (users, pipelines, dashboards, connectors): the only reads of those are
+  by the test's own ids (countRows by id, seedSoleRootPipeline names its own pipeline). Tests without a leading cleanDb(): the "does-not-exist" 404s, POST /api/data-sources/infer, POST /api/sources/infer,
+  the guard-rejected SQL loop and POST /api/sources/test - none reads a data_sources row, so they can neither observe an earlier write nor be made vacuous. The test user row (a0000000-...-001) is inserted by
+  DataSourceRoutesLifecycle.beforeAll in every class, as before. The references route (...RowsAppendSpec) lists per-source references: it starts with cleanDb(), so items are by sources the test created.

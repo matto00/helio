@@ -171,7 +171,7 @@ class ExpressionEvaluatorSpec extends AnyWordSpec with Matchers {
     // behavioural one (evaluation-1.md non-blocking correction). The
     // BEHAVIOURAL red for this same expression is separately, genuinely
     // carried by the write/run/route-level proofs in `ComputeStepSpec`,
-    // `PipelineStepRequiredConfigSpec`, `PipelineStepRoutesSpec`, and
+    // `PipelineStepRequiredConfigSpec`, `PipelineStepRoutesValidationSpec`, and
     // `PipelineRunServicePersistedTruncationSpec`. This is the production expression from the
     // ticket; the claim that it fails BOTH grammars (so the legacy fallback
     // cannot rescue it) is a code reading (design.md Decision 1) and is

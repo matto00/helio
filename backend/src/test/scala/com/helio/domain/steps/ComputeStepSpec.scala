@@ -6,7 +6,7 @@ import org.scalatest.wordspec.AnyWordSpec
 /** HEL-888 design.md Decisions 1/3/4: the `compute` step's write-path
  *  (`validateRawConfig`) and run-path (`requiredConfigProblems`) static
  *  parse-problem gates, at the companion-object level. End-to-end write and
- *  run-surface coverage lives in `PipelineStepRoutesSpec` and
+ *  run-surface coverage lives in `PipelineStepRoutesValidationSpec` and
  *  `PipelineStepRequiredConfigSpec` respectively. */
 class ComputeStepSpec extends AnyWordSpec with Matchers {
 
