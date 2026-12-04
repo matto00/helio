@@ -1,0 +1,36 @@
+20c20
+< # importers (37)
+---
+> # importers (38)
+30c30
+< frontend/src/features/dashboards/ui/DashboardList.tsx
+---
+> frontend/src/features/dashboards/ui/DashboardListRow.tsx
+32a33
+> frontend/src/features/dashboards/ui/useDashboardListState.ts
+76c77
+< # importers (4)
+---
+> # importers (7)
+77a79
+> frontend/src/features/sources/ui/DatasetRowGridSections.tsx
+78a81,82
+> frontend/src/features/sources/ui/useDatasetRowGridActions.ts
+> frontend/src/features/sources/ui/useDatasetRowGridEditing.tsx
+121c125
+< # importers (15)
+---
+> # importers (16)
+127a132
+> frontend/src/features/sources/state/datasetRowsThunks.ts
+130d134
+< frontend/src/features/sources/ui/AddSourceModal.tsx
+135a140
+> frontend/src/features/sources/ui/useAddSourceModalHandlers.ts
+165c170
+< isMetricFormat value :: (value: unknown) => value is "number" | "duration" | "currency" | "integer" | "percent" | "durationMs"
+---
+> isMetricFormat value :: (value: unknown) => value is "number" | "duration" | "integer" | "currency" | "percent" | "durationMs"
+# NOTES (executor)
+- Export names (value/type) and every export's type string are equal at base and head, except line 165: the union members of `isMetricFormat`'s predicate print in a different order ("integer" | "currency" vs "currency" | "integer"), the same union (checker type-id ordering, not a change).
+- Importer lists differ only by files that are the split's own new siblings (DashboardListRow.tsx, useDashboardListState.ts, DatasetRowGridSections.tsx, useDatasetRowGridActions.ts, useDatasetRowGridEditing.tsx, datasetRowsThunks.ts, useAddSourceModalHandlers.ts) taking over imports from the component/facade that previously held them. No file outside the split changed an import: importer files changed outside the split: zero.

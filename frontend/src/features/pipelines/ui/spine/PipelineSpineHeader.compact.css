@@ -1,0 +1,118 @@
+/* When the page container is 800px wide or less it has little room left beside the rail and the context list. The command bar already
+   shows the section ("Data Pipelines"), so the "Pipelines /" crumb gives way first, and the schedule chip
+   narrows: the name, the status and the controls keep their place on one row. */
+@container (max-width: 800px) {
+  .spine-header__crumb-link,
+  .spine-header__crumb-sep {
+    display: none;
+  }
+
+  /* The schedule chip stays, but compact: the "next run" text drops (it is in the chip's title), the expression
+     ellipsizes, and the "Paused" marker stays visible. */
+  .spine-header__chip {
+    max-width: 16ch;
+    padding: 0 var(--space-2);
+  }
+
+  .spine-header__chip-sub--next {
+    display: none;
+  }
+
+  /* The floor lives on the container so the nav reserves the name's room; the name itself (min-width: 0) ellipsizes
+     inside it and can never run under the status chip. */
+  .spine-header__crumbs {
+    min-width: 14ch;
+  }
+
+  .spine-header__name {
+    min-width: 0;
+  }
+
+  .spine-header {
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+}
+
+/* After the 800px container block so it wins at <=600px content width: the name's floor drops to 8ch (it still ellipsizes inside). */
+@container (max-width: 600px) {
+  .spine-header__crumbs {
+    min-width: 8ch;
+  }
+
+  .spine-header .ui-status-chip {
+    position: relative;
+  }
+}
+
+@container (max-width: 600px) {
+  /* A paused chip is already a visible word ("Paused"), so it drops its icon; tighter gaps and padding keep Run and
+     the actions menu inside the viewport even beside the widest (400px) context list. */
+  .spine-header__chip--paused .spine-header__chip-icon {
+    display: none;
+  }
+
+  .spine-header {
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+  }
+}
+
+/* HEL-1631: the "Draft · unsaved changes" chip after the name. Neutral chip with an `--app-accent` dot (DESIGN.md §11); it ellipsizes before the controls
+   give way, and below the compact breakpoint keeps only its dot (the words stay as its accessible name and title). */
+.spine-header__draft {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 26ch;
+  white-space: nowrap;
+}
+
+.spine-header__draft .ui-status-chip__dot {
+  background: var(--app-accent);
+}
+
+.spine-header__draft-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container (max-width: 600px) {
+  .spine-header__draft {
+    position: relative;
+    padding-inline: var(--space-2);
+  }
+
+  .spine-header__draft-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* HEL-1661: "View only" for a viewer grantee, the dashboard's recipe (HEL-1782 `.dashboard-meta-row__view-only`): a plain
+   meta fact in the meta text's own type, an Eye icon before it, no pill and no accent. It never shrinks away. */
+.spine-header__view-only {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+/* HEL-1661: the run entries' room while the caller's role is unknown, so an editor's controls appearing move nothing.
+   Dry run + Run pipeline (measured 171px at 1280, light and dark), or (with a draft) the Save & run that sits beside the
+   already-visible Discard. */
+.spine-header__run-slot {
+  flex: none;
+  display: inline-block;
+  min-width: 10.7rem;
+}
+
+.spine-header__run-slot[data-run-pair="draft"] {
+  min-width: 5.4rem;
+}

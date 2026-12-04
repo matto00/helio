@@ -1,0 +1,18 @@
+# hover-guard partition (after): every pipeline entry+part is read by pipelineHoverGating via PIPELINE_GUARDED_FILES (18 files, the walk in featureHoverGating excludes them); DashboardList parts are NOT listed, so the feature-wide walk scans them as it scanned the original
+  105:  "features/pipelines/ui/mobile/PipelineMobile.css",
+  106:  "features/pipelines/ui/mobile/PipelineMobile.layout.css",
+  107:  "features/pipelines/ui/mobile/PipelineMobile.rows.css",
+  108:  "features/pipelines/ui/spine/PipelineSpine.css",
+  109:  "features/pipelines/ui/spine/PipelineSpine.layout.css",
+  110:  "features/pipelines/ui/spine/PipelineSpine.rowMenu.css",
+  111:  "features/pipelines/ui/spine/PipelineSpineAccent.css",
+  112:  "features/pipelines/ui/spine/PipelineSpineHeader.css",
+  113:  "features/pipelines/ui/spine/PipelineSpineHeader.layout.css",
+  114:  "features/pipelines/ui/spine/PipelineSpineHeader.compact.css",
+  115:  "features/pipelines/ui/spine/PipelineSpineLayout.css",
+# DashboardList entry+parts picked up by the feature walk:
+  frontend/src/features/dashboards/ui/DashboardList.controls.css
+  frontend/src/features/dashboards/ui/DashboardList.css
+  frontend/src/features/dashboards/ui/DashboardList.folders.css
+  frontend/src/features/dashboards/ui/DashboardList.rows.css
+# base: PIPELINE_GUARDED_FILES had 12 entries, none of DashboardList.css

@@ -1,0 +1,37 @@
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.deepLink.test.tsx|phone ?step= deep link an unknown step opens no sheet and is removed|1
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.granteeSchedule.test.tsx|phone schedule chip by role (HEL-1837: read all, owner writes) the owner with no schedule still gets Add schedule|1
+frontend/src/features/pipelines/ui/outputEditor/ConditionalFormatsField.seam.test.tsx|the real editor produces the fixture's valid cases (seam) table-cell-and-row|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx|PipelineDetailPage deferred create for AI step kinds (HEL-1109) a trunk draft added after a persisted step offers THAT step's own output schema, not the root's source schema|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.createPlacement.createdIdDelta.test.tsx|PipelineDetailPage - step-create placement and the response delta (HEL-1345) a trunk draft's schema fallback is unchanged by the insert anchor (it is not read as a lane draft)|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.createPlacement.differentGaps.test.tsx|PipelineDetailPage - step-create placement and the response delta (HEL-1345) trunk-last B with a tail lane L: two bottom-row appends answered in reverse commit order leave L under P2, as the server has it|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.createPlacement.immediateInsert.test.tsx|PipelineDetailPage - step-create placement and the response delta (HEL-1345) an immediate insert at gap 1 yields exactly one row for the created step, keeps its sheet open through the create, and applies the reparent|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.createPlacement.inFlightDuplicate.test.tsx|PipelineDetailPage - step-create placement and the response delta (HEL-1345) a trunk-append AI draft stays on screen after its create and after a later full sync|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.draftCreate.saveDuringCreate.test.tsx|PipelineDetailPage — an AI draft's card survives its own create (HEL-1321) an edit after the swap goes into the draft for the persisted id, with the card still open|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.editSource.test.tsx|PipelineDetailPage 'Start from a shape' (HEL-402) appends seeded steps after an existing hand-authored step|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.editSource.test.tsx|PipelineDetailPage 'Start from a shape' (HEL-402) empty-state offers '+ Add step', and the actions menu 'Add Outputs from a shape'|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.insertAtPosition.test.tsx|PipelineDetailPage insert-at-position (HEL-410) a failed insert keeps the optimistic temp step in place and surfaces an error toast|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.insertAtPosition.test.tsx|PipelineDetailPage insert-at-position (HEL-410) inserting between two steps renders the new row in the middle and anchors the create on the preceding persisted step|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.rootReorder.test.tsx|PipelineDetailPage reorder (HEL-407) on a two-root pipeline with a tail, moving a root's SECOND trunk step into the head slot still produces exactly both roots' trunk ids with no tail id|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.runLifecycle.test.tsx|PipelineDetailPage dry-run (HEL-197) clicking Dry run dispatches submitPipelineRun with ?dry=true|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.runLifecycle.test.tsx|PipelineDetailPage dry-run (HEL-197) Dry run button is disabled when runStatus is queued|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.runLifecycle.test.tsx|PipelineDetailPage dry-run (HEL-197) Dry run button is disabled when runStatus is running|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx|PipelineDetailPage schedule bar (HEL-416) dispatches fetchPipelineSchedule on mount|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx|PipelineDetailPage schedule bar (HEL-416) shows 'Add schedule' for a pipeline with no schedule — existing layout unaffected|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx|PipelineDetailPage schedule bar (HEL-416) shows the schedule's expression and next-run time for a pipeline with a schedule|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.startFromShape.test.tsx|PipelineDetailPage 'Start from a shape' (HEL-402) a 422 from expand is shown inline and the picker stays open with no steps created|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.startFromShape.test.tsx|PipelineDetailPage 'Start from a shape' (HEL-402) a mid-loop step-create failure keeps already-created steps and pushes a partial-apply toast|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.stepsError.test.tsx|PipelineDetailPage -- steps fetch failure (HEL-1501) does not report a step count while the steps are unknown (no '0 steps')|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.toggleDuplicate.test.tsx|PipelineDetailPage disable/enable + duplicate (HEL-412) toggling a step back to its saved state leaves no draft|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.toggleDuplicate.test.tsx|PipelineDetailPage disable/enable + duplicate (HEL-412) toggling disable mutes the step at once as a draft change, sends no PATCH, and replaces its preview with the 'step is off' note|1
+frontend/src/features/pipelines/ui/PipelineDetailPage.truncation.test.tsx|PipelineDetailPage renders the persisted truncation banner and footer marker after a reload with empty Redux run state|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog a valid interval (e.g. 99) is not blocked client-side — it still reaches the API|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog blocks save for an unrecognized timezone, without calling the API|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog clear calls DELETE and closes the dialog on success|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog create: interval picker composes '<n><unit>' and calls PUT on save|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog edit: decomposes a persisted interval expression into number + unit fields|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog edit pre-fills fields from the passed-in schedule|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog never calls getPipelineSchedule itself — it reads the schedule from props/Redux|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog renders InlineError with the backend's message on a 400, without closing the dialog or clearing input|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog shows a computed 'Next run' preview for a valid interval before saving|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog the Schedule kind label targets the schedule kind combobox|1
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.test.tsx|PipelineScheduleDialog two mounted dialogs never share the label target id|1

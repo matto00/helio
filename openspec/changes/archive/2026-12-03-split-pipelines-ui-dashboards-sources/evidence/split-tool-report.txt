@@ -1,0 +1,146 @@
+units=16 parts=3 R=[fetchDashboardsRequestMock]
+frontend/src/features/dashboards/state/dashboardsSlice.test.ts: 361 lines, units 0-7 first="dashboardsSlice" nestedFirst=""selects the first dashboard in the response (backend guaran"
+frontend/src/features/dashboards/state/dashboardsSlice.localActions.test.ts: 381 lines, units 8-14 first="dashboardsSlice" nestedFirst=""leaves items and selection unchanged and carries the server"
+frontend/src/features/dashboards/state/dashboardsSlice.fetchCondition.test.ts: 77 lines, units 15-15 first="fetchDashboards condition (HEL-503)" nestedFirst=""fetchDashboards condition (HEL-503)""
+frontend/src/features/dashboards/test/dashboardsSliceMockFactories.ts: 9 lines
+frontend/src/features/dashboards/test/dashboardsSliceFixtures.ts: 20 lines (M: defaultMeta, defaultAppearance, defaultLayout)
+--- split-map
+frontend/src/features/dashboards/state/dashboardsSlice.test.ts	frontend/src/features/dashboards/state/dashboardsSlice.test.ts
+frontend/src/features/dashboards/state/dashboardsSlice.localActions.test.ts	frontend/src/features/dashboards/state/dashboardsSlice.test.ts
+frontend/src/features/dashboards/state/dashboardsSlice.fetchCondition.test.ts	frontend/src/features/dashboards/state/dashboardsSlice.test.ts
+frontend/src/features/dashboards/test/dashboardsSliceMockFactories.ts	frontend/src/features/dashboards/state/dashboardsSlice.test.ts
+frontend/src/features/dashboards/test/dashboardsSliceFixtures.ts	frontend/src/features/dashboards/state/dashboardsSlice.test.ts
+units=18 parts=2 R=[createDashboardMock,deleteDashboardMock,duplicateDashboardMock,renameDashboardMock]
+frontend/src/features/dashboards/ui/DashboardList.test.tsx: 384 lines, units 0-13 first="DashboardList" nestedFirst=""renders the backend-backed dashboard items from state""
+frontend/src/features/dashboards/ui/DashboardList.filter.test.tsx: 310 lines, units 14-17 first="DashboardList" nestedFirst=""clear button is not rendered when filter is empty""
+frontend/src/features/dashboards/test/DashboardListMockFactories.tsx: 24 lines
+frontend/src/features/dashboards/test/DashboardListFixtures.tsx: 8 lines (M: defaultMeta)
+--- split-map
+frontend/src/features/dashboards/ui/DashboardList.test.tsx	frontend/src/features/dashboards/ui/DashboardList.test.tsx
+frontend/src/features/dashboards/ui/DashboardList.filter.test.tsx	frontend/src/features/dashboards/ui/DashboardList.test.tsx
+frontend/src/features/dashboards/test/DashboardListMockFactories.tsx	frontend/src/features/dashboards/ui/DashboardList.test.tsx
+frontend/src/features/dashboards/test/DashboardListFixtures.tsx	frontend/src/features/dashboards/ui/DashboardList.test.tsx
+units=13 parts=3 R=[mockContainerWidth,fetchPanelsMock,fetchRowsMock,fetchMetaMock,fetchFormSchemaMock,submitFormPanelMock]
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx: 305 lines, units 0-10 first="PublicDashboardViewerPage grid layout (HEL-1587)" nestedFirst=""places the panels side by side at md from the stored md lay"
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.contentPanels.test.tsx: 169 lines, units 11-11 first="PublicDashboardViewerPage content panels (HEL-1587)" nestedFirst=""PublicDashboardViewerPage content panels (HEL-1587)""
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.formPreview.test.tsx: 141 lines, units 12-12 first="PublicDashboardViewerPage form preview (HEL-1587)" nestedFirst=""PublicDashboardViewerPage form preview (HEL-1587)""
+frontend/src/features/dashboards/test/PublicDashboardViewerPageLayoutMockFactories.tsx: 28 lines
+frontend/src/features/dashboards/test/PublicDashboardViewerPageLayoutFixtures.tsx: 68 lines (M: mockWidthListeners, item, markdownPanel, imagePanel, renderViewer)
+--- split-map
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx	frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.contentPanels.test.tsx	frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.formPreview.test.tsx	frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx
+frontend/src/features/dashboards/test/PublicDashboardViewerPageLayoutMockFactories.tsx	frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx
+frontend/src/features/dashboards/test/PublicDashboardViewerPageLayoutFixtures.tsx	frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx
+units=10 parts=2 R=[fetchPanelsMock]
+frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts: 296 lines, units 0-4 first="own-write table (HEL-1575 task 4.0)" nestedFirst=""%s records an own write for exactly the dashboards it wrote"
+frontend/src/features/dashboards/tabs/warm/warmListeners.laterTables.test.ts: 146 lines, units 5-9 first="own-write scenarios (design D4/D7, review note: dot vs warm)" nestedFirst=""own edit, leave, a run on A: the dot DOES show (own writes "
+frontend/src/features/dashboards/test/warmListenersMockFactories.ts: 16 lines
+frontend/src/features/dashboards/test/warmListenersFixtures.ts: 8 lines (M: ago, panel, d)
+--- split-map
+frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts	frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts
+frontend/src/features/dashboards/tabs/warm/warmListeners.laterTables.test.ts	frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts
+frontend/src/features/dashboards/test/warmListenersMockFactories.ts	frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts
+frontend/src/features/dashboards/test/warmListenersFixtures.ts	frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts
+units=14 parts=2 R=[fetchPanelsMock]
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts: 115 lines, units 0-6 first="showDashboardPanels (HEL-1575 D4)" nestedFirst=""a warm tab restores its panel list with NO request""
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.laterCases.test.ts: 287 lines, units 7-13 first="showDashboardPanels (HEL-1575 D4)" nestedFirst=""a tab without change signals cannot be validated and fetche"
+frontend/src/features/dashboards/test/showDashboardPanelsMockFactories.ts: 16 lines
+frontend/src/features/dashboards/test/showDashboardPanelsFixtures.ts: 18 lines (M: ago, panelsA, panelsB, signal)
+--- split-map
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts	frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.laterCases.test.ts	frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts
+frontend/src/features/dashboards/test/showDashboardPanelsMockFactories.ts	frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts
+frontend/src/features/dashboards/test/showDashboardPanelsFixtures.ts	frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts
+units=7 parts=2 R=[createTextSourceUploadMock,createTextSourceUrlMock,createPdfSourceUploadMock,createPdfSourceUrlMock,createImageSourceUploadMock,createImageSourceUrlMock,createStaticSourceMock,createRestSourceMock,createCsvSourceMock,inferFromCsvMock,inferFromJsonMock,testConnectionMock,fetchConnectorsMock]
+frontend/src/features/sources/ui/AddSourceModal.test.tsx: 350 lines, units 0-2 first="AddSourceModal — text/Markdown source (HEL-215)" nestedFirst=""AddSourceModal — text/Markdown source (HEL-215)""
+frontend/src/features/sources/ui/AddSourceModal.restApi.test.tsx: 345 lines, units 3-6 first="AddSourceModal — REST API connection test (HEL-480)" nestedFirst=""AddSourceModal — REST API connection test (HEL-480)""
+frontend/src/features/sources/test/AddSourceModalMockFactories.tsx: 115 lines
+--- split-map
+frontend/src/features/sources/ui/AddSourceModal.test.tsx	frontend/src/features/sources/ui/AddSourceModal.test.tsx
+frontend/src/features/sources/ui/AddSourceModal.restApi.test.tsx	frontend/src/features/sources/ui/AddSourceModal.test.tsx
+frontend/src/features/sources/test/AddSourceModalMockFactories.tsx	frontend/src/features/sources/ui/AddSourceModal.test.tsx
+units=4 parts=2 R=[fetchDatasetSchemaMock,fetchSourceRowsMock,patchSourceRowMock,deleteSourceRowMock,appendSourceRowsMock]
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx: 258 lines, units 0-1 first="DatasetRowGrid pager consistency after Add row (tasks.md 3.6, skeptic-final-2.md CR-C)" nestedFirst=""DatasetRowGrid pager consistency after Add row (tasks.md 3."
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.addRow.test.tsx: 221 lines, units 2-3 first="DatasetRowGrid add-row draft form focus paths (skeptic-final-3.md CR-H)" nestedFirst=""DatasetRowGrid add-row draft form focus paths (skeptic-fina"
+frontend/src/features/sources/test/DatasetRowGridPagerAndFocusPathsMockFactories.tsx: 12 lines
+frontend/src/features/sources/test/DatasetRowGridPagerAndFocusPathsFixtures.tsx: 11 lines (M: sourceId, schema, page)
+--- split-map
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx	frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.addRow.test.tsx	frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx
+frontend/src/features/sources/test/DatasetRowGridPagerAndFocusPathsMockFactories.tsx	frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx
+frontend/src/features/sources/test/DatasetRowGridPagerAndFocusPathsFixtures.tsx	frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx
+units=9 parts=2 R=[fetchDatasetSchemaMock,fetchSourceRowsMock,patchSourceRowMock,deleteSourceRowMock]
+frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx: 366 lines, units 0-7 first="DatasetRowGrid keyboard entry (tasks.md 5.1/5.6, skeptic-final-1.md CR1)" nestedFirst=""DatasetRowGrid keyboard entry (tasks.md 5.1/5.6, skeptic-fi"
+frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.pessimisticEdits.test.tsx: 57 lines, units 8-8 first="DatasetRowGrid pessimistic edits (amended design.md Decision 4, skeptic-final-1.md CR6)" nestedFirst=""DatasetRowGrid pessimistic edits (amended design.md Decisio"
+frontend/src/features/sources/test/DatasetRowGridFocusAndConflictMockFactories.tsx: 12 lines
+frontend/src/features/sources/test/DatasetRowGridFocusAndConflictFixtures.tsx: 8 lines (M: sourceId, schema, onePage)
+--- split-map
+frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx	frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx
+frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.pessimisticEdits.test.tsx	frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx
+frontend/src/features/sources/test/DatasetRowGridFocusAndConflictMockFactories.tsx	frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx
+frontend/src/features/sources/test/DatasetRowGridFocusAndConflictFixtures.tsx	frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx
+units=31 parts=2 R=[]
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx: 375 lines, units 0-18 first="AggregateConfig" nestedFirst=""renders Add group-by field button with empty config""
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.fnHints.test.tsx: 347 lines, units 19-30 first="AggregateConfig" nestedFirst=""shows sum hint text below fn dropdown when fn=sum""
+frontend/src/features/pipelines/test/AggregateConfigFixtures.tsx: 13 lines (M: sampleSchema, sampleColumns, emptyConfig)
+--- split-map
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx	frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.fnHints.test.tsx	frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx
+frontend/src/features/pipelines/test/AggregateConfigFixtures.tsx	frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx
+units=24 parts=2 R=[]
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx: 370 lines, units 0-21 first="WindowConfig" nestedFirst=""renders Add partition field button with empty config""
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.frameSize.test.tsx: 46 lines, units 22-23 first="WindowConfig" nestedFirst=""frame size input carries min 1 / max 1000, can be cleared, "
+frontend/src/features/pipelines/test/WindowConfigFixtures.tsx: 30 lines (M: sampleSchema, sampleColumns, emptyConfig, chooseSelectOption)
+--- split-map
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx	frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.frameSize.test.tsx	frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx
+frontend/src/features/pipelines/test/WindowConfigFixtures.tsx	frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx
+units=27 parts=2 R=[fetchHistory,fetchRows,render]
+frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx: 365 lines, units 0-23 first="OutputHistoryModal (HEL-1277)" nestedFirst=""opens against the Output's history route with limit 100""
+frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.chartOutputs.test.tsx: 185 lines, units 24-26 first="OutputHistoryModal (HEL-1277)" nestedFirst=""chart Outputs""
+frontend/src/features/pipelines/test/OutputHistoryModalMockFactories.tsx: 9 lines
+frontend/src/features/pipelines/test/OutputHistoryModalFixtures.tsx: 57 lines (M: overlays, makeOutput, NEW_AT, OLD_AT, point, history)
+--- split-map
+frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx	frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx
+frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.chartOutputs.test.tsx	frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx
+frontend/src/features/pipelines/test/OutputHistoryModalMockFactories.tsx	frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx
+frontend/src/features/pipelines/test/OutputHistoryModalFixtures.tsx	frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx
+units=6 parts=2 R=[previewMock,historyMock,scheduleMock,restorePhone,storeWith]
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx: 364 lines, units 0-3 first="phone header" nestedFirst=""phone header""
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.floatingRun.test.tsx: 99 lines, units 4-5 first="phone floating run pills" nestedFirst=""phone floating run pills""
+frontend/src/features/pipelines/test/PipelineMobileLayoutMockFactories.tsx: 47 lines
+--- split-map
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx	frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.floatingRun.test.tsx	frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx
+frontend/src/features/pipelines/test/PipelineMobileLayoutMockFactories.tsx	frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx
+units=5 parts=2 R=[Harness,HarnessProps]
+frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx: 219 lines, units 0-1 first="PipelineSpine -- the node path is each row's title (HEL-985)" nestedFirst=""PipelineSpine -- the node path is each row's title (HEL-985"
+frontend/src/features/pipelines/ui/spine/PipelineSpine.phoneSource.test.tsx: 326 lines, units 2-4 first="PipelineSpine -- reorder in every root's trunk lane (HEL-1007)" nestedFirst=""PipelineSpine -- reorder in every root's trunk lane (HEL-10"
+frontend/src/features/pipelines/test/PipelineSpineMockFactories.tsx: 8 lines
+frontend/src/features/pipelines/test/PipelineSpineFixtures.tsx: 27 lines (M: op, step, ROOTS, rowOf)
+--- split-map
+frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx	frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx
+frontend/src/features/pipelines/ui/spine/PipelineSpine.phoneSource.test.tsx	frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx
+frontend/src/features/pipelines/test/PipelineSpineMockFactories.tsx	frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx
+frontend/src/features/pipelines/test/PipelineSpineFixtures.tsx	frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx
+units=21 parts=2 R=[sampleState,sampleStateCalls,fetchHistory,getOutputRows,Setup,parts,column]
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx: 322 lines, units 0-13 first="LiveOutputColumn" nestedFirst=""renders the saved pipeline over the sample with no draft: n"
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.moreTiles.test.tsx: 196 lines, units 14-20 first="LiveOutputColumn" nestedFirst=""shows 'updating' on the previous frame from the edit until "
+frontend/src/features/pipelines/test/LiveOutputColumnMockFactories.tsx: 13 lines
+frontend/src/features/pipelines/test/LiveOutputColumnFixtures.tsx: 24 lines (M: mockBodyRenders, BASE, DRAFT, view, metricValue, findValue, getValue)
+--- split-map
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.moreTiles.test.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx
+frontend/src/features/pipelines/test/LiveOutputColumnMockFactories.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx
+frontend/src/features/pipelines/test/LiveOutputColumnFixtures.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx
+units=13 parts=2 R=[fetchHistory]
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx: 150 lines, units 0-5 first="live render parity with the saved panel" nestedFirst=""draws the live chart without animation (it re-draws on ever"
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.chartOptions.test.tsx: 203 lines, units 6-12 first="live render parity with the saved panel" nestedFirst=""an integer-like column keeps the schema's place live and sa"
+frontend/src/features/pipelines/test/LiveOutputColumnParityMockFactories.tsx: 15 lines
+frontend/src/features/pipelines/test/LiveOutputColumnParityFixtures.tsx: 95 lines (M: captured, SCHEMA, evaluated, output, renderSaved, METRIC, metricText)
+--- split-map
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.chartOptions.test.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx
+frontend/src/features/pipelines/test/LiveOutputColumnParityMockFactories.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx
+frontend/src/features/pipelines/test/LiveOutputColumnParityFixtures.tsx	frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx

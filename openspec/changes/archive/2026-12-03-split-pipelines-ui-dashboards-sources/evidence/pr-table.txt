@@ -1,0 +1,30 @@
+# PR table: file | before | after | resulting new parts (lines)
+frontend/src/features/dashboards/state/dashboardsSlice.test.ts | 839 | 370 | dashboardsSliceMockFactories.ts 8; dashboardsSliceFixtures.ts 17; 
+frontend/src/features/dashboards/state/dashboardsSlice.ts | 608 | 378 | dashboardsSlice.fetchCondition.test.ts 78; dashboardsSlice.localActions.test.ts 392; dashboardsSliceHelpers.ts 60; 
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts | 402 | 126 | showDashboardPanelsMockFactories.ts 15; showDashboardPanelsFixtures.ts 17; 
+frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts | 449 | 322 | warmListenersMockFactories.ts 15; warmListenersFixtures.ts 7; 
+frontend/src/features/dashboards/ui/DashboardList.css | 928 | 4 | DashboardList.controls.css 366; DashboardList.filter.test.tsx 318; DashboardList.folders.css 186; DashboardList.rows.css 374; DashboardList.strictMode.test.tsx 59 (new guard, added after CI failure 1); DashboardListHelpers.ts 8; DashboardListRow.tsx 184; DashboardListSections.tsx 188;
+frontend/src/features/dashboards/ui/DashboardList.test.tsx | 693 | 392 | DashboardListMockFactories.tsx 23; DashboardListFixtures.tsx 5; 
+frontend/src/features/dashboards/ui/DashboardList.tsx | 700 | 328 | DashboardList.controls.css 366; DashboardList.filter.test.tsx 318; DashboardList.folders.css 186; DashboardList.rows.css 374; DashboardList.strictMode.test.tsx 59 (new guard); DashboardListHelpers.ts 8; DashboardListRow.tsx 184; DashboardListSections.tsx 188;
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx | 570 | 316 | PublicDashboardViewerPageLayoutMockFactories.tsx 27; PublicDashboardViewerPageLayoutFixtures.tsx 67; 
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx | 412 | 161 | LiveOutputColumnParityMockFactories.tsx 14; LiveOutputColumnParityFixtures.tsx 94; 
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx | 446 | 331 | LiveOutputColumnMockFactories.tsx 12; LiveOutputColumnFixtures.tsx 23; 
+frontend/src/features/pipelines/ui/mobile/PipelineMobile.css | 669 | 3 | PipelineMobile.layout.css 375; PipelineMobile.rows.css 293; PipelineMobileLayout.floatingRun.test.tsx 118; 
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx | 485 | 397 | PipelineMobileLayoutMockFactories.tsx 46; 
+frontend/src/features/pipelines/ui/outputEditor/outputConfigTypes.ts | 417 | 87 | 
+frontend/src/features/pipelines/ui/outputEditor/OutputEditorSheet.tsx | 455 | 349 | 
+frontend/src/features/pipelines/ui/outputEditor/OutputKindFields.tsx | 417 | 256 | OutputKindFieldsMore.tsx 171; 
+frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx | 565 | 373 | OutputHistoryModalMockFactories.tsx 8; OutputHistoryModalFixtures.tsx 56; 
+frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.tsx | 413 | 384 | PipelineScheduleDialogShared.ts 40; 
+frontend/src/features/pipelines/ui/spine/PipelineSpine.css | 589 | 3 | PipelineSpine.layout.css 349; PipelineSpine.phoneSource.test.tsx 327; PipelineSpine.rowMenu.css 239; PipelineSpineHeader.compact.css 118; PipelineSpineHeader.layout.css 352; 
+frontend/src/features/pipelines/ui/spine/PipelineSpineHeader.css | 471 | 3 | PipelineSpineHeader.compact.css 118; PipelineSpineHeader.layout.css 352; 
+frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx | 460 | 220 | PipelineSpineMockFactories.tsx 7; PipelineSpineFixtures.tsx 26; 
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx | 723 | 374 | AggregateConfigFixtures.tsx 12; 
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx | 434 | 374 | WindowConfigFixtures.tsx 29; 
+frontend/src/features/sources/services/dataSourceService.ts | 480 | 125 | dataSourceServiceCreate.ts 248; dataSourceServiceRows.ts 141; 
+frontend/src/features/sources/state/datasetRowsSlice.ts | 405 | 243 | 
+frontend/src/features/sources/ui/AddSourceModal.test.tsx | 791 | 362 | AddSourceModalMockFactories.tsx 114; 
+frontend/src/features/sources/ui/AddSourceModal.tsx | 544 | 309 | AddSourceModal.restApi.test.tsx 357; AddSourceModalTypes.ts 2; 
+frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx | 426 | 372 | DatasetRowGridFocusAndConflictMockFactories.tsx 11; DatasetRowGridFocusAndConflictFixtures.tsx 7; 
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx | 486 | 265 | DatasetRowGridPagerAndFocusPathsMockFactories.tsx 11; DatasetRowGridPagerAndFocusPathsFixtures.tsx 10; 
+frontend/src/features/sources/ui/DatasetRowGrid.tsx | 1023 | 316 | DatasetRowGridFocusAndConflict.pessimisticEdits.test.tsx 62; DatasetRowGridPagerAndFocusPaths.addRow.test.tsx 226; DatasetRowGridSections.tsx 263; 

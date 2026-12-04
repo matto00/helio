@@ -2,7 +2,6 @@
 // sheet, the floating run pills and their clearance slot. jsdom has no `matchMedia`, so every case stubs the phone
 // shell. The shared sheet primitive has its own tests (`shared/motion/BottomSheet.test.tsx`).
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
-
 import * as sampleAccess from "../../../sources/hooks/useSourceSampleAccess";
 import { renderWithStore } from "../../../../test/renderWithStore";
 import { httpClient } from "../../../../services/httpClient";
@@ -44,44 +43,16 @@ import {
   threeSteps,
   wireStep,
 } from "../pipelineSpineTestKit";
-import { ACTIONS_HEIGHT_PROPERTY } from "./MobilePipelineActions";
 
-jest.mock("../../../../services/httpClient", () => ({
-  httpClient: { get: jest.fn(), post: jest.fn(), patch: jest.fn(), delete: jest.fn() },
-}));
-jest.mock("../../../sources/services/dataSourceService", () => ({
-  ...jest.requireActual("../../../sources/services/dataSourceService"),
-  fetchSources: jest.fn(() =>
-    Promise.reject(new Error("fetchSources: unmocked request stubbed (HEL-1600)")),
-  ),
-}));
-jest.mock("../../services/pipelineService", () => ({
-  fetchPipelines: jest.fn(),
-  runPipeline: jest.fn(),
-  fetchRunHistory: jest.fn(),
-  getPipelineById: jest.fn(),
-  getPipelineSteps: jest.fn(),
-  updatePipeline: jest.fn(),
-  updatePipelineStep: jest.fn(),
-  createPipelineStep: jest.fn(),
-  deletePipelineStep: jest.fn(),
-  analyzePipeline: jest.fn(),
-  fetchStepPreview: jest.fn(),
-  getPipelineSchedule: jest.fn(),
-  putPipelineSchedule: jest.fn(),
-  deletePipelineSchedule: jest.fn(),
-  getPipelineShapeCatalog: jest.fn(),
-  getPipelineStepCatalog: jest.fn(),
-  expandPipelineShape: jest.fn(),
-  reorderPipelineSteps: jest.fn(),
-  updatePipelineStepEnabled: jest.fn(),
-  duplicatePipelineStep: jest.fn(),
-  listPipelinePermissions: jest.fn(),
-  grantPipelinePermission: jest.fn(),
-  revokePipelinePermission: jest.fn(),
-  addPipelineRoot: jest.fn(),
-  removePipelineRoot: jest.fn(),
-}));
+jest.mock("../../../../services/httpClient", () =>
+  require("../../test/PipelineMobileLayoutMockFactories").httpClientMock(),
+);
+jest.mock("../../../sources/services/dataSourceService", () =>
+  require("../../test/PipelineMobileLayoutMockFactories").dataSourceServiceMock(),
+);
+jest.mock("../../services/pipelineService", () =>
+  require("../../test/PipelineMobileLayoutMockFactories").pipelineServiceMock(),
+);
 
 const previewMock = jest.mocked(fetchStepPreview);
 const historyMock = jest.mocked(fetchRunHistory);
@@ -422,64 +393,5 @@ describe("phone step sheet", () => {
       ).toBeNull();
       unmount();
     }
-  });
-});
-
-describe("phone floating run pills", () => {
-  it("float Dry run (opaque secondary) and the one accent Run pipeline; the draft slot is empty", async () => {
-    await renderSpinePageSettled();
-    const dry = screen.getByRole("button", { name: "Dry run" });
-    const run = screen.getByRole("button", { name: "Run pipeline" });
-    expect(run).toHaveClass("mobile-pill--primary");
-    expect(dry).not.toHaveClass("mobile-pill--primary");
-    expect(dry).toBeEnabled();
-    expect(run).toBeEnabled();
-    const slot = document.querySelector('[data-slot="draft-status"]');
-    expect(slot).not.toBeNull();
-    expect(slot).toBeEmptyDOMElement();
-    // No footer bar any more.
-    expect(document.querySelector(".pipeline-detail-page__footer")).toBeNull();
-  });
-
-  it.each(["queued", "running"] as const)(
-    "both pills are disabled while a run is %s",
-    async (runStatus) => {
-      await renderSpinePageSettled(makeSpineStore({ runStatus }));
-      expect(screen.getByRole("button", { name: "Dry run" })).toBeDisabled();
-      expect(screen.getByRole("button", { name: "Run pipeline" })).toBeDisabled();
-    },
-  );
-
-  it("publishes the bar's measured height as the body's bottom-clearance variable", async () => {
-    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetHeight");
-    Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
-      configurable: true,
-      get(this: HTMLElement) {
-        return this.classList.contains("mobile-actions") ? 92 : 0;
-      },
-    });
-    try {
-      await renderSpinePageSettled();
-      const page = document.querySelector(".pipeline-detail-page--mobile") as HTMLElement;
-      expect(page.style.getPropertyValue(ACTIONS_HEIGHT_PROPERTY)).toBe("92px");
-    } finally {
-      if (original) Object.defineProperty(HTMLElement.prototype, "offsetHeight", original);
-      else delete (HTMLElement.prototype as { offsetHeight?: number }).offsetHeight;
-    }
-  });
-});
-
-describe("phone layout retires the river", () => {
-  it("renders no river, ribbon, footer, Outputs tab or desktop spine", async () => {
-    await renderSpinePageSettled();
-    for (const selector of [
-      ".pipeline-detail-page__river",
-      ".pipeline-detail-page__footer",
-      ".pipeline-detail-header",
-      ".pipeline-detail-page--spine",
-    ]) {
-      expect(document.querySelector(selector)).toBeNull();
-    }
-    expect(screen.queryByRole("tab", { name: /Outputs/ })).toBeNull();
   });
 });

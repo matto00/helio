@@ -14,7 +14,7 @@ import {
 // HEL-1735: every other feature stylesheet under `frontend/src/` (app shell, dashboards, sources, home, panels, landing,
 // ...) applies its hover effects only on hover-capable pointers, so a touch tap never leaves a feature control painted
 // hovered. Together with `shared/sharedHoverGating.css.test.ts` (HEL-1675, everything under `shared/`) and
-// `features/pipelines/ui/pipelineHoverGating.css.test.ts` (HEL-1668, the twelve files in `PIPELINE_GUARDED_FILES`) this
+// `features/pipelines/ui/pipelineHoverGating.css.test.ts` (HEL-1668, the eighteen files in `PIPELINE_GUARDED_FILES`) this
 // partitions every stylesheet: the walk here takes whatever those two do not, so a new stylesheet is covered with no
 // list to update. A hover REVEAL (a hover that makes a control visible or reachable, not a repaint) may stay ungated
 // only on the named allowlist below.
@@ -34,7 +34,7 @@ const toPosix = (full: string) => path.relative(SRC, full).split(path.sep).join(
 /** Hover REVEALS that stay ungated: `selector` is the rule's `:hover` selector at the top level (no at-rule). */
 const REVEAL_ALLOWLIST: { file: string; selector: string; reason: string }[] = [
   {
-    file: "features/dashboards/ui/DashboardList.css",
+    file: "features/dashboards/ui/DashboardList.controls.css",
     selector: ".dashboard-list__item-row:hover .popover.actions-menu",
     reason:
       "HEL-1003 row actions-menu reveal, mixed with :focus-within / aria-expanded; its one render site is the " +

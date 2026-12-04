@@ -1,0 +1,6 @@
+14c14
+< FULL_CSS_SCRATCH /home/matt/Development/helio/.concertino/scratch/HEL-1967/css-base-full.css
+---
+> FULL_CSS_SCRATCH /home/matt/Development/helio/.concertino/scratch/HEL-1967/css-head-full.css
+
+# NOTE: the only differing line is the scratch path of the full-CSS dump; every per-file digest and the TOTAL hash (the whole emitted CSS, hash names stripped) are equal at base and head.

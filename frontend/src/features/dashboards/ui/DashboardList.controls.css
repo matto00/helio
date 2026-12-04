@@ -1,0 +1,366 @@
+.dashboard-list {
+  padding: var(--space-4) var(--space-3);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  flex: 1;
+  overflow-y: auto;
+  /* The scroller's own positioning context: the rows' visually-hidden three-dot wrappers are `position: absolute`
+     (see `.dashboard-list__item-row .popover.actions-menu`), and without this they resolved against the page, escaped
+     this scroller and stretched the page's scroll height (a phantom page scroll that shrank on row hover and jumped
+     the rows under the pointer, HEL-1750). */
+  position: relative;
+}
+
+.dashboard-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding: 0 var(--space-1);
+}
+
+.dashboard-list__header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dashboard-list__eyebrow {
+  display: none;
+}
+
+.dashboard-list__header h2 {
+  margin: 0;
+  color: var(--app-text-muted);
+}
+
+/* Add-dashboard toggle: HEL-718 -- migrated onto the shared IconButton
+   primitive (`shared/ui/IconButton.css`, `variant="secondary"` `size="xs"`);
+   its recipe lived here as `.dashboard-list__add` prior to this change.
+   `shared/chrome/SidebarItemList.tsx` imports this stylesheet and reused the
+   same class for its own "+" add button (Data Sources/Pipelines/Metrics/
+   Conversations sections) -- migrated onto IconButton too (evaluation-1.md
+   Change Request 1), so nothing outside this comment depends on the deleted
+   block anymore. */
+
+.dashboard-list__filter {
+  margin: 0 0 var(--space-3);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.dashboard-list__filter-label {
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+}
+
+.dashboard-list__filter-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.dashboard-list__filter-input {
+  width: 100%;
+  min-height: var(--control-sm);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-soft);
+  color: var(--app-text);
+  font-size: var(--text-xs);
+  padding: 0 var(--space-7) 0 var(--space-2);
+  transition:
+    border-color var(--app-transition),
+    box-shadow var(--app-transition);
+}
+
+.dashboard-list__filter-input:focus-visible {
+  outline: none;
+  border-color: var(--app-focus-ring-color);
+  box-shadow: 0 0 0 3px var(--app-accent-dim);
+}
+
+.dashboard-list__filter-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    color var(--app-transition);
+}
+
+/* `DashboardList` renders inside `.context-list` (backdrop `--app-surface-soft`: #161514 dark, #efece6 light) and
+   inside `MobileNavSheet` (`--app-surface-strong`, where a soft hover is already visible). On the context list a soft
+   hover is the SAME colour as its backdrop (ratio 1.000 in both themes, so no visible change), while
+   `--app-surface-strong` clears it: 1.167 dark (#262320), 1.179 light (#ffffff). The `.context-list` overrides below
+   and in `ContextList.css` therefore use strong; the sheet host is unaffected. Ratios computed from the token values
+   with the WCAG relative-luminance formula. */
+@media (hover: hover) {
+  .dashboard-list__filter-clear:hover {
+    background: var(--app-surface-soft);
+    color: var(--app-text);
+  }
+
+  :root[data-theme="dark"] .context-list .dashboard-list__filter-clear:hover {
+    background: var(--app-surface-strong);
+  }
+}
+
+/* HEL-548 D8/7.1 — this button's icon moved from FontAwesome (which
+ * self-sizes to 1em via its auto-injected base stylesheet) to lucide's `X`
+ * (a bare <svg>, no such stylesheet) — shared by both call sites that reuse
+ * this class: DashboardList.tsx's own filter-clear AND SidebarItemList.tsx's
+ * (which imports this file), matching InlineError.css's identical pattern. */
+.dashboard-list__filter-clear svg {
+  width: 1em;
+  height: 1em;
+}
+
+.dashboard-list__create {
+  margin: 0 0 var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.dashboard-list__create-label {
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+}
+
+.dashboard-list__create-input {
+  width: 100%;
+  min-height: var(--control-md);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-soft);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+  padding: 0 var(--space-3);
+  transition:
+    border-color var(--app-transition),
+    box-shadow var(--app-transition);
+}
+
+.dashboard-list__create-input:focus-visible {
+  outline: none;
+  border-color: var(--app-focus-ring-color);
+  box-shadow: 0 0 0 3px var(--app-accent-dim);
+}
+
+.dashboard-list__create-submit {
+  height: var(--control-md);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-accent);
+  color: var(--app-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .dashboard-list__create-submit:hover:not(:disabled) {
+    background: var(--app-accent-strong);
+  }
+}
+
+.dashboard-list__create-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dashboard-list__items {
+  display: grid;
+  /* `minmax(0, 1fr)` (not the bare implicit `auto` column CSS Grid defaults
+     to) caps the single column at the container's available width instead
+     of auto-sizing to the widest row's max-content width. Without this, a
+     grid item's automatic minimum size is its own min-content size, and
+     `.dashboard-list__name`'s `white-space: nowrap` makes that min-content
+     size equal its FULL unwrapped text width — so every row (regardless of
+     its own text length) gets stretched to the widest sibling's width, the
+     already-correct ellipsis chain below never gets a narrower box to
+     truncate against, and `.dashboard-list` (overflow-y: auto, which per
+     the CSS single-axis-overflow rule also computes overflow-x: auto)
+     horizontal-scrolls instead of clipping. Skeptic-verified defect, HEL-693
+     final-gate round 1: a rename row's full-width `TextField` auto-focus
+     scrolled to the input's *end*, hiding nearly the whole field. Pre-dates
+     this ticket (existing pin-only rows already overflowed) but this
+     ticket's new `.focus()` call is what turns the dormant overflow into a
+     broken interaction — see the `preventScroll` note below too. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-list__item {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  /* Grid item — without this, the item's own automatic minimum width
+     (content-based) can still force it wider than its now-capped grid
+     track/area. Completes the min-width:0 chain that already exists on
+     every descendant down to `.dashboard-list__name` (see above). */
+  min-width: 0;
+}
+
+/* The SidebarItemList wraps each row in a column so the delete-confirm UI
+ * can render below the item rather than squeezed beside it. */
+.dashboard-list__item--row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+.dashboard-list__item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* Flex item (cross-axis stretch, in the `.dashboard-list__item--row`
+     column-direction parent) — same min-width:0 chain link as the parent
+     `.dashboard-list__item` above. */
+  min-width: 0;
+}
+
+.dashboard-list__item .dashboard-list__button,
+.dashboard-list__item-row .dashboard-list__button {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The per-row actions menu (vertical ellipsis) is an inline flex child of the
+ * row that shows on hover/focus. At rest it must remain a real, focusable DOM
+ * node (a keyboard user calling .focus() on the trigger must land on it, not
+ * fall through to <body>) while staying unpainted and consuming no row width.
+ * `display: none` cannot do this — browsers refuse to focus a display:none
+ * descendant — so this uses the same visually-hidden recipe as the shared
+ * `.sr-only` utility (canonical source: theme.css:340, `.sr-only`). The
+ * `.sr-only` class itself can't be used here: it's a markup class applied to
+ * text nodes, and `ActionsMenu.tsx`'s wrapper (`<div className="popover
+ * actions-menu">`) takes no `className` prop; also, hidden-at-rest vs.
+ * painted-on-reveal is a CSS *state*, not a fixed property of the element, so
+ * a static class can't express it. See design.md D1 (HEL-1003) for the full
+ * rationale, including why `display: none` regresses keyboard reachability.
+ */
+.dashboard-list__item-row .popover.actions-menu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  flex-shrink: 0;
+}
+
+/* Reveal rule MUST undo every declaration the resting rule above sets, not
+ * just `display` — otherwise the trigger stays focusable but is trapped in a
+ * 1x1 box (flex-shrink shrinks it to ~3x24 instead of 24x24) and is never
+ * painted again, on hover OR keyboard focus. See design.md D1. */
+.dashboard-list__item-row:hover .popover.actions-menu,
+.dashboard-list__item-row:focus-within .popover.actions-menu,
+.dashboard-list__item-row:has(.actions-menu__trigger[aria-expanded="true"]) .popover.actions-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+}
+
+/* Strip the trigger's pill (border + tinted background) inside sidebar rows
+ * so it reads as part of the row. */
+.dashboard-list__item-row .actions-menu__trigger {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--app-text-muted);
+}
+
+@media (hover: hover) {
+  .dashboard-list__item-row .actions-menu__trigger:hover {
+    background: var(--app-surface-soft);
+    color: var(--app-text);
+  }
+}
+
+.dashboard-list__item-row .actions-menu__trigger:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 1px;
+}
+
+/* ── Per-row action slot (SidebarItemList's `renderRowAction`, HEL-664 design.md D3) ──
+   A genuine sibling of the row's own button, in the same row-flex as
+   ActionsMenu — but, unlike ActionsMenu, always visible (not hover-gated):
+   a pin/unpin toggle is a persistent, at-a-glance signal, not a rare
+   destructive action tucked behind a kebab menu. */
+.dashboard-list__row-action {
+  flex-shrink: 0;
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.dashboard-list__row-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    color var(--app-transition);
+}
+
+/* Same `.context-list` scoping and strong-on-soft step as `.dashboard-list__filter-clear` above. */
+@media (hover: hover) {
+  .dashboard-list__row-action-btn:hover {
+    background: var(--app-surface-soft);
+    color: var(--app-text);
+  }
+
+  :root[data-theme="dark"] .context-list .dashboard-list__row-action-btn:hover {
+    background: var(--app-surface-strong);
+  }
+}
+
+.dashboard-list__row-action-btn:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 1px;
+}
+
+/* ── SidebarItemList inline row-rename (`onRename`, HEL-693 design.md D3) ──
+   A full-row swap: replaces the selectable button/NavLink and row actions
+   while a row is being renamed. Metrics mirror `.dashboard-list__filter-input`
+   above (the styling reference per design.md D3) — NOT the taller, accent-
+   bordered `.dashboard-list__rename-input` further down this file, which is
+   DashboardList.tsx's own unrelated ActionsMenu-triggered rename. */
+.dashboard-list__row-rename {
+  flex: 1;
+  min-width: 0;
+}

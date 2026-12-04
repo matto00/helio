@@ -1,0 +1,46 @@
+# serial-check (D4): per original, its parts, the repeated header per part, omissions and the leakage finding.
+Method: each part is its own jest file (own module registry); the full suite passes at head (1061 suites, 11344 tests, titles multiset equal to base) and every describe group is a top-level group moved whole (or an expanded `it` run kept in order), so no describe was regrouped: no test depends on state another describe wrote (no leakage finding to raise).
+Mutable/hook/jest.* declarations stay in every part (tool class R); never-reassigned file-level declarations used by two or more parts live in <Stem>Fixtures.ts(x); factory bodies that reference no file-level name or import live in <Stem>MockFactories.ts(x) (rebased relative requireActual paths).
+Kept in the parts (not moved to fixtures) because features/pipelines/failClosedRoleGuard.test.ts scans the pipelines helper folder and flags an optional role prop without its fail-closed default in the same file: PipelineSpine.test.tsx `HarnessProps` (+ dependents), LiveOutputColumn.test.tsx `Setup` + `parts` + `column`.
+Factories left inline, verbatim in every part that mocks the path (five distinct originals x paths, eleven statements; each body closes over test-file state, so moving it would need the non-verbatim requireMock rewiring):
+1. PublicDashboardViewerPage.layout.test.tsx (+ .contentPanels, .formPreview): `jest.mock("react-grid-layout")`: closes over `mockContainerWidth` (reassigned) and `mockWidthListeners`.
+2. OutputHistoryModal.test.tsx (+ .chartOutputs): `jest.mock("../../../panels/ui/renderers/ChartRenderer")`: closes over `overlays`.
+3. LiveOutputColumn.test.tsx (+ .moreTiles): `jest.mock("./LiveOutputBody")`: closes over `mockBodyRenders`.
+4. LiveOutputColumn.test.tsx (+ .moreTiles): `jest.mock("../../hooks/useLiveSampleState")`: closes over `sampleState` (reassigned) and `sampleStateCalls`.
+5. LiveOutputColumn.parity.test.tsx (+ .chartOptions): `jest.mock("../../../panels/ui/renderers/ChartRenderer")`: closes over `captured`.
+(Six captured identifiers in total: overlays, captured, sampleState, sampleStateCalls, mockBodyRenders, mockContainerWidth/mockWidthListeners.) The tool report is not committed; this list replaces it.
+Allowed omission (Required, would otherwise be an unused variable): LiveOutputColumn.parity.chartOptions.test.tsx omits the describe-scoped `const records = frameToRecords(evaluated(), SCHEMA);` (line 47 at the re-opened describe): not a hook, jest.* call or bare call; no repeated hook reaches it; no test in that part uses the outer binding (each test declares its own).
+
+## per part (lines; header = lines before the first top-level describe)
+frontend/src/features/dashboards/state/dashboardsSlice.test.ts: 370 lines, header 15 lines
+frontend/src/features/dashboards/state/dashboardsSlice.localActions.test.ts: 392 lines, header 17 lines
+frontend/src/features/dashboards/state/dashboardsSlice.fetchCondition.test.ts: 78 lines, header 17 lines
+frontend/src/features/dashboards/ui/DashboardList.test.tsx: 392 lines, header 25 lines
+frontend/src/features/dashboards/ui/DashboardList.filter.test.tsx: 318 lines, header 29 lines
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx: 316 lines, header 116 lines
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.contentPanels.test.tsx: 186 lines, header 82 lines
+frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.formPreview.test.tsx: 150 lines, header 75 lines
+frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts: 322 lines, header 162 lines
+frontend/src/features/dashboards/tabs/warm/warmListeners.laterTables.test.ts: 157 lines, header 41 lines
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts: 126 lines, header 62 lines
+frontend/src/features/dashboards/tabs/warm/showDashboardPanels.laterCases.test.ts: 296 lines, header 38 lines
+frontend/src/features/sources/ui/AddSourceModal.test.tsx: 362 lines, header 38 lines
+frontend/src/features/sources/ui/AddSourceModal.restApi.test.tsx: 357 lines, header 48 lines
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx: 265 lines, header 29 lines
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.addRow.test.tsx: 226 lines, header 22 lines
+frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx: 372 lines, header 34 lines
+frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.pessimisticEdits.test.tsx: 62 lines, header 20 lines
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx: 374 lines, header 6 lines
+frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.fnHints.test.tsx: 346 lines, header 5 lines
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx: 374 lines, header 10 lines
+frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.frameSize.test.tsx: 50 lines, header 10 lines
+frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx: 373 lines, header 58 lines
+frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.chartOutputs.test.tsx: 193 lines, header 52 lines
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx: 397 lines, header 107 lines
+frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.floatingRun.test.tsx: 118 lines, header 60 lines
+frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx: 220 lines, header 109 lines
+frontend/src/features/pipelines/ui/spine/PipelineSpine.phoneSource.test.tsx: 327 lines, header 112 lines
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx: 331 lines, header 101 lines
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.moreTiles.test.tsx: 206 lines, header 102 lines
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx: 161 lines, header 60 lines
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.chartOptions.test.tsx: 212 lines, header 45 lines

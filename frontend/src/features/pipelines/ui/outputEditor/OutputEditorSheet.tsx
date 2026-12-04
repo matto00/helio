@@ -13,7 +13,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 
 import { AskPanel } from "../../../ask/ui/AskPanel";
-import { Modal, Select, TextField } from "../../../../shared/ui/index";
+import { Modal } from "../../../../shared/ui/index";
 import { InlineError } from "../../../../shared/chrome/InlineError";
 import { toChartFieldTypes } from "../../../../utils/chartTimeAxis";
 import type { Output, OutputKind } from "../../types/output";
@@ -25,26 +25,23 @@ import {
 import { isDraftOutput } from "../../state/draftOutputs";
 import type { Step } from "../../types/step";
 import { aggColumnOptions, columnOptions } from "./outputConfigTypes";
-import {
-  buildAggregateTailConfigs,
-  buildOutputConfig,
-  canAddAsTailWithAggregate,
-} from "./buildOutputConfig";
-import { buildBaselineConfig, buildConfigPatch } from "./configPatch";
+import { buildAggregateTailConfigs, canAddAsTailWithAggregate } from "./buildOutputConfig";
 import { HistoryPayloadsField } from "./HistoryPayloadsField";
 import { sameIdSet } from "./insightNode";
 import { useInsightEditorState } from "./useInsightEditorState";
 import { INSIGHT_MAX_READ_OUTPUTS } from "./outputConfigTypes";
 import { OutputEditorFooter } from "./OutputEditorFooter";
-import { CREATABLE_KIND_OPTIONS } from "./outputKinds";
 import { OutputKindConfigCard } from "./OutputKindConfigCard";
 import { OutputPlacementsList } from "./OutputPlacementsList";
 import { OutputSheetPreviewCard } from "./OutputSheetPreviewCard";
 import { useOutputKindState } from "./useOutputKindState";
 import { useOutputSavedStatus } from "./useOutputSavedStatus";
 import { useOutputSheetNode } from "./useOutputSheetNode";
-import { PICK_STEP_HINT, draftSheetState, type OutputSheetDraft } from "./outputSheetDraft";
+import { draftSheetState, type OutputSheetDraft } from "./outputSheetDraft";
 import "./OutputEditorSheet.css";
+
+import { OutputSheetTopFields } from "./OutputSheetTopFields";
+import { useOutputSheetActions } from "./useOutputSheetActions";
 
 interface OutputEditorSheetProps {
   open: boolean;
@@ -178,76 +175,20 @@ export function OutputEditorSheet({
   // HEL-1311 -- the server's own "numeric for a chart value" list (the `yAxis` slot's eligibility).
   const numericColumns = capabilities?.capabilities.chart?.eligibleColumns.yAxis ?? [];
 
-  function buildConfig(): Record<string, unknown> {
-    return buildOutputConfig(kindState.params(kind));
-  }
-
-  // HEL-1331 D5 -- `historyPayloads` rides on an edit Save only when the toggle is enabled AND the
-  // user changed it; otherwise the key is omitted so the server's shallow config merge preserves
-  // whatever is stored (absent, null or a stale true).
-  function withHistoryPayloads(built: Record<string, unknown>): Record<string, unknown> {
-    const seeded = output?.config?.historyPayloads === true;
-    if (output?.historyPayloadsAvailable !== true || historyPayloads === seeded) return built;
-    return { ...built, historyPayloads };
-  }
-
-  // HEL-1389 -- an edit Save sends a config PATCH (only what the user changed, `null` for a clear);
-  // see `configPatch.ts`. Kind is fixed in edit mode (HEL-1388: the Kind select is disabled), so the
-  // `kind !== output.kind` guard is purely defensive; a differing kind would send the full config.
-  function buildEditConfig(): Record<string, unknown> {
-    const built = buildConfig();
-    if (!output || kind !== output.kind) return built;
-    const fieldKeys = capabilities ? capabilities.columns.map((c) => c.name) : [];
-    const baseline = buildBaselineConfig(kind, output.config ?? {}, fieldKeys, insightDefaultReads);
-    return buildConfigPatch(kind, built, baseline, output.config ?? {}) ?? {};
-  }
-
-  async function handleSave() {
-    setSaving(true);
-    setSaveError(null);
-    try {
-      if (output === null) {
-        await write.create({
-          nodeStepId,
-          kind,
-          name: name.trim() || "Untitled output",
-          config: buildConfig(),
-        });
-      } else {
-        const patch = withHistoryPayloads(buildEditConfig());
-        // `config` is omitted entirely when nothing in it changed.
-        await write.update(output, {
-          name: name.trim(),
-          ...(Object.keys(patch).length > 0 ? { config: patch } : {}),
-        });
-      }
-      onClose();
-    } catch (err) {
-      // The thunks reject with the server's message (`rejectWithValue`), which names a rejected
-      // config key/aggregation (HEL-1313); anything else keeps the generic text.
-      setSaveError(
-        typeof err === "string" && err
-          ? err
-          : err instanceof Error
-            ? err.message
-            : "Failed to save output.",
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function handleDelete() {
-    if (!output) return;
-    setSaving(true);
-    try {
-      await write.remove(output);
-      onClose();
-    } catch {
-      setSaveError("Failed to delete output.");
-      setSaving(false);
-    }
-  }
+  const { handleSave, handleDelete } = useOutputSheetActions({
+    output,
+    kind,
+    kindState,
+    historyPayloads,
+    capabilities,
+    insightDefaultReads,
+    write,
+    nodeStepId,
+    name,
+    setSaving,
+    setSaveError,
+    onClose,
+  });
 
   const { stepOptions, needsStepPick, saveWaits, hint } = draftSheetState({
     draft,
@@ -333,67 +274,20 @@ export function OutputEditorSheet({
     >
       {readOnlyFence(
         <>
-          <div className="output-editor-sheet__group">
-            <div className="output-editor-sheet__data-section">
-              <label className="output-editor-sheet__data-label" htmlFor="output-name">
-                Name
-              </label>
-              <TextField
-                id="output-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Untitled output"
-              />
-            </div>
-
-            {isCreate && (
-              <div className="output-editor-sheet__data-section">
-                <label className="output-editor-sheet__data-label" htmlFor="output-step">
-                  Step
-                </label>
-                <Select
-                  id="output-step"
-                  ariaLabel="Target step"
-                  value={nodeStepId ?? ""}
-                  onChange={(v) => {
-                    const next = v === "" ? undefined : v;
-                    setNodeStepId(next);
-                    draft?.onNodeChange(next);
-                  }}
-                  options={stepOptions}
-                />
-                {needsStepPick && (
-                  <p className="output-editor-sheet__field-hint">{PICK_STEP_HINT}</p>
-                )}
-              </div>
-            )}
-
-            <div className="output-editor-sheet__data-section">
-              <label className="output-editor-sheet__data-label" htmlFor="output-kind">
-                Kind
-              </label>
-              <Select
-                id="output-kind"
-                ariaLabel="Output kind"
-                value={kind}
-                onChange={(v) => setKind(v as OutputKind)}
-                options={CREATABLE_KIND_OPTIONS}
-                disabled={!isCreate}
-                ariaDescribedBy={isCreate ? undefined : kindHintId}
-              />
-              {!isCreate && (
-                <p id={kindHintId} className="output-editor-sheet__field-hint">
-                  An Output&apos;s kind can&apos;t be changed after it&apos;s created. Create a new
-                  Output for a different kind.
-                </p>
-              )}
-            </div>
-            {hint !== null && (
-              <p className="output-editor-sheet__draft-hint" role="status">
-                {hint}
-              </p>
-            )}
-          </div>
+          <OutputSheetTopFields
+            name={name}
+            setName={setName}
+            isCreate={isCreate}
+            nodeStepId={nodeStepId}
+            setNodeStepId={setNodeStepId}
+            draft={draft}
+            stepOptions={stepOptions}
+            needsStepPick={needsStepPick}
+            kind={kind}
+            setKind={setKind}
+            kindHintId={kindHintId}
+            hint={hint}
+          />
 
           <OutputKindConfigCard
             kind={kind}

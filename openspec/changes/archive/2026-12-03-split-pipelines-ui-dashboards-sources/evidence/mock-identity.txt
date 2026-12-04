@@ -1,0 +1,5 @@
+# mock identity (D4)
+- Factory modules import nothing (parity-d4a.txt check d is GREEN for all 15 originals), so no factory can fork a mocked path through an import.
+- Handles are `jest.mocked(<import>)` in each part, never in a factory module.
+- Probe (evaluator, evaluation-1.md, scratch eval1/): `jest.requireMock(path).fn === handle` is true for all 16 reconfigured handles across 4 parts (DatasetRowGridFocusAndConflict.pessimisticEdits, DashboardList.filter, AddSourceModal.restApi, OutputHistoryModal.chartOutputs). Red arm: re-declaring `fetchSourceRowsMock` as a fresh `jest.fn()` fails the probe. My own arm 3 in pin-red-mock-delegation.txt (same mutation in DatasetRowGridFocusAndConflict.test.tsx) turns that part RED (12 failed).
+- Rebased relative requireActual paths inside factory bodies resolve to the same modules (parity-d4a.cjs compares them as absolute paths).

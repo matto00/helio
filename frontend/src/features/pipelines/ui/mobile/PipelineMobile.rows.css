@@ -1,0 +1,293 @@
+/* "+ Add step": a full-width dashed list row, 44px painted. */
+.spine-add-row {
+  width: 100%;
+  min-height: 44px;
+  border: 1px dashed var(--app-border-strong);
+  border-radius: var(--app-radius-md);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+/* HEL-1631: blocked while a draft exists; the same dimmed treatment as the desktop `.spine-ghost-btn:disabled`. */
+.spine-add-row:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .spine-add-row:hover:not(:disabled) {
+    background: var(--app-surface-raised);
+    color: var(--app-text);
+  }
+}
+
+.pipeline-spine--phone .spine-actions {
+  align-items: stretch;
+}
+
+/* ── Floating action bar ── */
+.mobile-actions {
+  position: absolute;
+  right: var(--mobile-gutter);
+  bottom: var(--space-2);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* The draft status slot: collapses to nothing while empty (no draft), else "Draft · unsaved changes" on an opaque pill so it
+   stays legible over the scrolling list behind the floating bar. */
+.mobile-actions__slot:empty {
+  display: none;
+}
+
+.mobile-actions__slot {
+  margin-bottom: var(--space-2);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-surface);
+}
+
+.mobile-actions__pills {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* HEL-1661: while the caller's role is unknown the row holds its pill height, so `--pipeline-mobile-actions-h` is published
+   at its final value from the first paint and an editor's pills arriving move nothing. */
+.mobile-actions__pills[data-run-slot="pending"] {
+  min-height: var(--control-lg);
+}
+
+.mobile-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-lg);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-pill);
+  /* Opaque on purpose: DESIGN.md §3 does not widen the glass carve-out to a secondary action. */
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow-soft);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .mobile-pill:hover:not(:disabled) {
+    background: var(--app-surface-strong);
+  }
+}
+
+/* HEL-1669 D2: in light, --app-surface (#fdfcfa) is nearly white, so the white hover rung was only
+   1.025:1 from the rest fill. Rest moves to the recessed --app-surface-soft; hover stays --app-surface-strong
+   (1.18:1 vs rest, 1.12:1 vs the --app-bg backdrop). :not(.mobile-pill--primary) keeps the Run pill's accent
+   rest/hover fills untouched (a bare light-scoped .mobile-pill would outrank .mobile-pill--primary). */
+:root[data-theme="light"] .mobile-pill:not(.mobile-pill--primary) {
+  background: var(--app-surface-soft);
+}
+
+@media (hover: hover) {
+  :root[data-theme="light"] .mobile-pill:not(.mobile-pill--primary):hover:not(:disabled) {
+    background: var(--app-surface-strong);
+  }
+}
+
+.mobile-pill--primary {
+  border-color: transparent;
+  background: var(--app-accent);
+  color: var(--app-accent-ink);
+}
+
+@media (hover: hover) {
+  .mobile-pill--primary:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--app-accent-strong);
+    color: var(--app-accent-ink);
+  }
+}
+
+.mobile-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Step sheet ── */
+.mobile-step-sheet__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* The op editors size to the sheet, not the viewport: the container queries in PipelineSpineLayout.css stack
+     their dense rows. */
+  container-type: inline-size;
+  min-width: 0;
+}
+
+/* The step sheet's header: the actions menu trigger and the close button each hit 44px wide through their own expanders
+   (28px painted), so they need 16px between them or the two overlap and truncate each other. */
+@media (max-width: 768px), (pointer: coarse) {
+  .mobile-step-sheet .ui-modal__header {
+    gap: var(--space-4);
+  }
+
+  /* The editor header's text actions (Disable, Duplicate, Remove) and the editor's first row of buttons each overhang
+     8px past their painted box: 16px between the two groups keeps neither expander truncating the other. */
+  .mobile-step-sheet .step-focused__body {
+    margin-top: var(--space-3);
+  }
+}
+
+/* ── Touch targets: hit area, not painted box (tapTarget.css) ── */
+@media (max-width: 768px), (pointer: coarse) {
+  .mobile-btn,
+  .mobile-pill,
+  .mobile-header__status .spine-header__chip,
+  .pipeline-spine--phone .spine-card__name-btn,
+  .pipeline-spine--phone .spine-ghost-btn {
+    position: relative;
+  }
+
+  .mobile-btn::after,
+  .mobile-pill::after,
+  .mobile-header__status .spine-header__chip::after,
+  .pipeline-spine--phone .spine-card__name-btn::after,
+  .pipeline-spine--phone .spine-ghost-btn::after {
+    content: "";
+    position: absolute;
+    /* Above later-painted siblings, which would otherwise occlude the overhang (tapTarget.css). */
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  .mobile-header__status .spine-header__chip--static::after {
+    content: none;
+  }
+}
+
+/* Expander tiling (DESIGN.md §3): the status line's chip reaches 8px above its painted box, and whatever sits above it
+   (the back link's 6px, the Save / Cancel buttons' and the name field's own boxes) must not be overlapped by it. The
+   header's 4px gap plus this 4px is the 8px the chip's overhang needs, so a never-run pipeline (no status label, the
+   chip first on the line) keeps the back link at its full 44px. */
+@media (max-width: 768px), (pointer: coarse) {
+  .mobile-header__status {
+    margin-top: var(--space-1);
+  }
+
+  /* The rename field is a text field: painted at the 44px floor like every other one (the row is already 44px). */
+  .mobile-header .mobile-header__name-input {
+    min-height: 44px;
+  }
+}
+
+/* Expander tiling (DESIGN.md §3): the source name button's 44px expander reaches about 12px below its painted box and
+   the sample refresh button's reaches 10px above its own. The kind meta line used to sit between them; a static source
+   no longer shows it (its sample label already says "Static", HEL-1668), so the label takes that clearance itself. */
+@media (max-width: 768px), (pointer: coarse) {
+  .pipeline-spine--phone .spine-card__name-btn + .source-sample-label {
+    margin-top: calc(var(--space-4) + var(--space-1));
+  }
+}
+
+/* The icon-only back link is narrower than the floor, so its expander is 44px wide as well, centred (the shared
+   pattern above spans the control's own width). */
+@media (max-width: 768px), (pointer: coarse) {
+  .mobile-header__back {
+    position: relative;
+  }
+
+  .mobile-header__back::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* The step editors in the sheet (every op kind's config, shared with the desktop's focused editor) reach the floor
+   here once, for the whole family, instead of per control: text fields and selects are painted 44px tall (comfortable
+   entry, tapTarget.css), every other button keeps its painted size and takes a 44px hit expander. Icon-only buttons
+   widen to 44px as well. Menu triggers and icon buttons already carry their own expanders. */
+@media (max-width: 768px), (pointer: coarse) {
+  .mobile-step-sheet__content
+    :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="hidden"]) {
+    min-height: 44px;
+  }
+
+  /* A checkbox or radio is touched through its label: the label is the 44px row, the native box stays 14px. */
+  .mobile-step-sheet__content label:has(> input[type="checkbox"], > input[type="radio"]) {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mobile-step-sheet__content button:not(.ui-icon-btn, .popover__trigger, .ui-select__trigger) {
+    position: relative;
+  }
+
+  /* The AI editor's "Move output field up / down" pair is 24px painted: space it so each button's 44px expander owns
+     its own area (DESIGN.md §3), 12px of margin each side keeping the pair and the remove button after it at least
+     44px centre to centre. */
+  .mobile-step-sheet__content .pipeline-detail-page__step-card-move-btn {
+    /* Never squeezed below its painted 24px by the row's flex shrink. */
+    flex: none;
+    margin-inline: var(--space-3);
+  }
+
+  /* The remove button that follows the pair keeps its painted width and sits 4px further out, so its expander and
+     the "down" button's stay at least 44px centre to centre. */
+  .mobile-step-sheet__content
+    .pipeline-detail-page__aggregate-groupby-row
+    .pipeline-detail-page__row-remove-btn {
+    flex: none;
+    margin-left: var(--space-1);
+  }
+
+  /* A segmented choice (AND/OR, keep first/last, modes) is painted ~24px, so its buttons' expanders overhang 10px
+     above and below. Keep at least that much clear space (DESIGN.md §3 expander tiling) to the control before and
+     after it, and, when it wraps onto a second line, 4px-apart lines would overlap as well. */
+  .mobile-step-sheet__content .pipeline-detail-page__filter-combinator {
+    margin-block: var(--space-3);
+    row-gap: var(--space-5);
+  }
+
+  /* An "+ Add ..." button sits right under the last row's icon-only remove button: more than 16px between their
+     painted boxes keeps the two 8px overhangs from truncating each other. */
+  .mobile-step-sheet__content button[class*="-add-btn"] {
+    margin-top: var(--space-4);
+  }
+
+  .mobile-step-sheet__content
+    button:not(.ui-icon-btn, .popover__trigger, .ui-select__trigger)::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* HEL-1631: the draft chip's dot is the accent (DESIGN.md §11), in the action bar's status slot too. */
+.mobile-actions__slot .ui-status-chip__dot {
+  background: var(--app-accent);
+}

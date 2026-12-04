@@ -1,0 +1,16 @@
+OK   frontend/src/features/dashboards/state/dashboardsSlice.test.ts base-leaves=39 expect=50/50 parts=3 helpers=2
+OK   frontend/src/features/dashboards/ui/DashboardList.test.tsx base-leaves=39 expect=71/71 parts=2 helpers=2
+OK   frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx base-leaves=40 expect=72/72 parts=3 helpers=2
+OK   frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts base-leaves=21 expect=26/26 parts=2 helpers=2
+OK   frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts base-leaves=30 expect=42/42 parts=2 helpers=2
+OK   frontend/src/features/sources/ui/AddSourceModal.test.tsx base-leaves=48 expect=78/78 parts=2 helpers=1
+OK   frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx base-leaves=25 expect=41/41 parts=2 helpers=2
+OK   frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx base-leaves=22 expect=43/43 parts=2 helpers=2
+OK   frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx base-leaves=48 expect=76/76 parts=2 helpers=1
+OK   frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx base-leaves=28 expect=39/39 parts=2 helpers=1
+OK   frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx base-leaves=52 expect=88/88 parts=2 helpers=2
+OK   frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx base-leaves=37 expect=81/81 parts=2 helpers=1
+OK   frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx base-leaves=56 expect=50/50 parts=2 helpers=2
+OK   frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx base-leaves=45 expect=70/70 parts=2 helpers=2
+OK   frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx base-leaves=37 expect=31/31 parts=2 helpers=2
+PARITY GREEN

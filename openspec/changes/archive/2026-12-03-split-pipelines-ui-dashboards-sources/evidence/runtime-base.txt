@@ -1,0 +1,497 @@
+{
+  "keys": {
+    "dash": [
+      "applyProposal",
+      "createDashboard",
+      "dashboardPipelineFedObserved",
+      "dashboardRemoved",
+      "dashboardUpserted",
+      "dashboardsReducer",
+      "deleteDashboard",
+      "duplicateDashboard",
+      "exportDashboard",
+      "fetchDashboards",
+      "importDashboard",
+      "renameDashboard",
+      "repairDashboardLayout",
+      "setDashboardLayoutLocally",
+      "setLayoutPending",
+      "setSelectedDashboardId",
+      "updateDashboardAppearance",
+      "updateDashboardLayout"
+    ],
+    "rows": [
+      "DATASET_GRID_PAGE_SIZE",
+      "appendDatasetRow",
+      "clearConflict",
+      "clearRowsError",
+      "datasetRowsReducer",
+      "deleteDatasetRow",
+      "fetchDatasetRowsPage",
+      "fetchDatasetSchemaThunk",
+      "markRowDeleted",
+      "patchDatasetRow",
+      "popCursorStack",
+      "pushCursorStack",
+      "refetchConflict",
+      "resetCursorStack"
+    ],
+    "svc": [
+      "appendSourceRows",
+      "createCsvSource",
+      "createCsvSourceFromUrl",
+      "createImageSourceUpload",
+      "createImageSourceUrl",
+      "createPdfSourceUpload",
+      "createPdfSourceUrl",
+      "createRestSource",
+      "createSqlSource",
+      "createStaticSource",
+      "createTextSourceUpload",
+      "createTextSourceUrl",
+      "deleteSource",
+      "deleteSourceRow",
+      "fetchCsvLimits",
+      "fetchCsvPreview",
+      "fetchDatasetSchema",
+      "fetchFieldAggregate",
+      "fetchRestPreview",
+      "fetchSourceReferences",
+      "fetchSourceRows",
+      "fetchSourceSample",
+      "fetchSources",
+      "inferFromCsv",
+      "inferFromJson",
+      "inferSqlSource",
+      "patchSourceRow",
+      "refreshSource",
+      "replaceSourceRows",
+      "testConnection",
+      "updateDatasetSchema",
+      "updateSource"
+    ],
+    "oct": [
+      "DEFAULT_INSIGHT_PRESET",
+      "DEFAULT_INSIGHT_REFRESH",
+      "INSIGHT_MAX_PROMPT_CHARS",
+      "INSIGHT_MAX_READ_OUTPUTS",
+      "INSIGHT_PRESETS",
+      "INSIGHT_REFRESHES",
+      "METRIC_FORMATS",
+      "TABLE_COLUMN_FORMAT_TYPES",
+      "TABLE_DURATION_UNITS",
+      "aggColumnOptions",
+      "columnOptions",
+      "isAggFn",
+      "isMetricFormat",
+      "isTableColumnFormatType",
+      "readChartConfig",
+      "readCollectionConfig",
+      "readInsightConfig",
+      "readMarkdownConfig",
+      "readMetricConfig",
+      "readTableConfig",
+      "readTimelineConfig"
+    ],
+    "okf": [
+      "ChartKindFields",
+      "METRIC_COMPARE_OPTIONS",
+      "METRIC_FORMAT_OPTIONS",
+      "MarkdownKindFields",
+      "MetricKindFields",
+      "SimpleMappingFields",
+      "TableKindFields"
+    ],
+    "drg": [
+      "DatasetRowGrid"
+    ],
+    "dl": [
+      "DashboardList"
+    ],
+    "asm": [
+      "ADD_SOURCE_MODAL_ARIA_LABEL",
+      "AddSourceModal"
+    ],
+    "oes": [
+      "OutputEditorSheet"
+    ],
+    "psd": [
+      "PipelineScheduleDialog"
+    ]
+  },
+  "dashActions": {
+    "r": {
+      "setSelectedDashboardId": "dashboards/setSelectedDashboardId",
+      "setDashboardLayoutLocally": "dashboards/setDashboardLayoutLocally",
+      "setLayoutPending": "dashboards/setLayoutPending",
+      "dashboardUpserted": "dashboards/dashboardUpserted",
+      "dashboardPipelineFedObserved": "dashboards/dashboardPipelineFedObserved",
+      "dashboardRemoved": "dashboards/dashboardRemoved"
+    },
+    "p": {
+      "fetchDashboards": [
+        "dashboards/fetchDashboards",
+        "dashboards/fetchDashboards/pending",
+        "dashboards/fetchDashboards/fulfilled",
+        "dashboards/fetchDashboards/rejected"
+      ],
+      "createDashboard": [
+        "dashboards/createDashboard",
+        "dashboards/createDashboard/pending",
+        "dashboards/createDashboard/fulfilled",
+        "dashboards/createDashboard/rejected"
+      ],
+      "updateDashboardAppearance": [
+        "dashboards/updateDashboardAppearance",
+        "dashboards/updateDashboardAppearance/pending",
+        "dashboards/updateDashboardAppearance/fulfilled",
+        "dashboards/updateDashboardAppearance/rejected"
+      ],
+      "deleteDashboard": [
+        "dashboards/deleteDashboard",
+        "dashboards/deleteDashboard/pending",
+        "dashboards/deleteDashboard/fulfilled",
+        "dashboards/deleteDashboard/rejected"
+      ],
+      "renameDashboard": [
+        "dashboards/renameDashboard",
+        "dashboards/renameDashboard/pending",
+        "dashboards/renameDashboard/fulfilled",
+        "dashboards/renameDashboard/rejected"
+      ],
+      "updateDashboardLayout": [
+        "dashboards/updateDashboardLayout",
+        "dashboards/updateDashboardLayout/pending",
+        "dashboards/updateDashboardLayout/fulfilled",
+        "dashboards/updateDashboardLayout/rejected"
+      ],
+      "repairDashboardLayout": [
+        "dashboards/repairDashboardLayout",
+        "dashboards/repairDashboardLayout/pending",
+        "dashboards/repairDashboardLayout/fulfilled",
+        "dashboards/repairDashboardLayout/rejected"
+      ],
+      "duplicateDashboard": [
+        "dashboards/duplicateDashboard",
+        "dashboards/duplicateDashboard/pending",
+        "dashboards/duplicateDashboard/fulfilled",
+        "dashboards/duplicateDashboard/rejected"
+      ],
+      "exportDashboard": [
+        "dashboards/exportDashboard",
+        "dashboards/exportDashboard/pending",
+        "dashboards/exportDashboard/fulfilled",
+        "dashboards/exportDashboard/rejected"
+      ],
+      "importDashboard": [
+        "dashboards/importDashboard",
+        "dashboards/importDashboard/pending",
+        "dashboards/importDashboard/fulfilled",
+        "dashboards/importDashboard/rejected"
+      ],
+      "applyProposal": [
+        "dashboards/applyProposal",
+        "dashboards/applyProposal/pending",
+        "dashboards/applyProposal/fulfilled",
+        "dashboards/applyProposal/rejected"
+      ]
+    }
+  },
+  "rowsActions": {
+    "r": {
+      "clearConflict": "datasetRows/clearConflict",
+      "clearRowsError": "datasetRows/clearRowsError",
+      "markRowDeleted": "datasetRows/markRowDeleted",
+      "popCursorStack": "datasetRows/popCursorStack",
+      "pushCursorStack": "datasetRows/pushCursorStack",
+      "resetCursorStack": "datasetRows/resetCursorStack"
+    },
+    "p": {
+      "fetchDatasetSchemaThunk": [
+        "datasetRows/fetchSchema",
+        "datasetRows/fetchSchema/pending",
+        "datasetRows/fetchSchema/fulfilled",
+        "datasetRows/fetchSchema/rejected"
+      ],
+      "fetchDatasetRowsPage": [
+        "datasetRows/fetchRowsPage",
+        "datasetRows/fetchRowsPage/pending",
+        "datasetRows/fetchRowsPage/fulfilled",
+        "datasetRows/fetchRowsPage/rejected"
+      ],
+      "patchDatasetRow": [
+        "datasetRows/patchRow",
+        "datasetRows/patchRow/pending",
+        "datasetRows/patchRow/fulfilled",
+        "datasetRows/patchRow/rejected"
+      ],
+      "deleteDatasetRow": [
+        "datasetRows/deleteRow",
+        "datasetRows/deleteRow/pending",
+        "datasetRows/deleteRow/fulfilled",
+        "datasetRows/deleteRow/rejected"
+      ],
+      "appendDatasetRow": [
+        "datasetRows/appendRow",
+        "datasetRows/appendRow/pending",
+        "datasetRows/appendRow/fulfilled",
+        "datasetRows/appendRow/rejected"
+      ],
+      "refetchConflict": [
+        "datasetRows/refetchConflict",
+        "datasetRows/refetchConflict/pending",
+        "datasetRows/refetchConflict/fulfilled",
+        "datasetRows/refetchConflict/rejected"
+      ]
+    }
+  },
+  "dashInitial": {
+    "items": [],
+    "selectedDashboardId": null,
+    "status": "idle",
+    "error": null,
+    "hasPendingLayout": false,
+    "layoutSaveSeq": 0
+  },
+  "rowsInitial": {
+    "bySource": {}
+  },
+  "octTables": {
+    "TABLE_COLUMN_FORMAT_TYPES": [
+      "number",
+      "currency",
+      "date",
+      "text",
+      "duration"
+    ],
+    "TABLE_DURATION_UNITS": [
+      "s",
+      "ms"
+    ],
+    "METRIC_FORMATS": [
+      "number",
+      "integer",
+      "currency",
+      "percent",
+      "duration",
+      "durationMs"
+    ],
+    "INSIGHT_PRESETS": [
+      "auto",
+      "delta",
+      "trend",
+      "leaders",
+      "summary"
+    ],
+    "INSIGHT_REFRESHES": [
+      "on_run",
+      "daily",
+      "manual"
+    ],
+    "INSIGHT_MAX_PROMPT_CHARS": 2000,
+    "INSIGHT_MAX_READ_OUTPUTS": 8,
+    "DEFAULT_INSIGHT_PRESET": "auto",
+    "DEFAULT_INSIGHT_REFRESH": "on_run"
+  },
+  "readers": {
+    "readChartConfig": [
+      {
+        "chartType": "line",
+        "fieldMapping": {},
+        "aggregation": null,
+        "chartOptions": null,
+        "annotation": null,
+        "referenceLines": [],
+        "referenceBands": []
+      },
+      {
+        "chartType": "bar",
+        "fieldMapping": {},
+        "aggregation": null,
+        "chartOptions": null,
+        "annotation": null,
+        "referenceLines": [],
+        "referenceBands": []
+      },
+      {
+        "chartType": "line",
+        "fieldMapping": {},
+        "aggregation": null,
+        "chartOptions": null,
+        "annotation": null,
+        "referenceLines": [],
+        "referenceBands": []
+      },
+      {
+        "chartType": "line",
+        "fieldMapping": {},
+        "aggregation": null,
+        "chartOptions": null,
+        "annotation": null,
+        "referenceLines": [],
+        "referenceBands": []
+      }
+    ],
+    "readTableConfig": [
+      {
+        "fieldMapping": {}
+      },
+      {
+        "fieldMapping": {}
+      },
+      {
+        "fieldMapping": {},
+        "columnFormats": {
+          "a": {
+            "type": "duration",
+            "unit": "ms"
+          }
+        }
+      },
+      {
+        "fieldMapping": {},
+        "conditionalFormats": []
+      }
+    ],
+    "readMetricConfig": [
+      {
+        "fieldMapping": {},
+        "aggregation": null,
+        "format": null,
+        "compare": null
+      },
+      {
+        "fieldMapping": {},
+        "aggregation": null,
+        "format": "currency",
+        "compare": "7d"
+      },
+      {
+        "fieldMapping": {},
+        "aggregation": null,
+        "format": null,
+        "compare": null
+      },
+      {
+        "fieldMapping": {},
+        "aggregation": null,
+        "format": null,
+        "compare": null,
+        "conditionalFormats": []
+      }
+    ],
+    "readMarkdownConfig": [
+      {
+        "content": "",
+        "fieldMapping": {}
+      },
+      {
+        "content": "",
+        "fieldMapping": {}
+      },
+      {
+        "content": "",
+        "fieldMapping": {}
+      },
+      {
+        "content": "",
+        "fieldMapping": {}
+      }
+    ],
+    "readCollectionConfig": [
+      {
+        "fieldMapping": {},
+        "layout": "grid",
+        "format": null
+      },
+      {
+        "fieldMapping": {},
+        "layout": "grid",
+        "format": "currency"
+      },
+      {
+        "fieldMapping": {},
+        "layout": "grid",
+        "format": null
+      },
+      {
+        "fieldMapping": {},
+        "layout": "grid",
+        "format": null,
+        "conditionalFormats": []
+      }
+    ],
+    "readTimelineConfig": [
+      {
+        "fieldMapping": {},
+        "sort": "asc"
+      },
+      {
+        "fieldMapping": {},
+        "sort": "asc"
+      },
+      {
+        "fieldMapping": {},
+        "sort": "asc"
+      },
+      {
+        "fieldMapping": {},
+        "sort": "asc"
+      }
+    ],
+    "readInsightConfig": [
+      {
+        "readsOutputs": null,
+        "readsWindows": []
+      },
+      {
+        "readsOutputs": null,
+        "readsWindows": []
+      },
+      {
+        "preset": "delta",
+        "refresh": "daily",
+        "readsOutputs": [
+          "o1"
+        ],
+        "readsWindows": []
+      },
+      {
+        "readsOutputs": null,
+        "readsWindows": []
+      }
+    ]
+  },
+  "guards": {
+    "isTableColumnFormatType": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "isMetricFormat": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "isAggFn": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  }
+}

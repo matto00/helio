@@ -1,0 +1,25 @@
+EQUAL frontend/src/features/dashboards/state/dashboardsSlice.test.ts base=24 head=24
+EQUAL frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts base=19 head=19
+EQUAL frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts base=32 head=32
+EQUAL frontend/src/features/dashboards/ui/DashboardList.test.tsx base=26 head=26
+EQUAL frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx base=16 head=16
+EQUAL frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx base=14 head=14
+EQUAL frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx base=22 head=22
+EQUAL frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx base=25 head=25
+EQUAL frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx base=33 head=33
+EQUAL frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx base=26 head=26
+EQUAL frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx base=43 head=43
+EQUAL frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx base=24 head=24
+EQUAL frontend/src/features/sources/ui/AddSourceModal.test.tsx base=23 head=23
+EQUAL frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx base=13 head=13
+EQUAL frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx base=15 head=15
+base: suites=1044 tests=11344 passed=11344; head (at 5306427cb): suites=1061 tests=11344 passed=11344; groups differing=0
+
+# UPDATE at HEAD 00c7864eb (after CI failure 1): suites=1062 tests=11345 passed=11345, 0 failed.
+# Every base title is present at head, plus exactly ONE ADDED title (declared here, no title missing or renamed):
+#   "DashboardList stagger under StrictMode (HEL-1573) > gives the rows 0..n-1 in order in the unfoldered list | passed"
+#   file: frontend/src/features/dashboards/ui/DashboardList.strictMode.test.tsx (new, 59 lines)
+# Reason: regression guard for the CI-caught defect (hel1573 stagger delays all 0 under React.StrictMode, caused by the
+# K3 DashboardListGroups calling renderRow from a child render). It FAILS at 5306427cb (all --motion-index after the
+# first row are "0"), and PASSES at base 0af9138a6 (the original component renders rows itself) and at HEAD.
+# The multiset is therefore "equal plus one declared addition", not "identical overall" (the earlier 11344 line above is the pre-fix head).

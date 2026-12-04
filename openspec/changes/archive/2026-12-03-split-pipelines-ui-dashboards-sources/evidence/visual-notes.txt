@@ -1,0 +1,52 @@
+# D6(g) visual compare, base vs head, scratch Playwright script (visual/shots.mjs), lane DB data seeded once, light+dark, desktop 1280x800 and phone 390x844, 54 screenshots: dashboards list/sidebar + actions menu, a dashboard, sources page, Add source modal (REST/CSV/SQL tabs; the Dataset tab control was not found by the script at base or head), dataset grid (+ cell edit), pipeline editor (spine, header, window and aggregate steps, output editor sheets for table and chart, schedule dialog; the history button was not found at base or head); the phone pipeline step/output/schedule interactions failed identically at base and head (notes-base.txt = notes-head.txt).
+# head-vs-head (same code, second run) pixel noise, nonzero only:
+dashboards-desktop-light.png 156083 (315, 68, 798, 691)
+output-chart-desktop-dark.png 14 (21, 77, 34, 83)
+output-chart-desktop-light.png 18 (20, 76, 37, 83)
+output-table-desktop-dark.png 14 (21, 77, 34, 83)
+output-table-desktop-light.png 18 (20, 76, 37, 83)
+pipeline-desktop-dark.png 9 (20, 80, 35, 81)
+pipeline-desktop-light.png 11 (20, 80, 922, 433)
+schedule-desktop-dark.png 14 (21, 77, 34, 83)
+schedule-desktop-light.png 18 (20, 76, 37, 83)
+step-aggregate-desktop-dark.png 9 (20, 80, 35, 81)
+step-aggregate-desktop-light.png 9 (20, 80, 35, 81)
+step-window-desktop-dark.png 9 (20, 80, 35, 81)
+step-window-desktop-light.png 10 (20, 80, 922, 433)
+identical: 41 of 54
+
+# base-vs-head pixel differences, nonzero only (count bbox):
+add-source-CSV-desktop-dark.png 3104 (994, 171, 1081, 235)
+add-source-CSV-desktop-light.png 3697 (982, 171, 1089, 235)
+add-source-REST-desktop-dark.png 3104 (994, 171, 1081, 235)
+add-source-REST-desktop-light.png 3697 (982, 171, 1089, 235)
+add-source-SQL-desktop-dark.png 3104 (994, 171, 1081, 235)
+add-source-SQL-desktop-light.png 3697 (982, 171, 1089, 235)
+add-source-desktop-dark.png 3104 (994, 171, 1081, 235)
+add-source-desktop-light.png 3697 (982, 171, 1089, 235)
+dashboard-phone-light.png 548 (12, 81, 232, 140)
+dashboards-desktop-light.png 154964 (315, 112, 798, 691)
+dashboards-phone-dark.png 527 (12, 81, 231, 140)
+output-chart-desktop-dark.png 14 (21, 77, 34, 83)
+output-chart-desktop-light.png 18 (20, 76, 37, 83)
+output-table-desktop-dark.png 14 (21, 77, 34, 83)
+output-table-desktop-light.png 24 (20, 76, 348, 527)
+pipeline-desktop-dark.png 26 (20, 80, 922, 782)
+pipeline-desktop-light.png 10 (20, 80, 594, 433)
+schedule-desktop-dark.png 14 (21, 77, 34, 83)
+schedule-desktop-light.png 18 (20, 76, 37, 83)
+sources-desktop-dark.png 1230 (999, 175, 1076, 230)
+sources-desktop-light.png 1504 (986, 175, 1084, 230)
+sources-phone-dark.png 870 (271, 256, 321, 355)
+sources-phone-light.png 754 (271, 256, 314, 355)
+step-aggregate-desktop-dark.png 9 (20, 80, 35, 81)
+step-aggregate-desktop-light.png 9 (20, 80, 35, 81)
+step-window-desktop-dark.png 26 (20, 80, 922, 782)
+step-window-desktop-light.png 9 (20, 80, 35, 81)
+identical: 27 of 54
+
+# EXPLANATION
+- Noise at the logo/header (<=26 px at (20..37, 76..83) and the pipeline header) appears head-vs-head too.
+- dashboards-desktop-light differs head-vs-head (156k px): a first-load/animation frame, not a change.
+- add-source-*, sources-* and the phone sources pages differ only in the "Updated" column: base "15 seconds ago", head "2 hours ago" (relative time of rows seeded at base; crop reviewed). dashboards-phone-dark / dashboard-phone-light differ only in a status line ("not refreshed yet") and the Updated labels: the "not refreshed yet" line appears 300-550 ms after the chips render, because it waits for the pipelines and outputs fetch, so the base run caught the page before it (a LOAD RACE in the base run, not a cold compile: evaluator timing probe at head, evaluation-1.md); head shows it 4/4 and head-vs-head is identical.
+- No structural/colour/spacing difference found; the evaluator repeats the comparison (the data is kept in the lane DB; seed.json in scratch).

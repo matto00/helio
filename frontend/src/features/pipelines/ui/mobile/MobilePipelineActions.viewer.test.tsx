@@ -1,9 +1,9 @@
 // HEL-1661 (design.md D4/D5): a viewer with a client-only draft keeps the draft status and Discard, never Save & run.
 import { fireEvent, render, screen } from "@testing-library/react";
-import fs from "fs";
 import path from "path";
 
 import { MobilePipelineActions } from "./MobilePipelineActions";
+import { readCssWithImports } from "../../../../test/readCssWithImports";
 
 function renderBar(runRole: "viewer" | "editor" | "pending", hasDraft: boolean) {
   const onDiscard = jest.fn();
@@ -51,7 +51,7 @@ describe("MobilePipelineActions for a viewer", () => {
 
 describe("the pending row's height rule", () => {
   it("gives the pending row the pill height, so the published bar height is final from the first paint", () => {
-    const css = fs.readFileSync(path.join(__dirname, "PipelineMobile.css"), "utf-8");
+    const css = readCssWithImports(path.join(__dirname, "PipelineMobile.css"));
     expect(css).toMatch(
       /\.mobile-actions__pills\[data-run-slot="pending"\]\s*\{[^}]*min-height:\s*var\(--control-lg\)/,
     );

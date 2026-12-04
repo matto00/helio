@@ -1,0 +1,8 @@
+const W = process.env.PROBE_WT + "/frontend";
+const base = require(W + "/jest.config.cjs");
+module.exports = {
+  ...base,
+  rootDir: W,
+  setupFilesAfterEnv: ["<rootDir>/src/test/jest.setup.ts", "/home/matt/Development/helio/.concertino/scratch/HEL-1967/dom/domCapture.ts"],
+  transform: { "^.+\\.tsx?$": ["ts-jest", { tsconfig: W + "/tsconfig.json", diagnostics: false }] },
+};

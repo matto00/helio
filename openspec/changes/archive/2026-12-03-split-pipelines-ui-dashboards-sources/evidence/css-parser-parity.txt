@@ -1,0 +1,5 @@
+# css-parser-parity (scratch jest probe, rootDir = this worktree's frontend/, nothing written into it): 9 tests, all passed (Tests: 9 passed, 9 total)
+For each of the 4 stylesheets (DashboardList, PipelineMobile, PipelineSpine, PipelineSpineHeader):
+1. the text readCssWithImports(entry) yields, passed through stripComments, has the same sorted multiset of `extractRules` rules (selector + body, the regex of theme/focusRingTokenGuard.css.test.ts) as the base file, and the same sorted multiset of parseRules preludes with ancestor chains (the parser of test/cssHoverGating.ts) as the base file, with more than 20 preludes (not vacuous);
+2. the entry file alone yields 0 parsed rules (so a guard must follow the imports).
+RED arm (9th test): a scratch entry "@import ...; then a rule" hides that rule's selector from parseRules (the rule is swallowed into the at-rule prelude), which is why the entries hold only a comment and @import lines.

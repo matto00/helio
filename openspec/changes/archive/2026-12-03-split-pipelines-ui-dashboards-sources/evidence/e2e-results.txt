@@ -1,0 +1,23 @@
+# D6(h) e2e at head, lane DB helio_hel1967 exported, ports 7399/10306, Playwright 2 workers, nice 19, chunks of the 91 selected specs (e2e-selection.txt minus hel1744-insight-panel-author-and-public-viewer.spec.ts, which needs a keyless backend and was not run)
+e2e-00.log: userCleanup: removed 0 of 44 conversation folders, 0 failed   44 passed (2.5m) 
+e2e-01.log:   1 skipped   23 passed (4.1m) 
+e2e-02.log: userCleanup: removed 0 of 54 conversation folders, 0 failed   55 passed (4.5m) 
+e2e-03.log: userCleanup: removed 0 of 42 conversation folders, 0 failed   38 passed (2.9m) 
+e2e-04a.log: userCleanup: removed 0 of 48 conversation folders, 0 failed   48 passed (4.0m) 
+e2e-04b.log: userCleanup: removed 0 of 28 conversation folders, 0 failed   28 passed (1.9m) 
+e2e-04.log: 
+e2e-05a.log: userCleanup: removed 2 of 28 conversation folders, 0 failed   28 passed (1.8m) 
+e2e-05b.log:   6 skipped   35 passed (1.3m) 
+e2e-06a.log: userCleanup: removed 0 of 21 conversation folders, 0 failed   22 passed (2.6m) 
+e2e-06b.log: userCleanup: removed 0 of 25 conversation folders, 0 failed   16 passed (56.3s) 
+e2e-07.log: userCleanup: removed 0 of 48 conversation folders, 0 failed   32 passed (2.0m) 
+e2e-08.log: userCleanup: removed 0 of 52 conversation folders, 0 failed   52 passed (2.6m) 
+e2e-09.log: userCleanup: removed 0 of 8 conversation folders, 0 failed   8 passed (41.6s) 
+failures: 0 in every chunk (chunk 04 first attempt timed out at the 285 s wrapper and was re-run as 04a+04b, 48+28 passed)
+skipped tests (1+6) are the specs' own test.skip conditions
+
+# After CI failure 1 (head 00c7864eb), widened selection of 114 specs (e2e-selection.txt)
+- Executor: the hel1573 motion specs red at 5306427cb (2 failed, stagger delays), green at base (4 passed) and green after the fix (hel1573-motion-primitives-full-subtle + -off-reduce-snap: 9 passed). The 21 specs not run in the first pass (and not keyless) ran after the fix: 29 + 29 + 48 passed, 0 failed (ci-failure-1-resolution.txt).
+- Evaluator (evaluation-3.md, scratch eval3/extra.txt): a further 27 specs from an independent derivation (277 class/test-id tokens, transitive support-body importers) ran against a keyless backend: chunk A 68 passed, chunk B 122 passed (190 passed over the 27 specs, 0 failed).
+- hel1744-insight-panel-author-and-public-viewer, hel1746-ask-ui-output-sheet-and-narrow, hel1746-ask-ui-dashboard-drawer and hel1573-motion-primitives-full-subtle ran keyless together: 18 passed, 0 failed.
+- Cumulative across the cycle: 0 failures.
