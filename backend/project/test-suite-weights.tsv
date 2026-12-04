@@ -1,6 +1,7 @@
 # SuiteName<TAB>seconds (regenerated from CI JUnit artifacts by gen-test-suite-weights.py; mean of 3 runs: 46770882519 46763125663 46728151741; +1.0 s/suite setup)
 # rows refreshed from CI run 47200181699 (fresh JUnit time + 1.0 s) for the 40 suites of the wave 4a test-file split: every com.helio.domain.{engine,steps,connectors}.* and com.helio.spark.* suite named in the split; all other rows unchanged.
 # rows refreshed from CI run 47235922551 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 31 suites of the wave 4b test-file split (infrastructure/persistence); all other rows unchanged.
+# rows refreshed from CI run 47271805013 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 23 suites of the wave 4c test-file split (services/{pipelines,proposals,alerts,auth}); all other rows unchanged.
 DevEnvSpec	1.015
 ScalaTestSummaryGuardSpec	1.012
 com.helio.api.ApiRoutesAlertHistoryWiringSpec	3.224
@@ -575,9 +576,9 @@ com.helio.infrastructure.storage.LocalFileSystemSpec	1.036
 com.helio.services.OutputRepositoryRequiredSpec	1.002
 com.helio.services.agents.AgentMemoryServiceSpec	1.614
 com.helio.services.agents.AgentPreferencesServiceSpec	1.413
-com.helio.services.alerts.AlertEvaluationServiceSpec	4.495
+com.helio.services.alerts.AlertEvaluationServiceSpec	3.023
 com.helio.services.alerts.AlertEventServiceSpec	2.285
-com.helio.services.alerts.AlertRuleServiceSpec	2.846
+com.helio.services.alerts.AlertRuleServiceSpec	3.057
 com.helio.services.alerts.HistoryBaselineSpec	1.011
 com.helio.services.ask.AskCitationLedgerSpec	2.614
 com.helio.services.ask.AskDataServiceSpec	4.445
@@ -600,7 +601,7 @@ com.helio.services.assistant.AssistantToolExecutorSpec	4.149
 com.helio.services.assistant.CredentialSurfaceEnumerationSpec	1.060
 com.helio.services.audit.AuditServiceSpec	1.004
 com.helio.services.auth.AiPipelineQuotaGateSpec	1.185
-com.helio.services.auth.AuthServiceSpec	13.318
+com.helio.services.auth.AuthServiceSpec	10.530
 com.helio.services.auth.BetaAccessServiceSpec	1.730
 com.helio.services.auth.EncryptedSecretBackendSpec	1.010
 com.helio.services.auth.MfaServiceSpec	3.324
@@ -693,7 +694,7 @@ com.helio.services.patchsets.RefinementServiceSpec	2.955
 com.helio.services.pipelines.AutoRunDebounceWriterAttributionSpec	2.001
 com.helio.services.pipelines.AutoRunGuardBurstProofSpec	3.394
 com.helio.services.pipelines.AutoRunGuardNoRetryStormSpec	1.485
-com.helio.services.pipelines.AutoRunTriggerServiceSpec	3.110
+com.helio.services.pipelines.AutoRunTriggerServiceSpec	4.440
 com.helio.services.pipelines.CastPipelineRunSpec	1.388
 com.helio.services.pipelines.ComputeDateTimeRunSpec	1.125
 com.helio.services.pipelines.ComputeExpressionRunSpec	1.328
@@ -703,7 +704,7 @@ com.helio.services.pipelines.DatasetWriteAutoRunCoalescingSpec	3.738
 com.helio.services.pipelines.DatasetWriteAutoRunDroppedFireSpec	3.109
 com.helio.services.pipelines.DatasetWriteAutoRunEndToEndSpec	8.250
 com.helio.services.pipelines.DeltaAndPctFixtureSpec	1.001
-com.helio.services.pipelines.FireTimeRunConfigGateSpec	5.566
+com.helio.services.pipelines.FireTimeRunConfigGateSpec	7.172
 com.helio.services.pipelines.Hel1503EditorRunGapsSpec	2.571
 com.helio.services.pipelines.Hel1516GranteeDriftPreviewSpec	2.692
 com.helio.services.pipelines.Hel1661GranteeAnalyzeVerdictSpec	1.497
@@ -751,26 +752,34 @@ com.helio.services.pipelines.PipelineAnalyzeSchemaWarningsSpec	2.273
 com.helio.services.pipelines.PipelineAnalyzeUnionSourceSpec	1.750
 com.helio.services.pipelines.PipelineAnalyzeUpsertSourceSpec	1.235
 com.helio.services.pipelines.PipelineCreateInlineSourceCleanupSpec	1.172
-com.helio.services.pipelines.PipelineCreateTransactionalSpec	1.895
-com.helio.services.pipelines.PipelineCycleDetectionServiceSpec	4.592
+com.helio.services.pipelines.PipelineCreateTransactionalLanesAndRootsSpec	2.700
+com.helio.services.pipelines.PipelineCreateTransactionalSpec	2.879
+com.helio.services.pipelines.PipelineCycleDetectionServiceApiSpec	3.701
+com.helio.services.pipelines.PipelineCycleDetectionServiceSpec	4.226
 com.helio.services.pipelines.PipelineGrantRecheckRaceSpec	2.415
 com.helio.services.pipelines.PipelineInlineSqlShapeSpec	1.617
 com.helio.services.pipelines.PipelineProposalImplicitConnectorCleanupSpec	1.034
 com.helio.services.pipelines.PipelineProposalRollbackConnectorSpec	1.522
 com.helio.services.pipelines.PipelineProposalServiceRestConfigSpec	1.002
 com.helio.services.pipelines.PipelineProposalServiceValidateSpec	1.415
-com.helio.services.pipelines.PipelineRunEditorPersistenceSpec	4.594
+com.helio.services.pipelines.PipelineRunEditorPersistenceSpec	5.036
 com.helio.services.pipelines.PipelineRunGuardConfigStaleSpec	1.000
-com.helio.services.pipelines.PipelineRunGuardIntegrationSpec	3.065
+com.helio.services.pipelines.PipelineRunGuardIntegrationSpec	4.159
 com.helio.services.pipelines.PipelineRunLimitsServiceSpec	37.549
 com.helio.services.pipelines.PipelineRunServiceAiStepClientWiringSpec	1.745
 com.helio.services.pipelines.PipelineRunServiceAlertBaselineSpec	1.373
+com.helio.services.pipelines.PipelineRunServiceAssertionPersistenceSpec	5.826
+com.helio.services.pipelines.PipelineRunServiceLaneAwarePreviewSpec	3.720
 com.helio.services.pipelines.PipelineRunServiceOutputHistorySpec	2.341
-com.helio.services.pipelines.PipelineRunServiceSpec	15.339
-com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec	28.155
+com.helio.services.pipelines.PipelineRunServicePersistedTruncationSpec	5.079
+com.helio.services.pipelines.PipelineRunServicePreviewOutputsSpec	7.167
+com.helio.services.pipelines.PipelineRunServiceSourceExecutionSpec	5.326
+com.helio.services.pipelines.PipelineRunServiceSpec	3.473
+com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec	29.391
+com.helio.services.pipelines.PipelineRunServiceTreeWalkSpec	3.355
 com.helio.services.pipelines.PipelineRunServiceUpsertSourceRlsSpec	1.145
 com.helio.services.pipelines.PipelineRunServiceUpsertSourceSpec	2.300
-com.helio.services.pipelines.PipelineScheduleServiceSpec	3.021
+com.helio.services.pipelines.PipelineScheduleServiceSpec	3.742
 com.helio.services.pipelines.PipelineSchedulerServiceDetachedRetentionSpec	1.304
 com.helio.services.pipelines.PipelineSchedulerServiceInsightPassSpec	1.087
 com.helio.services.pipelines.PipelineSchedulerServiceMaintenanceHooksSpec	1.604
@@ -801,11 +810,12 @@ com.helio.services.pipelines.draft.DraftUndoPanelNamingSpec	3.092
 com.helio.services.pipelines.draftpreview.DraftPreviewCellsSpec	1.001
 com.helio.services.pipelines.draftpreview.DraftPreviewConfigAndGateSpec	1.001
 com.helio.services.pipelines.draftpreview.DraftPreviewPlannerSpec	1.039
-com.helio.services.proposals.AuthoringTelemetrySpec	2.772
+com.helio.services.proposals.AuthoringTelemetrySpec	4.042
 com.helio.services.proposals.CombinedProposalServiceValidateSpec	1.294
 com.helio.services.proposals.DashboardAuthoringParsingSpec	1.005
 com.helio.services.proposals.DashboardAuthoringPromptSpec	1.005
-com.helio.services.proposals.DashboardAuthoringServiceSpec	4.502
+com.helio.services.proposals.DashboardAuthoringServiceConversationSpec	5.376
+com.helio.services.proposals.DashboardAuthoringServiceSpec	7.547
 com.helio.services.proposals.DashboardProposalServiceValidateSpec	1.014
 com.helio.services.proposals.ProposalControlsSpec	1.053
 com.helio.services.proposals.ProposalDryRunParitySpec	4.907

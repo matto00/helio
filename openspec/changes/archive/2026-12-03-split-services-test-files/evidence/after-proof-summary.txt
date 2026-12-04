@@ -1,0 +1,26 @@
+HEL-1974 proof summary (design D5), base db252ac8c vs the split tree
+
+1. Affected set (23 classes from the 14 originals), `testOnly`: 374 tests before, 374 after; sorted full-name multiset diff
+   (baseline-affected-names.txt vs after-affected-names.txt): EMPTY. XML == ScalaTest log counts (after-affected-summary.txt).
+2. Full `testFull`, 8 exact-partition shards (HELIO_TEST_SHARD_INDEX/COUNT=8), `nice -n 19`, `-J-Xmx3g`, reports moved aside
+   before every run, XML cross-checked against the log summary, own-worktree project paths:
+   before 11,727 testcases (11,722 run + 5 canceled), after 11,727 (11,722 run + 5 canceled); 0 failed, 0 aborted both sides;
+   suites 926 -> 935 (+9 = 23 classes - 14 originals).
+   - sorted full-name multiset diff: EMPTY (baseline-full-names.txt vs after-full-names.txt)
+   - canceled-marker lines diff: EMPTY (the same 5 canceled tests; they are outside the 14 files)
+   - (name, outcome) multiset diff: EMPTY (the two 1.4 MB files have equal sha256 (baseline-/after-outcomes-sha256.txt, full and affected rows);
+     compared byte for byte in scratch with diff: identical)
+   - no known flake (AuthoringTelemetrySpec "accepts 'rejected' ...") failed in either run; no test was re-run.
+   - the shard contents differ between before and after because LPT sharding re-balanced with the new weights rows; the
+     partition is exact in each run (every suite in exactly one shard), the union is compared.
+3. Redistribution: redistribution-table.txt (old suite -> new suites with counts, every row equal; no other suite's count changed).
+4. Verbatim: verbatim-check.txt. 353 static `"title" in {` tests, 353 identical title+body; the non-test line multisets differ
+   only by the new class/trait headers and doc comments, the two reopened `should {` subject lines, and `private` -> `protected`
+   (normalised away). The 21 tests the static pattern does not see (loop-generated, multi-line titles, AutoRunTriggerServiceSpec's
+   style) are covered by the non-test line multiset (nothing ONLY IN ORIGINAL besides the class header lines) and by the
+   runtime name multiset.
+5. Guards (all green): `npm run check:scala-quality` (self-test + check: "clean (327 soft warning(s))", no inline org.scalatest. FQN),
+   `npm run check:test-temp-dir-hygiene` ("clean"), and, inside the full run, ScalaTestSummaryGuardSpec (8),
+   RouteTestBaseGuardSpec (4), EmbeddedPostgresStartGuardSpec (9), RlsTestRoleGrantsGuardSpec (8), OwnerIdGuardSpec (6): all passed
+   (after-full-persuite.txt). The sbt build's own ScalaTestSummaryGuard/ScalaTestFailureGuard ran on every run (exit 0).
+6. Files over 400 lines in the four packages after the change: 0 (line-counts-after.txt).

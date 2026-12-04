@@ -55,7 +55,7 @@ trait ClaudeClientTestSupport {
     ClaudeApiContentBlock(blockType = "tool_use", text = None, id = Some(id), name = Some(name), input = Some(input))
 
   /** Sequenced `sendTool` responses (one per invocation, in call order) — mirrors
-   *  `DashboardAuthoringServiceSpec`'s `Vector`-of-responses + invocation-counter fake (tasks.md
+   *  `DashboardAuthoringServiceSupport`'s `Vector`-of-responses + invocation-counter fake (tasks.md
    *  4.1). Indexing past the end of the vector throws `IndexOutOfBoundsException`, which doubles as
    *  a hard assertion that a further hop never happens — same "fake throws on the Nth call" fixture
    *  style as HEL-392's bounded self-repair test (tasks.md 4.4). `send`/`stream` are never exercised

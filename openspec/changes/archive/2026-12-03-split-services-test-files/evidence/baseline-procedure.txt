@@ -1,0 +1,23 @@
+HEL-1974 baseline procedure (base db252ac8c, untouched tree, before any file moves)
+
+Scripts: run.sh / analyze.py / canc.sh adapted from the 4b (HEL-1973) scratch scripts.
+Each recorded run (C1):
+  1. every backend/target/**/test-reports dir is moved aside first (run.sh; the listing is the
+     <tag>.reports-before.txt / .reports-moved.txt scratch pair; all runs started with no reports dir
+     present after the first, because each run's reports are copied out and the next run moves them aside);
+  2. `nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false <single quoted command>`;
+  3. the run's XML is copied out; analyze.py cross-checks XML suite/testcase counts against ScalaTest's own
+     "Total number of tests run" / "Suites: completed" / canceled counts in the captured log, and checks the
+     log's sbt project paths are this worktree's own (MISTAKES.md own-worktree check).
+
+Affected set: one `testOnly` with the 14 fully-qualified suite names (a first attempt passed the names as separate
+sbt arguments, which ran a bare `testOnly` = the whole suite in one run; that run was stopped by exact PID and
+discarded; it is not recorded anywhere).
+  result: 14 suites, 374 tests, all succeeded, XML == log (match=YES, projectPaths=own).
+Full: `testFull` in 8 exact-partition shards (HELIO_TEST_SHARD_INDEX=0..7, HELIO_TEST_SHARD_COUNT=8).
+  result: 11,727 testcases in XML (11,722 run + 5 canceled), 0 failed, 0 aborted, every shard match=YES.
+  The XML does not mark ScalaTest-canceled tests skipped, so (name, outcome) comes from XML names plus the
+  "!!! CANCELED !!!" marker lines in the logs (baseline-full-canceled-lines.txt, 5 lines).
+  11,727 names / 11,719 distinct: eight duplicate full names already exist at the base (multiset, not set, is compared).
+Per-shard seconds: baseline-run-times.txt. No known flake failed in any baseline run.
+The full (name, outcome) multiset is 1.4 MB; its sha256 is in baseline-outcomes-sha256.txt (raw copy in scratch).

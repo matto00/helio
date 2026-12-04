@@ -1,0 +1,42 @@
+Name-pinned references (design D7): git grep -nw <original class name> over the WHOLE repo at the base, excluding openspec/changes/archive, this change dir and the weights file; hits inside the split files themselves are the moved code.
+
+backend/src/main/scala/com/helio/domain/steps/UpsertSourceConfig.scala:17: *  `PipelineCreateTransactionalSpec`'s pinned "reject until wired" cases,
+backend/src/main/scala/com/helio/domain/steps/UpsertSourceConfig.scala:25: *  current 400. So `PipelineCreateTransactionalSpec`'s `upsertsource` rejection case is left
+backend/src/main/scala/com/helio/domain/steps/UpsertSourceConfig.scala:54: *  HEL-1101''' — registration, and flipping `PipelineCreateTransactionalSpec`'s pinned rejection,
+backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala:126:   *  — verified by `PipelineRunServiceSpec`'s "does not mutate last_run_status/last_run_at"
+backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala:61:   *  `PipelineRunServiceSpec`'s "does not mutate last_run_status/last_run_at" tests (BOTH the
+backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSpec.scala:2036:   *  `PipelineRunServiceSpec.seedDsWithData`'s pattern. Needed because `newSharedPipeline`'s
+backend/src/test/scala/com/helio/api/routes/pipelines/PipelineCycleRouteStatusSpec.scala:104:   *  `PipelineCycleDetectionServiceSpec.seedWriterPipeline`. Used to construct the OTHER
+backend/src/test/scala/com/helio/api/routes/pipelines/PipelineCycleRouteStatusSpec.scala:220:      // `PipelineCycleDetectionServiceSpec`'s identical `duplicateStep` fixture convention).
+backend/src/test/scala/com/helio/api/routes/pipelines/PipelineCycleRouteStatusSpec.scala:34: *  Unlike `PipelineCycleDetectionServiceSpec`'s "API-level" describe blocks (which call
+backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesSpec.scala:600:    // route-response (parsed-JSON) level -- only `PipelineRunServiceSpec`'s Scala-level asserts
+backend/src/test/scala/com/helio/api/routes/proposals/DashboardAuthoringRoutesSpec.scala:208:      // repair round-trip (already covered by DashboardAuthoringServiceSpec).
+backend/src/test/scala/com/helio/api/routes/proposals/DashboardAuthoringRoutesSpec.scala:54: *  (repair round-trips, empty-workspace, binding rejection) is `DashboardAuthoringServiceSpec`'s
+backend/src/test/scala/com/helio/domain/engine/ExpressionEvaluatorSpec.scala:175:    // `PipelineRunServiceSpec`. This is the production expression from the
+backend/src/test/scala/com/helio/domain/panels/OutputBindingSpecSpec.scala:16: *  `PipelineCreateTransactionalSpec` (task 5.4). */
+backend/src/test/scala/com/helio/domain/steps/PipelineStepRequiredConfigSpec.scala:101:    // lives correctly on `PipelineRunServiceSpec`'s
+backend/src/test/scala/com/helio/domain/steps/PipelineStepRequiredConfigSpec.scala:70:    // PipelineRunServiceSpec). A step shaped exactly like one stored BEFORE
+backend/src/test/scala/com/helio/infrastructure/ai/ClaudeClientTestSupport.scala:58:   *  `DashboardAuthoringServiceSpec`'s `Vector`-of-responses + invocation-counter fake (tasks.md
+backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRepositoryRunTransactionallyRlsSpec.scala:25: *  `PipelineCreateTransactionalSpec` uses -- that `PipelineRepository.runTra
+backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepositoryConcurrencyCapSpec.scala:145:    // `insertGranteeRunIfUnderOwnerCap` instead (PipelineRunEditorPersistenceSp
+backend/src/test/scala/com/helio/services/assistant/AssistantTelemetrySpec.scala:52: *  `AuthoringTelemetrySpec`'s exact `JsonLogCapture`/`Eventually` harness; HTTP-shell wiring depth
+backend/src/test/scala/com/helio/services/assistant/AssistantTelemetrySpec.scala:89:    // Non-RLS harness (mirrors AuthoringTelemetrySpec's own `new DbContext(db, db)`) -- this spec's
+backend/src/test/scala/com/helio/services/auth/BetaAccessServiceSpec.scala:25: *  `InviteCodeRepository`, mirroring `AuthServiceSpec`'s harness, since `BetaAccessService`
+backend/src/test/scala/com/helio/services/auth/UserTierConfigSpec.scala:8: *  defect `AuthServiceSpec`/`GoogleOAuthRoutesSpec` caught: a directly-constructed config (design.md
+backend/src/test/scala/com/helio/services/patchsets/RefinementServiceSpec.scala:181:  //    DashboardAuthoringServiceSpec's own FakeClaudeTransport verbatim. ─────
+backend/src/test/scala/com/helio/services/patchsets/RefinementServiceSpec.scala:55:/** `RefinementService` coverage (HEL-411 tasks.md 5.1) — mirrors `DashboardAuthoringServiceSpec`'s
+backend/src/test/scala/com/helio/services/pipelines/Hel1503EditorRunGapsSpec.scala:36: *  Runs as a NOSUPERUSER NOBYPASSRLS role (shape of `PipelineRunEditorPersistenceSpec`) so RLS applies exactly as
+backend/src/test/scala/com/helio/services/pipelines/PipelineCycleDetectionServiceSpec.scala:36: *  `PipelineCreateTransactionalSpec` already uses for its own "not yet wired" pinned cases, and
+backend/src/test/scala/com/helio/services/pipelines/PipelineRunGuardIntegrationSpec.scala:85:   *  `PipelineRunServiceSpec.seedGrantee`'s raw-SQL insert, parameterized by an ALREADY-EXISTING
+backend/src/test/scala/com/helio/services/pipelines/PipelineRunGuardIntegrationSpec.scala:99:   *  single-root pipeline over it -- mirrors `PipelineRunServiceSpec`'s own `seedDsWithData`/
+backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceAlertBaselineSpec.scala:30: *  deterministic exclusion proof lives in AlertEvaluationServiceSpec. */
+backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSpec.scala:523:    // NOBYPASSRLS proof of the same behaviour is PipelineRunEditorPersistenceSpec.)
+backend/src/test/scala/com/helio/services/pipelines/PipelineSchedulerServiceSpec.scala:17: *  `AlertEvaluationServiceSpec`'s fixture shape), both overlap-guard layers,
+backend/src/test/scala/com/helio/services/proposals/AuthoringTelemetrySpec.scala:262:      // DashboardAuthoringServiceSpec; this test only asserts the terminal kind.
+backend/src/test/scala/com/helio/services/proposals/AuthoringTelemetrySpec.scala:308:      // DashboardAuthoringServiceSpec's identical trigger).
+backend/src/test/scala/com/helio/services/proposals/DashboardAuthoringParsingSpec.scala:8: *  design.md D4) — the seam `DashboardAuthoringServiceSpec`'s canned responses exercise
+backend/src/test/scala/com/helio/services/sources/DataSourceServiceDeniedPipelinesSpec.scala:35: *  `AutoRunTriggerServiceSpec`'s lower-level coverage of the same gates. `deleteRow` is proven to
+frontend/src/features/pipelines/ui/PipelineDetailPage.insertAtPosition.test.tsx:359:  // `PipelineRunServiceSpec.scala`'s `composeTruncationNotice` unit tests.
+helio-mcp/src/runPipelineTruncation.test.ts:62:    // and not coverage of the notice's own wording (that's PipelineRunServiceSpec.scala's job).
+helio-mcp/src/runPipelineTruncation.test.ts:7: * unit tests (`PipelineRunServiceSpec.scala`) are what verify the wording. `guarded`/`jsonResult`
+openspec/specs/pipeline-preview-api/spec.md:53:  cases (verified by `PipelineRunServiceSpec`'s "does not mutate last_run_status/last_run_at"

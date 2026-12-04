@@ -67,7 +67,7 @@ class PipelineStepRequiredConfigSpec extends AnyWordSpec with Matchers {
     // ── HEL-888: a stored compute step with a statically unparseable expression ──
 
     // PROOF (task 3.1, unit-level companion of the full-fixture proof in
-    // PipelineRunServiceSpec). A step shaped exactly like one stored BEFORE
+    // PipelineRunServicePersistedTruncationSpec). A step shaped exactly like one stored BEFORE
     // write-path validation existed (this spec constructs `ComputeStep`
     // directly, bypassing the new `validateRawConfig` gate). Run on
     // unmodified `main`: succeeds, producing a column of nulls — the
@@ -98,7 +98,7 @@ class PipelineStepRequiredConfigSpec extends AnyWordSpec with Matchers {
     // in-memory function return, NOT materialised rows. evaluation-1.md
     // Change Request 1 caught an earlier version of this comment falsely
     // claiming "on MATERIALISED ROWS, not a function return"; that claim now
-    // lives correctly on `PipelineRunServiceSpec`'s
+    // lives correctly on `PipelineRunServicePersistedTruncationSpec`'s
     // "GUARD: a parseable expression over divide-by-zero and null-operand
     // rows persists null for those rows only" test, which runs through the
     // real `service.submit` -> `dataTypeRowRepo.listRows` and is this test's

@@ -178,7 +178,7 @@ class RefinementServiceSpec
     }
 
   // ── Stub Claude transport (zero real network calls) — mirrors
-  //    DashboardAuthoringServiceSpec's own FakeClaudeTransport verbatim. ─────
+  //    DashboardAuthoringServiceSupport's own FakeClaudeTransport verbatim. ─────
 
   private def cannedResponse(text: String): Future[ClaudeApiResponse] =
     Future.successful(ClaudeApiResponse(

@@ -1,0 +1,52 @@
+CI weights refresh (task 3.6, D6/C5): PR #1360, run 47271805013 (head a4e6ce220). All four backend legs green; leg 0 only after one literal rerun
+issued by the orchestrator (attempt 1 failed only in RowCapReadPathsSpec "preview of a source should extract its head of rows inside the permit:
+ACQUIRED, the request, EXTRACT, then RELEASED", a spec this change does not touch).
+
+Method: the four backend-junit-reports-shard-N artifacts (shard 0 = attempt 2's artifact 15812827290, not attempt 1's). The zips also hold reports
+restored from older runs (including restored reports from EARLIER ATTEMPTS OF THIS SAME RUN DAY, e.g. 02:44-02:47 UTC), so freshness is judged per shard
+artifact against that attempt's own job window (UTC, run 47271805013): shards 1-3 = attempt 1, testsuite `timestamp` 05:09:00-05:33:00; shard 0 = attempt 2,
+timestamp >= 05:33:00. That leaves exactly 935 fresh suites (224/236/237/238 per leg), the suite count of the local full run, 2,553 stale reports skipped,
+and a check that each of the 23 suites has EXACTLY ONE fresh report across the four artifacts (0 suites with a count other than 1). (The first version of this
+file filtered only on the run DAY (>= 2026-12-04T00:00:00) and so took stale 02:44-02:47 restored reports for three rows: AlertRuleServiceSpec 3.801 ->
+3.057, AlertEvaluationServiceSpec 3.681 -> 3.023, AuthoringTelemetrySpec 4.052 -> 4.042; recomputed independently from the artifacts, the other 20 rows
+are unchanged.) New row = fresh JUnit time +
+max(1.0, locally measured per-class beforeAll setup, evidence/per-class-setup-times.txt). The 23 rows below are every row the change added or
+re-valued. `# rows refreshed from CI run 47271805013 ...` in the weights file names the run and formula.
+
+Per-row table (first-pass value -> refreshed value):
+alerts.AlertEvaluationServiceSpec                                      first-pass   4.603 ->   3.023  (JUnit   1.923 s + setup 1.1 s, leg 1)
+alerts.AlertRuleServiceSpec                                            first-pass   3.484 ->   3.057  (JUnit   1.457 s + setup 1.6 s, leg 2)
+auth.AuthServiceSpec                                                   first-pass  14.074 ->  10.530  (JUnit   8.730 s + setup 1.8 s, leg 1)
+pipelines.AutoRunTriggerServiceSpec                                    first-pass   3.500 ->   4.440  (JUnit   3.040 s + setup 1.4 s, leg 0)
+pipelines.FireTimeRunConfigGateSpec                                    first-pass   6.116 ->   7.172  (JUnit   5.672 s + setup 1.5 s, leg 0)
+pipelines.PipelineCreateTransactionalLanesAndRootsSpec                 first-pass   2.558 ->   2.700  (JUnit   0.500 s + setup 2.2 s, leg 0)
+pipelines.PipelineCreateTransactionalSpec                              first-pass   2.625 ->   2.879  (JUnit   0.779 s + setup 2.1 s, leg 0)
+pipelines.PipelineCycleDetectionServiceApiSpec                         first-pass   4.150 ->   3.701  (JUnit   1.101 s + setup 2.6 s, leg 2)
+pipelines.PipelineCycleDetectionServiceSpec                            first-pass   4.440 ->   4.226  (JUnit   1.826 s + setup 2.4 s, leg 3)
+pipelines.PipelineRunEditorPersistenceSpec                             first-pass   5.453 ->   5.036  (JUnit   3.136 s + setup 1.9 s, leg 3)
+pipelines.PipelineRunGuardIntegrationSpec                              first-pass   3.636 ->   4.159  (JUnit   2.559 s + setup 1.6 s, leg 1)
+pipelines.PipelineRunServiceAssertionPersistenceSpec                   first-pass   6.312 ->   5.826  (JUnit   2.426 s + setup 3.4 s, leg 1)
+pipelines.PipelineRunServiceLaneAwarePreviewSpec                       first-pass   2.990 ->   3.720  (JUnit   1.920 s + setup 1.8 s, leg 2)
+pipelines.PipelineRunServicePersistedTruncationSpec                    first-pass   5.874 ->   5.079  (JUnit   1.079 s + setup 4.0 s, leg 1)
+pipelines.PipelineRunServicePreviewOutputsSpec                         first-pass   7.189 ->   7.167  (JUnit   2.567 s + setup 4.6 s, leg 2)
+pipelines.PipelineRunServiceSourceExecutionSpec                        first-pass   6.189 ->   5.326  (JUnit   1.026 s + setup 4.3 s, leg 1)
+pipelines.PipelineRunServiceSpec                                       first-pass   4.636 ->   3.473  (JUnit   0.873 s + setup 2.6 s, leg 0)
+pipelines.PipelineRunServiceTerminalOrderingSpec                       first-pass  28.891 ->  29.391  (JUnit  27.691 s + setup 1.7 s, leg 3)
+pipelines.PipelineRunServiceTreeWalkSpec                               first-pass   3.399 ->   3.355  (JUnit   1.855 s + setup 1.5 s, leg 3)
+pipelines.PipelineScheduleServiceSpec                                  first-pass   3.568 ->   3.742  (JUnit   2.242 s + setup 1.5 s, leg 0)
+proposals.AuthoringTelemetrySpec                                       first-pass   4.335 ->   4.042  (JUnit   1.442 s + setup 2.6 s, leg 1)
+proposals.DashboardAuthoringServiceConversationSpec                    first-pass   4.678 ->   5.376  (JUnit   2.176 s + setup 3.2 s, leg 0)
+proposals.DashboardAuthoringServiceSpec                                first-pass   5.526 ->   7.547  (JUnit   4.047 s + setup 3.5 s, leg 0)
+
+Backend legs, "Compile and test" step time against the 560 s acceptance signal (D3/C5; ci-sbt deadline 660 s):
+  backend (1)  304 s   OK
+  backend (2)  430 s   OK
+  backend (3)  460 s   OK
+  backend (0)  attempt 1: 530 s (failed on the unrelated RowCapReadPathsSpec, within 560 s anyway); attempt 2: 460 s (job 144845526953)   OK
+All four legs are at or under 560 s; the slowest successful leg is 460 s (100 s of headroom, against 21 s in 4b's worst leg).
+
+HEL-1936 note: this change takes the services packages from 14 suites to 23 (nine extra EmbeddedPostgres starts, each priced at its measured
+per-class setup, 1.0-4.6 s) while the totals stay within the legs above; the weights file now carries those setup costs, so the LPT
+sharding no longer treats the split specs as cheap. The measured JUnit time of the PipelineRunServiceSpec family fell from its first-pass
+estimate (36.6 s summed) to 33.9 s summed over the seven suites; the original single row was 15.3 s, i.e. the added per-class setup is the real
+extra cost of this split (about 19 s of aggregate CPU spread over four legs).

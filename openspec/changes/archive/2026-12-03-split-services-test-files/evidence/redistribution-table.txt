@@ -1,0 +1,42 @@
+Redistribution of tests from each replaced suite to its new suites (counts are JUnit testcases from the full sharded runs)
+
+com.helio.services.pipelines.PipelineRunGuardIntegrationSpec: 11 tests -> 11 tests in 1 suite(s)
+      11  com.helio.services.pipelines.PipelineRunGuardIntegrationSpec
+com.helio.services.alerts.AlertRuleServiceSpec: 19 tests -> 19 tests in 1 suite(s)
+      19  com.helio.services.alerts.AlertRuleServiceSpec
+com.helio.services.auth.AuthServiceSpec: 32 tests -> 32 tests in 1 suite(s)
+      32  com.helio.services.auth.AuthServiceSpec
+com.helio.services.pipelines.PipelineScheduleServiceSpec: 28 tests -> 28 tests in 1 suite(s)
+      28  com.helio.services.pipelines.PipelineScheduleServiceSpec
+com.helio.services.pipelines.FireTimeRunConfigGateSpec: 10 tests -> 10 tests in 1 suite(s)
+      10  com.helio.services.pipelines.FireTimeRunConfigGateSpec
+com.helio.services.alerts.AlertEvaluationServiceSpec: 34 tests -> 34 tests in 1 suite(s)
+      34  com.helio.services.alerts.AlertEvaluationServiceSpec
+com.helio.services.pipelines.AutoRunTriggerServiceSpec: 21 tests -> 21 tests in 1 suite(s)
+      21  com.helio.services.pipelines.AutoRunTriggerServiceSpec
+com.helio.services.pipelines.PipelineRunEditorPersistenceSpec: 23 tests -> 23 tests in 1 suite(s)
+      23  com.helio.services.pipelines.PipelineRunEditorPersistenceSpec
+com.helio.services.proposals.AuthoringTelemetrySpec: 13 tests -> 13 tests in 1 suite(s)
+      13  com.helio.services.proposals.AuthoringTelemetrySpec
+com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec: 10 tests -> 10 tests in 1 suite(s)
+      10  com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec
+com.helio.services.pipelines.PipelineCreateTransactionalSpec: 25 tests -> 25 tests in 2 suite(s)
+      14  com.helio.services.pipelines.PipelineCreateTransactionalSpec
+      11  com.helio.services.pipelines.PipelineCreateTransactionalLanesAndRootsSpec
+com.helio.services.pipelines.PipelineCycleDetectionServiceSpec: 25 tests -> 25 tests in 2 suite(s)
+      14  com.helio.services.pipelines.PipelineCycleDetectionServiceSpec
+      11  com.helio.services.pipelines.PipelineCycleDetectionServiceApiSpec
+com.helio.services.proposals.DashboardAuthoringServiceSpec: 30 tests -> 30 tests in 2 suite(s)
+      17  com.helio.services.proposals.DashboardAuthoringServiceSpec
+      13  com.helio.services.proposals.DashboardAuthoringServiceConversationSpec
+com.helio.services.pipelines.PipelineRunServiceSpec: 93 tests -> 93 tests in 7 suite(s)
+      13  com.helio.services.pipelines.PipelineRunServiceSpec
+      19  com.helio.services.pipelines.PipelineRunServiceAssertionPersistenceSpec
+      17  com.helio.services.pipelines.PipelineRunServicePreviewOutputsSpec
+      12  com.helio.services.pipelines.PipelineRunServiceSourceExecutionSpec
+      12  com.helio.services.pipelines.PipelineRunServicePersistedTruncationSpec
+      12  com.helio.services.pipelines.PipelineRunServiceTreeWalkSpec
+       8  com.helio.services.pipelines.PipelineRunServiceLaneAwarePreviewSpec
+
+Fourteen-file set: 374 tests before, 374 after; suites over the whole run 926 -> 935.
+Suites whose count differs and are not in the table above: 0 []
