@@ -44,4 +44,4 @@
 
 - [x] 4.1 Merge origin/main (D9), then after the PR's (draft) CI is green: refresh EVERY touched weights row from that run (C5); commit `evidence/ci-weights-refresh.txt` with per-row JUnit value, report timestamp, shard/attempt and setup term
 - [x] 4.2 Record the four backend legs' "Compile and test" times from the final head's run against 660 s / 560 s, and the HEL-1936 note
-- [ ] 4.3 Re-derive every PR-body number and head-dependent evidence file (including `over-400-final.txt`) from the final head (C8)
+- [x] 4.3 Re-derive every PR-body number and head-dependent evidence file (including `over-400-final.txt`) from the final head (C8) (orchestrator at Delivery: leg times in the PR body from the final head's CI run after the archive commit; `evidence/ci-leg-times.txt` records the weights run 47403093842 it names; line counts and the whole-tree over-400 list re-derived from the final head)
