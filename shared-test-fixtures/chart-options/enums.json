@@ -1,0 +1,4 @@
+{
+  "bar.orientation": ["vertical", "horizontal"],
+  "bar.stacking": ["none", "stacked", "normalized"]
+}
