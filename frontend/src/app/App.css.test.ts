@@ -1,8 +1,9 @@
-import fs from "fs";
 import path from "path";
 
+import { readCssWithImports } from "../test/readCssWithImports";
+
 const CSS_PATH = path.join(__dirname, "App.css");
-const css = fs.readFileSync(CSS_PATH, "utf-8");
+const css = readCssWithImports(CSS_PATH);
 
 /** Extracts the full body of the first `@media` at-rule whose prelude contains
  *  `preludeSubstring`, brace-matching so nested rule blocks are included. */

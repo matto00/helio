@@ -1,0 +1,7 @@
+# D6f(3): production build CSS at base vs head (hash-stripped names and content, per-file sha256 + length)
+base: evidence/css-assets-base.txt + css-build-base.txt (built at 8774fe15e before any edit)
+head: `npm --prefix frontend run build` exit 0 at the stylesheet commit, digested with the same css-digest.mjs
+result: 12 css files, per-file sha256 and length IDENTICAL to base (diff of the digest files empty): DIGEST_IDENTICAL
+(app.css 310152 bytes with hash, 310150 stripped, unchanged; no CSS asset added or removed)
+full jest at the stylesheet commit: 1063 suites / 11350 tests passed; title compare vs base: only declared differences
+  + 4 MobileNavSheet StrictMode titles (task 2.3), + reduced-motion guard title rename (-1 theme.css, +2 theme.appearance.css / theme.base.css)

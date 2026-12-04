@@ -6,12 +6,13 @@ import {
   findMediaBlock,
   findRuleBody,
 } from "../../../../shared/ui/tapTargetTestUtils";
+import { readCssWithImports } from "../../../../test/readCssWithImports";
 
 // jsdom evaluates no media queries or layout, so the touch floor and the focus ring offset are guarded on the
 // stylesheet source, as `PanelDetailModal.css.test.ts` does.
 const css = fs.readFileSync(path.join(__dirname, "DashboardTabBar.css"), "utf-8");
 
-const themeCss = fs.readFileSync(path.join(__dirname, "../../../../theme/theme.css"), "utf-8");
+const themeCss = readCssWithImports(path.join(__dirname, "../../../../theme/theme.css"));
 
 /** A length written as `Npx`, `Nrem` or `var(--token)`, resolved against the first `--token: Npx;` in theme.css. */
 function px(value: string): number {

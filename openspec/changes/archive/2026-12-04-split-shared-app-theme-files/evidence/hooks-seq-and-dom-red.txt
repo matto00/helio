@@ -1,0 +1,27 @@
+D6(e2) hook-call sequence, base 8774fe15e vs head d6e5b286a (scratch hooks-seq.mjs: ordered use*( calls of the component file,
+comments and imports stripped; at head each K2 hook call is expanded into the body's own sequence; K3 contributes none).
+
+App.tsx (head App.tsx + useAppShellLifecycle.ts)            base calls 31, head (expanded) 31: SEQUENCE IDENTICAL
+  useAppDispatch useAppSelector useTheme useContextListLayout useIsPhoneShell useState useState useState useState useLocation
+  useAppSelector useState useAppSelector useAppSelector useAppSelector useEffect usePickerSelection useSaveStateRegistry
+  useEffect useEffect useEffect useAppSelector useEffect useAppSelector useAppDispatch useAppSelector useLocation useRef
+  useEffect useShareDialog useState
+MobileNavSheet.tsx (head + useMobileNavSheetCreateSession.ts) base calls 14, head (expanded) 14: SEQUENCE IDENTICAL
+  useOverlay useState useRef useRef useRef useRef useRef useState useEffect useEffect useEffect useEffect useEffect useEffect
+DataGrid.tsx (head + useDataGridFiltering.ts + useDataGridLayout.ts) base calls 32, head (expanded) 32: SEQUENCE IDENTICAL
+  useMemo useMemo useState useRef useRef useCallback useCallback useCallback useCallback useScrollEdges useRef useState
+  useLayoutEffect useCallback useLayoutEffect useEffect useState useRef useRef useEffect useMemo useState useRef
+  useLayoutEffect useVirtualRows useCallback useCallback useRef useEffect useCallback useCallback useCallback
+SidebarItemList.tsx (K1 only, no hook moved)                base calls 9, head 9: SEQUENCE IDENTICAL
+  useState x7 useRef useEffect
+(The DataGridHead/DataGridBody K3 files contain no hook call, per strictmode-audit.txt.)
+
+D6(e3) DOM probe RED ARM (task 2.4). Scratch detached checkout of head (git worktree add --detach, removed afterwards), probe
+setup domCapture.ts registered after jest.setup.ts (same jest.dom.config.cjs as the committed comparisons), files
+DataGrid.test.tsx + DataGrid.pinning.test.tsx (41 tests, 41 captures each run):
+  clean head                         : 41 captures, 41 passed tests
+  one class name changed in the K3 DataGridHead <tr> (className="ui-data-grid__header-row" -> "ui-data-grid__header-row-MUT"):
+                                       41 captures, 41 passed tests (the mutation breaks no test), probe compare: 36 of 41
+                                       captures DIFFER (the other 5 render no grid header).
+  => the DOM probe detects a K3 class-name change that the jest suite itself does not. Mutation reverted; scratch checkout
+     removed.

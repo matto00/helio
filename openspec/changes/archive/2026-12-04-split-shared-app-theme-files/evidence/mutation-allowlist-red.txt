@@ -1,0 +1,28 @@
+FAIL src/shared/session/sessionResetGuard.test.ts
+  ● static half › every module-level mutable identifier is registered or allowlisted with a reason
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "shared/ui/panelFit.ts#safeAreaProbe",
+    + ]
+
+      131 |       }
+      132 |     }
+    > 133 |     expect(unaccounted).toEqual([]);
+          |                         ^
+      134 |   });
+      135 |
+      136 |   test("every allowlist entry names a reason and a real declaration", () => {
+
+      at Object.<anonymous> (src/shared/session/sessionResetGuard.test.ts:133:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        4.098 s
+Ran all test suites matching src/shared/session/sessionResetGuard.test.ts.

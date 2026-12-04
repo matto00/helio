@@ -1,0 +1,18 @@
+# D6(b) declaration-level parity (scratch parity3d.cjs, adapted from 3c's parity-d4a.cjs: helper detection widened to shared|app|theme/test/, per-original base). Run on the head commit's files against split-map.txt.
+# Base per original: 8774fe15e for 7 files; 9c5736bc0 (the stylesheet commit, where its 12 R1 substitutions and the elevation pin repoints landed; see r1-substitutions.txt) for DataGrid.test.tsx, focusRingTokenGuard.css.test.ts, tokenContrastGuard.css.test.ts and elevationTokenGuard.css.test.ts.
+OK   frontend/src/theme/focusRingTokenGuard.css.test.ts base-leaves=57 expect=32/32 parts=4 helpers=1
+OK   frontend/src/theme/appearance.test.ts base-leaves=40 expect=52/52 parts=2 helpers=1
+OK   frontend/src/theme/tokenContrastGuard.css.test.ts base-leaves=37 expect=18/18 parts=2 helpers=1
+OK   frontend/src/theme/elevationTokenGuard.css.test.ts base-leaves=23 expect=8/8 parts=1 helpers=1
+OK   frontend/src/shared/ui/DataGrid.test.tsx base-leaves=153 expect=237/237 parts=7 helpers=0
+OK   frontend/src/shared/chrome/MobileNavSheet.test.tsx base-leaves=34 expect=52/52 parts=2 helpers=1
+OK   frontend/src/shared/chrome/SidebarItemList.test.tsx base-leaves=26 expect=41/41 parts=2 helpers=1
+OK   frontend/src/shared/ui/Modal.test.tsx base-leaves=34 expect=47/47 parts=2 helpers=1
+OK   frontend/src/app/App.test.tsx base-leaves=64 expect=78/78 parts=5 helpers=2
+OK   frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx base-leaves=54 expect=96/96 parts=3 helpers=2
+OK   frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx base-leaves=44 expect=62/62 parts=2 helpers=2
+PARITY GREEN
+# Title multiset per original (scratch compare-titles3d.mjs over a full `jest --ci --json` at head vs the base run at 8774fe15e), each EQUAL:
+EQUAL app/App.test.tsx base=36 head=36 | DashboardMetaRow.test.tsx 44/44 | DashboardRefreshLine.test.tsx 28/28 | MobileNavSheet.test.tsx 28/28 | SidebarItemList.test.tsx 23/23 | DataGrid.test.tsx 121/121 | Modal.test.tsx 27/27 | appearance.test.ts 46/46 | elevationTokenGuard.css.test.ts 5/5 | focusRingTokenGuard.css.test.ts 19/19 | tokenContrastGuard.css.test.ts 11/11
+Whole run: base suites=1062 tests=11345 passed=11345; head suites=1084 tests=11350 passed=11350. The only differences in the full title multiset are the declared ones: +4 titles of the new MobileNavSheet.strictMode.test.tsx (source commit 422c99c9f) and, from the stylesheet commit, reduced-motion scope guard "theme/theme.css ..." replaced by "theme/theme.appearance.css ..." and "theme/theme.base.css ..." (one title removed, two added = the +1).
+Cross-describe leakage: none found (every part passes in isolation); no describe was regrouped.

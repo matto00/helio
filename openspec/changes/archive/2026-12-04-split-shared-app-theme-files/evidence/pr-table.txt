@@ -1,0 +1,25 @@
+file | before | after (original path) | parts (each at or under 400; helpers/new modules)
+---- | ------ | ---------------------- | -----
+shared/ui/DataGrid.test.tsx | 2078 | 320 | DataGrid.filterAutoCollapse.test.tsx 330, DataGrid.filterRow.test.tsx 295, DataGrid.pinning.test.tsx 324, DataGrid.scrollShadow.test.tsx 289, DataGrid.viewportWidth.test.tsx 324, DataGrid.virtualization.test.tsx 302
+app/App.test.tsx | 1406 | 394 | App.navigation.test.tsx 382, App.phoneSheet.test.tsx 308, App.shellCreate.test.tsx 397, App.strictMode.test.tsx 161, AppFixtures.tsx 138, AppMockFactories.tsx 113
+shared/ui/DataGrid.tsx | 1303 | 348 | DataGridBody.tsx 146, DataGridHead.tsx 268, dataGridConstants.ts 180, dataGridHelpers.ts 77, dataGridTypes.ts 138, useDataGridFiltering.ts 307, useDataGridLayout.ts 203
+theme/focusRingTokenGuard.css.test.ts | 863 | 214 | focusRingTokenGuard.css.borderBoxShadow.test.ts 118, focusRingTokenGuard.css.focusRingToken.test.ts 130, focusRingTokenGuard.css.mutationArms.test.ts 198, focusRingTokenGuardCssFixtures.ts 262
+shared/ui/DataGrid.css | 853 | 3 | DataGrid.cells.css 233, DataGrid.chrome.css 352, DataGrid.frame.css 266
+theme/theme.css | 741 | 6 | theme.appearance.css 83, theme.base.css 174, theme.colors.css 164, theme.faces.css 79, theme.root.css 178, theme.utilities.css 58
+theme/appearance.ts | 671 | 305 | appearanceAccent.ts 232, appearanceColor.ts 58, appearanceFocusRing.ts 110
+app/App.css | 618 | 3 | App.layout.css 59, App.mobile.css 264, App.shell.css 293
+app/dashboardMeta/DashboardMetaRow.test.tsx | 543 | 191 | DashboardMetaRow.editMode.test.tsx 272, DashboardMetaRow.narrowWidth.test.tsx 174, DashboardMetaRowFixtures.tsx 37, DashboardMetaRowMockFactories.tsx 12
+shared/chrome/MobileNavSheet.test.tsx | 532 | 303 | MobileNavSheet.createAction.test.tsx 339, MobileNavSheetFixtures.tsx 18
+shared/chrome/SidebarItemList.tsx | 519 | 396 | sidebarItemListText.tsx 29, sidebarItemListTypes.ts 104
+app/App.tsx | 469 | 384 | useAppShellLifecycle.ts 128
+theme/elevationTokenGuard.css.test.ts | 467 | 244 | elevationTokenGuardCssFixtures.ts 227
+shared/chrome/MobileNavSheet.tsx | 465 | 339 | mobileNavSheetParts.tsx 31, mobileNavSheetTypes.ts 38, useMobileNavSheetCreateSession.ts 88
+shared/session/sessionModuleStateAllowlist.ts | 449 | 13 | sessionModuleStateAllowlistApp.ts 123, sessionModuleStateAllowlistRest.ts 324
+shared/chrome/SidebarItemList.test.tsx | 446 | 234 | SidebarItemList.emptyCta.test.tsx 210, SidebarItemListFixtures.tsx 4
+app/dashboardMeta/DashboardRefreshLine.test.tsx | 440 | 266 | DashboardRefreshLine.refreshButton.test.tsx 181, DashboardRefreshLineFixtures.tsx 21, DashboardRefreshLineMockFactories.tsx 11
+shared/ui/Modal.test.tsx | 428 | 266 | ModalFixtures.tsx 16, Modal.focus.test.tsx 163
+theme/tokenContrastGuard.css.test.ts | 415 | 192 | tokenContrastGuardCssFixtures.ts 138, tokenContrastGuard.css.crossIntent.test.ts 144
+theme/appearance.test.ts | 407 | 234 | appearance.accentText.test.ts 146, appearanceFixtures.ts 28
+
+files in scope: 20
+test helper modules: app/test/AppFixtures.tsx 138, app/test/AppMockFactories.tsx 113, app/test/DashboardMetaRowFixtures.tsx 37, app/test/DashboardMetaRowMockFactories.tsx 12, app/test/DashboardRefreshLineFixtures.tsx 21, app/test/DashboardRefreshLineMockFactories.tsx 11, shared/test/MobileNavSheetFixtures.tsx 18, shared/test/ModalFixtures.tsx 16, shared/test/SidebarItemListFixtures.tsx 4, theme/test/appearanceFixtures.ts 28, theme/test/elevationTokenGuardCssFixtures.ts 227, theme/test/focusRingTokenGuardCssFixtures.ts 262, theme/test/tokenContrastGuardCssFixtures.ts 138

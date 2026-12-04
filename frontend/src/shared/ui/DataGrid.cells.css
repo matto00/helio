@@ -1,0 +1,233 @@
+/* ── Column pin toggle (full variant only, HEL-465, design.md Decision 3) ──
+   CORRECTED (evaluation-1.md CR1): routed through the shared `IconButton`
+   primitive (DESIGN.md §5) rather than a hand-rolled `<button>`.
+   CORRECTED AGAIN (skeptic-final-3, BLOCKING, last round): this control used
+   to be plain INLINE flow content after the header label, which is exactly
+   the shape `.ui-data-grid__table thead th`'s `white-space: nowrap;
+   overflow: hidden; text-overflow: ellipsis` (required for `table-layout:
+   fixed`, HEL-253) actively works against — on any column whose header
+   text is long enough to ellipsize, inline layout pushed this control past
+   the cell's own right edge, where it was silently clipped away: reproduced
+   live on a real 82-column table, 23/61 header cells (38%) had the button's
+   box entirely outside the cell, unclickable (`elementFromPoint` at its
+   center resolved to a NEIGHBORING cell), and still keyboard-focusable with
+   an invisible ring since the whole control was clipped.
+
+   `.ui-data-grid__resize-handle` (HEL-253, below) already solves exactly
+   this problem for a different trailing-edge control in the same `<th>` —
+   `position: absolute` escapes the inline flow (and its interaction with
+   `overflow: hidden`/`text-overflow: ellipsis`) entirely, so its position
+   is independent of how much of the header text got truncated. This
+   control reuses that same approach rather than inventing a new one:
+   `position: absolute`, vertically centered (`top: 50%; transform:
+   translateY(-50%)`, not `top: 0; bottom: 0` — this control has a FIXED
+   24px height from `.ui-icon-btn--xs`, which `top`/`bottom` both set to 0
+   would either stretch or over-constrain depending on the box model rather
+   than reliably center it), offset far enough from the `<th>`'s own right
+   edge (`right: var(--space-6)`, 24px) to clear the resize handle's own
+   4px-beyond-the-edge hit area with room to spare — the two controls'
+   click targets never overlap. `.ui-data-grid__table thead th` is already
+   `position: sticky` (a valid containing block for an absolutely
+   positioned descendant, exactly like `.ui-data-grid__resize-handle`
+   already relies on), so no extra `position: relative` is needed here
+   either. The selector is scoped to `.ui-data-grid__table thead th` (not
+   just the bare class) for specificity robustness against `IconButton.css`
+   — both stylesheets set `.ui-icon-btn--xs`-level properties and this rule
+   must win regardless of either file's import order. */
+.ui-data-grid__table thead th .ui-data-grid__pin-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: var(--space-6);
+  transform: translateY(-50%);
+}
+
+/* `--app-accent-text` (HEL-1048), not `--app-accent` — the accent-as-TEXT
+   colour needs the 4.5:1 text-contrast-obligated derived token, not the raw
+   accent (accentTextClosureGuard.css.test.ts). Matches
+   `.ui-data-grid__filter-toggle-btn--active` above, same reasoning. */
+.ui-data-grid__pin-toggle-btn[aria-pressed="true"] {
+  color: var(--app-accent-text);
+}
+
+/* ── Column resize handle (full variant only, HEL-253) ── */
+
+.ui-data-grid__resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--space-2);
+  transform: translateX(50%);
+  cursor: col-resize;
+  /* HEL-1692: `pan-y`, not `none`. Resize is mouse-only (`onMouseDown`, DataGrid.tsx; no touch/pointer resize path),
+     so `touch-action: none` could only ever block panning, never enable a touch resize. A reported "drag from the
+     handle does not scroll the page" did NOT reproduce in Chromium (cycle-1 probe; see the e2e spec header and the PR
+     body); iOS WebKit is untested, so this is a defensive guard: no part of a Table header restricts vertical panning. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ui-data-grid__resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: transparent;
+  transition: background var(--app-transition);
+}
+
+.ui-data-grid__resize-handle:active::after {
+  background: var(--app-border-strong);
+}
+
+@media (hover: hover) {
+  .ui-data-grid__resize-handle:hover::after {
+    background: var(--app-border-strong);
+  }
+}
+
+/* Keyboard-focus state for the arrow-key nudge (DataGrid.tsx
+   `handleResizeKeyDown`) — matches the app's standard focus-ring token
+   (DESIGN.md §8). */
+.ui-data-grid__resize-handle:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+.ui-data-grid__table tbody td {
+  border-bottom: 1px solid var(--app-border-subtle);
+  color: var(--app-text);
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-data-grid__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* HEL-458 design D6 — applied to the true last DATA row instead of relying
+   on `:last-child` whenever a nonzero trailing spacer `<tr>` is present (the
+   spacer becomes `:last-child` in that case), so windowed and unwindowed
+   renderings stay equivalent. */
+.ui-data-grid__table tbody tr.ui-data-grid__row--no-border td {
+  border-bottom: none;
+}
+
+/* HEL-458 design D6 — a spacer `<td>` must render at EXACTLY the requested
+   height. `tbody td`'s own padding/border/max-width (above) would otherwise
+   add to it, so `scrollHeight` would disagree with `rowCount * rowHeight`
+   and the scrollbar would drift as the mounted window slides. */
+.ui-data-grid__row-spacer-cell {
+  padding: 0;
+  border: none;
+  max-width: none;
+}
+
+.ui-data-grid--condensed .ui-data-grid__table th,
+.ui-data-grid--condensed .ui-data-grid__table td {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.ui-data-grid--normal .ui-data-grid__table th,
+.ui-data-grid--normal .ui-data-grid__table td {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.ui-data-grid--spacious .ui-data-grid__table th,
+.ui-data-grid--spacious .ui-data-grid__table td {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+}
+
+/* HEL-465 skeptic-final-4 CR1 (BLOCKING, last round) — the missing half of
+   the round-3/round-4 pin-toggle fix: round 4 gave the toggle `position:
+   absolute` so a truncating header no longer pushes it out of the cell
+   (design.md Decision 3), but never reserved the SPACE it now occupies,
+   so the header LABEL's own text (inside `.sortable-th__btn`, which the
+   `<th>`'s `text-overflow: ellipsis` never reaches — only the `<th>`'s
+   OWN direct text content would be) kept rendering full-width and painting
+   underneath the icon on any column whose label is long enough — measured
+   live: 8/73 header cells bare, 28/75 once several columns are pinned (the
+   feature's own normal, not-a-corner-case state). `padding-right` shrinks
+   the `<th>`'s available content width so the header content's own clip
+   boundary (`.ui-data-grid__table thead th`'s `overflow: hidden`) sits
+   BEFORE the icon's position, not underneath/past it — `.sortable-th__btn`
+   (`SortableTh.css`) has no ellipsis affordance of its own today (the
+   `<th>`'s `text-overflow: ellipsis` only reaches a DIRECT text child,
+   which a sortable column's wrapping `<button>` is not; that pre-existing
+   gap is unrelated to this ticket and not fixed here), so the label still
+   hard-clips rather than ellipsizing — this fix only relocates WHERE the
+   clip happens, from "under the icon" (wrong: icon reads as floating over
+   live text) to "before the icon" (correct: the icon never overlaps
+   visible content). Sized to clear exactly what the toggle now occupies:
+   its
+   `right: var(--space-6)` offset (DataGrid.css, below) plus its own 24px
+   width (`IconButton` `size="xs"`) = `var(--space-9)` (48px) — ADDED on
+   top of each density's own existing right padding (not replacing it), so
+   the reservation is additive across every density tier rather than
+   hardcoding one density's base value. Scoped to
+   `.ui-data-grid__th--pin-reserve` (DataGrid.tsx: applied whenever the pin
+   toggle actually renders in this `<th>` — `pinnable && onPinToggle`, the
+   exact same condition gating the toggle itself) so a `DataGrid` consumer
+   that never wires up `onPinToggle` never loses header width to a control
+   that isn't there. */
+.ui-data-grid--condensed .ui-data-grid__table thead th.ui-data-grid__th--pin-reserve {
+  padding-right: calc(var(--space-2) + var(--space-9));
+}
+
+.ui-data-grid--normal .ui-data-grid__table thead th.ui-data-grid__th--pin-reserve {
+  padding-right: calc(var(--space-3) + var(--space-9));
+}
+
+.ui-data-grid--spacious .ui-data-grid__table thead th.ui-data-grid__th--pin-reserve {
+  padding-right: calc(var(--space-4) + var(--space-9));
+}
+
+/* HEL-1065 (design.md D1/D2/D7) — the `padding-right` reservation above
+   only shrinks the `<th>`'s available content width; it creates no clip
+   boundary of its own, so a truncating header label (rendered inside
+   `.sortable-th__btn`, an `inline-flex` that does not fill the cell) kept
+   painting full-width underneath the pin-toggle icon. `text-overflow:
+   ellipsis` has to sit on the element whose own inline text overflows —
+   the label `<span class="sortable-th__label">`, not the flex container
+   around it — and relies entirely on the `<th>`'s existing padding-right
+   reservation above for the icon's own space (deliberately no
+   `calc(100% - var(--space-9))` here, which would double-reserve that
+   48px). `min-width: 0` on both the button and the label is required so
+   their shrink-to-fit/inline sizing can actually shrink below their
+   content's natural width against the `<th>`'s constrained space; without
+   it neither `max-width: 100%` nor `text-overflow: ellipsis` has any
+   effect. Scoped identically to the padding-right rules above (only a
+   `DataGrid` header that actually renders the pin toggle in this `<th>`),
+   so `SortableTable.tsx`'s own `SortableTh` usage — which never carries
+   `.ui-data-grid__th--pin-reserve` — is unaffected. */
+.ui-data-grid__table thead th.ui-data-grid__th--pin-reserve .sortable-th__btn {
+  /* Probe-confirmed correction to design.md D1: `min-width: 0` alone left
+     the button's own shrink-to-fit `inline-flex` sizing unconstrained — a
+     shrink-to-fit box's width is computed from its content's own
+     min-content size when nothing bounds it, and the label's
+     `white-space: nowrap` makes its min-content equal to its full
+     (unclamped) text width, so the button (and therefore the label inside
+     it) never actually shrank; rendered geometry measured the label's box
+     at its full, un-truncated width regardless of `overflow`/`text-
+     overflow`. `width: 100%` gives the button a DEFINITE width (its
+     containing block, the `<th>`, already has one via `table-layout:
+     fixed`), which is what lets its flex child below actually flex-shrink
+     to fit. */
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-data-grid__table thead th.ui-data-grid__th--pin-reserve .sortable-th__label {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

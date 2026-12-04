@@ -1,0 +1,21 @@
+Rendered-DOM identity, source group (D6e3 / D6e4i). File set: dom-files-base.txt (429 files, 3654 captures, from
+`jest --findRelatedTests` over DataGrid.tsx, SidebarItemList.tsx, App.tsx, MobileNavSheet.tsx). Capture = document.body.innerHTML
+before RTL cleanup, useId and root path normalised. Setup registered after jest.setup.ts; captures non-empty (3019 of the
+compared set have non-empty HTML; at least one from each component's own tests).
+
+Plain run (no StrictMode): base twice (14 nondeterministic captures excluded), head twice.
+  head run 1: compared 3640, non-empty 3019, differing 10, missing 0, extra 0
+  head run 2: compared 3640, differing 12 (a different set of PipelineDetailPage tests: nondeterministic in head-vs-head too)
+  Recurring differences are exactly two tests whose captured HTML contains a React console-error stack with source
+  positions: "App phone section sheet on /sources navigates to the chosen source's detail route" and "AuthShell rail ... keeps the
+  Assistant's conversation list" (and, intermittently, "App renders no theme-toggle button"). Both reproduce with only the
+  `App.tsx:57:34` vs `App.tsx:60:34` / `App.tsx:318:34` vs `App.tsx:403:34` stack line numbers differing (diffed HTML,
+  scratch h-q-*/h-r-*), i.e. the line numbers of AppShell/App in App.tsx moved because K2 shortened the file.
+  All other recurring differences are PipelineDetailPage/PanelCard tests nondeterministic between identical runs.
+
+StrictMode run (RTL configure({ reactStrictMode: true })): base twice (28 nondeterministic), head once.
+  base: 113 failed tests (pre-existing render-count assertions), head: the SAME 113 (strictmode-base-failures.txt vs
+  strictmode-head-failures.txt identical, `diff` empty). Remaining differing captures: the same two stack-line-number cases plus
+  nondeterministic PipelineDetailPage/PanelCard captures.
+
+Red arm for the DOM probe (class name change inside a K3) was not run in this round (listed in the final report as open).

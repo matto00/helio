@@ -1,0 +1,19 @@
+# parity3d.cjs red arms 1-5 and 6i-6iii on scratch mutations in a detached checkout of the head commit (.concertino/scratch/HEL-1968/arms-wt, restored after each arm, baseline and final run PARITY GREEN). Script: scratch red-arms.mjs.
+# baseline: PARITY GREEN
+ARM 1 drop an expect( line in a part (theme/appearance.accentText.test.ts) -> PARITY RED (3)
+    FAIL theme/appearance.test.ts: leaf count base=1 head=0 (the it "returns null for an unparseable hex ..." now empty); extra head leaf x1; expect( count base=52 head=51
+ARM 2 delete a delegating jest.mock from one part (app/App.navigation.test.tsx: outputService) -> PARITY RED (1)
+    FAIL app/App.navigation.test.tsx [file]: missing jest leaf: jest.mock("../features/pipelines/services/outputService", ...
+ARM 3 delete the re-opened describe beforeEach in a part (app/App.phoneSheet.test.tsx) -> PARITY RED (1)
+    FAIL app/App.phoneSheet.test.tsx [ >> describe("App")]: missing hook leaf: beforeEach(() => { window.localStorage.clear(); ...
+ARM 4 delete a needed declaration from a fixtures helper (app/test/AppFixtures.tsx: defaultPanelAppearance) -> PARITY RED (1)
+    FAIL app/App.test.tsx: leaf count base=1 head=0: const defaultPanelAppearance = {background:"transparent",color:"inherit",transparency:0}
+ARM 5 delete the file-level beforeEach in shared/ui/Modal.focus.test.tsx -> PARITY RED (1)
+    FAIL shared/ui/Modal.focus.test.tsx [file]: missing hook leaf: beforeEach(() => { // jsdom does not implement showModal/close natively; stub them. ...
+ARM 6i add a statement before a helper factory return (app/test/AppMockFactories.tsx, connectorEntityServiceMock) -> PARITY RED (18)
+    FAIL app/App.test.tsx: D4a check (c: zero parameters and a single return statement) fired for jest.mock("../features/connectors/services/connectorEntityService", ...  (and the same in each of the other parts)
+ARM 6ii change the delegating arrow body in a part (app/App.phoneSheet.test.tsx: connectorService wrapped in ({ ... })) -> PARITY RED (3)
+    FAIL app/App.phoneSheet.test.tsx [file]: setup leaf out of order or absent in base / missing jest leaf: jest.mock("../features/sources/services/connectorService", ...
+ARM 6iii change a returned key in a helper factory (app/test/AppMockFactories.tsx: listOutputs -> listOutputsX) -> PARITY RED (18)
+    FAIL app/App.test.tsx: D4a check (c: returned expression equals the base factory's returned expression) fired for jest.mock("../features/pipelines/services/outputService", ... (and every other part)
+# restored: PARITY GREEN

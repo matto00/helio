@@ -2,10 +2,11 @@ import fs from "fs";
 import path from "path";
 
 import { COMPACT_GRID_GUTTER_PX, GRID_GUTTER_PX } from "../features/panels/ui/grid/panelGridConfig";
+import { readCssWithImports } from "../test/readCssWithImports";
 
 // HEL-1572. jsdom loads no theme.css, so these are static assertions on the source: the density / type-style /
 // motion token sets the root attributes switch between, and the TS <-> CSS sync of the grid gutters.
-const css = fs.readFileSync(path.join(__dirname, "theme.css"), "utf-8");
+const css = readCssWithImports(path.join(__dirname, "theme.css"));
 
 /** The declaration body of the first rule whose selector (list) is exactly `selector`. */
 function rule(selector: string, from = 0): string {
