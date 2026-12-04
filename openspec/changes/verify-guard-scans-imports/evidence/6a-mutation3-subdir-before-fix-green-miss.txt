@@ -1,0 +1,25 @@
+# 6a Mutation 3 BEFORE the fix (HEAD 3b51963dd): scripts/verifyparts/writer.ts with name: "create_dashboard" imported by verify.ts; guard stays green (the miss)
+PASS helio-mcp/scripts/verifyPayloads.test.ts
+  verify.ts write payloads vs the registered tool input schemas
+    ✓ buildCreatePipelineCall passes input validation and reaches its handler (22 ms)
+    ✓ buildAddTopNOutputCall passes input validation and reaches its handler (11 ms)
+    ✓ buildAddInvalidParamsCall passes input validation and reaches its handler (8 ms)
+    ✓ buildAddUnknownShapeCall passes input validation and reaches its handler (5 ms)
+    ✓ buildAddMetricOutputCall passes input validation and reaches its handler (8 ms)
+    ✓ buildRunPipelineCall passes input validation and reaches its handler (6 ms)
+    ✓ buildGetOutputHistoryCall passes input validation and reaches its handler (5 ms)
+    ✓ sends create_pipeline a non-empty roots array and no retired source field (1 ms)
+  verify.ts only makes write calls that have a checked payload
+    ✓ has no hand-written write-tool call outside the payload builders
+    ✓ calls every exported payload builder (1 ms)
+    ✓ lists every exported builder in VERIFY_WRITE_BUILDERS and covers each in the drift cases
+    every module verify.ts imports (guard proven failable by mutation)
+      ✓ derives a non-vacuous module set (4 ms)
+      ✓ has no write-tool literal outside the payload builders in any of them
+
+Test Suites: 1 passed, 1 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        2.746 s, estimated 3 s
+Ran all test suites matching helio-mcp/scripts/verifyPayloads.test.ts.
+exit=0

@@ -6,14 +6,43 @@
  * wrong contract for this layer.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createServer } from "../src/server.js";
 import type { HelioApi } from "../src/helioApi.js";
 import * as payloads from "./verifyPayloads.js";
 import type { VerifyToolCall } from "./verifyPayloads.js";
+
+/** `from "./x.js"`, `import "./x.js"` and `export ... from "./x.js"` (multi-line braces included). */
+const RELATIVE_SPECIFIER = /(?:\bfrom|\bimport)\s*["'](\.{1,2}\/[^"']+)["']/g;
+
+/**
+ * Transitive relative-import closure of `entry`, kept to this scripts/ directory and its subdirectories. A specifier
+ * that stays inside scripts/ but resolves to no .ts file throws, so the walk can never skip a module silently.
+ * Dynamic `import("./x.js")` is not followed.
+ */
+function deriveHarnessModules(entry: string): string[] {
+  const scriptsDir = dirname(entry);
+  const seen = new Set<string>();
+  const queue = [entry];
+  for (let file = queue.shift(); file !== undefined; file = queue.shift()) {
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const source = readFileSync(file, "utf8");
+    for (const match of source.matchAll(RELATIVE_SPECIFIER)) {
+      const resolved = resolve(dirname(file), (match[1] ?? "").replace(/\.js$/, ".ts"));
+      const rel = relative(scriptsDir, resolved);
+      if (rel.startsWith("..") || isAbsolute(rel)) continue;
+      if (!existsSync(resolved)) {
+        throw new Error(`${basename(file)} imports ${match[1]}, which resolves to no .ts file`);
+      }
+      queue.push(resolved);
+    }
+  }
+  return [...seen];
+}
 
 const RUN_ID = "drift00";
 const PIPELINE_ID = "pipeline-stub";
@@ -119,6 +148,36 @@ describe("verify.ts only makes write calls that have a checked payload", () => {
     const unchecked = literalTools.filter((t) => !READ_PREFIX.test(t));
 
     expect(unchecked).toEqual([]);
+  });
+
+  /**
+   * Guard proven failable by mutation (HEL-1950), not a passing-by-construction check. Evidence:
+   * openspec/changes/verify-guard-scans-imports/evidence/ (1 gap on the old guard, 3, 4 and 6 mutations, 5 parser break).
+   * verifyPayloads.ts is exempt as a whole file (its builders hold the write literals by design), so a non-build*
+   * helper added there is not scanned.
+   */
+  describe("every module verify.ts imports (guard proven failable by mutation)", () => {
+    const modules = deriveHarnessModules(join(__dirname, "verify.ts"));
+    const names = modules.map((m) => relative(__dirname, m));
+
+    it("derives a non-vacuous module set", () => {
+      expect(names.length).toBeGreaterThan(0);
+      expect(names).toContain("verify.ts");
+      expect(names).toContain("verifySupport.ts");
+    });
+
+    it("has no write-tool literal outside the payload builders in any of them", () => {
+      const unchecked = modules
+        .filter((m) => relative(__dirname, m) !== "verifyPayloads.ts")
+        .flatMap((m) =>
+          [...readFileSync(m, "utf8").matchAll(/\bname:\s*"([a-z_]+)"/g)]
+            .map((x) => x[1] ?? "")
+            .filter((t) => !READ_PREFIX.test(t))
+            .map((t) => `${relative(__dirname, m)}: ${t}`),
+        );
+
+      expect(unchecked).toEqual([]);
+    });
   });
 
   it("calls every exported payload builder", () => {
