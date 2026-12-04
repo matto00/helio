@@ -1,0 +1,25 @@
+# 3b Mutation 1 removed: guard green again
+PASS helio-mcp/scripts/verifyPayloads.test.ts
+  verify.ts write payloads vs the registered tool input schemas
+    ✓ buildCreatePipelineCall passes input validation and reaches its handler (21 ms)
+    ✓ buildAddTopNOutputCall passes input validation and reaches its handler (5 ms)
+    ✓ buildAddInvalidParamsCall passes input validation and reaches its handler (5 ms)
+    ✓ buildAddUnknownShapeCall passes input validation and reaches its handler (4 ms)
+    ✓ buildAddMetricOutputCall passes input validation and reaches its handler (5 ms)
+    ✓ buildRunPipelineCall passes input validation and reaches its handler (9 ms)
+    ✓ buildGetOutputHistoryCall passes input validation and reaches its handler (5 ms)
+    ✓ sends create_pipeline a non-empty roots array and no retired source field
+  verify.ts only makes write calls that have a checked payload
+    ✓ has no hand-written write-tool call outside the payload builders (1 ms)
+    ✓ calls every exported payload builder
+    ✓ lists every exported builder in VERIFY_WRITE_BUILDERS and covers each in the drift cases
+    every module verify.ts imports (guard proven failable by mutation)
+      ✓ derives a non-vacuous module set
+      ✓ has no write-tool literal outside the payload builders in any of them (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        2.575 s, estimated 3 s
+Ran all test suites matching helio-mcp/scripts/verifyPayloads.test.ts.
+exit=0
