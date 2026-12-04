@@ -1,0 +1,56 @@
+# Stylesheet split proof (design D3 / D6f), task 3
+
+## Parts (all under 400; entries are import-only, no rule, no comment)
+theme/theme.css (6 imports): theme.faces.css 79, theme.root.css 178, theme.appearance.css 83, theme.colors.css 164, theme.base.css 174, theme.utilities.css 58
+app/App.css (3 imports):     App.shell.css 293, App.layout.css 59, App.mobile.css 263
+shared/ui/DataGrid.css (3):  DataGrid.frame.css 266, DataGrid.cells.css 233, DataGrid.chrome.css 352
+Cut points fall between top-level rules. Grouped pairs kept in one part: theme.appearance.css holds the
+`:root[data-motion="off"]` Off twin and its `@media (prefers-reduced-motion: reduce)` `:root:not([data-motion])` block;
+theme.base.css holds the second reduced-motion `@media` block and its three-selector Off twin; `.app-command-bar__logo`
+/ `.app-skip-link` / `.app-command-bar__mobile-title` base, :hover and :focus-visible variants are each in one part.
+
+## Concatenation check (scratch: concat-check.mjs <worktree> 8774fe15e; parts joined with the one blank line each boundary carried)
+theme/theme.css: parts=6 entryNonImportLines=0 exact=true equalModuloTrailingWhitespace=true
+app/App.css: parts=3 entryNonImportLines=0 exact=false equalModuloTrailingWhitespace=true
+  trailing-whitespace-only difference at base line 573: "   " vs ""
+shared/ui/DataGrid.css: parts=3 entryNonImportLines=0 exact=true equalModuloTrailingWhitespace=true
+DEVIATION (reported): base App.css line 573 is a whitespace-only comment line ("   ", inside the HEL-866 `.app-command-bar__right` gap
+comment). The Write/Edit tool could not emit a whitespace-only line, so the part carries an empty line there. Content of the comment is
+otherwise byte-identical; Prettier does not touch comment interiors. Listed as an allowed difference.
+
+## Reader inventory handling
+R1 (repointed to readCssWithImports; every read site changed in this commit):
+  app/App.css.test.ts:5, app/shell/shell.css.test.ts:4 (wrapper `read`, also covers its two App.css uses :6/:98 and the unsplit shell sheets: no-op for those),
+  features/dashboards/tabs/ui/DashboardTabBar.css.test.ts:14, features/home/ui/HomePage.css.test.ts:83,
+  features/panels/ui/PanelContent.metricSecondaryText.css.test.ts:10, features/panels/ui/grid/panelGridConfig.test.ts:61,
+  theme/theme.css.test.ts:16, theme/appearance.paletteSync.test.ts:8, theme/appearanceTokens.css.test.ts:8 (its :225 reads other source files, unchanged),
+  theme/panelReadableTones.css.test.ts:6, theme/themeParityGuard.css.test.ts:205, theme/accentTextSourceSyncGuard.css.test.ts:102,:307,:313,:325,
+  theme/tokenContrastGuard.css.test.ts:161, theme/focusRingTokenGuard.css.test.ts:64,:72,:840, shared/ui/DataGrid.test.tsx (8 sites).
+  No further reader found by grep for theme.css|App.css|DataGrid.css near read calls in frontend/src, scripts/, e2e/ (R3 hits are comments/labels).
+R2 (walks, no code change): scripts/check-tokens.mjs, elevationTokenGuard walk, focusRingTokenGuard surface walk (:257/:276/:505), reducedMotionScopeGuard,
+  featureHoverGating walk. check-tokens output at head: "check-tokens: OK -- every var(--*) reference under <worktree>/frontend/src resolves." exit 0,
+  identical to evidence/check-tokens-base.txt (same worktree path).
+Path-keyed pins re-pinned:
+  accentTextSourceSyncGuard `full !== THEME_CSS_PATH` -> isThemeStylesheet(full) (dirname = theme dir, basename starts "theme.", ends ".css")
+  elevationTokenGuard BOX_SHADOW_EXCEPTIONS: 3 entries "shared/ui/DataGrid.css" -> "shared/ui/DataGrid.frame.css"
+  focusRingTokenGuard OUTLINE_EXCEPTIONS: "app/App.css" -> "app/App.shell.css"
+  reducedMotionScopeGuard generates one title per file with a reduced-motion block: title
+    "theme/theme.css scopes every reduced-motion selector and has an Off twin" is replaced by
+    "theme/theme.appearance.css ..." and "theme/theme.base.css ..." (declared title change: -1 +2).
+
+## Red proofs (mutation planted in a MOVED part, run, reverted)
+Before the exception re-pins the full jest run failed (the red for the two pins): elevation token guard
+  "every pinned box-shadow exception still matches its exact pinned count" Expected ["shared/ui/DataGrid.css:box-shadow: inset 12px 0 12px ...", 1] Received [..., 0]
+  and focus-ring guard "every pinned outline exception still matches its exact pinned count" Expected 1 Received 0 (App.css pin), plus the two
+  "every ... declaration is ... or a pinned exception" tests listing the now-unpinned declarations in the new part files.
+Mutations (evidence red-css-a/b/c in scratch, summarised here):
+  theme.root.css `--space-3: 0.75rem` -> 0.8rem: FAIL panelGridConfig.test.ts "--space-3 resolves to exactly GRID_GUTTER_PX" and appearanceTokens.css.test.ts "Comfortable --density-grid-gap equals GRID_GUTTER_PX"
+    (the pre-repoint reader would read theme.css = 6 `@import` lines only and could not see the token at all)
+  theme.base.css `--app-focus-ring-color: #db6513` -> #db6514: FAIL focusRingTokenGuard "the static value equals deriveFocusRingColor(...)"
+  DataGrid.chrome.css `height: 54px` -> 53px: FAIL DataGrid.test.tsx "STATIC SOURCE: the coarse-pointer/<=430px media query grows the header row ..."
+  theme.utilities.css planted `color: var(--zz-undefined-token)`: scripts/check-tokens.mjs FAILED exit 1 "theme/theme.utilities.css:18 references undefined token --zz-undefined-token"
+  accent-tint exclusion: `background: color-mix(in srgb, var(--app-accent) 77%, transparent)` planted in theme.utilities.css: accentTextSourceSyncGuard stays green (ignored, as at base for theme.css);
+    the SAME declaration planted in App.layout.css: FAIL "every inline accent tint a stylesheet paints is scored", "clears 4.5:1 against the SOURCE-PARSED D2 set", "tint scan is not vacuous".
+All mutations reverted (git diff shows only the intended edits; concat-check re-run green).
+NOT YET DONE (resume plan): R1 red for theme.css.test.ts / paletteSync / panelReadableTones / themeParityGuard / tokenContrast / HomePage / DashboardTabBar / PanelContent.metricSecondaryText / App.css.test / shell.css.test
+  (one scratch mutation each); parser parity (`extractRules`/`parseRules` multiset) and the built-CSS + asset-list compare (D6f(3)).

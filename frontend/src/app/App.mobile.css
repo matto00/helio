@@ -1,0 +1,264 @@
+/* --- COMMAND BAR: phone-only dashboard-switcher title (App.tsx) ---
+ * Hidden by default; shown only <=768px below. Sits alongside (never
+ * replaces) the desktop breadcrumb markup, which stays untouched. */
+.app-command-bar__mobile-title {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  /* HEL-1649: Ghost recipe (DESIGN.md section 5) -- a painted hover needs a button-shaped box, so the same
+     padding / compensating negative margin / radius trick as `.app-command-bar__logo` above gives the hover wash
+     room without moving the title. */
+  padding: var(--space-1) var(--space-2);
+  margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1);
+  border: none;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--app-transition);
+}
+
+/* HEL-1649 (owner ruling C2): Ghost hover. The title sits on the command bar's `--app-surface`, the same backdrop as
+   the logo above, so it takes the logo's measured split: soft in light, strong in dark. */
+@media (hover: hover) {
+  .app-command-bar__mobile-title:hover {
+    background: var(--app-surface-soft);
+  }
+
+  :root[data-theme="dark"] .app-command-bar__mobile-title:hover {
+    background: var(--app-surface-strong);
+  }
+}
+
+.app-command-bar__mobile-title-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* No `max-width: 45vw` cap. That was a fixed fraction of the viewport,
+     unrelated to what the bar actually has spare, and it truncated names that
+     had room to spare — on a 390px phone it cut the name off at 175px while
+     ~190px was free, and it could not widen when the dashboard page's action
+     icons collapsed into a single kebab. The ellipsis now falls out of the
+     flex layout instead: `__left` is `flex: 1; min-width: 0`, `__right` is
+     `flex-shrink: 0`, so the name takes exactly the room the controls leave
+     and truncates only when there genuinely is none. `min-width: 0` here is
+     what lets it shrink below its intrinsic text width at all — without it a
+     flex item's automatic minimum size is its content, and a long name would
+     push the controls off the right edge rather than clipping. */
+  min-width: 0;
+}
+
+.app-command-bar__mobile-title:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--app-radius-sm);
+}
+
+/* HEL-773 design.md D9b — the chevron now doubles as a state affordance: it
+ * pointed away from the (bottom) sheet's motion before this change, and
+ * points at the (top) sheet's motion now that the trigger is also a
+ * toggle. Flipping it while open keeps that reading intact rather than
+ * looking like "more to pull" once the sheet is already showing. */
+.app-command-bar__mobile-title-chevron {
+  transition: transform var(--app-transition);
+}
+
+.app-command-bar__mobile-title-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* HEL-746 — phone-only "New chat" affordance, sibling of the mobile-title
+ * switcher above. Hidden by default; shown only <=768px below. Compound
+ * selector (not just `.app-command-bar__mobile-new-chat` alone) to out-
+ * specificity `IconButton.css`'s own base `.ui-icon-btn` rule (which also
+ * declares `display`) on the same element — two same-specificity class
+ * selectors would otherwise resolve by stylesheet load order, which isn't
+ * guaranteed here. */
+.app-command-bar .app-command-bar__mobile-new-chat {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* HEL-772: the unconditional 48px height (base rule above) used to nearly
+     fill edge-to-edge with IconButton's 44px mobile tap-target floor
+     (HEL-308/314/319) once HEL-718 migrated the bar's icon buttons onto that
+     shared primitive. HEL-745's fix (height: var(--space-10), 64px) is
+     superseded here: the height now comes ONLY from the --app-top-chrome-
+     -height seam (theme.css), whose mobile --app-command-bar-height override
+     is 56px -- computed locally as calc(var(--control-lg) + var(--space-4)),
+     deliberately NOT via any BottomNav token. No `height` declaration
+     remains here at all. Painted controls (IconButton, the user-menu
+     trigger) stay at their 28px --control-sm box and reach the 44px floor
+     through a sized ::after hit expander instead of growing the box --
+     product decision, not a style preference (design.md Decision 8/8a): it
+     keeps "the icons are larger than necessary" fixed without inflating the
+     avatar. Padding is longhand-only, same reason as the base rule above. */
+  .app-command-bar {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    padding-bottom: 0;
+  }
+
+  .app-command-bar__breadcrumb {
+    display: none;
+  }
+
+  /* Neither control paints a background or border, so growing their box to
+     44px via min-height is invisible -- it never moves the wordmark or the
+     separator, and the bar itself stays framed by --app-top-chrome-height
+     alone (design.md Decision 8). */
+  .app-command-bar__logo {
+    min-height: 44px;
+  }
+
+  .app-command-bar__mobile-title {
+    display: inline-flex;
+    min-height: 44px;
+  }
+
+  .app-command-bar .app-command-bar__mobile-new-chat {
+    display: inline-flex;
+  }
+
+  /* Painted controls (border + background): the box stays --control-sm
+     (28px, the product owner's explicit "keep it at that" call) and only the
+     hit region grows, via a sized ::after rather than `min-width/min-height`
+     (which IS the mechanism this scoped override deliberately turns back
+     off -- IconButton.css's own mobile floor would otherwise inflate every
+     icon button in this bar to a visible 44px square). Never edit
+     IconButton.css itself: that's a global primitive shared by every other
+     mobile surface (HEL-308/314/319), and a global change here would undo
+     all three. An explicit 44px (not `inset: -8px`) is required -- `inset`
+     on an absolutely-positioned pseudo resolves against the PADDING box, and
+     these controls carry a 1px border, so `inset: -8px` measures 42x42px,
+     not 44x44px. */
+  .app-command-bar .ui-icon-btn {
+    position: relative;
+    min-width: var(--control-sm);
+    min-height: var(--control-sm);
+  }
+
+  .app-command-bar .ui-icon-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Desktop layout-editing affordances (dashboard appearance,
+     save-now) are out of scope for the phone viewer (mobile-pwa-handoff.md
+     §2 — no CRUD/editing on phone) and, left in place, they crowd the
+     command bar enough to squeeze the mobile title control to zero width
+     (F-054/F-077 — "Save now" specifically used to reserve ~90px even while
+     invisible). Hide them here so the dashboard switcher stays usable; this
+     does not touch PanelGrid or any HEL-301 file. */
+  .dashboard-appearance-editor,
+  .app-command-bar .save-state-indicator {
+    display: none;
+  }
+
+  /* The phone shell (HEL-1574 C5): back to a single column. The rail and context list are not rendered here at
+     all (`useIsPhoneShell`, the same query); BottomNav + the dashboard sheet are the phone navigation
+     (notes/mobile-pwa-handoff.md §W3.0). */
+  .app-shell,
+  .app-shell--no-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-command-bar,
+  .app-body {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .app-body {
+    flex: 1;
+  }
+
+  /* Reserve space for the floating BottomNav capsule so page content can
+     always scroll fully clear of it. `--bottom-nav-height` (HEL-774) is the
+     single shared definition of that clearance — consumed here, by the bar
+     itself, and by toast.css's viewport offset, so the three cannot drift
+     apart. */
+  .app-content {
+    padding-bottom: var(--bottom-nav-height);
+    /* HEL-1605: scrollIntoView honours scroll-padding, so every reveal inside the page (a row Delete confirm,
+       a focus scroll) stops at the BottomNav's top edge instead of sliding under it. Same token as the padding. */
+    scroll-padding-bottom: var(--bottom-nav-height);
+  }
+}
+
+/* F-188: the catch-all "page not found" route renders outside `AppShell`
+ * (it must work while unauthenticated too), so it gets its own minimal
+ * full-viewport centering rather than inheriting `.app-content`'s. */
+.app-not-found {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-surface);
+}
+
+/* The command bar's 44px hit regions extend 8px past each 28px painted box on
+   every side. At the default --space-2 (8px) gap, adjacent regions OVERLAP
+   each other by 8px -- not a neighbour's painted box, which they never reach
+   -- and the later sibling wins the hit test in that overlapping band,
+   truncating the earlier control's real tap extent to ~35.75px even though
+   getComputedStyle still reports 44px for its own ::after. --space-4 (16px)
+   is the exact gap at which the regions abut with zero overlap (design.md
+   Decision 8b) -- do not widen this further, it would break that exact
+   tiling.
+
+   Carries the SAME touch gate as the hit regions it exists to separate
+   (`shared/ui/tapTarget.css`), not the width gate the rest of the phone
+   command-bar layout uses. The expanders now apply on any coarse pointer, so
+   an iPad at 1024px gets them while a width-gated gap fix would leave them
+   overlapping there — the two must move together or the spacing silently
+   stops matching the thing it was measured against. */
+@media (max-width: 768px), (pointer: coarse) {
+  .app-command-bar__right {
+    gap: var(--space-4);
+  }
+}
+
+/* HEL-866 — the command bar's shared IconButton (`variant="secondary"`)
+   and UserMenu trigger controls are used here too, and both are, like
+   `.cmd-btn` above, hosted on the `--app-surface`
+   chrome backdrop rather than `--app-surface-strong`. Their base component
+   CSS (IconButton.css, UserMenu.css) was remediated to `--app-surface-soft`
+   app-wide, which is correct/sufficient for their other hosts (e.g. modal
+   footers, where the backdrop IS `--app-surface-strong` and soft-on-strong
+   clears 1.10 in both themes) but not here, for the same measured reason as
+   `.cmd-btn:hover` above (soft-on-surface is only 1.030 in dark). Scoped to
+   `.app-command-bar` specifically so the other hosts are unaffected. */
+@media (hover: hover) {
+  :root[data-theme="dark"] .app-command-bar .ui-icon-btn--secondary:hover:not(:disabled),
+  :root[data-theme="dark"] .app-command-bar .ui-icon-btn--ghost:hover:not(:disabled),
+  :root[data-theme="dark"] .app-command-bar .user-menu__trigger:hover,
+  :root[data-theme="dark"] .app-command-bar .actions-menu__trigger:hover:not(:disabled) {
+    background: var(--app-surface-strong);
+  }
+}
+
+/* HEL-866 evaluation-2.md cycle 3 — closes the LIGHT-theme half of the same
+   gap: the ActionsMenu trigger composes Popover's `.popover__trigger`
+   class, whose own `:hover` background (`Popover.css`) is `--app-surface-
+   raised` — identical to `--app-surface-strong` in light theme (the
+   ticket's own defect shape), which is exactly what the command bar's
+   "Dashboard actions" trigger renders on. Measured live: 1.025 light,
+   below threshold; dark already passes via the block above (higher
+   specificity wins there). Scoped to `.app-command-bar`, matching every
+   other chrome override in this file. */
+@media (hover: hover) {
+  :root[data-theme="light"] .app-command-bar .popover__trigger:hover {
+    background: var(--app-surface-soft);
+  }
+}

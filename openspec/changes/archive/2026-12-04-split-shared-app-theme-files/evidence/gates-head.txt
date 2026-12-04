@@ -1,0 +1,168 @@
+D6(d) gates at head d6e5b286a (fresh runs; every root check the pre-commit hook runs, exit codes; nice -n 19)
+### npm run check:repo-integrity -> exit 0
+
+> helio@0.7.4 check:repo-integrity
+> node scripts/check-repo-integrity.mjs
+### npm run lint -> exit 0
+
+> helio@0.7.4 lint
+> eslint . --max-warnings=0
+### npm run typecheck -> exit 0
+
+
+> helio-frontend@0.0.0 typecheck
+> tsc --noEmit
+### npm run check:e2e-types -> exit 0
+
+> helio@0.7.4 check:e2e-types
+> tsc --noEmit -p e2e/tsconfig.json
+### npm run check:helio-mcp-types -> exit 0
+
+
+> helio-mcp@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.typecheck.json
+### npm run format:check -> exit 0
+> prettier . --check
+
+Checking formatting...
+All matched files use Prettier code style!
+### npm run check:schemas -> exit 0
+schemas in sync with JsonProtocols (169 checked across 72 protocol files)
+panel-type enums in sync with backend canonical sets (11 surfaces checked)
+panel-kind enum coverage: 7 schema enums/const groups detected, each checked or exempted
+AssistantProposalToolSchemas.scala in sync with schemas/ (14 surfaces checked)
+### npm run check:spec-structure -> exit 0
+> helio@0.7.4 check:spec-structure
+> node scripts/check-spec-structure.mjs
+
+spec-structure check passed (572 canonical specs, 0 issues)
+### npm run check:openspec -> exit 0
+> helio@0.7.4 check:openspec
+> node scripts/check-openspec-hygiene.mjs
+
+openspec/ is clean
+### npm run check:openspec:selftest -> exit 0
+  PASS  HEL-1363 no-tasks dir with a committable file: still fails
+  PASS  HEL-1363 no-tasks dir without git: fails closed
+
+21 passed, 0 failed, 21 total (3753ms)
+### npm run check:ci-complete-needs -> exit 0
+check-ci-complete-needs: jobs (7): frontend, backend, security, e2e, e2e-prod-build, docker-image, ci-complete
+check-ci-complete-needs: ci-complete.needs (6): frontend, backend, security, e2e, e2e-prod-build, docker-image
+
+check-ci-complete-needs: OK -- every job is in ci-complete.needs.
+### npm run check:dependabot -> exit 0
+> helio@0.7.4 check:dependabot
+> node scripts/check-dependabot-groups.mjs
+
+check-dependabot-groups: OK — 5 declared families each resolve to a single group; every production dependency accounted for.
+### npm run check:dependabot:selftest -> exit 0
+  PASS  (e) production package on neither the family table nor the independent allowlist -> fails naming it
+  PASS  (f) grouped, correctly ordered, fully covered -> passes
+
+6 passed, 0 failed, 6 total
+### npm run check:cloud-run-cpu -> exit 0
+> helio@0.7.4 check:cloud-run-cpu
+> node scripts/check-cloud-run-cpu.mjs
+
+check-cloud-run-cpu OK
+### npm run check:cloud-run-cpu:selftest -> exit 0
+PASS mcp file: missing fails
+PASS mcp file: present passes
+PASS backend rule unchanged: flag removed still fails alongside a passing MCP script
+check-cloud-run-cpu selftest OK
+### npm run check:scala-quality -> exit 0
+  backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftUndoRlsFixture.scala is 255 lines (soft budget 250); consider splitting
+
+Scala code-quality check: clean (317 soft warning(s))
+### npm run check:test-temp-dir-hygiene -> exit 0
+> helio@0.7.4 check:test-temp-dir-hygiene
+> node scripts/check-test-temp-dir-hygiene.mjs
+
+Test temp-dir hygiene check: clean
+### npm run check:test-temp-dir-hygiene:selftest -> exit 0
+> node scripts/check-test-temp-dir-hygiene.selftest.mjs
+
+
+9 passed, 0 failed
+### npm run check:e2e-evidence-paths -> exit 0
+> helio@0.7.4 check:e2e-evidence-paths
+> node scripts/check-e2e-evidence-paths.mjs
+
+E2E evidence-path check: clean (364 e2e files scanned)
+### npm run check:e2e-evidence-paths:selftest -> exit 0
+  PASS  green: reviewed escape hatch
+  PASS  green: the repository itself is clean
+
+16 passed, 0 failed, 16 total
+### npm run check:e2e-user-cleanup -> exit 0
+> helio@0.7.4 check:e2e-user-cleanup
+> node scripts/check-e2e-user-cleanup.mjs
+
+E2E user-cleanup check: clean (364 e2e files scanned)
+### npm run check:e2e-user-cleanup:selftest -> exit 0
+  PASS  green: reviewed site
+  PASS  the repository's e2e tree is clean
+
+11 passed, 0 failed
+### npm run check:e2e-user-cleanup-core:selftest -> exit 0
+  ok - registry: a psql failure keeps the dir and removes nothing
+  ok - registry: a clean run clears the dir and returns the record count
+
+62 passed, 0 failed
+### npm run check:prune-orphan-conversations:selftest -> exit 0
+  ok - CLI failure output redacts DB_USER, DB_PASSWORD and the URL
+  ok - CLI without DB_USER/DB_PASSWORD passes no credential through
+
+18 passed, 0 failed
+### npm run check:no-credential-leak -> exit 0
+> helio@0.7.4 check:no-credential-leak
+> node scripts/check-no-credential-in-agent-surface.mjs
+
+check-no-credential-in-agent-surface: OK (17865 files scanned: 18 assistant-surface, 23 fixture, 273 mcp, 17521 delivery-evidence, 22 docs, 8 notes, 0 violations)
+### npm run check:no-credential-leak:selftest -> exit 0
+  ok - every IGNORED_TOP_LEVEL name is a root-level .gitignore directory pattern
+  ok - parser reports a synthetic extra root pattern (check is not vacuous)
+
+check-no-credential-in-agent-surface.selftest: OK
+### npm run check:eslint-ts-rules -> exit 0
+> helio@0.7.4 check:eslint-ts-rules
+> node scripts/check-eslint-ts-rules.mjs
+
+check-eslint-ts-rules: OK
+### npm run check:eslint-ts-rules:selftest -> exit 0
+> helio@0.7.4 check:eslint-ts-rules:selftest
+> node scripts/check-eslint-ts-rules.selftest.mjs
+
+check-eslint-ts-rules selftest: OK
+### npm run check:tokens -> exit 0
+> helio@0.7.4 check:tokens
+> node scripts/check-tokens.mjs
+
+check-tokens: OK -- every var(--*) reference under /home/matt/Development/helio/.claude/worktrees/task/split-shared-app-theme-files/HEL-1968/frontend/src resolves.
+### npm run check:tokens:selftest -> exit 0
+  PASS  (i) CLI subprocess over a mkdtemp fixture: fully-resolved tree passes
+  PASS  (j) cleanup survives a forced failure partway through -- the fixture directory is gone
+
+10 passed, 0 failed, 10 total
+### npm run check:e2e-shard:selftest -> exit 0
+ok - weights --list: re-attributed results are listed on stderr and the header shows the --list form
+ok - weights without --list is unchanged: results stay on the file the report names, same header, nothing on stderr
+ok - parseWeightsArgs reads --list <file> in any position and leaves it out when absent
+28 e2e-shard selftest cases passed
+### npm test (full frontend jest, --ci --maxWorkers=3) -> exit 0
+
+Test Suites: 1084 passed, 1084 total
+Tests:       11350 passed, 11350 total
+Snapshots:   20 passed, 20 total
+Time:        81.986 s, estimated 84 s
+Ran all test suites.
+Test results written to: ../../../../../../.concertino/scratch/HEL-1968/jest-head5.json
+### npm --prefix frontend run build -> exit 0
+precache  53 entries (2925.14 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-acf3c99e.js
+
+built CSS vs base: 12 css files, per-file sha256 and length identical, concatenated hash-stripped CSS byte-identical (cmp css-base-full.css css-head-full5.css: no output)

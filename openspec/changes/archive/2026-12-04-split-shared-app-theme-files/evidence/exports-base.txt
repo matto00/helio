@@ -1,0 +1,92 @@
+## shared/ui/DataGrid.tsx
+ColumnDef type :: any
+DataGrid value :: ({ rows, columns, variant, density, columnWidths, onColumnResize, sort, onSort, emptyText, emptyAction, filters, onFilterChange, pinnedColumns, onPinToggle, className, rowClassName, gridMode, activeCell, onActiveCellChange, rowId, }: DataGridProps) => Element
+FRAME_FILTER_COLLAPSE_THRESHOLD_PX value :: 247.5
+GRID_MIN_USABLE_HEIGHT_PX value :: 79.5
+VIRTUALIZATION_ROW_THRESHOLD value :: 150
+computePinnedOffsets value :: (columns: ColumnDef[], count: number, liveWidths: Record<string, number>, columnWidths: Record<string, number> | undefined) => Record<string, number>
+formatCell value :: (value: unknown) => string
+# importers (5)
+frontend/src/features/panels/ui/PanelInspectView.tsx
+frontend/src/features/panels/ui/inspectColumnOrder.ts
+frontend/src/features/sources/ui/DatasetRowGrid.tsx
+frontend/src/features/sources/ui/useDatasetRowGridEditing.tsx
+frontend/src/shared/ui/index.ts
+## shared/chrome/SidebarItemList.tsx
+SidebarItem type :: any
+SidebarItemList value :: ({ heading, items, error, toHref, onSelect, activeId, emptyText, emptyIcon, emptyDescription, onAdd, emptyCta, addLabel, onDelete, deleteWarning, notice, renderBadge, renderRowAction, onRename, initialLoad, rowShape, hideHeading, }: SidebarItemListProps) => Element
+# importers (1)
+frontend/src/app/shell/AssistantContextList.tsx
+## app/App.tsx
+App value :: () => Element
+AppShell value :: () => Element
+# importers (2)
+frontend/src/app/AppRoutes.tsx
+frontend/src/main.tsx
+## shared/chrome/MobileNavSheet.tsx
+MobileNavSheet value :: ({ open, onClose, title, items, onSelect, emptyState, createAction, emptyCreateAction, secondaryAction, footerAction, }: MobileNavSheetProps) => ReactPortal | null
+MobileNavSheetItem type :: any
+# importers (1)
+frontend/src/app/MobileShell.tsx
+## theme/appearance.ts
+ACCENT_STRONG_MIX_PERCENT value :: { dark: number; light: number; }
+ACCENT_TEXT_INLINE_TINT_STRENGTHS value :: readonly number[]
+ACCENT_TEXT_NEUTRAL_SURFACES value :: { dark: readonly string[]; light: readonly string[]; }
+ACCENT_TEXT_TOKEN_TINT_STRENGTHS value :: { dark: readonly number[]; light: readonly number[]; }
+RgbColor type :: any
+SELECTION_BASE_HEX value :: { dark: string; light: string; }
+SELECTION_TINT_STRENGTH value :: { dark: number; light: number; }
+applyAccentTokens value :: (hex: string, theme: Theme) => void
+buildAccentTokens value :: (hex: string, theme: Theme) => Record<string, string>
+buildPanelSurface value :: (theme: Theme, background: string, transparency: number) => string
+clampTransparency value :: (value: number) => number
+dashboardAppearanceEditorFallback value :: "#232019"
+dashboardGridAppearanceEditorFallback value :: "#2a2620"
+defaultChartAppearance value :: ChartAppearance
+defaultDashboardAppearance value :: DashboardAppearance
+defaultPanelAppearance value :: PanelAppearance
+deriveAccentStrong value :: (hex: string, theme: Theme) => string | null
+deriveAccentTextColor value :: (hex: string, theme: Theme) => string | null
+deriveFocusRingColor value :: (hex: string) => string | null
+getColorInputValue value :: (value: string, fallback: string) => string
+getContrastRatio value :: (first: RgbColor, second: RgbColor) => number
+getDashboardBgContrastRatio value :: (theme: Theme, appearance: DashboardAppearance) => number | null
+getPanelAppearanceEditorFallback value :: (theme: Theme) => string
+getPanelTextEditorFallback value :: (theme: Theme) => string
+panelAppearanceEditorFallback value :: "#1a1816"
+panelTextEditorFallback value :: "#f2efe9"
+parseHexColor value :: (value: string) => RgbColor | null
+resolveChartTextColor value :: (theme: Theme, appearance: { color?: string | undefined; background?: string | undefined; transparency?: number | undefined; } | undefined, liveTextToken: string) => string
+resolveDashboardBackground value :: (theme: Theme, appearance: DashboardAppearance) => string | undefined
+resolveDashboardGridBackground value :: (theme: Theme, appearance: DashboardAppearance) => string | undefined
+resolvePanelSurfaceRgb value :: (theme: Theme, background: string) => RgbColor
+resolvePanelTextColor value :: (theme: Theme, background: string, transparency: number, color: string) => string
+resolveTintedSurface value :: (baseColor: string, overrideColor: string, tintStrength: number) => RgbColor
+toHexColor value :: (color: RgbColor) => string
+# importers (23)
+frontend/src/app/App.tsx
+frontend/src/features/adminUsage/ui/AdminUsagePage.tsx
+frontend/src/features/adminUsage/ui/UsageChart.tsx
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.tsx
+frontend/src/features/panels/ui/PanelCard.tsx
+frontend/src/features/panels/ui/PanelList.tsx
+frontend/src/features/panels/ui/buildChartOption.ts
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.tsx
+frontend/src/features/panels/ui/detailModal/usePanelDetailEditState.ts
+frontend/src/features/panels/ui/editors/AppearanceEditor.tsx
+frontend/src/features/panels/ui/outputRenderInputs.ts
+frontend/src/features/panels/ui/timeAxisTestSupport.ts
+frontend/src/features/pipelines/test/LiveOutputColumnParityFixtures.tsx
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputRender.tsx
+frontend/src/features/pipelines/ui/outputEditor/OutputPreviewPane.tsx
+frontend/src/features/pipelines/ui/outputHistory/HistoryChart.tsx
+frontend/src/features/settings/ui/PreferencesEditor.tsx
+frontend/src/test/renderWithStore.tsx
+frontend/src/test/tabsTestStore.ts
+frontend/src/theme/ThemeProvider.tsx
+frontend/src/theme/panelReadableTones.testUtils.ts
+frontend/src/theme/panelReadableTones.ts
+frontend/src/utils/chartTimePlan.ts
+## shared/session/sessionModuleStateAllowlist.ts
+MODULE_STATE_NOT_USER_DATA value :: readonly { id: string; reason: string; }[]
+# importers (0)

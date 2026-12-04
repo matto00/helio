@@ -1,0 +1,79 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Helio design tokens — the single source of truth for all visual values.
+
+   Architecture:
+   · Structure is NEUTRAL — backgrounds, surfaces, and borders come from warm
+     neutral ramps and never from the accent. Surfaces are OPAQUE so they read
+     identically over any dashboard background override.
+   · The accent is the single voice of color. Only `--app-accent` and
+     `--app-accent-ink` are set at runtime (appearance.ts); every other accent
+     token is derived here with color-mix so user accents carry through.
+   · Canonical breakpoints (shared with react-grid-layout): 1440 / 1100 / 768.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Metric-matched fallback faces (HEL-1678). Each web face is followed in its --font-face-* stack by locally
+   installed fonts re-sized and re-spaced (size-adjust + the three vertical overrides) to occupy the web font's box, so
+   the cold-load swap does not reflow. local() only, never a download; one face per platform-font family because one
+   size-adjust cannot fit both Arial-width and DejaVu-width fonts. Values are derived by
+   scripts/fonts/fallback-metrics.py, which prints exactly these numbers (the two Fraunces faces carry an
+   empirical size-adjust tune recorded there; re-run it when a web face or its weight set changes); a new web face needs matching
+   fallback faces here (DESIGN.md section 3). */
+@font-face {
+  font-family: "Schibsted Grotesk Fallback Arial";
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"),
+    local("Arimo");
+  size-adjust: 104.94%;
+  ascent-override: 93.06%;
+  descent-override: 24.57%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk Fallback DejaVu";
+  src: local("DejaVu Sans"), local("DejaVuSans");
+  size-adjust: 91.42%;
+  ascent-override: 106.82%;
+  descent-override: 28.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback Courier";
+  src:
+    local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"),
+    local("LiberationMono"), local("Cousine");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Fallback DejaVu";
+  src: local("DejaVu Sans Mono"), local("DejaVuSansMono");
+  size-adjust: 99.66%;
+  ascent-override: 102.35%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fraunces Fallback Times";
+  src:
+    local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"),
+    local("LiberationSerif"), local("Tinos");
+  size-adjust: 113.9%;
+  ascent-override: 85.86%;
+  descent-override: 22.39%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Fraunces Fallback DejaVu";
+  src: local("DejaVu Serif"), local("DejaVuSerif");
+  size-adjust: 89.7%;
+  ascent-override: 109.03%;
+  descent-override: 28.43%;
+  line-gap-override: 0%;
+}

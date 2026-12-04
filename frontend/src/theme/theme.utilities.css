@@ -1,0 +1,58 @@
+/* Eyebrow labels: mono, small, uppercase, wide-tracked — the "gallery label" */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  letter-spacing: var(--eyebrow-tracking);
+  font-weight: var(--eyebrow-weight);
+  text-transform: uppercase;
+}
+
+/* Wordmark: heading face (sans by default), brand moments only */
+.wordmark {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* HEL-1424: the "(blank)" placeholder for an empty selection value is copy, not a data value, so it
+   drops the monospace a literal value gets and reads as a placeholder (DESIGN.md copy rule). */
+.selection-value--blank {
+  font-style: italic;
+}
+
+/* Visually-hidden text: visible to assistive tech, removed from layout/paint
+   for sighted users. No design token applies to an intentionally 1px/
+   off-screen technique like this. Canonical home for the "sr-only" clip
+   pattern (HEL UI-sweep F-204) — feature CSS should use this shared class
+   instead of redefining it locally. */
+/* Top-level page title — the `<h1>` that names a section page (Connectors,
+ * Data Pipelines, Metrics, Settings). Promoted to a utility once the same
+ * recipe had been written out per-page: `--font-heading` at `--text-2xl` had
+ * independently converged in `SettingsPage.css` and `ConnectorsPage.css`, and
+ * two more pages were about to copy it. `--weight-semibold` matches the
+ * Settings copy — ConnectorsPage omitted it and so inherited the h1 default,
+ * which is the sort of drift a shared class exists to stop. */
+.page-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  color: var(--app-text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

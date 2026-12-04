@@ -209,7 +209,7 @@ every declared `background: var(--app-*-surface)` rule is paired with
 `features/assistant/ui/MessageTurn.css:45`,
 `features/pipelines/ui/RunHistoryModal.css:73,92`,
 `features/auth/ui/UserMenu.css:136`,
-`features/dashboards/ui/DashboardList.rows.css:78`. No cross-intent pairing
+`features/dashboards/ui/DashboardList.rows.css:89`. No cross-intent pairing
 exists in the design language today; if one is introduced, this table and
 `tokenContrastGuard.css.test.ts`'s "cross-intent cells are recorded, not
 asserted" describe block both need re-evaluation.

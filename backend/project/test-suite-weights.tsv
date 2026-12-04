@@ -179,6 +179,8 @@ com.helio.api.routes.pipelines.DuplicateStepWriteValidationSpec	2.966
 com.helio.api.routes.pipelines.DurationFormatSeamSpec	1.208
 com.helio.api.routes.pipelines.InlineSourceLeakPathsRoutesSpec	1.963
 com.helio.api.routes.pipelines.JoinStepConfigSeamSpec	1.129
+com.helio.api.routes.pipelines.OutputChartOptionsStoredRowsSpec	3.000
+com.helio.api.routes.pipelines.OutputChartOptionsWriteSurfacesSpec	3.500
 com.helio.api.routes.pipelines.OutputDeleteCurrentAccessRlsSpec	1.848
 com.helio.api.routes.pipelines.OutputFilteredMetricRoutesSpec	3.334
 com.helio.api.routes.pipelines.OutputHistoryMetricIdentityRoutesSpec	1.278
@@ -389,6 +391,7 @@ com.helio.domain.model.RestApiConfigSpec	1.020
 com.helio.domain.model.StepGroupSpec	1.004
 com.helio.domain.outputs.ConditionalFormatsSpec	1.014
 com.helio.domain.outputs.InsightConfigSpec	1.016
+com.helio.domain.panels.ChartOptionsRulesSpec	1.020
 com.helio.domain.panels.ChartReferenceMarksSpec	1.034
 com.helio.domain.panels.ChartTypesSchemaGuardSpec	1.050
 com.helio.domain.panels.FormPanelSpec	1.012

@@ -1,0 +1,47 @@
+# 4 Mutation 2: new scripts/verifyMutantWrite.ts (write literal) imported by verify.ts; expected red naming verifyMutantWrite.ts: create_dashboard
+FAIL helio-mcp/scripts/verifyPayloads.test.ts
+  verify.ts write payloads vs the registered tool input schemas
+    ✓ buildCreatePipelineCall passes input validation and reaches its handler (19 ms)
+    ✓ buildAddTopNOutputCall passes input validation and reaches its handler (5 ms)
+    ✓ buildAddInvalidParamsCall passes input validation and reaches its handler (5 ms)
+    ✓ buildAddUnknownShapeCall passes input validation and reaches its handler (5 ms)
+    ✓ buildAddMetricOutputCall passes input validation and reaches its handler (7 ms)
+    ✓ buildRunPipelineCall passes input validation and reaches its handler (4 ms)
+    ✓ buildGetOutputHistoryCall passes input validation and reaches its handler (4 ms)
+    ✓ sends create_pipeline a non-empty roots array and no retired source field
+  verify.ts only makes write calls that have a checked payload
+    ✓ has no hand-written write-tool call outside the payload builders
+    ✓ calls every exported payload builder
+    ✓ lists every exported builder in VERIFY_WRITE_BUILDERS and covers each in the drift cases
+    every module verify.ts imports (guard proven failable by mutation)
+      ✓ derives a non-vacuous module set
+      ✕ has no write-tool literal outside the payload builders in any of them (2 ms)
+
+  ● verify.ts only makes write calls that have a checked payload › every module verify.ts imports (guard proven failable by mutation) › has no write-tool literal outside the payload builders in any of them
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "verifyMutantWrite.ts: create_dashboard",
+    + ]
+
+      175 |         );
+      176 |
+    > 177 |       expect(unchecked).toEqual([]);
+          |                         ^
+      178 |     });
+      179 |   });
+      180 |
+
+      at Object.<anonymous> (helio-mcp/scripts/verifyPayloads.test.ts:177:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 12 passed, 13 total
+Snapshots:   0 total
+Time:        2.497 s, estimated 3 s
+Ran all test suites matching helio-mcp/scripts/verifyPayloads.test.ts.
+exit=1

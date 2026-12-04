@@ -27,6 +27,23 @@ mechanical check SHALL fail when any such payload is rejected by the registered 
 - **WHEN** the harness calls a write tool whose payload is not covered by the drift check
 - **THEN** the drift check fails
 
+#### Scenario: A write call in a module the harness imports is caught
+
+- **WHEN** a module the harness entry script reaches through its relative imports under the harness scripts
+  directory, directly or transitively, calls a write tool outside the checked payload builders
+- **THEN** the drift check fails and names the module and the tool
+
+#### Scenario: A newly split-out harness module is covered without editing the check
+
+- **WHEN** a new module is added under the harness scripts directory and imported by the harness, and it calls a write
+  tool outside the checked payload builders
+- **THEN** the drift check fails with no change to the list of scanned files
+
+#### Scenario: A broken import walk cannot pass vacuously
+
+- **WHEN** the set of harness modules the check derives is empty or does not include the harness entry script
+- **THEN** the drift check fails
+
 ### Requirement: Harness cleans up everything it creates, by exact id
 
 The harness SHALL record the id of every resource it creates, including any access token it mints, and SHALL delete

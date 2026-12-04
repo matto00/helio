@@ -1,0 +1,15 @@
+HEL-1951 task 1.2 -- live red probe, lane backend (port 10290, lane DB helio_hel1951), unchanged validator
+(HEAD badce8831). Real routes, session cookie + CSRF header; no secrets. Ids shortened.
+
+1) POST /api/pipelines/:id/outputs
+   body: {"kind":"chart","name":"typo","config":{"chartType":"bar","chartOptions":{"bar":{"stacked":true}}}}
+   -> HTTP 201, stored config echoes {"chartOptions":{"bar":{"stacked":true}},"chartType":"bar"}   (EXPECTED 400)
+
+2) PATCH /api/outputs/:id
+   body: {"config":{"chartOptions":{"bar":{"stacked":true,"stacking":"stack"},"line":{"smooth":"yes"},"area":{}}}}
+   -> HTTP 200, stored config echoes the whole chartOptions unchanged incl. bad enum, wrong type, unknown entry (EXPECTED 400)
+
+3) POST /api/pipelines (single call) with outputs[0].config.chartOptions.bar.stacked=true
+   -> HTTP 201 pipeline created with the Output                                                    (EXPECTED 400)
+
+Premise confirmed: every write path answers 2xx today; the typo is stored silently.

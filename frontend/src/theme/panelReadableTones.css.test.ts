@@ -1,9 +1,9 @@
-import fs from "fs";
 import path from "path";
+import { readCssWithImports } from "../test/readCssWithImports";
 import { PANEL_TONE_TOKEN_MIRROR } from "./panelReadableTones";
 
 // Guard: the TS mirror of theme.css tone tokens, washes, muted text and the secondary-text mix must not drift.
-const css = fs.readFileSync(path.resolve(__dirname, "theme.css"), "utf8");
+const css = readCssWithImports(path.resolve(__dirname, "theme.css"));
 
 function block(theme: "dark" | "light"): string {
   const start = css.indexOf(`:root[data-theme="${theme}"] {`);

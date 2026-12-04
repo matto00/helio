@@ -1,7 +1,8 @@
-import fs from "fs";
 import path from "path";
 
-const read = (relative: string) => fs.readFileSync(path.join(__dirname, relative), "utf-8");
+import { readCssWithImports } from "../../test/readCssWithImports";
+
+const read = (relative: string) => readCssWithImports(path.join(__dirname, relative));
 
 const appCss = read("../App.css");
 const shellCss = ["AppRail.css", "ContextList.css", "AssistantContextList.css"].map((file) => ({

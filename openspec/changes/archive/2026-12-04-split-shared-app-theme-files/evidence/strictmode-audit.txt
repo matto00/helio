@@ -1,0 +1,26 @@
+StrictMode audit (design D2 K2/K3, D6e4)
+
+K2 ranges (render-time mutation inside the range):
+  - useAppShellLifecycle: none (hooks + pure derivations).
+  - useMobileNavSheetCreateSession: none (isEmpty/activeCreateAction pure; setAttemptFired only inside effects).
+  - useDataGridFiltering: none at render time (refs are only written in effects/handlers; useMemo/useCallback pure).
+  - useDataGridLayout: none (dragStateRef is written only in the mousedown handler and its listeners).
+  No `.current` write, outer counter or module state during render in any range.
+
+K3 elements:
+  DataGridHead (<thead>): hooks 0. Identifiers read: headerRowRef (ref passed through), resolvedColumns, resizable,
+    liveWidths, columnWidths, sortable, sort, onSort (handler), numPinned, lastPinnedKey, pinnable, onPinToggle (handler),
+    pinnedOffsets, handleResizeStart / stopPointerPropagation / handleResizeKeyDown (handlers; handleResizeStart(col.key) and
+    handleResizeKeyDown(col.key) / handleColumnFilterChange(col.key) are render-time calls of useCallback-created
+    curry functions that only build a closure: pure), filterable, filterExpanded, columnsRowTop, columnTerms.
+    No counter, no `.current` write, no `.map` callback mutating outer state.
+  DataGridBody (<tbody>): hooks 0. Render-time calls: resolveRowId (pure useCallback), rowClassName (prop), col.cellClassName
+    (ColumnDef), col.render (ColumnDef), formatCell (pure). They run in the same order and count as at base (row by row,
+    column by column), now in the child's render. In-repo implementations audited: useDatasetRowGridEditing render (reads
+    editingCell/cellErrors closure state, returns elements), tableConditionalFormats render/cellClassName (pure rule
+    resolution), useTableRows render (formatters[col.key](value)), HistoryRows render/cellClassName, StepPreviewTable
+    cellClassName, SqlTab render: all pure reads, none calls a hook or mutates. No `i++` style counter exists in the element.
+  Result: no K3 element contains a render-time side effect; none stays in the parent for that reason.
+
+Dynamic proof: DOM identity with and without StrictMode over all 429 related test files (evidence/dom-compare.txt) and the
+committed MobileNavSheet.strictMode.test.tsx.

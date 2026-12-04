@@ -1,0 +1,853 @@
+=== sessionModuleStateAllowlist
+=== DataGrid\.css
+e2e/support/stateContrast-selftest/composite-cases.mjs:91:// DataGrid.css's .ui-data-grid__resize-handle:hover::after) is detected and
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/ui/PipelineListTable.css:24:   `.ui-data-grid`'s inset-box-shadow technique (DataGrid.css) — it
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/SourcePreviewSkeleton.test.tsx:7:// used to live on `.ui-data-grid--preview` itself (DataGrid.css). This
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/SourcePreviewSkeleton.tsx:6:// caps real content at `max-height: 320px` (`DataGrid.css:34-39`) but is
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+frontend/src/features/sources/ui/SourcePreviewSkeleton.tsx:23: * `--condensed` classes (`DataGrid.css`) for border/radius/background/cell
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/SourcePreviewSkeleton.tsx:32:      // (see DataGrid.css). This skeleton renders no frame (D3 — it has none
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:437:   `right: var(--space-6)` offset (DataGrid.css, below) plus its own 24px
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.test.tsx:136:    const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.test.tsx:381:  const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.test.tsx:1004:    const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.test.tsx:1202:  const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.test.tsx:1221:  it("STATIC SOURCE: .ui-data-grid__sticky-cell no longer exists in DataGrid.css", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.test.tsx:1225:  it("STATIC SOURCE: no CSS rule in DataGrid.css selects stickyCellMaxWidth's old colSpan chrome classes", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.test.tsx:1330:  const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.test.tsx:1343:    // DataGrid.css (asserted by class presence, not `toHaveStyle` — jsdom
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.test.tsx:1535:    const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.test.tsx:1563:    const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.test.tsx:1603:    const css = readFileSync(join(__dirname, "DataGrid.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/shared/ui/DataGrid.tsx:66: * once `table-layout: fixed` is engaged (see `DataGrid.css`): fixed layout
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:147: * _HEIGHT_PX`, `.ui-data-grid--full`'s `min-height` in DataGrid.css)
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:176: * `min-height` floor `.ui-data-grid--full` carries in DataGrid.css,
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:185: * DataGrid.css's literal in sync if either measurement changes —
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:217: * each density's own padding/font-size tokens (DataGrid.css): vertical
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:851:  // (DataGrid.css) is `flex: 1; min-height: 0`, which must resolve against
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:1037:                // `.ui-data-grid__th--pin-reserve` (DataGrid.css) for the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:1206:                `.ui-data-grid__table tbody:empty` (DataGrid.css) gives this
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/elevationTokenGuard.css.test.ts:191:    file: "shared/ui/DataGrid.css",
+    => path-keyed exception (elevationTokenGuard BOX_SHADOW_EXCEPTIONS entry; repointed to the part, red: see mutation notes in css-split-proof.txt)
+frontend/src/theme/elevationTokenGuard.css.test.ts:198:    file: "shared/ui/DataGrid.css",
+    => path-keyed exception (elevationTokenGuard BOX_SHADOW_EXCEPTIONS entry; repointed to the part, red: see mutation notes in css-split-proof.txt)
+frontend/src/theme/elevationTokenGuard.css.test.ts:205:    file: "shared/ui/DataGrid.css",
+    => path-keyed exception (elevationTokenGuard BOX_SHADOW_EXCEPTIONS entry; repointed to the part, red: see mutation notes in css-split-proof.txt)
+=== App\.css
+DESIGN.md:491:recipes (match metrics exactly; see `Modal.css` / `App.css` for reference):
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:892:    `App.css`'s skip link (`outline: 2px solid var(--app-text);`, HEL-772 — a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1768:  **The one pinned exception is `App.css:43`'s skip link**
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+e2e/focus-presence-guard.spec.ts:347:          // -100% to its revealed position (App.css), and a shorter wait
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/hel1756-popover-viewport-fit-appearance-editor.spec.ts:13:// ---- Dashboard appearance editor (desktop only: App.css hides it at 768px and narrower) ----
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/focusPresenceProbe/backdrop.ts:9:// (App.css), still sampled as "100% occluded" — because neither `outline`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/hel1735-feature-hover.ts:78:    rule: "app/App.css .app-command-bar__logo:hover (background)",
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css.test.ts:4:const CSS_PATH = path.join(__dirname, "App.css");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/app/App.css.test.ts:48: *  media-scoped override in App.css. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css.test.ts:67:describe("App.css — phone-only 'New chat' affordance visibility (HEL-746)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css.test.ts:85:// tests lock the App.css side -- the seam and its derivation, longhand-only
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css.test.ts:89:describe("App.css — command bar takes its height/inset from the top-chrome seam (HEL-772)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css.test.ts:132:describe("App.css — mobile tap targets: 28px painted box, 44px hit area (HEL-772)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/CommandBar.test.tsx:30:// half is covered by the static source assertion in `App.css.test.ts`.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/CommandBar.tsx:133:            `display: contents` wrapper (App.css) so `inert`, which requires
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/CommandBar.tsx:177:        {/* Phone-only: the breadcrumb above is display:none <768px (App.css),
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/app/CommandBar.tsx:216:              default, shown only under App.css's existing
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/shell/shell.css.test.ts:6:const appCss = read("../App.css");
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/shell/shell.css.test.ts:40:    for (const { file, css } of [{ file: "App.css", css: appCss }, ...shellCss]) {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.mobile.css.test.ts:14:// App.css.test.ts / theme.css.test.ts's read-file + regex pattern.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/settings/ui/PreferencesEditor.css:167:   chrome backdrop" shape already scoped in App.css for `.cmd-btn`/etc. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/MobileNavSheet.css:61: * convention in `App.css`, not the shared `--z-*` token scale. Without it,
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/SaveStateIndicator.css:22: * now, so it no longer needs an opacity/hover reveal — `.cmd-btn` (App.css)
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/IconButton.css:3:   - `.cmd-btn.cmd-btn--icon` (app/App.css)       -> variant="secondary"
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/IconButton.tsx:49: * three times — `.cmd-btn.cmd-btn--icon` (`app/App.css`), `.ui-modal__close`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:208://    human/design judgement (see the `App.css:43` skip-link pin below,
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:242:    file: "app/App.css",
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:213:     the bar: App.css:424's `.app-content` padding-bottom and
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+frontend/src/theme/theme.css:216:     (BottomNav.css:27, App.css:424, and this token) onto one definition. */
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+frontend/src/theme/theme.css.test.ts:12:// the read-file + findMediaBlock/findRuleBody scan used by App.css.test.ts /
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== theme\.css
+DESIGN.md:83:  `frontend/src/theme/theme.css`. No Tailwind, styled-components, CSS-in-JS, or
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:95:- Tokens are CSS custom properties in `src/theme/theme.css`, split into
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:122:All visual values come from the custom properties in `theme.css`. **Never
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:161:`theme.css` is a visual-identity decision that needs owner sign-off.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:392:  in `theme.css`, never a component branch. **Sans + mono** (default): no
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:600:Utilities in `theme.css`: **`.page-title`** (a section page's `<h1>` —
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:866:  (`theme.css`) centralizes the outline VALUE — `2px solid
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:883:    re-deriving the binding surfaces from `theme.css` itself) and that the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1166:below are the source of truth; their declarations live in `theme.css`.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1440:In `theme.css`:
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1559:`frontend/src/theme/theme.css` must also be declared inside
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1565:seven `theme.css`-parsing siblings, not a `scripts/*.mjs` (Jest already runs
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1618:See `openspec/changes/state-surface-contrast-guard/design.md` D1/D3 for the full derivation. **This three-way split is itself strong evidence for a dedicated `--app-state-hover` / `--ap
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1735:  property (>= 3:1, re-deriving the binding surfaces from `theme.css`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1761:  token a component chose, and the contrast guard above reads `theme.css`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1778:  site, so `theme.css`'s own header comment on the token no longer
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:3:This table is the committed record of `frontend/src/theme/theme.css`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:11:`theme.css` as of this file's own commit. It CAN drift if a future token
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:12:edit changes `theme.css` without this file being regenerated — the guard
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:37:runtime, so `theme.css`'s declared accent values never render and a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:304:parses `theme.css` directly, asserts a non-empty parsed surface/foreground/
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/focus-presence-guard.spec.ts:344:          // margin exactly (theme.css's --app-transition is 0.16s; 400ms
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/hel520-focus-presence-guard.regression.spec.ts:61:  // theme.css's 160ms --app-transition (inputs.css transitions
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/focusPresenceProbe/readers.ts:8: *  under theme.css:449's global rule). */
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+e2e/support/settleTransitions.ts:6: * (the condition the 400 ms sleep was standing in for — theme.css's `--app-transition` is
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/state-surface-contrast-guard/backdrop.ts:34:      // route) carries `theme.css`'s neutral canvas dot-field texture
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/state-surface-contrast-guard/constants.ts:8:// design.md D4). Walks the RUNNING app (not a static parse of theme.css or
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/state-surface-contrast-guard/probe.ts:83:      // every theme"; theme.css's --app-transition is 0.16s — mid-
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/stateContrast.mjs:12:// measured from frontend/src/theme/theme.css --
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/stateContrast.mjs:38: *     (theme.css's `--app-transition: 0.16s ease` on `background-color`);
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/touchTargetProbe.ts:23: *  `theme.css`), a 1px border (trigger only) and zero padding — no
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/app.html:28:         Colours are literal copies of theme.css's --app-bg; see vite.config.ts
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/app.html:44:         than degrading to the fallback stack in theme.css. Text paints
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/pwa-assets.config.ts:12:// the light-theme `--app-bg` (#f4f2ed, see theme.css) rather than the preset's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css:59:   single --app-top-chrome-height seam (theme.css) so its border-box equals
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css:268:   theme.css unchanged) only for dark, where it is the one existing value
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css:445:     -height seam (theme.css), whose mobile --app-command-bar-height override
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css.test.ts:84:// superseded by the seam (theme.css.test.ts locks the token side); these
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/shell/shell.css.test.ts:98:    expect(read("../../theme/theme.css")).toMatch(/--app-surface:\s*#1a1816;/);
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/audit/ui/AuditEventTable.css:2:   (theme.css `--space-*`/`--text-*`/`--app-*`, DESIGN.md ss3). */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/commandPalette/ui/CommandPalette.css:99:   (the Modal's own background) in light theme (#ffffff = #ffffff in theme.css), making the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/commandPalette/ui/CommandPalette.css:102:   menu/list-hover token exists in theme.css), so it's used here instead. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/tabs/ui/DashboardTabBar.css.test.ts:14:const themeCss = fs.readFileSync(path.join(__dirname, "../../../../theme/theme.css"), "utf-8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/features/dashboards/tabs/ui/DashboardTabBar.css.test.ts:16:/** A length written as `Npx`, `Nrem` or `var(--token)`, resolved against the first `--token: Npx;` in theme.css. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/DashboardList.controls.css:255: * `.sr-only` utility (canonical source: theme.css:340, `.sr-only`). The
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+frontend/src/features/home/ui/HomePage.css:26:/* The real sentence's measure, in `em` (`--home-sentence-measure`, theme.css, per type style): the web font's own 40ch
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/home/ui/HomePage.css:63: * `--home-ghost-white-space` token (theme.css: `normal` under Serif and Mono, which keep their own wraps). The real sentence is untouched. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/home/ui/HomePage.css.test.ts:78:    // DESIGN.md: a type style is a token override in theme.css, never a component branch.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/home/ui/HomePage.css.test.ts:82:  it("sets the per-style measure and the Sans-only nowrap switch as theme.css tokens (HEL-1737)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/home/ui/HomePage.css.test.ts:83:    const theme = fs.readFileSync(path.join(__dirname, "../../../theme/theme.css"), "utf-8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/features/onboarding/ui/OnboardingChecklist.css:7: * via the global rule (`theme.css`), since this is a one-shot entrance, not a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/ChartPanel.theme.test.tsx:104:  // the cascade is a browser concern; jsdom never loads theme.css, so the mock stands in
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelCardBody.tsx:359:          output-bound panel, reusing theme.css's canonical `.sr-only` clip (same recipe as
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelContent.compact.css:213:  /* Re-declares the canonical `.sr-only` recipe (theme.css) rather than using the class: a class
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelContent.compact.css:214:   * cannot be applied conditionally under a container query. Keep in sync with theme.css. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelContent.metricSecondaryText.css.test.ts:6:// mix measured 4.40:1 in light. This guard recomputes contrast from the token values in theme.css
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelContent.metricSecondaryText.css.test.ts:10:const themeCss = strip(readFileSync(join(__dirname, "../../../theme/theme.css"), "utf8"));
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.mobile.css.test.ts:14:// App.css.test.ts / theme.css.test.ts's read-file + regex pattern.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/grid/panelGridConfig.test.ts:61:  const themeCss = readFileSync(join(__dirname, "../../../../theme/theme.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/features/panels/ui/grid/panelGridConfig.ts:31: *  §9 "Dashboard grid gutter"); `panelGridConfig.test.ts` parses `theme.css` so the two cannot drift. It is also the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/renderers/TableRenderer.css:3:   `theme.css` strips border/background but nothing replaces them), which is
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/useChartOption.appearance.test.tsx:8:// reduced-motion flag from the DOM once per build). jsdom loads no theme.css, so the test installs the cascade the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/ui/PipelineListTable.css:10:   theme.css (HEL UI-sweep F-204). */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/settings/ui/AgentMemoryList.css:45:   theme.css (HEL UI-sweep F-204). */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/settings/ui/PreferencesEditor.css:71:     in theme.css for why this is a dedicated theme-invariant token rather
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/landing/landing.css:1:/* The static landing page. Tokens come from theme.css (imported by landing.ts); the only values defined here are the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/pwaConfig.ts:11: * Colours are literal copies of `--app-bg` from `src/theme/theme.css` (light:
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/pwaConfig.ts:13: * time and cannot read CSS custom properties — if theme.css's `--app-bg`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/BottomNav.css:102: * attributes, and theme.css's global `* { box-sizing: border-box }` then resolves padding+border inward from that
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/BottomNav.css:180:     so it wins at equal specificity — theme.css's global reduced-motion rule
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/MobileNavSheet.css:5: * HEL-773: descends from the top-chrome seam (theme.css's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/motion/motion.css:2:   duration, delay or curve. Subtle and Off zero --motion-rise-distance / --motion-duration-move in theme.css, so the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:665:  /* HEL-451 skeptic CR3: `--weight-normal` does not exist (theme.css defines
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:740:     app's global `:focus-visible` rule (`theme.css`) is `outline: 2px
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/Skeleton.css:47: * theme.css only collapses `animation-duration` (to 0.01ms, `!important`) and
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/Skeleton.css.test.ts:8:// merely `animation-duration`/`-iteration-count`, which theme.css's global rule already sets
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/Skeleton.css.test.ts:73:  // discuss theme.css's `0.01ms` global mitigation by name; that prose isn't a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/Toast.tsx:291:          `role="alert"` design had. `.sr-only` is theme.css's canonical
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/Toast.tsx:292:          visually-hidden recipe (theme.css:279-287).
+    => R3 comment/label with LINE citation (see citations.txt: stale at base, left / updated)
+frontend/src/shared/ui/toast.css:1:/* Intent tokens (--app-success/warning/error/info) come from theme.css. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:14:// files at runtime) and so CAN drift from `theme.css`/`BottomNav.css`/
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:18:// constants, and then cross-checked against them. A `theme.css` edit that
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:22:const THEME_CSS_PATH = path.join(__dirname, "theme.css");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:28: *  byte-identical app-wide (including theme.css's pinned `#fa8737` fallback): a more conservative superset, never a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:40:    throw new Error(`could not find :root[data-theme="${theme}"] block in theme.css`);
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:67:    throw new Error("could not parse --app-accent-surface/--app-accent-dim from theme.css");
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:72:/** Every stylesheet under `frontend/src` except `theme.css` (whose tints are the token tints, parsed separately). */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:254:// LITERAL in this test file — nothing read theme.css, so the evaluator's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:255:// garbage-value probe (setting all four theme.css values to `#ff0000`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:258://   1. theme.css now declares --app-accent-text/--app-selection-bg only
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:263://   2. This pin now PARSES that one `:root` block out of theme.css with
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:267:/** Parses `--app-accent-text`/`--app-selection-bg` out of theme.css's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:276:  // theme.css has THREE bare `:root {` blocks (a breakpoint block, a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:292:      "could not find the :root { ... } block containing --app-focus-ring-color in theme.css",
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:299:      "could not parse --app-accent-text/--app-selection-bg out of theme.css's bare :root block",
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:305:describe("D14 static fallback anti-drift pin (HEL-1048, parses theme.css)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:306:  it("theme.css's :root --app-accent-text equals the live derivation for DefaultAccentColorByTheme.dark", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:312:  it("theme.css's :root --app-selection-bg equals the live derivation for DefaultAccentColorByTheme.dark", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:322:  // actually reads theme.css and would go red on the exact bug it exists
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:323:  // to catch, rather than passing regardless of what theme.css says.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:324:  it("garbage-value self-test: corrupting the :root fallback in a temp copy of theme.css is caught by the parser+comparison", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:337:    // theme.css's actual content rather than vacuously true.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.paletteSync.test.ts:6:// appearance.ts keeps a JS copy of theme.css's --app-text per theme; the chart text colour rule
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.paletteSync.test.ts:8:const css = readFileSync(resolve(__dirname, "theme.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/appearance.paletteSync.test.ts:17:describe("palette defaultText matches theme.css --app-text", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:43:// Independently reconstructed from theme.css's two `:root[data-theme=...]`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:166:// corrected). A hardcoded copy here cannot catch `theme.css`/component-CSS
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:170:// same values fresh out of theme.css/BottomNav.css/AddSourceModal.css and
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:317:  // Anti-drift for task 4b.1's static `theme.css` value: `#db6513` must
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:323:  it("the static theme.css value equals deriveFocusRingColor(DefaultAccentColorByTheme.dark)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:40:// panelTextEditorFallback are literal copies of theme.css's dark-theme
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:43:// those theme.css values ever change, update these three too.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:46:// (not derived from any single theme.css token) and doesn't need the same
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:63:// literal copies of theme.css's --app-bg / --app-surface / --app-text for
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:65:// theme.css's values for those tokens ever change, update the matching
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:69:// derived from any single theme.css token — no sync obligation for it.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:344:// copied from theme.css's two `:root[data-theme=...]` blocks (dark
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:347:// SYNC OBLIGATION: if theme.css changes any of these five tokens in either
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:349:// re-parses theme.css directly and will go red if this list drifts from it.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:464:// theme's own tint strengths, read from theme.css), and the two hand-rolled
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:475:// runtime code and cannot read `theme.css` at runtime — so these are a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:476:// value that CAN silently drift from theme.css if theme.css changes and
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:478:// `accentTextSourceSyncGuard.css.test.ts` can re-parse theme.css directly
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:651:  // theme.css with color-mix; -strong is written here because its direction
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearanceTokens.css.test.ts:6:// HEL-1572. jsdom loads no theme.css, so these are static assertions on the source: the density / type-style /
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearanceTokens.css.test.ts:8:const css = fs.readFileSync(path.join(__dirname, "theme.css"), "utf-8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/elevationTokenGuard.css.test.ts:70:// `--app-focus-ring` (theme.css) is an OUTLINE token, a different mechanism
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:12:// block of theme.css, at the moment this test runs.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:21:// declaration from theme.css itself on every run (not a hardcoded
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:24:// hardcoded, wrong binding pair). If theme.css's surface set changes (e.g.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:28:const THEME_CSS_PATH = path.join(__dirname, "theme.css");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:40:    throw new Error(`could not find :root[data-theme="${theme}"] block in theme.css`);
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:76:    throw new Error("--app-focus-ring-color is not declared in theme.css");
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:115:  it("re-derives at least 9 literal surfaces from theme.css (sanity: the walk isn't vacuous)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:129:    // drops one of them from theme.css is caught here too.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:173:  //      theme.css (theme.css's dead per-theme --app-accent lines make the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:180:    // #f97316 (Orange, undarkened) against theme.css's own re-derived
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:201:// chose, and the contrast guard above reads `theme.css` only, so neither
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:344:// trusting a hardcoded ratio (D5a; retargeted from the theme.css fallback by HEL-1669).
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/focusRingTokenGuard.css.test.ts:838:  // that actually renders is that function's output -- not theme.css's static pre-effect fallback.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/panelReadableTones.css.test.ts:5:// Guard: the TS mirror of theme.css tone tokens, washes, muted text and the secondary-text mix must not drift.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/panelReadableTones.css.test.ts:6:const css = fs.readFileSync(path.resolve(__dirname, "theme.css"), "utf8");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/panelReadableTones.css.test.ts:22:  "PANEL_TONE_TOKEN_MIRROR matches theme.css (%s)",
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/theme/panelReadableTones.testUtils.ts:43:// Token values come from the theme.css-guarded mirror (panelReadableTones.css.test.ts), not a third copy.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/panelReadableTones.ts:23:// Literal copies of theme.css (`--app-success/-warning/-error`, `--app-text-muted`, the `-surface`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/panelReadableTones.ts:25:// path. `panelReadableTones.css.test.ts` re-parses theme.css and fails on drift.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:391:     `theme.css` by `accentTextSourceSyncGuard.css.test.ts`. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css.test.ts:15:const CSS_PATH = path.join(__dirname, "theme.css");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/theme.css.test.ts:56:describe("theme.css — top-chrome seam tokens (HEL-772)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css.test.ts:90:describe("theme.css — ancestor sizing chain matches the dynamic viewport (HEL-772)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.ts:7:// Mirrors theme.css's per-theme `--app-accent` fallback exactly (dark:
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.ts:8:// #f97316, light: #ea580c) — theme.css's light value alone doesn't clear
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:7:// inside `:root[data-theme="dark"]` in `frontend/src/theme/theme.css` must
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:24://      browser-driven measurement with no static parse of `theme.css` at
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:43:// `--app-selection-bg` are, by design (theme.css's own D9.1/D14 comments),
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:53:// directly so this distinction can't silently erode as theme.css evolves.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:55:const THEME_CSS_PATH = path.join(__dirname, "theme.css");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/themeParityGuard.css.test.ts:63:// theme.css is free to grow between them without this guard mis-scoping.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:207:  it("theme.css has zero live per-theme --app-* coverage violations (29/29, symmetric)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:226:    // Mirrors theme.css's real shape: --app-focus-ring-color / --app-accent-text
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:8:// PROVES: every text-capable foreground token in theme.css clears WCAG AA
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:16:// parses `theme.css` source (C2: the intent tokens and --app-text/-muted are
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:32:const THEME_CSS_PATH = path.join(__dirname, "theme.css");
+    => R1 read site / path declaration (repointed to readCssWithImports or path const; see r1-substitutions.txt, r1-red-arms.txt)
+frontend/src/theme/tokenContrastGuard.css.test.ts:46:    throw new Error(`could not find :root[data-theme="${theme}"] block in theme.css`);
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:136:    throw new Error(`could not parse ${name} as a literal hex from theme.css`);
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:147:    throw new Error(`could not parse ${name} as a color-mix(...) tint from theme.css`);
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:251:    // column is compared to. Uses local hexes, not the live theme.css
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/utils/chartAppearance.test.ts:146:  // unstyled white tooltip box. jsdom never loads `theme.css`, so
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/utils/chartAppearance.ts:20: *  so this is the one place that bridges `theme.css` into ECharts option
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/utils/chartAppearance.ts:52:/** Dark-theme literal fallbacks (`theme.css`'s `:root[data-theme="dark"]`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+scripts/check-tokens.mjs:9:// `theme.css` defines `--weight-regular` rendered per-column filter inputs at weight 600 instead
+    => R2 walk (check-tokens: identical base/head report, see check-tokens-base.txt/red-css-a.txt)
+scripts/check-tokens.mjs:116:// definition anywhere in the scanned CSS, not just theme.css (design.md
+    => R2 walk (check-tokens: identical base/head report, see check-tokens-base.txt/red-css-a.txt)
+scripts/check-tokens.selftest.mjs:180:  // design.md D3 -- the token source set is every scanned file, not just theme.css.
+    => R2 walk (check-tokens: identical base/head report, see check-tokens-base.txt/red-css-a.txt)
+scripts/check-tokens.selftest.mjs:182:    ["theme.css", `:root { --app-accent: blue; }`],
+    => R2 walk (check-tokens: identical base/head report, see check-tokens-base.txt/red-css-a.txt)
+scripts/check-tokens.selftest.mjs:188:    "(g) a token defined outside theme.css still resolves",
+    => R2 walk (check-tokens: identical base/head report, see check-tokens-base.txt/red-css-a.txt)
+scripts/fonts/fallback-metrics.py:2:"""Derive the metric-matched fallback @font-face blocks in frontend/src/theme/theme.css (HEL-1678).
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+scripts/fonts/fallback-metrics.py:21:  4. Prints one @font-face block per fallback, ready to paste into theme.css.
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+scripts/fonts/fallback-metrics.py:27:prints exactly the numbers committed in theme.css.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== MobileNavSheet\.(tsx|test)
+frontend/src/shared/chrome/MobileNavSheet.css:237: * `tap-expand-44` (applied in MobileNavSheet.tsx) keeps the real tap target
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/pickerEmptyState.test.tsx:27:// directly in `MobileNavSheet.test.tsx` instead.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/shortcuts.ts:110: * `shared/chrome/MobileNavSheet.tsx` and `features/dashboards/ui/RefinementChatDrawer.tsx` are
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/jest.setup.ts:56:// `MobileNavSheet.test.tsx` — was the first test in this repo to exercise
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== SidebarItemList\.(tsx|test)
+frontend/src/features/dashboards/ui/DashboardList.controls.css:43:   `shared/chrome/SidebarItemList.tsx` imports this stylesheet and reused the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/DashboardList.controls.css:128: * this class: DashboardList.tsx's own filter-clear AND SidebarItemList.tsx's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== DataGrid\.(tsx|test)
+DESIGN.md:766:`DataGrid` (`frontend/src/shared/ui/DataGrid.tsx`) exposes a `density` prop —
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/hel1065-pin-toggle-css-fixes.spec.ts:13:// -dashboard-flow.spec.ts precedent. `DataGrid.test.tsx`'s three "STATIC
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/renderers/tableConditionalFormats.tsx:13:// HEL-1307 -- the table half of conditional formatting, kept out of `TableRenderer.tsx` / `DataGrid.tsx`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/renderers/useTableRows.ts:105:  // HEL-469 design D3a (owner-ruled) — `DataGrid.tsx`'s `render` is the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/SourcePreviewSkeleton.test.tsx:12:// margins (same limitation as DataGrid.test.tsx's sibling guards), so this
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:7:   in `DataGrid.tsx`, which gets no frame at all — that path is untouched
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:71:   scrollbars are transient/invisible at rest). `useScrollEdges` (DataGrid.tsx)
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:117:   collapse threshold (`FRAME_FILTER_COLLAPSE_THRESHOLD_PX`, DataGrid.tsx):
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:138:   DataGrid.tsx, kept in sync with this literal. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:158:   ~0px (see `DEFAULT_COLUMN_WIDTH` in `DataGrid.tsx`). See
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/shared/ui/DataGrid.css:173:     overrides this to tier 3 via an inline `z-index` (DataGrid.tsx), which
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:185:     `<th>` also carries a native `title` attribute (DataGrid.tsx) for a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:192:   `left`/`z-index` are computed per-cell (DataGrid.tsx `pinnedOffsets`) and
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:218:     to render above it. Also set inline (DataGrid.tsx) for consistency
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:329:  /* HEL-1692: `pan-y`, not `none`. Resize is mouse-only (`onMouseDown`, DataGrid.tsx; no touch/pointer resize path),
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:358:/* Keyboard-focus state for the arrow-key nudge (DataGrid.tsx
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:442:   `.ui-data-grid__th--pin-reserve` (DataGrid.tsx: applied whenever the pin
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:506:   `resolvedDensity` class was mirrored onto the frame (DataGrid.tsx) but
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:578:   in `DataGrid.tsx` from the measured column-header row height (design
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:679:   one. The `title` attribute (set alongside `disabled` in DataGrid.tsx) carries the reason. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:796:   DataGrid.tsx); only its PRESENTATION changes here, so the collapsed
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.css:803:   text stays available via the `title` attribute (DataGrid.tsx) for a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.test.tsx:793:// the height-based override is inert by default (see DataGrid.tsx's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.test.tsx:1250:  // assertion on the CSS rule DataGrid.tsx's `full`-variant class targets,
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.test.tsx:1345:    // it); `left` is the one property DataGrid.tsx sets INLINE (it differs
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:157: * in a gate report).** `DataGrid.test.tsx`'s guards are real and DO catch
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:186: * `DataGrid.test.tsx` asserts they match syntactically, which is NOT the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:207: * change, and so `DataGrid.test.tsx` can size fixtures unambiguously above
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/DataGrid.tsx:532:  // stub `getBoundingClientRect` per row (see DataGrid.test.tsx's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/useScrollEdges.test.tsx:7: *  mirroring `DataGrid.test.tsx`'s `getBoundingClientRect` stub pattern. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== App\.(tsx|test)
+e2e/README.md:11:`frontend/src/app/App.test.tsx`). Backend unit tests are ScalaTest suites in
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/hel1624-direct-load-selection.spec.ts:15://   mutation-e2e-panel-fetch-landing-default.txt): make App.tsx's `showDashboardPanels` effect target the first owned
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/hel516-palette-quick-create.spec.ts:200:  // App.test.tsx's render-level (no-StrictMode) guard, task 1.3a — cross-referenced so this
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/support/state-surface-contrast-guard-narrow.ts:139:            // At <= 768 there is no `.context-list` (App.tsx `showRail = !isPhoneShell`).
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.css:355:/* --- COMMAND BAR: phone-only dashboard-switcher title (App.tsx) ---
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.test.tsx:670:  // skeptic-final-1.md change request 1 — `breadcrumbItemName` (App.tsx) had
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.test.tsx:815:  // App.tsx that could silently drift). Sources has since moved from Redux
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.test.tsx:1361:  // mutation: deleting the shell mount in `App.tsx` turns step 1 below red (verified by actually
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/App.tsx:56: * `MobileShell` and can't be owned by one of them (design.md "App.tsx split
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/AppRoutes.tsx:79:/** The app's entire route table, split out of `App.tsx` (HEL-724) — a clean
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/AppRoutes.tsx:81: * `AppShell` (still in `App.tsx`) is the layout route every protected page
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/CommandBar.tsx:262:            shell (`App.tsx`), so this gate is no longer about reach — both the palette's
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/app/dashboardChrome.ts:8:// same condition extends `isRailDashboardView` instead of adding a parallel conditional in `App.tsx`.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/assistant/ui/QuickLauncherOverlay.tsx:24: *  unconditionally in `App.tsx` (unlike the dashboard-scoped `RefinementChatDrawer`): the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/auth/state/authSlice.ts:31:  // session-rehydration check that fires on every app mount (App.tsx
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/commandPalette/ui/CommandPalette.test.tsx:5:  // App.test.tsx's own setup).
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/commandPalette/useResourceIndexing.ts:43: * (`App.tsx:174`); sources/pipelines are gated on pathname (`SidebarBody.tsx:53-66`) and outputs
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/hooks/dashboardAppearancePreviewContext.ts:8: * Save — `App.tsx`'s shell background reads it directly (same component scope); `PanelList.tsx`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/hooks/dashboardAppearancePreviewContext.ts:9: * grid background reads it via this context because `App.tsx`'s route tree renders `PanelList`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/hooks/dashboardAppearancePreviewContext.ts:14: * `App.tsx`'s provider (e.g. component tests rendering `PanelList` standalone) sees the same
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/state/shareDialogContext.tsx:6:// as a sibling of `Sidebar`/`MobileShell` in `AppShell` (see `App.tsx`) keeps it reachable
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/tabs/dashboardTabsSlice.ts:13:  /** True once `hydrateTabs` has chosen the target tab. `App.tsx` waits for it before loading panels. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.tsx:31:   *  parent (e.g. `App.tsx`'s shell background, `PanelList.tsx`'s grid background) live-preview an
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/DashboardList.tsx:234:        // the pre-dispatch idle frame (`App.tsx` dispatches `fetchDashboards()`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/RefinementChatDrawer.tsx:26:   *  requirement). Callers (`App.tsx`) gate mounting on `selectedDashboardId !== null`. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/onboarding/hooks/useOnboardingHost.ts:66:  // D3 — a pure derivation off a collection `App.tsx` already fetches
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/onboarding/state/onboardingStorage.ts:10:/** Try/catch on both the read AND the write, per `App.tsx`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/state/panelsSettled.ts:15: *  The expression `App.tsx` uses to decide the off-route `OutputPicker` may read `items` (HEL-1646 extracted it). */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelList.gridSkeleton.test.tsx:204:    // about to be dispatched (App.tsx's mount/selection effect) — the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelList.tsx:44:  // F-096: `App.tsx`'s `DashboardAppearanceEditor` popover broadcasts its unsaved draft via
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/panelListGates.ts:60:  // HEL-528 evaluation-1.md CR3 — the dashboards fetch itself (`App.tsx`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/patchSets/state/patchSetsSlice.ts:231:    // trigger a refetch here, since `App.tsx`'s own `fetchPanels` effect
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/patchSets/ui/PatchSetReviewPage.test.tsx:456:  // what `App.tsx`'s own `fetchPanels` effect would have already populated
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/hooks/useCreatePipelineAction.test.tsx:21:// own submission. Its flow is shell-mounted (App.tsx, F-045), so — unlike
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/hooks/useCreatePipelineAction.tsx:18: *  shell (`App.tsx`, comment F-045) for every route except `/pipelines`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/ui/PipelineDetailPage.test.tsx:200:  // covered by App.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/settings/ui/SettingsPage.test.tsx:176:  // HEL-745: moved from App.test.tsx's "toggles theme from the top-bar toggle
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/hooks/useAddSourceAction.tsx:18: *  Reach (HEL-516): `AddSourceModal` is now also mounted at the app shell (`App.tsx`), route-
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/MobileNavSheet.test.tsx:367:  // this file passes as `onClose` cannot observe this: `App.tsx` recreates
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/MobileNavSheet.test.tsx:373:  // `App.tsx:199`, and was confirmed red against the pre-fix code (the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/MobileNavSheet.tsx:146:  // a close: `App.tsx` recreates `onClose` on every `AppShell` render, so
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/navDestinations.test.ts:3:// Locks the shared source of truth both the desktop sidebar (`App.tsx`) and
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/navDestinations.test.ts:6:// App.test.tsx's "Main navigation" assertions for the desktop side, and
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/sections.test.ts:13:// own contract; App.test.tsx/SidebarBody.test.tsx/navDestinations.test.ts/
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/chrome/usePickerSelection.ts:57: * `mobileSection`/pathname switches in `App.tsx`: the breadcrumb-item-name
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/jest.setup.ts:34:// tests like App.test.tsx) reads `offsetWidth` on mount to decide the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/networkGuard.test.ts:32:    const list = { "src/app/App.test.tsx": "HEL-9999" };
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/networkGuard.test.ts:33:    expect(allowlistOwner("/repo/frontend/src/app/App.test.tsx", list)).toBe("HEL-9999");
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/networkGuard.test.ts:34:    expect(allowlistOwner("/repo/frontend/src/other/app/App.test.tsx", list)).toBeUndefined();
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/networkGuard.test.ts:35:    expect(allowlistOwner("/repo/frontend/src/elsewhere/App.test.tsx", list)).toBeUndefined();
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/panelActionsAccessibleName.test.tsx:2:// name on the desktop branch. This is a GUARD, not a proof: `App.test.tsx`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/panelActionsAccessibleName.test.tsx:6:// without depending on `App.test.tsx`'s much larger render tree.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/renderWithStore.tsx:259:  // hydrated (inert) so `App.tsx`'s panel effect behaves exactly as it did before tabs existed.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/test/widthMeasurementShim.test.tsx:5:// `App.test.tsx:893`, which is left unmodified. See files-modified.md for the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+scripts/check-tokens.mjs:90:  "--dashboard-background-override": "app/App.tsx",
+    => R2 walk (check-tokens: identical base/head report, see check-tokens-base.txt/red-css-a.txt)
+scripts/check-tokens.mjs:92:    "app/App.tsx (inline style from the saved preference) and app/shell/useContextListLayout.ts (live drag preview)",
+    => R2 walk (check-tokens: identical base/head report, see check-tokens-base.txt/red-css-a.txt)
+=== appearance\.(ts|test)
+DESIGN.md:876:    accent does not. `appearance.ts`'s `deriveFocusRingColor(hex)` computes the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:971:    diverge on this axis; `appearance.ts`'s `deriveAccentTextColor` doc
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1722:  purpose. `appearance.ts`'s `deriveFocusRingColor(hex)` computes the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1854:    the code says why (`appearance.ts`'s `deriveAccentTextColor` doc
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1930:  `deriveFocusRingColor` (`theme/appearance.ts`) to clear 3:1 against every
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/buildChartOption.ts:39:// default, `defaultChartAppearance` in theme/appearance.ts, this is never
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextClosureGuard.css.test.ts:19:// real browser — that is `appearance.test.ts`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:12:// HEL-1048 CR-2 (evaluation-1.md) — `appearance.ts`'s D2 background-set
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:17:// below is PARSED from source here, independently of `appearance.ts`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:19:// isn't mirrored in `appearance.ts` fails this file, not just a hand-copied
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/accentTextSourceSyncGuard.css.test.ts:190:  it("appearance.ts's D2 constants match what is actually declared in source (drift detection)", () => {
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.paletteSync.test.ts:6:// appearance.ts keeps a JS copy of theme.css's --app-text per theme; the chart text colour rule
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:44:// blocks (not imported from appearance.ts) so this test can't be fooled by
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:164:// appearance.ts's D2 constants, not an independent reconstruction (an
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.test.ts:171:// cross-checking both against appearance.ts's constants AND against a
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/panelReadableTones.ts:14:// would fail. Lives apart from appearance.ts to honour the file-size budget.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:9:     `--app-accent-ink` are set at runtime (appearance.ts); every other accent
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:376:     (appearance.ts's `applyAccentTokens`, keyed on the user's chosen
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:560:   (`appearance.ts`'s `buildAccentTokens`) by blending the accent at 26%
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:607:   move. `--app-focus-ring-color` is derived (`appearance.ts`'s
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.ts:40:// feed into the 55 % / 62 % tint blend in `appearance.ts`, so the visible result
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:38:// (`appearance.ts`), which outranks every `:root[data-theme=...]` block.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:373:// (`pickInk`), on the stated (and false) premise that `appearance.ts` "has
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/tokenContrastGuard.css.test.ts:377:// reimplementation lets `appearance.ts`'s actual ink selection drift out
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== theme/appearance
+DESIGN.md:291:`theme/appearanceTokens.css.test.ts`.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1930:  `deriveFocusRingColor` (`theme/appearance.ts`) to clear 3:1 against every
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/app.html:10:         non-default preference never sees the default face flash. Mirrors theme/appearancePrefs.ts (same key, same
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.placement.test.tsx:9:jest.mock("../../../theme/appearance", () => {
+    => jest.mock of an original path (facade path unchanged; delegating mocks proven in pin-red-mock-delegation.txt)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.placement.test.tsx:10:  const actual = jest.requireActual<typeof import("../../../theme/appearance")>(
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.placement.test.tsx:11:    "../../../theme/appearance",
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.test.tsx:12:jest.mock("../../../theme/appearance", () => {
+    => jest.mock of an original path (facade path unchanged; delegating mocks proven in pin-red-mock-delegation.txt)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.test.tsx:13:  const actual = jest.requireActual<typeof import("../../../theme/appearance")>(
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.test.tsx:14:    "../../../theme/appearance",
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/features/dashboards/ui/DashboardAppearanceEditor.tsx:17:} from "../../../theme/appearance";
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/features/panels/ui/buildChartOption.ts:39:// default, `defaultChartAppearance` in theme/appearance.ts, this is never
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.appearanceSentinel.test.tsx:19:} from "../../../../theme/appearance";
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/features/panels/ui/detailModal/PanelDetailModal.tsx:23:} from "../../../../theme/appearance";
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/features/panels/ui/grid/panelGridConfig.ts:32: *  Comfortable `--density-grid-gap` (guarded by `theme/appearanceTokens.css.test.ts`). */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/settings/ui/AppearanceSection.tsx:20:} from "../../../theme/appearancePrefs";
+    => reference by name/path, no stylesheet or module read (facade/entry path unchanged)
+frontend/src/theme/theme.css:187:     (theme/appearanceTokens.css.test.ts) fails when they drift. */
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== focusRingTokenGuard
+DESIGN.md:882:    `focusRingTokenGuard.css.test.ts` asserts the property (>= 3:1,
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:888:    `focusRingTokenGuard.css.test.ts` walks every `.css` file under
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:913:    contrast, and pinned in `focusRingTokenGuard.css.test.ts` pending
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:933:    was chosen to avoid). `focusRingTokenGuard.css.test.ts` groups
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:953:    repoints to `--app-focus-ring-color` instead. `focusRingTokenGuard.css.test.ts`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1571:`accentTextSourceSyncGuard.css.test.ts`/`focusRingTokenGuard.css.test.ts` —
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1734:  exists to separate; `focusRingTokenGuard.css.test.ts` asserts the
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1765:  `focusRingTokenGuard.css.test.ts` that walks every `.css` file under
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1828:  `focusRingTokenGuard.css.test.ts` extends the same file with a second,
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+e2e/focus-presence-guard.spec.ts:19:// the source declare one" (focusRingTokenGuard.css.test.ts already covers
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/appearance.ts:348:// theme block, update this list too — `focusRingTokenGuard.css.test.ts`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:586:   (HEL-1046 cycle 4; `focusRingTokenGuard.css.test.ts`'s whitelist guard
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/theme.css:611:   `focusRingTokenGuard.css.test.ts` for the guard that asserts it stays
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:30://   3. `focusRingTokenGuard.css.test.ts` / `accentTextSourceSyncGuard.css.test.ts`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/theme/themeParityGuard.css.test.ts:46:// `accentTextSourceSyncGuard.css.test.ts` / `focusRingTokenGuard.css.test.ts`.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== elevationTokenGuard
+DESIGN.md:440:elevationTokenGuard.css.test.ts` pins each declaration by exact file,
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== tokenContrastGuard
+DESIGN.md:140:(`frontend/src/theme/tokenContrastGuard.css.test.ts`), not the table, that
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+DESIGN.md:1596:from the same computation `frontend/src/theme/tokenContrastGuard.css.test.ts`
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:10:logic `tokenContrastGuard.css.test.ts` uses**, re-verified against
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:18:`tokenContrastGuard.css.test.ts` itself** — `assertedMatrix`/
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:23:`npx jest tokenContrastGuard.css.test.ts -t <name>`, transcribe the printed
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:214:`tokenContrastGuard.css.test.ts`'s "cross-intent cells are recorded, not
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:241:`tokenContrastGuard.css.test.ts`) assert the max it picks clears AA.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+docs/contrast-audit.md:302:`frontend/src/theme/tokenContrastGuard.css.test.ts` runs inside the existing
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== DashboardMetaRow\.test
+frontend/src/app/CommandBar.test.tsx:99:// (`dashboardMeta/DashboardMetaRow.test.tsx`); the command bar keeps only the keyboard shortcuts, which still
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+=== DashboardRefreshLine\.test
+=== Modal\.test
+frontend/src/features/commandPalette/ui/CommandPalette.test.tsx:4:  // jsdom does not implement showModal/close natively; stub them (mirrors Modal.test.tsx /
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/commandPalette/ui/CommandPalette.test.tsx:132:  // reimplemented here — untestable under jsdom's stubbed showModal/close (see Modal.test.tsx,
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/connectors/ui/ConnectorsPage.test.tsx:79:    // native <dialog>); stub them, mirroring shared/ui/Modal.test.tsx /
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/connectors/ui/ConnectorsPage.test.tsx:80:    // AddSourceModal.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelCardHeader.refreshFullscreen.fullscreenFocus.test.tsx:109:// showModal/close natively; stub them the same way Modal.test.tsx does
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelCardHeader.refreshFullscreen.fullscreenFocus.test.tsx:231:    // not vacuously true (mirrors Modal.test.tsx's own CR1 rationale).
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/panels/ui/PanelFullscreenOverlay.test.tsx:13:// natively; stub them the same way Modal.test.tsx does (moving focus into
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/test/OutputHistoryModalMockFactories.tsx:1:// jest.mock factory bodies of OutputHistoryModal.test.tsx and its parts. Imports nothing: a mocked path imported here would 
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/ui/AddRootModal.test.tsx:1:// AddRootModal.test.tsx — HEL-968 task 8.4 (design.md D4, HEL-620 regression
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/ui/StepPalette.test.tsx:26:  // CommandPalette.test.tsx / Modal.test.tsx).
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/pipelines/ui/shapes/ShapeParamsFields.test.tsx:4:// widget/transform behavior beyond what `ShapePickerModal.test.tsx` already
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/settings/ui/MfaSecuritySection.test.tsx:41:    // shared/ui/Modal.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/test/AddSourceModalMockFactories.tsx:1:// jest.mock factory bodies of AddSourceModal.test.tsx and its parts. Imports nothing: a mocked path imported here would fork mock 
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/AddSourceModal.restApi.test.tsx:67:    // native <dialog>); stub them, mirroring shared/ui/Modal.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/AddSourceModal.test.tsx:43:    // native <dialog>); stub them, mirroring shared/ui/Modal.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/AddSourceModal.test.tsx:158:    // native <dialog>); stub them, mirroring shared/ui/Modal.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/features/sources/ui/AddSourceModal.test.tsx:263:    // native <dialog>); stub them, mirroring shared/ui/Modal.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/Modal.test.tsx:228:  // now-deleted PanelCreationModal.test.tsx 2.7/2.8 pattern (which proved
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+frontend/src/shared/ui/Toast.modalWiring.test.tsx:12:  // jsdom does not implement showModal/close natively; stub them like Modal.test.tsx.
+    => R3 comment/label/doc mention without line number (entry still exists, no change)
+
+=== 4.1 new shared/test/, app/test/, theme/test/ helper folders: walking-guard tolerance (read from source, not yet run against the folders)
+shared/session/sessionResetGuard.test.ts:44      walk() skips directories named `__tests__`, `test`, `node_modules` -> tolerates the new folders (helpers are not scanned).
+shared/ui/modalDialogRegistry.guard.test.ts:14   walk() skips directories named `test` -> tolerates.
+shared/motion/motionPrimitiveLiterals.test.ts:58 reads only shared/motion (readdirSync(__dirname)) -> no new folder is in its scope.
+features/pipelines/failClosedRoleGuard.test.ts:44 walks features/pipelines only -> out of scope for the new folders.
+utils/referenceMarks.guard.test.ts, utils/chartTypes.guard.test.ts  walk schema JSON only -> not affected.
+theme/{elevationTokenGuard,focusRingTokenGuard,motionTokenGuard,reducedMotionScopeGuard,accentTextClosureGuard,accentTextSourceSyncGuard}.css.test.ts, shared/sharedHoverGating.css.test.ts, featureHoverGating.css.test.ts  walk *.css only -> helpers (.ts/.tsx) are invisible; the new folders hold no CSS.
+frontend/src/test/ pre-existing helper folder and features/*/test/ (3b/3c) show the repo already tolerates `test/` folders next to sources.
+Note: a helper cannot hold a declaration that reads __dirname/__filename (it would resolve to <area>/test/); such declarations (focusRing/tokenContrast THEME_CSS_PATH, elevation SRC_ROOT, and the functions that reach them) stay in each part that uses them, verbatim. Planned deviation from "move every never-reassigned declaration", to be listed in serial-check.txt.
+

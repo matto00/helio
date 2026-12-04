@@ -37,9 +37,12 @@ export const OUTPUT_CONFIG_KEYS_DOC =
   "`agg` is one of count|sum|avg|min|max and every named field a non-empty string. Chart " +
   "styling (legend, tooltip, colors) is not Output config: it lives on the panel's " +
   "`appearance.chart`. A heatmap reads `fieldMapping` `xAxis` (columns), `series` (rows) and numeric " +
-  "`yAxis` (value); a histogram bins the numeric `xAxis` field, with an optional " +
-  "`chartOptions.histogram.binCount` (a whole number from 2 to 100, else automatic). " +
-  "`referenceLines` (HEL-1306) is null or at most 5 `{ value, label?, tone? }` and `referenceBands` null or at " +
+  "`yAxis` (value); a histogram bins the numeric `xAxis` field. " +
+  "`chartOptions` takes only these (else a 400 naming `chartOptions.<type>.<option>`; " +
+  "null unsets): line `smooth`, `showPoints`, `areaFill` (booleans); bar `orientation` (vertical|horizontal), " +
+  "`stacking` (none|stacked|normalized), `barGapPct` (0-100); pie `donutHolePct` (0-90), `showPercentLabels` " +
+  "(boolean); scatter `sizeField`, `colorField` (strings); histogram `binCount` (whole 2-100, else automatic). " +
+  "`referenceLines` is null or at most 5 `{ value, label?, tone? }` and `referenceBands` null or at " +
   "most 3 `{ from, to, label?, tone? }` with `from` less than `to` (static lines/bands on a bar, line, scatter or " +
   "histogram chart's value axis; not drawn on pie, heatmap or 100% stacked bars): `value`/`from`/`to` finite " +
   "numbers, `label` 1 to 60 characters (not blank), `tone` neutral|success|warning|error; a violation is a 400. " +

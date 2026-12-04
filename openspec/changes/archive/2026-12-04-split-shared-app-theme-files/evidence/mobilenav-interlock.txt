@@ -1,0 +1,27 @@
+MobileNavSheet interlock map (HEL-787 / HEL-773), base order of hooks in the component body:
+
+  1. useOverlay()                         overlay                        (shared: context)
+  2. useState dragY / setDragY            drag gesture                   (read by pointer handlers, panelStyle)
+  3. useRef draggingRef, dragStartYRef    drag gesture                   (written by pointer handlers only)
+  4. useRef wasActiveRef                  overlay/escape bookkeeping     (written by effects 11/12; read by effect 12)
+  5. useRef panelRef                      focus trap + initial focus     (shared by effects 9, 10)
+  6. useRef previouslyFocusedRef          return focus                   (written by effect 9)
+  7. [K2 range, create session]  plain: isEmpty, activeCreateAction
+  8. [K2 range] useState attemptFired     create-session flag            (read by effect 8b and render; set by handleCreateClick)
+  8a. [K2 range] useEffect [open]         reset attemptFired on every open transition (no cleanup)
+  8b. [K2 range] useEffect [open, attemptFired, isPending, error, onClose]  dismiss after a finished create (eslint-disable kept)
+  9. useEffect [open]   initial focus into active item / first item / panel; cleanup returns focus to previouslyFocusedRef
+  10. useEffect [open]  focus trap keydown listener on panelRef; cleanup removes it
+  11. useEffect [open]  overlay.open()/overlay.close(), setDragY(0), wasActiveRef=false on close
+  12. useEffect [overlay.isActive]  wasActiveRef=true; external close -> onClose (eslint-disable kept)
+  --- early return `if (!open) return null` ---
+  plain functions after it: handleCreateClick (setAttemptFired(true)), handlePointerDown/Move/Up (dragY, draggingRef,
+  dragStartYRef, onClose), panelStyle, showCreateError.
+
+Extraction (K2): only steps 7-8b (contiguous) moved to useMobileNavSheetCreateSession, called between 6 and 9, so the order of
+React hook calls (useOverlay, useState, useRef x5, useState, useEffect x2, useEffect x4) is unchanged. attemptFired is the
+only state it owns; setAttemptFired is returned and used by handleCreateClick, which stays in the component. The drag state/refs,
+panelRef/previouslyFocusedRef/wasActiveRef and the focus-trap/overlay effects keep their base declaration points. No effect was
+reordered; no shared ref was moved into a separate hook instance.
+Proof: committed MobileNavSheet.strictMode.test.tsx green at base and head, red on the scratch mutation "delete the reset
+effect (8a)" (evidence/mutation-mobilenav-red.txt).

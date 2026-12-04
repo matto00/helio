@@ -1,0 +1,28 @@
+HEL-1951 task 1.1 -- every chartOptions writer and every Output config write path (grep at HEAD badce8831).
+
+WRITERS (all keys within design D1; none outside, so no escalation):
+- frontend/src/features/pipelines/ui/outputEditor/buildOutputConfig.ts:172,300  chartOptions: params.chartOptionsState (ChartTypeOptionsMap:
+  frontend/src/features/panels/types/panelChart.ts:63-107 = line{smooth,showPoints,areaFill} bar{orientation,stacking,barGapPct}
+  pie{donutHolePct,showPercentLabels} scatter{sizeField,colorField} histogram{binCount}) -- identical to D1.
+- e2e/hel1311-heatmap-histogram-charts-editor.spec.ts:101, hel1311-...-render.spec.ts:191, hel1512-category-axis-labels.spec.ts:212-230,
+  e2e/support/hel1444-footnoted-chart-canvas.ts:104   histogram.binCount (5..20, whole)
+- e2e/hel1517-chart-followups.spec.ts:167            line.showPoints:false
+- e2e/hel1305-chart-time-axis-dashboard.spec.ts:120  bar.stacking:"stacked"
+- scripts/landing-captures/fixtures/prod-share-data/*-output-meta.json  bar.stacking, line{showPoints,smooth}, bar.orientation, pie{donutHolePct,showPercentLabels}
+- backend/src/test/.../DashboardProposalProtocolSpec.scala:183  line.smooth (panel config passthrough, not an Output write)
+- backend/src/test/.../OutputRoutesSpec.scala:516-524  chartOptions {"a":..} / {"b":..} free-form keys -> DESIGN D2a contract change (rewrite to valid keys)
+- helio-mcp/src/tools/outputsDocs.ts:30,41 documents only chartOptions.histogram.binCount; no MCP code builds chartOptions.
+- backend prompts/assistant: OutputConfigValidation.KeysDoc (binCount only) used by RefinementEditShape.scala:268; no chartOptions example.
+- Not writers: LegacyOutputConfigKeys*.scala / V94 / V117 (migration keeps `chartOptions` key on chart kind; parity specs only); NodeCapabilitiesParitySpec
+  (merge semantics with free keys x/y: calls mergeConfig, not validate).
+No key written-but-unread, none read-but-unwritable.
+
+OUTPUT CONFIG WRITE PATHS (all funnel to OutputConfigValidation.validate):
+- OutputService.scala:143 (create, via OutputService.validateConfig), :250 (update)
+- PipelineCreatePreflight.scala:224 (single-call POST /api/pipelines; PipelineCreateTransaction.scala:195 writes after preflight)
+- PatchSetOutputResolvers.scala:178 (patch-set output create/preview); PatchSetPreviewPatchSet projection; PatchSetApplyForward.scala:105 (update via OutputService.update)
+- draft/DraftDiff.scala:350-351 (draft save; writePolicy), PipelineDraftWrites.scala:231 (write after DraftDiff validation)
+DELIBERATELY EXEMPT (restore journaled stored state; no route body reaches them):
+- PatchSetApplyRollback.scala:186 (OutputConfigWritePolicy.RestorePriorStored)
+- DraftDiff.scala:334 (draft-save undo, RestorePriorStored when allowExplicitIds)
+- PatchSetUndoRestorers.scala:171-178 (raw insertInternal of restored bound Outputs)

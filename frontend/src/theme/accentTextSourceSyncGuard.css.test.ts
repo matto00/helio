@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { readCssWithImports } from "../test/readCssWithImports";
 import {
   ACCENT_TEXT_INLINE_TINT_STRENGTHS,
   ACCENT_TEXT_NEUTRAL_SURFACES,
@@ -69,13 +70,23 @@ function parseTokenTintStrengths(blockText: string): number[] {
   return [Number(surfaceM[1]) / 100, Number(dimM[1]) / 100];
 }
 
-/** Every stylesheet under `frontend/src` except `theme.css` (whose tints are the token tints, parsed separately). */
+/** `theme.css` and its `theme.<topic>.css` parts (the entry is import-only; the tints live in the parts). */
+function isThemeStylesheet(full: string): boolean {
+  return (
+    path.dirname(full) === path.dirname(THEME_CSS_PATH) &&
+    path.basename(full).startsWith("theme.") &&
+    full.endsWith(".css")
+  );
+}
+
+/** Every stylesheet under `frontend/src` except `theme.css` and its parts (whose tints are the token tints, parsed
+ *  separately). */
 function listInlineTintStylesheets(dir: string = SRC_ROOT): string[] {
   const found: string[] = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) found.push(...listInlineTintStylesheets(full));
-    else if (entry.name.endsWith(".css") && full !== THEME_CSS_PATH) found.push(full);
+    else if (entry.name.endsWith(".css") && !isThemeStylesheet(full)) found.push(full);
   }
   return found;
 }
@@ -99,7 +110,7 @@ function readStylesheets(): string[] {
 }
 
 function readParsed() {
-  const themeCss = stripComments(fs.readFileSync(THEME_CSS_PATH, "utf-8"));
+  const themeCss = stripComments(readCssWithImports(THEME_CSS_PATH));
   const darkBlock = extractThemeBlock(themeCss, "dark");
   const lightBlock = extractThemeBlock(themeCss, "light");
 
@@ -304,13 +315,13 @@ function parseRootAccentTextFallbacks(themeCssText: string): {
 
 describe("D14 static fallback anti-drift pin (HEL-1048, parses theme.css)", () => {
   it("theme.css's :root --app-accent-text equals the live derivation for DefaultAccentColorByTheme.dark", () => {
-    const themeCss = fs.readFileSync(THEME_CSS_PATH, "utf-8");
+    const themeCss = readCssWithImports(THEME_CSS_PATH);
     const parsed = parseRootAccentTextFallbacks(themeCss);
     expect(parsed.accentText).toBe(deriveAccentTextColor(DefaultAccentColorByTheme.dark, "dark"));
   });
 
   it("theme.css's :root --app-selection-bg equals the live derivation for DefaultAccentColorByTheme.dark", () => {
-    const themeCss = fs.readFileSync(THEME_CSS_PATH, "utf-8");
+    const themeCss = readCssWithImports(THEME_CSS_PATH);
     const parsed = parseRootAccentTextFallbacks(themeCss);
     expect(parsed.selectionBg).toBe(
       buildAccentTokens(DefaultAccentColorByTheme.dark, "dark")["--app-selection-bg"],
@@ -322,7 +333,7 @@ describe("D14 static fallback anti-drift pin (HEL-1048, parses theme.css)", () =
   // actually reads theme.css and would go red on the exact bug it exists
   // to catch, rather than passing regardless of what theme.css says.
   it("garbage-value self-test: corrupting the :root fallback in a temp copy of theme.css is caught by the parser+comparison", () => {
-    const realThemeCss = fs.readFileSync(THEME_CSS_PATH, "utf-8");
+    const realThemeCss = readCssWithImports(THEME_CSS_PATH);
     const corrupted = realThemeCss.replace(
       /(:root\s*\{[\s\S]*?--app-accent-text\s*:\s*)#[0-9a-fA-F]{6}(\s*;[\s\S]*?--app-selection-bg\s*:\s*)#[0-9a-fA-F]{6}(\s*;)/,
       "$1#ff0000$2#0000ff$3",

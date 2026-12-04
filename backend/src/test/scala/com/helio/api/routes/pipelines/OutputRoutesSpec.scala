@@ -513,15 +513,15 @@ class OutputRoutesSpec
     // no renderer reads them, so they are unknown config keys (contract change, not a fixture edit).
     "shallow-merge a config patch: named keys replace, absent keys are kept (HEL-877/HEL-1313)" in {
       val pipelineId = newSharedPipeline()
-      val initialConfig = JsObject("chartType" -> JsString("bar"), "chartOptions" -> JsObject("a" -> JsString("1")))
+      val initialConfig = JsObject("chartType" -> JsString("bar"), "chartOptions" -> JsObject("line" -> JsObject("smooth" -> JsBoolean(true))))
       val output = await(outputRepo.insertInternal(pipelineId, None, owner.id, "chart-out", OutputKind.Chart, config = initialConfig, explicitRootId = None, actor = AuthenticatedUser(owner.id)))
 
-      val patch = JsObject("chartOptions" -> JsObject("b" -> JsString("2")))
+      val patch = JsObject("chartOptions" -> JsObject("bar" -> JsObject("stacking" -> JsString("stacked"))))
       Patch(s"/outputs/${output.id.value}", UpdateOutputRequest(None, Some(patch))) ~> routesFor(owner) ~> check {
         status shouldBe StatusCodes.OK
         val config = responseAs[OutputResponse].config.asJsObject
         config.fields("chartType") shouldBe JsString("bar")
-        config.fields("chartOptions") shouldBe JsObject("b" -> JsString("2"))
+        config.fields("chartOptions") shouldBe JsObject("bar" -> JsObject("stacking" -> JsString("stacked")))
       }
     }
 

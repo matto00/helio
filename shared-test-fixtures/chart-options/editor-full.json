@@ -1,0 +1,7 @@
+{
+  "line": { "smooth": true, "showPoints": false, "areaFill": true },
+  "bar": { "orientation": "horizontal", "stacking": "normalized", "barGapPct": 40 },
+  "pie": { "donutHolePct": 55, "showPercentLabels": true },
+  "scatter": { "sizeField": "amount", "colorField": "team" },
+  "histogram": { "binCount": 12 }
+}

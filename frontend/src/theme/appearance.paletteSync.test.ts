@@ -1,11 +1,11 @@
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { readCssWithImports } from "../test/readCssWithImports";
 import { getPanelTextEditorFallback } from "./appearance";
 
 // appearance.ts keeps a JS copy of theme.css's --app-text per theme; the chart text colour rule
 // compares against it. If the two drift, the "no flip needed" check silently stops matching.
-const css = readFileSync(resolve(__dirname, "theme.css"), "utf8");
+const css = readCssWithImports(resolve(__dirname, "theme.css"));
 
 function appTextIn(selector: RegExp): string {
   const block = selector.exec(css);

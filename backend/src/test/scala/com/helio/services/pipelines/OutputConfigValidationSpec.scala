@@ -24,7 +24,7 @@ class OutputConfigValidationSpec extends AnyWordSpec with Matchers {
   "known keys" should {
     "accept every kind's full known set (string-valued placeholders where no shape is checked)" in {
       OutputConfigValidation.KnownKeys.filter(_._1 != OutputKind.Insight).foreach { case (kind, keys) =>
-        val written = JsObject(keys.filterNot(Set("aggregation", "chartType", "fieldMapping", "compare", "historyPayloads", "referenceLines", "referenceBands")).map(_ -> s("x")).toMap)
+        val written = JsObject(keys.filterNot(Set("aggregation", "chartType", "chartOptions", "fieldMapping", "compare", "historyPayloads", "referenceLines", "referenceBands")).map(_ -> s("x")).toMap)
         withClue(kind.toString)(ok(kind, written))
       }
       // HEL-1740: insight's keys are value-checked, so it gets its own valid values rather than the "x" placeholders.
@@ -32,7 +32,8 @@ class OutputConfigValidationSpec extends AnyWordSpec with Matchers {
         "preset" -> s("delta"), "prompt" -> s("p"), "reads" -> obj("outputs" -> JsArray(s("o1")), "windows" -> JsArray(s("7d"))),
         "refresh" -> s("daily"), "maxSentences" -> JsNumber(3), "maxChars" -> JsNumber(300), "fieldMapping" -> JsObject.empty
       ))
-      ok(OutputKind.Chart, obj("chartType" -> s("bar"), "aggregation" -> chartAgg, "compare" -> s("7d"), "historyPayloads" -> JsTrue))
+      // HEL-1951: chartOptions is shape-checked now, so the "x" placeholder gives way to a valid value.
+      ok(OutputKind.Chart, obj("chartType" -> s("bar"), "aggregation" -> chartAgg, "compare" -> s("7d"), "historyPayloads" -> JsTrue, "chartOptions" -> obj("bar" -> obj("stacking" -> s("stacked")))))
     }
 
     "accept referenceLines and referenceBands on a chart only, and list them in KeysDoc" in {

@@ -1,0 +1,266 @@
+/* HEL-451 design D10-2/D10-3: the outer flex frame — static, naturally
+   viewport-width — that stacks the filter chrome (toolbar, quick-filter
+   row, filtered-empty message) ABOVE `.ui-data-grid`, the scroll container.
+   Named `__frame`, deliberately NOT `__wrap`: `.ui-data-grid__empty-wrap`
+   (below) already exists and is a confusable neighbour. Unconditional
+   (every "full" grid renders it) except the un-filtered empty early-return
+   in `DataGrid.tsx`, which gets no frame at all — that path is untouched
+   pre-HEL-451 markup. Takes no variant/density modifiers of its own beyond
+   mirroring `--condensed`/`--normal`/`--spacious` (D10-4) since it is now a
+   SIBLING of `.ui-data-grid`, not its ancestor, and can no longer reach the
+   chrome by descendant selector. */
+.ui-data-grid__frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* HEL-451 design D10-3a — evaluator-1 finding: this rule was MISSING
+   entirely from the first D10 pass. `.ui-data-grid--full` (below) resolves
+   `flex: 1; min-height: 0` against whichever element carries it, and after
+   the reframe that element is a CHILD of `.ui-data-grid__frame`, not the
+   frame itself — so the frame needs its OWN definite-height rule, or it
+   stays content-sized inside `.panel-content--table`'s
+   `justify-content: flex-start` column flex, `.ui-data-grid` never gets a
+   vertical cap, it stops scrolling vertically, and `position: sticky` on
+   the header/filter rows silently stops engaging (D10-7's whole argument
+   depends on this). This is the highest-risk failure mode D10-3a named:
+   it renders fine, nothing goes red, only the sticky behavior is inert.
+   `flex: 1; min-height: 0`, NOT `height: 100%` — the frame is a flex
+   sibling of `.panel-content__disclosure`, which is `flex-shrink: 0`, so
+   `height: 100%` would only survive on the frame's own default
+   (non-zero) shrink factor and is fragile under that non-shrinking
+   sibling. Scoped to `--full` only; `--preview` gets no frame-level flex
+   rule and stays layout-neutral, per D10-3a. */
+.ui-data-grid__frame--full {
+  flex: 1;
+  min-height: 0;
+}
+
+/* HEL-1056 — the reframe (HEL-451 D10) made `.ui-data-grid--preview`'s own
+   `margin-top` (below) a FLEX CHILD margin of `.ui-data-grid__frame`, and
+   flex formatting contexts never collapse a child's margin with anything
+   (not with siblings, not with the flex container itself). Before the
+   reframe, `.ui-data-grid` sat directly among the consumer's own block
+   children, so its `margin-top` adjacent-sibling-collapsed with whatever
+   margin-bottom the preceding element carried (the ordinary CSS rule: two
+   adjoining margins collapse to their MAX, not their sum). Moving the
+   margin here — onto the frame itself, which is an ordinary block box and
+   a real sibling of that preceding element — restores exactly that
+   collapse and makes the reframe layout-neutral for `preview` again,
+   measured live and confirmed against `a6bde0d3^`: SourceDetailPanel's
+   preview gained +6px (was context — 12px, collapsed under its heading's
+   6px margin-bottom; became +18px, the two margins summing instead) and
+   StepCard's gained +8px (12px vs 20px, against its schema-chips block's
+   8px margin-bottom) before this fix — SqlTab's own preview-hint carries
+   no margin-bottom, so it was unaffected either way. See the change's
+   evaluation report for the full measurement trail. */
+.ui-data-grid__frame--preview {
+  margin-top: var(--space-3);
+}
+
+.ui-data-grid {
+  border-radius: var(--app-radius-sm);
+  overflow: auto;
+}
+
+/* ── Scroll-shadow affordance (HEL a11y/ux sweep F-164) ──
+   `overflow: auto` above makes an overflowing table scrollable, but a phone
+   user has no other cue that more columns exist off-screen (native mobile
+   scrollbars are transient/invisible at rest). `useScrollEdges` (DataGrid.tsx)
+   toggles these modifier classes based on real scroll position, and an inset
+   `box-shadow` — rather than a painted gradient — is used deliberately: it
+   composites over whatever the container's actual background is (opaque
+   `--app-surface` in the `preview` variant, or a user-customized panel
+   appearance in the `full` variant, DESIGN.md §0.2) without needing to know
+   or match that color. */
+.ui-data-grid--scroll-left {
+  box-shadow: inset 12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);
+}
+
+.ui-data-grid--scroll-right {
+  box-shadow: inset -12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);
+}
+
+.ui-data-grid--scroll-left.ui-data-grid--scroll-right {
+  box-shadow:
+    inset 12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent),
+    inset -12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);
+}
+
+/* "preview" variant: a bounded, bordered card — used for read-only inline
+   previews (type/source/pipeline preview, step preview, schema preview).
+   `max-height` stays on THIS scroll container, not the frame (D10-3a) — it
+   caps the scrollable area, not the chrome. HEL-1056 — `margin-top` moved
+   to `.ui-data-grid__frame--preview` above: kept here it's a flex-child
+   margin that never collapses with the preceding element's margin-bottom
+   (see that rule's comment); this element has no margin of its own. */
+.ui-data-grid--preview {
+  border: 1px solid var(--app-border-subtle);
+  background: var(--app-surface);
+  max-height: 320px;
+}
+
+/* "full" variant: fills its container. HEL-451 design D10-3a — changed
+   from `height: 100%` to `flex: 1; min-height: 0`: after the reframe this
+   element is a flex CHILD of `.ui-data-grid__frame` (a column flex
+   container) sharing that frame with the toolbar/quick-filter/filtered-
+   empty chrome above it, so `height: 100%` would resolve against the
+   frame's full height and overflow it once chrome takes its own share.
+   `flex: 1; min-height: 0` instead lets this container take exactly the
+   REMAINING space after chrome, and shrink safely. `width: 100%` is
+   unnecessary here (withdrawn, D10-3a): the frame is `align-items: stretch`
+   by default, which already gives every child full cross-axis width.
+
+   HEL-451 design D10-12 — SECOND, independent remedy alongside the raised
+   collapse threshold (`FRAME_FILTER_COLLAPSE_THRESHOLD_PX`, DataGrid.tsx):
+   `min-height: 79.5px` is the floor that keeps one header row plus one
+   per-column filter input usable EVEN when a USER manually expands
+   filters in a panel shorter than the threshold — a path D10-11
+   explicitly sanctions ("collapse is a default, not a lock"). CORRECTED
+   (skeptic-evaluator cycle 5): this was `69px` (34.5px header + 34.5px
+   assumed for the per-column row, reusing the header's own height) —
+   wrong. The per-column filter row carries `<input>` elements and
+   measures **45px live** (evaluation-4.md), not 34.5px; 34.5 + 45 =
+   79.5px. This was the THIRD threshold term in this ticket derived by
+   assumption rather than measurement (after D10-3a's withdrawn
+   arithmetic and cycle-3's 143px) — corrected rather than left stating a
+   figure known to be false. The threshold alone only stops the APP from
+   choosing the crushed state; it does nothing once a user overrides the
+   default with one click. This floor and the threshold are DELIBERATELY
+   not merged into one number — they protect two different actors (the
+   app's automatic choice vs. the user's explicit override) and a later
+   reader who "simplifies" them into one loses the actor distinction the
+   whole design rests on. When this floor pushes chrome past the frame's
+   available height, `.panel-content--table` scrolls — accepted ONLY on
+   the user-override path (D10-11); see `GRID_MIN_USABLE_HEIGHT_PX` in
+   DataGrid.tsx, kept in sync with this literal. */
+.ui-data-grid--full {
+  flex: 1;
+  min-height: 79.5px;
+}
+
+.ui-data-grid__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* `table-layout: fixed` is required for the `"full"` variant's drag-resize
+   feature (HEL-253) to have any visible effect: under the default `auto`
+   layout algorithm, the browser sizes columns from cell content and treats
+   an inline `width` on a `<th>` as a non-binding hint, silently ignoring it.
+   Scoped to `--full` only (not the base `.ui-data-grid__table` selector) so
+   the `--preview` variant keeps `auto` layout / content-based column sizing
+   — do not hoist this to the unscoped selector without also auditing every
+   `--preview` call site for width regressions. Once fixed layout is active,
+   every column needs an explicit width or unresized columns collapse toward
+   ~0px (see `DEFAULT_COLUMN_WIDTH` in `DataGrid.tsx`). See
+   openspec/changes/draggable-column-widths/evaluation-1.md (cycle 1) for the
+   live-browser repro that caught this. */
+.ui-data-grid--full .ui-data-grid__table {
+  table-layout: fixed;
+}
+
+.ui-data-grid__table thead th {
+  position: sticky;
+  top: 0;
+  /* HEL-465 design.md Decision 5 — z-index scale, new work (this file had
+     none before this ticket). Tier 2: singly-sticky-on-the-top-axis cells
+     (this rule reaches both the header row and, via
+     `.ui-data-grid__filter-row th` below, the per-column filter row — the
+     two never spatially overlap, so both share this tier). A pinned column
+     overrides this to tier 3 via an inline `z-index` (DataGrid.tsx), which
+     wins over this rule regardless of selector specificity. */
+  z-index: 2;
+  background: var(--app-surface-soft);
+  color: var(--app-text-muted);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+  border-bottom: 1px solid var(--app-border-subtle);
+  white-space: nowrap;
+  /* Matches `tbody td`'s truncation below — under `table-layout: fixed`
+     (full variant) a header wider than its column's width previously
+     hard-clipped mid-word with no ellipsis (HEL a11y/ux sweep F-153). The
+     `<th>` also carries a native `title` attribute (DataGrid.tsx) for a
+     hover tooltip of the full column name. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Column pinning (full variant only, HEL-465) ──
+   `left`/`z-index` are computed per-cell (DataGrid.tsx `pinnedOffsets`) and
+   applied inline — position/left/z-index cannot come from a shared class
+   since the offset differs per pinned column. This rule only supplies
+   `position: sticky` (a `<td>` has none by default, unlike `<th>` above,
+   which already gets it from the rule above) and the panel-surface-matched
+   background (design.md Decision 6, skeptic CR4 + round-2 CR1): the
+   established in-repo idiom for "this panel's actual surface, falling back
+   to the app default" — already used at 5 sites (PanelGrid.css,
+   PanelContent.css, MarkdownPanel.css, CollectionRenderer.css) — so a
+   customized/translucent panel background is respected rather than
+   overridden, and scrolling content never bleeds through beneath a pinned
+   column any more than it would through any other panel chrome. Pinned
+   `<th>` cells keep the existing `--app-surface-soft` header background
+   from the rule above (already opaque, unrelated to panel appearance) —
+   this rule only needs `position: sticky` for them too, harmlessly
+   redundant with the `<th>` rule's own `position: sticky`. */
+.ui-data-grid__pinned-cell {
+  position: sticky;
+}
+
+.ui-data-grid__table tbody td.ui-data-grid__pinned-cell {
+  background: var(--panel-surface-override, var(--app-surface));
+  /* Tier 1 (design.md Decision 5) — singly-sticky-on-the-left-axis body
+     cells; a body cell can never spatially overlap the header/filter-row
+     corner cells (tier 3) or the non-pinned sticky header/filter cells
+     (tier 2), but it CAN overlap a scrolling body cell, which needs this
+     to render above it. Also set inline (DataGrid.tsx) for consistency
+     with the pinned header/filter cells, which must set it inline since
+     their tier (3) differs from this rule's own default (2, from the
+     `thead th` rule) — kept here too as the CSS-level source of truth. */
+  z-index: 1;
+}
+
+/* HEL-465 design.md Decision 8, CORRECTED A THIRD TIME (skeptic-final-2
+   CR1, BLOCKING — last round in budget): rounds 1 and 2 both painted
+   nothing, or painted only at rest, because of two SEPARATE `border-
+   collapse: collapse` interactions, not one:
+   - Round 1's non-inset `box-shadow` painted ZERO pixels, ever — Chrome
+     does not paint `box-shadow` on table cells under `collapse` at all
+     (skeptic-final-1, probe-confirmed).
+   - Round 2's `border-right` (this comment's own prior text, now corrected)
+     painted at `scrollLeft: 0` but VANISHED once the table scrolled — a
+     collapsed table's cell borders are painted at the cell's STATIC
+     (unscrolled) layout position, not the sticky cell's current on-screen
+     position, so as the pinned cell's box moves under scroll the border
+     stays behind at its original spot (skeptic-final-2, probe-confirmed
+     live at `scrollLeft: 600`). This was NOT re-verified with real
+     scrolled-state pixel sampling before being called done in round 2 —
+     only at-rest sampling, which the collapsed-border mechanism happens to
+     satisfy trivially. Do not repeat that precondition-guaranteed-pass
+     shape again.
+
+   The fix is a `::after` pseudo-element, not a border: it paints INSIDE
+   the pinned cell's own box (at `right: 0`, so the cell's `overflow:
+   hidden` never clips it), and the pinned cell is already `position:
+   sticky` (see the rule above), which is itself a valid containing block
+   for an absolutely-positioned child — no extra `position: relative` is
+   needed. Because it is drawn as part of the cell's own content rather
+   than a collapsed-table border, it moves WITH the sticky cell under
+   scroll instead of staying pinned to a static layout position. Verified
+   live by the skeptic at a non-zero `scrollLeft` (600px) in both themes,
+   spanning header, filter row, and body rows — this file's own Jest
+   coverage can only assert the CSS declaration exists (jsdom has no real
+   scroll/paint engine), not that it renders correctly under scroll; that
+   is why this is a skeptic-verified item, not a Jest-provable one. */
+.ui-data-grid__pinned-cell--last::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--app-text) 35%, transparent);
+  pointer-events: none;
+}

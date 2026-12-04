@@ -1,0 +1,164 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #0f0e0d;
+  --app-surface: #1a1816;
+  --app-surface-soft: #161514;
+  --app-surface-raised: #232019;
+  --app-surface-strong: #262320;
+
+  --app-text: #f2efe9;
+  /* HEL-533 — lightened from #9b948a (~15% toward white). The intent
+     tokens' own -surface tints (14% color-mix) are also backdrops for this
+     token, not only the five neutral surfaces: --app-text-muted on
+     --app-warning-surface over --app-surface-strong measured 3.82:1
+     (below AA) at the old value — worse than light theme's equivalent,
+     despite the dark theme otherwise measuring clean. #aaa49c clears
+     >=4.64:1 against every neutral surface AND every intent-tint composite
+     in this theme (worst: warning-tint over --app-surface-strong at
+     4.64), while staying 2.15:1 from --app-text so the "muted" step reads
+     distinctly. See docs/contrast-audit.md and design.md D8. */
+  --app-text-muted: #aaa49c;
+
+  /* HEL-1490 -- metric unit/label share this currentColor mix (PanelContent.css). Running-app measurement
+     (openspec/changes/archive/2026-10-11-conditional-format-followups/evaluation-1.md): 6.20:1 on the .panel-grid-card background rgb(26,24,22) at 1440 and 375, so 60%
+     stays. (Token-computed: 6.24:1.) */
+  --panel-secondary-text-mix: 60%;
+
+  --app-border-subtle: rgba(242, 239, 233, 0.09);
+  --app-border-strong: rgba(242, 239, 233, 0.18);
+
+  /* Runtime-set: --app-accent, --app-accent-ink, --app-accent-strong (HEL-1669: ink-aware,
+     mixed AWAY from the ink, so the declaration below is a dead pre-effect fallback), --app-focus-ring-color
+     (appearance.ts's `applyAccentTokens`, keyed on the user's chosen
+     accent). `applyAccentTokens` writes them as INLINE style on `<html>`,
+     which outranks this whole `:root[data-theme=...]` block — so the
+     values below NEVER render once the effect has run at least once. They
+     exist only as the pre-hydration static fallback (HEL-1046 D6/D5); they
+     are not a per-theme tuning and must not be edited to "look right"
+     here, only kept parseable. See also the light block's copy below.
+     HEL-1048 D14 (cycle 3): --app-accent-text/--app-selection-bg are
+     deliberately NOT declared here or in the light block below — they are
+     ALSO theme-aware AND already outranked by inline style the same way,
+     so a per-theme "dead default" pair here would never render either, and
+     a wrong value in it is invisible everywhere (this is exactly how a
+     wrong-accent-derived light value shipped undetected in cycle 2). Their
+     only static fallback is the single, theme-independent `:root` value
+     below, which DOES paint (briefly, pre-effect) and IS pinned against
+     `theme.css` by `accentTextSourceSyncGuard.css.test.ts`. */
+  --app-accent: #f97316;
+  --app-accent-ink: #16130f;
+  --app-accent-strong: color-mix(in srgb, var(--app-accent) 78%, white);
+  --app-accent-surface: color-mix(in srgb, var(--app-accent) 15%, transparent);
+  --app-accent-dim: color-mix(in srgb, var(--app-accent) 10%, transparent);
+  --app-accent-mid: color-mix(in srgb, var(--app-accent) 30%, transparent);
+  --app-bg-accent: color-mix(in srgb, var(--app-accent) 7%, transparent);
+  --app-bg-secondary: color-mix(in srgb, var(--app-accent) 4%, transparent);
+
+  --app-success: #4cc38a;
+  --app-warning: #f5b944;
+  /* HEL-533 — lightened toward white by ~4% from #f07561. design.md's
+     Non-Goals stated the dark intent tokens "measure comfortably above AA
+     on every in-scope backdrop" and held them fixed; re-measuring against
+     this change's own new tint-composite backdrop (D9) found that premise
+     false for exactly this token: --app-error on --app-error-surface over
+     --app-surface-strong measured 4.46:1, below the 4.5 floor, confirmed
+     rendering as normal-size text (`.auth-error`, 14px — the same site
+     that confirms the light-theme finding; see docs/contrast-audit.md).
+     #f17b67 clears >=4.63:1 against every neutral surface and against its
+     OWN intent-tint composite (--app-error-surface) over every neutral
+     parent. It does NOT clear every cross-intent composite — e.g. it
+     measures 4.24 on --app-warning-surface over --app-surface-strong —
+     but no rendered instance pairs --app-error with a different intent's
+     tint (see docs/contrast-audit.md §4), so those cells are documented
+     exceptions, not an obligation this token must also clear. */
+  --app-error: #f17b67;
+  --app-info: var(--app-accent);
+  --app-success-surface: color-mix(in srgb, var(--app-success) 14%, transparent);
+  --app-warning-surface: color-mix(in srgb, var(--app-warning) 14%, transparent);
+  --app-error-surface: color-mix(in srgb, var(--app-error) 14%, transparent);
+  --app-danger: var(--app-error);
+  --app-danger-surface: var(--app-error-surface);
+
+  --app-overlay: rgba(10, 9, 8, 0.62);
+  --app-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --app-shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.35), 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+
+  /* Canvas dot field (neutral — never tinted by the accent) */
+  --canvas-dot: rgba(242, 239, 233, 0.07);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --app-bg: #f4f2ed;
+  --app-surface: #fdfcfa;
+  --app-surface-soft: #efece6;
+  --app-surface-raised: #ffffff;
+  --app-surface-strong: #ffffff;
+
+  --app-text: #211d19;
+  /* HEL-533 — darkened again from #6c655c (~5% toward black). F-049 tuned
+     #6c655c against the five neutral surfaces only (4.87:1 worst case);
+     it was never re-checked against the intent tokens' -surface tints
+     (11%/11%/10% color-mix), which are also backdrops for this token. Measured
+     as low as 4.25:1 there (success/error tints over --app-surface-soft) —
+     sub-AA, and confirmed to render as normal-size text (see
+     docs/contrast-audit.md). #645e56 clears >=4.67:1 against every neutral
+     surface AND every intent-tint composite, while staying 2.61:1 from
+     --app-text so the "muted" step still reads distinctly. This reopens
+     F-049's decision deliberately — see design.md D8. */
+  --app-text-muted: #645e56;
+
+  /* HEL-1490 -- 60% measured 4.40:1 on --app-surface (#fdfcfa); 62% is the smallest whole percent that
+     clears 4.5:1, and it stays currentColor-relative so a custom panel text colour is followed. Running-app
+     measurement (openspec/changes/archive/2026-10-11-conditional-format-followups/evaluation-1.md): 4.69:1 on the .panel-grid-card background rgb(253,252,250) at 1440 and
+     375. (Token-computed: 4.67:1.) */
+  --panel-secondary-text-mix: 62%;
+
+  --app-border-subtle: rgba(33, 29, 25, 0.11);
+  --app-border-strong: rgba(33, 29, 25, 0.2);
+
+  /* Same dead-until-first-effect-run situation as the dark block above:
+     `applyAccentTokens` writes `--app-accent`/`--app-accent-ink`/
+     `--app-accent-strong`/`--app-focus-ring-color` inline on `<html>`, which outranks this block.
+     Never renders once the effect has run; kept parseable as the
+     pre-hydration static fallback only (HEL-1046 D6/D5). HEL-1048 D14
+     (cycle 3): no `--app-accent-text`/`--app-selection-bg` pair here,
+     same reasoning as the dark block above — see that comment. */
+  --app-accent: #ea580c;
+  --app-accent-ink: #ffffff;
+  --app-accent-strong: color-mix(in srgb, var(--app-accent) 76%, black);
+  --app-accent-surface: color-mix(in srgb, var(--app-accent) 11%, transparent);
+  --app-accent-dim: color-mix(in srgb, var(--app-accent) 8%, transparent);
+  --app-accent-mid: color-mix(in srgb, var(--app-accent) 26%, transparent);
+  --app-bg-accent: color-mix(in srgb, var(--app-accent) 5%, transparent);
+  --app-bg-secondary: color-mix(in srgb, var(--app-accent) 3%, transparent);
+
+  /* HEL-533 — darkened toward black (lightness only; hue/chroma held).
+     Each intent token is also rendered as text on its OWN -surface tint
+     (color-mix composite over a neutral parent — see StatusMessage.css and
+     ~10 further sites), which measures materially worse than the neutral
+     surfaces alone: --app-error on --app-error-surface over
+     --app-surface-soft was 3.81:1 before this change, confirmed rendering
+     as normal-size text (14px, `.auth-error`; see docs/contrast-audit.md).
+     Sizing the correction against the neutral surfaces alone (4.25-4.48)
+     would have been insufficient — the target is the tint composite. Each
+     value below clears >=4.6:1 against every neutral surface AND every
+     intent-tint composite in this theme. */
+  --app-success: #166d43;
+  --app-warning: #85551a;
+  --app-error: #af3325;
+  --app-info: var(--app-accent);
+  --app-success-surface: color-mix(in srgb, var(--app-success) 11%, transparent);
+  --app-warning-surface: color-mix(in srgb, var(--app-warning) 11%, transparent);
+  --app-error-surface: color-mix(in srgb, var(--app-error) 10%, transparent);
+  --app-danger: var(--app-error);
+  --app-danger-surface: var(--app-error-surface);
+
+  --app-overlay: rgba(33, 29, 25, 0.42);
+  --app-shadow-card: 0 1px 2px rgba(33, 29, 25, 0.05), 0 8px 24px -12px rgba(33, 29, 25, 0.14);
+  --app-shadow-soft: 0 4px 16px rgba(33, 29, 25, 0.08), 0 24px 64px -16px rgba(33, 29, 25, 0.28);
+
+  --canvas-dot: rgba(33, 29, 25, 0.09);
+}

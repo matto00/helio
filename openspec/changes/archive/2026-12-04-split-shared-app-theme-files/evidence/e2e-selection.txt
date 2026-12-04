@@ -1,0 +1,249 @@
+e2e selection (D6h): spec bodies AND transitively imported e2e/ modules matched against a vocabulary derived at base 8774fe15e
+vocabulary: 126 class names from the className/selector sets of theme.css, App.css, DataGrid.css and the four component sources; 5 data-testid/aria-label strings from the four component sources; 16 keyword patterns (components, selectors, split stylesheet paths, theme/appearance/density/motion attributes, Modal).
+derivation: node scratch e2e-select.mjs (spec -> transitive relative imports within e2e/; match own body or any support module).
+specs total 225; selected 157; not selected 68
+mobile nav sheet specs always included (name or reference match): hel1668-phone-sheet.spec.ts, hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts, hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts, hel813-mobile-touch-target-floor.regression.spec.ts, hel813-mobile-touch-target-floor.spec.ts, hel909-output-picker-panel-sheet.spec.ts
+
+SELECT focus-presence-guard.spec.ts  body: class:dashboard-list__item-row class:sr-only kw:sidebar kw:theme\.css|App\.css|DataGrid\.css
+SELECT hel1003-actions-menu-keyboard-reach.spec.ts  body: class:dashboard-list__item-row kw:sidebar
+SELECT hel1023-breakpoint-layout-derivation-invalid-states.spec.ts  support: support/hel1023-breakpoint-layout-derivation.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1023-breakpoint-layout-derivation-valid-layout.spec.ts  body: kw:--app-|--space-|--text-|--density-
+SELECT hel1028-layout-undo-redo-visual-revert.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1065-pin-toggle-css-fixes.spec.ts  body: class:sortable-th__label class:ui-data-grid__header-row class:ui-data-grid__pin-toggle-btn class:ui-data-grid__pinned-cell
+SELECT hel1085-form-field-renderers-keyboard.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1087-form-submit-path.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1088-compact-counter-chrome.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1090-form-panel-assembled-a11y-aria-live.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1094-sse-fan-out-panel-refresh.spec.ts  body: class:sr-only
+SELECT hel1095-optimistic-pending-writing-panel-a11y.spec.ts  body: class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1169-network-vs-rejection-reconcile-a11y.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1172-multi-denial-toast-overflow-fade.spec.ts  support: support/multiDenialSeed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1172-multi-denial-toast-rows-and-alignment.spec.ts  support: support/multiDenialSeed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1260-orphan-owner-repair.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1275-metric-delta-sparkline.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1277-output-history-scrubber.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1304-output-charttype-render.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1305-chart-time-axis-dashboard.spec.ts  body: id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1305-chart-time-axis-narrow-labels.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1306-chart-reference-lines-editor.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1306-chart-reference-lines-render.spec.ts  body: id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1307-conditional-formatting.spec.ts  body: class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:--app-|--space-|--text-|--density-
+SELECT hel1311-heatmap-histogram-charts-editor.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1311-heatmap-histogram-charts-render.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1331-history-payloads-toggle.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1350-chart-compare-picker.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1351-aggregated-chart-overlay.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1392-remount-request-burst.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/remountBurstSeed.ts (kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle)
+SELECT hel1392-remount-staleness.spec.ts  support: support/remountBurstSeed.ts (kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle)
+SELECT hel1398-chart-narrow-footnotes-geometry.spec.ts  body: class:sr-only
+SELECT hel1398-chart-narrow-footnotes-measure.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1444-footnoted-chart-canvas-inline-control.spec.ts  body: id/label:Close
+SELECT hel1444-footnoted-chart-canvas-widths.spec.ts  body: class:sr-only
+SELECT hel1508-chart-time-axis-followups.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1510-output-editor-table-overflow.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:ModalDialog|Modal\b
+SELECT hel1512-category-axis-labels.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1517-chart-followups.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1562-landing-page.spec.ts  body: class:wordmark kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1572-appearance-preferences-density-numerals.spec.ts  body: class:mono id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1572-appearance-preferences-motion-tap-targets.spec.ts  body: class:app-command-bar class:app-shell class:mono kw:app-shell
+SELECT hel1572-appearance-preferences-type-style-no-flash.spec.ts  body: class:eyebrow class:mono kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1572-appearance-preferences-type-style-saves.spec.ts  body: class:mono class:page-title kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1573-motion-primitives-full-subtle.spec.ts  support: support/hel1573-motion-primitives.ts (class:dashboard-list__item kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1573-motion-primitives-off-reduce-snap.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1574-shell-rail-folders-and-phone.spec.ts  body: class:app-content
+SELECT hel1574-shell-rail-rail-and-list.spec.ts  body: id/label:Close
+SELECT hel1575-dashboard-tabs-dot-away.spec.ts  support: support/hel1575-dashboard-tabs.ts (class:dashboard-list)
+SELECT hel1575-dashboard-tabs-dot-other-user.spec.ts  support: support/hel1575-dashboard-tabs.ts (class:dashboard-list)
+SELECT hel1575-dashboard-tabs-dot-own-edit.spec.ts  support: support/hel1575-dashboard-tabs.ts (class:dashboard-list)
+SELECT hel1575-dashboard-tabs-idle-device.spec.ts  support: support/hel1575-dashboard-tabs.ts (class:dashboard-list)
+SELECT hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts  support: support/hel1575-dashboard-tabs.ts (class:dashboard-list)
+SELECT hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts  body: id/label:Close
+SELECT hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts  support: support/hel1575-dashboard-tabs.ts (class:dashboard-list)
+SELECT hel1575-switch-measurement.spec.ts  body: class:dashboard-list
+SELECT hel1578-home-changed-dot.spec.ts  body: class:dashboard-list
+SELECT hel1579-pipeline-spine-layout-layout-and-accent.spec.ts  body: class:popover__trigger kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts  body: class:popover__trigger kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts  body: id/label:Close
+SELECT hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts  body: class:sr-only
+SELECT hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts  body: id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:ModalDialog|Modal\b
+SELECT hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:--app-|--space-|--text-|--density- kw:ModalDialog|Modal\b
+SELECT hel1582-sweep-375-c8.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1582-sweep-375-maximal.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1582-sweep-390.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1582-sweep-768.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1583-glass-nav-dark.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/hel1583-glass-nav/contrast.ts (kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:--app-|--space-|--text-|--density-)
+SELECT hel1583-glass-nav-light.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/hel1583-glass-nav/contrast.ts (kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:--app-|--space-|--text-|--density-)
+SELECT hel1583-home-375.spec.ts  body: class:app-content
+SELECT hel1583-mobile-dashboard.spec.ts  body: class:app-body class:app-content id/label:Close
+SELECT hel1584-motion-surfaces-grid-entrance-and-feedback.spec.ts  body: class:app-content class:app-tabpanel class:dashboard-list
+SELECT hel1584-motion-surfaces-surface-matrix.spec.ts  body: id/label:Close kw:ModalDialog|Modal\b
+SELECT hel1585-document-never-scrolls-guard-preconditions.spec.ts  support: support/hel1585-document-never-scrolls.ts (class:app-content class:sr-only)
+SELECT hel1585-document-never-scrolls-route-tour.spec.ts  body: class:app-command-bar class:app-content class:app-content__sr-heading class:app-shell--tabs
+SELECT hel1605-row-delete-confirm.spec.ts  support: support/rowDeleteGesture.ts (class:app-content)
+SELECT hel1615-panel-modal-appearance-save-modal-save.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1618-form-min-rows.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1631-draft-mode-burst-discard-save.spec.ts  body: id/label:Close
+SELECT hel1632-live-output-server-step-and-screenshots.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1642-home-phone-timeline.spec.ts  body: class:app-content
+SELECT hel1656-pull-to-refresh-per-size-pull.spec.ts  body: class:app-content class:ui-data-grid kw:ui-data-grid
+SELECT hel1665-home-phone-stability-dark-dashboards-first.spec.ts  body: class:mono kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1665-home-phone-stability-light-dashboards-first.spec.ts  body: class:app-content
+SELECT hel1668-header-meta.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1668-phone-sheet.spec.ts  [ALWAYS] body: id/label:Close
+SELECT hel1668-schema-panel-copy.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:--app-|--space-|--text-|--density-
+SELECT hel1675-shared-hover.spec.ts  body: class:popover__trigger id/label:Close
+SELECT hel1684-draft-structural-desktop.spec.ts  support: support/hel1684-draft-structural/ui.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1684-draft-structural-phone-and-kept.spec.ts  support: support/hel1684-draft-structural/ui.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1685-draft-polish.spec.ts  body: id/label:Close
+SELECT hel1692-table-header-touch-scroll.spec.ts  body: class:app-content class:ui-data-grid class:ui-data-grid__resize-handle class:ui-data-grid__table
+SELECT hel1705-live-output-refresh.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1733-draft-outputs-shapes-desktop.spec.ts  support: support/hel1733-draft-outputs-shapes/ui.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts  support: support/hel1733-draft-outputs-shapes/ui.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts  support: support/hel1733-draft-outputs-shapes/ui.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1733-draft-outputs-shapes-phone.spec.ts  support: support/hel1733-draft-outputs-shapes/ui.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1734-draft-roots-add-and-remove.spec.ts  support: support/hel1734-draft-roots.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1734-draft-roots-discard-keep-and-screenshots.spec.ts  support: support/hel1734-draft-roots.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel1735-feature-hover-desktop-hover.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1735-feature-hover-row-actions-reveal.spec.ts  body: class:actions-menu__trigger class:dashboard-list__item-row
+SELECT hel1735-feature-hover-touch-tap.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1749-home-opening-skeleton-lines.spec.ts  body: class:mono kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:--app-|--space-|--text-|--density-
+SELECT hel1750-actions-menu-viewport-fit.spec.ts  body: class:dashboard-list class:dashboard-list__item-row
+SELECT hel1752-output-editor-footer-fit.spec.ts  body: id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:ModalDialog|Modal\b
+SELECT hel1756-popover-viewport-fit-appearance-editor.spec.ts  body: kw:theme\.css|App\.css|DataGrid\.css kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1756-popover-viewport-fit-provenance-popover.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1759-popover-keyboard-focus.spec.ts  body: class:dashboard-list__item-row id/label:Close kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1762-popover-clears-bottom-nav.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1763-output-editor-preview-scroll.spec.ts  body: class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1773-viewer-grantee-dashboard-editor-owner-stranger.spec.ts  body: kw:sidebar
+SELECT hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts  body: kw:sidebar kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel1774-modal-scroll-dashboard-dialogs.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/modalScrollExtent/seed.ts (class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1774-modal-scroll-dashboard-panels.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/modalScrollExtent/seed.ts (class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1774-modal-scroll-pipeline-dialogs.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/modalScrollExtent/seed.ts (class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1774-modal-scroll-pipeline-editor.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/modalScrollExtent/seed.ts (class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1774-modal-scroll-pipeline-palettes.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/modalScrollExtent/seed.ts (class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1774-modal-scroll-shell.spec.ts  support: support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-); support/modalScrollExtent/seed.ts (class:sr-only kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia)
+SELECT hel1775-output-editor-chart-fills-card.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1780-shared-dashboard-panel-features.spec.ts  body: id/label:Quick filter across all columns
+SELECT hel1782-viewer-shell.spec.ts  body: class:dashboard-list__name kw:sidebar
+SELECT hel1783-shared-dashboard-tabs.spec.ts  body: class:dashboard-list
+SELECT hel1790-hover-probe.spec.ts  support: support/hel1582Phone/seed.ts (kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/touchTargetProbe.ts (kw:theme\.css|App\.css|DataGrid\.css)
+SELECT hel1791-compact-counter-stack-height-editor-and-per-kind.spec.ts  body: kw:sidebar
+SELECT hel1791-compact-counter-stack-height-owner-geometry-and-messages.spec.ts  body: kw:sidebar
+SELECT hel1794-viewer-read-only-viewer-flow.spec.ts  body: id/label:Close
+SELECT hel1818-compact-counter-single-error.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1819-form-live-region-gap.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1822-auto-run-trigger-badge.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1835-no-update-depth-loop-on-load.spec.ts  body: id/label:Close
+SELECT hel1905-deleted-output-preview.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT hel1907-edit-source-settings.spec.ts  body: id/label:Close
+SELECT hel503-palette-global-resource-search.spec.ts  body: class:dashboard-list__name kw:sidebar
+SELECT hel510-keyboard-shortcuts.spec.ts  body: class:eyebrow kw:ModalDialog|Modal\b
+SELECT hel516-palette-quick-create.spec.ts  body: kw:ModalDialog|Modal\b
+SELECT hel519-recent-navigation.spec.ts  body: kw:sidebar
+SELECT hel520-focus-presence-guard.regression.spec.ts  body: kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-
+SELECT hel572-chart-click-drilldown.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:ModalDialog|Modal\b
+SELECT hel588-cross-filter-panels-fullscreen-inspect.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:ModalDialog|Modal\b
+SELECT hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts  body: kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel588-cross-filter-panels-truncation-disclosure.spec.ts  body: kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle
+SELECT hel665-message-composer.spec.ts  body: kw:sidebar
+SELECT hel666-single-assistant-entry.spec.ts  body: class:dashboard-list kw:sidebar
+SELECT hel716-panel-detail-tall-viewport-footer.spec.ts  body: kw:ModalDialog|Modal\b
+SELECT hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts  [ALWAYS] body: class:app-command-bar class:mobile-nav-sheet__create-action class:mobile-nav-sheet__drag-strip class:mobile-nav-sheet__item
+SELECT hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts  [ALWAYS] body: class:app-command-bar class:app-command-bar__mobile-title class:mobile-nav-sheet__backdrop class:mobile-nav-sheet__clip
+SELECT hel813-mobile-touch-target-floor.regression.spec.ts  [ALWAYS] body: class:actions-menu__trigger class:mobile-nav-sheet__item class:mono id/label:Close
+SELECT hel813-mobile-touch-target-floor.spec.ts  [ALWAYS] body: class:actions-menu__trigger class:app-command-bar class:mobile-nav-sheet__create-action class:mobile-nav-sheet__item
+SELECT hel908-tail-attach.spec.ts  support: support/hel1684-draft-structural/ui.ts (id/label:Close kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/settleTransitions.ts (kw:theme\.css|App\.css|DataGrid\.css kw:--app-|--space-|--text-|--density-)
+SELECT hel909-output-picker-panel-sheet.spec.ts  [ALWAYS] body: kw:mobile-nav kw:nav-?sheet kw:appearance|accent|density|type ?style|dark mode|light mode|toggleTheme|theme[- ]toggle kw:ModalDialog|Modal\b
+SELECT hel910-pipeline-to-dashboard-flow.spec.ts  body: kw:sidebar kw:ModalDialog|Modal\b
+SELECT hel968-multi-root-editor-flow.spec.ts  body: kw:ModalDialog|Modal\b
+SELECT state-surface-contrast-guard-narrow-1100-768.spec.ts  support: support/state-surface-contrast-guard-narrow.ts (kw:sidebar kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/state-surface-contrast-guard/constants.ts (class:app-command-bar class:app-skip-link)
+SELECT state-surface-contrast-guard-narrow-390.spec.ts  support: support/state-surface-contrast-guard-narrow.ts (kw:sidebar kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia); support/state-surface-contrast-guard/constants.ts (class:app-command-bar class:app-skip-link)
+SELECT state-surface-contrast-guard-overlays-chrome.spec.ts  body: class:app-command-bar class:dashboard-list__item-row kw:app-command-bar kw:data-theme|data-accent|data-density|data-motion|data-type|colorScheme|prefers-color-scheme|prefers-reduced-motion|emulateMedia
+SELECT state-surface-contrast-guard-routes-dense.spec.ts  support: support/state-surface-contrast-guard/constants.ts (class:app-command-bar class:app-skip-link); support/state-surface-contrast-guard/backdrop.ts (class:app-content kw:theme\.css|App\.css|DataGrid\.css)
+SELECT state-surface-contrast-guard-routes-light.spec.ts  support: support/state-surface-contrast-guard/constants.ts (class:app-command-bar class:app-skip-link); support/state-surface-contrast-guard/backdrop.ts (class:app-content kw:theme\.css|App\.css|DataGrid\.css)
+
+SKIP   auth-cookie-migration.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1007-multi-root-reorder.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1010-completion-token-transport.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1079-dataset-management-ui-live.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1080-dataset-row-grid-live.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1096-run-to-update-affordance.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1189-output-panel-controls-live.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1230-drag-then-create-persists.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1345-rootid-step-placement.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1390-chart-tail-aggregate-live.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1457-stale-tab-layout-save.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1521-lane-picker-dependents.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1573-motion-grid-chart-entrance.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1573-motion-grid-chart-grid.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1575-delayed-restore-no-update-loop.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1575-reload-after-edit.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1578-home-page.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1583-refresh-line-no-shift.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1584-motion-perf.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1587-public-viewer-layout.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1608-spine-count-overlap-compact-row-and-mode.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1608-spine-count-overlap-menu-and-markers.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1624-direct-load-selection.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1628-source-sample-label.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1631-draft-mode-server-step-and-navigation.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1632-live-output-baseline-burst-and-stale.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1633-panel-grid-ready.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1634-logout-user-switch.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1643-run-events-reconnect.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1646-skeleton-refresh-slot.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1648-pipeline-scoped-source-sample.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1656-pull-to-refresh-motion-levels-and-screenshots.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1657-layout-save-last-saved.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1661-grantee-source-banner.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1661-viewer-run-controls.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1665-home-phone-stability-dark-summary-first.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1665-home-phone-stability-light-summary-first.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1668-editor-phone-refresh.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1678-home-large-font.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1681-refresh-control.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1683-regex-main-thread-catastrophic-pattern.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1683-regex-main-thread-long-cells.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1704-narrow-preview-title.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1724-panel-stack-ready.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1738-refresh-during-first-load.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1743-insight-refresh.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1744-insight-panel-author-and-public-viewer.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1744-insight-panel-free-tier-upsell.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1746-ask-ui-dashboard-drawer.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1746-ask-ui-output-sheet-and-narrow.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1746-ask-ui-viewer-free-and-errors.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1757-web-fonts-local.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1781-ask-shared-dashboard.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1784-editor-form-submit.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1786-shared-dashboard-freshness-role-refresh.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1786-shared-dashboard-freshness-viewer-phone.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1794-viewer-read-only-scan-self-test-and-editor.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1837-grantee-schedule-chip.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1838-viewer-beta-upsell.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1899-rest-form-pagination.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel1923-completion-stale-session.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel908-full-flow.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel908-step-card-split.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel908-trunk-reorder-drag.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel908-trunk-reorder-order.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel912-lanes-rejoin.spec.ts  (no match in body or any transitively imported support module)
+SKIP   hel958-join-step-editor.spec.ts  (no match in body or any transitively imported support module)
+
+=== RESULTS (task 6.4) ===
+Run: head d6e5b286a, lane DB helio_hel1968 (DATABASE_URL/DB_USER exported in the same command, scratch e2erun.sh), backend started KEYLESS
+(`DEV_PORT=7400 BACKEND_PORT=10307 scripts/e2e-backend.sh lane-start`, ANTHROPIC_API_KEY empty) then start-servers.sh reused it and started
+Vite on 7400; `npx playwright test --reporter=json`, HELIO_PLAYWRIGHT_WORKERS=2, nice -n 19, one batch at a time (14 batches of 6-24
+specs: two batches exceeded the 570 s guard (exit 124, no result written) and were re-run in smaller batches, none counted).
+Totals over the 142 spec files that ran (150 file-level suites incl. shared support suites): expected (passed) 915, skipped 13, unexpected
+(failed) 0, flaky 0. No failure to match against the C11 flake list; nothing retried into green.
+Skipped (13, by the specs' own conditions, same as at base): hel1575-switch-measurement (HEL-1575 warm vs cold median-of-5, 1), hel1582Phone
+MAXIMAL sweep at 390x844 and 768x1024 (2), hel1759-popover-keyboard-focus appearance editor (3 tests x 2 projects = 6), modalScrollExtent suite
+"every modal in the group ends at its content" (4).
+Selected but not run (7 spec files): hel520-focus-presence-guard.regression and hel813-mobile-touch-target-floor.regression
+(`**/*.regression.spec.ts`, excluded unconditionally by playwright.config.ts testIgnore; manual harnesses), and the register-quarantined
+hel665-message-composer, hel666-single-assistant-entry, hel716-panel-detail-tall-viewport-footer, hel909-output-picker-panel-sheet (a mobile-nav-sheet
+selector spec, quarantined HEL-951/HEL-963 so CI skips it too), hel968-multi-root-editor-flow. The other 150 selected specs all ran (file-level suites; grouped specs report under their shared support suite). Mobile nav
+sheet specs run: hel1668-phone-sheet, hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets, hel773-...-scrim-motion-and-reopen,
+hel813-mobile-touch-target-floor (non-regression).

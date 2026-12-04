@@ -1,0 +1,43 @@
+# 2 RED: new guard tests with the import walk stubbed (returns empty set); non-vacuous assertion must fail
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/scripts/verifyPayloads.test.ts
+  verify.ts write payloads vs the registered tool input schemas
+    ✓ buildCreatePipelineCall passes input validation and reaches its handler (19 ms)
+    ✓ buildAddTopNOutputCall passes input validation and reaches its handler (9 ms)
+    ✓ buildAddInvalidParamsCall passes input validation and reaches its handler (5 ms)
+    ✓ buildAddUnknownShapeCall passes input validation and reaches its handler (4 ms)
+    ✓ buildAddMetricOutputCall passes input validation and reaches its handler (6 ms)
+    ✓ buildRunPipelineCall passes input validation and reaches its handler (4 ms)
+    ✓ buildGetOutputHistoryCall passes input validation and reaches its handler (9 ms)
+    ✓ sends create_pipeline a non-empty roots array and no retired source field (1 ms)
+  verify.ts only makes write calls that have a checked payload
+    ✓ has no hand-written write-tool call outside the payload builders
+    ✓ calls every exported payload builder
+    ✓ lists every exported builder in VERIFY_WRITE_BUILDERS and covers each in the drift cases (1 ms)
+    every module verify.ts imports (guard proven failable by mutation)
+      ✕ derives a non-vacuous module set (1 ms)
+      ✓ has no write-tool literal outside the payload builders in any of them
+
+  ● verify.ts only makes write calls that have a checked payload › every module verify.ts imports (guard proven failable by mutation) › derives a non-vacuous module set
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      138 |
+      139 |     it("derives a non-vacuous module set", () => {
+    > 140 |       expect(names.length).toBeGreaterThan(0);
+          |                            ^
+      141 |       expect(names).toContain("verify.ts");
+      142 |       expect(names).toContain("verifySupport.ts");
+      143 |     });
+
+      at Object.<anonymous> (helio-mcp/scripts/verifyPayloads.test.ts:140:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 12 passed, 13 total
+Snapshots:   0 total
+Time:        4.391 s, estimated 5 s
+Ran all test suites matching helio-mcp/scripts/verifyPayloads.test.ts.
+exit=1

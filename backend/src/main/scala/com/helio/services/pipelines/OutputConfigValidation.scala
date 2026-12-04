@@ -4,10 +4,10 @@ import com.helio.domain.history.{OutputCompare, PayloadOptIn}
 import com.helio.domain.model.OutputKind
 import com.helio.domain.insights.InsightPreset
 import com.helio.domain.outputs.{ConditionalFormats, InsightConfig, InsightRefresh}
-import com.helio.domain.panels.{ChartReferenceMarks, ChartTypes, OutputBindingSpec}
+import com.helio.domain.panels.{ChartOptionsRules, ChartReferenceMarks, ChartTypes, OutputBindingSpec}
 import com.helio.infrastructure.ai.ClaudeModelCatalog
 import com.helio.services.ServiceError
-import spray.json.{JsNull, JsNumber, JsObject, JsString, JsValue}
+import spray.json.{JsNull, JsObject, JsString, JsValue}
 
 /** HEL-1313: write-time validation of an Output's free-form `config` against a per-kind known-key
  *  set, plus the `aggregation` / `chartType` shape rules. Pure; no I/O.
@@ -38,8 +38,6 @@ object OutputConfigValidation {
   )
 
   private val Aggs       = Set("count", "sum", "avg", "min", "max")
-  private val HistogramBinMin = 2
-  private val HistogramBinMax = 100
 
   private val Renames = Map("metricLabel" -> "label", "metricUnit" -> "unit", "chartAnnotation" -> "annotation")
   private val DeadStyling = Set("legend", "tooltip", "seriesColors", "axisLabels")
@@ -72,7 +70,7 @@ object OutputConfigValidation {
       "aggregation may be null. conditionalFormats (metric, table, collection) = null/[] or an ordered list (max 20, first match wins) of rules " +
       "{ op, value, value2?, tone, label?, column?, target? }: op is one of gt, gte, lt, lte, between (numeric value; between also value2 >= value) or eq, neq (number or text value); " +
       "tone is one of success, warning, error; label is optional text (max 60); a table rule needs column and may set target cell (default) or row; metric/collection rules take no column/target; rules compare the raw unformatted value. " +
-      s"chartType is one of ${ChartTypes.AllList}. chartOptions.histogram.binCount, when set, is a whole number from $HistogramBinMin to $HistogramBinMax. ${ChartReferenceMarks.Doc} Chart styling (legend, tooltip, colors) is not Output config: it lives on the panel's appearance.chart. " +
+      s"chartType is one of ${ChartTypes.AllList}. ${ChartOptionsRules.Doc} ${ChartReferenceMarks.Doc} Chart styling (legend, tooltip, colors) is not Output config: it lives on the panel's appearance.chart. " +
       OutputFormatVocabulary.Doc
   }
 
@@ -88,7 +86,7 @@ object OutputConfigValidation {
       val described = offending.map(k => describe(kind, kindName, known, k)).mkString("; ")
       Left(s"Unknown config key${if (offending.size > 1) "s" else ""} for ${articleFor(kindName)} $kindName Output: $described. Valid keys: ${known.toVector.sorted.mkString(", ")}")
     } else
-      validateChartType(written, stored).flatMap(_ => validateBinCount(written, stored)).flatMap(_ => ChartReferenceMarks.validate(written, stored)).flatMap(_ => validateAggregation(kind, written, stored)).flatMap(_ => validateInsight(kind, written, stored))
+      validateChartType(written, stored).flatMap(_ => ChartOptionsRules.validate(written, stored)).flatMap(_ => ChartReferenceMarks.validate(written, stored)).flatMap(_ => validateAggregation(kind, written, stored)).flatMap(_ => validateInsight(kind, written, stored))
   }
 
   /** HEL-1740: judged only when the write introduces or changes an insight-owned key (tolerance rule), on the
@@ -137,20 +135,6 @@ object OutputConfigValidation {
       case Some(JsString(s)) if ChartTypes.AllSet.contains(s) => Right(())
       case Some(JsNull) | None                                => Right(())
       case Some(_) => Left(s"chartType must be one of ${ChartTypes.All.sorted.mkString(", ")} (or null)")
-    }
-
-  private def binCountOf(config: JsObject): Option[JsValue] =
-    config.fields.get("chartOptions").collect { case o: JsObject => o }
-      .flatMap(_.fields.get("histogram")).collect { case o: JsObject => o }
-      .flatMap(_.fields.get("binCount"))
-
-  /** HEL-1311: `chartOptions.histogram.binCount` is a whole number from 2 to 100 (or absent/null); judged only
-   *  when the write changes it from the stored value (tolerance rule). `chartOptions` stays otherwise free-form. */
-  private def validateBinCount(written: JsObject, stored: JsObject): Either[String, Unit] =
-    binCountOf(written).filter(v => !binCountOf(stored).contains(v)) match {
-      case None | Some(JsNull) => Right(())
-      case Some(JsNumber(n)) if n.isWhole && n >= HistogramBinMin && n <= HistogramBinMax => Right(())
-      case Some(_) => Left(s"binCount must be a whole number from $HistogramBinMin to $HistogramBinMax (or null)")
     }
 
   private def nonEmpty(o: JsObject, key: String): Option[String] =

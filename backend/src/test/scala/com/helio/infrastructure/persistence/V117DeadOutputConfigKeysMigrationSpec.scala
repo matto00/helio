@@ -1,6 +1,7 @@
 package com.helio.infrastructure.persistence
 
 import com.helio.domain.model.OutputKind
+import com.helio.domain.panels.ChartOptionsRules
 import com.helio.services.pipelines.OutputConfigValidation
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -250,11 +251,18 @@ class V117DeadOutputConfigKeysMigrationSpec extends AnyWordSpec with Matchers {
           a("e-control") shouldBe Set.empty[AuditRow]
 
           // AC7: every migrated config is accepted by HEL-1313's validation, empty-stored and round-tripped.
+          var strayCount = 0
           for ((id, (kind, cfg)) <- post) withClue(s"$id ($kind): ") {
             keysOk(kind, cfg) shouldBe true
-            valid(kind, cfg, JsObject.empty) shouldBe Right(())
+            // HEL-1951 contract change: chartOptions is no longer free-form, so a stored chart whose chartOptions hold a key
+            // outside the rules (a real pre-V94 `legend`) is refused as a NEW write, but still round-trips (below).
+            val strayOptions = kind == "chart" && ChartOptionsRules.validate(cfg, JsObject.empty).isLeft
+            if (strayOptions) strayCount += 1
+            if (strayOptions) valid(kind, cfg, JsObject.empty).left.getOrElse("") should startWith("Invalid chartOptions:")
+            else valid(kind, cfg, JsObject.empty) shouldBe Right(())
             valid(kind, cfg, cfg) shouldBe Right(())
           }
+          strayCount should be > 0 // the stray-chartOptions branch above really fired
 
           // ── Idempotency 1: re-execute the V117 file as the role -- nothing changes. ──
           val v117 = { val s = Source.fromResource("db/migration/V117__migrate_v94_dead_output_config_keys.sql"); try s.mkString finally s.close() }

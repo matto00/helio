@@ -1,0 +1,1 @@
+check-tokens: OK -- every var(--*) reference under /home/matt/Development/helio/.claude/worktrees/task/split-shared-app-theme-files/HEL-1968/frontend/src resolves.
