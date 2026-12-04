@@ -1,0 +1,34 @@
+HEL-1971 GREEN and MUTATIONS: same forced-delay hook (Thread.sleep on the RELEASED-logging step, armed by the R6 busy test via PROBE_DELAY_MS) in both the onComplete and transform shapes
+cmd: PROBE_DELAY_MS=<d> HEL924_TEST_GROUP_CONCURRENCY=2 HELIO_TEST_JVM_XMX=3g nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.pipelines.RowCapRunSpec"
+
+== GREEN: full D2 fix (transform + R6 awaits own future), PROBE_DELAY_MS=30
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order)
+[info] Tests: succeeded 15, failed 0, canceled 0, ignored 0, pending 0
+
+== GREEN: full D2 fix (transform + R6 awaits own future), PROBE_DELAY_MS=40
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order)
+[info] Tests: succeeded 15, failed 0, canceled 0, ignored 0, pending 0
+
+== GREEN: full D2 fix (transform + R6 awaits own future), PROBE_DELAY_MS=100
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order)
+[info] Tests: succeeded 15, failed 0, canceled 0, ignored 0, pending 0
+
+== MUTATION A: transform reverted to a sibling onComplete, R6 await kept, PROBE_DELAY_MS=30
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***
+[info]   2 was not equal to 1 (RowCapRunSpec.scala:179)
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0
+
+== MUTATION A: transform reverted to a sibling onComplete, R6 await kept, PROBE_DELAY_MS=40
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***
+[info]   2 was not equal to 1 (RowCapRunSpec.scala:179)
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0
+
+== MUTATION B: transform kept, R6 await removed, PROBE_DELAY_MS=30
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***
+[info]   2 was not equal to 1 (RowCapRunSpec.scala:180)
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0
+
+== MUTATION B: transform kept, R6 await removed, PROBE_DELAY_MS=40
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***
+[info]   2 was not equal to 1 (RowCapRunSpec.scala:180)
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0

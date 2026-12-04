@@ -1,0 +1,6 @@
+- `backend/src/test/scala/com/helio/services/pipelines/RowCapRunSpec.scala` — recordingGate logs RELEASED in a `transform` on the read future (in the chain); the R6 busy test awaits its own withPermit future (bounded 10 s, body failure rethrown first) so no gate event leaks into the M11 test's `log.clear()` window
+- `openspec/changes/fix-rowcap-permit-test-flake/evidence/probe-tagged-events.txt` — tagged-event probe output and CI failure quotes (root cause: test race)
+- `openspec/changes/fix-rowcap-permit-test-flake/evidence/red-forced-delay.txt` — red: unmodified test + forced delay fails with the CI symptom
+- `openspec/changes/fix-rowcap-permit-test-flake/evidence/green-and-mutations.txt` — green with the same delay; each half of D2 reverted separately goes red
+- `openspec/changes/fix-rowcap-permit-test-flake/evidence/final-iterations.txt` — 80 full-file runs, 0 failures
+- `openspec/changes/fix-rowcap-permit-test-flake/tasks.md` — tasks ticked
