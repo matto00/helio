@@ -1,0 +1,15 @@
+# base eb0f0225ec95991830faf51b9c32dbb5d165d5bc; every Scala file over 400 lines under backend/src/test/scala/com/helio/api/ in the 4e packages (root, http, protocols/**, routes/{auth,dashboards,mcp,panels,patchsets}); git show of the base blobs; exactly the fourteen listed in ticket.md, none unlisted (other packages' >400 files belong to other waves)
+3742 ApiRoutesSpec.scala
+1229 AuditMutationInstrumentationSpec.scala
+818 routes/panels/FormSubmitRoutesSpec.scala
+735 routes/auth/GoogleOAuthRoutesSpec.scala
+678 routes/dashboards/PublicDashboardRoutesSpec.scala
+658 routes/dashboards/DashboardPanelAclSpec.scala
+583 http/ExistenceNotLeakedRoutesSpec.scala
+572 ApiTokenAuthSpec.scala
+485 protocols/pipelines/PipelineStepConfigCodecSpec.scala
+428 protocols/assistant/AssistantProposalToolSchemasSpec.scala
+422 routes/auth/MfaApiRoutesSpec.scala
+420 routes/patchsets/PatchSetStaleCheckRoutesSpec.scala
+417 routes/mcp/McpRefreshFamilyRoutesSpec.scala
+410 protocols/sources/DataSourceProtocolSpec.scala

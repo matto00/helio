@@ -32,7 +32,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *  non-BYPASSRLS `helio_app_test` harness (task 1.3); this suite covers the
  *  route's own contract: two-user cross-visibility, pagination, and each
  *  filter individually. The unauthenticated-401 case is covered in
- *  `ApiRoutesSpec` (that behavior comes from `AuthDirectives.authenticate`
+ *  `ApiRoutesProtectedAndRegisterSpec` (that behavior comes from `AuthDirectives.authenticate`
  *  wrapping the mount site, not from this route class in isolation). */
 class AuditEventRoutesSpec
     extends AnyWordSpec

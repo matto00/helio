@@ -27,7 +27,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *  exercised against a real, locked `DataSourceRepository.appendBuiltRow` and a real
  *  `EmbeddedPostgres`, never a hand-rolled simulation of the lock. Domain-layer rules for
  *  `FormSubmission.buildRow`/`FormSchemaConsistency.check` themselves are covered exhaustively by
- *  `FormSubmissionSpec`/`FormSchemaConsistencySpec`; `FormSubmitRoutesSpec` covers the HTTP-level
+ *  `FormSubmissionSpec`/`FormSchemaConsistencySpec`; `FormSubmitRoutesFilesAndCounterSpec` covers the HTTP-level
  *  counter submit path (task 2.6, no UI chrome to drive an e2e test through yet — HEL-1088). */
 class CounterEventRowModelSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
 

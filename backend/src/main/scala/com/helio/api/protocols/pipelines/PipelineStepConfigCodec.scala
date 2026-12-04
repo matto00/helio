@@ -48,7 +48,7 @@ object PipelineStepConfigCodec {
    *  class with no arm here falls through to the `case other` arm and throws
    *  `IllegalArgumentException` at runtime. Today the test that catches that is
    *  `DraftRoundTripWriteSafetySpec`, which runs every `PipelineStep.Registry` kind's draft
-   *  through this method; `PipelineStepConfigCodecSpec`'s round-trip case lists its kinds by
+   *  through this method; `PipelineStepConfigCodecFailureAndEncodeSpec`'s round-trip case lists its kinds by
    *  hand. Re-derive the callers with
    *  `git grep -n "PipelineStepConfigCodec.encodeConfig" -- backend/src`. */
   def encodeConfig(config: Any): String = config match {

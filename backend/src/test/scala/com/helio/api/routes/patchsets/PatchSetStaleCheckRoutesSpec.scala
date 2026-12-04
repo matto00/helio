@@ -3,19 +3,16 @@ package com.helio.api.routes.patchsets
 import com.helio.testkit.HelioRouteTest
 import com.helio.services.ratelimit.SourceFetchBudget
 import com.helio.testkit.TempDirectorySupport
-
 import com.helio.api.routes.patchsets.PatchSetRoutes
 import com.helio.api.protocols.dashboards.UpdateDashboardRequest
-import com.helio.api.protocols.panels.{CreatePanelRequest, UpdatePanelRequest}
+import com.helio.api.protocols.panels.UpdatePanelRequest
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, CreatePipelineStepRequest, UpdatePipelineStepRequest}
-import com.helio.api.protocols.sources.{StaticColumnPayload, StaticDataSourceRequest}
 import com.helio.testsupport.JsonSchemaValidation
 import spray.json._
 import java.time.Instant
 import com.helio.services.auth.AccessChecker
 import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.PanelService
-import com.helio.services.patchsets.{PatchSetApplyService, PatchSetPreviewService}
 import com.helio.services.pipelines.PipelineService
 import com.helio.services.sources.DataSourceService
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository
@@ -24,13 +21,11 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ResourcePermissionRepository
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
-import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, StatusCodes}
+import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Route
-import com.helio.api.http.{AccessCheckerImpl, ResourceType => AclResourceType, ResourceTypeRegistry}
 import com.helio.api.JsonProtocols
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
@@ -40,12 +35,9 @@ import org.flywaydb.core.Flyway
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import slick.jdbc.{JdbcBackend, PostgresProfile}
-
 import java.nio.file.Files
 import java.util.UUID
 import scala.concurrent.duration.DurationInt
-import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** Stale-target coverage for `POST /patch-sets/preview` + `/apply` (HEL-1458). Bodies are raw JSON so the
  *  tests exercise the wire contract, not the Scala case classes. */
@@ -54,165 +46,8 @@ class PatchSetStaleCheckRoutesSpec
     with Matchers
     with HelioRouteTest
     with JsonProtocols
-    with BeforeAndAfterAll with TempDirectorySupport {
-
-  private implicit val typedSystem: ActorSystem[Nothing] = system.toTyped
-  private def routeEc: ExecutionContext                   = typedSystem.executionContext
-
-  private var embeddedPostgres: EmbeddedPostgres           = _
-  private var db: JdbcBackend.Database                     = _
-  private var dashboardRepo: DashboardRepository           = _
-  private var panelRepo: PanelRepository                   = _
-  private var dataSourceRepo: DataSourceRepository         = _
-  private var permissionRepo: ResourcePermissionRepository = _
-  private var pipelineRepo: PipelineRepository             = _
-  private var pipelineStepRepo: PipelineStepRepository     = _
-
-  private var pipelineService: PipelineService       = _
-  private var outputRepo: OutputRepository          = _
-  private var dataSourceService: DataSourceService   = _
-  private var dashboardService: DashboardService     = _
-  private var panelService: PanelService             = _
-  private var patchSetApplyService: PatchSetApplyService     = _
-  private var patchSetPreviewService: PatchSetPreviewService = _
-
-  private val userAId = UUID.randomUUID().toString
-  private val userBId = UUID.randomUUID().toString
-  private val userA   = AuthenticatedUser(UserId(userAId))
-  private val userB   = AuthenticatedUser(UserId(userBId))
-
-  override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
-    Flyway.configure()
-      .dataSource(embeddedPostgres.getJdbcUrl("postgres", "postgres"), "postgres", "postgres")
-      .locations("classpath:db/migration")
-      .load().migrate()
-    db  = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
-    val ctx = new DbContext(db, db)(routeEc)
-    outputRepo = new OutputRepository(ctx)
-
-    dashboardRepo    = new DashboardRepository(ctx)(routeEc)
-    panelRepo         = new PanelRepository(ctx)(routeEc)
-    dataSourceRepo    = new DataSourceRepository(ctx)(routeEc)
-    permissionRepo     = new ResourcePermissionRepository(ctx)(routeEc)
-    pipelineRepo       = new PipelineRepository(ctx, dataSourceRepo)(routeEc)
-    pipelineStepRepo   = new PipelineStepRepository(ctx)(routeEc)
-
-    val registry = new ResourceTypeRegistry(
-      AclResourceType("dashboard",   id => dashboardRepo.findByIdInternal(DashboardId(id)).map(_.map(_.ownerId.value))),
-      AclResourceType("panel",       id => panelRepo.findByIdInternal(PanelId(id)).map(_.map(_.ownerId.value))),
-      AclResourceType("data-source", id => dataSourceRepo.findByIdInternal(DataSourceId(id)).map(_.map(_.ownerId.value))),
-      AclResourceType("pipeline",    id => pipelineRepo.findByIdInternal(PipelineId(id)).map(_.map(_.ownerId.value)))
-    )
-    val accessChecker: AccessChecker = new AccessCheckerImpl(permissionRepo, registry)
-    val fileSystem = new LocalFileSystem(newTempDir("patch-set-routes-spec"))
-
-    dashboardService = new DashboardService(dashboardRepo, accessChecker, outputRepo = outputRepo)
-    panelService      = new PanelService(panelRepo, accessChecker, dashboardRepo, outputRepo = outputRepo)
-    dataSourceService = new DataSourceService(dataSourceRepo, fileSystem)
-    pipelineService   = new PipelineService(pipelineRepo, pipelineStepRepo, dataSourceRepo, outputRepo = outputRepo)
-
-    val applicationRepo = new PatchSetApplicationRepository(ctx)(routeEc)
-    patchSetApplyService = new PatchSetApplyService(
-      panelService, dashboardService, dataSourceService, pipelineService,
-      panelRepo, dashboardRepo, dataSourceRepo, pipelineRepo, pipelineStepRepo,
-      accessChecker, applicationRepo, outputRepo
-    )
-    patchSetPreviewService = new PatchSetPreviewService(
-      panelRepo, dashboardRepo, dataSourceRepo, pipelineRepo, pipelineStepRepo,
-      accessChecker, outputRepo, null, SourceFetchBudget.default()
-    )
-
-    seedUsers()
-  }
-
-  override def afterAll(): Unit = {
-    db.close(); embeddedPostgres.close(); super.afterAll()
-  }
-
-  private def await[T](f: Future[T]): T = Await.result(f, 10.seconds)
-
-  private def seedUsers(): Unit = {
-    import PostgresProfile.api._
-    await(db.run(DBIO.seq(
-      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userAId::uuid, ${s"a-$userAId@helio.test"}, now())""",
-      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userBId::uuid, ${s"b-$userBId@helio.test"}, now())"""
-    )))
-  }
-
-  private def routesFor(user: AuthenticatedUser): Route =
-    new PatchSetRoutes(patchSetApplyService, patchSetPreviewService, user)(typedSystem).routes
-
-  private val staleSchema = JsonSchemaValidation.compile("shared/patch-set-stale-response.schema.json")
-
-  private def json(body: String): HttpEntity.Strict = HttpEntity(ContentTypes.`application/json`, body)
-
-  private def seedPanel(title: String): Panel = {
-    val dashboard = await(dashboardService.create(DashboardService.CreateDashboardInput(Some("Dash " + UUID.randomUUID())), userA))._1
-    await(panelService.create(CreatePanelRequest(Some(dashboard.id.value), Some(title), Some("divider"), None), userA)) match {
-      case Right((p, _)) => p
-      case Left(e)       => fail(s"panel seed failed: $e")
-    }
-  }
-
-  private def seedOutput(name: String): Output = {
-    val ds = await(pipelineDataSource())
-    val pipeline = await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(ds.id.value)))), userA)) match {
-      case Right(p) => p
-      case Left(e)  => fail(s"pipeline seed failed: $e")
-    }
-    await(outputRepo.insertInternal(PipelineId(pipeline.id), None, userA.id, name, OutputKind.Table, explicitRootId = None, actor = AuthenticatedUser(userA.id)))
-  }
-
-  private def seedPipelineWithStep(): (PipelineId, PipelineStepId) = {
-    val ds = await(pipelineDataSource())
-    val pipeline = await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(ds.id.value)))), userA)) match {
-      case Right(p) => p
-      case Left(e)  => fail(s"pipeline seed failed: $e")
-    }
-    val step = await(pipelineService.addStep(PipelineId(pipeline.id), CreatePipelineStepRequest("limit", JsObject("count" -> JsNumber(10))), userA)) match {
-      case Right(s) => s
-      case Left(e)  => fail(s"step seed failed: $e")
-    }
-    (PipelineId(pipeline.id), PipelineStepId(step.id))
-  }
-
-  private def pipelineDataSource() = {
-    dataSourceService.createStatic(
-      StaticDataSourceRequest("Src " + UUID.randomUUID(), "static", Vector(StaticColumnPayload("value", "integer")), Vector(Vector(JsNumber(1)))),
-      userA
-    ).map {
-      case Right(d) => d
-      case Left(e)  => fail(s"source seed failed: $e")
-    }
-  }
-
-  private def fingerprintsOf(previewBody: String): Vector[Option[String]] =
-    Post("/patch-sets/preview", json(previewBody)) ~> routesFor(userA) ~> check {
-      status shouldBe StatusCodes.OK
-      responseAs[String].parseJson.asJsObject.fields("edits").convertTo[Vector[JsObject]]
-        .map(_.fields.get("fingerprint").map(_.convertTo[String]))
-    }
-
-  private def withFingerprint(body: String, fingerprints: Vector[Option[String]]): String = {
-    val edits = body.parseJson.asJsObject.fields("edits").convertTo[Vector[JsObject]]
-    val stamped = edits.zip(fingerprints).map { case (edit, fp) =>
-      val target = edit.fields("target").asJsObject
-      JsObject(edit.fields + ("target" -> JsObject(target.fields ++ fp.map("fingerprint" -> JsString(_)))))
-    }
-    JsObject("edits" -> JsArray(stamped)).compactPrint
-  }
-
-  private def panelRename(panel: Panel, title: String): String =
-    s"""{"edits":[{"target":{"kind":"panel","id":"${panel.id.value}"},"op":"update","patch":{"title":"$title"}}]}"""
-
-  private def stepDelete(stepId: PipelineStepId): String =
-    s"""{"edits":[{"target":{"kind":"pipelineStep","id":"${stepId.value}"},"op":"delete"}]}"""
-
-  private def applicationCount(): Int = {
-    import PostgresProfile.api._
-    await(db.run(sql"SELECT count(*) FROM patch_set_applications WHERE owner_id = ${userAId}::uuid".as[Int])).head
-  }
+    with BeforeAndAfterAll with TempDirectorySupport
+    with PatchSetStaleCheckRoutesSupport {
 
   "patch-set preview" should {
 

@@ -27,7 +27,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 /** HEL-478 (420-B) — HTTP-layer coverage for `GET`/`POST /api/agent/memory`,
  *  `DELETE /api/agent/memory/:id`, and `DELETE /api/agent/memory`: create-then-list round-trip,
  *  invalid-`kind` 400, delete-then-404-on-repeat, and clear-then-empty-list (tasks.md 4.4).
- *  Composed-route-tree 401-without-auth coverage lives in `ApiRoutesSpec` (mirrors
+ *  Composed-route-tree 401-without-auth coverage lives in `ApiRoutesProtectedAndRegisterSpec` (mirrors
  *  `AgentPreferencesRoutesSpec`'s split).
  *
  *  HEL-531 (420-E) tasks.md 5.5 — also proves `GET`/`DELETE /api/agent/memory[/:id]` behave

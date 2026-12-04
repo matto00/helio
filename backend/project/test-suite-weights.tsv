@@ -3,14 +3,27 @@
 # rows refreshed from CI run 47235922551 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 31 suites of the wave 4b test-file split (infrastructure/persistence); all other rows unchanged.
 # rows refreshed from CI run 47271805013 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 23 suites of the wave 4c test-file split (services/{pipelines,proposals,alerts,auth}); all other rows unchanged.
 # rows refreshed from CI run 47314588915 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 28 suites of the wave 4d test-file split (services/{patchsets,workspace,assistant,sources}); all other rows unchanged.
+# rows refreshed from CI run 47349786402 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 33 suites of the wave 4e test-file split (api root, http, protocols, routes/{auth,dashboards,mcp,panels,patchsets}); all other rows unchanged.
 DevEnvSpec	1.015
 ScalaTestSummaryGuardSpec	1.012
+com.helio.api.ApiRoutesAclAndMeSpec	13.408
 com.helio.api.ApiRoutesAlertHistoryWiringSpec	3.224
+com.helio.api.ApiRoutesAppearancePatchSpec	9.392
 com.helio.api.ApiRoutesCorsErrorHandlingSpec	1.247
+com.helio.api.ApiRoutesDataSourcesSpec	4.312
+com.helio.api.ApiRoutesDeleteAndRenameSpec	6.254
+com.helio.api.ApiRoutesDuplicateExportImportSpec	8.165
+com.helio.api.ApiRoutesImportRoundTripSpec	6.184
+com.helio.api.ApiRoutesLoginOwnershipSpec	7.994
+com.helio.api.ApiRoutesPanelContentAndRetiredSpec	4.966
+com.helio.api.ApiRoutesPermissionsAndPublicSpec	6.925
 com.helio.api.ApiRoutesPipelineRunGuardSpec	2.760
-com.helio.api.ApiRoutesSpec	57.173
-com.helio.api.ApiTokenAuthSpec	7.911
-com.helio.api.AuditMutationInstrumentationSpec	19.991
+com.helio.api.ApiRoutesProtectedAndRegisterSpec	4.513
+com.helio.api.ApiRoutesSpec	8.139
+com.helio.api.ApiTokenAuthSpec	8.684
+com.helio.api.AuditMutationInstrumentationBatchAndActorSpec	8.019
+com.helio.api.AuditMutationInstrumentationRefreshSpec	6.782
+com.helio.api.AuditMutationInstrumentationSpec	13.472
 com.helio.api.InlineSourceLeakApiRoutesWiringSpec	1.269
 com.helio.api.NodePayloadWiringSpec	1.665
 com.helio.api.OutputHistoryPayloadsAvailableSpec	7.521
@@ -18,7 +31,7 @@ com.helio.api.http.AccessCheckerImplSpec	1.005
 com.helio.api.http.AclDirectiveSpec	1.018
 com.helio.api.http.AuthDirectivesSpec	1.025
 com.helio.api.http.CookieConfigSpec	1.011
-com.helio.api.http.ExistenceNotLeakedRoutesSpec	21.679
+com.helio.api.http.ExistenceNotLeakedRoutesSpec	24.064
 com.helio.api.http.RateLimitDirectiveSpec	1.016
 com.helio.api.http.ShareTokenAuthenticatedAccessSpec	1.006
 com.helio.api.http.TraceContextDirectiveSpec	1.236
@@ -28,21 +41,24 @@ com.helio.api.protocols.DraftPreviewSeamSpec	1.352
 com.helio.api.protocols.DraftSaveSeamSpec	1.029
 com.helio.api.protocols.InsightSeamSpec	2.905
 com.helio.api.protocols.SourceSampleSeamSpec	1.017
-com.helio.api.protocols.assistant.AssistantProposalToolSchemasSpec	1.032
+com.helio.api.protocols.assistant.AssistantProposalToolSchemasOutputConfigSpec	1.022
+com.helio.api.protocols.assistant.AssistantProposalToolSchemasSpec	1.013
 com.helio.api.protocols.assistant.AssistantStepSchemasSpec	1.010
 com.helio.api.protocols.panels.PanelAppearanceWireGoldenSpec	1.005
 com.helio.api.protocols.patchsets.PatchSetProtocolSpec	1.014
 com.helio.api.protocols.pipelines.PipelineProposalProtocolSpec	1.002
 com.helio.api.protocols.pipelines.PipelineShapeProtocolSpec	1.003
 com.helio.api.protocols.pipelines.PipelineStepCatalogProtocolSpec	1.000
-com.helio.api.protocols.pipelines.PipelineStepConfigCodecSpec	1.011
+com.helio.api.protocols.pipelines.PipelineStepConfigCodecFailureAndEncodeSpec	1.007
+com.helio.api.protocols.pipelines.PipelineStepConfigCodecSpec	1.009
 com.helio.api.protocols.pipelines.PipelineStepProtocolSpec	1.008
 com.helio.api.protocols.pipelines.PipelineStepSecondSourceGuardSpec	1.003
 com.helio.api.protocols.pipelines.ProposalRestApiConfigSpec	1.002
 com.helio.api.protocols.proposals.DashboardProposalProtocolSpec	1.013
 com.helio.api.protocols.sources.ConnectorSummaryCredentialAbsenceSpec	1.001
 com.helio.api.protocols.sources.DataSourceConfigCodecSpec	1.026
-com.helio.api.protocols.sources.DataSourceProtocolSpec	1.012
+com.helio.api.protocols.sources.DataSourceProtocolRedactionSpec	1.006
+com.helio.api.protocols.sources.DataSourceProtocolSpec	1.008
 com.helio.api.protocols.sources.ImageFitValidationSpec	1.001
 com.helio.api.protocols.sources.RestApiConfigPayloadToDomainSpec	1.002
 com.helio.api.protocols.sources.RowWriteResponseDenyReasonCoverageSpec	1.004
@@ -61,8 +77,9 @@ com.helio.api.routes.assistant.AssistantConversationRoutesTurnSpec	1.400
 com.helio.api.routes.assistant.AssistantModelSelectionRoutesSpec	1.789
 com.helio.api.routes.audit.AuditEventRoutesSpec	1.319
 com.helio.api.routes.auth.BetaAccessRoutesSpec	2.042
-com.helio.api.routes.auth.GoogleOAuthRoutesSpec	3.222
-com.helio.api.routes.auth.MfaApiRoutesSpec	18.590
+com.helio.api.routes.auth.GoogleOAuthRoutesCallbackSpec	4.908
+com.helio.api.routes.auth.GoogleOAuthRoutesSpec	4.894
+com.helio.api.routes.auth.MfaApiRoutesSpec	22.213
 com.helio.api.routes.auth.UserPreferencesRoutesSpec	16.128
 com.helio.api.routes.dashboards.DashboardChangesRoutesSpec	4.284
 com.helio.api.routes.dashboards.DashboardFolderRoutesSpec	6.968
@@ -74,14 +91,16 @@ com.helio.api.routes.dashboards.DashboardLayoutRepairRoutesSpec	6.192
 com.helio.api.routes.dashboards.DashboardLayoutRepairSeamSpec	3.351
 com.helio.api.routes.dashboards.DashboardLayoutValidationSpec	6.308
 com.helio.api.routes.dashboards.DashboardLayoutVersionSpec	8.655
-com.helio.api.routes.dashboards.DashboardPanelAclSpec	3.841
+com.helio.api.routes.dashboards.DashboardPanelAclGrantsSpec	7.407
+com.helio.api.routes.dashboards.DashboardPanelAclSpec	5.898
 com.helio.api.routes.dashboards.DashboardPanelStatusRoutesSpec	4.328
 com.helio.api.routes.dashboards.DashboardPipelineFedFlagSpec	1.608
 com.helio.api.routes.dashboards.DashboardSharedListRoutesSpec	2.855
 com.helio.api.routes.dashboards.OutputHistoryPayloadPublicRoutesSpec	1.320
 com.helio.api.routes.dashboards.OutputHistoryPublicRoutesSpec	1.780
 com.helio.api.routes.dashboards.OutputInsightPublicRoutesSpec	1.732
-com.helio.api.routes.dashboards.PublicDashboardRoutesSpec	3.375
+com.helio.api.routes.dashboards.PublicDashboardRoutesRowsSpec	4.818
+com.helio.api.routes.dashboards.PublicDashboardRoutesSpec	3.439
 com.helio.api.routes.dashboards.PublicFormSchemaRlsSpec	1.067
 com.helio.api.routes.dashboards.PublicLayoutAndFormSchemaRoutesSpec	1.679
 com.helio.api.routes.dashboards.PublicProvenanceRoutesSpec	2.037
@@ -95,7 +114,7 @@ com.helio.api.routes.firstrun.FirstRunRoutesSpec	4.189
 com.helio.api.routes.firstrun.PersonaTemplateRoutesSpec	4.579
 com.helio.api.routes.home.HomeSummaryRoutesSpec	2.667
 com.helio.api.routes.hooks.HookRoutesSpec	4.374
-com.helio.api.routes.mcp.McpRefreshFamilyRoutesSpec	6.780
+com.helio.api.routes.mcp.McpRefreshFamilyRoutesSpec	6.824
 com.helio.api.routes.panels.AutoLayoutGhostSpec	1.907
 com.helio.api.routes.panels.AutoLayoutRouteSpec	5.692
 com.helio.api.routes.panels.FormMinRowsPathsSpec	3.289
@@ -103,7 +122,8 @@ com.helio.api.routes.panels.FormPanelRoundTripSpec	6.070
 com.helio.api.routes.panels.FormSchemaRouteSpec	2.314
 com.helio.api.routes.panels.FormSubmitEditorRoutesSpec	5.940
 com.helio.api.routes.panels.FormSubmitIdempotencyRoutesSpec	5.184
-com.helio.api.routes.panels.FormSubmitRoutesSpec	7.529
+com.helio.api.routes.panels.FormSubmitRoutesFilesAndCounterSpec	5.541
+com.helio.api.routes.panels.FormSubmitRoutesSpec	3.858
 com.helio.api.routes.panels.PanelBatchCreateSpec	5.995
 com.helio.api.routes.panels.PanelContentOwnershipSpec	3.687
 com.helio.api.routes.panels.PanelControlsValidationSpec	9.601
@@ -119,7 +139,7 @@ com.helio.api.routes.patchsets.PatchSetPreviewRoutesSpec	1.182
 com.helio.api.routes.patchsets.PatchSetPreviewStepKindRoutesSpec	2.031
 com.helio.api.routes.patchsets.PatchSetRoutesSpec	1.032
 com.helio.api.routes.patchsets.PatchSetStaleCascadeRoutesSpec	3.534
-com.helio.api.routes.patchsets.PatchSetStaleCheckRoutesSpec	4.562
+com.helio.api.routes.patchsets.PatchSetStaleCheckRoutesSpec	8.091
 com.helio.api.routes.patchsets.PatchSetStaleDefinitionGapsRoutesSpec	4.553
 com.helio.api.routes.patchsets.PatchSetStaleWidenedFingerprintRoutesSpec	5.542
 com.helio.api.routes.patchsets.PatchSetStepCreateConfigRoutesSpec	1.198

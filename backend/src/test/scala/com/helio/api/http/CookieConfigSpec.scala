@@ -12,7 +12,7 @@ import org.scalatest.wordspec.AnyWordSpec
  *  D1): `SameSite` must be derived from `secure`, never set independently,
  *  and the rendered `Set-Cookie` header must carry the exact attribute set
  *  for both the dev (`secure=false`) and prod (`secure=true`) shapes. The
- *  dev shape is additionally exercised end-to-end via `ApiRoutesSpec`
+ *  dev shape is additionally exercised end-to-end via `ApiRoutesLoginOwnershipSpec`
  *  (default test fixtures use `CookieConfig(secure = false)`); this spec is
  *  the only place the prod (`secure = true`, `SameSite=None`) shape is
  *  exercised, since flipping the fixture default would require rebuilding

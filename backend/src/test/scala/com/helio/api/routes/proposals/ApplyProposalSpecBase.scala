@@ -248,7 +248,7 @@ abstract class ApplyProposalSpecBase
   /** Seed a dashboard row directly (bypassing the HTTP layer) owned by an
    *  arbitrary user id — used by HEL-363 cross-tenant / owner-scoping specs
    *  that need a dashboard owned by `otherId` without a second stubbed
-   *  session. Mirrors `DashboardPanelAclSpec.seedDashboard`'s raw-SQL insert. */
+   *  session. Mirrors `DashboardPanelAclSupport.seedDashboard`'s raw-SQL insert. */
   protected def seedDashboardForOwner(name: String, ownerId: String): String = {
     val id = UUID.randomUUID().toString
     await(ctx.withSystemContext(
@@ -306,7 +306,7 @@ abstract class ApplyProposalSpecBase
 
   /** Grant `granteeId` a role (`"editor"` / `"viewer"`) on `dashboardId` —
    *  used by HEL-370 batch-create cross-tenant/grantee specs. Mirrors
-   *  `DashboardPanelAclSpec.grantRole`'s raw-SQL insert. */
+   *  `DashboardPanelAclSupport.grantRole`'s raw-SQL insert. */
   protected def grantRole(dashboardId: String, granteeId: String, role: String): Unit =
     await(ctx.withSystemContext(
       sqlu"""INSERT INTO resource_permissions (resource_type, resource_id, grantee_id, role, created_at)
@@ -316,7 +316,7 @@ abstract class ApplyProposalSpecBase
 
   // HEL-904 task 2.10: `seedMetric` removed outright -- `metrics` is
   // dropped, and its only caller was already retired in task 4.1 (see
-  // `AuditMutationInstrumentationSpec`'s own comment).
+  // `AuditMutationInstrumentationSupport`'s own comment).
 
   /** HEL-1260: what the APP pool (the one `withUserContext` uses) actually is, read through that pool:
    *  `(superuser or BYPASSRLS, dashboards has FORCE RLS, panels has FORCE RLS)`. A test that claims to

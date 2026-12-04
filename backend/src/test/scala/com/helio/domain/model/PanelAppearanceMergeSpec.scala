@@ -14,7 +14,7 @@ import spray.json._
  *  domain layer (no HTTP/DB) so absent-vs-null semantics are pinned down
  *  precisely at the source of truth. Integration-level (HTTP + persisted)
  *  coverage for the single-item PATCH and batch routes lives in
- *  `ApiRoutesSpec` alongside the existing HEL-305 appearance tests. */
+ *  `ApiRoutesAppearancePatchSpec` alongside the existing HEL-305 appearance tests. */
 class PanelAppearanceMergeSpec extends AnyWordSpec with Matchers with OptionValues {
 
   private val storedChart = ChartAppearance(

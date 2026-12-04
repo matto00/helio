@@ -13,7 +13,7 @@ import java.util.UUID
 
 /** HEL-484 — `GET /api/connector-types` HTTP-layer coverage. No DB dependency (unlike most route
  *  specs) since `ConnectorRoutes` wraps only the static `ConnectorRegistry`; the 401-unauthenticated
- *  case is covered separately in `ApiRoutesSpec`'s "Protected routes" suite, which exercises the
+ *  case is covered separately in `ApiRoutesProtectedAndRegisterSpec`'s "Protected routes" suite, which exercises the
  *  full auth-directive stack this spec deliberately bypasses. */
 class ConnectorRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with JsonProtocols {
 

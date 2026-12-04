@@ -1,0 +1,14 @@
+174	com.helio.api.ApiRoutesSpec
+25	com.helio.api.ApiTokenAuthSpec
+33	com.helio.api.AuditMutationInstrumentationSpec
+67	com.helio.api.http.ExistenceNotLeakedRoutesSpec
+29	com.helio.api.protocols.assistant.AssistantProposalToolSchemasSpec
+73	com.helio.api.protocols.pipelines.PipelineStepConfigCodecSpec
+38	com.helio.api.protocols.sources.DataSourceProtocolSpec
+19	com.helio.api.routes.auth.GoogleOAuthRoutesSpec
+17	com.helio.api.routes.auth.MfaApiRoutesSpec
+41	com.helio.api.routes.dashboards.DashboardPanelAclSpec
+24	com.helio.api.routes.dashboards.PublicDashboardRoutesSpec
+13	com.helio.api.routes.mcp.McpRefreshFamilyRoutesSpec
+31	com.helio.api.routes.panels.FormSubmitRoutesSpec
+15	com.helio.api.routes.patchsets.PatchSetStaleCheckRoutesSpec

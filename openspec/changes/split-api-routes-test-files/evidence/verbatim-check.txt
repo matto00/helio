@@ -1,0 +1,143 @@
+== ApiRoutesSpec: static tests original=174 new=174 identical title+body=174 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=347 new=426
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x5: "ApiRoutes" should {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: GET /api/auth/me and the dashboard and panel ACL enforcement (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutesSupport]]. */
+   ONLY IN NEW x1: /** HEL-1976: dashboard and panel create, list, appearance and layout reads and writes (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutesSuppo
+   ONLY IN NEW x1: /** HEL-1976: dashboard and panel delete, panel duplicate, dashboard rename and panel title (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutes
+   ONLY IN NEW x1: /** HEL-1976: dashboard duplicate, export and the first import tests (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutesSupport]]. */
+   ONLY IN NEW x1: /** HEL-1976: data source listing, panel null-clears and the /api/sources routes (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutesSupport]]. 
+   ONLY IN NEW x1: /** HEL-1976: import rejections, the export/import round trip, dashboard update and the first panel appearance patch (same subjects as the original [[ApiRoutesSpec]]); sh
+   ONLY IN NEW x1: /** HEL-1976: login, logout, session token hashing and ownership enforcement (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutesSupport]]. */
+   ONLY IN NEW x1: /** HEL-1976: panel appearance and chart patches and updateBatch (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutesSupport]]. */
+   ONLY IN NEW x1: /** HEL-1976: panel content, output binding, divider fields, config payload, pagination and the retired routes (same subjects as the original [[ApiRoutesSpec]]); shared s
+   ONLY IN NEW x1: /** HEL-1976: permission routes, public and editor/viewer access, preferences and markdown panel create (same subjects as the original [[ApiRoutesSpec]]); shared setup in
+   ONLY IN NEW x1: /** HEL-1976: protected-route 401s, the catalog reads and POST /api/auth/register (same subjects as the original [[ApiRoutesSpec]]); shared setup in [[ApiRoutesSupport]].
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[ApiRoutesSpec]] and its siblings, moved verbatim out of the spec's class body
+   ONLY IN NEW x10: extends AnyWordSpec
+   ONLY IN NEW x11: with ApiRoutesSupport {
+   ONLY IN NEW x11: with BeforeAndAfterAll
+   ONLY IN NEW x10: with HelioRouteTest
+   ONLY IN NEW x10: with JsonProtocols
+   ONLY IN NEW x10: with Matchers
+== ApiTokenAuthSpec: static tests original=25 new=25 identical title+body=25 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=200 new=203
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[ApiTokenAuthSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: with ApiTokenAuthSupport {
+   ONLY IN NEW x1: with BeforeAndAfterAll
+== AuditMutationInstrumentationSpec: static tests original=33 new=33 identical title+body=33 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=278 new=295
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: MFA actions via PAT and the data source refresh audit rows (same subjects as the original [[AuditMutationInstrumentationSpec]]); shared setup in [[AuditMuta
+   ONLY IN NEW x1: /** HEL-1976: MFA-gated login, batch and composite call sites, pipeline steps and PAT/session actor attribution (same subjects as the original [[AuditMutationInstrumentat
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[AuditMutationInstrumentationSpec]] and its siblings, moved verbatim out of the spec's class body
+   ONLY IN NEW x2: extends AnyWordSpec
+   ONLY IN NEW x3: with AuditMutationInstrumentationSupport {
+   ONLY IN NEW x3: with BeforeAndAfterAll with TempDirectorySupport
+   ONLY IN NEW x2: with HelioRouteTest
+   ONLY IN NEW x2: with JsonProtocols
+   ONLY IN NEW x2: with Matchers
+== http/ExistenceNotLeakedRoutesSpec: static tests original=7 new=7 identical title+body=7 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=363 new=365
+   ONLY IN NEW x1: *  companion object (renamed `ExistenceNotLeakedRows` so the spec file stays under the length limit). */
+   ONLY IN NEW x1: /** HEL-1976: the probe table and the completeness-guard helpers of [[ExistenceNotLeakedRoutesSpec]], moved verbatim out of its
+== routes/auth/GoogleOAuthRoutesSpec: static tests original=19 new=19 identical title+body=19 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=122 new=128
+   ONLY IN ORIGINAL x1: *
+   ONLY IN ORIGINAL x1: * Google HTTP calls are replaced by a subclass of AuthRoutes that overrides
+   ONLY IN ORIGINAL x1: * `exchangeCodeForToken` and `fetchGoogleProfile` so no real network requests
+   ONLY IN ORIGINAL x1: * are made. The DB layer (user insert/upsert) uses a real embedded Postgres
+   ONLY IN ORIGINAL x1: * instance to exercise the full repository path.
+   ONLY IN ORIGINAL x1: */
+   ONLY IN ORIGINAL x1: /** Tests for GET /api/auth/google and GET /api/auth/google/callback.
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: "GET /api/auth/google/callback happy path" should {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[GoogleOAuthRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: /** HEL-1976: the consent redirect, callback rejections and the first happy-path tests (same subjects as the original [[GoogleOAuthRoutesSpec]]); shared setup in [[Google
+   ONLY IN NEW x1: /** HEL-1976: the rest of the callback happy path, token-exchange failure, MFA and audit instrumentation (same subjects as the original [[GoogleOAuthRoutesSpec]]); shared
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with BeforeAndAfterAll
+   ONLY IN NEW x1: with Directives
+   ONLY IN NEW x2: with GoogleOAuthRoutesSupport {
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x1: with JsonProtocols
+   ONLY IN NEW x1: with Matchers
+== routes/auth/MfaApiRoutesSpec: static tests original=17 new=17 identical title+body=17 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=118 new=121
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[MfaApiRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: with BeforeAndAfterAll
+   ONLY IN NEW x1: with MfaApiRoutesSupport {
+== routes/dashboards/DashboardPanelAclSpec: static tests original=41 new=41 identical title+body=41 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=173 new=183
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: editor, viewer and public-viewer grants and the grantee-path query plans (same subjects as the original [[DashboardPanelAclSpec]]); shared setup in [[Dashbo
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[DashboardPanelAclSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with BeforeAndAfterAll with TempDirectorySupport
+   ONLY IN NEW x2: with DashboardPanelAclSupport {
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x1: with JsonProtocols
+   ONLY IN NEW x1: with Matchers
+== routes/dashboards/PublicDashboardRoutesSpec: static tests original=24 new=24 identical title+body=24 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=155 new=165
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[PublicDashboardRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: /** HEL-1976: the public panel rows, filter-capabilities, distinct-values and output-meta routes (same subjects as the original [[PublicDashboardRoutesSpec]]); shared set
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with BeforeAndAfterAll
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x1: with JsonProtocols
+   ONLY IN NEW x1: with Matchers
+   ONLY IN NEW x2: with PublicDashboardRoutesSupport {
+== routes/mcp/McpRefreshFamilyRoutesSpec: static tests original=13 new=13 identical title+body=13 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=150 new=153
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[McpRefreshFamilyRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: with BeforeAndAfterAll
+   ONLY IN NEW x1: with McpRefreshFamilyRoutesSupport {
+== routes/panels/FormSubmitRoutesSpec: static tests original=31 new=31 identical title+body=31 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=200 new=210
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[FormSubmitRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: /** HEL-1976: the file-field and counter-control submit tests (same subjects as the original [[FormSubmitRoutesSpec]]); shared setup in [[FormSubmitRoutesSupport]]. */
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with BeforeAndAfterAll
+   ONLY IN NEW x2: with FormSubmitRoutesSupport {
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x1: with JsonProtocols
+   ONLY IN NEW x1: with Matchers
+== routes/patchsets/PatchSetStaleCheckRoutesSpec: static tests original=15 new=15 identical title+body=15 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=123 new=126
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1976: shared lifecycle, fixtures and helpers of [[PatchSetStaleCheckRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: with BeforeAndAfterAll with TempDirectorySupport
+   ONLY IN NEW x1: with PatchSetStaleCheckRoutesSupport {
+== protocols/sources/DataSourceProtocolSpec: static tests original=38 new=38 identical title+body=38 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=59 new=60
+   ONLY IN NEW x1: /** HEL-1976: credential redaction, secret-leak, row-list and dataset-schema wire tests (same subjects as the original [[DataSourceProtocolSpec]]). */
+== protocols/assistant/AssistantProposalToolSchemasSpec: static tests original=27 new=27 identical title+body=27 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=119 new=127
+   ONLY IN ORIGINAL x1: with PatchSetProtocol {
+   ONLY IN NEW x1: /** HEL-1976: the Output config surfaces, worked examples and deprecated panel fields (same subjects as the original [[AssistantProposalToolSchemasSpec]]); shared setup i
+   ONLY IN NEW x1: /** HEL-1976: the `examplesOf` helper of [[AssistantProposalToolSchemasSpec]], moved verbatim (`private` -> `protected`). */
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with AssistantProposalToolSchemasSupport {
+   ONLY IN NEW x1: with CombinedProposalProtocol
+   ONLY IN NEW x1: with Matchers
+   ONLY IN NEW x2: with PatchSetProtocol
+== protocols/pipelines/PipelineStepConfigCodecSpec: static tests original=73 new=73 identical title+body=73 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=40 new=41
+   ONLY IN NEW x1: /** HEL-1976: failure modes, the legacy second-source errors, encode and secondaryDataSourceId (same subjects as the original [[PipelineStepConfigCodecSpec]]). */
+TOTAL static tests: original=537 identical=537
