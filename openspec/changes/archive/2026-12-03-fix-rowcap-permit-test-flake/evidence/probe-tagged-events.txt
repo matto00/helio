@@ -1,0 +1,48 @@
+HEL-1971 probe: per-event tags (read id = order of withPermit calls, owner = test running when the event was logged)
+Probe-only instrumentation; not in the final spec. Run: HEL924_TEST_GROUP_CONCURRENCY=2 HELIO_TEST_JVM_XMX=3g nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.pipelines.RowCapRunSpec"
+
+CI failure facts (quoted from `gh run view <run> --attempt 1 --log-failed`; mapping re-derived with
+`gh api repos/matto00/helio/actions/runs/<run>/attempts/<n>/jobs`):
+  NOTE: `gh run view --job <id> --log` returned the LATER (passing) attempt's log for both job ids (timestamps 17:28 and 21:54 UTC, R6/M11 green),
+  so it must not be used as the failure source. The failing logs are the attempt-1 ones (09:15 UTC and 21:36 UTC).
+  Attempt 1 failed jobs: 144138567986 (run 47073482806) and 144611116264 (run 47206252810). The passing re-run jobs are
+  144451498645 (run 47073482806 attempt 2, backend (1)) and 144628077159 (run 47206252810 attempt 2, backend (0)).
+  run 47073482806 attempt 1, job 144138567986 (backend (1), main 149e3d138, started 09:11Z, failure logged 09:15:16Z):
+    "- should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***"
+    "  2 was not equal to 1 (RowCapRunSpec.scala:162)"
+    immediately preceded by "- should refuse an opt-in read with the busy error while the only permit is held ... (R6)"
+  run 47206252810 attempt 1, job 144611116264 (backend (0), PR #1355 head 7cd25261c, started 21:31Z, failure logged 21:36:19Z): the SAME test,
+    SAME message and line 162, again immediately after the R6 busy test. Job 144611116264 is the original attempt-1 job (its attempt-2 re-run
+    is 144628077159, which passed), so the driver's "rerun job" wording was imprecise: the failing job id is the attempt-1 id.
+
+=== A. PROBE_DELAY_MS=0 (no forced delay; natural timing) ===
+Read 10 is the R6 busy test's directly-held permit read. Its RELEASED landed 1 ms BEFORE the M11 test's log.clear() -- the natural race window is that narrow.
+PROBE-DUMP-BEGIN
+t=295956925 ms id=9 ACQUIRED owner=[a source's maxResponseBytes should let a]
+t=295957036 ms id=9 RELEASED owner=[a source's maxResponseBytes should let a]
+t=295957073 ms id=10 ACQUIRED owner=[the large-read permit should refuse an o]
+t=295957504 ms id=10 RELEASED owner=[the large-read permit should refuse an o]
+t=295957505 ms id=0 CLEAR    owner=[the large-read permit should be held fro]
+t=295957544 ms id=13 ACQUIRED owner=[the large-read permit should be held fro]
+t=295957551 ms id=13 RELEASED owner=[the large-read permit should be held fro]
+t=295957575 ms id=0 RUN-DONE owner=[the large-read permit should be held fro]
+PROBE-LOG Vector(ACQUIRED, /paged1500?page=1&size=500, /paged1500?page=2&size=500, /paged1500?page=3&size=500, /paged1500?page=4&size=500, RELEASED)
+PROBE-DUMP-END
+
+=== B. PROBE_DELAY_MS=100 (R6's RELEASED-logging callback delayed 100 ms) ===
+Read 10's RELEASED is logged AFTER the M11 test's CLEAR, owned by M11's window, and is the extra event. (This run's assertion snapshot was taken before it landed, so it passed; the dump after a 400 ms wait shows the shared log with two RELEASED.)
+PROBE-DUMP-BEGIN
+t=295967460 ms id=9 ACQUIRED owner=[a source's maxResponseBytes should let a]
+t=295967569 ms id=9 RELEASED owner=[a source's maxResponseBytes should let a]
+t=295967601 ms id=10 ACQUIRED owner=[the large-read permit should refuse an o]
+t=295968011 ms id=0 CLEAR    owner=[the large-read permit should be held fro]
+t=295968044 ms id=13 ACQUIRED owner=[the large-read permit should be held fro]
+t=295968050 ms id=13 RELEASED owner=[the large-read permit should be held fro]
+t=295968073 ms id=0 RUN-DONE owner=[the large-read permit should be held fro]
+t=295968110 ms id=10 RELEASED owner=[the large-read permit should be held fro]
+PROBE-LOG Vector(ACQUIRED, /paged1500?page=1&size=500, /paged1500?page=2&size=500, /paged1500?page=3&size=500, /paged1500?page=4&size=500, RELEASED, RELEASED)
+PROBE-DUMP-END
+
+CONCLUSION: TEST RACE, not a permit defect. Each read (id 10 and id 13) has exactly one ACQUIRED and one RELEASED; no read is acquired or released twice.
+The extra RELEASED belongs to read 10 (the R6 busy test's `recordingGate.withPermit(...)(held.future)`, whose future is discarded and whose RELEASED is logged by a sibling
+`f.onComplete` callback), landing after M11's log.clear(). Natural reproduction: 42 full RowCapRunSpec runs locally under CI settings, 0 failures (the window is ~1 ms wide).

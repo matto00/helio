@@ -1,0 +1,13 @@
+HEL-1971 FINAL (probe/delay code removed; grep for PROBE|Thread.sleep|releasedDelay|MUTATION|AtomicLong in RowCapRunSpec.scala: no match)
+cmd (x2 batches, each one sbt JVM running 40 consecutive full-file runs):
+  HEL924_TEST_GROUP_CONCURRENCY=2 HELIO_TEST_JVM_XMX=3g nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.pipelines.RowCapRunSpec" (x40)
+
+batch 1: sbt exit 0, 40 of 40 runs "Tests: succeeded 15, failed 0", 0 FAILED
+batch 2: sbt exit 0, 40 of 40 runs "Tests: succeeded 15, failed 0", 0 FAILED
+total: 80 full RowCapRunSpec runs, 0 failures.
+
+Caveats (design.md D4 / skeptic note 2-3): the unfixed spec also passed 42 of 42 natural local runs (the natural window is ~1 ms), so these
+loops are corroboration only; the proof is the forced-delay red/green/mutation pair in red-forced-delay.txt and green-and-mutations.txt.
+The runs were single-suite, so the second test group had nothing to do and CI dispatcher contention is NOT reproduced; CI is the first real measurement.
+After the probe hook is removed there is no permanent deterministic guard: the race is closed structurally (RELEASED in the read future's chain,
+R6 awaits its own gate future), not by a test.

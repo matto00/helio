@@ -10,8 +10,9 @@ import spray.json._
 import spray.json.DefaultJsonProtocol._
 
 import scala.concurrent.duration.DurationInt
-import scala.concurrent.{ExecutionContext, Future, Promise}
+import scala.concurrent.{Await, ExecutionContext, Future, Promise}
 import scala.jdk.CollectionConverters._
+import scala.util.Try
 
 /** HEL-1012: per-source row cap and REST body limit, end to end through a real run (embedded Postgres, local stub server, real driver).
  *  R1 the over-1000 run, R2 the default stays exactly 1000, R4 live and persisted truncation reporting at the effective cap (primary and
@@ -27,8 +28,14 @@ class RowCapRunSpec extends AnyWordSpec with Matchers with PagingRunHarness {
       super.withPermit(limit, systemDefault) {
         if (limit > systemDefault) log.add("ACQUIRED")
         val f = read
-        if (limit > systemDefault) f.onComplete(_ => log.add("RELEASED"))
-        f
+        // RELEASED is logged inside the read future's own chain, so whoever awaits the gate's future (the run, or a test holding
+        // the permit directly) observes it only after RELEASED is in the log.
+        if (limit > systemDefault)
+          f.transform { done =>
+            log.add("RELEASED")
+            done
+          }
+        else f
       }
   }
   override protected def largeReadGate: LargeReadGate = recordingGate
@@ -142,15 +149,21 @@ class RowCapRunSpec extends AnyWordSpec with Matchers with PagingRunHarness {
   "the large-read permit" should {
     "refuse an opt-in read with the busy error while the only permit is held, and let a default read proceed (R6)" in {
       val held = Promise[Either[String, Unit]]()
-      recordingGate.withPermit(tenMiB, 8L * 1024L * 1024L)(held.future)
-      try {
+      val holder = recordingGate.withPermit(tenMiB, 8L * 1024L * 1024L)(held.future)
+      val body = Try {
         val (optIn, _) = seedWith("/rows10", None, None, s""","maxResponseBytes":$tenMiB""")
         val busy       = runEither(optIn)
         busy shouldBe a[Left[_, _]]
         errorLog(optIn) should include("Server busy with other large REST reads")
         val (plain, _) = seedWith("/rows10", None, None, "")
         run(plain).rowCount shouldBe 10
-      } finally held.success(Right(()))
+      }
+      held.success(Right(()))
+      // Wait for this read's RELEASED to be logged and the permit freed before the next test clears the shared log; the body's own
+      // failure is rethrown first so a bounded-wait timeout never masks it.
+      val released = Try(Await.result(holder, 10.seconds))
+      body.get
+      released.get
     }
 
     "be held from before the first page request until the rows exist, one permit per read (R6/M11 order)" in {

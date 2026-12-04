@@ -1,0 +1,16 @@
+HEL-1971 RED: UNMODIFIED test body + probe-only forced delay (hook on the RELEASED-logging onComplete callback, armed only by the R6 busy test; line numbers shifted +6 by the hook)
+cmd: PROBE_DELAY_MS=<d> HEL924_TEST_GROUP_CONCURRENCY=2 HELIO_TEST_JVM_XMX=3g nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.pipelines.RowCapRunSpec"
+
+== PROBE_DELAY_MS=30 (sbt exit 1)
+[info] - should refuse an opt-in read with the busy error while the only permit is held, and let a default read proceed (R6)
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***
+[info]   2 was not equal to 1 (RowCapRunSpec.scala:168)
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+
+== PROBE_DELAY_MS=40 (sbt exit 1)
+[info] - should refuse an opt-in read with the busy error while the only permit is held, and let a default read proceed (R6)
+[info] - should be held from before the first page request until the rows exist, one permit per read (R6/M11 order) *** FAILED ***
+[info]   2 was not equal to 1 (RowCapRunSpec.scala:168)
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
