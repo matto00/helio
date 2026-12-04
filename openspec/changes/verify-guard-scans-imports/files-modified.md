@@ -1,2 +1,0 @@
-- `helio-mcp/scripts/verifyPayloads.test.ts` — guard now derives the transitive relative-import set from verify.ts and scans every module but verifyPayloads.ts; non-vacuous assertions
-- `openspec/changes/verify-guard-scans-imports/evidence/*.txt` — red/mutation transcripts (incl. 6a-c subdirectory mutation)
