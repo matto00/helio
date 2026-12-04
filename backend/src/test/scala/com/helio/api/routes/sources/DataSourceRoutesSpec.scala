@@ -83,7 +83,7 @@ class DataSourceRoutesSpec
   }
 
   // SSRF guard (HEL-215 cycle-2 fix, DNS-rebinding TOCTOU closed in cycle 3):
-  // see the identical override in `DataSourceServiceSpec` for the full
+  // see the identical override in `DataSourceServiceSupport` for the full
   // rationale — admits only the literal "localhost" host string this suite's
   // own test server uses, past the (hostname-keyed) `isBlocked` denylist
   // check; real DNS (`defaultResolveHost`, unmodified) already resolves it

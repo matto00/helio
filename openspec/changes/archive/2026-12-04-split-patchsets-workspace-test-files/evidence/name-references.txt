@@ -1,0 +1,39 @@
+HEL-1975 name-pinned references: action per hit (the raw `git grep -nw` hit list over the whole repo, minus openspec/changes/archive
+and this change, is name-references-hits.txt; 85 lines for the sixteen original class names).
+
+UPDATED (comment pointers to a test or helper that moved; no code or behaviour change):
+  backend/project/test-suite-weights.tsv                  removed/added rows for every new suite name (task 2.10)
+  backend/src/main/scala/com/helio/services/patchsets/RefinementEditShape.scala:82   (the ONLY file outside backend/src/test besides the weights file)
+        `PatchSetPreviewServiceSpec`'s join-specific test -> PatchSetPreviewServiceGuardsSpec
+  backend/src/test/.../domain/engine/MapAwareJsonFlatteningSpec.scala:314   SourceServiceSpec's dedicated preview test -> SourceServiceInferAndRefreshSpec
+  backend/src/test/.../services/pipelines/PipelineCreateTransactionalLanesAndRootsSpec.scala:160   join empty-default coverage -> PatchSetApplyServicePipelineStepSpec
+  backend/src/test/.../services/patchsets/RefinementEditShapeSpec.scala:169   "NEW proof" -> PatchSetPreviewServiceGuardsSpec
+  backend/src/test/.../services/assistant/AssistantServicePromptHistorySpec.scala:199   "reject propose_pipeline for an untested ..." -> AssistantToolExecutorGateSpec
+  backend/src/test/.../services/assistant/AssistantServiceTestSupport.scala:160   null-unused pattern (newExecutor) -> AssistantToolExecutorSupport
+  backend/src/test/.../services/assistant/AssistantConversationServiceSpec.scala:30   construction pattern -> DataSourceServiceSupport
+  backend/src/test/.../services/patchsets/PatchSetUndoServiceFixture.scala:45   fixture convention -> PatchSetApplyServiceSupport
+  backend/src/test/.../api/routes/sources/DataSourceRoutesSpec.scala:86   testIsBlocked override -> DataSourceServiceSupport
+  backend/src/test/.../api/routes/pipelines/PipelineAnalyzeProposalRoutesSpec.scala:162   `sqlConfig` helper -> SourceServiceSupport
+  backend/src/test/.../api/AuditMutationInstrumentationSpec.scala:87   dual-role harness -> WorkspaceTeardownServiceSupport
+  backend/src/test/.../api/routes/ResourceTaggingSpec.scala:48   dual-pool harness -> WorkspaceTeardownServiceSupport
+
+REVERTED after the proof caught it: backend/src/test/.../services/pipelines/ConditionalFormatsWriteSpec.scala:113 holds the text
+"(apply itself: PatchSetApplyServiceSpec)" INSIDE A TEST TITLE ("reject an invalid list with the same validation the apply path uses
+(apply itself: PatchSetApplyServiceSpec)"). A first edit to the new class name changed the full test name; the first after-full
+(name) diff showed exactly that one line, and the edit was reverted. The title is byte-identical again (after-full names diff empty).
+The test it names (HEL-1307's conditionalFormats rejection) now lives in PatchSetApplyServiceJournalAndOutputSpec; the stale
+class name stays in the title because titles must not change.
+
+LEFT (the named test or the class itself still lives in the named class, or the mention is generic/historical):
+  MISTAKES.md:222, backend/build.sbt:126 (ConnectorCompletionServiceSpec, class kept)
+  ConnectorCompletionLookupApiSpec:23, RefinementRoutesSpec:57, DashboardAuthoringServiceConversationSpec:167 (class kept)
+  SqlConnectorEgressGuardSpec:23, CreateSourceEnvelopeSpec:74 (SourceServiceSpec createSql/createRest tests stayed in SourceServiceSpec)
+  DatasetFieldDeclarationSpec:30 (DataSourceServiceSpec's createStatic 'double' test stayed in DataSourceServiceSpec)
+  DatasetSchemaMigrationSpec:337, PatchSetPreviewRoutesSpec:57, PatchSetRoutesSpec:49 (generic mention of the class)
+  AuditMutationInstrumentationSpec:968 (WorkspaceTeardownServiceSpec 6.4 stayed in WorkspaceTeardownServiceSpec)
+  WorkspaceContext{Computations,Service}.scala (main) and Hel914Ac1EndToEndSpec:64, DashboardAuthoringServiceSpec:26,
+  JsonSchemaValidation:16,18, openspec/specs/workspace-resource-search/spec.md:106 (historical/generic mentions of
+  WorkspaceContextServiceSpec; the class still exists)
+  AssistantServicePromptHistorySpec / AssistantServiceTestSupport:137 ("mocked repos, real service" style: the class doc, which stays)
+Files touched outside backend/src/test: backend/project/test-suite-weights.tsv, backend/src/main/scala/com/helio/services/patchsets/RefinementEditShape.scala (comment only).
+No Flyway migration, no workflow, no script, no frontend file is touched.

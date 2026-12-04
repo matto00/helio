@@ -1,0 +1,16 @@
+38	com.helio.services.assistant.AssistantToolExecutorSpec
+50	com.helio.services.patchsets.PatchSetApplyServiceSpec
+20	com.helio.services.patchsets.PatchSetPreviewServiceSpec
+57	com.helio.services.patchsets.PatchSetPreviewWriteParitySpec
+19	com.helio.services.patchsets.PatchSetUndoDatasetLaterWorkSpec
+16	com.helio.services.patchsets.PatchSetUndoInlineDatasetLaterWorkSpec
+10	com.helio.services.patchsets.RefinementServiceSpec
+18	com.helio.services.sources.ConnectorCompletionServiceSpec
+64	com.helio.services.sources.DataSourceServiceSpec
+22	com.helio.services.sources.FormAndConversationObjectDrainSpec
+33	com.helio.services.sources.SourceServiceSpec
+15	com.helio.services.workspace.WorkspaceContextServiceApplyBudgetSpec
+35	com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsSpec
+39	com.helio.services.workspace.WorkspaceContextServiceSpec
+22	com.helio.services.workspace.WorkspaceSearchServiceSpec
+12	com.helio.services.workspace.WorkspaceTeardownServiceSpec

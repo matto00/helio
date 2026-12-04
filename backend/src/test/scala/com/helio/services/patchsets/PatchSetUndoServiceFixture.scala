@@ -42,7 +42,7 @@ import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, Future}
 
 /** Service-level coverage for `PatchSetUndoService.undo` (HEL-413, tasks.md 5.3) —
- *  embedded-Postgres integration tests, mirroring `PatchSetApplyServiceSpec`'s fixture
+ *  embedded-Postgres integration tests, mirroring `PatchSetApplyServiceSupport`'s fixture
  *  convention exactly. Route-level 404/409 status mapping lives in `PatchSetUndoRoutesSpec`
  *  (tasks.md 5.4). */
 trait PatchSetUndoServiceFixture extends AnyWordSpec with Matchers with HelioRouteTest with BeforeAndAfterAll with JsonProtocols with TempDirectorySupport {

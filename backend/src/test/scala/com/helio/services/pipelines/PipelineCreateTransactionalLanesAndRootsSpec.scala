@@ -157,7 +157,7 @@ class PipelineCreateTransactionalLanesAndRootsSpec extends AnyWordSpec with Matc
     // frontend's defaultConfigFor("join") seed shape, reaching this path from agent/MCP and
     // patch-set callers -- NOT from the op picker, which excludes join entirely (HEL-958).
     // Mirrors the empty-default coverage already added to
-    // PipelineStepRoutesSpec/PatchSetApplyServiceSpec.
+    // PipelineStepRoutesSpec/PatchSetApplyServicePipelineStepSpec.
     "accept a join step whose secondaryInput dataSourceId is empty without a spurious cross-owner rejection" in {
       val sourceId = newSource()
       val req = CreatePipelineRequest(

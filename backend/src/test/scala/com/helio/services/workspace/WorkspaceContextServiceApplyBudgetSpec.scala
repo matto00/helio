@@ -1,8 +1,7 @@
 package com.helio.services.workspace
 
-import com.helio.api.protocols.sources.ConnectorSummary
-import com.helio.api.protocols.workspace.{WorkspaceContextAgentSection, WorkspaceContextColumn, WorkspaceContextColumnStats, WorkspaceContextComputedColumn, WorkspaceContextCounts, WorkspaceContextPipelineStep}
-import com.helio.api.protocols.workspace.{WorkspaceContextDashboard, WorkspaceContextOutput, WorkspaceContextJoinHint, WorkspaceContextPipeline, WorkspaceContextProtocol, WorkspaceContextResponse}
+import com.helio.api.protocols.workspace.{WorkspaceContextColumn, WorkspaceContextColumnStats, WorkspaceContextComputedColumn, WorkspaceContextCounts, WorkspaceContextPipelineStep}
+import com.helio.api.protocols.workspace.{WorkspaceContextDashboard, WorkspaceContextOutput, WorkspaceContextPipeline, WorkspaceContextProtocol}
 import com.helio.api.protocols.pipelines.PipelineRootSummaryResponse
 import com.helio.services.workspace.WorkspaceContextBudget
 import com.helio.domain.model.PagedResult
@@ -19,93 +18,7 @@ import spray.json._
  *  `WorkspaceContextBudget.apply`/`paginationTruncatedResources` are pure
  *  functions of already-in-memory structures — every fixture below is
  *  constructed directly. */
-class WorkspaceContextServiceApplyBudgetSpec extends AnyWordSpec with Matchers with WorkspaceContextProtocol {
-
-
-  private val NaturalSampleRowCount    = 5
-  private val NaturalExampleValueCount = 5
-
-  /** Deliberately large per-row/per-example-value payloads so a single unit
-   *  cut (one row, one example value) always recovers far more than the
-   *  1-byte margin the "-1" budgets below rely on — makes every threshold
-   *  test robust to exact JSON-overhead arithmetic (quotes/braces/commas)
-   *  without hand-computing it. */
-  private def paddedValue(prefix: String, i: Int): String = prefix + ("x" * 300) + i
-
-  private def dataTypeFixture(id: String): WorkspaceContextOutput =
-    WorkspaceContextOutput(
-      id = id,
-      name = s"dt-$id",
-      sourceId = None,
-      pipelineOutput = true,
-      columns = Vector(WorkspaceContextColumn("value", "string", nullable = true, semanticRole = "text")),
-      computedColumns = Vector.empty,
-      version = 1,
-      tag = None,
-      sampleRows = (1 to NaturalSampleRowCount).map(i => JsObject("value" -> JsString(paddedValue("row-", i)))).toVector,
-      columnStats = Map(
-        "value" -> WorkspaceContextColumnStats(
-          nullRate = 0.0,
-          distinctCount = NaturalExampleValueCount,
-          distinctCountCapped = false,
-          exampleValues = (1 to NaturalExampleValueCount).map(i => JsString(paddedValue("ex-", i))).toVector,
-          min = None,
-          max = None,
-          mean = None
-        )
-      )
-    )
-
-  private def joinHintFixture(i: Int): WorkspaceContextJoinHint =
-    WorkspaceContextJoinHint(
-      leftOutputId = s"left-$i",
-      leftColumn = "value",
-      rightOutputId = s"right-$i",
-      rightColumn = "value",
-      confidence = 0.9 - (i * 0.001)
-    )
-
-  private val NaturalJoinHintCount = 3
-
-  private val connectorFixture: Vector[ConnectorSummary] =
-    Vector(ConnectorSummary(id = "conn-1", name = "My API", kind = "rest_api", host = "https://api.example.com", pending = false))
-
-  private def baseResponse(
-      dataTypes: Vector[WorkspaceContextOutput],
-      joinHints: Vector[WorkspaceContextJoinHint] = (1 to NaturalJoinHintCount).map(joinHintFixture).toVector,
-      connectors: Vector[ConnectorSummary] = connectorFixture
-  ): WorkspaceContextResponse =
-    WorkspaceContextResponse(
-      generatedAt = "2024-01-01T00:00:00Z",
-      counts = WorkspaceContextCounts(dataSources = 0, dataTypes = dataTypes.size, pipelines = 0, dashboards = 0),
-      dataSources = Vector.empty,
-      dataTypes = dataTypes,
-      pipelines = Vector.empty,
-      dashboards = Vector.empty,
-      joinHints = joinHints,
-      truncation = WorkspaceContextBudget.PlaceholderTruncation,
-      agentContext = WorkspaceContextAgentSection.empty,
-      connectors = connectors
-    )
-
-  private val threeDataTypes: Vector[WorkspaceContextOutput] =
-    Vector("a", "b", "c").map(dataTypeFixture)
-
-  private val emptyPage: PagedResult[Unit] = PagedResult(Vector.empty, 0, 0, 200)
-
-  private def naturalSizeOf(response: WorkspaceContextResponse): Int =
-    WorkspaceContextBudget.apply(response, Int.MaxValue, emptyPage, emptyPage, emptyPage).truncation.estimatedSizeBytes
-
-  /** The response's real, independently-measured CORE (every field except
-   *  `truncation`) serialized length — computed via the SAME public
-   *  formatter production code uses, but NOT by calling any of
-   *  `WorkspaceContextBudget`'s own private helpers, so this is an honest
-   *  cross-check of `estimatedSizeBytes`'s arithmetic, not a tautology. */
-  private def realCoreSize(response: WorkspaceContextResponse): Int = {
-    val full = workspaceContextResponseFormat.write(response).asJsObject
-    JsObject(full.fields - "truncation").compactPrint.length
-  }
-
+class WorkspaceContextServiceApplyBudgetSpec extends AnyWordSpec with Matchers with WorkspaceContextProtocol with WorkspaceContextServiceApplyBudgetSupport {
 
   "apply (within budget)" should {
     "leave the response entirely unchanged and report applied = false" in {

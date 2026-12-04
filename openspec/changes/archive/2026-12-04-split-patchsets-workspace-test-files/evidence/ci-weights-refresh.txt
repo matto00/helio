@@ -1,0 +1,51 @@
+HEL-1975 weights refresh from CI run 47314588915 (attempt 1, head a6fda59f9, all jobs green); design D6 / C5.
+
+Formula: refreshed row = the suite's JUnit `time` from that run's backend-junit-reports-shard-N artifact + max(1.0, measured per-class beforeAll setup
+(per-class-setup-times.txt)). JUnit time excludes beforeAll/afterAll, hence the setup term.
+Freshness method: each backend artifact also holds reports restored from earlier runs (every original class name appears in all four artifacts).
+A report counts only if its suite `timestamp` lies inside THAT shard's own job window (start..completion, below); a same-day filter is not used.
+Each of the 28 suites has exactly ONE fresh report (checked by script; the other copies, where present, are outside every window):
+
+Backend job windows (gh run view 47314588915 --json jobs):
+  backend (0) job 144978249625  2026-12-04T10:17:59Z .. 10:27:41Z
+  backend (1) job 144978249780  2026-12-04T10:17:59Z .. 10:25:57Z
+  backend (2) job 144978249729  2026-12-04T10:17:59Z .. 10:26:29Z
+  backend (3) job 144978249718  2026-12-04T10:17:59Z .. 10:24:57Z
+
+"Compile and test" step times (gh run view --json jobs, step startedAt/completedAt), against the 560 s acceptance signal (660 s ci-sbt deadline):
+  backend (0)  10:18:33 .. 10:27:25  532 s  OK
+  backend (1)  10:18:36 .. 10:25:44  428 s  OK
+  backend (2)  10:18:54 .. 10:26:16  442 s  OK
+  backend (3)  10:19:15 .. 10:24:48  333 s  OK
+  All four <= 560 s. Leg 0 has 28 s of headroom (4c's worst leg was 509 s). HEL-1936 note: this change adds 10 DB-backed classes
+  (about 3 s of setup each) and every leg stays under the signal.
+
+Rows (suite | JUnit s | report timestamp | shard / job id (attempt 1) | setup term s | refreshed value | tests | copies of the suite's report in the 4 artifacts)
+com.helio.services.sources.ConnectorCompletionServiceSpec | 1.04 | 2026-12-04T10:22:09Z | shard 1 / job 144978249780 | max(1.0, 1.7) = 1.7 | 2.740 | 18 | 4
+com.helio.services.patchsets.PatchSetUndoInlineDatasetLaterWorkSpec | 1.936 | 2026-12-04T10:21:08Z | shard 2 / job 144978249729 | max(1.0, 3.3) = 3.3 | 5.236 | 16 | 4
+com.helio.services.patchsets.PatchSetPreviewWriteParitySpec | 7.373 | 2026-12-04T10:20:07Z | shard 0 / job 144978249625 | max(1.0, 3.7) = 3.7 | 11.073 | 57 | 4
+com.helio.services.workspace.WorkspaceSearchServiceSpec | 1.349 | 2026-12-04T10:21:58Z | shard 0 / job 144978249625 | max(1.0, 0.8) = 1.0 | 2.349 | 22 | 4
+com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsSpec | 0.016 | 2026-12-04T10:22:16Z | shard 1 / job 144978249780 | max(1.0, 1.9) = 1.9 | 1.916 | 12 | 4
+com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsShapeSpec | 0.013 | 2026-12-04T10:25:09Z | shard 2 / job 144978249729 | max(1.0, 1.9) = 1.9 | 1.913 | 23 | 1
+com.helio.services.patchsets.RefinementServiceSpec | 1.15 | 2026-12-04T10:21:17Z | shard 1 / job 144978249780 | max(1.0, 2.3) = 2.3 | 3.450 | 10 | 4
+com.helio.services.workspace.WorkspaceContextServiceApplyBudgetSpec | 0.028 | 2026-12-04T10:25:43Z | shard 1 / job 144978249780 | max(1.0, 0.8) = 1.0 | 1.028 | 15 | 4
+com.helio.services.patchsets.PatchSetUndoDatasetLaterWorkSpec | 0.589 | 2026-12-04T10:21:33Z | shard 2 / job 144978249729 | max(1.0, 2.9) = 2.9 | 3.489 | 19 | 4
+com.helio.services.sources.FormAndConversationObjectDrainSpec | 2.019 | 2026-12-04T10:21:11Z | shard 0 / job 144978249625 | max(1.0, 1.7) = 1.7 | 3.719 | 22 | 4
+com.helio.services.workspace.WorkspaceTeardownServiceSpec | 0.355 | 2026-12-04T10:21:57Z | shard 0 / job 144978249625 | max(1.0, 1.6) = 1.6 | 1.955 | 12 | 4
+com.helio.services.sources.SourceServiceSpec | 0.916 | 2026-12-04T10:24:37Z | shard 1 / job 144978249780 | max(1.0, 3.0) = 3.0 | 3.916 | 24 | 4
+com.helio.services.sources.SourceServiceInferAndRefreshSpec | 0.525 | 2026-12-04T10:21:19Z | shard 0 / job 144978249625 | max(1.0, 2.5) = 2.5 | 3.025 | 9 | 1
+com.helio.services.patchsets.PatchSetPreviewServiceSpec | 0.22 | 2026-12-04T10:24:02Z | shard 3 / job 144978249718 | max(1.0, 3.2) = 3.2 | 3.420 | 12 | 4
+com.helio.services.patchsets.PatchSetPreviewServiceGuardsSpec | 0.245 | 2026-12-04T10:23:54Z | shard 3 / job 144978249718 | max(1.0, 4.3) = 4.3 | 4.545 | 8 | 1
+com.helio.services.assistant.AssistantToolExecutorSpec | 2.533 | 2026-12-04T10:24:42Z | shard 0 / job 144978249625 | max(1.0, 0.6) = 1.0 | 3.533 | 20 | 4
+com.helio.services.assistant.AssistantToolExecutorGateSpec | 0.9 | 2026-12-04T10:22:06Z | shard 1 / job 144978249780 | max(1.0, 0.0) = 1.0 | 1.900 | 18 | 1
+com.helio.services.sources.DataSourceServiceSpec | 1.883 | 2026-12-04T10:21:21Z | shard 3 / job 144978249718 | max(1.0, 3.2) = 3.2 | 5.083 | 16 | 1
+com.helio.services.sources.DataSourceServiceRefreshAndTextSpec | 1.187 | 2026-12-04T10:24:48Z | shard 1 / job 144978249780 | max(1.0, 2.0) = 2.0 | 3.187 | 19 | 1
+com.helio.services.sources.DataSourceServicePdfAndImageSpec | 1.411 | 2026-12-04T10:23:36Z | shard 3 / job 144978249718 | max(1.0, 3.2) = 3.2 | 4.611 | 29 | 1
+com.helio.services.workspace.WorkspaceContextServiceSpec | 3.06 | 2026-12-04T10:20:39Z | shard 1 / job 144978249780 | max(1.0, 2.4) = 2.4 | 5.460 | 11 | 1
+com.helio.services.workspace.WorkspaceContextServiceColumnStatsSpec | 2.496 | 2026-12-04T10:20:50Z | shard 3 / job 144978249718 | max(1.0, 3.6) = 3.6 | 6.096 | 11 | 1
+com.helio.services.workspace.WorkspaceContextServiceSchemaValiditySpec | 1.879 | 2026-12-04T10:23:53Z | shard 2 / job 144978249729 | max(1.0, 4.1) = 4.1 | 5.979 | 9 | 1
+com.helio.services.workspace.WorkspaceContextServiceConnectorsAndBudgetSpec | 2.631 | 2026-12-04T10:24:03Z | shard 2 / job 144978249729 | max(1.0, 3.2) = 3.2 | 5.831 | 8 | 1
+com.helio.services.patchsets.PatchSetApplyServiceSpec | 1.506 | 2026-12-04T10:21:07Z | shard 0 / job 144978249625 | max(1.0, 2.7) = 2.7 | 4.206 | 12 | 4
+com.helio.services.patchsets.PatchSetApplyServicePipelineStepSpec | 3.006 | 2026-12-04T10:21:23Z | shard 3 / job 144978249718 | max(1.0, 3.7) = 3.7 | 6.706 | 11 | 1
+com.helio.services.patchsets.PatchSetApplyServiceReferencesAndStateSpec | 0.742 | 2026-12-04T10:23:49Z | shard 3 / job 144978249718 | max(1.0, 3.6) = 3.6 | 4.342 | 15 | 1
+com.helio.services.patchsets.PatchSetApplyServiceJournalAndOutputSpec | 1.96 | 2026-12-04T10:24:37Z | shard 2 / job 144978249729 | max(1.0, 2.5) = 2.5 | 4.460 | 12 | 1

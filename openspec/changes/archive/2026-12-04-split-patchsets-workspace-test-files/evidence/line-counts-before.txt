@@ -1,0 +1,17 @@
+# base 7856c18dc08e7f5d24d40a41f33d7b96ba38f630; every Scala file over 400 lines under services/{patchsets,workspace,assistant,sources} (git show of the base blobs; nothing outside the sixteen listed in ticket.md)
+   1346 patchsets/PatchSetApplyServiceSpec.scala
+   1249 workspace/WorkspaceContextServiceSpec.scala
+   1104 sources/DataSourceServiceSpec.scala
+    772 assistant/AssistantToolExecutorSpec.scala
+    750 patchsets/PatchSetPreviewServiceSpec.scala
+    626 sources/SourceServiceSpec.scala
+    567 workspace/WorkspaceTeardownServiceSpec.scala
+    464 sources/FormAndConversationObjectDrainSpec.scala
+    455 patchsets/PatchSetUndoDatasetLaterWorkSpec.scala
+    447 workspace/WorkspaceContextServiceApplyBudgetSpec.scala
+    444 patchsets/RefinementServiceSpec.scala
+    438 workspace/WorkspaceContextServiceComputeColumnStatsSpec.scala
+    414 workspace/WorkspaceSearchServiceSpec.scala
+    413 patchsets/PatchSetPreviewWriteParitySpec.scala
+    411 patchsets/PatchSetUndoInlineDatasetLaterWorkSpec.scala
+    409 sources/ConnectorCompletionServiceSpec.scala

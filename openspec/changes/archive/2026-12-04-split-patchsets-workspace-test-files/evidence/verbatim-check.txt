@@ -1,0 +1,109 @@
+== sources/ConnectorCompletionServiceSpec: static tests original=18 new=18 identical title+body=18 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=81 new=83
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[ConnectorCompletionServiceSpec]] (HEL-1975: moved out of the spec's class body,
+== patchsets/PatchSetUndoInlineDatasetLaterWorkSpec: static tests original=16 new=16 identical title+body=16 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=140 new=142
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[PatchSetUndoInlineDatasetLaterWorkSpec]] (HEL-1975: moved out of the spec's class body,
+== patchsets/PatchSetPreviewWriteParitySpec: static tests original=3 new=3 identical title+body=3 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=274 new=276
+   ONLY IN ORIGINAL x1: extends AnyWordSpec with Matchers with HelioRouteTest with BeforeAndAfterAll with JsonProtocols with TempDirectorySupport {
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[PatchSetPreviewWriteParitySpec]] (HEL-1975: moved out of the spec's class body,
+   ONLY IN NEW x1: extends AnyWordSpec with Matchers with HelioRouteTest with BeforeAndAfterAll with JsonProtocols with TempDirectorySupport with PatchSetPreviewWriteParitySupport {
+== workspace/WorkspaceSearchServiceSpec: static tests original=22 new=22 identical title+body=22 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=139 new=141
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[WorkspaceSearchServiceSpec]] (HEL-1975: moved out of the spec's class body,
+   ONLY IN NEW x1: with BeforeAndAfterAll with TempDirectorySupport with WorkspaceSearchServiceSupport {
+== workspace/WorkspaceContextServiceComputeColumnStatsSpec: static tests original=20 new=20 identical title+body=20 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=95 new=100
+   ONLY IN NEW x1: "computeColumnStats" should {
+   ONLY IN NEW x1: *  [[WorkspaceContextServiceComputeColumnStatsSpec]]; same subjects, shared fixtures in [[WorkspaceContextServiceComputeColumnStatsSupport]]. */
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1975: the all-null/empty/cap/cardinality/determinism/wire-format `computeColumnStats` tests and the `asNumeric` table of
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[WorkspaceContextServiceComputeColumnStatsSpec]] (HEL-1975: moved out of the spec's class body,
+== patchsets/RefinementServiceSpec: static tests original=10 new=10 identical title+body=10 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=126 new=128
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[RefinementServiceSpec]] (HEL-1975: moved out of the spec's class body,
+   ONLY IN NEW x1: with BeforeAndAfterAll with TempDirectorySupport with RefinementServiceSupport {
+== workspace/WorkspaceContextServiceApplyBudgetSpec: static tests original=15 new=15 identical title+body=15 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=99 new=101
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[WorkspaceContextServiceApplyBudgetSpec]] (HEL-1975: moved out of the spec's class body,
+== patchsets/PatchSetUndoDatasetLaterWorkSpec: static tests original=19 new=19 identical title+body=19 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=117 new=119
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[PatchSetUndoDatasetLaterWorkSpec]] (HEL-1975: moved out of the spec's class body,
+== sources/FormAndConversationObjectDrainSpec: static tests original=22 new=22 identical title+body=22 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=107 new=109
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[FormAndConversationObjectDrainSpec]] (HEL-1975: moved out of the spec's class body,
+== workspace/WorkspaceTeardownServiceSpec: static tests original=12 new=12 identical title+body=12 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=235 new=237
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[WorkspaceTeardownServiceSpec]] (HEL-1975: moved out of the spec's class body,
+   ONLY IN NEW x1: with BeforeAndAfterAll with TempDirectorySupport with WorkspaceTeardownServiceSupport {
+== sources/SourceServiceSpec: static tests original=23 new=23 identical title+body=23 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=157 new=160
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1975: the infer, refresh and preview tests of [[SourceServiceSpec]]; same subjects, shared setup in [[SourceServiceSupport]]. */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[SourceServiceSpec]] (HEL-1975: moved out of the spec's class body,
+== patchsets/PatchSetPreviewServiceSpec: static tests original=20 new=20 identical title+body=20 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=239 new=248
+   ONLY IN ORIGINAL x1: with JsonProtocols with TempDirectorySupport {
+   ONLY IN NEW x1: "PatchSetPreviewService.preview" should {
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1975: the step-config GUARD/PROOF and impact-hint tests of [[PatchSetPreviewServiceSpec]]; same subject, shared setup in [[PatchSetPreviewServiceSupport]]. */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[PatchSetPreviewServiceSpec]] (HEL-1975: moved out of the spec's class body,
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x1: with BeforeAndAfterAll
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x2: with JsonProtocols with TempDirectorySupport with PatchSetPreviewServiceSupport {
+   ONLY IN NEW x1: with Matchers
+== assistant/AssistantToolExecutorSpec: static tests original=38 new=38 identical title+body=38 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=197 new=201
+   ONLY IN NEW x1: *  shared fixtures in [[AssistantToolExecutorSupport]]. */
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1975: the `test_connection` gate and propose-call counter tests of [[AssistantToolExecutorSpec]]; same subjects,
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[AssistantToolExecutorSpec]] (HEL-1975: moved out of the spec's class body,
+== sources/DataSourceServiceSpec: static tests original=64 new=64 identical title+body=64 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=167 new=179
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1975: the PDF and image source tests of [[DataSourceServiceSpec]]; same subjects, shared setup in [[DataSourceServiceSupport]]. */
+   ONLY IN NEW x1: /** HEL-1975: the static refresh and text-source tests of [[DataSourceServiceSpec]]; same subjects, shared setup in [[DataSourceServiceSupport]]. */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[DataSourceServiceSpec]] (HEL-1975: moved out of the spec's class body,
+   ONLY IN NEW x2: extends AnyWordSpec
+   ONLY IN NEW x3: with BeforeAndAfterAll with TempDirectorySupport with DataSourceServiceSupport {
+   ONLY IN NEW x2: with HelioRouteTest
+   ONLY IN NEW x2: with Matchers
+== workspace/WorkspaceContextServiceSpec: static tests original=39 new=39 identical title+body=39 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=300 new=321
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  shared setup in [[WorkspaceContextServiceSupport]]. */
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1975: the column-statistics tests of [[WorkspaceContextServiceSpec]]; same subjects, shared setup in [[WorkspaceContextServiceSupport]]. */
+   ONLY IN NEW x1: /** HEL-1975: the connectors, teardown-route and budgetBytes tests of [[WorkspaceContextServiceSpec]]; same subjects, shared setup in [[WorkspaceContextServiceSupport]]. 
+   ONLY IN NEW x1: /** HEL-1975: the route-level and schema-validity, semantic-role and join-hint tests of [[WorkspaceContextServiceSpec]]; same subjects,
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[WorkspaceContextServiceSpec]] (HEL-1975: moved out of the spec's class body,
+   ONLY IN NEW x3: extends AnyWordSpec
+   ONLY IN NEW x4: with BeforeAndAfterAll with TempDirectorySupport with WorkspaceContextServiceSupport {
+   ONLY IN NEW x3: with HelioRouteTest
+   ONLY IN NEW x3: with JsonProtocols
+   ONLY IN NEW x3: with Matchers
+== patchsets/PatchSetApplyServiceSpec: static tests original=50 new=50 identical title+body=50 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=208 new=217
+   ONLY IN NEW x3: "PatchSetApplyService.apply" should {
+   ONLY IN NEW x1: *  same subject, shared setup in [[PatchSetApplyServiceSupport]]. */
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1975: the `pipelineStep` create/update validation tests of [[PatchSetApplyServiceSpec]]; same subject, shared setup in [[PatchSetApplyServiceSupport]]. */
+   ONLY IN NEW x1: /** HEL-1975: the create-option, rollback, embedded-reference and priorState/resultingState tests of [[PatchSetApplyServiceSpec]];
+   ONLY IN NEW x1: /** HEL-1975: the journal and output-edit tests of [[PatchSetApplyServiceSpec]]; same subject, shared setup in [[PatchSetApplyServiceSupport]]. */
+   ONLY IN NEW x1: /** Shared fixtures and setup of [[PatchSetApplyServiceSpec]] (HEL-1975: moved out of the spec's class body,
+TOTAL static tests: original=391 identical=391

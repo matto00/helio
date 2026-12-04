@@ -1,0 +1,470 @@
+D4a guards via ConnectorRepository should delete a pending Connector, cascading its outstanding completion token
+D4a guards via ConnectorRepository should refuse rotateCredential against a pending Connector
+DashboardService.findById (5.9) should return Left(NotFound) for a dashboard owned by a different user
+DashboardService.findById (5.9) should return Left(NotFound) for a nonexistent dashboard
+DashboardService.findById (5.9) should return Right for an owned dashboard
+DataSourceService.createCsv — field-type override constraint (HEL-893) should accept a displayName-only override alongside a string dataType
+DataSourceService.createCsv — field-type override constraint (HEL-893) should accept a string CSV field-type override
+DataSourceService.createCsv — field-type override constraint (HEL-893) should reject a non-string CSV field-type override, naming the cast step, and create no source
+DataSourceService.createImageUpload should create a DataSource + DataType for a valid PNG upload
+DataSourceService.createImageUpload should create a DataSource for a valid JPEG upload
+DataSourceService.createImageUpload should reject a truncated-but-header-valid PNG with BadRequest (ImageIO.read throws rather than returning null)
+DataSourceService.createImageUpload should reject an oversized upload with PayloadTooLarge
+DataSourceService.createImageUpload should reject an unsupported extension with BadRequest
+DataSourceService.createImageUpload should reject unreadable/corrupt image bytes with BadRequest
+DataSourceService.createImageUrl should fetch the URL and create a DataSource + DataType with sourceUrl set
+DataSourceService.createImageUrl should reject a loopback URL (127.0.0.1) before issuing any request
+DataSourceService.createImageUrl should reject a non-http(s) scheme before resolving the host
+DataSourceService.createImageUrl should reject the GCP metadata address (169.254.169.254)
+DataSourceService.createImageUrl should return BadGateway when the URL cannot be fetched
+DataSourceService.createImageUrl should return PayloadTooLarge when the fetched content exceeds the max size
+DataSourceService.createPdfUpload should create a DataSource + DataType for a valid .pdf upload
+DataSourceService.createPdfUpload should reject a corrupt PDF with BadRequest
+DataSourceService.createPdfUpload should reject a password-protected PDF with BadRequest
+DataSourceService.createPdfUpload should reject an oversized upload with PayloadTooLarge
+DataSourceService.createPdfUpload should reject an unsupported extension with BadRequest
+DataSourceService.createPdfUrl should fetch the URL and create a DataSource + DataType with sourceUrl set
+DataSourceService.createPdfUrl should reject a loopback URL (127.0.0.1) before issuing any request
+DataSourceService.createPdfUrl should return BadGateway when the URL cannot be fetched
+DataSourceService.createPdfUrl should return PayloadTooLarge when the fetched content exceeds the max size
+DataSourceService.createStatic should canonicalize a non-canonical legacy column type (double/long/date) before persisting inferredSchema (HEL-906 cycle 4)
+DataSourceService.createStatic should falls back to the canonicalized declared type when a column has no rows
+DataSourceService.createStatic should fill a missing required field from its declared default on refresh, and persist the filled value
+DataSourceService.createStatic should fill a missing required field from its declared default rather than reject, and persist the filled value
+DataSourceService.createStatic should persists a caller-declared 'double' field's declaration as canonical 'float'
+DataSourceService.createStatic should reject a schema declaration whose default doesn't itself satisfy its declared type
+DataSourceService.createStatic should reject a write missing a required field with no default
+DataSourceService.createStatic should reject a write with a wrong-typed value via DatasetRowValidator, persisting no source
+DataSourceService.createStatic should reject an entirely unrecognized column type with a 400 naming every valid type (HEL-906 cycle 5, AC-3 boundary validation)
+DataSourceService.createTextUpload should create a DataSource + DataType for a valid .txt upload
+DataSourceService.createTextUpload should create a DataSource for a valid .md upload
+DataSourceService.createTextUpload should reject an oversized upload with PayloadTooLarge
+DataSourceService.createTextUpload should reject an unsupported extension with BadRequest
+DataSourceService.createTextUpload should reject non-UTF-8 content with BadRequest
+DataSourceService.createTextUrl should fetch the URL and create a DataSource + DataType with sourceUrl set
+DataSourceService.createTextUrl should reject a loopback URL (127.0.0.1) before issuing any request
+DataSourceService.createTextUrl should reject a non-http(s) scheme before resolving the host
+DataSourceService.createTextUrl should reject the GCP metadata address (169.254.169.254)
+DataSourceService.createTextUrl should return BadGateway when the URL cannot be fetched
+DataSourceService.createTextUrl should return PayloadTooLarge when the fetched content exceeds the max size
+DataSourceService.delete (Image) should remove the data source record and the stored file
+DataSourceService.delete (Pdf) should remove the data source record and the stored file
+DataSourceService.delete (Text) should remove the data source record and the stored file
+DataSourceService.findById (5.9) should return Left(NotFound) for a data source owned by a different user
+DataSourceService.findById (5.9) should return Left(NotFound) for a nonexistent data source
+DataSourceService.findById (5.9) should return Right for an owned data source
+DataSourceService.refresh (CSV) should persist the refreshed nullability (a column that gained a blank becomes nullable)
+DataSourceService.refresh (CSV) should re-populate the source's inferredSchema when it was empty (Fix D)
+DataSourceService.refresh (CSV) should return BadRequest with an actionable message when the source file is missing
+DataSourceService.refresh (CSV) should update the source's inferredSchema when already populated
+DataSourceService.refresh (Image) should re-fetch the URL for a URL-created image source and overwrite the stored file
+DataSourceService.refresh (Image) should re-read the stored file for an upload-created image source
+DataSourceService.refresh (Pdf) should re-fetch the URL for a URL-created pdf source and overwrite the stored file
+DataSourceService.refresh (Pdf) should re-read the stored file for an upload-created pdf source
+DataSourceService.refresh (Static) should canonicalize a non-canonical legacy column type on refresh, not just create (HEL-906 cycle 5)
+DataSourceService.refresh (Static) should re-populate the source's inferredSchema when it was empty (Fix D)
+DataSourceService.refresh (Static) should reject a refresh with a wrong-typed value, leaving the old rows/schema untouched
+DataSourceService.refresh (Static) should reject an entirely unrecognized column type on refresh with a 400 naming every valid type (HEL-906 cycle 5)
+DataSourceService.refresh (Text) should re-fetch the URL for a URL-created text source and overwrite the stored file
+DataSourceService.refresh (Text) should re-read the stored file for an upload-created text source
+DataSourceService.update (Image) should rename an image source without throwing (regression: DataSourceService.update's closed match)
+DataSourceService.update (Pdf) should rename a pdf source without throwing (regression: DataSourceService.update's closed match)
+DataSourceService.update (Text) should rename a text source without throwing (regression: DataSourceService.update's closed match)
+GET /workspace/context (4.6 route-level) should return 200 with a body that is BOTH a valid WorkspaceContextResponse round-trip AND validates against schemas/workspace/workspace-context.schema.json
+GET /workspace/context (HEL-372 4.5 sampleRows schema validity) should validate against the schema when at least one DataType entry has non-empty sampleRows
+GET /workspace/context (HEL-377 budgetBytes query param) should batch the lane-tree root AND steps lookups once per request, not once per pipeline
+GET /workspace/context (HEL-377 budgetBytes query param) should reject a negative budgetBytes with 400
+GET /workspace/context (HEL-377 budgetBytes query param) should trim the response to the structural floor via budgetBytes=0 and report truncation accordingly
+GET /workspace/context (HEL-377 budgetBytes query param) should use the configured default budget when budgetBytes is omitted
+POST /workspace/teardown when workspaceTeardownServiceOpt is None should reject with 404 (Pekko's default handling of an unmatched reject()), while GET /workspace/context on the same routes instance still succeeds
+PatchSetApplyService.apply should accept a pipelineStep create naming an existing step with a child, WITHOUT attachAsTail, splicing and reparenting the existing child
+PatchSetApplyService.apply should accept a pipelineStep create naming an existing step with a child, producing a sibling (not a reparent)
+PatchSetApplyService.apply should accept a pipelineStep create naming an existing, writable parent pipeline, and create the step
+PatchSetApplyService.apply should accept a pipelineStep create whose JoinConfig.secondaryInput dataSourceId is empty (an incomplete draft, not a reference)
+PatchSetApplyService.apply should accept a pipelineStep-update edit clearing JoinConfig.secondaryInput dataSourceId to empty (HEL-950)
+PatchSetApplyService.apply should accept a pipelineStep-update edit clearing UnionConfig.secondaryInput dataSourceId to empty (HEL-950, the cell HEL-620 missed)
+PatchSetApplyService.apply should accept an editor grantee's panel-update edit, matching what PATCH /api/panels/:id would accept (7.4b)
+PatchSetApplyService.apply should applies a dataSource create edit whose patch carries the canonical type 'dataset'
+PatchSetApplyService.apply should applies a dataSource create edit whose patch still carries the legacy 'static' type (HEL-1073 alias backward-compat)
+PatchSetApplyService.apply should apply a create edit alongside a same-patch-set update edit targeting a DIFFERENT, pre-existing panel -- the update touches ONLY its own real target, never the newly-created one (HEL-670, task 1.6/5.11)
+PatchSetApplyService.apply should apply a mixed patch set (panel update + panel delete + dashboard update) cleanly, each reported applied (7.2)
+PatchSetApplyService.apply should apply an output update edit, renaming it (task 1.2)
+PatchSetApplyService.apply should genuinely clear a config Option field that transitioned None->Some, when the update rolling it back is itself rolled back (skeptic-final-1.md CR1)
+PatchSetApplyService.apply should journal a fully successful apply and return its applicationId (HEL-413 5.1a)
+PatchSetApplyService.apply should journal nothing and return no applicationId for a partially-rolled-back apply (HEL-413 5.1b)
+PatchSetApplyService.apply should leave priorState absent for a panel-create edit (7.10b)
+PatchSetApplyService.apply should leave resultingState absent for a plain (non-rolled-back) panel-delete edit (7.11c)
+PatchSetApplyService.apply should mark an output delete edit unrecoverable on rollback, matching the dashboard/dataSource/pipeline delete precedent (task 1.2)
+PatchSetApplyService.apply should populate a panel-create edit's resultingState with the created panel's PanelResponse, including its new id (7.11a)
+PatchSetApplyService.apply should populate a panel-update edit's priorState with the existing PanelResponse shape, field-for-field (7.10a)
+PatchSetApplyService.apply should populate a panel-update edit's resultingState with the panel's PanelResponse AFTER the update (7.11b)
+PatchSetApplyService.apply should populate a pipeline-update edit's priorState with the joined PipelineSummaryResponse shape (7.10d)
+PatchSetApplyService.apply should populate a recreated delete-rollback's resultingState with the newly-recreated panel's PanelResponse (7.11d)
+PatchSetApplyService.apply should prune journal rows beyond the 20 most-recent per owner (HEL-413 5.1c)
+PatchSetApplyService.apply should refuse an upsertsource create targeting a non-dataset source before applying the earlier edit (HEL-1265, HEL-1722)
+PatchSetApplyService.apply should reject a create edit targeting dataType pre-apply with a clear message (7.5)
+PatchSetApplyService.apply should reject a create edit targeting output pre-apply with a clear message
+PatchSetApplyService.apply should reject a dashboard-create edit whose createPatch sets ifExists (7.6)
+PatchSetApplyService.apply should reject a dashboard-delete edit from an editor (non-owner) grantee -- distinct from the update case (7.4c)
+PatchSetApplyService.apply should reject a panel-update edit carrying target.parentId -- rejected, not ignored
+PatchSetApplyService.apply should reject a patch set with a panel-create targeting an inaccessible dashboard, touching nothing (7.9a)
+PatchSetApplyService.apply should reject a pipelineStep create naming a pipeline owned by another user, creating nothing
+PatchSetApplyService.apply should reject a pipelineStep create referencing a foreign-owned JoinConfig secondaryInput dataSourceId, creating nothing
+PatchSetApplyService.apply should reject a pipelineStep create with no target.parentId, naming the missing parent
+PatchSetApplyService.apply should reject a pipelineStep-update edit referencing a foreign-owned JoinConfig secondaryInput dataSourceId (7.9d)
+PatchSetApplyService.apply should reject a pipelineStep-update edit referencing a foreign-owned UnionConfig.secondaryInput dataSourceId (HEL-950, the cell HEL-620 missed)
+PatchSetApplyService.apply should reject an edit targeting a nonexistent resource pre-apply, changing nothing (7.4a)
+PatchSetApplyService.apply should reject an invalid aggregate on pipelineStep create and update, accept a valid percentile (HEL-1310)
+PatchSetApplyService.apply should reject an output create edit -- no parent-pipeline-id field to target one (task 1.2)
+PatchSetApplyService.apply should reject an output update edit carrying an invalid conditionalFormats list, leaving the stored config unchanged (HEL-1307)
+PatchSetApplyService.apply should reject an output update edit from a non-owner (viewer grantee), leaving it unchanged (task 1.2)
+PatchSetApplyService.apply should reject invalid fillnull/window/pivot enum values on pipelineStep create and update (HEL-1416)
+PatchSetApplyService.apply should rejects a dataSource create edit whose patch carries a type unrelated to dataset/static
+PatchSetApplyService.apply should report an unrecoverable delete rollback honestly, not silently hidden (7.7)
+PatchSetApplyService.apply should roll back a mid-set pipelineStep delete by recreating it under its original parentStepId, not the trunk-append default (evaluator-final-2, exercises PatchSetApplyRollback directly)
+PatchSetApplyService.apply should roll back an output config edit restoring a scatter chart that carries an aggregation, and drops a stored V94 dead key as V117 would (HEL-1313, HEL-1409)
+PatchSetApplyService.apply should roll back an output update edit when a later edit in the same patch set fails, restoring its original name (task 1.2)
+PatchSetApplyService.apply should roll back every already-applied edit on a mid-set failure (7.3)
+PatchSetApplyService.apply should still populate priorState for an unrecoverable dataSource-delete edit (7.10c)
+PatchSetApplyService.apply should surface the defined control-not-eligible error at apply and roll the earlier edit back (HEL-1193)
+PatchSetPreviewService.preview should GUARD: preview still ACCEPTS a join edit that OMITS joinKey — absence is a draft, and HEL-814 deliberately keeps it savable (completeness is enforced at run/analyze instead)
+PatchSetPreviewService.preview should GUARD: preview still ACCEPTS the real draft shapes measured in dev and prod (empty compute column/expression, empty lookup reference id)
+PatchSetPreviewService.preview should PROOF: preview REJECTS a join edit whose joinKey is PRESENT but of the wrong JSON type, with a 422 naming the key
+PatchSetPreviewService.preview should PROOF: preview REJECTS a pivot edit whose index holds a string rather than an array, with a 422 naming the key
+PatchSetPreviewService.preview should PROOF: preview REJECTS a window edit whose orderBy holds a bare string element, rather than silently dropping that element
+PatchSetPreviewService.preview should compute correct before/after for a mixed patch set (panel update + panel delete + dashboard update) and write nothing (6.1)
+PatchSetPreviewService.preview should give a create edit's after the '(pending)' id sentinel, and a delete edit's after is None (6.2)
+PatchSetPreviewService.preview should hint stale rows + cascade on a pipeline-delete edit (6.5b)
+PatchSetPreviewService.preview should hint that a dataSource delete cascades to dependent pipelines (6.5d)
+PatchSetPreviewService.preview should hint that pipeline output rows will be stale on a pipeline-update edit (6.5a)
+PatchSetPreviewService.preview should hint that pipeline output rows will be stale on a pipelineStep update/delete edit (6.5c)
+PatchSetPreviewService.preview should hint the exact panel count on a dashboard-delete edit (6.5e)
+PatchSetPreviewService.preview should leave an update edit's after.meta.lastUpdated at prior's value, not a guessed write-time (design.md D3 timestamp exclusion)
+PatchSetPreviewService.preview should reject a dashboard-delete edit from an editor (non-owner) grantee, identically to apply (6.3b)
+PatchSetPreviewService.preview should reject a panel create bound to an Output that does not exist (non-$ref), at preview (HEL-1638)
+PatchSetPreviewService.preview should reject a panel create whose config panel.validateConfig rejects (divider weight 0), with apply's message (HEL-1638)
+PatchSetPreviewService.preview should reject a panel-update edit with a blank title, matching PATCH /api/panels/:id (6.4a)
+PatchSetPreviewService.preview should reject a pipeline-rename edit with a blank name, matching PipelineService.updateName (6.4c)
+PatchSetPreviewService.preview should reject an edit targeting a nonexistent resource, changing nothing, identically to apply (6.3a)
+PatchSetPreviewService.preview should surface no impact hint for an ordinary rename (6.5g)
+RefinementService.refine — dashboard target should ground Claude in the dashboard's real current panels and return a preview-clean, persisted PatchSet
+RefinementService.refine — dashboard target should map a refusal to a 502 naming the refusal
+RefinementService.refine — dashboard target should mint a server-side proposalId, store the same one, and replace one the model wrote (HEL-1522)
+RefinementService.refine — dashboard target should reject a dashboard target owned by a different, non-sharing user before any Claude call
+RefinementService.refine — dashboard target should reject a nonexistent dashboard target before any Claude call
+RefinementService.refine — multi-turn conversations should a second turn with conversationId continues the SAME conversation, and the persisted turn count increases
+RefinementService.refine — multi-turn conversations should reject an authoring conversationId passed to refinement continuation as NotFound, and leaves its latestProposal completely unchanged
+RefinementService.refine — pipeline target should ground Claude in the pipeline's real current steps and return a preview-clean PatchSet
+RefinementService.refine — validation/repair should fail with 422 after two invalid attempts, never a third
+RefinementService.refine — validation/repair should repair a first attempt that fails PatchSetPreviewService.preview (nonexistent target id) and succeed on the second
+SourceService SQL config shape (HEL-998) should reject createSql for a database carrying a URL parameter with BadRequest, persisting nothing
+SourceService SQL config shape (HEL-998) should reject createSql for an unsupported dialect with BadRequest, persisting nothing
+SourceService SQL config shape (HEL-998) should reject inferSql for a database carrying a URL parameter with BadRequest
+SourceService SQL config shape (HEL-998) should reject inferSql for an unsupported dialect with BadRequest
+SourceService SQL config shape (HEL-998) should reject testSql for a database carrying a URL parameter with BadRequest
+SourceService SQL config shape (HEL-998) should reject testSql for an unsupported dialect with BadRequest
+SourceService.createRest should create the DataType with override-aware fields when the fetch succeeds
+SourceService.createRest should fail closed when connectorRepo is null and a connectorId is supplied
+SourceService.createRest should refuse creation against a pending (correct-kind) Connector, distinctly from the kind-mismatch message
+SourceService.createRest should refuses createRest while the Connector is pending, then SUCCEEDS against the SAME Connector once completed
+SourceService.createRest should reject a GET+body request immediately with a BadRequest via the bare-url branch, without persisting an orphaned implicit Connector
+SourceService.createRest should reject a GET+body request immediately with a BadRequest via the connectorId branch
+SourceService.createRest should reject a connectorId create when the referenced Connector is a 'sql' Connector, naming both kinds
+SourceService.createRest should return the existing curated 'Connector not found' for an unresolvable connectorId, not a kind-mismatch message
+SourceService.createRest should still create the source when the referenced Connector is a matching 'rest_api' Connector, returning the bound connectorId
+SourceService.createRest should surface fetchError and infer no schema when the fetch fails
+SourceService.createRest should the bare-url branch still synthesizes its own rest_api Connector without acquiring a kind-mismatch failure
+SourceService.createSql should create the DataType with fields derived via the shared projection when the query succeeds
+SourceService.createSql should reject createSql for a host resolving to IPv6 unique-local with BadRequest, persisting nothing
+SourceService.createSql should reject createSql for a host resolving to RFC1918 private with BadRequest, persisting nothing
+SourceService.createSql should reject createSql for a host resolving to link-local (cloud metadata) with BadRequest, persisting nothing
+SourceService.createSql should reject createSql for a host resolving to loopback with BadRequest, persisting nothing
+SourceService.createSql should still create the source for a host the isBlocked override admits (a permitted host)
+SourceService.createSql should surface fetchError (not fail the request) and infer no schema when the query fails
+SourceService.inferRest should return a BadGateway ServiceError carrying the connector's error message when the fetch fails
+SourceService.inferRest should return the inferred schema for a successful fetch
+SourceService.inferSql should return a BadGateway ServiceError when the query fails
+SourceService.inferSql should return the inferred schema for a successful query
+SourceService.preview (REST) should classifies over the FULL fetched batch, not the displayed take(10) (D6 ordering, real seam)
+SourceService.preview (REST) should returns flat dotted keys for a nested response, matching the advertised schema
+SourceService.preview (REST) should surfaces a broken rootSelector as BadGateway, not a 200 with zero rows
+SourceService.refresh (REST) should re-infer the schema onto the source's inferredSchema column
+SourceService.refresh (SQL) should re-infer the schema onto the source's inferredSchema column
+V128's own claim SQL (3.2a) should claim a legacy V128-trigger row (control) but none of the new-style rows, however far in the future it runs
+a dataSource create (probe, passes today) should store one created_at on the source and on every row it created (the journaled threshold T)
+a deleted user's conversation folder (HEL-1802) should be gone after the explicit child delete, the users delete and a drain pass, with the family directory kept
+a deleted user's conversation folder (HEL-1802) should keep the folder while another conversation of the user remains
+a journal row with no createdDataset (written before HEL-1796) should fall back to the apply time: refuse an appended row and an edited row
+a journal row with no createdDataset (written before HEL-1796) should refuse a lone row delete as a change (the accepted over-refusal), and undo cleanly when untouched
+a reference refusal should count a pipeline the undoing user cannot see, saying `you cannot see`, and name the visible one
+apply (arithmetic exactness) should report an estimatedSizeBytes that exactly equals the actual returned response's real core size
+apply (budgetBytes = 0) should never alter any tier-0 (structural) field
+apply (determinism) should produce byte-identical output for the same input and budget across repeated calls
+apply (heterogeneous natural sizes — exampleValues) should derive exampleValuesCap as the MAX across columns, and leave a column with fewer natural example values untouched by take() saturation
+apply (heterogeneous natural sizes — sampleRows) should derive sampleRowsCap as the MAX across DataTypes, and leave a DataType with fewer natural rows untouched by take() saturation
+apply (structural floor exceeded) should empty sampleRows/exampleValues/joinHints entirely and flag structuralFloorExceedsBudget
+apply (structural floor exceeded) should never shrink or omit connectors, even at the tightest budget
+apply (tier 1 exhausted, tier 2 partial) should empty sampleRows everywhere and partially shrink exampleValues, leaving joinHints natural
+apply (tier 1 only) should shrink only sampleRows, leaving exampleValues and joinHints at their natural size
+apply (tiers 1 and 2 exhausted, tier 3 partial) should empty sampleRows and exampleValues everywhere and partially shrink joinHints
+apply (within budget) should also leave the response unchanged for a budget well above natural size
+apply (within budget) should leave the response entirely unchanged and report applied = false
+asNumeric should return None for JsNull
+asNumeric should return None for a JsArray
+asNumeric should return None for a JsBoolean
+asNumeric should return None for a JsNumber that overflows to +Infinity on .toDouble (1e400)
+asNumeric should return None for a JsNumber that overflows to -Infinity on .toDouble (-1e400)
+asNumeric should return None for a JsObject
+asNumeric should return None for a non-numeric string
+asNumeric should return None for a whitespace-only string
+asNumeric should return None for an empty string
+asNumeric should return None for the literal "-Infinity" string
+asNumeric should return None for the literal "Infinity" string
+asNumeric should return None for the literal "NaN" string
+asNumeric should return Some(10.5) for a valid numeric string with surrounding whitespace
+asNumeric should return Some(42.0) for a finite JsNumber
+asNumeric should return Some(42.0) for a valid numeric string
+assemble (4.1 empty workspace) should return all-zero counts and empty collections for a user with nothing
+assemble (4.2 owner-scoping) should never surface another user's resources, and counts reflect only the caller's own
+assemble (4.3 pipelineOutput classification) should flag every Output as pipelineOutput = true, with no sourceId
+assemble (4.4 per-step output columns) should report each step's outputColumns in step order, from the analyze path
+assemble (4.6b schema validity — present-field coverage) should validate against the schema when stepsError is present (the degraded-pipeline case)
+assemble (4.6b schema validity — present-field coverage) should validate against the schema when tag/sourceId are present
+assemble (HEL-372 4.3 sample rows) should never include a string-body content field's value in sampleRows
+assemble (HEL-372 4.3 sample rows) should never surface a source-companion DataType (no Output attached to it) in dataTypes at all
+assemble (HEL-372 4.3 sample rows) should report [] for a pipeline-output DataType whose pipeline has never run
+assemble (HEL-372 4.3 sample rows) should report up to 5 sampleRows, drawn in row order, for a pipeline-output DataType whose snapshot has more than 5 rows
+assemble (HEL-372 4.4 owner-scoping — sample rows) should never surface another user's sampleRows
+assemble (HEL-373 5.1 columnStats owner-scoping) should never surface another user's columnStats
+assemble (HEL-373 5.1 columnStats) should have no columnStats entry for a Content-category column
+assemble (HEL-373 5.1 columnStats) should produce identical columnStats across two calls over an unchanged snapshot (determinism)
+assemble (HEL-373 5.1 columnStats) should report columnStats entries with nullRate 0/distinctCount 0 for a DataType with no run snapshot, not omitted (5.1 branch precision)
+assemble (HEL-373 5.1 columnStats) should report distinctCountCapped true for a high-cardinality column
+assemble (HEL-373 5.1 columnStats) should report min/max/mean for a numeric column, distinctCount/exampleValues for a string column
+assemble (HEL-373 5.1 columnStats) should report min/max/mean for a numeric-declared column whose values are string-encoded numbers (CSV case)
+assemble (HEL-373 5.1 columnStats) should report no columnStats entry for a wide DataType's overflow columns, both empty-snapshot and non-empty
+assemble (HEL-373 5.1 columnStats) should report no min/max/mean for a numeric-declared column whose values are unparseable strings
+assemble (HEL-373 5.1 columnStats) should report nullRate 1, distinctCount 0, and no min/max for an all-null column
+assemble (HEL-373 5.1 columnStats) should report stored nullable per column, and true for a legacy field with none (HEL-1424)
+assemble (HEL-373 5.4 columnStats schema validity) should validate against the schema when min/max/mean ARE present (numeric column)
+assemble (HEL-373 5.4 columnStats schema validity) should validate against the schema when min/max/mean are ABSENT (non-numeric column)
+assemble (HEL-374 6.1 semanticRole) should report the correct semanticRole for representative columns, and validate against the schema
+assemble (HEL-374 6.2 joinHints) should report a join hint for two of the caller's own pipeline-output DataTypes sharing an overlapping identifier column, and validate against the schema
+assemble (HEL-374 6.3 joinHints owner-scoping) should never surface a join hint referencing another caller's DataType
+assemble (HEL-828 connectors) should degrade to an empty connectors list when connectorRepoOpt is not wired
+assemble (HEL-828 connectors) should include exactly id/name/kind/host per Connector, dropping a credential-shaped defaultHeaders value by construction
+assemble (HEL-828 connectors) should omit another user's Connectors
+assemble (HEL-914 task 6.6 lane tree) should report id/parentId/rootId/op/outputIds per node, and bound Outputs by their nodeStepId
+buildPipeline (4.5 analyze-failure degrade) should degrade to steps: [] + stepsError for a summary whose pipeline no longer exists, without affecting a sibling pipeline's own successful entry
+computeColumnStats should assert no non-finite numeric survives anywhere across a full columnStats slice — domain AND wire JSON — even when one column's accumulated sum genuinely overflows
+computeColumnStats should cap columnStats columns at the first 40 declared Structured fields, in field order, for a non-empty snapshot
+computeColumnStats should cap columnStats columns at the first 40 declared Structured fields, in field order, for an empty snapshot
+computeColumnStats should compute min/max/mean for a numeric-declared column whose values are string-encoded numbers
+computeColumnStats should exclude a JsNumber that overflows to +Infinity on .toDouble (1e400) from min/max/mean
+computeColumnStats should exclude a fabricated mean when the accumulated sum overflows, while min/max stay correct (two individually-finite 1e308 values)
+computeColumnStats should exclude a literal "NaN" string cell from min/max/mean like any other unparseable string
+computeColumnStats should exclude an unparseable value from min/max/mean without counting it as null or zero, on a mixed column
+computeColumnStats should exclude literal "Infinity"/"-Infinity" string cells from min/max/mean like any other unparseable string
+computeColumnStats should have no entry for a Content-category field
+computeColumnStats should omit min/max/mean for a non-numeric column
+computeColumnStats should produce a non-empty per-column entry with nullRate 0 / distinctCount 0 for an empty rawRows
+computeColumnStats should produce identical output (including exampleValues order and mean) across repeated calls over the same input
+computeColumnStats should report a genuinely correct (if very large) mean — not the old fabricated ~922-trillion value — when a single near-Double.MaxValue outlier is averaged with 499 otherwise-ordinary rows
+computeColumnStats should report distinctCountCapped true and distinctCount equal to the cap for a high-cardinality column
+computeColumnStats should report min/max/mean for a numeric column
+computeColumnStats should report no min/max/mean and nullRate 0 for a numeric-declared column whose values are all unparseable strings
+computeColumnStats should report nullRate 1, distinctCount 0, and no min/max for an all-null column
+computeColumnStats should report nullRate, distinctCount, and exampleValues for a Structured column
+computeColumnStats should round an exact -0.00005 mean tie AWAY FROM ZERO (to -0.0001), matching the TS side's now-aligned tie-break convention
+conversation transcripts should be removed after the conversation row is deleted
+createOrRemintPending + complete (D3/D9 happy path) should mint a pending Connector with a completion token, and complete it end to end
+createOrRemintPending + complete (D3/D9 happy path) should record the authenticated principal as completedBy when the completing session is the owner
+dataset-row form-upload keys should be kept until the LAST row holding a shared key is deleted
+dataset-row form-upload keys should be removed after the whole dataset source is deleted, and after a users cascade
+dataset-row form-upload keys should be removed by the drain after the row is deleted
+dataset-row form-upload keys should remove only the replaced object when a row update swaps a file
+dataset-row form-upload keys should survive a full-set replace that re-inserts the same key (delete + insert in one transaction)
+describePending (evaluation-1.md CR4) should refuse a token whose Connector has already been completed
+describePending (evaluation-1.md CR4) should refuse an invalid token with the same byte-identical refusal as complete
+describePending (evaluation-1.md CR4) should return the pending Connector's actual intended auth shape for a valid token
+execute should return Left for an unknown tool name
+execute("get_resource", ...) should nest detail and panelCapabilities as distinct keys for a DataType, both columns arrays intact
+execute("get_resource", ...) should return Left for a missing id
+execute("get_resource", ...) should return Left, not throw, for an unparseable resourceType
+execute("propose_combined", ...) should return Left for unparseable input without touching the combined proposal service
+execute("propose_dashboard", ...) should increment proposeAttempts and proposeDecodeFailures (not proposeValidationFailures) for unparseable input
+execute("propose_dashboard", ...) should increment proposeAttempts and proposeValidationFailures (not proposeDecodeFailures) when validate rejects a decodable proposal
+execute("propose_dashboard", ...) should return Left for unparseable input without touching the proposal service
+execute("propose_dashboard", ...) should validate, capture the proposal on success, and echo it back as the tool_result
+execute("propose_patch_set", ...) fingerprints (HEL-1458) should discard a model-emitted fingerprint before previewing and capture the stripped patch set
+execute("propose_patch_set", ...) proposalId (HEL-1522) should mint a UUID proposalId, return it in the tool result and capture the same id
+execute("propose_patch_set", ...) proposalId (HEL-1522) should persist the tool result as a tool_result block whose string content carries the minted proposalId
+execute("propose_patch_set", ...) proposalId (HEL-1522) should replace a model-written proposalId, including one that is not a UUID, without failing the proposal
+execute("propose_patch_set", ...) should return Left for unparseable input without touching the patch-set preview service
+execute("propose_pipeline", ...) should return Left for unparseable input without touching the proposal service
+execute("test_connection", ...) should dispatch a rest_api call to sourceService.testRest and return ok = false (e.g. DNS failure) as a normal Right
+execute("test_connection", ...) should dispatch a rest_api call to sourceService.testRest and return ok = true on success
+execute("test_connection", ...) should dispatch a sql call to sourceService.testSql and return ok = false as a normal Right
+execute("test_connection", ...) should dispatch a sql call to sourceService.testSql and return the TestConnectionResponse JSON on success
+execute("test_connection", ...) should return Left for an unrecognized type without touching sourceService
+expiry recovery (task 4.7 / ticket AC4) should owner re-mint also recovers an expired pending Connector
+expiry recovery (task 4.7 / ticket AC4) should refuse an expired token, then a re-mint on the SAME Connector succeeds with a fresh token
+find (5.1 per-type name match) should return a summary for a query matching an owned Output's name
+find (5.1 per-type name match) should return a summary for a query matching an owned dashboard's name
+find (5.1 per-type name match) should return a summary for a query matching an owned data source's name
+find (5.1 per-type name match) should return a summary for a query matching an owned pipeline's name
+find (5.2 no match) should return an empty result, not an error, for a query matching no owned resource
+find (5.3 resourceTypes filter) should restrict results to the requested type when a query matches both a dashboard and nothing else
+find (5.3a MaxFindResults bound) should cap the result set at MaxFindResults (20) even when more owned resources match, deterministically
+getResource (5.3b pipeline shared-but-not-owned) should return Left(NotFound) for a pipeline shared with the caller as editor, not the shared pipeline's detail
+getResource (5.3b pipeline shared-but-not-owned) should return the pipeline's own detail for its actual owner (control case)
+getResource (5.4 DataType detail parity with assemble) should return the same columns/sampleRows/columnStats assemble would produce for that DataType
+getResource (5.5 NotFound, not an exception) should return Left(NotFound) for a dashboard owned by a different user
+getResource (5.5 NotFound, not an exception) should return Left(NotFound) for a data source owned by a different user
+getResource (5.5 NotFound, not an exception) should return Left(NotFound) for a nonexistent DataType id
+getResource (5.5 NotFound, not an exception) should return Left(NotFound) for a nonexistent dashboard id
+getResource (5.5 NotFound, not an exception) should return Left(NotFound) for a nonexistent data source id
+getResource (5.5 NotFound, not an exception) should return Left(NotFound) for a nonexistent pipeline id
+new-style queue rows should back off on a failed storage delete by moving not_before, never touching claimed_at
+new-style queue rows should honour the attempt cap
+new-style queue rows should not be re-claimed while their lease is live, and be re-claimed once it expires
+owner re-mint (D9/D10) should distinctly report 'already completed' to the owner (D10), never leaking into the anonymous endpoint's refusal
+owner re-mint (D9/D10) should refuse a non-owner and a nonexistent id with the standard not-found mapping
+paginationTruncatedResources should report [] when no page was truncated
+paginationTruncatedResources should report all three when all three are truncated
+paginationTruncatedResources should report exactly the truncated resource kind(s), preserving dataSources/dataTypes/dashboards order
+patch-set preview vs the direct service write should [dataSource create] accepts a valid dataset
+patch-set preview vs the direct service write should [dataSource create] bad column type
+patch-set preview vs the direct service write should [dataSource create] bad default for the column type
+patch-set preview vs the direct service write should [dataSource create] blank name
+patch-set preview vs the direct service write should [dataSource create] required column left null
+patch-set preview vs the direct service write should [dataSource create] row cap (501 rows)
+patch-set preview vs the direct service write should [dataSource create] row that does not validate
+patch-set preview vs the direct service write should [dataSource update] accepts a rename
+patch-set preview vs the direct service write should [dataSource update] blank name
+patch-set preview vs the direct service write should [dataSource update] blank name on a source the caller does not own
+patch-set preview vs the direct service write should [dataSource update] source the caller does not own
+patch-set preview vs the direct service write should [pipeline create (roots only)] existing source root is accepted
+patch-set preview vs the direct service write should [pipeline create (roots only)] inline rest root naming both connectorId and url
+patch-set preview vs the direct service write should [pipeline create (roots only)] inline sql root whose query is not a read
+patch-set preview vs the direct service write should [pipeline create (roots only)] inline static root is accepted
+patch-set preview vs the direct service write should [pipeline create (roots only)] inline static root over the row cap
+patch-set preview vs the direct service write should [pipeline create (roots only)] inline static root with a bad column type
+patch-set preview vs the direct service write should [pipeline create (roots only)] inline static root with a row that does not validate
+patch-set preview vs the direct service write should [step create] accepts a tail append
+patch-set preview vs the direct service write should [step create] accepts position 1
+patch-set preview vs the direct service write should [step create] config that does not decode
+patch-set preview vs the direct service write should [step create] editor grantee
+patch-set preview vs the direct service write should [step create] lane to a missing step
+patch-set preview vs the direct service write should [step create] lane to a prospective ancestor
+patch-set preview vs the direct service write should [step create] lane to a step the insert re-parents (descendant)
+patch-set preview vs the direct service write should [step create] placement: parentStepId and rootId both named
+patch-set preview vs the direct service write should [step create] placement: position out of range
+patch-set preview vs the direct service write should [step create] placement: several roots, none named
+patch-set preview vs the direct service write should [step create] placement: unknown parent
+patch-set preview vs the direct service write should [step create] placement: unknown root
+patch-set preview vs the direct service write should [step create] raw config problem (aggregate percentile without p)
+patch-set preview vs the direct service write should [step create] rejectIfReparents when the insert would move steps
+patch-set preview vs the direct service write should [step create] rejectIfReparents with nothing to move
+patch-set preview vs the direct service write should [step create] secondary source owned by someone else
+patch-set preview vs the direct service write should [step create] stranger (no grant)
+patch-set preview vs the direct service write should [step create] unknown pipeline
+patch-set preview vs the direct service write should [step create] unknown type
+patch-set preview vs the direct service write should [step create] upsert target is the editor's own source (targets stay owner-owned)
+patch-set preview vs the direct service write should [step create] upsert target owned by someone else
+patch-set preview vs the direct service write should [step create] viewer grantee
+patch-set preview vs the direct service write should [step update] accepts a config change
+patch-set preview vs the direct service write should [step update] accepts an enabled flip
+patch-set preview vs the direct service write should [step update] editor grantee
+patch-set preview vs the direct service write should [step update] lane to a missing step
+patch-set preview vs the direct service write should [step update] lane to a step that depends on it through a lane link
+patch-set preview vs the direct service write should [step update] lane to an ancestor
+patch-set preview vs the direct service write should [step update] lane to itself
+patch-set preview vs the direct service write should [step update] raw config problem
+patch-set preview vs the direct service write should [step update] secondary source owned by someone else
+patch-set preview vs the direct service write should [step update] stranger (invisible pipeline)
+patch-set preview vs the direct service write should [step update] type change
+patch-set preview vs the direct service write should [step update] unknown step
+patch-set preview vs the direct service write should [step update] upsert target owned by someone else
+patch-set preview vs the direct service write should [step update] viewer grantee
+propose-call counters should stay at zero across find and get_resource calls
+re-mint / supersede (D9) should consume() itself refuses a token that expired AFTER being read as live
+re-mint / supersede (D9) should consume() itself refuses a token that was superseded AFTER being read as live -- the actual race the predicate closes
+re-mint / supersede (D9) should fork a SEPARATE pending Connector when the auth shape differs (never strand the human on the wrong form)
+re-mint / supersede (D9) should re-mint onto the SAME pending Connector for a matching owner+kind+baseUrl+auth-shape re-initiation
+re-mint / supersede (D9) should refuse a token superseded before the submission at the service level (end-to-end regression guard, not a predicate proof)
+same-set graph edits (design D7), applied end to end should apply an update dropping D's lane to T followed by an update giving T a lane to D
+same-set graph edits (design D7), applied end to end should apply two creates at position N then N+1 (the second is only valid after the first)
+same-set graph edits (design D7), applied end to end should still judge a step create's graph checks at preview when an earlier edit touches a DIFFERENT pipeline
+single-use consumption (D3) should not consume the token on a rejected (empty-credential) submission
+single-use consumption (D3) should refuse a second submission of the same token after a successful completion
+teardown (6.3 happy path) should cascade-delete a tagged pipeline's Outputs and their placements (HEL-907 tasks 2.1/5.8)
+teardown (6.3 happy path) should delete a tagged dashboard, leaving an untagged one untouched, and reports the count
+teardown (6.3 happy path) should delete only the tagged set, with correct per-kind counts, leaving untagged resources untouched
+teardown (6.4 DataSource -> Pipeline dependent guard) should block the whole call when the dependent pipeline is tagged into a DIFFERENT, live batch, and leave that pipeline completely untouched
+teardown (6.4 DataSource -> Pipeline dependent guard) should block the whole call when the dependent pipeline is untagged, then succeed once it is tagged in
+teardown (6.6a positive path -- the ticket's primary use case) should delete a tagged DataSource, with no companion DataType ever created (HEL-904: the data_type teardown branch is removed outright)
+teardown (6.7 idempotency) should return all-zero counts on a repeat call with the same tag after success
+teardown (6.8 dry run) should report the same conflicts a real call would hit, for a blocked set
+teardown (6.8 dry run) should report would-be counts for a clean set without deleting anything
+teardown (6.9 cross-owner isolation) should never discover, count, report, or delete another owner's same-tagged resources
+teardown (6.9 cross-owner isolation) should succeed with all-zero counts when the caller owns nothing tagged, even though another owner does
+teardown (HEL-1434 G2 stored-object removal) should G2 [guard] remove the stored object of a tagged csv source
+the Phase-2 re-check of an inline dataset root should fail the edit with a count-only phrase, deleting nothing, when a row lands after the Phase-1 check
+the Phase-2 re-check of an inline dataset root should not fail the edit when the source gained another user before the re-check: it is kept, as HEL-1493 says
+the Phase-2 re-check should report the source delete failed, with a count only, when a row lands after the Phase-1 check
+the Phase-2 reference backstop should report the edit failed with the fixed phrase, never a name or id, when a use lands after the re-check
+the app role should not bypass RLS
+the app role should not bypass RLS
+the extended shared-key guard should defer a transcript key copied into a dataset row, and delete it after that row is deleted
+the extended shared-key guard should defer an image key copied as a binary-ref into a dataset row (non-form family) instead of dequeuing it
+the extended shared-key guard should defer an image key still copied as a bare string into a dataset row, then delete it once that row goes
+the extended shared-key guard should dequeue (not defer) an image key a surviving image row still holds, and not count an attempt
+the extended shared-key guard should keep an image key held by a binary_refs row until that row is gone
+the extended shared-key guard should keep an image key held by a node snapshot until the snapshot no longer holds it
+the extended shared-key guard should keep an image key held by a node_payload_history row until that row is gone
+the extended shared-key guard should keep an image key named by an alert event value
+the extended shared-key guard should leave every claimed row queued, attempts unchanged, when the guard query itself fails
+the extended shared-key guard should treat an unrelated form key literal in a dataset row as no hold on a different key
+the journaled created-dataset record should hold the stored created_at and declared schema, and round-trip; an old-shape row parses to None
+the journaled created-dataset record should refuse a row appended to a source the apply created with no rows
+the test_connection gate on propose_pipeline/propose_combined should accept propose_combined for a paged rest_api config verified with the same pagination, and emit it (HEL-1900)
+the test_connection gate on propose_pipeline/propose_combined should accept propose_pipeline for a paged rest_api config verified with the same pagination, and emit it (HEL-1900)
+the test_connection gate on propose_pipeline/propose_combined should bound the is_error tool_result when the dry-run schema fetch fails with an oversized remote body
+the test_connection gate on propose_pipeline/propose_combined should let propose_combined proceed to validate after a prior test_connection success for the identical sql config
+the test_connection gate on propose_pipeline/propose_combined should let propose_pipeline proceed to validate after a prior test_connection success for the identical rest_api config
+the test_connection gate on propose_pipeline/propose_combined should let propose_pipeline proceed to validate for a sourceId-referenced source with no test_connection call
+the test_connection gate on propose_pipeline/propose_combined should let propose_pipeline proceed to validate for an inline csv source with no test_connection call
+the test_connection gate on propose_pipeline/propose_combined should let propose_pipeline proceed to validate for an inline static source with no test_connection call
+the test_connection gate on propose_pipeline/propose_combined should refuse propose_pipeline and propose_combined as unverified when the tested config had no pagination (HEL-1900)
+the test_connection gate on propose_pipeline/propose_combined should reject propose_combined for an untested inline rest_api pipeline.roots entry, never reaching combinedProposalService
+the test_connection gate on propose_pipeline/propose_combined should reject propose_pipeline for an untested inline rest_api source, never reaching validate's success path
+the test_connection gate on propose_pipeline/propose_combined should reject propose_pipeline for an untested inline sql source the same way
+the test_connection gate on propose_pipeline/propose_combined should reject propose_pipeline whose Output maps a column absent at its node, naming the available columns, capturing nothing (HEL-1638)
+the test_connection gate on propose_pipeline/propose_combined should still reject propose_pipeline after a test_connection call that returned ok = false
+the test_connection gate on propose_pipeline/propose_combined should still reject propose_pipeline when the config was edited after a successful test_connection call
+the test_connection gate on propose_pipeline/propose_combined should treat pagination null on the proposed config as absent on the tested one (guard, HEL-1900)
+the test_connection gate on propose_pipeline/propose_combined should treat pagination null on the tested config as absent on the proposed one (guard, HEL-1900)
+undoing a dataset source create that something later references should refuse for a later form panel bound to the source, naming it and no id
+undoing a dataset source create that something later references should refuse the whole undo before anything is restored, naming the pipeline and no id, for a later pipeline root
+undoing a patch set that created a dataset source should refuse when a row the apply created was edited
+undoing a patch set that created a dataset source should refuse when only the declared schema was edited, claiming no added rows
+undoing a patch set that created a dataset source should refuse when the last apply-era row was deleted and a new row appended
+undoing a patch set that created a dataset source should refuse when the owner appended a row
+undoing a patch set that created a dataset source should refuse when the rows were replaced
+undoing a patch set that created a dataset source should refuse with a count, changing nothing, when an editor submitted a form row after the apply
+undoing a patch set that created a dataset source should succeed when only a row was deleted after the apply (journaled created-dataset record)
+undoing a patch set that created a dataset source should succeed, removing the source and every row, when nothing changed after the apply
+undoing a pipeline create that made an inline dataset root should excuse the inline roots the pipeline create itself made, by journaled id and not by timestamp (guard)
+undoing a pipeline create that made an inline dataset root should fall back to the apply time on an old journal row: refuse an appended row
+undoing a pipeline create that made an inline dataset root should journal the stored created_at and declared schema on each dataset inline root
+undoing a pipeline create that made an inline dataset root should keep a source a form panel binds, with its appended row, and succeed (guard)
+undoing a pipeline create that made an inline dataset root should keep a source another pipeline also uses (HEL-1493 option B) and succeed, rows and all (guard)
+undoing a pipeline create that made an inline dataset root should keep a source only a pipeline the undoing user cannot see uses, and succeed
+undoing a pipeline create that made an inline dataset root should not count the undone pipeline's own later step reference, and so still refuse an appended row
+undoing a pipeline create that made an inline dataset root should refuse when a row the apply created was edited
+undoing a pipeline create that made an inline dataset root should refuse when only the declared schema was edited, claiming no added rows
+undoing a pipeline create that made an inline dataset root should refuse when the append lands on the second of two inline roots
+undoing a pipeline create that made an inline dataset root should refuse with a count, naming the source and no id, changing nothing, when a row was appended
+undoing a pipeline create that made an inline dataset root should succeed, removing the pipeline, the source and its rows, when nothing changed (guard)
+undoing a pipeline create that made an inline dataset root should undo a non-dataset inline root whose updated_at moved, and the pipeline

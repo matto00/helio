@@ -196,7 +196,7 @@ class AssistantServicePromptHistorySpec extends AnyWordSpec with AssistantServic
     // test_connection requirement unchanged" -- a preceding web_search call earlier in the SAME hop
     // does not bypass HEL-756's structural test_connection gate: propose_pipeline for an untested
     // inline REST source is still rejected identically, exactly as it would be with no preceding
-    // search at all (AssistantToolExecutorSpec's own "reject propose_pipeline for an untested
+    // search at all (AssistantToolExecutorGateSpec's own "reject propose_pipeline for an untested
     // inline rest_api source" coverage, replayed here with a web_search call ahead of it in history).
     "still enforce the existing test_connection requirement for a REST-source proposal after a preceding web_search call" in {
       val outputRepo = mock(classOf[OutputRepository])
