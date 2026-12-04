@@ -63,7 +63,7 @@ class PipelineRepositoryRunTransactionallyRlsSpec extends AnyWordSpec with Match
 
     // Real, non-superuser app-pool role -- a superuser (or `helio_privileged`/BYPASSRLS)
     // connection would make this whole experiment vacuous, since RLS is skipped entirely for
-    // it regardless of `app.current_user_id`. Mirrors `OutputRoutesSpec`'s role setup exactly.
+    // it regardless of `app.current_user_id`. Mirrors `OutputRoutesSupport`'s role setup exactly.
     val superConn = embeddedPostgres.getPostgresDatabase.getConnection
     try {
       val stmt = superConn.createStatement()

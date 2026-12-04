@@ -59,7 +59,7 @@ private[pipelines] final class PipelineRunPreview(
    *  `pipelineRepo.updateLastRun`/`pipelineRunRepo.insertRun` (both only reachable from
    *  `PipelineRunExecutor.executeRun`, never from here) -- verified by
    *  `PipelineRunServicePreviewOutputsSpec`'s "does not mutate last_run_status/last_run_at" tests (BOTH the
-   *  single-Output and all-Outputs variants) and `OutputRoutesSpec`'s HTTP-level equivalents. */
+   *  single-Output and all-Outputs variants) and `OutputRoutesOpsListPreviewSpec`'s HTTP-level equivalents. */
   def previewOutputs(pipelineId: PipelineId, outputId: Option[OutputId], user: AuthenticatedUser): Future[Either[ServiceError, PipelinePreviewResponse]] =
     outputId match {
       case Some(id) =>
@@ -125,7 +125,7 @@ private[pipelines] final class PipelineRunPreview(
    *  state (`pipelineRepo.updateLastRun`/`pipelineRunRepo.insertRun` are unreachable from here)
    *  — verified by `PipelineRunServicePreviewOutputsSpec`'s "does not mutate last_run_status/last_run_at"
    *  tests (`PipelineRunService.previewOutputs` describe block, ONE test per arm -- single-Output
-   *  and all-Outputs), and at the HTTP layer by `OutputRoutesSpec`'s equivalent tests (also one
+   *  and all-Outputs), and at the HTTP layer by `OutputRoutesOpsListPreviewSpec`'s equivalent tests (also one
    *  per arm).
    *
    *  HEL-913 (evaluation-1.md cycle 2, Priority 2 Site B): `rootId` names WHICH root's raw rows

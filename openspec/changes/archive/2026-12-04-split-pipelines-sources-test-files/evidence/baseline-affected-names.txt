@@ -1,0 +1,502 @@
+Capability contract <-> rows-endpoint parity, both directions (HEL-1188 task 7.2) should every operator the contract lists for a column is accepted by /rows; every operator not listed is rejected
+DELETE /api/data-sources/:id should include a pipelines array naming the sole-root pipeline in the 409
+DELETE /api/data-sources/:id should return 204 and remove the source record
+DELETE /api/data-sources/:id should return 204 for an unreferenced source (control)
+DELETE /api/data-sources/:id should return 204 when the only 'references' are a lane input, a new-source upsert and an empty draft input
+DELETE /api/data-sources/:id should return 404 for an unknown source id
+DELETE /api/data-sources/:id should return 409 naming the blocking pipeline when the source is a pipeline's sole root
+DELETE /api/data-sources/:id should return 409 naming the form panel, its dashboard id and name, when a form panel is bound to the source
+DELETE /api/data-sources/:id should return 409 naming the pipeline when the source is one of SEVERAL roots, leaving source/root/Output/panel intact
+DELETE /api/data-sources/:id should return 409 naming the pipeline with reference kind join when a join step references the source
+DELETE /api/data-sources/:id should return 409 naming the pipeline with reference kind lookup when a lookup step references the source
+DELETE /api/data-sources/:id should return 409 naming the pipeline with reference kind union when a union step references the source
+DELETE /api/data-sources/:id should return 409 naming the pipeline with reference kind upsertTarget when a upsertsource step references the source
+DELETE /api/data-sources/:id should still return 409 when the only referencing step is DISABLED
+DELETE /api/data-sources/:id/rows/:rowId should accept a precondition-matching delete and recompute inferred_schema
+DELETE /api/data-sources/:id/rows/:rowId should reject a missing updatedAt query parameter with 400 before any row lookup
+DELETE /api/data-sources/:id/rows/:rowId should reject a non-dataset (csv) source with a 4xx client error
+DELETE /api/data-sources/:id/rows/:rowId should reject a stale precondition with 409, row still exists
+DELETE /api/data-sources/:id/rows/:rowId should return 404 for a nonexistent rowId
+DELETE /api/data-sources/:id/rows/:rowId should return 404 for a row owned by another user
+DELETE /api/data-sources/:id/rows/:rowId should return 404 for a rowId belonging to a different source, leaving that source's row unchanged
+DELETE /outputs/:id should 404 for a non-owner grantee, leaving the Output intact (owner-only RLS)
+DELETE /outputs/:id should cascade-delete every panel placement and report the removed ids
+DELETE /pipelines/:id should return 204 and remove the row for the owner
+DELETE /pipelines/:id should return 404 for a cross-user caller and leave the row in place
+DELETE /pipelines/:id/roots/:rootId should 404 for a rootId that does not belong to the pipeline
+DELETE /pipelines/:id/roots/:rootId should delete node_snapshots explicitly for a removed root's steps (no FK there by design)
+DELETE /pipelines/:id/roots/:rootId should refuse to remove the last root (R1/R7 phase 1 check 1)
+DELETE /pipelines/:id/roots/:rootId should refuse when a surviving lane references a step that would be deleted (R7 phase 1 check 2)
+DELETE /pipelines/:id/roots/:rootId should remove a non-last root, compact positions, and report counts (R7 phase 2)
+DELETE /pipelines/:id/roots/:rootId should reports a NON-ZERO removedOutputCount and removes the root's Output and its panel placement (AC2, R7)
+GET /api/data-sources/:id/preview (static) should return 200 with headers and rows as strings
+GET /api/data-sources/:id/preview should return 10 rows by default when no limit param is provided for large CSV
+GET /api/data-sources/:id/preview should return 200 with 200 rows when limit=200 is provided
+GET /api/data-sources/:id/preview should return 200 with headers and up to 10 rows
+GET /api/data-sources/:id/preview should return 404 for an unknown source id
+GET /api/data-sources/:id/rows should a row's updatedAt as returned by this endpoint round-trips into a successful PATCH precondition
+GET /api/data-sources/:id/rows should malformed cursor or limit is rejected with 400 before any DB call
+GET /api/data-sources/:id/rows should never returns more than the page-size cap, regardless of dataset size or requested limit
+GET /api/data-sources/:id/rows should omits the nextCursor key entirely from the raw JSON body at the end of the row set (never emits null)
+GET /api/data-sources/:id/rows should paging via nextCursor retrieves the remainder, and a page ending exactly at the cap with no further rows omits nextCursor
+GET /api/data-sources/:id/rows should reject a non-dataset (csv) source with 400, not 500
+GET /api/data-sources/:id/rows should return 404 for a nonexistent source id
+GET /api/data-sources/:id/rows should return 404 for a source owned by another user, identical in shape to the sibling row routes' 404
+GET /api/data-sources/:id/rows should return a page of rows ordered by seq, with id/seq/data/updatedAt and the total count
+GET /api/data-sources/:id/rows/aggregate should reflects a row appended by a different request before the aggregate is read
+GET /api/data-sources/:id/rows/aggregate should rejects a non-dataset (csv) source with 400
+GET /api/data-sources/:id/rows/aggregate should rejects a non-numeric field with 400
+GET /api/data-sources/:id/rows/aggregate should rejects an undeclared field with 400
+GET /api/data-sources/:id/rows/aggregate should rejects an unsupported op with 400 and computes no aggregate
+GET /api/data-sources/:id/rows/aggregate should returns 404 for a nonexistent source id
+GET /api/data-sources/:id/rows/aggregate should returns 404 for a source owned by another user
+GET /api/data-sources/:id/rows/aggregate should returns {field, op, value} summing the field's delta across every stored row
+GET /api/data-sources/:id/schema should always writes `required` even when false (never omitted behind an Option)
+GET /api/data-sources/:id/schema should does not add a new field to the existing StaticSourceResponse shape on GET /api/data-sources (regression)
+GET /api/data-sources/:id/schema should omits `default` entirely from the wire body when the field has no declared default (never emits null)
+GET /api/data-sources/:id/schema should reject a non-dataset (csv) source with 400, not 500
+GET /api/data-sources/:id/schema should return 404 for a nonexistent source id
+GET /api/data-sources/:id/schema should return 404 for a source owned by another user
+GET /api/data-sources/:id/schema should return the declared field list for a dataset-kind source
+GET /api/data-sources/:id/schema should round-trips a declared default value
+GET /api/data-sources/references (HEL-1258) should report every reference kind, omit unreferenced and foreign sources, and not be shadowed by the id segment
+GET /api/data-sources/references (HEL-1258) should return an empty items array when nothing is referenced
+GET /outputs (lean paginated list, HEL-906 cycle 7 task 2.6) should 400 a negative offset
+GET /outputs (lean paginated list, HEL-906 cycle 7 task 2.6) should carries each Output's panelCount, batched, without an N+1 per-Output fetch
+GET /outputs (lean paginated list, HEL-906 cycle 7 task 2.6) should respects offset/limit
+GET /outputs (lean paginated list, HEL-906 cycle 7 task 2.6) should return only the caller's OWN outputs, paginated, in an OutputsResponse-shaped page
+GET /outputs (lean paginated list, HEL-906 cycle 7 task 2.6) should returns each Output's real persisted config, batched (HEL-946)
+GET /outputs/:id should 200 for the owner and the editor grantee (sharing-aware RLS select), 404 for an unrelated caller
+GET /outputs/:id/assertion-status should 200 for the owner and the editor grantee, 404 for an unrelated caller
+GET /outputs/:id/assertion-status should a failed assertion on a DIFFERENT step does not mark this Output's own node invalid
+GET /outputs/:id/assertion-status should a later dry run's failing assertion is never reported -- only the latest NON-DRY run counts
+GET /outputs/:id/assertion-status should invalid = false when the node's latest run has no failed error-severity assertions
+GET /outputs/:id/assertion-status should invalid = false, failedRuleCount = 0 for an Output on the pipeline's raw source (no step to assert against)
+GET /outputs/:id/assertion-status should invalid = true, failedRuleCount > 0 when the node's latest run has a failed error-severity assertion
+GET /outputs/:id/distinct-values (HEL-1188 tasks 3.2/7.3) should returns capped frequency-ordered values for an eligible column, 400 for an ineligible one, 404 for an unrelated caller
+GET /outputs/:id/filter-capabilities (HEL-1188 task 3.1) should lists each column's controlKinds from OutputControlEligibility.kindsFor (date-range only on a timestamp column)
+GET /outputs/:id/filter-capabilities (HEL-1188 task 3.1) should reports operators derived from the Output's own schema+data, 404 for an unrelated caller
+GET /outputs/:id/panels should an empty result for an Output with no placements
+GET /outputs/:id/panels should list every panel placement for the owner and the editor grantee, 404 for an unrelated caller
+GET /outputs/:id/rows ops[] hostile input (HEL-1188 task 7.4) should a hostile column name in distinct-values' column param is rejected as 400, no SQL error, no data leakage
+GET /outputs/:id/rows ops[] hostile input (HEL-1188 task 7.4) should a hostile column name in ops[].column is rejected as 400 before ever reaching SQL
+GET /outputs/:id/rows ops[] hostile input (HEL-1188 task 7.4) should a hostile element inside ops[].values never alters SQL -- the hostile element matches nothing, valid elements are unaffected
+GET /outputs/:id/rows ops[] hostile input (HEL-1188 task 7.4) should a hostile value in ops[].value never alters SQL -- degrades to a no-match 200, table intact
+GET /outputs/:id/rows ops[] malformed-value handling (HEL-1188 task 7.5) should a malformed element inside an in-list matches no row, while the other valid elements are unaffected
+GET /outputs/:id/rows ops[] malformed-value handling (HEL-1188 task 7.5) should a malformed eq value returns 200 with zero matches for that clause, never 500
+GET /outputs/:id/rows ops[] range + in-list filter (HEL-1188 task 7.1) should narrows the WHOLE Output on a date-range AND an in-list column together, not just the fetched page
+GET /outputs/:id/rows ops[] shape + type validation (HEL-1188 tasks 2.1/2.2) should 400s a duplicate column+op pair, naming it as ambiguous
+GET /outputs/:id/rows ops[] shape + type validation (HEL-1188 tasks 2.1/2.2) should 400s an unrecognized op
+GET /outputs/:id/rows ops[] shape + type validation (HEL-1188 tasks 2.1/2.2) should 400s eq missing a value
+GET /outputs/:id/rows ops[] shape + type validation (HEL-1188 tasks 2.1/2.2) should 400s eq/in on a column absent from schema, naming it
+GET /outputs/:id/rows ops[] shape + type validation (HEL-1188 tasks 2.1/2.2) should 400s gte on a string column, naming column+op
+GET /outputs/:id/rows ops[] shape + type validation (HEL-1188 tasks 2.1/2.2) should 400s in with an empty values array
+GET /outputs/:id/rows ops[] shape + type validation (HEL-1188 tasks 2.1/2.2) should 400s in with more than 100 values, naming the column
+GET /outputs/:id/rows should 200 with an empty page and materialized=false for an Output that has never had a successful run
+GET /outputs/:id/rows should 200 with an empty page and materialized=true when a successful run completed after the Output was created
+GET /outputs/:id/rows should 200 with real rows and materialized=true for an Output created AFTER its node already ran successfully, with no re-run
+GET /outputs/:id/rows should 200 with the paginated node_snapshots rows for the owner and the editor grantee, 404 for an unrelated caller
+GET /outputs/:id/rows should 400 a negative offset
+GET /outputs/:id/rows should does not backfill and stays materialized=false for an Output created on a node that has never run
+GET /outputs/:id/rows should respects offset/limit
+GET /outputs/:id/rows should returns ONLY the Output's own root's rows, not another root's mixed in (task 5.8b-iv-a)
+GET /outputs/:id/rows should write each row's keys and `columns` in the Output's schema order, with unnamed keys last (HEL-1705)
+GET /outputs/:id/rows sort/filter end-to-end (HEL-1027 tasks 7.1/7.2) should task 7.1: sort ranks the WHOLE Output across pages, not the fetched window -- RED-FIRST against current main's client-side-only sort
+GET /outputs/:id/rows sort/filter end-to-end (HEL-1027 tasks 7.1/7.2) should task 7.2: a filter matching fewer than one page's worth across the WHOLE Output drives total/hasMore -- RED-FIRST against current main's raw total
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should 400s a filter.columns entry naming a Content-category column (task 3.1, D3)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should 400s a malformed sort shape (no direction) before ever resolving the Output (task 3.2)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should 400s an unrecognized sort direction (task 3.2)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should 400s malformed filter JSON (task 3.2)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should 400s sort on a Content-category column, naming it (task 3.1, D3)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should 400s sort on a column absent from schema, naming it (task 3.1, D3)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should 404s (not 400) for a caller with no ACL relationship, even with sort/filter present (task 3.3)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should filters by a declared Structured column via quick term, narrowing the whole node (task 3.1)
+GET /outputs/:id/rows sort/filter query params (HEL-1027 tasks 3.1/3.2/3.3) should sorts by a declared Structured column, ranking the whole node (task 3.1/3.2)
+GET /pipelines should return only the caller's pipelines (owner filter; cross-user not leaked)
+GET /pipelines/:id should omit lastRunStepRowCounts for a never-run pipeline
+GET /pipelines/:id should return 200 for the owner
+GET /pipelines/:id should return 404 for a cross-user caller
+GET /pipelines/:id should return the stored latest-run per-step counts as an object, in the single and list responses
+GET /pipelines/:id/analyze costVerdict (HEL-1092) should allow a small local pipeline with only allowlisted enabled steps
+GET /pipelines/:id/analyze costVerdict (HEL-1092) should deny a pipeline rooted at a rest_api source with remote-fetch
+GET /pipelines/:id/analyze costVerdict (HEL-1092) should records that a persisted row with an unregistered op cannot reach the estimator: it 500s at decode, before costVerdict is ever computed
+GET /pipelines/:id/analyze should (HEL-462 fold-in) omit sourceSchemaDrift and surface no error when the persisted baseline is syntactically-valid but not schema-array-shaped JSON
+GET /pipelines/:id/analyze should (a) omit sourceSchemaDrift when the pipeline has never run successfully (no baseline)
+GET /pipelines/:id/analyze should (b)(c) report removed and type-changed columns against the last successful run's baseline
+GET /pipelines/:id/analyze should a persisted cast step with a raw list-shaped casts config now FAILS the analyze read rather than being silently reduced to an empty cast map (HEL-814 D1)
+GET /pipelines/:id/analyze should omit sourceSchemaDrift when the current source schema matches the last successful run's baseline
+GET /pipelines/:id/analyze should omit validationError from a concise node's JSON when absent, never emitting null
+GET /pipelines/:id/analyze should return 200 excluding a disabled step from the response entirely
+GET /pipelines/:id/analyze should return 200 with a single validationError joining two independent failures for one step
+GET /pipelines/:id/analyze should return 200 with a validationError naming the unsupported aggregate function
+GET /pipelines/:id/analyze should return 200 with a validationError naming the unsupported groupby aggregation function
+GET /pipelines/:id/analyze should return 200 with a validationError naming the unsupported join type
+GET /pipelines/:id/analyze should return 200 with a validationError naming the unsupported pivot aggregation function
+GET /pipelines/:id/analyze should return 200 with a validationError naming the unsupported union mode
+GET /pipelines/:id/analyze should return 200 with correct schemas for a pipeline with a chunkbytokencount step (regression: analyze 500 on chunkbytokencount)
+GET /pipelines/:id/analyze should return 200 with correct schemas for a pipeline with a select step
+GET /pipelines/:id/analyze should return 200 with correct schemas for a pipeline with a splittext step (regression: analyze 500 on splittext)
+GET /pipelines/:id/analyze should return 200 with correct schemas for a pipeline with an extractheadings step (regression: analyze 500 on extractheadings)
+GET /pipelines/:id/analyze should return 200 with empty sourceSchema when no DataType is linked to the DataSource
+GET /pipelines/:id/analyze should return 200 with empty steps and sourceSchema for a pipeline with no steps
+GET /pipelines/:id/analyze should return 200 with no validationError for a valid groupby step
+GET /pipelines/:id/analyze should return 200 with the concise {path, op, validationError} shape when concise=true is given
+GET /pipelines/:id/analyze should return 404 for a cross-user caller
+GET /pipelines/:id/analyze should return 404 for a non-existent pipeline id
+GET /pipelines/:id/analyze should serialize sourceSchemas entries with the renamed dataSourceName wire key
+GET /pipelines/:id/outputs panelCount (HEL-1579) should carry each Output's panelCount for the owner and the editor grantee, 0 when unbound
+GET /pipelines/:id/outputs should list for the owner and the editor grantee, but 404 for an unrelated authenticated caller
+GET /pipelines/:id/outputs should returns each Output's real persisted config, batched (HEL-946)
+GET /pipelines/:id/run-events (SSE) should return 404 for a cross-user caller
+GET /pipelines/:id/run-history should return 404 for a cross-user caller
+GET /pipelines/:id/run-history should return only the owner's run records
+GET /pipelines/:id/steps/:stepId/preview should return 404 for a cross-user caller
+Hostile column name handling (HEL-1027 D6/task 2.3) should GREEN: NodeSnapshotRepository binds a hostile column name as a harmless literal, never executes it
+Hostile column name handling (HEL-1027 D6/task 2.3) should GREEN: a hostile sort column name is rejected as 400 at the route, before it ever reaches SQL (D3)
+Hostile column name handling (HEL-1027 D6/task 2.3) should RED: a naive string-interpolated SQL statement executes an injected DROP TABLE (probe, not the shipped code path)
+NodeSnapshotRepository ops[] filter fragments (HEL-1188 task 2.3) should a gte+lte pair on the same column expresses a range
+NodeSnapshotRepository ops[] filter fragments (HEL-1188 task 2.3) should in matches a numeric column via the cast form, not text comparison ("1000" matches a stored 1000.0-equivalent value)
+NodeSnapshotRepository.listRowsPaged sort/filter (HEL-1027 tasks 2.1/2.2) should a filter term containing LIKE metacharacters (%, _) matches only the literal characters (D6 escaping)
+NodeSnapshotRepository.listRowsPaged sort/filter (HEL-1027 tasks 2.1/2.2) should a malformed numeric value sorts last rather than 500ing the request (D2)
+NodeSnapshotRepository.listRowsPaged sort/filter (HEL-1027 tasks 2.1/2.2) should sorts the WHOLE node's rows (not just one page) and is stable across two offset calls (task 2.1)
+NodeSnapshotRepository.listRowsPaged sort/filter (HEL-1027 tasks 2.1/2.2) should total reflects the FILTERED row count, not the raw count, when a filter narrows the set (D5, task 2.2)
+NodeSnapshotRepository.sortCastFor (HEL-1027 task 1.2) should maps every DataFieldType to its D2 cast category
+OutputFilterCapability.buildContract / eqInEligibleColumn (HEL-1188 task 1.3) should eqInEligibleColumn: Right for the low-cardinality column, Left for high-cardinality/Content/absent columns
+OutputFilterCapability.buildContract / eqInEligibleColumn (HEL-1188 task 1.3) should grants eq/in for a low-cardinality column, withholds it for a high-cardinality column of the SAME declared type, and omits Content-category columns entirely
+OutputFilterCapability.distinctValueCountCapped / topDistinctValues (HEL-1188 task 1.2) should distinctValueCountCapped counts distinct non-null values, and topDistinctValues orders by frequency
+OutputFilterCapability.distinctValueCountCapped / topDistinctValues (HEL-1188 task 1.2) should distinctValueCountCapped is capped at capPlusOne even when more distinct values exist (D2's own corrected cost model: the CAP is on the count returned, not the scan)
+OutputService.rows materialized derivation under a filter (HEL-1027 D5 amendment, task 3.4) should RED-FIRST: reports materialized=true for a zero-match filter on an Output with real data
+OutputService.rows materialized derivation under a filter (HEL-1027 D5 amendment, task 3.4) should the genuinely-never-materialized case is unaffected (no rows, no filter)
+PATCH /api/data-sources/:id/rows/:rowId should accept a precondition-matching edit and return the updated row plus recomputed inferred_schema
+PATCH /api/data-sources/:id/rows/:rowId should clear an optional column with no default to null
+PATCH /api/data-sources/:id/rows/:rowId should reject a non-dataset (csv) source with a 4xx client error
+PATCH /api/data-sources/:id/rows/:rowId should reject a null for a required column with no default with 400
+PATCH /api/data-sources/:id/rows/:rowId should reject a schema-invalid edit with 400 even when the precondition is also stale
+PATCH /api/data-sources/:id/rows/:rowId should reject a stale precondition with 409, row unchanged
+PATCH /api/data-sources/:id/rows/:rowId should reject an edit that fails schema validation before checking the precondition
+PATCH /api/data-sources/:id/rows/:rowId should return 404 for a nonexistent rowId
+PATCH /api/data-sources/:id/rows/:rowId should return 404 for a row owned by another user
+PATCH /api/data-sources/:id/rows/:rowId should return 404 for a rowId belonging to a different source, leaving that source's row unchanged
+PATCH /api/data-sources/:id/rows/:rowId should round-trips the updatedAt precondition across two successive real writes
+PATCH /api/data-sources/:id/rows/:rowId should storing null for an optional column with a declared default stores the default, not null
+PATCH /api/data-sources/:id/schema should does not modify the shipped GET response shape (regression)
+PATCH /api/data-sources/:id/schema should reject a malformed previousName with 400
+PATCH /api/data-sources/:id/schema should reject a non-dataset (csv) source with 400, not 500
+PATCH /api/data-sources/:id/schema should reject dropping a field with data, without confirmDrop, as a structured 409
+PATCH /api/data-sources/:id/schema should rename a field on a non-empty dataset, returning 200 with rowsMigrated: 0
+PATCH /api/data-sources/:id/schema should return 404 for a source owned by another user
+PATCH /api/data-sources/:id/schema should succeed dropping a field with data when confirmDrop: true is set
+PATCH /outputs/:id should 400 a PATCH introducing legend/tooltip/seriesColors/axisLabels naming the key, persisting nothing (HEL-1313)
+PATCH /outputs/:id should 400 a PATCH whose merged fieldMapping has an unknown slot name (HEL-892)
+PATCH /outputs/:id should 404 an empty-body (no fields to update) PATCH from a non-owner grantee, not a 200 no-op (evaluation-1.md suggestion)
+PATCH /outputs/:id should HEL-1389 guard: an omitted key is kept, an explicit null is stored as null, fieldMapping is replaced whole
+PATCH /outputs/:id should let the owner rename the Output, but 404 for a non-owner grantee (owner-only RLS)
+PATCH /outputs/:id should shallow-merge a config patch: named keys replace, absent keys are kept (HEL-877/HEL-1313)
+PATCH /pipelines/:id should return 404 for a cross-user caller
+PATCH /pipelines/:id should update the name for the owner
+POST /api/data-sources (image URL ingestion, HEL-216) should return 201 with sourceUrl set for a reachable image URL
+POST /api/data-sources (image URL ingestion, HEL-216) should return 502 and never echo the upstream body for a loopback URL (SSRF guard)
+POST /api/data-sources (image URL ingestion, HEL-216) should return 502 for a non-http(s) scheme
+POST /api/data-sources (image URL ingestion, HEL-216) should return 502 for the GCP metadata address (169.254.169.254)
+POST /api/data-sources (image URL ingestion, HEL-216) should return 502 when the URL cannot be fetched
+POST /api/data-sources (image upload, HEL-216) should return 201 and register a DataType for a valid PNG upload
+POST /api/data-sources (image upload, HEL-216) should return 201 for a valid JPEG upload
+POST /api/data-sources (image upload, HEL-216) should return 400 for a truncated-but-header-valid PNG (ImageIO.read throws rather than returning null)
+POST /api/data-sources (image upload, HEL-216) should return 400 for an unsupported extension
+POST /api/data-sources (image upload, HEL-216) should return 400 for unreadable/corrupt image bytes
+POST /api/data-sources (image upload, HEL-216) should return 400 when name is missing
+POST /api/data-sources (pdf URL ingestion, HEL-214) should return 201 with sourceUrl set for a reachable .pdf URL
+POST /api/data-sources (pdf URL ingestion, HEL-214) should return 502 and never echo the upstream body for a loopback URL (SSRF guard)
+POST /api/data-sources (pdf URL ingestion, HEL-214) should return 502 when the URL cannot be fetched
+POST /api/data-sources (pdf upload, HEL-214) should return 201 and register a DataType for a valid .pdf upload
+POST /api/data-sources (pdf upload, HEL-214) should return 400 for a corrupt PDF
+POST /api/data-sources (pdf upload, HEL-214) should return 400 for a password-protected PDF
+POST /api/data-sources (pdf upload, HEL-214) should return 400 for an unsupported extension
+POST /api/data-sources (pdf upload, HEL-214) should return 400 when name is missing
+POST /api/data-sources (static) should return 201 and register a DataType for a valid static payload
+POST /api/data-sources (static) should return 400 when name is missing
+POST /api/data-sources (static) should return 400 when row count exceeds 500
+POST /api/data-sources (text URL ingestion, HEL-215) should return 201 with sourceUrl set for a reachable .txt URL
+POST /api/data-sources (text URL ingestion, HEL-215) should return 502 and never echo the upstream body for a loopback URL (SSRF guard)
+POST /api/data-sources (text URL ingestion, HEL-215) should return 502 for a non-http(s) scheme
+POST /api/data-sources (text URL ingestion, HEL-215) should return 502 for the GCP metadata address (169.254.169.254)
+POST /api/data-sources (text URL ingestion, HEL-215) should return 502 when the URL cannot be fetched
+POST /api/data-sources (text upload, HEL-215) should return 201 and register a DataType for a valid .txt upload
+POST /api/data-sources (text upload, HEL-215) should return 201 for a valid .md upload
+POST /api/data-sources (text upload, HEL-215) should return 400 for an unsupported extension
+POST /api/data-sources (text upload, HEL-215) should return 400 when name is missing
+POST /api/data-sources should return 201 and register a DataType for a valid CSV upload
+POST /api/data-sources should return 201 for a CSV upload with an explicit type=csv part
+POST /api/data-sources should return 400 for non-UTF-8 file content
+POST /api/data-sources should return 400 when file part is missing
+POST /api/data-sources should return 400 when name field is missing
+POST /api/data-sources should return 413 when file exceeds the size limit
+POST /api/data-sources with fieldOverrides should apply a string field-type override (with a displayName) to inferred fields
+POST /api/data-sources with fieldOverrides should reject a non-string CSV field-type override, naming the cast step, and create no source
+POST /api/data-sources/:id/refresh (static) should return 200 and update the linked DataType fields
+POST /api/data-sources/:id/refresh (static) should return 400 when row count exceeds 500 on refresh
+POST /api/data-sources/:id/refresh should return 200 and update the linked DataType schema
+POST /api/data-sources/:id/refresh should return 404 for an unknown source id
+POST /api/data-sources/:id/rows should append rows, preserving existing rows, with 0-based increasing seq
+POST /api/data-sources/:id/rows should recompute inferred_schema after an append that changes a column's observed runtime type
+POST /api/data-sources/:id/rows should reject a non-dataset (csv) source with a 4xx client error, unchanged source
+POST /api/data-sources/:id/rows should reject a request exceeding the row-count limit with 400
+POST /api/data-sources/:id/rows should reject a wrong-typed value via the shared DatasetRowValidator, with no partial insert
+POST /api/data-sources/:id/rows should reject an empty rows array with 400 and no mutation
+POST /api/data-sources/:id/rows should return 404 for a nonexistent source id
+POST /api/data-sources/:id/rows should return 404 for a source owned by another user, identical in shape to the DELETE 404
+POST /api/data-sources/:id/rows should the response row's updatedAt matches the value actually stored in dataset_rows, and the source-level updatedAt
+POST /api/data-sources/infer should return 200 with inferred schema fields for a valid CSV file
+POST /api/data-sources/infer should return 400 when file field is missing
+POST /api/sources (bare-url retirement at the wire boundary, HEL-828) should reject a bare-url rest_api create with 400 naming connectorId
+POST /api/sources with fieldOverrides should apply display name overrides to the committed DataType
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should create: return 400 with the guard message for a SELECT ... INTO
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should create: return 400 with the guard message for a comment-hidden stacked statement
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should create: return 400 with the guard message for a stacked query
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should infer: return 400 with the guard message for a SELECT ... INTO
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should infer: return 400 with the guard message for a comment-hidden stacked statement
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should infer: return 400 with the guard message for a stacked query
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should test: return 400 with the guard message for a SELECT ... INTO
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should test: return 400 with the guard message for a comment-hidden stacked statement
+POST /api/sources, /api/sources/infer and /api/sources/test with a guard-rejected SQL query (HEL-547) should test: return 400 with the guard message for a stacked query
+POST /api/sources/infer should carry pagingNotice for an unconfigured response whose body looks paged, and omit it otherwise
+POST /api/sources/infer should carry pagingNotice on the connectorId path for an unconfigured paged body, and key the response to fields only when pagination is set
+POST /api/sources/infer should omit pagingNotice when the request configures pagination, and reject a malformed pagination with 400
+POST /api/sources/infer should return 200 with inferred schema fields when fetch succeeds
+POST /api/sources/infer should return 502 when the connector fetch fails
+POST /api/sources/test should accept the same nested-SQL / flat-REST request-body shapes /api/sources/infer already accepts
+POST /api/sources/test should never echo the config or its credentials in the response, for either REST outcome
+POST /api/sources/test should never echo the config or its credentials in the response, for either SQL outcome
+POST /api/sources/test should return 200 with ok=false for a REST target responding with a non-2xx status
+POST /api/sources/test should return 200 with ok=true and no 'error' key on the wire for a successful SQL connection
+POST /api/sources/test should return 200 with ok=true for a REST target responding 2xx with a non-JSON body
+POST /api/sources/test should return 200 with the curated 'SQL connection failed' message (not raw driver text) for an unreachable host
+POST /api/sources/test should return 400 and never invoke the connector when the REST auth payload is structurally invalid
+POST /api/sources/test should return 400 and never invoke the connector when the SQL query contains DDL/DML
+POST /pipelines should accept a sourceDataSourceId the caller owns and create the pipeline
+POST /pipelines should reject a blank name with 400 and the curated message, creating nothing (HEL-1480)
+POST /pipelines should reject a legacy scalar sourceDataSourceId body with 400 (no roots key at all)
+POST /pipelines should reject a root with a blank sourceId with 400
+POST /pipelines should reject a sourceDataSourceId the caller does not own with 404 (not 400)
+POST /pipelines should reject an empty roots array with 400
+POST /pipelines/:id/outputs (multi-root ambiguity, evaluation-1.md cycle 2, Priority 2 Site A) should 400, naming the root count, when a create names NEITHER nodeStepId NOR rootId on a two-root pipeline
+POST /pipelines/:id/outputs (multi-root ambiguity, evaluation-1.md cycle 2, Priority 2 Site A) should lands on the NAMED root (not root 0) when rootId is given explicitly on a two-root pipeline
+POST /pipelines/:id/outputs should 200 a PATCH of another key on an insight whose reads dangle after the sibling was deleted; a rollback is never refused (HEL-1740)
+POST /pipelines/:id/outputs should 200/201 a create whose fieldMapping uses only valid slots for the kind (HEL-892)
+POST /pipelines/:id/outputs should 400 a create with an unknown fieldMapping slot name, naming the valid slots (HEL-892)
+POST /pipelines/:id/outputs should 400 a markdown PATCH carrying fieldMapping.content, saying markdown has no fieldMapping slots, and writes nothing (HEL-1139)
+POST /pipelines/:id/outputs should 400 a markdown create carrying fieldMapping.content, saying markdown has no fieldMapping slots (HEL-1139)
+POST /pipelines/:id/outputs should 400 a table create carrying a fieldMapping key gets the same kind-parametrised slotless message (HEL-1139)
+POST /pipelines/:id/outputs should 400 an insight create naming the offending key (HEL-1740)
+POST /pipelines/:id/outputs should 400 an insight reading another pipeline's Output, an unknown id, another insight, or itself; 200 for a same-pipeline sibling (HEL-1740)
+POST /pipelines/:id/outputs should 400s a create naming BOTH nodeStepId and rootId (mutually exclusive, task 5.8a)
+POST /pipelines/:id/outputs should 400s a rootId that belongs to a DIFFERENT pipeline, naming it (task 5.8a)
+POST /pipelines/:id/outputs should 404 an unrelated authenticated caller with no pipeline grant
+POST /pipelines/:id/outputs should creates a root-bound Output on a caller-named SECOND root, not silently on the first (task 5.8a)
+POST /pipelines/:id/outputs should let an editor grantee create an Output (200/201)
+POST /pipelines/:id/outputs should let the owner create a minimal insight Output and store its config as {} (HEL-1740)
+POST /pipelines/:id/outputs should let the owner create an Output (200/201)
+POST /pipelines/:id/outputs should returns the config the request body carried, not an empty object (HEL-946)
+POST /pipelines/:id/preview (multi-root, evaluation-1.md cycle 2, Priority 2 Site B) should returns the SECOND root's rows for an Output bound to root 1, not root 0's (all-Outputs arm)
+POST /pipelines/:id/preview (multi-root, evaluation-1.md cycle 2, Priority 2 Site B) should returns the SECOND root's rows for an Output bound to root 1, not root 0's (single-Output arm)
+POST /pipelines/:id/preview (outputId ABSENT — all-Outputs arm, HEL-906 cycle 10) should 200 for the owner and the editor grantee, 404 for an unrelated caller, with EVERY Output's preview rows in the same envelope shape
+POST /pipelines/:id/preview (outputId ABSENT — all-Outputs arm, HEL-906 cycle 10) should 200 with an empty outputs array for a pipeline with no Outputs
+POST /pipelines/:id/preview (outputId ABSENT — all-Outputs arm, HEL-906 cycle 10) should does not mutate the pipeline's last_run_status/last_run_at (HTTP-level, real DB round-trip) -- the risk explicitly named for the all-Outputs path, where more work happens per call
+POST /pipelines/:id/preview?outputId= (single-Output arm) should 200 for the owner and the editor grantee (per-Output dry run), 404 for an unrelated caller
+POST /pipelines/:id/preview?outputId= (single-Output arm) should 404 for an outputId that does not exist
+POST /pipelines/:id/preview?outputId= (single-Output arm) should does not mutate the pipeline's last_run_status/last_run_at (HTTP-level, real DB round-trip)
+POST /pipelines/:id/roots should 404 for a pipeline the caller does not own
+POST /pipelines/:id/roots should append a second root and return its summary (R6)
+POST /pipelines/:id/roots should append an inline dataset-source root using the canonical type literal
+POST /pipelines/:id/roots should append an inline static-source root (R6's OTHER branch, task 7.1a)
+POST /pipelines/:id/roots should reject a blank sourceId with 400 and perform no ownership lookup (R8)
+POST /pipelines/:id/roots should reject an inline csv root (deliberately unsupported, mirrors PipelineProposalService's own gap)
+POST /pipelines/:id/roots should reject an inline root naming neither sourceId nor type
+POST /pipelines/:id/roots should reject an inline root with BOTH sourceId and type (R6/D1 mutual exclusivity)
+POST /pipelines/:id/roots should reject an unowned/nonexistent sourceId with 404 (R8)
+POST /pipelines/:id/run should return 404 for a cross-user caller
+POST /pipelines/analyze-proposal should canonicalizes a non-canonical legacy column type (double/long/date) in an inline static source's schema (HEL-906 cycle 4)
+POST /pipelines/analyze-proposal should excludes a proposal step definition carrying enabled: false
+POST /pipelines/analyze-proposal should grounds a rejoin-node Output's fieldMapping against both incoming lanes, not the parent lane alone
+POST /pipelines/analyze-proposal should reject a proposal step whose type is not a registered PipelineStepKind with 400, never a 500 (evaluation-1.md CR1)
+POST /pipelines/analyze-proposal should reject a structurally invalid proposal (missing a required top-level field) with 400 (3.8)
+POST /pipelines/analyze-proposal should reject an inline csv source with 400 and a clear message (3.6)
+POST /pipelines/analyze-proposal should reject an inline sql source with a DDL/DML query with 400, never invoking the connector (3.5)
+POST /pipelines/analyze-proposal should reject an inline static source that carries no config with 400 and the curated message (HEL-1480)
+POST /pipelines/analyze-proposal should reports a proposed Output's fieldMapping as invalid at its target tail node even though the field is present at the trunk
+POST /pipelines/analyze-proposal should reports a proposed Output's fieldMapping as invalid when it maps a field from a sibling lane never rejoined
+POST /pipelines/analyze-proposal should resolve via the existing-source branch when both sourceId and an inline type/config are present (3.12)
+POST /pipelines/analyze-proposal should return 400 (not 500) when an inline sql source's type is recognized but its config is entirely absent (3.10)
+POST /pipelines/analyze-proposal should return 404 for a sourceId owned by a different user, leaking no schema (3.9)
+POST /pipelines/analyze-proposal should return the inferred schema for an inline sql source whose query is a SELECT (3.4)
+POST /pipelines/analyze-proposal should return the projected schema for a proposal referencing an existing, accessible sourceId, creating nothing (3.2)
+POST /pipelines/analyze-proposal should return the schema derived from an inline static source's declared columns, with no connector call (3.3)
+POST /pipelines/analyze-proposal should surface a per-step validationError (not a 500) for a step with an invalid config (3.7)
+POST /pipelines/analyze-proposal should surface a validationError for a proposal cast step with a list-shaped casts config that CastConfig.decode reduces to Map.empty (AC7)
+PUT /api/data-sources/:id/rows should accept an empty rows array and clear the source
+PUT /api/data-sources/:id/rows should reject a mid-batch invalid row, leaving the prior set byte-for-byte intact
+PUT /api/data-sources/:id/rows should reject a non-dataset (csv) source with a 4xx client error
+PUT /api/data-sources/:id/rows should reject a replacement exceeding the row-count limit, leaving the source unchanged
+PUT /api/data-sources/:id/rows should return 404 for a source owned by another user, identical in shape to the DELETE 404
+PUT /api/data-sources/:id/rows should swap the full row set atomically
+PUT /api/data-sources/:id/rows should the response row's updatedAt matches the value actually stored in dataset_rows, and the source-level updatedAt
+Pipeline step CRUD should DELETE /pipeline-steps/:id returns 404 for a cross-user caller and leaves the row
+Pipeline step CRUD should GET /pipelines/:id/steps returns 404 for a cross-user caller
+Pipeline step CRUD should PATCH /pipeline-steps/:id returns 404 for a cross-user caller
+Pipeline step CRUD should POST /pipelines/:id/steps returns 404 for a cross-user caller
+PipelineRun routes (composed) should GET /pipelines/:id/run-events only delivers events for the subscribed pipeline, not another pipeline sharing the registry
+PipelineRun routes (composed) should GET /pipelines/:id/run-events returns 404 for unknown pipeline
+PipelineRun routes (composed) should GET /pipelines/:id/run-events returns a generic 500 without leaking the exception message on guard failure
+PipelineRun routes (composed) should GET /pipelines/:id/run-events returns text/event-stream for a viewer grantee (non-owner)
+PipelineRun routes (composed) should GET /pipelines/:id/run-events returns text/event-stream for existing pipeline
+PipelineRun routes (composed) should GET /pipelines/:id/run-history returns 200 with empty list when no runs
+PipelineRun routes (composed) should GET /pipelines/:id/run-history returns 200 with run records
+PipelineRun routes (composed) should GET /pipelines/:id/run-history returns 404 for unknown pipeline
+PipelineRun routes (composed) should GET /pipelines/:id/runs/:runId returns 200 with queued status
+PipelineRun routes (composed) should GET /pipelines/:id/runs/:runId returns 200 with rows when succeeded
+PipelineRun routes (composed) should GET /pipelines/:id/runs/:runId returns 404 for unknown runId
+PipelineRun routes (composed) should GET /pipelines/:id/runs/latest is not shadowed by the runs/:runId wildcard route
+PipelineRun routes (composed) should GET /pipelines/:id/runs/latest returns 200 for a viewer grantee (non-owner)
+PipelineRun routes (composed) should GET /pipelines/:id/runs/latest returns 200 with the most recent run's summary
+PipelineRun routes (composed) should GET /pipelines/:id/runs/latest returns 404 for a caller with no grant on the pipeline (existence not leaked)
+PipelineRun routes (composed) should GET /pipelines/:id/runs/latest returns 404 for a never-run pipeline
+PipelineRun routes (composed) should GET /pipelines/:id/runs/latest returns 404 for unknown pipeline
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview excludes a disabled step from the executed prefix
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview only applies steps up to and including the target step
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview returns 200 with preview rows for a healthy rest_api source
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview returns 404 for unknown pipeline
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview returns 404 for unknown step
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview returns 422 when the target step is disabled
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview returns first 10 rows for a valid step
+PipelineRun routes (composed) should GET /pipelines/:id/steps/:stepId/preview returns per-step row counts keyed by step id
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry) stores rows in node_snapshots after success
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, failure via bad join step) inserts a pipeline_runs row with a step-attributed errorLog
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, failure) invokes no alert evaluation and creates no events
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, second run) overwrites previous snapshot
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, success) inserts a pipeline_runs row with status succeeded
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, success) invokes evaluation and fires a breaching rule
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, success) persists per-step row counts on the run row and the pipeline
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, success) skips alert evaluation for an Output with no matching NodeOutcome, rather than falling back to another node's rows
+PipelineRun routes (composed) should POST /pipelines/:id/run (non-dry, success) still succeeds and records the run as succeeded when evaluation fails
+PipelineRun routes (composed) should POST /pipelines/:id/run (second run over an ImageSource) replaces the prior binary_refs snapshot
+PipelineRun routes (composed) should POST /pipelines/:id/run failure and ?dry=true leave per-step row counts NULL on both tables
+PipelineRun routes (composed) should POST /pipelines/:id/run failure sets last_run_status to failed and returns 422 naming the failing step
+PipelineRun routes (composed) should POST /pipelines/:id/run failure via unsupported stringops operation names the step id, kind, and reason
+PipelineRun routes (composed) should POST /pipelines/:id/run over a DatasetSource (no binary-ref fields) writes no binary_refs rows
+PipelineRun routes (composed) should POST /pipelines/:id/run over an ImageSource populates binary_refs
+PipelineRun routes (composed) should POST /pipelines/:id/run publishes a node-progress event carrying a TAIL's own nodeId and row count over SSE
+PipelineRun routes (composed) should POST /pipelines/:id/run publishes queued -> running -> failed via SSE naming the failing step
+PipelineRun routes (composed) should POST /pipelines/:id/run publishes queued -> running -> succeeded via SSE
+PipelineRun routes (composed) should POST /pipelines/:id/run returns 200 with inline rows for a static pipeline
+PipelineRun routes (composed) should POST /pipelines/:id/run returns 200 with populated rows for a healthy rest_api source
+PipelineRun routes (composed) should POST /pipelines/:id/run returns 200 with populated rows for a healthy sql source
+PipelineRun routes (composed) should POST /pipelines/:id/run returns 404 for unknown pipeline
+PipelineRun routes (composed) should POST /pipelines/:id/run returns 422 when the rest_api source is unreachable
+PipelineRun routes (composed) should POST /pipelines/:id/run returns 422 when the sql connection fails
+PipelineRun routes (composed) should POST /pipelines/:id/run returns per-step row counts keyed by step id in the wire response
+PipelineRun routes (composed) should POST /pipelines/:id/run updates last_run_status to succeeded and writes node_snapshots rows
+PipelineRun routes (composed) should POST /pipelines/:id/run?dry=true does NOT write to node_snapshots
+PipelineRun routes (composed) should POST /pipelines/:id/run?dry=true inserts a dry_run row in the repository
+PipelineRun routes (composed) should POST /pipelines/:id/run?dry=true returns rows without updating last_run_status
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should PATCH rejects a lane stepId naming a nonexistent step, naming it (CR5a, updateStep arm)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should PATCH rejects an invalid aggregation config with 422 and accepts a valid percentile (HEL-1310)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should PATCH rejects an invalid fillnull/window/pivot enum value with 422 and leaves the stored config unchanged (HEL-1416)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should POST accepts a lane stepId naming a valid sibling-lane node in THIS pipeline (201) (CR5a)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should POST accepts median, count_distinct and percentile with p, and rejects invalid aggregations with 422 (HEL-1310)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should POST rejects a lane stepId belonging to ANOTHER user's pipeline, naming it (CR5a)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should POST rejects a lane stepId naming the new step's own ancestor, 400 naming the cycle (CR5a)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should POST rejects a lane stepId that does not exist, naming it (CR5a)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should POST rejects clearly invalid fillnull/window/pivot enum values with 422 and creates nothing (HEL-1416)
+PipelineStepRoutes -- lane-kind secondaryInput write-time validation (evaluation-1.md CR5) should POST still accepts incomplete fillnull/window/pivot drafts (HEL-1416, HEL-814 D2)
+PipelineStepRoutes should DELETE on a branch point reports the removed-tail-step splice count (HEL-906 task 3.2)
+PipelineStepRoutes should DELETE removes a step and returns 200 with a splice-on-delete report
+PipelineStepRoutes should DELETE returns 404 for unknown id
+PipelineStepRoutes should GET /pipelines/:id/steps carries each step's rootId on the wire (HEL-913 7.6a)
+PipelineStepRoutes should GET /pipelines/:id/steps now FAILS to decode a legacy list-shaped stored casts config, instead of returning an empty cast map (HEL-814 D1, narrowing HEL-860 AC3)
+PipelineStepRoutes should GET /pipelines/:id/steps returns empty list for new pipeline
+PipelineStepRoutes should GET /pipelines/:id/steps still returns 200 for a stored cast row that OMITS casts entirely (absence stays tolerant)
+PipelineStepRoutes should GET returns 404 for unknown pipeline id
+PipelineStepRoutes should GET returns steps in trunk order (structural order, not a raw position sort)
+PipelineStepRoutes should PATCH /pipeline-steps/:id returns 422 for a mistyped config and leaves the stored config unchanged (4.5)
+PipelineStepRoutes should PATCH /pipeline-steps/:id returns 422 when updating a compute step to an unparseable expression, leaving it unchanged
+PipelineStepRoutes should PATCH config only leaves enabled unchanged
+PipelineStepRoutes should PATCH enabled toggles and round-trips across a re-GET
+PipelineStepRoutes should PATCH join step config to an empty secondaryInput stays allowed (200)
+PipelineStepRoutes should PATCH join step config to cross-user right-source returns 404 and leaves config unchanged
+PipelineStepRoutes should PATCH lookup step config to an empty secondaryInput stays allowed (200)
+PipelineStepRoutes should PATCH lookup step config to cross-user reference-source returns 404 and leaves config unchanged
+PipelineStepRoutes should PATCH returns 404 for unknown id
+PipelineStepRoutes should PATCH union step config to an empty secondaryInput stays allowed (200)
+PipelineStepRoutes should PATCH union step config to cross-user other-source returns 404 and leaves config unchanged
+PipelineStepRoutes should PATCH updates a rename step's config and returns 200
+PipelineStepRoutes should PATCH with cross-type discriminator returns 400 (cross-type lock)
+PipelineStepRoutes should POST /pipeline-steps/:id/duplicate clones the step directly after the original
+PipelineStepRoutes should POST /pipeline-steps/:id/duplicate on a disabled step yields a disabled clone
+PipelineStepRoutes should POST /pipeline-steps/:id/duplicate on a migrated (parent-chained) pipeline WITH a tail-bearing anchor splices the clone directly after the original, before the pre-existing tail (HEL-904 cycle-8, round-5 skeptic Finding 1)
+PipelineStepRoutes should POST /pipeline-steps/:id/duplicate on a migrated (parent-chained) pipeline splices the clone directly after the original, and the response position matches the persisted row
+PipelineStepRoutes should POST /pipeline-steps/:id/duplicate preserves the original's config
+PipelineStepRoutes should POST /pipeline-steps/:id/duplicate returns 403 for a viewer grantee
+PipelineStepRoutes should POST /pipeline-steps/:id/duplicate returns 404 for an unknown step id
+PipelineStepRoutes should POST /pipelines/:id/steps creates a step and returns 201
+PipelineStepRoutes should POST /pipelines/:id/steps rejects a rootId naming another pipeline's root with 422
+PipelineStepRoutes should POST /pipelines/:id/steps rejects both parentStepId and rootId with 400
+PipelineStepRoutes should POST /pipelines/:id/steps rejects neither parentStepId nor rootId with 400 once the pipeline has more than one root
+PipelineStepRoutes should POST /pipelines/:id/steps returns 422 for a casts object with non-string values and creates no step (4.2)
+PipelineStepRoutes should POST /pipelines/:id/steps returns 422 for a list-shaped casts config and creates no step (4.1)
+PipelineStepRoutes should POST /pipelines/:id/steps returns 422 for a list-shaped renames config and creates no step (4.3)
+PipelineStepRoutes should POST /pipelines/:id/steps returns 422 for an unparseable compute expression and creates no step
+PipelineStepRoutes should POST /pipelines/:id/steps still accepts a correctly-shaped cast config, storing the supplied mapping, and still accepts {} (4.4)
+PipelineStepRoutes should POST /pipelines/:id/steps still accepts a legacy bare-identifier compute expression
+PipelineStepRoutes should POST /pipelines/:id/steps with an explicit position on a migrated (parent-chained) pipeline splices in at the requested slot, and the response position matches the persisted row
+PipelineStepRoutes should POST /pipelines/:id/steps with rootId attaches the new step to THAT root, not the other one
+PipelineStepRoutes should POST returns 400 for invalid type discriminator
+PipelineStepRoutes should POST returns 404 for unknown pipeline id
+PipelineStepRoutes should POST with a parentStepId not belonging to this pipeline returns 422, persisting nothing
+PipelineStepRoutes should POST with an explicit parentStepId splices the new step in directly after the anchor (HEL-906 task 3.2)
+PipelineStepRoutes should POST with attachAsTail: true on a LEAF anchor (no existing children) still attaches at position >= 1, not the trunk (evaluation-1 cycle-2 CR1)
+PipelineStepRoutes should POST with enabled: false creates a disabled step
+PipelineStepRoutes should POST with join type and a legacy flat rightDataSourceId config returns 422, creating nothing
+PipelineStepRoutes should POST with join type and cross-user right-source returns 404
+PipelineStepRoutes should POST with join type and own right-source returns 201
+PipelineStepRoutes should POST with join type and the picker's exact empty-default config succeeds (201), right source unset
+PipelineStepRoutes should POST with lookup type and a legacy flat referenceDataSourceId config returns 422, creating nothing
+PipelineStepRoutes should POST with lookup type and cross-user reference-source returns 404
+PipelineStepRoutes should POST with lookup type and own reference-source returns 201
+PipelineStepRoutes should POST with lookup type and the picker's exact empty-default config succeeds (201), reference source unset
+PipelineStepRoutes should POST with negative position returns 422 and persists nothing
+PipelineStepRoutes should POST with position equal to the current step count behaves like append
+PipelineStepRoutes should POST with position greater than the current step count returns 422 and persists nothing
+PipelineStepRoutes should POST with position heals pre-existing position gaps into a contiguous order
+PipelineStepRoutes should POST with position in the middle shifts only later steps down
+PipelineStepRoutes should POST with position: 0 inserts before all existing steps and shifts them down
+PipelineStepRoutes should POST with type 'aggregate' is accepted (regression: AllowedOps drift)
+PipelineStepRoutes should POST with type 'chunkbytokencount' is accepted
+PipelineStepRoutes should POST with type 'extractheadings' is accepted
+PipelineStepRoutes should POST with type 'select' returns 201 with typed SelectStepResponse
+PipelineStepRoutes should POST with type 'splittext' is accepted
+PipelineStepRoutes should POST with union type and a legacy flat otherDataSourceId config returns 422, creating nothing
+PipelineStepRoutes should POST with union type and cross-user other-source returns 404
+PipelineStepRoutes should POST with union type and own other-source returns 201
+PipelineStepRoutes should POST with union type and the picker's exact empty-default config succeeds (201), other source unset
+PipelineStepRoutes should POST without an explicit position extends the trunk (sibling-scoped position 0, not a whole-pipeline increment)
+PipelineStepRoutes should POST without enabled creates an enabled step
+PipelineStepRoutes should PUT /pipelines/:id/steps/order failed reorder (422) leaves positions unchanged
+PipelineStepRoutes should PUT /pipelines/:id/steps/order rejects a request containing a tail id, naming it, and touches nothing
+PipelineStepRoutes should PUT /pipelines/:id/steps/order reorders a genuine trunk, relinking parentStepId end to end
+PipelineStepRoutes should PUT /pipelines/:id/steps/order reorders a two-root pipeline end to end, applying each root's order within that root
+PipelineStepRoutes should PUT /pipelines/:id/steps/order reorders the trunk-only subset of a tail-bearing pipeline, leaving the tail attached to its own node
+PipelineStepRoutes should PUT /pipelines/:id/steps/order returns 403 for a viewer grantee
+PipelineStepRoutes should PUT /pipelines/:id/steps/order returns 404 for unknown pipeline id
+PipelineStepRoutes should PUT /pipelines/:id/steps/order returns 422 when stepIds contains an unknown id
+PipelineStepRoutes should PUT /pipelines/:id/steps/order returns 422 when stepIds omits an existing step
+PipelineStepRoutes should PUT /pipelines/:id/steps/order returns 422 when stepIds repeats an id
+PipelineStepRoutes should addStep x3 with no explicit position builds a genuine trunk -- trunkOf returns all steps in order, and its lastOption is the same id the run-result node key and an Output binding would use
+concurrent appends (HEL-1077 regression, exercised after HEL-1078's repository additions) should both land with distinct, increasing seq when issued truly concurrently
+data-source list nullability (HEL-1424) should keep an image source's fields at nullable false (unchanged)
+data-source list nullability (HEL-1424) should read a legacy stored CSV field without nullability as nullable true
+data-source list nullability (HEL-1424) should report an all-blank CSV column as nullable on create and on a later list read
+pipelineAnalyzeProposalResponseFormat output should validate cleanly against schemas/pipelines/pipeline-analyze-proposal-response.schema.json (3.11)
+pipelineAnalyzeResponseFormat output (HEL-462 sourceSchemaDrift) should omit sourceSchemaDrift entirely from the serialized JSON when None
+pipelineAnalyzeResponseFormat output (HEL-462 sourceSchemaDrift) should validate cleanly against schemas/pipelines/pipeline-analyze-response.schema.json when sourceSchemaDrift is populated
+safe_numeric / safe_timestamptz (V111, HEL-1027 task 1.1) should safe_numeric parses every well-formed numeric shape and returns NULL for a malformed one
+safe_numeric / safe_timestamptz (V111, HEL-1027 task 1.1) should safe_timestamptz parses every recognized format and returns NULL (never throws) for a malformed OR calendar-invalid shape

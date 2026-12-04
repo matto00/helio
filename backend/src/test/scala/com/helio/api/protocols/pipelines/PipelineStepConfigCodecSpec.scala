@@ -267,7 +267,7 @@ class PipelineStepConfigCodecSpec extends AnyWordSpec with Matchers {
     // would already be gone before analyze or run could report it, making the
     // rejection unimplementable. Decode preserves the value verbatim; the
     // REJECTION is proven separately at analyze and run (see
-    // PipelineStepEnumCoercionSpec and PipelineAnalyzeRoutesSpec).
+    // PipelineStepEnumCoercionSpec and PipelineAnalyzeRoutesValidatorsSpec).
     "dedupe — an unknown keep value is preserved verbatim rather than coerced to first" in {
       PipelineStepConfigCodec.decode("dedupe", """{"keys":["id"],"keep":"bogus"}""").get shouldBe
         DedupeConfig(Vector("id"), "bogus")

@@ -76,8 +76,8 @@ trait PipelineCreateTransactionalSupport extends BeforeAndAfterAll { this: AnyWo
 
   // HEL-907 evaluator-final-2 non-blocking note 2: `PipelineCreateTransaction.validateStepCrossOwnerRefs`
   // is create_pipeline's own version of the sibling addStep
-  // path's cross-owner join/union/lookup ACL check (PipelineStepRoutesSpec.scala's six
-  // POST/PATCH tests) -- until now it had ZERO direct test coverage of its own, despite
+  // path's cross-owner join/union/lookup ACL check (the six POST/PATCH tests in
+  // PipelineStepRoutesJoinUnionLookupSpec.scala and PipelineStepRoutesReorderSpec.scala) -- until now it had ZERO direct test coverage of its own, despite
   // being the exact same security-relevant class of check (an unauthorized secondary
   // data-source reference smuggled into a join/union/lookup step's config).
   protected val otherOwnerId = UUID.randomUUID().toString

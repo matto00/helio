@@ -1,0 +1,11 @@
+diffs (empty = identical), base vs after
+-- affected full names:
+-- affected (name, outcome):
+-- full names:
+-- full (name, outcome):
+-- canceled marker lines:
+4f4ce8f58c02fc1d8a59d7f5e7ac7a40516d1da132fe592220733988d92f2000  base-full.outcomes.txt
+4f4ce8f58c02fc1d8a59d7f5e7ac7a40516d1da132fe592220733988d92f2000  after-full.outcomes.txt
+60f3cc3eb3720afcf616718f67b8d47e20c7c3532945e5cfcaff5d21cf5bef18  base-affected.outcomes.txt
+60f3cc3eb3720afcf616718f67b8d47e20c7c3532945e5cfcaff5d21cf5bef18  after-affected.outcomes.txt
+totals: base 11758 / after 11758 testcases; affected base 502 / after 502
