@@ -19,7 +19,7 @@ import scala.concurrent.{ExecutionContext, Future}
  *  (raw session tokens no longer accepted via `Authorization`, PAT tokens
  *  still are), and the CSRF header requirement. Exercised directly against
  *  the directives with stub repositories — no DB, no full `ApiRoutes` — the
- *  route-level round-trip is covered by `ApiRoutesSpec`/`ApiTokenAuthSpec`. */
+ *  route-level round-trip is covered by `ApiRoutesLoginOwnershipSpec`/`ApiTokenAuthSpec`. */
 class AuthDirectivesSpec extends AnyWordSpec with Matchers with HelioRouteTest with JsonProtocols {
 
   private val sessionToken   = "a-real-session-token"

@@ -1,0 +1,599 @@
+ACL enforcement on DashboardRoutes should allow owner to DELETE their own dashboard
+ACL enforcement on DashboardRoutes should allow owner to PATCH their own dashboard
+ACL enforcement on DashboardRoutes should return 404 when non-owner (no grant) attempts DELETE on dashboard (HEL-265 CS4)
+ACL enforcement on DashboardRoutes should return 404 when non-owner (no grant) attempts PATCH on dashboard (HEL-265 CS4)
+ACL enforcement on DashboardRoutes should return 404 when non-owner (no grant) attempts duplicate on dashboard (HEL-265 CS4)
+ACL enforcement on DashboardRoutes should return 404 when non-owner (no grant) attempts export on dashboard (HEL-265 CS4)
+ACL enforcement on DashboardRoutes should return 404 when non-owner attempts GET on dashboard panels
+ACL enforcement on PanelRoutes should allow owner to DELETE their own panel
+ACL enforcement on PanelRoutes should allow owner to PATCH their own panel
+ACL enforcement on PanelRoutes should return 404 when non-owner attempts DELETE on panel
+ACL enforcement on PanelRoutes should return 404 when non-owner attempts PATCH on panel
+ACL enforcement on PanelRoutes should return 404 when non-owner attempts duplicate on panel
+ApiRoutes should GET /api/sources/:id/preview returns 404 for unknown source
+ApiRoutes should GET /api/sources/:id/preview returns up to 10 rows
+ApiRoutes should PATCH /api/panels/:id stores heatmap and histogram chart types and rejects an unknown one (HEL-1311)
+ApiRoutes should PATCH a partial chart object ({chartType}) returns 200 (not 400) and changes only chartType (HEL-362 AC2)
+ApiRoutes should PATCH background only, without a chart key, preserves a chart panel's already-set chartType and every other chart sub-field (HEL-362 AC1)
+ApiRoutes should PATCH with an explicit null resets that field to PanelAppearance.Default (HEL-362)
+ApiRoutes should POST /api/sources creates DataSource with fetchError when fetch fails
+ApiRoutes should POST /api/sources creates DataSource with inferredSchema on successful fetch
+ApiRoutes should POST /api/sources rejects a bare-url rest_api config with 400 naming connectorId
+ApiRoutes should POST /api/sources/:id/refresh returns 404 for unknown source
+ApiRoutes should POST /api/sources/:id/refresh updates the source's inferredSchema
+ApiRoutes should a top-level {"appearance": null} PATCH is a no-op — stored appearance unchanged, not wiped to Default (HEL-362 5.7a)
+ApiRoutes should batch appearance update accepts a partial chart payload (HEL-362)
+ApiRoutes should batch appearance update preserves an omitted field (HEL-362)
+ApiRoutes should batch appearance update with a top-level null appearance is a no-op, not a wipe (HEL-362 5.7a)
+ApiRoutes should cascade delete panels when dashboard is deleted
+ApiRoutes should clear a metric panel's aggregation spec via explicit null and have the clear survive a real repository re-read (HEL-292)
+ApiRoutes should clear a metric panel's literal label/unit via explicit null and have the clear survive a real repository re-read (HEL-293)
+ApiRoutes should create a dashboard and return 201
+ApiRoutes should create a panel and return 201
+ApiRoutes should dashboard update endpoint applies layout changes
+ApiRoutes should dashboard update endpoint returns 400 when no fields provided
+ApiRoutes should default a missing dashboard name
+ApiRoutes should default a missing panel title
+ApiRoutes should delete a dashboard and return 204
+ApiRoutes should delete a panel and return 204
+ApiRoutes should duplicate a dashboard and return 201 with copied name, appearance, and panels
+ApiRoutes should duplicate a dashboard with no panels
+ApiRoutes should duplicate a panel and return 201 with copied title and appearance
+ApiRoutes should export -> import round trip of a dashboard with an Output-bound panel is identical (panels, layout, appearance)
+ApiRoutes should export a dashboard and return snapshot shape without IDs or meta
+ApiRoutes should export a dashboard with no panels returns empty panels array and empty layout
+ApiRoutes should import a snapshot and return 201 with new IDs, remapped layout, and DuplicateDashboardResponse
+ApiRoutes should import a snapshot whose panel entries omit the `id` field succeeds identically to one that includes it
+ApiRoutes should import assigns new IDs on each import
+ApiRoutes should increment copy counter on subsequent duplications
+ApiRoutes should leave the source dashboard unchanged after duplication
+ApiRoutes should leave the source panel unchanged after duplication
+ApiRoutes should panels updateBatch applies appearance updates to multiple panels
+ApiRoutes should panels updateBatch returns 400 for empty panels array
+ApiRoutes should panels updateBatch returns 404 for an unknown panel id
+ApiRoutes should persist dashboard data across repository reloads
+ApiRoutes should reject an over-length tag on dashboard create with a curated 400, not a raw DB-constraint 500
+ApiRoutes should reject appearance updates without appearance or layout payload
+ApiRoutes should reject import when layout references unknown snapshotId
+ApiRoutes should reject import with an unresolvable outputId, creating nothing
+ApiRoutes should reject import with empty dashboard name
+ApiRoutes should reject import with invalid panel type
+ApiRoutes should reject import with missing version field
+ApiRoutes should reject malformed dashboard create request with invalid JSON
+ApiRoutes should reject malformed dashboard create request with type mismatch
+ApiRoutes should reject malformed panel requests
+ApiRoutes should reject panel creation for a missing dashboard
+ApiRoutes should reject panel creation without dashboardId
+ApiRoutes should reject panel title update with blank title
+ApiRoutes should reject rename with blank name
+ApiRoutes should remap layout panel IDs when duplicating a dashboard
+ApiRoutes should rename a dashboard and return 200 with updated name
+ApiRoutes should return 404 when deleting a non-existent dashboard
+ApiRoutes should return 404 when deleting a non-existent panel
+ApiRoutes should return 404 when duplicating a non-existent dashboard
+ApiRoutes should return 404 when duplicating a non-existent panel
+ApiRoutes should return 404 when exporting a non-existent dashboard
+ApiRoutes should return 404 when renaming a non-existent dashboard
+ApiRoutes should return 404 when updating title of a non-existent panel
+ApiRoutes should return an empty dashboard collection by default
+ApiRoutes should return an empty data sources collection by default
+ApiRoutes should return dashboard and panel data after seeding
+ApiRoutes should return dashboards sorted by lastUpdated descending
+ApiRoutes should return health status
+ApiRoutes should return panels sorted by lastUpdated descending
+ApiRoutes should strip existing copy suffix before computing new copy title
+ApiRoutes should two sequential PATCHes (chart.chartType, then background) each preserve the other's change (HEL-362 AC3)
+ApiRoutes should update dashboard appearance and refresh lastUpdated
+ApiRoutes should update dashboard layout and refresh lastUpdated
+ApiRoutes should update panel appearance and clamp transparency
+ApiRoutes should update panel title and return 200 with updated title
+ApiRoutes should updateBatch with a title and a chart-less appearance keeps the stored chart and an omitted transparency (HEL-1615 guard)
+DELETE /api/dashboards/:id (cross-user, no grant) should return 404 — no existence leak (was: leaks via findById then service-layer guard)
+DELETE /api/dashboards/:id (owner) should return 204 for the owner
+DELETE /api/tokens/:id should return 404 for another user's token and leave it valid
+DashboardRepository.findAllVisiblePaged should include granted dashboards for grantee, with the grant's role
+DashboardRepository.findAllVisiblePaged should include owned dashboards, marked owner
+DashboardRepository.findAllVisiblePaged should not include ungranted dashboards for non-owner
+DashboardRepository.findById(id, callerOpt) should return None for anonymous caller without public-viewer grant
+DashboardRepository.findById(id, callerOpt) should return None for cross-user caller with no grant
+DashboardRepository.findById(id, callerOpt) should return Some for a grantee (editor)
+DashboardRepository.findById(id, callerOpt) should return Some for a grantee (viewer)
+DashboardRepository.findById(id, callerOpt) should return Some for anonymous caller when public-viewer grant exists
+DashboardRepository.findById(id, callerOpt) should return Some for the owner
+DashboardRepository.findByIdOwned should return None for cross-user caller even with a grant
+DashboardRepository.findByIdOwned should return Some for the owner
+DataSource ownership enforcement should DELETE /api/data-sources/:id returns 404 when caller does not own the source (HEL-265 CS3)
+DataSource ownership enforcement should GET /api/data-sources returns only sources owned by the authenticated user
+DataSource ownership enforcement should GET /api/data-sources/:id/preview returns 404 when caller does not own the source (HEL-265 CS3)
+DataSourceConfigCodec should decodeRest returns Left("legacy-unmigrated") for a legacy url-shaped blob (HEL-822 Decision 6)
+DataSourceConfigCodec should decodeRest returns Left("malformed: ...") for a bare-string queryParams (HEL-844 D2/3.5)
+DataSourceConfigCodec should decodeRest returns Left("malformed: ...") for a queryParams array entry missing 'name' (HEL-844 D2/3.5)
+DataSourceConfigCodec should decodeRest returns a Left("malformed: ...") for neither shape (HEL-822 Decision 6)
+DataSourceConfigCodec should decodes a legacy JSON-object-shaped queryParams (already-persisted rows, HEL-844 design.md D3)
+DataSourceConfigCodec should decodes a legacy JSON-object-shaped queryParams in KEY-SORTED order, not document order (HEL-844 design.md D2)
+DataSourceConfigCodec should round-trip CSV config
+DataSourceConfigCodec should round-trip REST config (connectorId-referencing)
+DataSourceConfigCodec should round-trip SQL config
+DataSourceConfigCodec should round-trip text config with a sourceUrl (URL ingestion)
+DataSourceConfigCodec should round-trip text config without a sourceUrl (upload)
+DataSourceConfigCodec should round-trips a QueryParams-array-shaped queryParams: array in -> array out -> same domain value
+DataSourceConfigCodec should tolerate the legacy `filePath` key on CSV configs (HEL-237)
+DataSourceResponse discriminated-union format should decode a CsvSourceUrlRequest JSON body (HEL-862 create-from-URL wire contract)
+DataSourceResponse discriminated-union format should emit `type: csv` and round-trip a CsvSourceResponse
+DataSourceResponse discriminated-union format should emit `type: csv` and round-trip a CsvSourceResponse carrying a sourceUrl (HEL-862)
+DataSourceResponse discriminated-union format should emit `type: dataset` (no config) and round-trip a StaticSourceResponse
+DataSourceResponse discriminated-union format should emit `type: rest_api` and round-trip a RestSourceResponse
+DataSourceResponse discriminated-union format should emit `type: sql` and round-trip a SqlSourceResponse
+DataSourceResponse discriminated-union format should emit `type: text` and round-trip a TextSourceResponse (HEL-215)
+DataSourceResponse discriminated-union format should reject deserialization when 'type' discriminator is missing
+DataSourceResponse discriminated-union format should still parses an incoming `type: static` payload as a StaticSourceResponse (HEL-1073 write-side alias)
+DataSourceResponse.fromDomain credential redaction should carry no auth/credential field on a REST source response
+DataSourceResponse.fromDomain credential redaction should leave empty SQL passwords untouched (no spurious redaction)
+DataSourceResponse.fromDomain credential redaction should redact SQL passwords (non-empty)
+DataSourceResponse.fromDomain serialized JSON never leaks raw secrets should never contain an auth/token/value key in a REST source's serialized JSON
+DataSourceResponse.fromDomain serialized JSON never leaks raw secrets should never contain the raw SQL password in the serialized JSON
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write exactly one data_source.refresh row on a successful rest refresh
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write exactly one data_source.refresh row on a successful sql refresh (end-to-end via HTTP)
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write exactly one data_source.refresh row on a successful static refresh (end-to-end via HTTP)
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write exactly one data_source.refresh row per successful refresh, for csv/text/pdf/image kinds
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write no data_source.refresh row for a failed CSV refresh (source file missing on disk; negative-assertion barrier per design.md Test plan)
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write no data_source.refresh row for a failed rest refresh (fetch fails; negative-assertion barrier per design.md Test plan)
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write no data_source.refresh row for a failed sql refresh (query fails; negative-assertion barrier per design.md Test plan)
+DataSourceService.refresh / SourceService.refresh audit instrumentation (HEL-840) should write no data_source.refresh row for a failed static refresh (payload exceeds the row cap; negative-assertion barrier per design.md Test plan)
+DatasetFieldDeclarationPayload.default wire idiom should reads a present default value as Some(Some(value))
+DatasetFieldDeclarationPayload.default wire idiom should reads an absent default key as outer None
+DatasetFieldDeclarationPayload.default wire idiom should reads an absent previousName as None
+DatasetFieldDeclarationPayload.default wire idiom should reads an absent required key as None (service defaults it to false)
+DatasetFieldDeclarationPayload.default wire idiom should reads an explicit JSON null default as Some(None)
+DatasetSchemaUpdateResponse should is a distinct type from the shipped DatasetSchemaResponse -- carries rowsMigrated, unlike GET's response
+Decision 1a: legacy flat second-source field is a hard, named error (evaluation-1.md CR4) should join: legacy rightDataSourceId present -> named StepConfigTypeMismatch (CR4a)
+Decision 1a: legacy flat second-source field is a hard, named error (evaluation-1.md CR4) should join: secondaryInput.kind = lane with no stepId -> named error (CR4c)
+Decision 1a: legacy flat second-source field is a hard, named error (evaluation-1.md CR4) should lookup: legacy referenceDataSourceId present -> named StepConfigTypeMismatch (CR4a)
+Decision 1a: legacy flat second-source field is a hard, named error (evaluation-1.md CR4) should lookup: secondaryInput.kind = source with no dataSourceId -> named error (CR4c, the source-kind mirror)
+Decision 1a: legacy flat second-source field is a hard, named error (evaluation-1.md CR4) should union: legacy field present ALONGSIDE a valid secondaryInput is STILL a hard error (CR4d, decodeStrict's legacy-check-first ordering)
+Decision 1a: legacy flat second-source field is a hard, named error (evaluation-1.md CR4) should union: legacy otherDataSourceId present -> named StepConfigTypeMismatch (CR4a)
+Decision 1a: legacy flat second-source field is a hard, named error (evaluation-1.md CR4) should union: unrecognised secondaryInput.kind -> named error (CR4b)
+Editor and viewer access should allow an editor to PATCH a panel on the shared dashboard
+Editor and viewer access should prevent a viewer from patching a panel
+Editor and viewer access should prevent an editor from deleting the dashboard
+Editor grant on dashboard should allow GET /api/dashboards/:id/panels
+Editor grant on dashboard should allow PATCH /api/dashboards/:id (update layout)
+Editor grant on dashboard should return 403 when editor (non-owner) attempts to delete (owner-only operation)
+Editor grant on dashboard should return 403 when editor (non-owner) attempts to duplicate (owner-only operation)
+GET /api/auth/google should redirect to Google consent URL
+GET /api/auth/google/callback audit instrumentation (HEL-840) should write exactly one auth.register row and exactly one auth.login row for a first-time Google signup
+GET /api/auth/google/callback audit instrumentation (HEL-840) should write no auth.register row for a returning Google login (negative-assertion barrier per design.md Test plan)
+GET /api/auth/google/callback happy path should a profile with no email falls back to google:<sub>@helio.invalid and stays free even with an allowlist configured
+GET /api/auth/google/callback happy path should assigns tier = owner on first-time creation when the email is on the allowlist
+GET /api/auth/google/callback happy path should does not assign owner to an allowlisted email Google reports unverified or without email_verified
+GET /api/auth/google/callback happy path should promotes a returning user to owner when their email is on the allowlist, and persists it
+GET /api/auth/google/callback happy path should renders a Google first sign-in colliding with an existing password account as the generic 500, creating no second row
+GET /api/auth/google/callback happy path should return 200 with AuthResponse for a new Google user
+GET /api/auth/google/callback happy path should return 200 with same user on second login (returning Google user)
+GET /api/auth/google/callback should return 400 when error is another value
+GET /api/auth/google/callback should return 400 when error=access_denied
+GET /api/auth/google/callback should return 400 when state is invalid (forged / never issued)
+GET /api/auth/google/callback should return 400 when state is missing
+GET /api/auth/google/callback should return 400 with the exact body on replay of an already-consumed state (tasks.md 4.5)
+GET /api/auth/google/callback should return 400 with the exact body when state has expired (tasks.md 4.4)
+GET /api/auth/google/callback token-exchange failure should return 502 when Google token exchange fails
+GET /api/auth/google/callback unexpected internal failure should return a generic 500 without leaking the exception message, and log the detail
+GET /api/auth/google/callback with MFA enabled (HEL-702) should return 200 {mfaRequired, challengeToken} with no Set-Cookie, instead of a session
+GET /api/auth/me should return 200 with user info for a valid token
+GET /api/auth/me should return 401 for an expired or unknown token
+GET /api/auth/me should return 401 when no session cookie is provided
+GET /api/auth/me should return user with preferences field
+GET /api/auth/me unexpected internal failure should return a generic 500 without leaking the exception message, and log the detail
+GET /api/auth/mfa should return enabled=true with a non-null verifiedAt and the remaining code count
+GET /api/auth/mfa should return the un-enrolled default for a user with no MFA row
+GET /api/dashboards pagination should apply default offset=0 and limit=200 when no params provided
+GET /api/dashboards pagination should clamp limit to 500 when limit=9999 is provided
+GET /api/dashboards pagination should return 400 for negative offset
+GET /api/dashboards/:id/export (cross-user, no grant) should return 404 — no existence leak
+GET /api/dashboards/:id/panels (cross-user, no grant) should return 404 (HEL-1002: the directive no longer distinguishes a foreign dashboard from an absent one)
+GET /api/dashboards/:id/panels (owner) should return 200 for the dashboard owner
+GET /api/dashboards/:id/panels — config payload by type should return a metric config (no divider fields) for a metric panel
+GET /api/dashboards/:id/panels — config payload by type should return dataAsOf = None for a text panel (no output binding to resolve)
+GET /api/panels/:id/query should return 404 -- the route itself was removed outright (HEL-904 task 4.1), not merely ACL-gated
+GET /api/pipelines/:id/runs/:runId should return a byte-identical 404 for foreign pipeline, absent pipeline, absent run, and a run of another pipeline
+GET /api/pipelines/:id/runs/:runId should still serve the run to the owner and to a pipeline grantee
+GET /api/tokens should be reachable with PAT auth itself
+GET /api/tokens should list only the caller's tokens and never expose the hash or raw token
+GET /dashboards/:dashboardId/panels/:panelId/distinct-values should reject a column that is Output-eligible but NOT configured as a control on this panel
+GET /dashboards/:dashboardId/panels/:panelId/distinct-values should return distinct values for a column that is one of the panel's own configured controls
+GET /dashboards/:dashboardId/panels/:panelId/filter-capabilities should report only the panel's own configured control columns, even when another Output column is independently eq/in-eligible
+GET /dashboards/:dashboardId/panels/:panelId/filter-capabilities should return an authorization error for a non-shared dashboard, identically to rows
+GET /dashboards/:dashboardId/panels/:panelId/output-meta should return an authorization error for a non-shared dashboard, identically to rows
+GET /dashboards/:dashboardId/panels/:panelId/output-meta should return kind/config/schema, and nothing else (no ownerId, HEL-1197), for a shared dashboard's output panel
+GET /dashboards/:dashboardId/panels/:panelId/rows should narrow the result via filter= on a column that IS one of the panel's own configured controls
+GET /dashboards/:dashboardId/panels/:panelId/rows should reject a filter= naming a column that is Output-eligible but NOT one of the panel's own configured controls
+GET /dashboards/:dashboardId/panels/:panelId/rows should reject a quick filter, which would match across non-control columns
+GET /dashboards/:dashboardId/panels/:panelId/rows should reject a sort on a column that is not one of the panel's control columns, and allow a control column
+GET /dashboards/:dashboardId/panels/:panelId/rows should return an authorization error for a non-shared dashboard
+GET /dashboards/:dashboardId/panels/:panelId/rows should return an empty rows result (not a 500) when the panel's Output/pipeline no longer resolves
+GET /dashboards/:dashboardId/panels/:panelId/rows should return not-found for a panelId that belongs to a DIFFERENT dashboard than the one in the URL
+GET /dashboards/:dashboardId/panels/:panelId/rows should return rows for a shared dashboard's output panel with no auth header
+GET /dashboards/:dashboardId/panels/:panelId/rows should write each row's keys and `columns` in the Output's schema order (HEL-1705)
+GET /dashboards/:id/panels should HEL-1197: omit ownerId from the anonymous panel list wire (raw JSON key absent)
+GET /dashboards/:id/panels should HEL-1216: an AUTHENTICATED non-owner Viewer grantee does NOT receive ownerId or meta.createdBy (superseding HEL-1197)
+GET /dashboards/:id/panels should reports orphaned: false for a control whose bound column is still eligible
+GET /dashboards/:id/panels should reports orphaned: false for a dropdown control whose real cardinality is low (real eq/in scan, not just schema/type)
+GET /dashboards/:id/panels should reports orphaned: true after the bound column is removed from the Output's schema
+GET /dashboards/:id/panels should reports orphaned: true after the bound column is retyped to no longer fit the control's kind
+GET /dashboards/:id/panels should return dataAsOf = None for a non-Output panel kind (unchanged pre-existing behaviour)
+GET /dashboards/:id/panels should return dataAsOf = None for an Output-backed placement whose pipeline has not run yet
+GET /dashboards/:id/panels should return dataAsOf = the bound pipeline's lastRunAt for an Output-backed placement
+MFA actions via PAT (HEL-483) should record MfaService.confirmEnrollment invoked by a PAT-authenticated caller with source=pat and the token's id
+MFA-gated login (design.md Decision 6) should write auth.login.challenged at the initial login, then auth.login (not a duplicate .challenged) on successful verify
+MFA-gated login (design.md Decision 6) should write auth.login.failed on an incorrect TOTP code at verify time
+Ownership enforcement should DELETE /api/dashboards/:id returns 404 when caller has no grant on the dashboard (HEL-265 CS4)
+Ownership enforcement should DELETE /api/panels/:id returns 404 (existence not leaked) when caller does not own the panel
+Ownership enforcement should GET /api/dashboards returns only the calling user's dashboards
+Ownership enforcement should GET /api/dashboards/:id/panels returns 404 (existence not leaked) when caller does not own the dashboard
+Ownership enforcement should PATCH /api/dashboards/:id returns 404 when caller has no grant on the dashboard (HEL-265 CS4)
+Ownership enforcement should PATCH /api/panels/:id returns 404 (existence not leaked) when caller does not own the panel
+Ownership enforcement should POST /api/panels/:id/duplicate returns 404 (existence not leaked) when caller does not own the source panel
+Ownership enforcement should POST /api/panels/:id/duplicate sets the calling user as owner of the new panel
+PAT authentication should authenticate an existing route and see exactly the owner's rows under real RLS
+PAT authentication should record last_used_at when a PAT authenticates
+PAT authentication should resolve a second user's PAT to that user's rows, never another's
+PAT authentication should return 401 for an expired PAT
+PAT authentication should return 401 for bearer values that are neither sessions nor known PATs
+PAT authentication should return 401 with the standard error shape for a revoked PAT
+PAT/session actor attribution (HEL-483) should leave a previously-recorded audit row's actor_token_id intact after the token is revoked
+PAT/session actor attribution (HEL-483) should record a session-cookie dashboard update with source=ui and null actor_token_id
+PAT/session actor attribution (HEL-483) should record the same dashboard update via a PAT bearer with source=pat and the resolving token's id
+PATCH /api/dashboards/:id (cross-user, no grant) should return 404 — no existence leak
+PATCH /api/dashboards/:id (owner) should return 200 for the owner
+PATCH /api/panels/:id updating content should update content on a markdown panel and return 200
+PATCH /api/panels/:id updating divider fields should leave divider config fields unchanged when not sent in PATCH
+PATCH /api/panels/:id updating divider fields should reject invalid divider orientation with 400
+PATCH /api/panels/:id updating divider fields should set divider config fields and return 200
+PATCH /api/panels/:id updating output binding should swap an output-kind panel's outputId and persist it (not just echo the request)
+PATCH /api/users/me/update should return 200 with updated preferences when updating accent color
+PATCH /api/users/me/update should return 200 with updated preferences when updating zoom level
+POST /api/auth/login should return 200 with token and user on successful login
+POST /api/auth/login should return 400 when fields are empty
+POST /api/auth/login should return 401 with generic message on wrong password
+POST /api/auth/login should return 401 with identical generic message on unknown email
+POST /api/auth/login with MFA enabled should return 200 {mfaRequired, challengeToken} with no cookie and no user object
+POST /api/auth/login without MFA enabled should return 200 with a session cookie and user, exactly as before HEL-702
+POST /api/auth/logout should return 204 and invalidate the token so a second logout returns 401
+POST /api/auth/logout should return 401 for an unrecognised session cookie
+POST /api/auth/logout should return 401 when no session cookie is provided
+POST /api/auth/mfa/backup-codes/regenerate should return 10 fresh codes on a valid current code
+POST /api/auth/mfa/backup-codes/regenerate should return 401 on an invalid code
+POST /api/auth/mfa/disable should return 204 and turn MFA off on a valid current code
+POST /api/auth/mfa/disable should return 401 on an invalid code and leave MFA enabled
+POST /api/auth/mfa/enroll should return 200 with a secret and matching otpauth URI
+POST /api/auth/mfa/enroll should return 409 when MFA is already enabled
+POST /api/auth/mfa/enroll/confirm should return 401 on a wrong code without enabling MFA
+POST /api/auth/mfa/verify should exchange a valid TOTP code for a session
+POST /api/auth/mfa/verify should exchange a valid unused backup code for a session
+POST /api/auth/mfa/verify should increment attempts on a wrong code
+POST /api/auth/mfa/verify should reject a previously-used backup code
+POST /api/auth/mfa/verify should reject an unknown challenge token
+POST /api/auth/mfa/verify should reject once the attempt cap is reached, even with the correct code
+POST /api/auth/register should return 201 with token and user on successful registration
+POST /api/auth/register should return 400 on invalid email format
+POST /api/auth/register should return 400 when password is too short
+POST /api/auth/register should return 400 when required fields are absent from JSON payload
+POST /api/auth/register should return 409 on duplicate email
+POST /api/auth/register should sets Set-Cookie with HttpOnly, Path=/, Max-Age=2592000 (30 days), and dev SameSite=Lax (design.md D1)
+POST /api/dashboards/:id/duplicate (cross-user, no grant) should return 404 — no existence leak
+POST /api/dashboards/:id/duplicate (owner) should return 201 for the owner
+POST /api/mcp-refresh-families should create a family expiring with its PAT, storing only the jti hash
+POST /api/mcp-refresh-families should give a PAT with no expiry a family that expires in about 90 days
+POST /api/mcp-refresh-families should refuse a scoped PAT, a missing credential and a malformed body
+POST /api/mcp-refresh-families should refuse a session caller with 403 and write no row
+POST /api/mcp-refresh-families/:id/rotate should answer 404 for another PAT's family, another user's family and an unknown id, changing nothing
+POST /api/mcp-refresh-families/:id/rotate should answer a client or resource mismatch with 409 mismatch and change nothing
+POST /api/mcp-refresh-families/:id/rotate should answer an expired family with 409 expired, no change and the PAT kept
+POST /api/mcp-refresh-families/:id/rotate should let exactly one of two concurrent rotations with the same hash succeed
+POST /api/mcp-refresh-families/:id/rotate should refuse a session caller with 403
+POST /api/mcp-refresh-families/:id/rotate should replace the current hash and bump the generation
+POST /api/mcp-refresh-families/:id/rotate should treat a rotated-away hash as reuse: 409, PAT deleted, every family of it gone, one audit event
+POST /api/panels with type: markdown should return 201 with content field present
+POST /api/panels with type: markdown should return empty content when no content is provided
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should reject a body carrying dataSourceId as a top-level key
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should reject a declared-required field with a declared default, left unsupplied — layer 1's own check
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should reject a select value outside its configured options
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should reject a string sent for an integer-typed field
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should reject a whitespace-only form-tightened-required field with fieldErrors and no write
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should reject an omitted form-tightened-required field with fieldErrors and no write
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should reject an unknown key not part of the form
+POST /api/panels/:id/submit — client-bypass rejections (D3/C8) should report an undeclared configured required field as undeclared, not required
+POST /api/panels/:id/submit — counter control (HEL-1089) should accept a zero delta — zero is a legal event
+POST /api/panels/:id/submit — counter control (HEL-1089) should append a row with a server-assigned occurred_at, ignoring a client-supplied one
+POST /api/panels/:id/submit — counter control (HEL-1089) should pass through a client-supplied value as an inert snapshot
+POST /api/panels/:id/submit — counter control (HEL-1089) should produce one row per submission across a mixed +/- sequence, never mutating earlier rows
+POST /api/panels/:id/submit — counter control (HEL-1089) should reject a non-numeric delta with a structured fieldError and write nothing
+POST /api/panels/:id/submit — counter control (HEL-1089) should reject binding a counter field to a dataset missing occurred_at/value at config time
+POST /api/panels/:id/submit — file fields (HEL-1086) should leave an optional file field unsupplied without error
+POST /api/panels/:id/submit — file fields (HEL-1086) should never let the submitted filename become the storage key (path-traversal safe)
+POST /api/panels/:id/submit — file fields (HEL-1086) should never write a valid attached file when a sibling field fails (C3)
+POST /api/panels/:id/submit — file fields (HEL-1086) should queue the stored objects behind a grace window when the in-lock append future fails, and remove them after it (HEL-1530)
+POST /api/panels/:id/submit — file fields (HEL-1086) should reject a disallowed file extension, writing nothing
+POST /api/panels/:id/submit — file fields (HEL-1086) should reject a required file field with no attached file, writing nothing
+POST /api/panels/:id/submit — file fields (HEL-1086) should reject an oversized file, writing nothing
+POST /api/panels/:id/submit — file fields (HEL-1086) should remove the stored objects when the in-lock append is refused after the files were written (HEL-1434)
+POST /api/panels/:id/submit — file fields (HEL-1086) should store an attached file on local backend and write a resolvable binary-ref cell
+POST /api/panels/:id/submit — success paths should append exactly one row to the bound source and leave a second source unchanged
+POST /api/panels/:id/submit — success paths should apply an empty `values`, taking required-or-default outcomes
+POST /api/panels/:id/submit — success paths should apply the declared default for a field the form never configures
+POST /api/panels/:id/submit — success paths should ignore an unsupplied optional field the dataset no longer declares
+POST /api/panels/:id/submit — visibility and ownership (D4) should admit an editor grantee of the dashboard (HEL-1784), writing onto the form owner's source
+POST /api/panels/:id/submit — visibility and ownership (D4) should reject a non-form panel with 400
+POST /api/panels/:id/submit — visibility and ownership (D4) should reject a stranger's request against another user's panel with 404
+POST /api/panels/:id/submit — visibility and ownership (D4) should reject an owner whose bound source has since been deleted with 404, nothing written
+POST /api/tokens (scoped, HEL-369) should allow scoping to a pipeline the caller has editor access to
+POST /api/tokens (scoped, HEL-369) should mint a scoped token and surface scopedPipelineIds via GET /api/tokens
+POST /api/tokens (scoped, HEL-369) should reject an empty scopedPipelineIds array
+POST /api/tokens (scoped, HEL-369) should reject scoping to a pipeline the caller neither owns nor has any access to
+POST /api/tokens (scoped, HEL-369) should reject scoping to a pipeline the caller only has viewer access to
+POST /api/tokens should reject a blank name
+POST /api/tokens should reject a non-positive expiresInDays
+POST /api/tokens should require authentication
+POST /api/tokens should return the raw token once and persist only its SHA-256 hash
+POST /api/tokens should set expires_at when expiresInDays is provided
+PanelRepository.findAllByDashboardId should return empty for cross-user caller with no grant
+PanelRepository.findAllByDashboardId should return panels for a grantee
+PanelRepository.findAllByDashboardId should return panels for anonymous caller when public grant exists
+PanelRepository.findAllByDashboardId should return panels for the owner
+PanelRepository.findById(id, callerOpt) should return None for anonymous caller without public-viewer grant
+PanelRepository.findById(id, callerOpt) should return None for cross-user caller with no grant
+PanelRepository.findById(id, callerOpt) should return Some for a grantee
+PanelRepository.findById(id, callerOpt) should return Some for anonymous caller when public-viewer grant exists
+PanelRepository.findById(id, callerOpt) should return Some for the dashboard owner
+PermissionRoutes should grant permission and return 201 with the grant details
+PermissionRoutes should list all grants for a dashboard (owner only)
+PermissionRoutes should return 404 when a non-owner with no grant tries to manage permissions
+PermissionRoutes should return 409 Conflict when the same grant is created twice
+PermissionRoutes should revoke permission and return 204
+PermissionRoutes should revoke public access via DELETE .../permissions/public, and verify it actually un-shares
+ProposalPanel's deprecated panel-level fields should be deprecated with a description in schemas/dashboards/dashboard-proposal.schema.json, and no other property is
+ProposalPanel's deprecated panel-level fields should be deprecated with a description on the propose_dashboard tool schema, and no other property is
+Protected routes should POST /api/dashboards with valid token sets createdBy to the authenticated user ID
+Protected routes should POST /api/panels with valid token sets createdBy to the authenticated user ID
+Protected routes should return 200 and expand a real shape via POST /api/pipeline-shapes/:id/expand when authenticated (HEL-402)
+Protected routes should return 200 with the real shape catalog for GET /api/pipeline-shapes when authenticated (HEL-391)
+Protected routes should return 200 with the real step catalog for GET /api/pipeline-step-catalog when authenticated (HEL-1136)
+Protected routes should return 401 for DELETE /api/agent/memory (clear all) without Authorization (HEL-478)
+Protected routes should return 401 for DELETE /api/agent/memory/:id without Authorization (HEL-478)
+Protected routes should return 401 for GET /api/agent/memory without Authorization (HEL-478)
+Protected routes should return 401 for GET /api/audit-events without Authorization (HEL-488)
+Protected routes should return 401 for GET /api/connector-types without Authorization (HEL-484)
+Protected routes should return 401 for GET /api/dashboards without Authorization
+Protected routes should return 401 for GET /api/pipeline-shapes without Authorization (HEL-391)
+Protected routes should return 401 for GET /api/pipeline-step-catalog without Authorization (HEL-1136)
+Protected routes should return 401 for GET /api/preferences without Authorization (HEL-472)
+Protected routes should return 401 for POST /api/agent/memory without Authorization (HEL-478)
+Protected routes should return 401 for POST /api/beta-access/redeem without Authorization (HEL-704)
+Protected routes should return 401 for POST /api/beta-access/request without Authorization (HEL-704)
+Protected routes should return 401 for POST /api/dashboards without Authorization
+Protected routes should return 401 for POST /api/panels without Authorization
+Protected routes should return 401 for POST /api/pipeline-shapes/single-row/expand without Authorization (HEL-402)
+Protected routes should return 401 for PUT /api/preferences without Authorization (HEL-472)
+Protected routes should return 401 for PUT /api/preferences/memory-enabled without Authorization (HEL-531)
+Protected routes should return 401 for an expired or unknown token
+Protected routes should return 404 for GET /api/dashboards/:id/panels without Authorization (non-public resource)
+Public panel access should return 200 for unauthenticated request on a public dashboard
+Public panel access should return 404 for unauthenticated request on a non-public dashboard
+Public-viewer grant should allow anonymous GET /api/dashboards/:id/panels
+Public-viewer grant should return 404 when no public grant (anonymous user, private dashboard)
+RowListResponse.nextCursor serialization should includes nextCursor as a JSON number when Some
+RowListResponse.nextCursor serialization should omits the nextCursor key entirely when None
+SchemaUpdateConflictResponse should round-trips rejectedFields and message
+Scoped-token confinement (HEL-369 design.md Decision 2) should REQUIRED REGRESSION: reject a scoped token on GET /api/dashboards/:id/panels (the optional-auth/public route) even against a dashboard its own owner legitimately owns
+Scoped-token confinement (HEL-369 design.md Decision 2) should leave an unscoped PAT fully authorized on GET /api/dashboards/:id/panels (parity, unaffected by this change)
+Scoped-token confinement (HEL-369 design.md Decision 2) should leave an unscoped PAT fully authorized on GET /api/workspace/context, returning 200
+Scoped-token confinement (HEL-369 design.md Decision 2) should prefer the session cookie over a simultaneously-attached scoped-PAT header (the chokepoint doesn't interfere)
+Scoped-token confinement (HEL-369 design.md Decision 2) should reject a scoped token on GET /api/dashboards (an unrelated authenticated route) with 403
+Scoped-token confinement (HEL-369 design.md Decision 2) should reject a scoped token on GET /api/workspace/context with 403
+UpdateDatasetSchemaRequest.confirmDrop wire default should defaults to false when the key is entirely absent
+UpdateDatasetSchemaRequest.confirmDrop wire default should reads an explicit true
+Viewer grant on dashboard should allow GET /api/dashboards/:id/panels (200 not 404/403)
+Viewer grant on dashboard should return 403 on DELETE (viewer is a grantee — existence visible, mutation blocked)
+Viewer grant on dashboard should return 403 on PATCH (viewer can see but not mutate)
+WorkspaceTeardownService audit instrumentation (HEL-838) should write exactly one workspace.teardown audit row for a committed teardown of a tag matching zero resources, with all-zero deletion counts (task 2.1, spec scenario)
+WorkspaceTeardownService audit instrumentation (HEL-838) should write exactly one workspace.teardown audit row on a committed teardown, with correct resourceId, actor id, tokenId, source and deletion-count metadata (task 2.1, AC 1/2)
+WorkspaceTeardownService audit instrumentation (HEL-838) should write no workspace.teardown audit row for a blocked teardown (task 2.3, negative-assertion barrier per design.md Test plan)
+WorkspaceTeardownService audit instrumentation (HEL-838) should write no workspace.teardown audit row for a dryRun teardown (task 2.2, negative-assertion barrier per design.md Test plan)
+a grantee who can already see the resource should still get 403 (not 404) for an operation their grant does not allow
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE dashboard
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE dashboard grantee permission
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE dashboard public permission
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE panel
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE pipeline
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE pipeline grantee permission
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE pipeline step
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: DELETE share token
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET dashboard export
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET dashboard panel-status
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET dashboard panels
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET dashboard permissions
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET panel distinct-values
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET panel filter-capabilities
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET panel form-schema
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET panel output-meta
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET panel provenance
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET panel rows
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET pipeline
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET pipeline analyze
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET pipeline outputs
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET pipeline permissions
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET pipeline run status
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: GET share tokens
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: PATCH dashboard
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: PATCH dashboard update
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: PATCH panel
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: PATCH pipeline
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: PATCH pipeline step
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST dashboard ask
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST dashboard auto-layout
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST dashboard duplicate
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST dashboard layout repair
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST dashboard permissions
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST insight refresh
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST output ask
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST panel batch create
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST panel create
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST panel duplicate
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST panel submit
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST panel updateBatch
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: output delete
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: output update
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: panel create
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: panel delete
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: panel update
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: pipelineStep create
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: pipelineStep delete
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set apply: pipelineStep update
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set preview: output delete
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set preview: output update
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set preview: pipelineStep delete
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST patch-set preview: pipelineStep update
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST pipeline dry run
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST pipeline outputs
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST pipeline permissions
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST pipeline run
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST pipeline step duplicate
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: POST share tokens
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: PUT dashboard contents
+a stranger probing an owner-only route should get an identical 404 for a foreign and a nonexistent id: PUT dashboard folder
+audit write failure isolation should never fail the underlying mutation when the audit repository's append fails
+auth events should write an auth.login.failed row with no plaintext password/secret in metadata, and no actor
+auth events should write exactly one auth.login row on successful login
+auth events should write exactly one auth.register row on successful registration
+batch and composite call sites (design.md Decision 9) should write exactly one dashboard.contents.replace audit row on PUT /api/dashboards/:id/contents
+batch and composite call sites (design.md Decision 9) should write exactly one dashboard.import audit row on POST /api/dashboards/import
+batch and composite call sites (design.md Decision 9) should write exactly one panel.batch_create audit row per call, with the correct count in metadata
+batch and composite call sites (design.md Decision 9) should write exactly one panel.batch_update audit row per call, with the correct count in metadata
+dashboard mutations should write exactly one dashboard.create audit row on POST /api/dashboards
+dashboard mutations should write exactly one dashboard.delete audit row, not one per cascaded panel
+dashboard mutations should write exactly one dashboard.duplicate audit row, not one per copied panel
+decode + encode round-trip should preserve aggregate config
+decode + encode round-trip should preserve assert config
+decode + encode round-trip should preserve cast config
+decode + encode round-trip should preserve chunkbytokencount config
+decode + encode round-trip should preserve compute config with optional type
+decode + encode round-trip should preserve datebucket config with outputColumn
+decode + encode round-trip should preserve datebucket config without outputColumn
+decode + encode round-trip should preserve dedupe config
+decode + encode round-trip should preserve extractheadings config
+decode + encode round-trip should preserve fillnull config
+decode + encode round-trip should preserve fillnull config with a constant value
+decode + encode round-trip should preserve filter config with multiple conditions
+decode + encode round-trip should preserve groupby config
+decode + encode round-trip should preserve join config
+decode + encode round-trip should preserve limit config
+decode + encode round-trip should preserve lookup config
+decode + encode round-trip should preserve pivot config
+decode + encode round-trip should preserve rename config
+decode + encode round-trip should preserve select config
+decode + encode round-trip should preserve sort config with multiple keys
+decode + encode round-trip should preserve splittext config
+decode + encode round-trip should preserve stringops config for concat
+decode + encode round-trip should preserve stringops config for split
+decode + encode round-trip should preserve union config for byName
+decode + encode round-trip should preserve union config for byPosition
+decode + encode round-trip should preserve unpivot config
+decode + encode round-trip should preserve window config
+decode + encode round-trip should preserve window config with field and offset for lag
+encode should encodeJsObject validates the inbound shape before storing
+encode should round-trip through encodeConfig for an upsertsource config, byte-identical to its own format
+encode should round-trip through encodeConfig for every typed config
+failure modes should reject malformed JSON
+failure modes should reject unknown step kind
+findAllByDashboardId grantee-path query plan should use an index scan on resource_permissions (no seq scan)
+findById grantee-path query plan should use an index scan on resource_permissions (no seq scan)
+mcp_refresh_families under the app role should show a row only to its owner, and refuse an insert for another user
+panel mutations should write exactly one panel.create audit row on POST /api/panels
+panel mutations should write exactly one panel.delete audit row on DELETE /api/panels/:id
+patch-set apply should answer an edit that is both stale and lane-cyclic with the lane-cycle 400 at resolve, changing nothing
+patch-set apply should apply exactly as before when no fingerprint is sent, even after the target changed
+patch-set apply should apply normally when no target changed since the preview
+patch-set apply should apply nothing, journal nothing and name every stale target when one of several edits is stale
+patch-set apply should refuse to delete a pipeline step whose config changed after the preview
+patch-set apply should refuse to delete an output whose config changed after the preview
+patch-set apply should refuse to overwrite a panel renamed after the preview and name it in a 409
+patch-set apply should return the authorization error, not a conflict, when the caller cannot see the target
+patch-set apply should treat a fingerprint with an unknown version prefix as stale
+patch-set preview should reject a fingerprint on a create edit with 400
+patch-set preview should return a different dashboard fingerprint when the dashboard is renamed between two previews
+patch-set preview should return a different fingerprint when an editable field changed between two previews
+patch-set preview should return a different step fingerprint when the step is disabled between two previews
+patch-set preview should return a fingerprint on update and delete entries and none on a create entry
+patch-set preview should return the same fingerprint when a pipeline run completes between two previews
+pipeline step reorder and duplicate (skeptic-final-1 round 1) should write exactly one pipeline.step.duplicate audit row on POST /api/pipeline-steps/:id/duplicate
+pipeline step reorder and duplicate (skeptic-final-1 round 1) should write exactly one pipeline.step.reorder audit row (not one per step) on PUT /api/pipelines/:id/steps/order
+propose_combined's schema examples should bind at least one dashboard panel via the literal "$pipelineOutput" sentinel, surviving decode
+propose_combined's schema examples should each decode to a CombinedProposal with no DeserializationException
+propose_combined's schema examples should every dashboard panel in every example passes PanelType.fromString and ProposalPanelSupport.validatePanel
+propose_dashboard's schema examples (panel-kind pin) should every panel passes PanelType.fromString and ProposalPanelSupport.validatePanel
+propose_dashboard's schema examples should advertise dataSourceId on the panel schema
+propose_dashboard's schema examples should each decode to a DashboardProposal with no DeserializationException
+propose_dashboard's schema examples should include a form example whose flat dataSourceId survives the decode and passes validatePanel
+propose_patch_set's schema examples should carry an update edit with target.id present
+propose_patch_set's schema examples should decodes an edit targeting kind: "output" with no DeserializationException
+propose_patch_set's schema examples should documents attachAsTail: true as required for a pipelineStep create to add a lane
+propose_patch_set's schema examples should each decode to a PatchSet with no DeserializationException
+propose_pipeline's schema examples should decodes a step carrying enabled: false with no DeserializationException
+propose_pipeline's schema examples should each decode to a PipelineProposal with no DeserializationException
+propose_pipeline's schema examples should exercise the inline-source branch (source-branch exclusivity)
+propose_pipeline's schema examples should the inline rest_api example's config decodes through RestApiConfigPayload.toDomain
+retired DataType/Metric/bound-panel routes (HEL-904) should 404 for GET /api/panels/:id/query
+retired DataType/Metric/bound-panel routes (HEL-904) should 404 for every GET/PATCH/DELETE /api/types/* route
+retired DataType/Metric/bound-panel routes (HEL-904) should 404 for every GET/POST/DELETE /api/metrics/* route
+retired DataType/Metric/bound-panel routes (HEL-904) should 405 for POST /api/panels/bound (path resolves to a bogus panel id, not a route -- no BoundPanelRoutes exists)
+revoking the PAT should delete its families
+secondaryDataSourceId should return None for JoinConfig with an empty secondaryInput dataSourceId
+secondaryDataSourceId should return None for LookupConfig with an empty secondaryInput dataSourceId
+secondaryDataSourceId should return None for UnionConfig with an empty secondaryInput dataSourceId
+secondaryDataSourceId should return None for a config kind with no second source (rename)
+secondaryDataSourceId should return Some(id) for JoinConfig with a non-empty secondaryInput dataSourceId
+secondaryDataSourceId should return Some(id) for LookupConfig with a non-empty secondaryInput dataSourceId
+secondaryDataSourceId should return Some(id) for UnionConfig with a non-empty secondaryInput dataSourceId
+secondaryDataSourceId should treat a whitespace-only id as present (NOT trimmed), matching Decision 4
+test_connection's schema examples should decode a rest_api example's config to RestApiConfigPayload with no DeserializationException
+test_connection's schema examples should decode a sql example's config to SqlSourceConfigPayload with no DeserializationException
+the Output config surfaces should document every kind's keys and both aggregation shapes on propose_combined's Output config
+the Output config surfaces should document every kind's keys and both aggregation shapes on propose_pipeline's Output config
+the Output config surfaces should document them on propose_patch_set's edit patch description
+the Output config surfaces should offer exactly OutputKind.all (insight included) as propose_combined's Output kind enum, and state the new-pipeline reads rule
+the Output config surfaces should offer exactly OutputKind.all (insight included) as propose_pipeline's Output kind enum, and state the new-pipeline reads rule
+the Output config surfaces should state the existing-pipeline reads.outputs rule on propose_patch_set's edit patch description (HEL-1779, RED on main)
+the completeness guards should cover every (kind, op) the patch-set resolvers dispatch, or exempt it with a recorded reason
+the completeness guards should name every source file that calls a shared access helper in at least one table row
+the completeness guards should pin the per-file count of ServiceError.Forbidden producers so none ships unclassified
+the propose_* worked examples (HEL-1390) should find at least one output panel and one Output, so the checks below cannot pass vacuously
+the propose_* worked examples (HEL-1390) should give every example Output a config that passes OutputConfigValidation.validateConfig for its kind
+the propose_* worked examples (HEL-1390) should never put an Output config key on an output panel
+the propose_* worked examples (HEL-1390) should show aggregation on at least one example Output's config
+tolerance should aggregate — missing groupBy/aggregations defaults to empty (parity with pre-CS2c-3a engine)
+tolerance should assert — a malformed rule entry decodes to typed defaults rather than throwing
+tolerance should assert — decode({}) yields an empty rules vector
+tolerance should cast — decode({}) yields empty casts map
+tolerance should compute — missing optional type field
+tolerance should datebucket — decode({}) yields empty field/granularity and no outputColumn (tolerant decode; fails at execute time per the standard contract)
+tolerance should dedupe — a case-variant keep value normalizes to its canonical member
+tolerance should dedupe — an unknown keep value is preserved verbatim rather than coerced to first
+tolerance should dedupe — decode({}) yields empty keys and keep=first default
+tolerance should every kind tolerates decode({}) without throwing
+tolerance should fillnull — decode({}) yields empty columns, empty strategy, and no value default
+tolerance should filter — missing combinator defaults to AND
+tolerance should filter — missing conditions defaults to empty
+tolerance should groupby — decode({}) yields empty groupBy / empty aggColumn / sum default
+tolerance should join — decode({}) yields empty ids and inner default
+tolerance should limit — decode({}) yields count=0 (engine treats as no-op)
+tolerance should lookup — decode({}) yields empty ids/keys and an empty columns vector
+tolerance should pivot — decode({}) yields empty index/column/values/agg (tolerant decode; fails at execute time per the standard contract)
+tolerance should rename — decode({}) yields empty renames map
+tolerance should select — decode({}) yields empty fields vector
+tolerance should sort — decode({}) yields empty sortBy
+tolerance should stringops — decode({}) yields empty operation/field/outputColumn and no optional params (tolerant decode; fails at execute time per the standard contract)
+tolerance should union — decode({}) yields empty secondaryInput and byPosition default
+tolerance should unpivot — decode({}) yields empty idVars/valueVars and default varName/valueName
+tolerance should window — decode({}) yields empty partitionBy/orderBy/function/outputColumn and no field/offset (tolerant decode; fails at execute time per the standard contract)
+user_sessions token hashing should persist only the SHA-256 hex digest of the raw session token, never the raw value
+user_sessions token hashing should round-trip createSession / findSession / deleteSession / findValidSession by hashing the raw token at every lookup

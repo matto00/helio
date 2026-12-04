@@ -13,7 +13,7 @@ import java.util.UUID
 /** HEL-1136 task 2.3 — `GET /pipeline-step-catalog` HTTP-layer coverage in isolation (mirrors
  *  `PipelineShapeRoutesSpec`). No DB dependency, since `PipelineStepCatalogRoutes` wraps only the
  *  static `PipelineStep.Registry` via `PipelineStepCatalogService`. Composed-route-tree / 401
- *  coverage lives in `ApiRoutesSpec` (task 2.4). */
+ *  coverage lives in `ApiRoutesProtectedAndRegisterSpec` (task 2.4). */
 class PipelineStepCatalogRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with JsonProtocols {
 
   private val user    = AuthenticatedUser(UserId(UUID.randomUUID().toString))

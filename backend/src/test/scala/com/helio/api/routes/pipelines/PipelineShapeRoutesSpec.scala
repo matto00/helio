@@ -15,7 +15,7 @@ import java.util.UUID
 /** HEL-391 — `GET /api/pipeline-shapes` HTTP-layer coverage in isolation (mirrors
  *  `ConnectorRoutesSpec`). No DB dependency, since `PipelineShapeRoutes` wraps only the static
  *  `PipelineShape.Registry` via `PipelineShapeService`. The composed-route-tree / 401 coverage
- *  lives in `ApiRoutesSpec` (spec.md "The catalog route is reachable through the real composed
+ *  lives in `ApiRoutesProtectedAndRegisterSpec` (spec.md "The catalog route is reachable through the real composed
  *  route tree" / "Unauthenticated request is rejected"). */
 class PipelineShapeRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with JsonProtocols {
 

@@ -1,0 +1,6 @@
+Weights, first pass (design D6/C5); every touched row is refreshed from the PR's green CI run at delivery (task 4.1, ci-weights-refresh.txt); this file records the first pass only.
+Formula: new row = (original weight - 1.0) * (the new suite's runtime test count / the original's) + max(1.0, measured per-class setup). Original weights already carry +1.0 s/suite.
+Per-class setup (method of 4c/4d): `testOnly <one class>` through run.sh, wall seconds minus 5 s sbt/forked-JVM start minus the class's own JUnit time, floored at 0 (+/- 1 s). Table: per-class-setup-times.txt (33 rows).
+Rows: 14 original suites -> 33 suites. Removed rows: none (every original class name is kept for one group). Added rows: 19 (ApiRoutes x10, AuditMutationInstrumentation x2, GoogleOAuthRoutesCallbackSpec,
+DashboardPanelAclGrantsSpec, PublicDashboardRoutesRowsSpec, FormSubmitRoutesFilesAndCounterSpec, DataSourceProtocolRedactionSpec, AssistantProposalToolSchemasOutputConfigSpec, PipelineStepConfigCodecFailureAndEncodeSpec). The other 14 rows are re-priced in place.
+Note: ExistenceNotLeakedRows is an object (no suite). One header comment line added to backend/project/test-suite-weights.tsv.

@@ -1,0 +1,25 @@
+HEL-1976 D7 name-pinned references. `git grep -nw` of each of the fourteen original class names across the whole repo excluding openspec/changes/archive and this change
+(weights file handled separately), run at the base and again after the split. Action per hit:
+
+EDITED (comment-only, a pointer to a test or helper that moved; none changes behaviour; none grows a file past 400 lines). Files outside the fourteen specs:
+  backend/src/test/scala/com/helio/api/routes/hooks/HookRoutesSpec.scala            `ApiTokenAuthSpec.createPat` -> `ApiTokenAuthSupport.createPat`
+  backend/src/test/scala/com/helio/api/routes/proposals/ApplyProposalSpecBase.scala `DashboardPanelAclSpec.seedDashboard`/`.grantRole` -> `DashboardPanelAclSupport.*`; `AuditMutationInstrumentationSpec`'s own comment -> `AuditMutationInstrumentationSupport`
+  backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineStepConfigCodec.scala  (scaladoc only) `PipelineStepConfigCodecSpec`'s round-trip case -> `PipelineStepConfigCodecFailureAndEncodeSpec` (the encodeConfig round-trip moved there)
+  backend/src/test/scala/com/helio/services/panels/PanelFormFileSubmissionFailedAppendSpec.scala  `FormSubmitRoutesSpec` (route-level file flip) -> `FormSubmitRoutesFilesAndCounterSpec`
+  backend/src/test/scala/com/helio/infrastructure/persistence/sources/CounterEventRowModelSpec.scala  `FormSubmitRoutesSpec` (counter submit path) -> `FormSubmitRoutesFilesAndCounterSpec`
+  backend/src/test/scala/com/helio/api/routes/agents/AgentMemoryRoutesSpec.scala, agents/AgentPreferencesRoutesSpec.scala, audit/AuditEventRoutesSpec.scala,
+  pipelines/PipelineShapeRoutesSpec.scala, pipelines/PipelineStepCatalogRoutesSpec.scala, sources/ConnectorRoutesSpec.scala:  the "Protected routes" 401/catalog coverage pointer
+    `ApiRoutesSpec` -> `ApiRoutesProtectedAndRegisterSpec`
+  Cycle 2 (evaluation-1 CR2), each target verified to hold the tests the comment means:
+  backend/src/test/scala/com/helio/domain/model/PanelAppearanceMergeSpec.scala  `ApiRoutesSpec` -> `ApiRoutesAppearancePatchSpec` (the HEL-362 PATCH/batch tests live there)
+  backend/src/test/scala/com/helio/api/http/CookieConfigSpec.scala  `ApiRoutesSpec` -> `ApiRoutesLoginOwnershipSpec` (Set-Cookie logout/login assertions; the register Set-Cookie test is in ApiRoutesProtectedAndRegisterSpec)
+  backend/src/test/scala/com/helio/api/http/AuthDirectivesSpec.scala  `ApiRoutesSpec`/`ApiTokenAuthSpec` -> `ApiRoutesLoginOwnershipSpec`/`ApiTokenAuthSpec`
+  (14 files edited outside the fourteen specs, re-derived with `git diff --name-only eb0f0225e` after cycle 2: 13 under backend/src/test, 1 under backend/src/main (comment only);
+  the same 14 are listed in files-modified.md.)
+LEFT (the named test is still in the named class, or the reference is generic): AssistantProposalToolSchemas.scala (3 hits; the examples tests stay in AssistantProposalToolSchemasSpec),
+  AssertStepSpec (PipelineStepConfigCodecSpec tolerance tests stay), helio-mcp/src/oauth/familySeam.test.ts (McpRefreshFamilyRoutesSpec unchanged name), e2e/auth-cookie-migration.spec.ts
+  and openspec/specs/google-oauth-login/spec.md (GoogleOAuthRoutesSpec keeps the exact-body tests), ApiRoutesCorsErrorHandlingSpec / MfaApiRoutesSpec ("the already-oversized ApiRoutesSpec.scala" historical), ApplyProposalSpecBase /
+  HookRoutesSpec / DashboardApplyProposalSpec ("mirroring ApiTokenAuthSpec" fixture shape), FormSubmitRoutesSpec precedent line, PatchSetApplyServiceSpec, AuthServiceSpec, UserTierConfigSpec,
+  OAuthStateRepositorySpec (generic), notes/comment-corpus-analysis.md (historical line numbers). Comments inside the moved files that name a sibling spec's helper
+  (e.g. "mirrors MfaApiRoutesSpec.authedRoutes") moved verbatim and were left, as verbatim proof requires.
+No weights, workflow, script, doc or schema file names a spec by path; the weights file is rewritten (weights-first-pass.txt). No Flyway migration touched.

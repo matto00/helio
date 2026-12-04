@@ -139,7 +139,7 @@ class HookRoutesSpec
   private def jsonEntity(body: String)     = HttpEntity(ContentTypes.`application/json`, body)
 
   /** Create a PAT through the real route (session-cookie authenticated) and
-   *  return (id, rawToken) -- mirrors `ApiTokenAuthSpec.createPat`. */
+   *  return (id, rawToken) -- mirrors `ApiTokenAuthSupport.createPat`. */
   private def createPat(session: String, name: String, body: Option[String] = None): (String, String) = {
     val payload = body.getOrElse(s"""{"name":"$name"}""")
     Post("/api/tokens", jsonEntity(payload)).addHeader(sessionCookie(session)).addHeader(csrfHeader) ~> routes ~> check {

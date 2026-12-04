@@ -1,0 +1,38 @@
+HEL-1976 split method, generator, deviations and class map
+
+GENERATOR (named per lane constraint and design D5.3): every new Scala file was produced by python scripts that read the BASE blob with
+`git show eb0f0225e:<path>` (never the working tree) and copy 1-based line ranges verbatim: gen3.py (a generalisation of 4d's gen.py/mkclass2.py, copied from
+HEL-1975's scratch and adapted) driven by plan.py (the class map below as ranges). They emit the package line, imports filtered to the names the new file's text uses,
+the class doc, the class declaration (original mixins plus `with <X>Support`), an optional reopened subject line, the chosen original line ranges and the closing braces;
+for support traits, top-level `private` (also `@volatile private`) is widened to `protected`. Scratch (scripts, logs, XML) lives in the main checkout's
+.concertino/scratch/HEL-1976/. The evaluator re-proves the output verbatim independently.
+Verbatim proof (verbatim-check.txt): per test (title + trimmed body) 537 of 537 static tests identical; per original, the multiset of trimmed non-blank non-test
+lines over the new files plus support files equals the original's except for doc comments, class declarations/mixin lines, reopened subject lines (`"X" should {`,
+kept identical) and support-trait headers. Dynamically generated tests (ExistenceNotLeakedRoutesSpec's `rows.foreach` loop, 60 tests) move with the loop; its
+`rows` table moved with the companion object.
+
+CLASS MAP (lines at the final tree; originals 3742 / 1229 / 818 / 735 / 678 / 658 / 583 / 572 / 485 / 428 / 422 / 420 / 417 / 410):
+  ApiRoutesSpec 382 + DeleteAndRename 329 + DataSources 324 + DuplicateExportImport 380 + ImportRoundTrip 367 + AppearancePatch 390 + ProtectedAndRegister 351
+    + LoginOwnership 369 + AclAndMe 317 + PermissionsAndPublic 381 + PanelContentAndRetired 377 + ApiRoutesSupport 217   (11 classes; the first block cut at test
+    boundaries, subject `"ApiRoutes" should` repeated; blocks 2-24 kept whole)
+  ApiTokenAuthSpec 359 + Support 244 (1 class)
+  AuditMutationInstrumentationSpec 379 + ...BatchAndActorSpec 371 + ...RefreshSpec 338 + Support 290 (3 classes; teardown block joins the first class, "MFA actions via PAT" the third)
+  ExistenceNotLeakedRoutesSpec 339 + ExistenceNotLeakedRows 272 (1 class; the 243-line companion object moved to its own object file, no support trait needed)
+  GoogleOAuthRoutesSpec 323 + ...CallbackSpec 333 + Support 152 (2 classes; happy-path block cut at a test boundary)
+  MfaApiRoutesSpec 283 + Support 166; McpRefreshFamilyRoutesSpec 230 + Support 223; PatchSetStaleCheckRoutesSpec 255 + Support 209 (1 class each)
+  DashboardPanelAclSpec 283 + ...GrantsSpec 235 + Support 207; PublicDashboardRoutesSpec 228 + ...RowsSpec 333 + Support 189; FormSubmitRoutesSpec 280 + ...FilesAndCounterSpec 383 + Support 225 (2 classes each)
+  pure: DataSourceProtocolSpec 262 + ...RedactionSpec 161; AssistantProposalToolSchemasSpec 248 + ...OutputConfigSpec 190 + Support 22 (examplesOf); PipelineStepConfigCodecSpec 322 + ...FailureAndEncodeSpec 176
+Extra DB-backed classes versus the originals: 16 (ApiRoutesSpec +10, AuditMutationInstrumentationSpec +2, GoogleOAuthRoutesSpec +1, DashboardPanelAclSpec +1, PublicDashboardRoutesSpec +1,
+  FormSubmitRoutesSpec +1; the other five stay one class) = 16 extra EmbeddedPostgres starts. Extra pure classes: 3. Deviations from the intended counts (design D2 allows +/-1 per original): ApiTokenAuthSpec 1 class (design 2; fits with its support trait),
+  ExistenceNotLeakedRoutesSpec 1 class (design 1), ApiRoutesSpec 11 classes (design "about ten"; 3,516 test lines cannot be cut into ten contiguous runs of <= ~350 lines at test boundaries).
+
+DEVIATIONS (named):
+  - IMPLICIT AMBIGUITY (C3): every HelioRouteTest-based support trait is declared `extends HelioRouteTest with BeforeAndAfterAll { this: AnyWordSpec with Matchers with HelioRouteTest with ... =>`
+    (4d's confirmed resolution) from the start; no RouteTest.materializer ambiguity occurred and no behaviour changed. The classes themselves still extend HelioRouteTest (RouteTestBaseGuardSpec green).
+  - ExistenceNotLeakedRoutesSpec's companion `object ExistenceNotLeakedRoutesSpec` is now `object ExistenceNotLeakedRows` in its own file; the one line `import ExistenceNotLeakedRoutesSpec._` in the class became `import ExistenceNotLeakedRows._`.
+    (A companion must live in the class's file, which would not fit.) Nothing else referenced the object.
+  - AssistantProposalToolSchemasSupport is a plain trait with self-type `AnyWordSpec with Matchers with DefaultJsonProtocol` (pure; no HelioRouteTest).
+  - The generator's first run widened only `  private ` members; `@volatile private var afterWrite` (FormSubmit) failed to compile and the widening regex was fixed (`@annotation` prefixes); the files were regenerated from the base.
+  - Compiler warnings: none new (the build is not -Werror; Test/compile log: only the pre-existing "multiple main classes detected").
+Other facts: production code changed only by one scaladoc comment (PipelineStepConfigCodec.scala, name-references.txt). No test title, assertion, fixture value or timeout changed (names/outcomes proof: after-full outcomes sha256 equals the baseline's).
+Largest single test body (D4): 92 lines (ApiRoutesSpec "export -> import round trip"); no body moved into a helper object.

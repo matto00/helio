@@ -32,7 +32,7 @@ import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.util.{Failure, Success, Try}
 
-/** HEL-1530 tasks.md 3.3 (service level; the route-level flip lives in `FormSubmitRoutesSpec`): a form submit whose
+/** HEL-1530 tasks.md 3.3 (service level; the route-level flip lives in `FormSubmitRoutesFilesAndCounterSpec`): a form submit whose
  *  append FUTURE fails queues its stored objects behind a grace window, and the drain deletes one only if no committed
  *  row references its key.
  *

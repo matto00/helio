@@ -32,7 +32,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *  HEL-531 (420-E) tasks.md 5.6 — also covers the new `PUT /preferences/memory-enabled` endpoint
  *  (opt out, opt back in) and a route-level proof that `PUT /preferences` doesn't reset a
  *  previously-set `memoryEnabled`. Unauthenticated-401 coverage for the new endpoint lives in
- *  `ApiRoutesSpec` (composed-route-tree), mirroring where this file's own 401 coverage for the
+ *  `ApiRoutesProtectedAndRegisterSpec` (composed-route-tree), mirroring where this file's own 401 coverage for the
  *  existing endpoints already lives — this isolated route class is constructed with an
  *  already-authenticated `AuthenticatedUser`, so 401 is not reachable from here. */
 class AgentPreferencesRoutesSpec

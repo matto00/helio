@@ -1,0 +1,9 @@
+HEL-1976 after-split proof (tree = this commit; base eb0f0225e; same 8-shard procedure as baseline-procedure.txt)
+Affected set (all 33 suites named in the plan, one quoted testOnly): 599 tests, 599 succeeded, XML == log, 33 suites (baseline: 14 suites, 599 tests). Sorted full-name diff vs baseline: EMPTY.
+  (name, outcome) diff: EMPTY (sha256 8d899545... on both sides, after-outcomes-sha256.txt / baseline-outcomes-sha256.txt).
+Full testFull, 8 exact-partition shards: 11,727 testcases (11,722 run + 5 canceled), 0 failed, 0 aborted, every shard match=YES, projectPaths=own. Sorted full-name diff vs baseline: EMPTY.
+  (name, outcome) multiset sha256 5e806ae1... equals the baseline's; the 5 CANCELED marker lines are identical to the baseline's. 11,727 names / 11,719 distinct on both sides.
+Per-shard seconds: after-run-times.txt (largest 272 s). No known flake failed. Each of the 33 classes also passes alone (per-class-setup-times.txt, c4-fresh-db-record.txt).
+Guards run on this tree: npm run check:scala-quality (clean, incl. selftest), npm run check:test-temp-dir-hygiene (clean); RouteTestBaseGuardSpec, EmbeddedPostgresStartGuardSpec,
+RlsTestRoleGrantsGuardSpec, OwnerIdGuardSpec, ScalaTestSummaryGuardSpec all inside the green full run (shards 6, 4, 0, 4, 7); pre-commit hook on the commit.
+Redistribution: redistribution-table.txt (599 = 599).

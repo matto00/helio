@@ -1,0 +1,18 @@
+old suite (tests) -> new suites (tests); support files hold no tests
+
+com.helio.api.ApiRoutesSpec (174) -> ApiRoutesSpec (20), ApiRoutesDeleteAndRenameSpec (17), ApiRoutesDataSourcesSpec (9), ApiRoutesDuplicateExportImportSpec (13), ApiRoutesImportRoundTripSpec (8), ApiRoutesAppearancePatchSpec (11), ApiRoutesProtectedAndRegisterSpec (30), ApiRoutesLoginOwnershipSpec (20), ApiRoutesAclAndMeSpec (16), ApiRoutesPermissionsAndPublicSpec (16), ApiRoutesPanelContentAndRetiredSpec (14)   sum 174 OK
+com.helio.api.ApiTokenAuthSpec (25) -> ApiTokenAuthSpec (25)   sum 25 OK
+com.helio.api.AuditMutationInstrumentationSpec (33) -> AuditMutationInstrumentationSpec (13), AuditMutationInstrumentationBatchAndActorSpec (11), AuditMutationInstrumentationRefreshSpec (9)   sum 33 OK
+com.helio.api.http.ExistenceNotLeakedRoutesSpec (67) -> ExistenceNotLeakedRoutesSpec (67)   sum 67 OK
+com.helio.api.routes.auth.GoogleOAuthRoutesSpec (19) -> GoogleOAuthRoutesSpec (12), GoogleOAuthRoutesCallbackSpec (7)   sum 19 OK
+com.helio.api.routes.auth.MfaApiRoutesSpec (17) -> MfaApiRoutesSpec (17)   sum 17 OK
+com.helio.api.routes.dashboards.DashboardPanelAclSpec (41) -> DashboardPanelAclSpec (30), DashboardPanelAclGrantsSpec (11)   sum 41 OK
+com.helio.api.routes.dashboards.PublicDashboardRoutesSpec (24) -> PublicDashboardRoutesSpec (9), PublicDashboardRoutesRowsSpec (15)   sum 24 OK
+com.helio.api.routes.mcp.McpRefreshFamilyRoutesSpec (13) -> McpRefreshFamilyRoutesSpec (13)   sum 13 OK
+com.helio.api.routes.panels.FormSubmitRoutesSpec (31) -> FormSubmitRoutesSpec (16), FormSubmitRoutesFilesAndCounterSpec (15)   sum 31 OK
+com.helio.api.routes.patchsets.PatchSetStaleCheckRoutesSpec (15) -> PatchSetStaleCheckRoutesSpec (15)   sum 15 OK
+com.helio.api.protocols.sources.DataSourceProtocolSpec (38) -> DataSourceProtocolSpec (22), DataSourceProtocolRedactionSpec (16)   sum 38 OK
+com.helio.api.protocols.assistant.AssistantProposalToolSchemasSpec (29) -> AssistantProposalToolSchemasSpec (17), AssistantProposalToolSchemasOutputConfigSpec (12)   sum 29 OK
+com.helio.api.protocols.pipelines.PipelineStepConfigCodecSpec (73) -> PipelineStepConfigCodecSpec (53), PipelineStepConfigCodecFailureAndEncodeSpec (20)   sum 73 OK
+
+TOTAL before 599 after 599

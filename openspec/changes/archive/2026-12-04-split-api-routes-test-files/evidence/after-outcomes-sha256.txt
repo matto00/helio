@@ -1,0 +1,2 @@
+5e806ae1e146ba67c2e999a380e01794c3f484eb9f67620ee4a3badb8dc82ebd  after-full.outcomes.txt
+8d899545b5f356bef7a0956dc226f20adfb01b9206600458ed1439f6b52948a5  after-affected.outcomes.txt

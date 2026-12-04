@@ -1,0 +1,23 @@
+ApiRoutesSpec: lines=3742 tests=174 firstTestLine=226 largestTestBody=92 lines (at line 1561: "export -> import round trip of a dashboard with an Output-bound panel)
+ApiTokenAuthSpec: lines=572 tests=25 firstTestLine=267 largestTestBody=22 lines (at line 267: "return the raw token once and persist only its SHA-256 hash" in {)
+AuditMutationInstrumentationSpec: lines=1229 tests=33 firstTestLine=314 largestTestBody=43 lines (at line 828: "record MfaService.confirmEnrollment invoked by a PAT-authenticated ca)
+http/ExistenceNotLeakedRoutesSpec: lines=583 tests=7 firstTestLine=214 largestTestBody=28 lines (at line 214: s"get an identical 404 for a foreign and a nonexistent id: ${row.name})
+protocols/assistant/AssistantProposalToolSchemasSpec: lines=428 tests=27 firstTestLine=43 largestTestBody=23 lines (at line 213: "documents attachAsTail: true as required for a pipelineStep create to)
+protocols/pipelines/PipelineStepConfigCodecSpec: lines=485 tests=73 firstTestLine=18 largestTestBody=32 lines (at line 397: "round-trip through encodeConfig for every typed config" in {)
+protocols/sources/DataSourceProtocolSpec: lines=410 tests=38 firstTestLine=22 largestTestBody=16 lines (at line 99: "still parses an incoming `type: static` payload as a StaticSourceResp)
+routes/auth/GoogleOAuthRoutesSpec: lines=735 tests=19 firstTestLine=169 largestTestBody=55 lines (at line 600: "return 200 {mfaRequired, challengeToken} with no Set-Cookie, instead )
+routes/auth/MfaApiRoutesSpec: lines=422 tests=17 firstTestLine=180 largestTestBody=21 lines (at line 244: "reject a previously-used backup code" in {)
+routes/dashboards/DashboardPanelAclSpec: lines=658 tests=41 firstTestLine=236 largestTestBody=47 lines (at line 564: "use an index scan on resource_permissions (no seq scan)" in {)
+routes/dashboards/PublicDashboardRoutesSpec: lines=678 tests=24 firstTestLine=199 largestTestBody=34 lines (at line 348: "reports orphaned: false for a dropdown control whose real cardinality)
+routes/mcp/McpRefreshFamilyRoutesSpec: lines=417 tests=13 firstTestLine=234 largestTestBody=23 lines (at line 266: "refuse a scoped PAT, a missing credential and a malformed body" in {)
+routes/panels/FormSubmitRoutesSpec: lines=818 tests=31 firstTestLine=238 largestTestBody=43 lines (at line 545: "queue the stored objects behind a grace window when the in-lock appen)
+routes/patchsets/PatchSetStaleCheckRoutesSpec: lines=420 tests=15 firstTestLine=219 largestTestBody=36 lines (at line 309: "answer an edit that is both stale and lane-cyclic with the lane-cycle)
+
+DB / lifecycle facts (base eb0f0225e, task 1.2; greps of the base blobs):
+  PURE (no EmbeddedPostgres, no Flyway, no HelioRouteTest): AssistantProposalToolSchemasSpec, PipelineStepConfigCodecSpec, DataSourceProtocolSpec.
+  Every other original starts exactly one EmbeddedPostgres + Flyway in its own beforeAll and mixes in HelioRouteTest.
+  Cleaning helper calls (cleanDb()/cleanUp/TRUNCATE/DELETE FROM greps): ApiRoutesSpec 130, AuditMutationInstrumentationSpec 36, ApiTokenAuthSpec 28,
+  GoogleOAuthRoutesSpec 22, MfaApiRoutesSpec 19, McpRefreshFamilyRoutesSpec 16, DashboardPanelAclSpec 2, FormSubmitRoutesSpec 2;
+  never clean: ExistenceNotLeakedRoutesSpec, PublicDashboardRoutesSpec, PatchSetStaleCheckRoutesSpec.
+  ApiRoutesSpec: 24 top-level blocks (first block 78 tests, lines 224-2152; the other 23 blocks 96 tests), 174 tests, 128 start with cleanDb(), 46 do not.
+Largest single test body (D4): 92 lines (ApiRoutesSpec); every other original's largest is under 60 lines. None comes near 400; no body moves into a helper object.
