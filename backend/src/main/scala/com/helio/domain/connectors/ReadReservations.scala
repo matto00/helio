@@ -12,7 +12,8 @@ import scala.util.{Failure, Success, Try}
  *
  *  [[finish]] (the outermost future completing, whatever the outcome) closes the holder: idempotent; a request after it is refused and
  *  issues nothing; a waiter pending at close is cancelled; a grant racing close is released at once. It releases the parse reservation of
- *  a page whose extraction is over (a page still being extracted, see [[extracting]], keeps it until the extraction ends), and NEVER a reservation that in-flight work still holds (a body buffering, a parse building its AST):
+ *  a page whose extraction is over or never began (a page whose extraction has begun, see [[extracting]], keeps it until the extraction ends; once
+ *  closed, a page can no longer begin extraction), and NEVER a reservation that in-flight work still holds (a body buffering, a parse building its AST):
  *  that is released by the page path itself when the work ends. `Off` (an opt-in read, or a test seam) reserves nothing. */
 final class ReadReservations private (pools: Option[DefaultReadPools]) {
 
@@ -71,15 +72,19 @@ final class ReadReservations private (pools: Option[DefaultReadPools]) {
     if (release) p.parse.release(weight)
   }
 
-  /** Runs `body`, a page's row extraction, as in-flight work: a [[finish]] that arrives meanwhile (the paging deadline completing the read) leaves
-   *  the page's parse reservation held, and it is released when `body` ends. */
-  def extracting[A](body: => A): A = {
-    lock.synchronized { extractingNow = true }
-    try body
-    finally {
-      val release = lock.synchronized { extractingNow = false; closed }
-      if (release) pools.foreach(releaseHeldParse)
-    }
+  /** Runs `body`, a page's row extraction, as in-flight work, and returns its result; `None` (and `body` never runs) when the read was already
+   *  closed. The closed check and entering extraction are one step under the lock, so [[finish]] either runs first (this returns `None`, the page
+   *  is dropped, its parse reservation already released) or sees the extraction in flight and leaves the page's parse reservation held until `body`
+   *  ends. A read that is not closed when this is entered keeps the page's reservation until `body` returns, however late the close arrives. */
+  def extracting[A](body: => A): Option[A] = {
+    val enter = lock.synchronized { if (closed) false else { extractingNow = true; true } }
+    if (!enter) None
+    else
+      try Some(body)
+      finally {
+        val release = lock.synchronized { extractingNow = false; closed }
+        if (release) pools.foreach(releaseHeldParse)
+      }
   }
 
   private def releaseHeldParse(p: DefaultReadPools): Unit = {
