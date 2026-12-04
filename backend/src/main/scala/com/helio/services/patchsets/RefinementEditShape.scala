@@ -79,7 +79,7 @@ object RefinementEditShape {
   // degrade the step's real behavior even though `preview`/apply both return success. This tolerance
   // is a TESTED FACT, not an inference: `RefinementEditShapeSpec`'s hand-constructed negative-control
   // tests decode a deliberately wrong-shape config per kind and assert the decoded value IS degraded,
-  // and `PatchSetPreviewServiceSpec`'s join-specific test drives that same class of wrong-shape edit
+  // and `PatchSetPreviewServiceGuardsSpec`'s join-specific test drives that same class of wrong-shape edit
   // through the real `PatchSetPreviewService.preview` and asserts it's accepted despite the degraded
   // decode (skeptic-final-1.md CR-1/CR-2). Separately, 11 live `POST /api/refinements` trials against
   // this worktree's own backend (`live-trials.md`) did NOT reproduce the model emitting a wrong-shape

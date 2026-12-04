@@ -1,0 +1,17 @@
+old suite (tests) -> new suites (tests); totals must match
+com.helio.services.sources.ConnectorCompletionServiceSpec (18) -> ConnectorCompletionServiceSpec (18)   sum 18 OK
+com.helio.services.patchsets.PatchSetUndoInlineDatasetLaterWorkSpec (16) -> PatchSetUndoInlineDatasetLaterWorkSpec (16)   sum 16 OK
+com.helio.services.patchsets.PatchSetPreviewWriteParitySpec (57) -> PatchSetPreviewWriteParitySpec (57)   sum 57 OK
+com.helio.services.workspace.WorkspaceSearchServiceSpec (22) -> WorkspaceSearchServiceSpec (22)   sum 22 OK
+com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsSpec (35) -> WorkspaceContextServiceComputeColumnStatsSpec (12), WorkspaceContextServiceComputeColumnStatsShapeSpec (23)   sum 35 OK
+com.helio.services.patchsets.RefinementServiceSpec (10) -> RefinementServiceSpec (10)   sum 10 OK
+com.helio.services.workspace.WorkspaceContextServiceApplyBudgetSpec (15) -> WorkspaceContextServiceApplyBudgetSpec (15)   sum 15 OK
+com.helio.services.patchsets.PatchSetUndoDatasetLaterWorkSpec (19) -> PatchSetUndoDatasetLaterWorkSpec (19)   sum 19 OK
+com.helio.services.sources.FormAndConversationObjectDrainSpec (22) -> FormAndConversationObjectDrainSpec (22)   sum 22 OK
+com.helio.services.workspace.WorkspaceTeardownServiceSpec (12) -> WorkspaceTeardownServiceSpec (12)   sum 12 OK
+com.helio.services.sources.SourceServiceSpec (33) -> SourceServiceSpec (24), SourceServiceInferAndRefreshSpec (9)   sum 33 OK
+com.helio.services.patchsets.PatchSetPreviewServiceSpec (20) -> PatchSetPreviewServiceSpec (12), PatchSetPreviewServiceGuardsSpec (8)   sum 20 OK
+com.helio.services.assistant.AssistantToolExecutorSpec (38) -> AssistantToolExecutorSpec (20), AssistantToolExecutorGateSpec (18)   sum 38 OK
+com.helio.services.sources.DataSourceServiceSpec (64) -> DataSourceServiceSpec (16), DataSourceServiceRefreshAndTextSpec (19), DataSourceServicePdfAndImageSpec (29)   sum 64 OK
+com.helio.services.workspace.WorkspaceContextServiceSpec (39) -> WorkspaceContextServiceSpec (11), WorkspaceContextServiceColumnStatsSpec (11), WorkspaceContextServiceSchemaValiditySpec (9), WorkspaceContextServiceConnectorsAndBudgetSpec (8)   sum 39 OK
+com.helio.services.patchsets.PatchSetApplyServiceSpec (50) -> PatchSetApplyServiceSpec (12), PatchSetApplyServicePipelineStepSpec (11), PatchSetApplyServiceReferencesAndStateSpec (15), PatchSetApplyServiceJournalAndOutputSpec (12)   sum 50 OK

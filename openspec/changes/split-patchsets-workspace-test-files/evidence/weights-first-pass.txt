@@ -1,0 +1,22 @@
+Weights, first pass (design D6/C5); every touched row was then refreshed from the PR's first green CI run (task 4.1, see ci-weights-refresh.txt); this file records the first pass only.
+
+Formula (first pass): new row = (original weight - 1.0) * (the new suite's runtime test count / the original's) + max(1.0, measured per-class setup).
+Original weights already carry the repo's +1.0 s/suite setup term (header of the file), so (w - 1.0) is the JUnit time.
+Runtime counts are the after-affected JUnit testcases (redistribution-table.txt).
+
+Per-class setup, method (HEL-1974's): `testOnly <one class>` through run.sh, wall seconds (whole-second resolution) minus 5 s of
+sbt/forked-JVM start minus the class's own JUnit time, floored at 0. Resolution is about +/- 1 s. The table is
+per-class-setup-times.txt (28 rows: wall, JUnit, setup, test count, first-pass row). The first AssistantToolExecutorGateSpec
+measurement (28 s wall, a one-off cold start right after compilation) was discarded and re-measured (6 s); the table holds the re-measurement.
+HEL-1961's weighted suites (~52 s of rows, another lane) are not in this tree; a merge conflict in the weights file is resolved by
+keeping both sides' rows.
+
+Rows: 16 original suites -> 28 suites. Removed rows (the original names that no longer exist as suites): none; every original class
+name is kept for one group. Added rows (twelve): AssistantToolExecutorGateSpec, PatchSetApplyServicePipelineStepSpec,
+PatchSetApplyServiceReferencesAndStateSpec, PatchSetApplyServiceJournalAndOutputSpec, PatchSetPreviewServiceGuardsSpec,
+DataSourceServiceRefreshAndTextSpec, DataSourceServicePdfAndImageSpec, SourceServiceInferAndRefreshSpec,
+WorkspaceContextServiceColumnStatsSpec, WorkspaceContextServiceSchemaValiditySpec, WorkspaceContextServiceConnectorsAndBudgetSpec,
+WorkspaceContextServiceComputeColumnStatsShapeSpec. The other sixteen rows were re-priced in place.
+Note: WorkspaceContextServiceSpec's four rows sum to 32.5 s against the original 20.2 s (four EmbeddedPostgres starts instead of one,
+priced at the measured per-class setup, plus a noisier one-class wall clock). The CI refresh replaces every row.
+Support traits are not suites and carry no row.

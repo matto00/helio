@@ -2,6 +2,7 @@
 # rows refreshed from CI run 47200181699 (fresh JUnit time + 1.0 s) for the 40 suites of the wave 4a test-file split: every com.helio.domain.{engine,steps,connectors}.* and com.helio.spark.* suite named in the split; all other rows unchanged.
 # rows refreshed from CI run 47235922551 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 31 suites of the wave 4b test-file split (infrastructure/persistence); all other rows unchanged.
 # rows refreshed from CI run 47271805013 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 23 suites of the wave 4c test-file split (services/{pipelines,proposals,alerts,auth}); all other rows unchanged.
+# rows refreshed from CI run 47314588915 = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup) for the 28 suites of the wave 4d test-file split (services/{patchsets,workspace,assistant,sources}); all other rows unchanged.
 DevEnvSpec	1.015
 ScalaTestSummaryGuardSpec	1.012
 com.helio.api.ApiRoutesAlertHistoryWiringSpec	3.224
@@ -596,8 +597,9 @@ com.helio.services.assistant.AssistantServiceSpec	2.660
 com.helio.services.assistant.AssistantSystemPromptSpec	1.005
 com.helio.services.assistant.AssistantTelemetrySpec	1.900
 com.helio.services.assistant.AssistantThinkingSeamSpec	2.424
+com.helio.services.assistant.AssistantToolExecutorGateSpec	1.900
 com.helio.services.assistant.AssistantToolExecutorRemoteErrorCapSpec	1.030
-com.helio.services.assistant.AssistantToolExecutorSpec	4.149
+com.helio.services.assistant.AssistantToolExecutorSpec	3.533
 com.helio.services.assistant.CredentialSurfaceEnumerationSpec	1.060
 com.helio.services.audit.AuditServiceSpec	1.004
 com.helio.services.auth.AiPipelineQuotaGateSpec	1.185
@@ -653,7 +655,10 @@ com.helio.services.patchsets.AssistantInsightNoRenderSpec	2.120
 com.helio.services.patchsets.PatchSetAppliedProposalsRlsSpec	1.065
 com.helio.services.patchsets.PatchSetApplyFormCreateSpec	1.222
 com.helio.services.patchsets.PatchSetApplyOnceBookkeepingSpec	1.852
-com.helio.services.patchsets.PatchSetApplyServiceSpec	6.893
+com.helio.services.patchsets.PatchSetApplyServiceJournalAndOutputSpec	4.460
+com.helio.services.patchsets.PatchSetApplyServicePipelineStepSpec	6.706
+com.helio.services.patchsets.PatchSetApplyServiceReferencesAndStateSpec	4.342
+com.helio.services.patchsets.PatchSetApplyServiceSpec	4.206
 com.helio.services.patchsets.PatchSetDashboardGrantSpec	1.572
 com.helio.services.patchsets.PatchSetInlineRootRollbackSpec	1.456
 com.helio.services.patchsets.PatchSetInsightOutputSpec	1.885
@@ -666,18 +671,19 @@ com.helio.services.patchsets.PatchSetPipelineStepGrantSpec	2.232
 com.helio.services.patchsets.PatchSetPreviewOutputContextSpec	4.100
 com.helio.services.patchsets.PatchSetPreviewProjectionStepsRegistryGuardSpec	1.005
 com.helio.services.patchsets.PatchSetPreviewProjectionStepsUpsertSourceSpec	1.002
-com.helio.services.patchsets.PatchSetPreviewServiceSpec	1.372
-com.helio.services.patchsets.PatchSetPreviewWriteParitySpec	4.284
+com.helio.services.patchsets.PatchSetPreviewServiceGuardsSpec	4.545
+com.helio.services.patchsets.PatchSetPreviewServiceSpec	3.420
+com.helio.services.patchsets.PatchSetPreviewWriteParitySpec	11.073
 com.helio.services.patchsets.PatchSetResolverMessagesSpec	1.000
 com.helio.services.patchsets.PatchSetRollbackLaneStepSpec	1.218
 com.helio.services.patchsets.PatchSetTargetFingerprintSpec	1.022
 com.helio.services.patchsets.PatchSetTargetKindsSchemaGuardSpec	1.018
 com.helio.services.patchsets.PatchSetUndoBoundOutputPanelsSpec	6.150
 com.helio.services.patchsets.PatchSetUndoCombinedConnectorWiringSpec	2.522
-com.helio.services.patchsets.PatchSetUndoDatasetLaterWorkSpec	2.005
+com.helio.services.patchsets.PatchSetUndoDatasetLaterWorkSpec	3.489
 com.helio.services.patchsets.PatchSetUndoDeadOutputKeysSpec	2.024
 com.helio.services.patchsets.PatchSetUndoGhostLayoutSpec	2.563
-com.helio.services.patchsets.PatchSetUndoInlineDatasetLaterWorkSpec	4.220
+com.helio.services.patchsets.PatchSetUndoInlineDatasetLaterWorkSpec	5.236
 com.helio.services.patchsets.PatchSetUndoInlineSourceCleanupSpec	1.567
 com.helio.services.patchsets.PatchSetUndoInlineSourceSpec	2.951
 com.helio.services.patchsets.PatchSetUndoInlineSourceWireSpec	1.005
@@ -690,7 +696,7 @@ com.helio.services.patchsets.PatchSetUndoPanelDashboardSpec	1.849
 com.helio.services.patchsets.PatchSetUndoRefusalSpec	1.563
 com.helio.services.patchsets.PatchSetUndoRepoWiringSpec	1.002
 com.helio.services.patchsets.RefinementEditShapeSpec	1.027
-com.helio.services.patchsets.RefinementServiceSpec	2.955
+com.helio.services.patchsets.RefinementServiceSpec	3.450
 com.helio.services.pipelines.AutoRunDebounceWriterAttributionSpec	2.001
 com.helio.services.pipelines.AutoRunGuardBurstProofSpec	3.394
 com.helio.services.pipelines.AutoRunGuardNoRetryStormSpec	1.485
@@ -826,7 +832,7 @@ com.helio.services.sharing.ShareTokenGenerationSpec	1.025
 com.helio.services.sharing.ShareTokenServiceSpec	1.157
 com.helio.services.sharing.ShareTokenValidatorSpec	1.089
 com.helio.services.sources.ConnectorCompletionServiceClampExpirySpec	1.001
-com.helio.services.sources.ConnectorCompletionServiceSpec	1.631
+com.helio.services.sources.ConnectorCompletionServiceSpec	2.740
 com.helio.services.sources.ContentSourceSupportSpec	1.046
 com.helio.services.sources.CreateSourceEnvelopeSpec	1.208
 com.helio.services.sources.CsvLimitsSpec	1.106
@@ -836,10 +842,12 @@ com.helio.services.sources.DataSourceCsvSupportSpec	1.063
 com.helio.services.sources.DataSourceDeleteAutoConnectorSpec	1.504
 com.helio.services.sources.DataSourceServiceCsvUrlSpec	2.435
 com.helio.services.sources.DataSourceServiceDeniedPipelinesSpec	1.918
+com.helio.services.sources.DataSourceServicePdfAndImageSpec	4.611
+com.helio.services.sources.DataSourceServiceRefreshAndTextSpec	3.187
 com.helio.services.sources.DataSourceServiceRestartPersistenceSpec	1.115
-com.helio.services.sources.DataSourceServiceSpec	5.411
+com.helio.services.sources.DataSourceServiceSpec	5.083
 com.helio.services.sources.DatasetWriteSubmitLatencySpec	2.871
-com.helio.services.sources.FormAndConversationObjectDrainSpec	2.904
+com.helio.services.sources.FormAndConversationObjectDrainSpec	3.719
 com.helio.services.sources.ImageSourceSupportSpec	1.206
 com.helio.services.sources.InlineSourceCleanupUnifiedRuleSpec	1.805
 com.helio.services.sources.InlineSourceOrphanCountQueriesSpec	1.132
@@ -855,7 +863,8 @@ com.helio.services.sources.SourceCreatePostInsertCleanupSpec	1.283
 com.helio.services.sources.SourceSampleServiceSpec	1.092
 com.helio.services.sources.SourceServiceBareUrlParametersSpec	1.080
 com.helio.services.sources.SourceServiceBareUrlQueryParamsSpec	1.059
-com.helio.services.sources.SourceServiceSpec	2.514
+com.helio.services.sources.SourceServiceInferAndRefreshSpec	3.025
+com.helio.services.sources.SourceServiceSpec	3.916
 com.helio.services.sources.StoredObjectDeletionRearmSpec	2.381
 com.helio.services.sources.StoredObjectDeletionServiceSpec	1.265
 com.helio.services.sources.StoredObjectOrderingSpec	1.165
@@ -867,16 +876,20 @@ com.helio.services.workspace.CsvBlankCellsNullWorkspaceSpec	1.007
 com.helio.services.workspace.SecretRedactionSpec	1.002
 com.helio.services.workspace.WorkspaceAssistantToolsSpec	1.001
 com.helio.services.workspace.WorkspaceContextServiceAgentContextSpec	1.904
-com.helio.services.workspace.WorkspaceContextServiceApplyBudgetSpec	1.026
+com.helio.services.workspace.WorkspaceContextServiceApplyBudgetSpec	1.028
 com.helio.services.workspace.WorkspaceContextServiceClassifySemanticRoleSpec	1.009
-com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsSpec	1.031
+com.helio.services.workspace.WorkspaceContextServiceColumnStatsSpec	6.096
+com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsShapeSpec	1.913
+com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsSpec	1.916
 com.helio.services.workspace.WorkspaceContextServiceComputeJoinHintsSpec	1.043
+com.helio.services.workspace.WorkspaceContextServiceConnectorsAndBudgetSpec	5.831
 com.helio.services.workspace.WorkspaceContextServicePanelCountSpec	1.003
 com.helio.services.workspace.WorkspaceContextServiceSanitizeSampleRowsSpec	1.007
-com.helio.services.workspace.WorkspaceContextServiceSpec	20.239
-com.helio.services.workspace.WorkspaceSearchServiceSpec	2.499
+com.helio.services.workspace.WorkspaceContextServiceSchemaValiditySpec	5.979
+com.helio.services.workspace.WorkspaceContextServiceSpec	5.460
+com.helio.services.workspace.WorkspaceSearchServiceSpec	2.349
 com.helio.services.workspace.WorkspaceSharedDashboardsSpec	2.509
-com.helio.services.workspace.WorkspaceTeardownServiceSpec	1.309
+com.helio.services.workspace.WorkspaceTeardownServiceSpec	1.955
 com.helio.spark.Lz4CodecSpec	1.161
 com.helio.spark.PipelineRunCacheSpec	1.069
 com.helio.spark.SparkJobSubmitterSpec	8.163

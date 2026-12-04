@@ -1,0 +1,85 @@
+MISTAKES.md:222:  flaked `ConnectorCompletionServiceSpec`'s 50ms-expiry race. HEL-1323 root-caused that to the spec's wall-clock
+backend/build.sbt:126:    // races, e.g. ConnectorCompletionServiceSpec; a concurrent env-map mutation can also poison
+backend/project/test-suite-weights.tsv:829:com.helio.services.sources.ConnectorCompletionServiceSpec	1.631
+backend/src/test/scala/com/helio/api/routes/sources/ConnectorCompletionLookupApiSpec.scala:23: *  single-query-per-refusal property is the service's, pinned in `ConnectorCompletionServiceSpec`; the route adds no
+backend/src/test/scala/com/helio/services/sources/ConnectorCompletionServiceSpec.scala:21:class ConnectorCompletionServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with ConnectorCompletionServiceSupport {
+backend/project/test-suite-weights.tsv:680:com.helio.services.patchsets.PatchSetUndoInlineDatasetLaterWorkSpec	4.220
+backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoInlineDatasetLaterWorkSpec.scala:27:class PatchSetUndoInlineDatasetLaterWorkSpec extends PatchSetUndoInlineDatasetLaterWorkSupport {
+backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoInlineDatasetLaterWorkSpec.scala:197:    // them: only the journaled rootIds do. (`PatchSetUndoInlineDatasetLaterWorkSpec`'s clean-undo test also reddens under
+backend/project/test-suite-weights.tsv:670:com.helio.services.patchsets.PatchSetPreviewWriteParitySpec	4.284
+backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySpec.scala:29:class PatchSetPreviewWriteParitySpec
+backend/project/test-suite-weights.tsv:877:com.helio.services.workspace.WorkspaceSearchServiceSpec	2.499
+backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSpec.scala:28:class WorkspaceSearchServiceSpec
+backend/project/test-suite-weights.tsv:872:com.helio.services.workspace.WorkspaceContextServiceComputeColumnStatsSpec	1.031
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceClassifySemanticRoleSpec.scala:16: *  (design.md D1), mirroring `WorkspaceContextServiceComputeColumnStatsSpec`'s
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceComputeColumnStatsSpec.scala:21:class WorkspaceContextServiceComputeColumnStatsSpec extends AnyWordSpec with Matchers with JsonProtocols with WorkspaceContextServiceComputeColumnStatsSupport {
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceComputeJoinHintsSpec.scala:15: *  `WorkspaceContextServiceComputeColumnStatsSpec`'s no-DB-fixture pattern.
+backend/project/test-suite-weights.tsv:693:com.helio.services.patchsets.RefinementServiceSpec	2.955
+backend/src/test/scala/com/helio/api/routes/patchsets/RefinementRoutesSpec.scala:57: *  (grounding, repair round-trips, D3a cross-flow rejection) is `RefinementServiceSpec`'s job; this
+backend/src/test/scala/com/helio/services/patchsets/RefinementServiceSpec.scala:29:class RefinementServiceSpec
+backend/src/test/scala/com/helio/services/proposals/DashboardAuthoringServiceConversationSpec.scala:167:    // RefinementServiceSpec's own cross-flow test: a REFINEMENT conversation's id (latestProposal
+backend/project/test-suite-weights.tsv:870:com.helio.services.workspace.WorkspaceContextServiceApplyBudgetSpec	1.026
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceAgentContextSpec.scala:48: *  / `WorkspaceContextServiceApplyBudgetSpec` / etc.), and needs its own DB-backed
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceApplyBudgetSpec.scala:21:class WorkspaceContextServiceApplyBudgetSpec extends AnyWordSpec with Matchers with WorkspaceContextProtocol with WorkspaceContextServiceApplyBudgetSupport {
+backend/project/test-suite-weights.tsv:677:com.helio.services.patchsets.PatchSetUndoDatasetLaterWorkSpec	2.005
+backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoDatasetLaterWorkSpec.scala:26:class PatchSetUndoDatasetLaterWorkSpec extends PatchSetUndoDatasetLaterWorkSupport {
+backend/project/test-suite-weights.tsv:842:com.helio.services.sources.FormAndConversationObjectDrainSpec	2.904
+backend/src/test/scala/com/helio/services/sources/FormAndConversationObjectDrainSpec.scala:21:class FormAndConversationObjectDrainSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with TempDirectorySupport with FormAndConversationObjectDrainSupport {
+backend/project/test-suite-weights.tsv:879:com.helio.services.workspace.WorkspaceTeardownServiceSpec	1.309
+backend/src/test/scala/com/helio/api/AuditMutationInstrumentationSpec.scala:87:  // audit-row wiring, so `WorkspaceTeardownServiceSpec`'s dual-role harness
+backend/src/test/scala/com/helio/api/AuditMutationInstrumentationSpec.scala:968:      // whole call (mirrors WorkspaceTeardownServiceSpec 6.4).
+backend/src/test/scala/com/helio/api/routes/ResourceTaggingSpec.scala:48: *  does (not the real-RLS dual-pool harness `WorkspaceTeardownServiceSpec` uses)
+backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewServiceSpec.scala:32: *  Mirrors `WorkspaceTeardownServiceSpec`'s dual-pool harness (a real,
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala:27: *  `WorkspaceTeardownServiceSpec` uses) — every read this service composes
+backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSpec.scala:45:class WorkspaceTeardownServiceSpec
+backend/project/test-suite-weights.tsv:858:com.helio.services.sources.SourceServiceSpec	2.514
+backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeProposalRoutesSpec.scala:162:   *  pattern `SourceServiceSpec.sqlConfig`/`SqlConnectorSpec.liveConfig` use. */
+backend/src/test/scala/com/helio/domain/connectors/SqlConnectorEgressGuardSpec.scala:23: *  covered separately by `SourceServiceSpec`'s "reject createSql for a host resolving to ..."
+backend/src/test/scala/com/helio/domain/engine/MapAwareJsonFlatteningSpec.scala:314:  // SourceServiceSpec's dedicated test, not here.
+backend/src/test/scala/com/helio/services/sources/CreateSourceEnvelopeSpec.scala:74: *  code required. `SourceServiceSpec`'s `createSql`/`createRest` tests (unmodified by this ticket)
+backend/src/test/scala/com/helio/services/sources/SourceServiceSpec.scala:28:class SourceServiceSpec extends AnyWordSpec with Matchers with HelioRouteTest with BeforeAndAfterAll with SourceServiceSupport {
+backend/project/test-suite-weights.tsv:669:com.helio.services.patchsets.PatchSetPreviewServiceSpec	1.372
+backend/src/main/scala/com/helio/services/patchsets/RefinementEditShape.scala:82:  // and `PatchSetPreviewServiceSpec`'s join-specific test drives that same class of wrong-shape edit
+backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewRoutesSpec.scala:57: *  `PatchSetPreviewServiceSpec`. */
+backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewServiceSpec.scala:42:class PatchSetPreviewServiceSpec
+backend/src/test/scala/com/helio/services/patchsets/RefinementEditShapeSpec.scala:169:  // The lost flip is replaced by a NEW proof in `PatchSetPreviewServiceSpec`:
+backend/src/test/scala/com/helio/services/patchsets/RefinementServiceSpec.scala:27: *  RLS-dependent raw SQL, so the dual-pool harness `PatchSetPreviewServiceSpec` uses isn't needed
+backend/project/test-suite-weights.tsv:600:com.helio.services.assistant.AssistantToolExecutorSpec	4.149
+backend/src/test/scala/com/helio/services/assistant/AssistantServicePromptHistorySpec.scala:199:    // search at all (AssistantToolExecutorSpec's own "reject propose_pipeline for an untested
+backend/src/test/scala/com/helio/services/assistant/AssistantServiceTestSupport.scala:137:  // ── Fixture wiring — mirrors AssistantToolExecutorSpec's "mocked repos, real service" style ──
+backend/src/test/scala/com/helio/services/assistant/AssistantServiceTestSupport.scala:160:    // AssistantToolExecutorSpec's own null-unused pattern; a reached call would NPE and fail the
+backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorSpec.scala:32:class AssistantToolExecutorSpec extends AnyWordSpec with Matchers with AssistantToolExecutorSupport {
+backend/project/test-suite-weights.tsv:840:com.helio.services.sources.DataSourceServiceSpec	5.411
+backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSpec.scala:86:  // see the identical override in `DataSourceServiceSpec` for the full
+backend/src/test/scala/com/helio/domain/engine/DatasetSchemaMigrationSpec.scala:337:  // `DataSourceRepositoryListRowsAndSchemaSpec`/`DataSourceServiceSpec`, since `FieldEditSpec.default` here is
+backend/src/test/scala/com/helio/domain/model/DatasetFieldDeclarationSpec.scala:30:    // constructed). See `DataSourceServiceSpec`'s "persists a caller-declared 'double' field's
+backend/src/test/scala/com/helio/services/assistant/AssistantConversationServiceSpec.scala:30: *  over a `Files.createTempDirectory` temp dir (mirrors `DataSourceServiceSpec`'s existing
+backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyServiceSpec.scala:30: *  mirrors `DataSourceServiceSpec`'s own identical reason, no routes are
+backend/src/test/scala/com/helio/services/sources/DataSourceServiceCsvUrlSpec.scala:43: *  test server `DataSourceServiceSpec` uses for text/pdf/image cannot
+backend/src/test/scala/com/helio/services/sources/DataSourceServiceSpec.scala:23:class DataSourceServiceSpec
+backend/project/test-suite-weights.tsv:876:com.helio.services.workspace.WorkspaceContextServiceSpec	20.239
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:159:   *  `private[services]` so `WorkspaceContextServiceSpec` (or a dedicated
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:191:   *  `private[services]` (not `private`) so `WorkspaceContextServiceSpec` can
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:241:   *  `private[services]` (not `private`) so `WorkspaceContextServiceSpec` can
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:394:   *  `private[services]` so `WorkspaceContextServiceSpec` can unit-test it
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextService.scala:253:   *  `private[services]` so `WorkspaceContextServiceSpec` can unit-test the ranking directly,
+backend/src/main/scala/com/helio/services/workspace/WorkspaceContextService.scala:269:   *  `WorkspaceContextServiceSpec` can exercise the degrade path directly for
+backend/src/test/scala/com/helio/services/pipelines/Hel914Ac1EndToEndSpec.scala:64: *  confirmed prerequisite: `WorkspaceContextServiceSpec`/`PatchSetUndoServiceSpec` both hit a
+backend/src/test/scala/com/helio/services/proposals/DashboardAuthoringServiceSpec.scala:26: *  external boundary" shape `WorkspaceContextServiceSpec`/`PanelCapabilityServiceSpec` already
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceAgentContextSpec.scala:46: *  A new file, not folded into the already-968-line `WorkspaceContextServiceSpec` — mirrors that
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceAgentContextSpec.scala:58:  // this converts it to the typed flavor, mirroring WorkspaceContextServiceSpec's identical setup.
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceAgentContextSpec.scala:81:    // cleanly instead of competing with it, mirroring WorkspaceContextServiceSpec's identical
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceComputeJoinHintsSpec.scala:23: *  `WorkspaceContextServiceSpec`'s DB-backed owner-scoping cases) never holds
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSanitizeSampleRowsSpec.scala:15: *  `WorkspaceContextServiceSpec` (already past CONTRIBUTING's ~400-line
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala:33:class WorkspaceContextServiceSpec
+backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSpec.scala:23: *  simplified `DbContext(db, db)` single-pool harness `WorkspaceContextServiceSpec` uses (design.md
+backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSpec.scala:46:    // `WorkspaceContextServiceSpec`'s identical 4.2/4.3 rewire). Renamed to exercise a real Output
+backend/src/test/scala/com/helio/testsupport/JsonSchemaValidation.scala:16: * see `WorkspaceContextServiceSpec`'s original inline copy of this harness).
+backend/src/test/scala/com/helio/testsupport/JsonSchemaValidation.scala:18: * Extracted out of `WorkspaceContextServiceSpec` (HEL-372 tasks.md 4.1, pre-approved by the
+openspec/specs/workspace-resource-search/spec.md:106:- **WHEN** the existing `WorkspaceContextServiceSpec` suite (and its sibling specs) is run after
+backend/project/test-suite-weights.tsv:656:com.helio.services.patchsets.PatchSetApplyServiceSpec	6.893
+backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetRoutesSpec.scala:49: *  `PatchSetApplyServiceSpec`. */
+backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyServiceSpec.scala:32:class PatchSetApplyServiceSpec extends AnyWordSpec with Matchers with HelioRouteTest with BeforeAndAfterAll with JsonProtocols with TempDirectorySupport with PatchSetApplyServiceSupport {
+backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoServiceFixture.scala:45: *  embedded-Postgres integration tests, mirroring `PatchSetApplyServiceSpec`'s fixture
+backend/src/test/scala/com/helio/services/pipelines/ConditionalFormatsWriteSpec.scala:113:    "reject an invalid list with the same validation the apply path uses (apply itself: PatchSetApplyServiceSpec)" in {
+backend/src/test/scala/com/helio/services/pipelines/PipelineCreateTransactionalLanesAndRootsSpec.scala:160:    // PipelineStepRoutesSpec/PatchSetApplyServiceSpec.

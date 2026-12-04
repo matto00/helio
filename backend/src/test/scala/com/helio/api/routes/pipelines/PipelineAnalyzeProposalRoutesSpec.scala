@@ -159,7 +159,7 @@ class PipelineAnalyzeProposalRoutesSpec
   private def routes: Route = routesWith(noNetworkConnector)
 
   /** A SQL config that queries the embedded Postgres instance itself — same
-   *  pattern `SourceServiceSpec.sqlConfig`/`SqlConnectorSpec.liveConfig` use. */
+   *  pattern `SourceServiceSupport.sqlConfig`/`SqlConnectorSpec.liveConfig` use. */
   private def sqlConfigPayload(query: String, port: Int = embeddedPostgres.getPort): SqlSourceConfigPayload =
     SqlSourceConfigPayload(
       dialect  = "postgresql",

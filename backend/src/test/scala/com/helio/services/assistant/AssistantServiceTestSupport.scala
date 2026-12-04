@@ -157,7 +157,7 @@ trait AssistantServiceTestSupport extends Matchers with DashboardProposalProtoco
     val claudeClient             = new ClaudeClient(config(), transport)
     // combinedProposalService/patchSetPreviewService/sourceService: null — no scripted sequence
     // in the specs using this helper invokes propose_combined/propose_patch_set/test_connection (mirrors
-    // AssistantToolExecutorSpec's own null-unused pattern; a reached call would NPE and fail the
+    // AssistantToolExecutorSupport's own null-unused pattern; a reached call would NPE and fail the
     // test loudly).
     new AssistantService(claudeClient, workspaceSearchService, panelCapabilityService, dashboardProposalService, pipelineProposalService, null, null, sourceService)
   }

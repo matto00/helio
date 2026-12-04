@@ -1,0 +1,22 @@
+HEL-1975 after-split proof (same procedure as baseline-procedure.txt, same 8-shard partition)
+NOTE: these runs were made on the UNCOMMITTED working tree just before the split commit 2b5aab7aa (not on a commit). The evaluator re-ran
+the affected set and all 8 shards at HEAD a6fda59f9 and confirmed identical names (see evaluation-1.md); the committed after-* name files
+match what HEAD runs.
+
+Affected set (the 28 classes): 28 suites, 470 tests, all succeeded, XML == log (match=YES, projectPaths=own), 81 s wall.
+  full-name multiset diff vs baseline-affected-names.txt: empty. (name, outcome) sha256 equals the baseline's
+  (61c5ed30...); after-outcomes-sha256.txt vs baseline-outcomes-sha256.txt.
+Full testFull in 8 exact-partition shards: 11,727 testcases (11,722 run + 5 canceled), 0 failed, 0 aborted, every shard match=YES,
+  names 11,727 / distinct 11,719, equal to the baseline; sorted full-name multiset diff EMPTY; the 5 canceled marker lines identical
+  to baseline-full-canceled-lines.txt; (name, outcome) multiset sha256 5e806ae1... IDENTICAL to the baseline's.
+  Per-shard seconds: after-run-times.txt (188..281 s, under the 600 s Bash timeout).
+  The first after-full run showed ONE name difference (a test title containing a class name, see name-references.txt); the edit that
+  caused it was reverted and shard 3 (the shard holding ConditionalFormatsWriteSpec) re-run; the numbers above are from that complete,
+  corrected set (shards 0-2 and 4-7 from the first pass, shard 3 re-run; the tree of the first pass differed from the final tree only by the
+  reverted ConditionalFormatsWriteSpec edit, which lives in shard 3).
+Redistribution: redistribution-table.txt (old suite -> new suites, counts sum to the original for all 16).
+Guards inside the full run (all green): RouteTestBaseGuardSpec (4 tests), EmbeddedPostgresStartGuardSpec (9), RlsTestRoleGrantsGuardSpec (8),
+  OwnerIdGuardSpec (6), ScalaTestSummaryGuardSpec (8). Outside sbt: `npm run check:scala-quality` clean (337 soft warnings, 0 errors),
+  `npm run check:test-temp-dir-hygiene` clean. The pre-commit hook runs on each commit.
+No known flake (lane C11) failed in any recorded run; no run was re-run except shard 3 above.
+Verbatim: verbatim-check.txt (391/391 static tests identical title+body; non-test line differences are doc/declaration text only).

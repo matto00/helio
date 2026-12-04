@@ -45,7 +45,7 @@ import scala.concurrent.duration.DurationInt
  *  parity for `tag`/`dryRun` (design.md Decision 8's spray-json gotcha).
  *
  *  Uses the same simplified `DbContext(db, db)` pattern `DataTypeDataSourceAclSpec`
- *  does (not the real-RLS dual-pool harness `WorkspaceTeardownServiceSpec` uses)
+ *  does (not the real-RLS dual-pool harness `WorkspaceTeardownServiceSupport` uses)
  *  — every assertion here is about wire marshalling / the already-owner-scoped
  *  `findAll(ownerId, ...)` Scala query, not about the RLS-only-scoped teardown
  *  guards, so the simpler pool is the right tool (mirrors this repo's existing

@@ -311,7 +311,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
   // right threshold?) -- it passes under both the 0.0 and 0.99 threshold mutations above, and
   // that is correct: classifier-threshold coverage lives in 4.4's boundary fixtures, and D6's
   // real ordering seam (does previewRest DERIVE its own mapPaths correctly?) lives in
-  // SourceServiceSpec's dedicated test, not here.
+  // SourceServiceInferAndRefreshSpec's dedicated test, not here.
   "4.5 schema/row/preview agreement — the binding HEL-599 invariant, over the real map fixture" should {
     "the inferred schema's field-name set equals BOTH the materialised row's key set AND the preview's key set" in {
       val objects  = matchupsRows

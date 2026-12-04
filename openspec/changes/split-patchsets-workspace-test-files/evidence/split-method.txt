@@ -1,0 +1,62 @@
+HEL-1975 split method, generator, deviations and class map
+
+GENERATOR (named per lane constraint C23 / design D5.3): every new Scala file was produced by python scripts that read the BASE blob
+with `git show 7856c18dc:<path>` (never the working tree) and copy line ranges verbatim: gen.py and mkclass2.py, copied from
+HEL-1974's scratch and adapted (paths, base sha, ids; mkclass2 gained a one-line fix so a single renamed import keeps its braces).
+They emit the package line, imports filtered to the names the new file's text uses, the class doc, the class declaration, the chosen
+original line ranges and, for support traits, `private` widened to `protected` on top-level members. The evaluator re-proves the
+output verbatim independently. Scratch lives in the main checkout's .concertino/scratch/HEL-1975/.
+Verbatim proof (verbatim-check.txt): per test (title + trimmed body) 391 of 391 static tests identical; per original, the multiset of
+trimmed non-blank non-test lines over the new files plus support files equals the original's except for doc comments, class
+declarations, reopened subject lines (`"X" should {`, kept identical) and the support-trait headers. Dynamically generated tests
+(PatchSetPreviewWriteParitySpec's corpus loop, the asNumeric table) move with their whole loop and inputs.
+
+CLASS MAP (lines at the final tree; the originals were 409 / 411 / 413 / 414 / 438 / 444 / 447 / 455 / 464 / 567 / 626 / 750 / 772 /
+1,104 / 1,249 / 1,346):
+  ConnectorCompletionServiceSpec 331 + Support 93                          (1 class)
+  PatchSetUndoInlineDatasetLaterWorkSpec 305 + Support 119                 (1 class; Support extends AssistantStandingsFixture)
+  PatchSetPreviewWriteParitySpec 85 + Support 346                          (1 class; the 4 tests are tiny, the corpus is the preamble)
+  WorkspaceSearchServiceSpec 244 + Support 192                             (1 class)
+  WorkspaceContextServiceComputeColumnStatsSpec 253 + ...ShapeSpec 189 + Support 24   (pure, 2 classes)
+  RefinementServiceSpec 261 + Support 204                                  (1 class)
+  WorkspaceContextServiceApplyBudgetSpec 360 + Support 102                 (pure, 1 class)
+  PatchSetUndoDatasetLaterWorkSpec 354 + Support 112                       (1 class; Support extends AssistantStandingsFixture)
+  FormAndConversationObjectDrainSpec 355 + Support 130                     (1 class)
+  WorkspaceTeardownServiceSpec 309 + Support 278                           (1 class)
+  SourceServiceSpec 357 + ...InferAndRefreshSpec 181 + Support 126        (2 classes)
+  PatchSetPreviewServiceSpec 275 + ...GuardsSpec 285 + Support 240        (2 classes)
+  AssistantToolExecutorSpec 337 + ...GateSpec 310 + Support 172            (pure, 2 classes)
+  DataSourceServiceSpec 337 + ...RefreshAndTextSpec 302 + ...PdfAndImageSpec 360 + Support 169   (3 classes)
+  WorkspaceContextServiceSpec 290 + ...ColumnStatsSpec 243 + ...SchemaValiditySpec 275 + ...ConnectorsAndBudgetSpec 270 + Support 277  (4 classes)
+  PatchSetApplyServiceSpec 309 + ...PipelineStepSpec 306 + ...ReferencesAndStateSpec 321 + ...JournalAndOutputSpec 321 + Support 202  (4 classes)
+Extra DB-backed classes versus the originals: 10 (SourceService +1, DataSourceService +2, PatchSetPreviewService +1, WorkspaceContextService +3,
+PatchSetApplyService +3). Extra pure classes: 2 (ComputeColumnStats, AssistantToolExecutor). 4 classes for WorkspaceContextService and
+PatchSetApplyService: the groups cannot be combined into three classes without exceeding ~350 test lines per class plus header
+(WorkspaceContextService's four groups are 253/220/246/234 lines; PatchSetApplyService is one block cut at test boundaries
+into 4 x ~280). Within D2's "about three or four".
+
+LATER-WORK PAIR: PatchSetUndoDatasetLaterWorkSpec and PatchSetUndoInlineDatasetLaterWorkSpec share about 90 near-identical
+preamble lines in the BASE (the same helio_app_test role setup, hikari pools and service wiring, differing only in the extra
+connector/rest wiring and a few helpers). Following the design-gate note I moved only the per-class state and lifecycle
+(vars, beforeAll, afterAll) into one support trait per original, and left each original's helpers in its spec. The two
+traits are therefore near-parallel: this duplication is PRE-EXISTING in the base (it is not new copying) and is not removed here
+because merging the two originals' differing lifecycles is a behaviour-adjacent refactor outside this ticket's structure-only scope.
+
+IMPLICIT AMBIGUITY DEVIATION (C3): a support trait that only SELF-TYPES HelioRouteTest made `mat` (the spec's
+`SystemMaterializer(typedSystem).materializer`) ambiguous with RouteTest.materializer (4b hit the same). Resolved without changing
+which value is used: the trait declares `extends HelioRouteTest with BeforeAndAfterAll { this: ... =>` (as AssistantStandingsFixture
+does), so `mat` is defined in a trait derived from RouteTest and wins implicit resolution, exactly as it did in the original class.
+Applied to every HelioRouteTest-based support trait that carries `mat`: PatchSetPreviewWriteParitySupport,
+WorkspaceTeardownServiceSupport, and (for uniformity, same linearization) DataSourceServiceSupport, PatchSetApplyServiceSupport,
+PatchSetPreviewServiceSupport, SourceServiceSupport, WorkspaceContextServiceSupport. WorkspaceSearchServiceSupport and
+RefinementServiceSupport only carry `typedSystem` and keep the plain self-type. No `HelioRouteTest` class was changed; the classes
+still extend HelioRouteTest themselves (RouteTestBaseGuardSpec green).
+COMPILER WARNINGS (6, pre-existing, relocated with their declarations; not new): "The outer reference in this type test cannot be
+checked at run time" is reported at base on the same `private final case class` declarations (base-affected.log): Graph/Scenario/Entry in
+PatchSetPreviewWriteParitySpec (:188, :211, :212) and SeededPipeline in WorkspaceSearchServiceSpec (:146), WorkspaceTeardownServiceSpec (:203)
+and WorkspaceContextServiceSpec (:233). After the split the same 6 declarations (now `protected final case class`) warn from
+PatchSetPreviewWriteParitySupport, WorkspaceSearchServiceSupport, WorkspaceTeardownServiceSupport and WorkspaceContextServiceSupport (:214).
+The build is not -Werror.
+
+Other facts: no production code changed except one comment in backend/src/main/.../RefinementEditShape.scala (name-references.txt).
+No test title, assertion, fixture value or timeout changed (names/outcomes proof: after-full outcomes sha256 equals the baseline).

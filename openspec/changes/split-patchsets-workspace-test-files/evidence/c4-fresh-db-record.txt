@@ -1,0 +1,60 @@
+HEL-1975 per-new-class DB-state record (design D3 / C4). Every DB-backed new class starts its own EmbeddedPostgres + Flyway in the
+beforeAll of its support trait (or AssistantStandingsFixture), in the original order, and closes it in afterAll. No class depends on
+another; no JVM-wide shared database. A test that did not establish the DB state it reads stays in the class of the earlier tests whose
+writes it can observe, in original relative order, unless shown independent below.
+
+Method: every original was read per test for (a) a leading cleanDb(), (b) reads scoped to ids/owners the test created itself,
+(c) reads over a shared owner/workspace (list-all, counts, latest), (d) assertions that a fresh DB could make vacuous.
+
+SINGLE-CLASS ORIGINALS (preamble to a support trait; one class, one database, test order unchanged): ConnectorCompletionServiceSpec,
+PatchSetUndoInlineDatasetLaterWorkSpec, PatchSetUndoDatasetLaterWorkSpec (both extend AssistantStandingsFixture through a per-original
+trait that extends it), PatchSetPreviewWriteParitySpec, WorkspaceSearchServiceSpec, RefinementServiceSpec,
+FormAndConversationObjectDrainSpec, WorkspaceTeardownServiceSpec. No test moved to a different database.
+Pure (no database, no change): AssistantToolExecutorSpec (+Gate), WorkspaceContextServiceApplyBudgetSpec,
+WorkspaceContextServiceComputeColumnStatsSpec (+Shape): pure functions or mocks, no state shared between tests.
+
+SourceServiceSpec -> SourceServiceSpec (createSql, SQL config shape, createRest: 24 tests) + SourceServiceInferAndRefreshSpec (9: inferSql,
+inferRest, refresh SQL/REST, preview REST). Every test in the second class that touches a database starts with `cleanDb()` (TRUNCATE
+data_sources CASCADE; refresh x2 line 506/526, preview x3 lines 549/572/600); the four infer tests touch no database at all
+(service.infer* runs the connector, no repository read). The only reads outside data_sources are connector counts, taken as
+before/after deltas inside one test (connectorRepo.findAll(user).size). The fixture user `owner` is inserted in the trait's beforeAll,
+so each class has its own. Nothing a moved test asserts depends on an earlier row.
+
+DataSourceServiceSpec -> DataSourceServiceSpec (16: refresh CSV, createCsv override constraint, createStatic) + ...RefreshAndTextSpec (19: refresh
+Static, text upload/url/refresh/delete/update) + ...PdfAndImageSpec (29: pdf and image create/refresh/delete/update). EVERY one of the 64
+tests starts with `cleanDb()` (checked by script over the base blob: 64 tests, 0 without it), so none reads state an earlier test wrote.
+The local HTTP test server starts in each class's beforeAll (support trait), on its own port.
+
+PatchSetPreviewServiceSpec -> PatchSetPreviewServiceSpec (12) + PatchSetPreviewServiceGuardsSpec (8: the HEL-814 GUARD/PROOF edits and the
+6.5 impact-hint tests). Each test seeds its own dashboard / source / pipeline with fresh UUIDs and asserts on those ids only
+(panelRepo.findAllByDashboardId(own dashboard).total, preview edit lists, impact strings); the shared userA/userB rows are created in
+beforeAll and only grant rows on a test's own resources are written. No list-all, no global count: independent.
+
+PatchSetApplyServiceSpec -> four classes (12 / 11 / 15 / 12 tests) of the one top-level block `PatchSetApplyService.apply`. Reads are
+scoped to the test's own seeded dashboards/panels/pipelines (pipelineStepRepo.listByPipelineInternal(own pipeline), findById on its own
+application id). The journal-retention test (5.1c) applies 21 journaled edits for userA and asserts the FIRST of its own 21 ids is gone
+and the LAST present: it holds on a fresh database (21 > 20 prunes exactly the oldest) as on a database that already holds earlier
+journal rows (they are older still), so it does not depend on earlier rows. (5.1a/5.1b read only their own application id.)
+
+WorkspaceContextServiceSpec -> WorkspaceContextServiceSpec (11: 4.1-4.4, lane tree, degrade, sample rows) + ...ColumnStatsSpec (11) +
+...SchemaValiditySpec (9: route-level and schema validity, semanticRole, joinHints) + ...ConnectorsAndBudgetSpec (8: connectors,
+teardown route, budgetBytes). This is the file whose own comment says userA/userB accumulate every test's rows. Per test:
+ - "4.2 owner-scoping" asserts EXACT workspaces for userA and userB (`dataSources.map(_.name) shouldBe Vector("a-source")`). It passes
+   only because no earlier test wrote userA/userB data; it is the second test of the FIRST class and 4.1 (userEmpty) writes nothing,
+   so it is unchanged in position and now additionally isolated from every other class's writes. Every other class has its own database.
+ - ColumnStats: each test finds its own output by id (`dataTypes.find(_.id == outputId)`); the owner-scoping test asserts B's response
+   lacks A's output id and lacks A's secret value, both still true on any subset.
+ - SchemaValidity: the route-level/schema tests assert on their own created entries (`find(_.id == ...)`, `should contain`) and then run
+   the schema validator over the whole userA response. They CAN observe other userA rows; their verdict cannot depend on them (every
+   row any test creates is schema-valid, and each test's fixture itself forces the branch it targets: tagged source, stepsError,
+   numeric / non-numeric columnStats). They stay valid on a smaller response; the whole-response validation now covers fewer
+   incidental rows, which is a coverage difference of the incidental kind, stated here rather than hidden. joinHints owner-scoping
+   asserts `respB.joinHints shouldBe empty` for userB, which on this class holds because userB writes only order_id there.
+ - ConnectorsAndBudget: `connectors should have length 1` for userA holds because only that test creates a userA connector (and only
+   in the original too); the budget tests use `freshUser()` (isolated by construction) except the 400 route test (no data read).
+   userEmpty is never written by any test.
+ No test needed to share a class with an earlier writer beyond 4.1 -> 4.2 (kept in order in one class).
+ Class sizes 291/244/276/271 lines, so D3's "keep together" never produced a class over 400.
+
+Per-test random ids: userAId/userBId/ids are UUID.randomUUID per class instance (re-generated for each class), so two classes of the same
+original never share an owner row.

@@ -84,7 +84,7 @@ class AuditMutationInstrumentationSpec
   private var realSessionRepo: SlickUserSessionRepository   = _
   // HEL-838 tasks.md 2.1: simplified `DbContext(db, db)` pattern (both pools
   // the same superuser connection) — this spec doesn't exercise RLS, only
-  // audit-row wiring, so `WorkspaceTeardownServiceSpec`'s dual-role harness
+  // audit-row wiring, so `WorkspaceTeardownServiceSupport`'s dual-role harness
   // is unnecessary here. Needed so `workspaceTeardownServiceOpt` is `Some`
   // and `POST /api/workspace/teardown` is mounted (task 2.1).
   private var dbContext: DbContext                          = _

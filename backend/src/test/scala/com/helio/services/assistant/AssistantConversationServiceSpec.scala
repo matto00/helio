@@ -27,7 +27,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-663 tasks.md 6.1-6.5/6.8/6.9 — `AssistantConversationService`, exercising the real
  *  composition of `AssistantConversationRepository` (EmbeddedPostgres) with a real `LocalFileSystem`
- *  over a `Files.createTempDirectory` temp dir (mirrors `DataSourceServiceSpec`'s existing
+ *  over a `Files.createTempDirectory` temp dir (mirrors `DataSourceServiceSupport`'s existing
  *  construction pattern, per tasks.md 6.5) — zero real GCS network calls (tasks.md 6.10). */
 class AssistantConversationServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with TempDirectorySupport {
 

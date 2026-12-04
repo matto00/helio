@@ -166,7 +166,7 @@ class RefinementEditShapeSpec extends AnyWordSpec with Matchers with PatchSetPro
   //    ANALYZE time (D3), which is where an unconfigured `joinKey` now fails.
   //    It keeps its original assertion and is relabelled a GUARD below.
   //
-  // The lost flip is replaced by a NEW proof in `PatchSetPreviewServiceSpec`:
+  // The lost flip is replaced by a NEW proof in `PatchSetPreviewServiceGuardsSpec`:
   // preview rejects a `join` edit whose `joinKey` is present but of the wrong
   // JSON type. Three honest flips and one correctly-labelled guard is the
   // accurate outcome; contriving a fourth would be worse than not having it.
