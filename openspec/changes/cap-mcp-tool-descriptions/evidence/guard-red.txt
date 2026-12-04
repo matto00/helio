@@ -1,0 +1,29 @@
+NOTE (task 3.2): the guard test file is NOT in the commit that carries this evidence (fb7ca9537); it lands in 906c1a4fb.
+Why: the pre-commit hook runs the full jest suite, so a commit containing a failing test cannot pass it. This was
+PREDICTED from the hook's contents, not observed: no commit of the failing test was attempted, and no bypass (-n) was used.
+Reproduce: check out base 7856c18dc, place helio-mcp/src/toolDescriptionCap.test.ts from 906c1a4fb in the same path, and run
+  nice -n 19 npx jest --maxWorkers=3 helio-mcp/src/toolDescriptionCap.test.ts
+(an independent evaluator reproduced the same eight offenders and sizes this way).
+
+Red run of helio-mcp/src/toolDescriptionCap.test.ts against the UNTRIMMED tools (base 7856c18dc).
+Command: nice -n 19 npx jest --maxWorkers=3 helio-mcp/src/toolDescriptionCap.test.ts   (exit 1)
+(ts-jest TS151002 config warnings omitted)
+
+FAIL helio-mcp/src/toolDescriptionCap.test.ts
+  every registered tool description fits the client description limit (HEL-1959)
+    ✓ enumerates the whole registry, across modules, with non-empty descriptions
+    ✕ no description exceeds 4096 UTF-16 code units or 4096 UTF-8 bytes
+
+    Expected: ""
+    Received: "add_output: 6054 characters, 6060 bytes
+    add_pipeline_step: 25427 characters, 25621 bytes
+    analyze_pipeline_proposal: 6747 characters, 6761 bytes
+    apply_combined_proposal: 6908 characters, 6928 bytes
+    apply_patch_set: 5510 characters, 5518 bytes
+    create_pipeline: 6347 characters, 6363 bytes
+    propose_pipeline: 8176 characters, 8200 bytes
+    update_output: 6277 characters, 6283 bytes"
+
+Tests:       1 failed, 1 passed, 2 total
+
+The eight offenders are exactly the over-4096 tools in lengths-before.txt.

@@ -98,3 +98,38 @@ export const INSIGHT_CREATE_READS_DOC =
   "On a pipeline-creating call an `insight` Output's `config.reads.outputs` must be omitted or " +
   "empty: any non-empty insight `reads.outputs` is rejected (400) because a brand-new pipeline " +
   "has no stored Output to read; add the reads later with update_output.";
+
+/** Pointer replacing the pasted known-keys / compare / conditionalFormats / insight blocks in every
+ *  tool that writes Output config but does not own them (HEL-1959). The blocks live in `add_output`
+ *  (`OUTPUT_CONFIG_KEYS_DOC`), `get_output_history` (`COMPARE_CONFIG_DOC`) and `update_output`
+ *  (`CONDITIONAL_FORMATS_CONFIG_DOC`, `INSIGHT_CONFIG_DOC`). */
+export const OUTPUT_CONFIG_POINTER_DOC =
+  "Output `config`: the accepted keys per kind, aggregation shapes, chart styling, reference " +
+  "lines/bands and display formats are in add_output's description, `compare` in " +
+  "get_output_history's, `conditionalFormats` and insight config in update_output's. Unknown " +
+  "keys are rejected with a 400; this tool does not validate config.";
+
+/** Shorter pointer for `apply_combined_proposal`, the tightest description (HEL-1959 design D2). */
+export const OUTPUT_CONFIG_SHORT_POINTER_DOC =
+  "Output `config`: unknown keys are rejected with a 400; the accepted keys per kind are in " +
+  "add_output's description.";
+
+/** `add_output`'s pointer for the blocks it hands to `update_output`; keeps the creation-path fact. */
+export const ADD_OUTPUT_UPDATE_POINTER_DOC =
+  "The `config.conditionalFormats` rule shape and the `insight` config (preset, prompt, reads, " +
+  "refresh, ...) are in update_output's description. Creating an insight does not render it: it " +
+  "renders on the next real run (`on_run`), the daily pass (`daily`) or refresh_insight.";
+
+/** `add_output`'s pointer for `config.compare`, whose semantics live in `get_output_history`. */
+export const COMPARE_POINTER_DOC =
+  "`config.compare` (history baseline: its accepted values are listed in get_output_history's " +
+  "description): any other value is rejected by the backend with a 400; this tool does not " +
+  "validate it.";
+
+/** `update_output`'s pointer for the known keys it hands to `add_output`. Names chart `annotation`
+ *  and keeps the update-path re-send rule (mcp-panel-composition-tools). */
+export const UPDATE_OUTPUT_KEYS_POINTER_DOC =
+  "Output `config` keys per kind (including a chart's `annotation`), aggregation shapes, chart " +
+  "styling, heatmap/histogram, reference lines/bands and display formats are in add_output's " +
+  "description; unknown keys are rejected with a 400. A key " +
+  "already stored on an Output may be re-sent unchanged.";

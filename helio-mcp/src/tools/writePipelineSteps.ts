@@ -5,7 +5,7 @@
  * bodies and order unchanged; `write.ts` calls this at the run's original position.
  */
 
-import { STEP_CONFIG_CATALOGUE, STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
+import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
@@ -68,10 +68,8 @@ export function registerWritePipelineStepTools(server: McpServer, api: HelioApi)
       title: "Add pipeline step",
       description:
         STEP_TYPES_PREFIX +
-        "Append a transform step to a pipeline. `config` shape is keyed by `type` (the per-type " +
-        "contracts follow; describe_step_type returns any one of them on its own): " +
-        STEP_CONFIG_CATALOGUE +
-        " " +
+        "Append a transform step to a pipeline. `config` shape is keyed by `type`: call " +
+        "describe_step_type({type}) for that type's full contract (keys, allowed values, example). " +
         "Optional parentStepId (HEL-907 task 3.3) " +
         "splices the new step in directly after that EXISTING step id, branching a NEW tail off " +
         "any existing node -- absent extends the trunk (unchanged default). Optional rootId " +

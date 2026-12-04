@@ -118,16 +118,27 @@ async function guarded(produce: () => Promise<unknown>): Promise<CallToolResult>
 
 /** Shared by every tool that takes proposal panels. The 400 wording was observed live against the
  *  running backend (HEL-1193 evidence), not copied from a spec. */
-export const CONTROLS_COPY =
+export const CONTROLS_RULES_COPY =
   "An output panel may declare `controls: [{ kind: date-range|dropdown|numeric-range|text, " +
   "column, label?, id? }]` (top-level `controls`, not inside `config`; do not also set " +
   "`config.controls`): `id` is minted when absent, `label` defaults to the column, and a " +
   "control is eligible only for kinds its column lists in `controlKinds` (get_output_filter_" +
   "capabilities). At apply an ineligible control fails the WHOLE call with HTTP 400 " +
   "`panel '<title>': control not eligible: column '<c>', kind '<k>'` and nothing is created; " +
-  "`controls` on a non-output panel is HTTP 400 too. With apply_combined_proposal, a panel " +
+  "`controls` on a non-output panel is HTTP 400 too. ";
+
+/** The `controls` sentence that only concerns `apply_combined_proposal` (stays in its description). */
+export const CONTROLS_COMBINED_COPY =
+  "With apply_combined_proposal, a panel " +
   'bound to the "$pipelineOutput" sentinel is validated only once the pipeline exists, so its ' +
   "ineligible control fails at apply time and the pipeline is rolled back.";
+
+/** The full `controls` paragraph carried by `apply_proposal`, `propose_dashboard` and
+ *  `replace_dashboard_contents`. */
+export const CONTROLS_COPY = CONTROLS_RULES_COPY + CONTROLS_COMBINED_COPY;
+
+/** `apply_combined_proposal`'s pointer to the rules `apply_proposal` carries (HEL-1959). */
+export const CONTROLS_POINTER_DOC = "Panel `controls` rules: see apply_proposal's description. ";
 
 export function registerProposalTools(server: McpServer, api: HelioApi): void {
   server.registerTool(

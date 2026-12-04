@@ -29,9 +29,9 @@ import type { HelioApi } from "../helioApi.js";
 import { HelioApiError } from "../httpClient.js";
 import type { CombinedProposal, PipelineProposalSource, ProposalPanel } from "../types.js";
 import { applyCombinedProposalHandler } from "./combinedProposalHandlers.js";
-import { INSIGHT_CREATE_READS_DOC, OUTPUT_CONFIG_KEYS_DOC } from "./outputs.js";
+import { INSIGHT_CREATE_READS_DOC, OUTPUT_CONFIG_SHORT_POINTER_DOC } from "./outputs.js";
 import { pipelineProposalInputSchema } from "./pipelineProposal.js";
-import { CONTROLS_COPY, panelSchema } from "./proposal.js";
+import { CONTROLS_COMBINED_COPY, CONTROLS_POINTER_DOC, panelSchema } from "./proposal.js";
 
 function jsonResult(value: unknown): CallToolResult {
   return { content: [{ type: "text", text: JSON.stringify(value, null, 2) }] };
@@ -57,14 +57,12 @@ export function registerCombinedProposalTools(server: McpServer, api: HelioApi):
       description:
         STEP_TYPES_PREFIX +
         "Apply a source(if inline)+pipeline+run+dashboard+panels proposal atomically via " +
-        "POST /api/proposals/apply (HEL-387) — the server applies `pipeline` via the same atomic " +
+        "POST /api/proposals/apply — the server applies `pipeline` via the same atomic " +
         "path apply_pipeline_proposal uses, then applies `dashboard` via the same atomic path " +
         "apply_proposal uses, rolling back the pipeline (and its inline source, if any) if the " +
         "dashboard phase fails; nothing is created if any guardrail fails.\n" +
         "Bind a dashboard panel to `pipeline`'s not-yet-created Output with the literal string " +
-        '"$pipelineOutput" (evaluator-final round 2: the real contract has TWO accepted slots, ' +
-        "not one, but only ONE that produces a real binding — read from CombinedProposalService's " +
-        "flatIsBlessed/configIsBlessed directly, not guessed):\n" +
+        '"$pipelineOutput":\n' +
         "• REAL binding: the sentinel as the flat `outputId` on an `output`-kind panel — the " +
         "same field a real Output id would occupy.\n" +
         "• Accepted but INERT (no error, substituted, then silently ignored at panel-create — " +
@@ -82,21 +80,20 @@ export function registerCombinedProposalTools(server: McpServer, api: HelioApi):
         "created.\n" +
         "A panel may instead bind to any pre-existing Output id exactly as apply_proposal already " +
         "accepts, and a dashboard may mix multiple kinds of panel in the same call.\n" +
-        "Each `pipeline.roots[]` element is EITHER an existing caller-owned `sourceId` OR an inline " +
-        "new-source spec (`type`/`name`/`config`), matching apply_pipeline_proposal exactly (including its " +
-        "inline-`csv`-rejected-at-apply-time guardrail); `pipeline.steps` may be empty to bind the " +
-        "raw source schema unchanged. This is the deterministic apply path only — there is no " +
+        "`pipeline.roots[]` (non-empty) and `pipeline.steps` take the shapes in propose_pipeline's " +
+        "description (an inline `csv` root is rejected at apply, see apply_pipeline_proposal). " +
+        "This is the deterministic apply path only — there is no " +
         "propose/analyze/dry-run counterpart; review `pipeline` (with propose_pipeline/" +
         "analyze_pipeline_proposal) and `dashboard` (with propose_dashboard) separately first if " +
-        "needed — neither call writes anything. `pipeline.roots` is a non-empty array (HEL-914) " +
-        "instead of the old singular `pipeline.source`. Returns { pipeline, dashboard }: `pipeline` matches " +
+        "needed — neither call writes anything. Returns { pipeline, dashboard }: `pipeline` matches " +
         "apply_pipeline_proposal's own response (created source (if inline)/pipeline summary/the " +
         "created Outputs (zero, one, or many; exactly one is required if any dashboard panel uses " +
         "the sentinel)/run result); `dashboard` matches apply_proposal's own response (created " +
         "dashboard + panels). The run result's `rows` is a preview of at most 10 rows: `rowCount` is the run's total row count and `rowsTruncated` is `true` when `rows` is cut; the run still stored every row, read them with get_output_rows.\n" +
-        CONTROLS_COPY +
+        CONTROLS_POINTER_DOC +
+        CONTROLS_COMBINED_COPY +
         "\n" +
-        OUTPUT_CONFIG_KEYS_DOC +
+        OUTPUT_CONFIG_SHORT_POINTER_DOC +
         " " +
         INSIGHT_CREATE_READS_DOC,
       inputSchema: {

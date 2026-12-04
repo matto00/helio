@@ -1,0 +1,84 @@
+total tools: 81
+name	utf16	utf8bytes
+add_output	6054	6060	OVER
+add_output_control	1415	1415
+add_outputs_from_shape	1805	1815
+add_pipeline_step	25427	25621	OVER
+add_root	911	911
+analyze_pipeline	2498	2512
+analyze_pipeline_proposal	6747	6761	OVER
+append_dataset_rows	1065	1071
+apply_combined_proposal	6908	6928	OVER
+apply_patch_set	5510	5518	OVER
+apply_pipeline_proposal	4075	4081
+apply_proposal	1455	1457
+ask_dashboard	1208	1208
+auto_layout_dashboard	1804	1808
+create_connector	925	931
+create_content_panel	2130	2148
+create_csv_data_source	1294	1306
+create_dashboard	1014	1020
+create_data_source	2082	2094
+create_pipeline	6347	6363	OVER
+create_rest_data_source	3438	3444
+create_sql_data_source	848	850
+delete_dashboard	294	296
+delete_data_source	1025	1025
+delete_dataset_row	400	402
+delete_output	218	220
+delete_panel	160	160
+delete_pipeline	280	282
+delete_pipeline_schedule	251	253
+delete_pipeline_step	586	590
+describe_step_type	391	391
+get_dashboard	633	635
+get_dataset_rows	998	1002
+get_dataset_schema	1077	1079
+get_output	105	107
+get_output_assertion_status	167	167
+get_output_capabilities	1015	1019
+get_output_filter_capabilities	651	653
+get_output_history	1573	1577
+get_output_insight	850	850
+get_output_panels	170	172
+get_output_provenance	909	909
+get_output_rows	233	235
+get_pipeline	149	149
+get_pipeline_schedule	401	403
+get_workspace_context	3947	3963
+list_connector_types	323	323
+list_connectors	493	495
+list_dashboards	534	534
+list_data_sources	1911	1921
+list_outputs	281	283
+list_pipeline_shapes	1654	1666
+list_pipelines	1215	1217
+list_source_objects	322	322
+move_panels	1550	1550
+place_outputs	1725	1733
+preview_outputs	359	359
+propose_dashboard	3298	3330
+propose_patch_set	1495	1501
+propose_pipeline	8176	8200	OVER
+refresh_insight	745	745
+remove_output_control	754	754
+remove_root	689	689
+replace_dashboard_contents	2074	2082
+replace_dataset_rows	645	647
+run_pipeline	2235	2237
+set_pipeline_schedule	1199	1205
+teardown_resources	2219	2229
+undo_patch_set	662	664
+update_dashboard	1008	1008
+update_dashboard_layout	1631	1633
+update_data_source	1672	1672
+update_dataset_row	534	540
+update_dataset_schema	820	824
+update_output	6277	6283	OVER
+update_output_control	1303	1303
+update_panel	1988	2014
+update_panel_appearance	871	875
+update_pipeline	277	279
+update_pipeline_step	1493	1499
+upload_image	600	602
+over 4096: add_output, add_pipeline_step, analyze_pipeline_proposal, apply_combined_proposal, apply_patch_set, create_pipeline, propose_pipeline, update_output

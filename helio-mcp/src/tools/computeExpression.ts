@@ -32,3 +32,9 @@ export const COMPUTE_EXPRESSION_DOC =
   'still concatenates to "true1"). A boolean expression used as a number is an analyze error — ' +
   'use if(cond,1,0), so a conditional count is a compute if($status = "Done",1,0) column then ' +
   "an aggregate sum";
+
+/** Pointer that replaces `COMPUTE_EXPRESSION_DOC` in the proposal tools (HEL-1959): the grammar is
+ *  `STEP_TYPE_DOCS.compute`, which `describe_step_type({type: "compute"})` returns verbatim. */
+export const COMPUTE_POINTER_DOC =
+  "A `compute` step's config is `{column, expression, type?}`; the full expression grammar " +
+  '(functions, operators, literals) is in describe_step_type({type: "compute"}).';

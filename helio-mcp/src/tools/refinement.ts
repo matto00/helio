@@ -18,7 +18,7 @@ import type { HelioApi } from "../helioApi.js";
 import { HelioApiError } from "../httpClient.js";
 import type { PatchSet } from "../types.js";
 import { patchSetSchema } from "./refinementSchemas.js";
-import { OUTPUT_CONFIG_KEYS_DOC } from "./outputs.js";
+import { OUTPUT_CONFIG_POINTER_DOC } from "./outputs.js";
 import {
   applyPatchSetHandler,
   proposePatchSetHandler,
@@ -112,7 +112,7 @@ export function registerRefinementTools(server: McpServer, api: HelioApi): void 
         "and every earlier edit in the set is rolled back (observed live). For an `output` " +
         "update edit, `patch` is `{ name?, config? }` and `patch.config` is shallow-merged. " +
         'A dashboard `update` edit whose `patch` sets `layout` SHOULD also carry `expectedLayoutVersion` (the `layoutVersion` you last read via get_dashboard/list_dashboards) so a layout changed since is refused instead of overwritten. On a stale version apply answers HTTP 200 with no `applicationId` (omitted, not null) and `failure: "This dashboard\'s layout was changed elsewhere; the layout was not saved."`, the WHOLE set is rolled back, and no dashboard is returned: re-read with get_dashboard, rebuild the layout patch, and resubmit with the new `layoutVersion`. ' +
-        OUTPUT_CONFIG_KEYS_DOC,
+        OUTPUT_CONFIG_POINTER_DOC,
       inputSchema: {
         patchSet: patchSetSchema,
       },

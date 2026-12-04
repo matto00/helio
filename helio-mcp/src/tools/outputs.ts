@@ -56,6 +56,9 @@ import {
   HISTORY_PAYLOADS_CONFIG_DOC,
   CONDITIONAL_FORMATS_CONFIG_DOC,
   INSIGHT_CONFIG_DOC,
+  ADD_OUTPUT_UPDATE_POINTER_DOC,
+  COMPARE_POINTER_DOC,
+  UPDATE_OUTPUT_KEYS_POINTER_DOC,
 } from "./outputsDocs.js";
 
 export {
@@ -65,6 +68,8 @@ export {
   CONDITIONAL_FORMATS_CONFIG_DOC,
   INSIGHT_CONFIG_DOC,
   INSIGHT_CREATE_READS_DOC,
+  OUTPUT_CONFIG_POINTER_DOC,
+  OUTPUT_CONFIG_SHORT_POINTER_DOC,
 } from "./outputsDocs.js";
 
 export function registerOutputTools(server: McpServer, api: HelioApi): void {
@@ -87,13 +92,11 @@ export function registerOutputTools(server: McpServer, api: HelioApi): void {
         "names WHICH root a root-bound Output attaches to — mutually exclusive with " +
         "`nodeStepId`; omit it on a single-root pipeline (the backend auto-resolves the one " +
         "root). Requires editor or owner access on the pipeline. " +
-        COMPARE_CONFIG_DOC +
+        COMPARE_POINTER_DOC +
         " " +
         OUTPUT_CONFIG_KEYS_DOC +
         " " +
-        CONDITIONAL_FORMATS_CONFIG_DOC +
-        " " +
-        INSIGHT_CONFIG_DOC +
+        ADD_OUTPUT_UPDATE_POINTER_DOC +
         " Returns the created Output.",
       inputSchema: {
         pipelineId: z.string().min(1),
@@ -117,9 +120,9 @@ export function registerOutputTools(server: McpServer, api: HelioApi): void {
         "`config`, when present, is shallow-merged into the stored config: each top-level key " +
         "you send replaces that key outright — including `compare`, which is replaced, never " +
         "deep-merged; sending `compare: null` clears it — and absent keys are kept. " +
-        COMPARE_CONFIG_DOC +
+        COMPARE_POINTER_DOC +
         " " +
-        OUTPUT_CONFIG_KEYS_DOC +
+        UPDATE_OUTPUT_KEYS_POINTER_DOC +
         " " +
         CONDITIONAL_FORMATS_CONFIG_DOC +
         " " +
@@ -269,7 +272,9 @@ export function registerOutputTools(server: McpServer, api: HelioApi): void {
         "an integer 1..100 (default 30; never clamped); `since` is an ISO-8601 instant that " +
         "narrows the newest `limit` points — it does not page further back. Status codes: 400 " +
         "bad `limit`/`since`; 404 when the id does not exist or is an Output you cannot read; " +
-        "401 when the API token is missing or invalid.",
+        "401 when the API token is missing or invalid. " +
+        "An Output's `config.compare` (set with add_output/update_output): " +
+        COMPARE_CONFIG_DOC,
       inputSchema: {
         outputId: z.string().min(1),
         limit: z.number().int().min(1).max(100).optional(),

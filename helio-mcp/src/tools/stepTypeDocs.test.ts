@@ -166,9 +166,19 @@ describe("step-writing tool descriptions", () => {
     expect(listed).not.toContain("groupBy");
   });
 
-  it("still carries every per-type doc behind the prefix in add_pipeline_step (nothing an existing spec requires is dropped)", () => {
+  // HEL-1959: the per-type docs left add_pipeline_step's description (it overflowed the client limit);
+  // describe_step_type returns each one verbatim and add_pipeline_step points at it.
+  it("describe_step_type returns every per-type doc verbatim (nothing an existing spec requires is dropped)", async () => {
+    const { handlers } = collect(registerStepTypeDocTools);
+    for (const type of contract.stepTypes) {
+      const result = await handlers["describe_step_type"]!({ type });
+      expect(result.isError).toBeFalsy();
+      expect(result.content[0]!.text).toContain(STEP_TYPE_DOCS[type] ?? "<missing>");
+    }
+  });
+
+  it("add_pipeline_step points at describe_step_type for the per-type contracts", () => {
     const description = all["add_pipeline_step"]!.description ?? "";
-    for (const type of contract.stepTypes)
-      expect(description).toContain(STEP_TYPE_DOCS[type] ?? "<missing>");
+    expect(description).toContain("describe_step_type({type})");
   });
 });

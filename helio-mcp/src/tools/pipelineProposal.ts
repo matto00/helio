@@ -22,13 +22,13 @@
  */
 
 import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
-import { COMPUTE_EXPRESSION_DOC } from "./computeExpression.js";
+import { COMPUTE_POINTER_DOC } from "./computeExpression.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
 import { HelioApiError } from "../httpClient.js";
-import { COMPARE_CONFIG_DOC, INSIGHT_CREATE_READS_DOC, OUTPUT_CONFIG_KEYS_DOC } from "./outputs.js";
+import { INSIGHT_CREATE_READS_DOC, OUTPUT_CONFIG_POINTER_DOC } from "./outputs.js";
 import { outputKindSchema } from "./outputKinds.js";
 import type { PipelineProposalSource } from "../types.js";
 import {
@@ -135,15 +135,12 @@ export function registerPipelineProposalTools(server: McpServer, api: HelioApi):
         "an ordered list of `{clientId, type, config, parentStepId?}` steps (parentStepId, when " +
         "present, must be an EARLIER step's clientId in this same proposal — branches off that step; " +
         "absent extends the trunk) — may be empty to bind the raw source schema unchanged. " +
-        "A `compute` step's config is " +
-        COMPUTE_EXPRESSION_DOC +
-        ". " +
+        COMPUTE_POINTER_DOC +
+        " " +
         "`outputs` (optional, empty by default) is a list of `{kind, name, nodeStepClientId?}` " +
         "Outputs; nodeStepClientId resolves against steps[].clientId, absent means the pipeline's " +
         "raw source. " +
-        COMPARE_CONFIG_DOC +
-        " " +
-        OUTPUT_CONFIG_KEYS_DOC +
+        OUTPUT_CONFIG_POINTER_DOC +
         " " +
         INSIGHT_CREATE_READS_DOC +
         " Runs apply's pre-write checks as a dry run (writes nothing): a given `sourceId` resolves " +
@@ -187,10 +184,9 @@ export function registerPipelineProposalTools(server: McpServer, api: HelioApi):
         "(field-not-in-input-schema, join-key-type-mismatch -- join OR lookup keys --, join-column-renamed, numeric-op-on-text-field, text-function-on-numeric-field, literal-type-mismatch, invalid-filter-config -- a filter with an unsupported operator or a non-{combinator, conditions} config) computed from " +
         "the inferred schemas; they never set a validationError, they do NOT affect canRun (or block apply/run), and are distinct from " +
         "propose_pipeline's warnings strings (which drive applyReady) and from run warnings. " +
-        "A `compute` step's config is " +
-        COMPUTE_EXPRESSION_DOC +
-        ". " +
-        OUTPUT_CONFIG_KEYS_DOC +
+        COMPUTE_POINTER_DOC +
+        " " +
+        OUTPUT_CONFIG_POINTER_DOC +
         " " +
         INSIGHT_CREATE_READS_DOC,
       inputSchema: pipelineProposalInputSchema,
@@ -224,7 +220,7 @@ export function registerPipelineProposalTools(server: McpServer, api: HelioApi):
         "without ever calling propose_pipeline first. Returns the created source (if inline)/" +
         "pipeline summary/the created Outputs (zero, one, or many)/run result. " +
         "The run result's `rows` is a preview of at most 10 rows: `rowCount` is the run's total row count and `rowsTruncated` is `true` when `rows` is cut; the run still stored every row, read them with get_output_rows. " +
-        OUTPUT_CONFIG_KEYS_DOC +
+        OUTPUT_CONFIG_POINTER_DOC +
         " " +
         INSIGHT_CREATE_READS_DOC,
       inputSchema: pipelineProposalInputSchema,

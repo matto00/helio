@@ -9,8 +9,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { HelioApi } from "../helioApi.js";
-import { COMPUTE_EXPRESSION_DOC } from "./computeExpression.js";
+import { COMPUTE_EXPRESSION_DOC, COMPUTE_POINTER_DOC } from "./computeExpression.js";
 import { registerPipelineProposalTools } from "./pipelineProposal.js";
+import { describeStepType } from "./stepTypeDocs.js";
 import { registerWriteTools } from "./write.js";
 
 const { functions, operators, literals } = JSON.parse(
@@ -62,11 +63,17 @@ describe("compute expression description (MCP side)", () => {
     expect(COMPUTE_EXPRESSION_DOC).toContain("no now()");
   });
 
-  it("is embedded in add_pipeline_step, propose_pipeline and analyze_pipeline_proposal", () => {
+  // HEL-1959: the grammar left the three descriptions (they overflowed the client limit); it is
+  // `STEP_TYPE_DOCS.compute`, which describe_step_type({type: "compute"}) returns verbatim, and each
+  // description names that destination.
+  it("is returned by describe_step_type for compute, and add_pipeline_step, propose_pipeline and analyze_pipeline_proposal point at it", () => {
     const write = descriptions(registerWriteTools);
     const proposal = descriptions(registerPipelineProposalTools);
-    expect(write["add_pipeline_step"]).toContain(COMPUTE_EXPRESSION_DOC);
-    expect(proposal["propose_pipeline"]).toContain(COMPUTE_EXPRESSION_DOC);
-    expect(proposal["analyze_pipeline_proposal"]).toContain(COMPUTE_EXPRESSION_DOC);
+    const result = describeStepType("compute");
+    expect(result.isError).toBeFalsy();
+    expect((result.content[0] as { text: string }).text).toContain(COMPUTE_EXPRESSION_DOC);
+    expect(write["add_pipeline_step"]).toContain("describe_step_type({type})");
+    expect(proposal["propose_pipeline"]).toContain(COMPUTE_POINTER_DOC);
+    expect(proposal["analyze_pipeline_proposal"]).toContain(COMPUTE_POINTER_DOC);
   });
 });

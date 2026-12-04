@@ -1,0 +1,37 @@
+Mutations (each applied, run, reverted; ts-jest config warnings omitted). Every run was red as intended.
+
+(a) pad a description in one module past 4096: outputsDocs.ts ADD_OUTPUT_UPDATE_POINTER_DOC += "x".repeat(4100) (add_output, module tools/outputs.ts)
+    jest helio-mcp/src/toolDescriptionCap.test.ts
+    x no description exceeds 4096 UTF-16 code units or 4096 UTF-8 bytes
+    Received: "add_output: 7821 characters, 7827 bytes"
+    Tests: 1 failed, 1 passed
+
+(b) pad one in a different module: computeExpression.ts COMPUTE_POINTER_DOC += "x".repeat(4100) (propose_pipeline and analyze_pipeline_proposal, module tools/pipelineProposal.ts)
+    x no description exceeds 4096 UTF-16 code units or 4096 UTF-8 bytes
+    Received: "analyze_pipeline_proposal: 6489 characters, 6495 bytes
+    propose_pipeline: 7251 characters, 7267 bytes"
+    Tests: 1 failed, 1 passed
+
+(c) register a temporary extra tool (temp_mutation_tool, 5000-character description) in registerStepTypeDocTools, test file untouched
+    x no description exceeds 4096 UTF-16 code units or 4096 UTF-8 bytes
+    Received: "temp_mutation_tool: 5000 characters, 5000 bytes"
+    Tests: 1 failed, 1 passed
+
+(d) remove a moved constant from its destination: CONDITIONAL_FORMATS_CONFIG_DOC dropped from update_output's description
+    jest helio-mcp/src/toolDescriptionDestinations.test.ts
+    x CONDITIONAL_FORMATS_CONFIG_DOC is in update_output's description  (Expected substring: "Optional `config.conditionalFormats` (metric, table, collection) colours values by threshold: ...")
+    Tests: 1 failed, 22 passed
+    (In this run the test title printed the whole block because it.each used %s; the title was then changed to "$name is in $destination's description". The failure itself is unchanged.)
+
+(e) cycle 2: remove COMPARE_CONFIG_DOC from get_output_history (outputs.ts), run the in-place assertion
+    jest helio-mcp/src/server.descriptions.test.ts
+    x documents compare on add_output, update_output, create_pipeline, propose_pipeline only
+    Expected substring: "custom:<ISO-8601 duration>"
+    Tests: 1 failed, 24 passed
+    (Before the strengthened assertion this test stayed green under the same mutation.) Reverted.
+
+(f) final-gate CR1: restore the old COMPARE_POINTER_DOC wording ("... is documented in get_output_history's description; anything else is rejected by the backend with a 400.")
+    jest helio-mcp/src/server.descriptions.test.ts
+    x documents compare on add_output, update_output, create_pipeline, propose_pipeline only
+    Expected substring: "any other value is rejected by the backend with a 400; this tool does not validate it."
+    Tests: 1 failed, 24 passed. Reverted (file identical to the corrected version).

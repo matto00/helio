@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { HelioApi } from "../helioApi.js";
+import { describeStepType } from "./stepTypeDocs.js";
 import { registerWriteTools } from "./write.js";
 
 const fixture = JSON.parse(
@@ -26,17 +27,22 @@ function addPipelineStepDescription(): string {
   return description;
 }
 
-/** The join clause: from "join →" up to the next op's clause ("assert →"). */
-function joinClause(description: string): string {
-  const start = description.indexOf("join → {");
-  const end = description.indexOf("assert → {", start);
-  expect(start).toBeGreaterThanOrEqual(0);
-  expect(end).toBeGreaterThan(start);
-  return description.slice(start, end);
+/** The join clause, as describe_step_type({type: "join"}) returns it (HEL-1959: the per-type contracts
+ *  left add_pipeline_step's description; the lookup returns each one verbatim). */
+function joinClause(): string {
+  const result = describeStepType("join");
+  expect(result.isError).toBeFalsy();
+  const clause = (result.content[0] as { text: string }).text;
+  expect(clause.startsWith("join → {")).toBe(true);
+  return clause;
 }
 
 describe("join-step-config shared fixture (MCP side)", () => {
-  const clause = joinClause(addPipelineStepDescription());
+  it("add_pipeline_step points at describe_step_type for the join contract", () => {
+    expect(addPipelineStepDescription()).toContain("describe_step_type({type})");
+  });
+
+  const clause = joinClause();
   const shape = clause.slice(
     clause.indexOf("{"),
     clause.indexOf("}", clause.indexOf("joinType")) + 1,
