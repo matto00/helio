@@ -76,7 +76,7 @@ added step.
 
 An `analyzewithai` step created through `add_pipeline_step` or already persisted SHALL render as a fully
 editable card, not the unsupported-step notice, and a config authored through the card SHALL match the
-shape documented for the op by `add_pipeline_step` for the same intent.
+shape `describe_step_type` documents for the op (the config `add_pipeline_step` accepts) for the same intent.
 
 #### Scenario: An MCP-created step renders as an editable card
 - **WHEN** the editor loads a pipeline containing an `analyzewithai` step created via `add_pipeline_step`

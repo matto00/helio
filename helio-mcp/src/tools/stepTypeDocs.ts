@@ -290,9 +290,6 @@ export const STEP_TYPES_PREFIX =
   `Step types: ${STEP_TYPE_NAMES.join(", ")}. Call describe_step_type({type}) for any type's ` +
   `full config contract (keys, allowed values, example), e.g. describe_step_type({type: "filter"}). `;
 
-/** Every per-type contract, in one paragraph, for the descriptions that have always carried them. */
-export const STEP_CONFIG_CATALOGUE = Object.values(STEP_TYPE_DOCS).join("; ");
-
 export function describeStepType(type: string): CallToolResult {
   // Own keys only: "toString", "constructor" or "__proto__" must read as unknown, never as an inherited member.
   const doc = Object.prototype.hasOwnProperty.call(STEP_TYPE_DOCS, type)

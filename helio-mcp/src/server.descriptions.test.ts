@@ -95,10 +95,39 @@ describe("control tool copy states the observed status codes (HEL-1193 C2)", () 
     expect(description).toContain("do not retry");
   });
 
-  // HEL-1313: every tool that writes Output config lists the per-kind keys and aggregation shapes and
-  // no longer claims the dead legend/tooltip deep merge.
+  // HEL-1313: the Output config key set and aggregation shapes live in add_output's description (HEL-1959:
+  // the owning tool) and no longer claim the dead legend/tooltip deep merge. Every other tool that writes
+  // Output config points at add_output (next test).
+  it.each(["add_output"])(
+    "%s documents the Output config key set and aggregation shapes",
+    async (name) => {
+      const tools = await listRegisteredTools();
+      const description = tools.find((t) => t.name === name)?.description ?? "";
+
+      for (const key of [
+        "chartType",
+        "chartOptions",
+        "columnOrder",
+        "columnFormats",
+        "pinnedColumns",
+        "conditionalFormats",
+        "layout",
+        "sort",
+        "content",
+        "{ groupBy, agg, yField }",
+        "{ agg }",
+        "{ value, agg }",
+      ]) {
+        expect(description).toContain(key);
+      }
+      expect(description).toContain("rejected with a 400");
+      expect(description).not.toContain("merges one level deep");
+    },
+  );
+
+  // HEL-1959: every other tool that writes Output config points at add_output for the key set, keeping
+  // the "rejected with a 400" fact.
   it.each([
-    "add_output",
     "update_output",
     "create_pipeline",
     "propose_pipeline",
@@ -106,70 +135,65 @@ describe("control tool copy states the observed status codes (HEL-1193 C2)", () 
     "apply_pipeline_proposal",
     "apply_combined_proposal",
     "apply_patch_set",
-  ])("%s documents the Output config key set and aggregation shapes", async (name) => {
-    const tools = await listRegisteredTools();
-    const description = tools.find((t) => t.name === name)?.description ?? "";
-
-    for (const key of [
-      "chartType",
-      "chartOptions",
-      "columnOrder",
-      "columnFormats",
-      "pinnedColumns",
-      "conditionalFormats",
-      "layout",
-      "sort",
-      "content",
-      "{ groupBy, agg, yField }",
-      "{ agg }",
-      "{ value, agg }",
-    ]) {
-      expect(description).toContain(key);
-    }
-    expect(description).toContain("rejected with a 400");
-    expect(description).not.toContain("merges one level deep");
-  });
-
-  // HEL-1307: add_output / update_output document the rule shape so an agent can write a valid list.
-  it.each(["add_output", "update_output"])(
-    "%s documents the conditionalFormats rule shape",
+  ])(
+    "%s points at add_output for the Output config key set and aggregation shapes",
     async (name) => {
       const tools = await listRegisteredTools();
       const description = tools.find((t) => t.name === name)?.description ?? "";
 
-      for (const word of [
-        "`gt`",
-        "`gte`",
-        "`lt`",
-        "`lte`",
-        "`between`",
-        "`eq`",
-        "`neq`",
-        "`success`",
-        "`warning`",
-        "`error`",
-        "first matching rule wins",
-        "`column`",
-        "`target`",
-        "raw (unformatted) value",
-        "`[]`",
-      ]) {
-        expect(description).toContain(word);
-      }
+      expect(description).toContain("add_output's description");
+      expect(description).toContain("rejected with a 400");
+      expect(description).not.toContain("merges one level deep");
     },
   );
 
-  it.each([
-    "propose_dashboard",
-    "apply_proposal",
-    "apply_combined_proposal",
-    "replace_dashboard_contents",
-  ])("%s documents controls and the apply-time 400", async (name) => {
+  // HEL-1307: update_output documents the rule shape so an agent can write a valid list (HEL-1959: the
+  // owning tool); add_output lists the key and points at it.
+  it.each(["update_output"])("%s documents the conditionalFormats rule shape", async (name) => {
     const tools = await listRegisteredTools();
     const description = tools.find((t) => t.name === name)?.description ?? "";
 
-    expect(description).toContain("controls: [{ kind:");
+    for (const word of [
+      "`gt`",
+      "`gte`",
+      "`lt`",
+      "`lte`",
+      "`between`",
+      "`eq`",
+      "`neq`",
+      "`success`",
+      "`warning`",
+      "`error`",
+      "first matching rule wins",
+      "`column`",
+      "`target`",
+      "raw (unformatted) value",
+      "`[]`",
+    ]) {
+      expect(description).toContain(word);
+    }
+  });
+
+  it.each(["propose_dashboard", "apply_proposal", "replace_dashboard_contents"])(
+    "%s documents controls and the apply-time 400",
+    async (name) => {
+      const tools = await listRegisteredTools();
+      const description = tools.find((t) => t.name === name)?.description ?? "";
+
+      expect(description).toContain("controls: [{ kind:");
+      expect(description).toContain("HTTP 400");
+    },
+  );
+
+  // HEL-1959: apply_combined_proposal no longer repeats the controls rules apply_proposal carries; it
+  // names apply_proposal and keeps the combined-only sentence and the apply-time 400.
+  it("apply_combined_proposal points at apply_proposal for controls and keeps the apply-time 400", async () => {
+    const tools = await listRegisteredTools();
+    const description = tools.find((t) => t.name === "apply_combined_proposal")?.description ?? "";
+
+    expect(description).toContain("Panel `controls` rules: see apply_proposal's description.");
     expect(description).toContain("HTTP 400");
+    expect(description).toContain("the pipeline is rolled back");
   });
 });
 
@@ -201,9 +225,22 @@ describe("HEL-1274 get_output_history + compare documentation", () => {
   it("documents compare on add_output, update_output, create_pipeline, propose_pipeline only", async () => {
     const all = await descriptions();
 
+    // HEL-1959: the semantics live in get_output_history (the tool that resolves compare); the four
+    // config-writing tools name it.
+    expect(all.get_output_history).toContain("compare");
+    expect(all.get_output_history).toContain("previous_run");
+    // a phrase only COMPARE_CONFIG_DOC carries, so removing the block turns this red
+    expect(all.get_output_history).toContain("custom:<ISO-8601 duration>");
+    // the clause scopes to compare VALUES and the MCP-side "does not validate" fact stays in the writers
+    for (const tool of ["add_output", "update_output"]) {
+      expect(all[tool]).toContain(
+        "any other value is rejected by the backend with a 400; this tool does not validate it.",
+      );
+      expect(all[tool]).not.toContain("anything else is rejected by the backend");
+    }
     for (const tool of ["add_output", "update_output", "create_pipeline", "propose_pipeline"]) {
       expect(all[tool]).toContain("compare");
-      expect(all[tool]).toContain("previous_run");
+      expect(all[tool]).toContain("get_output_history's");
     }
     expect(all.place_outputs).not.toContain("compare");
   });

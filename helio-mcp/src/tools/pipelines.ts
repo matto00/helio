@@ -23,7 +23,7 @@ import {
   createPipelineHandler,
   removePipelineRootHandler,
 } from "./pipelinesHandlers.js";
-import { COMPARE_CONFIG_DOC, INSIGHT_CREATE_READS_DOC, OUTPUT_CONFIG_KEYS_DOC } from "./outputs.js";
+import { INSIGHT_CREATE_READS_DOC, OUTPUT_CONFIG_POINTER_DOC } from "./outputs.js";
 import { outputKindSchema } from "./outputKinds.js";
 import { pipelineProposalOutputSchema, pipelineProposalStepSchema } from "./pipelineProposal.js";
 
@@ -100,9 +100,7 @@ export function registerPipelineTools(server: McpServer, api: HelioApi): void {
         "pipeline summary (its `roots` array carries each real, position-ordered root id), plus " +
         "`outputs` (the created Outputs, if any were requested — a follow-up read, since the " +
         "create response itself doesn't report them). " +
-        COMPARE_CONFIG_DOC +
-        " " +
-        OUTPUT_CONFIG_KEYS_DOC +
+        OUTPUT_CONFIG_POINTER_DOC +
         " " +
         INSIGHT_CREATE_READS_DOC,
       inputSchema: {

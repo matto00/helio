@@ -4,7 +4,9 @@
 The `datebucket` pipeline op floors a timestamp field to the start of a UTC granularity bucket
 (day/week/month/quarter/year), the apply/infer-parity foundation the upcoming time-series smart
 shape groups rows by.
+
 ## Requirements
+
 ### Requirement: DateBucket op floors a timestamp field to the start of a granularity bucket
 The execution engine SHALL support the `datebucket` op. The step config SHALL contain `field`
 (string: source column name), `granularity` (string: one of `day`, `week`, `month`, `quarter`,
@@ -128,13 +130,16 @@ step's persisted config with the updated `field` / `granularity` / `outputColumn
   overwrites `field` in place
 
 ### Requirement: MCP add_pipeline_step tool supports the datebucket op
-The `add_pipeline_step` MCP tool SHALL list `datebucket` as a valid `op` value and document its
-config shape (`field`, `granularity`, optional `outputColumn`), so agent-driven pipeline
-construction can add date-bucket steps without direct API knowledge.
+The `add_pipeline_step` MCP tool SHALL list `datebucket` as a valid `op` value in its description and point at
+`describe_step_type`, and `describe_step_type({type: "datebucket"})` SHALL document its config shape (`field`,
+`granularity`, optional `outputColumn`), so agent-driven pipeline construction can add date-bucket steps without
+direct API knowledge.
 
 #### Scenario: MCP tool schema includes datebucket
-- **WHEN** an MCP client inspects the `add_pipeline_step` tool's input schema
-- **THEN** `datebucket` appears among the allowed `op` enum values with its config shape documented
+- **WHEN** an MCP client inspects the `add_pipeline_step` tool's description and calls
+  `describe_step_type({type: "datebucket"})`
+- **THEN** `datebucket` appears among the step types in the description, and the lookup result documents its config
+  shape
 
 ### Requirement: DateBucket op fails loudly when zero rows parse out of a non-empty input
 The `datebucket` op SHALL fail step execution (the same execution-failure mechanism already used
@@ -166,4 +171,3 @@ failure contract above is unaffected).
 - **WHEN** a datebucket step with `{"field": "ts", "granularity": "day"}` is applied to rows
   `[{"ts": "2026-03-17T00:00:00Z"}, {"ts": "not-a-date"}]`
 - **THEN** step execution succeeds, returning `[{"ts": "2026-03-17"}, {"ts": null}]`
-

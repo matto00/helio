@@ -123,15 +123,25 @@ describe("insight config docs (HEL-1747 D6)", () => {
     }
   }
 
-  it("add_output and update_output document the stored-ids rule and that creation does not render", async () => {
+  // HEL-1959: the insight config doc (stored-ids rule, defaults) lives in update_output's description;
+  // add_output lists the keys, says creation does not render, and points at update_output.
+  it("update_output documents the stored-ids rule and that creation does not render", async () => {
     const d = await descriptions();
-    for (const name of ["add_output", "update_output"]) {
-      const text = d.get(name) ?? "";
-      expect(text).toContain("`reads.outputs` names STORED ids of other non-insight Outputs");
-      expect(text).toContain("does not render");
-      for (const key of ["preset", "prompt", "maxSentences", "maxChars", "refresh", "model"]) {
-        expect(text).toContain(`\`${key}\``);
-      }
+    const text = d.get("update_output") ?? "";
+    expect(text).toContain("`reads.outputs` names STORED ids of other non-insight Outputs");
+    expect(text).toContain("does not render");
+    for (const key of ["preset", "prompt", "maxSentences", "maxChars", "refresh", "model"]) {
+      expect(text).toContain(`\`${key}\``);
+    }
+  });
+
+  it("add_output lists the insight keys, says creation does not render, and points at update_output", async () => {
+    const d = await descriptions();
+    const text = d.get("add_output") ?? "";
+    expect(text).toContain("does not render");
+    expect(text).toContain("update_output's description");
+    for (const key of ["preset", "prompt", "maxSentences", "maxChars", "refresh", "model"]) {
+      expect(text).toContain(`\`${key}\``);
     }
   });
 
@@ -152,7 +162,9 @@ describe("insight config docs (HEL-1747 D6)", () => {
   it("the keys doc lists the insight keys", async () => {
     const d = await descriptions();
 
-    expect(d.get("create_pipeline")).toContain("insight: `preset`");
+    // HEL-1959: the keys doc lives in add_output's description; create_pipeline points at it.
+    expect(d.get("add_output")).toContain("insight: `preset`");
+    expect(d.get("create_pipeline")).toContain("add_output's description");
   });
 });
 

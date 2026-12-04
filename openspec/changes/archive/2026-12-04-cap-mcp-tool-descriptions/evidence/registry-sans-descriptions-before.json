@@ -1,0 +1,4730 @@
+[
+  {
+    "name": "add_output",
+    "title": "Add an Output to a pipeline node",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeStepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "table",
+            "metric",
+            "chart",
+            "collection",
+            "timeline",
+            "markdown",
+            "insight"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "rootId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId",
+        "kind",
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "add_output_control",
+    "title": "Add a control to an output panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "panelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "date-range",
+            "dropdown",
+            "numeric-range",
+            "text"
+          ]
+        },
+        "column": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultValue": {}
+      },
+      "required": [
+        "dashboardId",
+        "panelId",
+        "kind"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "add_outputs_from_shape",
+    "title": "Expand a smart shape onto an existing pipeline node, and add its Output",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shapeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "outputName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputKind": {
+          "type": "string",
+          "enum": [
+            "table",
+            "metric",
+            "chart",
+            "collection",
+            "timeline",
+            "markdown",
+            "insight"
+          ]
+        }
+      },
+      "required": [
+        "pipelineId",
+        "shapeId",
+        "outputName"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "add_pipeline_step",
+    "title": "Add pipeline step",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "parentStepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rootId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attachAsTail": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pipelineId",
+        "type"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "add_root",
+    "title": "Add a root to an existing pipeline (multi-root)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "sourceId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "rest_api",
+                "sql",
+                "static",
+                "dataset"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "config": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          }
+        }
+      },
+      "required": [
+        "pipelineId",
+        "source"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "analyze_pipeline",
+    "title": "Analyze pipeline",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concise": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "analyze_pipeline_proposal",
+    "title": "Dry-analyze a pipeline proposal (no writes)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roots": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "csv",
+                  "rest_api",
+                  "sql",
+                  "static",
+                  "dataset"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "steps": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "parentStepId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "clientId",
+              "type"
+            ]
+          }
+        },
+        "outputs": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeStepClientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "table",
+                  "metric",
+                  "chart",
+                  "collection",
+                  "timeline",
+                  "markdown",
+                  "insight"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "name"
+            ]
+          }
+        }
+      },
+      "required": [
+        "pipelineName",
+        "roots"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "append_dataset_rows",
+    "title": "Append rows to a dataset",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rows": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "required": [
+        "dataSourceId",
+        "rows"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "apply_combined_proposal",
+    "title": "Apply a combined pipeline+dashboard proposal",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipeline": {
+          "type": "object",
+          "properties": {
+            "pipelineName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "roots": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "sourceId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "csv",
+                      "rest_api",
+                      "sql",
+                      "static",
+                      "dataset"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "config": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "steps": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "clientId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "config": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "parentStepId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "rootClientId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "clientId",
+                  "type"
+                ]
+              }
+            },
+            "outputs": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "nodeStepClientId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "table",
+                      "metric",
+                      "chart",
+                      "collection",
+                      "timeline",
+                      "markdown",
+                      "insight"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "config": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "rootClientId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": [
+            "pipelineName",
+            "roots"
+          ]
+        },
+        "dashboard": {
+          "type": "object",
+          "properties": {
+            "dashboardName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "panels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "markdown",
+                      "image",
+                      "output",
+                      "form"
+                    ]
+                  },
+                  "outputId": {
+                    "type": "string"
+                  },
+                  "dataSourceId": {
+                    "type": "string"
+                  },
+                  "fieldMapping": {
+                    "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "aggregation": {
+                    "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "orientation": {
+                    "type": "string",
+                    "enum": [
+                      "horizontal",
+                      "vertical"
+                    ]
+                  },
+                  "chartType": {
+                    "type": "string",
+                    "enum": [
+                      "bar",
+                      "line",
+                      "pie",
+                      "scatter",
+                      "heatmap",
+                      "histogram"
+                    ]
+                  },
+                  "xAxisLabel": {
+                    "type": "string"
+                  },
+                  "yAxisLabel": {
+                    "type": "string"
+                  },
+                  "seriesColors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "label": {
+                    "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                    "type": "string"
+                  },
+                  "sort": {
+                    "type": "string",
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  },
+                  "layout": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "w": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "h": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "w",
+                      "h"
+                    ]
+                  },
+                  "config": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "controls": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "date-range",
+                            "dropdown",
+                            "numeric-range",
+                            "text"
+                          ]
+                        },
+                        "column": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "defaultValue": {}
+                      },
+                      "required": [
+                        "kind",
+                        "column"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "type"
+                ]
+              }
+            }
+          },
+          "required": [
+            "dashboardName",
+            "panels"
+          ]
+        }
+      },
+      "required": [
+        "pipeline",
+        "dashboard"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "apply_patch_set",
+    "title": "Apply a patch set atomically",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "patchSet": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "panel",
+                          "dashboard",
+                          "dataSource",
+                          "pipeline",
+                          "pipelineStep",
+                          "output"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "parentId": {
+                        "type": "string"
+                      },
+                      "ref": {
+                        "type": "string"
+                      },
+                      "fingerprint": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  "op": {
+                    "type": "string",
+                    "enum": [
+                      "update",
+                      "delete",
+                      "create"
+                    ]
+                  },
+                  "patch": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  }
+                },
+                "required": [
+                  "target",
+                  "op"
+                ]
+              }
+            }
+          },
+          "required": [
+            "edits"
+          ]
+        }
+      },
+      "required": [
+        "patchSet"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "apply_pipeline_proposal",
+    "title": "Apply a pipeline proposal",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roots": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "csv",
+                  "rest_api",
+                  "sql",
+                  "static",
+                  "dataset"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "steps": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "parentStepId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "clientId",
+              "type"
+            ]
+          }
+        },
+        "outputs": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeStepClientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "table",
+                  "metric",
+                  "chart",
+                  "collection",
+                  "timeline",
+                  "markdown",
+                  "insight"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "name"
+            ]
+          }
+        }
+      },
+      "required": [
+        "pipelineName",
+        "roots"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "apply_proposal",
+    "title": "Apply a dashboard proposal",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "markdown",
+                  "image",
+                  "output",
+                  "form"
+                ]
+              },
+              "outputId": {
+                "type": "string"
+              },
+              "dataSourceId": {
+                "type": "string"
+              },
+              "fieldMapping": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "aggregation": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "content": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "orientation": {
+                "type": "string",
+                "enum": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "chartType": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "line",
+                  "pie",
+                  "scatter",
+                  "heatmap",
+                  "histogram"
+                ]
+              },
+              "xAxisLabel": {
+                "type": "string"
+              },
+              "yAxisLabel": {
+                "type": "string"
+              },
+              "seriesColors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "label": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "string"
+              },
+              "unit": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "string"
+              },
+              "sort": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "layout": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "controls": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "date-range",
+                        "dropdown",
+                        "numeric-range",
+                        "text"
+                      ]
+                    },
+                    "column": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "defaultValue": {}
+                  },
+                  "required": [
+                    "kind",
+                    "column"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "type"
+            ]
+          }
+        }
+      },
+      "required": [
+        "dashboardName",
+        "panels"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "ask_dashboard",
+    "title": "Ask a dashboard a question",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "dashboardId",
+        "question"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "auto_layout_dashboard",
+    "title": "Auto-pack panel sizes into a non-overlapping layout",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "w": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "h": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "panelId",
+              "w",
+              "h"
+            ]
+          }
+        },
+        "cols": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "breakpoint": {
+          "type": "string",
+          "enum": [
+            "lg",
+            "md",
+            "sm",
+            "xs"
+          ]
+        },
+        "expectedLayoutVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "dashboardId",
+        "items"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_connector",
+    "title": "Create connector (unauthenticated hosts only)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "apiKeyName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "apiKeyPlacement": {
+          "type": "string",
+          "enum": [
+            "header",
+            "query"
+          ]
+        },
+        "auth": {},
+        "apiKey": {},
+        "token": {},
+        "password": {},
+        "credential": {}
+      },
+      "required": [
+        "name",
+        "baseUrl"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_content_panel",
+    "title": "Create a content or form panel (text/markdown/image/divider/form)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "markdown",
+            "image",
+            "divider",
+            "form"
+          ]
+        },
+        "config": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "appearance": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "w": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "h": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "dashboardId",
+        "type"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_csv_data_source",
+    "title": "Create data source (CSV)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_dashboard",
+    "title": "Create dashboard",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ifExists": {
+          "type": "string",
+          "const": "return"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_data_source",
+    "title": "Create data source (dataset)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "columns": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "default": {}
+            },
+            "required": [
+              "name",
+              "type"
+            ]
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "name",
+        "columns",
+        "rows"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_pipeline",
+    "title": "Create a pipeline (roots + steps + Outputs, one call)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roots": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "rest_api",
+                  "sql",
+                  "static",
+                  "dataset"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "steps": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "parentStepId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "clientId",
+              "type"
+            ]
+          }
+        },
+        "outputs": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeStepClientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "table",
+                  "metric",
+                  "chart",
+                  "collection",
+                  "timeline",
+                  "markdown",
+                  "insight"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "name"
+            ]
+          }
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "name",
+        "roots"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_rest_data_source",
+    "title": "Create data source (REST API)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connectorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "queryParams": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "headers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body": {
+          "type": "string"
+        },
+        "bodyContentType": {
+          "type": "string"
+        },
+        "rootSelector": {
+          "type": "string"
+        },
+        "pagination": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "type": "string",
+                  "const": "link"
+                },
+                "maxRequests": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "style"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "type": "string",
+                  "const": "next_url"
+                },
+                "nextUrlPath": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxRequests": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "style",
+                "nextUrlPath"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "type": "string",
+                  "const": "cursor"
+                },
+                "cursorPath": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cursorParam": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxRequests": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "style",
+                "cursorPath",
+                "cursorParam"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "type": "string",
+                  "const": "page"
+                },
+                "pageParam": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "startPage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "pageSizeParam": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pageSize": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "maxRequests": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "style"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "type": "string",
+                  "const": "offset"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000
+                },
+                "offsetParam": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "limitParam": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "maxRequests": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "style",
+                "limit"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "rateLimit": {
+          "type": "object",
+          "properties": {
+            "maxRetries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "maxWaitSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "retryOn503": {
+              "type": "boolean"
+            },
+            "minIntervalMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60000
+            }
+          },
+          "additionalProperties": false
+        },
+        "rowCap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25000
+        },
+        "maxResponseBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16777216
+        },
+        "auth": {},
+        "apiKey": {},
+        "token": {},
+        "password": {},
+        "credential": {}
+      },
+      "required": [
+        "name",
+        "connectorId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_sql_data_source",
+    "title": "Create data source (SQL)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dialect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1
+        },
+        "user": {
+          "type": "string",
+          "minLength": 1
+        },
+        "password": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowCap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25000
+        }
+      },
+      "required": [
+        "name",
+        "dialect",
+        "host",
+        "port",
+        "database",
+        "user",
+        "password",
+        "query"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_dashboard",
+    "title": "Delete dashboard",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dashboardId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_data_source",
+    "title": "Delete data source",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dataSourceId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_dataset_row",
+    "title": "Delete one dataset row",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "updatedAt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dataSourceId",
+        "rowId",
+        "updatedAt"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_output",
+    "title": "Delete an Output",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_panel",
+    "title": "Delete panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "panelId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "panelId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_pipeline",
+    "title": "Delete pipeline",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_pipeline_schedule",
+    "title": "Delete pipeline schedule",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_pipeline_step",
+    "title": "Delete pipeline step",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stepId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "stepId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "describe_step_type",
+    "title": "Describe a pipeline step type",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_dashboard",
+    "title": "Get dashboard (with panels)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dashboardId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_dataset_rows",
+    "title": "Get dataset rows (paged)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "dataSourceId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_dataset_schema",
+    "title": "Get a dataset's declared schema",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dataSourceId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output",
+    "title": "Get an Output",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_assertion_status",
+    "title": "Get an Output's assertion status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_capabilities",
+    "title": "Get the binding menu at a pipeline node",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stepId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_filter_capabilities",
+    "title": "Get an Output's filter operators and eligible control kinds",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_history",
+    "title": "Get an Output's value history",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "since": {
+          "type": "string",
+          "minLength": 1
+        },
+        "includeSummaries": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_insight",
+    "title": "Get an insight Output's narrative",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_panels",
+    "title": "List an Output's placements",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_provenance",
+    "title": "Get where an Output's data came from",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_output_rows",
+    "title": "Get an Output's rows",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_pipeline",
+    "title": "Get pipeline (with steps)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_pipeline_schedule",
+    "title": "Get pipeline schedule",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_workspace_context",
+    "title": "Get workspace context",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "concise": {
+          "type": "boolean"
+        },
+        "dataSourceOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "pipelineOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_connector_types",
+    "title": "List connector types",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_connectors",
+    "title": "List connectors",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_dashboards",
+    "title": "List dashboards",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_data_sources",
+    "title": "List data sources",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lean": {
+          "type": "boolean"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_outputs",
+    "title": "List Outputs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeStepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_pipeline_shapes",
+    "title": "List pipeline shapes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_pipelines",
+    "title": "List pipelines",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lean": {
+          "type": "boolean"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_source_objects",
+    "title": "Inspect a data source (preview)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sourceId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "move_panels",
+    "title": "Move or resize only the named panels",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "w": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "h": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "panelId"
+            ]
+          }
+        },
+        "breakpoint": {
+          "type": "string",
+          "enum": [
+            "lg",
+            "md",
+            "sm",
+            "xs"
+          ]
+        },
+        "layouts": {
+          "type": "object",
+          "properties": {
+            "lg": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId"
+                ]
+              }
+            },
+            "md": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId"
+                ]
+              }
+            },
+            "sm": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId"
+                ]
+              }
+            },
+            "xs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId"
+                ]
+              }
+            }
+          }
+        },
+        "expectedLayoutVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "dashboardId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "place_outputs",
+    "title": "Place one or more Outputs onto a dashboard",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "outputId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string"
+              },
+              "w": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "h": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "appearance": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "outputId"
+            ]
+          }
+        }
+      },
+      "required": [
+        "dashboardId",
+        "items"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "preview_outputs",
+    "title": "Dry-run preview one or every Output on a pipeline",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "propose_dashboard",
+    "title": "Propose a dashboard (no writes)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "markdown",
+                  "image",
+                  "output",
+                  "form"
+                ]
+              },
+              "outputId": {
+                "type": "string"
+              },
+              "dataSourceId": {
+                "type": "string"
+              },
+              "fieldMapping": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "aggregation": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "content": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "orientation": {
+                "type": "string",
+                "enum": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "chartType": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "line",
+                  "pie",
+                  "scatter",
+                  "heatmap",
+                  "histogram"
+                ]
+              },
+              "xAxisLabel": {
+                "type": "string"
+              },
+              "yAxisLabel": {
+                "type": "string"
+              },
+              "seriesColors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "label": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "string"
+              },
+              "unit": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "string"
+              },
+              "sort": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "layout": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "controls": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "date-range",
+                        "dropdown",
+                        "numeric-range",
+                        "text"
+                      ]
+                    },
+                    "column": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "defaultValue": {}
+                  },
+                  "required": [
+                    "kind",
+                    "column"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "type"
+            ]
+          }
+        }
+      },
+      "required": [
+        "dashboardName",
+        "panels"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "propose_patch_set",
+    "title": "Propose a patch set over a live dashboard/pipeline (no writes)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "dashboard",
+                "pipeline"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conversationId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "message"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "propose_pipeline",
+    "title": "Propose a pipeline (no writes)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roots": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "csv",
+                  "rest_api",
+                  "sql",
+                  "static",
+                  "dataset"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "steps": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "clientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "parentStepId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "clientId",
+              "type"
+            ]
+          }
+        },
+        "outputs": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeStepClientId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "table",
+                  "metric",
+                  "chart",
+                  "collection",
+                  "timeline",
+                  "markdown",
+                  "insight"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "rootClientId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "name"
+            ]
+          }
+        }
+      },
+      "required": [
+        "pipelineName",
+        "roots"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "refresh_insight",
+    "title": "Refresh an insight Output",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "remove_output_control",
+    "title": "Remove a control from an output panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "panelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controlId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dashboardId",
+        "panelId",
+        "controlId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "remove_root",
+    "title": "Remove a root from a pipeline (multi-root)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rootId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId",
+        "rootId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "replace_dashboard_contents",
+    "title": "Atomically replace a dashboard's panels",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "markdown",
+                  "image",
+                  "output",
+                  "form"
+                ]
+              },
+              "outputId": {
+                "type": "string"
+              },
+              "dataSourceId": {
+                "type": "string"
+              },
+              "fieldMapping": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "aggregation": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "content": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "orientation": {
+                "type": "string",
+                "enum": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "chartType": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "line",
+                  "pie",
+                  "scatter",
+                  "heatmap",
+                  "histogram"
+                ]
+              },
+              "xAxisLabel": {
+                "type": "string"
+              },
+              "yAxisLabel": {
+                "type": "string"
+              },
+              "seriesColors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "label": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "string"
+              },
+              "unit": {
+                "description": "Deprecated and ignored: this panel-level field has no effect on the applied panel; set it on the Output's `config` instead. Still accepted so existing callers keep working.",
+                "type": "string"
+              },
+              "sort": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "layout": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              },
+              "config": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "controls": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "date-range",
+                        "dropdown",
+                        "numeric-range",
+                        "text"
+                      ]
+                    },
+                    "column": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "defaultValue": {}
+                  },
+                  "required": [
+                    "kind",
+                    "column"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "type"
+            ]
+          }
+        }
+      },
+      "required": [
+        "dashboardId",
+        "panels"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "replace_dataset_rows",
+    "title": "Replace all rows in a dataset",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "required": [
+        "dataSourceId",
+        "rows"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "run_pipeline",
+    "title": "Run pipeline",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dry": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pipelineId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "set_pipeline_schedule",
+    "title": "Set pipeline schedule (create or replace)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "cron",
+            "interval"
+          ]
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pipelineId",
+        "kind",
+        "expression",
+        "timezone"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "teardown_resources",
+    "title": "Bulk-delete every resource carrying a tag",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "dryRun": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tag"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "undo_patch_set",
+    "title": "Undo a previously-applied patch set",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "applicationId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "applicationId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_dashboard",
+    "title": "Update dashboard (name and/or appearance)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "gridBackground": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "background",
+            "gridBackground"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "dashboardId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_dashboard_layout",
+    "title": "Update dashboard grid layout (per breakpoint)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedLayoutVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "panelId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "w": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "h": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "panelId",
+              "x",
+              "y",
+              "w",
+              "h"
+            ]
+          }
+        },
+        "breakpoint": {
+          "type": "string",
+          "enum": [
+            "lg",
+            "md",
+            "sm",
+            "xs"
+          ]
+        },
+        "layouts": {
+          "type": "object",
+          "properties": {
+            "lg": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId",
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "md": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId",
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "sm": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId",
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "xs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "panelId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "w": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "h": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "panelId",
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "dashboardId",
+        "expectedLayoutVersion"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_data_source",
+    "title": "Update data source (rename and/or edit REST/SQL settings)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "queryParams": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "headers": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bodyContentType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rootSelector": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "parameters": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pagination": {
+              "anyOf": [
+                {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "style": {
+                          "type": "string",
+                          "const": "link"
+                        },
+                        "maxRequests": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "style"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "style": {
+                          "type": "string",
+                          "const": "next_url"
+                        },
+                        "nextUrlPath": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "maxRequests": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "style",
+                        "nextUrlPath"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "style": {
+                          "type": "string",
+                          "const": "cursor"
+                        },
+                        "cursorPath": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "cursorParam": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "maxRequests": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "style",
+                        "cursorPath",
+                        "cursorParam"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "style": {
+                          "type": "string",
+                          "const": "page"
+                        },
+                        "pageParam": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "startPage": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "pageSizeParam": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "pageSize": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10000
+                        },
+                        "maxRequests": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "style"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "style": {
+                          "type": "string",
+                          "const": "offset"
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10000
+                        },
+                        "offsetParam": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "limitParam": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "maxRequests": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "style",
+                        "limit"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rateLimit": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "maxRetries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "maxWaitSeconds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 120
+                    },
+                    "retryOn503": {
+                      "type": "boolean"
+                    },
+                    "minIntervalMs": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 60000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowCap": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 25000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxResponseBytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16777216
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "dataSourceId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_dataset_row",
+    "title": "Update one dataset row",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "updatedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "required": [
+        "dataSourceId",
+        "rowId",
+        "updatedAt",
+        "data"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_dataset_schema",
+    "title": "Update a dataset's declared schema",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dataSourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "previousName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "default": {}
+            },
+            "required": [
+              "name",
+              "type"
+            ]
+          }
+        },
+        "confirmDrop": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dataSourceId",
+        "fields"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_output",
+    "title": "Update an Output",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "outputId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "outputId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_output_control",
+    "title": "Update a control on an output panel",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dashboardId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "panelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controlId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "date-range",
+            "dropdown",
+            "numeric-range",
+            "text"
+          ]
+        },
+        "column": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultValue": {}
+      },
+      "required": [
+        "dashboardId",
+        "panelId",
+        "controlId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_panel",
+    "title": "Update panel (title/type/config/appearance) -- placement fields only",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "panelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "output",
+            "text",
+            "markdown",
+            "image",
+            "divider",
+            "form"
+          ]
+        },
+        "config": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "appearance": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "panelId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_panel_appearance",
+    "title": "Update panel appearance",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "panelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appearance": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "panelId",
+        "appearance"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_pipeline",
+    "title": "Update pipeline (rename)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pipelineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "pipelineId",
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_pipeline_step",
+    "title": "Update pipeline step",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "position": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "stepId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "upload_image",
+    "title": "Upload an image",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mime": {
+          "type": "string"
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "base64",
+            "utf8"
+          ]
+        }
+      },
+      "required": [
+        "content",
+        "filename"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]

@@ -1,0 +1,84 @@
+tool	before_utf16	after_utf16	after_utf8
+add_output	6054	3773	3779	CHANGED
+add_output_control	1415	1415	1415
+add_outputs_from_shape	1805	1805	1815
+add_pipeline_step	25427	2116	2116	CHANGED
+add_root	911	911	911
+analyze_pipeline	2498	2498	2512
+analyze_pipeline_proposal	6747	2389	2395	CHANGED
+append_dataset_rows	1065	1065	1071
+apply_combined_proposal	6908	3817	3835	CHANGED
+apply_patch_set	5510	3585	3593	CHANGED
+apply_pipeline_proposal	4075	2150	2156	CHANGED
+apply_proposal	1455	1455	1457
+ask_dashboard	1208	1208	1208
+auto_layout_dashboard	1804	1804	1808
+create_connector	925	925	931
+create_content_panel	2130	2130	2148
+create_csv_data_source	1294	1294	1306
+create_dashboard	1014	1014	1020
+create_data_source	2082	2082	2094
+create_pipeline	6347	3755	3771	CHANGED
+create_rest_data_source	3438	3438	3444
+create_sql_data_source	848	848	850
+delete_dashboard	294	294	296
+delete_dataset_row	400	400	402
+delete_data_source	1025	1025	1025
+delete_output	218	218	220
+delete_panel	160	160	160
+delete_pipeline	280	280	282
+delete_pipeline_schedule	251	251	253
+delete_pipeline_step	586	586	590
+describe_step_type	391	391	391
+get_dashboard	633	633	635
+get_dataset_rows	998	998	1002
+get_dataset_schema	1077	1077	1079
+get_output	105	105	107
+get_output_assertion_status	167	167	167
+get_output_capabilities	1015	1015	1019
+get_output_filter_capabilities	651	651	653
+get_output_history	1573	2306	2310	CHANGED
+get_output_insight	850	850	850
+get_output_panels	170	170	172
+get_output_provenance	909	909	909
+get_output_rows	233	233	235
+get_pipeline	149	149	149
+get_pipeline_schedule	401	401	403
+get_workspace_context	3947	3947	3963
+list_connectors	493	493	495
+list_connector_types	323	323	323
+list_dashboards	534	534	534
+list_data_sources	1911	1911	1921
+list_outputs	281	281	283
+list_pipelines	1215	1215	1217
+list_pipeline_shapes	1654	1654	1666
+list_source_objects	322	322	322
+move_panels	1550	1550	1550
+place_outputs	1725	1725	1733
+preview_outputs	359	359	359
+propose_dashboard	3298	3298	3330
+propose_patch_set	1495	1495	1501
+propose_pipeline	8176	3151	3167	CHANGED
+refresh_insight	745	745	745
+remove_output_control	754	754	754
+remove_root	689	689	689
+replace_dashboard_contents	2074	2074	2082
+replace_dataset_rows	645	645	647
+run_pipeline	2235	2235	2237
+set_pipeline_schedule	1199	1199	1205
+teardown_resources	2219	2219	2229
+undo_patch_set	662	662	664
+update_dashboard	1008	1008	1008
+update_dashboard_layout	1631	1631	1633
+update_dataset_row	534	534	540
+update_dataset_schema	820	820	824
+update_data_source	1672	1672	1672
+update_output	6277	3846	3852	CHANGED
+update_output_control	1303	1303	1303
+update_panel	1988	1988	2014
+update_panel_appearance	871	871	875
+update_pipeline	277	277	279
+update_pipeline_step	1493	1493	1499
+upload_image	600	600	602
+
+over 4096 after: none (guard green)
