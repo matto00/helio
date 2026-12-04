@@ -1,0 +1,65 @@
+Line counts after (base db252ac8c vs working tree); every touched or new Scala file under services/{pipelines,proposals,alerts,auth}
+
+Before (the 14 originals):
+    408 pipelines/PipelineRunGuardIntegrationSpec.scala
+    410 alerts/AlertRuleServiceSpec.scala
+    441 auth/AuthServiceSpec.scala
+    441 pipelines/PipelineScheduleServiceSpec.scala
+    456 pipelines/FireTimeRunConfigGateSpec.scala
+    494 alerts/AlertEvaluationServiceSpec.scala
+    496 pipelines/AutoRunTriggerServiceSpec.scala
+    528 pipelines/PipelineRunEditorPersistenceSpec.scala
+    535 proposals/AuthoringTelemetrySpec.scala
+    642 pipelines/PipelineRunServiceTerminalOrderingSpec.scala
+    734 pipelines/PipelineCreateTransactionalSpec.scala
+    815 pipelines/PipelineCycleDetectionServiceSpec.scala
+    932 proposals/DashboardAuthoringServiceSpec.scala
+   2737 pipelines/PipelineRunServiceSpec.scala
+
+After (all files created or modified under backend/src/test/scala/com/helio/services in this change):
+96 pipelines/PipelineCreateTransactionalSupport.scala
+107 pipelines/PipelineScheduleServiceSupport.scala
+113 pipelines/PipelineCycleDetectionServiceSupport.scala
+115 auth/AuthServiceSupport.scala
+119 alerts/AlertRuleServiceSupport.scala
+128 alerts/AlertEvaluationServiceSupport.scala
+130 pipelines/AutoRunTriggerServiceSupport.scala
+153 pipelines/PipelineRunServiceLifecycleSupport.scala
+181 pipelines/PipelineRunServiceTerminalOrderingLockSupport.scala
+197 pipelines/PipelineRunGuardIntegrationSupport.scala
+208 proposals/AuthoringTelemetrySupport.scala
+211 pipelines/FireTimeRunConfigGateSupport.scala
+214 pipelines/PipelineRunEditorPersistenceSupport.scala
+225 pipelines/PipelineRunGuardIntegrationSpec.scala
+246 pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala
+256 pipelines/PipelineRunServiceTerminalOrderingSpec.scala
+263 pipelines/FireTimeRunConfigGateSpec.scala
+280 proposals/DashboardAuthoringServiceSupport.scala
+303 pipelines/PipelineRunServiceSeedSupport.scala
+305 alerts/AlertRuleServiceSpec.scala
+318 pipelines/PipelineCreateTransactionalLanesAndRootsSpec.scala
+331 pipelines/PipelineRunServiceSourceExecutionSpec.scala
+335 pipelines/PipelineRunEditorPersistenceSpec.scala
+338 proposals/DashboardAuthoringServiceSpec.scala
+341 pipelines/PipelineRunServicePreviewOutputsSpec.scala
+343 pipelines/PipelineRunServicePersistedTruncationSpec.scala
+344 pipelines/PipelineRunServiceTreeWalkSpec.scala
+345 auth/AuthServiceSpec.scala
+347 pipelines/PipelineScheduleServiceSpec.scala
+348 proposals/AuthoringTelemetrySpec.scala
+354 pipelines/PipelineCreateTransactionalSpec.scala
+358 pipelines/PipelineRunServiceAssertionPersistenceSpec.scala
+361 pipelines/PipelineCycleDetectionServiceSpec.scala
+364 pipelines/PipelineRunServiceSpec.scala
+366 proposals/DashboardAuthoringServiceConversationSpec.scala
+373 assistant/AssistantTelemetrySpec.scala
+378 pipelines/PipelineCycleDetectionServiceApiSpec.scala
+378 pipelines/PipelineRunServiceLaneAwarePreviewSpec.scala
+379 pipelines/AutoRunTriggerServiceSpec.scala
+382 alerts/AlertEvaluationServiceSpec.scala
+444 patchsets/RefinementServiceSpec.scala
+
+Max over the set:
+   444 patchsets/RefinementServiceSpec.scala
+Any file under the four packages over 400 lines:
+0

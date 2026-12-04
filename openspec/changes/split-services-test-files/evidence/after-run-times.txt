@@ -1,0 +1,9 @@
+after-s0 exit=0 seconds=237
+after-s1 exit=0 seconds=231
+after-s2 exit=0 seconds=243
+after-s3 exit=0 seconds=232
+after-s4 exit=0 seconds=220
+after-s5 exit=0 seconds=241
+after-s6 exit=0 seconds=220
+after-s7 exit=0 seconds=191
+after-affected exit=0 seconds=95

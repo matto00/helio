@@ -1,0 +1,374 @@
+A paged truncated read in persisted run history (HEL-1013) should round-trip pagesFetched through the persisted JSONB, and decode an old row that has no pagesFetched key
+AlertEvaluationService baseline rules should EXCLUDE the triggering run's own history point (previous)
+AlertEvaluationService baseline rules should EXCLUDE the triggering run's own history point (rolling_avg, exactly n older points)
+AlertEvaluationService baseline rules should breach then resolve against the previous run (abs)
+AlertEvaluationService baseline rules should breach then resolve against the rolling average (pct)
+AlertEvaluationService baseline rules should compare numeric-string columns consistently on both sides
+AlertEvaluationService baseline rules should create no event when history is empty
+AlertEvaluationService baseline rules should isolate a malformed stored baseline condition from sibling rules
+AlertEvaluationService baseline rules should leave an active baseline event firing when the baseline cannot be resolved
+AlertEvaluationService baseline rules should leave plain threshold rules byte-unchanged (numeric string still skipped even with a history repo)
+AlertEvaluationService baseline rules should skip a pct rule whose baseline is zero (no breach, no event)
+AlertEvaluationService baseline rules should skip baseline rules when no history repository is wired
+AlertEvaluationService baseline rules should skip baseline rules when no triggering run id is supplied
+AlertEvaluationService baseline rules should still use the n newest older points when the triggering run's point is not yet written
+AlertEvaluationService baseline rules should support the * (row count) metric
+AlertEvaluationService.breaches should evaluate all six comparators at equality (gte/eq/lte breach, gt/lt/neq do not)
+AlertEvaluationService.breaches should evaluate gt/lt correctly off equality
+AlertEvaluationService.evaluateForOutput should auto-resolve an active firing event once the condition clears
+AlertEvaluationService.evaluateForOutput should create a firing event on breach with no active event
+AlertEvaluationService.evaluateForOutput should dedup a repeated breach — no duplicate, value refreshed
+AlertEvaluationService.evaluateForOutput should evaluate none and no-op when no enabled rule targets the DataType
+AlertEvaluationService.evaluateForOutput should log and skip one rule's malformed-condition exception without blocking a sibling rule
+AlertEvaluationService.evaluateForOutput should no-op when there is no breach and no active event
+AlertEvaluationService.evaluateForOutput should record pipelineRunId = None for a triggeringRunId-less call (the scheduled-run clear seam)
+AlertEvaluationService.evaluateForOutput should skip a disabled rule regardless of whether its condition would breach
+AlertEvaluationService.extractMetric should extract a single-row scalar
+AlertEvaluationService.extractMetric should skip a single-row scalar that is a numeric-looking String, not coerced
+AlertEvaluationService.extractMetric should skip the rule for zero rows with a non-count metric
+AlertEvaluationService.extractMetric should sum a multi-row aggregate, skipping a non-numeric-typed value
+AlertEvaluationService.extractMetric should sum a multi-row aggregate, skipping a numeric-looking String value
+AlertEvaluationService.extractMetric should yield the row count for the count sentinel with multiple rows
+AlertEvaluationService.extractMetric should yield the row count for the count sentinel with zero rows
+AlertEvaluationService.numericValue should coerce genuinely numeric-typed values
+AlertEvaluationService.numericValue should never coerce a String, even a numeric-looking one
+AlertEvaluationService.numericValue should reject Boolean, null, and nested values
+AlertRuleService baseline conditions should accept and round-trip well-formed baseline conditions
+AlertRuleService baseline conditions should reject every malformed baseline condition on create with BadRequest
+AlertRuleService baseline conditions should reject every malformed baseline condition on update with BadRequest and not mutate
+AlertRuleService.create should create a rule targeting a DataType the caller owns
+AlertRuleService.create should normalize an absent `enabled` field to true (spray-json omits None on the wire)
+AlertRuleService.create should reject a blank name
+AlertRuleService.create should reject a condition missing comparator
+AlertRuleService.create should reject a condition missing threshold
+AlertRuleService.create should reject a condition with an unknown comparator value
+AlertRuleService.create should reject a non-existent targetDataTypeId with 404/422 (UnprocessableEntity)
+AlertRuleService.create should reject a targetDataTypeId owned by a different user with 404/422
+AlertRuleService.create should reject an unknown severity value
+AlertRuleService.create should round-trip through create -> fetch unchanged, including unknown condition keys
+AlertRuleService.delete should delete a rule owned by the caller
+AlertRuleService.delete should reject delete on a rule owned by a different user
+AlertRuleService.findById should return NotFound for a rule owned by a different user
+AlertRuleService.update should apply only the provided fields, leaving the rest unchanged
+AlertRuleService.update should reject update on a rule owned by a different user (NotFound, no mutation)
+AlertRuleService.update should return NotFound for an unknown id
+AuthService responses with a preference repository should carry the shell preferences in the register, login and OAuth responses
+AuthService responses with a preference repository should keep the preference-less shape when no repository is wired
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should NOT grant owner for a malformed email_verified (number, null, other string)
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should NOT grant owner to a new allowlisted user when email_verified is false
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should NOT grant owner when email_verified is missing, and does not crash
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should NOT promote a RETURNING free user when the email is unverified
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should accept the string "true" form of email_verified
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should assign owner to a NEW user whose allowlisted email is reported verified
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should fail (not create a duplicate) when a Google first sign-in collides with an existing password account's email
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should match the allowlist case-insensitively and store the normalised email
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should never demote an existing owner on an unverified sign-in
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should never treat the synthetic google:<sub>@helio.invalid address as owner-eligible
+AuthService.completeOAuth (HEL-1852 verified-email owner grant) should promote a RETURNING user whose allowlisted email is reported verified, and persist it
+AuthService.login should HEL-1852: a case-variant allowlist entry does not promote at password login either
+AuthService.login should HEL-1852: finds an account whose stored email is mixed-case (written by a raw writer), by the normalised email
+AuthService.login should HEL-1852: logs in with a differently-cased, padded email
+AuthService.login should HEL-1852: never promotes -- an allowlisted free account stays free after a password login
+AuthService.login should an unset (empty) allowlist leaves an existing free-tier user unchanged, no error
+AuthService.login should keeps owner for a manually granted owner still on the allowlist (no-op, not an error)
+AuthService.login should never demotes -- an owner (manually granted) whose email is off the allowlist stays owner on the next login
+AuthService.register should HEL-1852: a case-variant of an allowlisted email registers as free, and never as owner
+AuthService.register should HEL-1852: a case-variant of an existing email is a 409 Conflict and creates no second row
+AuthService.register should HEL-1852: a register that races past the existence check and hits the unique index is Conflict, not a failed Future
+AuthService.register should HEL-1852: assigns tier = free to an allowlisted email (password signup never grants owner)
+AuthService.register should HEL-1852: rejects (400) a registration email with internal whitespace after trimming
+AuthService.register should HEL-1852: trims and lowercases the email on register, including tab/newline padding
+AuthService.register should an unset (empty) allowlist never assigns owner
+AuthService.register should assigns tier = free to a non-allowlisted email
+AuthService.register should records exactly one signup_completed event for the new user
+AuthService.register should records signup_completed for a Google-created user, but not for a returning Google login
+AuthService.register should still completes a Google signup when recording the event fails
+AuthService.register should still succeeds when recording the signup event fails
+Concurrent edge-adding writes should serialize two writes that would jointly (not individually) form a cycle, rejecting whichever commits second
+Concurrent edge-adding writes should the SAME advisory lock key genuinely blocks a second transaction until the first commits
+DashboardAuthoringService — multi-turn conversations should a continued turn's Claude request carries only the plain follow-up text, never re-embedded grounding
+DashboardAuthoringService — multi-turn conversations should a conversationId owned by a different user is rejected as NotFound, never continued
+DashboardAuthoringService — multi-turn conversations should a missing conversationId is rejected as NotFound, with zero transport invocations
+DashboardAuthoringService — multi-turn conversations should a refinement conversationId passed to authoring continuation is rejected as NotFound, and leaves its latestPatchSet completely unchanged
+DashboardAuthoringService — multi-turn conversations should a second turn with conversationId edits the first turn's proposal, re-validated, and the persisted turn count increases
+DashboardAuthoringService — multi-turn conversations should an exhausted conversation rejects its next turn with 422 before any Claude call
+DashboardAuthoringService — multi-turn conversations should authorStreaming with conversationId continues the conversation and the terminal Result event carries the same conversationId
+DashboardAuthoringService — multi-turn conversations should getConversation returns displayTurns/latestProposal for the owner and never leaks to a different user
+DashboardAuthoringService — multi-turn conversations should history-budget trimming: the transport only ever sees the trimmed subset, never the dropped oldest pair
+DashboardAuthoringService.author should end a stream with blank text in a fail event and make no repair send
+DashboardAuthoringService.author should fail with 422 after two invalid attempts, never a third
+DashboardAuthoringService.author should map ClaudeClient's own GuardrailExceeded rejection to 422, with zero transport invocations
+DashboardAuthoringService.author should map a refusal to 502 Bad Gateway naming the refusal
+DashboardAuthoringService.author should map a transport ApiError to 502 Bad Gateway
+DashboardAuthoringService.author should map a transport-level failure (TransportFailure) to 502 Bad Gateway
+DashboardAuthoringService.author should pass a valid first-attempt proposal through unchanged (1 invocation)
+DashboardAuthoringService.author should reject a binding to a nonexistent Output identically to DashboardProposalService.apply's own rejection
+DashboardAuthoringService.author should repair an invalid first attempt and succeed on the second (exactly 2 invocations)
+DashboardAuthoringService.author should short-circuit to 422 for an empty workspace, with zero transport invocations
+DashboardAuthoringService.authorStreaming cancellation (HEL-1609) should make no transport call when the stream is cancelled before grounding completes (first turn)
+DashboardAuthoringService.authorStreaming cancellation (HEL-1609) should make no transport call when the stream is cancelled before the conversation loads (continued turn)
+DashboardAuthoringService.authorStreaming cancellation (HEL-1609) should still deliver the terminal Result with exactly one transport call when the client reads the stream (continued turn, gated)
+DashboardAuthoringService.authorStreaming cancellation (HEL-1609) should still deliver the terminal Result with exactly one transport call when the client reads the stream (first turn, gated)
+DashboardAuthoringService.authorStreaming should emit a Status(repairing) event and end with exactly one terminal Result event when the first attempt needs repair
+DashboardAuthoringService.authorStreaming should end with exactly one terminal Error event when the repair attempt also fails, never a third attempt
+DashboardAuthoringService.authorStreaming should forward text deltas as Progress events, ending in exactly one terminal Result event
+DashboardAuthoringService.authorStreaming should map ClaudeClient's own GuardrailExceeded rejection to a single terminal Error event, with zero transport invocations
+DashboardAuthoringService.authorStreaming should map a mid-stream ApiError to a single terminal Error event carrying the same message the buffered path maps to
+DashboardAuthoringService.authorStreaming should map a mid-stream TransportFailure to a single terminal Error event carrying the same message the buffered path maps to
+DashboardAuthoringService.authorStreaming should short-circuit to a single terminal Error event for an empty workspace, with zero transport invocations
+Editor-grantee writes should not reject a write whose closing cycle only exists through a resource the editor cannot see (documented accepted gap)
+Editor-grantee writes should reject a write that closes a cycle within the editor's OWN visible graph, naming a non-owned source by id
+POST /api/authoring/dashboard (buffered) failure telemetry should BudgetExceeded: response body carries kind=BudgetExceeded, telemetry line carries kind, zero transport invocations
+POST /api/authoring/dashboard (buffered) failure telemetry should EmptyWorkspace: response body carries kind=EmptyWorkspace, telemetry line carries kind, zero transport invocations
+POST /api/authoring/dashboard (buffered) failure telemetry should InvalidProposal: response body carries kind=InvalidProposal, telemetry line carries kind
+POST /api/authoring/dashboard (buffered) failure telemetry should ModelFailure: response body carries kind=ModelFailure, telemetry line carries kind + trace id, never the API key
+POST /api/authoring/dashboard (buffered) failure telemetry should a missing/foreign conversationId (outside the 4 defined kinds) renders the pre-existing bare ErrorResponse shape, no kind field
+POST /api/authoring/dashboard (buffered) success telemetry should a successful call emits a generated-outcome telemetry line with panelCount/modelId/tokens and the trace id
+POST /api/authoring/dashboard?stream=true failure telemetry should EmptyWorkspace: the terminal authoring-error SSE event carries kind=EmptyWorkspace, telemetry line carries kind
+POST /api/authoring/dashboard?stream=true failure telemetry should ModelFailure: the terminal authoring-error SSE event carries kind=ModelFailure, telemetry line carries kind + trace id
+POST /api/authoring/dashboard?stream=true success telemetry should a successful streaming call emits a generated-outcome telemetry line and the terminal Result event carries authoringRequestId
+POST /api/authoring/requests/:id/outcome should accepts 'accepted' and emits a correlated telemetry line, for an id it never looks up (never touches apply-proposal's persistence)
+POST /api/authoring/requests/:id/outcome should accepts 'rejected' and emits a correlated telemetry line
+POST /api/authoring/requests/:id/outcome should is mounted even when the authoring service is unavailable (never gated on serviceOpt, telemetry-only)
+POST /api/authoring/requests/:id/outcome should rejects an invalid outcome value with 400
+PipelineProposalService.apply (API-level, upsertsource now registered, HEL-1100 CR1) should reject a proposal whose roots + upsertsource step form a DIRECT self-cycle
+PipelineProposalService.apply (API-level, upsertsource now registered, HEL-1100 CR1) should reject a proposal whose upsertsource step closes a TRANSITIVE cycle (via another pipeline)
+PipelineProposalService.apply should accept apply even though the caller's visible graph already contains an UNRELATED standing cycle
+PipelineRepository.createAction + PipelineStepRepository.insertInternalAction (create-path write-edge wiring, HEL-1101 skeptic-final-1.md CR1) should reject a create whose roots + upsertsource step targeting one of those SAME roots form a direct self-cycle
+PipelineRunService (HEL-412 disable/enable) should an all-disabled pipeline behaves as a zero-step source passthrough
+PipelineRunService (HEL-412 disable/enable) should applies an enabled step during a real run (control)
+PipelineRunService (HEL-412 disable/enable) should re-enabling a disabled step restores it, config intact
+PipelineRunService (HEL-412 disable/enable) should skips a disabled step during a dry run
+PipelineRunService (HEL-412 disable/enable) should skips a disabled step during a real run
+PipelineRunService (HEL-862 URL-backed CSV, no ActorSystem threaded) should a URL-backed CSV run under a service constructed with no ActorSystem fails as a normal handled run failure, not an unhandled exception
+PipelineRunService (HEL-862 URL-backed CSV, no ActorSystem threaded) should a URL-backed text run under a MANUAL submit (not a scheduled fire) reaches the same shared seam as csv
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should a dry run persists nothing to node_snapshots even for a materialized node
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should a root-bound Output on a two-root pipeline refreshes from its OWN root on a real run
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should dry-run response rows equal the live-run's persisted node_snapshots for the same input (AC, tasks.md 5.2)
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should materializes a MID-tail node, not only the tail's terminal node
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should materializes a tail's own node into node_snapshots/outputs.schema, distinct from the trunk-last node
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should only materialized nodes appear in node_snapshots after a run
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should previewStep on a tail step returns the tail's own rows, not the trunk's terminal frame
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should records nullable per column on outputs.schema (a null score is nullable, name is not)
+PipelineRunService (HEL-905 P1.2: tree-walk materialized-node persistence) should two Outputs on one node share one snapshot row set
+PipelineRunService and a compute step with a statically unparseable expression (HEL-888) should GUARD: a parseable expression over divide-by-zero and null-operand rows persists null for those rows only, and the run succeeds
+PipelineRunService and a compute step with a statically unparseable expression (HEL-888) should fails the real run naming the step id, kind, and parse error, and writes no output rows with a null-filled compute column
+PipelineRunService and a compute step with a statically unparseable expression (HEL-888) should preview fails with the attributed parse error rather than returning rows with a null-filled compute column
+PipelineRunService guard-rejected submits and write-back exceptions (HEL-1370) should publish exactly one `failed` event after the failed status is durable when the write-back Future itself fails
+PipelineRunService guard-rejected submits and write-back exceptions (HEL-1370) should publish no event at all for a submit rejected by the rate limit (limit 0), and leave the subscriber open
+PipelineRunService guard-rejected submits and write-back exceptions (HEL-1370) should publish no event for a submit rejected by the concurrency cap; the in-flight run's own terminal still arrives
+PipelineRunService persisted truncation signal (HEL-873) should a complete run persists a recorded-and-empty signal (never NULL) and reads back as not-truncated
+PipelineRunService persisted truncation signal (HEL-873) should a complete-primary run with a truncated secondary persists the PRIMARY's own availableRowCount, not the secondary's
+PipelineRunService persisted truncation signal (HEL-873) should a dry run over a truncated source persists a recorded, non-empty signal
+PipelineRunService persisted truncation signal (HEL-873) should a failed run persists a recorded signal ([]), never NULL
+PipelineRunService persisted truncation signal (HEL-873) should a row persisted before this capability shipped (NULL column) reads back as not-recorded, never as complete
+PipelineRunService persisted truncation signal (HEL-873) should a source at EXACTLY the row cap persists as complete, not truncated (the true at-cap boundary)
+PipelineRunService persisted truncation signal (HEL-873) should a truncated run persists non-empty reads and reads back as truncated with a byte-identical notice
+PipelineRunService persisted truncation signal (HEL-873) should an undecodable truncated_reads value degrades that row to not-recorded, never to empty-and-complete, and never fails the request
+PipelineRunService persisted truncation signal (HEL-873) should the real write path for a failed run persists exactly PipelineRunService.EmptyTruncationJson
+PipelineRunService pipeline-run guard: concurrency cap (HEL-505 tasks.md 8.1) should an editor grantee's real run is admitted (and recorded) once the OWNER's slot is free again
+PipelineRunService pipeline-run guard: concurrency cap (HEL-505 tasks.md 8.1) should an editor grantee's real run is rejected 429 (Retry-After, no execution) while the OWNER's slot is held by an in-flight run
+PipelineRunService pipeline-run guard: concurrency cap (HEL-505 tasks.md 8.1) should completing a run frees a slot for a subsequent submission (AC's own integration-test requirement)
+PipelineRunService pipeline-run guard: concurrency cap (HEL-505 tasks.md 8.1) should dry runs are NOT subject to the concurrency cap even when the owner is already at the real-run cap (C7)
+PipelineRunService pipeline-run guard: concurrency cap (HEL-505 tasks.md 8.1) should rejects more than maxConcurrent REAL concurrent submissions with TooManyRequests
+PipelineRunService pipeline-run guard: rate limit (HEL-505 tasks.md 8.2) should a different owner's rate-limit budget is unaffected by another owner's submissions
+PipelineRunService pipeline-run guard: rate limit (HEL-505 tasks.md 8.2) should a hook-triggered (External) submission is rejected exactly like a manual one
+PipelineRunService pipeline-run guard: rate limit (HEL-505 tasks.md 8.2) should a mix of dry and real submissions share ONE rate-limit budget
+PipelineRunService pipeline-run guard: rate limit (HEL-505 tasks.md 8.2) should a scheduled submission is rejected exactly like a manual one
+PipelineRunService pipeline-run guard: rate limit (HEL-505 tasks.md 8.2) should dry runs ARE subject to the rate limit, identically to real runs (design.md Decision 2)
+PipelineRunService pipeline-run guard: rate limit (HEL-505 tasks.md 8.2) should rejects the (limit+1)th submission within a window with TooManyRequests + the exact retryAfterSeconds of the pinned window
+PipelineRunService terminal event ordering (HEL-1366) should publish `dry_run` only after the dry run's record is durable
+PipelineRunService terminal event ordering (HEL-1366) should publish `failed` (assertion-blocked) only after the run's failed status is durable
+PipelineRunService terminal event ordering (HEL-1366) should publish `failed` (execution exception) only after the run's failed status is durable
+PipelineRunService terminal event ordering (HEL-1366) should publish `failed` (write-back failure) only after the run's failed status is durable
+PipelineRunService terminal event ordering (HEL-1366) should publish `succeeded` only after the run status AND the materialized snapshots are durable (staged release)
+PipelineRunService terminal event ordering (HEL-1366) should publish exactly one `failed` event and complete submit even when the terminal write fails (execution exception)
+PipelineRunService terminal event ordering (HEL-1366) should publish exactly one `succeeded` event and complete submit even when the terminal write fails
+PipelineRunService truncation reporting (HEL-861) should a real run over a REST source with more rows than the cap reports truncation, naming both 1000 and 3303
+PipelineRunService truncation reporting (HEL-861) should a real run over a source under the cap reports no truncation
+PipelineRunService truncation reporting (HEL-861) should a real run with the primary AND two distinct secondary sources truncated reports them in a stable order — primary first, then step-execution order
+PipelineRunService truncation reporting (HEL-861) should a real run with the primary under the cap and a lookup secondary over the cap reports the secondary's per-entry rowsRead/availableRowCount, distinct from the (legitimately equal) primary scalars
+PipelineRunService truncation reporting (HEL-861) should previewStep over a union step reading a truncated secondary source reports sourceTruncated: true
+PipelineRunService.composeTruncationNotice (HEL-861) should returns None when nothing was truncated
+PipelineRunService.composeTruncationNotice (HEL-861) should the known-total branch names both the read count and the available total
+PipelineRunService.composeTruncationNotice (HEL-861) should the unknown-total branch says the total is not known and names no total figure
+PipelineRunService.history (HEL-576 assertion summary) should reports a zero-valued summary for a run with no assert steps
+PipelineRunService.history (HEL-576 assertion summary) should reports accurate passed/warnFailed/errorFailed counts and only the FAILED results' details
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should 404s for an Output that does not exist
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should 404s when the outputId belongs to a DIFFERENT pipeline than the one in the path
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should closure-guard: all-Outputs arm's stepRowCounts key sets observe each Output's OWN closure, doubling as D3's non-degeneracy positive control (HEL-994 AC1, AC3, D1, D3, D5)
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should closure-guard: single-Output arm's stepRowCounts key set observes exactly the target's OWN dependency closure (HEL-994 AC1, D1, D5)
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should does not mutate last_run_status/last_run_at (all-Outputs arm) -- a REAL run on a different pipeline in between proves the assertion mechanism can detect a mutation
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should does not mutate last_run_status/last_run_at (single-Output arm) -- a REAL run on a different pipeline in between proves the assertion mechanism can detect a mutation
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should previews a SOURCE-bound Output (node.stepId = None) as the raw source rows
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should previews a step-bound Output's own node, scoped by outputId rather than stepId
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should with outputId absent, 404s for a pipeline the caller cannot see
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should with outputId absent, an empty envelope for a pipeline with no Outputs
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should with outputId absent, computes each DISTINCT node's preview only ONCE even when multiple Outputs share it
+PipelineRunService.previewOutputs (HEL-906 cycle 10, P1.4's preview_outputs(pipelineId, outputId?) dependency) should with outputId absent, previews EVERY Output on the pipeline in the SAME envelope shape
+PipelineRunService.previewStep (HEL-1108 D10: AI-step preview authorization) should denies a viewer grantee previewing a closure containing an enabled AI step, with ZERO model calls
+PipelineRunService.previewStep (HEL-1108 D10: AI-step preview authorization) should still permits a viewer grantee to preview a closure with NO AI step, exactly as before
+PipelineRunService.previewStep (HEL-1108 D10: AI-step preview authorization) should still permits an editor grantee to preview a closure containing an enabled AI step, charged to the OWNER
+PipelineRunService.previewStep (HEL-1108 D10: AI-step preview authorization) should still permits the owner to preview a closure containing an enabled AI step, charged to the owner
+PipelineRunService.previewStep (HEL-758 rest_api/sql base-source execution) should GET preview's stepRowCounts key set excludes a sibling node on an entirely different root (HEL-957 AC3, M4 fixture axis)
+PipelineRunService.previewStep (HEL-758 rest_api/sql base-source execution) should GET preview's stepRowCounts key set observes exactly the target's dependency closure, excluding an off-closure sibling tail (HEL-957 AC1/AC2)
+PipelineRunService.previewStep (HEL-758 rest_api/sql base-source execution) should previewStep for a URL-backed text base source reaches the same shared seam as a run
+PipelineRunService.previewStep (HEL-758 rest_api/sql base-source execution) should previews a step for a healthy rest_api base source instead of rejecting the source type
+PipelineRunService.previewStep (HEL-758 rest_api/sql base-source execution) should previews a step for a healthy sql base source instead of rejecting the source type
+PipelineRunService.previewStep (HEL-758 rest_api/sql base-source execution) should resolves the target step's prefix from its parentStepId ancestor chain, excluding an unrelated tail (AC5.5)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should a lane consumed by two rejoins is executed exactly once (diamond, task 3.4/design.md risk)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should backfill (evaluateNodeRowsForBackfill) covers the rejoin's lane closure rather than the site's log-and-swallow recover arm (task 3.6)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should backfill's spy execution backend observes exactly the target's dependency closure, excluding an off-closure sibling tail (HEL-957 AC5)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should backfill's step/node arm threads the pipeline owner into an AI step's evaluation (HEL-1108 C11)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should cross-root rejoin: preview returns 200 with rows equal to the real engine walk's, evaluating the foreign root's lane against ITS OWN frame (task 3.4a/3.4b)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should excludes a sibling lane not referenced by the target: previewing s2 (lane A's own terminal, no lane reference) does not execute lane B (task 3.4)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should preview/run agreement: preview's rows for the rejoin equal the real engine walk's rows for the same node (AC2, design.md D4)
+PipelineRunService.previewStep (PipelineRunPreview) / backfillOutputNode -> PipelineRunBackfill.evaluateNodeRowsForBackfill (HEL-970 lane-aware closure) should previewing the rejoin (s4) returns 200 with rows reflecting BOTH lanes, not a 422 (AC1/AC2)
+PipelineRunService.recordUnrunnable (HEL-755 design.md D3) should persists a failed pipeline_runs row and updates the pipeline's lastRunStatus to failed
+PipelineRunService.submit (HEL-758 rest_api/sql base-source execution) should completes a real run for a healthy rest_api base source, populating the output DataType
+PipelineRunService.submit (HEL-758 rest_api/sql base-source execution) should completes a real run for a healthy sql base source, populating the output DataType
+PipelineRunService.submit (HEL-758 rest_api/sql base-source execution) should fails an ordinary run for an unreachable rest_api source (422, last_run_status failed), not the old categorical-rejection message
+PipelineRunService.submit (HEL-758 rest_api/sql base-source execution) should fails an ordinary run for an unreachable sql source (422, last_run_status failed), not the old categorical-rejection message
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should a failed dry run does not attempt to persist assertion results and resolves with the same error as before
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should an editor grantee's dry run executes: the response carries the source's 2 rows, not blocked
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should an editor grantee's real run executes: the response carries the source's 2 rows, not blocked
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should an editor-grantee-triggered dry run is recorded: a dry_run row and its assertion result
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should an editor-grantee-triggered real run is recorded: a succeeded run row and its assertion result
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should persists assertion results on a successful dry run
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should persists assertion results on a successful real run
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should persists partial assertion results after a failed real run
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should refuses a viewer grantee's dry run with exactly Forbidden("Forbidden") and executes nothing
+PipelineRunService.submit -> PipelineRunExecutor.executeRun (HEL-509 / 419-B assertion persistence) should refuses a viewer grantee's real run with exactly Forbidden("Forbidden") and executes nothing
+PipelineRunService.submit -> PipelineRunExecutor.onRunSuccess (HEL-570 assert fail-policy) should a dry run with a failing error-severity assertion still completes with status dry_run, unaffected by the fail policy
+PipelineRunService.submit -> PipelineRunExecutor.onRunSuccess (HEL-570 assert fail-policy) should completes normally and updates node_snapshots when only a warn-severity assertion fails
+PipelineRunService.submit -> PipelineRunExecutor.onRunSuccess (HEL-570 assert fail-policy) should does not update the node_snapshots rows when blocked by an error-severity assertion, preserving the prior snapshot
+PipelineRunService.submit -> PipelineRunExecutor.onRunSuccess (HEL-570 assert fail-policy) should marks a blocked run's terminal status failed with an errorLog naming the failing rule, not the generic exception placeholder
+PipelineRunService.submit -> PipelineRunExecutor.onRunSuccess (HEL-570 assert fail-policy) should persists ALL evaluated assertion results for a blocked run — passing, warn, and the blocking error alike
+PipelineRunService.submit -> PipelineRunSucceededWrites.onUnblockedRunSuccess (HEL-462 schema-drift baseline capture) should does not persist a schema-drift baseline on a successful dry run
+PipelineRunService.submit -> PipelineRunSucceededWrites.onUnblockedRunSuccess (HEL-462 schema-drift baseline capture) should does not persist a schema-drift baseline when the run is blocked by an error-severity assertion
+PipelineRunService.submit -> PipelineRunSucceededWrites.onUnblockedRunSuccess (HEL-462 schema-drift baseline capture) should overwrites a stale baseline with the latest source schema on a subsequent successful run
+PipelineRunService.submit -> PipelineRunSucceededWrites.onUnblockedRunSuccess (HEL-462 schema-drift baseline capture) should persists last_source_schema (matching the source DataType's declared fields) on a successful real run
+PipelineScheduleService.delete should delete a schedule owned by the caller
+PipelineScheduleService.delete should return NotFound for a pipeline owned by a different user, and not delete the schedule
+PipelineScheduleService.delete should return NotFound when no schedule exists
+PipelineScheduleService.find for a grantee (HEL-1837) should keep put and delete owner-only for a grantee
+PipelineScheduleService.find for a grantee (HEL-1837) should return NotFound (schedule) for a grantee when the pipeline has no schedule
+PipelineScheduleService.find for a grantee (HEL-1837) should return the owner's schedule to a editor grantee
+PipelineScheduleService.find for a grantee (HEL-1837) should return the owner's schedule to a viewer grantee
+PipelineScheduleService.find should return NotFound for a pipeline owned by a different user
+PipelineScheduleService.find should return NotFound when the pipeline has no schedule
+PipelineScheduleService.find should return the schedule for the owner
+PipelineScheduleService.put should accept a valid cron expression using list/range/step syntax
+PipelineScheduleService.put should create a schedule for a pipeline the caller owns (valid cron)
+PipelineScheduleService.put should create a schedule with a valid interval expression
+PipelineScheduleService.put should normalize an absent `enabled` field to true
+PipelineScheduleService.put should preserve an already-computed next_run_at when only unrelated fields (e.g. enabled) change
+PipelineScheduleService.put should reject a cron expression with a non-numeric/non-wildcard token
+PipelineScheduleService.put should reject a cron expression with an out-of-range value
+PipelineScheduleService.put should reject a cron expression with the wrong field count
+PipelineScheduleService.put should reject an interval expression that is not a positive <n><unit> token
+PipelineScheduleService.put should reject an interval expression with an unsupported unit
+PipelineScheduleService.put should reject an invalid timezone
+PipelineScheduleService.put should reject an unknown kind
+PipelineScheduleService.put should replace an existing schedule on a second call, preserving the id
+PipelineScheduleService.put should reset next_run_at to unset when the expression changes on an existing schedule
+PipelineScheduleService.put should reset next_run_at to unset when the kind changes on an existing schedule
+PipelineScheduleService.put should reset next_run_at to unset when the timezone changes on an existing schedule
+PipelineScheduleService.put should return NotFound for a pipeline owned by a different user, and create no schedule
+PipelineScheduleService.put should return NotFound for an unknown pipeline id
+PipelineService.addRoot should accept adding an ordinary root that closes no cycle
+PipelineService.addRoot should reject adding a root that closes a cycle against this same pipeline's own existing write target
+PipelineService.create (simple, roots-only path) should accept a create even though the caller's visible graph already contains an UNRELATED standing cycle (CR2)
+PipelineService.create (simple, roots-only path) should accept an ordinary create with no standing cycle
+PipelineService.create (single-call transactional shape) should accept a 'convertformat' step (registered by HEL-1105)
+PipelineService.create (single-call transactional shape) should accept a 'generatetext' step (registered by HEL-1107)
+PipelineService.create (single-call transactional shape) should accept a join step whose secondaryInput dataSourceId is empty without a spurious cross-owner rejection
+PipelineService.create (single-call transactional shape) should accept a join step whose secondaryInput dataSourceId references the caller's OWN data source
+PipelineService.create (single-call transactional shape) should accept a union step whose lane secondaryInput names a valid sibling clientId, persist the REAL step id (not the clientId), and the pipeline actually runs
+PipelineService.create (single-call transactional shape) should accept an 'analyzewithai' step (registered by HEL-1106)
+PipelineService.create (single-call transactional shape) should accept an 'upsertsource' step (registered by HEL-1100) targeting a NewSource
+PipelineService.create (single-call transactional shape) should accept the IDENTICAL fieldMapping on an Output attached to the raw source (nodeStepClientId absent), where the column still exists
+PipelineService.create (single-call transactional shape) should build a source-referencing pipeline with a trunk step, a tail step (parentStepId), and two Outputs in one call
+PipelineService.create (single-call transactional shape) should build a two-root pipeline with a root-bound Output on EACH root, grounded against that root's OWN schema
+PipelineService.create (single-call transactional shape) should build a two-root pipeline with one root-level step under EACH root, correctly attributed
+PipelineService.create (single-call transactional shape) should reject (with nothing persisted) a join step whose secondaryInput dataSourceId references another owner's data source
+PipelineService.create (single-call transactional shape) should reject (with nothing persisted) a step whose parentStepId references a clientId not present earlier in the request
+PipelineService.create (single-call transactional shape) should reject (with nothing persisted) a union step whose lane secondaryInput names a LATER clientId in the same request (forward reference, not yet supported)
+PipelineService.create (single-call transactional shape) should reject (with nothing persisted) a union step whose lane secondaryInput names a clientId absent from this same request
+PipelineService.create (single-call transactional shape) should reject (with nothing persisted) a union step whose lane secondaryInput names its own ancestor (a cycle)
+PipelineService.create (single-call transactional shape) should reject a parentless step naming neither parentStepId nor rootClientId when the request has more than one root
+PipelineService.create (single-call transactional shape) should reject a root-bound Output naming neither nodeStepClientId nor rootClientId when the request has more than one root
+PipelineService.create (single-call transactional shape) should reject a source-attached Output (nodeStepClientId absent) whose fieldMapping references a column absent from the source's own inferredSchema
+PipelineService.create (single-call transactional shape) should reject a step naming an unresolvable rootClientId
+PipelineService.create (single-call transactional shape) should reject a step naming both parentStepId and rootClientId
+PipelineService.create (single-call transactional shape) should reject an Output on a tail whose fieldMapping references a column the tail's own select step already dropped
+PipelineService.create (single-call transactional shape) should roll back the whole call (pipeline AND the already-created step gone) when an Output has a bad fieldMapping slot
+PipelineService.create (single-call transactional shape) should roll back the whole call (pipeline gone, nothing persisted) when a step has an invalid type
+PipelineService.create (single-call transactional shape) should the pre-existing simple create shape (no steps/outputs) is unaffected
+PipelineService.create (transactional path, roots + ordinary steps) should accept a transactional create even though the caller's visible graph already contains an UNRELATED standing cycle (CR2)
+PipelineService.create (transactional path, roots + ordinary steps) should accept a transactional create with no standing cycle
+PipelineService.create / addStep (API-level, upsertsource now registered, HEL-1100 task 3.9) should accept an addStep() call whose upsertsource target closes no cycle
+PipelineService.create / addStep (API-level, upsertsource now registered, HEL-1100 task 3.9) should reject a create() request whose roots + upsertsource step targeting one of those SAME roots form a direct self-cycle
+PipelineService.create / addStep (API-level, upsertsource now registered, HEL-1100 task 3.9) should reject an addStep() call whose upsertsource target closes a cycle with this pipeline's own reads
+PipelineService.create / addStep (API-level, upsertsource now registered, HEL-1100 task 3.9) should reject an addStep() call whose upsertsource target is this SAME pipeline's own root (direct self-cycle)
+PipelineService.duplicateStep (API-level, upsertsource now registered, HEL-1100 CR1) should reject duplicating an upsertsource step whose target closes a TRANSITIVE cycle (via another pipeline)
+PipelineService.duplicateStep (API-level, upsertsource now registered, HEL-1100 CR1) should reject duplicating an upsertsource step whose target is this SAME pipeline's own root (direct self-cycle)
+PipelineService.updateStep (API-level, upsertsource now registered, HEL-1100 CR1) should reject a config update that retargets an upsertsource step into a DIRECT self-cycle
+PipelineService.updateStep (API-level, upsertsource now registered, HEL-1100 CR1) should reject a config update that retargets an upsertsource step into a TRANSITIVE cycle (via another pipeline)
+PipelineStepRepository.spliceInsertAtInternal / updateInternal (write-edge wiring, HEL-1101 task 3.4) should not run an extra graph query for a non-upsertsource step (control test)
+PipelineStepRepository.spliceInsertAtInternal / updateInternal (write-edge wiring, HEL-1101 task 3.4) should reject an updateInternal config change that would retarget an upsertsource step into a cycle
+PipelineStepRepository.spliceInsertAtInternal / updateInternal (write-edge wiring, HEL-1101 task 3.4) should reject an upsertsource insert whose target closes a cycle with this pipeline's own reads
+a debounced auto-run fire should not fire a row left pending by an allowed write once a second write is denied at write time (gap 3)
+a debounced auto-run fire should skip, log and release the claim when a step is made misconfigured after the allowed write (gap 1, config)
+a debounced auto-run fire should skip, log and release the claim when the cost verdict flips to denied before fire, with no dataset write (gap 1, cost)
+a grant revoked between submit's ACL check and admission should be refused 403 without executing or writing anything
+a scheduled fire of a pipeline with a misconfigured enabled step (gap 2) should prune runs older than 24h on every scheduled skip, and keep every fire of the last day (1.1a; HEL-1578 keep-24h; guard for the prune call)
+a scheduled fire of a pipeline with a misconfigured enabled step (gap 2) should record a failed never-attempted run: no HEL-505 budget, no submit audit, scheduled trigger, schedule advances
+an admitted editor run whose grant is revoked mid-run should still reach terminal succeeded with last_run_* (lifecycle writes never re-authorize), so it cannot hold the owner's slot
+an admitted editor run whose grant is revoked mid-run should write no dry_run row for a revoked editor's dry run, and still answer the run (assertions have no parent row)
+an editor grantee's DRY run should keep exactly 10 dry_run rows after 11 editor dry runs
+an editor grantee's DRY run should not be counted against the concurrency cap
+an editor grantee's DRY run should write a dry_run row and its assertion rows and leave last_run_* untouched
+an editor grantee's REAL run should keep every editor run inside the last 24h (keep-24h)
+an editor grantee's REAL run should prune runs older than 24h to the newest 10 after an editor run, and keep the editor's own (retention applies to editors)
+an editor grantee's REAL run should reach terminal failed in pipeline_runs and last_run_* when the write-back returns Left
+an editor grantee's REAL run should reach terminal failed in pipeline_runs and last_run_* when the write-back throws
+an editor grantee's REAL run should write a failed run row and failed last_run_* when execution fails
+an editor grantee's REAL run should write a failed run row with the blocked summary, its assertion rows and failed last_run_* when an error assertion blocks it
+an editor grantee's REAL run should write a succeeded run row with row_count and assertion rows, and update last_run_*
+denial reason text by writer (HEL-1800) should gives a VIEWER grantee the neutral sentence for an estimator reason, keeping code and stepId
+denial reason text by writer (HEL-1800) should gives an EDITOR grantee the neutral sentence for an estimator reason
+denial reason text by writer (HEL-1800) should keeps the full detail for the pipeline OWNER (guard: failable by neutralizing for everyone)
+denial reason text by writer (HEL-1800) should neutralizeReasons maps an unknown code to the generic sentence and leaves step-config-invalid and stepId alone
+denial reason text by writer (HEL-1800) should returns a step-config-invalid reason to a grantee unchanged
+fire-time evaluation error (GUARD) should still advance the schedule when recording the failed run itself fails (2.4a)
+fire-time evaluation error: undecodable step config (red-first) should never submit and release the claim for an undecodable step config on the auto-run path
+fire-time evaluation error: undecodable step config (red-first) should never submit, advance the schedule and not re-attempt, for an undecodable step config
+negative controls (GUARD) should not gate a schedule or an auto-run on a schema-derived-only analyze error (HEL-1280 class)
+negative controls (GUARD) should not gate on a disabled misconfigured step; a valid pipeline still fires on both paths
+run attribution (triggered_by_user_id) should record the submitting user on a run recorded as unrunnable
+run attribution (triggered_by_user_id) should record the submitting user on an owner's real run, an editor's real run, an editor's dry run and a scheduled run
+the HEL-505 concurrency cap should occupy one of the OWNER's slots while an editor run is in flight (owner's next submit is 429 at cap 1)
+the HEL-505 concurrency cap should reject an editor's real submit 429 without executing when the pipeline OWNER is at the cap
+the grantee admission insert (insertGranteeRunIfUnderOwnerCap) should admit an editor and write the row on the owner's pipeline
+the grantee admission insert (insertGranteeRunIfUnderOwnerCap) should answer NotAuthorized and write nothing for a viewer, a non-grantee and a grant revoked since submit's check
+the grantee admission insert (insertGranteeRunIfUnderOwnerCap) should answer PipelineGone (HEL-1503: not NotAuthorized) for a pipeline that no longer exists, on both the grantee and the owner path
+the grantee admission insert (insertGranteeRunIfUnderOwnerCap) should count against the OWNER's cap, not the submitter's
+the grantee admission insert (insertGranteeRunIfUnderOwnerCap) should take the advisory lock keyed by the pipeline OWNER's id: a held owner-key lock blocks the editor's insert until released
+the non-cascade property (HEL-1093 tasks.md 3.8) should a pipeline's own write-back step (applyWriteBacks) does not itself schedule a debounce row for any pipeline reading the written-to dataset -- mechanically excluded because applyWriteBacks is a code path this service is never invoked from
+the response-facing visibility/canRun gates for a denied pipeline (HEL-1096 design.md D1) should an ALLOWED pipeline is unaffected by the writer's visibility -- it's reported as Allowed regardless of grant
+the response-facing visibility/canRun gates for a denied pipeline (HEL-1096 design.md D1) should omits the entry entirely when the WRITER holds no grant (owner, editor, or viewer) on the denied pipeline at all -- the denial is still evaluated/logged, just never returned
+the response-facing visibility/canRun gates for a denied pipeline (HEL-1096 design.md D1) should returns a Denied entry with canRun=false (reasons still present) when the WRITER holds only a VIEWER grant
+the response-facing visibility/canRun gates for a denied pipeline (HEL-1096 design.md D1) should returns a Denied entry with canRun=true when the WRITER holds an EDITOR grant (not ownership)
+the response-facing visibility/canRun gates for a denied pipeline (HEL-1096 design.md D1) should returns a Denied entry with canRun=true when the WRITER is the pipeline's owner
+triggerAutoRun should a DISABLED misconfigured step does not deny auto-run (HEL-1279 4.2)
+triggerAutoRun should a cost denial AND a misconfigured step report BOTH reasons, cost first, with canRun=false (HEL-1279 4.2)
+triggerAutoRun should a denial reason is available (logged), not silently dropped -- the estimator's own reasons vector is non-empty for the denied pipeline (probed via PipelineCostEstimator directly, the same classification this service calls)
+triggerAutoRun should a misconfigured step is denied with canRun=false for an EDITOR grantee too, and the denial is invisible to a stranger (HEL-1279 3.2)
+triggerAutoRun should a pipeline with roots owned by DIFFERENT users is still correctly evaluated as autoRunnable when the write lands on one of them (multi-root, mixed-ownership; HEL-1093 tasks.md 3.10)
+triggerAutoRun should a schema-derived analyze validationError (HEL-1280 false-positive class) does NOT deny auto-run (HEL-1279 4.1)
+triggerAutoRun should denies (step-config-invalid, canRun=false even for the owner, NO debounce row) a pipeline whose only enabled step is a cheap op with a missing required config (HEL-1279 tasks.md 1.1)
+triggerAutoRun should does NOT schedule a debounce row for a pipeline denied by the cost verdict (an AI step), while an eligible sibling pipeline reading the SAME data source DOES get one -- proving this evaluation actually distinguishes denied from eligible, not merely never scheduling anything (HEL-1093 tasks.md 3.1)
+triggerAutoRun should evaluates every pipeline reading the data source independently in one call
+triggerAutoRun should schedules a debounce row for an eligible (cheap) pipeline reading the written data source
+viewer and non-grantee submits should write nothing (viewer 403, non-grantee 404)

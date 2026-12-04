@@ -1,0 +1,14 @@
+34	com.helio.services.alerts.AlertEvaluationServiceSpec
+19	com.helio.services.alerts.AlertRuleServiceSpec
+32	com.helio.services.auth.AuthServiceSpec
+21	com.helio.services.pipelines.AutoRunTriggerServiceSpec
+10	com.helio.services.pipelines.FireTimeRunConfigGateSpec
+25	com.helio.services.pipelines.PipelineCreateTransactionalSpec
+25	com.helio.services.pipelines.PipelineCycleDetectionServiceSpec
+23	com.helio.services.pipelines.PipelineRunEditorPersistenceSpec
+11	com.helio.services.pipelines.PipelineRunGuardIntegrationSpec
+93	com.helio.services.pipelines.PipelineRunServiceSpec
+10	com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec
+28	com.helio.services.pipelines.PipelineScheduleServiceSpec
+13	com.helio.services.proposals.AuthoringTelemetrySpec
+30	com.helio.services.proposals.DashboardAuthoringServiceSpec

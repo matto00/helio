@@ -86,7 +86,7 @@ class AssistantTelemetrySpec
       .load().migrate()
 
     db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
-    // Non-RLS harness (mirrors AuthoringTelemetrySpec's own `new DbContext(db, db)`) -- this spec's
+    // Non-RLS harness (mirrors AuthoringTelemetrySupport's own `new DbContext(db, db)`) -- this spec's
     // scope is the telemetry line's own fields, not cross-user access control.
     ctx      = new DbContext(db, db)
     val repo = new AssistantConversationRepository(ctx)

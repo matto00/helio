@@ -597,7 +597,7 @@ class PipelineRunRoutesSpec
 
     // HEL-922: `stepRowCounts` is computed at the engine layer and threaded through
     // `PipelineRunService`/`RunResultResponse`, but no test previously asserted the value at the
-    // route-response (parsed-JSON) level -- only `PipelineRunServiceSpec`'s Scala-level asserts
+    // route-response (parsed-JSON) level -- only `PipelineRunServiceLaneAwarePreviewSpec`'s Scala-level asserts
     // and the HEL-330 engine-adapter unit test covered it, neither of which crosses the
     // serialization boundary. `stepRowCounts: Map[String, Long] = Map.empty` is a non-`Option`
     // field in a macro-derived `jsonFormat11`, so spray-json's map writer always emits it as a

@@ -1,0 +1,88 @@
+== pipelines/PipelineRunGuardIntegrationSpec: static tests original=11 new=11 identical title+body=11 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=168 new=170
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[PipelineRunGuardIntegrationSpec]] (HEL-1974: moved out of the spec's class body,
+== alerts/AlertRuleServiceSpec: static tests original=19 new=19 identical title+body=19 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=96 new=98
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[AlertRuleServiceSpec]] (HEL-1974: moved out of the spec's class body,
+== auth/AuthServiceSpec: static tests original=32 new=32 identical title+body=32 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=80 new=82
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[AuthServiceSpec]] (HEL-1974: moved out of the spec's class body,
+== pipelines/PipelineScheduleServiceSpec: static tests original=26 new=26 identical title+body=26 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=84 new=86
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[PipelineScheduleServiceSpec]] (HEL-1974: moved out of the spec's class body,
+== pipelines/FireTimeRunConfigGateSpec: static tests original=10 new=10 identical title+body=10 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=141 new=143
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[FireTimeRunConfigGateSpec]] (HEL-1974: moved out of the spec's class body,
+== alerts/AlertEvaluationServiceSpec: static tests original=34 new=34 identical title+body=34 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=106 new=108
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[AlertEvaluationServiceSpec]] (HEL-1974: moved out of the spec's class body,
+== pipelines/AutoRunTriggerServiceSpec: static tests original=2 new=2 identical title+body=2 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=86 new=88
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[AutoRunTriggerServiceSpec]] (HEL-1974: moved out of the spec's class body,
+== pipelines/PipelineRunEditorPersistenceSpec: static tests original=23 new=23 identical title+body=23 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=163 new=165
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[PipelineRunEditorPersistenceSpec]] (HEL-1974: moved out of the spec's class body,
+== proposals/AuthoringTelemetrySpec: static tests original=13 new=13 identical title+body=13 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=146 new=148
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[AuthoringTelemetrySpec]] (HEL-1974: moved out of the spec's class body,
+   ONLY IN NEW x1: with BeforeAndAfterAll with TempDirectorySupport with AuthoringTelemetrySupport {
+== pipelines/PipelineRunServiceTerminalOrderingSpec: static tests original=10 new=10 identical title+body=10 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=305 new=309
+   ONLY IN NEW x2: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x2: /** Shared fixtures and DB lifecycle of [[PipelineRunServiceTerminalOrderingSpec]] (HEL-1974: moved out of the spec's class body,
+== pipelines/PipelineCreateTransactionalSpec: static tests original=25 new=25 identical title+body=25 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=135 new=140
+   ONLY IN NEW x1: "PipelineService.create (single-call transactional shape)" should {
+   ONLY IN NEW x1: *  same subject, shared setup in [[PipelineCreateTransactionalSupport]]. */
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1974: the lane-reference rejection, union-lane and multi-root tests of [[PipelineCreateTransactionalSpec]];
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[PipelineCreateTransactionalSpec]] (HEL-1974: moved out of the spec's class body,
+== pipelines/PipelineCycleDetectionServiceSpec: static tests original=25 new=25 identical title+body=25 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=151 new=156
+   ONLY IN NEW x1: "Concurrent edge-adding writes" should {
+   ONLY IN NEW x1: *  same subjects, shared setup in [[PipelineCycleDetectionServiceSupport]]. */
+   ONLY IN NEW x1: *  verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1974: the concurrent edge-adding and API-level (upsertsource registered) tests of [[PipelineCycleDetectionServiceSpec]];
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[PipelineCycleDetectionServiceSpec]] (HEL-1974: moved out of the spec's class body,
+== proposals/DashboardAuthoringServiceSpec: static tests original=30 new=30 identical title+body=30 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=253 new=261
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  `private` -> `protected`). */
+   ONLY IN NEW x1: *  shared setup in [[DashboardAuthoringServiceSupport]]. */
+   ONLY IN NEW x1: /** HEL-1974: the multi-turn conversation and streaming-cancellation tests of [[DashboardAuthoringServiceSpec]]; same subjects,
+   ONLY IN NEW x1: /** Shared fixtures and DB lifecycle of [[DashboardAuthoringServiceSpec]] (HEL-1974: moved out of the spec's class body, verbatim apart from
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with BeforeAndAfterAll with TempDirectorySupport with DashboardAuthoringServiceSupport {
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x1: with Matchers
+== pipelines/PipelineRunServiceSpec: static tests original=93 new=93 identical title+body=93 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=720 new=730
+   ONLY IN NEW x1: *  apart from `private` -> `protected`). */
+   ONLY IN NEW x1: *  of the spec's class body, verbatim apart from `private` -> `protected`). */
+   ONLY IN NEW x1: /** HEL-1974: the assertion-persistence, assert fail-policy and schema-drift baseline tests of the former `PipelineRunServiceSpec`; same subjects, shared setup in [[Pipel
+   ONLY IN NEW x1: /** HEL-1974: the compute-expression and persisted-truncation tests of the former `PipelineRunServiceSpec`; same subjects, shared setup in [[PipelineRunServiceSeedSupport
+   ONLY IN NEW x1: /** HEL-1974: the disable/enable and previewOutputs tests of the former `PipelineRunServiceSpec`; same subjects, shared setup in [[PipelineRunServiceSeedSupport]]. */
+   ONLY IN NEW x1: /** HEL-1974: the lane-aware previewStep / backfill tests of the former `PipelineRunServiceSpec`; same subjects, shared setup in [[PipelineRunServiceSeedSupport]]. */
+   ONLY IN NEW x1: /** HEL-1974: the rest_api/sql, URL-backed CSV and previewStep base-source tests of the former `PipelineRunServiceSpec`; same subjects, shared setup in [[PipelineRunServi
+   ONLY IN NEW x1: /** HEL-1974: the run-history summary, paged-truncation and tree-walk materialization tests of the former `PipelineRunServiceSpec`; same subjects, shared setup in [[Pipel
+   ONLY IN NEW x1: /** Lifecycle (EmbeddedPostgres, repositories, the stub REST connector) of [[PipelineRunServiceSpec]] and its sibling classes (HEL-1974: moved out
+   ONLY IN NEW x1: /** Seeders and fixtures of [[PipelineRunServiceSpec]] and its sibling classes (HEL-1974: moved out of the spec's class body, verbatim
+TOTAL static tests: original=353 identical=353
+
+CYCLE 2 (evaluation-1 change requests), differences beyond the table above, each explained:
+ - PipelineRunServiceSpec.scala imports: removed a duplicated `import scala.concurrent.{Await, ExecutionContext, Future}` /
+   `import com.helio.domain.steps.SecondaryInput` pair and dropped the now-unused `Await` (import-only change; `await` lives in the support trait).
+ - PipelineRunGuardIntegrationSupport.scala:70,85 comment pointers `PipelineRunServiceSpec` -> `PipelineRunServiceSeedSupport` (`seedGrantee`, `seedDsWithData`
+   moved there); two scaladoc lines, no code.
+ - Six new class scaladocs: "of the former `PipelineRunServiceSpec`" -> "of `PipelineRunServiceSpec`" (the class still exists).
+ Re-run after these edits: 23 classes, 374 tests, full-name multiset equal to the baseline (cycle2-affected-names.txt).

@@ -1,0 +1,19 @@
+Weights, first pass (design D6/C5); every touched row is refreshed after the PR's first green CI (task 3.6, not yet done).
+
+Formula (first pass): new row = (original weight - 1.0) * (the new suite's runtime test count / the original's) + max(1.0, measured per-class setup).
+Original weights already carry the repo's +1.0 s/suite setup term (header of the file), so (w - 1.0) is the JUnit time.
+Runtime counts are JUnit testcases, so loop-generated tests count (PipelineScheduleServiceSpec: 26 source + 2 loop = 28).
+
+Per-class setup, method: `testOnly <one class>` through run.sh, wall seconds (whole-second resolution) minus 5 s of sbt/forked-JVM
+start (measured by a pure-spec run in 4b) minus the class's own JUnit time. Resolution is about +/- 1 s. Table (also
+per-class-setup-times.txt):
+
+(see per-class-setup-times.txt for the 23 rows: wall, JUnit, setup, test count, first-pass row)
+
+Removed rows (the original names that do not exist as suites after the split): none; every original class name is kept for
+one group. Added rows (nine): PipelineCreateTransactionalLanesAndRootsSpec, PipelineCycleDetectionServiceApiSpec,
+DashboardAuthoringServiceConversationSpec, PipelineRunServiceAssertionPersistenceSpec, PipelineRunServicePreviewOutputsSpec,
+PipelineRunServiceSourceExecutionSpec, PipelineRunServicePersistedTruncationSpec, PipelineRunServiceTreeWalkSpec,
+PipelineRunServiceLaneAwarePreviewSpec. The other fourteen rows were re-priced in place.
+Note: PipelineRunServiceSpec's seven rows sum to 36.6 s against the original 15.3 s: seven EmbeddedPostgres starts instead of one,
+priced at the measured per-class setup floor, and a noisier one-class wall-clock measurement. The CI refresh replaces them.

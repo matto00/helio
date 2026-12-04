@@ -1,26 +1,21 @@
 package com.helio.services.auth
 
-import com.helio.services.auth.{AuthResult, AuthService, LoginOutcome, UserTierConfig}
-import com.helio.api.protocols.auth.{AuthProtocol, DashboardTabPref, DashboardTabsPref, GoogleProfile, LoginRequest, RegisterRequest}
+import com.helio.services.auth.{AuthService, LoginOutcome, UserTierConfig}
+import com.helio.api.protocols.auth.{DashboardTabPref, DashboardTabsPref, GoogleProfile, RegisterRequest}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.model.{User, UserId, UserTier}
 import com.helio.services.ServiceError
 import spray.json._
 import com.helio.domain.util.SystemClock
-import com.helio.infrastructure.persistence.auth.{OAuthStateRepository, PreferencesPatch, UserPreferenceRepository, UserRepository}
+import com.helio.infrastructure.persistence.auth.{PreferencesPatch, UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.persistence.telemetry.ProductEventRepository
 import com.helio.services.telemetry.{ProductEventService, ValidatedProductEvent}
-import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
-import com.helio.testkit.VerifiedEmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import slick.jdbc.JdbcBackend
-
-import scala.concurrent.duration.DurationInt
 import scala.util.Success
-import scala.concurrent.{Await, ExecutionContext, Future}
+import scala.concurrent.Future
 
 /** HEL-703 tasks.md 6.2 (design.md D4) — `AuthService.register`/`login`'s owner-email allowlist
  *  behavior: default-free assignment, allowlist-match assignment/promotion, case-insensitivity,
@@ -28,99 +23,8 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *  test can inject its own `UserTierConfig` directly (design.md D4 — "specs inject their own",
  *  never `fromEnv()`), mirroring `GoogleOAuthRoutesSpec`'s real-Postgres-plus-Flyway harness for
  *  the OAuth path's equivalent behavior. */
-class AuthServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
+class AuthServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with AuthServiceSupport {
 
-  private implicit val ec: ExecutionContext = ExecutionContext.global
-
-  private var embeddedPostgres: EmbeddedPostgres = _
-  private var db: JdbcBackend.Database           = _
-  private var userRepo: UserRepository           = _
-  private var oauthStateStore: OAuthStateRepository = _
-
-  override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
-
-    Flyway
-      .configure()
-      .dataSource(embeddedPostgres.getJdbcUrl("postgres", "postgres"), "postgres", "postgres")
-      .locations("classpath:db/migration")
-      .load()
-      .migrate()
-
-    db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
-    userRepo = new UserRepository(db)
-    // HEL-1019: this spec doesn't exercise OAuth, but `AuthService` now requires a real
-    // `OAuthStateStore` collaborator — the embedded superuser connection stands in for both
-    // pools here, matching every other single-pool test fixture in this codebase.
-    oauthStateStore = new OAuthStateRepository(new DbContext(db, db))
-  }
-
-  override def afterAll(): Unit = {
-    db.close()
-    embeddedPostgres.close()
-  }
-
-  private def await[T](f: Future[T]): T = Await.result(f, 5.seconds)
-
-  private def cleanDb(): Unit = {
-    import slick.jdbc.PostgresProfile.api._
-    await(db.run(sqlu"TRUNCATE TABLE user_sessions, users RESTART IDENTITY CASCADE"))
-  }
-
-  private def serviceWith(ownerEmails: Set[String], productEvents: Option[ProductEventService] = None): AuthService =
-    new AuthService(
-      userRepo,
-      UserTierConfig(ownerEmails, UserTierConfig.DefaultBetaDailyMessageLimit),
-      stateStore = oauthStateStore,
-      productEventService = productEvents
-    )
-
-  private def register(service: AuthService, email: String, password: String = "password123"): AuthResult =
-    await(service.register(RegisterRequest(email, password, None))) match {
-      case Right(result) => result
-      case Left(err)     => fail(s"register failed: $err")
-    }
-
-  // HEL-702 merge: `AuthService.login` now returns `LoginOutcome` (MFA gate) instead of `AuthResult`
-  // directly. None of these tests enable MFA (`serviceWith` never passes an `MfaService`), so the
-  // outcome is always `SessionEstablished` — unwrap it, failing loudly if that ever stops holding.
-  private def login(service: AuthService, email: String, password: String = "password123"): AuthResult =
-    await(service.login(LoginRequest(email, password))) match {
-      case Right(LoginOutcome.SessionEstablished(result)) => result
-      case Right(other)                                   => fail(s"expected SessionEstablished, got: $other")
-      case Left(err)                                       => fail(s"login failed: $err")
-    }
-
-  // HEL-1852: Google's userinfo response is STUBBED as JSON and read through the production reader
-  // (`googleProfileFormat`), so `email_verified` handling is exercised exactly as `OAuthRoutes`
-  // would; no live OAuth. `verified = None` omits the field entirely.
-  private val protocol = new AuthProtocol {}
-  private def googleProfile(sub: String, email: String, verified: Option[JsValue], name: Option[String] = None): GoogleProfile = {
-    val fields = Map("sub" -> JsString(sub), "email" -> JsString(email)) ++
-      verified.map("email_verified" -> _) ++ name.map(n => "name" -> JsString(n))
-    protocol.googleProfileFormat.read(JsObject(fields))
-  }
-  private def oauthUser(service: AuthService, profile: GoogleProfile) =
-    await(service.completeOAuth(profile)).asInstanceOf[LoginOutcome.SessionEstablished].result.response.user
-
-  /** The "manual DB grant" path (HEL-1852 ticket AC): an explicit tier write, not an allowlist side effect. */
-  private def grantTier(email: String, tier: UserTier): Unit =
-    await(userRepo.findByEmail(email).flatMap(u => userRepo.updateTier(u.get.id, tier)))
-
-  private def userCount(): Int = {
-    import slick.jdbc.PostgresProfile.api._
-    await(db.run(sql"SELECT count(*) FROM users".as[Int].head))
-  }
-
-  private def storedEmails(): Vector[String] = {
-    import slick.jdbc.PostgresProfile.api._
-    await(db.run(sql"SELECT email FROM users ORDER BY created_at".as[String])).toVector
-  }
-
-  private def storedTier(email: String): String = {
-    import slick.jdbc.PostgresProfile.api._
-    await(db.run(sql"SELECT tier FROM users WHERE email = $email".as[String].head))
-  }
 
   "AuthService.register" should {
 

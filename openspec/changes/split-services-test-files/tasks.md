@@ -1,0 +1,38 @@
+## Standing Constraints
+
+- [C1] Before every recorded test run, move all `backend/target/**/test-reports` dirs aside (recorded); cross-check each run's XML counts against ScalaTest's own summary in the captured log, re-run on mismatch
+- [C2] Verbatim proof is per test (body by full test name), plus a line multiset for non-test code per original file; every difference explained
+- [C3] Every new class owns a fresh EmbeddedPostgres and its full original setup (via a shared support trait, never copied); no class depends on suite order or shares a DB; `HelioRouteTest` classes keep it and add no new implicit `ExecutionContext`/`Materializer`; any implicit-ambiguity fix is behaviour-preserving and named
+- [C4] DB-row order rule per test in every original: a test that does not itself establish the DB state it reads stays in the class of every earlier test whose writes it can observe, in original order, unless shown independent; the executor commits a per-new-class record
+- [C5] Refreshed weight per touched row = fresh CI JUnit time + max(1.0, measured per-class beforeAll setup); every backend CI leg's "Compile and test" step <= 560 s
+- [C6] Before/after comparison also covers the multiset of (full name, outcome: succeeded/failed/canceled/ignored)
+- [C7] Test titles and subjects byte-identical; no assertion, fixture value, timeout or production-code change; a defect or order dependence found becomes a follow-up triage escalation, never an inline fix
+
+## 1. Backend: baseline (before any file moves)
+
+- [x] 1.1 Re-measure line counts of every Scala file under `backend/src/test/scala/com/helio/services/{pipelines,proposals,alerts,auth}` over 400 lines at the base; commit `evidence/line-counts-before.txt` (list any file not in `ticket.md`; note `RowCapRunSpec`'s count)
+- [x] 1.2 Run the affected set (fourteen suites) with `testOnly` per C1; record per-suite counts, sorted full test names, (name, outcome), and per-class wall/setup time (D6 input)
+- [x] 1.3 Run full `sbt testFull` in exact-partition shards (each shard well under 600 s) per C1; record per-shard and total counts, sorted full test names and (name, outcome)
+- [x] 1.4 Commit the baseline records (with the summary cross-checks and procedure) as `.txt` under `evidence/` before any split commit
+
+## 2. Backend: splits (design D1-D4)
+
+- [x] 2.1 Split `PipelineRunGuardIntegrationSpec`, `AlertRuleServiceSpec`, `AuthServiceSpec`, `PipelineScheduleServiceSpec`
+- [x] 2.2 Split `FireTimeRunConfigGateSpec`, `AlertEvaluationServiceSpec`, `AutoRunTriggerServiceSpec`
+- [x] 2.3 Split `PipelineRunEditorPersistenceSpec`, `PipelineRunServiceTerminalOrderingSpec`
+- [x] 2.4 Split `AuthoringTelemetrySpec`, `DashboardAuthoringServiceSpec` (HelioRouteTest support traits, D3)
+- [x] 2.5 Split `PipelineCreateTransactionalSpec`, `PipelineCycleDetectionServiceSpec`
+- [x] 2.6 Split `PipelineRunServiceSpec` (support trait + support object; companion spies reachable, D2)
+- [x] 2.7 Commit the per-new-class DB-state record (C4) and any implicit-ambiguity deviations (C3)
+- [x] 2.8 Shared lifecycle/helpers in support files (D2); no helper duplicated across files
+- [x] 2.9 Update name-pinned references found by a whole-repo `git grep -w` (D7); commit the hit list
+- [x] 2.10 Update `backend/project/test-suite-weights.tsv` for removed and new suite names (D6, first pass)
+
+## 3. Tests: proof (design D5)
+
+- [x] 3.1 Re-run the affected set per C1; commit the empty full-name and (name, outcome) multiset diffs and the redistribution table
+- [x] 3.2 Re-run full `sbt testFull` in the same shard count per C1; commit totals equal to baseline
+- [x] 3.3 Commit the per-test body check and per-file non-test line check (C2), every difference explained
+- [x] 3.4 Commit `evidence/line-counts-after.txt`: every touched or new file at or under 400 lines
+- [x] 3.5 `check:scala-quality`, scalatest-name guard, `check:test-temp-dir-hygiene`, the source-scanning guard specs (D5.4), summary guard and pre-commit hook green
+- [x] 3.6 After the PR's first green CI: refresh EVERY touched weights row from that run (D6/C5); record shard step times and the HEL-1936 note

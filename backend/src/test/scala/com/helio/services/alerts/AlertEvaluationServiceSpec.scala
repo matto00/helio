@@ -2,23 +2,13 @@ package com.helio.services.alerts
 
 import com.helio.services.alerts.AlertEvaluationService
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
-import com.helio.infrastructure.persistence.pipelines.{OutputHistoryInsert, OutputHistoryRepository, OutputRepository, PipelineRepository}
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
-import com.helio.infrastructure.persistence.DbContext
-import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
-import com.helio.testkit.VerifiedEmbeddedPostgres
-import org.flywaydb.core.Flyway
+import com.helio.infrastructure.persistence.pipelines.OutputHistoryInsert
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import slick.jdbc.{JdbcBackend, PostgresProfile}
+import slick.jdbc.PostgresProfile
 import spray.json._
-
 import java.time.Instant
-import java.util.UUID
-import scala.concurrent.duration.DurationInt
-import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-466 — `AlertEvaluationService`: numeric coercion, metric extraction,
  *  comparator matrix (pure-function unit tests, accessing the `private[
@@ -26,110 +16,8 @@ import scala.concurrent.{Await, ExecutionContext, Future}
  *  and breach/clear-driven event transitions + per-rule failure isolation
  *  (integration tests against an embedded Postgres, mirroring
  *  `AlertEventRepositorySpec`/`AlertRuleRepositorySpec`'s fixture shape). */
-class AlertEvaluationServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
+class AlertEvaluationServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with AlertEvaluationServiceSupport {
 
-  implicit val ec: ExecutionContext = ExecutionContext.global
-
-  private var embeddedPostgres: EmbeddedPostgres = _
-  private var db: JdbcBackend.Database           = _
-  private var arRepo: AlertRuleRepository        = _
-  private var aeRepo: AlertEventRepository       = _
-  private var dsRepo: DataSourceRepository       = _
-  private var pipeRepo: PipelineRepository       = _
-  private var outRepo: OutputRepository          = _
-  private var svc: AlertEvaluationService        = _
-  private var histRepo: OutputHistoryRepository   = _
-  private var baseSvc: AlertEvaluationService     = _
-
-  override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
-
-    Flyway
-      .configure()
-      .dataSource(embeddedPostgres.getJdbcUrl("postgres", "postgres"), "postgres", "postgres")
-      .locations("classpath:db/migration")
-      .load()
-      .migrate()
-
-    db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
-    val ctx = new DbContext(db, db)
-    arRepo = new AlertRuleRepository(ctx)
-    aeRepo = new AlertEventRepository(ctx)
-    dsRepo = new DataSourceRepository(ctx)
-    pipeRepo = new PipelineRepository(ctx, dsRepo)
-    outRepo = new OutputRepository(ctx)
-    svc    = new AlertEvaluationService(arRepo, aeRepo)
-    histRepo = new OutputHistoryRepository(ctx)
-    baseSvc  = new AlertEvaluationService(arRepo, aeRepo, histRepo)
-  }
-
-  override def afterAll(): Unit = {
-    db.close()
-    embeddedPostgres.close()
-  }
-
-  private def await[T](f: Future[T]): T = Await.result(f, 5.seconds)
-
-  private def cleanDb(): Unit = {
-    import PostgresProfile.api._
-    await(db.run(sqlu"DELETE FROM output_snapshot_history"))
-    await(db.run(sqlu"DELETE FROM alert_events"))
-    await(db.run(sqlu"DELETE FROM alert_rules"))
-    await(db.run(sqlu"DELETE FROM outputs"))
-    await(db.run(sqlu"DELETE FROM pipelines"))
-    await(db.run(sqlu"DELETE FROM data_sources"))
-    await(db.run(sqlu"DELETE FROM users"))
-  }
-
-  private val ownerId = UUID.randomUUID().toString
-  private val owner    = UserId(ownerId)
-  private val user     = AuthenticatedUser(owner)
-
-  private def seedUser(): Unit = {
-    import PostgresProfile.api._
-    await(db.run(sqlu"""INSERT INTO users (id, email, created_at) VALUES ($ownerId::uuid, ${s"a-$ownerId@helio.test"}, now())"""))
-  }
-
-  // HEL-904 cycle 29: dead `newDataType` fixture helper (zero call sites) deleted outright --
-  // its retired `DataType`/`DataTypeId` return type no longer exists anywhere in model.scala.
-
-  /** HEL-904 (task 3.1): `AlertRule` now targets an Output — builds the
-   *  minimal real source -> pipeline -> Output chain its FK requires. */
-  private def seedOutput(): OutputId = {
-    val now    = Instant.now()
-    val source = DatasetSource(DataSourceId(UUID.randomUUID().toString), "src", owner, now, now)
-    val createdSource = await(dsRepo.insert(source, user))
-    val pipeline = await(pipeRepo.create("pipe", Vector(createdSource.id), user)).getOrElse(
-      throw new IllegalStateException("seedOutput fixture: pipeline create failed")
-    )
-    await(outRepo.insertInternal(PipelineId(pipeline.id), None, owner, "out", OutputKind.Table, explicitRootId = None, actor = AuthenticatedUser(owner))).id
-  }
-
-  private def condition(comparator: String, threshold: Double): JsValue =
-    JsObject("comparator" -> JsString(comparator), "threshold" -> JsNumber(threshold))
-
-  private def seedRule(
-      outputId: OutputId,
-      metric: String,
-      cond: JsValue,
-      enabled: Boolean = true,
-      severity: Severity = Severity.Warning
-  ): AlertRule = {
-    val now = Instant.now()
-    val rule = AlertRule(
-      id             = AlertRuleId(UUID.randomUUID().toString),
-      ownerId        = owner,
-      targetOutputId = outputId,
-      metric         = metric,
-      condition      = cond,
-      name           = "Rule " + UUID.randomUUID().toString.take(8),
-      enabled        = enabled,
-      severity       = severity,
-      createdAt      = now,
-      updatedAt      = now
-    )
-    await(arRepo.insert(rule, user))
-  }
 
 
   "AlertEvaluationService.numericValue" should {

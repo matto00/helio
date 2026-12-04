@@ -1,0 +1,31 @@
+HEL-1974 name-pinned references: action per hit (the raw hit list is name-references-hits.txt)
+
+UPDATED (comment/doc pointers to a test or helper that moved; no code or behaviour change):
+  backend/project/test-suite-weights.tsv                    removed/added rows for every new suite name (task 2.10)
+  backend/src/main/.../services/pipelines/PipelineRunPreview.scala:61,126
+        `PipelineRunServiceSpec`'s "does not mutate last_run_status/last_run_at" tests -> PipelineRunServicePreviewOutputsSpec
+  openspec/specs/pipeline-preview-api/spec.md:53            same sentence, same fix (pointer only, no requirement delta)
+  backend/src/test/.../domain/engine/ExpressionEvaluatorSpec.scala:175       -> PipelineRunServicePersistedTruncationSpec (HEL-888 test)
+  backend/src/test/.../domain/steps/PipelineStepRequiredConfigSpec.scala:70,101 -> PipelineRunServicePersistedTruncationSpec
+  backend/src/test/.../api/routes/pipelines/PipelineRunRoutesSpec.scala:600  stepRowCounts asserts -> PipelineRunServiceLaneAwarePreviewSpec
+  backend/src/test/.../api/routes/pipelines/OutputRoutesSpec.scala:2036      `PipelineRunServiceSpec.seedDsWithData` -> PipelineRunServiceSeedSupport
+  backend/src/test/.../api/routes/pipelines/PipelineCycleRouteStatusSpec.scala:34,104,220
+        `PipelineCycleDetectionServiceSpec`'s API-level blocks / duplicateStep fixture -> PipelineCycleDetectionServiceApiSpec;
+        `seedWriterPipeline` -> PipelineCycleDetectionServiceSupport
+  backend/src/test/.../services/pipelines/PipelineRunGuardIntegrationSupport.scala:70,85 (cycle 2, evaluation-1 CR2)
+        `PipelineRunServiceSpec.seedGrantee` / `PipelineRunServiceSpec`'s own `seedDsWithData` -> PipelineRunServiceSeedSupport
+  backend/src/test/.../infrastructure/ai/ClaudeClientTestSupport.scala:58   FakeClaudeTransport home -> DashboardAuthoringServiceSupport
+  backend/src/test/.../services/patchsets/RefinementServiceSpec.scala:181    same
+  backend/src/test/.../services/assistant/AssistantTelemetrySpec.scala:89    `new DbContext(db, db)` home -> AuthoringTelemetrySupport
+
+LEFT AS IS (name an original class that still exists and still holds the thing described, or describe a harness/style):
+  BetaAccessServiceSpec:25, UserTierConfigSpec:8 (AuthServiceSpec harness); PipelineSchedulerServiceSpec:17
+  (AlertEvaluationServiceSpec fixture shape); DataSourceServiceDeniedPipelinesSpec:35 (AutoRunTriggerServiceSpec);
+  PipelineRunRepositoryConcurrencyCapSpec:145, Hel1503EditorRunGapsSpec:36 (PipelineRunEditorPersistenceSpec);
+  AssistantTelemetrySpec:52 (AuthoringTelemetrySpec harness); UpsertSourceConfig.scala:17,25,54 and
+  OutputBindingSpecSpec:16, PipelineRepositoryRunTransactionallyRlsSpec:25 (PipelineCreateTransactionalSpec keeps the
+  pinned rejection cases they cite); DashboardAuthoringRoutesSpec:54,208, DashboardAuthoringParsingSpec:8,
+  RefinementServiceSpec:55, AuthoringTelemetrySpec:75,121 (DashboardAuthoringServiceSpec keeps the author/stream tests
+  they cite); frontend PipelineDetailPage.insertAtPosition.test.tsx:359 and helio-mcp runPipelineTruncation.test.ts:7,62
+  (`composeTruncationNotice` tests stay in PipelineRunServiceSpec).
+NOT TOUCHED: any Flyway migration file; .github/workflows, scripts/, MISTAKES.md, CONTRIBUTING.md, docs/ had no hits.

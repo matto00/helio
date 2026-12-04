@@ -31,7 +31,7 @@ import scala.concurrent.duration.DurationInt
 /** HEL-1102 backend fix (cycle 2) task 3a.3: route-level regression coverage for
  *  `PipelineService.classifyDbError`'s new `PipelineCycleGuard.PipelineCycleRejected` arm.
  *
- *  Unlike `PipelineCycleDetectionServiceSpec`'s "API-level" describe blocks (which call
+ *  Unlike `PipelineCycleDetectionServiceApiSpec`'s "API-level" describe blocks (which call
  *  `PipelineService.create`/`addStep`/`updateStep`/`duplicateStep` directly and assert only
  *  `result shouldBe a[Left[_, _]]`), every test here goes through the REAL Pekko HTTP route
  *  (`PipelineRoutes`/`PipelineStepRoutes`, via `ScalatestRouteTest`) and asserts the actual
@@ -101,7 +101,7 @@ class PipelineCycleRouteStatusSpec
   /** Seeds an already-persisted `upsertsource`-write-edge pipeline via `PipelineService.create`
    *  (the ordinary, already-registered path -- `upsertsource` has been a real `PipelineStep.
    *  Registry` member since HEL-1100) plus a raw-SQL write-edge step, mirroring
-   *  `PipelineCycleDetectionServiceSpec.seedWriterPipeline`. Used to construct the OTHER
+   *  `PipelineCycleDetectionServiceSupport.seedWriterPipeline`. Used to construct the OTHER
    *  pipeline half of a two-pipeline cycle. */
   private def seedWriterPipeline(owner: AuthenticatedUser, readFrom: DataSourceId, writeTo: DataSourceId, name: String): PipelineId = {
     val req = CreatePipelineRequest(name = name, roots = Vector(CreatePipelineRootRequest(sourceId = Some(readFrom.value))))
@@ -217,7 +217,7 @@ class PipelineCycleRouteStatusSpec
       // Seeded via the repository test-seam (raw SQL) -- a real `addStep` call for this
       // config would already be rejected; `duplicateStep` must independently re-check the
       // graph, so the original row has to reach the table some other way (matches
-      // `PipelineCycleDetectionServiceSpec`'s identical `duplicateStep` fixture convention).
+      // `PipelineCycleDetectionServiceApiSpec`'s identical `duplicateStep` fixture convention).
       import PostgresProfile.api._
       val stepId = UUID.randomUUID().toString
       val rootId = await(db.run(sql"select id from pipeline_roots where pipeline_id = $pid order by position limit 1".as[String].head))

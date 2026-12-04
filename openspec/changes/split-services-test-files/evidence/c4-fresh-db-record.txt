@@ -1,0 +1,88 @@
+HEL-1974 per-new-class DB-state record (design D3 / constraint C4) and implicit-ambiguity deviations (C3)
+
+Method. Every new test class owns a fresh EmbeddedPostgres through its support trait (the original `beforeAll`/`afterAll`
+statements, verbatim, in the original order; the support trait is mixed in LAST so its `beforeAll`/`afterAll` override
+sits where the original class-body override sat). No class reads another class's database; no JVM-wide singleton.
+A class that keeps its original's tests in the original relative order, and is the ONLY class of that original, runs
+every test against exactly the state it saw before (an empty migrated database, then its own predecessors' writes):
+for those ten originals nothing changed state-wise (PipelineRunGuardIntegrationSpec, AlertRuleServiceSpec,
+AuthServiceSpec, PipelineScheduleServiceSpec, FireTimeRunConfigGateSpec, AlertEvaluationServiceSpec,
+AutoRunTriggerServiceSpec, PipelineRunEditorPersistenceSpec, AuthoringTelemetrySpec,
+PipelineRunServiceTerminalOrderingSpec): single class each, same tests, same order, so the fifteen "no leading
+cleanDb()" tests of the cleaning files (Schedule :258, AutoRun :299/:401, AlertEvaluation :136-200) and every test of the
+non-cleaning files still run after exactly the same predecessors. The four originals that became several classes are
+below. For each, "fresh DB" means: a test that used to run after earlier tests now runs after fewer of them (or none).
+
+1. PipelineCreateTransactionalSpec -> PipelineCreateTransactionalSpec (tests 1-14, original order, prefix of the
+   original) + PipelineCreateTransactionalLanesAndRootsSpec (tests 15-25 = the lane-reference rejections, the valid
+   sibling-lane union, the empty-secondary join, and the multi-root cases; original order).
+   Tests now on a fresh DB that previously ran after the first 14: the eleven of the second class.
+   Why none depends on an earlier row: the shared `ownerId` user is inserted by the support trait's `beforeAll`
+   (`seedUser()`), so every class has it; every test builds its own source with `newSource()` (random id) and its own
+   uniquely named pipeline; every "nothing persisted" assertion is `summaries.map(_.name) should not contain "<name
+   unique to that test>"` (e.g. "Dangling lane reference rejection", "Forward lane reference rejection", "Cyclic lane
+   reference rejection", "Ambiguous root pipeline") or a lookup of the test's own created id (`summary.roots should have
+   size 2`, `listByPipelineInternal(<own id>)`). No count or size is taken over `owner` as a whole. The "no row"
+   assertions stay failable on a fresh DB: the rejected create, if it persisted, would insert a row with exactly that
+   name. `otherOwner`/`newForeignSource()` (the one non-idempotent insert, a fixed user id) is used by ONE test
+   (line 398 of the original), which stays in the first class; the second class never calls it.
+
+2. PipelineCycleDetectionServiceSpec -> PipelineCycleDetectionServiceSpec (tests 1-14, original order: roots-only /
+   transactional create, create-path write-edge wiring, addRoot, splice/update wiring, proposal apply, editor-grantee
+   writes, the first concurrent test) + PipelineCycleDetectionServiceApiSpec (tests 15-25: the advisory-lock blocking
+   test and the API-level addStep/updateStep/duplicateStep/proposal tests, original order; the reopened subject is
+   "Concurrent edge-adding writes" for the lock test, the other subjects are top-level blocks and unchanged).
+   Tests now on a fresh DB that previously ran after the first 14: the eleven of the second class.
+   Why none depends on an earlier row: every test starts with `newUser()` (27 uses in the file; random user id, own
+   sources, own pipelines) and the cycle check reads the CALLER's visible graph, so a standing cycle in another
+   user's data is invisible to it; the "UNRELATED standing cycle (CR2)" tests build their own standing cycle under their
+   own user (and live in the first class). The advisory-lock test uses `PipelineCycleValidator.AdvisoryLockKey` and
+   `pg_locks`/`pg_stat_activity` filters for ungranted advisory waiters on that key in the CURRENT database: a fresh
+   database per class has strictly fewer other lock holders, none from this class's own earlier tests (each of those
+   commits before returning).
+
+3. DashboardAuthoringServiceSpec -> DashboardAuthoringServiceSpec (the `author` and `authorStreaming` blocks, 17
+   tests) + DashboardAuthoringServiceConversationSpec (multi-turn conversations, 9 tests, and the HEL-1609 cancellation
+   block, 4 tests; original order). `seedConversation` is shared (support trait). Tests now on a fresh DB that
+   previously ran after the first 17: the thirteen of the second class.
+   Why none depends on an earlier row: each test calls `newUser()` (random owner) and creates its own conversation with
+   a random `AuthoringConversationId` (`seedConversation`) or through its own authoring call; the "different user" and
+   "never leaks to a different user" tests create their two users inside the test. Conversation lookups are by id
+   (`conversationRepo.findById(id, user)`), never "latest for owner".
+
+4. PipelineRunServiceSpec (93 source tests, 18 top-level blocks) -> seven classes (block -> new class):
+   PipelineRunServiceSpec: recordUnrunnable (HEL-755), truncation reporting (HEL-861), composeTruncationNotice
+     (HEL-861), AI-step preview authorization (HEL-1108); keeps the companion `object PipelineRunServiceSpec` with the
+     two spies, so `PipelineRunServiceSpec.SpyExecutionBackend` / `.SpyAiStepClient` stay reachable under the same
+     name (the spies' other user is in PipelineRunServiceLaneAwarePreviewSpec, unchanged call site).
+   PipelineRunServiceAssertionPersistenceSpec: HEL-509 assertion persistence, HEL-570 fail-policy, HEL-462 schema drift.
+   PipelineRunServicePreviewOutputsSpec: HEL-412 disable/enable, HEL-906 previewOutputs.
+   PipelineRunServiceSourceExecutionSpec: HEL-758 rest/sql run, HEL-862 CSV, HEL-758 previewStep.
+   PipelineRunServicePersistedTruncationSpec: HEL-888 compute expression, HEL-873 persisted truncation.
+   PipelineRunServiceTreeWalkSpec: HEL-576 history, HEL-1013 paged run history, HEL-905 tree-walk.
+   PipelineRunServiceLaneAwarePreviewSpec: HEL-970 lane-aware previewStep / backfill.
+   The preamble (400 lines) moved to two support traits (PipelineRunServiceLifecycleSupport, PipelineRunServiceSeedSupport,
+   the second extending the first); the support traits are mixed into every class.
+   Order across blocks: tests inside every new class keep their original relative order; blocks were grouped without
+   reordering any pair of tests that share a class. No test in this file reads a global count except
+   `countAssertionRows()` (`SELECT COUNT(*) FROM pipeline_run_assertions`), used in three tests of the assertion
+   block (:503-582) as `before` ... `shouldBe before` (delta-style: "a dry run writes no assertion rows"). On a fresh
+   database `before` is 0 and the assertion still fails if any row were written; those three tests stay in
+   PipelineRunServiceAssertionPersistenceSpec in their original relative order.
+   Why no test depends on an earlier test's rows: every seeder (`seedDsWithData`, `seedPipeline`, `seedRestDs`,
+   `seedStaticDs`, `seedGrantee` ... 26 `UUID.randomUUID()` uses) mints random data-source, pipeline and grantee ids;
+   every read is by those ids; the shared `dummyUser` (`00000000-0000-0000-0000-000000000001`) is the migration-created
+   system user, present in every freshly migrated database, never written by a test. There is no `FROM <table>` read
+   without a `WHERE` on a test-owned id other than `countAssertionRows`.
+
+Empirical cross-check: after the split the affected set (23 classes) and the full sharded run are green with the
+identical test-name multiset; a test that needed an earlier test's rows would have failed or been canceled.
+
+Implicit-ambiguity deviations (C3). None: the two HelioRouteTest classes' support traits (AuthoringTelemetrySupport,
+DashboardAuthoringServiceSupport) self-type `HelioRouteTest` and re-use the original member declarations unchanged
+(`routeEc` stays a plain `private def` -> `protected def` returning `ExecutionContextExecutor`; the local
+`implicit val ec: ExecutionContext = routeEc` inside `beforeAll` and the helper methods is unchanged), and compilation
+raised no ambiguity. `AuthoringTelemetrySpec`'s overridden `patienceConfig` stays in the class (an `override` of an
+`Eventually` member cannot live in a self-typed trait). No new implicit ExecutionContext/Materializer anywhere.
+Visibility widening: every `private` member moved into a support trait became `protected` (a self-typed or
+inheriting trait cannot keep `private`), nothing else about a member changed.

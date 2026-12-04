@@ -58,7 +58,7 @@ private[pipelines] final class PipelineRunPreview(
    *  IDENTICAL no-run-state-mutation semantics: neither this nor `previewStep` ever calls
    *  `pipelineRepo.updateLastRun`/`pipelineRunRepo.insertRun` (both only reachable from
    *  `PipelineRunExecutor.executeRun`, never from here) -- verified by
-   *  `PipelineRunServiceSpec`'s "does not mutate last_run_status/last_run_at" tests (BOTH the
+   *  `PipelineRunServicePreviewOutputsSpec`'s "does not mutate last_run_status/last_run_at" tests (BOTH the
    *  single-Output and all-Outputs variants) and `OutputRoutesSpec`'s HTTP-level equivalents. */
   def previewOutputs(pipelineId: PipelineId, outputId: Option[OutputId], user: AuthenticatedUser): Future[Either[ServiceError, PipelinePreviewResponse]] =
     outputId match {
@@ -123,7 +123,7 @@ private[pipelines] final class PipelineRunPreview(
    *  "preview the pipeline's raw source rows" (an empty step slice); `Some(id)` walks the
    *  path-to-root ending at that step, exactly as `previewStep` always has. Never mutates run
    *  state (`pipelineRepo.updateLastRun`/`pipelineRunRepo.insertRun` are unreachable from here)
-   *  — verified by `PipelineRunServiceSpec`'s "does not mutate last_run_status/last_run_at"
+   *  — verified by `PipelineRunServicePreviewOutputsSpec`'s "does not mutate last_run_status/last_run_at"
    *  tests (`PipelineRunService.previewOutputs` describe block, ONE test per arm -- single-Output
    *  and all-Outputs), and at the HTTP layer by `OutputRoutesSpec`'s equivalent tests (also one
    *  per arm).

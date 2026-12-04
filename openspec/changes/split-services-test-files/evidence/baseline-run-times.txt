@@ -1,0 +1,9 @@
+base-s0 exit=0 seconds=163
+base-s1 exit=0 seconds=195
+base-s2 exit=0 seconds=205
+base-s3 exit=0 seconds=188
+base-s4 exit=0 seconds=248
+base-s5 exit=0 seconds=206
+base-s6 exit=0 seconds=222
+base-s7 exit=0 seconds=208
+base-affected exit=0 seconds=85

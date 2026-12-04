@@ -2033,7 +2033,7 @@ class OutputRoutesSpec
   }
 
   /** Raw INSERT into `data_sources` with an actual queryable `static` config -- mirrors
-   *  `PipelineRunServiceSpec.seedDsWithData`'s pattern. Needed because `newSharedPipeline`'s
+   *  `PipelineRunServiceSeedSupport.seedDsWithData`'s pattern. Needed because `newSharedPipeline`'s
    *  fixture `DatasetSource`s carry no rows at all (fine for the status-code/shape-only preview
    *  tests above, useless for asserting WHICH root's rows a preview actually returns). */
   private def seedStaticSourceWithRows(name: String, value: String): DataSourceId = {

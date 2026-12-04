@@ -1,0 +1,19 @@
+# base db252ac8c56e4d7fc8f6fb8760d78e20feeb4b36; every Scala file over 400 lines under services/{pipelines,proposals,alerts,auth}
+    408 pipelines/PipelineRunGuardIntegrationSpec.scala
+    410 alerts/AlertRuleServiceSpec.scala
+    441 auth/AuthServiceSpec.scala
+    441 pipelines/PipelineScheduleServiceSpec.scala
+    456 pipelines/FireTimeRunConfigGateSpec.scala
+    494 alerts/AlertEvaluationServiceSpec.scala
+    496 pipelines/AutoRunTriggerServiceSpec.scala
+    528 pipelines/PipelineRunEditorPersistenceSpec.scala
+    535 proposals/AuthoringTelemetrySpec.scala
+    642 pipelines/PipelineRunServiceTerminalOrderingSpec.scala
+    734 pipelines/PipelineCreateTransactionalSpec.scala
+    815 pipelines/PipelineCycleDetectionServiceSpec.scala
+    932 proposals/DashboardAuthoringServiceSpec.scala
+   2737 pipelines/PipelineRunServiceSpec.scala
+
+RowCapRunSpec (out of scope):
+202 pipelines/RowCapRunSpec.scala
+All 14 listed in ticket.md; no unlisted file over 400.
