@@ -1,0 +1,13 @@
+RED run, item 1 (HEL-1979), unmodified AppFixtures.tsx store, new ErrorBoundary-absence assertion added to
+frontend/src/app/App.phoneSheet.test.tsx. Command (from frontend/):
+  nice -n 19 npx jest --maxWorkers=3 src/app/App.phoneSheet.test.tsx
+Exit code: 1   Tests: 1 failed, 4 passed, 5 total
+Failing: App > phone section sheet on /sources navigates to the chosen source's detail route
+
+Root cause (probe-confirmed, reproduced here, not taken from the skeptic's log):
+  TypeError: Cannot read properties of undefined (reading 'bySource')
+    at features/sources/ui/DatasetSchemaEditor.tsx:84:53   (useAppSelector((s) => s.datasetRows.bySource[sourceId]))
+  logged by ErrorBoundary as "Uncaught error in view: TypeError ..." ; DOM shows role="alert", "Something went wrong".
+  renderApp's configureStore reducer map (app/test/AppFixtures.tsx) registers no datasetRows;
+  store/store.ts line 88 registers datasetRows: datasetRowsReducer. Test-setup gap, not a production defect.
+Before the assertion existed, the same 5 files were 36/36 green (baseline), so the crash was invisible to pass/fail.

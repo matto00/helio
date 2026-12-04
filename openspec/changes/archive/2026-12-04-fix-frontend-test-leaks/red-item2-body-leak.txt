@@ -1,0 +1,10 @@
+RED run, item 2 (HEL-1979): empty-body guard added to PipelineMobileLayout.test.tsx beforeEach, no teardown yet.
+  expect(document.body.innerHTML).toBe("")
+Command (from frontend/): nice -n 19 npx jest --maxWorkers=3 src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx
+Exit code: 1   Tests: 16 failed, 4 passed, 20 total
+(The first test passes and leaks; every later test fails its beforeEach guard, because nothing ever removes the node.)
+
+Leaked node, as received by the guard (task 2.1, confirmed):
+  <div aria-hidden="true" style="position: fixed; left: 0px; bottom: 0px; width: 0px; visibility: hidden; pointer-events: none;"></div>
+This is the safe-area probe that shared/ui/panelFit.ts readSafeAreaBottom() appends to document.body and keeps as a
+module singleton (re-created when !isConnected). RTL cleanup unmounts its containers but never removes it.
