@@ -28,7 +28,7 @@ import scala.concurrent.ExecutionContext
  *  MOUNT-ORDER HAZARD: this route's literal `"latest"` path segment MUST be tried before
  *  `PipelineRunStatusRoutes`'s `path("runs" / Segment)` wildcard in whichever `concat(...)`
  *  ultimately serves both (`ApiRoutes.scala` — see the mount-order comment at this route's own
- *  mount point there, and `PipelineRunRoutesSpec`'s `makeRoutes` test helper). Pekko HTTP tries a
+ *  mount point there, and `PipelineRunRoutesSupport`'s `makeRoutes` test helper). Pekko HTTP tries a
  *  `concat`'s branches in declaration order; `Segment` matches the literal string `"latest"` just
  *  as readily as a real run id, so if `runs/:runId` is composed first, a GET to `runs/latest`
  *  binds `runId = "latest"`, falls into `runService.runStatus(..., "latest", ...)` → a *different*

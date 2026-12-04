@@ -150,7 +150,7 @@ class HookRoutesSpec
   }
 
   /** Seed a pipeline (+ its required data_source/data_type FK rows) owned by
-   *  `ownerUserId`. Mirrors `PipelineRunRoutesSpec.seedPipelineWithDtId`. */
+   *  `ownerUserId`. Mirrors `PipelineRunRoutesSupport.seedPipelineWithDtId`. */
   private def seedPipelineOwnedBy(ownerUserId: String): String = {
     val dsId = UUID.randomUUID().toString
     val dtId = UUID.randomUUID().toString

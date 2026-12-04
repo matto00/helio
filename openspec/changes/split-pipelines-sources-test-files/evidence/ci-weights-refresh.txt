@@ -1,0 +1,48 @@
+HEL-1977 weights refresh from CI run 47403093842 (attempt 1, head 9676476ce, draft PR 1369, the four backend jobs green, no rerun); design D6 / C5 / D9.
+NOTE: this run is the head after merging origin/main (frontend/openspec-only changes: 1cb6090c4, 9bfbcad8b); the weights refresh push triggers a later run, whose leg times the orchestrator re-derives at delivery (task 4.3).
+
+Formula: refreshed row = the suite's JUnit `time` from that run's backend-junit-reports-shard-N artifact + max(1.0, measured per-class beforeAll setup
+(per-class-setup-times.txt)). JUnit time excludes beforeAll/afterAll, hence the setup term.
+Freshness method: each backend artifact also holds reports restored from earlier runs. A report counts only if its suite `timestamp` lies inside THAT shard's own
+job window (start..completion, below). Of 3,720 report files in the four artifacts, 990 are fresh (one per suite: 990 suites, none with two fresh reports) and 2,730
+are outside every window. Each of the 29 suites of this change has exactly ONE fresh report (checked by script ciweights.py).
+
+Backend job windows (gh run view 47403093842 --json jobs):
+  backend (0) job 145286736393  2026-12-04T18:57:23Z .. 19:04:17Z
+  backend (1) job 145286736612  2026-12-04T18:57:23Z .. 19:05:12Z
+  backend (2) job 145286736707  2026-12-04T18:57:24Z .. 19:04:29Z
+  backend (3) job 145286737575  2026-12-04T18:57:23Z .. 19:07:58Z
+
+JUnit comparison (PR run vs committed baseline). Counting only the 990 fresh reports (reports this run produced): 11,758 testcases; the sorted full-name multiset equals
+baseline-full-names.txt exactly (0 missing, 0 extra; 11,758 names / 11,750 distinct on both sides). Leg times: ci-leg-times.txt.
+
+Rows (suite | JUnit s | report timestamp | shard / job id (attempt 1) | setup term s | refreshed value | tests | fresh copies of the suite's report)
+com.helio.api.routes.pipelines.PipelineRootRoutesSpec | 0.701 | 2026-12-04T19:03:03Z | shard 2 / job 145286736707 | max(1.0, 2.1) = 2.1 | 2.801 | 15 | 1
+com.helio.api.routes.pipelines.PipelineAclSpec | 0.876 | 2026-12-04T19:01:26Z | shard 1 / job 145286736612 | max(1.0, 1.0) = 1.0 | 1.876 | 25 | 1
+com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesSpec | 0.207 | 2026-12-04T19:03:19Z | shard 2 / job 145286736707 | max(1.0, 1.6) = 1.6 | 1.807 | 10 | 1
+com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesValidationSpec | 0.127 | 2026-12-04T19:03:18Z | shard 0 / job 145286736393 | max(1.0, 1.6) = 1.6 | 1.727 | 9 | 1
+com.helio.api.routes.pipelines.PipelineAnalyzeRoutesSpec | 1.124 | 2026-12-04T19:07:00Z | shard 3 / job 145286737575 | max(1.0, 1.0) = 1.0 | 2.124 | 15 | 1
+com.helio.api.routes.pipelines.PipelineAnalyzeRoutesValidatorsSpec | 0.707 | 2026-12-04T19:02:50Z | shard 0 / job 145286736393 | max(1.0, 2.1) = 2.1 | 2.807 | 13 | 1
+com.helio.api.routes.pipelines.PipelineRunRoutesSpec | 1.383 | 2026-12-04T18:59:54Z | shard 0 / job 145286736393 | max(1.0, 0.8) = 1.0 | 2.383 | 25 | 1
+com.helio.api.routes.pipelines.PipelineRunRoutesPersistenceSpec | 1.449 | 2026-12-04T19:03:06Z | shard 2 / job 145286736707 | max(1.0, 1.6) = 1.6 | 3.049 | 16 | 1
+com.helio.api.routes.pipelines.PipelineRunRoutesEventsAlertsSpec | 2.171 | 2026-12-04T19:01:08Z | shard 1 / job 145286736612 | max(1.0, 1.9) = 1.9 | 4.071 | 13 | 1
+com.helio.api.routes.pipelines.OutputRoutesSpec | 1.426 | 2026-12-04T19:00:55Z | shard 1 / job 145286736612 | max(1.0, 1.7) = 1.7 | 3.126 | 22 | 1
+com.helio.api.routes.pipelines.OutputRoutesPatchAndRowsSpec | 0.874 | 2026-12-04T19:03:13Z | shard 2 / job 145286736707 | max(1.0, 0.9) = 1.0 | 1.874 | 17 | 1
+com.helio.api.routes.pipelines.OutputRoutesRowsSortSpec | 1.433 | 2026-12-04T19:03:35Z | shard 1 / job 145286736612 | max(1.0, 2.1) = 2.1 | 3.533 | 16 | 1
+com.helio.api.routes.pipelines.OutputRoutesSortFilterSpec | 0.834 | 2026-12-04T19:05:55Z | shard 3 / job 145286737575 | max(1.0, 1.1) = 1.1 | 1.934 | 16 | 1
+com.helio.api.routes.pipelines.OutputRoutesCapabilitiesSpec | 1.311 | 2026-12-04T19:03:45Z | shard 1 / job 145286736612 | max(1.0, 2.0) = 2.0 | 3.311 | 14 | 1
+com.helio.api.routes.pipelines.OutputRoutesOpsListPreviewSpec | 1.484 | 2026-12-04T18:59:41Z | shard 0 / job 145286736393 | max(1.0, 1.8) = 1.8 | 3.284 | 22 | 1
+com.helio.api.routes.pipelines.PipelineStepRoutesSpec | 1.309 | 2026-12-04T19:00:14Z | shard 0 / job 145286736393 | max(1.0, 0.8) = 1.0 | 2.309 | 18 | 1
+com.helio.api.routes.pipelines.PipelineStepRoutesJoinUnionLookupSpec | 0.842 | 2026-12-04T18:59:43Z | shard 0 / job 145286736393 | max(1.0, 2.1) = 2.1 | 2.942 | 20 | 1
+com.helio.api.routes.pipelines.PipelineStepRoutesReorderSpec | 1.482 | 2026-12-04T19:06:03Z | shard 3 / job 145286737575 | max(1.0, 0.8) = 1.0 | 2.482 | 15 | 1
+com.helio.api.routes.pipelines.PipelineStepRoutesPositionSpec | 1.151 | 2026-12-04T19:02:56Z | shard 3 / job 145286737575 | max(1.0, 1.1) = 1.1 | 2.251 | 9 | 1
+com.helio.api.routes.pipelines.PipelineStepRoutesEnabledDuplicateSpec | 0.921 | 2026-12-04T19:00:19Z | shard 0 / job 145286736393 | max(1.0, 1.1) = 1.1 | 2.021 | 15 | 1
+com.helio.api.routes.pipelines.PipelineStepRoutesValidationSpec | 2.090 | 2026-12-04T19:00:40Z | shard 2 / job 145286736707 | max(1.0, 1.8) = 1.8 | 3.89 | 16 | 1
+com.helio.api.routes.sources.DataSourceRoutesSpec | 7.069 | 2026-12-04T19:02:18Z | shard 2 / job 145286736707 | max(1.0, 1.3) = 1.3 | 8.369 | 23 | 1
+com.helio.api.routes.sources.DataSourceRoutesImageRefreshDeleteSpec | 4.947 | 2026-12-04T19:02:50Z | shard 1 / job 145286736612 | max(1.0, 2.0) = 2.0 | 6.947 | 23 | 1
+com.helio.api.routes.sources.DataSourceRoutesDeleteInferSpec | 6.987 | 2026-12-04T19:04:31Z | shard 3 / job 145286737575 | max(1.0, 1.8) = 1.8 | 8.787 | 26 | 1
+com.helio.api.routes.sources.DataSourceRoutesConnectionStaticSpec | 2.661 | 2026-12-04T19:00:04Z | shard 2 / job 145286736707 | max(1.0, 1.8) = 1.8 | 4.461 | 17 | 1
+com.helio.api.routes.sources.DataSourceRoutesRowsAppendSpec | 5.440 | 2026-12-04T19:02:29Z | shard 2 / job 145286736707 | max(1.0, 2.0) = 2.0 | 7.44 | 15 | 1
+com.helio.api.routes.sources.DataSourceRoutesRowsSchemaSpec | 7.418 | 2026-12-04T19:05:45Z | shard 3 / job 145286737575 | max(1.0, 1.3) = 1.3 | 8.718 | 23 | 1
+com.helio.api.routes.sources.DataSourceRoutesSchemaPatchSpec | 4.661 | 2026-12-04T18:59:17Z | shard 0 / job 145286736393 | max(1.0, 1.7) = 1.7 | 6.361 | 17 | 1
+com.helio.api.routes.sources.DataSourceRoutesRowEditSpec | 7.309 | 2026-12-04T19:01:32Z | shard 3 / job 145286737575 | max(1.0, 1.6) = 1.6 | 8.909 | 17 | 1

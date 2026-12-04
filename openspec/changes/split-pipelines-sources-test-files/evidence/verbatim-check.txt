@@ -1,0 +1,117 @@
+== pipelines/PipelineRootRoutesSpec: static tests original=15 new=15 identical title+body=15 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=93 new=96
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[PipelineRootRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: with BeforeAndAfterAll with TempDirectorySupport
+   ONLY IN NEW x1: with PipelineRootRoutesSupport {
+== pipelines/PipelineAclSpec: static tests original=25 new=25 identical title+body=25 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=120 new=123
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[PipelineAclSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: with BeforeAndAfterAll
+   ONLY IN NEW x1: with PipelineAclSupport {
+== pipelines/PipelineAnalyzeProposalRoutesSpec: static tests original=19 new=19 identical title+body=19 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=117 new=128
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: "POST /pipelines/analyze-proposal" should {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: proposal validation, per-step errors, Output fieldMapping grounding and the response-format schema (same subjects as the original [[PipelineAnalyzeProposalR
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[PipelineAnalyzeProposalRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with BeforeAndAfterAll
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x1: with JsonProtocols
+   ONLY IN NEW x1: with Matchers
+   ONLY IN NEW x2: with PipelineAnalyzeProposalRoutesSupport {
+== pipelines/PipelineAnalyzeRoutesSpec: static tests original=28 new=28 identical title+body=28 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=133 new=144
+   ONLY IN ORIGINAL x1: // Tests
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x1: "GET /pipelines/:id/analyze" should {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: schemas, concise shape and source-schema drift (same subjects as the original [[PipelineAnalyzeRoutesSpec]]); shared setup in [[PipelineAnalyzeRoutesSupport
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[PipelineAnalyzeRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: /** HEL-1977: the unsupported-value validators, cast failure, costVerdict and the response-format schema (same subjects as the original [[PipelineAnalyzeRoutesSpec]]); sh
+   ONLY IN NEW x1: extends AnyWordSpec
+   ONLY IN NEW x2: with BeforeAndAfterAll
+   ONLY IN NEW x1: with HelioRouteTest
+   ONLY IN NEW x1: with JsonProtocols
+   ONLY IN NEW x1: with Matchers
+   ONLY IN NEW x2: with PipelineAnalyzeRoutesSupport {
+== pipelines/PipelineRunRoutesSpec: static tests original=54 new=54 identical title+body=54 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=263 new=282
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x2: "PipelineRun routes (composed)" should {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: run-events SSE, binary refs and alert evaluation (same subjects as the original [[PipelineRunRoutesSpec]]); shared setup in [[PipelineRunRoutesSupport]]. */
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[PipelineRunRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: /** HEL-1977: step row counts, run records, node_snapshots writes and failure paths (same subjects as the original [[PipelineRunRoutesSpec]]); shared setup in [[PipelineR
+   ONLY IN NEW x2: extends AnyWordSpec
+   ONLY IN NEW x3: with BeforeAndAfterAll with TempDirectorySupport
+   ONLY IN NEW x2: with HelioRouteTest
+   ONLY IN NEW x2: with JsonProtocols
+   ONLY IN NEW x2: with Matchers
+   ONLY IN NEW x3: with PipelineRunRoutesSupport {
+== pipelines/OutputRoutesSpec: static tests original=107 new=107 identical title+body=107 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=350 new=395
+   ONLY IN ORIGINAL x1: with Eventually with TempDirectorySupport {
+   ONLY IN NEW x1: "GET /outputs/:id/rows" should {
+   ONLY IN NEW x1: "PATCH /outputs/:id" should {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: Output PATCH, panel placements, delete, assertion status and the first rows reads (same subjects as the original [[OutputRoutesSpec]]); shared setup in [[Ou
+   ONLY IN NEW x1: /** HEL-1977: ops[] filter fragments, filter capabilities, distinct values, parity and hostile or malformed ops (same subjects as the original [[OutputRoutesSpec]]); shar
+   ONLY IN NEW x1: /** HEL-1977: ops[] shape validation, the lean list, preview arms and multi-root (same subjects as the original [[OutputRoutesSpec]]); shared setup in [[OutputRoutesSuppo
+   ONLY IN NEW x1: /** HEL-1977: rows paging and backfill, safe_numeric, sort casts, listRowsPaged and hostile column names (same subjects as the original [[OutputRoutesSpec]]); shared setu
+   ONLY IN NEW x1: /** HEL-1977: rows sort/filter query params, materialized derivation, end-to-end sort/filter and distinct-value capability (same subjects as the original [[OutputRoutesSp
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[OutputRoutesSpec]] and its siblings, moved verbatim out of the spec's class body
+   ONLY IN NEW x5: extends AnyWordSpec
+   ONLY IN NEW x5: with BeforeAndAfterAll
+   ONLY IN NEW x6: with Eventually with TempDirectorySupport
+   ONLY IN NEW x5: with HelioRouteTest
+   ONLY IN NEW x5: with JsonProtocols
+   ONLY IN NEW x5: with Matchers
+   ONLY IN NEW x6: with OutputRoutesSupport {
+== pipelines/PipelineStepRoutesSpec: static tests original=93 new=93 identical title+body=93 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=367 new=411
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll {
+   ONLY IN NEW x5: "PipelineStepRoutes" should {
+   ONLY IN NEW x1: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: 404s, select/join/union/lookup create and patch ACL and legacy-config rejection (same subjects as the original [[PipelineStepRoutesSpec]]); shared setup in 
+   ONLY IN NEW x1: /** HEL-1977: compute/cast validation, legacy stored configs, lane secondaryInput and aggregation validation (same subjects as the original [[PipelineStepRoutesSpec]]); s
+   ONLY IN NEW x1: /** HEL-1977: lookup patch, accepted ops and the steps/order reorder (same subjects as the original [[PipelineStepRoutesSpec]]); shared setup in [[PipelineStepRoutesSuppo
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[PipelineStepRoutesSpec]], moved verbatim out of the spec's class body
+   ONLY IN NEW x1: /** HEL-1977: step list, create, trunk, patch and delete (same subjects as the original [[PipelineStepRoutesSpec]]); shared setup in [[PipelineStepRoutesSupport]]. */
+   ONLY IN NEW x1: /** HEL-1977: the enabled flag, duplicate and the typed-config 422s (same subjects as the original [[PipelineStepRoutesSpec]]); shared setup in [[PipelineStepRoutesSuppor
+   ONLY IN NEW x1: /** HEL-1977: trunk-only reorder, explicit positions and parent-chained inserts (same subjects as the original [[PipelineStepRoutesSpec]]); shared setup in [[PipelineStep
+   ONLY IN NEW x5: extends AnyWordSpec
+   ONLY IN NEW x6: with BeforeAndAfterAll
+   ONLY IN NEW x5: with HelioRouteTest
+   ONLY IN NEW x5: with JsonProtocols
+   ONLY IN NEW x5: with Matchers
+   ONLY IN NEW x6: with PipelineStepRoutesSupport {
+== sources/DataSourceRoutesSpec: static tests original=152 new=152 identical title+body=152 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed, imports/package/class headers/brace-only ignored, private/protected ignored): original=440 new=498
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN NEW x1: "DELETE /api/data-sources/:id" should {
+   ONLY IN NEW x1: "GET /api/data-sources/:id/rows" should {
+   ONLY IN NEW x1: "PATCH /api/data-sources/:id/rows/:rowId" should {
+   ONLY IN NEW x2: *  (`private` -> `protected`; nothing else changed). */
+   ONLY IN NEW x1: /** HEL-1977: CSV, text, PDF upload and URL ingestion and list nullability (same subjects as the original [[DataSourceRoutesSpec]]); shared setup in [[DataSourceRoutesFix
+   ONLY IN NEW x1: /** HEL-1977: DELETE reference conflicts, the infer routes and the guard-rejected SQL query cases (same subjects as the original [[DataSourceRoutesSpec]]); shared setup i
+   ONLY IN NEW x1: /** HEL-1977: connection test, field overrides and static sources (same subjects as the original [[DataSourceRoutesSpec]]); shared setup in [[DataSourceRoutesFixtures]]. 
+   ONLY IN NEW x1: /** HEL-1977: image upload and URL ingestion, PDF URL ingestion, refresh, preview and the first DELETE tests (same subjects as the original [[DataSourceRoutesSpec]]); sha
+   ONLY IN NEW x1: /** HEL-1977: row PATCH, row DELETE and concurrent appends (same subjects as the original [[DataSourceRoutesSpec]]); shared setup in [[DataSourceRoutesFixtures]]. */
+   ONLY IN NEW x1: /** HEL-1977: rows listing, declared schema and aggregate (same subjects as the original [[DataSourceRoutesSpec]]); shared setup in [[DataSourceRoutesFixtures]]. */
+   ONLY IN NEW x1: /** HEL-1977: schema PATCH, row replacement and the first row PATCH tests (same subjects as the original [[DataSourceRoutesSpec]]); shared setup in [[DataSourceRoutesFixt
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[DataSourceRoutesSpec]] (fixtures: seeders, connectors, route builder, multipart helpers, dataset-source helpers)
+   ONLY IN NEW x1: /** HEL-1977: shared lifecycle, fixtures and helpers of [[DataSourceRoutesSpec]] (lifecycle: embedded Postgres, local test server, repositories, test user), moved verbati
+   ONLY IN NEW x1: /** HEL-1977: sources field overrides, bare-url retirement, references and row append (same subjects as the original [[DataSourceRoutesSpec]]); shared setup in [[DataSour
+   ONLY IN NEW x7: extends AnyWordSpec
+   ONLY IN NEW x8: with BeforeAndAfterAll with TempDirectorySupport
+   ONLY IN NEW x8: with DataSourceRoutesFixtures {
+   ONLY IN NEW x7: with HelioRouteTest
+   ONLY IN NEW x7: with JsonProtocols
+   ONLY IN NEW x7: with Matchers
+TOTAL static tests: original=493 identical=493

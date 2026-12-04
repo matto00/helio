@@ -1,0 +1,46 @@
+HEL-1977 split method, generator, deviations and class map (base 1dcda84e72c55c7dcbc7a61da67f11cf2c89e8e2)
+
+GENERATOR (named per lane constraint and design D5.3): every new Scala file under backend/src/test/scala/com/helio/api/routes/{pipelines,sources}
+was produced by python scripts that read the BASE blobs with `git show 1dcda84e7:<path>` (never the working tree) and copy 1-based line ranges
+verbatim: gen4.py (4e's gen3.py with support traits generalised to a list, for DataSourceRoutesSpec's two layered support files) driven by plan.py
+(the class map below as ranges). They emit the package line, imports filtered to the names the new file's text uses, the class doc, the class
+declaration (original mixins plus `with <Top>Support`), an optional reopened subject line, the chosen ranges and closing braces; for support traits
+top-level `private` (also `@annot private`) becomes `protected`. Scratch (scripts, logs, XML) is in the main checkout's .concertino/scratch/HEL-1977/.
+The generated files were copied into the worktree with cp. The evaluator re-proves the output verbatim independently.
+Verbatim proof (verbatim-check.txt): per test (title + trimmed body) 493 of 493 static tests identical; per original, the multiset of trimmed
+non-blank non-test lines over the new classes plus support traits equals the original's except for: doc comments, class declarations/mixin lines,
+reopened subject lines (`"X" should {`, kept identical) and support-trait headers; and one dropped comment line `// Tests` (PipelineAnalyzeRoutesSpec,
+it sat between the support range and the first block). DataSourceRoutesSpec has TWO dynamic `for` loops: the HEL-1252 reference-kind loop (1 literal, 4 runtime tests, each starting with cleanDb()) and
+the SQL-guard loop (3 literals, 9 runtime tests, no leading clean). Both moved whole with their inputs (the guard loop into DataSourceRoutesDeleteInferSpec); the 493 static count includes all 4 loop literals: 493 - 4 + 13 = 502 = the runtime count.
+
+CLASS MAP (ranges are base line numbers; files at their final line counts, see line-counts-after.txt)
+  PipelineRootRoutesSpec      support 47-146; PipelineRootRoutesSpec 147-423 (1 class)
+  PipelineAclSpec             support 51-160; PipelineAclSpec 161-441 (1 class)
+  PipelineAnalyzeProposal...  support 49-179; ...Spec 181-426 (10 tests), ...ValidationSpec 428-704 (9 tests; subject reopened)
+  PipelineAnalyzeRoutesSpec   support 42-124; ...Spec 127-399 (15), ...ValidatorsSpec 400-730 (13; subject reopened)
+  PipelineRunRoutesSpec       support 56-255; ...Spec 256-596 (25), ...PersistenceSpec 597-921 (16), ...EventsAlertsSpec 922-1260 (13); one 1005-line block cut at test boundaries
+  OutputRoutesSpec            support 65-209 + 2035-2064 + 2130-2158 (the class-level helpers that sat after the tests are moved into the support trait);
+                              OutputRoutesSpec 211-526 (22), ...PatchAndRowsSpec 528-841 (17), ...RowsSortSpec 843-1170 (16), ...SortFilterSpec 1171-1471 (16),
+                              ...CapabilitiesSpec 1473-1804 (14), ...OpsListPreviewSpec 1806-2033 + 2066-2128 (22)
+  PipelineStepRoutesSpec      support 40-257; ...Spec 259-573 (18), ...JoinUnionLookupSpec 575-889 (20), ...ReorderSpec 890-1195 (15),
+                              ...PositionSpec 1196-1500 (9), ...EnabledDuplicateSpec 1501-1825 (15), ...ValidationSpec 1826-2163 (16; carries the second top-level block and laneUnionReq)
+  DataSourceRoutesSpec        supports DataSourceRoutesLifecycle (59-176 + 302-304: fields, test server, beforeAll/afterAll, cleanDb, testToken/testUserId/testUser)
+                              and DataSourceRoutesFixtures extends Lifecycle (178-301, 306-405, 1664-1700, 2457-2470: seeders, connectors, route builder, multipart
+                              helpers, createDatasetSource, seedOtherOwnerDatasetSource, appendOneRow); classes 406-699 (23), 701-1002 (23), 1004-1283 (26),
+                              1285-1613 (17), 1615-1662+1701-1921 (15), 1923-2232 (23), 2233-2455+2471-2541 (17), 2543-2869 (17)
+Class counts: 8 originals -> 29 test classes + 9 support traits (21 extra test classes = 21 extra EmbeddedPostgres starts). Versus design D2's intended counts:
+  Root 1 (1), Acl 1 (1), AnalyzeProposal 2 (2), Analyze 2 (2), Run 3 ("3 or 4"), Output 6 ("about six"), Step 6 ("about six"), DataSource 8 ("about eight"); no deviation.
+  Run was kept at 3 classes (393/376/392 lines) instead of 4 because each fits under 400.
+
+DEVIATIONS (named):
+  - IMPLICIT AMBIGUITY (C3): every HelioRouteTest-based support trait is declared `extends HelioRouteTest with BeforeAndAfterAll { this: AnyWordSpec with Matchers with
+    HelioRouteTest with JsonProtocols [with TempDirectorySupport] => ...` (4d/4e's confirmed resolution) from the start; no RouteTest.materializer ambiguity occurred, no
+    behaviour changed. DataSourceRoutesFixtures `extends DataSourceRoutesLifecycle` (which extends HelioRouteTest with BeforeAndAfterAll). The classes still extend
+    HelioRouteTest directly (RouteTestBaseGuardSpec green). Test/compile produced no errors on the first attempt.
+  - Helpers that sat between or after the tests (OutputRoutesSpec's seedStaticSourceWithRows / newTwoRootPipelineWithDistinctContent / pipelineStepRepoFor /
+    seedRunWithAssertions / seedDryRunWithAssertions; DataSourceRoutesSpec's createDatasetSource / seedOtherOwnerDatasetSource / appendOneRow) moved to the support traits because
+    they are used by more than one new class; helpers used by one class stay with it (DataSourceRoutesSpec.listedSchema, PipelineStepRoutesValidationSpec.laneUnionReq, the
+    local `def seededOutput()`/`capabilityFixture()` of their blocks).
+  - Comment line `// Tests` dropped in PipelineAnalyzeRoutesSpec (see above). No test title, assertion, fixture value or timeout changed.
+Other facts: production code changed only by comment pointers (name-references.txt). Largest single test body (D4): 55 lines (OutputRoutesSpec, see baseline-shape.txt); no body moved
+into a helper object.

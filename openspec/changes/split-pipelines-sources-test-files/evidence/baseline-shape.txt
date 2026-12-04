@@ -1,0 +1,26 @@
+HEL-1977 baseline shape (base 1dcda84e72c55c7dcbc7a61da67f11cf2c89e8e2, untouched tree; tasks 1.1-1.2, design D3/D4)
+
+LARGEST TEST BODY (D4), by shape.py over the base blobs (git show); no body comes near 400 lines, no helper object needed:
+pipelines/OutputRoutesSpec: lines=2159 tests=107 firstTestLine=212 largestTestBody=55 lines (at line 1387: "narrows the WHOLE Output on a date-range AND an in-list column togeth)
+pipelines/PipelineAclSpec: lines=442 tests=25 firstTestLine=162 largestTestBody=14 lines (at line 306: "DELETE /pipeline-steps/:id returns 404 for a cross-user caller and le)
+pipelines/PipelineAnalyzeProposalRoutesSpec: lines=705 tests=19 firstTestLine=183 largestTestBody=53 lines (at line 588: "grounds a rejoin-node Output's fieldMapping against both incoming lan)
+pipelines/PipelineAnalyzeRoutesSpec: lines=731 tests=28 firstTestLine=129 largestTestBody=30 lines (at line 580: "a persisted cast step with a raw list-shaped casts config now FAILS t)
+pipelines/PipelineRootRoutesSpec: lines=424 tests=15 firstTestLine=148 largestTestBody=44 lines (at line 310: "reports a NON-ZERO removedOutputCount and removes the root's Output a)
+pipelines/PipelineRunRoutesSpec: lines=1261 tests=54 firstTestLine=258 largestTestBody=43 lines (at line 1217: "POST /pipelines/:id/run (non-dry, success) skips alert evaluation for)
+pipelines/PipelineStepRoutesSpec: lines=2163 tests=93 firstTestLine=261 largestTestBody=42 lines (at line 1610: "POST /pipeline-steps/:id/duplicate on a migrated (parent-chained) pip)
+sources/DataSourceRoutesSpec: lines=2870 tests=152 firstTestLine=408 largestTestBody=34 lines (at line 1709: "report every reference kind, omit unreferenced and foreign sources, a)
+
+LIFECYCLE / DB FACTS (greps of the base blobs; design D3 premises re-verified):
+  All eight originals start exactly one EmbeddedPostgres + Flyway in their own beforeAll and mix in HelioRouteTest with JsonProtocols and BeforeAndAfterAll.
+  Never clean (no DELETE FROM / TRUNCATE anywhere): PipelineRootRoutesSpec, PipelineAclSpec, PipelineRunRoutesSpec, OutputRoutesSpec (every test falls under the D3 rule).
+  PipelineAnalyzeProposalRoutesSpec cleanAll(): DELETE FROM pipeline_steps, pipelines AND data_sources (16 calls, def excluded). Whole-table helpers dataSourceCount()/pipelineCount()/pipelineStepCount() are used by ONE test only ("return the projected schema ... creating nothing (3.2)", line 183), which starts with cleanAll().
+  PipelineAnalyzeRoutesSpec cleanPipelines(): DELETE FROM pipeline_steps, pipelines (26 calls). It does NOT delete data_sources.
+  PipelineStepRoutesSpec cleanSteps(): DELETE FROM pipeline_steps ONLY (82 calls); pipelines, pipeline_roots and data_sources written by earlier tests survive it. No test reads pipelines or sources as a list or by a non-random id (every read is by the test's own seedPipeline() uuid or a literal "nonexistent" id).
+  DataSourceRoutesSpec cleanDb(): TRUNCATE data_sources RESTART IDENTITY CASCADE (126 calls).
+
+TESTS THAT DO NOT START WITH THEIR CLASS'S CLEANING CALL (D3; each is shown independent in evidence/c4-fresh-db-record.txt):
+  PipelineAnalyzeProposalRoutesSpec: "reject a structurally invalid proposal ... (3.8)", "return 400 (not 500) when an inline sql source's type is recognized but ... (3.10)", the response-format schema test (3.11).
+  PipelineAnalyzeRoutesSpec: the two pipelineAnalyzeResponseFormat tests (pure serialization).
+  PipelineStepRoutesSpec: lines 452, 479, 513, 538, 548, 575, 581, 587, 593, 1123, 1653, 1725 (base numbering): literal unknown-id 404s, or tests that seedPipeline()/seedRootStep() their own uuid pipeline and read it back by that uuid.
+  DataSourceRoutesSpec: the unknown-id 404s ("does-not-exist"), POST /api/data-sources/infer (x2), POST /api/sources/infer (x5), the guard-rejected SQL loop (3 literals, 9 dynamic) and POST /api/sources/test (x9): none reads a data_sources row.
+  PipelineRootRoutesSpec, PipelineAclSpec, PipelineRunRoutesSpec, OutputRoutesSpec: all tests (no cleaning helper).

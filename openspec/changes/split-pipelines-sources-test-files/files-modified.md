@@ -1,0 +1,55 @@
+- `backend/project/test-suite-weights.tsv` — test-suite weights: eight original rows replaced by the new classes (first pass)
+- `backend/src/main/scala/com/helio/api/routes/pipelines/PipelineRunLatestRoutes.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunPreview.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/api/protocols/pipelines/PipelineStepConfigCodecSpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/api/routes/hooks/HookRoutesSpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesCapabilitiesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesOpsListPreviewSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesPatchAndRowsSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesRowsSortSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSortFilterSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSupport.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAclSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAclSupport.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeProposalRoutesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeProposalRoutesSupport.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeProposalRoutesValidationSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeRoutesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeRoutesSupport.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeRoutesValidatorsSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRootRoutesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRootRoutesSupport.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesEventsAlertsSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesPersistenceSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesSupport.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesEnabledDuplicateSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesJoinUnionLookupSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesPositionSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesReorderSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesSupport.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineStepRoutesValidationSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesConnectionStaticSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesDeleteInferSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesFixtures.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesImageRefreshDeleteSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesLifecycle.scala` — support trait: lifecycle, fixtures and helpers moved verbatim out of the original spec
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesRowEditSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesRowsAppendSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesRowsSchemaSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSchemaPatchSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSpec.scala` — split behaviour-group test class (tests moved verbatim, same subjects)
+- `backend/src/test/scala/com/helio/domain/engine/ExpressionEvaluatorSpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/domain/steps/ComputeStepSpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/MultiRootIsolationSpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRepositoryRunTransactionallyRlsSpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/services/pipelines/OutputFilterCapabilitySpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/services/pipelines/PipelineCreateTransactionalSupport.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSeedSupport.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTreeWalkSpec.scala` — comment pointer to a moved test/helper (name-references.txt)
+- `openspec/specs/pipeline-preview-api/spec.md` — comment pointer to a moved test/helper (name-references.txt)
+- `openspec/changes/split-pipelines-sources-test-files/evidence/*.txt` — baseline, proof, method, C4 and reference records
+- `openspec/changes/split-pipelines-sources-test-files/tasks.md` — task checkmarks
+- `openspec/changes/split-pipelines-sources-test-files/files-modified.md` — this list

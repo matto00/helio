@@ -1,0 +1,2 @@
+4f4ce8f58c02fc1d8a59d7f5e7ac7a40516d1da132fe592220733988d92f2000  baseline full (name, outcome) multiset; outcome = succeeded unless a "!!! CANCELED !!!" marker line (baseline-full-canceled-lines.txt, 5 lines); see baseline-procedure.txt
+60f3cc3eb3720afcf616718f67b8d47e20c7c3532945e5cfcaff5d21cf5bef18  base-affected.outcomes.txt

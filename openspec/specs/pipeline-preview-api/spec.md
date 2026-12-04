@@ -51,6 +51,6 @@ The endpoint SHALL perform a dry run over the whole graph and return preview row
 - **WHEN** `POST /api/pipelines/:id/preview` is called, with `outputId` present OR absent
 - **THEN** `pipelines.last_run_status` and `last_run_at` are unchanged after the call, in BOTH
   cases (verified by `PipelineRunServicePreviewOutputsSpec`'s "does not mutate last_run_status/last_run_at"
-  tests — one per arm — and `OutputRoutesSpec`'s HTTP-level equivalents; each test proves the
+  tests — one per arm — and `OutputRoutesOpsListPreviewSpec`'s HTTP-level equivalents; each test proves the
   assertion mechanism itself can detect a mutation by running a REAL run on a separate pipeline
   in between)

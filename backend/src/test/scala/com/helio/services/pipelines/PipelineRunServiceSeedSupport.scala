@@ -261,7 +261,7 @@ trait PipelineRunServiceSeedSupport extends PipelineRunServiceLifecycleSupport {
   /** HEL-891 (task 1.1, fixture (ii)): an `ImageSource` data source backed by a real on-disk PNG
    *  -- `InProcessPipelineEngine.loadImageRowFromBytes` is the sole producer of a nested
    *  `Map[String, Any]` row value (design D2a), and this is the only source kind that reaches
-   *  it. Mirrors `PipelineRunRoutesSpec.seedDsImage`. */
+   *  it. Mirrors `PipelineRunRoutesSupport.seedDsImage`. */
   protected def seedDsImage(): String = {
     import PostgresProfile.api._
     val tmp = newTempFile("helio-pipeline-run-service-image-", ".png").toFile

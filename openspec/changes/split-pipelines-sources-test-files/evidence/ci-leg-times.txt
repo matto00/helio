@@ -1,0 +1,9 @@
+HEL-1977 backend "Compile and test" step times, CI run 47403093842 (attempt 1, head 9676476ce), against the 560 s acceptance signal and the 660 s ci-sbt deadline
+(gh api repos/matto00/helio/actions/runs/47403093842/jobs, step started_at..completed_at):
+  backend (0)  18:58:02 .. 19:04:06  364 s  OK
+  backend (1)  18:57:53 .. 19:04:58  425 s  OK
+  backend (2)  18:58:14 .. 19:04:18  364 s  OK
+  backend (3)  18:58:45 .. 19:07:42  537 s  OK (23 s under the 560 s signal; 123 s under the deadline)
+All four <= 560 s. Compared with 4e's final head (503 / 456 / 350 / 486 s) leg 3 is +51 s and the others are lower; this change adds 21 DB-backed classes
+(about 2-3 s of setup each). The partition used the first-pass weights of the 29 new rows (the weights refresh in this change moves them to CI values);
+no hand re-partitioning (HEL-1936 owns the re-measure).
