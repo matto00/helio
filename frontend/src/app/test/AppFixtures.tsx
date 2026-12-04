@@ -19,6 +19,7 @@ import { panelsReducer } from "../../features/panels/state/panelsSlice";
 import { outputsReducer } from "../../features/pipelines/state/outputsSlice";
 import { pipelinesReducer } from "../../features/pipelines/state/pipelinesSlice";
 import { scheduledItemsReducer } from "../../features/pipelines/state/scheduledItemsSlice";
+import { datasetRowsReducer } from "../../features/sources/state/datasetRowsSlice";
 import { sourcesReducer } from "../../features/sources/state/sourcesSlice";
 import { toastsReducer } from "../../features/toasts/state/toastsSlice";
 import { OverlayProvider } from "../../shared/chrome/OverlayProvider";
@@ -110,6 +111,7 @@ export function renderApp(options: RenderAppOptions = {}) {
       connectors: connectorsReducer,
       dashboardFolders: dashboardFoldersReducer,
       dashboards: dashboardsReducer,
+      datasetRows: datasetRowsReducer,
       dashboardTabs: dashboardTabsReducer,
       layoutHistory: layoutHistoryReducer,
       onboarding: onboardingReducer,

@@ -154,6 +154,10 @@ describe("App", () => {
     await waitFor(() =>
       expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent("Ops SQL"),
     );
+    // HEL-1979: the detail route must render, not the App ErrorBoundary fallback (a store
+    // missing a slice the detail panel reads used to crash it while the breadcrumb still passed).
+    expect(screen.queryAllByText("Something went wrong")).toHaveLength(0);
+    expect(document.querySelector(".error-boundary")).toBeNull();
   });
 
   // HEL-664 (tasks.md 4.10/4.11, design.md D2) — chat is a Redux-selection

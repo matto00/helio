@@ -1,7 +1,6 @@
-// HEL-1582: the phone pipeline page (at or below 768px) -- header, Steps / Preview / Runs tabs, the step list, the step
-// sheet, the floating run pills and their clearance slot. jsdom has no `matchMedia`, so every case stubs the phone
-// shell. The shared sheet primitive has its own tests (`shared/motion/BottomSheet.test.tsx`).
-import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+// HEL-1582: the phone pipeline page (at or below 768px): header, Steps / Preview / Runs tabs, step list, step sheet,
+// floating run pills and their clearance slot. jsdom has no `matchMedia`, so every case stubs the phone shell.
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import * as sampleAccess from "../../../sources/hooks/useSourceSampleAccess";
 import { renderWithStore } from "../../../../test/renderWithStore";
 import { httpClient } from "../../../../services/httpClient";
@@ -63,6 +62,7 @@ let restorePhone: () => void;
 beforeAll(() => stubDialogMethods());
 
 beforeEach(() => {
+  expect(document.body.innerHTML).toBe("");
   restorePhone = installPhoneShell();
   jest.mocked(httpClient.get).mockResolvedValue({ data: { rows: [], rowCount: 0 } });
   historyMock.mockResolvedValue([]);
@@ -77,6 +77,9 @@ beforeEach(() => {
 afterEach(() => {
   restorePhone();
   jest.clearAllMocks();
+  // HEL-1979: each test starts from an empty body; panelFit's safe-area probe is never removed by RTL.
+  cleanup();
+  document.body.replaceChildren();
 });
 
 function schedule(partial: Partial<PipelineSchedule> = {}): PipelineSchedule {
