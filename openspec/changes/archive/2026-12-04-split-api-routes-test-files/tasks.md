@@ -43,5 +43,5 @@
 ## 4. CI and delivery evidence (design D6, D8)
 
 - [x] 4.1 After the PR's (draft) CI is green: refresh EVERY touched weights row from that run (C5); commit `evidence/ci-weights-refresh.txt` with per-row JUnit value, report timestamp, shard/attempt and setup term
-- [ ] 4.2 Record the four backend legs' "Compile and test" times from the final head's run against 660 s / 560 s, and the HEL-1936 note
-- [ ] 4.3 Re-derive every PR-body number and head-dependent evidence file from the final head (C8) (orchestrator at Delivery)
+- [x] 4.2 Record the four backend legs' "Compile and test" times from the final head's run against 660 s / 560 s, and the HEL-1936 note
+- [x] 4.3 Re-derive every PR-body number and head-dependent evidence file from the final head (C8) (orchestrator at Delivery: leg times recorded in the PR body from the final head's CI run after the archive commit; line counts and pointer-edit file count re-derived from that head)
