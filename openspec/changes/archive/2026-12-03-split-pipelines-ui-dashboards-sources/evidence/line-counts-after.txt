@@ -153,10 +153,11 @@
      57 frontend/src/features/dashboards/ui/DashboardList.motion.test.tsx
     374 frontend/src/features/dashboards/ui/DashboardList.rows.css
     184 frontend/src/features/dashboards/ui/DashboardListRow.tsx
-    246 frontend/src/features/dashboards/ui/DashboardListSections.tsx
+    188 frontend/src/features/dashboards/ui/DashboardListSections.tsx
      75 frontend/src/features/dashboards/ui/DashboardList.sharedRole.test.tsx
     392 frontend/src/features/dashboards/ui/DashboardList.test.tsx
-    303 frontend/src/features/dashboards/ui/DashboardList.tsx
+    328 frontend/src/features/dashboards/ui/DashboardList.tsx
+     59 frontend/src/features/dashboards/ui/DashboardList.strictMode.test.tsx
      43 frontend/src/features/dashboards/ui/DashboardMovePicker.tsx
     124 frontend/src/features/dashboards/ui/DashboardRoute.test.tsx
      59 frontend/src/features/dashboards/ui/DashboardRoute.tsx

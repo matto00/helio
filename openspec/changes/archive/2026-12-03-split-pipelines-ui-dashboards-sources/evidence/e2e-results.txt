@@ -15,3 +15,9 @@ e2e-08.log: userCleanup: removed 0 of 52 conversation folders, 0 failed   52 pas
 e2e-09.log: userCleanup: removed 0 of 8 conversation folders, 0 failed   8 passed (41.6s) 
 failures: 0 in every chunk (chunk 04 first attempt timed out at the 285 s wrapper and was re-run as 04a+04b, 48+28 passed)
 skipped tests (1+6) are the specs' own test.skip conditions
+
+# After CI failure 1 (head 00c7864eb), widened selection of 114 specs (e2e-selection.txt)
+- Executor: the hel1573 motion specs red at 5306427cb (2 failed, stagger delays), green at base (4 passed) and green after the fix (hel1573-motion-primitives-full-subtle + -off-reduce-snap: 9 passed). The 21 specs not run in the first pass (and not keyless) ran after the fix: 29 + 29 + 48 passed, 0 failed (ci-failure-1-resolution.txt).
+- Evaluator (evaluation-3.md, scratch eval3/extra.txt): a further 27 specs from an independent derivation (277 class/test-id tokens, transitive support-body importers) ran against a keyless backend: chunk A 68 passed, chunk B 122 passed (190 passed over the 27 specs, 0 failed).
+- hel1744-insight-panel-author-and-public-viewer, hel1746-ask-ui-output-sheet-and-narrow, hel1746-ask-ui-dashboard-drawer and hel1573-motion-primitives-full-subtle ran keyless together: 18 passed, 0 failed.
+- Cumulative across the cycle: 0 failures.
