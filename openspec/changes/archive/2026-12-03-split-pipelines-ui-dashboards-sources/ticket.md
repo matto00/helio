@@ -30,7 +30,7 @@ Excluded (driver ruling): generated jest snapshots (`outputEditor/__snapshots__/
 
 ## Agent notes
 
-- Scope is the 3c group of the parent inventory (`the parent wave's inventory run directory in the main checkout): the pipelines `ui/`
+- Scope is the 3c group of the parent inventory (the parent wave's inventory run directory in the main checkout): the pipelines `ui/`
   subfolders (not the files directly in `ui/`, which were 3b), `features/dashboards/**`, `features/sources/**`. Out of
   scope: `shared/`, `app/`, `theme/` (3d), the smaller feature folders and landing CSS (3e).
 - Reuse 3a's and 3b's confirmed method and tooling: archives `openspec/changes/archive/2026-12-03-split-frontend-src-files/`
