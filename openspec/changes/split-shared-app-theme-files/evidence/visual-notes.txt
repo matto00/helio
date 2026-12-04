@@ -1,0 +1,34 @@
+Visual spot-check (D6g, tasks 1.6 and 6.3). Scratch Playwright script (not the shared MCP browser), lane DB helio_hel1968, servers via
+start-servers.sh with DATABASE_URL/DB_USER exported in the same command, ports 7400/10307; screenshots and the script live in
+/home/matt/Development/helio/.concertino/scratch/HEL-1968/ (shots.mjs, shots/<run>/, pxcmp.mjs, cmp-*.txt).
+
+Base capture method (the lane worktree history no longer has a base tree checked out): `git checkout 8774fe15e -- frontend/src` in the lane
+worktree, servers started, screenshots taken, servers stopped with stop-servers.sh, `git checkout HEAD -- frontend/src`; `git status` showed no
+tracked change afterwards (head-only new files stay on disk while at base and are unimported). Head capture: servers at head d6e5b286a.
+
+Script: for light and dark, at 1280x800 and 390x844 it logs in a fresh user (own seeded dataset source of 40 rows, pipeline with table/
+metric/chart outputs, a dashboard with the three panels; fresh user per scheme x viewport so persisted per-user state cannot leak between
+passes, and a per-user rate-limit bucket) and captures: Home (app shell, desktop rail), the dashboard (shell, sidebar item list,
+headings, badges, table panel DataGrid), desktop sidebar on /dashboards, phone nav sheet open / dragged partway / create-action focus,
+the DataGrid in the table panel (column sort asc and desc, pin toggle, resize handle hover and resized, Filters row with a typed filter,
+panel fullscreen), the source rows view, Settings and its density/type-style controls. Clock fixed 3h after the seed so relative-time
+text is identical; animations disabled in the screenshot call.
+Interactions that did not apply identically at base and head are the same set (listed as "interaction skipped" in notes.txt of each run:
+accent radio and source pager did not match any control, phone Filters/fullscreen did not match): `diff` of the skipped sets: identical.
+Each pass = 60 screenshots.
+
+Pixel compare (pxcmp.mjs; byte-equal, else per-pixel max channel delta, count, bounding box):
+  head vs head (two independent passes, gh-a vs gh-b):  identical 33, differing 27; max 1285 px (0.125%), total 2937 px
+  base vs head  (gb-b vs gh-a):                          identical 28, differing 32; max 1514 px (0.148%), total 3619 px
+  base vs head  (gb-b vs gh-b):                          identical 30, differing 30; max 1561 px (0.151%), total 3951 px
+  Every compared pair has the same dimensions (the two "size" grep hits were file names containing "resize"). 0 missing screenshots.
+Explanation of the differing pixels: the same files and bounding boxes differ between two head passes (noise floor): the Home timeline/chart
+region (x206-790, y74-505, 1032-1561 px, chart/canvas anti-aliasing and the staggered entrance), the top-right command-palette search
+box (x980-1228, y17-81, <=31 px, max delta 21) and a few anti-aliased glyph edges in the dashboard table panel. No pair differs outside the
+regions where head-vs-head also differs, and no pair has a localized block of changed pixels (largest non-Home diff well under 0.05% of the frame).
+Result: no visual difference attributable to the split; both themes, desktop and 390x844.
+
+An earlier attempt (shared-user passes) showed "Rate limit exceeded" panels in one base pass and persisted pin/filter state across passes; those
+passes were discarded (per-user rate limit and stateful toggles in the script, not code) and the script was changed to one fresh user per
+scheme x viewport. One base pass crashed during the cold Vite start (gb-a, incomplete, discarded); gb-b is the base reference.
+Residue: 16+ throwaway users hel1968-visual-*@example.test in the lane-private DB helio_hel1968 only (not the shared dev DB); no shared data touched.

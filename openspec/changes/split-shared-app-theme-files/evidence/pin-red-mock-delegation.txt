@@ -1,0 +1,31 @@
+# Mock-delegation red arms (design D4 "Proof the delegated mocks still intercept"), run in a scratch `git worktree add --detach` checkout of the head commit under .concertino/scratch/HEL-1968/arms-wt (node_modules symlinked); every mutation restored after its run. Scripts: scratch mock-arms3d.mjs and mock-arms-retry.mjs.
+# ARM 1: per original and each distinct mocked path, ONE delegating jest.mock deleted from ONE part; a GREEN line is reported with the base equally insensitive checked (same jest.mock deleted from a scratch copy of the BASE original at 8774fe15e). GREEN lines are then re-tried in the original's other parts (ARM 1 retry below) until one goes red.
+app/App.test.tsx -- removed jest.mock("../features/pipelines/services/outputService") -> RED (1 failed)
+app/App.test.tsx -- removed jest.mock("../features/connectors/services/connectorEntityService") -> GREEN; BASE original with the same jest.mock deleted -> RED (3 failed)
+app/App.test.tsx -- removed jest.mock("../features/sources/services/connectorService") -> GREEN; BASE original with the same jest.mock deleted -> RED (3 failed)
+app/App.test.tsx -- removed jest.mock("../features/dashboards/services/dashboardFolderService") -> RED (7 failed)
+app/App.test.tsx -- removed jest.mock("../features/pipelines/services/pipelineScheduleListService") -> GREEN; BASE original with the same jest.mock deleted -> RED (19 failed)
+app/App.test.tsx -- removed jest.mock("../features/dashboards/services/dashboardService") -> RED (7 failed)
+app/App.test.tsx -- removed jest.mock("../features/panels/services/panelService") -> RED (7 failed)
+app/App.test.tsx -- removed jest.mock("../features/sources/services/dataSourceService") -> RED (7 failed)
+app/App.test.tsx -- removed jest.mock("../features/pipelines/services/pipelineService") -> RED (2 failed)
+app/App.test.tsx -- removed jest.mock("../features/assistant/services/assistantConversationsService") -> RED (7 failed)
+app/App.test.tsx -- removed jest.mock("../features/auth/services/authService") -> RED (2 failed)
+app/dashboardMeta/DashboardMetaRow.test.tsx -- removed jest.mock("../../features/panels/hooks/useDashboardMeta") -> RED (15 failed)
+app/dashboardMeta/DashboardMetaRow.test.tsx -- removed jest.mock("./useMetaRowTier") -> RED (15 failed)
+app/dashboardMeta/DashboardRefreshLine.test.tsx -- removed jest.mock("../../features/panels/services/panelStatusService") -> GREEN; BASE original with the same jest.mock deleted -> RED (2 failed)
+app/dashboardMeta/DashboardRefreshLine.test.tsx -- removed jest.mock("../../features/panels/hooks/useDashboardMeta") -> RED (20 failed)
+# ARM 1 retry: the four paths whose removal left the first part GREEN (that part's tests never reach the mocked service; base is red, so the sensitivity lives in another part), tried in the other parts of the same original
+../features/connectors/services/connectorEntityService: RED in app/App.shellCreate.test.tsx [app/App.navigation.test.tsx: GREEN; app/App.phoneSheet.test.tsx: GREEN; app/App.shellCreate.test.tsx: RED (2 failed)]
+../features/sources/services/connectorService: RED in app/App.shellCreate.test.tsx [app/App.navigation.test.tsx: GREEN; app/App.phoneSheet.test.tsx: GREEN; app/App.shellCreate.test.tsx: RED (2 failed)]
+../features/pipelines/services/pipelineScheduleListService: RED in app/App.navigation.test.tsx [app/App.navigation.test.tsx: RED (5 failed)]
+../../features/panels/services/panelStatusService: RED in app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx [app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx: RED (2 failed)]
+# ARM 2: one helper factory made to return a different value ({}) -> the original's parts go red
+app/test/AppMockFactories.tsx: dashboardServiceMock() returns {} -> RED (36 failed)
+app/test/DashboardMetaRowMockFactories.tsx: useDashboardMetaMock() returns {} -> RED (44 failed)
+app/test/DashboardRefreshLineMockFactories.tsx: useDashboardMetaMock() returns {} -> RED (28 failed)
+# ARM 3: one reconfigured handle re-declared as a fresh jest.fn() in a part
+app/App.test.tsx: `const fetchDashboardsMock = jest.mocked(fetchDashboardsRequest);` -> `const fetchDashboardsMock = jest.fn();` -> RED (5 failed)
+app/dashboardMeta/DashboardMetaRow.test.tsx: `const metaMock = jest.mocked(useDashboardMeta);` -> `const metaMock = jest.fn();` -> RED (14 failed)
+app/dashboardMeta/DashboardRefreshLine.test.tsx: `const metaMock = jest.mocked(useDashboardMeta);` -> `const metaMock = jest.fn();` -> RED (16 failed)
+# Result: every distinct mocked path of all three originals (15) goes red when its delegating jest.mock is removed from some part; ARM 2 and ARM 3 red for all three originals. Identity: see mock-identity.txt.

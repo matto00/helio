@@ -1,87 +1,21 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type PointerEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { Plus, TriangleAlert } from "lucide-react";
 
 import "./MobileNavSheet.css";
-import type { CreateActionResult } from "../../features/dashboards/hooks/useCreateDashboardAction";
 import { InlineError } from "./InlineError";
 import { useOverlay } from "./OverlayProvider";
-import type { PickerEmptyStateCopy } from "./pickerEmptyState";
+import {
+  DRAG_DISMISS_THRESHOLD_PX,
+  FOCUSABLE_SELECTORS,
+  renderCreateActionIcon,
+} from "./mobileNavSheetParts";
+import type { MobileNavSheetProps } from "./mobileNavSheetTypes";
+import { useMobileNavSheetCreateSession } from "./useMobileNavSheetCreateSession";
 import { EmptyState } from "../ui/EmptyState";
 import { ICON_SIZE } from "../ui/iconSize";
 
-export interface MobileNavSheetItem {
-  id: string;
-  name: string;
-  isActive: boolean;
-  /** Optional secondary line under the name (Type Registry "Pipeline: <name>"
-   * provenance, HEL-270). Other sections leave it unset and render name-only,
-   * matching the desktop sidebar's `SidebarItem.subtitle`. */
-  subtitle?: string;
-}
-
-interface MobileNavSheetProps {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  items: MobileNavSheetItem[];
-  onSelect: (item: MobileNavSheetItem) => void;
-  /** Icon/title/description for the empty branch's `EmptyState` — see
-   *  `pickerEmptyState.tsx` (HEL-773 design.md D11, replacing the retired
-   *  `emptyMessage` string prop). */
-  emptyState: PickerEmptyStateCopy;
-  /** Header (list-branch) create action — `null` for sections with none.
-   *  Suppressed whenever the empty branch renders instead (design.md D6). */
-  createAction: CreateActionResult | null;
-  /** Empty-branch CTA — `null` for sections with none. Registry sets ONLY
-   *  this slot (design.md D7). */
-  emptyCreateAction: CreateActionResult | null;
-  /** HEL-590 (evaluation-1.md CR4) — an optional per-item secondary action rendered as a small
-   *  trailing button, e.g. dashboards' "Share". Returns `null` for an item with no secondary
-   *  action (every section but dashboards, today) so the button is simply omitted for that row.
-   *  Distinct from `onSelect`: clicking it does NOT select the item or close the sheet. */
-  secondaryAction?: (item: MobileNavSheetItem) => { label: string; onClick: () => void } | null;
-  /** HEL-1782: an optional row after the list (the dashboards sheet's "Build your own dashboard"). Choosing it runs the
-   *  action and closes the sheet, like choosing an item. */
-  footerAction?: { label: string; run: () => void } | null;
-}
-
-const DRAG_DISMISS_THRESHOLD_PX = 80;
-
-// F-235: matches `PanelCreationModal.tsx`'s own hand-rolled focus-trap
-// selector — this sheet isn't built on the native `<dialog>` `Modal`
-// primitive (it's a portalled div, for the drag-to-dismiss gesture), so none
-// of the trap/initial-focus/return-focus behavior `<dialog showModal>` gives
-// the app's other "modal" implementations for free happens here on its own.
-const FOCUSABLE_SELECTORS =
-  'button:not([disabled]), input:not([disabled]), [href], select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-/** Renders a rendered icon element (e.g. a `lucide-react` icon) — mirrors
- *  `EmptyState.tsx`'s private `renderCtaIcon` (not exported, so duplicated
- *  here rather than imported), markup AND sizing: the paired CSS
- *  (`.mobile-nav-sheet__create-action-icon` / `-icon svg`) mirrors
- *  `.ui-empty-state__cta-icon` / `-icon svg` verbatim (skeptic-final-1.md
- *  CR1 — without that pairing, a lucide element's literal `width="24"
- *  height="24"` renders 2x the app's shipped CTA-icon size, since only the
- *  CSS half actually neutralises it). Used for the header create action,
- *  which is NOT an `EmptyState` CTA (design.md task 3.4: rendered as its own
- *  DESIGN.md §5 Secondary-recipe button, not an `li` of the item list) —
- *  hence the separate function and classes, not a shared import. */
-function renderCreateActionIcon(icon: ReactNode | undefined) {
-  if (icon === undefined) return null;
-  return (
-    <span className="mobile-nav-sheet__create-action-icon" aria-hidden="true">
-      {icon}
-    </span>
-  );
-}
+export type { MobileNavSheetItem } from "./mobileNavSheetTypes";
 
 /**
  * Generic top-anchored sheet picker, portalled to `document.body`. Reused
@@ -124,68 +58,8 @@ export function MobileNavSheet({
   const panelRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
-  const isEmpty = items.length === 0;
-  // design.md D6 — exactly one create affordance is ever visible: the
-  // header action when the list is showing, the empty branch's own CTA slot
-  // when it isn't. Sources/pipelines/dashboards set both slots to the SAME
-  // hook result (so this is a no-op distinction for them); registry sets
-  // only `emptyCreateAction`, so its header action is `null` regardless of
-  // `isEmpty` — never rendered, matching D7.
-  const activeCreateAction = isEmpty ? emptyCreateAction : createAction;
-
-  // design.md D9 — "a create was fired during this open session" flag,
-  // gating whether `activeCreateAction.error` is shown (so a stale failure
-  // from an earlier open never resurfaces — spec "A stale failure does not
-  // resurface"). `useState`, not a plain ref: it must affect render output
-  // (the error/pending presentation), so mutating it needs to schedule a
-  // re-render on its own.
-  const [attemptFired, setAttemptFired] = useState(false);
-
-  // CR1 (evaluation-1.md) — reset on EVERY `open` transition, not just when
-  // opening. The old `if (open)` guard left `attemptFired` uncleared across
-  // a close: `App.tsx` recreates `onClose` on every `AppShell` render, so
-  // the dismissal effect below re-evaluates far more often than `open`/
-  // `attemptFired` actually change, and a stale `true` surviving the close
-  // closed the very next open again (a ~14ms open-then-close flash,
-  // requiring a second tap). Clearing here unconditionally means the flag
-  // can never outlive its session, even for one render.
-  useEffect(() => {
-    setAttemptFired(false);
-  }, [open]);
-
-  // design.md D9 — dismissal timing for whichever create action is
-  // currently active, handled uniformly for all four sections without this
-  // component ever needing to know which hook backs it: only
-  // `useCreateDashboardAction` ever reports `isPending: true` (the three
-  // flag-flip hooks never do — their `isPending`/`error` are permanently
-  // `false`/`null`), so a single "not pending and no error" check
-  // dismisses a flag-flip hook on the very first post-fire pass (its values
-  // never actually change, but `attemptFired` flipping true is itself
-  // enough to re-run this effect once) while genuinely waiting out
-  // dashboards' async create: `handleCreate` calls `setIsPending(true)`
-  // synchronously, in the same event-handler tick as this component's own
-  // `setAttemptFired(true)` below, so React's automatic batching guarantees
-  // `isPending` already reads `true` by the time this effect's FIRST
-  // post-fire pass runs — it only dismisses later, when the real
-  // `isPending` true -> false transition lands (success), and stays open
-  // when that same transition instead carries a non-null `error` (failure).
-  //
-  // CR1 (evaluation-1.md) — `!open` is load-bearing, not defensive filler:
-  // `onClose` is recreated by `AppShell` on every one of its renders (it's
-  // an inline closure, not memoized), and `onClose` sits in this effect's
-  // own dependency array — so this effect re-evaluates on renders that have
-  // nothing to do with `attemptFired`/`isPending`/`error` actually
-  // changing, including the render where the sheet has just reopened but
-  // the close-effect's `setAttemptFired(false)` (above) hasn't landed yet.
-  // Never acting while `!open` means a stale `attemptFired` reread on that
-  // race can't call `onClose()` on a session the user just started.
-  useEffect(() => {
-    if (!open || !attemptFired || activeCreateAction === null) return;
-    if (!activeCreateAction.isPending && activeCreateAction.error === null) {
-      onClose();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, attemptFired, activeCreateAction?.isPending, activeCreateAction?.error, onClose]);
+  const { isEmpty, activeCreateAction, attemptFired, setAttemptFired } =
+    useMobileNavSheetCreateSession({ open, onClose, items, createAction, emptyCreateAction });
 
   // F-235: initial focus + return focus. Moves focus into the sheet when it
   // opens (nothing does this automatically for a plain portalled div, unlike

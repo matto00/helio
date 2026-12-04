@@ -1,0 +1,114 @@
+  ● a minted share link resolves against the real router › renders the fetched panels
+  ● a minted share link resolves against the real router › renders the public viewer, not NotFoundPage, at the URL DashboardShareDialog composes
+  ● App › HEL-516 shell-mounted create surfaces › does NOT double-mount AddSourceModal on /sources itself (the owning route mounts its own)
+  ● AuditHistorySection › renders no mutation controls (links, or buttons other than column sort headers) in the table
+  ● AuditHistorySection › renders rows with human-readable action/actor/source/timestamp
+  ● AuditHistorySection › shows an empty state when the user has zero audit events
+  ● AuditHistorySection › shows a truncation caption when total exceeds the items shown
+  ● Console
+  ● CreateCommandActions — evaluation-1.md CR1 regression guard › does not re-register (dispose+register) on unrelated re-renders
+  ● DatasetRowGrid focus-loss paths (skeptic-final-2.md CR-D) › after conflict Discard, focus returns to the active cell, not document.body
+  ● DatasetRowGrid focus-loss paths (skeptic-final-2.md CR-D) › after conflict Retry resolves, focus returns to the active cell, not document.body
+  ● DatasetRowGrid focus-loss paths (skeptic-final-2.md CR-D) › Next disables itself on the new last page, then Prev takes focus
+  ● DatasetRowGrid focus-loss paths (skeptic-final-2.md CR-D) › Prev disables itself back on page 1, then Next takes focus (when still enabled)
+  ● DatasetRowGrid focus survives Refresh/Prev/Next (skeptic-final-1.md CR3) › a cell that held real DOM focus survives a Refresh (same DOM node, index-keyed rows)
+  ● DatasetRowGrid focus survives Refresh/Prev/Next (skeptic-final-1.md CR3) › keeps the toolbar and grid mounted during a Refresh (no full-page unmount)
+  ● DatasetRowGrid keyboard entry (tasks.md 5.1/5.6, skeptic-final-1.md CR1) › re-defaults activeCell to the new first cell when the active row disappears (page change)
+  ● DatasetRowGrid pager consistency after Add row (tasks.md 3.6, skeptic-final-2.md CR-C) › a 3-page append (added row lands on page 3) produces a cursorStack of the right length
+  ● DatasetRowGrid pager consistency after Add row (tasks.md 3.6, skeptic-final-2.md CR-C) › shows "Page 2", a working Prev, and Refresh stays on the last page after an append that lands on page 2
+  ● DatasetRowGrid pager error banner clears on a later success (skeptic-final-4.md) › a failed Next leaves a banner up; a subsequent successful Next clears it
+  ● DatasetRowGrid pager error banner clears on a later success (skeptic-final-4.md) › a failed Prev leaves a banner up; a subsequent successful Prev clears it
+  ● DatasetRowGrid stale-conflict retry/discard (skeptic-final-1.md CR4/CR5) › delete conflict: row still exists -- 'Delete anyway' retries the delete with the fresh updatedAt
+  ● DatasetRowGrid stale-conflict retry/discard (skeptic-final-1.md CR4/CR5) › delete on a concurrently deleted row (404): shows 'already deleted' directly, no re-fetch, and Discard dispatches clearConflict (not popCursorStack)
+  ● DatasetRowGrid stale-conflict retry/discard (skeptic-final-1.md CR4/CR5) › edit conflict: Discard clears the banner without retrying
+  ● DatasetRowGrid stale-conflict retry/discard (skeptic-final-1.md CR4/CR5) › edit conflict: shows current values, Retry re-applies only the edited cell against the fresh row
+  ● DatasetRowGrid stale-conflict retry/discard (skeptic-final-1.md CR4/CR5) › edit on a concurrently deleted row (404): shows 'already deleted', no duplicate banner, phantom row removed
+  ● DesktopPanelGrid commit counts (HEL-1584 D13) › commits once for the initial mount and twice for one drag start/stop (the base values)
+  ● EditSourceSettings (REST) › shows the connector as name (kind) once the list resolves, and the id while it loads or when it is not found
+  ● HEL-1575 C7 -- unmount flush of pending panel updates › flushes on a dashboard switch (keyed remount) before the next grid's auto-save
+  ● InsightPanelBody › a completed pipeline run re-fetches the insight
+  ● InsightPanelBody › refetch from the chrome re-reads the insight
+  ● LiveOutputColumn › does not re-render its view per edit: ten edits inside the quiet window cost one view render (the burst starts, so it reads "updating"), then one for the frame
+  ● OutputControlsEditor › two Outputs with the same column types but different filterability offer different kinds
+  ● PanelCardBody — HEL-1380 mount render count › a cache-miss output panel mount invokes PanelCardBody exactly 2 times (was 3 before the fix)
+  ● PanelCardBody — HEL-579 prop reference stability across an unrelated PanelCard re-render (task 2.8) › frozen=true still short-circuits to render nothing, regardless of the individually-threaded props
+  ● PanelCardBody — HEL-579 prop reference stability across an unrelated PanelCard re-render (task 2.8) › PanelCardBody does not re-render when only unrelated PanelCard state changes (title-edit keystrokes)
+  ● PanelCard — error state retry (HEL-539) › renders an icon-only Retry action that calls refresh() when the fetch has failed
+  ● PanelCard — HEL-584 fullscreen/focus mode (tasks 2.1/2.2/4.1/4.2) › opening fullscreen for an output panel triggers no additional data fetch (design.md Decision 2)
+  ● PanelContent — form kind (HEL-1083) › dispatches a configured form panel to FormRenderer, never MetricRenderer
+  ● PanelDetailModal › ✕ button in edit mode with no changes returns to view mode (does not close)
+  ● PanelDetailModal › ✕ button in edit mode with unsaved changes shows discard warning; confirming returns to view mode
+  ● PanelDetailModal › Cancel with no changes transitions to view mode (not close)
+  ● PanelDetailModal › changing a field in edit mode does not dispatch any API call until Save is clicked
+  ● PanelDetailModal › clicking Edit transitions to edit mode with a unified form — no tab bar present
+  ● PanelDetailModal › close from edit mode with unsaved changes still shows discard warning
+  ● PanelDetailModal › close from view mode is immediate — no discard warning shown
+  ● PanelDetailModal › confirming discard returns to view mode (not close)
+  ● PanelDetailModal › dispatches accumulatePanelUpdate and transitions to view mode on Save without calling the service
+  ● PanelDetailModal › Divider section › does not show divider controls when the panel is output-kind
+  ● PanelDetailModal › Divider section › does not show Divider section for non-divider panels
+  ● PanelDetailModal — error state retry (HEL-539) › renders a labeled Retry action that re-fetches and recovers on success
+  ● PanelDetailModal › Escape key in edit mode with no changes returns to view mode
+  ● PanelDetailModal › Escape key in edit mode with unsaved changes shows discard warning; confirming returns to view mode
+  ● PanelDetailModal › keeps the modal open when 'Keep editing' is clicked
+  ● PanelDetailModal › opens directly in edit mode when initialMode is 'edit'
+  ● PanelDetailModal › opens in view mode by default — Edit button visible, no tab bar
+  ● PanelDetailModal › opens the dialog via showModal on mount
+  ● PanelDetailModal › output panel edit mode shows Output link/Swap output/placements note and no field-mapping control
+  ● PanelDetailModal › pressing E in view mode transitions to edit mode
+  ● PanelDetailModal › pressing E when focus is on an input element inside the modal does not change mode
+  ● PanelDetailModal provenance (HEL-1207) › edit mode: trigger sits beside the existing Output link, which is unchanged
+  ● PanelDetailModal provenance (HEL-1207) › view mode: trigger in the header; Escape closes only the popover, modal stays
+  ● PanelDetailModal › saving with a changed title dispatches the updated title via accumulatePanelUpdate
+  ● PanelDetailModal › shows discard warning when Cancel is clicked with unsaved appearance changes
+  ● PanelDetailModal › shows the panel title in the header
+  ● PanelDetailModal subtype save keeps staged edits (HEL-1828) › shows the new title after the controls save resolves and after the batch flush; sends it exactly once
+  ● PanelDetailModal › title field is pre-filled with the current panel title
+  ● PanelDetailModal › Unsaved changes indicator appears in header after modifying a field in edit mode
+  ● PanelDetailModal › Unsaved changes indicator not shown when no fields are changed in edit mode
+  ● PanelList <-> OnboardingChecklist integration (HEL-554) › dispatches fetchSources/fetchPipelines once the checklist is visible
+  ● phone floating run pills › both pills are disabled while a run is queued
+  ● phone floating run pills › both pills are disabled while a run is running
+  ● PipelineDetailPage desktop spine: header › shows a dry run's preview row count and a failed run's error log
+  ● PipelineDetailPage desktop spine: header › shows the in-session run status queued as a status chip and disables Run and Dry run
+  ● PipelineDetailPage desktop spine: header › shows the in-session run status running as a status chip and disables Run and Dry run
+  ● PipelineDetailPage desktop spine: per-step row counts › prefers the in-session run's counts over the persisted ones
+  ● PipelineDetailPage desktop spine: status strip › shows the live truncation notice, else the persisted one
+  ● PipelineDetailPage dry-run (HEL-197) › Dry run button is disabled when runStatus is queued
+  ● PipelineDetailPage dry-run (HEL-197) › Dry run button is disabled when runStatus is running
+  ● PipelineDetailPage › renders the truncation warning banner with the notice content after a truncated run
+  ● PipelineDetailPage Run button (HEL-196) › Run button is disabled when runStatus is queued
+  ● PipelineDetailPage run success message (HEL-198) › shows 'Preview: N rows' for a successful dry run
+  ● PipelineDetailPage run success message (HEL-198) › shows 'Snapshot replaced: 0 rows' when non-dry run produces no rows
+  ● PipelineDetailPage run success message (HEL-198) › shows 'Snapshot replaced: N rows' for a successful non-dry run
+  ● PipelineDetailPage StatusBadge running and queued states (HEL-199) › header status badge has --queued class when runStatus is queued
+  ● PipelineDetailPage StatusBadge running and queued states (HEL-199) › header status badge has --running class when runStatus is running
+  ● PipelineDetailPage › status indicator shows 'Failed' when runStatus is failed
+  ● PipelineDetailPage › status indicator shows 'Queued' when runStatus is queued
+  ● PipelineDetailPage › status indicator shows 'Running' when runStatus is running
+  ● PipelineDetailPage › status indicator shows 'Snapshot replaced' when runStatus is succeeded (non-dry)
+  ● ProvenanceTrigger (HEL-1207) › loading state: Tab off the only focusable ('Close provenance') keeps the popover open with focus there
+  ● ProvenanceTrigger (HEL-1207) › moves focus in and wraps Tab / Shift+Tab inside the popover
+  ● ProvenanceTrigger (HEL-1207) › ready state: Tab off the last focusable wraps to the first and the popover stays open
+  ● PublicDashboardViewerPage grid layout (HEL-1587) › mounts each panel body once on a phone cold load (never the grid at the 1280px default first)
+  ● PublicDashboardViewerPage — HEL-1191 cross-filter isolation › never narrows client-side and sends only control-scoped ops, even with a cross-filter in Redux
+  ● PublicDashboardViewerPage renders real output-panel content (HEL-1190 D1) › issues no PATCH when an authenticated OWNER session clicks a column sort on the public view
+  ● PublicDashboardViewerPage renders real output-panel content (HEL-1190 D1) › shows a table-kind panel's actual rows, not just its title/kind
+  ● PublicDashboardViewerPage — viewer controls (HEL-1190 D1-D4, task 5.4) › renders the control bar and composes a selection into the public rows request
+  ● SettingsPage › clicking an accent swatch in Appearance applies immediately, without a Save preferences click
+  ● SettingsPage › renders an Appearance section with the accent picker, current color selected
+  ● SettingsPage › renders a Personal access tokens section and fetches tokens on mount
+  ● SettingsPage › renders both the preferences editor and the agent memory list once both fetches succeed
+  ● SettingsPage › shows an error for Agent memory without blanking the other sections
+  ● SettingsPage › shows an error for Personal access tokens without blanking the other sections
+  ● SettingsPage › shows an error for Preferences without blanking the other sections
+  ● SettingsPage › shows a per-section loading indicator while fetches are in flight
+  ● SettingsPage › toggles theme from the Appearance section's theme button
+  ● SourcesPage › add-source modal flag reset on unmount (HEL-554 D4) › does not reopen the modal on a fresh mount after a prior instance unmounted with the flag left true
+  ● SourcesPage › renders a visible error state with Retry on fetch failure, and Retry recovers on success
+  ● StepPalette › shows a retry-capable error state when the catalog fetch fails
+  ● subscribes to one age timer per render of a source card
+  ● the saved walk of usePipelineDraftFrames (HEL-1809) › walks the saved steps again when the saved steps themselves change
+  ● the saved walk of usePipelineDraftFrames (HEL-1809) › walks the saved steps once for a first edit and not again for later draft-only edits
+  ● useOutputMeta(null) — HEL-1380 mount render count › a null-outputId consumer with another mount-time update renders exactly 2 times (was 3)
+  ● usePipelineDetailPage analyze dispatch / render count / run-completion previews (HEL-1478) › T3 render count: open (fetch + seed) plus one config edit renders the host a fixed number of times

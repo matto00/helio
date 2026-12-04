@@ -1,0 +1,7 @@
+# Task 4.1 mock-delegation probe on the first file with a jest.mock (app/App.test.tsx, 11 mocks, header 272), run after its split
+Parts: App.test.tsx, App.navigation.test.tsx, App.phoneSheet.test.tsx, App.shellCreate.test.tsx, App.strictMode.test.tsx (each repeats the 11 delegating `jest.mock(<path>, () => require("./test/AppMockFactories").<name>())` statements, paths byte-identical to base); helpers app/test/AppMockFactories.tsx and app/test/AppFixtures.tsx.
+Probe 1 (interception): removing the delegating jest.mock for outputService from App.test.tsx makes it RED (1 failed): the factory in the helper really is what the code under test receives. All 11 paths: see pin-red-mock-delegation.txt (every path goes red in some part).
+Probe 2 (helper really supplies the value): dashboardServiceMock() changed to return {} -> RED (36 failed).
+Probe 3 (identity): see mock-identity.txt (15/15 identity checks green; fresh jest.fn() handle red).
+Probe 4 (collection): `jest --ci --listTests` at head lists 1084 test files, none under shared/test/, app/test/ or theme/test/. All 32 head test files of the 11 originals (the 11 originals plus 21 new parts) are listed once each; the 13 helper modules are listed 0 times (scratch listtests-head4.txt).
+Guard tolerance of the new folders: name-pins.txt "4.1" section.

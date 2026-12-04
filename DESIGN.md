@@ -1985,9 +1985,9 @@ subjects** and shipped fixed before this re-test (`736a8cbb`, `153f6714`,
 default accent per D9.6b, plus the Yellow/Cyan adversarial presets spot-
 checked): AC2 is SATISFIED on Dashboards+PanelGrid (including the
 always-present `Add dashboard` button, whose `aria-label="Add dashboard"`
-control at `DashboardList.tsx:210` opens an INLINE create form — not a
+control at `DashboardListSections.tsx:45` opens an INLINE create form — not a
 modal — regardless of list population; the _hero_ empty-state CTA at
-`DashboardList.tsx:321` is a separate, narrower affordance only visible when
+`DashboardList.tsx:266` is a separate, narrower affordance only visible when
 the list is empty), Sources, Pipelines, Settings, Connectors (both the
 wide-viewport standalone `Test connection` button, whose own inline
 pending/success/error UI renders in the table row, and the

@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readCssWithImports } from "../../../test/readCssWithImports";
 
@@ -7,7 +6,7 @@ import { readCssWithImports } from "../../../test/readCssWithImports";
 // (--app-text over --app-surface at the declared mix) and pins that BOTH selectors use the token, so they
 // stay one shade. The running-app computed-style measurement is the authoritative evidence.
 const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, "");
-const themeCss = strip(readFileSync(join(__dirname, "../../../theme/theme.css"), "utf8"));
+const themeCss = strip(readCssWithImports(join(__dirname, "../../../theme/theme.css")));
 const panelCss = strip(readCssWithImports(join(__dirname, "PanelContent.css")));
 
 function block(theme: "light" | "dark"): string {

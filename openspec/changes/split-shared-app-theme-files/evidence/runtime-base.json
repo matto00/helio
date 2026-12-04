@@ -1,0 +1,1512 @@
+{
+  "keys": {
+    "ap": [
+      "ACCENT_STRONG_MIX_PERCENT",
+      "ACCENT_TEXT_INLINE_TINT_STRENGTHS",
+      "ACCENT_TEXT_NEUTRAL_SURFACES",
+      "ACCENT_TEXT_TOKEN_TINT_STRENGTHS",
+      "SELECTION_BASE_HEX",
+      "SELECTION_TINT_STRENGTH",
+      "applyAccentTokens",
+      "buildAccentTokens",
+      "buildPanelSurface",
+      "clampTransparency",
+      "dashboardAppearanceEditorFallback",
+      "dashboardGridAppearanceEditorFallback",
+      "defaultChartAppearance",
+      "defaultDashboardAppearance",
+      "defaultPanelAppearance",
+      "deriveAccentStrong",
+      "deriveAccentTextColor",
+      "deriveFocusRingColor",
+      "getColorInputValue",
+      "getContrastRatio",
+      "getDashboardBgContrastRatio",
+      "getPanelAppearanceEditorFallback",
+      "getPanelTextEditorFallback",
+      "panelAppearanceEditorFallback",
+      "panelTextEditorFallback",
+      "parseHexColor",
+      "resolveChartTextColor",
+      "resolveDashboardBackground",
+      "resolveDashboardGridBackground",
+      "resolvePanelSurfaceRgb",
+      "resolvePanelTextColor",
+      "resolveTintedSurface",
+      "toHexColor"
+    ],
+    "al": [
+      "MODULE_STATE_NOT_USER_DATA"
+    ],
+    "dg": [
+      "DataGrid",
+      "FRAME_FILTER_COLLAPSE_THRESHOLD_PX",
+      "GRID_MIN_USABLE_HEIGHT_PX",
+      "VIRTUALIZATION_ROW_THRESHOLD",
+      "computePinnedOffsets",
+      "formatCell"
+    ],
+    "sil": [
+      "SidebarItemList"
+    ],
+    "app": [
+      "App",
+      "AppShell"
+    ],
+    "mns": [
+      "MobileNavSheet"
+    ]
+  },
+  "apConsts": {
+    "ACCENT_STRONG_MIX_PERCENT": {
+      "dark": 22,
+      "light": 24
+    },
+    "ACCENT_TEXT_INLINE_TINT_STRENGTHS": [
+      0.22,
+      0.2
+    ],
+    "ACCENT_TEXT_NEUTRAL_SURFACES": {
+      "dark": [
+        "#0f0e0d",
+        "#1a1816",
+        "#161514",
+        "#232019",
+        "#262320"
+      ],
+      "light": [
+        "#f4f2ed",
+        "#fdfcfa",
+        "#efece6",
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    "ACCENT_TEXT_TOKEN_TINT_STRENGTHS": {
+      "dark": [
+        0.15,
+        0.1
+      ],
+      "light": [
+        0.11,
+        0.08
+      ]
+    },
+    "dashboardAppearanceEditorFallback": "#232019",
+    "dashboardGridAppearanceEditorFallback": "#2a2620",
+    "defaultChartAppearance": {
+      "seriesColors": [
+        "#5470c6",
+        "#91cc75",
+        "#fac858",
+        "#ee6666",
+        "#73c0de",
+        "#3ba272",
+        "#fc8452",
+        "#9a60b4"
+      ],
+      "legend": {
+        "show": true,
+        "position": "top"
+      },
+      "tooltip": {
+        "enabled": true
+      },
+      "axisLabels": {
+        "x": {
+          "show": true,
+          "label": ""
+        },
+        "y": {
+          "show": true,
+          "label": ""
+        }
+      },
+      "chartType": "line"
+    },
+    "defaultDashboardAppearance": {
+      "background": "transparent",
+      "gridBackground": "transparent"
+    },
+    "defaultPanelAppearance": {
+      "background": "transparent",
+      "color": "inherit",
+      "transparency": 0
+    },
+    "panelAppearanceEditorFallback": "#1a1816",
+    "panelTextEditorFallback": "#f2efe9",
+    "SELECTION_BASE_HEX": {
+      "light": "#f4f2ed",
+      "dark": "#0f0e0d"
+    },
+    "SELECTION_TINT_STRENGTH": {
+      "light": 0.26,
+      "dark": 0.3
+    }
+  },
+  "results": {
+    "#ff0000|dark": {
+      "focus": "#ff0000",
+      "text": "#ff6161",
+      "strong": "#ff3838",
+      "tokens": {
+        "--app-accent": "#ff0000",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#ff3838",
+        "--app-focus-ring-color": "#ff0000",
+        "--app-accent-text": "#ff6161",
+        "--app-selection-bg": "#570a09"
+      },
+      "dashBg": "rgba(147, 6, 6, 1)",
+      "gridBg": "rgba(168, 9, 8, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#ff0000",
+      "contrast": 8.063623750836314,
+      "surface": "rgba(81, 18, 17, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 81,
+        "g": 18,
+        "b": 17
+      },
+      "tinted": {
+        "r": 194,
+        "g": 31,
+        "b": 46
+      },
+      "input": "#ff0000",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 255,
+        "g": 0,
+        "b": 0
+      }
+    },
+    "#ff0000|light": {
+      "focus": "#ff0000",
+      "text": "#ab0000",
+      "strong": "#ff3d3d",
+      "tokens": {
+        "--app-accent": "#ff0000",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#ff3d3d",
+        "--app-focus-ring-color": "#ff0000",
+        "--app-accent-text": "#ab0000",
+        "--app-selection-bg": "#f7b3af"
+      },
+      "dashBg": "rgba(250, 109, 107, 1)",
+      "gridBg": "rgba(254, 96, 95, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#ff0000",
+      "contrast": 5.950465880641703,
+      "surface": "rgba(253, 192, 190, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 192,
+        "b": 190
+      },
+      "tinted": {
+        "r": 194,
+        "g": 31,
+        "b": 46
+      },
+      "input": "#ff0000",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 255,
+        "g": 0,
+        "b": 0
+      }
+    },
+    "#00ff00|dark": {
+      "focus": "#009e00",
+      "text": "#00ff00",
+      "strong": "#38ff38",
+      "tokens": {
+        "--app-accent": "#00ff00",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#38ff38",
+        "--app-focus-ring-color": "#009e00",
+        "--app-accent-text": "#00ff00",
+        "--app-selection-bg": "#0b5609"
+      },
+      "dashBg": "rgba(7, 147, 6, 1)",
+      "gridBg": "rgba(10, 167, 8, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#00ff00",
+      "chart": "#00ff00",
+      "contrast": 3.5290558047506013,
+      "surface": "rgba(20, 79, 17, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 20,
+        "g": 79,
+        "b": 17
+      },
+      "tinted": {
+        "r": 15,
+        "g": 209,
+        "b": 46
+      },
+      "input": "#00ff00",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 0,
+        "g": 255,
+        "b": 0
+      }
+    },
+    "#00ff00|light": {
+      "focus": "#009e00",
+      "text": "#007500",
+      "strong": "#3dff3d",
+      "tokens": {
+        "--app-accent": "#00ff00",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#3dff3d",
+        "--app-focus-ring-color": "#009e00",
+        "--app-accent-text": "#007500",
+        "--app-selection-bg": "#b5f5af"
+      },
+      "dashBg": "rgba(110, 249, 107, 1)",
+      "gridBg": "rgba(96, 254, 95, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#00ff00",
+      "contrast": 12.296687599774106,
+      "surface": "rgba(192, 253, 190, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 192,
+        "g": 253,
+        "b": 190
+      },
+      "tinted": {
+        "r": 15,
+        "g": 209,
+        "b": 46
+      },
+      "input": "#00ff00",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 0,
+        "g": 255,
+        "b": 0
+      }
+    },
+    "#0000ff|dark": {
+      "focus": "#000000",
+      "text": "#7a7aff",
+      "strong": "#0000c7",
+      "tokens": {
+        "--app-accent": "#0000ff",
+        "--app-accent-ink": "#fdfcfa",
+        "--app-accent-strong": "#0000c7",
+        "--app-focus-ring-color": "#000000",
+        "--app-accent-text": "#7a7aff",
+        "--app-selection-bg": "#0b0a56"
+      },
+      "dashBg": "rgba(7, 6, 146, 1)",
+      "gridBg": "rgba(10, 9, 166, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#0000ff",
+      "contrast": 12.618491470517142,
+      "surface": "rgba(20, 18, 78, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 20,
+        "g": 18,
+        "b": 78
+      },
+      "tinted": {
+        "r": 15,
+        "g": 31,
+        "b": 224
+      },
+      "input": "#0000ff",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 0,
+        "g": 0,
+        "b": 255
+      }
+    },
+    "#0000ff|light": {
+      "focus": "#000000",
+      "text": "#0000ff",
+      "strong": "#0000c2",
+      "tokens": {
+        "--app-accent": "#0000ff",
+        "--app-accent-ink": "#fdfcfa",
+        "--app-accent-strong": "#0000c2",
+        "--app-focus-ring-color": "#000000",
+        "--app-accent-text": "#0000ff",
+        "--app-selection-bg": "#b5b3f2"
+      },
+      "dashBg": "rgba(110, 109, 247, 1)",
+      "gridBg": "rgba(96, 96, 253, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#0000ff",
+      "chart": "#0000ff",
+      "contrast": 4.140089444040264,
+      "surface": "rgba(192, 192, 251, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 192,
+        "g": 192,
+        "b": 251
+      },
+      "tinted": {
+        "r": 15,
+        "g": 31,
+        "b": 224
+      },
+      "input": "#0000ff",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 0,
+        "g": 0,
+        "b": 255
+      }
+    },
+    "#000000|dark": {
+      "focus": "#000000",
+      "text": "#8a8a8a",
+      "strong": "#000000",
+      "tokens": {
+        "--app-accent": "#000000",
+        "--app-accent-ink": "#fdfcfa",
+        "--app-accent-strong": "#000000",
+        "--app-focus-ring-color": "#000000",
+        "--app-accent-text": "#8a8a8a",
+        "--app-selection-bg": "#0b0a09"
+      },
+      "dashBg": "rgba(7, 6, 6, 1)",
+      "gridBg": "rgba(10, 9, 8, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#000000",
+      "contrast": 17.63365555687644,
+      "surface": "rgba(20, 18, 17, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 20,
+        "g": 18,
+        "b": 17
+      },
+      "tinted": {
+        "r": 15,
+        "g": 31,
+        "b": 46
+      },
+      "input": "#000000",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+      }
+    },
+    "#000000|light": {
+      "focus": "#000000",
+      "text": "#000000",
+      "strong": "#000000",
+      "tokens": {
+        "--app-accent": "#000000",
+        "--app-accent-ink": "#fdfcfa",
+        "--app-accent-strong": "#000000",
+        "--app-focus-ring-color": "#000000",
+        "--app-accent-text": "#000000",
+        "--app-selection-bg": "#b5b3af"
+      },
+      "dashBg": "rgba(110, 109, 107, 1)",
+      "gridBg": "rgba(96, 96, 95, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#000000",
+      "chart": "#000000",
+      "contrast": 3.2386802741423426,
+      "surface": "rgba(192, 192, 190, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 192,
+        "g": 192,
+        "b": 190
+      },
+      "tinted": {
+        "r": 15,
+        "g": 31,
+        "b": 46
+      },
+      "input": "#000000",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+      }
+    },
+    "#ffffff|dark": {
+      "focus": "#878787",
+      "text": "#ffffff",
+      "strong": "#ffffff",
+      "tokens": {
+        "--app-accent": "#ffffff",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#ffffff",
+        "--app-focus-ring-color": "#878787",
+        "--app-accent-text": "#ffffff",
+        "--app-selection-bg": "#575656"
+      },
+      "dashBg": "rgba(147, 147, 146, 1)",
+      "gridBg": "rgba(168, 167, 166, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#ffffff",
+      "chart": "#ffffff",
+      "contrast": 2.6794929867401764,
+      "surface": "rgba(81, 79, 78, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 81,
+        "g": 79,
+        "b": 78
+      },
+      "tinted": {
+        "r": 194,
+        "g": 209,
+        "b": 224
+      },
+      "input": "#ffffff",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 255,
+        "g": 255,
+        "b": 255
+      }
+    },
+    "#ffffff|light": {
+      "focus": "#878787",
+      "text": "#6b6b6b",
+      "strong": "#ffffff",
+      "tokens": {
+        "--app-accent": "#ffffff",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#ffffff",
+        "--app-focus-ring-color": "#878787",
+        "--app-accent-text": "#6b6b6b",
+        "--app-selection-bg": "#f7f5f2"
+      },
+      "dashBg": "rgba(250, 249, 247, 1)",
+      "gridBg": "rgba(254, 254, 253, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#ffffff",
+      "contrast": 15.909882376171389,
+      "surface": "rgba(253, 253, 251, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 253,
+        "b": 251
+      },
+      "tinted": {
+        "r": 194,
+        "g": 209,
+        "b": 224
+      },
+      "input": "#ffffff",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 255,
+        "g": 255,
+        "b": 255
+      }
+    },
+    "#f97316|dark": {
+      "focus": "#db6513",
+      "text": "#fa8737",
+      "strong": "#fa9249",
+      "tokens": {
+        "--app-accent": "#f97316",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#fa9249",
+        "--app-focus-ring-color": "#db6513",
+        "--app-accent-text": "#fa8737",
+        "--app-selection-bg": "#552c10"
+      },
+      "dashBg": "rgba(144, 70, 18, 1)",
+      "gridBg": "rgba(164, 80, 22, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#f97316",
+      "chart": "#f97316",
+      "contrast": 5.959210491489389,
+      "surface": "rgba(80, 46, 22, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 80,
+        "g": 46,
+        "b": 22
+      },
+      "tinted": {
+        "r": 190,
+        "g": 111,
+        "b": 61
+      },
+      "input": "#f97316",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 249,
+        "g": 115,
+        "b": 22
+      }
+    },
+    "#f97316|light": {
+      "focus": "#db6513",
+      "text": "#98460d",
+      "strong": "#fa954e",
+      "tokens": {
+        "--app-accent": "#f97316",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#fa954e",
+        "--app-focus-ring-color": "#db6513",
+        "--app-accent-text": "#98460d",
+        "--app-selection-bg": "#f5d1b5"
+      },
+      "dashBg": "rgba(247, 172, 119, 1)",
+      "gridBg": "rgba(251, 167, 109, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#f97316",
+      "contrast": 8.866214728259274,
+      "surface": "rgba(252, 219, 195, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 252,
+        "g": 219,
+        "b": 195
+      },
+      "tinted": {
+        "r": 190,
+        "g": 111,
+        "b": 61
+      },
+      "input": "#f97316",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 249,
+        "g": 115,
+        "b": 22
+      }
+    },
+    "#ea580c|dark": {
+      "focus": "#ea580c",
+      "text": "#ef834b",
+      "strong": "#ef7d41",
+      "tokens": {
+        "--app-accent": "#ea580c",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#ef7d41",
+        "--app-focus-ring-color": "#ea580c",
+        "--app-accent-text": "#ef834b",
+        "--app-selection-bg": "#51240d"
+      },
+      "dashBg": "rgba(135, 55, 12, 1)",
+      "gridBg": "rgba(155, 63, 15, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#ea580c",
+      "contrast": 7.087121115782423,
+      "surface": "rgba(76, 39, 20, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 76,
+        "g": 39,
+        "b": 20
+      },
+      "tinted": {
+        "r": 179,
+        "g": 92,
+        "b": 54
+      },
+      "input": "#ea580c",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 234,
+        "g": 88,
+        "b": 12
+      }
+    },
+    "#ea580c|light": {
+      "focus": "#ea580c",
+      "text": "#9d3b08",
+      "strong": "#ef8046",
+      "tokens": {
+        "--app-accent": "#ea580c",
+        "--app-accent-ink": "#181511",
+        "--app-accent-strong": "#ef8046",
+        "--app-focus-ring-color": "#ea580c",
+        "--app-accent-text": "#9d3b08",
+        "--app-selection-bg": "#f1cab3"
+      },
+      "dashBg": "rgba(239, 157, 113, 1)",
+      "gridBg": "rgba(241, 150, 102, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#ea580c",
+      "contrast": 7.757490484463744,
+      "surface": "rgba(248, 213, 193, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 248,
+        "g": 213,
+        "b": 193
+      },
+      "tinted": {
+        "r": 179,
+        "g": 92,
+        "b": 54
+      },
+      "input": "#ea580c",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 234,
+        "g": 88,
+        "b": 12
+      }
+    },
+    "#123456|dark": {
+      "focus": "#000000",
+      "text": "#7d8fa2",
+      "strong": "#0e2943",
+      "tokens": {
+        "--app-accent": "#123456",
+        "--app-accent-ink": "#fdfcfa",
+        "--app-accent-strong": "#0e2943",
+        "--app-focus-ring-color": "#000000",
+        "--app-accent-text": "#7d8fa2",
+        "--app-selection-bg": "#101923"
+      },
+      "dashBg": "rgba(17, 35, 53, 1)",
+      "gridBg": "rgba(21, 41, 61, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#123456",
+      "contrast": 13.90842323213099,
+      "surface": "rgba(24, 31, 37, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 24,
+        "g": 31,
+        "b": 37
+      },
+      "tinted": {
+        "r": 28,
+        "g": 67,
+        "b": 106
+      },
+      "input": "#123456",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": {
+        "r": 18,
+        "g": 52,
+        "b": 86
+      }
+    },
+    "#123456|light": {
+      "focus": "#000000",
+      "text": "#123456",
+      "strong": "#0e2841",
+      "tokens": {
+        "--app-accent": "#123456",
+        "--app-accent-ink": "#fdfcfa",
+        "--app-accent-strong": "#0e2841",
+        "--app-focus-ring-color": "#000000",
+        "--app-accent-text": "#123456",
+        "--app-selection-bg": "#b9c1c6"
+      },
+      "dashBg": "rgba(120, 138, 154, 1)",
+      "gridBg": "rgba(107, 128, 148, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#123456",
+      "chart": "#123456",
+      "contrast": 4.7037541658961715,
+      "surface": "rgba(197, 204, 211, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 197,
+        "g": 204,
+        "b": 211
+      },
+      "tinted": {
+        "r": 28,
+        "g": 67,
+        "b": 106
+      },
+      "input": "#123456",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": {
+        "r": 18,
+        "g": 52,
+        "b": 86
+      }
+    },
+    "nope|dark": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(15, 14, 13, 1)",
+      "gridBg": "rgba(25, 23, 21, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "nope",
+      "contrast": 16.804152474726674,
+      "surface": "rgba(26, 24, 22, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 26,
+        "g": 24,
+        "b": 22
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": null
+    },
+    "nope|light": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(244, 242, 237, 1)",
+      "gridBg": "rgba(253, 252, 250, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "nope",
+      "contrast": 14.963017241020319,
+      "surface": "rgba(253, 252, 250, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 252,
+        "b": 250
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": null
+    },
+    "#12345|dark": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(15, 14, 13, 1)",
+      "gridBg": "rgba(25, 23, 21, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#12345",
+      "contrast": 16.804152474726674,
+      "surface": "rgba(26, 24, 22, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 26,
+        "g": 24,
+        "b": 22
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": null
+    },
+    "#12345|light": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(244, 242, 237, 1)",
+      "gridBg": "rgba(253, 252, 250, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#12345",
+      "contrast": 14.963017241020319,
+      "surface": "rgba(253, 252, 250, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 252,
+        "b": 250
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": null
+    },
+    "#GGGGGG|dark": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(15, 14, 13, 1)",
+      "gridBg": "rgba(25, 23, 21, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#GGGGGG",
+      "contrast": 16.804152474726674,
+      "surface": "rgba(26, 24, 22, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 26,
+        "g": 24,
+        "b": 22
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": null
+    },
+    "#GGGGGG|light": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(244, 242, 237, 1)",
+      "gridBg": "rgba(253, 252, 250, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#GGGGGG",
+      "contrast": 14.963017241020319,
+      "surface": "rgba(253, 252, 250, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 252,
+        "b": 250
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": null
+    },
+    "|dark": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(15, 14, 13, 1)",
+      "gridBg": "rgba(25, 23, 21, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "#abcdef",
+      "contrast": 16.804152474726674,
+      "surface": "rgba(26, 24, 22, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 26,
+        "g": 24,
+        "b": 22
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": null
+    },
+    "|light": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(244, 242, 237, 1)",
+      "gridBg": "rgba(253, 252, 250, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "#abcdef",
+      "contrast": 14.963017241020319,
+      "surface": "rgba(253, 252, 250, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 252,
+        "b": 250
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": null
+    },
+    "transparent|dark": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "panelText": "#f2efe9",
+      "panelText2": "#fdfcfa",
+      "chart": "transparent",
+      "contrast": null,
+      "surface": "rgba(26, 24, 22, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 26,
+        "g": 24,
+        "b": 22
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": null
+    },
+    "transparent|light": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "panelText": "#211d19",
+      "panelText2": "#181511",
+      "chart": "transparent",
+      "contrast": null,
+      "surface": "rgba(253, 252, 250, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 252,
+        "b": 250
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": null
+    },
+    "inherit|dark": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(15, 14, 13, 1)",
+      "gridBg": "rgba(25, 23, 21, 1)",
+      "panelText": "#f2efe9",
+      "panelText2": "#f2efe9",
+      "chart": "#abcdef",
+      "contrast": 16.804152474726674,
+      "surface": "rgba(26, 24, 22, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 26,
+        "g": 24,
+        "b": 22
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#1a1816",
+      "fb2": "#f2efe9",
+      "parse": null
+    },
+    "inherit|light": {
+      "focus": null,
+      "text": null,
+      "strong": null,
+      "tokens": {},
+      "dashBg": "rgba(244, 242, 237, 1)",
+      "gridBg": "rgba(253, 252, 250, 1)",
+      "panelText": "#211d19",
+      "panelText2": "#211d19",
+      "chart": "#abcdef",
+      "contrast": 14.963017241020319,
+      "surface": "rgba(253, 252, 250, 0.6599999999999999)",
+      "surfaceRgb": {
+        "r": 253,
+        "g": 252,
+        "b": 250
+      },
+      "tinted": {
+        "r": 51,
+        "g": 102,
+        "b": 153
+      },
+      "input": "#010203",
+      "fb1": "#fdfcfa",
+      "fb2": "#211d19",
+      "parse": null
+    }
+  },
+  "rgb": {
+    "hex": "#010203",
+    "c": 21,
+    "t": [
+      0,
+      0,
+      0.5,
+      1
+    ]
+  },
+  "applied": {
+    "#f97316|dark": "--app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;",
+    "#f97316|light": "--app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa954e; --app-focus-ring-color: #db6513; --app-accent-text: #98460d; --app-selection-bg: #f5d1b5;",
+    "#123456|dark": "--app-accent: #123456; --app-accent-ink: #fdfcfa; --app-accent-strong: #0e2943; --app-focus-ring-color: #000000; --app-accent-text: #7d8fa2; --app-selection-bg: #101923;",
+    "#123456|light": "--app-accent: #123456; --app-accent-ink: #fdfcfa; --app-accent-strong: #0e2841; --app-focus-ring-color: #000000; --app-accent-text: #123456; --app-selection-bg: #b9c1c6;",
+    "nope|dark": "",
+    "nope|light": ""
+  },
+  "allowlist": [
+    {
+      "id": "app/dashboardMeta/DashboardMetaRow.tsx#NO_PANELS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "app/dashboardMeta/DashboardRefreshLine.tsx#NO_PANELS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "app/shell/contextListLayout.ts#pendingFocus",
+      "reason": "One-shot focus target for the context list (a DOM focus hint); holds no user data."
+    },
+    {
+      "id": "features/ask/ui/AskAnswerCard.tsx#NO_PANELS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/dashboards/state/dashboardFoldersSlice.ts#previousFilings",
+      "reason": "Per-request bookkeeping for a folder move, emptied by the slice's own settle and by the root reducer reset; holds only ids between a move's pending and settle."
+    },
+    {
+      "id": "features/dashboards/tabs/warm/clearWarmHook.ts#hook",
+      "reason": "Function pointer registered by the warm cache; holds no user data."
+    },
+    {
+      "id": "features/dashboards/ui/DashboardChipRow.tsx#sessionOrder",
+      "reason": "User-keyed by design: the stored order carries its userId and is ignored for any other user."
+    },
+    {
+      "id": "features/dashboards/ui/ProposalReview.tsx#DATA_PANEL_TYPES",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/panels/history/metricComparisonStore.ts#listeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "features/panels/history/outputHistoryCache.ts#listeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "features/panels/hooks/useCrossFilterServerOps.ts#NO_CONTROLS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/panels/insight/insightChromeStore.ts#listeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "features/panels/provenance/provenanceCache.ts#invalidationListeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "features/panels/provenance/provenanceCache.ts#listeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "features/panels/services/pipelineRunFanout.ts#TERMINAL_STATUSES",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/panels/services/pipelineRunFanout.ts#entries",
+      "reason": "Live SSE subscriptions ref-counted by mounted cards and closed on unmount; holds connections, not cached data."
+    },
+    {
+      "id": "features/panels/state/filterCapabilitiesStore.ts#listeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "features/panels/state/formUploadConfig.ts#ALLOWED_EXTENSIONS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/panels/state/outputFreshness.ts#resetHooks",
+      "reason": "Function pointers of the freshness subscribers; holds no user data."
+    },
+    {
+      "id": "features/panels/state/panelStatusStore.ts#visibilityHooked",
+      "reason": "Flag for a document visibility listener; holds no user data."
+    },
+    {
+      "id": "features/panels/state/restoreMarkers.ts#serial",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "features/panels/ui/PanelCardBody.tsx#EMPTY_CONTROLS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/panels/ui/PanelFullscreenOverlay.tsx#EMPTY_CONTROLS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/panels/ui/detailModal/usePanelDetailData.ts#EMPTY_CONTROLS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/panels/ui/editors/useFormEditorState.ts#nextRowIdCounter",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "features/panels/ui/renderers/chartPanelModule.ts#pending",
+      "reason": "Promise of the lazily loaded chart code chunk; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/evaluatePipeline.ts#LIST_PRODUCERS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/expression/compile.ts#cache",
+      "reason": "Memo of parsed expressions keyed by expression text; holds no row data."
+    },
+    {
+      "id": "features/pipelines/evaluator/expression/interpreter.ts#TEXT_ARG_FUNCTIONS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/expression/parser.ts#KEYWORDS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/javaRegexClass.ts#ESCAPED_META",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/javaRegexClass.ts#SIMPLE_ESCAPES",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/javaRegex.ts#cache",
+      "reason": "Memo of translated regular expressions keyed by pattern text; holds no row data."
+    },
+    {
+      "id": "features/pipelines/evaluator/regexInputCost.ts#bmpTables",
+      "reason": "Memo of character-class membership tables keyed by compiled pattern ranges; holds no row data."
+    },
+    {
+      "id": "features/pipelines/evaluator/scalaGroup.ts#f32",
+      "reason": "Scratch buffer for number bit-casting; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/scalaGroup.ts#f64",
+      "reason": "Scratch buffer for number bit-casting; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/scalaGroup.ts#i32of32",
+      "reason": "Scratch buffer for number bit-casting; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/scalaGroup.ts#u32of64",
+      "reason": "Scratch buffer for number bit-casting; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/steps/exactSum.ts#bits",
+      "reason": "Scratch buffer for number bit-casting; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/steps/exactSum.ts#f64",
+      "reason": "Scratch buffer for number bit-casting; holds no user data."
+    },
+    {
+      "id": "features/pipelines/evaluator/steps/window.ts#FIELD_REQUIRED",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/hooks/usePipelineAnalyzeLookups.ts#EMPTY_ANALYZE_COLUMNS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/hooks/usePipelineAnalyzeLookups.ts#EMPTY_ANALYZE_SCHEMA",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/hooks/usePipelineAnalyzeLookups.ts#EMPTY_ANALYZE_WARNINGS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/hooks/usePipelineDetailPage.ts#EMPTY_ROOTS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/hooks/usePipelineDraftFrames.ts#NO_SOURCES",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/hooks/usePipelineRunEvents.ts#TERMINAL_STATUSES",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/hooks/useRunHistory.ts#NO_RUNS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/hooks/useRunHistory.ts#openTokenCounter",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "features/pipelines/hooks/useSavedOutputRows.ts#listeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "features/pipelines/services/draftPreviewCaps.ts#encoder",
+      "reason": "Stateless TextEncoder used to measure request size; holds no user data."
+    },
+    {
+      "id": "features/pipelines/services/draftPreviewTestSupport.ts#encoder",
+      "reason": "Stateless TextEncoder in test support code; holds no user data."
+    },
+    {
+      "id": "features/pipelines/state/draftEvaluation.ts#columnTypeCache",
+      "reason": "WeakMap memo keyed by frame object identity; unreachable once the reset slice state drops the frames."
+    },
+    {
+      "id": "features/pipelines/state/draftPreviewRequest.ts#encoded",
+      "reason": "WeakMap memo keyed by frame object identity; unreachable once the reset slice state drops the frames."
+    },
+    {
+      "id": "features/pipelines/state/draftPreviewRequest.ts#frameIds",
+      "reason": "WeakMap memo keyed by frame object identity; unreachable once the reset slice state drops the frames."
+    },
+    {
+      "id": "features/pipelines/state/draftPreviewRequest.ts#nextFrameId",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "features/pipelines/state/outputsSlice.ts#EMPTY_OUTPUTS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/state/stepNarrowing.ts#AI_STEP_KINDS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/state/stepNarrowing.ts#stepCounter",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "features/pipelines/ui/StepCardFocused.tsx#EMPTY_ALL_STEPS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/ui/StepOpEditor.tsx#EMPTY_ALL_STEPS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/ui/outputEditor/useOutputKindState.ts#NO_IDS",
+      "reason": "Shared empty-array constant for referential stability; never mutated and holds no data."
+    },
+    {
+      "id": "features/pipelines/ui/stepConfigs/AggregateConfig.tsx#NUMERIC_TYPES",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/ui/stepConfigs/FilterConfig.tsx#NUMERIC_TYPES",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/pipelines/ui/stepConfigs/FilterConfig.tsx#UNARY_OPERATORS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/proposals/ui/CombinedProposalReview.tsx#DATA_PANEL_TYPES",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/settings/ui/PreferencesEditor.tsx#rowIdCounter",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "features/sources/hooks/useRestSourceForm.ts#BODIED_METHODS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "features/sources/state/sourceSamplesSlice.ts#decoded",
+      "reason": "WeakMap memo keyed by frame object identity; unreachable once the reset slice state drops the frames."
+    },
+    {
+      "id": "features/sources/ui/FieldDeclarationTable.tsx#nextRowId",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "features/sources/utils/csvSourceCreate.ts#csvLimitsPromise",
+      "reason": "The backend's CSV caps (server configuration, not tier- or user-dependent)."
+    },
+    {
+      "id": "features/telemetry/firstDashboardFlag.ts#pending",
+      "reason": "User-keyed by design: a set of user ids with an undelivered first-dashboard event."
+    },
+    {
+      "id": "features/telemetry/track.ts#currentUserId",
+      "reason": "User-keyed by design: queued events carry their userId and flush drops other users' events, so clearing would lose undelivered events."
+    },
+    {
+      "id": "features/telemetry/track.ts#flushTimer",
+      "reason": "User-keyed by design: queued events carry their userId and flush drops other users' events, so clearing would lose undelivered events."
+    },
+    {
+      "id": "features/telemetry/track.ts#flushing",
+      "reason": "User-keyed by design: queued events carry their userId and flush drops other users' events, so clearing would lose undelivered events."
+    },
+    {
+      "id": "features/telemetry/track.ts#listenersInstalled",
+      "reason": "User-keyed by design: queued events carry their userId and flush drops other users' events, so clearing would lose undelivered events."
+    },
+    {
+      "id": "features/telemetry/track.ts#queue",
+      "reason": "User-keyed by design: queued events carry their userId and flush drops other users' events, so clearing would lose undelivered events."
+    },
+    {
+      "id": "features/telemetry/track.ts#rejectionLogged",
+      "reason": "User-keyed by design: queued events carry their userId and flush drops other users' events, so clearing would lose undelivered events."
+    },
+    {
+      "id": "features/telemetry/track.ts#warned",
+      "reason": "User-keyed by design: queued events carry their userId and flush drops other users' events, so clearing would lose undelivered events."
+    },
+    {
+      "id": "features/toasts/state/toastsSlice.ts#nextId",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "hooks/useNow.ts#tickers",
+      "reason": "Shared interval tickers keyed by period; hold timers, not user data."
+    },
+    {
+      "id": "shared/chrome/rowDeleteFocus.ts#mode",
+      "reason": "Focus bookkeeping for the row-delete gesture (DOM nodes and timers); holds no user data."
+    },
+    {
+      "id": "shared/chrome/rowDeleteFocus.ts#mounted",
+      "reason": "Focus bookkeeping for the row-delete gesture (DOM nodes and timers); holds no user data."
+    },
+    {
+      "id": "shared/chrome/rowDeleteFocus.ts#pin",
+      "reason": "Focus bookkeeping for the row-delete gesture (DOM nodes and timers); holds no user data."
+    },
+    {
+      "id": "shared/chrome/rowDeleteFocus.ts#pinFrame",
+      "reason": "Focus bookkeeping for the row-delete gesture (DOM nodes and timers); holds no user data."
+    },
+    {
+      "id": "shared/chrome/rowDeleteFocus.ts#timer",
+      "reason": "Focus bookkeeping for the row-delete gesture (DOM nodes and timers); holds no user data."
+    },
+    {
+      "id": "shared/chrome/shortcuts.ts#TEXT_ENTRY_TAGS",
+      "reason": "Constant lookup table, never mutated after load; holds no user data."
+    },
+    {
+      "id": "shared/chrome/useShortcut.ts#listenerAttached",
+      "reason": "Flag for the one document keydown listener; holds no user data."
+    },
+    {
+      "id": "shared/chrome/useShortcut.ts#registry",
+      "reason": "Keyboard shortcut registrations owned by mounted components; holds handlers, not user data."
+    },
+    {
+      "id": "shared/motion/useFirstMountForToken.ts#seen",
+      "reason": "Entrance-animation gate keyed by opaque scope and token strings; at worst it skips one animation."
+    },
+    {
+      "id": "shared/session/sessionEpoch.ts#epoch",
+      "reason": "Monotonic id or epoch counter; holds no user data."
+    },
+    {
+      "id": "shared/session/sessionReset.ts#declared",
+      "reason": "The coverage declarations themselves: file and identifier names, no user data."
+    },
+    {
+      "id": "shared/session/sessionReset.ts#hooks",
+      "reason": "The registry itself: function pointers, no user data."
+    },
+    {
+      "id": "shared/ui/Toast.tsx#toastLife",
+      "reason": "Display timers of mounted toasts; the toast data lives in the slice, which the root reducer resets."
+    },
+    {
+      "id": "shared/ui/modalDialogRegistry.ts#listeners",
+      "reason": "Subscriber set kept across sign-out on purpose (design D3): a mounted consumer must still receive the next user's loads."
+    },
+    {
+      "id": "shared/ui/modalDialogRegistry.ts#open",
+      "reason": "Open modal dialog elements owned by mounted components; holds DOM nodes, not user data."
+    },
+    {
+      "id": "shared/ui/modalDialogRegistry.ts#top",
+      "reason": "The top open modal dialog element; holds a DOM node, not user data."
+    },
+    {
+      "id": "shared/ui/panelFit.ts#safeAreaProbe",
+      "reason": "A hidden DOM element used to measure the safe area; holds no user data."
+    }
+  ],
+  "dgConsts": {
+    "f": 247.5,
+    "g": 79.5,
+    "v": 150,
+    "fc": [
+      "—",
+      "—",
+      "x",
+      "3",
+      "{\"a\":1}",
+      "[1,2]",
+      "true"
+    ],
+    "po": [
+      {
+        "a": 0,
+        "b": 33,
+        "c": 132,
+        "d": 202
+      },
+      {}
+    ]
+  }
+}

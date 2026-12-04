@@ -6,6 +6,7 @@ import {
   findMediaBlock,
   findRuleBody,
 } from "../../../shared/ui/tapTargetTestUtils";
+import { readCssWithImports } from "../../../test/readCssWithImports";
 
 // HEL-1665 guard. jsdom lays nothing out, so the rendered-geometry proof is the `e2e/hel1665-home-phone-stability-*.spec.ts` parts (HEL-1778 split);
 // this pins the stylesheet shapes that proof depends on, so a revert fails here first (and fast).
@@ -80,7 +81,7 @@ describe("HomePage.css — load stability (HEL-1665)", () => {
   });
 
   it("sets the per-style measure and the Sans-only nowrap switch as theme.css tokens (HEL-1737)", () => {
-    const theme = fs.readFileSync(path.join(__dirname, "../../../theme/theme.css"), "utf-8");
+    const theme = readCssWithImports(path.join(__dirname, "../../../theme/theme.css"));
     expect(theme).toMatch(
       /:root \{[^}]*--home-sentence-measure:\s*25em\s*;[^}]*--home-ghost-white-space:\s*nowrap\s*;/,
     );

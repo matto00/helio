@@ -1,0 +1,37 @@
+D6(a) jest title inventory compare. Base = 8774fe15e (jest-titles-base.txt, 1062 suites), head = d6e5b286a (fresh full run
+`npx jest --ci --json --maxWorkers=3`, nice -n 19, exit 0).
+
+Declared additions/removals (declared before the head run: design D3 reducedMotionScopeGuard + D6e4iii):
+  +4  MobileNavSheet under StrictMode (HEL-787 interlock) > {4 titles}   (new committed StrictMode guard test)
+  -1/+2 reducedMotionScopeGuard: theme.css -> theme.appearance.css + theme.base.css (theme.css is now import-only)
+
+Head totals: suites=1084 tests=11350 passed=11350 failed=0 snapshots 20 passed.
+Base totals: suites=1062 tests=11345 passed=11345 failed=0 snapshots 20 passed.
+head count >= base count: yes (+5 = +4 strictMode, +2 -1 reducedMotion).
+
+Per ORIGINAL file (via split-map.txt), ancestorTitles > title | status multisets:
+EQUAL frontend/src/app/App.test.tsx base=36 head=36
+EQUAL frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx base=44 head=44
+EQUAL frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx base=28 head=28
+EQUAL frontend/src/shared/chrome/MobileNavSheet.test.tsx base=28 head=28
+EQUAL frontend/src/shared/chrome/SidebarItemList.test.tsx base=23 head=23
+EQUAL frontend/src/shared/ui/DataGrid.test.tsx base=121 head=121
+EQUAL frontend/src/shared/ui/Modal.test.tsx base=27 head=27
+EQUAL frontend/src/theme/appearance.test.ts base=46 head=46
+EQUAL frontend/src/theme/elevationTokenGuard.css.test.ts base=5 head=5
+EQUAL frontend/src/theme/focusRingTokenGuard.css.test.ts base=19 head=19
+DIFF  frontend/src/theme/reducedMotionScopeGuard.css.test.ts base=11 head=12   (declared)
+EQUAL frontend/src/theme/tokenContrastGuard.css.test.ts base=11 head=11
+NEW   frontend/src/shared/chrome/MobileNavSheet.strictMode.test.tsx head=4        (declared)
+
+Global multiset difference (head minus base), complete:
++1  MobileNavSheet under StrictMode (HEL-787 interlock) > closes once after a create click and does not re-close a reopened session | passed
++1  MobileNavSheet under StrictMode (HEL-787 interlock) > dismisses on an upward drag past the threshold and not before it | passed
++1  MobileNavSheet under StrictMode (HEL-787 interlock) > focuses the active item on open and returns focus to the opener on close | passed
++1  MobileNavSheet under StrictMode (HEL-787 interlock) > wraps Tab from the last focusable element to the first and Shift+Tab back | passed
++1  reduced-motion scope guard (HEL-1572 D5) > theme/theme.appearance.css scopes every reduced-motion selector and has an Off twin | passed
++1  reduced-motion scope guard (HEL-1572 D5) > theme/theme.base.css scopes every reduced-motion selector and has an Off twin | passed
+-1  reduced-motion scope guard (HEL-1572 D5) > theme/theme.css scopes every reduced-motion selector and has an Off twin | passed
+base total 11345 head total 11350
+
+Result: nothing outside the declared set differs.

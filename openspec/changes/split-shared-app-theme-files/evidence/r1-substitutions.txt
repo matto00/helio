@@ -1,0 +1,15 @@
+# R1 substitutions in the three still-unsplit C8 test files (stylesheet commit; counted per C8)
+# produced by: git diff -U0 -- <file> | grep -E "^[-+][^-+]"   (run at the stylesheet commit, before any test split)
+
+shared/ui/DataGrid.test.tsx  : 8 read sites readFileSync(join(__dirname, "DataGrid.css"), "utf8") -> readCssWithImports(join(__dirname, "DataGrid.css"))
+                               + import line: `import { readFileSync } from "fs";` removed (no other use in the file; 9 occurrences before = 1 import + 8 sites)
+                               + import line added: `import { readCssWithImports } from "../../test/readCssWithImports";`
+theme/focusRingTokenGuard.css.test.ts : 3 read sites (:64, :72, :840) readFileSync(THEME_CSS_PATH,"utf-8") -> readCssWithImports(THEME_CSS_PATH)
+                               + import line added (`fs` stays: the surface walk still uses fs.readdirSync/readFileSync)
+                               + ONE exception-pin re-point (not a substitution; D3 "exception pins follow their rule to the part"):
+                                 OUTLINE_EXCEPTIONS file "app/App.css" -> "app/App.shell.css" (the skip-link `outline: 2px solid var(--app-text);` lives in App.shell.css). Red proof below.
+theme/tokenContrastGuard.css.test.ts : 1 read site (:161) readFileSync(THEME_CSS_PATH,"utf-8") -> readCssWithImports(THEME_CSS_PATH)
+                               + import line: `import fs from "fs";` removed (no other use), readCssWithImports import added
+
+Total counted substitutions: 8 + 3 + 1 = 12 (no site sits in a shared wrapper). No other body change in these three files.
+D6(b) for these three files therefore runs against the stylesheet commit, not 8774fe15e.

@@ -1,0 +1,54 @@
+Task 3.2 / 3.3 completion evidence (D3 / D6f). All runs in a scratch `git worktree add --detach` checkout of head d6e5b286a
+(node_modules symlinked to the lane's), mutated, run, reverted with `git checkout -- src`; the checkout is removed afterwards.
+Together with css-split-proof.txt (earlier red proofs: panelGridConfig, appearanceTokens, focusRingTokenGuard, DataGrid.test
+static source, check-tokens, accent-tint exclusion, elevation/outline exception pins) this closes the R1 inventory.
+
+## 1. R1 red proof, remaining readers
+Mutation = empty every moved part of the stylesheet family the reader repoints to (theme: theme.{appearance,base,colors,faces,
+root,utilities}.css; app: App.{layout,mobile,shell}.css), run the reader's test. The import-only entries (theme.css/App.css/
+DataGrid.css hold 0 rules: `grep -c '{'` = 0 each) are untouched, so a pre-repoint reader would read only `@import` lines;
+a repointed reader goes red because it follows the imports to the (now empty) parts.
+  theme parts emptied:
+    theme/theme.css.test.ts                      FAIL (suite fails at load, 0 tests ran)
+    theme/appearance.paletteSync.test.ts         FAIL  Tests: 2 failed, 2 total
+    theme/panelReadableTones.css.test.ts         FAIL (suite fails at load, 0 tests ran)
+    theme/themeParityGuard.css.test.ts           FAIL  Tests: 3 failed, 4 passed, 7 total
+    theme/tokenContrastGuard.css.test.ts + .crossIntent.test.ts  FAIL  Tests: 7 failed, 4 passed, 11 total
+    features/home/ui/HomePage.css.test.ts        FAIL  Tests: 1 failed, 10 passed, 11 total   (app parts emptied: 11 passed: reads theme)
+    features/dashboards/tabs/ui/DashboardTabBar.css.test.ts  FAIL  1 failed, 4 passed         (app parts emptied: 5 passed: reads theme)
+    features/panels/ui/PanelContent.metricSecondaryText.css.test.ts  FAIL  2 failed, 2 passed (app parts emptied: 4 passed: reads theme)
+  app parts emptied:
+    app/App.css.test.ts                          FAIL (suite fails at load, 0 tests ran)
+    app/shell/shell.css.test.ts                  FAIL  Tests: 2 failed, 6 passed, 8 total (the 6 passing read unsplit shell sheets, no-op)
+Remaining readers shown red earlier: panelGridConfig, appearanceTokens, focusRingTokenGuard, DataGrid.test (css-split-proof.txt),
+accentTextSourceSyncGuard (4 reads; css-split-proof.txt and below).
+
+## 2. Path-keyed exclusion, accentTextSourceSyncGuard (re-pinned `isThemeStylesheet`), re-run both arms
+  planted `.zz-planted { background: color-mix(in srgb, var(--app-accent) 37%, transparent); }` in theme.utilities.css
+  head exclusion (entry + every theme.* part):   Tests: 9 passed, 9 total (the tint in a theme part is ignored, as at base)
+  exclusion reverted to `full !== THEME_CSS_PATH` (pre-re-pin, entry only), same planted tint:
+    FAIL 3 of 9: "every inline accent tint a stylesheet paints is scored", "the guard's tint scan is not vacuous",
+    "clears 4.5:1 against the SOURCE-PARSED D2 set"  -> without the re-pin every theme part would silently enter the walk.
+
+## 3. Parser parity (D3 proof 2; scratch cssprobe5/cssparity.test.ts, base files from `git show 8774fe15e:<path>`)
+Multiset of `extractRules` (focusRingTokenGuard's regex, copied locally: the module exports no function) and of
+`parseRules` ancestors|selectors (test/cssHoverGating.ts) over `readCssWithImports(entry)` at head equals the base file's:
+  theme.css     extractRules=30 parseRules=30   EQUAL
+  App.css       extractRules=57 parseRules=57   EQUAL
+  DataGrid.css  extractRules=61 parseRules=61   EQUAL
+  each entry alone yields 0 rules in both parsers (a guard must follow the imports)
+  RED arm: scratch entry `@import "./a.css";` followed by `.spine-row:hover .x { color: red; }` -> parseRules selectors=[]
+  and extractRules=[] (the rule after an @import line is hidden), so an "imports then rule" entry would be caught.
+  7 tests passed.
+
+## 4. Guard partition (D3), before/after
+  - sharedHoverGating.css.test.ts walks `shared/` (readdirSync): scanned `shared/ui/DataGrid.css` at base; at head it scans
+    DataGrid.css (entry, no rules) + DataGrid.frame.css + DataGrid.cells.css + DataGrid.chrome.css automatically. Rules scanned: same
+    multiset (parser parity above). No explicit file list to extend.
+  - featureHoverGating.css.test.ts walks `features/`; test/cssHoverGating.ts explicit lists contain none of App/DataGrid/theme
+    (grep): theme.css and App.css were scanned by no hover guard at base and still are not.
+  - tokenAuditSweep SWEPT_FILES/SPACING_BASELINE: none of the three paths (grep): no re-pin.
+  - Walk guards (elevation, focusRing surface walk, motionToken, reducedMotionScope, accentTextClosure, themeParity ...) pick the
+    parts up automatically; their per-file exception pins and the reducedMotionScopeGuard title change are in css-split-proof.txt
+    and jest-titles-compare.txt (declared).
+  - name-pins-classified.txt: every name-pins.txt hit labelled R1 / R2 / R3 / path-keyed / jest.mock / other-by-name.

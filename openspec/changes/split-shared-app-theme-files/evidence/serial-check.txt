@@ -1,0 +1,54 @@
+# D4 shared-state / leakage / header classification and per-part omissions for the 11 test files (task 4)
+# Tool: scratch split-gen3d.cjs (AST), parity3d.cjs lists omissions. Every part ran green in isolation, so no cross-describe leakage was found in any file listed here.
+
+## Deviation (accepted by the orchestrator): __dirname / __filename declarations stay in each part, verbatim
+A helper under <area>/test/ would resolve __dirname to <area>/test/, so a declaration that reads __dirname/__filename (and the functions that reach it) cannot move. They stay in every part that needs them, in base order:
+- focusRingTokenGuard.css.test.ts: THEME_CSS_PATH, scanOutlines, collectAllDeclarations, readAllSurfaces, readStaticFocusRingColor (+ the describe-scoped SRC_ROOT at :297 and :599, in place).
+- tokenContrastGuard.css.test.ts: THEME_CSS_PATH, readThemeCss.
+- elevationTokenGuard.css.test.ts: SRC_ROOT, scanAll.
+D4 data-table exception used (guard test, header too large to fit beside its tests): elevationTokenGuard.css.test.ts moves BOX_SHADOW_EXCEPTIONS, BORDER_RADIUS_EXCEPTIONS and the Pin type, each used by that single part, to theme/test/elevationTokenGuardCssFixtures.ts. The usedShadowPinCounts/usedRadiusPinCounts Maps (mutated by tests) stay in the part.
+
+## Batch 1: theme guards
+Per-file parts (lines after Prettier; helper lines):
+- focusRingTokenGuard.css.test.ts (864): parts 214 / focusRingToken 130 / borderBoxShadow 118 / mutationArms 198; helper focusRingTokenGuardCssFixtures.ts 262. Part 1 keeps describes 1 and 4.
+- appearance.test.ts (407): parts 234 / accentText 146; helper appearanceFixtures.ts 28.
+- tokenContrastGuard.css.test.ts (415): parts 192 / crossIntent 144; helper tokenContrastGuardCssFixtures.ts 138.
+- elevationTokenGuard.css.test.ts (467): single part 244 (one describe; shared pin-count state); helper elevationTokenGuardCssFixtures.ts 227.
+No jest.mock in these four files (nothing delegated); no file is in NETWORK_ALLOWLIST.
+Omissions (declaration otherwise repeated, omitted from the part because no hook/jest/bare call and no test there reaches it), per part and scope:
+theme/focusRingTokenGuard.css.test.ts [file]: OutlinePin, OUTLINE_EXCEPTIONS, OUTLINE_DECL_RE, isAllowedOutline, allCssFilesUnder, normalizeDecl, scanOutlines, INDICATOR_PROPERTIES, Declaration, BorderPin, BORDER_INDICATOR_PINS, splitSelectorList, isFocusRule, isFocusVisibleRule, selectorBase, extractRules, parseDeclarations, collectAllDeclarations, declarationIsBareAccent, declarationIsConformingRing, groupDeclaresOutlineNone, BorderGroupFailure, checkBorderIndicatorGuard
+theme/focusRingTokenGuard.css.focusRingToken.test.ts [file]: THEME_CSS_PATH, FOCUS_RING_TARGET, extractThemeBlock, extractLiteralSurfaces, readAllSurfaces, readStaticFocusRingColor, hexToRgb, relativeLuminance, contrastRatio, minContrastAgainstAllSurfaces, INDICATOR_PROPERTIES, Declaration, BorderPin, BORDER_INDICATOR_PINS, splitSelectorList, isFocusRule, isFocusVisibleRule, selectorBase, extractRules, parseDeclarations, collectAllDeclarations, declarationIsBareAccent, declarationIsConformingRing, groupDeclaresOutlineNone, BorderGroupFailure, checkBorderIndicatorGuard
+theme/focusRingTokenGuard.css.borderBoxShadow.test.ts [file]: THEME_CSS_PATH, FOCUS_RING_TARGET, extractThemeBlock, extractLiteralSurfaces, readAllSurfaces, readStaticFocusRingColor, hexToRgb, relativeLuminance, contrastRatio, minContrastAgainstAllSurfaces, OutlinePin, OUTLINE_EXCEPTIONS, OUTLINE_DECL_RE, isAllowedOutline, normalizeDecl, scanOutlines, INDICATOR_PROPERTIES, BorderPin, isFocusRule, isFocusVisibleRule, declarationIsBareAccent, declarationIsConformingRing, BorderGroupFailure
+theme/focusRingTokenGuard.css.mutationArms.test.ts [file]: THEME_CSS_PATH, FOCUS_RING_TARGET, extractThemeBlock, extractLiteralSurfaces, readAllSurfaces, readStaticFocusRingColor, hexToRgb, relativeLuminance, contrastRatio, minContrastAgainstAllSurfaces, OutlinePin, OUTLINE_EXCEPTIONS, OUTLINE_DECL_RE, isAllowedOutline, allCssFilesUnder, normalizeDecl, scanOutlines, BorderPin, BORDER_INDICATOR_PINS, isFocusRule, isFocusVisibleRule, declarationIsConformingRing, groupDeclaresOutlineNone, BorderGroupFailure
+theme/focusRingTokenGuard.css.mutationArms.test.ts [describe "border/box-shadow focus-indicator guard (HEL-1050)"]: SRC_ROOT, files
+theme/appearance.test.ts [file]: relativeLuminance, ALL_SURFACES
+theme/appearance.accentText.test.ts [file]: ACCENT_TEXT_NEUTRALS, ACCENT_TEXT_TOKEN_TINTS, ACCENT_TEXT_INLINE_TINTS, blendHex, d2Backgrounds
+theme/tokenContrastGuard.css.test.ts [file]: INK_TARGET, ThemeName, extractThemeBlock, RgbColor, relativeLuminance, parseHexDecl, parseTintMix
+theme/tokenContrastGuard.css.crossIntent.test.ts [file]: TEXT_TARGET, ThemeName, extractThemeBlock, RgbColor, relativeLuminance, compositeMix, FOREGROUND_NAMES, parseHexDecl, parseTintMix, Failure, assertedMatrix, checkMatrix
+(Note: the names above are the omissions the parity script reports; in several parts they appear because the part imports the same name from the helper instead.)
+## Batch 2: shared
+Per-file parts (lines after Prettier; helper lines). No jest.mock in these four files; none is in NETWORK_ALLOWLIST. Every part green in isolation, so no cross-describe leakage.
+- DataGrid.test.tsx (2078, base 9c5736bc0): 7 parts, 302-330 lines each (test 320, scrollShadow, filterRow, filterAutoCollapse 330, viewportWidth 324, pinning 324, virtualization 302); no helper (the only header declaration, stubColumnWidth, calls jest.spyOn, so it is repeated in the parts that use it). The 8 readCssWithImports(join(__dirname, "DataGrid.css")) sites stay in place in their describes. Describes re-opened across a cut (header byte-identical): "DataGrid — height-based filter auto-collapse" (tests in filterRow and filterAutoCollapse), "DataGrid — pin toggle affordance" (viewportWidth and pinning) and "DataGrid — row virtualization (HEL-458)" (pinning and virtualization).
+- MobileNavSheet.test.tsx (532): parts 303 / createAction 339; helper shared/test/MobileNavSheetFixtures.tsx 18 (items, emptyState, HarnessPhase). The describe "MobileNavSheet" is re-opened in both parts; makeCreateAction, renderSheet, renderPendingCapableHarness (jest.fn inside) repeat in the parts that use them.
+- SidebarItemList.test.tsx (446): parts 234 / emptyCta 210; helper SidebarItemListFixtures.tsx 4 (items).
+- Modal.test.tsx (428): parts 266 / focus 164; helper ModalFixtures.tsx 16 (DIALOG_FOCUSABLE_SELECTOR). The "Modal" describe is re-opened in both.
+Omissions per part and scope (unreferenced in the part):
+shared/ui/DataGrid.{scrollShadow,filterRow,filterAutoCollapse,viewportWidth,pinning,virtualization}.test.tsx [file]: stubColumnWidth
+shared/ui/DataGrid.virtualization.test.tsx [describe "DataGrid — row virtualization (HEL-458)"]: renderAt
+shared/chrome/SidebarItemList.emptyCta.test.tsx [file]: renderList, openDeleteConfirm
+shared/ui/Modal.focus.test.tsx [file]: renderModal
+## Batch 3: app (D4a: shared helpers, jest.mock calls stay in each part)
+Per-file parts (lines after Prettier; helper lines). Every part green in isolation, so no cross-describe leakage. None is in NETWORK_ALLOWLIST (full jest green, no unmocked request).
+- App.test.tsx (1406, hdr 272, 11 jest.mock): parts 394 / navigation 382 / phoneSheet 308 / shellCreate 397 / strictMode 161; helpers app/test/AppMockFactories.tsx 113 (all 11 factory bodies as zero-parameter functions, importing nothing) and app/test/AppFixtures.tsx 138 (defaultDashboardAppearance, defaultDashboardLayout, defaultPanelAppearance, RenderAppOptions, renderApp). Each part repeats the 11 delegating jest.mock statements verbatim (path byte-identical to base) and re-opens describe("App") with its beforeEach. The jest.mocked(...) handles (getMeRequestMock ... getConversationMock) stay in the parts that use them (not in the helper).
+- DashboardMetaRow.test.tsx (543, 2 jest.mock): parts 191 / editMode 272 / narrowWidth 174; helpers DashboardMetaRowMockFactories.tsx 12, DashboardMetaRowFixtures.tsx 37 (baseMeta, layoutA, panels, ShareProbe, editToggle). R (repeated): metaMock, tierMock, setup.
+- DashboardRefreshLine.test.tsx (440, 2 jest.mock): parts 266 / refreshButton 181; helpers DashboardRefreshLineMockFactories.tsx 11, DashboardRefreshLineFixtures.tsx 21 (baseMeta, nineHoursAgo, renderLine). R: metaMock.
+Omissions per part and scope (unreferenced in the part):
+app/App.test.tsx [file]: RenderAppOptions
+app/App.navigation.test.tsx [file]: getMeRequestMock, defaultDashboardAppearance, defaultDashboardLayout, defaultPanelAppearance, RenderAppOptions
+app/App.phoneSheet.test.tsx [file]: getPipelinesMock, RenderAppOptions
+app/App.shellCreate.test.tsx [file]: getMeRequestMock, getPipelinesMock, defaultPanelAppearance, RenderAppOptions
+app/App.strictMode.test.tsx [file]: getMeRequestMock, getPipelinesMock, defaultDashboardAppearance, defaultDashboardLayout, defaultPanelAppearance, RenderAppOptions
+app/dashboardMeta/DashboardMetaRow.test.tsx [file]: editToggle
+app/dashboardMeta/DashboardMetaRow.editMode.test.tsx [file]: group
+app/dashboardMeta/DashboardMetaRow.narrowWidth.test.tsx [file]: group
+# --- END (later batches are inserted above this line)

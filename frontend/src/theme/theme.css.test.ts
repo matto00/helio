@@ -1,5 +1,6 @@
-import fs from "fs";
 import path from "path";
+
+import { readCssWithImports } from "../test/readCssWithImports";
 
 // Regression guard for the HEL-772 top-chrome seam. jsdom implements no real
 // layout or media-query evaluation, so no DOM-rendering Jest test can observe
@@ -13,7 +14,7 @@ import path from "path";
 // IconButton.css.test.ts.
 
 const CSS_PATH = path.join(__dirname, "theme.css");
-const css = fs.readFileSync(CSS_PATH, "utf-8");
+const css = readCssWithImports(CSS_PATH);
 
 /** Extracts the full body of the first `@media` at-rule whose prelude contains
  *  `preludeSubstring`, brace-matching so nested rule blocks are included. */

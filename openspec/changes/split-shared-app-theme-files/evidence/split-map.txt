@@ -1,0 +1,51 @@
+# head file -> base original (test files in scope; helpers list their one original). Tab-separated.
+# D6(b) base: 8774fe15e, except DataGrid.test.tsx, focusRingTokenGuard.css.test.ts, tokenContrastGuard.css.test.ts (C8) and elevationTokenGuard.css.test.ts (its pin paths were repointed in the stylesheet commit 9c5736bc0): 9c5736bc0.
+# --- batch 1: theme guards
+frontend/src/theme/focusRingTokenGuard.css.test.ts	frontend/src/theme/focusRingTokenGuard.css.test.ts
+frontend/src/theme/focusRingTokenGuard.css.focusRingToken.test.ts	frontend/src/theme/focusRingTokenGuard.css.test.ts
+frontend/src/theme/focusRingTokenGuard.css.borderBoxShadow.test.ts	frontend/src/theme/focusRingTokenGuard.css.test.ts
+frontend/src/theme/focusRingTokenGuard.css.mutationArms.test.ts	frontend/src/theme/focusRingTokenGuard.css.test.ts
+frontend/src/theme/test/focusRingTokenGuardCssFixtures.ts	frontend/src/theme/focusRingTokenGuard.css.test.ts
+frontend/src/theme/appearance.test.ts	frontend/src/theme/appearance.test.ts
+frontend/src/theme/appearance.accentText.test.ts	frontend/src/theme/appearance.test.ts
+frontend/src/theme/test/appearanceFixtures.ts	frontend/src/theme/appearance.test.ts
+frontend/src/theme/tokenContrastGuard.css.test.ts	frontend/src/theme/tokenContrastGuard.css.test.ts
+frontend/src/theme/tokenContrastGuard.css.crossIntent.test.ts	frontend/src/theme/tokenContrastGuard.css.test.ts
+frontend/src/theme/test/tokenContrastGuardCssFixtures.ts	frontend/src/theme/tokenContrastGuard.css.test.ts
+frontend/src/theme/elevationTokenGuard.css.test.ts	frontend/src/theme/elevationTokenGuard.css.test.ts
+frontend/src/theme/test/elevationTokenGuardCssFixtures.ts	frontend/src/theme/elevationTokenGuard.css.test.ts
+# --- batch 2: shared
+frontend/src/shared/ui/DataGrid.test.tsx	frontend/src/shared/ui/DataGrid.test.tsx
+frontend/src/shared/ui/DataGrid.scrollShadow.test.tsx	frontend/src/shared/ui/DataGrid.test.tsx
+frontend/src/shared/ui/DataGrid.filterRow.test.tsx	frontend/src/shared/ui/DataGrid.test.tsx
+frontend/src/shared/ui/DataGrid.filterAutoCollapse.test.tsx	frontend/src/shared/ui/DataGrid.test.tsx
+frontend/src/shared/ui/DataGrid.viewportWidth.test.tsx	frontend/src/shared/ui/DataGrid.test.tsx
+frontend/src/shared/ui/DataGrid.pinning.test.tsx	frontend/src/shared/ui/DataGrid.test.tsx
+frontend/src/shared/ui/DataGrid.virtualization.test.tsx	frontend/src/shared/ui/DataGrid.test.tsx
+frontend/src/shared/chrome/MobileNavSheet.test.tsx	frontend/src/shared/chrome/MobileNavSheet.test.tsx
+frontend/src/shared/chrome/MobileNavSheet.createAction.test.tsx	frontend/src/shared/chrome/MobileNavSheet.test.tsx
+frontend/src/shared/test/MobileNavSheetFixtures.tsx	frontend/src/shared/chrome/MobileNavSheet.test.tsx
+frontend/src/shared/chrome/SidebarItemList.test.tsx	frontend/src/shared/chrome/SidebarItemList.test.tsx
+frontend/src/shared/chrome/SidebarItemList.emptyCta.test.tsx	frontend/src/shared/chrome/SidebarItemList.test.tsx
+frontend/src/shared/test/SidebarItemListFixtures.tsx	frontend/src/shared/chrome/SidebarItemList.test.tsx
+frontend/src/shared/ui/Modal.test.tsx	frontend/src/shared/ui/Modal.test.tsx
+frontend/src/shared/ui/Modal.focus.test.tsx	frontend/src/shared/ui/Modal.test.tsx
+frontend/src/shared/test/ModalFixtures.tsx	frontend/src/shared/ui/Modal.test.tsx
+# --- batch 3: app
+frontend/src/app/App.test.tsx	frontend/src/app/App.test.tsx
+frontend/src/app/App.navigation.test.tsx	frontend/src/app/App.test.tsx
+frontend/src/app/App.phoneSheet.test.tsx	frontend/src/app/App.test.tsx
+frontend/src/app/App.shellCreate.test.tsx	frontend/src/app/App.test.tsx
+frontend/src/app/App.strictMode.test.tsx	frontend/src/app/App.test.tsx
+frontend/src/app/test/AppMockFactories.tsx	frontend/src/app/App.test.tsx
+frontend/src/app/test/AppFixtures.tsx	frontend/src/app/App.test.tsx
+frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx	frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx
+frontend/src/app/dashboardMeta/DashboardMetaRow.editMode.test.tsx	frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx
+frontend/src/app/dashboardMeta/DashboardMetaRow.narrowWidth.test.tsx	frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx
+frontend/src/app/test/DashboardMetaRowMockFactories.tsx	frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx
+frontend/src/app/test/DashboardMetaRowFixtures.tsx	frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx
+frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx	frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx
+frontend/src/app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx	frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx
+frontend/src/app/test/DashboardRefreshLineMockFactories.tsx	frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx
+frontend/src/app/test/DashboardRefreshLineFixtures.tsx	frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx
+# --- END (later batches are inserted above this line)

@@ -1,0 +1,18 @@
+# Task 5: citation repoints (doc/comment only; line-neutral)
+
+1. DESIGN.md:1988  old `DashboardList.tsx:210`  meaning: the always-present `Add dashboard` button (aria-label="Add dashboard")
+   new `DashboardListSections.tsx:45`: `aria-label={isCreateMode ? "Cancel dashboard create" : "Add dashboard"}`
+2. DESIGN.md:1990  old `DashboardList.tsx:321`  meaning: the hero empty-state CTA shown only when the list is empty
+   new `DashboardList.tsx:266`: `label: "New dashboard",` (the cta of the "No dashboards yet" EmptyState, :260-:272)
+3. e2e/hel1003-actions-menu-keyboard-reach.spec.ts:141  old `DashboardList.controls.css:244`  meaning: the `:focus-within` rule that reveals the actions wrapper
+   new `DashboardList.controls.css:278`: `.dashboard-list__item-row:focus-within .popover.actions-menu,`
+4. docs/contrast-audit.md:212  old `DashboardList.rows.css:78`  meaning: in the list of rules whose `background: var(--app-*-surface)` is paired with the same intent's colour
+   new `DashboardList.rows.css:89`: `background: var(--app-error-surface);` (the file's only `--app-*-surface` background; its base rule `.dashboard-list__delete-confirm-btn` sets `color: var(--app-error)` at :76)
+5. (new stale citation this PR caused) frontend/src/features/commandPalette/useResourceIndexing.ts:43  old `App.tsx:174`  meaning: the boot-time `fetchDashboards()` dispatch
+   moved by the K2 extraction into `useAppShellLifecycle.ts`; new `useAppShellLifecycle.ts:112`: `void dispatch(fetchDashboards());`
+   (at base the dispatch was at App.tsx:166, so the old number was already off by 8; repointed because the code left the cited file)
+
+Stale at base, left, for follow-up triage:
+  frontend/src/shared/chrome/MobileNavSheet.test.tsx:373 `App.tsx:199` (base App.tsx:199 is not the mobile sheet's onClose, which was :307; the file is split in task 4)
+  theme.css:213/216 -> `App.css:424` (comment inside theme.root.css, stale at base); DESIGN.md and focusRingTokenGuard.css.test.ts:208 -> `App.css:43`;
+  Toast.tsx:292 -> theme.css:279-287; DashboardList.controls.css:255 -> theme.css:340; focusPresenceProbe/readers.ts:8 -> theme.css:449 (all stale at base per design D5)

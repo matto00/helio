@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { getBreakpointFromWidth } from "react-grid-layout/core";
@@ -10,6 +9,7 @@ import {
   rglBreakpoints,
 } from "./panelGridConfig";
 import { makeOutputPanel } from "../../../../test/panelFixtures";
+import { readCssWithImports } from "../../../../test/readCssWithImports";
 
 describe("rglBreakpoints (HEL-1023 boundary agreement)", () => {
   // RGL's own getBreakpointFromWidth is strict (`>`); PanelGrid's phone boundary and the documented
@@ -58,7 +58,7 @@ describe("itemsFromRglLayout", () => {
 });
 
 describe("grid gutter token (HEL-1576)", () => {
-  const themeCss = readFileSync(join(__dirname, "../../../../theme/theme.css"), "utf8");
+  const themeCss = readCssWithImports(join(__dirname, "../../../../theme/theme.css"));
 
   it("--space-3 resolves to exactly GRID_GUTTER_PX (rem at the 16px root)", () => {
     const match = /--space-3:\s*([\d.]+)rem/.exec(themeCss);

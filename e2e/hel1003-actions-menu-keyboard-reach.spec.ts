@@ -138,7 +138,7 @@ test.describe("HEL-1003 dashboard-row ActionsMenu keyboard reachability (desktop
     // Non-discriminating tab-walk retained as a no-regression check only —
     // measured (not merely asserted) to be green both before and after the
     // fix (see the red/green-arm record in files-modified.md), because
-    // `:focus-within` (`DashboardList.controls.css:244`) already reveals the wrapper
+    // `:focus-within` (`DashboardList.controls.css:278`) already reveals the wrapper
     // once the row button ahead of it in tab order has focus. Must never be
     // treated as proof of the defect fix — that is test 2's job, via the
     // programmatic-focus sentinel. This test drives real `Tab` keypresses

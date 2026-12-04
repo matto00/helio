@@ -1,0 +1,138 @@
+Progress: all source, stylesheet, test-split and citation groups and the final evidence group are committed
+(see tasks.md; enumerated against `git diff --name-status` from the live-resolved review base 8774fe15e).
+
+- `frontend/src/theme/appearance.ts` — facade: defaults and surface/text resolvers stay, colour/focus-ring/accent code re-exported from siblings
+- `frontend/src/theme/appearanceColor.ts` — new: RgbColor, readable ink constants, hex parse/blend/luminance/contrast helpers
+- `frontend/src/theme/appearanceFocusRing.ts` — new: focus-ring surfaces and deriveFocusRingColor
+- `frontend/src/theme/appearanceAccent.ts` — new: accent-text, selection, accent-strong and accent token derivation, applyAccentTokens
+- `frontend/src/shared/session/sessionModuleStateAllowlist.ts` — facade: ordered spread of the two part arrays
+- `frontend/src/shared/session/sessionModuleStateAllowlistApp.ts` — new: first part of the allowlist entries
+- `frontend/src/shared/session/sessionModuleStateAllowlistRest.ts` — new: second part of the allowlist entries
+- `frontend/src/app/App.tsx` — K2: lifecycle hooks moved out
+- `frontend/src/app/useAppShellLifecycle.ts` — new: AppShell's panels/title/beforeunload/dashboards hooks
+- `frontend/src/shared/chrome/SidebarItemList.tsx` — K1: props/types and text helpers moved out
+- `frontend/src/shared/chrome/sidebarItemListTypes.ts` — new: SidebarItem and SidebarItemListProps
+- `frontend/src/shared/chrome/sidebarItemListText.tsx` — new: slugifyHeading and renderItemText
+- `frontend/src/shared/chrome/MobileNavSheet.tsx` — K1 + K2 (HEL-787): types, constants, icon helper and create-session hook moved out
+- `frontend/src/shared/chrome/mobileNavSheetTypes.ts` — new: item and props types
+- `frontend/src/shared/chrome/mobileNavSheetParts.tsx` — new: drag threshold, focusable selector, renderCreateActionIcon
+- `frontend/src/shared/chrome/useMobileNavSheetCreateSession.ts` — new: attemptFired state and its two effects
+- `frontend/src/shared/chrome/MobileNavSheet.strictMode.test.tsx` — new: StrictMode guard for the gesture/focus-trap/session interlock
+- `frontend/src/shared/ui/DataGrid.tsx` — facade + component; K1/K2/K3 pieces moved out
+- `frontend/src/shared/ui/dataGridTypes.ts` — new: ColumnDef, variant/density, DataGridProps
+- `frontend/src/shared/ui/dataGridConstants.ts` — new: sizing/threshold constants
+- `frontend/src/shared/ui/dataGridHelpers.ts` — new: pinned offsets, deriveColumns, formatCell
+- `frontend/src/shared/ui/useDataGridFiltering.ts` — new: K2 hook (filters, measurement, live widths, pinned offsets, windowing)
+- `frontend/src/shared/ui/useDataGridLayout.ts` — new: K2 hook (keyboard navigation, resize handlers)
+- `frontend/src/shared/ui/DataGridHead.tsx` — new: K3 `<thead>`
+- `frontend/src/shared/ui/DataGridBody.tsx` — new: K3 `<tbody>`
+- `frontend/src/theme/theme.{faces,root,appearance,colors,base,utilities}.css`, `frontend/src/app/App.{shell,layout,mobile}.css`, `frontend/src/shared/ui/DataGrid.{frame,cells,chrome}.css` — new ordered stylesheet parts; `theme.css`, `App.css`, `DataGrid.css` are now import-only entries
+- 14 jest stylesheet readers repointed to `readCssWithImports` (see `evidence/css-split-proof.txt`), `accentTextSourceSyncGuard`, `elevationTokenGuard`, `focusRingTokenGuard` path pins re-pointed to the parts
+- `DESIGN.md`, `docs/contrast-audit.md`, `e2e/hel1003-actions-menu-keyboard-reach.spec.ts`, `frontend/src/features/commandPalette/useResourceIndexing.ts` — citation repoints (`evidence/citations.txt`)
+- Test splits (task 4; map in `evidence/split-map.txt`): `frontend/src/theme/{focusRingTokenGuard.css,appearance,tokenContrastGuard.css,elevationTokenGuard.css}.test.ts` (first parts) plus new parts `focusRingTokenGuard.css.{focusRingToken,borderBoxShadow,mutationArms}.test.ts`, `appearance.accentText.test.ts`, `tokenContrastGuard.css.crossIntent.test.ts`; `frontend/src/shared/ui/{DataGrid,Modal}.test.tsx` and `shared/chrome/{MobileNavSheet,SidebarItemList}.test.tsx` plus new parts `DataGrid.{scrollShadow,filterRow,filterAutoCollapse,viewportWidth,pinning,virtualization}.test.tsx`, `Modal.focus.test.tsx`, `MobileNavSheet.createAction.test.tsx`, `SidebarItemList.emptyCta.test.tsx`; `frontend/src/app/App.test.tsx` and `app/dashboardMeta/{DashboardMetaRow,DashboardRefreshLine}.test.tsx` plus new parts `App.{navigation,phoneSheet,shellCreate,strictMode}.test.tsx`, `DashboardMetaRow.{editMode,narrowWidth}.test.tsx`, `DashboardRefreshLine.refreshButton.test.tsx`
+- New test helpers (never collected by jest): `frontend/src/theme/test/{focusRingTokenGuardCssFixtures,appearanceFixtures,tokenContrastGuardCssFixtures,elevationTokenGuardCssFixtures}.ts`, `frontend/src/shared/test/{MobileNavSheetFixtures,SidebarItemListFixtures,ModalFixtures}.tsx`, `frontend/src/app/test/{AppMockFactories,AppFixtures,DashboardMetaRowMockFactories,DashboardMetaRowFixtures,DashboardRefreshLineMockFactories,DashboardRefreshLineFixtures}.tsx`
+- `openspec/changes/split-shared-app-theme-files/evidence/**` — base evidence, source-group proofs, red outputs, test-split maps and parity
+
+## Declared paths (complete list, from the diff against the review base)
+
+- `DESIGN.md`
+- `docs/contrast-audit.md`
+- `e2e/hel1003-actions-menu-keyboard-reach.spec.ts`
+- `frontend/src/app/App.css`
+- `frontend/src/app/App.css.test.ts`
+- `frontend/src/app/App.layout.css`
+- `frontend/src/app/App.mobile.css`
+- `frontend/src/app/App.navigation.test.tsx`
+- `frontend/src/app/App.phoneSheet.test.tsx`
+- `frontend/src/app/App.shell.css`
+- `frontend/src/app/App.shellCreate.test.tsx`
+- `frontend/src/app/App.strictMode.test.tsx`
+- `frontend/src/app/App.test.tsx`
+- `frontend/src/app/App.tsx`
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.editMode.test.tsx`
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.narrowWidth.test.tsx`
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx`
+- `frontend/src/app/dashboardMeta/DashboardRefreshLine.refreshButton.test.tsx`
+- `frontend/src/app/dashboardMeta/DashboardRefreshLine.test.tsx`
+- `frontend/src/app/shell/shell.css.test.ts`
+- `frontend/src/app/test/AppFixtures.tsx`
+- `frontend/src/app/test/AppMockFactories.tsx`
+- `frontend/src/app/test/DashboardMetaRowFixtures.tsx`
+- `frontend/src/app/test/DashboardMetaRowMockFactories.tsx`
+- `frontend/src/app/test/DashboardRefreshLineFixtures.tsx`
+- `frontend/src/app/test/DashboardRefreshLineMockFactories.tsx`
+- `frontend/src/app/useAppShellLifecycle.ts`
+- `frontend/src/features/commandPalette/useResourceIndexing.ts`
+- `frontend/src/features/dashboards/tabs/ui/DashboardTabBar.css.test.ts`
+- `frontend/src/features/home/ui/HomePage.css.test.ts`
+- `frontend/src/features/panels/ui/PanelContent.metricSecondaryText.css.test.ts`
+- `frontend/src/features/panels/ui/grid/panelGridConfig.test.ts`
+- `frontend/src/shared/chrome/MobileNavSheet.createAction.test.tsx`
+- `frontend/src/shared/chrome/MobileNavSheet.strictMode.test.tsx`
+- `frontend/src/shared/chrome/MobileNavSheet.test.tsx`
+- `frontend/src/shared/chrome/MobileNavSheet.tsx`
+- `frontend/src/shared/chrome/SidebarItemList.emptyCta.test.tsx`
+- `frontend/src/shared/chrome/SidebarItemList.test.tsx`
+- `frontend/src/shared/chrome/SidebarItemList.tsx`
+- `frontend/src/shared/chrome/mobileNavSheetParts.tsx`
+- `frontend/src/shared/chrome/mobileNavSheetTypes.ts`
+- `frontend/src/shared/chrome/sidebarItemListText.tsx`
+- `frontend/src/shared/chrome/sidebarItemListTypes.ts`
+- `frontend/src/shared/chrome/useMobileNavSheetCreateSession.ts`
+- `frontend/src/shared/session/sessionModuleStateAllowlist.ts`
+- `frontend/src/shared/session/sessionModuleStateAllowlistApp.ts`
+- `frontend/src/shared/session/sessionModuleStateAllowlistRest.ts`
+- `frontend/src/shared/test/MobileNavSheetFixtures.tsx`
+- `frontend/src/shared/test/ModalFixtures.tsx`
+- `frontend/src/shared/test/SidebarItemListFixtures.tsx`
+- `frontend/src/shared/ui/DataGrid.cells.css`
+- `frontend/src/shared/ui/DataGrid.chrome.css`
+- `frontend/src/shared/ui/DataGrid.css`
+- `frontend/src/shared/ui/DataGrid.filterAutoCollapse.test.tsx`
+- `frontend/src/shared/ui/DataGrid.filterRow.test.tsx`
+- `frontend/src/shared/ui/DataGrid.frame.css`
+- `frontend/src/shared/ui/DataGrid.pinning.test.tsx`
+- `frontend/src/shared/ui/DataGrid.scrollShadow.test.tsx`
+- `frontend/src/shared/ui/DataGrid.test.tsx`
+- `frontend/src/shared/ui/DataGrid.tsx`
+- `frontend/src/shared/ui/DataGrid.viewportWidth.test.tsx`
+- `frontend/src/shared/ui/DataGrid.virtualization.test.tsx`
+- `frontend/src/shared/ui/DataGridBody.tsx`
+- `frontend/src/shared/ui/DataGridHead.tsx`
+- `frontend/src/shared/ui/Modal.focus.test.tsx`
+- `frontend/src/shared/ui/Modal.test.tsx`
+- `frontend/src/shared/ui/dataGridConstants.ts`
+- `frontend/src/shared/ui/dataGridHelpers.ts`
+- `frontend/src/shared/ui/dataGridTypes.ts`
+- `frontend/src/shared/ui/useDataGridFiltering.ts`
+- `frontend/src/shared/ui/useDataGridLayout.ts`
+- `frontend/src/theme/accentTextSourceSyncGuard.css.test.ts`
+- `frontend/src/theme/appearance.accentText.test.ts`
+- `frontend/src/theme/appearance.paletteSync.test.ts`
+- `frontend/src/theme/appearance.test.ts`
+- `frontend/src/theme/appearance.ts`
+- `frontend/src/theme/appearanceAccent.ts`
+- `frontend/src/theme/appearanceColor.ts`
+- `frontend/src/theme/appearanceFocusRing.ts`
+- `frontend/src/theme/appearanceTokens.css.test.ts`
+- `frontend/src/theme/elevationTokenGuard.css.test.ts`
+- `frontend/src/theme/focusRingTokenGuard.css.borderBoxShadow.test.ts`
+- `frontend/src/theme/focusRingTokenGuard.css.focusRingToken.test.ts`
+- `frontend/src/theme/focusRingTokenGuard.css.mutationArms.test.ts`
+- `frontend/src/theme/focusRingTokenGuard.css.test.ts`
+- `frontend/src/theme/panelReadableTones.css.test.ts`
+- `frontend/src/theme/test/appearanceFixtures.ts`
+- `frontend/src/theme/test/elevationTokenGuardCssFixtures.ts`
+- `frontend/src/theme/test/focusRingTokenGuardCssFixtures.ts`
+- `frontend/src/theme/test/tokenContrastGuardCssFixtures.ts`
+- `frontend/src/theme/theme.appearance.css`
+- `frontend/src/theme/theme.base.css`
+- `frontend/src/theme/theme.colors.css`
+- `frontend/src/theme/theme.css`
+- `frontend/src/theme/theme.css.test.ts`
+- `frontend/src/theme/theme.faces.css`
+- `frontend/src/theme/theme.root.css`
+- `frontend/src/theme/theme.utilities.css`
+- `frontend/src/theme/themeParityGuard.css.test.ts`
+- `frontend/src/theme/tokenContrastGuard.css.crossIntent.test.ts`
+- `frontend/src/theme/tokenContrastGuard.css.test.ts`

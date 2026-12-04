@@ -1,0 +1,55 @@
+Source modules (design D2). Every non-import difference between base 8774fe15e and head, per file.
+
+theme/appearance.ts (pure-function class; facade keeps defaults + surface/text resolvers)
+  - moved verbatim to appearanceColor.ts: RgbColor, readableLightText/readableDarkText (added `export`), parseHexColor,
+    blendColors (added `export`), toRgbString (added `export`), toHexColor, getRelativeLuminance (private), getContrastRatio
+  - moved verbatim to appearanceFocusRing.ts: FOCUS_RING_SURFACES, FOCUS_RING_CONTRAST_TARGET,
+    minContrastAgainstFocusRingSurfaces, darkenTowardBlack (added `export`: also used by appearanceAccent.ts),
+    deriveFocusRingColor
+  - moved verbatim to appearanceAccent.ts: ACCENT_TEXT_*, accentTextBackgrounds, minContrastAgainstAccentTextBackgrounds,
+    lightenTowardWhite, deriveAccentTextColor, SELECTION_*, buildSelectionBackground, ACCENT_STRONG_MIX_PERCENT,
+    pickAccentInk, deriveAccentStrong, buildAccentStrong, buildAccentTokens, applyAccentTokens
+  - facade re-exports every previously exported name (value and type); no sibling imports the facade
+
+shared/session/sessionModuleStateAllowlist.ts (data class)
+  - entries moved verbatim, in order, to sessionModuleStateAllowlistApp.ts (app/ .. features/panels/) and
+    sessionModuleStateAllowlistRest.ts (features/pipelines/ ..); facade declares the original array as the ordered
+    spread of the two parts, original type annotation and leading doc comment verbatim (plumbing hunk).
+  - proof: entry text diff base vs head concatenation = IDENTICAL; runtime deep-serialise equal (runtime-*.json).
+
+app/App.tsx (K2): lines 88-179 of base AppShell (panels-ready effect, usePickerSelection, useSaveStateRegistry,
+  document.title effect, beforeunload guard, fetchDashboards effect, tabsHydrated selector + showDashboardPanels effect)
+  moved verbatim into useAppShellLifecycle.ts, called at the same point. Params: dispatch, panels, selectedDashboardId,
+  onDashboardView, location, selectedDashboardName, pendingPanelUpdates. Returns currentDashboardPanelsReady,
+  pickerSelection, saveStateContextValue. No dependency array changed. Import lines removed/added only.
+
+shared/chrome/SidebarItemList.tsx (K1): SidebarItem + SidebarItemListProps (added `export` on the props interface) ->
+  sidebarItemListTypes.ts; slugifyHeading (added `export`) and renderItemText (added `export`) -> sidebarItemListText.tsx.
+  Facade re-exports type SidebarItem.
+
+shared/chrome/MobileNavSheet.tsx (K1 + K2, HEL-787): MobileNavSheetItem, MobileNavSheetProps (added `export`) ->
+  mobileNavSheetTypes.ts; DRAG_DISMISS_THRESHOLD_PX, FOCUSABLE_SELECTORS, renderCreateActionIcon (added `export`) ->
+  mobileNavSheetParts.tsx. K2: base lines 127-188 (isEmpty, activeCreateAction, attemptFired state + the two create-session
+  effects, including the pre-existing eslint-disable-next-line react-hooks/exhaustive-deps) -> useMobileNavSheetCreateSession.ts,
+  called after the overlay/drag refs and before the focus effects. Drag handlers, focus effects and overlay effects stay.
+  No dependency array changed. Facade re-exports type MobileNavSheetItem.
+
+shared/ui/DataGrid.tsx
+  K1: ColumnDef, DataGridVariant/DataGridDensity (added `export`), DataGridProps (added `export`) -> dataGridTypes.ts;
+      MIN_COLUMN_WIDTH, DEFAULT_COLUMN_WIDTH, KEYBOARD_RESIZE_STEP, FRAME_FILTER_COLLAPSE_THRESHOLD_PX,
+      GRID_MIN_USABLE_HEIGHT_PX, VIRTUALIZATION_ROW_THRESHOLD, ROW_HEIGHT_ESTIMATE_PX, DEFAULT_DENSITY (added `export` where
+      private) -> dataGridConstants.ts; pinnedCount (added `export`), computePinnedOffsets, naturalKeyCollator (private),
+      deriveColumns (added `export`), formatCell -> dataGridHelpers.ts. Facade re-exports ColumnDef, the three exported
+      constants, computePinnedOffsets, formatCell.
+  K2 #1 useDataGridFiltering.ts: base lines 443-668 (resolved columns/density/flags, filter terms and expansion state,
+      scroll edges, header/frame measurement effects, live widths, pinned offsets, windowing). Params are the props the
+      range reads; returns every identifier the rest reads. No dependency array changed. All three set-state-in-effect
+      sites stay in ONE hook function (splitting them made react-hooks/set-state-in-effect newly report two of them).
+  K2 #2 useDataGridLayout.ts: base lines 670-809 (resolveRowId, handleGridKeyDown, tableRef focus effect, spacer flags,
+      resize handlers). Params also include setLiveWidths, dragStateRef, onColumnResizeRef (a useState setter and two
+      useRef objects created by K2 #1, stable). The ONLY dependency-array changes: handleResizeStart `[]` ->
+      `[dragStateRef, onColumnResizeRef, setLiveWidths]`; handleResizeKeyDown `[]` -> `[onColumnResizeRef, setLiveWidths]`
+      (react-hooks/exhaustive-deps newly reports them once they are parameters; proof of stable identity: created once per
+      mount by useState/useRef in K2 #1 and returned unchanged, so both callbacks keep the same identity as at base).
+  K3 DataGridHead.tsx: base `<thead>` element (lines 992-1198), no hooks, no render-time side effect.
+  K3 DataGridBody.tsx: base `<tbody>` element (lines 1199-1298), no hooks, no render-time mutation (see strictmode-audit.txt).

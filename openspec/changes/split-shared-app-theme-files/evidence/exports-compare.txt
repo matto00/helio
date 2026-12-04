@@ -1,0 +1,14 @@
+D6(c) export surface compare (TypeScript checker: export name, value|type, typeToString of each export's type; every
+non-test importer listed per module). Script: scratch exports.cjs run at base (evidence/exports-base.txt) and at head
+d6e5b286a (evidence/exports-head.txt), 92 lines each.
+
+  diff evidence/exports-base.txt evidence/exports-head.txt  ->  no output (byte-identical), exit 0
+
+Modules covered (6): shared/ui/DataGrid.tsx, shared/chrome/SidebarItemList.tsx, app/App.tsx,
+shared/chrome/MobileNavSheet.tsx, theme/appearance.ts, shared/session/sessionModuleStateAllowlist.ts.
+Importers per module (non-test), listed in both files: DataGrid 5, SidebarItemList 1, App 2, MobileNavSheet 1,
+appearance 23, sessionModuleStateAllowlist 0 (identical lists at base and head).
+
+Importer files changed (git diff 8774fe15e HEAD over the 32 distinct importer files): the only changed one is
+frontend/src/app/App.tsx, which is itself one of the six split source modules (its own imports changed by design; its
+import of theme/appearance and the other facades is unchanged). Importers excluding the six modules: 31 files, 0 changed.

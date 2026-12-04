@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+}
+
+/* HEL-772: bounded by the dynamic viewport, not a percentage of the initial
+   containing block — under a retracting mobile browser toolbar that
+   percentage's resolution is UA-dependent (Helio ships to Android Chrome as
+   well as iOS Safari). `100vh` stays as the first declaration so browsers
+   without `dvh` support still get a value; `100dvh` wins wherever it's
+   supported. Migrating this whole chain (not just `.app-shell`) is required
+   -- leaving it at `min-height: 100%` keeps the document taller than the
+   visible viewport even once the shell itself is fixed. */
+html,
+body,
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--app-transition),
+    color var(--app-transition);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* HEL-1048 D7 — BOTH properties set deliberately. Background is
+   `--app-selection-bg`, an OPAQUE per-theme hex resolved in TypeScript
+   (`appearance.ts`'s `buildAccentTokens`) by blending the accent at 26%
+   (light) / 30% (dark) over the theme's `--app-bg` mix base, not a
+   translucent `color-mix` composited here in CSS. Colour is `--app-text`
+   (deliberately NOT the new accent-text token — selection is not
+   accent-coloured text). Two prior versions were defective: colour-only
+   left selected accent text painting on the old translucent
+   `--app-accent-mid` tint (broke the accent-ink pairings, Yellow measured
+   1.67 dark); the page background/text pair is what `body` already
+   declares, so selected text would have rendered pixel-identical to
+   unselected (contrast 1.000). This hex is NOT in D2's scored set — see
+   design.md D7 — because `color` is set here too, so accent text never
+   actually paints on this background. */
+::selection {
+  background: var(--app-selection-bg);
+  color: var(--app-text);
+}
+
+/* Standard focus ring — 2px, 2px offset. Use `outline-offset: -2px`
+   only where the ring would otherwise be clipped (flush list items).
+   HEL-1022: `--app-focus-ring` centralizes the outline VALUE (color + width
+   + style) so every per-component override below references one definition
+   instead of hand-copying the literal `2px solid var(--app-accent)` --
+   `outline-offset` still varies legitimately per component (2px default,
+   -2px for flush items, -3px for BottomNav's documented carve-out) and is
+   NOT part of this token. Consumed by bare `:focus` in exactly ONE place --
+   `PanelDetailModal.binding.css`'s `.panel-detail-modal__type-search:focus`
+   (HEL-1046 cycle 4; `focusRingTokenGuard.css.test.ts`'s whitelist guard
+   requires it to stay a token consumer, so this comment and that guard
+   cannot silently drift apart again). Every OTHER consumer of this token is
+   `:focus-visible` -- see DESIGN.md §8's focus-visible contract: a ring
+   painted on PROGRAMMATIC focus (an auto-focused dialog's first field
+   opened by mouse) is exactly the wrong behavior `:focus-visible` exists to
+   prevent. `.panel-detail-modal__type-search` itself appears to be orphaned
+   CSS left behind by HEL-909's `BindingEditor.tsx` removal -- no component
+   in the current tree renders that class (grep confirms zero references
+   outside these two declarations) -- so DESIGN.md §8's "legitimate
+   persistent, modality-independent indicator" carve-out is recorded there
+   as the rule this rule WOULD satisfy if it were live, not as a claim that
+   it currently is.
+
+   HEL-1046: the ring's COLOUR is `--app-focus-ring-color`, a token dedicated
+   to the ring rather than `--app-accent` itself. A focus indicator carries a
+   3:1 non-text WCAG obligation that a decorative accent does not, and
+   binding the two together (the pre-HEL-1046 state) is what let the ring
+   fall below 3:1 in the shipped light theme while `--app-accent` itself was
+   never wrong for its own (decorative) purpose. `--app-accent` is left
+   completely untouched by this token so brand rendering elsewhere doesn't
+   move. `--app-focus-ring-color` is derived (`appearance.ts`'s
+   `deriveFocusRingColor`) as the MINIMUM darkening of the chosen accent that
+   clears 3:1 against every surface in both themes — see that function's
+   doc comment and DESIGN.md §8 for the derivation, and
+   `focusRingTokenGuard.css.test.ts` for the guard that asserts it stays
+   true rather than trusting this comment. Declared ONCE here (not per
+   theme) because the value is theme-independent by construction: the
+   derivation's minimum is taken over every surface in BOTH theme blocks, so
+   one value already serves both. It is `#f97316` (dark's
+   `DefaultAccentColorByTheme`) derived to 3:1 — `#db6513` — used as the
+   static pre-hydration fallback because `getInitialTheme` defaults to
+   `"dark"` and `#db6513` also clears 3:1 in light (3.03) if light paints
+   first anyway. */
+:root {
+  --app-focus-ring-color: #db6513;
+  --app-focus-ring: 2px solid var(--app-focus-ring-color);
+
+  /* HEL-1048 D14 — static pre-hydration fallback for --app-accent-text,
+     same lifecycle as --app-focus-ring-color above: `applyAccentTokens`
+     writes the derived value from an effect that runs AFTER first paint, so
+     without a static value here the first painted frame has no text token
+     at all. Unlike the ring token this one IS theme-aware (D1 — the empty
+     luminance window rules out a single value that serves both themes), so
+     this single line is only a FIRST-PAINT default, not a per-theme value:
+     it is `deriveAccentTextColor(DefaultAccentColorByTheme.dark, "dark")`
+     (`#f97316` -> `#fa8737`, dark's 14% lightening), chosen because
+     `getInitialTheme` defaults to `"dark"`. It is superseded by the real
+     per-theme value the moment the effect runs.
+     Cycle 3 (evaluation-2.md CR-3): this is now the ONLY static
+     `--app-accent-text` literal in this file — the two per-theme
+     `:root[data-theme=...]` copies were removed (D12/D14 interaction,
+     see the dark block's comment above) because a value that never
+     renders is a drift surface only a test can catch, which is exactly how
+     a wrong-accent value survived cycle 2 undetected. This single literal
+     IS pinned against a live parse of THIS file:
+     `accentTextSourceSyncGuard.css.test.ts`'s "D14 static fallback
+     anti-drift pins" describe block re-reads this `:root` block's own
+     `--app-accent-text`/`--app-selection-bg` values with `fs.readFileSync`
+     (not a value copied into the test) and asserts each equals the live
+     derivation — so editing this line without updating the derivation (or
+     vice versa) goes red. */
+  --app-accent-text: #fa8737;
+
+  /* HEL-1048 D7/D14 — same pre-hydration-fallback lifecycle and same
+     cycle-3 single-literal-pinned-by-parsing-this-file treatment as
+     --app-accent-text above, for the opaque `::selection` background:
+     `deriveAccentTextColor`'s sibling computation, the accent blended 30%
+     (dark's D7 strength) over dark's `--app-bg` (`#0f0e0d`), for the same
+     `getInitialTheme` default. */
+  --app-selection-bg: #552c10;
+}
+
+:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reduced motion in effect = a saved "Off", or no saved choice and the OS asks for reduced motion
+   (an explicit saved choice beats the OS; DESIGN.md §10). */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) *,
+  :root:not([data-motion]) *::before,
+  :root:not([data-motion]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

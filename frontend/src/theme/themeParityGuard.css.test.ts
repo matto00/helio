@@ -1,5 +1,6 @@
-import fs from "fs";
 import path from "path";
+
+import { readCssWithImports } from "../test/readCssWithImports";
 
 // Per-theme token coverage guard (HEL-444).
 //
@@ -202,7 +203,7 @@ export function checkThemeParity(
 }
 
 describe("theme parity guard (HEL-444)", () => {
-  const rawText = fs.readFileSync(THEME_CSS_PATH, "utf-8");
+  const rawText = readCssWithImports(THEME_CSS_PATH);
 
   it("theme.css has zero live per-theme --app-* coverage violations (29/29, symmetric)", () => {
     const result = checkThemeParity(rawText);

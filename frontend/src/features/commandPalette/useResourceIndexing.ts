@@ -40,7 +40,7 @@ export function useIndexStatuses(): IndexStatuses {
 /**
  * HEL-503 design.md D2 (owner ruling) — indexes all four kinds EXPLICITLY, on palette open, so
  * search works on `/` with no prior navigation. `/` fetches only dashboards at boot
- * (`App.tsx:174`); sources/pipelines are gated on pathname (`SidebarBody.tsx:53-66`) and outputs
+ * (`useAppShellLifecycle.ts:112`); sources/pipelines are gated on pathname (`SidebarBody.tsx:53-66`) and outputs
  * are otherwise only fetched per-pipeline inside `PipelineDetailPage` — none of the three are
  * loaded on `/` by anything else UNLESS the onboarding checklist is also visible (a
  * zero-dashboard account; `useOnboardingHost.ts:83-91`), which is exactly why every `/`-route
