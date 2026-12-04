@@ -103,14 +103,15 @@ a full editor and the symmetric ACL check for `union`'s second-source reference.
 - **THEN** `union` appears among the offered op choices
 
 ### Requirement: MCP add_pipeline_step tool supports the union op
-The `add_pipeline_step` MCP tool SHALL list `union` as a valid `op` value and document its config
-shape (`secondaryInput`, `mode` with its two supported values), so agent-driven pipeline
-construction can add row-stacking steps without direct API knowledge.
+The `add_pipeline_step` MCP tool SHALL list `union` as a valid `op` value in its description and point at
+`describe_step_type`, and `describe_step_type({type: "union"})` SHALL document its config shape (`secondaryInput`,
+`mode` with its two supported values), so agent-driven pipeline construction can add row-stacking steps without
+direct API knowledge.
 
 #### Scenario: MCP tool schema includes union
-- **WHEN** an MCP client inspects the `add_pipeline_step` tool's input schema
-- **THEN** `union` appears among the allowed `op` values in the tool description, with its config
-  shape documented
+- **WHEN** an MCP client inspects the `add_pipeline_step` tool's description and calls
+  `describe_step_type({type: "union"})`
+- **THEN** `union` appears among the step types in the description, and the lookup result documents its config shape
 
 ### Requirement: Union op fails descriptively on an unresolvable secondary input or unsupported mode
 The engine SHALL fail execution with a descriptive error when a `source`-kind `secondaryInput` has a `dataSourceId` that is empty, invalid, or unresolvable, naming the unresolved id; and when a `lane`-kind `secondaryInput` has a `stepId` that is empty, not a node of this pipeline, or unresolvable, naming the unresolved id. The engine SHALL similarly fail execution with a descriptive error when `mode` is not one of the two supported values, naming the invalid value and the two supported modes.

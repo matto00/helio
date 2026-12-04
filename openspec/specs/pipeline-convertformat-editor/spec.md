@@ -64,7 +64,7 @@ make that consequence visible when no distinct `outputField` is set, and SHALL a
 
 A `convertformat` step created through `add_pipeline_step` or already persisted SHALL render as a fully
 editable step card, not the generic unsupported-step notice, and a config authored through the card SHALL
-match the shape documented for the op by `add_pipeline_step` for the same intent.
+match the shape `describe_step_type` documents for the op (the config `add_pipeline_step` accepts) for the same intent.
 
 #### Scenario: An MCP-created step renders as an editable card
 - **WHEN** the editor loads a pipeline containing a `convertformat` step created via `add_pipeline_step`

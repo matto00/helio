@@ -130,14 +130,15 @@ The backend SHALL verify that a `lookup` step's `config.secondaryInput`, when it
 - **THEN** the response is `200 OK` with the persisted config's `secondaryInput` set to `{"kind": "source", "dataSourceId": ""}`
 
 ### Requirement: MCP add_pipeline_step tool supports the lookup op
-The `add_pipeline_step` MCP tool SHALL list `lookup` as a valid `op` value and document its config
-shape (`secondaryInput`, `sourceKey`, `lookupKey`, `columns`), so agent-driven pipeline
-construction can add enrichment steps without direct API knowledge.
+The `add_pipeline_step` MCP tool SHALL list `lookup` as a valid `op` value in its description and point at
+`describe_step_type`, and `describe_step_type({type: "lookup"})` SHALL document its config shape (`secondaryInput`,
+`sourceKey`, `lookupKey`, `columns`), so agent-driven pipeline construction can add enrichment steps without direct
+API knowledge.
 
 #### Scenario: MCP tool schema includes lookup
-- **WHEN** an MCP client inspects the `add_pipeline_step` tool's input schema
-- **THEN** `lookup` appears among the allowed `op` values in the tool description, with its config
-  shape documented
+- **WHEN** an MCP client inspects the `add_pipeline_step` tool's description and calls
+  `describe_step_type({type: "lookup"})`
+- **THEN** `lookup` appears among the step types in the description, and the lookup result documents its config shape
 
 ### Requirement: Lookup op fails descriptively on an unresolvable secondary input
 The engine SHALL fail execution with a descriptive error when a `source`-kind `secondaryInput` has a `dataSourceId` that is empty, invalid, or unresolvable, naming the unresolved id; and when a `lane`-kind `secondaryInput` has a `stepId` that is empty, not a node of this pipeline, or unresolvable, naming the unresolved id.
