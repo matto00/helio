@@ -271,6 +271,11 @@ com.helio.api.routes.telemetry.ProductEventRoutesSpec	2.953
 com.helio.domain.connectors.ConnectorAuthShapeSpec	1.001
 com.helio.domain.connectors.ConnectorRegistrySpec	1.004
 com.helio.domain.connectors.ConnectorSpec	1.010
+com.helio.domain.connectors.DefaultReadDriverSpec	9.0
+com.helio.domain.connectors.DefaultReadExtractionSpec	3.0
+com.helio.domain.connectors.DefaultReadHeapSpec	16.0
+com.helio.domain.connectors.DefaultReadLeakSpec	10.0
+com.helio.domain.connectors.DefaultReadPoolsSpec	3.0
 com.helio.domain.connectors.NewConnectorInferenceSpec	1.005
 com.helio.domain.connectors.ReadOnlySqlGuardCharsAndMessagesSpec	1.027
 com.helio.domain.connectors.ReadOnlySqlGuardLexicalSpec	1.021
@@ -732,6 +737,7 @@ com.helio.services.pipelines.CreateStepConfigNonRegressionSpec	1.022
 com.helio.services.pipelines.DatasetWriteAutoRunCoalescingSpec	3.738
 com.helio.services.pipelines.DatasetWriteAutoRunDroppedFireSpec	3.109
 com.helio.services.pipelines.DatasetWriteAutoRunEndToEndSpec	8.250
+com.helio.services.pipelines.DefaultReadRunLimitsSpec	14.0
 com.helio.services.pipelines.DeltaAndPctFixtureSpec	1.001
 com.helio.services.pipelines.FireTimeRunConfigGateSpec	7.172
 com.helio.services.pipelines.Hel1503EditorRunGapsSpec	2.571

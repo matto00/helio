@@ -31,7 +31,9 @@ final class RestPagedFetch(
     totalTimeout: FiniteDuration,
     // Test seam: replaces the deadline timer, so a test can prove the checks below hold in the window before it fires.
     startTimer: Option[(FiniteDuration, Runnable) => Cancellable] = None,
-    nowMillis: () => Long = RestRetryTiming.monotonicMillis
+    nowMillis: () => Long = RestRetryTiming.monotonicMillis,
+    // HEL-1961 D4b: the read's reservations; a page's row extraction runs as in-flight work so a deadline that completes the fetch cannot release it.
+    reads: ReadReservations = ReadReservations.Off
 )(implicit ec: ExecutionContext) {
 
   private def originOf(uri: Uri): (String, String, Int) = (uri.scheme.toLowerCase, uri.authority.host.address.toLowerCase, uri.effectivePort)
@@ -78,11 +80,10 @@ final class RestPagedFetch(
           case Left(err)           => Future.successful(named(err))
           case Right(_) if overdue => Future.successful(budgetError)
           case Right(page) =>
-            toRows(page.json) match {
+            reads.extracting(toRows(page.json).map(rows => (rows, acc ++ rows))) match {
               case Left(err) => Future.successful(named(err))
-              case Right(rows) =>
+              case Right((rows, all)) =>
                 completed.set(n)
-                val all = acc ++ rows
                 if (all.size > cap) Future.successful(Right(PagedRows(all.take(cap), truncated = true, pages = n)))
                 else
                   RestPagination.next(pagination, firstUri, req.uri, n, page.json, page.headers, rows.size, seen) match {
@@ -122,7 +123,7 @@ final class RestPagedFetch(
               else
                 issue(firstReq.withUri(reapplyAuth(uri)), sameOrigin, bodyTimeout, timeLeft).map {
                   case Right(probe) if !overdue =>
-                    toRows(probe.json) match {
+                    reads.extracting(toRows(probe.json)) match {
                       case Right(probeRows) if probeRows.nonEmpty && probeRows != rows =>
                         Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Stopped(RestPagination.clampStop(pagination, rows.size))))
                       case Right(_) => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Clean))

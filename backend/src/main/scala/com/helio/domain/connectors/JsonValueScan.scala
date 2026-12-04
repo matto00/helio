@@ -13,11 +13,18 @@ private[connectors] object JsonValueScan {
 
   private val BufferSize = 8192
 
+  /** HEL-1961: the values and the object keys one scan found. */
+  final case class Counts(values: Long, keys: Long)
+
   /** The number of JSON values in `body`, or `stopAbove + 1` as soon as the count exceeds `stopAbove`. */
-  def count(body: ByteString, stopAbove: Long): Long = {
+  def count(body: ByteString, stopAbove: Long): Long = scan(body, stopAbove).values
+
+  /** [[count]] plus the number of object keys (one pass, same buffer; `stopAbove` bounds the VALUE count only). */
+  def scan(body: ByteString, stopAbove: Long): Counts = {
     val buf        = new Array[Byte](BufferSize)
     val it         = body.iterator
     var values     = 0L
+    var keys       = 0L
     var inString   = false
     var escaped    = false
     var pendingStr = false // a string just closed; a following ':' makes it a key, anything else a value
@@ -35,7 +42,7 @@ private[connectors] object JsonValueScan {
         } else if (b == ' ' || b == '\n' || b == '\r' || b == '\t') {
           inToken = false
         } else {
-          if (pendingStr) { if (b != ':') values += 1; pendingStr = false }
+          if (pendingStr) { if (b != ':') values += 1 else keys += 1; pendingStr = false }
           b match {
             case '"'                           => inString = true; inToken = false
             case '{' | '['                     => values += 1; inToken = false
@@ -48,6 +55,6 @@ private[connectors] object JsonValueScan {
       }
     }
     if (pendingStr && values <= stopAbove) values += 1
-    values
+    Counts(values, keys)
   }
 }

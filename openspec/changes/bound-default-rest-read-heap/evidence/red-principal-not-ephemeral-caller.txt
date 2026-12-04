@@ -1,0 +1,104 @@
+MUTATION principal-not-ephemeral-caller: in src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala replace [caller.foreach(u => reads.principal = u.value)] with [()]
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+23:59:31,244 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:59:31,244 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77e71ffd - No custom configurators were discovered as a service.
+23:59:31,244 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77e71ffd - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:59:31,245 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77e71ffd - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:59:31,246 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:59:31,248 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:59:31,278 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:59:31,279 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@28ecbfb5 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:59:31,280 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:59:31,282 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:59:31,283 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@28ecbfb5 - value "plain" substituted for "${LOG_APPENDER}"
+23:59:31,283 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:59:31,283 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:59:31,283 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:59:31,285 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:59:31,301 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:59:31,301 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:59:31,301 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:59:31,301 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@28ecbfb5 - value "INFO" substituted for "${LOG_LEVEL}"
+23:59:31,301 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:59:31,302 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@28ecbfb5 - value "plain" substituted for "${LOG_APPENDER}"
+23:59:31,302 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:59:31,302 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5082823e - End of configuration.
+23:59:31,302 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2318025 - Registering current configuration as safe fallback point
+23:59:31,305 |-INFO in ch.qos.logback.classic.util.ContextInitializer@77e71ffd - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 57 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+23:59:31.307 INFO  [com-helio-domain-connectors-DefaultReadLeakSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] DefaultReadLeakSpec:
+[info] A default-limit read
+23:59:32.722 ERROR [com-helio-domain-connectors-DefaultReadLeakSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source request failed
+java.util.concurrent.TimeoutException: HttpEntity.toStrict timed out after 913 milliseconds while still waiting for outstanding data
+	at org.apache.pekko.http.impl.util.ToStrict$$anon$1.onTimer(package.scala:167)
+	at org.apache.pekko.stream.stage.TimerGraphStageLogic.onInternalTimer(GraphStage.scala:1665)
+	at org.apache.pekko.stream.stage.TimerGraphStageLogic.$anonfun$getTimerAsyncCallback$1(GraphStage.scala:1654)
+	at org.apache.pekko.stream.stage.TimerGraphStageLogic.$anonfun$getTimerAsyncCallback$1$adapted(GraphStage.scala:1654)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.runAsyncInput(GraphInterpreter.scala:478)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:528)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should keep the HEL-1901 page-one probe's capacity while it outlives the fetch, and free it once it ends
+[info] - should end a body-pool wait that crosses the paging deadline through the time-budget error, issuing no request
+[info] - should cancel a page-two waiter on the parse pool when the deadline fires, and free the pool once the page ends
+23:59:38.464 ERROR [com-helio-domain-connectors-DefaultReadLeakSpec-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(localhost/127.0.0.1:44073,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$connecting$1.$anonfun$applyOrElse$4(TcpOutgoingConnection.scala:121)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$connecting$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should release the slot and the body exactly once on a request failure
+[info] - should release the slot and the body exactly once on a parse-pool busy timeout
+[info] - should release the slot when the body pool throws
+[info] - should cancel a really queued slot waiter when the deadline closes the read, leaving every slot to its holders
+[info] - should key the slots on the connector's owner through the Owned context, not on the caller
+[info] - should key the slots on the caller for a bare-URL infer *** FAILED ***
+[info]   false was not equal to true (DefaultReadLeakSpec.scala:116)
+[info] - should never let a principal hold more than 4 slots through the real driver, whatever the interleaving
+23:59:44.901 INFO  [com-helio-domain-connectors-DefaultReadLeakSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[WARN] [12/03/2026 23:59:44.908] [com-helio-domain-connectors-DefaultReadLeakSpec-pekko.actor.default-dispatcher-16] [com-helio-domain-connectors-DefaultReadLeakSpec/Pool(shared->http://localhost:33613)] [0 (WaitingForResponse)]Ongoing request [GET /slow Empty] was dropped because pool is shutting down
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 14 seconds, 212 milliseconds.
+[info] Total number of tests run: 10
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 9, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.DefaultReadLeakSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 16 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -11,6 +11,10 @@
 // request-based CPU allocation is correct and cheaper). A missing file or one with no
 // non-comment `gcloud run deploy` invocation fails too, never a vacuous pass.
 //
+// HEL-1961: both backend deploy paths must carry exactly one `--memory=2Gi` (the default-read pool of 384 MB and body pool of 256 MB are sized
+// against the 1,536 MB heap a 2 GiB container gives at MaxRAMPercentage=75), and the two values must be equal, so the pool never ships on a
+// container that cannot hold it through the path that actually deploys.
+//
 // Usage: node check-cloud-run-cpu.mjs [repoRoot]
 
 import { existsSync, readFileSync } from "node:fs";
@@ -19,23 +23,40 @@ import { fileURLToPath } from "node:url";
 
 const NO_THROTTLE = "--no-cpu-throttling";
 const THROTTLE = "--cpu-throttling";
+const MEMORY = "--memory=2Gi";
+
+/** The `--memory=` tokens of a flag list. */
+function memoryTokens(tokens) {
+  return tokens.filter((t) => t.startsWith("--memory="));
+}
 
 function verdict(label, tokens) {
   const problems = [];
   if (!tokens.includes(NO_THROTTLE)) problems.push(`${label}: missing ${NO_THROTTLE}`);
   if (tokens.includes(THROTTLE)) problems.push(`${label}: must not pass ${THROTTLE}`);
+  const memory = memoryTokens(tokens);
+  if (memory.length === 0) problems.push(`${label}: missing ${MEMORY}`);
+  else if (memory.length > 1)
+    problems.push(`${label}: more than one --memory flag (${memory.join(", ")})`);
+  else if (memory[0] !== MEMORY)
+    problems.push(`${label}: --memory must be 2Gi (found ${memory[0].slice("--memory=".length)})`);
   return problems;
 }
 
 /** Check the CD workflow text: the non-comment `flags:` value(s). */
-export function checkWorkflow(text) {
-  const label = ".github/workflows/cd-backend.yml";
+function workflowFlagValues(text) {
   const values = [];
   for (const line of text.split("\n")) {
     if (/^\s*#/.test(line)) continue;
     const m = line.match(/^\s*flags:\s*(.*)$/);
     if (m) values.push(m[1].replace(/^["']|["']\s*$/g, ""));
   }
+  return values;
+}
+
+export function checkWorkflow(text) {
+  const label = ".github/workflows/cd-backend.yml";
+  const values = workflowFlagValues(text);
   if (values.length === 0) return [`${label}: no flags: value found`];
   return values.flatMap((v) => verdict(label, v.split(/\s+/)));
 }
@@ -82,10 +103,26 @@ export function checkMcpDeployFile(root) {
   return checkMcpDeployScript(readFileSync(path, "utf8"));
 }
 
+/** HEL-1961: the memory the CD workflow and the deploy script pass must be the same value. */
+export function checkMemoryParity(workflowText, scriptText) {
+  const wfFlags = workflowFlagValues(workflowText).flatMap((v) => v.split(/\s+/));
+  const scriptTokens = deployCommandTokens(scriptText) ?? [];
+  const a = memoryTokens(wfFlags)[0];
+  const b = memoryTokens(scriptTokens)[0];
+  return a !== undefined && b !== undefined && a !== b
+    ? [
+        `memory differs between .github/workflows/cd-backend.yml (${a}) and infra/deploy-backend.sh (${b})`,
+      ]
+    : [];
+}
+
 export function check(root) {
+  const workflowText = readFileSync(join(root, ".github/workflows/cd-backend.yml"), "utf8");
+  const scriptText = readFileSync(join(root, "infra/deploy-backend.sh"), "utf8");
   return [
-    ...checkWorkflow(readFileSync(join(root, ".github/workflows/cd-backend.yml"), "utf8")),
-    ...checkDeployScript(readFileSync(join(root, "infra/deploy-backend.sh"), "utf8")),
+    ...checkWorkflow(workflowText),
+    ...checkDeployScript(scriptText),
+    ...checkMemoryParity(workflowText, scriptText),
     ...checkMcpDeployFile(root),
   ];
 }

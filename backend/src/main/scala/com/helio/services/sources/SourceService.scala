@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestPagination, SqlConnectorDriver}
-import com.helio.domain.engine.{JsonFlattener, SchemaField}
+import com.helio.domain.engine.{JsonFlattener, SchemaField, SourceReadLimits}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, InferredFieldResponse, InferredSchemaResponse, PreviewSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest, SqlInferRequest, SqlSourceConfigPayload, TestConnectionResponse}
 import com.helio.domain.model._
@@ -347,7 +347,7 @@ final class SourceService(
           case Right(ephemeral) =>
             // HEL-1013 D9: judged on the payload, before `RestEphemeral.from` dropped the (validated, never followed) pagination.
             val configured = payload.pagination.exists(_ != JsNull)
-            connector.inferSchemaEphemeral(ephemeral).map {
+            connector.inferSchemaEphemeral(ephemeral, Some(user.id)).map {
               case Left(err)     => Left(ServiceError.BadGateway(err))
               case Right(schema) => Right(toInferredSchema(if (configured) schema.copy(looksPaged = false) else schema))
             }
@@ -464,7 +464,7 @@ final class SourceService(
     // HEL-1012 D5: the head of rows is extracted INSIDE the large-read permit (`fetchExtract`), so the full body and parsed document are
     // released only once the 10 displayed rows exist. HEL-311: a `Left` is already a curated category message, passed through as-is.
     connector.fetchExtract(source.config, ConnectorResolveContext.Owned(user))(json => connector.toRowsEither(json, source.config.rootSelector).map(previewHead)).map {
-      case Left(err)   => Left(ServiceError.BadGateway(err))
+      case Left(err)   => Left(ServiceError.BadGateway(SourceReadLimits.forSource(source.name, err))) // HEL-1961: a limit message names the source
       case Right(rows) => Right(PreviewSourceResponse(rows, Vector.empty))
     }
 

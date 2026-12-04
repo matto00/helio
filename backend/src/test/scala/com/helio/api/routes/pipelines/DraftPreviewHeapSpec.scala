@@ -50,7 +50,8 @@ import scala.jdk.CollectionConverters._
  *  the node's frame landed and before the parent is released, so a parent plus its child are both counted), three runs, the
  *  maximum delta over runs and nodes. The assertion is on the maximum over the shapes: it must be at most 96 MB and
  *  `DefaultMaxInFlight` must equal `max(1, min(8, floor(192 MB / maxPeak)))`, where 192 MB is 25 % of the production heap
- *  (about 768 MB: `-XX:MaxRAMPercentage=75.0` in the `Dockerfile` over `--memory=1Gi` in `infra/deploy-backend.sh`).
+ *  (sized against the former 768 MB heap: `-XX:MaxRAMPercentage=75.0` in the `Dockerfile` over `--memory=1Gi`; prod is 2 GiB, a 1,536 MB heap, since HEL-1961, and
+ *  this 192 MB budget is unchanged).
  *
  *  Setting `HELIO_HEAP_EVIDENCE_PATH` writes the report there, only after every assertion passed; unset (CI) writes nothing. */
 class DraftPreviewHeapSpec extends DraftPreviewApiFixture {

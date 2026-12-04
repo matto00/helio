@@ -122,7 +122,7 @@ gcloud run deploy helio-backend \
   --service-account=helio-backend-sa@helio-493120.iam.gserviceaccount.com \
   --set-env-vars="^|^DATABASE_URL=jdbc:postgresql://10.8.0.3:5432/helio?sslmode=require|DB_USER=helio|GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}|GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI}|CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}|COOKIE_SECURE=true|LOG_FORMAT=json|HELIO_BETA_DAILY_MESSAGE_LIMIT=${HELIO_BETA_DAILY_MESSAGE_LIMIT}|HELIO_UPLOADS_BACKEND=gcs|HELIO_UPLOADS_BUCKET=helio-uploads-prod|CLAUDE_MODEL=claude-haiku-5-5|CONNECTOR_MASTER_KEY_ID=env-2026-08|HELIO_EMAIL_FROM=${HELIO_EMAIL_FROM}" \
   --set-secrets=HELIO_OWNER_EMAILS=helio-owner-emails:latest,DB_PASSWORD=helio-db-password:latest,GOOGLE_CLIENT_SECRET=helio-google-client-secret:latest,ANTHROPIC_API_KEY=helio-anthropic-api-key:latest,CONNECTOR_MASTER_KEY=helio-connector-master-key:latest,RESEND_API_KEY=helio-resend-api-key:latest \
-  --memory=1Gi \
+  --memory=2Gi \
   --cpu=1 \
   --no-cpu-throttling \
   --concurrency=80 \
