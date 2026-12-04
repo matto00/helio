@@ -1,0 +1,38 @@
+# Every non-import difference between a base source file and its facade/component plus new siblings (design D2).
+# Machine view: source-parity.txt (multiset of trimmed lines). Prettier reflows (line wraps) are not listed.
+
+## Verbatim class and slices (added `export` only)
+- dashboardsSliceHelpers.ts: `export` added to getMostRecentDashboardId, keepLocalLayout, withKnownFlag, upsertDashboardById (moved with their leading comments).
+- dashboardsThunks.ts: the 9 thunks (fetchDashboards .. applyProposal, minus updateDashboardLayout) moved verbatim with comments; updateDashboardLayout, LayoutSaveState, LAYOUT_SAVE_FAILED_MESSAGE, isBadRequest, layoutNamesUnloadedPanel STAY in dashboardsSlice.ts (it calls dashboardsSlice.actions.dashboardUpserted).
+- dashboardsSlice.ts: 378 lines; re-exports the 10 thunks it imports (`export { ... }`), extraReducers/reducers unchanged and inline.
+- datasetRowsShared.ts (new): DATASET_GRID_PAGE_SIZE, DatasetRowConflict, DatasetRowsSourceState (`export` added), DatasetRowsState (`export` added), extractErrorMessage (`export` added). WHY: the thunks and the reducers both use them, and a thunk module must not import its facade.
+- datasetRowsThunks.ts (new): fetchDatasetSchemaThunk, fetchDatasetRowsPage, RowMutationRejection, classifyRowMutationError, patchDatasetRow, deleteDatasetRow, refetchConflict.
+- datasetRowsSlice.ts: STAYS: appendDatasetRow (it dispatches resetCursorStack/pushCursorStack, action creators exported from the slice object, so moving it would need a value import of the facade), emptySourceState, ensureSource, the createSlice call. DEVIATION from design (which only names `datasetRowsSlice.` hits): the same coupling applies through the destructured action creators; follow-up triage: none, structure unchanged.
+- outputConfigShapes.ts: `export` added to isTableDurationUnit (private at base; readers module needs it). Not re-exported from the facade (export surface unchanged).
+- dataSourceServiceCreate.ts / dataSourceServiceRows.ts: whole declarations; facade re-exports by name.
+- OutputKindFieldsMore.tsx: MetricKindFields, MarkdownKindFields, SimpleMappingFields, METRIC_FORMAT_OPTIONS and their props interfaces.
+
+## Component class (K1/K2/K3 shells)
+### PipelineScheduleDialog (K1 only)
+- PipelineScheduleDialogShared.ts: `export` added to INTERVAL_UNITS, KIND_OPTIONS, CRON_PRESETS, TIMEZONE_OPTIONS_ID, INTERVAL_PATTERN, decomposeInterval. Component file unchanged otherwise; useMemo datalist stays in the component.
+### OutputEditorSheet
+- The props interface STAYS in OutputEditorSheet.tsx (moving it to a sibling made features/pipelines/failClosedRoleGuard.test.ts flag the optional `readOnly` prop as having no default in that file).
+- K2: useOutputSheetActions.ts: base 181-250 (buildConfig, withHistoryPayloads, buildEditConfig, handleSave, handleDelete) moved verbatim as one helper hook with no hooks or dependency arrays inside; shell = param interface + `return { handleSave, handleDelete }`; called at the same point (after the `rulesInvalid`/`numericColumns` declarations).
+- K3: OutputSheetTopFields.tsx: the `output-editor-sheet__group` div (Name, Step, Kind, hint) verbatim. Shell: function signature + props interface + `return (`...`);`. The element's `key` did not exist (single child). Rendered as `<OutputSheetTopFields name setName isCreate nodeStepId setNodeStepId draft stepOptions needsStepPick kind setKind kindHintId hint />` at the same position, inside the same readOnlyFence fragment. No hooks in the subcomponent.
+### AddSourceModal
+- K1: AddSourceModalTypes.ts: `type SourceType`, `type Step` (`export` added).
+- K2: useAddSourceModalHandlers.ts: lines handleNameChange..handleFieldChange moved verbatim as one helper hook (no hooks inside, no dependency arrays); shell = signature/param interface + `return { ...9 handlers }`; the component destructures the same names at the same point (after useRef, before `title`).
+### DashboardList
+- K1: DashboardListHelpers.ts: escapeAttributeSelectorValue (`export` added).
+- K2: useDashboardListState.ts (base lines 62-255: useAppSelector x2 .. handleImportFile, hooks in the same order), param `dispatch`, returns 51 names. useDashboardListView.ts: useDashboardListFilter (base 257-272) and useDashboardListFolders (base 275-302), `let rowIndex = 0;` stays in the component between them. No dependency arrays changed (none new flagged).
+- K3: DashboardListRow.tsx (the `<li>` element of renderRow; the `key={dashboard.id}` moved to `<DashboardListRow key={dashboard.id} .../>`), DashboardListSections.tsx (header, filter, folder form, create form, groups elements; each rendered at the same position, conditionals stay in the parent).
+### DatasetRowGrid
+- K1: datasetRowGridHelpers.ts (ActiveCell, ROW_ID_KEY, cellKey, FOCUSABLE_SELECTOR, focusOutsideGrid; `export` added).
+- K2 ranges: useDatasetRowGridState (base 102-146, state and refs), the fetch effect with its `eslint-disable-next-line react-hooks/exhaustive-deps` STAYS in the component (base 148-152: that comment is what keeps the React Compiler lint from validating this component; moving it made the compiler validate handleRefresh and fail), schema/rows/fields/fieldsByName memos stay in the component (base 154-161, `state?.rows` dependency paths), useDatasetRowGridDerived (base 163-254), useDatasetRowGridEditing (base 256-512), handleRefresh/handlePrev/handleNext stay in the component (base 514-584), useDatasetRowGridActions (base 586-782). The early return and the JSX stay.
+- Dependency-array additions (each identity is a useState setter or useRef object declared in the same component at base, so stable for the component's lifetime; the helper hooks receive them as parameters and react-hooks/exhaustive-deps newly reports them):
+  - DatasetRowGrid.tsx: handleRefresh += setBannerError; handlePrev += nextButtonRef, setBannerError; handleNext += prevButtonRef, setBannerError.
+  - useDatasetRowGridDerived.ts: activeCell-default effect += setActiveCell; endEdit += editEndedRef, setEditingCell; cancelEdit += editEndedRef; startEdit += editEndedRef, setEditValue, setEditingCell; focus-return effect += gridContainerRef, pendingFocusReturnRef, prevEditingCellRef; focusActiveCell += gridContainerRef; confirm effect += confirmContainerRef; draft effect += draftContainerRef.
+  - useDatasetRowGridEditing.tsx: submitPatch += setBannerError, setCellErrors; commitEdit += editEndedRef, setCellErrors; moveActiveCellDown += setActiveCell; columns useMemo += gridContainerRef, pendingFocusReturnRef, setActiveCell, setEditValue; handleActiveCellChange += setActiveCell; handleGridKeyDown += setConfirmDeleteRowId.
+  - useDatasetRowGridActions.ts: handleDeleteConfirmed += setBannerError, setConfirmDeleteRowId; handleDeleteCancelled += setConfirmDeleteRowId; handleRetryConflict, handleDeleteAnyway += setBannerError; handleAddRowClick, handleAddRowCancel += setDraftErrors, setDraftValues, setIsAddingRow; handleAddRowSave += addRowButtonRef, setBannerError, setDraftErrors, setDraftValues, setIsAddRowSubmitting, setIsAddingRow.
+- K3: DatasetRowGridSections.tsx: toolbar div, draft form div, per-conflict div (`key={conflict.rowId}` moved to `<DatasetRowGridConflict key=...>`).
+- Hook order proof: hook-sequences.txt (use*( call order identical at base and head, K2 calls expanded).

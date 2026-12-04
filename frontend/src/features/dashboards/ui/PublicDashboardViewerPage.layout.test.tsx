@@ -1,32 +1,19 @@
-// HEL-1587 — the public share viewer lays panels out from the dashboard's stored layout (read-only, the signed-in
-// grid's own config), renders text/markdown/image/divider content through the shared renderers (hostile content
-// inert) and shows a form panel as a disabled, non-submittable preview. Real react-grid-layout; only the container
-// width measurement is driven by the test (`mockContainerWidth`).
-
-import { configureStore } from "@reduxjs/toolkit";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { Provider } from "react-redux";
-
-import { PublicDashboardViewerPage } from "./PublicDashboardViewerPage";
-import { authReducer } from "../../auth/state/authSlice";
-import { panelsReducer } from "../../panels/state/panelsSlice";
+import { act, screen, waitFor } from "@testing-library/react";
 import { httpClient } from "../../../services/httpClient";
 import * as publicDashboardService from "../services/publicDashboardService";
 import * as panelService from "../../panels/services/panelService";
-import {
-  makeDividerPanel,
-  makeFormPanel,
-  makeImagePanel,
-  makeMarkdownPanel,
-  makeOutputPanel,
-  makeTextPanel,
-} from "../../../test/panelFixtures";
+import { makeFormPanel, makeOutputPanel } from "../../../test/panelFixtures";
 import { publicPanelsResult } from "../../../test/publicPanelsResult";
 import type { DashboardLayout } from "../types/dashboard";
+import {
+  mockWidthListeners,
+  item,
+  markdownPanel,
+  imagePanel,
+  renderViewer,
+} from "../test/PublicDashboardViewerPageLayoutFixtures";
 
 let mockContainerWidth = 1408;
-const mockWidthListeners = new Set<(w: number) => void>();
 // The REAL `useContainerWidth` contract (react-grid-layout 2.2.4): it starts at `initialWidth` 1280 and measures in a
 // passive effect after the first commit; with `measureBeforeMount: true`, `mounted` stays false until that measurement.
 jest.mock("react-grid-layout", () => {
@@ -55,40 +42,24 @@ function resizeTo(width: number) {
   act(() => mockWidthListeners.forEach((l) => l(width)));
 }
 
-jest.mock("../services/publicDashboardService", () => ({
-  fetchPublicDashboardPanels: jest.fn(),
-  fetchPublicPanelRows: jest.fn(),
-  fetchPublicOutputMeta: jest.fn(),
-  fetchPublicDistinctValues: jest.fn(),
-  fetchPublicFormSchema: jest.fn(),
-}));
+jest.mock("../services/publicDashboardService", () =>
+  require("../test/PublicDashboardViewerPageLayoutMockFactories").publicDashboardServiceMock(),
+);
 
 // A form panel must never reach the signed-in FormRenderer (submit path + authenticated schema route).
-jest.mock("../../panels/ui/renderers/FormRenderer", () => ({
-  FormRenderer: () => {
-    throw new Error("FormRenderer must not render on the public viewer");
-  },
-}));
+jest.mock("../../panels/ui/renderers/FormRenderer", () =>
+  require("../test/PublicDashboardViewerPageLayoutMockFactories").FormRendererMock(),
+);
 
-jest.mock("../../panels/services/panelService", () => ({
-  ...jest.requireActual("../../panels/services/panelService"),
-  submitFormPanel: jest.fn(),
-  fetchFormSchema: jest.fn(),
-}));
+jest.mock("../../panels/services/panelService", () =>
+  require("../test/PublicDashboardViewerPageLayoutMockFactories").panelServiceMock(),
+);
 
 const fetchPanelsMock = jest.mocked(publicDashboardService.fetchPublicDashboardPanels);
 const fetchRowsMock = jest.mocked(publicDashboardService.fetchPublicPanelRows);
 const fetchMetaMock = jest.mocked(publicDashboardService.fetchPublicOutputMeta);
 const fetchFormSchemaMock = jest.mocked(publicDashboardService.fetchPublicFormSchema);
 const submitFormPanelMock = jest.mocked(panelService.submitFormPanel);
-
-const item = (panelId: string, x: number, y: number, w: number, h: number) => ({
-  panelId,
-  x,
-  y,
-  w,
-  h,
-});
 
 // Two columns at every breakpoint that has one: the output on the left, the markdown on its right, the image below.
 const twoColumn: DashboardLayout = {
@@ -104,50 +75,6 @@ const outputPanel = makeOutputPanel({
   title: "Sales",
   config: { outputId: "o1", controls: [] },
 });
-const markdownPanel = makeMarkdownPanel({
-  id: "md",
-  dashboardId: "dash-1",
-  title: "Story",
-  config: { content: "# Headline of the story\n\nBody **text**." },
-});
-// The fixture helper keeps only url/fit, so the caption is set on the config directly.
-const imagePanel = {
-  ...makeImagePanel({ id: "img", dashboardId: "dash-1", title: "Photo" }),
-  config: { imageUrl: "/api/uploads/image/abc", imageFit: "cover", caption: "A caption" },
-};
-
-function renderViewer(authenticatedUserId?: string) {
-  const store = configureStore({
-    reducer: { auth: authReducer, panels: panelsReducer },
-    preloadedState: authenticatedUserId
-      ? {
-          auth: {
-            currentUser: {
-              id: authenticatedUserId,
-              email: "owner@helio.test",
-              displayName: null,
-              avatarUrl: null,
-              createdAt: "2026-01-01T00:00:00Z",
-              tier: "free",
-            },
-            status: "authenticated",
-            submitStatus: "idle",
-            mfaChallenge: null,
-          } as never,
-        }
-      : undefined,
-  });
-  const ui = (
-    <MemoryRouter initialEntries={["/dashboards/dash-1/panels?token=tok"]}>
-      <Provider store={store}>
-        <Routes>
-          <Route path="/dashboards/:dashboardId/panels" element={<PublicDashboardViewerPage />} />
-        </Routes>
-      </Provider>
-    </MemoryRouter>
-  );
-  return render(ui);
-}
 
 /** Markdown mounted and the output panel's rows loaded, so no state update lands after the test. */
 async function settled() {
@@ -385,186 +312,5 @@ describe("PublicDashboardViewerPage grid layout (HEL-1587)", () => {
     patch.mockRestore();
     post.mockRestore();
     put.mockRestore();
-  });
-});
-
-describe("PublicDashboardViewerPage content panels (HEL-1587)", () => {
-  it("renders markdown, image (with caption), text and divider through the shared renderers", async () => {
-    fetchPanelsMock.mockResolvedValue(
-      publicPanelsResult(
-        [
-          markdownPanel,
-          imagePanel,
-          makeTextPanel({ id: "txt", title: "Note", config: { content: "Plain note body" } }),
-          makeDividerPanel({ id: "div", title: "Rule" }),
-        ],
-        {
-          lg: [],
-          md: [
-            item("md", 0, 0, 5, 4),
-            item("img", 5, 0, 5, 5),
-            item("txt", 0, 4, 5, 3),
-            item("div", 0, 7, 10, 2),
-          ],
-          sm: [],
-          xs: [],
-        },
-      ),
-    );
-    const { container } = renderViewer();
-    // The jest `react-markdown` stand-in renders the raw source under this test id (the real renderer is covered by the e2e).
-    expect(await screen.findByTestId("markdown-content")).toHaveTextContent(
-      "Headline of the story",
-    );
-    expect(screen.queryByText("markdown")).not.toBeInTheDocument();
-    const img = container.querySelector("img");
-    expect(img?.getAttribute("src")).toBe("/api/uploads/image/abc");
-    expect(screen.getByText("A caption")).toBeInTheDocument();
-    expect(screen.getByText("Plain note body")).toBeInTheDocument();
-    expect(container.querySelector(".divider-panel, [role='separator']")).not.toBeNull();
-  });
-
-  // GUARD, not a red: jest maps `react-markdown` to a stand-in that prints the raw source, so the markdown half of this proves
-  // nothing about sanitising (the e2e, on the real renderer, is the check); the hostile image URL half runs the real code.
-  it("renders hostile markdown and a hostile image URL inert", async () => {
-    const hostileMd = makeMarkdownPanel({
-      id: "md",
-      title: "Story",
-      config: {
-        content:
-          'Safe line\n\n<script>window.__pwned = 1</script>\n\n[click](javascript:window.__pwned=2)\n\n<img src=x onerror="window.__pwned=3">\n\n![p](javascript:window.__pwned=4)',
-      },
-    });
-    const hostileImg = makeImagePanel({
-      id: "img",
-      title: "Photo",
-      config: { imageUrl: "javascript:alert(1)", imageFit: "cover", caption: null },
-    });
-    const dataImg = makeImagePanel({
-      id: "img2",
-      title: "Data",
-      config: {
-        imageUrl: "data:text/html,<script>alert(1)</script>",
-        imageFit: "cover",
-        caption: null,
-      },
-    });
-    fetchPanelsMock.mockResolvedValue(
-      publicPanelsResult([hostileMd, hostileImg, dataImg], {
-        lg: [],
-        md: [item("md", 0, 0, 5, 5), item("img", 5, 0, 5, 5), item("img2", 0, 5, 5, 5)],
-        sm: [],
-        xs: [],
-      }),
-    );
-    const { container } = renderViewer();
-    await screen.findByTestId("markdown-content");
-    expect(container.querySelector("script")).toBeNull();
-    expect(container.querySelector("a[href^='javascript']")).toBeNull();
-    expect(container.querySelector("[src^='javascript']")).toBeNull();
-    expect(container.querySelector("[src^='data:']")).toBeNull();
-    expect(container.querySelector("[onerror]")).toBeNull();
-    expect((window as unknown as { __pwned?: number }).__pwned).toBeUndefined();
-    // Both hostile image panels show the existing empty state, never an <img>.
-    expect(container.querySelectorAll(".image-panel--empty")).toHaveLength(2);
-  });
-
-  it("never renders a form panel through PanelContent / FormRenderer", async () => {
-    fetchFormSchemaMock.mockResolvedValue({ fields: [] });
-    fetchPanelsMock.mockResolvedValue(
-      publicPanelsResult(
-        [
-          makeFormPanel({
-            id: "frm",
-            title: "Intake",
-            config: {
-              dataSourceId: "ds-1",
-              fields: [{ sourceField: "qty", control: "number" }],
-              submit: { writeMode: "append" },
-            },
-          }),
-        ],
-        { lg: [], md: [item("frm", 0, 0, 5, 5)], sm: [], xs: [] },
-      ),
-    );
-    renderViewer();
-    // FormRenderer is mocked to throw; reaching here without an error boundary trip means the preview was used.
-    await waitFor(() => expect(fetchFormSchemaMock).toHaveBeenCalledWith("dash-1", "frm", "tok"));
-  });
-});
-
-describe("PublicDashboardViewerPage form preview (HEL-1587)", () => {
-  const formPanel = makeFormPanel({
-    id: "frm",
-    title: "Intake",
-    config: {
-      dataSourceId: "ds-1",
-      fields: [
-        { sourceField: "qty", control: "number", label: "Quantity" },
-        { sourceField: "note", control: "text", label: "Note", initialValue: "hello" },
-        { sourceField: "hits", control: "counter", label: "Hits" },
-        { sourceField: "kind", control: "select", label: "Kind", options: ["a", "b"] },
-        { sourceField: "ok", control: "checkbox", label: "Okay" },
-      ],
-      submit: { writeMode: "append", label: "Send it" },
-    },
-  });
-  const schema = {
-    fields: [
-      { name: "qty", type: "integer" as const, required: true },
-      { name: "note", type: "string" as const, required: false },
-      { name: "hits", type: "integer" as const, required: true },
-      { name: "kind", type: "string" as const, required: false },
-      { name: "ok", type: "boolean" as const, required: false },
-    ],
-  };
-
-  it("shows the labels with every control disabled, no submit control, and sends no submit request", async () => {
-    const post = jest.spyOn(httpClient, "post");
-    fetchFormSchemaMock.mockResolvedValue(schema);
-    fetchPanelsMock.mockResolvedValue(
-      publicPanelsResult([formPanel], { lg: [], md: [item("frm", 0, 0, 5, 6)], sm: [], xs: [] }),
-    );
-    const { container } = renderViewer("anyone");
-    expect(await screen.findByText("Quantity")).toBeInTheDocument();
-    expect(screen.getByText("Hits")).toBeInTheDocument();
-    expect(screen.getByText("Read-only preview")).toBeInTheDocument();
-    expect(container.querySelector("form")).toBeNull();
-    expect(container.querySelector("button[type='submit']")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Send it" })).toBeNull();
-
-    const qty = screen.getByLabelText("Quantity") as HTMLInputElement;
-    expect(qty).toBeDisabled();
-    expect(screen.getByLabelText("Note")).toBeDisabled();
-    expect((screen.getByLabelText("Note") as HTMLInputElement).value).toBe("hello");
-    expect(screen.getByRole("spinbutton", { name: "Hits" })).toHaveAttribute(
-      "aria-disabled",
-      "true",
-    );
-    expect(screen.getByRole("button", { name: /Increase Hits/ })).toBeDisabled();
-    expect(screen.getByRole("button", { name: /Decrease Hits/ })).toBeDisabled();
-    expect(
-      container.querySelector("button[aria-label='Kind'], [aria-label='Kind']"),
-    ).toBeDisabled();
-    expect(container.querySelector("input[type='checkbox']")).toBeDisabled();
-
-    // Try every control.
-    fireEvent.change(qty, { target: { value: "5" } });
-    fireEvent.click(screen.getByRole("button", { name: /Increase Hits/ }));
-    fireEvent.keyDown(screen.getByRole("spinbutton", { name: "Hits" }), { key: "ArrowUp" });
-    fireEvent.keyDown(screen.getByLabelText("Note"), { key: "Enter" });
-    expect(submitFormPanelMock).not.toHaveBeenCalled();
-    expect(post).not.toHaveBeenCalled();
-    expect(screen.getByRole("spinbutton", { name: "Hits" })).toHaveAttribute("aria-valuenow", "0");
-    post.mockRestore();
-  });
-
-  it("shows a quiet unavailable state when the declarations cannot be read", async () => {
-    fetchFormSchemaMock.mockRejectedValue(new Error("nope"));
-    fetchPanelsMock.mockResolvedValue(
-      publicPanelsResult([formPanel], { lg: [], md: [item("frm", 0, 0, 5, 6)], sm: [], xs: [] }),
-    );
-    renderViewer();
-    expect(await screen.findByText("Form preview unavailable")).toBeInTheDocument();
   });
 });

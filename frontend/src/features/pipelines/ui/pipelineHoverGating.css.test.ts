@@ -26,18 +26,18 @@ const COMPACT_CONTAINER = "@container spine-column (max-width: 226px)";
  *  change HEL-1608's touch-tablet behaviour. */
 const REVEAL_ALLOWLIST: { file: string; ancestor?: string; selector: string; reason: string }[] = [
   {
-    file: "spine/PipelineSpine.css",
+    file: "spine/PipelineSpine.layout.css",
     selector: ".spine-row:hover .spine-row__grip",
     reason: "drag-grip reveal; dragging is pointer-only, so showing the grip on a tap is harmless",
   },
   {
-    file: "spine/PipelineSpine.css",
+    file: "spine/PipelineSpine.rowMenu.css",
     selector: ".spine-row:hover .spine-row__menu",
     reason:
       "regular-spine row-menu opacity reveal, mixed with :focus-within / selected; left exactly as is",
   },
   {
-    file: "spine/PipelineSpine.css",
+    file: "spine/PipelineSpine.rowMenu.css",
     ancestor: COMPACT_CONTAINER,
     selector: "*",
     reason:

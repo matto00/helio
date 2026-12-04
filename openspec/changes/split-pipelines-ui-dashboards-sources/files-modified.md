@@ -1,0 +1,126 @@
+# Files modified (git diff --name-only 0af9138a6...HEAD), grouped
+
+## Source modules (10 originals + new siblings)
+- `frontend/src/features/dashboards/state/dashboardsSlice.ts` — facade/component; code moved to siblings
+- `frontend/src/features/dashboards/state/dashboardsSliceHelpers.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/dashboards/state/dashboardsThunks.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/dashboards/ui/DashboardList.tsx` — facade/component; code moved to siblings
+- `frontend/src/features/dashboards/ui/DashboardListHelpers.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/dashboards/ui/DashboardListRow.tsx` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/dashboards/ui/DashboardListSections.tsx` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/dashboards/ui/useDashboardListState.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/dashboards/ui/useDashboardListView.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/pipelines/ui/outputEditor/OutputEditorSheet.tsx` — facade/component; code moved to siblings
+- `frontend/src/features/pipelines/ui/outputEditor/OutputKindFields.tsx` — facade/component; code moved to siblings
+- `frontend/src/features/pipelines/ui/outputEditor/OutputKindFieldsMore.tsx` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/pipelines/ui/outputEditor/OutputSheetTopFields.tsx` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/pipelines/ui/outputEditor/outputConfigReaders.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/pipelines/ui/outputEditor/outputConfigShapes.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/pipelines/ui/outputEditor/outputConfigTypes.ts` — facade/component; code moved to siblings
+- `frontend/src/features/pipelines/ui/outputEditor/useOutputSheetActions.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.tsx` — facade/component; code moved to siblings
+- `frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialogShared.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/services/dataSourceService.ts` — facade/component; code moved to siblings
+- `frontend/src/features/sources/services/dataSourceServiceCreate.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/services/dataSourceServiceRows.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/state/datasetRowsShared.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/state/datasetRowsSlice.ts` — facade/component; code moved to siblings
+- `frontend/src/features/sources/state/datasetRowsThunks.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/AddSourceModal.tsx` — facade/component; code moved to siblings
+- `frontend/src/features/sources/ui/AddSourceModalTypes.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/DatasetRowGrid.tsx` — facade/component; code moved to siblings
+- `frontend/src/features/sources/ui/DatasetRowGridSections.tsx` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/datasetRowGridHelpers.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/useAddSourceModalHandlers.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/useDatasetRowGridActions.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/useDatasetRowGridDerived.ts` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/useDatasetRowGridEditing.tsx` — new sibling module (verbatim move, design D2)
+- `frontend/src/features/sources/ui/useDatasetRowGridState.ts` — new sibling module (verbatim move, design D2)
+
+## Stylesheets
+- `frontend/src/features/dashboards/ui/DashboardList.controls.css` — ordered part (verbatim slice)
+- `frontend/src/features/dashboards/ui/DashboardList.css` — import-only entry over ordered parts
+- `frontend/src/features/dashboards/ui/DashboardList.folders.css` — ordered part (verbatim slice)
+- `frontend/src/features/dashboards/ui/DashboardList.rows.css` — ordered part (verbatim slice)
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobile.css` — import-only entry over ordered parts
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobile.layout.css` — ordered part (verbatim slice)
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobile.rows.css` — ordered part (verbatim slice)
+- `frontend/src/features/pipelines/ui/spine/PipelineSpine.css` — import-only entry over ordered parts
+- `frontend/src/features/pipelines/ui/spine/PipelineSpine.layout.css` — ordered part (verbatim slice)
+- `frontend/src/features/pipelines/ui/spine/PipelineSpine.rowMenu.css` — ordered part (verbatim slice)
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineHeader.compact.css` — ordered part (verbatim slice)
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineHeader.css` — import-only entry over ordered parts
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineHeader.layout.css` — ordered part (verbatim slice)
+
+## Tests, helpers and guards
+- `frontend/src/test/cssHoverGating.ts` — PIPELINE_GUARDED_FILES lists the six new pipeline stylesheet parts; count wording "eighteen"
+- `frontend/src/featureHoverGating.css.test.ts` — REVEAL_ALLOWLIST path repointed to DashboardList.controls.css; "eighteen files" wording
+- `frontend/src/features/dashboards/state/dashboardsSlice.fetchCondition.test.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/state/dashboardsSlice.localActions.test.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/state/dashboardsSlice.test.ts` — split original or repointed guard
+- `frontend/src/features/dashboards/tabs/warm/showDashboardPanels.laterCases.test.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts` — split original or repointed guard
+- `frontend/src/features/dashboards/tabs/warm/warmListeners.laterTables.test.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts` — split original or repointed guard
+- `frontend/src/features/dashboards/test/DashboardListFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/DashboardListMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/PublicDashboardViewerPageLayoutFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/PublicDashboardViewerPageLayoutMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/dashboardsSliceFixtures.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/dashboardsSliceMockFactories.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/showDashboardPanelsFixtures.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/showDashboardPanelsMockFactories.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/warmListenersFixtures.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/test/warmListenersMockFactories.ts` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/ui/DashboardChipRow.css.test.ts` — split original or repointed guard
+- `frontend/src/features/dashboards/ui/DashboardList.filter.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/ui/DashboardList.test.tsx` — split original or repointed guard
+- `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.contentPanels.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.formPreview.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/test/AggregateConfigFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/LiveOutputColumnFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/LiveOutputColumnMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/LiveOutputColumnParityFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/LiveOutputColumnParityMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/OutputHistoryModalFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/OutputHistoryModalMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/PipelineMobileLayoutMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/PipelineSpineFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/PipelineSpineMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/test/WindowConfigFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.moreTiles.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.chartOptions.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/mobile/MobilePipelineActions.viewer.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobile.css.test.ts` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.floatingRun.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.chartOutputs.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/pipelineHoverGating.css.test.ts` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/spine/PipelineSpine.phoneSource.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.fnHints.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx` — split original or repointed guard
+- `frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.frameSize.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx` — split original or repointed guard
+- `frontend/src/features/sources/test/AddSourceModalMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/test/DatasetRowGridFocusAndConflictFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/test/DatasetRowGridFocusAndConflictMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/test/DatasetRowGridPagerAndFocusPathsFixtures.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/test/DatasetRowGridPagerAndFocusPathsMockFactories.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/ui/AddSourceModal.restApi.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/ui/AddSourceModal.test.tsx` — split original or repointed guard
+- `frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.pessimisticEdits.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx` — split original or repointed guard
+- `frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.addRow.test.tsx` — new part or helper (D4/D4a)
+- `frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx` — split original or repointed guard
+- `frontend/src/theme/elevationTokenGuard.css.test.ts` — split original or repointed guard
+
+## Docs, e2e and evidence
+- `docs/contrast-audit.md` — line-citation/label repoint to the split part
+- `e2e/hel1003-actions-menu-keyboard-reach.spec.ts` — line-citation/label repoint to the split part
+- `e2e/support/hel1735-feature-hover.ts` — line-citation/label repoint to the split part
+- `openspec/changes/split-pipelines-ui-dashboards-sources/` — tasks, design, evidence/ (base and head proofs)

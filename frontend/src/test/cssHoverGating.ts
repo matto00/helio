@@ -92,7 +92,7 @@ export function mixedGatedRules(files: FileRules[]): string[] {
   return out;
 }
 
-/** The pipeline page's twelve stylesheets (HEL-1668; `PipelineDetailPage.css` is an import-only entry over three parts,
+/** The pipeline page's eighteen stylesheets (HEL-1668; `PipelineDetailPage.css` is an import-only entry over three parts,
  *  HEL-1966), paths relative to `frontend/src/`. Its guard reads these and the
  *  feature-wide guard (HEL-1735) excludes them, so the three guards partition every stylesheet with no gap. */
 export const PIPELINE_GUARDED_FILES = [
@@ -103,9 +103,15 @@ export const PIPELINE_GUARDED_FILES = [
   "features/pipelines/ui/StepCardFocused.css",
   "features/pipelines/ui/OutputSchemaDisclosure.css",
   "features/pipelines/ui/mobile/PipelineMobile.css",
+  "features/pipelines/ui/mobile/PipelineMobile.layout.css",
+  "features/pipelines/ui/mobile/PipelineMobile.rows.css",
   "features/pipelines/ui/spine/PipelineSpine.css",
+  "features/pipelines/ui/spine/PipelineSpine.layout.css",
+  "features/pipelines/ui/spine/PipelineSpine.rowMenu.css",
   "features/pipelines/ui/spine/PipelineSpineAccent.css",
   "features/pipelines/ui/spine/PipelineSpineHeader.css",
+  "features/pipelines/ui/spine/PipelineSpineHeader.layout.css",
+  "features/pipelines/ui/spine/PipelineSpineHeader.compact.css",
   "features/pipelines/ui/spine/PipelineSpineLayout.css",
   "features/pipelines/ui/spine/StepPreviewTable.css",
 ];

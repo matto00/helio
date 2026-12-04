@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 
 import { expectTapExpander, findRuleBody } from "../../../../shared/ui/tapTargetTestUtils";
+import { readCssWithImports } from "../../../../test/readCssWithImports";
 
 // HEL-1582: static guard for the phone pipeline page's 44px touch floor, using the repo's tap-expander utilities
 // (`shared/ui/tapTargetTestUtils`). jsdom has no layout, so the rendered floor is proven live by
@@ -9,7 +10,7 @@ import { expectTapExpander, findRuleBody } from "../../../../shared/ui/tapTarget
 // e2e runs: every compact painted control declares `position: relative` plus an explicit 44px `::after` expander
 // (above later siblings, `z-index`), and every full-width list control is painted at least 44px.
 
-const read = (file: string) => fs.readFileSync(path.join(__dirname, file), "utf-8");
+const read = (file: string) => readCssWithImports(path.join(__dirname, file));
 const css = read("PipelineMobile.css");
 
 /** The bodies of every `@media (max-width: 768px), (pointer: coarse)` block, concatenated (the file has several). */

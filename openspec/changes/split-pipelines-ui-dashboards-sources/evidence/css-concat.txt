@@ -1,0 +1,4 @@
+DashboardList: concatenation identical to base except the blank separator line Prettier strips at each part's end (926 vs 928 lines; non-blank lines identical)
+PipelineMobile: concatenation identical to base except the blank separator line Prettier strips at each part's end (668 vs 669 lines; non-blank lines identical)
+PipelineSpine: concatenation identical to base except the blank separator line Prettier strips at each part's end (588 vs 589 lines; non-blank lines identical)
+PipelineSpineHeader: concatenation identical to base except the blank separator line Prettier strips at each part's end (470 vs 471 lines; non-blank lines identical)

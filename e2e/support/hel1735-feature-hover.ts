@@ -91,7 +91,7 @@ export const INSTANCES: Instance[] = [
   {
     name: "T2 context-list selected dashboard row",
     ctx: "T",
-    rule: "features/dashboards/ui/DashboardList.css .dashboard-list__button:hover (background)",
+    rule: "features/dashboards/ui/DashboardList.rows.css .dashboard-list__button:hover (background)",
     route: (s) => `/dashboards/${s.dashboardId}`,
     control: (page) => page.locator('.context-list .dashboard-list__button[aria-pressed="true"]'),
   },

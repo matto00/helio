@@ -77,12 +77,12 @@ const BOX_SHADOW_EXCEPTIONS: Pin[] = [
     count: 1,
     note: "zero-blur focus ring (D0) — HEL-1022 owns converging these onto --app-focus-ring",
   },
-  {
-    file: "features/dashboards/ui/DashboardList.css",
+  ...Object.entries({ controls: 2, rows: 1, folders: 1 }).map(([part, count]) => ({
+    file: `features/dashboards/ui/DashboardList.${part}.css`,
     declaration: "box-shadow: 0 0 0 3px var(--app-accent-dim);",
-    count: 4,
+    count,
     note: "zero-blur focus ring (D0) — HEL-1022",
-  },
+  })),
   {
     file: "shared/ui/inputs.css",
     declaration: "box-shadow: 0 0 0 3px var(--app-accent-dim);",

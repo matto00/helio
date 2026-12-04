@@ -1,0 +1,72 @@
+desktop light dashboards: ok
+desktop light dashboard: ok
+desktop light actions-menu: ok
+desktop light sources: ok
+desktop light add-tab-REST: ok
+desktop light add-tab-CSV: ok
+desktop light add-tab-SQL: ok
+desktop light add-tab-Dataset: FAIL TimeoutError: locator.click: Timeout 2000ms exceeded.
+desktop light add-source: ok
+desktop light dataset-grid: ok
+desktop light pipeline: ok
+desktop light step-window: ok
+desktop light step-aggregate: ok
+desktop light output-table: ok
+desktop light output-chart: ok
+desktop light schedule: ok
+desktop light history: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+desktop light: pageerrors=0
+phone light dashboards: ok
+phone light dashboard: ok
+phone light actions-menu: FAIL TimeoutError: locator.hover: Timeout 30000ms exceeded.
+phone light sources: ok
+phone light add-tab-REST: ok
+phone light add-tab-CSV: ok
+phone light add-tab-SQL: ok
+phone light add-tab-Dataset: FAIL TimeoutError: locator.click: Timeout 2000ms exceeded.
+phone light add-source: ok
+phone light dataset-grid: ok
+phone light pipeline: ok
+phone light step-window: ok
+phone light step-aggregate: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone light output-table: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone light output-chart: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone light schedule: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone light history: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone light: pageerrors=0
+desktop dark dashboards: ok
+desktop dark dashboard: ok
+desktop dark actions-menu: ok
+desktop dark sources: ok
+desktop dark add-tab-REST: ok
+desktop dark add-tab-CSV: ok
+desktop dark add-tab-SQL: ok
+desktop dark add-tab-Dataset: FAIL TimeoutError: locator.click: Timeout 2000ms exceeded.
+desktop dark add-source: ok
+desktop dark dataset-grid: ok
+desktop dark pipeline: ok
+desktop dark step-window: ok
+desktop dark step-aggregate: ok
+desktop dark output-table: ok
+desktop dark output-chart: ok
+desktop dark schedule: ok
+desktop dark history: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+desktop dark: pageerrors=0
+phone dark dashboards: ok
+phone dark dashboard: ok
+phone dark actions-menu: FAIL TimeoutError: locator.hover: Timeout 30000ms exceeded.
+phone dark sources: ok
+phone dark add-tab-REST: ok
+phone dark add-tab-CSV: ok
+phone dark add-tab-SQL: ok
+phone dark add-tab-Dataset: FAIL TimeoutError: locator.click: Timeout 2000ms exceeded.
+phone dark add-source: ok
+phone dark dataset-grid: ok
+phone dark pipeline: ok
+phone dark step-window: ok
+phone dark step-aggregate: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone dark output-table: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone dark output-chart: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone dark schedule: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone dark history: FAIL TimeoutError: locator.click: Timeout 3000ms exceeded.
+phone dark: pageerrors=0

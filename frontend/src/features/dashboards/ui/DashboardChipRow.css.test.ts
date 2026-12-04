@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 
+import { readCssWithImports } from "../../../test/readCssWithImports";
+
 // HEL-1583 D3/D4 — static guards for the chip row geometry (rendered pixels: e2e/hel1583-mobile-dashboard.spec.ts).
 const css = fs.readFileSync(path.join(__dirname, "DashboardChipRow.css"), "utf-8");
 
@@ -53,7 +55,7 @@ describe("DashboardChipRow.css", () => {
 // HEL-1782 D5: one "Shared" badge style across the phone chip, the sidebar list and the Home card.
 describe("the Shared badge declarations (HEL-1782)", () => {
   const body = (file: string, selector: string): string[] => {
-    const text = fs.readFileSync(path.join(__dirname, file), "utf-8");
+    const text = readCssWithImports(path.join(__dirname, file));
     const at = text.indexOf(`${selector} {`);
     if (at === -1) throw new Error(`rule ${selector} not found in ${file}`);
     const inner = text.slice(text.indexOf("{", at) + 1, text.indexOf("}", at));

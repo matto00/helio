@@ -1,33 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { WindowConfig } from "./WindowConfig";
 import type { WindowConfigValue } from "./WindowConfig";
-import type { SchemaField } from "../../types/pipelineStep";
-
-const sampleSchema: SchemaField[] = [
-  { name: "category", type: "string" },
-  { name: "amount", type: "number" },
-  { name: "day", type: "integer" },
-];
-
-const sampleColumns = sampleSchema.map((f) => f.name);
-
-const emptyConfig: WindowConfigValue = {
-  partitionBy: [],
-  orderBy: [],
-  function: "row_number",
-  field: "",
-  outputColumn: "",
-  offset: 1,
-  frameSize: null,
-  frameUnit: "rows",
-};
-
-/** Open the custom Select identified by aria-label and click the option with
- * the given label. Replaces fireEvent.change for our app-styled Select. */
-function chooseSelectOption(comboboxName: string, optionLabel: string) {
-  fireEvent.click(screen.getByRole("combobox", { name: comboboxName }));
-  fireEvent.click(screen.getByRole("option", { name: optionLabel }));
-}
+import {
+  sampleSchema,
+  sampleColumns,
+  emptyConfig,
+  chooseSelectOption,
+} from "../../test/WindowConfigFixtures";
 
 describe("WindowConfig", () => {
   it("renders Add partition field button with empty config", () => {
@@ -391,44 +370,5 @@ describe("WindowConfig", () => {
     );
     expect(screen.getByRole("spinbutton", { name: /frame size/i })).toHaveValue(null);
     expect(onChange).not.toHaveBeenCalled();
-  });
-
-  it("frame size input carries min 1 / max 1000, can be cleared, and ignores out-of-range or fractional values", () => {
-    const onChange = jest.fn();
-    const config: WindowConfigValue = { ...emptyConfig, function: "rolling_avg", frameSize: 7 };
-    render(
-      <WindowConfig
-        config={config}
-        analyzeSchema={sampleSchema}
-        analyzeColumns={sampleColumns}
-        onChange={onChange}
-      />,
-    );
-    const input = screen.getByRole("spinbutton", { name: /frame size/i });
-    expect(input).toHaveAttribute("min", "1");
-    expect(input).toHaveAttribute("max", "1000");
-    for (const value of ["0", "1001", "2.5", "-3"]) {
-      fireEvent.change(input, { target: { value } });
-    }
-    expect(onChange).not.toHaveBeenCalled();
-    fireEvent.change(input, { target: { value: "30" } });
-    expect(onChange).toHaveBeenLastCalledWith({ ...config, frameSize: 30 });
-    fireEvent.change(input, { target: { value: "" } });
-    expect(onChange).toHaveBeenLastCalledWith({ ...config, frameSize: null });
-  });
-
-  it("choosing a frame unit patches it in", () => {
-    const onChange = jest.fn();
-    const config: WindowConfigValue = { ...emptyConfig, function: "rolling_avg", frameSize: 7 };
-    render(
-      <WindowConfig
-        config={config}
-        analyzeSchema={sampleSchema}
-        analyzeColumns={sampleColumns}
-        onChange={onChange}
-      />,
-    );
-    chooseSelectOption("Frame unit", "days");
-    expect(onChange).toHaveBeenCalledWith({ ...config, frameUnit: "days" });
   });
 });

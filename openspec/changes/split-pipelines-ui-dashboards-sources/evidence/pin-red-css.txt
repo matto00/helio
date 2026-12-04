@@ -1,0 +1,10 @@
+ARM mobile touch floor (PipelineMobile.css.test, add-row min-height 44px -> 40px in MOVED part rows.css) -> Tests:       1 failed, 13 passed, 14 total
+ARM viewer pill height (MobilePipelineActions.viewer, .mobile-pill height token changed in MOVED part rows.css) -> Tests:       1 failed, 3 passed, 4 total
+ARM chip row (DashboardChipRow.css.test, shared-badge padding changed in MOVED part rows.css) -> Tests:       1 failed, 6 passed, 7 total
+ARM pipeline hover guard: ungated :hover planted at the end of part PipelineSpine.rowMenu.css -> Tests:       1 failed, 3 passed, 4 total
+ARM pipeline hover guard: ungated :hover planted in part PipelineMobile.layout.css -> Tests:       1 failed, 3 passed, 4 total
+ARM pipeline reveal allowlist: the grip reveal planted in a different part (rowMenu) -> not exempt there -> Tests:       1 failed, 3 passed, 4 total
+ARM feature hover guard: ungated :hover planted in part DashboardList.folders.css -> Tests:       1 failed, 4 passed, 5 total
+ARM feature reveal allowlist: the actions-menu reveal planted in part folders.css (allowlist names controls.css) -> Tests:       1 failed, 4 passed, 5 total
+ARM elevation guard: a fifth box-shadow copy planted in part DashboardList.rows.css -> Tests:       1 failed, 4 passed, 5 total
+elevation red arm (re-run after the line-neutral rewrite): Tests:       1 failed, 4 passed, 5 total

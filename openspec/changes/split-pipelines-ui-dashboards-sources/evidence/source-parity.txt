@@ -1,0 +1,601 @@
+# multiset of trimmed non-empty lines: base file vs the facade/component plus its new siblings (tools: linediff.mjs; import/export-list lines filtered)
+
+######## dashboards/state/dashboardsSlice.ts
+## removed from base (4)
+function getMostRecentDashboardId(dashboards: Dashboard[]): string | null {
+function keepLocalLayout(response: Dashboard, local: Dashboard): Dashboard {
+function withKnownFlag(prev: Dashboard, next: Dashboard): Dashboard {
+function upsertDashboardById(items: Dashboard[], dashboard: Dashboard): void {
+## added in head (43)
+export function getMostRecentDashboardId(dashboards: Dashboard[]): string | null {
+export function keepLocalLayout(response: Dashboard, local: Dashboard): Dashboard {
+export function withKnownFlag(prev: Dashboard, next: Dashboard): Dashboard {
+export function upsertDashboardById(items: Dashboard[], dashboard: Dashboard): void {
+
+######## sources/state/datasetRowsSlice.ts
+## removed from base (4)
+interface DatasetRowsSourceState {
+interface DatasetRowsState {
+function extractErrorMessage(err: unknown, fallback: string): string {
+## added in head (36)
+export { DATASET_GRID_PAGE_SIZE, type DatasetRowConflict };
+export interface DatasetRowsSourceState {
+export interface DatasetRowsState {
+export function extractErrorMessage(err: unknown, fallback: string): string {
+
+######## sources/services/dataSourceService.ts
+## removed from base (3)
+## added in head (36)
+export type { RestApiConfigBody, TestConnectionResult } from "./dataSourceServiceCreate";
+export type { FieldAggregateResponse } from "./dataSourceServiceRows";
+
+######## pipelines/ui/outputEditor/outputConfigTypes.ts
+## removed from base (5)
+function isTableDurationUnit(value: unknown): value is TableDurationUnit {
+## added in head (56)
+export function isTableDurationUnit(value: unknown): value is TableDurationUnit {
+
+######## pipelines/ui/outputEditor/OutputKindFields.tsx
+## removed from base (1)
+## added in head (10)
+
+######## pipelines/ui/schedule/PipelineScheduleDialog.tsx
+## removed from base (6)
+const INTERVAL_UNITS = [
+const KIND_OPTIONS = [
+const CRON_PRESETS: { label: string; expression: string }[] = [
+const TIMEZONE_OPTIONS_ID = "pipeline-schedule-dialog-timezones";
+const INTERVAL_PATTERN = /^(\d+)(s|m|h|d)$/;
+function decomposeInterval(expression: string): { value: string; unit: string; raw: string } {
+## added in head (17)
+export const INTERVAL_UNITS = [
+export const KIND_OPTIONS = [
+export const CRON_PRESETS: { label: string; expression: string }[] = [
+export const TIMEZONE_OPTIONS_ID = "pipeline-schedule-dialog-timezones";
+export const INTERVAL_PATTERN = /^(\d+)(s|m|h|d)$/;
+export function decomposeInterval(expression: string): {
+value: string;
+unit: string;
+raw: string;
+} {
+
+######## pipelines/ui/outputEditor/OutputEditorSheet.tsx
+## removed from base (12)
+{needsStepPick && (
+<p className="output-editor-sheet__field-hint">{PICK_STEP_HINT}</p>
+)}
+An Output&apos;s kind can&apos;t be changed after it&apos;s created. Create a new
+Output for a different kind.
+## added in head (112)
+onClose: () => void;
+output: Output | null;
+}
+}
+}
+}
+);
+});
+const { handleSave, handleDelete } = useOutputSheetActions({
+return (
+isCreate={isCreate}
+/>
+<OutputSheetTopFields
+name={name}
+setName={setName}
+nodeStepId={nodeStepId}
+setNodeStepId={setNodeStepId}
+draft={draft}
+stepOptions={stepOptions}
+needsStepPick={needsStepPick}
+kind={kind}
+setKind={setKind}
+kindHintId={kindHintId}
+hint={hint}
+// The sheet's top-level fields group (Name, Step, Kind and the draft hint), extracted verbatim from
+// `OutputEditorSheet.tsx` as a presentational component: it owns no state and calls no hooks.
+interface OutputSheetTopFieldsProps {
+name: string;
+name: string;
+setName: Dispatch<SetStateAction<string>>;
+isCreate: boolean;
+nodeStepId: string | undefined;
+nodeStepId: string | undefined;
+setNodeStepId: Dispatch<SetStateAction<string | undefined>>;
+draft: OutputSheetDraft | undefined;
+stepOptions: SelectOption[];
+needsStepPick: boolean;
+kind: OutputKind;
+kind: OutputKind;
+setKind: Dispatch<SetStateAction<OutputKind>>;
+kindHintId: string;
+hint: string | null;
+export function OutputSheetTopFields({
+}: OutputSheetTopFieldsProps) {
+{needsStepPick && <p className="output-editor-sheet__field-hint">{PICK_STEP_HINT}</p>}
+An Output&apos;s kind can&apos;t be changed after it&apos;s created. Create a new Output
+for a different kind.
+// The config builders and the Save / Delete handlers of `OutputEditorSheet`, extracted verbatim from its body as one
+// helper hook (no hooks of its own): every parameter is a value the sheet already owns, under the same name.
+interface OutputSheetActionsParams {
+kindState: ReturnType<typeof useOutputKindState>;
+historyPayloads: boolean;
+capabilities: ReturnType<typeof useOutputSheetNode>["capabilities"];
+insightDefaultReads: string[];
+write: OutputActions;
+setSaving: Dispatch<SetStateAction<boolean>>;
+setSaveError: Dispatch<SetStateAction<string | null>>;
+export function useOutputSheetActions({
+}: OutputSheetActionsParams) {
+return { handleSave, handleDelete };
+
+######## sources/ui/AddSourceModal.tsx
+## removed from base (6)
+type SourceType = "rest_api" | "csv" | "dataset" | "sql" | "text" | "pdf" | "image";
+type Step = "configure" | "preview";
+## added in head (98)
+onClose: () => void;
+}
+}
+const {
+} = useAddSourceModalHandlers({
+});
+// The create/preview handlers of `AddSourceModal`, extracted verbatim from its body as one helper hook
+// (no state of its own): every parameter is a value the component already owns, under the same name.
+interface AddSourceModalHandlersParams {
+dispatch: AppDispatch;
+pushToast: ReturnType<typeof useToast>["push"];
+onCreated: ((sourceId: string) => void) | undefined;
+name: string;
+setName: Dispatch<SetStateAction<string>>;
+nameInvalid: boolean;
+setNameInvalid: Dispatch<SetStateAction<boolean>>;
+nameInputRef: RefObject<HTMLInputElement | null>;
+setError: Dispatch<SetStateAction<string | null>>;
+setIsLoading: Dispatch<SetStateAction<boolean>>;
+setStep: Dispatch<SetStateAction<Step>>;
+setFields: Dispatch<SetStateAction<EditableField[]>>;
+fields: EditableField[];
+sourceType: SourceType;
+restForm: ReturnType<typeof useRestSourceForm>;
+csvFile: File | null;
+export function useAddSourceModalHandlers({
+}: AddSourceModalHandlersParams) {
+return {
+export type SourceType = "rest_api" | "csv" | "dataset" | "sql" | "text" | "pdf" | "image";
+export type Step = "configure" | "preview";
+
+######## dashboards/ui/DashboardList.tsx
+## removed from base (6)
+function escapeAttributeSelectorValue(value: string): string {
+## added in head (398)
+const {
+const {
+} = useDashboardListState(dispatch);
+const { normalizedQuery, visibleItems, stagger, listRef } = useDashboardListFilter({
+});
+});
+} = useDashboardListFolders({
+return (
+return (
+return (
+return (
+return (
+return (
+<DashboardListRow
+dashboard={dashboard}
+itemClassName={itemClassName}
+entrance={entrance}
+editingId={editingId}
+editingName={editingName}
+renameStatus={renameStatus}
+setEditingName={setEditingName}
+setEditingError={setEditingError}
+handleRenameKeyDown={handleRenameKeyDown}
+commitRename={commitRename}
+isShared={isShared}
+selectedDashboardId={selectedDashboardId}
+dispatch={dispatch}
+setConfirmDeleteId={setConfirmDeleteId}
+isOutsideFilter={isOutsideFilter}
+editingError={editingError}
+isConfirmingDelete={isConfirmingDelete}
+menuItems={menuItems}
+handleDeleteDashboard={handleDeleteDashboard}
+setActionError={setActionError}
+movingId={movingId}
+folders={folders}
+folders={folders}
+folderOf={folderOf}
+handleMove={handleMove}
+setMovingId={setMovingId}
+actionError={actionError}
+/>
+/>
+/>
+/>
+/>
+);
+);
+);
+);
+);
+);
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+<DashboardListHeader
+isFolderCreateMode={isFolderCreateMode}
+setIsFolderCreateMode={setIsFolderCreateMode}
+setFolderCreateError={setFolderCreateError}
+isCreateMode={isCreateMode}
+setIsCreateMode={setIsCreateMode}
+setCreateError={setCreateError}
+<DashboardListFilter filterQuery={filterQuery} setFilterQuery={setFilterQuery} />
+<DashboardFolderCreateForm
+handleCreateFolder={handleCreateFolder}
+folderName={folderName}
+setFolderName={setFolderName}
+folderCreateError={folderCreateError}
+<DashboardCreateForm
+handleCreateDashboard={handleCreateDashboard}
+name={name}
+setName={setName}
+isSaving={isSaving}
+handleImportFile={handleImportFile}
+createError={createError}
+<DashboardListGroups
+unfiledItems={unfiledItems}
+renderRow={renderRow}
+folderGroups={folderGroups}
+revealedFolderIds={revealedFolderIds}
+setRevealedFolderIds={setRevealedFolderIds}
+unfiledTotal={unfiledTotal}
+export function useDashboardListState(dispatch: AppDispatch) {
+return {
+return {
+// The static sections of `DashboardList`, extracted verbatim as presentational components: none owns state or
+// calls a hook; every value is the list's own, passed under the same name.
+export function DashboardListHeader({
+}: {
+}: {
+}: {
+}: {
+}: {
+}: {
+}: {
+isFolderCreateMode: boolean;
+setIsFolderCreateMode: Dispatch<SetStateAction<boolean>>;
+setFolderCreateError: Dispatch<SetStateAction<string | null>>;
+isCreateMode: boolean;
+setIsCreateMode: Dispatch<SetStateAction<boolean>>;
+setCreateError: Dispatch<SetStateAction<string | null>>;
+}) {
+}) {
+}) {
+}) {
+}) {
+}) {
+}) {
+export function DashboardListFilter({
+filterQuery: string;
+filterQuery: string;
+setFilterQuery: Dispatch<SetStateAction<string>>;
+export function DashboardFolderCreateForm({
+handleCreateFolder: (event: FormEvent<HTMLFormElement>) => Promise<void>;
+folderName: string;
+setFolderName: Dispatch<SetStateAction<string>>;
+folderCreateError: string | null;
+export function DashboardCreateForm({
+handleCreateDashboard: (event: FormEvent<HTMLFormElement>) => Promise<void>;
+name: string;
+setName: Dispatch<SetStateAction<string>>;
+isSaving: boolean;
+handleImportFile: (event: ChangeEvent<HTMLInputElement>) => Promise<void>;
+createError: string | null;
+export function DashboardListGroups({
+folders: DashboardFolder[];
+folders: DashboardFolder[];
+unfiledItems: Dashboard[];
+renderRow: (dashboard: Dashboard) => ReactElement;
+folderGroups: { folder: DashboardFolder; dashboards: Dashboard[]; total: number }[];
+revealedFolderIds: ReadonlySet<string>;
+setRevealedFolderIds: Dispatch<SetStateAction<ReadonlySet<string>>>;
+unfiledTotal: number;
+// One dashboard row of `DashboardList`, extracted verbatim as a presentational component: it owns no state and
+// calls no hooks; every value is the list's own, passed under the same name.
+interface DashboardListRowProps {
+dashboard: Dashboard;
+itemClassName: string;
+entrance: StaggeredItemProps;
+editingId: string | null;
+editingName: string;
+renameStatus: "idle" | "saving";
+setEditingName: Dispatch<SetStateAction<string>>;
+setEditingError: Dispatch<SetStateAction<string | null>>;
+handleRenameKeyDown: (event: KeyboardEvent<HTMLInputElement>, dashboardId: string) => void;
+commitRename: (dashboardId: string) => Promise<void>;
+isShared: boolean;
+selectedDashboardId: string | null;
+selectedDashboardId: string | null;
+selectedDashboardId: string | null;
+dispatch: AppDispatch;
+setConfirmDeleteId: Dispatch<SetStateAction<string | null>>;
+isOutsideFilter: boolean;
+editingError: string | null;
+isConfirmingDelete: boolean;
+menuItems: ActionsMenuItem[];
+handleDeleteDashboard: (dashboardId: string) => Promise<void>;
+setActionError: Dispatch<SetStateAction<{ dashboardId: string; message: string } | null>>;
+movingId: string | null;
+folderOf: (dashboardId: string) => string | null;
+handleMove: (dashboardId: string, folderId: string | null) => Promise<void>;
+setMovingId: Dispatch<SetStateAction<string | null>>;
+actionError: { dashboardId: string; message: string } | null;
+export function DashboardListRow({
+}: DashboardListRowProps) {
+export function useDashboardListFilter({
+items: Dashboard[];
+items: Dashboard[];
+return { normalizedQuery, visibleItems, stagger, listRef };
+export function useDashboardListFolders({
+folders: RootState["dashboardFolders"]["folders"];
+assignments: RootState["dashboardFolders"]["assignments"];
+visibleItems: Dashboard[];
+normalizedQuery: string;
+export function escapeAttributeSelectorValue(value: string): string {
+
+######## sources/ui/DatasetRowGrid.tsx
+## removed from base (45)
+interface ActiveCell {
+const ROW_ID_KEY = "__datasetRowId";
+function cellKey(rowId: string, columnKey: string): string {
+const FOCUSABLE_SELECTOR =
+function focusOutsideGrid(container: HTMLElement, direction: "forward" | "backward"): boolean {
+}, [rows, fields]);
+}, []);
+}, []);
+}, []);
+}, []);
+}, [endEdit]);
+const startEdit = useCallback((rowId: string, columnKey: string, initial: string) => {
+}, [editingCell]);
+}, [confirmDeleteRowId]);
+}, [isAddingRow]);
+[dispatch, sourceId],
+[endEdit, fieldsByName, fields, rows, submitPatch],
+[rows],
+>
+const handleActiveCellChange = useCallback((next: ActiveCell | null) => {
+[activeCell, editingCell, fieldsByName, fields, rows, startEdit],
+}, [dispatch, sourceId, state?.cursorStack]);
+}, [dispatch, sourceId, state?.cursorStack, state?.nextCursor, focusActiveCell]);
+}, [dispatch, sourceId, state?.nextCursor]);
+[dispatch, sourceId, rows, focusActiveCell],
+}, [focusActiveCell]);
+}, [focusActiveCell]);
+[dispatch, sourceId, focusActiveCell],
+[dispatch, sourceId, focusActiveCell],
+}, [schema, isAddingRow, isAddRowSubmitting]);
+}, [dispatch, sourceId, schema, draftValues, isAddRowSubmitting]);
+<button
+type="button"
+ref={prevButtonRef}
+onClick={handlePrev}
+disabled={currentPage <= 1}
+<div key={conflict.rowId} className="dataset-row-grid__conflict" role="alert">
+## added in head (485)
+sourceId: string;
+sourceId: string;
+}
+}
+}
+}
+}
+}
+}
+const {
+const {
+} = useDatasetRowGridState();
+const { gridRows, endEdit, cancelEdit, startEdit, focusActiveCell } = useDatasetRowGridDerived({
+});
+});
+});
+const { currentPage, columns, handleActiveCellChange, handleGridKeyDown } =
+useDatasetRowGridEditing({
+}, [dispatch, sourceId, state?.cursorStack, setBannerError]);
+}, [
+}, [
+state?.cursorStack,
+state?.nextCursor,
+]);
+]);
+}, [dispatch, sourceId, state?.nextCursor, prevButtonRef, setBannerError]);
+} = useDatasetRowGridActions({
+return (
+return (
+return (
+<DatasetRowGridToolbar
+addRowButtonRef={addRowButtonRef}
+handleAddRowClick={handleAddRowClick}
+isAddingRow={isAddingRow}
+isAddRowSubmitting={isAddRowSubmitting}
+isAddRowSubmitting={isAddRowSubmitting}
+handleRefresh={handleRefresh}
+prevButtonRef={prevButtonRef}
+handlePrev={handlePrev}
+currentPage={currentPage}
+nextButtonRef={nextButtonRef}
+handleNext={handleNext}
+state={state}
+/>
+/>
+/>
+<DatasetRowGridDraftForm
+draftContainerRef={draftContainerRef}
+schema={schema}
+draftErrors={draftErrors}
+draftValues={draftValues}
+setDraftValues={setDraftValues}
+handleAddRowSave={handleAddRowSave}
+handleAddRowCancel={handleAddRowCancel}
+<DatasetRowGridConflict
+key={conflict.rowId}
+conflict={conflict}
+handleDiscardConflict={handleDiscardConflict}
+fields={fields}
+handleRetryConflict={handleRetryConflict}
+handleDeleteAnyway={handleDeleteAnyway}
+);
+);
+);
+);
+);
+// The local state and refs of `DatasetRowGrid`, extracted verbatim from its body (a helper hook: the state still
+// belongs to the grid's own fiber).
+export function useDatasetRowGridState() {
+return {
+return {
+type GridState = ReturnType<typeof useDatasetRowGridState>;
+// The focus effects, grid rows and edit lifecycle callbacks of `DatasetRowGrid`, extracted verbatim from its body.
+export function useDatasetRowGridDerived({
+}: { rows: RowResponseRow[]; fields: DatasetFieldResponse[] } & Pick<
+| "setActiveCell"
+| "setActiveCell"
+| "editingCell"
+| "editingCell"
+| "setEditingCell"
+| "setEditValue"
+| "setEditValue"
+| "confirmDeleteRowId"
+| "isAddingRow"
+| "isAddingRow"
+| "editEndedRef"
+| "editEndedRef"
+| "gridContainerRef"
+| "gridContainerRef"
+| "pendingFocusReturnRef"
+| "pendingFocusReturnRef"
+| "prevEditingCellRef"
+| "confirmContainerRef"
+| "draftContainerRef"
+>) {
+>) {
+>) {
+}, [rows, fields, setActiveCell]);
+}, [editEndedRef, setEditingCell]);
+}, [endEdit, editEndedRef]);
+const startEdit = useCallback(
+(rowId: string, columnKey: string, initial: string) => {
+},
+},
+[editEndedRef, setEditValue, setEditingCell],
+}, [editingCell, gridContainerRef, pendingFocusReturnRef, prevEditingCellRef]);
+}, [gridContainerRef]);
+}, [confirmDeleteRowId, confirmContainerRef]);
+}, [isAddingRow, draftContainerRef]);
+return { gridRows, endEdit, cancelEdit, startEdit, focusActiveCell };
+type GridState = ReturnType<typeof useDatasetRowGridState> &
+type GridState = ReturnType<typeof useDatasetRowGridState> &
+ReturnType<typeof useDatasetRowGridDerived>;
+ReturnType<typeof useDatasetRowGridDerived>;
+// The cell-editing handlers and column definitions of `DatasetRowGrid`, extracted verbatim from its body.
+export function useDatasetRowGridEditing({
+}: {
+}: {
+}: {
+}: {
+}: {
+dispatch: AppDispatch;
+dispatch: AppDispatch;
+state: DatasetRowsSourceState | undefined;
+state: DatasetRowsSourceState | undefined;
+rows: RowResponseRow[];
+rows: RowResponseRow[];
+fields: DatasetFieldResponse[];
+fields: DatasetFieldResponse[];
+fieldsByName: Map<string, DatasetFieldResponse>;
+} & Pick<
+} & Pick<
+| "activeCell"
+| "editValue"
+| "cellErrors"
+| "setCellErrors"
+| "setBannerError"
+| "setBannerError"
+| "setConfirmDeleteRowId"
+| "setConfirmDeleteRowId"
+| "endEdit"
+| "cancelEdit"
+| "startEdit"
+[dispatch, sourceId, setBannerError, setCellErrors],
+[endEdit, fieldsByName, fields, rows, submitPatch, editEndedRef, setCellErrors],
+[rows, setActiveCell],
+const handleActiveCellChange = useCallback(
+(next: ActiveCell | null) => {
+[setActiveCell],
+[activeCell, editingCell, fieldsByName, fields, rows, startEdit, setConfirmDeleteRowId],
+return { currentPage, columns, handleActiveCellChange, handleGridKeyDown };
+// The refresh/pager/delete/conflict/add-row handlers of `DatasetRowGrid`, extracted verbatim from its body.
+export function useDatasetRowGridActions({
+schema: DatasetSchemaResponse | null;
+| "focusActiveCell"
+| "addRowButtonRef"
+| "setIsAddingRow"
+| "isAddRowSubmitting"
+| "setIsAddRowSubmitting"
+| "draftValues"
+| "setDraftValues"
+| "setDraftErrors"
+[dispatch, sourceId, rows, focusActiveCell, setBannerError, setConfirmDeleteRowId],
+}, [focusActiveCell, setConfirmDeleteRowId]);
+[dispatch, sourceId, focusActiveCell, setBannerError],
+[dispatch, sourceId, focusActiveCell, setBannerError],
+}, [schema, isAddingRow, isAddRowSubmitting, setDraftErrors, setDraftValues, setIsAddingRow]);
+}, [focusActiveCell, setDraftErrors, setDraftValues, setIsAddingRow]);
+// The static sections of `DatasetRowGrid`, extracted verbatim as presentational components: none owns state or
+// calls a hook; every value is the grid's own, passed under the same name.
+export function DatasetRowGridToolbar({
+addRowButtonRef: RefObject<HTMLButtonElement | null>;
+handleAddRowClick: () => void;
+isAddingRow: boolean;
+isAddRowSubmitting: boolean;
+isAddRowSubmitting: boolean;
+handleRefresh: () => void;
+prevButtonRef: RefObject<HTMLButtonElement | null>;
+handlePrev: () => void;
+currentPage: number;
+nextButtonRef: RefObject<HTMLButtonElement | null>;
+handleNext: () => void;
+}) {
+}) {
+}) {
+<button ref={prevButtonRef} type="button" onClick={handlePrev} disabled={currentPage <= 1}>
+export function DatasetRowGridDraftForm({
+draftContainerRef: RefObject<HTMLDivElement | null>;
+schema: DatasetSchemaResponse;
+draftErrors: Record<string, string>;
+draftValues: Record<string, string>;
+setDraftValues: Dispatch<SetStateAction<Record<string, string>>>;
+handleAddRowSave: () => void;
+handleAddRowCancel: () => void;
+export function DatasetRowGridConflict({
+conflict: DatasetRowConflict;
+handleDiscardConflict: (rowId: string) => void;
+handleRetryConflict: (conflict: DatasetRowConflict) => void;
+handleDeleteAnyway: (rowId: string, updatedAt: string) => void;
+<div className="dataset-row-grid__conflict" role="alert">
+export interface ActiveCell {
+export const ROW_ID_KEY = "__datasetRowId";
+export function cellKey(rowId: string, columnKey: string): string {
+export const FOCUSABLE_SELECTOR =
+export function focusOutsideGrid(
+container: HTMLElement,
+direction: "forward" | "backward",
+): boolean {

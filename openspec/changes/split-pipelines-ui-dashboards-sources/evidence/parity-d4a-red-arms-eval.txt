@@ -1,0 +1,5 @@
+# parity-d4a red arms 3, 5 and 6ii (run by the evaluator in a scratch copy, evaluation-1.md, scratch eval1/red-arms.txt); the executor's arms 1, 2, 4, 6i and 6iii are in parity-d4a-red-arms.txt
+- baseline on the scratch head copy: PARITY GREEN
+- ARM 3: delete the re-opened describe("DashboardList") beforeEach in DashboardList.filter.test.tsx (lines 31-36) -> FAIL "missing hook leaf: beforeEach(() => { createDashboardMock.mockReset(); ..." ; PARITY RED (1)
+- ARM 5: delete the file-level beforeEach in warmListeners.laterTables.test.ts (lines 35-40) -> FAIL "[file]: missing hook leaf: beforeEach(async () => { await clearWarmState(); ..." ; PARITY RED (1)
+- ARM 6ii: change the delegating arrow body of the dashboardService call in DashboardList.filter.test.tsx (line 18) to `() => ({ ...require(...).dashboardServiceMock() })` -> FAIL "missing jest leaf: jest.mock(\"../services/dashboardService\", ..." plus BAD on DashboardList.test.tsx ; PARITY RED (3)

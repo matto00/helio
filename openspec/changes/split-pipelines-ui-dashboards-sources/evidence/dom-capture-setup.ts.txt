@@ -1,0 +1,26 @@
+import fs from "node:fs";
+import crypto from "node:crypto";
+
+const OUT = process.env.DOM_OUT as string;
+const HTML_DIR = process.env.DOM_HTML_DIR;
+const counts = new Map<string, number>();
+
+afterEach(() => {
+  const st = expect.getState();
+  const file = (st.testPath ?? "").replace(/^.*\/frontend\//, "frontend/");
+  const name = st.currentTestName ?? "";
+  const key = `${file}\t${name}`;
+  const n = (counts.get(key) ?? 0) + 1;
+  counts.set(key, n);
+  const html = document.body.innerHTML
+    .replace(/<div aria-hidden="true" style="position: fixed; left: 0px; bottom: 0px; width: 0px; visibility: hidden; pointer-events: none;"><\/div>/g, "")
+    .replace(/data-indicator="[a-z]+"/g, "data-indicator=\"X\"")
+    .replace(/_r_[0-9a-z]+_|:r[0-9a-z]+:|«r[0-9a-z]+»/g, "<ID>")
+    .replace(/\/home\/matt\/Development\/helio\/[^ )"\n]*?\/frontend\//g, "<ROOT>/frontend/");
+  const h = crypto.createHash("sha1").update(html).digest("hex");
+  fs.appendFileSync(OUT, `${file}\t${name}\t${n}\t${html.length}\t${h}\n`);
+  if (HTML_DIR) {
+    const id = crypto.createHash("sha1").update(`${key}\t${n}`).digest("hex");
+    fs.writeFileSync(`${HTML_DIR}/${id}.html`, `${key}\t${n}\n${html.replace(/></g, ">\n<")}\n`);
+  }
+});

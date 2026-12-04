@@ -1,0 +1,146 @@
+### frontend/src/features/dashboards/state/dashboardsSlice.test.ts
+### frontend/src/features/dashboards/state/dashboardsSlice.ts
+frontend/src/features/commandPalette/state/recentVisitsListeners.ts:17: * written by SEVEN reducers in `dashboardsSlice.ts` and only one of them is that action; a
+frontend/src/features/dashboards/README.md:4:`state/dashboardsSlice.ts` and `state/dashboardLayout.ts`; `state/repairPatch.ts` builds the
+frontend/src/features/pipelines/state/pipelineScheduleThunks.ts:11:/** Matches `dashboardsSlice.ts` / `sourcesSlice.ts`'s existing error-extraction
+frontend/src/features/pipelines/state/pipelinesSlice.ts:250:        // `dashboardsSlice.ts`'s `createDashboard.fulfilled` convention and
+frontend/src/features/pipelines/state/pipelinesSlice.ts:259:        // `dashboardsSlice.ts`'s `createDashboard.fulfilled`.
+frontend/src/features/toasts/state/toastListeners.test.ts:292:  // call `rejectWithValue("<literal>")` (panelThunks.ts / dashboardsSlice.ts),
+### frontend/src/features/dashboards/tabs/warm/showDashboardPanels.test.ts
+### frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts
+frontend/src/features/dashboards/tabs/warm/warmListeners.ts:181:        // `dashboardIds` is typed `never`-in; `warmListeners.test.ts`'s own-write table exercises every shape.
+### frontend/src/features/dashboards/ui/DashboardList.css
+frontend/src/featureHoverGating.css.test.ts:37:    file: "features/dashboards/ui/DashboardList.css",
+frontend/src/shared/chrome/SidebarItemList.test.tsx:29:// reused DashboardList.css's `.dashboard-list__add` class (imported at the
+frontend/src/shared/chrome/SidebarItemList.tsx:173:  // the horizontal overflow the `DashboardList.css` grid-track fix (see that
+frontend/src/shared/chrome/SidebarRowsSkeleton.tsx:24: * from one stylesheet (`DashboardList.css`) rather than re-guessed here.
+frontend/src/shared/chrome/ActionsMenu.test.tsx:33:// treatment (that's host CSS in `DashboardList.css`, not part of
+frontend/src/theme/elevationTokenGuard.css.test.ts:81:    file: "features/dashboards/ui/DashboardList.css",
+frontend/src/features/panels/ui/grid/PanelGrid.cardChrome.css:46:   and `DashboardList.css`'s own `*__delete-cancel-btn` classes are
+frontend/src/features/dashboards/ui/DashboardChipRow.css:59: * (`.dashboard-list__shared-badge`, DashboardList.css) and Home's (`.home-card__shared`, HomePage.css): keep the three
+frontend/src/features/dashboards/ui/DashboardChipRow.css.test.ts:70:    expect(chip).toEqual(body("DashboardList.css", ".dashboard-list__shared-badge"));
+e2e/hel1735-feature-hover-row-actions-reveal.spec.ts:19:// The one hover REVEAL left ungated (DashboardList.css `.dashboard-list__item-row:hover .popover.actions-menu`, HEL-1003)
+e2e/hel1750-actions-menu-viewport-fit.spec.ts:97:// The rail's hidden three-dot wrappers are `position: absolute` (DashboardList.css) inside a `.dashboard-list` scroller that
+e2e/focus-presence-guard.spec.ts:323:            // rule's own comment in DashboardList.css). `:focus-within`
+e2e/state-surface-contrast-guard-overlays-chrome.spec.ts:104:      // DashboardList.css clips the trigger to a 1x1 box until the row's own `:hover` (or
+e2e/support/hel1735-feature-hover.ts:94:    rule: "features/dashboards/ui/DashboardList.css .dashboard-list__button:hover (background)",
+e2e/support/state-surface-contrast-guard/probe.ts:62:          // own `:hover` reveals them (`DashboardList.css`) — hovering the
+DESIGN.md:946:    affordance is a halo (`DashboardList.css`'s always-bordered rename
+DESIGN.md:1747:  (`DashboardList.css`, `DashboardAppearanceEditor.css`,
+DESIGN.md:1809:  (`shared/ui/inputs.css`, three `DashboardList.css` inputs, its
+DESIGN.md:1818:  for failing Yellow specifically) and `DashboardList.css`'s rename input
+docs/contrast-audit.md:212:`features/dashboards/ui/DashboardList.css:445`. No cross-intent pairing
+e2e/hel1003-actions-menu-keyboard-reach.spec.ts:141:    // `:focus-within` (`DashboardList.css:244`) already reveals the wrapper
+### frontend/src/features/dashboards/ui/DashboardList.test.tsx
+### frontend/src/features/dashboards/ui/DashboardList.tsx
+frontend/src/shared/chrome/pickerEmptyState.tsx:20: *  `dashboards` mirrors `DashboardList.tsx`'s own empty-state copy for
+frontend/src/shared/chrome/SidebarItemList.test.tsx:366:// DashboardList.tsx's sibling Dashboards section — not the old bare muted
+frontend/src/features/dashboards/state/dashboardsSlice.ts:565:      // F-031 defense-in-depth: DashboardList.tsx now surfaces these three
+frontend/src/features/dashboards/ui/DashboardList.css:128: * this class: DashboardList.tsx's own filter-clear AND SidebarItemList.tsx's
+frontend/src/features/dashboards/ui/DashboardList.css:362:   DashboardList.tsx's own unrelated ActionsMenu-triggered rename. */
+e2e/hel666-single-assistant-entry.spec.ts:9:// per-feature entry point (`AuthoringChatDrawer`'s "magic wand" button in `DashboardList.tsx`) is
+e2e/hel666-single-assistant-entry.spec.ts:56:      // DashboardList.tsx) is gone everywhere -- deleted by this ticket, not just hidden (AC3).
+docs/superpowers/specs/2026-08-14-top-level-assistant-design.md:52:One underlying chat session; **exactly one entry point to the assistant per page** — no more per-feature buttons (e.g. the current "magic wand" button ne
+DESIGN.md:1988:control at `DashboardList.tsx:210` opens an INLINE create form — not a
+DESIGN.md:1990:`DashboardList.tsx:321` is a separate, narrower affordance only visible when
+### frontend/src/features/dashboards/ui/PublicDashboardViewerPage.layout.test.tsx
+### frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.parity.test.tsx
+### frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.test.tsx
+### frontend/src/features/pipelines/ui/mobile/PipelineMobile.css
+frontend/src/features/pipelines/ui/mobile/PipelineMobile.css.test.ts:13:const css = read("PipelineMobile.css");
+frontend/src/features/pipelines/ui/mobile/PipelineMobile.css.test.ts:42:describe("PipelineMobile.css touch floor", () => {
+frontend/src/features/pipelines/ui/PipelineDetailPage.css.test.ts:7:// guarded in `mobile/PipelineMobile.css.test.ts`; the river footer / step-card header assertions that lived here
+frontend/src/features/pipelines/ui/mobile/MobilePipelineActions.viewer.test.tsx:54:    const css = fs.readFileSync(path.join(__dirname, "PipelineMobile.css"), "utf-8");
+frontend/src/test/cssHoverGating.ts:105:  "features/pipelines/ui/mobile/PipelineMobile.css",
+DESIGN.md:1523:  `PipelineMobile.css`), and neighbouring expanders keep 16px or more between their painted boxes so one never
+### frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx
+frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx:4:// PipelineMobileLayout.test.tsx; the zero-request guarantee over a real network in e2e/hel1631-draft-mode-burst-discard-save.spec.ts.
+frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.saveReload.test.tsx:4:// PipelineMobileLayout.test.tsx; the zero-request guarantee over a real network in e2e/hel1631-draft-mode-burst-discard-save.spec.ts.
+frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.afterSave.test.tsx:4:// PipelineMobileLayout.test.tsx; the zero-request guarantee over a real network in e2e/hel1631-draft-mode-burst-discard-save.spec.ts.
+frontend/src/features/pipelines/test/PipelineDetailPageDraftModeHelpers.tsx:4:// PipelineMobileLayout.test.tsx; the zero-request guarantee over a real network in e2e/hel1631-draft-mode-burst-discard-save.spec.ts.
+frontend/src/features/pipelines/ui/PipelineDetailPage.draftMode.save.test.tsx:4:// PipelineMobileLayout.test.tsx; the zero-request guarantee over a real network in e2e/hel1631-draft-mode-burst-discard-save.spec.ts.
+### frontend/src/features/pipelines/ui/outputEditor/outputConfigTypes.ts
+frontend/src/utils/crossFilterRows.ts:78: *  declares (`outputConfigTypes.ts`), one reader per kind. An output kind
+frontend/src/features/panels/types/panelChart.ts:40:// Reused by `outputConfigTypes.ts` and any surviving aggregate-function
+frontend/src/features/panels/types/panelChart.ts:60:// case classes) — kept here because `outputConfigTypes.ts` (Output-side
+frontend/src/features/panels/types/panel.ts:11:// itself (`GET /api/outputs/:id`, `outputConfigTypes.ts`), not on the
+frontend/src/features/pipelines/services/outputService.ts:163: *  (`outputConfigTypes.ts`), extended by HEL-1190 design.md D3 with `ops[]` for viewer-control
+frontend/src/features/pipelines/ui/outputEditor/buildOutputConfig.ts:4:// (`outputConfigTypes.ts`).
+### frontend/src/features/pipelines/ui/outputEditor/OutputEditorSheet.tsx
+frontend/src/features/pipelines/ui/outputEditor/useOutputKindState.ts:1:// The per-kind editor state of `OutputEditorSheet.tsx` (six kinds x a handful of fields each),
+frontend/src/features/pipelines/ui/outputEditor/useOutputSavedStatus.ts:2:// (extracted verbatim from `OutputEditorSheet.tsx`). Both refetch on every open of an existing
+frontend/src/features/pipelines/ui/outputEditor/OutputSheetPreviewCard.tsx:2:// (extracted verbatim from `OutputEditorSheet.tsx`).
+frontend/src/features/pipelines/ui/outputEditor/OutputKindFields.tsx:1:// Per-kind config field groups for `OutputEditorSheet.tsx` (task 5.1/5.2/5.3/
+frontend/src/features/pipelines/ui/outputEditor/OutputPlacementsList.tsx:1:// The "Placements (n)" list of an existing Output (extracted verbatim from `OutputEditorSheet.tsx`).
+frontend/src/features/pipelines/ui/outputEditor/OutputPreviewPane.tsx:1:// Live preview pane for `OutputEditorSheet.tsx` (task 5.5/5.8). Applies the
+frontend/src/features/pipelines/ui/outputEditor/OutputKindConfigCard.tsx:2:// verbatim from `OutputEditorSheet.tsx`'s kind switch).
+frontend/src/features/pipelines/ui/outputEditor/OutputEditorFooter.tsx:1:// The editor sheet's footer buttons (extracted verbatim from `OutputEditorSheet.tsx`).
+frontend/src/features/pipelines/ui/outputEditor/buildOutputConfig.ts:1:// Pure config-assembly for `OutputEditorSheet.tsx`'s Save action, extracted
+frontend/src/features/pipelines/hooks/usePipelineOutputSheets.ts:41:  // task 5.1 — `OutputEditorSheet.tsx` opens against either an existing
+e2e/hel910-pipeline-to-dashboard-flow.spec.ts:20://     "chart" (OutputEditorSheet.tsx: `useState<OutputKind>((output?.kind as
+### frontend/src/features/pipelines/ui/outputEditor/OutputKindFields.tsx
+frontend/src/features/panels/ui/editors/ChartDisplayFields.tsx:2:// editor (`OutputKindFields.tsx`). Purely presentational: the display state
+frontend/src/features/panels/ui/editors/ChartDisplayFields.tsx:8:// (`OutputKindFields.tsx`) — so changing the type swaps the Display controls
+e2e/hel910-pipeline-to-dashboard-flow.spec.ts:26://     no required selects at all -- see OutputKindFields.tsx), but reaching
+### frontend/src/features/pipelines/ui/outputHistory/OutputHistoryModal.test.tsx
+### frontend/src/features/pipelines/ui/schedule/PipelineScheduleDialog.tsx
+frontend/src/features/pipelines/ui/schedule/schedulePreview.ts:17:// PipelineScheduleDialog.tsx's "your local time zone" caption).
+frontend/src/features/toasts/state/toastListeners.ts:175:  // (PipelineScheduleDialog.tsx already shows an inline error there) —
+### frontend/src/features/pipelines/ui/spine/PipelineSpine.css
+frontend/src/features/pipelines/ui/pipelineHoverGating.css.test.ts:29:    file: "spine/PipelineSpine.css",
+frontend/src/features/pipelines/ui/pipelineHoverGating.css.test.ts:34:    file: "spine/PipelineSpine.css",
+frontend/src/features/pipelines/ui/pipelineHoverGating.css.test.ts:40:    file: "spine/PipelineSpine.css",
+frontend/src/features/pipelines/ui/spine/PipelineSpineLayout.css:47:  /* HEL-1608: a NAMED size container so the row compaction in PipelineSpine.css measures this column; the unnamed
+frontend/src/test/cssHoverGating.ts:106:  "features/pipelines/ui/spine/PipelineSpine.css",
+frontend/src/features/pipelines/ui/mobile/PipelineMobile.css:325:   wash to the same rung the card menus use (soft in light, strong in dark; see PipelineSpine.css). */
+### frontend/src/features/pipelines/ui/spine/PipelineSpineHeader.css
+frontend/src/test/cssHoverGating.ts:108:  "features/pipelines/ui/spine/PipelineSpineHeader.css",
+### frontend/src/features/pipelines/ui/spine/PipelineSpine.test.tsx
+### frontend/src/features/pipelines/ui/stepConfigs/AggregateConfig.test.tsx
+### frontend/src/features/pipelines/ui/stepConfigs/WindowConfig.test.tsx
+### frontend/src/features/sources/services/dataSourceService.ts
+frontend/src/features/assistant/services/assistantConversationsService.ts:9:// One async function per HEL-663 endpoint, mirroring `dataSourceService.ts`'s
+frontend/src/features/sources/services/sourceConfigEditService.ts:1:// HEL-1907: the client of `PATCH /api/data-sources/:id` with `config`. A NEW file: `dataSourceService.ts` is over its size budget.
+frontend/src/features/sources/README.md:4:connector metadata (`dataSourceService.ts`, `connectorService.ts`),
+### frontend/src/features/sources/state/datasetRowsSlice.ts
+### frontend/src/features/sources/ui/AddSourceModal.test.tsx
+frontend/src/features/connectors/ui/ConnectorsPage.test.tsx:80:    // AddSourceModal.test.tsx.
+### frontend/src/features/sources/ui/AddSourceModal.tsx
+frontend/src/features/sources/hooks/useRestSourceForm.ts:1:// HEL-827: lifts all REST source form field state out of AddSourceModal.tsx
+frontend/src/features/sources/ui/InferredFieldsTable.tsx:5:// Extracted from AddSourceModal.tsx in CS3 cycle 2 (behavior-preserving).
+frontend/src/features/sources/ui/SourceTypeToggle.tsx:5:// Extracted from AddSourceModal.tsx in CS3 cycle 2 (behavior-preserving:
+frontend/src/features/sources/ui/AddSourceModal.test.tsx:656:// code path in `AddSourceModal.tsx` — so it gets its own coverage here.
+frontend/src/features/sources/ui/AddSourceModal.test.tsx:749:  // AddSourceModal.tsx). `withToastListeners: true` wires it in, mirroring
+frontend/src/features/sources/ui/forms/CsvForm.tsx:4:// Extracted from AddSourceModal.tsx in CS3 cycle 2 (behavior-preserving).
+frontend/src/features/sources/ui/forms/RestApiForm.tsx:4:// Extracted from AddSourceModal.tsx in CS3 cycle 2 (behavior-preserving).
+### frontend/src/features/sources/ui/DatasetRowGridFocusAndConflict.test.tsx
+frontend/src/features/sources/ui/FieldDeclarationTable.test.tsx:88:      // synthesize real key-to-click translation; see DatasetRowGridFocusAndConflict.test.tsx's
+### frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx
+### frontend/src/features/sources/ui/DatasetRowGrid.tsx
+frontend/src/features/sources/ui/DatasetRowGridPagerAndFocusPaths.test.tsx:249:    // The focus-move is deferred a frame past the state update (see DatasetRowGrid.tsx) --
+e2e/hel1080-dataset-row-grid-live.spec.ts:106:      // DatasetRowGrid.tsx) -- poll rather than asserting on a single, possibly-premature tick.
+
+## Handling (executor, planning-search confirmed at 0af9138a6)
+Imports of every original path are unchanged (facade rule); comment-only mentions of a file name without a line number stay.
+- CSS text reads repointed to readCssWithImports, each red once: mobile/PipelineMobile.css.test.ts:13, mobile/MobilePipelineActions.viewer.test.tsx:54, dashboards/ui/DashboardChipRow.css.test.ts:70.
+- test/cssHoverGating.ts PIPELINE_GUARDED_FILES (:105-108): every pipeline part added; counts updated.
+- pipelineHoverGating.css.test.ts :29/:34/:40 (spine/PipelineSpine.css), featureHoverGating.css.test.ts:37 (DashboardList.css), theme/elevationTokenGuard.css.test.ts:81 (DashboardList.css, count 4): follow their rule to its part; red once each.
+- Line citations updated to the part with byte-identical cited text: e2e/hel1003-actions-menu-keyboard-reach.spec.ts:141 (DashboardList.css:244), docs/contrast-audit.md:212 (DashboardList.css:445).
+- STALE AT BASE, LEFT (follow-up triage): DESIGN.md:1988 (DashboardList.tsx:210), DESIGN.md:1990 (DashboardList.tsx:321).
+- Comment pins that name a file with no line number (left): recentVisitsListeners.ts:17 (stays true: the seven reducers stay in dashboardsSlice.ts), README.md files, e2e comments, shared/chrome comments.
+- e2e/support/hel1735-feature-hover.ts:94 names a rule path string "features/dashboards/ui/DashboardList.css ..." as a label only (to be checked at head).
+
+## Citation status (CR4)
+- STALE AT BASE (cited text was already not what the citation says), line-neutral repoint kept: e2e/hel1003-actions-menu-keyboard-reach.spec.ts:141 (`DashboardList.css:244`, the cited line is `.dashboard-list__item-row .dashboard-list__button {`, not a `:focus-within` reveal) and docs/contrast-audit.md:212 (`DashboardList.css:445`, the cited line is `font-weight: var(--weight-semibold);`, not a contrast pairing). Both now name the part holding the byte-identical line.
+- STALE AT BASE, left: DESIGN.md:1988 and DESIGN.md:1990.
+- The four items above are follow-up triage items.
+- Grep note: theme/elevationTokenGuard.css.test.ts builds its three DashboardList pin paths from a template (`DashboardList.${part}.css` over `{ controls: 2, rows: 1, folders: 1 }`), so a grep for `DashboardList.rows.css` does not find that pin; grep `controls: 2, rows: 1, folders: 1` instead.
+
+## Handling done (executor)
+- cssHoverGating.ts PIPELINE_GUARDED_FILES: entries kept, 6 parts added (18 files; docstring and featureHoverGating.css.test.ts:17 now say "eighteen"). Hover-guard partition: pipelineHoverGating.css.test.ts reads every listed file; featureHoverGating.css.test.ts walk excludes them and scans DashboardList.controls/rows/folders.css as it scanned DashboardList.css.
+- pipelineHoverGating REVEAL_ALLOWLIST: grip -> spine/PipelineSpine.layout.css; row-menu and the compact container block -> spine/PipelineSpine.rowMenu.css.
+- featureHoverGating REVEAL_ALLOWLIST: DashboardList.css -> DashboardList.controls.css (where `.dashboard-list__item-row:hover .popover.actions-menu` lives, line 277).
+- elevationTokenGuard BOX_SHADOW_EXCEPTIONS: DashboardList.css count 4 -> controls 2 + rows 1 + folders 1 (sum 4, note text unchanged).
+- Text reads repointed to readCssWithImports: PipelineMobile.css.test.ts (const read), MobilePipelineActions.viewer.test.tsx, DashboardChipRow.css.test.ts (body helper; also reads HomePage.css/DashboardChipRow.css unchanged in content).
+- Citations: e2e/hel1003 `DashboardList.controls.css:244` (line text identical), docs/contrast-audit.md:212 `DashboardList.rows.css:78` (line text identical: `font-weight: var(--weight-semibold);`).
+- e2e/support/hel1735-feature-hover.ts:94 rule label now names DashboardList.rows.css (label only).
