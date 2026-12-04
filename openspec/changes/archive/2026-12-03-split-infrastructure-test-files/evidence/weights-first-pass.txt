@@ -1,0 +1,38 @@
+Weights, first pass (design D6/C5); refreshed rows come after the PR's first green CI run.
+
+Formula (first pass): new row = (original weight - 1.0) * (the new suite's JUnit test count / the original's) + max(1.0, measured per-class setup).
+Original weights already carry the repo's +1.0 s/suite setup term (header of the file), so (w - 1.0) is the JUnit time.
+
+Locally measured per-class beforeAll setup (seconds), method: `testOnly <one class of the family>` through run.sh, wall seconds (whole-second
+resolution, includes ~5 s of sbt/forked-JVM start measured by a pure-spec run, `com.helio.domain.model.DataSourceSpec`: 5 s) minus the
+class's JUnit test time. Resolution is +/- 1 s, so every value below 1 s is recorded as the max(1.0, ...) floor.
+  RlsSharingAwareResourcePermissionsSpec   wall 6  tests 0.07  -> setup ~1.0
+  AlertEventRepositoryOwnerScopingSpec     wall 7  tests 0.84  -> ~1.2
+  RlsPrivilegedDmlAclTablesSpec            wall 6  tests 0.05  -> ~1.0
+  V100ZeroRootGuardPreCheckSpec            wall 7  tests 0.22  -> ~1.8
+  DataSourceReferenceGuardDeleteSpec       wall 8  tests 1.24  -> ~1.8
+  ConnectorRepositoryRotationSpec          wall 8  tests 1.78  -> ~1.2
+  PipelineRunRepositoryConcurrencyCapSpec  wall 6  tests 0.42  -> ~0.6 (floor 1.0)
+  PipelineStepRepositoryReattachSpec       wall 8  tests 0.85  -> ~2.2
+  DataSourceRepositoryRowsSpec             wall 7  tests 0.62  -> ~1.4
+  RlsOwnerTablesUploadsAndAgentSpec        wall 6  tests 0.34  -> ~0.7 (floor 1.0)
+  V94OutputsMigrationTrunkOrderSpec        wall 7  tests 0.61  -> ~1.4 (fixture: V93 + pg_dump load + capture + V118)
+  V94OutputsMigrationSpec                  wall 8  tests 0.22  -> ~2.8 (same fixture; the 1 s resolution dominates the difference)
+  V98PipelineRootsMigrationSpec            wall 11 tests 1.04 (BeforeAndAfterEach: the V97 migration + seed run per test, inside the tests' time)
+  V98PipelineRootsGuardSpec                wall 13 tests 4.32 (same, per test) -> floor 1.0 per class
+  FlywayNonSuperuserMigrationSpec          wall 8  tests 2.32 (one test, setup inside the test; row unchanged)
+All values are small because EmbeddedPostgres starts quickly on this machine; the CI runner's values will be larger and are replaced by the CI refresh.
+
+First-pass rows written to backend/project/test-suite-weights.tsv (original -> new):
+com.helio.infrastructure.persistence.RlsSharingAwareTablesSpec 1.28 -> RlsSharingAwareTablesSpec=1.192, RlsSharingAwareResourcePermissionsSpec=1.087
+com.helio.infrastructure.persistence.alerts.AlertEventRepositorySpec 3.371 -> AlertEventRepositorySpec=2.697, AlertEventRepositoryOwnerScopingSpec=2.074
+com.helio.infrastructure.persistence.RlsPrivilegedDmlSpec 1.07 -> RlsPrivilegedDmlSpec=1.045, RlsPrivilegedDmlAclTablesSpec=1.025
+com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec 10.824 -> V98PipelineRootsMigrationSpec=6.359, V98PipelineRootsGuardSpec=5.465
+com.helio.infrastructure.persistence.V100ZeroRootGuardNonSuperuserSpec 1.283 -> V100ZeroRootGuardNonSuperuserSpec=1.989, V100ZeroRootGuardPreCheckSpec=1.894
+com.helio.infrastructure.persistence.sources.DataSourceReferenceGuardNonSuperuserSpec 2.232 -> DataSourceReferenceGuardNonSuperuserSpec=2.334, DataSourceReferenceGuardDeleteSpec=2.498
+com.helio.infrastructure.persistence.sources.ConnectorRepositorySpec 3.52 -> ConnectorRepositorySpec=2.88, ConnectorRepositoryRotationSpec=2.04
+com.helio.infrastructure.persistence.pipelines.PipelineRunRepositorySpec 12.15 -> PipelineRunRepositorySpec=5.667, PipelineRunRepositoryOwnershipAndAssertionsSpec=5.667, PipelineRunRepositoryConcurrencyCapSpec=2.815
+com.helio.infrastructure.persistence.pipelines.PipelineStepRepositorySpliceSpec 2.631 -> PipelineStepRepositorySpliceSpec=2.65, PipelineStepRepositoryReattachSpec=2.706, PipelineStepRepositoryReorderSpec=2.875
+com.helio.infrastructure.persistence.sources.DataSourceRepositorySpec 2.272 -> DataSourceRepositorySpec=1.849, DataSourceRepositoryRowsSpec=1.774, DataSourceRepositoryListRowsAndSchemaSpec=1.849
+com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationSpec 2.182 -> V94OutputsMigrationSpec=3.337, V94OutputsMigrationTrunkOrderSpec=1.651, V94OutputsMigrationDataAndRlsSpec=1.794
+com.helio.infrastructure.persistence.RlsOwnerTablesSpec 2.512 -> RlsOwnerTablesSpec=1.425, RlsOwnerTablesDatasetServiceSpec=1.236, RlsOwnerTablesDatasetRowOpsSpec=1.236, RlsOwnerTablesUploadsAndAgentSpec=1.614

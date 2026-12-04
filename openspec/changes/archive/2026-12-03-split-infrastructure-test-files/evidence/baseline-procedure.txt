@@ -1,0 +1,26 @@
+Baseline procedure (base 0af9138a6, before any split commit; pure refactor, so this evidence replaces red-first, C12)
+
+Each recorded run (affected set + 8 shards) was started via a wrapper (scratch run.sh) that, before the run:
+  - listed backend/target/**/test-reports and MOVED it aside into scratch (listing and move recorded per run;
+    the first run found none because the worktree had never been built),
+  - ran: nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false "<command>" with the full output captured,
+  - copied the XML reports the run produced into a per-run scratch dir.
+
+Commands:
+  affected set : testOnly <the 13 spec classes named in ticket.md>
+  full         : HELIO_TEST_SHARD_COUNT=8 HELIO_TEST_SHARD_INDEX=0..7 testFull (exact partition, run one after another,
+                 each shard in the foreground under 600 s; wall times in baseline-run-times.txt)
+
+Cross-check per run (baseline-*-summary.txt): XML suite count == sum of ScalaTest "Suites: completed N" in the log;
+XML testcase count == "Total number of tests run: N" + canceled tests (a canceled ScalaTest test is written to the
+JUnit XML as an ordinary testcase with no child element, so the XML cannot tell it from a success; the canceled
+tests are therefore read from the logs, baseline-full-canceled-lines.txt: 5 canceled tests, none in the thirteen
+affected suites; the affected-set run has 0 canceled/ignored); failed = 0 and aborted = 0 everywhere; each log has
+exactly one summary block; both "loading project definition" and "set current project" lines name this worktree and no
+other worktree path appears (MISTAKES.md project-path check).
+
+Full-name record: the JUnit testcase name (<subject> [when ..] should <title>) without class name, sorted.
+Outcome record (C6): the multiset of (full name, outcome) is the names file plus the canceled-line list above, because
+only logs carry canceled/ignored outcomes; after the split the same two records are compared.
+Totals: 11,727 testcases over 908 suites in 8 shards (11,719 distinct names; the multiset is what is compared).
+Affected set: 312 testcases over 13 suites.

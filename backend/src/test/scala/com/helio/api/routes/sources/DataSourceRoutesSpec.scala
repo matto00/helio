@@ -2232,7 +2232,7 @@ class DataSourceRoutesSpec
 
   // HEL-1124: full-replacement declared-schema write route (design.md Decision 1/6). The
   // exhaustive per-edit-kind algorithm coverage lives in `DatasetSchemaMigrationSpec`
-  // (DB-free) and `DataSourceRepositorySpec` (persisted); these tests are the HTTP-wiring
+  // (DB-free) and `DataSourceRepositoryListRowsAndSchemaSpec` (persisted); these tests are the HTTP-wiring
   // smoke tests -- status codes, response shapes, and the ACL/kind checks this route composes.
   "PATCH /api/data-sources/:id/schema" should {
 

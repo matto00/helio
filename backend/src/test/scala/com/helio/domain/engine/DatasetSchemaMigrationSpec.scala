@@ -10,7 +10,7 @@ import spray.json._
  *  Step A-D algorithm, exercised directly against the pure planner (no DB) -- fast, and the
  *  natural home for exhaustively enumerating allowed/rejected/structural cases. Persistence-level
  *  behavior (actual row writes, concurrency, RLS) is covered separately in
- *  `DataSourceRepositorySpec`/`RlsOwnerTablesSpec`.
+ *  `DataSourceRepositoryListRowsAndSchemaSpec`/`RlsOwnerTablesSpec`.
  */
 class DatasetSchemaMigrationSpec extends AnyWordSpec with Matchers {
 
@@ -334,7 +334,7 @@ class DatasetSchemaMigrationSpec extends AnyWordSpec with Matchers {
   // ── 4.11 Invalid default on an empty dataset ─────────────────────────────
   // (Type-string parsing and default-validity are performed by the repository BEFORE calling
   // `plan` -- design.md Decision 3's "checked regardless of row count" is exercised in
-  // `DataSourceRepositorySpec`/`DataSourceServiceSpec`, since `FieldEditSpec.default` here is
+  // `DataSourceRepositoryListRowsAndSchemaSpec`/`DataSourceServiceSpec`, since `FieldEditSpec.default` here is
   // already known well-formed by construction.)
 
   // ── 4.13 rowsMigrated operational definition ─────────────────────────────

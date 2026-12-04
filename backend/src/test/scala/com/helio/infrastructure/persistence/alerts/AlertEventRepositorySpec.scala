@@ -1,131 +1,17 @@
 package com.helio.infrastructure.persistence.alerts
 
-import com.helio.infrastructure.persistence.DbContext
-import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
-import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineRepository}
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.alerts.AlertEventRepository
 import com.helio.domain.model._
-import com.helio.services.ServiceError
-import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
-import com.helio.testkit.VerifiedEmbeddedPostgres
-import org.flywaydb.core.Flyway
-import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import slick.jdbc.{JdbcBackend, PostgresProfile}
 import spray.json._
 
 import java.time.Instant
-import java.util.UUID
-import scala.concurrent.duration.DurationInt
-import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-455 — `AlertEventRepository` dedup/upsert contract (all four `ReFire`
  *  branches via `upsertFiringInternal`), owner-scoped RLS, `applyTransition`,
  *  and cascade delete from `alert_rules`. */
-class AlertEventRepositorySpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
-
-  implicit val ec: ExecutionContext = ExecutionContext.global
-
-  private var embeddedPostgres: EmbeddedPostgres = _
-  private var db: JdbcBackend.Database           = _
-  private var aeRepo: AlertEventRepository       = _
-  private var arRepo: AlertRuleRepository        = _
-  private var dsRepo: DataSourceRepository       = _
-  private var pipeRepo: PipelineRepository       = _
-  private var outRepo: OutputRepository          = _
-
-  override def beforeAll(): Unit = {
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder().setConnectConfig("stringtype", "unspecified"))
-
-    Flyway
-      .configure()
-      .dataSource(embeddedPostgres.getJdbcUrl("postgres", "postgres"), "postgres", "postgres")
-      .locations("classpath:db/migration")
-      .load()
-      .migrate()
-
-    db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
-    val ctx = new DbContext(db, db)
-    aeRepo = new AlertEventRepository(ctx)
-    arRepo = new AlertRuleRepository(ctx)
-    dsRepo = new DataSourceRepository(ctx)
-    pipeRepo = new PipelineRepository(ctx, dsRepo)
-    outRepo = new OutputRepository(ctx)
-  }
-
-  override def afterAll(): Unit = {
-    db.close()
-    embeddedPostgres.close()
-  }
-
-  private def await[T](f: Future[T]): T = Await.result(f, 5.seconds)
-
-  private def cleanDb(): Unit = {
-    import PostgresProfile.api._
-    await(db.run(sqlu"DELETE FROM alert_events"))
-    await(db.run(sqlu"DELETE FROM alert_rules"))
-    await(db.run(sqlu"DELETE FROM outputs"))
-    await(db.run(sqlu"DELETE FROM pipelines"))
-    await(db.run(sqlu"DELETE FROM data_sources"))
-    await(db.run(sqlu"DELETE FROM users"))
-  }
-
-  private val owner1Id = UUID.randomUUID().toString
-  private val owner2Id = UUID.randomUUID().toString
-  private val owner1   = UserId(owner1Id)
-  private val owner2   = UserId(owner2Id)
-  private val user1    = AuthenticatedUser(owner1)
-  private val user2    = AuthenticatedUser(owner2)
-
-  private def seedUsers(): Unit = {
-    import PostgresProfile.api._
-    await(db.run(DBIO.seq(
-      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($owner1Id::uuid, ${s"a-$owner1Id@helio.test"}, now())""",
-      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($owner2Id::uuid, ${s"b-$owner2Id@helio.test"}, now())"""
-    )))
-  }
-
-  // HEL-904 cycle 29: dead `newDataType` fixture helper (zero call sites) deleted outright --
-  // its retired `DataType`/`DataTypeId` return type no longer exists anywhere in model.scala.
-
-  private val defaultCondition: JsValue =
-    JsObject("comparator" -> JsString("gt"), "threshold" -> JsNumber(5))
-
-  private def newRule(ownerId: UserId, targetOutputId: OutputId): AlertRule = {
-    val now = Instant.now()
-    AlertRule(
-      id             = AlertRuleId(UUID.randomUUID().toString),
-      ownerId        = ownerId,
-      targetOutputId = targetOutputId,
-      metric         = "count",
-      condition      = defaultCondition,
-      name           = "My Rule",
-      enabled        = true,
-      severity       = Severity.Warning,
-      createdAt      = now,
-      updatedAt      = now
-    )
-  }
-
-  /** HEL-904 (task 3.1): builds the minimal real source -> pipeline ->
-   *  Output chain a rule's `targetOutputId` FK requires. */
-  private def newOutput(ownerId: UserId, user: AuthenticatedUser): OutputId = {
-    val now    = Instant.now()
-    val source = DatasetSource(DataSourceId(UUID.randomUUID().toString), "src", ownerId, now, now)
-    val createdSource = await(dsRepo.insert(source, user))
-    val pipeline = await(pipeRepo.create("pipe", Vector(createdSource.id), user)).getOrElse(
-      throw new IllegalStateException("newOutput fixture: pipeline create failed")
-    )
-    await(outRepo.insertInternal(PipelineId(pipeline.id), None, ownerId, "out", OutputKind.Table, explicitRootId = None, actor = AuthenticatedUser(ownerId))).id
-  }
-
-  /** Seeds a user + Output + AlertRule owned by `ownerId`, returning the rule. */
-  private def seedRule(ownerId: UserId): AlertRule = {
-    val user   = AuthenticatedUser(ownerId)
-    val output = newOutput(ownerId, user)
-    await(arRepo.insert(newRule(ownerId, output), user))
-  }
+class AlertEventRepositorySpec extends AnyWordSpec with Matchers with AlertEventRepositorySupport {
 
   "AlertEventRepository.upsertFiringInternal" should {
 
@@ -318,94 +204,6 @@ class AlertEventRepositorySpec extends AnyWordSpec with Matchers with BeforeAndA
       val rule = seedRule(owner1)
 
       await(aeRepo.resolveInternal(rule.id)) shouldBe None
-    }
-  }
-
-  "AlertEventRepository owner scoping (RLS)" should {
-
-    "findByIdOwned excludes non-owned rows" in {
-      cleanDb(); seedUsers()
-      val rule = seedRule(owner1)
-      val fired = await(aeRepo.upsertFiringInternal(rule.id, owner1, rule.targetOutputId, JsNumber(10), Some("run-1"), Severity.Warning))
-
-      await(aeRepo.findByIdOwned(fired.id, user1)) shouldBe defined
-      await(aeRepo.findByIdOwned(fired.id, user2)) shouldBe None
-    }
-
-    "findAll returns only events owned by the given user" in {
-      cleanDb(); seedUsers()
-      val rule1 = seedRule(owner1)
-      val rule2 = seedRule(owner2)
-      val e1 = await(aeRepo.upsertFiringInternal(rule1.id, owner1, rule1.targetOutputId, JsNumber(1), None, Severity.Warning))
-      val e2 = await(aeRepo.upsertFiringInternal(rule2.id, owner2, rule2.targetOutputId, JsNumber(2), None, Severity.Warning))
-
-      val forOwner1 = await(aeRepo.findAll(owner1, None))
-      forOwner1.map(_.id) should contain(e1.id)
-      forOwner1.map(_.id) should not contain e2.id
-
-      val forOwner2 = await(aeRepo.findAll(owner2, None))
-      forOwner2.map(_.id) should contain only e2.id
-    }
-
-    "findAll(?state=firing) includes expired-snoozed events" in {
-      cleanDb(); seedUsers()
-      val rule = seedRule(owner1)
-      val fired = await(aeRepo.upsertFiringInternal(rule.id, owner1, rule.targetOutputId, JsNumber(10), None, Severity.Warning))
-      val expiredUntil = Instant.now().minusSeconds(3600)
-      await(aeRepo.applyTransition(fired.id, AlertEventAction.Snooze(expiredUntil), user1))
-
-      val firingList = await(aeRepo.findAll(owner1, Some(AlertEventState.Firing)))
-      firingList.map(_.id) should contain(fired.id)
-    }
-
-    "findAll(?state=firing) excludes not-yet-expired-snoozed events" in {
-      cleanDb(); seedUsers()
-      val rule = seedRule(owner1)
-      val fired = await(aeRepo.upsertFiringInternal(rule.id, owner1, rule.targetOutputId, JsNumber(10), None, Severity.Warning))
-      val futureUntil = Instant.now().plusSeconds(3600)
-      await(aeRepo.applyTransition(fired.id, AlertEventAction.Snooze(futureUntil), user1))
-
-      val firingList = await(aeRepo.findAll(owner1, Some(AlertEventState.Firing)))
-      firingList.map(_.id) should not contain fired.id
-    }
-
-    "applyTransition returns NotFound for a cross-user caller and leaves the row unchanged" in {
-      cleanDb(); seedUsers()
-      val rule = seedRule(owner1)
-      val fired = await(aeRepo.upsertFiringInternal(rule.id, owner1, rule.targetOutputId, JsNumber(10), None, Severity.Warning))
-
-      val result = await(aeRepo.applyTransition(fired.id, AlertEventAction.Acknowledge, user2))
-      result match {
-        case Left(ServiceError.NotFound(_)) => succeed
-        case other                          => fail(s"Expected Left(NotFound), got: $other")
-      }
-      await(aeRepo.findByIdOwned(fired.id, user1)).map(_.state) shouldBe Some(AlertEventState.Firing)
-    }
-
-    "applyTransition returns Conflict for an illegal transition and leaves the row unchanged" in {
-      cleanDb(); seedUsers()
-      val rule = seedRule(owner1)
-      val fired = await(aeRepo.upsertFiringInternal(rule.id, owner1, rule.targetOutputId, JsNumber(10), None, Severity.Warning))
-      await(aeRepo.applyTransition(fired.id, AlertEventAction.Resolve, user1))
-
-      val result = await(aeRepo.applyTransition(fired.id, AlertEventAction.Acknowledge, user1))
-      result match {
-        case Left(ServiceError.Conflict(_)) => succeed
-        case other                          => fail(s"Expected Left(Conflict), got: $other")
-      }
-      await(aeRepo.findByIdOwned(fired.id, user1)).map(_.state) shouldBe Some(AlertEventState.Resolved)
-    }
-  }
-
-  "AlertEventRepository cascade delete" should {
-    "deleting the parent alert_rules row removes its alert_events" in {
-      cleanDb(); seedUsers()
-      val rule = seedRule(owner1)
-      val fired = await(aeRepo.upsertFiringInternal(rule.id, owner1, rule.targetOutputId, JsNumber(10), None, Severity.Warning))
-
-      await(arRepo.delete(rule.id, user1))
-
-      await(aeRepo.findByIdOwned(fired.id, user1)) shouldBe None
     }
   }
 }

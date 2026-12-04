@@ -1,0 +1,13 @@
+1	com.helio.infrastructure.persistence.FlywayNonSuperuserMigrationSpec
+32	com.helio.infrastructure.persistence.RlsOwnerTablesSpec
+17	com.helio.infrastructure.persistence.RlsPrivilegedDmlSpec
+16	com.helio.infrastructure.persistence.RlsSharingAwareTablesSpec
+12	com.helio.infrastructure.persistence.V100ZeroRootGuardNonSuperuserSpec
+11	com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec
+19	com.helio.infrastructure.persistence.alerts.AlertEventRepositorySpec
+43	com.helio.infrastructure.persistence.pipelines.PipelineRunRepositorySpec
+29	com.helio.infrastructure.persistence.pipelines.PipelineStepRepositorySpliceSpec
+33	com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationSpec
+18	com.helio.infrastructure.persistence.sources.ConnectorRepositorySpec
+30	com.helio.infrastructure.persistence.sources.DataSourceReferenceGuardNonSuperuserSpec
+51	com.helio.infrastructure.persistence.sources.DataSourceRepositorySpec

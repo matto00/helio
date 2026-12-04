@@ -1,0 +1,42 @@
+D7 name-pinned references: `git grep -w <original class>` over the whole repo (excluding openspec/changes/archive and this change), base 0af9138a6
+
+Updated (the comment names a test that moved):
+  backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepository.scala:1354  V94OutputsMigrationSpec -> V94OutputsMigrationTrunkOrderSpec (trunkOf/tailsOf callers)
+  backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala:1212  DataSourceRepositorySpec -> DataSourceRepositoryListRowsAndSchemaSpec (the updateDatasetSchema safety-net test)
+  backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSpec.scala:2235                  DataSourceRepositorySpec -> DataSourceRepositoryListRowsAndSchemaSpec (persisted schema-edit coverage)
+  backend/src/test/scala/com/helio/domain/engine/DatasetSchemaMigrationSpec.scala:337                  DataSourceRepositorySpec -> DataSourceRepositoryListRowsAndSchemaSpec (same tests)
+  backend/src/test/scala/com/helio/services/pipelines/PipelineRunGuardIntegrationSpec.scala:38,43,153  PipelineRunRepositorySpec -> PipelineRunRepositoryConcurrencyCapSpec (insertRunIfUnderConcurrencyCap coverage, "concurrent submissions" comment)
+  backend/src/test/scala/com/helio/infrastructure/persistence/agents/AgentMemoryRepositorySpec.scala:20     RlsOwnerTablesSpec -> RlsOwnerTablesUploadsAndAgentSpec (agent_memory section)
+  backend/src/test/scala/com/helio/infrastructure/persistence/agents/AgentPreferencesRepositorySpec.scala:21 RlsOwnerTablesSpec -> RlsOwnerTablesUploadsAndAgentSpec (agent_preferences section)
+  backend/src/test/scala/com/helio/services/agents/AgentMemoryServiceSpec.scala:24                      RlsOwnerTablesSpec -> RlsOwnerTablesUploadsAndAgentSpec (agent_memory section)
+  backend/src/test/scala/com/helio/services/agents/AgentPreferencesServiceSpec.scala:23                 RlsOwnerTablesSpec -> RlsOwnerTablesUploadsAndAgentSpec (agent_preferences section)
+  FlywayNonSuperuserMigrationSpec.scaladoc (this change's restructure, line 16): V98PipelineRootsMigrationSpec's mutation test -> V98PipelineRootsGuardSpec's mutation test
+  backend/project/test-suite-weights.tsv: rows for every touched suite (first pass; refreshed from CI after the PR's first green run)
+
+Left (names the class, which still exists, for a harness/shape/pattern or for a test that stayed in it):
+  RlsSharingAwareTablesSpec: PipelineRootRoutesSpec:325, PipelineSharingAclSpec:23, PublicPathRlsSmokeSpec:32, RlsPolicyGuardSpec:59, DataSourceRepositoryApplyWriteBacksRlsSpec:25, PipelineRunServiceUpsertSourceRlsSpec:30 (harness pattern), FlywayNonSuperuserMigrationSpec doc
+  AlertEventRepositorySpec: AlertEventRepository.scala:122 (upsertFiringInternal tests stayed in the class), AlertEvaluationServiceSpec:28
+  RlsPrivilegedDmlSpec: AuditEventRepositorySpec:26, AuditEventsAppendOnlySpec:22/:69, OutputHistoryRetentionPrivilegedSpec:25 (harness), openspec/specs/rls-privileged-dml-coverage/spec.md:64 (the class still runs that beforeAll setup, now via RlsPrivilegedDmlSupport)
+  V98PipelineRootsMigrationSpec: PipelineAnalyzeRoutesSpec:667, V99PreventZeroRootPipelinesMigrationSpec:30 (shape pattern), V98__pipeline_roots.sql:247 (a Flyway migration: its text is checksummed, never edited here; it names the spec that holds the mutation test, now V98PipelineRootsGuardSpec; reported, not changed)
+  FlywayNonSuperuserMigrationSpec: V94/V96/V97/V98 migration sql comments, DatasetRowsReaderBehaviorPreservingSpec, PipelineStepsOpCheck*Spec, V100/V106/V117/V119/V96/V99 specs, ProductUsageRepositoryRoleSpec (recipe pointer; the class and its single test are unchanged)
+  V100ZeroRootGuardNonSuperuserSpec: PipelineRunCrossInstanceSpec:26, DataSourceReferenceGuardNonSuperuserSpec doc, PipelineRunEditorPersistenceSpec:35 (role-shape pattern)
+  ConnectorRepositorySpec: ConnectorCompletionServiceSpec:31 (topology)
+  DataSourceReferenceGuardNonSuperuserSpec: none outside itself
+  PipelineStepRepositorySpliceSpec: none outside itself
+  V94OutputsMigrationSpec: OutputRoutesSpec:116, SchemaFieldRealDumpInvariantSpec:27/:46/:54, DatasetRowsReaderBehaviorPreservingSpec:88, FlywayNonSuperuserMigrationSpec doc, NodePayloadHistoryRlsSpec:28, BinaryRefRepositorySpec:61 (fixture pattern; the step-order test it cites stayed in V94OutputsMigrationSpec)
+  RlsOwnerTablesSpec: ApiTokenAuthSpec, DatasetSchemaMigrationSpec:13, DatasetRowsReaderBehaviorPreservingSpec:87, RlsPolicyGuardSpec:59, V119OwnerFkMigrationSpec:13, AuditEventsAppendOnlySpec, ConnectorCredentialRepositorySpec, DashboardLayoutRepairRlsSpec, AuthoringConversationRepositorySpec, ShareTokenRlsSpec, WorkspaceTeardownServiceSpec (harness pattern)
+
+No docs/, MISTAKES.md, CONTRIBUTING.md or workflow reference names any of the thirteen classes; no open split-ticket pointer for these files was found in
+MISTAKES.md, CONTRIBUTING.md, docs/ or scaladoc/comments (git grep for split/400-line wording beside these names).
+
+Note: the updated files outside the thirteen (DataSourceRepository.scala 1418 lines, DataSourceRoutesSpec.scala 2870, PipelineRunGuardIntegrationSpec.scala 408, PipelineStepRepository.scala) were already over
+400 lines before this change; each edit replaces a name inside an existing comment and adds no line. They belong to other waves of the file-length cleanup.
+
+Cycle 2 additions (fresh whole-repo `git grep -w` for all 13 originals, excluding openspec/changes and the weights file; every hit accounted for)
+Updated in cycle 2:
+  RlsOwnerTablesDatasetRowOpsSpec.scala:129-130  `DataSourceRepositorySpec`'s "listRows returns the source's rows regardless of ..." test (:682) -> DataSourceRepositoryListRowsAndSchemaSpec (.scala:125); comment inside a moved test body
+  DatasetSchemaMigrationSpec.scala:13            `DataSourceRepositorySpec`/`RlsOwnerTablesSpec` -> `DataSourceRepositoryListRowsAndSchemaSpec`/`RlsOwnerTablesSpec` (matches the :337 edit)
+  DataSourceRepositoryListRowsAndSchemaSpec.scala:120  "that is `RlsOwnerTablesSpec`'s job (task 4.4)" -> `RlsOwnerTablesDatasetRowOpsSpec` (the listRows RLS boundary test moved there); comment inside a moved test body. The test TITLE at :125 ("... see RlsOwnerTablesSpec") is unchanged (names must stay byte-identical; it points at the harness spec, which still exists)
+DataSourceRepositorySpec, hits left (general; still true of the remaining class, which keeps the basic CRUD/dataset-row persistence tests):
+  DataSourceSpec.scala:15 (repository round-trip), DatasetRowsReaderBehaviorPreservingSpec.scala:28, AlertRuleRepositorySpec.scala:246
+All other originals: hits identical to the "Left" list above; the other hits are inside the new split files (class headers, "Part of the split" docs, comments moved verbatim that point at still-existing classes, e.g. V98PipelineRootsGuardSpec's references to FlywayNonSuperuserMigrationSpec). No unlisted hit remains.

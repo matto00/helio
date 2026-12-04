@@ -1,0 +1,57 @@
+CI weights refresh (task 3.6, D6/C5): run 47235922551 (PR #1357, head 1d4a296f1), backend legs 0-3 all green
+
+Method: the four backend-junit-reports-shard-N artifacts; the zips also hold reports restored from older runs, so a suite report counts only if its
+testsuite `timestamp` is from the run (>= 2026-12-04T00:00:00 UTC); that leaves exactly 926 fresh suites, the suite count of the local full run
+(222/234/235/235 per leg), and 2,502 stale reports skipped. New row = fresh JUnit time + max(1.0, locally measured per-class beforeAll setup, from
+evidence/weights-first-pass.txt). The 30 rows below are every row the change added or re-valued; FlywayNonSuperuserMigrationSpec keeps its name and its
+row is unchanged (one class, no split). `# rows refreshed from CI run 47235922551 ...` in the weights file names the run and formula.
+
+Per-row table (first-pass value -> refreshed value):
+RlsOwnerTablesDatasetRowOpsSpec                                first-pass  1.236 ->  1.229  (JUnit 0.229 s + setup 1.0 s, leg 1)
+RlsOwnerTablesDatasetServiceSpec                               first-pass  1.236 ->  1.302  (JUnit 0.302 s + setup 1.0 s, leg 3)
+RlsOwnerTablesSpec                                             first-pass  1.425 ->  1.586  (JUnit 0.586 s + setup 1.0 s, leg 3)
+RlsOwnerTablesUploadsAndAgentSpec                              first-pass  1.614 ->  1.622  (JUnit 0.622 s + setup 1.0 s, leg 3)
+RlsPrivilegedDmlAclTablesSpec                                  first-pass  1.025 ->  1.070  (JUnit 0.070 s + setup 1.0 s, leg 0)
+RlsPrivilegedDmlSpec                                           first-pass  1.045 ->  1.042  (JUnit 0.042 s + setup 1.0 s, leg 1)
+RlsSharingAwareResourcePermissionsSpec                         first-pass  1.087 ->  1.096  (JUnit 0.096 s + setup 1.0 s, leg 0)
+RlsSharingAwareTablesSpec                                      first-pass  1.192 ->  1.201  (JUnit 0.201 s + setup 1.0 s, leg 1)
+V100ZeroRootGuardNonSuperuserSpec                              first-pass  1.989 ->  1.980  (JUnit 0.180 s + setup 1.8 s, leg 0)
+V100ZeroRootGuardPreCheckSpec                                  first-pass  1.894 ->  2.005  (JUnit 0.205 s + setup 1.8 s, leg 0)
+V98PipelineRootsGuardSpec                                      first-pass  5.465 -> 11.495  (JUnit 10.495 s + setup 1.0 s, leg 3)
+V98PipelineRootsMigrationSpec                                  first-pass  6.359 ->  2.623  (JUnit 1.623 s + setup 1.0 s, leg 1)
+alerts.AlertEventRepositoryOwnerScopingSpec                    first-pass  2.074 ->  2.416  (JUnit 1.216 s + setup 1.2 s, leg 3)
+alerts.AlertEventRepositorySpec                                first-pass  2.697 ->  2.651  (JUnit 1.451 s + setup 1.2 s, leg 2)
+pipelines.PipelineRunRepositoryConcurrencyCapSpec              first-pass  2.815 ->  1.423  (JUnit 0.423 s + setup 1.0 s, leg 3)
+pipelines.PipelineRunRepositoryOwnershipAndAssertionsSpec      first-pass  5.667 ->  2.348  (JUnit 1.348 s + setup 1.0 s, leg 0)
+pipelines.PipelineRunRepositorySpec                            first-pass  5.667 -> 11.659  (JUnit 10.659 s + setup 1.0 s, leg 3)
+pipelines.PipelineStepRepositoryReattachSpec                   first-pass  2.706 ->  2.697  (JUnit 0.497 s + setup 2.2 s, leg 3)
+pipelines.PipelineStepRepositoryReorderSpec                    first-pass  2.875 ->  4.210  (JUnit 2.010 s + setup 2.2 s, leg 0)
+pipelines.PipelineStepRepositorySpliceSpec                     first-pass  2.650 ->  2.741  (JUnit 0.541 s + setup 2.2 s, leg 0)
+pipelines.V94OutputsMigrationDataAndRlsSpec                    first-pass  1.794 ->  1.900  (JUnit 0.500 s + setup 1.4 s, leg 3)
+pipelines.V94OutputsMigrationSpec                              first-pass  3.337 ->  3.076  (JUnit 0.276 s + setup 2.8 s, leg 1)
+pipelines.V94OutputsMigrationTrunkOrderSpec                    first-pass  1.651 ->  1.652  (JUnit 0.252 s + setup 1.4 s, leg 1)
+sources.ConnectorRepositoryRotationSpec                        first-pass  2.040 ->  2.824  (JUnit 1.624 s + setup 1.2 s, leg 3)
+sources.ConnectorRepositorySpec                                first-pass  2.880 ->  2.173  (JUnit 0.973 s + setup 1.2 s, leg 1)
+sources.DataSourceReferenceGuardDeleteSpec                     first-pass  2.498 ->  2.644  (JUnit 0.844 s + setup 1.8 s, leg 3)
+sources.DataSourceReferenceGuardNonSuperuserSpec               first-pass  2.334 ->  2.673  (JUnit 0.873 s + setup 1.8 s, leg 0)
+sources.DataSourceRepositoryListRowsAndSchemaSpec              first-pass  1.849 ->  2.237  (JUnit 0.837 s + setup 1.4 s, leg 2)
+sources.DataSourceRepositoryRowsSpec                           first-pass  1.774 ->  2.150  (JUnit 0.750 s + setup 1.4 s, leg 0)
+sources.DataSourceRepositorySpec                               first-pass  1.849 ->  1.663  (JUnit 0.263 s + setup 1.4 s, leg 1)
+touched 30 refreshed 30 missing [] stale reports skipped 2502 fresh suites 926
+fresh suites per leg: [222, 234, 235, 235]
+
+Backend legs, "Compile and test" step duration (C5: each <= 560 s):
+  backend (1)  324 s   (step 2026-12-04T00:24:43Z -> 00:30:07Z)   OK
+  backend (2)  428 s   (00:24:53Z -> 00:32:01Z)                   OK
+  backend (3)  539 s   (00:25:26Z -> 00:34:25Z)                   OK (21 s under the bound)
+  backend (0)  step list unavailable from the API (it returned the job with zero steps, repeated 502s on the other endpoints); the whole job took 580 s
+               (00:24:04Z -> 00:33:44Z). The other three legs spend 49-98 s outside "Compile and test" (checkout, JDK, cache restore), so this
+               leg's step is at most about 531 s (580 - 49), under the 560 s bound. Recorded as a bound, not a measurement.
+  Reference: sub-wave 4a's baseline was 396-487 s per leg. Leg 3 (539 s) is the slowest and includes the last-leg sbt hang-diagnostics selftest step
+  that runs outside "Compile and test"; the legs were rebalanced by the first-pass weights, not yet by the refreshed ones.
+
+HEL-1936 note: the split adds 18 suites, each starting its own EmbeddedPostgres (measured locally ~1-3 s per class) and the three V94 classes each
+reloading the pg_dump fixture; the local full run's suite count went 908 -> 926. The added per-class setup is the expected cost; it is now in the
+weights (max(1.0, measured) per class) so the LPT balance accounts for it. Two classes dominate on CI, V98PipelineRootsGuardSpec (10.5 s) and
+PipelineRunRepositorySpec (10.7 s); both keep the original tests' (already heavy) inline PG starts and race tests. The refreshed weights, not the first-pass
+ones, are what the next CI run shards by; re-check the four legs' step times after it.

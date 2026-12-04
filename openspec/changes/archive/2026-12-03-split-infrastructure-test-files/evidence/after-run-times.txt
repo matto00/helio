@@ -1,0 +1,9 @@
+after-affected: exit=0 seconds=85; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s0: exit=0 seconds=159; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s1: exit=0 seconds=167; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s2: exit=0 seconds=213; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s3: exit=0 seconds=189; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s4: exit=0 seconds=196; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s5: exit=0 seconds=193; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s6: exit=0 seconds=249; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports
+after-s7: exit=0 seconds=211; reports-moved: 1 <- target/out/jvm/scala-2.13.15/helio-backend/test-reports

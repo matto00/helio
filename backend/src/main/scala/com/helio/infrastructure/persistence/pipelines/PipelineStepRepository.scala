@@ -1351,7 +1351,7 @@ class PipelineStepRepository(ctx: DbContext, locks: PipelineDefinitionLocks = Pi
     * MID-tail with two of its own further children (now legal; the Phase-1 fence no longer
     * forbids a `position >= 1` child below a tail) would silently lose every child but the
     * lowest-position one from the returned Vector, with `tailsOf` itself having NO live
-    * production caller to notice (`V94OutputsMigrationSpec`/this file's own spec are the
+    * production caller to notice (`V94OutputsMigrationTrunkOrderSpec`/this file's own spec are the
     * only current callers). Unlike `trunkOf` above, there is no "every caller needs exactly
     * one scalar anchor" argument here to justify keeping the collapse -- `tailsOf`'s whole
     * contract is "every tail, in full" -- so this is fixed outright: `flatMap` over ALL of
