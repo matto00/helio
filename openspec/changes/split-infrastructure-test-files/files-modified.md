@@ -1,0 +1,57 @@
+- `backend/project/test-suite-weights.tsv` — first-pass weights for the new suites (refreshed from CI after the PR's first green run)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepository.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesSpec.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/test/scala/com/helio/domain/engine/DatasetSchemaMigrationSpec.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/test/scala/com/helio/infrastructure/persistence/FlywayNonSuperuserAssertions.scala` — D4: the single test body cut into helper methods, same statements in the same order
+- `backend/src/test/scala/com/helio/infrastructure/persistence/FlywayNonSuperuserCapture.scala` — D4: the single test body cut into helper methods, same statements in the same order
+- `backend/src/test/scala/com/helio/infrastructure/persistence/FlywayNonSuperuserMigrationSpec.scala` — D4: the single test body cut into helper methods, same statements in the same order
+- `backend/src/test/scala/com/helio/infrastructure/persistence/FlywayNonSuperuserSetup.scala` — D4: the single test body cut into helper methods, same statements in the same order
+- `backend/src/test/scala/com/helio/infrastructure/persistence/FlywayNonSuperuserSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsOwnerTablesDatasetRowOpsSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsOwnerTablesDatasetServiceSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsOwnerTablesSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsOwnerTablesSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsOwnerTablesUploadsAndAgentSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsPrivilegedDmlAclTablesSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsPrivilegedDmlSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsPrivilegedDmlSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsSharingAwareResourcePermissionsSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsSharingAwareTablesSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsSharingAwareTablesSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V100ZeroRootGuardNonSuperuserSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V100ZeroRootGuardPreCheckSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V100ZeroRootGuardSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V98PipelineRootsGuardSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V98PipelineRootsMigrationSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V98PipelineRootsMigrationSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/agents/AgentMemoryRepositorySpec.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/test/scala/com/helio/infrastructure/persistence/agents/AgentPreferencesRepositorySpec.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/test/scala/com/helio/infrastructure/persistence/alerts/AlertEventRepositoryOwnerScopingSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/alerts/AlertEventRepositorySpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/alerts/AlertEventRepositorySupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepositoryConcurrencyCapSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepositoryOwnershipAndAssertionsSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepositorySpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepositorySupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepositoryReattachSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepositoryReorderSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepositorySpliceSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepositorySpliceSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationDataAndRlsSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationFixture.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationTrunkOrderSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/ConnectorRepositoryRotationSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/ConnectorRepositorySpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/ConnectorRepositorySupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceReferenceGuardDeleteSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceReferenceGuardNonSuperuserSpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceReferenceGuardSupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositoryListRowsAndSchemaSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositoryRowsSpec.scala` — new spec class split out of its original, tests moved verbatim
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositorySpec.scala` — original kept for the largest group; other groups moved to new classes
+- `backend/src/test/scala/com/helio/infrastructure/persistence/sources/DataSourceRepositorySupport.scala` — new support trait: the original's DB lifecycle and shared helpers, moved verbatim
+- `backend/src/test/scala/com/helio/services/agents/AgentMemoryServiceSpec.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/test/scala/com/helio/services/agents/AgentPreferencesServiceSpec.scala` — comment-only: pointer to the spec that now holds the test
+- `backend/src/test/scala/com/helio/services/pipelines/PipelineRunGuardIntegrationSpec.scala` — comment-only: pointer to the spec that now holds the test

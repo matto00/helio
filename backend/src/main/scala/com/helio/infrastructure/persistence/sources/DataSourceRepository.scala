@@ -1209,7 +1209,7 @@ class DataSourceRepository(
    *  `DatasetSchemaMigration.plan`'s own `Left`) -- so this rolls back the whole transaction via
    *  a thrown exception rather than returning a value, matching Slick's standard
    *  transaction-abort-on-exception behavior. `private[sources]` (not `private`) so
-   *  `DataSourceRepositorySpec` can exercise this safety net directly with a deliberately
+   *  `DataSourceRepositoryListRowsAndSchemaSpec` can exercise this safety net directly with a deliberately
    *  inconsistent `MigrationResult`, bypassing `plan` entirely (design.md Decision 8's test (a)). */
   private[sources] def persistMigrationAction(
       id:        DataSourceId,

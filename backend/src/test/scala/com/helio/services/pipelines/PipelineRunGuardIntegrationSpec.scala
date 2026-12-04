@@ -35,12 +35,12 @@ import scala.util.Success
  *  `PipelineRunService.submit`, the single choke point every trigger path (manual, hook/external,
  *  scheduled) reaches (design.md Decision 1). Uses a minimal `dataset`-kind source (no REST/SQL
  *  stubbing needed) so every submission actually runs to a real terminal state, exactly like
- *  `PipelineRunRepositorySpec`'s `insertRunIfUnderConcurrencyCap` coverage but through the FULL
+ *  `PipelineRunRepositoryConcurrencyCapSpec`'s `insertRunIfUnderConcurrencyCap` coverage but through the FULL
  *  service path (rate limit + concurrency cap both wired, `ServiceError.TooManyRequests` mapped
  *  correctly) rather than the repository method directly.
  *
  *  Each owner is FRESH per test (`freshOwner()`), never shared -- see
- *  `PipelineRunRepositorySpec`'s own "concurrent submissions" describe block comment for why a
+ *  `PipelineRunRepositoryConcurrencyCapSpec`'s own "concurrent submissions" describe block comment for why a
  *  shared owner across many sequential tests silently accumulates non-terminal `pipeline_runs`
  *  rows that would otherwise corrupt this file's own cap assertions. */
 class PipelineRunGuardIntegrationSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with TempDirectorySupport {
@@ -150,7 +150,7 @@ class PipelineRunGuardIntegrationSpec extends AnyWordSpec with Matchers with Bef
    *  launched submissions, at most N will ever succeed" -- this test's own prior assertion
    *  conflated the two. Gating `execute` keeps every ADMITTED run's row in `queued` (non-terminal)
    *  for the whole burst, so the admission decisions the guard actually makes are the only ones
-   *  under test -- proven correct, deterministically, by `PipelineRunRepositorySpec`'s own
+   *  under test -- proven correct, deterministically, by `PipelineRunRepositoryConcurrencyCapSpec`'s own
    *  `insertRunIfUnderConcurrencyCap` concurrent-race test, which never completes a run at all. */
   /** HEL-1184: `onAdmitted` fires the instant `execute()` is entered, strictly BEFORE blocking on
    *  `gate` -- `PipelineRunExecutor.executeRun`'s concurrency-cap decision (the guard insert) has

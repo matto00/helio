@@ -1,0 +1,2 @@
+base-affected: log[blocks=1 testsRun=312 succeeded=312 canceled=0 failed=0 suites=13 aborted=0] xml[suites=13 testcases=312 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+TOTAL testcases=312 names=312 distinct=312 allMatch=True

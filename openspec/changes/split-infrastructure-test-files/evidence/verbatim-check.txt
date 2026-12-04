@@ -1,0 +1,430 @@
+Verbatim checks (design D5.3, C2), base 0af9138a6 vs the working tree after the split.
+Script: scratch verbatim2.py (per-test body by full title, trimmed lines; non-test lines as a multiset per original file, ignoring
+package/import/class-trait-object headers, brace-only lines and private/protected). Static tests are the `"title" in {` blocks the
+script can delimit (303 of the 312 tests; the remaining 9 are multi-line declarations and are covered by the non-test line multiset).
+
+Result: 302 of 303 static test bodies identical (title + body). The one that differs is FlywayNonSuperuserMigrationSpec's restructured
+test, checked by its own rule (second section below). Every difference in the non-test multisets is one of:
+  - ONLY IN NEW "Part of the split of ..." scaladoc line on each non-first class (new documentation, 1 per extra class)
+  - ONLY IN NEW `"<subject>" should {` x2/x3: the SAME subject string repeated in a second/third class (D1); full names unchanged
+  - ONLY IN ORIGINAL / NEW class header lines of V100ZeroRootGuardNonSuperuserSpec and DataSourceReferenceGuardNonSuperuserSpec
+    (`extends AnyWordSpec`, `with Matchers`, `with HelioRouteTest`, `with BeforeAndAfterAll`, `with TempDirectorySupport {`):
+    the multi-line mixin list is now `extends AnyWordSpec with Matchers with HelioRouteTest with <Support>`; BeforeAndAfterAll and
+    TempDirectorySupport moved into the support trait
+  - V100: `implicit val mat: Materializer = SystemMaterializer(typedSystem).materializer` became `val mat: Materializer = ...` (no
+    `implicit`). Reason (probe: compile error "ambiguous implicit values: value mat in trait V100ZeroRootGuardSupport and value
+    materializer in trait RouteTest"): in the original, the class-defined `mat` outranked the inherited RouteTest `materializer`;
+    inherited from two traits the two are ambiguous. `mat` was used only implicitly by `new DataSourceService(...)` in beforeAll, which now
+    resolves RouteTest's `materializer`, which is the same actor system's SystemMaterializer (DataSourceReferenceGuard's identical
+    construction already does exactly this)
+  - RlsOwnerTablesSpec: `"RLS on dataset_rows" should {` x2 (header repeated in two more classes) and the three comment lines of the
+    skeptic-final-1.md probe comment, which appear once more because the original comment sits between the local helper (moved to the
+    support trait, indentation reduced) and the next test (kept in its class)
+Dedent/indent differences, `private` -> `protected` widening in the support traits, and the added `import pre._`-style plumbing in
+the Flyway helpers are normalised away or listed below.
+
+== Per-file results ==
+== infrastructure/persistence/RlsSharingAwareTablesSpec: static tests original=16 new=16 identical title+body=16 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=134 new=135
+== infrastructure/persistence/alerts/AlertEventRepositorySpec: static tests original=19 new=19 identical title+body=19 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=83 new=84
+== infrastructure/persistence/RlsPrivilegedDmlSpec: static tests original=17 new=17 identical title+body=17 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=159 new=160
+== infrastructure/persistence/V98PipelineRootsMigrationSpec: static tests original=8 new=8 identical title+body=8 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=121 new=122
+== infrastructure/persistence/V100ZeroRootGuardNonSuperuserSpec: static tests original=12 new=12 identical title+body=12 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=251 new=248
+   ONLY IN ORIGINAL x1: extends AnyWordSpec
+   ONLY IN ORIGINAL x1: implicit val mat: Materializer                 = SystemMaterializer(typedSystem).materializer
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll with TempDirectorySupport {
+   ONLY IN ORIGINAL x1: with HelioRouteTest
+   ONLY IN ORIGINAL x1: with Matchers
+   ONLY IN NEW x1: val mat: Materializer                 = SystemMaterializer(typedSystem).materializer
+== infrastructure/persistence/sources/DataSourceReferenceGuardNonSuperuserSpec: static tests original=24 new=24 identical title+body=24 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=230 new=226
+   ONLY IN ORIGINAL x1: extends AnyWordSpec
+   ONLY IN ORIGINAL x1: with BeforeAndAfterAll
+   ONLY IN ORIGINAL x1: with HelioRouteTest
+   ONLY IN ORIGINAL x1: with Matchers
+   ONLY IN ORIGINAL x1: with TempDirectorySupport {
+== infrastructure/persistence/sources/ConnectorRepositorySpec: static tests original=18 new=18 identical title+body=18 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=129 new=130
+== infrastructure/persistence/pipelines/PipelineRunRepositorySpec: static tests original=43 new=43 identical title+body=43 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=79 new=83
+   ONLY IN NEW x2: /** Part of the split of `PipelineRunRepositorySpec`: see PipelineRunRepositorySpec for the shared setup and rationale. */
+== infrastructure/persistence/pipelines/PipelineStepRepositorySpliceSpec: static tests original=29 new=29 identical title+body=29 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=119 new=121
+   ONLY IN NEW x2: /** Part of the split of `PipelineStepRepositorySpliceSpec`: see PipelineStepRepositorySpliceSpec for the shared setup and rationale. */
+== infrastructure/persistence/sources/DataSourceRepositorySpec: static tests original=51 new=51 identical title+body=51 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=128 new=132
+   ONLY IN NEW x2: /** Part of the split of `DataSourceRepositorySpec`: see DataSourceRepositorySpec for the shared setup and rationale. */
+== infrastructure/persistence/pipelines/V94OutputsMigrationSpec: static tests original=33 new=33 identical title+body=33 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=328 new=330
+   ONLY IN NEW x2: /** Part of the split of `V94OutputsMigrationSpec`: see V94OutputsMigrationSpec for the shared setup and rationale. */
+== infrastructure/persistence/RlsOwnerTablesSpec: static tests original=32 new=32 identical title+body=32 missing-or-changed=0 extra-or-changed=0
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=248 new=253
+   ONLY IN NEW x3: /** Part of the split of `RlsOwnerTablesSpec`: see RlsOwnerTablesSpec for the shared setup and rationale. */
+== infrastructure/persistence/FlywayNonSuperuserMigrationSpec: static tests original=1 new=1 identical title+body=0 missing-or-changed=1 extra-or-changed=1
+   MISSING/CHANGED in new: "apply cleanly with real RLS policies enforced on Flyway's own connection" x1
+   EXTRA/CHANGED in new: "apply cleanly with real RLS policies enforced on Flyway's own connection" x1
+   non-test lines (trimmed; imports/package/class-trait-object headers/brace-only ignored; private/protected ignored): original=68 new=410
+   ONLY IN ORIGINAL x1: *  belt-and-braces: `V98PipelineRootsMigrationSpec`'s mutation test (removing V98's `pipelines`
+   ONLY IN NEW x1: """INSERT INTO pipeline_steps (id, pipeline_id, position, op, config, created_at, updated_at, enabled)
+   ONLY IN NEW x1: """TRUNCATE TABLE users, data_sources, data_types, pipelines, pipeline_steps, panels,
+   ONLY IN NEW x1: """["a", 1, 1.2, true]""".parseJson,
+   ONLY IN NEW x1: """["b", 2, 2.3, false]""".parseJson,
+   ONLY IN NEW x1: """["c", 3, 3, true]""".parseJson
+   ONLY IN NEW x1: """[{"name":"test1","type":"string"},{"name":"test2","type":"integer"},{"name":"test3","type":"float"},{"name":"test4","type":"boolean"}]""".parseJson
+   ONLY IN NEW x1: "alert_events",
+   ONLY IN NEW x1: "alert_rules",
+   ONLY IN NEW x1: "binary_refs",
+   ONLY IN NEW x1: "data_sources",
+   ONLY IN NEW x1: "dataset_rows",
+   ONLY IN NEW x1: "node_payload_history"
+   ONLY IN NEW x1: "node_snapshots",
+   ONLY IN NEW x1: "output_snapshot_history",
+   ONLY IN NEW x1: "outputs",
+   ONLY IN NEW x1: "panels",
+   ONLY IN NEW x1: "patch_set_applications",
+   ONLY IN NEW x1: "pipeline_roots",
+   ONLY IN NEW x1: "pipeline_steps",
+   ONLY IN NEW x1: "pipelines",
+   ONLY IN NEW x1: )) shouldBe 5
+   ONLY IN NEW x1: )) shouldBe true
+   ONLY IN NEW x1: *
+   ONLY IN NEW x1: *  The single test body is cut at its section comments into helper methods (same statements, same order):
+   ONLY IN NEW x1: *  `FlywayNonSuperuserAssertions.assertOutputsAndRoots`, and it still runs first after the migration.
+   ONLY IN NEW x1: *  `FlywayNonSuperuserSetup` (role, V93, dump seed), `FlywayNonSuperuserCapture` (the pre-migration
+   ONLY IN NEW x1: *  belt-and-braces: `V98PipelineRootsGuardSpec`'s mutation test (removing V98's `pipelines`
+   ONLY IN NEW x1: *  counts) and `FlywayNonSuperuserAssertions`; the pipeline-count comparison described above is
+   ONLY IN NEW x1: .as[Boolean]
+   ONLY IN NEW x1: .as[Int]
+   ONLY IN NEW x1: .configure()
+   ONLY IN NEW x1: .dataSource(migrationUrl, "helio_migration_test", "test")
+   ONLY IN NEW x2: .head
+   ONLY IN NEW x1: .load()
+   ONLY IN NEW x1: .locations("classpath:db/migration")
+   ONLY IN NEW x1: .migrate()
+   ONLY IN NEW x1: .target(MigrationVersion.fromVersion("93"))
+   ONLY IN NEW x1: /** HEL-913 task 3.2/3.6a: holds the LOAD-BEARING pipeline-count-before vs pipeline_roots-after comparison (see the spec's scaladoc). */
+   ONLY IN NEW x1: /** Section 4 of `FlywayNonSuperuserMigrationSpec`'s test: fixture sanity and the pre-migration capture. */
+   ONLY IN NEW x1: /** Sections 1-3 of `FlywayNonSuperuserMigrationSpec`'s test: the non-superuser role, the V93 migration, the real-dump seed. */
+   ONLY IN NEW x1: /** Shared by the helper objects that hold the sections of `FlywayNonSuperuserMigrationSpec`'s single test. */
+   ONLY IN NEW x1: /** The counts and config captured before the migration under test runs (read after it by the assertions). */
+   ONLY IN NEW x1: /** The post-migration assertions of `FlywayNonSuperuserMigrationSpec`'s test, in the original order. */
+   ONLY IN NEW x1: // "a skipped row is a hard read-time failure, not a graceful degradation" (design.md).
+   ONLY IN NEW x1: // (a `compute` step, real dump row `bf7d6301-...`, no secondaryInput field at all).
+   ONLY IN NEW x1: // (and their dataset_rows) and leave every owned source and its rows alone.
+   ONLY IN NEW x1: // (which alone covers the two known empty-id drafts, hel904-real-dump.sql:10163/:10230).
+   ONLY IN NEW x1: // 1/2 of this gate never reached, because neither an empty database nor round 2's
+   ONLY IN NEW x1: // :10163/:10230) are preserved as a legal Source("") draft, never dropped or errored --
+   ONLY IN NEW x1: // Captured here, pre-migration, and compared byte-for-byte post-migration below.
+   ONLY IN NEW x1: // FORCE-RLS table) has nothing real to exercise otherwise. One rule + one matching
+   ONLY IN NEW x1: // FORCEd by this same migration" shape as outputs/node_snapshots/pipeline_roots above.
+   ONLY IN NEW x1: // HEL-1074 task 4.1: V106's `dataset_rows` backfill actually ran, under this same
+   ONLY IN NEW x1: // HEL-1074: dataset_rows is created (not pre-existing) by V106, same "created and
+   ONLY IN NEW x1: // HEL-1271: output_snapshot_history is created and FORCEd by V115 as this same
+   ONLY IN NEW x1: // HEL-1276: node_payload_history is created and FORCEd by V116 as this same
+   ONLY IN NEW x1: // HEL-1347: the rest of the chain (V119) as the same non-superuser role. The dump has exactly two
+   ONLY IN NEW x1: // HEL-1522: V131 (after the V118 target the list above is checked at) creates and FORCEs
+   ONLY IN NEW x1: // HEL-911 task 2.1a: the two known empty-id lookup drafts (hel904-real-dump.sql
+   ONLY IN NEW x1: // HEL-911 task 2.3: byte-identical passthrough -- a config V97's WHERE clause never
+   ONLY IN NEW x1: // HEL-911 task 2.3: byte-identical passthrough control -- a config V97 must NEVER touch
+   ONLY IN NEW x1: // HEL-911 task 2.4/2.6: re-running V97's UPDATE statements is a no-op (idempotence) --
+   ONLY IN NEW x1: // HEL-911 task 2.5/2.6/2.3: captured pre-migration below, asserted against post-migration
+   ONLY IN NEW x1: // HEL-911 task 2.5/2.6: after-counts for all three legacy field names MUST be zero --
+   ONLY IN NEW x1: // HEL-911 task 2.5/2.6: before/after row counts for ALL THREE legacy secondary-input
+   ONLY IN NEW x1: // HEL-911 task 2.6/2.7: the dump carries six legacy `secondaryInput` rows across
+   ONLY IN NEW x1: // HEL-913 task 3.2/3.6a: V98's root backfill actually ran (not a silent zero-row
+   ONLY IN NEW x1: // HEL-913: pipeline_roots is created (not pre-existing) by V98, mirroring the
+   ONLY IN NEW x1: // HEL-943 round 3: at least one panel with `metric_id` set (an HEL-292 aggregation
+   ONLY IN NEW x1: // HEL-943: prove the fix's `NO FORCE` / `FORCE` bracket (V94 sections 0/22, plus the
+   ONLY IN NEW x1: // INSERTs that actually trip RLS. Mirrors `V94OutputsMigrationSpec`'s exact fixture-load
+   ONLY IN NEW x1: // LOGIN, NOSUPERUSER, NOBYPASSRLS, and OWNER of the `public` schema so every `CREATE
+   ONLY IN NEW x1: // Migrating as `helio_migration_test` itself (not the `postgres` superuser) is what
+   ONLY IN NEW x1: // NULL-owner sources, no FK orphans, and nothing references them, so V119 must delete exactly those two
+   ONLY IN NEW x1: // Parsed as JSON rather than a literal substring match -- the `- '...' || jsonb_build_object`
+   ONLY IN NEW x1: // SECURITY apply to Flyway's own connection in production. `helio_privileged` is
+   ONLY IN NEW x1: // Sanity: the migration actually ran to completion and really populated `outputs`/
+   ONLY IN NEW x1: // Sanity: the seed actually produced non-empty loop inputs for V94's backfills -- if this
+   ONLY IN NEW x1: // Seeded here (attached to the same pipeline an existing `union` row already uses,
+   ONLY IN NEW x1: // Supplement exactly what `V94OutputsMigrationSpec` documents as absent from the dump:
+   ONLY IN NEW x1: // TABLE` it issues makes it the table owner -- exactly what makes FORCE ROW LEVEL
+   ONLY IN NEW x1: // The dump's own header resets `search_path` to '' (newer pg_dump's search-path-
+   ONLY IN NEW x1: // This is what actually distinguishes "V97 was on the classpath" from "V97's own UPDATE
+   ONLY IN NEW x1: // V94 will touch is already owned by `helio_migration_test`, matching production, where
+   ONLY IN NEW x1: // V98's own final section, after its backfill has already run as this same
+   ONLY IN NEW x1: // `96c98ec8-...`, so the FK is real dump data, not invented) so ALL THREE legacy field
+   ONLY IN NEW x1: // `UPDATE alert_events` backfill (the other DML this migration performs against a
+   ONLY IN NEW x1: // `dataset_schema` is backfilled from the DECLARED columns (not `inferred_schema`).
+   ONLY IN NEW x1: // `node_snapshots` from the seeded data (not a vacuous no-row-touched pass).
+   ONLY IN NEW x1: // `public.<table>`). That `SET` is session-scoped, not local to the dump's own
+   ONLY IN NEW x1: // `rightDataSourceId` never appears in `hel904-real-dump.sql`.
+   ONLY IN NEW x1: // `static` sources (`MyManualSource`, `acl-smoke-static`) -- not a silent zero-row
+   ONLY IN NEW x1: // `union`/`lookup` (enumerated in design.md's change record, and asserted against
+   ONLY IN NEW x1: // actually leaves EVERY affected table with FORCE ROW LEVEL SECURITY on at the end --
+   ONLY IN NEW x1: // after the migration chain, zero rows match any legacy field, so a manual re-run of the
+   ONLY IN NEW x1: // already populated a fixed-id baseline user). ────────────────────────────────────────
+   ONLY IN NEW x1: // both rows must still exist, post-migration, with secondaryInput.dataSourceId == "".
+   ONLY IN NEW x1: // checks unconditionally, so the LOAD itself -- as opposed to the migration under test --
+   ONLY IN NEW x1: // classpath" pass. `otherLegacyCountBefore` is the union field, `rightLegacyCountBefore`
+   ONLY IN NEW x1: // connection for the rest of its life fails with a spurious "relation ... does not
+   ONLY IN NEW x1: // current_user` succeeds. ──────────────────────────────────────────────────────────────
+   ONLY IN NEW x1: // deferred-FORCE treatment of `outputs`/`node_snapshots` created in sections 2/3)
+   ONLY IN NEW x1: // directly below via the two known empty-id lookup drafts) but ZERO `join` rows --
+   ONLY IN NEW x1: // does not need to run as `helio_migration_test`). This is what round 1 of this gate
+   ONLY IN NEW x1: // event, bound to a real pipeline/type pair the dump already contains.
+   ONLY IN NEW x1: // ever goes to zero (e.g. the fixture file changes shape), the gate above would silently
+   ONLY IN NEW x1: // ever issue -- verified empirically against a local Postgres) is a no-op under this role,
+   ONLY IN NEW x1: // ever observe a bracket left open.
+   ONLY IN NEW x1: // exact same statements affects zero rows.
+   ONLY IN NEW x1: // exactly as it is in production, and V34's trailing `GRANT helio_privileged TO
+   ONLY IN NEW x1: // exist" -- caught empirically while wiring up the seed inserts below.
+   ONLY IN NEW x1: // field names, on real dump-shaped data (task 2.7) -- not a mere "V97 was present in the
+   ONLY IN NEW x1: // first fixture pass exercised this branch. `metrics` is dropped by V94 itself, so this
+   ONLY IN NEW x1: // granted, so V34's `CREATE ROLE ... BYPASSRLS` (which only a BYPASSRLS-carrying role may
+   ONLY IN NEW x1: // in the `migratedDb` block after the full chain (including V97) has run.
+   ONLY IN NEW x1: // injection hardening -- `SELECT pg_catalog.set_config('search_path', '', false)`,
+   ONLY IN NEW x1: // internal spacing), which is fine: only NON-matching rows have a byte-identical
+   ONLY IN NEW x1: // like this but with zero rows). pipelines-before (captured above, pre-V94) must equal
+   ONLY IN NEW x1: // loaded verbatim via a raw superuser connection (a superuser bypasses RLS/ownership
+   ONLY IN NEW x1: // makes this check meaningful: only a non-superuser reconnecting to these tables would
+   ONLY IN NEW x1: // matched must come back EXACTLY as it went in (no ::jsonb key-reorder/whitespace drift).
+   ONLY IN NEW x1: // must be read BEFORE migrating.
+   ONLY IN NEW x1: // names are exercised by this non-superuser gate, per design.md's "all three field
+   ONLY IN NEW x1: // names, not one" requirement -- not merely the two the dump happens to carry.
+   ONLY IN NEW x1: // non-superuser role (which also ALTERs V115's table to add payload_id).
+   ONLY IN NEW x1: // non-superuser role.
+   ONLY IN NEW x1: // non-superuser role; its existence here also proves the migration applied.
+   ONLY IN NEW x1: // non-superuser/non-BYPASSRLS `helio_migration_test` role, against the fixture's real
+   ONLY IN NEW x1: // obligation (task 2.3). What matters here is the DECODED shape.
+   ONLY IN NEW x1: // omitted: without it, V94's backfill DO blocks loop zero times and never reach the
+   ONLY IN NEW x1: // outputs/node_snapshots treatment above -- FORCE is applied for the first time in
+   ONLY IN NEW x1: // panel) is what drives section 9's `SELECT ... FROM metrics` -- the statement rounds
+   ONLY IN NEW x1: // patch_set_applied_proposals as this same non-superuser role.
+   ONLY IN NEW x1: // pipeline_roots-after, non-zero -- 73 from the real dump.
+   ONLY IN NEW x1: // pre-seeded (as a real superuser would provision it once, out-of-band) and ADMIN-OPTION
+   ONLY IN NEW x1: // recipe (truncate the dump's target tables first, since V1-V93's own seed migrations
+   ONLY IN NEW x1: // regression visible in THIS spec rather than requiring a second incident to notice.
+   ONLY IN NEW x1: // rewrite in V97 produces valid but not byte-for-byte-predictable jsonb text (key order,
+   ONLY IN NEW x1: // statements ran, under RLS, as the non-superuser role" -- the round-1 blind spot this
+   ONLY IN NEW x1: // statements, so without restoring it here every UNQUALIFIED reference on this SAME
+   ONLY IN NEW x1: // stop testing the DML path again, exactly like round 1. Asserting it here makes that
+   ONLY IN NEW x1: // success -- see V98's own header for why an unbracketed `pipelines` read looks exactly
+   ONLY IN NEW x1: // success. `source_type` is rewritten `static` -> `dataset`, `config` is cleared, and
+   ONLY IN NEW x1: // the dev DB carries zero `alert_rules` rows, so task 2.9(f)'s `UPDATE alert_rules` /
+   ONLY IN NEW x1: // the join field (the synthetic seed row above), `refLegacyCountBefore` the lookup field
+   ONLY IN NEW x1: // the pre-existing 8 restored, and the 2 new tables getting it for the first time.
+   ONLY IN NEW x1: // the same DB_USER has run every migration since V1. ──────────────────────────────────
+   ONLY IN NEW x1: // which is why every statement inside the dump is schema-qualified as
+   ONLY IN NEW x1: // whole spec exists to close, applied to this migration specifically.
+   ONLY IN NEW x1: // ── Migrate ONLY to V93 (pre-outputs-model) as the non-superuser role -- every table
+   ONLY IN NEW x1: // ── Non-superuser migration role, shaped exactly like production's DB_USER (`helio`):
+   ONLY IN NEW x1: // ── Seed realistic pre-V94 data: the real (scrubbed) pg_dump from the shared dev DB,
+   ONLY IN NEW x1: Flyway
+   ONLY IN NEW x1: Flyway.configure().dataSource(migrationUrl, "helio_migration_test", "test").locations("classpath:db/migration").load().migrate()
+   ONLY IN NEW x1: FlywayPreMigrationState(otherLegacyCountBefore, rightLegacyCountBefore, refLegacyCountBefore, untouchedConfigBefore, pipelineCountBeforeV98)
+   ONLY IN NEW x1: JsObject("kind" -> JsString("source"), "dataSourceId" -> JsString(""))
+   ONLY IN NEW x1: OR (type IN ('text', 'markdown') AND type_id IS NOT NULL)"""
+   ONLY IN NEW x1: WHERE type IN ('metric', 'chart', 'table', 'collection', 'timeline')
+   ONLY IN NEW x2: await(migratedDb.run(
+   ONLY IN NEW x1: await(migratedDb.run(sql"SELECT count(*) FROM data_sources WHERE id IN (#${nullOwnerIds.map("'" + _ + "'").mkString(",")})".as[Int].head)) shouldBe 0
+   ONLY IN NEW x1: await(migratedDb.run(sql"SELECT count(*) FROM data_sources".as[Int].head)) shouldBe ownedSourcesBefore
+   ONLY IN NEW x1: await(migratedDb.run(sql"SELECT count(*) FROM dataset_rows r JOIN data_sources s ON s.id = r.data_source_id WHERE s.owner_id IS NOT NULL".as[Int].head))
+   ONLY IN NEW x1: await(migratedDb.run(sql"SELECT count(*) FROM dataset_rows r JOIN data_sources s ON s.id = r.data_source_id WHERE s.owner_id IS NULL".as[Int].head))
+   ONLY IN NEW x1: await(migratedDb.run(sql"SELECT count(*) FROM dataset_rows".as[Int].head)) shouldBe ownedRowsBefore
+   ONLY IN NEW x1: boundPanelCount should be > 1 // multiple panels per pipeline, per the archived HEL-904 ordering note
+   ONLY IN NEW x1: dataTypeRowCount should be > 0
+   ONLY IN NEW x1: def assertDatasetBackfill(migratedDb: JdbcBackend.Database): Unit = {
+   ONLY IN NEW x1: def assertForceRlsOnEveryTable(migratedDb: JdbcBackend.Database): Unit = {
+   ONLY IN NEW x1: def assertLatestChain(migratedDb: JdbcBackend.Database, migrationUrl: String): Unit = {
+   ONLY IN NEW x1: def assertLegacySecondaryInputsMigrated(migratedDb: JdbcBackend.Database, embeddedPostgres: EmbeddedPostgres, pre: FlywayPreMigrationState): Unit = {
+   ONLY IN NEW x1: def assertOutputsAndRoots(migratedDb: JdbcBackend.Database, pipelineCountBeforeV98: Int): Unit = {
+   ONLY IN NEW x1: def capture(superDs: DataSource): FlywayPreMigrationState = {
+   ONLY IN NEW x1: def createMigrationRole(superDs: DataSource): Unit = {
+   ONLY IN NEW x1: def migrateToV93(migrationUrl: String): Unit = {
+   ONLY IN NEW x1: def seedRealDump(superDs: DataSource): Unit = {
+   ONLY IN NEW x1: finally dumpStmt.close()
+   ONLY IN NEW x1: finally resetSearchPathStmt.close()
+   ONLY IN NEW x1: finally src.close()
+   ONLY IN NEW x1: finally truncStmt.close()
+   ONLY IN NEW x1: for ((op, field) <- opsAndFields) {
+   ONLY IN NEW x1: for (id <- Seq("7a16cc84-826c-45a9-87cf-611f31119c37", "33f0591c-6e2e-4793-a5cb-d5866bb6704d")) {
+   ONLY IN NEW x1: for (tableName <- forceRlsTables) {
+   ONLY IN NEW x1: forced shouldBe true
+   ONLY IN NEW x1: metricIdPanelCount should be > 0
+   ONLY IN NEW x2: migratedDb.run(
+   ONLY IN NEW x1: migratedDb.run(sql"SELECT config FROM pipeline_steps WHERE id = 'bf7d6301-c5d1-48ea-8d42-0f83cc07c75a'".as[String].head)
+   ONLY IN NEW x1: migratedDb.run(sql"SELECT config::text FROM data_sources WHERE id = '18dc0d3b-ad44-48cd-bc1d-f066726fc0f1'".as[String].head)
+   ONLY IN NEW x1: migratedDb.run(sql"SELECT count(*) FROM pipeline_steps WHERE parent_step_id IS NULL AND root_id IS NULL".as[Int].head)
+   ONLY IN NEW x1: migratedDb.run(sql"SELECT dataset_schema::text FROM data_sources WHERE id = '18dc0d3b-ad44-48cd-bc1d-f066726fc0f1'".as[String].head)
+   ONLY IN NEW x1: myManualRows.map(_.parseJson) shouldBe Vector(
+   ONLY IN NEW x1: myManualSchema.parseJson shouldBe
+   ONLY IN NEW x1: noException should be thrownBy {
+   ONLY IN NEW x1: nonEmptyPatchSetCount should be > 0
+   ONLY IN NEW x1: nullOwnerIds should contain("18dc0d3b-ad44-48cd-bc1d-f066726fc0f1")
+   ONLY IN NEW x1: nullOwnerIds.size shouldBe 2
+   ONLY IN NEW x1: otherLegacyCountBefore = await(superDbPreV94.run(sql"SELECT count(*) FROM pipeline_steps WHERE jsonb_exists(config::jsonb, 'otherDataSourceId')".as[Int].head))
+   ONLY IN NEW x1: otherLegacyCountBefore: Int,
+   ONLY IN NEW x1: parentlessStepsWithoutRoot shouldBe 0
+   ONLY IN NEW x1: parsed.fields.get("secondaryInput") shouldBe Some(
+   ONLY IN NEW x1: pipelineCountBeforeV98 = pipelineCount
+   ONLY IN NEW x1: pipelineCountBeforeV98: Int
+   ONLY IN NEW x1: refLegacyCountAfter shouldBe 0
+   ONLY IN NEW x1: refLegacyCountBefore   = await(superDbPreV94.run(sql"SELECT count(*) FROM pipeline_steps WHERE jsonb_exists(config::jsonb, 'referenceDataSourceId')".as[Int].head))
+   ONLY IN NEW x1: refLegacyCountBefore: Int,
+   ONLY IN NEW x1: rightLegacyCountBefore = await(superDbPreV94.run(sql"SELECT count(*) FROM pipeline_steps WHERE jsonb_exists(config::jsonb, 'rightDataSourceId')".as[Int].head))
+   ONLY IN NEW x1: rightLegacyCountBefore: Int,
+   ONLY IN NEW x1: rootCount should be > 0
+   ONLY IN NEW x1: rootCount shouldBe pipelineCountBeforeV98
+   ONLY IN NEW x1: s"""INSERT INTO alert_events (id, alert_rule_id, owner_id, target_data_type_id, value, severity, state, first_fired_at, last_evaluated_at)
+   ONLY IN NEW x1: s"""INSERT INTO alert_rules (id, owner_id, target_data_type_id, metric, condition, name, severity)
+   ONLY IN NEW x1: s"""UPDATE pipeline_steps
+   ONLY IN NEW x3: seedStmt.execute(
+   ONLY IN NEW x1: snapshotsCount should be > 0
+   ONLY IN NEW x1: sql"""SELECT count(*) FROM panels
+   ONLY IN NEW x1: sql"""SELECT relforcerowsecurity FROM pg_class WHERE relname = $tableName AND relkind = 'r'"""
+   ONLY IN NEW x1: sql"SELECT count(*) FROM pg_class WHERE relname IN ('data_sources', 'image_uploads', 'pipeline_roots', 'pipeline_steps', 'panels') AND relforcerowsecurity".as[Int].head
+   ONLY IN NEW x1: sql"SELECT data::text FROM dataset_rows WHERE data_source_id = '18dc0d3b-ad44-48cd-bc1d-f066726fc0f1' ORDER BY seq".as[String]
+   ONLY IN NEW x1: sql"SELECT relforcerowsecurity FROM pg_class WHERE relname = 'patch_set_applied_proposals' AND relkind = 'r'".as[Boolean].head
+   ONLY IN NEW x1: stmt.close()
+   ONLY IN NEW x1: stmt.execute("ALTER SCHEMA public OWNER TO helio_migration_test")
+   ONLY IN NEW x1: stmt.execute("CREATE ROLE helio_migration_test LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD 'test'")
+   ONLY IN NEW x1: stmt.execute("CREATE ROLE helio_privileged BYPASSRLS NOLOGIN")
+   ONLY IN NEW x1: stmt.execute("GRANT CREATE, USAGE ON SCHEMA public TO helio_migration_test")
+   ONLY IN NEW x1: stmt.execute("GRANT helio_privileged TO helio_migration_test WITH ADMIN OPTION")
+   ONLY IN NEW x1: superDbPreV94.run(
+   ONLY IN NEW x1: superDbPreV94.run(sql"SELECT config FROM pipeline_steps WHERE id = 'bf7d6301-c5d1-48ea-8d42-0f83cc07c75a'".as[String].head)
+   ONLY IN NEW x1: superDbPreV94.run(sql"SELECT count(*) FROM patch_set_applications WHERE edits <> '[]'::jsonb".as[Int].head)
+   ONLY IN NEW x1: truncStmt.execute(
+   ONLY IN NEW x1: try
+   ONLY IN NEW x1: try dumpStmt.execute(dumpSql)
+   ONLY IN NEW x1: try resetSearchPathStmt.execute("SET search_path TO public")
+   ONLY IN NEW x1: try src.mkString
+   ONLY IN NEW x6: try {
+   ONLY IN NEW x1: untouchedConfigAfter shouldBe untouchedConfigBefore
+   ONLY IN NEW x1: untouchedConfigBefore = await(
+   ONLY IN NEW x1: untouchedConfigBefore: String,
+   ONLY IN NEW x1: val alertEventCount  = await(superDbPreV94.run(sql"SELECT count(*) FROM alert_events".as[Int].head))
+   ONLY IN NEW x1: val alertRuleCount   = await(superDbPreV94.run(sql"SELECT count(*) FROM alert_rules".as[Int].head))
+   ONLY IN NEW x1: val binaryRefCount   = await(superDbPreV94.run(sql"SELECT count(*) FROM binary_refs".as[Int].head))
+   ONLY IN NEW x1: val boundPanelCount = await(
+   ONLY IN NEW x1: val cfg = await(migratedDb.run(sql"SELECT config FROM pipeline_steps WHERE id = $id".as[String].head))
+   ONLY IN NEW x1: val dataTypeRowCount = await(superDbPreV94.run(sql"SELECT count(*) FROM data_type_rows".as[Int].head))
+   ONLY IN NEW x1: val datasetRowCount     = await(migratedDb.run(sql"SELECT count(*) FROM dataset_rows".as[Int].head))
+   ONLY IN NEW x1: val dumpSql = {
+   ONLY IN NEW x1: val dumpStmt = rawConn.createStatement()
+   ONLY IN NEW x1: val forceRlsTables = Seq(
+   ONLY IN NEW x1: val forced = await(
+   ONLY IN NEW x1: val idemStmt = idempotentConn.createStatement()
+   ONLY IN NEW x1: val idempotentConn = embeddedPostgres.getPostgresDatabase.getConnection
+   ONLY IN NEW x1: val metricIdPanelCount = await(superDbPreV94.run(sql"SELECT count(*) FROM panels WHERE metric_id IS NOT NULL".as[Int].head))
+   ONLY IN NEW x1: val migratedSourceCount = await(migratedDb.run(sql"SELECT count(*) FROM data_sources WHERE source_type = 'dataset'".as[Int].head))
+   ONLY IN NEW x1: val myManualConfig = await(
+   ONLY IN NEW x1: val myManualRows = await(
+   ONLY IN NEW x1: val myManualSchema = await(
+   ONLY IN NEW x1: val nonEmptyPatchSetCount = await(
+   ONLY IN NEW x1: val nullOwnerIds = await(migratedDb.run(sql"SELECT id FROM data_sources WHERE owner_id IS NULL ORDER BY id".as[String]))
+   ONLY IN NEW x1: val nullOwnerRowsBefore =
+   ONLY IN NEW x1: val opsAndFields = Seq("union" -> "otherDataSourceId", "join" -> "rightDataSourceId", "lookup" -> "referenceDataSourceId")
+   ONLY IN NEW x1: val otherLegacyCountAfter = await(migratedDb.run(sql"SELECT count(*) FROM pipeline_steps WHERE jsonb_exists(config::jsonb, 'otherDataSourceId')".as[Int].head))
+   ONLY IN NEW x1: val outputsCount = await(migratedDb.run(sql"SELECT count(*) FROM outputs".as[Int].head))
+   ONLY IN NEW x1: val ownedRowsBefore =
+   ONLY IN NEW x1: val ownedSourcesBefore = await(migratedDb.run(sql"SELECT count(*) FROM data_sources WHERE owner_id IS NOT NULL".as[Int].head))
+   ONLY IN NEW x1: val panelCount    = await(superDbPreV94.run(sql"SELECT count(*) FROM panels".as[Int].head))
+   ONLY IN NEW x1: val parentlessStepsWithoutRoot = await(
+   ONLY IN NEW x1: val parsed = cfg.parseJson.asJsObject
+   ONLY IN NEW x1: val pipelineCount = await(superDbPreV94.run(sql"SELECT count(*) FROM pipelines".as[Int].head))
+   ONLY IN NEW x1: val rawConn = superDs.getConnection
+   ONLY IN NEW x1: val refLegacyCountAfter   = await(migratedDb.run(sql"SELECT count(*) FROM pipeline_steps WHERE jsonb_exists(config::jsonb, 'referenceDataSourceId')".as[Int].head))
+   ONLY IN NEW x1: val resetSearchPathStmt = rawConn.createStatement()
+   ONLY IN NEW x1: val rightLegacyCountAfter = await(migratedDb.run(sql"SELECT count(*) FROM pipeline_steps WHERE jsonb_exists(config::jsonb, 'rightDataSourceId')".as[Int].head))
+   ONLY IN NEW x1: val rootCount = await(migratedDb.run(sql"SELECT count(*) FROM pipeline_roots".as[Int].head))
+   ONLY IN NEW x1: val seedStmt = rawConn.createStatement()
+   ONLY IN NEW x1: val snapshotsCount = await(migratedDb.run(sql"SELECT count(*) FROM node_snapshots".as[Int].head))
+   ONLY IN NEW x1: val src = Source.fromResource("db/fixtures/hel904-real-dump.sql")
+   ONLY IN NEW x1: val staleStaticCount    = await(migratedDb.run(sql"SELECT count(*) FROM data_sources WHERE source_type = 'static'".as[Int].head))
+   ONLY IN NEW x1: val stmt = superConn.createStatement()
+   ONLY IN NEW x1: val superConn = superDs.getConnection
+   ONLY IN NEW x1: val superDbPreV94 = JdbcBackend.Database.forDataSource(superDs, Some(2))
+   ONLY IN NEW x1: val truncStmt = rawConn.createStatement()
+   ONLY IN NEW x1: val untouchedConfigAfter = await(
+   ONLY IN NEW x1: val updated = idemStmt.executeUpdate(
+   ONLY IN NEW x1: var otherLegacyCountBefore = 0
+   ONLY IN NEW x1: var pipelineCountBeforeV98 = 0
+   ONLY IN NEW x1: var refLegacyCountBefore   = 0
+   ONLY IN NEW x1: var rightLegacyCountBefore = 0
+   ONLY IN NEW x1: var untouchedConfigBefore  = ""
+   ONLY IN NEW x1: withClue("A config V97 never touches must be byte-identical before/after: ") {
+   ONLY IN NEW x1: withClue("Fixture sanity -- alert_events (drives the UPDATE alert_events backfill): ") { alertEventCount should be > 0 }
+   ONLY IN NEW x1: withClue("Fixture sanity -- alert_rules (drives the UPDATE alert_rules backfill): ") { alertRuleCount should be > 0 }
+   ONLY IN NEW x1: withClue("Fixture sanity -- binary_refs (drives the UPDATE binary_refs backfill): ") { binaryRefCount should be > 0 }
+   ONLY IN NEW x1: withClue("Fixture sanity -- data_type_rows (drives the INSERT INTO node_snapshots backfill): ") {
+   ONLY IN NEW x1: withClue("Fixture sanity -- join rows carrying legacy rightDataSourceId (the seeded row; drives V97's join UPDATE): ") { rightLegacyCountBefore should be > 0 }
+   ONLY IN NEW x1: withClue("Fixture sanity -- lookup rows carrying legacy referenceDataSourceId, including the two empty-id drafts (drives V97's lookup UPDATE): ") { refLegacyCountBefore s
+   ONLY IN NEW x1: withClue("Fixture sanity -- panels bound to an Output-producing type (drives the INSERT INTO outputs backfill): ") {
+   ONLY IN NEW x1: withClue("Fixture sanity -- panels with metric_id set (drives the SELECT FROM metrics backfill branch): ") {
+   ONLY IN NEW x1: withClue("Fixture sanity -- panels: ") { panelCount should be > 0 }
+   ONLY IN NEW x1: withClue("Fixture sanity -- patch_set_applications with non-empty edits (drives section 15's UPDATE/DELETE): ") {
+   ONLY IN NEW x1: withClue("Fixture sanity -- pipelines: ") { pipelineCount should be > 0 }
+   ONLY IN NEW x1: withClue("Fixture sanity -- union rows carrying legacy otherDataSourceId (drives V97's union UPDATE): ") { otherLegacyCountBefore should be > 0 }
+   ONLY IN NEW x1: withClue("Table 'patch_set_applied_proposals' should have FORCE ROW LEVEL SECURITY after the full chain: ") {
+   ONLY IN NEW x1: withClue("config should be cleared for a migrated dataset-kind source: ") { myManualConfig.parseJson shouldBe JsObject.empty }
+   ONLY IN NEW x1: withClue("data_sources should have rows migrated to 'dataset' after V106: ") { migratedSourceCount should be > 0 }
+   ONLY IN NEW x1: withClue("dataset_rows should be non-empty after V106's backfill actually ran: ") { datasetRowCount should be > 0 }
+   ONLY IN NEW x1: withClue("dataset_rows should carry MyManualSource's rows verbatim, positionally, in original order: ") {
+   ONLY IN NEW x1: withClue("dataset_schema should carry MyManualSource's DECLARED types (test3: float), not inferred_schema's runtime-derived ones: ") {
+   ONLY IN NEW x1: withClue("every parentless pipeline_steps row should carry a non-null root_id after V98: ") {
+   ONLY IN NEW x1: withClue("fixture sanity -- MyManualSource carries dataset_rows that V119 must cascade away: ") { nullOwnerRowsBefore should be > 0 }
+   ONLY IN NEW x1: withClue("fixture sanity -- the dump's two known NULL-owner sources (MyManualSource and one more): ") {
+   ONLY IN NEW x1: withClue("no data_sources row should still carry the legacy 'static' value after V106: ") { staleStaticCount shouldBe 0 }
+   ONLY IN NEW x1: withClue("node_snapshots should be non-empty after V94's data_type_rows backfill actually ran: ") {
+   ONLY IN NEW x1: withClue("outputs should be non-empty after V94's panel-backfill DML actually ran: ") { outputsCount should be > 0 }
+   ONLY IN NEW x1: withClue(s"Re-running V97's $op UPDATE should be a no-op (idempotent): ") { updated shouldBe 0 }
+   ONLY IN NEW x1: withClue(s"Table '$tableName' should have FORCE ROW LEVEL SECURITY set after V94: ") {
+   ONLY IN NEW x1: withClue(s"empty-id lookup draft '$id' should decode to a Source(\"\") secondaryInput after V97, got: $cfg") {
+   ONLY IN NEW x1: withClue(s"join rows still carrying legacy rightDataSourceId after V97 (before=$rightLegacyCountBefore): ") { rightLegacyCountAfter shouldBe 0 }
+   ONLY IN NEW x1: withClue(s"lookup rows still carrying legacy referenceDataSourceId after V97 (before=$refLegacyCountBefore, includes the two empty-id drafts): ") {
+   ONLY IN NEW x1: withClue(s"pipeline_roots count ($rootCount) should equal the pre-migration pipeline count ($pipelineCountBeforeV98) and be non-zero: ") {
+   ONLY IN NEW x1: withClue(s"union rows still carrying legacy otherDataSourceId after V97 (before=$otherLegacyCountBefore): ") { otherLegacyCountAfter shouldBe 0 }
+   ONLY IN NEW x1: |        '{"rightDataSourceId":"5d78ec26-b623-419a-bb9e-a71f821d7063","joinKey":"id","joinType":"inner"}',
+   ONLY IN NEW x1: |        now(), now(), true)""".stripMargin
+   ONLY IN NEW x1: |RESTART IDENTITY CASCADE""".stripMargin
+   ONLY IN NEW x1: |SET config = ((config::jsonb - '$field') || jsonb_build_object('secondaryInput', jsonb_build_object('kind','source','dataSourceId', COALESCE(config::jsonb ->> '$field', 
+   ONLY IN NEW x1: |VALUES ('hel911-gate-join-legacy', '96c98ec8-bb6c-44d2-bc04-69891091b5a6', 50, 'join',
+   ONLY IN NEW x1: |VALUES ('hel943-gate-event', 'hel943-gate-rule', '$alertPipelineOwnerId'::uuid, '$alertPipelineTypeId', '{}', 'info', 'firing', now(), now())""".stripMargin
+   ONLY IN NEW x1: |VALUES ('hel943-gate-rule', '$alertPipelineOwnerId'::uuid, '$alertPipelineTypeId', 'value', '{}', 'hel943-gate-rule', 'info')""".stripMargin
+   ONLY IN NEW x1: |WHERE op = '$op' AND config::jsonb ? '$field'""".stripMargin
+   ONLY IN NEW x1: |dashboards, metrics, binary_refs, data_type_rows, patch_set_applications
+   ONLY IN NEW x1: } finally idemStmt.close()
+   ONLY IN NEW x1: } finally idempotentConn.close()
+   ONLY IN NEW x1: } finally rawConn.close()
+   ONLY IN NEW x1: } finally seedStmt.close()
+   ONLY IN NEW x1: } finally superConn.close()
+   ONLY IN NEW x1: } finally superDbPreV94.close()
+TOTAL static tests: original=303 identical=302
+
+== FlywayNonSuperuserMigrationSpec (design D4 rule: concatenated helper bodies = original body) ==
+D4 check: original test body (lines 94-495, trimmed, blanks dropped) vs the new body expanded in call order
+original lines=376 new lines=382
+-- insert: original[171:171] new[171:172]
+   NEW:      FlywayPreMigrationState(otherLegacyCountBefore, rightLegacyCountBefore, refLegacyCountBefore, untouchedConfigBefore, pipelineCountBeforeV98)
+-- insert: original[256:256] new[257:258]
+   NEW:      import pre._
+-- insert: original[376:376] new[378:382]
+   NEW:      } finally embeddedPostgres.close()
+   NEW:      }
+   NEW:      }
+   NEW:      }
+matching blocks cover 376 of 376 original lines
+
+D4 differences, all of them: (1) `FlywayPreMigrationState(...)` return value of the capture helper (carries the five former `var`s out), (2) `import pre._` in
+assertLegacySecondaryInputsMigrated (so the original statements that name `otherLegacyCountBefore` etc. stay verbatim), (3) the closing braces
+of the test (tail of the comparison window). Method signatures/parameters and the `private[persistence] object ... extends FlywayNonSuperuserSupport` headers
+are outside the body. The statement order is the original order; the matching blocks cover 376 of 376 original body lines.
+
+== Cycle 2: comment-only edits inside moved test bodies / support code (D7), each an explained difference ==
+  RlsOwnerTablesDatasetRowOpsSpec.scala:129-130  comment above the 'listRows RLS boundary' test: DataSourceRepositorySpec(.scala:682) -> DataSourceRepositoryListRowsAndSchemaSpec(.scala:125) (the cited test moved)
+  DataSourceRepositoryListRowsAndSchemaSpec.scala:120  comment inside the listRows test body: `RlsOwnerTablesSpec`'s job -> `RlsOwnerTablesDatasetRowOpsSpec` (the cited RLS test moved)
+  V100ZeroRootGuardSupport.scala:28  one added comment line above `protected val mat` explaining why it is not implicit (new documentation)
+No code or assertion line changed.

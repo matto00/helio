@@ -1,0 +1,312 @@
+AlertEventRepository cascade delete should deleting the parent alert_rules row removes its alert_events
+AlertEventRepository owner scoping (RLS) should applyTransition returns Conflict for an illegal transition and leaves the row unchanged
+AlertEventRepository owner scoping (RLS) should applyTransition returns NotFound for a cross-user caller and leaves the row unchanged
+AlertEventRepository owner scoping (RLS) should findAll returns only events owned by the given user
+AlertEventRepository owner scoping (RLS) should findAll(?state=firing) excludes not-yet-expired-snoozed events
+AlertEventRepository owner scoping (RLS) should findAll(?state=firing) includes expired-snoozed events
+AlertEventRepository owner scoping (RLS) should findByIdOwned excludes non-owned rows
+AlertEventRepository.findActiveByRule should return None when the only event is resolved
+AlertEventRepository.findActiveByRule should return the active event when one is firing
+AlertEventRepository.resolveInternal should leave an active snoozed event untouched and return None (no illegal transition attempted)
+AlertEventRepository.resolveInternal should no-op (return None, no write) when no active event exists
+AlertEventRepository.resolveInternal should resolve an active acknowledged event
+AlertEventRepository.resolveInternal should resolve an active firing event
+AlertEventRepository.upsertFiringInternal should breach after resolve opens a new event
+AlertEventRepository.upsertFiringInternal should create a new firing event when no active event exists
+AlertEventRepository.upsertFiringInternal should re-breach while acknowledged updates in place without changing state/acknowledgedAt
+AlertEventRepository.upsertFiringInternal should re-breach while firing updates in place (dedup)
+AlertEventRepository.upsertFiringInternal should re-breach while snoozed (expired) flips to firing and clears snoozedUntil
+AlertEventRepository.upsertFiringInternal should re-breach while snoozed (not expired) updates in place without changing state/snoozedUntil
+DataSourceRepository should a replaceRows(declaration = None) racing a replaceRows(declaration = Some(...)) schema change never silently reverts refresh's committed schema
+DataSourceRepository should a replaceRows(declaration = Some) racing a concurrent appendRows never violates UNIQUE(data_source_id, seq)
+DataSourceRepository should aggregateField returns 0 for a dataset source with zero rows
+DataSourceRepository should aggregateField sums a numeric field's declared positional index across every stored row
+DataSourceRepository should appendRows assigns 0-based, increasing seq continuing from the source's current MAX(seq)
+DataSourceRepository should appendRows leaves existing rows' id/seq/data unchanged
+DataSourceRepository should appendRows recomputes inferred_schema over the full post-write row set
+DataSourceRepository should appendRows rejects a row that fails schema validation, with no partial insert
+DataSourceRepository should appendRows rejects when the resulting total would exceed maxRows
+DataSourceRepository should appendRows returns None for a nonexistent data source id
+DataSourceRepository should appendRows to an empty source starts at seq 0
+DataSourceRepository should delete returns false for unknown id
+DataSourceRepository should delete returns true and removes the record
+DataSourceRepository should findAll returns only records owned by the given user
+DataSourceRepository should findByIdInternal returns None for unknown id
+DataSourceRepository should findByIdOwned returns None for a non-owner
+DataSourceRepository should findByIdOwned returns None for an unknown id
+DataSourceRepository should findByIdOwned returns None for wrong owner (owner-scoped; cross-user isolation)
+DataSourceRepository should findByIdOwned returns the row for the owner
+DataSourceRepository should insert and findByIdInternal returns the same record
+DataSourceRepository should insert writes 'dataset' as the stored source_type for a DatasetSource, and rowToDomain maps it back
+DataSourceRepository should insertDatasetSource + readDatasetRows round-trips columns and rows positionally
+DataSourceRepository should listRows accepts cursor=0 and returns rows with seq > 0
+DataSourceRepository should listRows on an empty dataset source returns zero rows, total 0, no nextCursor
+DataSourceRepository should listRows pages via nextCursor across multiple requests, covering every row exactly once
+DataSourceRepository should listRows paging is stable under concurrent appends -- every original row is returned exactly once, in order
+DataSourceRepository should listRows returns None for a nonexistent source id
+DataSourceRepository should listRows returns a single page in ascending seq order when the whole set fits under the limit
+DataSourceRepository should listRows returns the source's rows regardless of which AuthenticatedUser drives the DBIO context (RLS, not app code, is the real boundary -- see RlsOwnerTablesSpec)
+DataSourceRepository should readDatasetRows returns None for a nonexistent data source id
+DataSourceRepository should readDatasetRows returns Some with an empty rows array for a dataset source with zero rows
+DataSourceRepository should readDatasetRows's {columns, rows} shape is unchanged by the addition of listRows
+DataSourceRepository should replaceRows rejects a mid-batch invalid row, leaving the prior set byte-for-byte intact
+DataSourceRepository should replaceRows rejects a replacement exceeding maxRows, leaving the prior set intact
+DataSourceRepository should replaceRows returns None for a nonexistent data source id
+DataSourceRepository should replaceRows(declaration = None) reads and keeps the current schema, unlike declaration = Some
+DataSourceRepository should replaceRows(declaration = None) with an empty rows vector clears the source
+DataSourceRepository should replaceRows(declaration = Some(...)) deletes the old rows and inserts the new ones, updating dataset_schema too
+DataSourceRepository should round-trips each ADT subtype through insert + findById
+DataSourceRepository should two concurrent appendRows calls that would jointly exceed maxRows -- at least one is rejected, final count never exceeds the limit
+DataSourceRepository should two concurrent appendRows calls to the same source both land, no lost rows, no duplicate seq
+DataSourceRepository should update returns None for unknown id
+DataSourceRepository should update returns the updated entity
+DataSourceRepository.countRestSourcesReferencing + ConnectorRepository.delete should allows delete once the dependent source is removed
+DataSourceRepository.countRestSourcesReferencing + ConnectorRepository.delete should blocks delete with ConnectorHasDependents when a real rest_api source references the Connector
+DataSourceRepository.countRestSourcesReferencing + ConnectorRepository.delete should never counts a different Connector's dependents
+DataSourceRepository.updateDatasetSchema should Decision 8 safety net: rolls back rather than committing a row that violates the new declaration
+DataSourceRepository.updateDatasetSchema should a schema edit racing a concurrent row append serializes via lockSource, leaving no row that violates either declaration (task 5.1)
+DataSourceRepository.updateDatasetSchema should a successful rename-only edit never backfills an untouched null cell (task 4.12b, persisted)
+DataSourceRepository.updateDatasetSchema should persist a confirmed drop, removing the column from every row (task 4.5)
+DataSourceRepository.updateDatasetSchema should persist a rename, leaving dataset_rows unchanged (task 4.3)
+DataSourceRepository.updateDatasetSchema should reject a caller-supplied type string that fails DataFieldType validation, structurally (400-shaped)
+DataSourceRepository.updateDatasetSchema should reject a default that doesn't satisfy its own declared type, even on an empty dataset (task 4.11)
+DataSourceRepository.updateDatasetSchema should returns None for a nonexistent source id
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2a refuse with an UNNAMED 409 when a HIDDEN form reference exists, leaving the file
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2a refuse with an UNNAMED 409 when a HIDDEN join reference exists, leaving the file
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2a refuse with an UNNAMED 409 when a HIDDEN lookup reference exists, leaving the file
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2a refuse with an UNNAMED 409 when a HIDDEN root reference exists, leaving the file
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2a refuse with an UNNAMED 409 when a HIDDEN union reference exists, leaving the file
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2a refuse with an UNNAMED 409 when a HIDDEN upsertsource reference exists, leaving the file
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2b name VISIBLE references with their kinds: owned pipeline (root + join), granted pipeline, owned and granted form panel
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2c C1: a pipeline shared with a THIRD user, and a dashboard shared with a third user AND publicly, stay unnamed
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2d count hidden RESOURCES, not reference edges: a hidden pipeline holding root + join counts once
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2e a disabled step still blocks
+DataSourceService.delete over a non-BYPASSRLS app pool should 6.2f lane, newSource and empty-draft secondary inputs are NOT references: delete succeeds
+GET /api/data-sources/references over a non-BYPASSRLS app pool (HEL-1258) should 7.1 owned-id read returns the caller's sources under RLS and never a stranger's
+GET /api/data-sources/references over a non-BYPASSRLS app pool (HEL-1258) should 7.2 hidden join + upsert pipelines and a hidden form panel are COUNTS ONLY, no hidden id/name on the wire
+GET /api/data-sources/references over a non-BYPASSRLS app pool (HEL-1258) should 7.3 granted pipeline and dashboard are NAMED; an unreferenced owned source is absent
+GET /api/data-sources/references over a non-BYPASSRLS app pool (HEL-1258) should 7.4 another user's referenced source never appears in the caller's items
+PipelineRunRepository should HEL-1541: deleteOldRuns keeps an in-flight run ranked beyond the 300 cap
+PipelineRunRepository should HEL-1541: deleteOldRuns never deletes an in-flight (completed_at NULL) run, outside the newest 10 and the 24 h window, while finished ones are
+PipelineRunRepository should HEL-1578: 15 runs all older than 24h are pruned to the newest 10
+PipelineRunRepository should HEL-1578: a busy pipeline keeps a day of runs (40 runs over 20h, all kept)
+PipelineRunRepository should HEL-1578: the cap bounds a very busy pipeline (350 runs inside 24h keep the newest 300)
+PipelineRunRepository should a row with a NULL truncated_reads column (pre-existing shape) reads back as not-recorded
+PipelineRunRepository should completing a run (updateRunTerminal) frees a concurrency slot for a subsequent submission
+PipelineRunRepository should concurrent submissions for the same owner never exceed the concurrency cap
+PipelineRunRepository should deleteOldDryRuns does not affect normal run records
+PipelineRunRepository should deleteOldDryRuns retains only the N most recent dry-run rows
+PipelineRunRepository should deleteOldRuns does not affect dry-run records
+PipelineRunRepository should deleteOldRuns is a silent no-op for a non-owner (CS2)
+PipelineRunRepository should deleteOldRuns retains only the N most recent runs
+PipelineRunRepository should insertAssertions is a no-op for an empty results sequence
+PipelineRunRepository should insertAssertions persists one row per AssertionResult, linked to the run
+PipelineRunRepository should insertDryRun inserts a row with status dry_run and non-null completedAt
+PipelineRunRepository should insertDryRun is a silent no-op for a non-owner (CS2)
+PipelineRunRepository should insertDryRun persists triggerSource manual
+PipelineRunRepository should insertDryRunInternal over a truncated source persists a recorded, non-empty signal
+PipelineRunRepository should insertDryRunInternal persists triggerSource manual
+PipelineRunRepository should insertRun creates a run with queued status
+PipelineRunRepository should insertRun is a silent no-op for a non-owner (CS2)
+PipelineRunRepository should insertRun persists the passed triggerSource (scheduled)
+PipelineRunRepository should insertRunIfUnderConcurrencyCap inserts and returns Inserted when under the cap
+PipelineRunRepository should insertRunIfUnderConcurrencyCap returns CapExceeded and inserts nothing once the owner is at the cap
+PipelineRunRepository should insertRunIfUnderConcurrencyCap returns NotAuthorized (not CapExceeded) and inserts nothing for a non-owner (CS2 parity)
+PipelineRunRepository should insertRunInternal leaves truncated_reads NULL (queued, not-recorded-by-construction)
+PipelineRunRepository should insertRunInternal persists the passed triggerSource (external)
+PipelineRunRepository should listAssertionsByRun (owner-scoped) returns empty for a non-owner (CS2 parity)
+PipelineRunRepository should listAssertionsByRun (owner-scoped) returns the persisted results for the owning user
+PipelineRunRepository should listAssertionsByRunInternal (system-context) returns results regardless of caller identity
+PipelineRunRepository should listAssertionsByRunInternal returns empty for a run with no assertion results
+PipelineRunRepository should listByPipeline returns empty for a pipeline with no runs
+PipelineRunRepository should listByPipeline returns empty vector for a non-owner (CS2)
+PipelineRunRepository should listByPipeline returns runs ordered by startedAt DESC
+PipelineRunRepository should succeeded/failed/dry_run runs do not count toward the cap (terminal states are excluded)
+PipelineRunRepository should the cap counts non-terminal runs across EVERY pipeline the owner owns, not just one
+PipelineRunRepository should updateRunTerminal is a silent no-op for a non-owner (CS2)
+PipelineRunRepository should updateRunTerminal sets failed status with errorLog
+PipelineRunRepository should updateRunTerminal sets succeeded status with rowCount
+PipelineRunRepository should updateRunTerminalInternal persists a non-empty truncated_reads array
+PipelineRunRepository should updateRunTerminalInternal persists the recorded-and-complete literal (not NULL) for a complete run
+PipelineRunRepository should updateRunTerminalInternal persists the recorded-and-complete literal (not NULL) for a failed run
+PipelineStepRepository.executionOrder against every real multi-step pipeline (HEL-904 follow-on ruling proof) should place every real migration-created aggregate tail immediately after its parent step's index, never before it or as a trunk member
+PipelineStepRepository.executionOrder against every real multi-step pipeline (HEL-904 follow-on ruling proof) should yield the pre-migration linear order for the pipeline's ORIGINAL steps, for every one of the 15 real multi-step pipelines
+PipelineStepRepository.trunkOf/tailsOf against every real multi-step pipeline (HEL-904 ruling proof) should identify exactly 15 real multi-step pipelines in the fixture (non-negotiable per the ruling's proof requirement)
+PipelineStepRepository.trunkOf/tailsOf against every real multi-step pipeline (HEL-904 ruling proof) should walk the FULL, ORIGINAL-ORDER trunk (via trunkOf, position=0 exact match) for every one of the 15 real multi-step pipelines -- not truncated, not reordered
+PipelineStepRepository.updateInternal against the real 20-step migrated pipeline (HEL-904 cycle-8 proof) should MUTATION PROOF: reverting to the pre-fix raw write reproduces the exact round-5 collapse (20 -> 2 steps), confirmed red, then restored green
+PipelineStepRepository.updateInternal against the real 20-step migrated pipeline (HEL-904 cycle-8 proof) should survive a position PATCH on a mid-trunk step intact -- no truncation, run-result node key unchanged
+RLS fail-closed property should SELECT on data_sources without app.current_user_id set raises an error
+RLS on agent_memory should AgentMemoryRepository.add runs in the caller's own context — ownerA sees only their own entries
+RLS on agent_memory should ownerA's context cannot clear ownerB's entries via AgentMemoryRepository.clear
+RLS on agent_memory should ownerA's context cannot delete ownerB's entry via AgentMemoryRepository.delete
+RLS on agent_memory should withSystemContext (privileged pool) sees all entries regardless of owner
+RLS on agent_memory should withUserContext(ownerB) cannot see ownerA's entries
+RLS on agent_preferences should AgentPreferencesRepository.put runs in the caller's own context — ownerA sees only their own row
+RLS on agent_preferences should ownerA's context cannot overwrite ownerB's row via AgentPreferencesRepository.put
+RLS on agent_preferences should withSystemContext (privileged pool) sees all rows regardless of owner
+RLS on agent_preferences should withUserContext(ownerB) cannot see ownerA's row
+RLS on connectors should denies cross-user delete
+RLS on connectors should denies cross-user reads under a real non-bypassing session (task 4.5)
+RLS on dashboards should anonymous (no SET LOCAL) sees only dashboards with public-viewer grant
+RLS on dashboards should withSystemContext sees all dashboards (BYPASSRLS)
+RLS on dashboards should withUserContext(grantee) sees dashboards for which a viewer grant exists
+RLS on dashboards should withUserContext(grantee) sees dashboards for which an editor grant exists
+RLS on dashboards should withUserContext(ownerA) returns only ownerA's dashboards
+RLS on dashboards should withUserContext(ownerB) cannot see ownerA's dashboards (no grant)
+RLS on data_sources should withSystemContext sees all sources (BYPASSRLS)
+RLS on data_sources should withUserContext(ownerA) returns only ownerA's sources
+RLS on data_sources should withUserContext(ownerB) cannot see ownerA's sources
+RLS on dataset_rows should DataSourceRepository.listRows RLS boundary (task 4.4, pinned outcomes a-d)
+RLS on dataset_rows should DataSourceRepository.updateDatasetSchema RLS boundary (task 6.1, pinned outcomes a-c)
+RLS on dataset_rows should DataSourceService.appendRows runs as the app role and is RLS-scoped to its owner
+RLS on dataset_rows should DataSourceService.deleteRow runs as the app role; a cross-owner attempt is 404, never 403, and leaves the row unaffected
+RLS on dataset_rows should DataSourceService.getDatasetSchema runs as the app role; a cross-owner attempt is 404, never 403
+RLS on dataset_rows should DataSourceService.patchRow runs as the app role; a cross-owner attempt is 404, never 403, and leaves the row unaffected
+RLS on dataset_rows should DataSourceService.replaceRows runs as the app role and is RLS-scoped to its owner
+RLS on dataset_rows should SELECT on dataset_rows without app.current_user_id set raises an error (fail-closed, not missing_ok)
+RLS on dataset_rows should a rejected DatasetRowValidator write leaves no dataset_rows row (guards: validation precedes the repository call, not RLS)
+RLS on dataset_rows should an accepted createStatic with a default-fill runs as the app role and is RLS-scoped to its owner
+RLS on dataset_rows should an accepted refresh runs as the app role and a subsequent rejected refresh leaves its rows intact, still RLS-scoped
+RLS on dataset_rows should withSystemContext sees all dataset_rows (BYPASSRLS)
+RLS on dataset_rows should withUserContext(ownerA) returns only ownerA's dataset_rows
+RLS on dataset_rows should withUserContext(ownerB) cannot see ownerA's dataset_rows
+RLS on image_uploads should ImageUploadRepository.insert runs in the uploading user's context — ownerA sees only their own upload
+RLS on image_uploads should withSystemContext (privileged pool) sees all uploads regardless of owner
+RLS on image_uploads should withUserContext(ownerB) cannot see ownerA's uploads
+RLS on panels should withSystemContext sees all panels (BYPASSRLS)
+RLS on panels should withUserContext(grantee) does NOT see panels on a dashboard without a grant
+RLS on panels should withUserContext(grantee) sees panels on the shared dashboard
+RLS on panels should withUserContext(ownerA) returns only ownerA's panels
+RLS on panels should withUserContext(ownerB) cannot see ownerA's panels (no grant)
+RLS on pipelines should withSystemContext sees all pipelines (BYPASSRLS)
+RLS on pipelines should withUserContext(ownerA) returns only ownerA's pipelines
+RLS on resource_permissions should grant rows for ownerA's dashboard are not visible to ownerB
+RLS on resource_permissions should withSystemContext sees all resource_permissions rows (BYPASSRLS)
+RLS on resource_permissions should withUserContext(grantee) sees only their own grant row
+RLS on resource_permissions should withUserContext(ownerA) sees all grant rows for ownerA's dashboard
+RLS on resource_permissions should withUserContext(unrelated) sees zero resource_permissions rows
+V94 data migration step 2.9(a) (companion types -> inferred_schema) should fold a real single-companion source's fields into data_sources.inferred_schema, in {name, type} shape, order preserved
+V94 data migration step 2.9(b) (bound panels -> Outputs, including markdown) should create exactly one aggregate tail, with the correctly-derived config, for every real aggregation/metric panel that survived (was not stranded)
+V94 data migration step 2.9(b) (bound panels -> Outputs, including markdown) should drop and log the real invalid chart fieldMapping slots ('category'/'value'), keep the valid ones
+V94 data migration step 2.9(b) (bound panels -> Outputs, including markdown) should give the real markdown-bound panel a real 'markdown'-kind Output, on its pipeline's node, fieldMapping preserved
+V94 data migration step 2.9(c) (unbound / stranded data panels deleted) should delete exactly the panels this migration's own broadened predicate identifies as stranded, and log that exact count
+V94 data migration step 2.9(c) (unbound / stranded data panels deleted) should leave no panel in the post-migration schema with kind = 'output' and output_id NULL
+V94 data migration step 2.9(d)/(f) (orphan pipeline-output types -> table Output; alert rules -> target_output_id) should create exactly one table Output for the real orphan type, and resolve the seeded alert rule to it
+V94 data migration step 2.9(d)/(f) (orphan pipeline-output types -> table Output; alert rules -> target_output_id) should resolve the seeded real-bound alert rule to the lowest-position Output on its pipeline's node
+V94 data migration step 2.9(e) (data_type_rows -> node_snapshots) should preserve row-for-row equality for EVERY pipeline that had data_type_rows, onto its ORIGINAL last-trunk-step
+V94 data migration step 2.9(g) (computed_fields -> compute pipeline steps) should create exactly one compute step per computed field, in order, config-mapped, attached as a trunk-extending sibling chain off the original trunk-last step
+V94 outputs/node_snapshots RLS (task 2.13) should allow a granted (non-owner) user to read node_snapshots via the sharing branch, deny before the grant exists
+V94 outputs/node_snapshots RLS (task 2.13) should allow a granted (non-owner) user to read outputs via the sharing branch, deny before the grant exists
+V94 outputs/node_snapshots RLS (task 2.13) should deny a non-owner from seeing another owner's Output (fails closed by default), and allow the real owner
+V94 outputs/node_snapshots RLS (task 2.13) should deny a non-owner from seeing another owner's node_snapshots rows, allow the owner
+V94 outputs/node_snapshots RLS (task 2.13) should prove itself red for node_snapshots too: dropping the node_snapshots_select policy exposes no rows even to the owner, restoring it restores access
+V94 outputs/node_snapshots RLS (task 2.13) should prove itself red: dropping the outputs_select policy exposes no rows even to the owner, restoring it restores access
+V94 panels.kind backfill should collapse the real markdown-bound panel (type_id set) to 'output' -- the evaluation-2.md fix
+V94 panels.kind backfill should keep a real literal (unbound) content panel out of 'output'
+V94 pipeline_steps.parent_step_id backfill should preserve the pre-existing STEP ORDER (carried by parent_step_id, not by the raw position number) for a real many-step pipeline, building a pure trunk from it
+V94 task 2.10 (drop panels' retired columns; drop metrics/data_types/data_type_rows/output_data_type_id) should drop alert_rules.target_data_type_id and alert_events.target_data_type_id
+V94 task 2.10 (drop panels' retired columns; drop metrics/data_types/data_type_rows/output_data_type_id) should drop binary_refs.data_type_id, replacing its RLS policy with a pipeline-keyed one, and backfill the real pre-existing row
+V94 task 2.10 (drop panels' retired columns; drop metrics/data_types/data_type_rows/output_data_type_id) should drop every one of panels' retired columns (task 2.1's own cited list)
+V94 task 2.10 (drop panels' retired columns; drop metrics/data_types/data_type_rows/output_data_type_id) should drop pipelines.output_data_type_id
+V94 task 2.10 (drop panels' retired columns; drop metrics/data_types/data_type_rows/output_data_type_id) should drop the metrics, data_type_rows, and data_types tables entirely
+V94 task 2.10 (drop panels' retired columns; drop metrics/data_types/data_type_rows/output_data_type_id) should leave panels.kind NOT NULL, now the sole subtype discriminator
+V98's data migration should be idempotent: re-running the root backfill INSERT is a no-op (task 3.3)
+V98's data migration should carry a root_id on every previously node_step_id-NULL outputs/node_snapshots row (task 3.6a, R12)
+V98's data migration should dispose of both unrebindable populations and log their counts (task 3.5a)
+V98's data migration should give every pre-existing pipeline exactly one backfilled root, non-zero (task 3.2)
+V98's data migration should leave a non-root step byte-identical after migration (task 3.4)
+V98's step-8 RAISE EXCEPTION guard should fire when a binary_refs row has both node_step_id and root_id NULL
+V98's step-8 RAISE EXCEPTION guard should fire when a node_snapshots row has both node_step_id and root_id NULL
+V98's step-8 RAISE EXCEPTION guard should fire when a outputs row has both node_step_id and root_id NULL
+V98's step-8 RAISE EXCEPTION guard should fire when a parentless step has no root_id
+V98's step-8 RAISE EXCEPTION guard should removing the pipelines NO FORCE bracket from the SHIPPED V98 file corrupts data SILENTLY -- the guard itself is blind for this one table, so the external non-superuser count check (task 3.1) is the actual, necessary backstop, not a redundant belt-and-suspenders (task 3.5, skeptic round 1 fix + empirical correction)
+attachTailInternal (branch-attach -- HEL-908) should MUTATION PROOF: reparenting instead of attaching would falsify existingChild's parentStepId
+attachTailInternal (branch-attach -- HEL-908) should attach a new tail off the anchor WITHOUT reparenting the anchor's existing trunk child
+attachTailInternal (branch-attach -- HEL-908) should attach a second tail onto an anchor that already has one tail lands at position 2, after the first
+attachTailInternal (branch-attach -- HEL-908) should attach onto a childless (leaf) anchor still lands at position 1, a real tail, NOT the trunk continuation (evaluation-1 cycle-2 CR1)
+create should persist ciphertext at the storage layer that neither equals nor contains the plaintext (task 4.1)
+create should the connectors row itself carries no ciphertext or plaintext column
+delete should blocks with ConnectorHasDependents when the dependentCount collaborator returns nonzero (task 4.6)
+delete should deletes the Connector and its credential when there are no dependents
+deleteInternal (splice-on-delete) should delete every OTHER child (a tail) and its full descendant subtree, reporting the removed count
+deleteInternal (splice-on-delete) should re-parent the position-0 child into the deleted step's slot, preserving the trunk
+deleteInternal (splice-on-delete) should return None for a step that does not exist
+get/list should return the same secret-free Connector shape from findByIdOwned and findAll (task 4.2 forward pass)
+insertInternal / insertAtInternal (sibling-scoped positions) should insertAtInternal splices within one sibling group only, leaving other groups' positions untouched
+insertInternal / insertAtInternal (sibling-scoped positions) should position root inserts among ONLY the root sibling group, ignoring a branch's positions
+pipeline_roots RLS (task 3.6b) should let a grantee of a shared pipeline SELECT its roots but never INSERT/UPDATE/DELETE one
+reorderTrunkInternal (trunk-to-trunk reorder relink -- HEL-908) should a moved node's tail chain travels with it to its new position
+reorderTrunkInternal (trunk-to-trunk reorder relink -- HEL-908) should a reorder involving a node with no tail behaves exactly as before (regression guard)
+reorderTrunkInternal (trunk-to-trunk reorder relink -- HEL-908) should actually permutes trunk order (the core fix -- reorderInternal is a no-op for a pure trunk)
+reorderTrunkInternal (trunk-to-trunk reorder relink -- HEL-908) should rejects a request containing a tail id with a clear error, not a silent accept or no-op
+reorderTrunkInternal (trunk-to-trunk reorder relink -- HEL-908) should rejects a request missing a trunk id with a clear error
+reorderTrunkInternal (trunk-to-trunk reorder relink -- HEL-908) should rejects a request with a duplicated trunk id
+reorderTrunkInternal (trunk-to-trunk reorder relink -- HEL-908) should the old-slot occupant does NOT inherit the moved node's former tail
+reorderTrunkInternal on a two-root pipeline (HEL-973) should AC1 (restated): applies each root's requested relative order within that root, never merging a step of one root into the other's chain
+reorderTrunkInternal on a two-root pipeline (HEL-973) should AC2 (load-bearing, derived-plus-column): no step changes its owning root as a side effect, and each root keeps exactly one head
+reorderTrunkInternal on a two-root pipeline (HEL-973) should HEL-1007: a permutation that reorders ONLY the non-first root's trunk leaves the first root's chain and head untouched
+reorderTrunkInternal on a two-root pipeline (HEL-973) should rejects a payload omitting another root's trunk on a two-root pipeline (422), writing nothing
+reorderTrunkInternal on a two-root pipeline (HEL-973) should single-root pipeline is unaffected by the widened union contract (regression)
+rotateCredential should a dependent rest_api source resolves the NEW plaintext via findByIdInternal + decryptForUse after rotation
+rotateCredential should does not return success until the old credential is actually deleted (HEL-1338)
+rotateCredential should fails closed with no partial write when no master key is configured
+rotateCredential should replaces the plaintext resolvable via decryptForUse and makes the old credential id unresolvable
+rotateCredential should returns not-found for another user's Connector, performing no write
+rotateCredential should rolls the whole rotation back when the old-credential delete fails (HEL-1338)
+spliceInsertAtInternal (regression guard -- HEL-908 must not alter this) should MUTATION PROOF: attaching instead of splicing would falsify the reparent-onto-new-step assertion
+spliceInsertAtInternal (regression guard -- HEL-908 must not alter this) should still reparents the anchor's existing trunk child onto the newly-spliced step
+spliceInsertAtInternal (tail-bearing anchor -- HEL-904 cycle-8 fix) should MUTATION PROOF: reverting to position-0-only reparenting reproduces the misplacement
+spliceInsertAtInternal (tail-bearing anchor -- HEL-904 cycle-8 fix) should reparent BOTH the old trunk continuation and an existing tail onto the new step
+spliceInsertAtInternal (tail-bearing anchor -- HEL-904 cycle-8 fix) should reparent a tail-only anchor's tail onto the new step, so exec order is anchor, new, tail
+the 5 real migration-created aggregate tails (HEL-904 ruling proof) should land at position >= 1 and be UNREACHABLE via trunkOf for their pipeline
+the D9 privileged, count-only pre-check in DataSourceService.delete should 3.7c divergence gate: a sole-root pipeline invisible to the caller's own RLS-scoped check is still refused, and the file survives
+the D9 privileged, count-only pre-check in DataSourceService.delete should 3.7d non-disclosure gate: the invisible-pipeline 409 names no pipeline id or name
+the D9 privileged, count-only pre-check in DataSourceService.delete should 3.7e regression gate: a VISIBLE blocking pipeline still produces the named 409
+the D9 privileged, count-only pre-check in DataSourceService.delete should 3.7f HEL-989 any-reference: a source that is one of SEVERAL roots of an INVISIBLE pipeline is refused with no identity leaked, file survives
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should 3.2 positive gate: with app.current_user_id UNSET (privileged-pool delete), the guard raises P0001 and rolls back
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should 3.3 parity gate: the identical delete WITH the GUC set to the owner raises identically (HEL-987's mapping is unaffected)
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should 3.4 negative gate, GUC UNSET: deleting one of two roots succeeds, the other root survives
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should 3.5 negative gate, GUC UNSET: deleting the whole pipeline succeeds and raises nothing
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should 3.6 guard-liveness: the trigger function is owned by helio_privileged
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should 3.7 MUTATION STATE A (revert OWNER TO + remove SET row_security=off): the guard goes SILENTLY red
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should 3.7a MUTATION STATE B (revert OWNER TO, KEEP SET row_security=off): the tripwire goes LOUDLY red with 42501
+the V100-fixed hel913_prevent_zero_root_pipelines guard, exercised as a genuine non-superuser role should post-mutation sanity: the guard is back in its correct V100 state (owner + tripwire) after both mutation tests
+the full Flyway migration chain, run as a non-superuser role that owns its own schema (mirrors prod DB_USER), against realistic pre-V94 data should apply cleanly with real RLS policies enforced on Flyway's own connection
+the race-path P0001 mappings (C2) should 6.6a DataSourceService.delete: warn+ log names the source id and SQLSTATE only, never the hidden pipeline
+the race-path P0001 mappings (C2) should 6.6b teardown: a P0001 from its own DELETE blocks, with no hidden id in the body or a warn+ log
+the real pg_dump fixture should cover every required panel/data shape (verified, not assumed)
+the stored credential should a wrong credential value is rejected by the same stub server (negative control)
+the stored credential should authenticates a real outbound HTTP request against a local stub server (task 4.4 / AC5)
+updateInternal (sibling-scoped position PATCH -- HEL-904 cycle-8 fix) should MUTATION PROOF: the unscoped write this replaced would have severed the trunk -- confirmed red, then restored green
+updateInternal (sibling-scoped position PATCH -- HEL-904 cycle-8 fix) should never sever a trunk: PATCHing position on a mid-trunk step re-scopes within its sibling group, not a whole-pipeline index
+updateInternal (sibling-scoped position PATCH -- HEL-904 cycle-8 fix) should run-result node key stability: a position-only PATCH on a non-terminal trunk step leaves trunkOf(...).lastOption unchanged
+withSystemContext DML on dashboards should DELETE an inserted row
+withSystemContext DML on dashboards should INSERT a row
+withSystemContext DML on dashboards should UPDATE a field on an inserted row
+withSystemContext DML on data_sources should DELETE an inserted row
+withSystemContext DML on data_sources should INSERT a row
+withSystemContext DML on data_sources should UPDATE a field on an inserted row
+withSystemContext DML on node_payload_history should INSERT a row
+withSystemContext DML on node_payload_history should SELECT, UPDATE and DELETE an inserted row
+withSystemContext DML on output_snapshot_history should INSERT a row
+withSystemContext DML on output_snapshot_history should SELECT, UPDATE and DELETE an inserted row
+withSystemContext DML on panels should INSERT a row
+withSystemContext DML on pipeline_runs should INSERT a row
+withSystemContext DML on pipeline_steps should INSERT a row
+withSystemContext DML on pipelines should INSERT a row
+withSystemContext DML on resource_permissions should INSERT a row
+withSystemContext should return helio_privileged as the active role (privileged pool sanity check)
+withUserContext on the non-superuser app pool should return only ownerA's data_sources row and not ownerB's
+workspace teardown dependent check (any role) should 6.4a name a VISIBLE out-of-batch referencing pipeline and form panel
+workspace teardown dependent check (any role) should 6.4b exempt exactly what this call deletes: caller-owned T-tagged pipeline and T-tagged dashboard's form panel
+workspace teardown dependent check (any role) should 6.4c another user's identically T-tagged referencing pipeline still blocks, and is neither deleted nor counted
+workspace teardown dependent check (any role) should 6.4e a form panel on an untagged dashboard blocks; the dashboard shared WITH the caller is named
+workspace teardown dependent check (any role) should 6.4f the IN-TRANSACTION narrowing check blocks identity-free on a BYPASSRLS connection (which sees hidden pipelines)
+workspace teardown dependent check (any role) should 6.4g a foreign T-tagged pipeline and T-tagged dashboard that are VISIBLE (granted to the caller) still block, named, never deleted
+workspace teardown over a BYPASSRLS superuser pool (the dev/CI shape) should 6.4d name no hidden id or name (pre-fix the superuser connection SEES and names the hidden root pipeline)
+workspace teardown over a non-BYPASSRLS app pool should 6.3a block, unnamed, when a HIDDEN pipeline joins the tagged source (secondary input)
+workspace teardown over a non-BYPASSRLS app pool should 6.3b block, unnamed, when a HIDDEN pipeline has the tagged source as one of SEVERAL roots
+workspace teardown over a non-BYPASSRLS app pool should 6.3c block, unnamed, when a HIDDEN pipeline is SOLELY rooted on the tagged source (pre-fix: V99/V100 P0001)
+workspace teardown over a non-BYPASSRLS app pool should 6.3d dry run reports the same hidden-reference block a real call would hit
+workspace teardown over a non-BYPASSRLS app pool should 6.3e block, unnamed, when a HIDDEN pipeline's upsert step targets the tagged source
+workspace teardown over a non-BYPASSRLS app pool should 6.3f block, unnamed, when a HIDDEN form panel (foreign dashboard) is bound to the tagged source

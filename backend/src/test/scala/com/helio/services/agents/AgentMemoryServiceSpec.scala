@@ -21,7 +21,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-478 (420-B) — `AgentMemoryService.add`'s `kind`/blank-`content` validation (tasks.md
  *  4.2). Cap-and-evict mechanics themselves are covered by `AgentMemoryRepositorySpec`; RLS
- *  owner-isolation by `RlsOwnerTablesSpec`'s `agent_memory` section.
+ *  owner-isolation by `RlsOwnerTablesUploadsAndAgentSpec`'s `agent_memory` section.
  *
  *  HEL-531 (420-E) tasks.md 5.2 — also exercises the `memoryEnabled` opt-out: `add` is a no-op
  *  (no row persisted, still success) when disabled, and behaves normally when enabled. */

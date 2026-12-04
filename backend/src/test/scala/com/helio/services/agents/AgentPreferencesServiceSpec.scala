@@ -20,7 +20,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-472 (420-A) — `AgentPreferencesService` get-returns-defaults-when-absent and
  *  put-is-a-full-replace (tasks.md 2.2/4.1). Owner isolation itself is covered by
- *  `RlsOwnerTablesSpec`'s `agent_preferences` section; this spec exercises the service's own
+ *  `RlsOwnerTablesUploadsAndAgentSpec`'s `agent_preferences` section; this spec exercises the service's own
  *  defaulting/replace semantics against a single user.
  *
  *  HEL-531 (420-E) tasks.md 5.1 — also exercises the `memoryEnabled` opt-out: `get`'s

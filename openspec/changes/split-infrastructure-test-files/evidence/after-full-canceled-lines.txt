@@ -1,0 +1,5 @@
+[info] - should add no more than 500 ms (median of 20) to the rows service path !!! CANCELED !!!
+[info] - should reports p50/p95 before vs. after (report-only; HELIO_MEASURE=1) !!! CANCELED !!!
+[info] - should reports p50/p95 before vs. after (report-only; HELIO_MEASURE=1) !!! CANCELED !!!
+[info] - should reports p50/p95 before vs. after (report-only; HELIO_MEASURE=1) !!! CANCELED !!!
+[info] - should stay at or under 192 MB (25% of the 768 MB production heap), real and dry !!! CANCELED !!!

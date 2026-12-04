@@ -18,7 +18,7 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-472 (420-A) — `AgentPreferencesRepository` CRUD: absent-row `get`, upsert-insert,
  *  upsert-replace (not merge), and full-field round-trip (tasks.md 4.1). RLS owner-isolation
- *  itself is covered separately by `RlsOwnerTablesSpec`'s `agent_preferences` section
+ *  itself is covered separately by `RlsOwnerTablesUploadsAndAgentSpec`'s `agent_preferences` section
  *  (tasks.md 4.2). */
 class AgentPreferencesRepositorySpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
 

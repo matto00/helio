@@ -1,0 +1,17 @@
+After-split proof summary (pure refactor; this replaces red-first, C12). Tree: the working tree committed as HEAD "Split infrastructure persistence test files".
+
+Affected set (31 suites after, 13 before; testOnly):
+  baseline 312 testcases, after 312; sorted full-name multiset diff: EMPTY (baseline-affected-names.txt vs after-affected-names.txt, `diff` exit 0)
+  canceled/ignored lines: baseline 0, after 0
+Full testFull, 8 exact-partition shards (HELIO_TEST_SHARD_COUNT=8, INDEX 0..7, run one after another in the foreground):
+  baseline 11,727 testcases over 908 suites; after 11,727 testcases over 926 suites (+18 suites: 13 originals -> 31 spec classes);
+  sorted full-name multiset diff: EMPTY (baseline-full-names.txt vs after-full-names.txt, `diff` exit 0)
+  canceled/ignored multiset (C6): identical, the same 5 canceled lines (baseline-full-canceled-lines.txt vs after-full-canceled-lines.txt), none in the thirteen suites
+  per-shard XML vs ScalaTest summary cross-check: match=YES on every run; failed 0, aborted 0; each log's project paths are this worktree's
+  procedure per C1: backend/target/**/test-reports moved aside before every run (see after-run-times.txt), same as baseline-procedure.txt
+  per-shard wall time, seconds: 159 167 213 189 196 193 249 211 (max 249, under the 600 s tool bound; baseline max 232)
+  suites whose count differs and are not in the redistribution table: 0 (redistribution-table.txt)
+Guards (testOnly, 35 tests, exit 0): RouteTestBaseGuardSpec 4, EmbeddedPostgresStartGuardSpec 9, RlsTestRoleGrantsGuardSpec 8, OwnerIdGuardSpec 6,
+  ScalaTestSummaryGuardSpec 8. `npm run check:scala-quality`: clean (the 317 soft warnings are pre-existing files over the 250-line soft budget).
+  `npm run check:test-temp-dir-hygiene`: clean. Pre-commit hook: passed on the commit.
+Line counts: every file under backend/src/test/scala/com/helio/infrastructure is at or under 400 lines (line-counts-after.txt; max 332).

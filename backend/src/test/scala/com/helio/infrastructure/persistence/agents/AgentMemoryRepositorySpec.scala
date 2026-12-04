@@ -17,7 +17,7 @@ import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future}
 
 /** HEL-478 (420-B) — `AgentMemoryRepository` cap-and-evict mechanics (tasks.md 4.1). RLS
- *  owner-isolation itself is covered separately by `RlsOwnerTablesSpec`'s `agent_memory` section
+ *  owner-isolation itself is covered separately by `RlsOwnerTablesUploadsAndAgentSpec`'s `agent_memory` section
  *  (tasks.md 4.3); this spec exercises `add`'s eviction ordering, `touch`'s effect on that
  *  ordering, and `delete`/`clear`'s no-op-on-unknown-id behavior against a single owner (plus one
  *  cross-user id check).

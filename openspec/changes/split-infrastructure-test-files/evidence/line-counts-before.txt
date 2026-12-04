@@ -1,0 +1,14 @@
+Scala files over 400 lines under backend/src/test/scala/com/helio/infrastructure at base 0af9138a6 (all 13 are in ticket.md; no others)
+    410 ./RlsSharingAwareTablesSpec.scala
+    411 ./alerts/AlertEventRepositorySpec.scala
+    463 ./RlsPrivilegedDmlSpec.scala
+    467 ./V98PipelineRootsMigrationSpec.scala
+    499 ./FlywayNonSuperuserMigrationSpec.scala
+    564 ./V100ZeroRootGuardNonSuperuserSpec.scala
+    605 ./sources/ConnectorRepositorySpec.scala
+    736 ./pipelines/PipelineRunRepositorySpec.scala
+    740 ./sources/DataSourceReferenceGuardNonSuperuserSpec.scala
+    799 ./pipelines/PipelineStepRepositorySpliceSpec.scala
+    897 ./sources/DataSourceRepositorySpec.scala
+   1069 ./pipelines/V94OutputsMigrationSpec.scala
+   1084 ./RlsOwnerTablesSpec.scala

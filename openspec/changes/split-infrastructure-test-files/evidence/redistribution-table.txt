@@ -1,0 +1,47 @@
+Redistribution of tests from each replaced suite to its new suites (JUnit testcases from the full sharded runs)
+
+com.helio.infrastructure.persistence.RlsSharingAwareTablesSpec: 16 tests -> 16 tests in 2 suites
+      11  com.helio.infrastructure.persistence.RlsSharingAwareTablesSpec
+       5  com.helio.infrastructure.persistence.RlsSharingAwareResourcePermissionsSpec
+com.helio.infrastructure.persistence.alerts.AlertEventRepositorySpec: 19 tests -> 19 tests in 2 suites
+      12  com.helio.infrastructure.persistence.alerts.AlertEventRepositorySpec
+       7  com.helio.infrastructure.persistence.alerts.AlertEventRepositoryOwnerScopingSpec
+com.helio.infrastructure.persistence.RlsPrivilegedDmlSpec: 17 tests -> 17 tests in 2 suites
+      11  com.helio.infrastructure.persistence.RlsPrivilegedDmlSpec
+       6  com.helio.infrastructure.persistence.RlsPrivilegedDmlAclTablesSpec
+com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec: 11 tests -> 11 tests in 2 suites
+       6  com.helio.infrastructure.persistence.V98PipelineRootsMigrationSpec
+       5  com.helio.infrastructure.persistence.V98PipelineRootsGuardSpec
+com.helio.infrastructure.persistence.V100ZeroRootGuardNonSuperuserSpec: 12 tests -> 12 tests in 2 suites
+       8  com.helio.infrastructure.persistence.V100ZeroRootGuardNonSuperuserSpec
+       4  com.helio.infrastructure.persistence.V100ZeroRootGuardPreCheckSpec
+com.helio.infrastructure.persistence.sources.DataSourceReferenceGuardNonSuperuserSpec: 30 tests -> 30 tests in 2 suites
+      13  com.helio.infrastructure.persistence.sources.DataSourceReferenceGuardNonSuperuserSpec
+      17  com.helio.infrastructure.persistence.sources.DataSourceReferenceGuardDeleteSpec
+com.helio.infrastructure.persistence.sources.ConnectorRepositorySpec: 18 tests -> 18 tests in 2 suites
+      12  com.helio.infrastructure.persistence.sources.ConnectorRepositorySpec
+       6  com.helio.infrastructure.persistence.sources.ConnectorRepositoryRotationSpec
+com.helio.infrastructure.persistence.pipelines.PipelineRunRepositorySpec: 43 tests -> 43 tests in 3 suites
+      18  com.helio.infrastructure.persistence.pipelines.PipelineRunRepositorySpec
+      18  com.helio.infrastructure.persistence.pipelines.PipelineRunRepositoryOwnershipAndAssertionsSpec
+       7  com.helio.infrastructure.persistence.pipelines.PipelineRunRepositoryConcurrencyCapSpec
+com.helio.infrastructure.persistence.pipelines.PipelineStepRepositorySpliceSpec: 29 tests -> 29 tests in 3 suites
+       8  com.helio.infrastructure.persistence.pipelines.PipelineStepRepositorySpliceSpec
+       9  com.helio.infrastructure.persistence.pipelines.PipelineStepRepositoryReattachSpec
+      12  com.helio.infrastructure.persistence.pipelines.PipelineStepRepositoryReorderSpec
+com.helio.infrastructure.persistence.sources.DataSourceRepositorySpec: 51 tests -> 51 tests in 3 suites
+      18  com.helio.infrastructure.persistence.sources.DataSourceRepositorySpec
+      15  com.helio.infrastructure.persistence.sources.DataSourceRepositoryRowsSpec
+      18  com.helio.infrastructure.persistence.sources.DataSourceRepositoryListRowsAndSchemaSpec
+com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationSpec: 33 tests -> 33 tests in 3 suites
+      15  com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationSpec
+       7  com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationTrunkOrderSpec
+      11  com.helio.infrastructure.persistence.pipelines.V94OutputsMigrationDataAndRlsSpec
+com.helio.infrastructure.persistence.RlsOwnerTablesSpec: 32 tests -> 32 tests in 4 suites
+       9  com.helio.infrastructure.persistence.RlsOwnerTablesSpec
+       5  com.helio.infrastructure.persistence.RlsOwnerTablesDatasetServiceSpec
+       5  com.helio.infrastructure.persistence.RlsOwnerTablesDatasetRowOpsSpec
+      13  com.helio.infrastructure.persistence.RlsOwnerTablesUploadsAndAgentSpec
+
+Twelve split files: 311 tests before, 311 after (FlywayNonSuperuserMigrationSpec: 1 test, unchanged, 312 in all); suites 908 -> 926 over the whole run.
+Suites whose count differs and are not in the table above: 0 []

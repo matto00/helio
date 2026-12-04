@@ -1,0 +1,58 @@
+C4 record: originals that do not clean the DB between tests (design D3 "DB-row order rule")
+
+Method: for each of the six originals, every test was classified by what it reads. A grep over the new files for global reads
+(count(*) without a WHERE, findAll/listAll, whole-table SELECTs) finds only: ConnectorRepositorySpec `findAll` calls scoped to a
+per-test `freshUser()`/`owner`, and ConnectorRepositoryRotationSpec's `pg_stat_activity` probe (scoped by the test's own lock wait).
+Nothing reads rows another test wrote. Each new class starts its own EmbeddedPostgres through its support trait/fixture (its own
+beforeAll/afterAll); the full original setup runs in the original order (support trait bodies are the original lines, see verbatim-check.txt).
+
+1. ConnectorRepositorySpec (original: 18 tests, one DB, no cleaning, every test creates `freshUser()`)
+   - ConnectorRepositorySpec (12 tests: create, get/list, RLS on connectors, delete, stored credential, dependentCount seam): keeps the
+     original order and the first 12 tests' DB history exactly (it ran first in the original too).
+   - ConnectorRepositoryRotationSpec (6 tests: rotateCredential): NOW RUN ON A FRESH DB (originally after the 12 above). None depends on
+     earlier rows: each test makes its own `freshUser()` owner, creates its own connector/credential, and reads it back by id; the
+     `awaitDeleteBlockedOnLock` probe watches only its own session's lock wait. Tests inside the class keep their original order.
+
+2. PipelineRunRepositorySpec (original: 43 tests, one DB, no cleaning, `systemUser` = V32 seed user; the original comment at the
+   concurrency-cap block says systemUser accumulates non-terminal rows and that is exactly why those tests use FRESH random owners)
+   - PipelineRunRepositorySpec (18 tests: insert/update/delete/list/dry-run/retention): first in the original order; every test seeds its
+     own pipeline (`seedPipeline()`, new random pipeline id) and reads `listByPipeline(pid, ...)`, so rows of other pipelines never count.
+   - PipelineRunRepositoryOwnershipAndAssertionsSpec (18 tests: CS2 non-owner, assertions, truncated_reads): NOW ON A FRESH DB
+     (originally after 18 tests). Each test seeds its own pipeline/run; no test counts runs of systemUser across pipelines.
+   - PipelineRunRepositoryConcurrencyCapSpec (7 tests: insertRunIfUnderConcurrencyCap): NOW ON A FRESH DB. All seven use `freshOwner()` or
+     a fresh `seedPipelineFor(owner)`; the cap count is global PER OWNER, and a fresh owner has no history in either DB, so the result is
+     the same on a fresh DB (the original comment's accumulated systemUser rows were never read by these tests). The CS2 NotAuthorized
+     test uses `otherUser`, which moved to the support trait (a random user, same value shape).
+
+3. PipelineStepRepositorySpliceSpec (original: 29 tests, one DB, no cleaning)
+   - PipelineStepRepositorySpliceSpec (8 tests), PipelineStepRepositoryReattachSpec (9), PipelineStepRepositoryReorderSpec (12):
+     every test calls `seedPipeline()` (new pipeline id, own root) and reads only that pipeline's steps (`listByPipelineInternal(pid)`,
+     `trunkOf`, positions); Reattach and Reorder are NOW ON FRESH DBs. Reorder keeps the helper `addSecondRoot` with its tests.
+
+4. V94OutputsMigrationSpec (original: 33 tests, one DB set up once; the RLS block and the 20-step mutation tests are NOT read-only)
+   - V94OutputsMigrationSpec (15 tests: fixture sanity, step-order backfill, panels.kind, step 2.9(b)/(c), task 2.10 drops):
+     read-only against the migrated dump. Tests that ran after the mutation/RLS blocks in the original now run on an unmutated DB;
+     none asserts a mutated state (mutation tests restore it, and the assertions are on dump ids and migration outputs).
+   - V94OutputsMigrationTrunkOrderSpec (7 tests: trunkOf/tailsOf, executionOrder, updateInternal mutation proof): the mutating
+     updateInternal tests (original :577-629) stay together, AFTER the trunkOf/tailsOf and executionOrder tests that read the same
+     real pipelines before mutation (original relative order kept). Fresh DB for this class.
+   - V94OutputsMigrationDataAndRlsSpec (11 tests: steps 2.9(a)/(g)/(d)(f)/(e) data checks, then the RLS block): the RLS block
+     (original :958-1068, inserts `hel904-rls-output-1`, drops/re-creates policies, inserts grants) stays WHOLE in one class and keeps
+     its original position after the data checks that precede it. It is the last block of the class, so no read-only test runs after it.
+   - Each class re-runs the whole fixture (V93 as superuser, pg_dump load, capture, V118, roles and pools) on its own DB.
+
+5. V100ZeroRootGuardNonSuperuserSpec (original: 12 tests, one DB, function-mutation tests with restore)
+   - V100ZeroRootGuardNonSuperuserSpec (8 tests: 3.2-3.7a + the post-mutation sanity test): the mutation tests 3.7 and 3.7a, and the
+     "post-mutation sanity" test that must run AFTER them, stay in this class in the original order (3.7, 3.7a, post-mutation sanity).
+   - V100ZeroRootGuardPreCheckSpec (4 tests: D9 3.7c-3.7f): NOW ON A FRESH DB. Each test seeds its own users/sources/pipelines
+     (`seedUserRaw`, `seedRootedSource`, `seedBareSource`, random ids) and asserts about those ids; the guard function is in its
+     Flyway-created V100 state on a fresh DB, which is the state the mutation block restores to before these tests ran originally.
+
+6. DataSourceReferenceGuardNonSuperuserSpec (original: 30 tests, one DB, no cleaning)
+   - DataSourceReferenceGuardNonSuperuserSpec (13 tests: teardown sections) and DataSourceReferenceGuardDeleteSpec (17 tests incl.
+     delete guard, /references routes, race-path log capture): Delete is NOW ON A FRESH DB. Every test builds its own users (`seedUser(uuid())`),
+     tag (`t-<uuid>`) and sources; no assertion counts rows across tests. (13 + 17 = 30 JUnit tests, as in
+     the original; see after-affected-persuite.txt.)
+
+No test needed to be kept with a writer for a reason other than the ones above; no order dependence was revealed by the full sharded
+run (all 11,727 tests passed, names identical).
