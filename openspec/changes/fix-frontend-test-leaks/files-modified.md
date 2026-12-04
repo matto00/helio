@@ -1,5 +1,0 @@
-- `frontend/src/app/test/AppFixtures.tsx` — renderApp's test store gains the `datasetRows` reducer the production store has (root cause of the DatasetSchemaEditor crash)
-- `frontend/src/app/App.phoneSheet.test.tsx` — /sources phone sheet test asserts no ErrorBoundary fallback renders
-- `frontend/src/features/pipelines/ui/mobile/PipelineMobileLayout.test.tsx` — empty-body beforeEach guard and afterEach teardown of panelFit's leaked safe-area probe (file kept at 400 lines)
-- `openspec/changes/fix-frontend-test-leaks/red-item1-phonesheet.txt`, `red-item2-body-leak.txt` — recorded red runs
-- `openspec/changes/fix-frontend-test-leaks/tasks.md` — tasks ticked
