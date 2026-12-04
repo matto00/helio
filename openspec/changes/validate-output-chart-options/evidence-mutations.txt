@@ -1,0 +1,24 @@
+HEL-1951 task 4.6 -- each mutation applied, run RED, then restored (diff against the pre-mutation copy empty / git diff empty).
+Raw sbt/jest output: .concertino/runs/HEL-1951/evidence/mut{1,2,3,4}.txt, mutfe-{a,b}.txt (not committed).
+Specs run per backend mutation: ChartOptionsRulesSpec, OutputChartOptionsStoredRowsSpec, OutputChartOptionsWriteSurfacesSpec.
+
+M1  drop one key from the allowed set (ChartOptionsRules: remove line.areaFill)
+    RED 3 failed: "type chartOptions in every Output request schema exactly as the rules table",
+    "agree with enums.json and accept editor-full.json", "[StoredRows] be accepted by the create route and read back unchanged".
+
+M2  skip the validator on one write path (DraftDiff.scala:350-351 validateConfig(..., RestorePriorStored))
+    RED 2 failed (OutputChartOptionsWriteSurfacesSpec): draft save "400 a new Output naming chartOptions.bar.stacked, writing nothing",
+    "400 an Output config change naming chartOptions.bar.stacked, writing nothing". (The other five surfaces stay green, as they use other paths.)
+
+M3  disable D3 path tolerance (ChartOptionsRules: `if (storedHere.contains(value))` -> `if (false)`)
+    RED 2 failed: rules spec "accept a stored unknown path re-sent unchanged, alongside a changed valid one" and
+    StoredRows "accept a PATCH re-sending the stored unknown key unchanged with a valid change beside it".
+
+M4  echo the request value in a message (rule.problem + " got " + value)
+    RED 2 failed: rules spec "use the binCount message shape naming the path and its range", "never echo a request value".
+
+M5  GUARD buildChartOption.unknownChartOptions.test.ts (cannot be red against unmodified code): renderer throws on an unknown
+    chartOptions key. RED 3 failed of 3.
+
+M6  seam: editor select option value changed ("normalized" -> "normalised" in ChartDisplayFields.tsx)
+    RED 2 failed of 8 in OutputEditorSheet.chartOptionsSeam.test.tsx (full-fixture comparison and the stacking enum case).

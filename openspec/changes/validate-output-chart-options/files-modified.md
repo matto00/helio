@@ -1,0 +1,15 @@
+- `backend/src/main/scala/com/helio/domain/panels/ChartOptionsRules.scala` — new: the accepted chartOptions table, path-level tolerance, D4 messages, Doc sentence
+- `backend/src/main/scala/com/helio/services/pipelines/OutputConfigValidation.scala` — calls ChartOptionsRules in place of validateBinCount; KeysDoc sentence generated from the table
+- `backend/src/test/scala/com/helio/domain/panels/ChartOptionsRulesSpec.scala` — new: rules, tolerance, no-echo, schema/fixture/KeysDoc parity
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputChartOptionsWriteSurfacesSpec.scala` — new: red-first route spec over create, PATCH, single-call create, patch-set create/update, draft save
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputChartOptionsStoredRowsSpec.scala` — new: stored-row survival, the three D3 PATCH cases, editor-full.json through the create route
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputRoutesSpec.scala` — D2a: shallow-merge test rewritten to valid chartOptions keys (contract change)
+- `backend/src/test/scala/com/helio/services/pipelines/OutputConfigValidationSpec.scala` — chartOptions placeholder "x" replaced by a valid value (contract change)
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V117DeadOutputConfigKeysMigrationSpec.scala` — a migrated chart holding a stray chartOptions.legend is refused as a new write (still round-trips); contract change
+- `backend/project/test-suite-weights.tsv` — rows for the three new suites
+- `schemas/outputs/create-output-request.schema.json`, `schemas/outputs/update-output-request.schema.json`, `schemas/pipelines/create-pipeline-transactional-output-request.schema.json` — typed chartOptions
+- `shared-test-fixtures/chart-options/editor-full.json`, `shared-test-fixtures/chart-options/enums.json` — seam fixtures
+- `frontend/src/features/pipelines/ui/outputEditor/OutputEditorSheet.chartOptionsSeam.test.tsx` — new: real editor controls vs fixtures and schemas
+- `frontend/src/features/panels/ui/buildChartOption.unknownChartOptions.test.ts` — new GUARD: renderer ignores unknown keys
+- `helio-mcp/src/tools/outputsDocs.ts` — chartOptions sentence in OUTPUT_CONFIG_KEYS_DOC (replaces the binCount clause; HEL-1306 ref dropped to stay under the 4096 cap)
+- `openspec/changes/validate-output-chart-options/` — tasks, evidence-*.txt
