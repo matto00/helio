@@ -1,0 +1,29 @@
+# D5 green proof after adding per-describe setup (head of group 2). Selection EQUAL for every describe run.
+## (ii) touched parts, every top-level describe alone (all other parts' describes were green alone at base and untouched)
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx :: PipelineDetailPage: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx :: PipelineDetailPage Cancel confirmation: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx :: PipelineDetailPage select step config round-trip: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage — Share menu item (HEL-719): selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage — pinned footer actions + header actions menu: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage loading state: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage error state: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage dirty-state detection: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx :: PipelineDetailPage: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx :: PipelineDetailPage rename step config: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx :: PipelineDetailPage beforeunload: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx :: PipelineDetailPage: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx :: PipelineDetailPage schedule bar (HEL-416): selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx :: PipelineDetailPage: selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx :: PipelineDetailPage Run button (HEL-196): selection EQUAL green
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx :: PipelineDetailPage step preview: selection EQUAL green
+
+## (iii) all 52 parts, within-file --randomize seeds 101 202 303 404, and reverse file order
+RANDOM seed=101: 52 parts, 0 failed tests (jest reports 0 failed of 314)
+RANDOM seed=202: 52 parts, 0 failed tests (jest reports 0 failed of 314)
+RANDOM seed=303: 52 parts, 0 failed tests (jest reports 0 failed of 314)
+RANDOM seed=404: 52 parts, 0 failed tests (jest reports 0 failed of 314)
+REVERSE: 52 parts, 0 failed tests (jest reports 0 failed of 314)
+
+## mutation: removing the stubDialogMethods() call from PipelineDetailPage.scheduleBar.test.tsx 'schedule bar (HEL-416)' describe, then running that one test alone:
+Tests: 1 failed, 5 skipped, 6 total   TypeError: dialog.showModal is not a function   (reverted; file restored byte-identical to the D5 edit)

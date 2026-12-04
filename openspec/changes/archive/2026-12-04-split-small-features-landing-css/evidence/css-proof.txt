@@ -1,0 +1,17 @@
+# Stylesheet split proof (design D3, D6f). Base 275e6a7b7 vs head.
+Generator (named in the PR; plain sed line ranges of the base file, recorded in css-generator-commands.txt in this folder's sibling scratch):
+  HomePage.css 962 -> entry (4 lines: one header comment + 3 @imports) + HomePage.opening.css 336 (base 1-337) + HomePage.cards.css 285 (338-623) + HomePage.timeline.css 339 (624-962)
+  landing.css  615 -> entry (3 lines) + landing.nav.css 384 (base 1-385) + landing.build.css 230 (386-615)
+Cuts fall on the blank line before a section comment, between top-level rules, never inside a block, never between a selector base and its :focus-visible / hover variant (the focus-ring / reduced-motion / hover-gating guards stay green).
+Concatenation of the parts == base, ignoring blank lines (Prettier removes the blank separator line at the end of a part: 2 blank lines in HomePage, same for landing); verified with diff of `grep -v '^$'` of both: IDENTICAL.
+Built CSS: `npm run build` at base (before any edit) and head; every css asset hash-stripped name + bytes + sha256 and every non-js/css asset name + size compared (24 entries): identical (scratch cssdump.cjs). `node scripts/check-landing-build.mjs`: OK. `node scripts/check-tokens.mjs`: OK.
+Full jest --ci --json at head: 1084 suites / 11350 tests passed; title multiset (file | ancestors > title | status) identical to jest-titles-base.txt (diff empty).
+
+Readers (name-pins.txt inventory):
+  R1 repoints (readCssWithImports, same path expression): HomePage.css.test.ts:14, TimelineMark.nudge.test.tsx:38 (+ import, fs import removed as unused), landingFonts.css.test.ts:4 (+ import).
+     Red before repoint (css-r1-red-before-repoint.txt): HomePage.css.test.ts suite, TimelineMark.nudge keyframes test (frames.length 0 < 3), landingFonts "sets every font-family from a theme token" (families.length 0) fail against the import-only entry; green after repoint.
+  R1 DashboardChipRow.css.test.ts: body() ALREADY read through readCssWithImports; red proof: adding a declaration to `.home-card__shared` in HomePage.opening.css fails "the Shared badge declarations (HEL-1782) ... gives the chip the same type, padding, radius and colours" (1 failed / 6 passed; reverted, cmp restored).
+  R2 walks (featureHoverGating, theme guards, tokenAuditSweep, check-tokens): unchanged code, still green with the parts picked up; reducedMotionScopeGuard still excludes the landing directory by dirname (parts live there).
+  R3 label only: e2e/support/hel1735-feature-hover.ts:55 `rule:` string: untouched.
+  No name-pinned list (SWEPT_FILES, SPACING_BASELINE, elevation exceptions) keys on either path (name-pins.txt).
+NOT DONE (see report): parser-parity red on a scratch entry, per-walk-kind red proofs for R2.

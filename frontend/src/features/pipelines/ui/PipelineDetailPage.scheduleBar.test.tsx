@@ -131,6 +131,11 @@ describe("PipelineDetailPage schedule bar (HEL-416)", () => {
   const owned: PipelineSummary = { ...defaultPipeline, ownerId: "user-1" };
   const ownerStore = () => makeStore([], { currentPipeline: owned }, "user-1");
 
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
   beforeEach(() => {
     fetchRunHistoryMock.mockResolvedValue([]);
     getPipelineByIdMock.mockResolvedValue(owned);

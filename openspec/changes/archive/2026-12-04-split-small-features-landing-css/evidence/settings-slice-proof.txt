@@ -1,0 +1,20 @@
+# settingsSlice.ts split proof (design D2, D6c/e/e2). Base 275e6a7b7 vs head.
+Files: settingsSlice.ts 649 -> 299 (facade + createSlice), settingsSliceState.ts 148 (types + initialState), settingsThunks.ts 247 (extractErrorMessage + 15 thunks).
+
+Export surface (TypeScript checker: export name, value/type-only, typeToString; plus RootState['settings']):
+  21 lines at base and head, `cmp` identical (scratch exports.cjs). Includes SettingsState type-only, 15 thunks, 3 action creators, settingsReducer.
+  Importers unchanged: ApiTokensSection.tsx, MfaSecuritySection.tsx, toastListeners.ts, toastListeners.test.ts, settingsSlice.test.ts (0 importer edits).
+
+Runtime identity (scratch jest probe, rootDir = worktree frontend/, probe file in scratch, nothing written in the worktree), base BEFORE any edit and head:
+  sorted Object.keys (19), every action creator .type (3), every thunk typePrefix + pending/fulfilled/rejected type (15),
+  settingsReducer(undefined,@@INIT), reducer applied over 63-step sequence (every thunk pending/fulfilled/rejected-with-payload/rejected-without, then the 3 reducers; Date frozen),
+  store.getState().settings: output JSON (118790 bytes) `cmp` identical.
+
+Source parity (diff of line ranges against base):
+  thunks (base 202-391) == settingsThunks.ts 58-247: identical. extractErrorMessage + docblock (base 47-56) == settingsThunks.ts 47-56: identical.
+  createSlice..settingsReducer (base 393-649) == settingsSlice.ts 43-299: identical (the settingsSlice.ts export block of the 15 thunks is the facade).
+  state types + initialState (base 58-200) == settingsSliceState.ts 6-148: only added `export` on AsyncStatus, PreferencesState, AgentMemoryState, MfaState, BetaAccessState, ApiTokensState, SettingsState, initialState.
+  Type-prefix strings unchanged (moved verbatim); no sibling imports the facade.
+
+Mutation: in settingsThunks.ts change createApiTokenRequest({ name }) -> ({ name: "MUT" }): settingsSlice.test.ts 1 failed / 50 passed (reverted, cmp restored, 51 passed).
+Service jest.mock still intercepts from the moved thunks: settingsSlice.test.ts (51 tests, all mocking ../services/settingsService and apiTokenService) green with the thunks in settingsThunks.ts.

@@ -1,0 +1,3 @@
+base tests 11351, head tests 11351, originals compared 1085, differing 0
+base status {"passed":11350,"safeReturnPath / returnPathFromState (HEL-1709) > rejects \"/a":1} head status {"passed":11350,"safeReturnPath / returnPathFromState (HEL-1709) > rejects \"/a":1}
+global multiset (ignoring file) diff lines: 0

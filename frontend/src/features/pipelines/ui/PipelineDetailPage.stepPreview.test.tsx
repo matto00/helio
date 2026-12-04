@@ -179,6 +179,11 @@ describe("PipelineDetailPage Run button (HEL-196)", () => {
 });
 
 describe("PipelineDetailPage step preview", () => {
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
   beforeEach(() => {
     window.localStorage.clear();
     fetchRunHistoryMock.mockResolvedValue([]);

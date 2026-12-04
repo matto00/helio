@@ -1,0 +1,6 @@
+# HEL-1969 CSS split generator (run in frontend/src of the lane worktree; base file read from the worktree before overwrite):
+sed -n 1,337p   features/home/ui/HomePage.css > features/home/ui/HomePage.opening.css
+sed -n 338,623p features/home/ui/HomePage.css > features/home/ui/HomePage.cards.css
+sed -n 624,962p features/home/ui/HomePage.css > features/home/ui/HomePage.timeline.css
+sed -n 1,385p   landing/landing.css            > landing/landing.nav.css
+sed -n 386,615p landing/landing.css            > landing/landing.build.css

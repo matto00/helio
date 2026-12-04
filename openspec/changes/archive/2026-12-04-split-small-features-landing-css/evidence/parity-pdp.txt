@@ -1,0 +1,8 @@
+# PipelineDetailPage parts vs base 275e6a7b7. parity3d.cjs does not apply (the base parts already delegate mocks to 3b helpers, so its D4a mapping misfires on 7 untouched parts);
+# the check is a plain diff: only the 5 D5 files differ and every difference is an insertion listed in pdp-isolation-allowed-diffs.txt.
+14	0	frontend/src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx
+25	0	frontend/src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx
+14	0	frontend/src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx
+5	0	frontend/src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx
+5	0	frontend/src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx
+deleted lines in those files: 0

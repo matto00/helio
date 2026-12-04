@@ -110,6 +110,15 @@ describe("PipelineDetailPage", () => {
 // ── Task 4.7 — Cancel confirmation flow ─────────────────────────────────────
 
 describe("PipelineDetailPage Cancel confirmation", () => {
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
+  beforeEach(() => {
+    analyzePipelineMock.mockResolvedValue(emptyAnalyzeResponse);
+  });
+
   beforeEach(() => {
     fetchRunHistoryMock.mockResolvedValue([]);
     getPipelineByIdMock.mockResolvedValue(defaultPipeline);
@@ -172,6 +181,11 @@ describe("PipelineDetailPage select step config round-trip", () => {
     createdAt: "",
     updatedAt: "",
   };
+
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
 
   beforeEach(() => {
     fetchRunHistoryMock.mockResolvedValue([]);

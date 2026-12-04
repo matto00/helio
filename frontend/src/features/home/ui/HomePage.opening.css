@@ -1,0 +1,336 @@
+/* HEL-1578 — the Home page. Tokens only (DESIGN.md §3); opaque cards (§0.2); accent appears nowhere here except
+ * focus (§0.3): no accent on the changed dot, the now line, or the secondary buttons. Status is carried by shape as
+ * well as colour (§8). Layout breakpoints are the canonical 1100 / 768 / 430 (§4); tap-target rules gate on the input
+ * device, not the width (§3). */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  min-width: 0;
+}
+
+/* --- opening line --- */
+.home-opening {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home-opening__eyebrow {
+  margin: 0;
+  color: var(--app-text-muted);
+}
+
+/* The real sentence's measure, in `em` (`--home-sentence-measure`, theme.css, per type style): the web font's own 40ch
+ * width at this size (Sans 25em = 600px at 24px, Serif 640px, Mono 560px). `ch` is the advance of the RENDERED face's
+ * `0`, so a `40ch` cap was about 560px in the metric-matched fallback faces and 600px in the web font: the sentence
+ * wrapped to two lines before the web font arrived and reflowed to one when it did (about 30px, HEL-1737). `em`
+ * follows the sentence's own font size and the user's default font size but not which face renders, and it equals the
+ * web font's 40ch, so a settled Home is as before. Shared by the placeholder (`.home-opening__ghost`, a separate class
+ * so nothing that selects the sentence, tests or `querySelector`, can land on it: HEL-1665). */
+.home-opening__sentence {
+  max-width: var(--home-sentence-measure);
+}
+
+.home-opening__sentence,
+.home-opening__ghost {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  color: var(--app-text);
+  letter-spacing: -0.01em;
+}
+
+/* The loading placeholder holds the default sentence (hidden), so it is as tall as it at every width and the timeline
+ * does not move when it resolves (HEL-1665); its skeleton bars are the sentence itself (`.home-opening__ghost-bar`). */
+.home-opening__ghost {
+  visibility: hidden;
+  /* The same measure as the real sentence in every type style (HEL-1737), so the placeholder and the sentence break
+   * identically in the fallback face and in the web font. */
+  max-width: var(--home-sentence-measure);
+}
+
+/* From the web font's wrap point upward the default sentence is one line in the web font (580.05px against a 581px
+ * content box at a 605px viewport), but the fallback faces render it a whole-pixel wider (589px Liberation, 581px
+ * DejaVu: Chromium rounds a size-adjusted size to whole pixels, so no size-adjust can give 580px), which wrapped this
+ * hidden placeholder to two lines in 605-613px and moved the timeline 30px when the font arrived (HEL-1737). Holding
+ * the hidden placeholder to one line is what the web font does at every width from here up. `em` in a media query is
+ * the browser's default font size, so the start (605px at 16px) scales with it. Sans only, through the
+ * `--home-ghost-white-space` token (theme.css: `normal` under Serif and Mono, which keep their own wraps). The real sentence is untouched. */
+@media (min-width: 37.8125em) {
+  .home-opening__ghost {
+    white-space: var(--home-ghost-white-space);
+    overflow: hidden;
+  }
+}
+
+/* One skeleton bar per rendered line of the hidden default sentence (HEL-1749, deferred from HEL-1665/HEL-1737). The
+ * span carries the shared `ui-skeleton` class (Skeleton.css owns the gradient, shimmer, radius and the reduced-motion
+ * and motion-Off flat fills; nothing of that is redefined here). `display: inline` makes the browser paint its
+ * background once per line fragment, `box-decoration-break: clone` gives each fragment its own rounded ends, gradient
+ * and mask, and `visibility: visible` shows it inside the hidden paragraph with the text itself transparent. No padding,
+ * border or margin: an inline box without them adds nothing to a line box, so the placeholder's height and wrap are
+ * unchanged at every width. The unmasked inline box is the face's whole content area (about 1.2em, nearly touching the
+ * next line's), so a per-fragment rounded-rectangle mask leaves a centred 0.8em band (about today's 20px bar) with a
+ * gap of at least `--space-2` between lines: a band of two crossed rectangles plus four corner quarter-circles of
+ * `--app-radius-sm`, positioned with `calc()` so they centre on each fragment's content box. A mask is neither a
+ * shimmer background nor keyframes (DESIGN.md section 7). */
+.home-opening__ghost .home-opening__ghost-bar {
+  --bar-r: var(--app-radius-sm);
+  display: inline;
+  visibility: visible;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    radial-gradient(
+      circle at var(--bar-r) var(--bar-r),
+      #000 calc(var(--bar-r) - 0.5px),
+      transparent var(--bar-r)
+    ),
+    radial-gradient(
+      circle at 0 var(--bar-r),
+      #000 calc(var(--bar-r) - 0.5px),
+      transparent var(--bar-r)
+    ),
+    radial-gradient(
+      circle at var(--bar-r) 0,
+      #000 calc(var(--bar-r) - 0.5px),
+      transparent var(--bar-r)
+    ),
+    radial-gradient(circle at 0 0, #000 calc(var(--bar-r) - 0.5px), transparent var(--bar-r));
+  mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    radial-gradient(
+      circle at var(--bar-r) var(--bar-r),
+      #000 calc(var(--bar-r) - 0.5px),
+      transparent var(--bar-r)
+    ),
+    radial-gradient(
+      circle at 0 var(--bar-r),
+      #000 calc(var(--bar-r) - 0.5px),
+      transparent var(--bar-r)
+    ),
+    radial-gradient(
+      circle at var(--bar-r) 0,
+      #000 calc(var(--bar-r) - 0.5px),
+      transparent var(--bar-r)
+    ),
+    radial-gradient(circle at 0 0, #000 calc(var(--bar-r) - 0.5px), transparent var(--bar-r));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size:
+    100% calc(0.8em - 2 * var(--bar-r)),
+    calc(100% - 2 * var(--bar-r)) 0.8em,
+    var(--bar-r) var(--bar-r),
+    var(--bar-r) var(--bar-r),
+    var(--bar-r) var(--bar-r),
+    var(--bar-r) var(--bar-r);
+  mask-size:
+    100% calc(0.8em - 2 * var(--bar-r)),
+    calc(100% - 2 * var(--bar-r)) 0.8em,
+    var(--bar-r) var(--bar-r),
+    var(--bar-r) var(--bar-r),
+    var(--bar-r) var(--bar-r),
+    var(--bar-r) var(--bar-r);
+  -webkit-mask-position:
+    0 50%,
+    50% 50%,
+    0 calc(50% - 0.4em + var(--bar-r) / 2),
+    100% calc(50% - 0.4em + var(--bar-r) / 2),
+    0 calc(50% + 0.4em - var(--bar-r) / 2),
+    100% calc(50% + 0.4em - var(--bar-r) / 2);
+  mask-position:
+    0 50%,
+    50% 50%,
+    0 calc(50% - 0.4em + var(--bar-r) / 2),
+    100% calc(50% - 0.4em + var(--bar-r) / 2),
+    0 calc(50% + 0.4em - var(--bar-r) / 2),
+    100% calc(50% + 0.4em - var(--bar-r) / 2);
+}
+
+.home-opening__danger {
+  color: var(--app-error);
+}
+
+/* --- sections --- */
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.home-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.home-section__title {
+  margin: 0;
+  color: var(--app-text-muted);
+}
+
+.home-section__link {
+  font-size: var(--text-sm);
+  color: var(--app-text-muted);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .home-section__link:hover {
+    color: var(--app-text);
+  }
+}
+
+/* Holds the "All N" link's line while the list loads, so the shelf heading is one height in every state (HEL-1665). */
+.home-section__link-slot {
+  font-size: var(--text-sm);
+  visibility: hidden;
+}
+
+.home-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--app-text-muted);
+  line-height: 1.5;
+}
+
+/* --- shelf --- */
+.home-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-shelf__item {
+  min-width: 0;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow-card);
+  color: var(--app-text);
+  text-decoration: none;
+  height: 100%;
+  box-sizing: border-box;
+  transition: border-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  a.home-card:hover {
+    border-color: var(--app-border-strong);
+  }
+}
+
+.home-card--skeleton {
+  pointer-events: none;
+}
+
+/* The thumbnail placeholder takes the real thumbnail's 16/7 ratio so the timeline does not move when the shelf loads. */
+.home-card--skeleton .home-thumb-skeleton {
+  height: auto;
+  aspect-ratio: 16 / 7;
+}
+
+.home-card__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0 var(--space-1);
+}
+
+/* The skeleton foot is the loaded foot's own boxes (a hidden text line each) with the bar laid over the name's, so a
+ * skeleton card is exactly as tall as a loaded one (HEL-1665). */
+.home-card__name--skeleton {
+  position: relative;
+}
+
+.home-card__name--skeleton .ui-skeleton {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+/* The same badge as the sidebar (`.dashboard-list__shared-badge`) and the phone chip (`.dashboard-chip__shared`): keep equal. */
+.home-card__shared {
+  flex-shrink: 0;
+  padding: 2px var(--space-2);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-accent-dim);
+  color: var(--app-accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-card__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.home-card__time {
+  flex: none;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+/* The "changed since your last visit" dot: a warning-intent token, never the accent (§0.3). */
+.home-card__dot {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: var(--app-text);
+}
+
+.home-thumb {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-soft);
+  overflow: hidden;
+}
+
+.home-thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+.home-thumb__box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--app-surface-soft);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-strong);
+}

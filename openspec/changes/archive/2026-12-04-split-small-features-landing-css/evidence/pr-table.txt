@@ -1,0 +1,20 @@
+| File (frontend/src/) | Before | After (original path) | New siblings / parts (lines) |
+| --- | --- | --- | --- |
+| features/ask/ui/AskPanel.test.tsx | 461 | 272 | AskPanel.tiersAndErrors.test.tsx 136; test/AskPanelFixtures.tsx 88, test/AskPanelMockFactories.tsx 32 |
+| features/assistant/state/assistantConversationsSlice.test.ts | 689 | 339 | .thunks.test.ts 358; test/...Fixtures.ts 13, test/...MockFactories.ts 10 |
+| features/assistant/ui/ActiveConversationPanel.test.tsx | 714 | 363 | .stopStates.test.tsx 348; test/...Fixtures.ts 28, test/...MockFactories.ts 11 |
+| features/auth/state/authSlice.test.ts | 548 | 298 | .preferences.test.ts 243; test/authSliceFixtures.ts 31 |
+| features/commandPalette/ui/CommandPalette.test.tsx | 690 | 299 | .recent.test.tsx 372; test/...Fixtures.tsx 62, test/...MockFactories.ts 37 |
+| features/home/ui/HomePage.css | 962 | 4 (import-only entry) | HomePage.opening.css 336, HomePage.cards.css 285, HomePage.timeline.css 339 |
+| features/onboarding/ui/OnboardingChecklist.test.tsx | 472 | 269 | .complete.test.tsx 209; test/...Fixtures.tsx 26, test/...MockFactories.ts 13 |
+| features/patchSets/state/patchSetsSlice.test.ts | 422 | 164 | .invalidate.test.ts 233; test/patchSetsSliceFixtures.ts 28 |
+| features/patchSets/ui/PatchSetReviewPage.test.tsx | 658 | 261 | .undoCache.test.tsx 336; test/...Fixtures.tsx 130, test/...MockFactories.ts 21 |
+| features/settings/state/settingsSlice.test.ts | 685 | 285 | .preferencesMemory.test.ts 183, .apiTokens.test.ts 212; test/settingsSliceFixtures.ts 44, test/settingsSliceMockFactories.ts 21 |
+| features/settings/state/settingsSlice.ts | 649 | 299 (facade, slice) | settingsSliceState.ts 148, settingsThunks.ts 247 |
+| landing/landing.css | 615 | 3 (import-only entry) | landing.nav.css 384, landing.build.css 230 |
+| Total (12 originals) | 7,565 | | |
+
+PipelineDetailPage describe isolation (test-only, insertions only): cancelConfirmation 251->265, metaBar 375->400,
+renameBeforeunload 332->346, scheduleBar 205->210, stepPreview 306->311.
+
+Source: line-counts-before.txt, line-counts-after.txt (wc -l at 275e6a7b7 and at head).

@@ -1,0 +1,9 @@
+# Mock identity (D4 / task 5.3)
+Factory helper imports (a factory module must import nothing that resolves to a path its part mocks):
+  none of the *MockFactories files has a static import (CommandPaletteMockFactories uses jest.requireActual of the same real modules, as the base factories did)
+
+ARM3 re-declare one reconfigured handle as a fresh jest.fn():
+1
+Tests:       2 failed, 8 passed, 10 total
+restored
+Identity probe: the handles are jest.mocked(<module export>) of the module the thunks import; settingsSlice.preferencesMemory passes only because they are the same instances (ARM3 shows a detached handle fails).

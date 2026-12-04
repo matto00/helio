@@ -1,7 +1,9 @@
 import fs from "fs";
 import path from "path";
 
-const css = fs.readFileSync(path.resolve(__dirname, "landing.css"), "utf8");
+import { readCssWithImports } from "../test/readCssWithImports";
+
+const css = readCssWithImports(path.resolve(__dirname, "landing.css"));
 const indexHtml = fs.readFileSync(path.resolve(__dirname, "../../index.html"), "utf8");
 
 // design-language-v3: headings read --font-heading; nothing else reads the serif token. The landing page follows it.

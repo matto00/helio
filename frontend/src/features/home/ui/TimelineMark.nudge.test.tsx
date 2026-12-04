@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react";
-import fs from "fs";
 import path from "path";
 
+import { readCssWithImports } from "../../../test/readCssWithImports";
 import { MarkShape } from "./TimelineMark";
 
 // HEL-1584 D11b: a run mark that turns failed while it is on screen nudges once; one that was already failed never does.
@@ -34,9 +34,10 @@ describe("MarkShape failed nudge (HEL-1584)", () => {
   });
 
   it("the keyframes keep the diamond's rotation in every frame and move by the nudge token only", () => {
-    const css = fs
-      .readFileSync(path.join(__dirname, "HomePage.css"), "utf-8")
-      .replace(/\/\*[\s\S]*?\*\//g, "");
+    const css = readCssWithImports(path.join(__dirname, "HomePage.css")).replace(
+      /\/\*[\s\S]*?\*\//g,
+      "",
+    );
     const keyframes = /@keyframes tl-nudge\s*\{([\s\S]*?)\n\}\n/.exec(css)?.[1] ?? "";
     const frames = keyframes.match(/transform:[^;]+;/g) ?? [];
     expect(frames.length).toBeGreaterThanOrEqual(3);

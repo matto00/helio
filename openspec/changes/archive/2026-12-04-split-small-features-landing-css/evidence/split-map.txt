@@ -1,0 +1,42 @@
+# head file -> base original (D4). Helpers (never collected as tests; names do not match testMatch) -> the one original they came from.
+frontend/src/features/ask/ui/AskPanel.test.tsx -> frontend/src/features/ask/ui/AskPanel.test.tsx
+frontend/src/features/ask/ui/AskPanel.tiersAndErrors.test.tsx -> frontend/src/features/ask/ui/AskPanel.test.tsx
+frontend/src/features/ask/test/AskPanelFixtures.tsx (helper) -> AskPanel.test.tsx
+frontend/src/features/ask/test/AskPanelMockFactories.tsx (helper) -> AskPanel.test.tsx
+frontend/src/features/assistant/state/assistantConversationsSlice.test.ts -> frontend/src/features/assistant/state/assistantConversationsSlice.test.ts
+frontend/src/features/assistant/state/assistantConversationsSlice.thunks.test.ts -> frontend/src/features/assistant/state/assistantConversationsSlice.test.ts
+frontend/src/features/assistant/test/assistantConversationsSliceFixtures.ts (helper) -> assistantConversationsSlice.test.ts
+frontend/src/features/assistant/test/assistantConversationsSliceMockFactories.ts (helper) -> assistantConversationsSlice.test.ts
+frontend/src/features/assistant/ui/ActiveConversationPanel.test.tsx -> frontend/src/features/assistant/ui/ActiveConversationPanel.test.tsx
+frontend/src/features/assistant/ui/ActiveConversationPanel.stopStates.test.tsx -> frontend/src/features/assistant/ui/ActiveConversationPanel.test.tsx
+frontend/src/features/assistant/test/ActiveConversationPanelFixtures.ts (helper) -> ActiveConversationPanel.test.tsx
+frontend/src/features/assistant/test/ActiveConversationPanelMockFactories.ts (helper) -> ActiveConversationPanel.test.tsx
+frontend/src/features/auth/state/authSlice.test.ts -> frontend/src/features/auth/state/authSlice.test.ts
+frontend/src/features/auth/state/authSlice.preferences.test.ts -> frontend/src/features/auth/state/authSlice.test.ts
+frontend/src/features/auth/test/authSliceFixtures.ts (helper) -> authSlice.test.ts
+frontend/src/features/commandPalette/ui/CommandPalette.test.tsx -> frontend/src/features/commandPalette/ui/CommandPalette.test.tsx
+frontend/src/features/commandPalette/ui/CommandPalette.recent.test.tsx -> frontend/src/features/commandPalette/ui/CommandPalette.test.tsx
+frontend/src/features/commandPalette/test/CommandPaletteFixtures.tsx (helper) -> CommandPalette.test.tsx
+frontend/src/features/commandPalette/test/CommandPaletteMockFactories.ts (helper) -> CommandPalette.test.tsx
+frontend/src/features/onboarding/ui/OnboardingChecklist.test.tsx -> frontend/src/features/onboarding/ui/OnboardingChecklist.test.tsx
+frontend/src/features/onboarding/ui/OnboardingChecklist.complete.test.tsx -> frontend/src/features/onboarding/ui/OnboardingChecklist.test.tsx
+frontend/src/features/onboarding/test/OnboardingChecklistFixtures.tsx (helper) -> OnboardingChecklist.test.tsx
+frontend/src/features/onboarding/test/OnboardingChecklistMockFactories.ts (helper) -> OnboardingChecklist.test.tsx
+frontend/src/features/patchSets/state/patchSetsSlice.test.ts -> frontend/src/features/patchSets/state/patchSetsSlice.test.ts
+frontend/src/features/patchSets/state/patchSetsSlice.invalidate.test.ts -> frontend/src/features/patchSets/state/patchSetsSlice.test.ts
+frontend/src/features/patchSets/test/patchSetsSliceFixtures.ts (helper) -> patchSetsSlice.test.ts
+frontend/src/features/patchSets/ui/PatchSetReviewPage.test.tsx -> frontend/src/features/patchSets/ui/PatchSetReviewPage.test.tsx
+frontend/src/features/patchSets/ui/PatchSetReviewPage.undoCache.test.tsx -> frontend/src/features/patchSets/ui/PatchSetReviewPage.test.tsx
+frontend/src/features/patchSets/test/PatchSetReviewPageFixtures.tsx (helper) -> PatchSetReviewPage.test.tsx
+frontend/src/features/patchSets/test/PatchSetReviewPageMockFactories.ts (helper) -> PatchSetReviewPage.test.tsx
+frontend/src/features/settings/state/settingsSlice.test.ts -> frontend/src/features/settings/state/settingsSlice.test.ts
+frontend/src/features/settings/state/settingsSlice.preferencesMemory.test.ts -> frontend/src/features/settings/state/settingsSlice.test.ts
+frontend/src/features/settings/state/settingsSlice.apiTokens.test.ts -> frontend/src/features/settings/state/settingsSlice.test.ts
+frontend/src/features/settings/test/settingsSliceFixtures.ts (helper) -> settingsSlice.test.ts
+frontend/src/features/settings/test/settingsSliceMockFactories.ts (helper) -> settingsSlice.test.ts
+
+# Generator for the test-file parts (named in the PR): shell `sed -n <range>p` of the base file plus heredoc headers (scratch commands, not committed);
+# imports pruned by eslint. Declarations moved to helpers got `export`; jest.mock bodies moved verbatim into *MockFactories.* with one-line delegating calls kept per part.
+# Describe-level grouping: patchSets/state 45-196 | 198-end; PatchSetReviewPage 1 describe cut after the "Undo toast with kept inline sources" test; Onboarding main describe cut before "all-three-complete";
+# Ask: form+card+pin | tier+errors; assistantConversations: reducers | thunks+model; ActiveConversationPanel cut before the HEL-1637 D8 test; auth: reducers..logout | OAuth+preferences; CommandPalette: palette+entrance | recent+overflow; settingsSlice: 3 parts.
+# Dropped per-part (allowed omissions, listed): unused jest.mocked handles and unused imports of each part (eslint-driven). authSlice.preferences keeps a bare side-effect import of the real store, as the original loaded it.

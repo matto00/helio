@@ -1,0 +1,384 @@
+/* The static landing page. Tokens come from theme.css (imported by landing.ts); the only values defined here are the
+   landing-only display sizes, which the type scale has no step for. The wordmark, headlines and closing tagline use `--font-heading`
+   like the app, so the page follows the app's type style. The pinned reel and build section are scroll-linked by landing.ts; the layout
+   below is also the complete no-JS and reduced-motion presentation. */
+:root {
+  --landing-hero-size: clamp(34px, 4.6vw, 64px);
+  --landing-center-size: clamp(42px, 6.4vw, 84px);
+  --landing-closing-size: clamp(40px, 6.4vw, 88px);
+  --landing-h2-size: clamp(32px, 4vw, 48px);
+  --landing-nav-height: var(--space-9);
+  --landing-veil: color-mix(in srgb, var(--app-bg) 73%, transparent);
+  --landing-max-width: 1240px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body.landing {
+  padding-inline: var(--space-5);
+  line-height: 1.6;
+  font-size: var(--text-base);
+}
+/* `:where()` keeps these resets at zero specificity so any single-class rule below (`.closing-sub`, `.caption2`, ...)
+   sets its own margin; a plain `.landing p` outranks them regardless of source order. */
+:where(.landing) h1,
+:where(.landing) h2 {
+  text-wrap: balance;
+  margin: 0;
+  font-family: var(--font-heading);
+}
+:where(.landing) h3 {
+  margin: 0;
+}
+:where(.landing) p {
+  margin: 0;
+}
+.landing img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.img-d {
+  display: none !important;
+}
+:root[data-theme="dark"] .img-l {
+  display: none !important;
+}
+:root[data-theme="dark"] .img-d {
+  display: block !important;
+}
+.wrap {
+  max-width: var(--landing-max-width);
+  margin-inline: auto;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--app-bg);
+  border-bottom: 1px solid var(--app-border-subtle);
+  margin-inline: calc(var(--space-5) * -1);
+  padding-inline: var(--space-5);
+}
+.nav-in {
+  max-width: var(--landing-max-width);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: calc(var(--landing-nav-height) + var(--space-2));
+  font-size: var(--text-sm);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-lg);
+  line-height: 1;
+  text-decoration: none;
+}
+.brand svg circle:first-of-type,
+.brand svg path {
+  stroke: var(--app-accent);
+}
+.brand svg circle:last-of-type {
+  fill: var(--app-accent);
+}
+.nav-links {
+  display: flex;
+  gap: var(--space-5);
+  margin-left: auto;
+  color: var(--app-text-muted);
+}
+.nav-links a {
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .nav-links a:hover {
+    color: var(--app-text);
+  }
+}
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-in > .btn {
+    margin-left: auto;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-lg);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-md);
+  background: transparent;
+  color: var(--app-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .btn:hover {
+    border-color: var(--app-text);
+  }
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.btn-primary {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-ink);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    border-color: var(--app-accent);
+    filter: brightness(1.06);
+  }
+}
+.btn-sm {
+  min-height: var(--control-md);
+  padding: 0 var(--space-3);
+}
+.ctas {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.ctas .btn {
+  min-height: calc(var(--control-lg) + var(--space-2));
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
+}
+.cta-block {
+  display: grid;
+  gap: var(--space-2);
+}
+.beta-status {
+  max-width: 28em;
+  min-height: 1lh;
+  font-size: var(--text-sm);
+  color: var(--app-text-muted);
+}
+.beta-status:empty {
+  display: none;
+}
+.beta-status a {
+  color: var(--app-text);
+}
+
+/* ---------- Reel ---------- */
+.reel {
+  position: relative;
+  height: calc(6 * 110vh + 20vh);
+}
+.reel-pin {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + var(--landing-nav-height) + var(--space-2));
+  height: calc(100vh - var(--landing-nav-height) - var(--space-2));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+}
+.tag {
+  font-weight: var(--weight-medium);
+  font-size: var(--landing-hero-size);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.tag .fixed {
+  display: block;
+}
+.ends {
+  display: grid;
+}
+.ends > span {
+  grid-area: 1 / 1;
+  font-style: italic;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.ends > span:first-child {
+  opacity: 1;
+}
+.reel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.reel-side {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.cases {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.case {
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-pill);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  background: transparent;
+  color: var(--app-text-muted);
+}
+@media (hover: hover) {
+  .case:hover {
+    color: var(--app-text);
+    border-color: var(--app-text);
+  }
+}
+.case[aria-current="true"] {
+  background: var(--app-text);
+  border-color: var(--app-text);
+  color: var(--app-bg);
+}
+/* DESIGN.md control metrics: the compact pills and the nav button reach the 44px floor through the shared
+   `.tap-expand-44` hit expander (tapTarget.css), not a taller painted box. 32px controls need a 12px gap for the
+   expanders to tile without overlapping. */
+@media (max-width: 768px), (pointer: coarse) {
+  .cases {
+    gap: var(--space-3);
+  }
+}
+.stage {
+  position: relative;
+  width: min(100%, calc((100vh - 56px - 340px) * 2));
+  min-width: min(100%, 560px);
+  align-self: center;
+}
+.frame {
+  position: relative;
+  border-radius: var(--app-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--app-border-subtle);
+  box-shadow: var(--app-shadow-soft);
+  background: var(--app-surface);
+  aspect-ratio: 2 / 1;
+}
+.frame .shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  background: var(--app-surface);
+}
+.frame .shot:first-child {
+  opacity: 1;
+}
+.progress {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.progress i {
+  flex: 1;
+  height: 3px;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-border-strong);
+  overflow: hidden;
+  position: relative;
+}
+.progress b {
+  position: absolute;
+  inset: 0;
+  background: var(--app-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.hot {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--app-radius-md);
+}
+.hot[aria-expanded="true"] {
+  outline: var(--app-focus-ring);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .hot:hover {
+    outline: var(--app-focus-ring);
+    outline-offset: -2px;
+  }
+}
+.hint {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: min(340px, 80%);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-soft);
+  padding: var(--space-3) var(--space-4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hint q {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  quotes: "“" "”";
+}
+.hint small {
+  display: block;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+  margin-top: var(--space-2);
+}
+.under {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--app-text-muted);
+}
+.caption,
+.caption2 {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+.caption {
+  max-width: 72em;
+}
+.caption2 {
+  margin-top: var(--space-3);
+}
+@media (max-width: 768px) {
+  .stage {
+    min-width: 0;
+    width: 100%;
+  }
+}

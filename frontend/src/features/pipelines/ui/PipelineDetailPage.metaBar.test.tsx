@@ -131,6 +131,11 @@ describe("PipelineDetailPage", () => {
 describe("PipelineDetailPage — Share menu item (HEL-719)", () => {
   const ownedPipeline: PipelineSummary = { ...defaultPipeline, ownerId: "user-1" };
 
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
   beforeEach(() => {
     fetchRunHistoryMock.mockResolvedValue([]);
     getPipelineByIdMock.mockResolvedValue(ownedPipeline);
@@ -169,6 +174,17 @@ describe("PipelineDetailPage — Share menu item (HEL-719)", () => {
 // ── Task 8.2/8.3 — footer's pinned vs. overflow action split (design.md D7) ─
 
 describe("PipelineDetailPage — pinned footer actions + header actions menu", () => {
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
+  beforeEach(() => {
+    getPipelineByIdMock.mockResolvedValue(defaultPipeline);
+    getPipelineStepsMock.mockResolvedValue([]);
+    analyzePipelineMock.mockResolvedValue(emptyAnalyzeResponse);
+  });
+
   it("Dry run and Run pipeline are plain, always-visible buttons — not inside any menu", async () => {
     renderDetailPage();
     expect(await screen.findByRole("button", { name: "Dry run" })).toBeInTheDocument();
@@ -313,6 +329,15 @@ describe("PipelineDetailPage error state", () => {
 // ── Task 4.6 — dirty-state detection ─────────────────────────────────────────
 
 describe("PipelineDetailPage dirty-state detection", () => {
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
+  beforeEach(() => {
+    analyzePipelineMock.mockResolvedValue(emptyAnalyzeResponse);
+  });
+
   beforeEach(() => {
     fetchRunHistoryMock.mockResolvedValue([]);
     getPipelineByIdMock.mockResolvedValue(defaultPipeline);

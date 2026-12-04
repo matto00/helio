@@ -1,0 +1,23 @@
+# Declaration-level parity (D6b) of the 9 split originals against base 275e6a7b7 (parity3d.cjs copied from HEL-1968, base sha and helper-folder regex adapted).
+OK   frontend/src/features/ask/ui/AskPanel.test.tsx base-leaves=40 expect=66/66 parts=2 helpers=2
+OK   frontend/src/features/assistant/state/assistantConversationsSlice.test.ts base-leaves=52 expect=63/63 parts=2 helpers=2
+OK   frontend/src/features/assistant/ui/ActiveConversationPanel.test.tsx base-leaves=34 expect=78/78 parts=2 helpers=2
+OK   frontend/src/features/auth/state/authSlice.test.ts base-leaves=45 expect=77/77 parts=2 helpers=1
+OK   frontend/src/features/commandPalette/ui/CommandPalette.test.tsx base-leaves=35 expect=59/59 parts=2 helpers=2
+FAIL frontend/src/features/onboarding/ui/OnboardingChecklist.test.tsx: leaf count base=1 head=0:  | setup | constwithSource={sources:{status:"succeeded"asconst,items:[{id:"s1"}asnever]}};
+FAIL frontend/src/features/onboarding/ui/OnboardingChecklist.test.tsx: extra head leaf x1:  | setup | constwithSource={sources:{status:"succeeded"asconst,items:[{id:"s1"}asnever]},};
+BAD  frontend/src/features/onboarding/ui/OnboardingChecklist.test.tsx base-leaves=34 expect=50/50 parts=2 helpers=2
+OK   frontend/src/features/patchSets/state/patchSetsSlice.test.ts base-leaves=35 expect=44/44 parts=2 helpers=1
+OK   frontend/src/features/patchSets/ui/PatchSetReviewPage.test.tsx base-leaves=44 expect=58/58 parts=2 helpers=2
+OK   frontend/src/features/settings/state/settingsSlice.test.ts base-leaves=69 expect=96/96 parts=3 helpers=2
+PARITY RED (2)
+
+# The 1 FAIL pair on OnboardingChecklist is formatting only: Prettier added a trailing comma to withSource ('}};' vs '},};') after the helper's added 'export' re-wrapped the declaration; same value. Allowed difference.
+
+# Red arms (scratch mutation of a head file, parity re-run for that original, reverted)
+frontend/src/features/ask/ui/AskPanel.test.tsx :: 3 failing lines :: restored
+frontend/src/features/auth/state/authSlice.preferences.test.ts :: 1 failing lines :: restored
+frontend/src/features/patchSets/state/patchSetsSlice.invalidate.test.ts :: 3 failing lines :: restored
+frontend/src/features/commandPalette/ui/CommandPalette.recent.test.tsx :: 5 failing lines :: restored
+frontend/src/features/assistant/test/ActiveConversationPanelFixtures.ts :: 3 failing lines :: restored
+frontend/src/features/settings/state/settingsSlice.apiTokens.test.ts :: 1 failing lines :: restored

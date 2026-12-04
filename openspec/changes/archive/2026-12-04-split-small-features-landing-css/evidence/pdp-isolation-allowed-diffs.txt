@@ -1,0 +1,27 @@
+# D5 added statements (frontend/src/features/pipelines/ui/). `git diff --numstat` against base: 63 insertions, 0 deletions, 5 files.
+# Every statement is copied verbatim from the top-level `describe("PipelineDetailPage")` of the SAME file
+# (its `beforeAll` and `beforeEach`), inserted as the first hooks of the describe that failed alone, before that describe's own hooks.
+# Hook form A = beforeAll(() => { // jsdom ... comment; stubDialogMethods(); });   (main describe's beforeAll, verbatim incl. comment)
+# Hook form B = beforeEach(() => { analyzePipelineMock.mockResolvedValue(emptyAnalyzeResponse); });  (one statement of the main beforeEach)
+# Hook form C = pinned-footer describe only (it had NO hook at all): beforeEach with getPipelineByIdMock(defaultPipeline), getPipelineStepsMock([]),
+#               analyzePipelineMock(emptyAnalyzeResponse): three statements of the main beforeEach (not the whole hook; the rest was not needed, shown by green).
+# No title, body, assertion, timeout or production file changed. No part grew past 400 (metaBar is exactly 400).
+
+PipelineDetailPage.cancelConfirmation.test.tsx
+  describe "PipelineDetailPage Cancel confirmation"            : A + B   (cause: DLG showModal missing; analyze default missing -> "Pipeline actions" button absent)
+  describe "PipelineDetailPage select step config round-trip"  : A       (cause: DLG)
+PipelineDetailPage.metaBar.test.tsx
+  describe "PipelineDetailPage — Share menu item (HEL-719)"    : A       (cause: DLG; its own beforeEach already sets analyze, so B not copied)
+  describe "PipelineDetailPage — pinned footer actions + header actions menu" : A + C (cause: DLG + no hook at all)
+  describe "PipelineDetailPage dirty-state detection"          : A + B   (cause: DLG + analyze default)
+PipelineDetailPage.renameBeforeunload.test.tsx
+  describe "PipelineDetailPage rename step config"             : A       (cause: DLG)
+  describe "PipelineDetailPage beforeunload"                   : A + B   (cause: DLG + analyze default)
+PipelineDetailPage.scheduleBar.test.tsx
+  describe "PipelineDetailPage schedule bar (HEL-416)"         : A       (cause: DLG)
+PipelineDetailPage.stepPreview.test.tsx
+  describe "PipelineDetailPage step preview"                   : A       (cause: DLG)
+
+Describes that passed alone at base were not touched (47 other describe runs EQUAL+green in pdp-isolation-red.txt).
+Idempotence: stubDialogMethods only reassigns the HTMLDialogElement prototype methods to fresh jest.fn; every touched describe passes alone and in suite (pdp-isolation-green.txt), same titles and statuses.
+The main-describe placeholder tests stay; no describe depends on them any more.

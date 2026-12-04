@@ -1,0 +1,339 @@
+/* --- timeline (pointer devices) --- */
+.tl {
+  --tl-label-width: 200px;
+  min-width: 0;
+}
+
+.tl__rows {
+  position: relative;
+}
+
+.tl__overlay {
+  position: absolute;
+  top: 0;
+  bottom: var(--space-6);
+  left: var(--tl-label-width);
+  right: 0;
+  pointer-events: none;
+}
+
+.tl__gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--app-border-subtle);
+}
+
+/* The now line is a neutral strong token, not the accent (§0.3). */
+.tl__now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--app-text-muted);
+}
+
+.tl__now-label {
+  position: absolute;
+  top: calc(-1 * var(--space-4));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--app-text-muted);
+}
+
+.tl__row {
+  display: grid;
+  grid-template-columns: var(--tl-label-width) minmax(0, 1fr);
+  align-items: center;
+  height: var(--space-8);
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+.tl__name {
+  min-width: 0;
+  padding-right: var(--space-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--app-text);
+}
+
+.tl__omitted {
+  color: var(--app-text-muted);
+}
+
+.tl__track {
+  position: relative;
+  height: 100%;
+}
+
+.tl__mark-wrap {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tl__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tl__mark:hover {
+    background: var(--app-surface-soft);
+  }
+}
+
+.tl-tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + var(--space-1));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 180px;
+  max-width: 280px;
+  padding: var(--space-3);
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-strong);
+  box-shadow: var(--app-shadow-card);
+  font-size: var(--text-xs);
+  color: var(--app-text);
+  pointer-events: none;
+}
+
+.tl__mark-wrap--start .tl-tip {
+  left: 0;
+  transform: none;
+}
+
+.tl__mark-wrap--end .tl-tip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.tl-tip__title {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.tl-tip__row {
+  font-family: var(--font-mono);
+  color: var(--app-text-muted);
+}
+
+.tl-tip__error {
+  color: var(--app-error);
+  overflow-wrap: anywhere;
+}
+
+.tl__axis {
+  display: grid;
+  grid-template-columns: var(--tl-label-width) minmax(0, 1fr);
+  height: var(--space-6);
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+.tl__ticks {
+  position: relative;
+}
+
+.tl__tick {
+  position: absolute;
+  top: var(--space-2);
+  transform: translateX(-50%);
+  font-size: var(--text-micro);
+  color: var(--app-text-muted);
+}
+
+.home-runs__more {
+  align-self: flex-start;
+}
+
+.home-runs__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* --- timeline (coarse pointer and phone): one disclosure control per pipeline --- */
+.tl-disc {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-disc__item {
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+.tl-disc__head {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  /* HEL-1649: Ghost recipe -- inline padding with a compensating negative margin gives the hover wash room (the text
+     does not move), and the radius makes it a button shape. */
+  width: calc(100% + 2 * var(--space-2));
+  min-height: 44px;
+  padding: var(--space-3) var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .tl-disc__head:hover {
+    background: var(--app-surface-soft);
+  }
+
+  /* Dark: soft measured 1.03 against the card surface this sits on (DESIGN.md section 3 state-rung table). */
+  :root[data-theme="dark"] .tl-disc__head:hover {
+    background: var(--app-surface-strong);
+  }
+}
+
+.tl-disc__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.tl-disc__strip {
+  position: relative;
+  height: var(--space-4);
+  pointer-events: none;
+}
+
+.tl-disc__mark {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  transform: translate(-50%, -50%);
+}
+
+.tl-disc__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-disc__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) 0;
+  border-top: 1px dashed var(--app-border-subtle);
+  font-size: var(--text-xs);
+}
+
+.tl-disc__time {
+  color: var(--app-text-muted);
+}
+
+.tl-disc__error {
+  flex-basis: 100%;
+  color: var(--app-error);
+  overflow-wrap: anywhere;
+}
+
+.tl-disc__open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--app-text-muted);
+}
+
+/* --- layout --- */
+@media (max-width: 1100px) {
+  .home-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-page__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-page {
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-3) var(--space-8);
+  }
+}
+
+@media (max-width: 430px) {
+  .home-opening__sentence,
+  .home-opening__ghost {
+    font-size: var(--text-xl);
+  }
+}
+
+/* Tap targets gate on the input device (§3): a sized ::after expander for every compact painted control. */
+@media (max-width: 768px), (pointer: coarse) {
+  .home-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  .home-attention__actions {
+    gap: var(--space-5);
+  }
+
+  /* A section-head text link is a compact painted control, not a full-width row: it takes the sized expander so
+   * the heading does not grow to 44px when it mounts (HEL-1665). */
+  .home-section__link {
+    position: relative;
+  }
+
+  .home-section__link::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  .home-upnext__row {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}

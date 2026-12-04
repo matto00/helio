@@ -1,0 +1,21 @@
+# D4 leakage check for the 9 split test files.
+Method (honest scope): the base originals are no longer on disk at head, so each top-level describe of every split part (and the 3 pre-existing sibling parts matching the same stems) was run ALONE at head
+with an exact-name alternation (-t), selection verified EQUAL from --json (scratch parts-runs.cjs, a copy of the D5 runner): 83 describe runs, 83 EQUAL + green, 0 red (leak-describes output below the table).
+A describe that depended on state another describe left behind in the SAME part would have failed alone; none did. A dependence between describes now in DIFFERENT parts would have failed the part as a whole
+when run in suite, and every part passes in the full suite (1094 suites green). Result: no cross-describe leak found in any of the 9 files; no triage item.
+Not done: running the ORIGINAL (unsplit) files' describes alone at base.
+
+Per-part repeated header (lines after Prettier, approx) and allowed omissions:
+  AskPanel.test.tsx / .tiersAndErrors: header 30 lines (imports, 3 delegating jest.mock, beforeEach resetAllMocks); omitted per part: unused fixture imports (DASHBOARD/user in A; most in B), AxiosError in A
+  assistantConversationsSlice.test / .thunks: header 25; A omits the 4 jest.mocked handles and 2 action imports (unused by its describes)
+  ActiveConversationPanel.test / .stopStates: header 28 + re-opened describe + its beforeEach verbatim; AssistantConversationSummary/summaryTwo imports omitted in both
+  authSlice.test / .preferences: header 30; .preferences keeps a bare side-effect `import "../../../store/store"` (the original loaded the real store) and omits unused named imports
+  CommandPalette.test / .recent: header 45 (4 delegating jest.mock + beforeEach dialog stub); A omits the Provider/router/reducer imports (moved to the Fixtures helper), .recent omits useCommandActions/CommandAction
+  OnboardingChecklist.test / .complete: header 25 + re-opened describe + beforeEach verbatim; .test omits fs/path imports, .complete omits waitFor/within/LocationProbe
+  patchSetsSlice.test / .invalidate: header 15, no jest.mock; each omits imports the other uses
+  PatchSetReviewPage.test / .undoCache: header 45 (3 delegating mocks, 5 jest.mocked handles, beforeAll dialog stub, beforeEach); describe-scoped preloadedPanelsState/renderPageWithStore stay in .undoCache (only user)
+  settingsSlice.test / .preferencesMemory / .apiTokens: header 40-45; each keeps only the jest.mocked handles and fixtures its describes use (computed by identifier usage)
+Hooks, jest.mock calls and bare statements were never omitted from a part.
+
+# D5 idempotence (task 7): stubDialogMethods only reassigns HTMLDialogElement.prototype.showModal/close to fresh jest.fn.
+grep of the five touched parts for `showModal|HTMLDialogElement` outside the stub call sites: no test asserts on those stubs' call counts or calls. Each touched describe passes alone, in suite, and under seeds 101/202/303/404.

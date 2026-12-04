@@ -1,0 +1,4 @@
+# D8 close-out: tracked files under frontend/ over 400 lines, excluding json/snap/lock/jpg/png/svg/ico/woff
+# command: git ls-files frontend | grep -v -E '\.(jpg|jpeg|png|json|snap|lock|svg|ico|woff2?)$' | xargs wc -l | awk '$1>400 && $2!="total"'
+     422 frontend/index.html   (outside frontend/src; the static landing entry point Vite serves; splitting it needs a build change, not structure-only)
+# Nothing else: no tracked frontend/src source file is over 400 lines at head.
