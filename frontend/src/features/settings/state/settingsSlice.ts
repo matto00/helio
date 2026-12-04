@@ -1,394 +1,44 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { isAxiosError } from "axios";
+import { createSlice } from "@reduxjs/toolkit";
 
+import { initialState } from "./settingsSliceState";
+import type { SettingsState } from "./settingsSliceState";
 import {
-  clearAgentMemory as clearAgentMemoryRequest,
-  deleteAgentMemoryEntry as deleteAgentMemoryEntryRequest,
-  getPreferences,
-  listAgentMemory,
-  putPreferences,
-  redeemInviteCode as redeemInviteCodeRequest,
-  requestBetaAccess as requestBetaAccessRequest,
-} from "../services/settingsService";
-// HEL-727: the `/api/tokens` HTTP wrappers live in their own
-// `apiTokenService.ts` (design.md decision — same reasoning that already put
-// the MFA HTTP calls in `authService.ts` rather than here), but the
-// "Personal access tokens" section's own loading/error state follows this
-// feature's own settingsSlice layout, same as every other sibling sub-tree.
-import {
-  createApiToken as createApiTokenRequest,
-  listApiTokens,
-  revokeApiToken as revokeApiTokenRequest,
-} from "../services/apiTokenService";
-// HEL-702: the MFA HTTP wrappers live in `authService.ts` (task 3.2 — they
-// hang off `/api/auth/mfa/*`), but the Settings "Security" section's own
-// loading/error state follows this feature's own settingsSlice layout
-// (design.md D7), so this slice imports them directly rather than
-// duplicating request plumbing into `settingsService.ts`.
-import {
-  mfaConfirmRequest,
-  mfaDisableRequest,
-  mfaEnrollRequest,
-  mfaRegenerateRequest,
-  mfaStatusRequest,
-} from "../../auth/services/authService";
-import { setAuth } from "../../auth/state/authSlice";
-import type { AgentMemoryEntry } from "../types/agentMemory";
-import type { ApiTokenResponse, CreateApiTokenResponse } from "../types/apiToken";
-import type { AgentPreferences, PutAgentPreferencesRequest } from "../types/preferences";
-import type {
-  MfaBackupCodesResponse,
-  MfaEnrollResponse,
-  MfaStatusResponse,
-  User,
-} from "../../auth/types/user";
-import { dispatchIfSameSession, getSessionEpoch } from "../../../shared/session/sessionEpoch";
+  clearAgentMemoryThunk,
+  confirmMfaEnrollment,
+  createApiTokenThunk,
+  deleteAgentMemoryEntryThunk,
+  disableMfa,
+  fetchAgentMemory,
+  fetchApiTokens,
+  fetchMfaStatus,
+  fetchPreferences,
+  redeemInviteCodeThunk,
+  regenerateMfaBackupCodes,
+  requestBetaAccessThunk,
+  revokeApiTokenThunk,
+  savePreferences,
+  startMfaEnrollment,
+} from "./settingsThunks";
 
-/** Matches `pipelinesSlice.ts`'s existing error-extraction
- *  pattern: the backend's `ErrorResponse(message)` always uses the `message`
- *  field name. Duplicated per-slice rather than extracted to a shared
- *  helper, matching existing house style. */
-function extractErrorMessage(err: unknown, fallback: string): string {
-  if (isAxiosError(err) && typeof err.response?.data?.message === "string") {
-    return err.response.data.message;
-  }
-  return fallback;
-}
-
-type AsyncStatus = "idle" | "loading" | "succeeded" | "failed";
-
-interface PreferencesState {
-  data: AgentPreferences | null;
-  status: AsyncStatus;
-  error: string | null;
-  saveStatus: AsyncStatus;
-  saveError: string | null;
-}
-
-interface AgentMemoryState {
-  items: AgentMemoryEntry[];
-  status: AsyncStatus;
-  error: string | null;
-  /** Keyed by entry id — mirrors `pipelinesSlice.ts`'s per-id `stepsStatus`/
-   *  `stepsError` shape so one entry's failed delete never clobbers
-   *  another's in-flight state. */
-  deleteStatus: Record<string, AsyncStatus>;
-  deleteError: Record<string, string | null>;
-  clearStatus: AsyncStatus;
-  clearError: string | null;
-}
-
-/** HEL-702 design.md D7: the Settings "Security" section's state, following
- *  this slice's existing per-sub-tree async-status shape. `enrollment` and
- *  `backupCodes` are transient UI state for the enroll modal / one-time
- *  backup-codes display — never persisted, cleared by `dismissMfaEnrollment`
- *  / `dismissMfaBackupCodes`. */
-interface MfaState {
-  status: AsyncStatus;
-  error: string | null;
-  enabled: boolean;
-  verifiedAt: string | null;
-  backupCodesRemaining: number;
-
-  enrollStatus: AsyncStatus;
-  enrollError: string | null;
-  enrollment: MfaEnrollResponse | null;
-
-  confirmStatus: AsyncStatus;
-  confirmError: string | null;
-
-  /** Set once, by confirm or regenerate — plaintext, shown to the user
-   *  exactly once (design.md D6). */
-  backupCodes: string[] | null;
-
-  regenerateStatus: AsyncStatus;
-  regenerateError: string | null;
-
-  disableStatus: AsyncStatus;
-  disableError: string | null;
-}
-
-/** HEL-704: request-access and redeem are independent actions a `free`-tier user can trigger
- *  from the same Settings section — separate status/error pairs so one in-flight/failed action
- *  never clobbers the other's UI state. */
-interface BetaAccessState {
-  requestStatus: AsyncStatus;
-  requestError: string | null;
-  redeemStatus: AsyncStatus;
-  redeemError: string | null;
-}
-
-/** HEL-727: the Settings "Personal access tokens" section's state, following
- *  this slice's existing per-sub-tree async-status shape. `createdToken` is
- *  transient shown-once UI state (the raw token value) -- never persisted,
- *  cleared by `dismissCreatedApiToken` (mirrors `mfa.backupCodes`). `revokeStatus`/
- *  `revokeError` are keyed by token id (mirrors `agentMemory.deleteStatus`/
- *  `deleteError`'s per-id shape) so one row's failed revoke never clobbers
- *  another's in-flight state. */
-interface ApiTokensState {
-  items: ApiTokenResponse[];
-  status: AsyncStatus;
-  error: string | null;
-  createStatus: AsyncStatus;
-  createError: string | null;
-  createdToken: CreateApiTokenResponse | null;
-  revokeStatus: Record<string, AsyncStatus>;
-  revokeError: Record<string, string | null>;
-}
-
-/** design.md Decision 1: one `settingsSlice` holding preferences and agent
- *  memory as two sibling sub-trees, not two separate slices. HEL-702 adds `mfa`, HEL-704 adds
- *  `betaAccess`, and HEL-727 adds `apiTokens` as further siblings, same convention. */
-interface SettingsState {
-  preferences: PreferencesState;
-  agentMemory: AgentMemoryState;
-  mfa: MfaState;
-  betaAccess: BetaAccessState;
-  apiTokens: ApiTokensState;
-}
-
-const initialState: SettingsState = {
-  preferences: {
-    data: null,
-    status: "idle",
-    error: null,
-    saveStatus: "idle",
-    saveError: null,
-  },
-  agentMemory: {
-    items: [],
-    status: "idle",
-    error: null,
-    deleteStatus: {},
-    deleteError: {},
-    clearStatus: "idle",
-    clearError: null,
-  },
-  mfa: {
-    status: "idle",
-    error: null,
-    enabled: false,
-    verifiedAt: null,
-    backupCodesRemaining: 0,
-    enrollStatus: "idle",
-    enrollError: null,
-    enrollment: null,
-    confirmStatus: "idle",
-    confirmError: null,
-    backupCodes: null,
-    regenerateStatus: "idle",
-    regenerateError: null,
-    disableStatus: "idle",
-    disableError: null,
-  },
-  betaAccess: {
-    requestStatus: "idle",
-    requestError: null,
-    redeemStatus: "idle",
-    redeemError: null,
-  },
-  apiTokens: {
-    items: [],
-    status: "idle",
-    error: null,
-    createStatus: "idle",
-    createError: null,
-    createdToken: null,
-    revokeStatus: {},
-    revokeError: {},
-  },
+// The original module path is a facade: the state types and initial state live in `settingsSliceState.ts`, the
+// thunks in `settingsThunks.ts`; every former export is re-exported here so no importer changes.
+export {
+  clearAgentMemoryThunk,
+  confirmMfaEnrollment,
+  createApiTokenThunk,
+  deleteAgentMemoryEntryThunk,
+  disableMfa,
+  fetchAgentMemory,
+  fetchApiTokens,
+  fetchMfaStatus,
+  fetchPreferences,
+  redeemInviteCodeThunk,
+  regenerateMfaBackupCodes,
+  requestBetaAccessThunk,
+  revokeApiTokenThunk,
+  savePreferences,
+  startMfaEnrollment,
 };
-
-export const fetchPreferences = createAsyncThunk<AgentPreferences, void, { rejectValue: string }>(
-  "settings/fetchPreferences",
-  async (_, { rejectWithValue }) => {
-    try {
-      return await getPreferences();
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to load preferences."));
-    }
-  },
-);
-
-/** Callers are responsible for sending the complete, merged object for every
- *  field they want preserved (design.md Decision 4) — this thunk is a thin
- *  passthrough to `putPreferences`. */
-export const savePreferences = createAsyncThunk<
-  AgentPreferences,
-  PutAgentPreferencesRequest,
-  { rejectValue: string }
->("settings/savePreferences", async (request, { rejectWithValue }) => {
-  try {
-    return await putPreferences(request);
-  } catch (err: unknown) {
-    return rejectWithValue(extractErrorMessage(err, "Failed to save preferences."));
-  }
-});
-
-export const fetchAgentMemory = createAsyncThunk<AgentMemoryEntry[], void, { rejectValue: string }>(
-  "settings/fetchAgentMemory",
-  async (_, { rejectWithValue }) => {
-    try {
-      return await listAgentMemory();
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to load agent memory."));
-    }
-  },
-);
-
-export const deleteAgentMemoryEntryThunk = createAsyncThunk<
-  string,
-  string,
-  { rejectValue: string }
->("settings/deleteAgentMemoryEntry", async (id, { rejectWithValue }) => {
-  try {
-    await deleteAgentMemoryEntryRequest(id);
-    return id;
-  } catch (err: unknown) {
-    return rejectWithValue(extractErrorMessage(err, "Failed to delete memory entry."));
-  }
-});
-
-export const clearAgentMemoryThunk = createAsyncThunk<void, void, { rejectValue: string }>(
-  "settings/clearAgentMemory",
-  async (_, { rejectWithValue }) => {
-    try {
-      await clearAgentMemoryRequest();
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to clear agent memory."));
-    }
-  },
-);
-
-// ── MFA "Security" section (HEL-702, design.md D7) ──────────────────────────
-
-export const fetchMfaStatus = createAsyncThunk<MfaStatusResponse, void, { rejectValue: string }>(
-  "settings/fetchMfaStatus",
-  async (_, { rejectWithValue }) => {
-    try {
-      return await mfaStatusRequest();
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to load MFA status."));
-    }
-  },
-);
-
-/** HEL-704: `POST /api/beta-access/request` — no payload, no success value; the endpoint's
- *  error status (503 unconfigured / 429 cooldown / 409 not-eligible) surfaces via
- *  `extractErrorMessage`, same as every other thunk in this slice. */
-export const requestBetaAccessThunk = createAsyncThunk<void, void, { rejectValue: string }>(
-  "settings/requestBetaAccess",
-  async (_, { rejectWithValue }) => {
-    try {
-      await requestBetaAccessRequest();
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to request Beta access."));
-    }
-  },
-);
-
-export const startMfaEnrollment = createAsyncThunk<
-  MfaEnrollResponse,
-  void,
-  { rejectValue: string }
->("settings/startMfaEnrollment", async (_, { rejectWithValue }) => {
-  try {
-    return await mfaEnrollRequest();
-  } catch (err: unknown) {
-    return rejectWithValue(extractErrorMessage(err, "Failed to start enrollment."));
-  }
-});
-
-export const confirmMfaEnrollment = createAsyncThunk<
-  MfaBackupCodesResponse,
-  string,
-  { rejectValue: string }
->("settings/confirmMfaEnrollment", async (code, { rejectWithValue }) => {
-  try {
-    return await mfaConfirmRequest(code);
-  } catch (err: unknown) {
-    return rejectWithValue(extractErrorMessage(err, "Invalid code. Please try again."));
-  }
-});
-
-export const regenerateMfaBackupCodes = createAsyncThunk<
-  MfaBackupCodesResponse,
-  string,
-  { rejectValue: string }
->("settings/regenerateMfaBackupCodes", async (code, { rejectWithValue }) => {
-  try {
-    return await mfaRegenerateRequest(code);
-  } catch (err: unknown) {
-    return rejectWithValue(extractErrorMessage(err, "Invalid code. Please try again."));
-  }
-});
-
-export const disableMfa = createAsyncThunk<void, string, { rejectValue: string }>(
-  "settings/disableMfa",
-  async (code, { rejectWithValue }) => {
-    try {
-      await mfaDisableRequest(code);
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Invalid code. Please try again."));
-    }
-  },
-);
-
-/** HEL-704: `POST /api/beta-access/redeem` — on success, dispatches `setAuth({ user })` with the
- *  endpoint's returned (now `tier: "beta"`) user so tier-gated UI unlocks immediately, without a
- *  re-login (settings-beta-access-ui spec). On failure (invalid/used/foreign code, or a non-free
- *  caller), the auth slice is left untouched and the inline error is shown instead. */
-export const redeemInviteCodeThunk = createAsyncThunk<User, string, { rejectValue: string }>(
-  "settings/redeemInviteCode",
-  async (code, { dispatch, rejectWithValue }) => {
-    try {
-      const startEpoch = getSessionEpoch();
-      const user = await redeemInviteCodeRequest(code);
-      // HEL-1634: a redeem that lands after a sign-out must not replace the NEXT user's identity.
-      dispatchIfSameSession(dispatch, startEpoch, setAuth({ user }));
-      return user;
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Invalid or already-used invite code"));
-    }
-  },
-);
-
-export const fetchApiTokens = createAsyncThunk<ApiTokenResponse[], void, { rejectValue: string }>(
-  "settings/fetchApiTokens",
-  async (_, { rejectWithValue }) => {
-    try {
-      return await listApiTokens();
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to load personal access tokens."));
-    }
-  },
-);
-
-/** Takes the token's name and creates it (design.md non-goals: no expiration/
- *  scoping UI, so this thunk never sends `expiresInDays`/`scopedPipelineIds`). */
-export const createApiTokenThunk = createAsyncThunk<
-  CreateApiTokenResponse,
-  string,
-  { rejectValue: string }
->("settings/createApiToken", async (name, { rejectWithValue }) => {
-  try {
-    return await createApiTokenRequest({ name });
-  } catch (err: unknown) {
-    return rejectWithValue(extractErrorMessage(err, "Failed to create token."));
-  }
-});
-
-export const revokeApiTokenThunk = createAsyncThunk<string, string, { rejectValue: string }>(
-  "settings/revokeApiToken",
-  async (id, { rejectWithValue }) => {
-    try {
-      await revokeApiTokenRequest(id);
-      return id;
-    } catch (err: unknown) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to revoke token."));
-    }
-  },
-);
 
 const settingsSlice = createSlice({
   name: "settings",

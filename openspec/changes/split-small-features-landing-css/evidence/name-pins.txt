@@ -1,0 +1,29 @@
+# Name-pin search at base 275e6a7b7 (D7). Command: git grep -n -F <name> over frontend scripts e2e .github package.json .husky DESIGN.md CONTRIBUTING.md MISTAKES.md docs
+# (excluding openspec/changes/archive, docs/superpowers, lockfile, this change dir).
+
+settingsSlice.ts (kept as facade, path unchanged)
+  - importers (unchanged, import "../state/settingsSlice"): ApiTokensSection.tsx, MfaSecuritySection.tsx, toastListeners.ts, toastListeners.test.ts, settingsSlice.test.ts -> unchanged.
+  - comments naming the file without a line number (connectorsSlice.ts, shareTokensSlice.ts, apiToken.ts, preferences.ts, features/settings/README.md) -> stay.
+  - no guard, allowlist, script or doc keys on the file by path.
+
+HomePage.css (kept as import-only entry)
+  - frontend/src/features/home/ui/HomePage.tsx:5 import "./HomePage.css" -> unchanged.
+  - R1 reader: features/home/ui/HomePage.css.test.ts:14 (fs.readFileSync of the entry; the file already imports readCssWithImports) -> repoint.
+  - R1 reader: features/home/ui/TimelineMark.nudge.test.tsx:38 (readFileSync of the entry) -> repoint.
+  - R1 reader: features/dashboards/ui/DashboardChipRow.css.test.ts:73 is a call into body(...), whose helper ALREADY reads through readCssWithImports at base -> red proof only.
+  - R3 label only: e2e/support/hel1735-feature-hover.ts:55 `rule:` label string -> unchanged.
+  - comment in DashboardChipRow.css:59 names the file without line -> stays.
+  - R2 walks (pick parts up automatically): featureHoverGating.css.test.ts, theme/*Guard.css.test.ts, tokenAuditSweep, scripts/check-tokens.mjs.
+
+landing.css (kept as import-only entry)
+  - frontend/src/landing/landing.ts:5 import "./landing.css" -> unchanged.
+  - R1 reader: landing/landingFonts.css.test.ts:4 (readFileSync of the entry) -> repoint.
+  - theme/reducedMotionScopeGuard.css.test.ts:18 excludes the landing directory by dirname; parts stay in that directory -> still excluded.
+  - scripts/check-landing-build.mjs reads frontend/src/landing/planNumbers.ts only; not a stylesheet reader.
+
+Test files (9): no hit for AskPanel.test, assistantConversationsSlice.test, authSlice.test, OnboardingChecklist.test, patchSetsSlice.test, PatchSetReviewPage.test by name anywhere.
+  - ActiveConversationPanel.test.tsx: comment-only mention in MessageComposer.test.tsx:3 -> stays.
+  - CommandPalette.test.tsx: comment-only mentions in e2e/hel516-palette-quick-create.spec.ts:273, e2e/hel519-recent-navigation.spec.ts:200, useResourceIndexing.ts:61, StepPalette.test.tsx:26 -> stay (no line numbers).
+  - settingsSlice.test.ts: no external reference.
+
+PipelineDetailPage parts: no new file is created by D5 unless a part exceeds 400 after the fix (see pdp-isolation-allowed-diffs.txt).

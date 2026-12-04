@@ -1,0 +1,13 @@
+   461 frontend/src/features/ask/ui/AskPanel.test.tsx
+   689 frontend/src/features/assistant/state/assistantConversationsSlice.test.ts
+   714 frontend/src/features/assistant/ui/ActiveConversationPanel.test.tsx
+   548 frontend/src/features/auth/state/authSlice.test.ts
+   690 frontend/src/features/commandPalette/ui/CommandPalette.test.tsx
+   962 frontend/src/features/home/ui/HomePage.css
+   472 frontend/src/features/onboarding/ui/OnboardingChecklist.test.tsx
+   422 frontend/src/features/patchSets/state/patchSetsSlice.test.ts
+   658 frontend/src/features/patchSets/ui/PatchSetReviewPage.test.tsx
+   685 frontend/src/features/settings/state/settingsSlice.test.ts
+   649 frontend/src/features/settings/state/settingsSlice.ts
+   615 frontend/src/landing/landing.css
+  7565 total

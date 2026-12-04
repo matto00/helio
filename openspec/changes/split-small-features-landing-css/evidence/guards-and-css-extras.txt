@@ -1,0 +1,11 @@
+# Task 5.1: new test/ folders and walking guards
+New folders: features/{ask,assistant,auth,commandPalette,onboarding,patchSets,settings}/test/ (features/home/test untouched).
+Guards that walk the tree (git grep readdirSync): sessionResetGuard (skips directories named test), modalDialogRegistry.guard, failClosedRoleGuard, motionPrimitiveLiterals, controlFitnessDriftGuard,
+crossFilterTrigger.sourceScan, outputControlEligibilityDriftGuard, patchSetTargetKinds.guard, stepNarrowing.upsertSource, canonicalFieldTypesDriftGuard, chartTypes.guard, referenceMarks.guard, focusRingTokenGuardCssFixtures.
+Evidence of tolerance: the full frontend jest run at head (1094 suites, 11350 tests) is green with the new folders present, so every one of those guards ran against them. Helpers contain no describe/it/test/hook and match no testMatch (jest --listTests lists none).
+NETWORK_ALLOWLIST (test/networkGuard.ts:33): none of the 9 originals appears in it (grep for the feature stems found no entry); no edit needed.
+
+# D3 extras
+Blank-line delta of concatenated parts vs base (Prettier strips the blank separator ending a part): HomePage.css base 962 lines -> 336+285+339 = 960 (2 blank lines); landing.css base 615 -> 384+230 = 614 (1 blank line). Nothing else differs (diff of non-blank lines empty).
+Parser parity red: the import-only entry read by itself yields no rules (css-r1-red-before-repoint.txt: keyframes frames 0, font families 0, HomePage.css.test suite red); readCssWithImports over entry+parts yields base's rules (same tests green). A scratch "imports then a rule" entry was not constructed.
+R2 red (css-r2-red.txt): a rule planted in the MOVED part HomePage.cards.css fails elevationTokenGuard, motionTokenGuard, focusRingTokenGuard, featureHoverGating and check-tokens; reducedMotionScopeGuard/tokenAuditSweep/accentTextClosureGuard/themeParityGuard stay green on that planted rule (it does not violate their rules). Reverted, cmp restored.

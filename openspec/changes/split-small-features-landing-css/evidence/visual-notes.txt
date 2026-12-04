@@ -1,0 +1,8 @@
+# D6g visual spot-check (scratch Playwright script shots2.mjs, not the shared MCP browser; lane DB helio_hel1969; dev 7401 / backend 10308, backend started keyless via e2e-backend.sh lane-start).
+Base: 275e6a7b7's frontend/src checked out in the lane worktree (git checkout 275e6a7b7 -- frontend/src), shots captured, then `git checkout HEAD -- frontend/src`; afterwards `git status --porcelain` was EMPTY (worktree == HEAD).
+Head: same user accounts and data (users hel1969-visual-seeded/fresh, seeded once), fixed clock (2026-12-04T12:00Z), UTC, reduced motion. Light and dark, 1280x800 and 390x844. 32 PNGs per run:
+  landing (viewport + full page), home for a seeded user and for a fresh user (onboarding checklist), settings, assistant (/chat), patch-set review (empty state), command palette (Ctrl+K on home).
+Not captured: the ask panel (free-tier user: the panel is tier-gated) and a populated patch-set review (needs a patch set in router state); the ask UI is covered by the e2e specs hel1746-ask-ui-*.
+Pixel compare base vs head (pxcmp.mjs): identical 20, differing 12 (all in home and palette: tiny regions, 33-1359 px, <=0.13% of the frame, bbox at the top of the page).
+Noise control: a second HEAD run compared against the first HEAD run gives the SAME 12 files differing with comparable magnitudes (33-940 px, max delta 155-210). So the base/head differences are run-to-run noise (a few animated/timed pixels at the top of home and in the palette's first row), not a change.
+Landing page (desktop+phone, light+dark, viewport and full page), settings, assistant, patch-set review: byte-identical PNGs.

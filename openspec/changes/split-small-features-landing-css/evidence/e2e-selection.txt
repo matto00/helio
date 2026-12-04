@@ -1,0 +1,64 @@
+# e2e selection (D6h) and results
+Selection (scratch greps, derivation): specs whose BODY references a touched screen/stylesheet selector (.home-*, tl-*, HomePage, landing, command palette, onboarding checklist, patch-set review, AskPanel, ActiveConversationPanel) or whose NAME names home/landing/palette/onboarding/patch-set/ask/assistant/settings/appearance, plus every spec importing an e2e/support module that does (forceFocusVisible, hel1585-document-never-scrolls, hel1665-home-phone-stability, hel1735-feature-hover, homeLoadProbe). A vocabulary-based selector matched all 225 specs (generic words), so it was replaced by this stricter list.
+Only HomePage.css and landing.css change runtime output; the other 10 files are test-only or a behaviour-identical facade.
+Selected 55 specs:
+focus-presence-guard.spec.ts
+hel1065-pin-toggle-css-fixes.spec.ts
+hel1085-form-field-renderers-keyboard.spec.ts
+hel1087-form-submit-path.spec.ts
+hel1088-compact-counter-chrome.spec.ts
+hel1090-form-panel-assembled-a11y-aria-live.spec.ts
+hel1095-optimistic-pending-writing-panel-a11y.spec.ts
+hel1169-network-vs-rejection-reconcile-a11y.spec.ts
+hel1562-landing-page.spec.ts
+hel1572-appearance-preferences-density-numerals.spec.ts
+hel1572-appearance-preferences-motion-tap-targets.spec.ts
+hel1572-appearance-preferences-type-style-no-flash.spec.ts
+hel1572-appearance-preferences-type-style-saves.spec.ts
+hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts
+hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts
+hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts
+hel1578-home-changed-dot.spec.ts
+hel1578-home-page.spec.ts
+hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts
+hel1583-home-375.spec.ts
+hel1584-motion-surfaces-surface-matrix.spec.ts
+hel1585-document-never-scrolls-guard-preconditions.spec.ts
+hel1585-document-never-scrolls-route-tour.spec.ts
+hel1615-panel-modal-appearance-save-modal-save.spec.ts
+hel1642-home-phone-timeline.spec.ts
+hel1665-home-phone-stability-dark-dashboards-first.spec.ts
+hel1665-home-phone-stability-dark-summary-first.spec.ts
+hel1665-home-phone-stability-light-dashboards-first.spec.ts
+hel1665-home-phone-stability-light-summary-first.spec.ts
+hel1678-home-large-font.spec.ts
+hel1735-feature-hover-desktop-hover.spec.ts
+hel1735-feature-hover-row-actions-reveal.spec.ts
+hel1735-feature-hover-touch-tap.spec.ts
+hel1746-ask-ui-dashboard-drawer.spec.ts
+hel1746-ask-ui-output-sheet-and-narrow.spec.ts
+hel1746-ask-ui-viewer-free-and-errors.spec.ts
+hel1749-home-opening-skeleton-lines.spec.ts
+hel1756-popover-viewport-fit-appearance-editor.spec.ts
+hel1757-web-fonts-local.spec.ts
+hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts
+hel1774-modal-scroll-pipeline-palettes.spec.ts
+hel1774-modal-scroll-shell.spec.ts
+hel1781-ask-shared-dashboard.spec.ts
+hel1782-viewer-shell.spec.ts
+hel1818-compact-counter-single-error.spec.ts
+hel1907-edit-source-settings.spec.ts
+hel503-palette-global-resource-search.spec.ts
+hel510-keyboard-shortcuts.spec.ts
+hel516-palette-quick-create.spec.ts
+hel519-recent-navigation.spec.ts
+hel520-focus-presence-guard.regression.spec.ts
+hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts
+hel665-message-composer.spec.ts
+hel666-single-assistant-entry.spec.ts
+state-surface-contrast-guard-overlays-chrome.spec.ts
+
+Run: backend keyless (scripts/e2e-backend.sh lane-start with ANTHROPIC_API_KEY empty), dev 7401, backend 10308, lane DB, Playwright --workers=2, 5 batches of 11 specs.
+Result: 371 tests: 370 passed, 1 failed in batch, 0 skipped, 0 flaky-retried.
+FAIL (not in the C11 list): hel1578-home-page.spec.ts :: a seeded user: one summary request, no per-pipeline request, a failed run under Needs attention, Retry posts one run -- Retry button in the Needs attention region not visible within 5 s (batch under load). Re-run alone: 3/3 passed.
+Treated as an unlisted load-sensitive failure: the built CSS is byte-identical to base, and the spec passes alone; not re-run at base.

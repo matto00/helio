@@ -11,7 +11,7 @@ import { readCssWithImports } from "../../../test/readCssWithImports";
 // HEL-1665 guard. jsdom lays nothing out, so the rendered-geometry proof is the `e2e/hel1665-home-phone-stability-*.spec.ts` parts (HEL-1778 split);
 // this pins the stylesheet shapes that proof depends on, so a revert fails here first (and fast).
 
-const css = fs.readFileSync(path.join(__dirname, "HomePage.css"), "utf-8");
+const css = readCssWithImports(path.join(__dirname, "HomePage.css"));
 /** The standalone top-level `.home-opening__ghost { ... }` rule (the first match of the name is the shared typography list). */
 const ghostRule = /\*\/\n\.home-opening__ghost\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
 const touch = findMediaBlock(css, "max-width: 768px), (pointer: coarse");

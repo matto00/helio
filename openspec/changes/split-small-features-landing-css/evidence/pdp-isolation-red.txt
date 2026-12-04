@@ -1,0 +1,139 @@
+# PipelineDetailPage isolation RED at base 275e6a7b7 (D5). Runs: scratch pdp-runs.cjs (argv-array child_process, exact-name alternation -t, selection verified EQUAL from --json).
+# Cause key: DLG = 'dialog.showModal is not a function' (stubDialogMethods leaked from main describe beforeAll); MAINSTATE = 'Unable to find role=button name Pipeline actions' / main beforeEach defaults (getPipelineById/analyze) leaked; classification of MAINSTATE confirmed by the green fix in task 2.
+
+## (i) each part alone: all 52 green (ran == listed, main test ahead of each re-opened describe)
+ALONE src/features/pipelines/ui/PipelineDetailPage.aiDraftCreate.test.tsx: green (ran 5/5)
+ALONE src/features/pipelines/ui/PipelineDetailPage.analyzeSuppression.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx: green (ran 4/4)
+ALONE src/features/pipelines/ui/PipelineDetailPage.closedDialogs.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.columnOrder.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.createPlacement.createdIdDelta.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.createPlacement.differentGaps.test.tsx: green (ran 2/2)
+ALONE src/features/pipelines/ui/PipelineDetailPage.createPlacement.immediateInsert.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.createPlacement.inFlightDuplicate.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.createPlacement.sameGap.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.createPlacement.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.creatingStep.test.tsx: green (ran 4/4)
+ALONE src/features/pipelines/ui/PipelineDetailPage.deepLink.test.tsx: green (ran 6/6)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftCreate.enableToggle.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftCreate.inlineError.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftCreate.saveDuringCreate.test.tsx: green (ran 4/4)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftCreate.test.tsx: green (ran 4/4)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftMode.afterSave.test.tsx: green (ran 2/2)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftMode.save.test.tsx: green (ran 7/7)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftMode.saveReload.test.tsx: green (ran 8/8)
+ALONE src/features/pipelines/ui/PipelineDetailPage.draftMode.test.tsx: green (ran 8/8)
+ALONE src/features/pipelines/ui/PipelineDetailPage.editSource.test.tsx: green (ran 9/9)
+ALONE src/features/pipelines/ui/PipelineDetailPage.insertAtPosition.test.tsx: green (ran 9/9)
+ALONE src/features/pipelines/ui/PipelineDetailPage.keystrokeRenders.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.layoutFlip.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx: green (ran 17/17)
+ALONE src/features/pipelines/ui/PipelineDetailPage.outputSwap.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx: green (ran 7/7)
+ALONE src/features/pipelines/ui/PipelineDetailPage.reorderGuard.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.rootReorder.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.runHistory.onDemand.test.tsx: green (ran 2/2)
+ALONE src/features/pipelines/ui/PipelineDetailPage.runHistory.test.tsx: green (ran 9/9)
+ALONE src/features/pipelines/ui/PipelineDetailPage.runLifecycle.test.tsx: green (ran 15/15)
+ALONE src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx: green (ran 6/6)
+ALONE src/features/pipelines/ui/PipelineDetailPage.shapeReparent.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.skeletonDom.test.tsx: green (ran 2/2)
+ALONE src/features/pipelines/ui/PipelineDetailPage.spine.header.test.tsx: green (ran 3/3)
+ALONE src/features/pipelines/ui/PipelineDetailPage.spine.lanesSources.test.tsx: green (ran 20/20)
+ALONE src/features/pipelines/ui/PipelineDetailPage.spine.test.tsx: green (ran 20/20)
+ALONE src/features/pipelines/ui/PipelineDetailPage.spineEditing.preview.test.tsx: green (ran 13/13)
+ALONE src/features/pipelines/ui/PipelineDetailPage.spineEditing.reorder.test.tsx: green (ran 12/12)
+ALONE src/features/pipelines/ui/PipelineDetailPage.spineEditing.test.tsx: green (ran 10/10)
+ALONE src/features/pipelines/ui/PipelineDetailPage.startFromShape.test.tsx: green (ran 5/5)
+ALONE src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx: green (ran 9/9)
+ALONE src/features/pipelines/ui/PipelineDetailPage.stepRemoval.test.tsx: green (ran 4/4)
+ALONE src/features/pipelines/ui/PipelineDetailPage.stepsError.test.tsx: green (ran 7/7)
+ALONE src/features/pipelines/ui/PipelineDetailPage.switch.lateFetch.test.tsx: green (ran 6/6)
+ALONE src/features/pipelines/ui/PipelineDetailPage.switch.removeRoot.test.tsx: green (ran 1/1)
+ALONE src/features/pipelines/ui/PipelineDetailPage.switch.test.tsx: green (ran 10/10)
+ALONE src/features/pipelines/ui/PipelineDetailPage.test.tsx: green (ran 12/12)
+ALONE src/features/pipelines/ui/PipelineDetailPage.toggleDuplicate.test.tsx: green (ran 9/9)
+ALONE src/features/pipelines/ui/PipelineDetailPage.truncation.test.tsx: green (ran 13/13)
+
+## (ii) each top-level describe alone (exact selection EQUAL for every run; only RED ones listed, green count follows)
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx :: PipelineDetailPage Cancel confirmation: selection EQUAL RED 2
+   FAIL PipelineDetailPage Cancel confirmation navigates to /pipelines when user confirms inline discard prompt
+   FAIL PipelineDetailPage Cancel confirmation stays on page when user dismisses inline discard prompt
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx :: PipelineDetailPage select step config round-trip: selection EQUAL RED 1
+   FAIL PipelineDetailPage select step config round-trip restores previously selected fields when a persisted select step is expanded
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage — Share menu item (HEL-719): selection EQUAL RED 1
+   FAIL PipelineDetailPage — Share menu item (HEL-719) opens the share dialog when activated
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage — pinned footer actions + header actions menu: selection EQUAL RED 3
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu Dry run and Run pipeline are plain, always-visible buttons — not inside any menu
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu Run history is reachable only through the Runs tab — not a button, and not an actions menu item
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu does not offer a 'Preview' action -- PipelinePreviewModal was deleted
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx :: PipelineDetailPage dirty-state detection: selection EQUAL RED 2
+   FAIL PipelineDetailPage dirty-state detection Save and Cancel appear when output name is edited to differ from loaded name
+   FAIL PipelineDetailPage dirty-state detection Save and Cancel disappear when name is restored to original
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx :: PipelineDetailPage rename step config: selection EQUAL RED 4
+   FAIL PipelineDetailPage rename step config rename step card shows field rows from the analyze inputSchema
+   FAIL PipelineDetailPage rename step config hydrates text inputs from the persisted step config on reload
+   FAIL PipelineDetailPage rename step config text input change goes into the draft and is not PATCHed
+   FAIL PipelineDetailPage rename step config clearing a rename input removes the field key from the draft config
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx :: PipelineDetailPage beforeunload: selection EQUAL RED 1
+   FAIL PipelineDetailPage beforeunload sets returnValue on beforeunload event when form is dirty
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx :: PipelineDetailPage schedule bar (HEL-416): selection EQUAL RED 1
+   FAIL PipelineDetailPage schedule bar (HEL-416) activating 'Set schedule' opens the schedule dialog
+DESCRIBE src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx :: PipelineDetailPage step preview: selection EQUAL RED 5
+   FAIL PipelineDetailPage step preview opening a step's sheet fetches its preview and renders the table
+   FAIL PipelineDetailPage step preview shows loading state while preview request is in flight
+   FAIL PipelineDetailPage step preview renders error message when preview request fails
+   FAIL PipelineDetailPage step preview closing the sheet hides the preview table
+   FAIL PipelineDetailPage step preview toggling a step off and on with its preview open sends no preview request and no PATCH
+green describe runs: 74
+
+## (iii) reverse file order (0 failures; in-file order unchanged so not informative)
+REVERSE: 52 parts, 0 failed tests (jest reports 0 failed of 314)
+
+## (iii) within-file --randomize --seed=101
+RANDOM seed=101 src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx: RED 1
+   FAIL PipelineDetailPage select step config round-trip restores previously selected fields when a persisted select step is expanded
+RANDOM seed=101 src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx: RED 4
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu does not offer a 'Preview' action -- PipelinePreviewModal was deleted
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu Run history is reachable only through the Runs tab — not a button, and not an actions menu item
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu Dry run and Run pipeline are plain, always-visible buttons — not inside any menu
+   FAIL PipelineDetailPage — Share menu item (HEL-719) opens the share dialog when activated
+RANDOM seed=101 src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx: RED 5
+   FAIL PipelineDetailPage beforeunload sets returnValue on beforeunload event when form is dirty
+   FAIL PipelineDetailPage rename step config text input change goes into the draft and is not PATCHed
+   FAIL PipelineDetailPage rename step config clearing a rename input removes the field key from the draft config
+   FAIL PipelineDetailPage rename step config rename step card shows field rows from the analyze inputSchema
+   FAIL PipelineDetailPage rename step config hydrates text inputs from the persisted step config on reload
+RANDOM seed=101 src/features/pipelines/ui/PipelineDetailPage.stepPreview.test.tsx: RED 5
+   FAIL PipelineDetailPage step preview toggling a step off and on with its preview open sends no preview request and no PATCH
+   FAIL PipelineDetailPage step preview renders error message when preview request fails
+   FAIL PipelineDetailPage step preview opening a step's sheet fetches its preview and renders the table
+   FAIL PipelineDetailPage step preview shows loading state while preview request is in flight
+   FAIL PipelineDetailPage step preview closing the sheet hides the preview table
+RANDOM seed=101: 52 parts, 15 failed tests (jest reports 15 failed of 314)
+
+## (iii) within-file --randomize --seed=202
+RANDOM seed=202 src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx: RED 6
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu Dry run and Run pipeline are plain, always-visible buttons — not inside any menu
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu Run history is reachable only through the Runs tab — not a button, and not an actions menu item
+   FAIL PipelineDetailPage — pinned footer actions + header actions menu does not offer a 'Preview' action -- PipelinePreviewModal was deleted
+   FAIL PipelineDetailPage dirty-state detection Save and Cancel appear when output name is edited to differ from loaded name
+   FAIL PipelineDetailPage dirty-state detection Save and Cancel disappear when name is restored to original
+   FAIL PipelineDetailPage — Share menu item (HEL-719) opens the share dialog when activated
+RANDOM seed=202 src/features/pipelines/ui/PipelineDetailPage.scheduleBar.test.tsx: RED 1
+   FAIL PipelineDetailPage schedule bar (HEL-416) activating 'Set schedule' opens the schedule dialog
+RANDOM seed=202: 52 parts, 7 failed tests (jest reports 7 failed of 314)
+
+## (iii) within-file --randomize --seed=303
+RANDOM seed=303 src/features/pipelines/ui/PipelineDetailPage.cancelConfirmation.test.tsx: RED 2
+   FAIL PipelineDetailPage Cancel confirmation navigates to /pipelines when user confirms inline discard prompt
+   FAIL PipelineDetailPage Cancel confirmation stays on page when user dismisses inline discard prompt
+RANDOM seed=303 src/features/pipelines/ui/PipelineDetailPage.metaBar.test.tsx: RED 1
+   FAIL PipelineDetailPage — Share menu item (HEL-719) opens the share dialog when activated
+RANDOM seed=303 src/features/pipelines/ui/PipelineDetailPage.renameBeforeunload.test.tsx: RED 4
+   FAIL PipelineDetailPage rename step config rename step card shows field rows from the analyze inputSchema
+   FAIL PipelineDetailPage rename step config hydrates text inputs from the persisted step config on reload
+   FAIL PipelineDetailPage rename step config clearing a rename input removes the field key from the draft config
+   FAIL PipelineDetailPage rename step config text input change goes into the draft and is not PATCHed
+RANDOM seed=303: 52 parts, 7 failed tests (jest reports 7 failed of 314)
+

@@ -1,0 +1,19 @@
+FAIL src/features/home/ui/HomePage.css.test.ts
+FAIL src/landing/landingFonts.css.test.ts
+  ● landing type contract › sets every font-family from a theme token
+    expect(received).toBeGreaterThan(expected)
+    Expected: > 0
+    Received:   0
+    > 16 |     expect(families.length).toBeGreaterThan(0);
+      18 |       expect(family).toMatch(/^var\(--font-(heading|sans|mono)\)$/);
+FAIL src/features/home/ui/TimelineMark.nudge.test.tsx
+  ● MarkShape failed nudge (HEL-1584) › the keyframes keep the diamond's rotation in every frame and move by the nudge token only
+    expect(received).toBeGreaterThanOrEqual(expected)
+    Expected: >= 3
+    Received:    0
+    > 42 |     expect(frames.length).toBeGreaterThanOrEqual(3);
+      43 |     for (const frame of frames) expect(frame).toContain("rotate(45deg)");
+      44 |     expect(keyframes).toContain("var(--motion-nudge-distance)");
+      45 |     expect(keyframes).not.toMatch(/translateX\(-?[1-9]/);
+Test Suites: 3 failed, 3 total
+Tests:       2 failed, 5 passed, 7 total

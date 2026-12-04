@@ -1,0 +1,13 @@
+# R2 red: a planted rule appended to HomePage.cards.css (a MOVED part): box-shadow hex, transition all, animation, undefined var(--*), bare :hover, :focus-visible outline.
+elevationTokenGuard: Tests:       1 failed, 4 passed, 5 total
+motionTokenGuard: Tests:       1 failed, 4 passed, 5 total
+reducedMotionScopeGuard: Tests:       12 passed, 12 total
+focusRingTokenGuard: Tests:       1 failed, 18 passed, 19 total
+featureHoverGating: Tests:       1 failed, 4 passed, 5 total
+tokenAuditSweep: Tests:       56 passed, 56 total
+accentTextClosureGuard: Tests:       6 passed, 6 total
+themeParityGuard: Tests:       7 passed, 7 total
+check-tokens:
+
+1 unresolved var(--*) reference(s). An undefined custom property fails open at runtime (falls back silently) -- see openspec/changes/var-token-resolution-guard/design.md.
+restored

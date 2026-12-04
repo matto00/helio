@@ -156,6 +156,11 @@ describe("PipelineDetailPage rename step config", () => {
     warnings: [],
   };
 
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
   beforeEach(() => {
     fetchRunHistoryMock.mockResolvedValue([]);
     getPipelineByIdMock.mockResolvedValue(defaultPipeline);
@@ -284,6 +289,15 @@ describe("PipelineDetailPage rename step config", () => {
 // ── Task 4.8 — beforeunload registration and cleanup ─────────────────────────
 
 describe("PipelineDetailPage beforeunload", () => {
+  beforeAll(() => {
+    // jsdom doesn't implement HTMLDialogElement.showModal — stub it for the run-history modal and the step sheet.
+    stubDialogMethods();
+  });
+
+  beforeEach(() => {
+    analyzePipelineMock.mockResolvedValue(emptyAnalyzeResponse);
+  });
+
   beforeEach(() => {
     fetchRunHistoryMock.mockResolvedValue([]);
     getPipelineByIdMock.mockResolvedValue(defaultPipeline);

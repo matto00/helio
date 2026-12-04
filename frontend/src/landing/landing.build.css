@@ -1,0 +1,230 @@
+/* ---------- Center / build ---------- */
+.center {
+  padding-block: calc(var(--space-10) * 2) calc(var(--space-10) + var(--space-3));
+  max-width: 900px;
+}
+.center h2 {
+  font-weight: var(--weight-medium);
+  font-size: var(--landing-center-size);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.center p {
+  font-size: var(--text-lg);
+  color: var(--app-text-muted);
+  max-width: 34em;
+  margin-top: var(--space-6);
+}
+.build {
+  position: relative;
+  height: calc(6 * 100vh);
+}
+.build-pin {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + var(--landing-nav-height) + var(--space-2));
+  height: calc(100vh - var(--landing-nav-height) - var(--space-2));
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-10);
+  align-items: center;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.step {
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  border-left: 2px solid var(--app-border-subtle);
+  transition:
+    opacity var(--transition-slow),
+    border-color var(--transition-slow);
+}
+.build.is-live .step:not(.on) {
+  opacity: 0.42;
+}
+.build.is-live .step.on {
+  border-left-color: var(--app-text);
+}
+.call {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.call .arg {
+  color: var(--app-text-muted);
+  font-weight: var(--weight-regular);
+}
+.step h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  margin-top: var(--space-2);
+}
+.step .more {
+  color: var(--app-text-muted);
+  max-width: 26em;
+  overflow: hidden;
+  max-height: 8em;
+  margin-top: var(--space-1);
+  transition:
+    max-height var(--transition-slow),
+    margin-top var(--transition-slow);
+}
+.build.is-live .step:not(.on) .more {
+  max-height: 0;
+  margin-top: 0;
+}
+.ask {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+.frame2 {
+  position: relative;
+  border-radius: var(--app-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--app-border-subtle);
+  box-shadow: var(--app-shadow-soft);
+  background: var(--app-surface);
+}
+.veil {
+  position: absolute;
+  background: var(--landing-veil);
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  pointer-events: none;
+  border-radius: var(--app-radius-sm);
+}
+.veil.on {
+  opacity: 1;
+}
+
+/* The scroll-linked layouts collapse into a plain stacked page below the desktop breakpoint, and for anyone who
+   asked for reduced motion: no pinning, no animation, every example reachable from the pills. */
+@media (max-width: 1100px) {
+  .build {
+    height: auto;
+  }
+  .build-pin {
+    position: static;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  .build-pin .stage2 {
+    order: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    height: auto;
+  }
+  .reel-pin {
+    position: static;
+    height: auto;
+    padding-block: var(--space-7);
+  }
+  .stage {
+    width: 100%;
+    min-width: 0;
+  }
+  .build {
+    height: auto;
+  }
+  .build-pin {
+    position: static;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  .build-pin .stage2 {
+    order: -1;
+  }
+  .veil,
+  .step,
+  .step .more {
+    transition: none;
+  }
+}
+
+/* ---------- After ---------- */
+.after {
+  padding-block: calc(var(--space-10) * 2);
+  border-top: 1px solid var(--app-border-subtle);
+}
+.after h2 {
+  font-weight: var(--weight-semibold);
+  font-size: var(--landing-h2-size);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 16em;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-9);
+}
+.cols h3 {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+}
+.cols p {
+  color: var(--app-text-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-2);
+}
+@media (max-width: 768px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+}
+.closing {
+  padding-block: calc(var(--space-10) * 2 + var(--space-3)) calc(var(--space-10) * 2);
+  border-top: 1px solid var(--app-border-subtle);
+}
+.closing-line {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: var(--weight-medium);
+  font-size: var(--landing-closing-size);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.closing-sub {
+  color: var(--app-text-muted);
+  font-size: var(--text-lg);
+  margin: var(--space-5) 0 var(--space-7);
+}
+.foot {
+  border-top: 1px solid var(--app-border-subtle);
+  margin-inline: calc(var(--space-5) * -1);
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+.foot div {
+  max-width: var(--landing-max-width);
+  margin-inline: auto;
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  color: var(--app-text-muted);
+  font-size: var(--text-sm);
+}
+.foot nav {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-5);
+}
+.foot a {
+  text-decoration: none;
+}
