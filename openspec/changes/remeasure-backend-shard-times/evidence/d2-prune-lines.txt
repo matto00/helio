@@ -1,0 +1,21 @@
+== run 47510283000 job 145643726373
+2026-12-05T10:44:03.5592770Z   phases_ms: size_before=51ms link_resolve=733ms cas_list=22ms ac_scan=271ms delete=23ms size_after=47ms
+2026-12-05T10:44:03.5593106Z   seconds=1
+== run 47501717636 job 145755486642
+2026-12-05T09:07:42.5527551Z   phases_ms: size_before=61ms link_resolve=1044ms cas_list=28ms ac_scan=335ms delete=44ms size_after=57ms
+2026-12-05T09:07:42.5527983Z   seconds=2
+== run 47492690829 job 145588791708
+2026-12-05T07:17:21.5610454Z   phases_ms: size_before=66ms link_resolve=1390ms cas_list=23ms ac_scan=289ms delete=58ms size_after=66ms
+2026-12-05T07:17:21.5610815Z   seconds=2
+== run 47481072709 job 145551897102
+2026-12-05T05:01:15.2475404Z   phases_ms: size_before=50ms link_resolve=706ms cas_list=23ms ac_scan=252ms delete=23ms size_after=46ms
+2026-12-05T05:01:15.2476106Z   seconds=1
+== run 47475184120 job 145532821233
+2026-12-05T03:58:35.8394842Z   phases_ms: size_before=78ms link_resolve=1822ms cas_list=30ms ac_scan=409ms delete=52ms size_after=75ms
+2026-12-05T03:58:35.8395433Z   seconds=2
+== run 47471784709 job 145521822934
+﻿2026-12-05T03:21:21.1752500Z   phases_ms: size_before=80ms link_resolve=1845ms cas_list=30ms ac_scan=401ms delete=53ms size_after=74ms
+2026-12-05T03:21:21.1753031Z   seconds=3
+== run 47419051703 job 145342472480
+2026-12-04T20:37:21.7987979Z   phases_ms: size_before=70ms link_resolve=1374ms cas_list=24ms ac_scan=297ms delete=46ms size_after=63ms
+2026-12-04T20:37:21.7988334Z   seconds=2

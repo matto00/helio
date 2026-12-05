@@ -1,0 +1,24 @@
+ok   report exits 0
+ok   report deletes no CAS blob
+ok   report deletes no ac entry
+ok   report prints ac kept/dropped counts
+ok   prune exits 0
+ok   referenced CAS blobs kept, unreferenced removed
+ok   ac: entries whose every blob survives are kept (sha256-hex/size matched to sha256-hex-size)
+ok   ac: entries naming a pruned (or wrong-size) blob are dropped
+ok   proc untouched
+ok   output symlinks untouched and resolvable
+ok   prune log reports ac kept/dropped counts
+ok   non-CAS symlink does not abort prune
+ok   non-CAS symlink: referenced blobs kept, others pruned
+ok   CAS-named link outside v2/cas: prune exits 0
+ok   CAS-named link outside v2/cas does not keep the same-named blob
+ok   unreadable OUT_DIR subdirectory: prune exits non-zero
+ok   unreadable OUT_DIR subdirectory: nothing deleted
+ok   prune refuses when output references no CAS blob
+ok   refusal deletes nothing
+ok   prune refuses without a compile output dir
+ok   comma-decimal locale: prune exits 0
+FAIL comma-decimal locale: a lap across a second boundary reports 1000-4999 ms -- size_before lap 1796494613407 ms
+1 check(s) failed
+exit=1

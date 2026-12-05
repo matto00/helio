@@ -1,0 +1,87 @@
+HEL-1936 BEFORE plan: backend shard partition at HEAD 6240a6653 with the CURRENT test-suite-weights.tsv
+=====================================================================================================
+(Committed before the tsv is regenerated, per C12. The "same weights" before/after table is in regeneration.txt.)
+
+How the partition was read
+  Real build, not a mirror: for each shard i in 0..3, one `sbt -J-Xmx3g` (nice -n 19) call with HELIO_TEST_SHARD_INDEX=i
+  HELIO_TEST_SHARD_COUNT=4 HEL924_TEST_GROUP_COUNT=4 HEL924_TEST_GROUP_CONCURRENCY=2 (ci.yml env), and a session-only
+  `set Test / testGrouping := Def.uncached { val gs = (Test / testGrouping).value; gs.foreach(g => println("GROUP " +
+  g.name + " " + g.tests.map(_.name).sorted.mkString(" "))); gs }` followed by `Test / testGrouping`. TestShards.select
+  ran its exact-partition check in every run (all 4 exit 0).
+  Result: 4 legs x 4 groups; 1003 suites placed, 1003 distinct.
+
+Pricing (HEL-1758 wall-time model: a leg's 4 groups from groupWithinShard, LPT onto 2 slots, makespan; unknown suites at the
+median of all rows = 1.358 s), under the CURRENT tsv:
+  leg 0: suites=239 group sums=[230.0, 160.2, 159.2, 159.2] sum=708.7 makespan=389.2
+  leg 1: suites=253 group sums=[177.4, 177.4, 177.4, 176.4] sum=708.7 makespan=354.8
+  leg 2: suites=255 group sums=[177.2, 177.2, 177.2, 177.0] sum=708.7 makespan=354.5
+  leg 3: suites=256 group sums=[177.9, 177.9, 176.9, 176.9] sum=709.7 makespan=354.8
+  sum: longest 709.7 mean 708.9 longest/mean 1.001
+  makespan: heaviest 389.2 mean 363.3 heaviest/mean 1.071 (leg 0 carries one 230 s group)
+  (These are predictions from the current tsv's own numbers, which are the numbers the partition was packed with; they are
+   self-consistent by construction. Measured legs, supplementary: see measurement-summary.txt.)
+
+Missing and stale rows under the current tsv
+  The tsv has 949 rows; 1003 suites are discovered. 55 discovered suites have NO row (priced at the median), and 1 row
+  names a suite no longer in the tree. (The ticket counted 6 missing and 1 stale at HEL-1926 time; the waves since added
+  suites.)
+
+  Missing (55):
+    com.helio.api.SourceConfigEditRoutesSpec
+    com.helio.api.http.CuratedDecodeGuardSpec
+    com.helio.api.http.MalformedBodyNoEchoSpec
+    com.helio.api.http.TopLevelRejectionHandlerNoEchoSpec
+    com.helio.api.protocols.InferredSchemaSeamSpec
+    com.helio.api.protocols.PagingSeamSpec
+    com.helio.api.protocols.RowCapSeamSpec
+    com.helio.api.protocols.patchsets.PatchSetDataSourceNameOnlySpec
+    com.helio.api.protocols.sources.RestRateLimitConfigSpec
+    com.helio.api.routes.pipelines.PipelineRunRecordRoutesSpec
+    com.helio.api.routes.pipelines.PipelineRunStreamHeartbeatSpec
+    com.helio.api.routes.sources.ConnectorCompletionStaleSessionApiSpec
+    com.helio.domain.connectors.JsonValueScanSpec
+    com.helio.domain.connectors.LargeReadGateSpec
+    com.helio.domain.connectors.LargeReadHeapSpec
+    com.helio.domain.connectors.ReadOnlySqlGuardEscapeSpec
+    com.helio.domain.connectors.ReadOnlySqlGuardSessionModeSpec
+    com.helio.domain.connectors.RestPagingEarlyStopSpec
+    com.helio.domain.connectors.RestRateLimitRetrySpec
+    com.helio.domain.connectors.RestRetrySpec
+    com.helio.domain.connectors.SqlConnectionPoolBoundsSpec
+    com.helio.domain.connectors.SqlConnectionPoolResetSpec
+    com.helio.domain.connectors.SqlConnectionPoolSpec
+    com.helio.domain.connectors.SqlConnectorGuardSpec
+    com.helio.domain.connectors.SqlReadHeapSpec
+    com.helio.domain.connectors.SqlReadLimitSpec
+    com.helio.domain.connectors.SqlReadOnlyTxnSpec
+    com.helio.domain.connectors.SqlReadShapesSpec
+    com.helio.domain.connectors.SqlRowReaderSpec
+    com.helio.domain.engine.SourceReadLimitsSpec
+    com.helio.domain.engine.SqlReadLimitMessagesSpec
+    com.helio.domain.engine.SqlSourceReadLimitEngineSpec
+    com.helio.domain.engine.SqlSourceRowCapSpec
+    com.helio.domain.steps.FilterConfigWriteProblemSpec
+    com.helio.domain.steps.StepTypeContractSeamSpec
+    com.helio.services.patchsets.FilterConfigRestorePathsSpec
+    com.helio.services.patchsets.FilterConfigWriteSurfacesSpec
+    com.helio.services.pipelines.AutoRunDeadlineWakeLatencySpec
+    com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec
+    com.helio.services.pipelines.AutoRunWakeScopeSpec
+    com.helio.services.pipelines.FilterConfigProposalAnalyzeSpec
+    com.helio.services.pipelines.ProposalRestRateLimitCarryoverSpec
+    com.helio.services.pipelines.RestPagingEarlyStopRunSpec
+    com.helio.services.pipelines.RestPagingPreviewSpec
+    com.helio.services.pipelines.RestPagingWarningSpec
+    com.helio.services.pipelines.RestRateLimitPreviewSpec
+    com.helio.services.pipelines.RowCapRunSpec
+    com.helio.services.pipelines.draft.DraftDiffFilterSpec
+    com.helio.services.pipelines.draft.DraftFilterUndoSpec
+    com.helio.services.sources.RowCapCreateAndSampleSpec
+    com.helio.services.sources.RowCapReadPathsSpec
+    com.helio.services.sources.RowCapWritePathsSpec
+    com.helio.services.sources.SourceConfigEditReinferSpec
+    com.helio.services.sources.SourceConfigEditSpec
+    com.helio.services.sources.SqlSourcePoolingServiceSpec
+
+  Stale (1):
+    com.helio.services.insights.InsightRenderServiceSpec

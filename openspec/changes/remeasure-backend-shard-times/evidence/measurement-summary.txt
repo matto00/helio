@@ -1,0 +1,77 @@
+HEL-1936 measurement: backend "Compile and test" step time per shard against ci-sbt's in-step deadline
+======================================================================================================
+
+Sample (D1)
+  Every COMPLETED main `ci.yml` push run created after 0bccee9cf's own run (46797986177), listed at execution time
+  (2026-12-05): `gh run list --workflow ci.yml --branch main --event push --limit 100 --json ...`, runs before the
+  46797986177 entry in the list. 45 runs (46806264035 .. 47510283000, HEAD's own run 47510283000 included), all
+  `completed success`; 47501717636 (in progress at planning time) has completed and joined the sample.
+  Command: python3 openspec/changes/archive/2026-12-01-bound-backend-shard0-job-time/evidence/extract-backend-timings.py
+  <the 45 run ids, newest first> > evidence/main-timings.txt   (script unmodified; raw output is evidence/main-timings.txt)
+  Counting rule: one row per distinct execution, deduped by (run, job name, started_at, completed_at) as the script does;
+  a rerun attempt's re-executed leg is a separate execution and IS counted; a carried-over record is not.
+  183 distinct executions over 45 runs; 3 are attempt-2 re-executions (47268595666 b(0), 47073482806 b(1),
+  47023137883 b(0)), each after an attempt-1 leg failure at 393 / 460 / 415 s: test failures, not deadline stops.
+  Tables computed from the raw output by a scratch helper (summarize.py: parse the `backend (N)` rows; n/min/median
+  /p90 by linear interpolation/max of `test=`; worst `pre=` and `post=`); output is evidence/summary-tables.txt.
+
+Per shard, test step seconds (ALL distinct executions)
+  shard   n   min  median   p90   max  run of max     worst pre  worst post  max-p90
+    0    47   304     400   543.0  611  47475184120      51         31          68
+    1    46   278   397.0   495.0  622  47475184120      57         21         127
+    2    45   274     402   517.6  614  46806264035      53         22          96
+    3    45   277     424   504.6  607  47501717636     106         19         102
+  (worst pre of shard 3 includes the 45 s hang-diagnostics selftest step; 106 s was on run 47072036365)
+  Overall worst 622 s (run 47475184120, backend (1)); legs >= 630 s: 0; legs >= 660 s: 0.
+
+Per shard, ATTEMPT 1 only (rerun choice made visible)
+    0    45   304     409   550.0  611  47475184120      51         31          61
+    1    45   278     395   495.6  622  47475184120      57         21         126
+    2    45   274     402   517.6  614  46806264035      53         22          96
+    3    45   277     424   504.6  607  47501717636     106         19         102
+  Excluding the 3 re-executions changes shard 0 (median 409, p90 550) and nothing else; the worst case is 622 s either way.
+
+Most recent 10 runs (the current suite set): 47510283000 47501717636 47492690829 47481072709 47475184120 47471784709
+  47468339435 47419051703 47381969266 47378223696
+    0    10   358   393.5  580.4  611  47475184120
+    1    10   318   419.0  572.5  622  47475184120
+    2    10   330   444.5  538.2  540  47475184120
+    3    10   377   459.0  593.5  607  47501717636
+
+Slowest executions: 622 (47475184120 b1), 614 (46806264035 b2), 611 (47475184120 b0), 607 (47501717636 b3),
+  595 (46806264035 b0), 592 (47510283000 b3). The worst runs are slow on every leg at once (47475184120: 611/622/540/449):
+  runner speed, not only shard imbalance, drives the tail.
+
+Verdict (D3)
+  Threshold: "real headroom" = worst measured test step at least 90 s AND at least 12.5 % below the deadline.
+  At 660 s: worst 622 s leaves 38 s (5.8 %) -> NO real headroom; the known-flake entry cannot be removed on this evidence.
+  The stop condition (worst > 630 s) did not trigger (622 s).
+  At 720 s (D4): 720 - 622 = 98 s (13.6 %) -> meets the threshold, for MAIN runs only.
+  Supplementary PR-run sample (NOT merged into the main table; evidence/pr-pre-steps.txt, 8 completed PR runs,
+  33 executions): run 47475344955 backend (2) shows test=664 s but that was a DEADLINE STOP (log: "ci-sbt: deadline 660s
+  exceeded -- capturing diagnostics", thread dump), on a leg still running tests; its real duration is unknown (>= 660 s),
+  and it passed on rerun in 466 s. The worst COMPLETED PR leg is 645 s (run 47471959898 backend (3), success), then 603 s.
+  So a PR leg HAS been stopped by the 660 s deadline from load alone, and at 720 s the worst completed PR leg leaves
+  75 s (10.4 %), BELOW the 90 s / 12.5 % threshold. The threshold is met on main runs only; the PR-run tail is why the
+  known-flake entry stays and why a later re-measurement at 720 s is wanted.
+
+D2: shard-0 main-only prune and save (7 of 8 sampled main runs ran the step; 47468339435 skipped it on an exact
+compile-cache hit). Step durations from the job step list; the prune's own summary from the job log
+(evidence/d2-prune-lines.txt):
+  run          prune step  save compile output  prune seconds=  phases_ms (link_resolve dominant)
+  47510283000     1 s          5 s                 1            link_resolve=733
+  47501717636     2 s          6 s                 2            link_resolve=1044
+  47492690829     2 s          4 s                 2            link_resolve=1390
+  47481072709     1 s          6 s                 1            link_resolve=706
+  47475184120     3 s         11 s                 2            link_resolve=1822
+  47471784709     3 s          6 s                 3            link_resolve=1845
+  47419051703     3 s          3 s                 2            link_resolve=1374
+  "Save sbt dependency cache (main only)" was skipped in all 8 (cache hit). Prune is 1-3 s (was 128-182 s before
+  HEL-1926), saves 3-11 s: the ticket's expectation (a few seconds) holds. Worst shard-0 post-step in the sample: 31 s.
+
+D4 job-path arithmetic at --deadline 720 (bounds unchanged: step 13 min = 780 s, job 16 min = 960 s)
+  Deadline-stop path ~ deadline + 33 s (25 s capture budget + <1 s, up to 5 s TERM-to-KILL grace, 1 s sleep, 0.2 s
+  polling vs whole-second SECONDS) = 753 s < 780 s step bound (27 s spare).
+  Worst pre-step: main 106 s (shard 3, selftest included, run 47072036365); PR runs (8 runs, canary included; pre-steps
+  of backend legs 34-95 s, worst 95 s on shard 3, run 47508081317) -> the worst is the main 106 s. Worst post 31 s.
+  On a deadline stop:  106 + 753 + 31 = 890 s < 960 s.   On a step-bound stop: 106 + 780 + 31 = 917 s < 960 s.

@@ -25,9 +25,9 @@ ac="$cache/v2/ac"
 start=$SECONDS
 # HEL-1926: per-phase wall time (ms) in the summary, so the PR canary reports where the time goes on the real runner.
 phases=""
-lap_prev=${EPOCHREALTIME/./}
+lap_prev=${EPOCHREALTIME//[!0-9]/}
 lap() {
-  local now=${EPOCHREALTIME/./}
+  local now=${EPOCHREALTIME//[!0-9]/}
   phases="$phases $1=$(((now - lap_prev) / 1000))ms"
   lap_prev=$now
 }

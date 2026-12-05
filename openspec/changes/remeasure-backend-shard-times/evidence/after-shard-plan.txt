@@ -1,0 +1,14 @@
+HEL-1936 AFTER plan: backend shard partition at HEAD (a89d9f735 + regenerated weights and setup file)
+=====================================================================================================
+Read exactly as in before-shard-plan.txt (real build, one sbt call per shard, HEL924_TEST_GROUP_COUNT=4, concurrency 2,
+TestShards.select exact-partition check ran in every call, all 4 exit 0): 4 legs x 4 groups; 1003 suites placed, 1003 distinct.
+Priced with the regenerated backend/project/test-suite-weights.tsv (1003 rows; 0 missing, 0 stale rows):
+
+  leg 0: suites=242 group sums=[210.0, 167.4, 166.4, 166.4] sum=710.1 makespan=376.4
+  leg 1: suites=253 group sums=[177.3, 177.3, 177.3, 177.3] sum=709.1 makespan=354.6
+  leg 2: suites=254 group sums=[178.3, 177.3, 177.3, 177.3] sum=710.1 makespan=355.6
+  leg 3: suites=254 group sums=[178.0, 178.0, 177.0, 177.0] sum=710.1 makespan=355.1
+  sum: longest 710.1 mean 709.9 longest/mean 1.000
+  makespan: heaviest 376.4 mean 360.4 heaviest/mean 1.044
+
+The same-weights before/after comparison, the compile term and the 480 s budget check are in regeneration.txt.

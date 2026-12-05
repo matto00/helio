@@ -225,8 +225,8 @@ jobs:
     # leg and 128-182 s on main shard 0, and the hang-diagnostics selftest (45 s) sat on that same leg. The prune is now
     # one readlink pass and the selftest runs on the last leg, so the worst projected leg is ~766 s (selftest leg on main:
     # 48 pre + 47 selftest + 653 worst measured test step + 18 post) -- 900 s cannot leave 150 s there, 960 s leaves ~194 s.
-    # The extra minute is post-step room only: a hang is still stopped by ci-sbt's 660 s deadline (~690 s) and the
-    # 13 min step bound, and 16 min stays under 3x the typical 330-600 s leg.
+    # The extra minute is post-step room only: a hang is still stopped by ci-sbt's 720 s deadline (~753 s) and the
+    # 13 min step bound, and 16 min stays under 3x the typical 330-600 s leg. HEL-1936: see "Compile and test".
     timeout-minutes: 16
     strategy:
       fail-fast: false
@@ -326,15 +326,15 @@ jobs:
         run: time npm run selftest:ci-sbt
       - name: Compile and test
         # HEL-1339: sbt runs through scripts/ci-sbt.sh: `--server` (one foreground JVM, no sbtn -> background-server
-        # handoff, the suspect in two silent hangs) plus an in-step deadline (660 s; step bound 13 min) that captures
-        # a thread dump of the recorded sbt JVM, uploaded as an artifact, before failing. 660 + 25 capture + 5 grace
-        # < 780 s step bound. The 960 s job bound must cover pre-steps + 780 s + post-steps. HEL-1926, 13 main and 6 PR
+        # handoff, the suspect in two silent hangs) plus an in-step deadline (720 s; step bound 13 min) that captures
+        # a thread dump of the recorded sbt JVM, uploaded as an artifact, before failing. 720 + ~33 (25 capture + 5 grace
+        # + 3) = ~753 < 780 s step bound. The 960 s job bound must cover pre-steps + 780 s + post-steps. HEL-1926, 13 main and 6 PR
         # runs of 2026-12-01 (evidence/before-timings.txt in openspec/changes/bound-backend-shard0-job-time): pre-steps
         # (job start -> this step) 29-90 s on main, plus the 107-183 s prune canary on every PR leg before this change
         # (one readlink pass now: see ci-prune-sbt-cas.sh) and the 44-47 s selftest on one leg; post-steps 9-21 s,
-        # plus the main-only prune and saves on shard 0 (~10 + ~19 s once the prune is fast). Worst measured test
-        # step 653 s. Worst projected leg ~766 s of 960 s. A hang is normally stopped by the 660 s deadline (~690 s),
-        # far inside both bounds: 690 + ~100 pre + ~20 post stays under 960 s even on a PR leg.
+        # plus the main-only prune and saves on shard 0 (~10 + ~19 s once the prune is fast). HEL-1936: worst test step
+        # 622 s over 45 main runs (660 s left 38 s; 720 s leaves 98 s, main only); a PR leg was stopped by the deadline
+        # and another took 645 s. Job path on a deadline stop: 106 pre + ~753 + 31 post = ~890 s of 960 s (a step-bound stop: 106 + 780 + 31 = 917 s).
         timeout-minutes: 13
         # HEL-1018: one quoted command -- sbt 2's thin client joins unquoted args into a single
         # (unparseable) command; testFull never serves a cached result.
@@ -346,7 +346,7 @@ jobs:
         # this log -- keep it: it is the heap proof for the sbt JVM.
         run: |
           printf '%s\n' -Xmx3g > .jvmopts
-          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 660 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; compile; testFull"
+          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 720 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; compile; testFull"
         working-directory: backend
       # Deliberately NO continue-on-error: if the prune fails the entry must not be saved unpruned and silently regrow
       # (a red main job is the signal). The PR canary above is likewise a hard failure.
