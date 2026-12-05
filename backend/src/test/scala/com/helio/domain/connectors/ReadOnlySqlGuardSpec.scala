@@ -82,8 +82,11 @@ class ReadOnlySqlGuardSpec extends AnyWordSpec with Matchers with ReadOnlySqlGua
       ReadOnlySqlGuard.check("ANALYZE t", Pg) shouldBe Left(keywordMessage("ANALYZE"))
       ReadOnlySqlGuard.check("ANALYZE SELECT 1", Pg) shouldBe Left(keywordMessage("ANALYZE"))
     }
-    "[mysql] keeps CHECK TABLE, CHECKSUM TABLE and CALL accepted" in {
-      for (q <- Seq("CHECK TABLE t", "CHECKSUM TABLE t", "CALL p()")) ReadOnlySqlGuard.check(q, Mysql) shouldBe Right(())
+    "[mysql] keeps CHECK TABLE and CHECKSUM TABLE accepted" in {
+      for (q <- Seq("CHECK TABLE t", "CHECKSUM TABLE t")) ReadOnlySqlGuard.check(q, Mysql) shouldBe Right(())
+    }
+    "[mysql] refuses CALL (HEL-1943: a procedure with its own transaction control writes past the read-only txn)" in {
+      ReadOnlySqlGuard.check("CALL p()", Mysql) shouldBe Left(keywordMessage("CALL"))
     }
     for (d <- Seq(Pg, Mysql))
       s"[$d] keeps SHOW, EXPLAIN, VALUES, TABLE and WITH accepted" in {

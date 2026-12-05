@@ -1,0 +1,23 @@
+RED RUN (C12), unchanged main code (no implementation edit), HEL-1943
+command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.ReadOnlySqlGuardCallSpec com.helio.domain.connectors.ReadOnlySqlGuardSpec"
+exit: 1
+Tests: succeeded 208, failed 53, canceled 0, ignored 0, pending 0
+*** 53 TESTS FAILED ***
+
+Failing (all the intended CALL-refusal cases):
+ReadOnlySqlGuardSpec
+- [mysql] refuses CALL (flipped from "keeps ... CALL accepted")
+ReadOnlySqlGuardCallSpec
+- [mysql] and [oracle] (unknown dialect), each of 12 shapes, via check AND checkSentText(identity rewrite):
+  CALL p() | call p(1) | /* x */ CALL p() | ( CALL p() ) | {call p()} | { CALL p() } | {{call p()}} | {? = call f()} |
+  {?=call f()} | "-- c\n CALL p()" | "# c\n CALL p()" | CALL p();            (48 tests)
+- checkSentText refuses a brace-free input rewritten by the driver to CALL p()
+- checkSentText refuses the escape form with identity rewrite
+- SqlConnectionProbe [mysql] CALL p()  -> got Left("SQL connection failed"), expected the CALL message (it connected)
+- SqlConnectionProbe [mysql] {call p()} -> same
+
+Passing on main (as designed):
+- lexer test: {, ? and = lex as single Punct tokens (design D2 verified, not assumed)
+- mysql accepts `call` backtick column, 'call p()' literal, call_count; postgresql accepts CALL p()
+- probe-mapping test (task 1.6): SqlQueryRefusedException from SqlReadOnlyTxn.begin -> Left(ReadOnlyNotEnforcedMessage);
+  its red is the mutation in task 3.2

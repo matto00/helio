@@ -100,14 +100,14 @@ Per-keyword classification of the list (only forms that were BOTH accepted by th
   LOCK, UNLOCK, FLUSH, KILL, SHUTDOWN, INSTALL, UNINSTALL, CHECKPOINT, PURGE; mysql ANALYZE/OPTIMIZE/REPAIR return rows
   but write statistics/tables, so they are writes — EXCEPT MariaDB `ANALYZE [FORMAT = <w>] [(...] SELECT|WITH|VALUES`
   (a read; D1/D3/INTO still apply, so `ANALYZE SELECT 1 INTO @v` rejects). `ANALYZE [LOCAL|NO_WRITE_TO_BINLOG] TABLE`
-  stays rejected. mysql `CHECK`/`CHECKSUM TABLE` stay accepted (accepted+executable before; like CALL).
+  stays rejected. mysql `CHECK`/`CHECKSUM TABLE` stay accepted (accepted+executable before; like CALL). (**Corrected (HEL-1943): the read-only transaction does NOT stop a mysql/MariaDB procedure that does its own transaction control (COMMIT; START TRANSACTION READ WRITE; ...); mysql and unknown-dialect CALL is now refused by the guard (owner ruling 2026-12-05).**)
 - Need session state a fresh per-query connection never has, so never executable alone: EXECUTE, DEALLOCATE, FETCH,
   MOVE, CLOSE, HANDLER, RELEASE.
 - Produce no result set: mysql Connector/J refuses before sending; pgjdbc EXECUTES then throws "No results" (autocommit
   commits, which is why REASSIGN is in the write class; pg ABORT/END are unlisted and harmless): SET, RESET, PREPARE, BEGIN, START, COMMIT, ROLLBACK,
   SAVEPOINT, DECLARE, DISCARD, LISTEN, NOTIFY, UNLISTEN, USE, SIGNAL, RESIGNAL, pg ANALYZE.
 - NOT listed — CALL (skeptic CR2): mysql CALL is MAY_PRODUCE_RESULT_SET and runs today; pg ≥11 CALL with INOUT returns
-  a row. A read-only procedure is as read-only as `SELECT f()`, so CALL joins the functions-in-SELECT non-goal.
+  a row. A read-only procedure is as read-only as `SELECT f()`, so CALL joins the functions-in-SELECT non-goal. **Corrected (HEL-1943): the read-only transaction does NOT stop a mysql/MariaDB procedure that does its own transaction control (COMMIT; START TRANSACTION READ WRITE; ...); mysql and unknown-dialect CALL is now refused by the guard (owner ruling 2026-12-05).**
 - Deliberate known rejection via INTO: mysql `SELECT ... INTO @v` (executed before, but sets a variable and is not a
   row read), `SELECT ... INTO` (pg creates a table), `INTO OUTFILE/DUMPFILE`, `MERGE INTO` incl. pg17 MERGE in a CTE.
 
@@ -134,7 +134,7 @@ future JDBC dialect connector reuses it unchanged. Not added to the `ConnectorDr
 - [A read-only form is newly rejected] → denylist, leading-only, and a corpus asserting old-accepts ∧ new-accepts per
   dialect (CTEs, literals with `;`/keywords, quoted identifiers, trailing `;`, comments, SHOW/EXPLAIN/VALUES/TABLE).
 - [Lexer bug masks real code] → per-dialect evasion corpus; a mutation per rule must turn a named test red.
-- [Side-effecting functions in SELECT, CALL] → server read-only txn (D6) refuses writes; file/remote-exec: roles.
+- [Side-effecting functions in SELECT, CALL] → server read-only txn (D6) refuses writes; file/remote-exec: roles. **Corrected (HEL-1943): the read-only transaction does NOT stop a mysql/MariaDB procedure that does its own transaction control (COMMIT; START TRANSACTION READ WRITE; ...); mysql and unknown-dialect CALL is now refused by the guard (owner ruling 2026-12-05).**
 
 ## Migration Plan
 
@@ -144,6 +144,6 @@ No migration, no API change; rollback = revert.
 - Self-approved: scope restatement (ticket.md); helio-mcp description text only. T1 stacked statements rejected (ticket-mandated, always fail at executeQuery; proven on old code).
 - Self-approved: T2 avoided by design (leading-only denylist; INTO exempt in exactly the enumerated ColLabel
   positions (a)-(c)) — the exemption set is grammar-derived, so no previously-accepted read-only query is rejected.
-- Self-approved: CALL left accepted (keeps the compat AC; functions non-goal); D2a option (b) for escape modes.
+- Self-approved: CALL left accepted (keeps the compat AC; functions non-goal); D2a option (b) for escape modes. **Corrected (HEL-1943): the read-only transaction does NOT stop a mysql/MariaDB procedure that does its own transaction control (COMMIT; START TRANSACTION READ WRITE; ...); mysql and unknown-dialect CALL is now refused by the guard (owner ruling 2026-12-05).**
 - OWNER-APPROVED back-compat DEVIATION (2026-12-01): mysql/unknown-dialect `/*!`/`/*M!` queries newly rejected (pg
   keeps `/*!` as a comment, per the escalation's mysql framing). State both in the PR.
