@@ -1,0 +1,20 @@
+HEL-1984 sbt testFull, exact-partition shards (HELIO_TEST_SHARD_COUNT=6, index 0..5), lane DB helio_hel1984, sbt -J-Xmx3g, nice 19, serial test groups.
+before = af2a9bbea sources in this worktree (before any split file existed); after = this branch head. Per-shard lines: test-shards-before.txt / test-shards-after.txt.
+
+shard 0 before: Suites: completed 144, aborted 0 / Tests: succeeded 1337, failed 0, canceled 0, ignored 0, pending 0
+shard 0 after: Suites: completed 144, aborted 0 / Tests: succeeded 1337, failed 0, canceled 0, ignored 0, pending 0
+shard 1 before: Suites: completed 166, aborted 0 / Tests: succeeded 1852, failed 0, canceled 4, ignored 0, pending 0
+shard 1 after: Suites: completed 166, aborted 0 / Tests: succeeded 1852, failed 0, canceled 4, ignored 0, pending 0
+shard 2 before: Suites: completed 170, aborted 0 / Tests: succeeded 2271, failed 0, canceled 0, ignored 0, pending 0
+shard 2 after: Suites: completed 170, aborted 0 / Tests: succeeded 2271, failed 0, canceled 0, ignored 0, pending 0
+shard 3 before: Suites: completed 170, aborted 0 / Tests: succeeded 2595, failed 0, canceled 0, ignored 0, pending 0
+shard 3 after: Suites: completed 170, aborted 0 / Tests: succeeded 2595, failed 0, canceled 0, ignored 0, pending 0
+shard 4 before: Suites: completed 170, aborted 0 / Tests: succeeded 1829, failed 0, canceled 0, ignored 0, pending 0
+shard 4 after: Suites: completed 170, aborted 0 / Tests: succeeded 1829, failed 0, canceled 0, ignored 0, pending 0
+shard 5 before: Suites: completed 170, aborted 0 / Tests: succeeded 1869, failed 0, canceled 1, ignored 0, pending 0
+shard 5 after: Suites: completed 170, aborted 0 / Tests: succeeded 1869, failed 0, canceled 1, ignored 0, pending 0
+
+JUnit totals before: suites=990 tests=11758 {'passed': 11758}
+JUnit totals after: suites=990 tests=11758 {'passed': 11758}
+sorted (suite :: test :: outcome) lists: byte-identical (tests-before-outcomes.txt vs tests-after-outcomes.txt), 11758 lines each
+backend/src/test and backend/project diff vs af2a9bbea: 0 lines (empty)

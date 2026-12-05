@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""HEL-1984 D2 bytecode comparison.
+
+usage: bytecode_compare.py <base classes dir> <after classes dir>
+Per original class group (the class, its companion `X$`, nested/anonymous classes, and the new traits):
+  A. multiset of external references (Method/InterfaceMethod/Field/class/String/InvokeDynamic/numeric constants), with every
+     group-owned owner name normalised to SELF and intra-group refs dropped; difference = listed residual
+  B. `<init>` putfield order (constructor field initialisation sequence) and `$init$` setter order for trait vals
+  C. ExecutionContext resolution per Future call site: for every invoke whose descriptor takes a scala.concurrent.ExecutionContext,
+     the instruction that pushes that argument, per method (names normalised), compared base vs after
+  D. zero added LoggerFactory.getLogger call sites
+Every other class of the five packages must have byte-identical `javap -c -p` output.
+"""
+import collections
+import os
+import re
+import subprocess
+import sys
+
+PK = "com/helio/"
+LAM = {}
+GROUPS = [
+    ("domain/engine", "InProcessPipelineEngine", ["EngineTreeWalkOps", "EngineSourceLoadOps", "EngineFileParseOps"]),
+    ("services/pipelines", "PipelineProposalService", ["ProposalDryRunOps", "ProposalStructureOps", "ProposalResolveOps", "ProposalCreateOps"]),
+    ("services/pipelines", "PipelineRunExecutor", ["RunExecutorSuccessOps"]),
+    ("services/pipelines", "PipelineService", ["PipelineServiceLaneChecks"]),
+    ("services/pipelines", "PipelineRunSucceededWrites", ["RunSucceededWritesChain"]),
+    ("services/workspace", "WorkspaceContextService", ["WorkspaceContextPipelineOps", "WorkspaceContextEntryOps"]),
+    ("services/workspace", "WorkspaceContextComputations", ["WorkspaceContextJoinHints"]),
+    ("services/proposals", "DashboardAuthoringService", ["AuthoringStreamingOps"]),
+    ("services/insights", "InsightRenderService", []),
+]
+REF = re.compile(r"//\s*(Method|InterfaceMethod|Field|class|String|InvokeDynamic|long|double|float|int)\s+(.*)$")
+EC_DESC = "Lscala/concurrent/ExecutionContext;"
+
+
+def javap(root, rel_class):
+    p = os.path.join(root, PK, rel_class + ".class")
+    if not os.path.exists(p):
+        return ""
+    t = subprocess.run(["javap", "-c", "-p", p], capture_output=True, text=True, check=True).stdout
+    return "\n".join(l for l in t.split("\n") if not l.startswith("Compiled from"))
+
+
+def class_files(root, d, prefix, extra):
+    names = []
+    full = os.path.join(root, PK, d)
+    for f in sorted(os.listdir(full)):
+        if not f.endswith(".class"):
+            continue
+        n = f[:-6]
+        for p in [prefix] + extra:
+            if n == p or n.startswith(p + "$"):
+                names.append(n)
+                break
+    return names
+
+
+def norm_idx(s):
+    s = re.sub(r"\$anonfun\$([A-Za-z0-9_$]+?)\$\d+", r"$anonfun$\1$N", s)
+    s = re.sub(r"\$\d+(?=[$.:;(\s]|$)", "$N", s)
+    s = re.sub(r"#\d+", "#N", s)
+    return s
+
+
+def parse_methods(text):
+    """-> list of (method header, [instr lines])"""
+    methods = []
+    cur = None
+    for line in text.split("\n"):
+        if re.match(r"^  \S.*\);$", line) or re.match(r"^  static \{\};$", line):
+            cur = [line.strip(), []]
+            methods.append(cur)
+        elif cur is not None and re.match(r"^\s+\d+: ", line):
+            cur[1].append(line.strip())
+    return methods
+
+
+def mname(header):
+    m = re.search(r"([\w$<>]+)\(", header)
+    n = m.group(1) if m else header
+    # javap prints a constructor as `public pkg.Class(args)`: a qualified name with no return type before it
+    if re.match(r"^(public |private |protected )?[\w$]+(\.[\w$]+)+\(", header):
+        return "<init>"
+    return n
+
+
+def group_data(root, d, prefix, extra):
+    names = class_files(root, d, prefix, extra)
+    own = [PK + d + "/" + p for p in [prefix] + extra]
+    refs = collections.Counter()
+    lam = [0]
+    methods = collections.defaultdict(list)  # normalised name -> [lines]
+    for n in names:
+        txt = javap(root, d + "/" + n)
+        for h, ins in parse_methods(txt):
+            methods[norm_idx(mname(h))].append((n, ins))
+        for line in txt.split("\n"):
+            m = REF.search(line)
+            if not m:
+                continue
+            kind, sym = m.group(1), m.group(2).strip()
+            for o in sorted(own, key=len, reverse=True):
+                sym = sym.replace(o, "SELF")
+            sym = re.sub(r"(com/helio/[\w/]*?)(SELF)", r"\2", sym)
+            if kind in ("Method", "InterfaceMethod"):
+                kind = "M"
+            if sym.startswith("SELF"):
+                continue
+            if kind in ("M", "Field") and "." not in sym.split(":")[0]:
+                continue  # unqualified: own class member
+            if kind == "InvokeDynamic" and "lambdaDeserialize" in sym:
+                lam[0] += 1
+                continue
+            refs[(kind, norm_idx(sym))] += 1
+    refs[("lambdaDeserialize-bootstraps(listed)", "count")] += 0
+    LAM[(d, prefix, root)] = lam[0]
+    return names, refs, methods
+
+
+def putfields(methods, owner_names, init):
+    out = []
+    for n, ins in methods.get(init, []):
+        if init == "<init>":
+            for i in ins:
+                m = re.search(r"putfield\s+#\d+\s+// Field (\S+?):", i)
+                if m:
+                    out.append(m.group(1).split(".")[-1])
+        else:
+            pass
+    return out
+
+
+def init_seq(root, d, cls):
+    txt = javap(root, d + "/" + cls)
+    seq = []
+    for h, ins in parse_methods(txt):
+        if mname(h) == "<init>":
+            for i in ins:
+                m = re.search(r"putfield\s+#\d+\s+// Field (\S+?):", i)
+                if m:
+                    seq.append(m.group(1).split("$$")[-1])
+                m2 = re.search(r"invokestatic\s+#\d+\s+// (?:InterfaceMethod|Method) (\S+?)\.\$init\$:", i)
+                if m2:
+                    seq.append("$init$:" + m2.group(1).split("/")[-1])
+    return seq
+
+
+def trait_init_seq(root, d, cls):
+    txt = javap(root, d + "/" + cls)
+    seq = []
+    for h, ins in parse_methods(txt):
+        if mname(h) == "$init$":
+            for i in ins:
+                m = re.search(r"_setter_\$(\S+?):", i)
+                if m:
+                    seq.append(m.group(1).split("$$")[-1])
+    return seq
+
+
+def ec_sources(root, d, names):
+    """per normalised method name: ordered list of how the ExecutionContext argument is pushed."""
+    out = collections.defaultdict(list)
+    for n in names:
+        txt = javap(root, d + "/" + n)
+        for h, ins in parse_methods(txt):
+            for k, i in enumerate(ins):
+                m = re.search(r"invoke\w+\s+#\d+\s+// (?:Interface)?Method (\S+?):\((.*?)\)", i)
+                if not m:
+                    continue
+                desc = m.group(2)
+                if EC_DESC not in desc:
+                    continue
+                # args are pushed in order; the EC is the last of the pushed args only when it is the last param.
+                params = re.findall(r"\[*L[^;]+;|\[*[BCDFIJSZ]", desc)
+                if not params or params[-1] != EC_DESC:
+                    continue
+                prev = ins[k - 1] if k else ""
+                pm = re.search(r"(aload\S*|getfield\s+#\d+\s+// Field \S+|invoke\w+\s+#\d+\s+// (?:Interface)?Method \S+|checkcast.*)", prev)
+                src = pm.group(1) if pm else prev
+                src = re.sub(r"#\d+", "#N", src)
+                src = re.sub(r"aload\s+\d+|aload_\d", "aload", src)
+                gm = re.match(r"getfield\s+#N\s+// Field (\S+?):", src)
+                im = re.match(r"invoke\w+\s+#N\s+// (?:Interface)?Method (?:\S+\.)?([\w$]+):\(\)", src)
+                if gm:
+                    src = "member " + gm.group(1).split("$")[-1] + " (field read)"
+                elif im:
+                    src = "member " + im.group(1).split("$")[-1] + " (accessor/field read)"
+                src = src.replace("(field read)", "").replace("(accessor/field read)", "").strip()
+                src = norm_owner(src, d)
+                out[norm_idx(mname(h))].append(src + " -> " + norm_owner(m.group(1), d).split(".")[-1])
+    return out
+
+
+def norm_owner(s, d):
+    return s.replace("com/helio/", "")
+
+
+def main(base, after):
+    bad = 0
+    residual = 0
+    out = []
+    covered_after = set()
+    covered_base = set()
+    for d, prefix, traits in GROUPS:
+        bn, br, bm = group_data(base, d, prefix, [])
+        an, ar, am = group_data(after, d, prefix, traits)
+        covered_base.update((d, n) for n in bn)
+        covered_after.update((d, n) for n in an)
+        miss, extra = br - ar, ar - br
+        out.append("== %s/%s: base classes %d, after classes %d (traits: %s); external refs base %d after %d; only-base %d only-after %d"
+                   % (d, prefix, len(bn), len(an), ",".join(traits) or "none", sum(br.values()), sum(ar.values()), sum(miss.values()), sum(extra.values())))
+        for k, v in sorted(miss.items()):
+            out.append("   - %dx %s" % (v, k))
+        for k, v in sorted(extra.items()):
+            out.append("   + %dx %s" % (v, k))
+        # B. init order
+        bi = init_seq(base, d, prefix)
+        ai = init_seq(after, d, prefix)
+        out.append("   <init> putfield/$init$ order: base %d entries, after %d entries, identical-after-removing-new-$init$-calls=%s" %
+                   (len(bi), len(ai), [x for x in ai if not x.startswith("$init$:")] == [x for x in bi if not x.startswith("$init$:")]))
+        if [x for x in ai if not x.startswith("$init$:")] != [x for x in bi if not x.startswith("$init$:")]:
+            out.append("     base : %s" % bi)
+            out.append("     after: %s" % ai)
+            bad += 1
+        binit = [x for x in bi if x.startswith("$init$:")]
+        ainit = [x for x in ai if x.startswith("$init$:")]
+        if binit != ainit:
+            out.append("     $init$ calls base %s ; after %s" % (binit, ainit))
+        for t in [prefix] + traits:
+            pass
+        if prefix == "WorkspaceContextComputations":
+            bt = trait_init_seq(base, d, prefix)
+            at = trait_init_seq(after, d, "WorkspaceContextJoinHints") + trait_init_seq(after, d, prefix)
+            out.append("   trait $init$ field-setter order, base WorkspaceContextComputations.$init$ : %s" % bt)
+            out.append("   after JoinHints.$init$ then Computations.$init$ (linearisation order): %s" % at)
+            out.append("   same multiset of assigned fields: %s ; same literal values: see javap evidence" % (sorted(bt) == sorted(at)))
+            if sorted(bt) != sorted(at):
+                bad += 1
+        # C. EC per call site
+        be = ec_sources(base, d, bn)
+        ae = ec_sources(after, d, an)
+        diffs = [k for k in set(be) | set(ae) if sorted(be.get(k, [])) != sorted(ae.get(k, []))]
+        nsites = sum(len(v) for v in be.values())
+        out.append("   ExecutionContext call sites: base %d after %d; methods whose EC-source list differs: %d" % (nsites, sum(len(v) for v in ae.values()), len(diffs)))
+        for k in sorted(diffs):
+            out.append("     method %s: base %s | after %s" % (k, sorted(be.get(k, [])), sorted(ae.get(k, []))))
+        # D. getLogger
+        def count_gl(root, names):
+            c = 0
+            for n in names:
+                c += javap(root, d + "/" + n).count("LoggerFactory.getLogger")
+            return c
+        gb, ga = count_gl(base, bn), count_gl(after, an)
+        out.append("   LoggerFactory.getLogger call sites: base %d after %d" % (gb, ga))
+        if gb != ga:
+            bad += 1
+        out.append("   residual ref lines: %d only-base, %d only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base %d after %d" % (sum(miss.values()), sum(extra.values()), LAM[(d, prefix, base)], LAM[(d, prefix, after)]))
+        residual += sum(miss.values()) + sum(extra.values())
+        bad += len(diffs)
+    # unchanged classes
+    seen_dirs = sorted({d for d, _, _ in GROUPS})
+    ident = diff = 0
+    new = []
+    for d in seen_dirs:
+        for f in sorted(os.listdir(os.path.join(after, PK, d))):
+            if not f.endswith(".class"):
+                continue
+            n = f[:-6]
+            if (d, n) in covered_after:
+                continue
+            bp = os.path.join(base, PK, d, f)
+            if not os.path.exists(bp):
+                new.append((d, n))
+                continue
+            if javap(base, d + "/" + n) == javap(after, d + "/" + n):
+                ident += 1
+            else:
+                diff += 1
+                out.append("   NOT identical outside the groups: %s/%s" % (d, n))
+        for f in sorted(os.listdir(os.path.join(base, PK, d))):
+            n = f[:-6]
+            if f.endswith(".class") and (d, n) not in covered_base and not os.path.exists(os.path.join(after, PK, d, f)):
+                out.append("   class only in base: %s/%s" % (d, n))
+                diff += 1
+    out.append("classes outside the groups (incl. the extracted top-level types): %d byte-identical javap -c -p, %d differ, %d only in after: %s" % (ident, diff, len(new), new))
+    bad += diff
+    out.append("RESULT: %s; %d residual reference lines to explain (see bytecode-residuals.txt)" % ("no unexplained-class finding: init order, EC sources, getLogger and the non-group classes all equal" if bad == 0 else "%d finding(s)" % bad, residual))
+    print("\n".join(out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], sys.argv[2]))

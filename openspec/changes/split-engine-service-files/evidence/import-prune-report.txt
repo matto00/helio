@@ -1,0 +1,44 @@
+file	reported_unused	pruned_now
+domain/engine/EngineFileParseOps.scala	21	21
+domain/engine/EngineSourceLoadOps.scala	11	11
+domain/engine/EngineTreeWalkOps.scala	19	19
+domain/engine/InProcessPipelineEngine.scala	27	27
+domain/engine/PipelineEngineTypes.scala	9	9
+services/insights/InsightRenderService.scala	2	1
+services/insights/InsightRenderTypes.scala	6	3
+services/pipelines/PipelineProposalService.scala	23	22
+services/pipelines/PipelineRunExecutor.scala	15	8
+services/pipelines/PipelineRunSucceededWrites.scala	34	25
+services/pipelines/PipelineServiceLaneChecks.scala	18	18
+services/pipelines/PipelineService.scala	3	3
+services/pipelines/ProposalCreateOps.scala	11	11
+services/pipelines/ProposalDryRunOps.scala	11	10
+services/pipelines/ProposalResolveOps.scala	16	16
+services/pipelines/ProposalStructureOps.scala	14	14
+services/pipelines/RunExecutorSuccessOps.scala	16	13
+services/pipelines/RunSucceededWritesChain.scala	12	12
+services/proposals/AuthoringStreamingOps.scala	10	10
+services/proposals/DashboardAuthoringService.scala	2	2
+services/workspace/WorkspaceContextComputations.scala	3	3
+services/workspace/WorkspaceContextEntryOps.scala	21	21
+services/workspace/WorkspaceContextJoinHints.scala	2	2
+services/workspace/WorkspaceContextPipelineOps.scala	20	20
+services/workspace/WorkspaceContextService.scala	29	29
+TOTAL	355	330
+note: services/insights/InsightRenderService.scala:21 implicit-bearing/wildcard _ kept
+note: services/insights/InsightRenderTypes.scala:3 implicit-bearing/wildcard _ kept
+note: services/insights/InsightRenderTypes.scala:4 implicit-bearing/wildcard _ kept
+note: services/insights/InsightRenderTypes.scala:9 implicit-bearing/wildcard _ kept
+note: services/pipelines/PipelineProposalService.scala:68 indented/non-import line left (class-body import or other)
+note: services/pipelines/PipelineRunExecutor.scala:15 implicit-bearing/wildcard _ kept
+note: services/pipelines/PipelineRunExecutor.scala:44 indented/non-import line left (class-body import or other)
+note: services/pipelines/PipelineRunExecutor.scala:45 indented/non-import line left (class-body import or other)
+note: services/pipelines/PipelineRunExecutor.scala:46 indented/non-import line left (class-body import or other)
+note: services/pipelines/PipelineRunSucceededWrites.scala:9 implicit-bearing/wildcard schemaFieldJsonFormat kept
+note: services/pipelines/PipelineRunSucceededWrites.scala:16 implicit-bearing/wildcard _ kept
+note: services/pipelines/PipelineRunSucceededWrites.scala:21 implicit-bearing/wildcard _ kept
+note: services/pipelines/PipelineRunSucceededWrites.scala:51 indented/non-import line left (class-body import or other)
+note: services/pipelines/PipelineRunSucceededWrites.scala:52 indented/non-import line left (class-body import or other)
+note: services/pipelines/ProposalDryRunOps.scala:11 indented/non-import line left (class-body import or other)
+note: services/pipelines/RunExecutorSuccessOps.scala:17 indented/non-import line left (class-body import or other)
+note: services/pipelines/RunExecutorSuccessOps.scala:18 indented/non-import line left (class-body import or other)

@@ -1,0 +1,12 @@
+HEL-1984 cycle 2: origin/main 1c0faea99 (the sub-wave that split api routes, JSON protocols and domain model files) merged into the branch; the merge was clean (no conflict).
+
+Why a full testFull was re-run: the merge changes 41 backend files (api wiring, 18 protocol files, 12 domain model files, 4 test files, test-suite-weights.tsv), several of which the split files depend on (domain model case classes, protocol formats). No file of the five split packages and none of the nine originals changed on main (git diff af2a9bbea origin/main over the nine originals is empty).
+
+Results at the merged head (lane DB helio_hel1984, 6 exact-partition shards, sbt -J-Xmx3g, nice 19, every shard exit 0):
+  suites 997 (146+167+171+171+171+171), tests succeeded 11820, canceled 5, failed 0, aborted 0 (test-shards-merged-1c0faea99.txt).
+  The 5 canceled are the same HELIO_MEASURE assume-gated measurement tests as before (OutputFilteredMetricMeasurementSpec x3, DatasetWriteSubmitLatencySpec, RunPathHeapSpec).
+  Delta against the previous merged run (11813 succeeded, 996 suites): +7 tests, +1 suite comes from main's test changes (a new AssistantProposalToolSchemasGoldenSpec, an edited OutputKindDriftSpec); the individual test names were not diffed.
+
+Verbatim checker at the merged head: RESULT clean (check-split-output-merged-1c0faea99.txt).
+Bytecode comparison, main 1c0faea99 compiled in a detached scratch worktree (removed) vs the head: output byte-identical to bytecode-compare.txt (bytecode-compare-merged-1c0faea99.txt); 598 other classes in the five packages byte-identical.
+Line counts: every .scala file in git diff <base>...HEAD is at or under 400 (largest InsightRenderService.scala 383).

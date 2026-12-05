@@ -1,0 +1,29 @@
+### RED/CONTROL green
+control: unmutated copy
+RESULT: clean (no findings)
+rc=0
+### RED/CONTROL string
+mutation: EngineSourceLoadOps.scala string literal "...config key 'path'" -> "...config key 'pathh'"
+FINDINGS (3):
+  - InProcessPipelineEngine.loadRowsWithStats: text differs beyond a modifier widening: [(33, '                  ") is missing required config key \'path\'"', '                  ") is missing required config key \'pathh\'"')]
+  - domain/engine/InProcessPipelineEngine.scala: code-line multiset differs: only in base [('                  ") is missing required config key \'path\'"', 1)] ; only after [('                  ") is missing required config key \'pathh\'"', 1)]
+  - domain/engine/InProcessPipelineEngine.scala: string-literal multiset differs
+rc=1
+### RED/CONTROL dropped
+mutation: PipelineServiceLaneChecks.scala drops the member descendantStepIds
+FINDINGS (3):
+  - services/pipelines/PipelineService.scala: base member ('descendantStepIds', 'def') found 0 times after
+  - services/pipelines/PipelineService.scala: code-line multiset differs: only in base [('    }', 1), ('  }', 1), ("  /** HEL-913 task 7.5 (R7 phase 1's lane-reference refusal): every step id descending from", 1)] ; only after []
+  - services/pipelines/PipelineService.scala: token \.map\( count 9 -> 8
+rc=1
+### RED/CONTROL reorder
+mutation: PipelineService.scala swaps the vals rootWrites and createTransaction
+FINDINGS (1):
+  - class PipelineService: val/var/object/import order differs from base (init order)
+rc=1
+### RED/CONTROL implicits
+mutation: EngineFileParseOps.scala gains import scala.concurrent.ExecutionContext.Implicits.global
+FINDINGS (2):
+  - domain/engine/EngineFileParseOps.scala: import is not verbatim a base file-level import: import scala.concurrent.ExecutionContext.Implicits.global
+  - domain/engine/EngineFileParseOps.scala: mentions Implicits
+rc=1

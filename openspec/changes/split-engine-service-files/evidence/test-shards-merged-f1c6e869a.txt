@@ -1,0 +1,6 @@
+shard 0 merged3: Suites: completed 147, aborted 0 / Tests: succeeded 1388, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=262
+shard 1 merged3: Suites: completed 168, aborted 0 / Tests: succeeded 2477, failed 0, canceled 3, ignored 0, pending 0 / exit=0 seconds=251
+shard 2 merged3: Suites: completed 172, aborted 0 / Tests: succeeded 2098, failed 0, canceled 4, ignored 0, pending 0 / exit=0 seconds=245
+shard 3 merged3: Suites: completed 172, aborted 0 / Tests: succeeded 2057, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=268
+shard 4 merged3: Suites: completed 172, aborted 0 / Tests: succeeded 1882, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=326
+shard 5 merged3: Suites: completed 172, aborted 0 / Tests: succeeded 1966, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=267

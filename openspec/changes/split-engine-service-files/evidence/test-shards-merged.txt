@@ -1,0 +1,19 @@
+HEL-1984 merged head (f6c06f5a0 = branch + origin/main bbf7e3311): sbt testFull, exact-partition shards (count 6), lane DB helio_hel1984, -J-Xmx3g, nice 19.
+Check 1: git diff af2a9bbea origin/main over the nine original files is empty, so the base af2a9bbea used by the verbatim checker is still valid; checker re-run at the merged head: RESULT clean.
+Check 2: no new file of this change exists on main (new files: none of the 16 names appear in origin/main).
+
+shard 0 merged: Suites: completed 146, aborted 0 / Tests: succeeded 1384, failed 0, canceled 0, ignored 0, pending 0
+shard 1 merged: Suites: completed 166, aborted 0 / Tests: succeeded 2822, failed 0, canceled 3, ignored 0, pending 0
+shard 2 merged: Suites: completed 171, aborted 0 / Tests: succeeded 1885, failed 0, canceled 1, ignored 0, pending 0
+shard 3 merged: Suites: completed 171, aborted 0 / Tests: succeeded 1808, failed 0, canceled 1, ignored 0, pending 0
+shard 4 merged: Suites: completed 171, aborted 0 / Tests: succeeded 1916, failed 0, canceled 0, ignored 0, pending 0
+shard 5 merged: Suites: completed 171, aborted 0 / Tests: succeeded 1998, failed 0, canceled 0, ignored 0, pending 0
+
+
+
+Delta against tests-before-outcomes.txt (the (suite,test) set): removed 0; added 60 = exactly the tests of merged PR #1370 (HEL-1961, a77d08e0f): 6 new suites (DefaultReadDriverSpec 14, DefaultReadExtractionSpec 4, DefaultReadHeapSpec 1, DefaultReadLeakSpec 10, DefaultReadPoolsSpec 19, DefaultReadRunLimitsSpec 4 = 52 tests) plus 7 tests added to the existing JsonValueScanSpec and 1 to the existing RowCapReadPathsSpec (git diff af2a9bbea origin/main -- backend/src/test shows those spec files). #1371 (HEL-1982) and #1373 (HEL-1986) add and remove no backend test.
+11758 + 60 = 11818 expected tests; actual: 11813 succeeded + 5 canceled, 0 failed, 0 aborted, 996 suites (990 + 6 new). The 5 canceled are opt-in measurement tests gated by assume(... HELIO_MEASURE ...): OutputFilteredMetricMeasurementSpec x3, DatasetWriteSubmitLatencySpec x1, RunPathHeapSpec x1. The same 5 canceled at the base (before-shard1 4, before-shard5 1); per-shard placement differs only because the merged partition is re-balanced.
+
+Nine source-text guard specs re-run at the merged head:
+[info] Suites: completed 9, aborted 0
+[info] Tests: succeeded 133, failed 0, canceled 0, ignored 0, pending 0

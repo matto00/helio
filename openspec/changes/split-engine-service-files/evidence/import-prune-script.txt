@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""HEL-1984 CR2: prune compiler-reported unused, non-implicit, non-wildcard file-level import selectors.
+
+usage: prune_imports.py <warnings log> <backend dir> <changed-files list> [--apply] [--report out]
+
+Only file-level `import` lines (column 0) are touched. A selector is pruned only when the compiler reported it unused
+(-Wunused:imports), it is not a wildcard, and its name is not an implicit declared anywhere in src/main (nor global /
+parasitic). Whole lines of a class-body import (indented) are never touched.
+"""
+import collections
+import os
+import re
+import subprocess
+import sys
+
+log, backend, listfile = sys.argv[1:4]
+apply = "--apply" in sys.argv
+report = sys.argv[sys.argv.index("--report") + 1] if "--report" in sys.argv else None
+files = [l.strip() for l in open(listfile) if l.strip()]
+
+implicit_names = set(subprocess.run(
+    "grep -rhoE 'implicit +(final +)?(lazy +)?(val|def|object|class) +[A-Za-z0-9_]+' %s/src/main | awk '{print $NF}'" % backend,
+    shell=True, capture_output=True, text=True).stdout.split())
+implicit_names |= {"global", "parasitic"}
+
+warn = collections.defaultdict(set)
+for l in open(log):
+    m = re.match(r"\[warn\] (\S+\.scala):(\d+):(\d+): Unused import", l)
+    if m:
+        warn[m.group(1)].add((int(m.group(2)), int(m.group(3))))
+
+SEL = re.compile(r"^import (?P<prefix>[\w.`]+)\.\{(?P<sels>[^{}]*)\}\s*$")
+FLAT = re.compile(r"^import (?P<prefix>[\w.`]+)\.(?P<name>\w+)\s*$")
+
+
+def split_sels(s):
+    out, pos = [], 0
+    for part in s.split(","):
+        start = s.index(part, pos)
+        pos = start + len(part)
+        out.append((part.strip(), start))
+    return out
+
+
+counts = {}
+skipped = []
+for rel in files:
+    path = os.path.join(backend, "src/main/scala/com/helio", rel)
+    lines = open(path).read().split("\n")
+    flagged = {k for f, ks in warn.items() if f.endswith("/com/helio/" + rel) for k in ks}
+    total_unused = len(flagged)
+    removed = 0
+    out = []
+    for i, l in enumerate(lines):
+        ln = i + 1
+        cols = sorted(c for (n, c) in flagged if n == ln)
+        if not cols or not l.startswith("import "):
+            if cols:
+                skipped.append("%s:%d indented/non-import line left (class-body import or other)" % (rel, ln))
+            out.append(l)
+            continue
+        m = SEL.match(l)
+        if m:
+            # char offset of the selector list inside the line (0-based)
+            base = l.index("{") + 1
+            sels = m.group("sels")
+            keep = []
+            for text, off in split_sels(sels):
+                col0 = base + off + (len(sels[off:]) - len(sels[off:].lstrip()))
+                start1 = col0 + 1  # 1-based col of the selector's first char
+                name = re.split(r"\s*=>\s*", text)[0].strip()
+                if start1 in cols:
+                    if text == "_" or name == "_":
+                        skipped.append("%s:%d wildcard kept" % (rel, ln))
+                        keep.append(text)
+                    elif name in implicit_names or re.search(r"=>\s*_", text):
+                        skipped.append("%s:%d implicit-bearing %s kept" % (rel, ln, name))
+                        keep.append(text)
+                    else:
+                        removed += 1
+                else:
+                    keep.append(text)
+            if len(keep) == len(split_sels(sels)):
+                out.append(l)
+            elif not keep:
+                pass
+            elif len(keep) == 1 and "=>" not in keep[0] and keep[0] != "_":
+                out.append("import %s.%s" % (m.group("prefix"), keep[0]))
+            else:
+                out.append("import %s.{%s}" % (m.group("prefix"), ", ".join(keep)))
+            continue
+        m = FLAT.match(l)
+        if m and cols:
+            name = m.group("name")
+            if name in implicit_names or name == "_":
+                skipped.append("%s:%d implicit-bearing/wildcard %s kept" % (rel, ln, name))
+                out.append(l)
+            else:
+                removed += 1
+            continue
+        if cols:
+            skipped.append("%s:%d unhandled import shape kept: %s" % (rel, ln, l[:80]))
+        out.append(l)
+    counts[rel] = (total_unused, removed)
+    if apply:
+        open(path, "w").write("\n".join(out))
+
+lines_out = ["file\treported_unused\tpruned_now"]
+tot = [0, 0]
+for rel in files:
+    a, b = counts[rel]
+    tot[0] += a
+    tot[1] += b
+    lines_out.append("%s\t%d\t%d" % (rel, a, b))
+lines_out.append("TOTAL\t%d\t%d" % tuple(tot))
+lines_out += ["note: %s" % s for s in skipped]
+text = "\n".join(lines_out)
+print(text)
+if report:
+    open(report, "w").write(text + "\n")

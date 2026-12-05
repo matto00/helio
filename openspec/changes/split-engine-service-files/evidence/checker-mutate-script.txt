@@ -1,0 +1,45 @@
+#!/bin/bash
+# usage: mutate.sh <name> ; builds scratch/mut-<name> from the worktree's 9+ split files, applies one mutation, runs the checker.
+set -u
+S=/home/matt/Development/helio/.concertino/scratch/HEL-1984
+W=/home/matt/Development/helio/.claude/worktrees/task/split-engine-service-files/HEL-1984
+R=backend/src/main/scala/com/helio
+name=$1
+M=$S/mut-$name
+rm -rf $M; 
+for f in $(cd $W && git status --short $R | awk '{print $2}'); do mkdir -p $M/$(dirname $f); cp $W/$f $M/$f; done
+case $name in
+ string) python3 -I - <<PY
+p="$M/$R/domain/engine/EngineSourceLoadOps.scala"
+s=open(p).read(); a="is missing required config key 'path'"; assert a in s
+open(p,"w").write(s.replace(a,"is missing required config key 'pathh'",1))
+PY
+ echo "mutation: EngineSourceLoadOps.scala string literal \"...config key 'path'\" -> \"...config key 'pathh'\"";;
+ dropped) python3 -I - <<PY
+import re
+p="$M/$R/services/pipelines/PipelineServiceLaneChecks.scala"
+s=open(p).read(); i=s.index("def descendantStepIds"); 
+# drop the whole member: from its start line through the closing line of the def (last member of the file)
+j=s.rfind("\n\n",0,i); k=s.rindex("}")
+open(p,"w").write(s[:j]+"\n"+s[k:])
+PY
+ echo "mutation: PipelineServiceLaneChecks.scala drops the member descendantStepIds";;
+ reorder) python3 -I - <<PY
+p="$M/$R/services/pipelines/PipelineService.scala"
+L=open(p).read().split("\n")
+i=next(n for n,l in enumerate(L) if l.startswith("  private val rootWrites"))
+L[i],L[i+1]=L[i+1],L[i]
+open(p,"w").write("\n".join(L))
+PY
+ echo "mutation: PipelineService.scala swaps the vals rootWrites and createTransaction";;
+ implicits) python3 -I - <<PY
+p="$M/$R/domain/engine/EngineFileParseOps.scala"
+s=open(p).read()
+s=s.replace("\nprivate[engine] trait","\nimport scala.concurrent.ExecutionContext.Implicits.global\n\nprivate[engine] trait",1)
+open(p,"w").write(s)
+PY
+ echo "mutation: EngineFileParseOps.scala gains import scala.concurrent.ExecutionContext.Implicits.global";;
+ green) echo "control: unmutated copy";;
+esac
+python3 -I $S/check_split.py $M 2>&1 | sed -n '/FINDINGS\|RESULT/,$p' | cut -c1-300
+echo "rc=${PIPESTATUS[0]}"

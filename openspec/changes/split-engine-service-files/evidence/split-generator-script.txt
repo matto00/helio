@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""HEL-1984 split generator (scratch, recorded in evidence/split-generator-script.txt).
+
+usage: gen_split.py <worktree root> [--report <out>]
+
+Reads every base file with `git show af2a9bbea:<path>`, and writes the split files into <worktree root>.
+Members are COPIED (verbatim line ranges incl. leading doc) from the base into new trait files; the original
+file is the base with those member ranges removed, the container header gaining `extends`/`with`, and
+the listed visibility widenings applied. Nothing is hand-edited afterwards.
+"""
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scalamembers as sm
+
+BASE = "af2a9bbea"
+ROOT = "backend/src/main/scala/com/helio/"
+
+# kind: container kind of the split container; companion: optional companion object name in the same file
+FILES = [
+    dict(path="domain/engine/InProcessPipelineEngine.scala", scope="engine",
+         containers=[dict(kind="class", name="InProcessPipelineEngine", self_typed=True, traits=[
+             dict(name="EngineTreeWalkOps", members=["structuralRank", "executeTree", "requiredConfigProblems"]),
+             dict(name="EngineSourceLoadOps", members=["loadRows", "loadRowsWithStats"]),
+             dict(name="EngineFileParseOps", members=["loadTextRowFromBytes", "loadPdfRowsFromBytes", "loadImageRowFromBytes",
+                                                      "csvRowsWithinLimits", "loadCsvRowsFromBytes", "parseCsvLine"]),
+         ]),
+             dict(kind="object", name="InProcessPipelineEngine", traits=[])],
+         extracts=[dict(file="domain/engine/PipelineEngineTypes.scala", start_re=r"^/\*\* HEL-859", end_re=r"^object InProcessPipelineEngine")]),
+    dict(path="services/pipelines/PipelineProposalService.scala", scope="pipelines",
+         containers=[dict(kind="class", name="PipelineProposalService", self_typed=True, traits=[
+             dict(name="ProposalDryRunOps", members=["dryRun", "dryRunRootSchema", "inlineCsvRejection", "validateAllSourceReferences", "validateSourceReference"]),
+             dict(name="ProposalStructureOps", members=["validateStructure", "requireNonBlank", "requireNonEmptyRoots", "validateAllSourceSelectors",
+                                                        "validateSourceSelector", "validateInlineSource", "requireConfig", "validateRestConfig",
+                                                        "validateSteps", "validateStep", "validateOutputs"]),
+             dict(name="ProposalResolveOps", members=["resolveAllRoots", "resolveSource", "resolveExistingSource", "resolveSqlSource", "resolveRestSource",
+                                                      "resolveStaticSource", "handleInlineCreated", "inlineName"]),
+             dict(name="ProposalCreateOps", members=["createPipeline", "finishPipeline", "rollbackAll", "rollbackSourceOnly"]),
+         ]),
+             dict(kind="object", name="PipelineProposalService", traits=[])]),
+    dict(path="services/pipelines/PipelineRunExecutor.scala", scope="pipelines",
+         containers=[dict(kind="class", name="PipelineRunExecutor", self_typed=True, traits=[
+             dict(name="RunExecutorSuccessOps", members=["executeRunSuccess", "onRunSuccess", "lateFinisher", "runState", "unblockedChain", "applyPendingWriteBacks"]),
+         ])]),
+    dict(path="services/pipelines/PipelineService.scala", scope="pipelines",
+         containers=[dict(kind="class", name="PipelineService", self_typed=True, traits=[]),
+                     dict(kind="object", name="PipelineService", self_typed=False, traits=[
+                         dict(name="PipelineServiceLaneChecks", members=["validateLaneReference", "resolveRootTrunkAnchor", "descendantStepIds"]),
+                     ])]),
+    dict(path="services/pipelines/PipelineRunSucceededWrites.scala", scope="pipelines",
+         containers=[dict(kind="class", name="PipelineRunSucceededWrites", self_typed=True, traits=[
+             dict(name="RunSucceededWritesChain", members=["onUnblockedRunSuccess"]),
+         ])]),
+    dict(path="services/workspace/WorkspaceContextService.scala", scope="workspace",
+         containers=[dict(kind="class", name="WorkspaceContextService", self_typed=True, traits=[
+             dict(name="WorkspaceContextPipelineOps", members=["buildPipeline", "toStepEntry", "toPipelineEntry"]),
+             dict(name="WorkspaceContextEntryOps", members=["toDataSourceEntry", "toDataTypeEntry", "toDashboardEntry", "dashboardPanels", "panelCountFor", "distinctPanelCount"]),
+         ])]),
+    dict(path="services/workspace/WorkspaceContextComputations.scala", scope="workspace",
+         containers=[dict(kind="trait", name="WorkspaceContextComputations", self_typed=True, traits=[
+             dict(name="WorkspaceContextJoinHints", parent=True, allow_vals=["MaxColumnsPerNameBucket", "MaxJoinHints", "MinDistinctForFullConfidence"],
+                  members=["MaxColumnsPerNameBucket", "MaxJoinHints", "MinDistinctForFullConfidence", "JoinCandidate", "typeBucket", "jaccard",
+                           "joinHintConfidence", "computeJoinHints"]),
+         ])]),
+    dict(path="services/proposals/DashboardAuthoringService.scala", scope="proposals",
+         containers=[dict(kind="class", name="DashboardAuthoringService", self_typed=True, traits=[
+             dict(name="AuthoringStreamingOps", members=["streamAttempt", "completeStream", "runStreamingRepair"]),
+         ])]),
+    dict(path="services/insights/InsightRenderService.scala", scope="insights",
+         containers=[dict(kind="class", name="InsightRenderService", self_typed=True, traits=[]),
+                     dict(kind="object", name="InsightRenderService", traits=[])],
+         extracts=[dict(file="services/insights/InsightRenderTypes.scala", start_re=r"^/\*\* Tunables", end_re=r"^/\*\* HEL-1743: when and how")]),
+]
+
+# members of OTHER groups that must be widened because a group file references them (global scan, protected only)
+PROTECTED_GLOBAL = True
+IMPLICIT_NAMES = ("schemaFieldJsonFormat", "setTextArray", "instantColumnType")
+
+
+def git_show(rel):
+    return subprocess.run(["git", "show", "%s:%s%s" % (BASE, ROOT, rel)], capture_output=True, text=True, check=True).stdout
+
+
+def split_lines(text):
+    ls = text.split("\n")
+    if ls and ls[-1] == "":
+        ls = ls[:-1]
+    return ls
+
+
+def strip_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def mentions(text, name):
+    return re.search(r"(?<![A-Za-z0-9_$.])%s(?![A-Za-z0-9_$])" % re.escape(name), text) is not None
+
+
+def find_container(lines, kind, name):
+    pat = re.compile(r"^(?:(?:final|private(?:\[\w+\])?|sealed|abstract)\s+)*%s %s\b" % (kind, re.escape(name)))
+    for i, l in enumerate(lines):
+        if pat.match(l):
+            h = i
+            while not lines[h].rstrip().endswith("{"):
+                h += 1
+            e = h + 1
+            while lines[e] != "}":
+                e += 1
+            return i, h, e
+    raise SystemExit("container %s %s not found" % (kind, name))
+
+
+def decl_index(lines, m):
+    for k in range(m["start"], m["end"]):
+        if sm.DECL.match(lines[k]):
+            return k
+    return m["start"]
+
+
+def import_names(line):
+    """(wildcard, names) for an import line."""
+    body = line[len("import "):].strip()
+    if body.endswith("._") or body.endswith(".*"):
+        return True, []
+    m = re.match(r"^(.*?)\.\{(.*)\}$", body)
+    if m:
+        names = []
+        for part in m.group(2).split(","):
+            part = part.strip()
+            if "=>" in part:
+                a, b = [x.strip() for x in part.split("=>")]
+                names += [a, b]
+            else:
+                names.append(part)
+        return False, [n for n in names if n and n != "_"]
+    return False, [body.split(".")[-1]]
+
+
+def pick_imports(base_imports, text):
+    """Subset of base file-level import lines (verbatim, base order) a code text needs; wildcards always kept."""
+    out = []
+    for blank_before, line in base_imports:
+        wild, names = import_names(line)
+        if wild or any(n in IMPLICIT_NAMES for n in names) or any(mentions(text, n) for n in names):
+            out.append((blank_before, line))
+    return out
+
+
+def render_imports(picked):
+    out = []
+    first = True
+    for blank_before, line in picked:
+        if blank_before and not first:
+            out.append("")
+        out.append(line)
+        first = False
+    return out
+
+
+def file_imports(lines):
+    """[(blank_before, line)] of the file-level imports (before the first top-level definition)."""
+    out = []
+    gap = False
+    for l in lines:
+        if re.match(r"^(object|class|trait|final |sealed |private|/\*\*|case )", l):
+            break
+        if l.startswith("import "):
+            out.append((gap, l))
+            gap = False
+        elif l.strip() == "":
+            gap = True
+    return out
+
+
+def main(root, report_path=None):
+    report = []
+    all_files = {}  # relpath -> text (after)
+    plans = []
+    for spec in FILES:
+        rel = spec["path"]
+        base = split_lines(git_show(rel))
+        plans.append((spec, base))
+    # ---- pass 1: parse containers, assign members to labels
+    info = []
+    for spec, base in plans:
+        pkg_line = base[0]
+        file_imps = file_imports(base)
+        cont_infos = []
+        for c in spec["containers"]:
+            cs, he, ce = find_container(base, c["kind"], c["name"])
+            ms = sm.members(base, he + 1, ce)
+            cont_infos.append(dict(spec=c, cs=cs, he=he, ce=ce, members=ms))
+        info.append(dict(spec=spec, base=base, pkg_line=pkg_line, file_imps=file_imps, conts=cont_infos))
+    # ---- assign
+    for fi in info:
+        spec = fi["spec"]
+        for ci in fi["conts"]:
+            c = ci["spec"]
+            by_name = {}
+            for m in ci["members"]:
+                m["label"] = "main"
+                m["declidx"] = decl_index(fi["base"], m)
+                by_name.setdefault(m["name"], []).append(m)
+            for t in c.get("traits", []):
+                for n in t["members"]:
+                    if n not in by_name or len(by_name[n]) != 1:
+                        raise SystemExit("member %s of %s not found uniquely (%s)" % (n, c["name"], by_name.get(n)))
+                    by_name[n][0]["label"] = t["name"]
+    # ---- widening decisions
+    protected_widen = set()  # (container name, member name) protected members referenced from another group's files
+    # text per after file (comment stripped), per label, per group
+    def member_text(fi, m):
+        return strip_comments("\n".join(fi["base"][m["start"]:m["end"]]))
+    group_texts = {}
+    for fi in info:
+        texts = {}
+        base = fi["base"]
+        covered = set()
+        for ci in fi["conts"]:
+            for m in ci["members"]:
+                texts.setdefault(m["label"], "")
+                texts[m["label"]] += "\n" + member_text(fi, m)
+                covered.update(range(m["start"], m["end"]))
+        # retained non-member text of the file (headers, imports in class body, stray statements, top-level)
+        extract_ranges = []
+        for ex in fi["spec"].get("extracts", []):
+            s = next(i for i, l in enumerate(base) if re.match(ex["start_re"], l))
+            e = next(i for i, l in enumerate(base) if re.match(ex["end_re"], l))
+            extract_ranges.append((s, e))
+        ret = []
+        extract_lines_seen = []
+        for i, l in enumerate(base):
+            if i in covered:
+                continue
+            if any(s <= i < e for s, e in extract_ranges):
+                texts.setdefault("extract", "")
+                texts["extract"] += "\n" + l
+                extract_lines_seen.append(l)
+                continue
+            ret.append(l)
+        if "extract" in texts:
+            texts["extract"] = strip_comments("\n".join(extract_lines_seen))
+        texts["main"] = texts.get("main", "") + "\n" + strip_comments("\n".join(ret))
+        # trait-level class-body imports belong with their trait: handled via mention in member text
+        group_texts[fi["spec"]["path"]] = texts
+    widen = {}  # (path, cname, kind, member name) -> new scope word
+    for fi in info:
+        scope = fi["spec"]["scope"]
+        texts = group_texts[fi["spec"]["path"]]
+        for ci in fi["conts"]:
+            for m in ci["members"]:
+                if m["kind"] in ("import", "comment"):
+                    continue
+                d = fi["base"][m["declidx"]]
+                plain_private = re.match(r"^  (?:(?:lazy|implicit|final|override)\s+)*", d) and re.match(r"^  private (?!\[)", d)
+                plain_protected = re.match(r"^  protected (?!\[)", d)
+                if plain_private:
+                    refs = [l for l, t in texts.items() if l != m["label"] and mentions(t, m["name"])]
+                    # a companion's private member is also reachable from its class's own file label 'main'
+                    if refs:
+                        widen[(fi["spec"]["path"], ci["spec"]["kind"], m["name"], m["start"])] = ("private", scope, refs)
+                elif plain_protected:
+                    refs = []
+                    for ofi in info:
+                        for l, t in group_texts[ofi["spec"]["path"]].items():
+                            if (ofi is fi and l == m["label"]):
+                                continue
+                            if ofi is fi:
+                                if mentions(t, m["name"]):
+                                    refs.append(l)
+                            elif mentions(t, m["name"]) and l != "main":
+                                refs.append(ofi["spec"]["path"].split("/")[-1] + ":" + l)
+                    if refs:
+                        widen[(fi["spec"]["path"], ci["spec"]["kind"], m["name"], m["start"])] = ("protected", scope, refs)
+    # ---- pass 2: emit
+    out_files = {}
+    widen_report = []
+    for fi in info:
+        base = fi["base"]
+        spec = fi["spec"]
+        scope = spec["scope"]
+        pkgdir = os.path.dirname(spec["path"])
+        texts = group_texts[spec["path"]]
+        removed = set()  # line indexes removed from the original
+        edits = {}  # line index -> replacement line
+        new_files = {}
+        trait_names_main = []
+        header_edits = {}
+        ctor_widened = []
+        for ci in fi["conts"]:
+            c = ci["spec"]
+            traits = c.get("traits", [])
+            cname = c["name"]
+            # widening edits (decl line text) for members staying in file; moved members widened inside trait text
+            def decl_line(m):
+                d = base[m["declidx"]]
+                w = widen.get((spec["path"], c["kind"], m["name"], m["start"]))
+                if not w:
+                    return d
+                kind_word, sc, refs = w
+                nd = re.sub(r"^(  (?:(?:lazy|implicit|final|override)\s+)*)%s " % kind_word, r"\1%s[%s] " % (kind_word, sc if kind_word == "private" else sc), d, count=1)
+                # (modifier order: '  private final case class' -> '  private[x] final case class')
+                nd = re.sub(r"^  %s (?!\[)" % kind_word, "  %s[%s] " % (kind_word, sc), d, count=1)
+                widen_report.append((spec["path"].split("/")[-1], cname, m["name"], m["label"], d.strip()[:60], nd.strip()[:60], ",".join(refs)))
+                return nd
+            member_lines = {}
+            for m in ci["members"]:
+                ls = list(base[m["start"]:m["end"]])
+                if m["kind"] not in ("import", "comment"):
+                    nd = decl_line(m)
+                    ls[m["declidx"] - m["start"]] = nd
+                member_lines[m["start"]] = ls
+            # moved members: remove from original
+            for m in ci["members"]:
+                if m["label"] != "main":
+                    for i in range(m["start"], m["end"]):
+                        removed.add(i)
+                    # remove following blank lines; if the next non-blank line is the container end, remove preceding blanks too
+                    j = m["end"]
+                    while j < ci["ce"] and base[j].strip() == "":
+                        removed.add(j)
+                        j += 1
+                    if j == ci["ce"]:
+                        k = m["start"] - 1
+                        while k > ci["he"] and base[k].strip() == "":
+                            removed.add(k)
+                            k -= 1
+                else:
+                    if m["kind"] not in ("import", "comment"):
+                        edits[m["declidx"]] = member_lines[m["start"]][m["declidx"] - m["start"]]
+            # trait files
+            class_imports = [m for m in ci["members"] if m["kind"] == "import"]
+            for t in traits:
+                tm = [m for m in ci["members"] if m["label"] == t["name"]]
+                for m in tm:
+                    if m["kind"] in ("val", "var") and m["name"] not in t.get("allow_vals", []):
+                        raise SystemExit("trait %s would hold a %s %s" % (t["name"], m["kind"], m["name"]))
+                body_text = strip_comments("\n".join("\n".join(member_lines[m["start"]]) for m in tm))
+                imps = []
+                for im in class_imports:
+                    line = base[im["start"]]
+                    # keep a class-body import when the trait text uses any of its selectors (wildcard: always)
+                    body = line.strip()[len("import "):]
+                    wild, names = import_names(line.strip())
+                    if wild or any(mentions(body_text, n) for n in names):
+                        imps.append(line)
+                file_text = strip_comments("\n".join(l for m in tm for l in member_lines[m["start"]])) + "\n".join(imps)
+                picked = pick_imports(fi["file_imps"], file_text)
+                lines = [fi["pkg_line"], ""]
+                ri = render_imports(picked)
+                if ri:
+                    lines += ri + [""]
+                if t.get("parent"):
+                    lines.append("private[%s] trait %s { this: %s =>" % (scope, t["name"], cname))
+                elif c.get("self_typed", True):
+                    lines.append("private[%s] trait %s { this: %s =>" % (scope, t["name"], cname))
+                else:
+                    lines.append("private[%s] trait %s {" % (scope, t["name"]))
+                lines.append("")
+                for l in imps:
+                    lines.append(l)
+                if imps:
+                    lines.append("")
+                for n, m in enumerate(tm):
+                    if n:
+                        lines.append("")
+                    lines += member_lines[m["start"]]
+                lines.append("}")
+                new_files[pkgdir + "/" + t["name"] + ".scala"] = "\n".join(lines) + "\n"
+                trait_names_main.append(t["name"])
+            # header edit
+            hdr_lines = base[ci["cs"]:ci["he"] + 1]
+            if traits:
+                last = ci["he"]
+                names = [t["name"] for t in traits]
+                joined = " ".join(x.strip() for x in hdr_lines)
+                kw = " with " if re.search(r"\bextends\b", joined) else " extends "
+                assert base[last].rstrip().endswith("{")
+                header_edits[last] = kw + " with ".join(names)
+            # ctor widening: params mentioned in trait text
+            if c["kind"] == "class" and traits:
+                trait_text = "\n".join(texts.get(t["name"], "") for t in traits)
+                # class-body import lines copied into traits count as mentions as well
+                for im in class_imports:
+                    trait_text += "\n" + base[im["start"]]
+                for i in range(ci["cs"], ci["he"] + 1):
+                    l = base[i]
+                    if l.strip().startswith("//") or l.strip().startswith("*") or l.strip().startswith("/*"):
+                        continue
+                    mm = re.match(r"^(\s+)(\w+)(\s*:.*)$", l)
+                    m2 = re.search(r"\(implicit (\w+)(\s*:)", l)
+                    pname = None
+                    if m2:
+                        pname = m2.group(1)
+                        use = mentions(trait_text, pname) or pname == "ec"
+                        if use:
+                            edits[i] = l.replace("(implicit %s" % pname, "(implicit private[%s] val %s" % (scope, pname), 1)
+                            ctor_widened.append((cname, pname))
+                    elif mm and i > ci["cs"]:
+                        pname = mm.group(2)
+                        if mentions(trait_text, pname) and not pname.startswith("//"):
+                            edits[i] = "%s private[%s] val %s%s" % (mm.group(1), scope, pname, mm.group(3))
+                            edits[i] = mm.group(1) + "private[%s] val %s%s" % (scope, pname, mm.group(3))
+                            ctor_widened.append((cname, pname))
+        # parent-trait header edit for trait containers: handled by header_edits above ("extends")
+        # extracts
+        for ex in spec.get("extracts", []):
+            s = next(i for i, l in enumerate(base) if re.match(ex["start_re"], l))
+            e = next(i for i, l in enumerate(base) if re.match(ex["end_re"], l))
+            blk = base[s:e]
+            while blk and blk[-1].strip() == "":
+                blk.pop()
+            text = strip_comments("\n".join(blk))
+            picked = pick_imports(fi["file_imps"], text)
+            lines = [fi["pkg_line"], ""]
+            ri = render_imports(picked)
+            if ri:
+                lines += ri + [""]
+            lines += blk
+            new_files[ex["file"]] = "\n".join(lines) + "\n"
+            for i in range(s, e):
+                removed.add(i)
+        # original file
+        out = []
+        for i, l in enumerate(base):
+            if i in removed:
+                continue
+            cur = edits.get(i, l)
+            if i in header_edits:
+                cur = cur.rstrip()[:-1].rstrip() + header_edits[i] + " {"
+            out.append(cur)
+        new_files[spec["path"]] = "\n".join(out) + "\n"
+        for rel, text in new_files.items():
+            all_files[rel] = text
+    for rel, text in all_files.items():
+        p = os.path.join(root, ROOT, rel)
+        with open(p, "w") as f:
+            f.write(text)
+    # report
+    rep = []
+    rep.append("HEL-1984 split method report (generated)")
+    rep.append("")
+    for fi in info:
+        spec = fi["spec"]
+        rep.append("## %s (base %d lines)" % (spec["path"], len(fi["base"])))
+        for ci in fi["conts"]:
+            rep.append("  container %s %s at base lines %d-%d" % (ci["spec"]["kind"], ci["spec"]["name"], ci["cs"] + 1, ci["ce"] + 1))
+            for m in ci["members"]:
+                dest = spec["path"].split("/")[-1] if m["label"] == "main" else m["label"] + ".scala"
+                rep.append("    %-34s | %-10s | %5d-%-5d | %s" % (m["name"], m["kind"], m["start"] + 1, m["end"], dest))
+        for ex in spec.get("extracts", []):
+            s = next(i for i, l in enumerate(fi["base"]) if re.match(ex["start_re"], l))
+            e = next(i for i, l in enumerate(fi["base"]) if re.match(ex["end_re"], l))
+            rep.append("  extract base lines %d-%d (top-level types) -> %s" % (s + 1, e, ex["file"].split("/")[-1]))
+        rep.append("")
+    rep.append("## widenings (file, container, member, now in, before, after, referenced from)")
+    for r in widen_report:
+        rep.append("  " + " | ".join(r))
+    if report_path:
+        with open(report_path, "w") as f:
+            f.write("\n".join(rep) + "\n")
+    print("\n".join(rep[-(len(widen_report) + 2):]))
+    for rel in sorted(all_files):
+        print("%5d %s" % (len(all_files[rel].split("\n")) - 1, rel))
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    rp = None
+    if "--report" in args:
+        i = args.index("--report")
+        rp = args[i + 1]
+        del args[i:i + 2]
+    os.chdir(args[0])
+    main(args[0], rp)

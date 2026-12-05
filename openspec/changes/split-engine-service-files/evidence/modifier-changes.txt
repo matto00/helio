@@ -1,0 +1,111 @@
+HEL-1984 modifier and header changes beyond verbatim member moves (every one is checked by check-split-script.txt: widening only where the
+member is referenced from another file, never otherwise).
+
+1. Visibility widening of a plain `private`/`protected` member to the enclosing package (members, their referencing file named by the checker):
+   `private` -> `private[<pkg>]`; `protected` -> `protected[workspace]` for the three protected members of WorkspaceContextComputations that
+   WorkspaceContextEntryOps (a trait self-typed on WorkspaceContextService, not a subclass of the trait) calls.
+   Also `roundToFourDecimals` -> `private[workspace]` (WorkspaceContextJoinHints, a separate trait, calls it); the three join-hint constants
+   moved (still `private val`, typed, initialised to the same literals) into WorkspaceContextJoinHints.
+
+widened members (file, container, member, now in, before -> after):
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        withRowCap                   in InProcessPipelineEngine.scala  | private def withRowCap[A](ds: DataSource)(f: Int => Future[A]): Future  ->  private[engine] def withRowCap[A](ds: DataSource)(f: Int => Future[A])
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        evalOneStep                  in InProcessPipelineEngine.scala  | private def evalOneStep(currentRows: Seq[Row], step: PipelineStep, ctx  ->  private[engine] def evalOneStep(currentRows: Seq[Row], step: PipelineS
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        requiredConfigProblems       in EngineTreeWalkOps.scala        | private def requiredConfigProblems(step: PipelineStep): Vector[String]  ->  private[engine] def requiredConfigProblems(step: PipelineStep): Vector
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        makeContext                  in InProcessPipelineEngine.scala  | private def makeContext(  ->  private[engine] def makeContext(
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        loadTextRowFromBytes         in EngineFileParseOps.scala       | private def loadTextRowFromBytes(path: String, bytes: Array[Byte]): Se  ->  private[engine] def loadTextRowFromBytes(path: String, bytes: Array[By
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        loadPdfRowsFromBytes         in EngineFileParseOps.scala       | private def loadPdfRowsFromBytes(source: PdfSource, bytes: Array[Byte]  ->  private[engine] def loadPdfRowsFromBytes(source: PdfSource, bytes: Arr
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        loadImageRowFromBytes        in EngineFileParseOps.scala       | private def loadImageRowFromBytes(path: String, bytes: Array[Byte]): E  ->  private[engine] def loadImageRowFromBytes(path: String, bytes: Array[B
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        csvRowsWithinLimits          in EngineFileParseOps.scala       | private def csvRowsWithinLimits(c: CsvSource, bytes: Array[Byte]): Fut  ->  private[engine] def csvRowsWithinLimits(c: CsvSource, bytes: Array[Byt
+  PipelineProposalService.scala          PipelineProposalService        cleanupSource                in PipelineProposalService.scala  | private def cleanupSource(id: DataSourceId, implicitConnector: Boolean  ->  private[pipelines] def cleanupSource(id: DataSourceId, implicitConnect
+  PipelineProposalService.scala          PipelineProposalService        createDryRun                 in PipelineProposalService.scala  | private val createDryRun = new PipelineCreateDryRun(dataSourceRepo)  ->  private[pipelines] val createDryRun = new PipelineCreateDryRun(dataSou
+  PipelineProposalService.scala          PipelineProposalService        dryRun                       in ProposalDryRunOps.scala        | private def dryRun(proposal: PipelineProposal, user: AuthenticatedUser  ->  private[pipelines] def dryRun(proposal: PipelineProposal, user: Authen
+  PipelineProposalService.scala          PipelineProposalService        rootDryRun                   in PipelineProposalService.scala  | private val rootDryRun = new PipelineRootDryRun(dataSourceRepo, source  ->  private[pipelines] val rootDryRun = new PipelineRootDryRun(dataSourceR
+  PipelineProposalService.scala          PipelineProposalService        DryRunRoot                   in PipelineProposalService.scala  | private type DryRunRoot = PipelineRootDryRun.Root  ->  private[pipelines] type DryRunRoot = PipelineRootDryRun.Root
+  PipelineProposalService.scala          PipelineProposalService        inlineCsvRejection           in ProposalDryRunOps.scala        | private def inlineCsvRejection(address: String): ServiceError =  ->  private[pipelines] def inlineCsvRejection(address: String): ServiceErr
+  PipelineProposalService.scala          PipelineProposalService        validateAllSourceReferences  in ProposalDryRunOps.scala        | private def validateAllSourceReferences(roots: Vector[PipelineProposal  ->  private[pipelines] def validateAllSourceReferences(roots: Vector[Pipel
+  PipelineProposalService.scala          PipelineProposalService        resolveAllRoots              in ProposalResolveOps.scala       | private def resolveAllRoots(  ->  private[pipelines] def resolveAllRoots(
+  PipelineProposalService.scala          PipelineProposalService        inlineName                   in ProposalResolveOps.scala       | private def inlineName(source: PipelineProposalSource): String =  ->  private[pipelines] def inlineName(source: PipelineProposalSource): Str
+  PipelineProposalService.scala          PipelineProposalService        createPipeline               in ProposalCreateOps.scala        | private def createPipeline(  ->  private[pipelines] def createPipeline(
+  PipelineProposalService.scala          PipelineProposalService        rollbackSourceOnly           in ProposalCreateOps.scala        | private def rollbackSourceOnly(resolved: ResolvedSource, user: Authent  ->  private[pipelines] def rollbackSourceOnly(resolved: ResolvedSource, us
+  PipelineProposalService.scala          PipelineProposalService        InlineSourceKinds            in PipelineProposalService.scala  | private val InlineSourceKinds: Set[String] =  ->  private[pipelines] val InlineSourceKinds: Set[String] =
+  PipelineRunExecutor.scala              PipelineRunExecutor            log                          in PipelineRunExecutor.scala      | private val log = LoggerFactory.getLogger(classOf[PipelineRunService])  ->  private[pipelines] val log = LoggerFactory.getLogger(classOf[PipelineR
+  PipelineRunExecutor.scala              PipelineRunExecutor            pipelineGone                 in PipelineRunExecutor.scala      | private def pipelineGone(pipelineId: PipelineId): ServiceError =  ->  private[pipelines] def pipelineGone(pipelineId: PipelineId): ServiceEr
+  PipelineRunExecutor.scala              PipelineRunExecutor            executeRunSuccess            in RunExecutorSuccessOps.scala    | private def executeRunSuccess(  ->  private[pipelines] def executeRunSuccess(
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     log                          in PipelineRunSucceededWrites.scala | private val log = LoggerFactory.getLogger(classOf[PipelineRunService])  ->  private[pipelines] val log = LoggerFactory.getLogger(classOf[PipelineR
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     deletedRecovery              in PipelineRunSucceededWrites.scala | private val deletedRecovery = new PipelineRunDeletedRecovery(pipelineR  ->  private[pipelines] val deletedRecovery = new PipelineRunDeletedRecover
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     historyConfigs               in PipelineRunSucceededWrites.scala | private def historyConfigs(outputs: Vector[Output]): Future[Map[String  ->  private[pipelines] def historyConfigs(outputs: Vector[Output]): Future
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     failIfLostTerminalWrite      in PipelineRunSucceededWrites.scala | private def failIfLostTerminalWrite(runId: PipelineRunId, won: Boolean  ->  private[pipelines] def failIfLostTerminalWrite(runId: PipelineRunId, w
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     extractBinaryRefs            in PipelineRunSucceededWrites.scala | private def extractBinaryRefs(pipelineId: PipelineId, nodeStepId: Opti  ->  private[pipelines] def extractBinaryRefs(pipelineId: PipelineId, nodeS
+  WorkspaceContextService.scala          WorkspaceContextService        StatsRowLimit                in WorkspaceContextService.scala  | private val StatsRowLimit: Int = 500  ->  private[workspace] val StatsRowLimit: Int = 500
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   SampleColumnLimit            in WorkspaceContextComputations.scala | protected val SampleColumnLimit: Int = 40  ->  protected[workspace] val SampleColumnLimit: Int = 40
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   contentFieldNames            in WorkspaceContextComputations.scala | protected def contentFieldNames(fields: Vector[DataField]): Set[String  ->  protected[workspace] def contentFieldNames(fields: Vector[DataField]):
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   overflowStructuredFieldNames in WorkspaceContextComputations.scala | protected def overflowStructuredFieldNames(fields: Vector[DataField],   ->  protected[workspace] def overflowStructuredFieldNames(fields: Vector[D
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   roundToFourDecimals          in WorkspaceContextComputations.scala | private def roundToFourDecimals(v: Double): Double =  ->  private[workspace] def roundToFourDecimals(v: Double): Double =
+  DashboardAuthoringService.scala        DashboardAuthoringService      AttemptOutcome               in DashboardAuthoringService.scala | private final case class AttemptOutcome(proposal: DashboardProposal, w  ->  private[proposals] final case class AttemptOutcome(proposal: Dashboard
+  DashboardAuthoringService.scala        DashboardAuthoringService      parseAndValidate             in DashboardAuthoringService.scala | private def parseAndValidate(text: String, user: AuthenticatedUser): F  ->  private[proposals] def parseAndValidate(text: String, user: Authentica
+  DashboardAuthoringService.scala        DashboardAuthoringService      mapClaudeError               in DashboardAuthoringService.scala | private def mapClaudeError(err: ClaudeError): AuthoringError = err mat  ->  private[proposals] def mapClaudeError(err: ClaudeError): AuthoringErro
+  DashboardAuthoringService.scala        DashboardAuthoringService      streamAttempt                in AuthoringStreamingOps.scala    | private def streamAttempt(  ->  private[proposals] def streamAttempt(
+
+2. Constructor params (and the implicit `ec`) a moved member uses became `private[<pkg>] val` (no call-site change; every param keeps its
+   position, type and default). Lines changed in the class headers:
+       private[engine] val fileSystem: FileSystem,
+       private[engine] val connector:  RestApiConnectorDriver = null,
+       private[engine] val urlFetch: (String, String) => Future[Either[String, Array[Byte]]] =
+       private[engine] val sqlResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
+       private[engine] val sqlIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+   )(implicit private[engine] val ec: ExecutionContext) extends EngineTreeWalkOps with EngineSourceLoadOps with EngineFileParseOps {
+       private[pipelines] val sourceService: SourceService,
+       private[pipelines] val dataSourceService: DataSourceService,
+       private[pipelines] val pipelineService: PipelineService,
+       private[pipelines] val pipelineRunService: PipelineRunService,
+       private[pipelines] val dataSourceRepo: DataSourceRepository,
+       private[pipelines] val outputRepo: OutputRepository,
+   )(implicit private[pipelines] val ec: ExecutionContext) extends ProposalDryRunOps with ProposalStructureOps with ProposalResolveOps with ProposalCreat
+       private[pipelines] val pipelineRepo: PipelineRepository,
+       private[pipelines] val pipelineStepRepo: PipelineStepRepository,
+       private[pipelines] val dataSourceRepo: DataSourceRepository,
+       private[pipelines] val pipelineRunRepo: PipelineRunRepository,
+       private[pipelines] val support: PipelineRunSupport,
+       private[pipelines] val terminal: PipelineRunTerminalWrites,
+       private[pipelines] val succeeded: PipelineRunSucceededWrites,
+   )(implicit private[pipelines] val ec: ExecutionContext) extends RunExecutorSuccessOps {
+       private[pipelines] val pipelineRepo: PipelineRepository,
+       private[pipelines] val pipelineStepRepo: PipelineStepRepository,
+       private[pipelines] val dataSourceRepo: DataSourceRepository,
+       private[pipelines] val pipelineRunRepo: PipelineRunRepository,
+       private[pipelines] val binaryRefRepo: BinaryRefRepository,
+       private[pipelines] val alertEvaluationService: AlertEvaluationService,
+       private[pipelines] val outputRepo: OutputRepository,
+       private[pipelines] val nodeSnapshotRepo: NodeSnapshotRepository,
+       private[pipelines] val outputHistoryRepo: OutputHistoryRepository,
+       private[pipelines] val nodePayloadRepo: NodePayloadHistoryRepository,
+       private[pipelines] val payloadConfig: PayloadHistoryConfig,
+       private[pipelines] val support: PipelineRunSupport,
+       private[pipelines] val terminal: PipelineRunTerminalWrites,
+       private[pipelines] val autoRunDebounceRepo: PipelineAutoRunDebounceRepository = null,
+       private[pipelines] val insightTrigger: InsightRunTrigger = InsightRunTrigger.NoOp
+   )(implicit private[pipelines] val ec: ExecutionContext) extends RunSucceededWritesChain {
+       private[proposals] val claudeClient: ClaudeClient,
+   )(implicit private[proposals] val ec: ExecutionContextExecutor) extends AuthoringStreamingOps {
+       private[workspace] val outputRepo: OutputRepository,
+       private[workspace] val pipelineService: PipelineService,
+       private[workspace] val panelRepoOpt: Option[PanelRepository] = None,
+       private[workspace] val nodeSnapshotRepoOpt: Option[NodeSnapshotRepository] = None,
+       private[workspace] val pipelineStepRepoOpt: Option[PipelineStepRepository] = None
+   )(implicit private[workspace] val ec: ExecutionContext)
+
+3. Class/trait/object headers gained `extends`/`with` of the new traits (self-typed, def-only; the join-hint constants are the one
+   documented val exception): InProcessPipelineEngine, PipelineProposalService, PipelineRunExecutor, PipelineRunSucceededWrites,
+   WorkspaceContextService (`extends WorkspaceContextComputations with ...`), DashboardAuthoringService, `object PipelineService extends
+   PipelineServiceLaneChecks`, `trait WorkspaceContextComputations extends WorkspaceContextJoinHints`.
+4. Class-body imports repeated verbatim as the first statements of a trait body (only those whose names the moved members use):
+   `import PipelineProposalService._` (4 traits), `import support.{...}`, `import terminal.{...}`, `import succeeded.onUnblockedRunSuccess`.
+5. File-level imports (cycle 2, CR2): compiler-reported unused (-Wunused:imports), non-wildcard, non-implicit, file-level selectors are pruned from the
+   originals and the new files (330 of 355 reported, see unused-import-counts-before.txt / -after.txt and import-prune-report.txt); a wildcard, any
+   selector named like an implicit declared in src/main, and every class-body import is never removed (the 25 still reported are exactly those).
+   Each new file's imports are a verbatim or selector-pruned form of a base file-level import line (checker rule (c), now also applied to originals).
+6. Top-level types moved verbatim to their own files in the same package (same FQN): PipelineEngineTypes.scala (StepExecutionException +
+   companion, SourceReadStats, InvalidGraph, LaneReferenceError, NodeKey/RootKey/StepKey, TreeWalkResult), InsightRenderTypes.scala
+   (InsightRenderConfig, InsightRefreshAccepted, InsightTickPass).
+7. Test code, backend/project/test-suite-weights.tsv and every file of other sub-waves / HEL-1961: untouched. Only docs/live-draft-preview.md
+   (two pointers into the engine) changed outside backend/src/main.

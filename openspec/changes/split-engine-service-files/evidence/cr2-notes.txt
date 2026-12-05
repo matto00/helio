@@ -1,0 +1,16 @@
+HEL-1984 CR2 (dead imports), method and results.
+
+Method: detached scratch worktree (git worktree add --detach, removed with git worktree remove afterwards), a throwaway scalacOptions line appended to the
+SCRATCH copy of backend/build.sbt only (-Wunused:imports -Xmaxwarns 5000; never committed), clean compile with a fresh local cache dir (the sbt disk cache
+ignores per-session scalacOptions, so a plain `set` returns a cached compile with no warnings). import-prune-script.txt reads the warnings and removes only
+reported selectors that are file-level, non-wildcard, not hiding imports and not named like an implicit declared anywhere in src/main.
+
+Counts (unused-import-counts-before.txt / -after.txt): the 25 files of this change report 355 unused selectors before and 25 after; the whole backend 464 -> 134.
+The 25 remaining are wildcards the compiler called unused, one implicit-bearing selector (schemaFieldJsonFormat) and class-body imports, all kept by rule.
+Originals at the base reported 2 (PipelineProposalService) and 18 (WorkspaceContextService); now 1 and 0.
+
+Checker: check-split-script.txt rule (c) now applies to originals too (a pruned selector is allowed only if non-implicit; a wildcard or implicit-named
+selector, or a base line removed whole, must be prunable). check-split-output-cr2.txt: RESULT clean. Mutations (checker-red-runs-cr2.txt): removing a
+wildcard import from an original is red; pruning a selector named like an implicit is red.
+
+Bytecode: scripts compare main (bbf7e3311, compiled) against the pruned head; output byte-identical to bytecode-compare.txt (bytecode-compare-cr2.txt).

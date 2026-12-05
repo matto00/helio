@@ -1,0 +1,109 @@
+"""Member parser shared by the outline tool, the split generator and the D5 checkers.
+
+Parses one Scala repository file into:
+  head   : lines before the repository class (package, imports, companion objects, class scaladoc)
+  header : the class header lines (from `class X(` through the line ending in `{`)
+  body   : members of the class body (indent 2), each with leading comment block
+  tail   : lines after the class closing brace (companion object when it follows the class)
+"""
+import re
+import sys
+
+DECL = re.compile(
+    r"^  (?:(?:private(?:\[\w+\])?|protected(?:\[\w+\])?|override|final|implicit|lazy|sealed|abstract)\s+)*"
+    r"(def|val|var|type|import|class|object|trait|case class|case object)\b\s*([A-Za-z0-9_`$]*)"
+)
+START = re.compile(r"^  (/\*\*|/\*|//|@)")
+
+
+def find_class(lines, cls):
+    start = None
+    for i, l in enumerate(lines):
+        if re.match(r"^(?:(?:final|private(?:\[\w+\])?|sealed|abstract)\s+)*(?:class|trait) %s\b" % re.escape(cls), l):
+            start = i
+            break
+    if start is None:
+        raise SystemExit("class %s not found" % cls)
+    # header ends at the first line ending in '{' at/after start
+    h = start
+    while not lines[h].rstrip().endswith("{"):
+        h += 1
+    # class end: first line == '}' after h
+    e = h + 1
+    while lines[e] != "}":
+        e += 1
+    return start, h, e
+
+
+def members(lines, lo, hi):
+    """lines[lo:hi] is the class body. Returns list of dict(start,end,kind,name,text) with 0-based [start,end)."""
+    out = []
+    cur = None  # dict
+    pend = None  # start of pending comment block
+    i = lo
+    while i < hi:
+        l = lines[i]
+        if l.strip() == "":
+            i += 1
+            continue
+        d = DECL.match(l)
+        s = START.match(l)
+        indent2 = l.startswith("  ") and not l.startswith("   ")
+        if indent2 and (d or s):
+            if cur is not None and cur.get("kind") is not None:
+                # a new member begins; close current
+                cur["end"] = last_nonblank
+                out.append(cur)
+                cur = None
+                pend = None
+            if cur is None:
+                if s and not d:
+                    cur = {"start": i, "kind": None, "name": None}
+                else:
+                    cur = {"start": i, "kind": d.group(1), "name": d.group(2)}
+            else:
+                # comment block continuing (cur has no kind yet)
+                if d:
+                    cur["kind"] = d.group(1)
+                    cur["name"] = d.group(2)
+        last_nonblank = i + 1
+        i += 1
+    if cur is not None:
+        cur["end"] = last_nonblank
+        if cur["kind"] is None:
+            cur["kind"] = "comment"
+            cur["name"] = "trailing-comment"
+        out.append(cur)
+    for m in out:
+        m["text"] = lines[m["start"]:m["end"]]
+        # modifier = declaration line prefix
+        m["decl"] = lines[m["start"]]
+        for k in range(m["start"], m["end"]):
+            if DECL.match(lines[k]):
+                m["decl"] = lines[k]
+                break
+    return out
+
+
+def parse(path_or_lines, cls):
+    lines = path_or_lines
+    cs, ch, ce = find_class(lines, cls)
+    ms = members(lines, ch + 1, ce)
+    return {
+        "lines": lines,
+        "class_start": cs,
+        "header_end": ch,
+        "class_end": ce,
+        "members": ms,
+    }
+
+
+if __name__ == "__main__":
+    path, cls = sys.argv[1], sys.argv[2]
+    lines = open(path).read().split("\n")
+    if lines and lines[-1] == "":
+        lines = lines[:-1]
+    p = parse(lines, cls)
+    print("class lines %d-%d (1-based), header ends %d" % (p["class_start"] + 1, p["class_end"] + 1, p["header_end"] + 1))
+    for m in p["members"]:
+        print("%5d-%5d %4d %-6s %-40s | %s" % (m["start"] + 1, m["end"], m["end"] - m["start"], m["kind"], m["name"], m["decl"].strip()[:70]))

@@ -1,0 +1,515 @@
+#!/usr/bin/env python3
+"""HEL-1984 D5.1 verbatim checker.
+
+usage: check_split.py <after root containing backend/src/main/scala/...> [--report <out>]
+
+Reads the BASE files with `git show af2a9bbea:<path>`; never reads the generator. For every original file it checks that
+the original plus its satellite files (traits, parent trait, extracted top-level types) contain every base member exactly
+once, byte-identical apart from listed modifier widenings, and that no code line, string literal, token count, import,
+header or init-order property differs beyond the permitted edits (design D1/D2). Exit 0 clean, 1 with findings.
+"""
+import collections
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scalamembers as sm
+
+BASE = "af2a9bbea"
+ROOT = "backend/src/main/scala/com/helio/"
+LIMIT = 400
+
+# group table: original file -> scope word, containers, satellites {file: target container (kind,name) or None for non-trait}
+GROUPS = [
+    dict(path="domain/engine/InProcessPipelineEngine.scala", scope="engine",
+         containers=[("class", "InProcessPipelineEngine"), ("object", "InProcessPipelineEngine")],
+         satellites={"domain/engine/EngineTreeWalkOps.scala": ("class", "InProcessPipelineEngine"),
+                     "domain/engine/EngineSourceLoadOps.scala": ("class", "InProcessPipelineEngine"),
+                     "domain/engine/EngineFileParseOps.scala": ("class", "InProcessPipelineEngine"),
+                     "domain/engine/PipelineEngineTypes.scala": None}),
+    dict(path="services/pipelines/PipelineProposalService.scala", scope="pipelines",
+         containers=[("class", "PipelineProposalService"), ("object", "PipelineProposalService")],
+         satellites={"services/pipelines/ProposalDryRunOps.scala": ("class", "PipelineProposalService"),
+                     "services/pipelines/ProposalStructureOps.scala": ("class", "PipelineProposalService"),
+                     "services/pipelines/ProposalResolveOps.scala": ("class", "PipelineProposalService"),
+                     "services/pipelines/ProposalCreateOps.scala": ("class", "PipelineProposalService")}),
+    dict(path="services/pipelines/PipelineRunExecutor.scala", scope="pipelines",
+         containers=[("class", "PipelineRunExecutor")],
+         satellites={"services/pipelines/RunExecutorSuccessOps.scala": ("class", "PipelineRunExecutor")}),
+    dict(path="services/pipelines/PipelineService.scala", scope="pipelines",
+         containers=[("class", "PipelineService"), ("object", "PipelineService")],
+         satellites={"services/pipelines/PipelineServiceLaneChecks.scala": ("object", "PipelineService")}),
+    dict(path="services/pipelines/PipelineRunSucceededWrites.scala", scope="pipelines",
+         containers=[("class", "PipelineRunSucceededWrites")],
+         satellites={"services/pipelines/RunSucceededWritesChain.scala": ("class", "PipelineRunSucceededWrites")}),
+    dict(path="services/workspace/WorkspaceContextService.scala", scope="workspace",
+         containers=[("class", "WorkspaceContextService")],
+         satellites={"services/workspace/WorkspaceContextPipelineOps.scala": ("class", "WorkspaceContextService"),
+                     "services/workspace/WorkspaceContextEntryOps.scala": ("class", "WorkspaceContextService")}),
+    dict(path="services/workspace/WorkspaceContextComputations.scala", scope="workspace",
+         containers=[("trait", "WorkspaceContextComputations")],
+         satellites={"services/workspace/WorkspaceContextJoinHints.scala": ("trait", "WorkspaceContextComputations")}),
+    dict(path="services/proposals/DashboardAuthoringService.scala", scope="proposals",
+         containers=[("class", "DashboardAuthoringService")],
+         satellites={"services/proposals/AuthoringStreamingOps.scala": ("class", "DashboardAuthoringService")}),
+    dict(path="services/insights/InsightRenderService.scala", scope="insights",
+         containers=[("class", "InsightRenderService"), ("object", "InsightRenderService")],
+         satellites={"services/insights/InsightRenderTypes.scala": None}),
+]
+# the only vals a trait may hold (design D2 exception): WorkspaceContextJoinHints' three join-hint constants
+ALLOWED_TRAIT_VALS = {"WorkspaceContextJoinHints": {"MaxColumnsPerNameBucket", "MaxJoinHints", "MinDistinctForFullConfidence"}}
+TOKENS = [r"\bimplicit\b", r"getLogger", r"Implicits", r"\bExecutionContext\b", r"MdcPropagatingExecutionContext", r"\bFuture\b", r"\bPromise\b",
+          r"\blazy val\b", r"\bsql\"", r"\bsqlu\"", r"\.recover", r"\.recoverWith", r"\.flatMap\(", r"\.map\(", r"\.transform\(", r"\.transformWith\(",
+          r"\.onComplete", r"Future\.successful", r"Future\.failed", r"Future\.sequence", r"Future\.traverse", r"Future\.unit",
+          r"\bPromise\(", r"\bsynchronized\b", r"\bAtomic\w+", r"\bthrow\b", r"\blog\.(warn|error|info|debug)\b"]
+TRAIT_HDR = re.compile(r"^private\[(\w+)\] trait (\w+)(?: \{ this: (\w+) =>| \{)$")
+errors = []
+widened = []
+infos = []
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def split_lines(text):
+    ls = text.split("\n")
+    if ls and ls[-1] == "":
+        ls = ls[:-1]
+    return ls
+
+
+def git_show(rel):
+    return split_lines(subprocess.run(["git", "show", "%s:%s%s" % (BASE, ROOT, rel)], capture_output=True, text=True, check=True).stdout)
+
+
+def read(root, rel):
+    return split_lines(open(os.path.join(root, ROOT, rel)).read())
+
+
+def strip_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def mentions(text, name):
+    return re.search(r"(?<![A-Za-z0-9_$.])%s(?![A-Za-z0-9_$])" % re.escape(name), text) is not None
+
+
+def find_container(lines, kind, name):
+    pat = re.compile(r"^(?:(?:final|private(?:\[\w+\])?|sealed|abstract)\s+)*%s %s\b" % (kind, re.escape(name)))
+    for i, l in enumerate(lines):
+        if pat.match(l):
+            h = i
+            while not lines[h].rstrip().endswith("{"):
+                h += 1
+            e = h + 1
+            while lines[e] != "}":
+                e += 1
+            return i, h, e
+    return None
+
+
+def decl_idx(lines, m):
+    for k in range(m["start"], m["end"]):
+        if sm.DECL.match(lines[k]):
+            return k
+    return m["start"]
+
+
+def file_imports(lines):
+    out = []
+    for l in lines:
+        if re.match(r"^(object|class|trait|final |sealed |private|/\*\*|case )", l):
+            break
+        if l.startswith("import "):
+            out.append(l)
+    return out
+
+
+IMP_SEL = re.compile(r"^import ([\w.`]+)\.\{([^{}]*)\}\s*$")
+IMP_FLAT = re.compile(r"^import ([\w.`]+)\.(\w+)\s*$")
+_IMPLICIT_NAMES = {}
+
+
+def implicit_names(root):
+    """Every name declared `implicit (val|def|object|class) X` anywhere under src/main of the checked tree, plus the
+    ExecutionContext implicit holders. An import selector with such a name is implicit-bearing and never prunable."""
+    if root not in _IMPLICIT_NAMES:
+        names = {"global", "parasitic"}
+        for dp, _, fs in os.walk(os.path.join(root, "backend/src/main")):
+            for f in fs:
+                if f.endswith(".scala"):
+                    t = open(os.path.join(dp, f)).read()
+                    names.update(re.findall(r"implicit +(?:final +)?(?:lazy +)?(?:val|def|object|class) +(\w+)", t))
+        _IMPLICIT_NAMES[root] = names
+    return _IMPLICIT_NAMES[root]
+
+
+def parse_import(l):
+    """(prefix, [selector, ...]) for a file-level import line; None for any other shape."""
+    m = IMP_SEL.match(l)
+    if m:
+        return m.group(1), [s.strip() for s in m.group(2).split(",")]
+    m = IMP_FLAT.match(l)
+    if m:
+        return m.group(1), [m.group(2)]
+    return None
+
+
+def prunable(sel, imps):
+    """A selector may be dropped only if it is a plain or renamed, non-wildcard, non-hiding, non-implicit selector."""
+    parts = [x.strip() for x in sel.split("=>")]
+    return parts[0] != "_" and (len(parts) == 1 or parts[1] != "_") and parts[0] not in imps
+
+
+def pruned_form_of(l, base_line, imps):
+    """True when l is base_line with only prunable selectors removed (l == base_line counts)."""
+    if l == base_line:
+        return True
+    a, b = parse_import(l), parse_import(base_line)
+    if a is None or b is None or a[0] != b[0] or not a[1]:
+        return False
+    if not set(a[1]) < set(b[1]):
+        return False
+    if [s for s in b[1] if s in a[1]] != a[1]:
+        return False
+    return all(prunable(s, imps) for s in b[1] if s not in a[1])
+
+
+def match_pruned(after_imps, base_imps, imps):
+    """Each after import is a (possibly pruned) form of a base import, in base order; every base import with no
+    after counterpart is a wholly removed line whose selectors were all prunable. Returns a list of error strings."""
+    errs, bi = [], 0
+    for l in after_imps:
+        while bi < len(base_imps) and not pruned_form_of(l, base_imps[bi], imps):
+            p = parse_import(base_imps[bi])
+            if p is None or not all(prunable(s, imps) for s in p[1]):
+                errs.append("base import removed but not prunable: %s" % base_imps[bi][:90])
+            bi += 1
+        if bi == len(base_imps):
+            errs.append("import is not a pruned form of a base import (or out of order): %s" % l[:90])
+            return errs
+        bi += 1
+    for rest in base_imps[bi:]:
+        p = parse_import(rest)
+        if p is None or not all(prunable(s, imps) for s in p[1]):
+            errs.append("base import removed but not prunable: %s" % rest[:90])
+    return errs
+
+
+def norm_widen(l):
+    l = re.sub(r"\b(private|protected)\[\w+\]", r"\1", l)
+    return re.sub(r"\bprivate val (?=\w+\s*:)", "", l) if False else l
+
+
+def norm_line(l):
+    l = re.sub(r"\b(private|protected)\[\w+\]", r"\1", l)
+    return l
+
+
+def string_literals(text):
+    out = []
+    for m in re.finditer(r'"""(?:.|\n)*?"""|"(?:[^"\\\n]|\\.)*"', text):
+        out.append(m.group(0))
+    return out
+
+
+def widened_decl_ok(base_decl, after_decl, scope):
+    for kw in ("private", "protected"):
+        exp = re.sub(r"^  %s (?!\[)" % kw, "  %s[%s] " % (kw, scope), base_decl, count=1)
+        if exp != base_decl and exp == after_decl:
+            return kw
+    return None
+
+
+def parse_trait_file(lines):
+    for i, l in enumerate(lines):
+        m = TRAIT_HDR.match(l)
+        if m:
+            assert lines[-1] == "}"
+            return dict(hdr=i, scope=m.group(1), name=m.group(2), self=m.group(3), members=sm.members(lines, i + 1, len(lines) - 1))
+    return None
+
+
+def check_group(g, root, base_cache, all_after_text):
+    path = g["path"]
+    scope = g["scope"]
+    base = base_cache[path]
+    orig = read(root, path)
+    files = {path: orig}
+    traits = {}
+    for sat, target in g["satellites"].items():
+        files[sat] = read(root, sat)
+        if target is not None:
+            t = parse_trait_file(files[sat])
+            if t is None:
+                err("%s: no trait header found in satellite" % sat)
+                continue
+            if t["scope"] != scope:
+                err("%s: trait scope %s != %s" % (sat, t["scope"], scope))
+            if os.path.basename(sat)[:-6] != t["name"]:
+                err("%s: file name != trait name %s" % (sat, t["name"]))
+            if target[0] == "object" and t["self"] is not None:
+                err("%s: object-mixin trait must not be self-typed" % sat)
+            if target[0] != "object" and t["self"] != target[1]:
+                err("%s: self type %s != %s" % (sat, t["self"], target[1]))
+            traits[sat] = (t, target)
+    # ---- file size
+    for f, ls in files.items():
+        if len(ls) > LIMIT:
+            err("%s has %d lines (> %d)" % (f, len(ls), LIMIT))
+    # ---- imports
+    base_imps = file_imports(base)
+    imps = implicit_names(root)
+    for e in match_pruned(file_imports(orig), base_imps, imps):
+        err("%s: file-level imports differ from base beyond non-implicit selector pruning: %s" % (path, e))
+    for sat, ls in files.items():
+        if sat == path:
+            continue
+        if ls[0] != base[0]:
+            err("%s: package line differs" % sat)
+        for l in file_imports(ls):
+            if not any(pruned_form_of(l, b, imps) for b in base_imps):
+                err("%s: import is not a base file-level import (verbatim or non-implicit selector-pruned): %s" % (sat, l))
+    # ---- containers
+    base_members = {}  # (ckind, cname, mname, mkind) -> member
+    base_cont = {}
+    after_members = collections.defaultdict(list)  # same key -> [(file, member, lines)]
+    base_class_imports = {}
+    for (ck, cn) in g["containers"]:
+        r = find_container(base, ck, cn)
+        if r is None:
+            err("%s: base container %s %s not found" % (path, ck, cn))
+            continue
+        cs, he, ce = r
+        base_cont[(ck, cn)] = r
+        ms = sm.members(base, he + 1, ce)
+        base_class_imports[(ck, cn)] = [base[m["start"]] for m in ms if m["kind"] == "import"]
+        for m in ms:
+            m["declidx"] = decl_idx(base, m)
+            if m["kind"] == "import":
+                continue
+            key = (ck, cn, m["name"], m["kind"])
+            if key in base_members:
+                err("%s: duplicate base member key %s" % (path, key))
+            base_members[key] = m
+        ro = find_container(orig, ck, cn)
+        if ro is None:
+            err("%s: container %s %s missing after" % (path, ck, cn))
+            continue
+        for m in sm.members(orig, ro[1] + 1, ro[2]):
+            if m["kind"] == "import":
+                continue
+            after_members[(ck, cn, m["name"], m["kind"])].append((path, m, orig))
+    for sat, (t, target) in traits.items():
+        ls = files[sat]
+        ck, cn = target
+        tm = t["members"]
+        # class-body imports first, verbatim from base
+        imps = [m for m in tm if m["kind"] == "import"]
+        non = [m for m in tm if m["kind"] != "import"]
+        if imps and tm[: len(imps)] != imps:
+            err("%s: class-body imports are not the first statements" % sat)
+        for m in imps:
+            if ls[m["start"]] not in base_class_imports.get((ck, cn), []):
+                err("%s: class-body import not verbatim from the base container: %s" % (sat, ls[m["start"]]))
+        for m in non:
+            if m["kind"] in ("val", "var") or "lazy val" in ls[decl_idx(ls, m)] or m["kind"] == "object":
+                if m["name"] not in ALLOWED_TRAIT_VALS.get(t["name"], set()):
+                    err("%s: trait holds %s %s (only defs allowed)" % (sat, m["kind"], m["name"]))
+            after_members[(ck, cn, m["name"], m["kind"])].append((sat, m, ls))
+        code = strip_comments("\n".join(ls))
+        if re.search(r"\bimplicit\s+(val|def|lazy|object|class)\b", code):
+            err("%s: declares an implicit definition" % sat)
+        if "Implicits" in code:
+            err("%s: mentions Implicits" % sat)
+        if "getLogger" in code:
+            err("%s: adds a getLogger" % sat)
+        # non-member, non-import, non-scaffold lines
+        cov = set()
+        for m in tm:
+            cov.update(range(m["start"], m["end"]))
+        for i, l in enumerate(ls):
+            if i in cov or l.strip() == "" or i == t["hdr"] or i == len(ls) - 1 or l.startswith("package ") or l.startswith("import "):
+                continue
+            err("%s: unexpected non-member line %d: %s" % (sat, i + 1, l.strip()[:70]))
+    # ---- every base member exactly once, verbatim apart from widening
+    texts_by_file = {f: strip_comments("\n".join(ls)) for f, ls in files.items()}
+    for key, bm in base_members.items():
+        occ = after_members.get(key, [])
+        if len(occ) != 1:
+            err("%s: base member %s found %d times after" % (path, key[2:], len(occ)))
+            continue
+        fl, am, als = occ[0]
+        btext = base[bm["start"]:bm["end"]]
+        atext = als[am["start"]:am["end"]]
+        loc = (key[0], key[1])
+        if btext == atext:
+            wid = None
+        else:
+            if len(btext) != len(atext):
+                err("%s.%s: text differs (%d vs %d lines)" % (key[1], key[2], len(btext), len(atext)))
+                continue
+            diffs = [(i, a, b) for i, (a, b) in enumerate(zip(btext, atext)) if a != b]
+            bd = base[bm["declidx"]]
+            ok = len(diffs) == 1 and diffs[0][1] == bd and widened_decl_ok(bd, diffs[0][2], scope)
+            if not ok:
+                err("%s.%s: text differs beyond a modifier widening: %s" % (key[1], key[2], diffs[:1]))
+                continue
+            wid = widened_decl_ok(bd, diffs[0][2], scope)
+            widened.append((os.path.basename(path), key[1], key[2], os.path.basename(fl), bd.strip()[:70], diffs[0][2].strip()[:70]))
+        # widening iff referenced from another file
+        bd = base[bm["declidx"]]
+        plain_priv = re.match(r"^  private (?!\[)", bd) is not None
+        plain_prot = re.match(r"^  protected (?!\[)", bd) is not None
+        if plain_priv or plain_prot:
+            if plain_priv:
+                others = [f for f in files if f != fl and mentions(texts_by_file[f], key[2])]
+            else:
+                others = [f for f in files if f != fl and mentions(texts_by_file[f], key[2])]
+                others += [f for f, t in all_after_text.items() if f not in files and mentions(t, key[2])]
+            if bool(others) != (wid is not None):
+                err("%s.%s: widened=%s but referenced from other files=%s" % (key[1], key[2], wid is not None, others))
+        elif wid is not None:
+            err("%s.%s: widened but not a plain private/protected member" % (key[1], key[2]))
+    for key in after_members:
+        if key not in base_members:
+            err("%s: extra member after: %s" % (path, key))
+    # ---- val/var/object order in each container's original file equals base order (minus the allowed moved constants)
+    for (ck, cn), (cs, he, ce) in base_cont.items():
+        ro = find_container(orig, ck, cn)
+        if ro is None:
+            continue
+        def seq(lines, a, b, drop=()):
+            out = []
+            for m in sm.members(lines, a, b):
+                if m["kind"] in ("val", "var", "object", "import") or "lazy val" in lines[decl_idx(lines, m)]:
+                    if m["name"] not in drop:
+                        out.append((m["kind"], m["name"]))
+            return out
+        drop = set()
+        for sat, (t, target) in traits.items():
+            if target == (ck, cn):
+                drop |= ALLOWED_TRAIT_VALS.get(t["name"], set())
+        if seq(base, he + 1, ce, drop) != seq(orig, ro[1] + 1, ro[2]):
+            err("%s %s: val/var/object/import order differs from base (init order)" % (ck, cn))
+    # ---- headers
+    for (ck, cn), (cs, he, ce) in base_cont.items():
+        ro = find_container(orig, ck, cn)
+        if ro is None:
+            continue
+        def nh(ls):
+            t = " ".join(x.strip() for x in ls)
+            t = re.sub(r"\b(private|protected)\[\w+\] val ", "", t)
+            t = t.replace("(implicit ", "(implicit ")
+            t = re.sub(r"\s+with\s+[\w\s]*(?=\{\s*$)", " ", t) if False else t
+            return t
+        bh = " ".join(x.strip() for x in base[cs:he + 1])
+        ah = " ".join(x.strip() for x in orig[ro[0]:ro[1] + 1])
+        ah_n = re.sub(r"\b(private|protected)\[\w+\] val ", "", ah)
+        names = sorted(t["name"] for sat, (t, target) in traits.items() if target == (ck, cn))
+        # remove the added extends/with names from the after header and compare to base
+        stripped = ah_n
+        if names:
+            added = " with ".join(sorted(names, key=lambda n: ah_n.find(n)))
+            stripped = None
+            for kw in (" extends ", " with "):
+                cand = ah_n.replace(kw + " with ".join(sorted(names, key=lambda n: ah_n.find(n))) + " {", " {")
+                if cand != ah_n:
+                    stripped = cand
+                    break
+            if stripped is None:
+                err("%s %s: header does not end with the expected extends/with of %s: %s" % (ck, cn, names, ah[-120:]))
+                continue
+        if re.sub(r"\s+", " ", stripped).strip() != re.sub(r"\s+", " ", bh).strip():
+            # ctor param names widened: compare after removing the val keyword insertions already done
+            err("%s %s: header differs beyond ctor widening and the extends/with of the new traits:\n   base  %s\n   after %s" % (ck, cn, bh[-200:], stripped[-200:]))
+    # ---- ctor widening iff used in traits (informational list)
+    # ---- non-member code lines multiset (everything but imports, headers, scaffolding, package)
+    def code_lines(ls, skip):
+        out = []
+        for i, l in enumerate(ls):
+            if i in skip or l.strip() == "" or l.lstrip().startswith("import ") or l.startswith("package ") or l == "}":
+                continue
+            out.append(norm_line(l))
+        return out
+    bskip = set()
+    for (ck, cn), (cs, he, ce) in base_cont.items():
+        bskip.update(range(cs, he + 1))
+    askip = set()
+    for (ck, cn) in g["containers"]:
+        ro = find_container(orig, ck, cn)
+        if ro:
+            askip.update(range(ro[0], ro[1] + 1))
+    base_ctr = collections.Counter(code_lines(base, bskip))
+    after_ctr = collections.Counter(code_lines(orig, askip))
+    for sat, ls in files.items():
+        if sat == path:
+            continue
+        skip = set()
+        if sat in traits:
+            skip.add(traits[sat][0]["hdr"])
+        after_ctr.update(code_lines(ls, skip))
+    # lines of base class-body imports are copied into traits (verbatim) and remain; imports are excluded above
+    if base_ctr != after_ctr:
+        d1 = list((base_ctr - after_ctr).items())[:3]
+        d2 = list((after_ctr - base_ctr).items())[:3]
+        err("%s: code-line multiset differs: only in base %s ; only after %s" % (path, d1, d2))
+    # ---- string literals and tokens (raw text, comments included)
+    braw = "\n".join(l for l in base if not l.startswith("import "))
+    araw = "\n".join(l for ls in files.values() for l in ls if not l.startswith("import "))
+    if collections.Counter(string_literals(braw)) != collections.Counter(string_literals(araw)):
+        err("%s: string-literal multiset differs" % path)
+    infos.append("%s: %d string literals equal" % (os.path.basename(path), len(string_literals(braw))))
+    bcode, acode = strip_comments(braw), strip_comments(araw)
+    for tk in TOKENS:
+        cb, ca = len(re.findall(tk, bcode)), len(re.findall(tk, acode))
+        if cb != ca:
+            err("%s: token %s count %d -> %d" % (path, tk, cb, ca))
+    infos.append("%s: tokens %s equal" % (os.path.basename(path), ",".join(t.replace("\\b", "").replace("\\", "") for t in TOKENS[:6]) + ",..."))
+    return files
+
+
+def main(root, report=None):
+    base_cache = {g["path"]: git_show(g["path"]) for g in GROUPS}
+    all_after_text = {}
+    for g in GROUPS:
+        for f in [g["path"]] + list(g["satellites"]):
+            all_after_text[f] = strip_comments("\n".join(read(root, f)))
+    sizes = []
+    for g in GROUPS:
+        files = check_group(g, root, base_cache, all_after_text)
+        for f, ls in files.items():
+            sizes.append((len(ls), f, len(base_cache[g["path"]]) if f == g["path"] else None))
+    out = []
+    out.append("HEL-1984 D5.1 member-verbatim check (base %s vs %s)" % (BASE, root))
+    out.append("widened members (modifier widening to the enclosing package, each referenced from another file):")
+    for w in widened:
+        out.append("  %-38s %-30s %-28s in %-30s | %s  ->  %s" % w)
+    out.append("line counts (limit %d):" % LIMIT)
+    for n, f, b in sorted(sizes, key=lambda x: x[1]):
+        out.append("  %5d %s%s" % (n, f, ("   (base %d)" % b) if b else ""))
+    out.extend("  " + i for i in infos)
+    if errors:
+        out.append("FINDINGS (%d):" % len(errors))
+        out.extend("  - " + e for e in errors)
+    else:
+        out.append("RESULT: clean (no findings)")
+    text = "\n".join(out)
+    print(text)
+    if report:
+        open(report, "w").write(text + "\n")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    rp = None
+    if "--report" in a:
+        i = a.index("--report")
+        rp = a[i + 1]
+        del a[i:i + 2]
+    sys.exit(main(a[0], rp))

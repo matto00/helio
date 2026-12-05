@@ -1,0 +1,77 @@
+== domain/engine/InProcessPipelineEngine: base classes 5, after classes 8 (traits: EngineTreeWalkOps,EngineSourceLoadOps,EngineFileParseOps); external refs base 1992 after 1992; only-base 2 only-after 2
+   - 1x ('InvokeDynamic', '#N:apply:(I)Lscala/Function1;')
+   - 1x ('InvokeDynamic', '#N:apply:(Lcom/helio/domain/model/RestSource;Lcom/helio/domain/model/PagingSink;I)Lscala/Function1;')
+   + 1x ('InvokeDynamic', '#N:apply:(LSELF;I)Lscala/Function1;')
+   + 1x ('InvokeDynamic', '#N:apply:(LSELF;Lcom/helio/domain/model/RestSource;Lcom/helio/domain/model/PagingSink;I)Lscala/Function1;')
+   <init> putfield/$init$ order: base 7 entries, after 10 entries, identical-after-removing-new-$init$-calls=True
+     $init$ calls base [] ; after ['$init$:EngineTreeWalkOps', '$init$:EngineSourceLoadOps', '$init$:EngineFileParseOps']
+   ExecutionContext call sites: base 2 after 2; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+   residual ref lines: 2 only-base, 2 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 2 after 5
+== services/pipelines/PipelineProposalService: base classes 6, after classes 10 (traits: ProposalDryRunOps,ProposalStructureOps,ProposalResolveOps,ProposalCreateOps); external refs base 1837 after 1837; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 11 entries, after 15 entries, identical-after-removing-new-$init$-calls=True
+     $init$ calls base [] ; after ['$init$:ProposalDryRunOps', '$init$:ProposalStructureOps', '$init$:ProposalResolveOps', '$init$:ProposalCreateOps']
+   ExecutionContext call sites: base 8 after 8; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+   residual ref lines: 0 only-base, 0 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 2 after 6
+== services/pipelines/PipelineRunExecutor: base classes 9, after classes 10 (traits: RunExecutorSuccessOps); external refs base 790 after 790; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 16 entries, after 17 entries, identical-after-removing-new-$init$-calls=True
+     $init$ calls base [] ; after ['$init$:RunExecutorSuccessOps']
+   ExecutionContext call sites: base 1 after 1; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+   residual ref lines: 0 only-base, 0 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 2 after 3
+== services/pipelines/PipelineService: base classes 4, after classes 5 (traits: PipelineServiceLaneChecks); external refs base 678 after 678; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 17 entries, after 17 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 14 after 14; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+   residual ref lines: 0 only-base, 0 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 2 after 3
+== services/pipelines/PipelineRunSucceededWrites: base classes 7, after classes 8 (traits: RunSucceededWritesChain); external refs base 702 after 702; only-base 1 only-after 1
+   - 1x ('InvokeDynamic', '#N:apply:()Lscala/Function1;')
+   + 1x ('InvokeDynamic', '#N:apply:(LSELF;)Lscala/Function1;')
+   <init> putfield/$init$ order: base 18 entries, after 19 entries, identical-after-removing-new-$init$-calls=True
+     $init$ calls base [] ; after ['$init$:RunSucceededWritesChain']
+   ExecutionContext call sites: base 5 after 5; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+   residual ref lines: 1 only-base, 1 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 1 after 2
+== services/workspace/WorkspaceContextService: base classes 5, after classes 7 (traits: WorkspaceContextPipelineOps,WorkspaceContextEntryOps); external refs base 654 after 668; only-base 3 only-after 17
+   - 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations$JoinCandidate$."<init>":(Lcom/helio/services/workspace/WorkspaceContextComputations;)V')
+   - 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.computeJoinHints$:(Lcom/helio/services/workspace/WorkspaceContextComputations;Lscala/collection/immutable/Vector;)Lscala/collection/immutable/Vector;')
+   - 1x ('class', 'com/helio/services/workspace/WorkspaceContextComputations$JoinCandidate$')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.SampleColumnLimit:()I')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.classifySemanticRole:(Lcom/helio/domain/model/DataField;Lscala/Option;)Ljava/lang/String;')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.computeColumnStats:(Lscala/collection/immutable/Vector;Lscala/collection/immutable/Vector;)Lscala/collection/immutable/Map;')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.contentFieldNames:(Lscala/collection/immutable/Vector;)Lscala/collection/immutable/Set;')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.overflowStructuredFieldNames:(Lscala/collection/immutable/Vector;I)Lscala/collection/immutable/Set;')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.roundToFourDecimals$:(Lcom/helio/services/workspace/WorkspaceContextComputations;D)D')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextComputations.sanitizeSampleRows:(Lscala/collection/immutable/Vector;Lscala/collection/immutable/Vector;)Lscala/collection/immutable/Vector;')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextJoinHints$JoinCandidate$."<init>":(Lcom/helio/services/workspace/WorkspaceContextComputations;)V')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextJoinHints.$init$:(Lcom/helio/services/workspace/WorkspaceContextJoinHints;)V')
+   + 1x ('M', 'com/helio/services/workspace/WorkspaceContextJoinHints.computeJoinHints$:(Lcom/helio/services/workspace/WorkspaceContextJoinHints;Lscala/collection/immutable/Vector;)Lscala/collection/immutable/Vector;')
+   + 6x ('class', 'com/helio/services/workspace/WorkspaceContextComputations')
+   + 1x ('class', 'com/helio/services/workspace/WorkspaceContextJoinHints$JoinCandidate$')
+   <init> putfield/$init$ order: base 14 entries, after 17 entries, identical-after-removing-new-$init$-calls=True
+     $init$ calls base ['$init$:WorkspaceContextComputations'] ; after ['$init$:WorkspaceContextJoinHints', '$init$:WorkspaceContextComputations', '$init$:WorkspaceContextPipelineOps', '$init$:WorkspaceContextEntryOps']
+   ExecutionContext call sites: base 6 after 6; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+   residual ref lines: 3 only-base, 17 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 2 after 4
+== services/workspace/WorkspaceContextComputations: base classes 5, after classes 6 (traits: WorkspaceContextJoinHints); external refs base 651 after 651; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 0 entries, after 0 entries, identical-after-removing-new-$init$-calls=True
+   trait $init$ field-setter order, base WorkspaceContextComputations.$init$ : ['SampleRowLimit_$eq', 'SampleColumnLimit_$eq', 'SampleCellCharLimit_$eq', 'TruncationMarker_$eq', 'DistinctCountCap_$eq', 'ExampleValueLimit_$eq', 'MeanRoundingScale_$eq', 'DimensionCardinalityThreshold_$eq', 'MaxColumnsPerNameBucket_$eq', 'MaxJoinHints_$eq', 'MinDistinctForFullConfidence_$eq', 'TemporalNameTokens_$eq', 'IdentifierNameTokens_$eq']
+   after JoinHints.$init$ then Computations.$init$ (linearisation order): ['MaxColumnsPerNameBucket_$eq', 'MaxJoinHints_$eq', 'MinDistinctForFullConfidence_$eq', 'SampleRowLimit_$eq', 'SampleColumnLimit_$eq', 'SampleCellCharLimit_$eq', 'TruncationMarker_$eq', 'DistinctCountCap_$eq', 'ExampleValueLimit_$eq', 'MeanRoundingScale_$eq', 'DimensionCardinalityThreshold_$eq', 'TemporalNameTokens_$eq', 'IdentifierNameTokens_$eq']
+   same multiset of assigned fields: True ; same literal values: see javap evidence
+   ExecutionContext call sites: base 0 after 0; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+   residual ref lines: 0 only-base, 0 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 1 after 2
+== services/proposals/DashboardAuthoringService: base classes 8, after classes 9 (traits: AuthoringStreamingOps); external refs base 951 after 951; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 8 entries, after 9 entries, identical-after-removing-new-$init$-calls=True
+     $init$ calls base [] ; after ['$init$:AuthoringStreamingOps']
+   ExecutionContext call sites: base 2 after 2; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+   residual ref lines: 0 only-base, 0 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 2 after 3
+== services/insights/InsightRenderService: base classes 24, after classes 24 (traits: none); external refs base 1337 after 1337; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 22 entries, after 22 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 8 after 8; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+   residual ref lines: 0 only-base, 0 only-after; lambdaDeserialize bootstraps (one per class with serialisable lambdas): base 2 after 2
+classes outside the groups (incl. the extracted top-level types): 598 byte-identical javap -c -p, 0 differ, 0 only in after: []
+RESULT: no unexplained-class finding: init order, EC sources, getLogger and the non-group classes all equal; 26 residual reference lines to explain (see bytecode-residuals.txt)

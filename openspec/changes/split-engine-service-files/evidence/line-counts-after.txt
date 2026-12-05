@@ -1,0 +1,33 @@
+HEL-1984 line counts after (wc -l at the head of this branch, regenerated after the import prune and the merge of main f1c6e869a; limit ~400). Every source file this change creates or touches is at or under 400.
+Columns: after-lines path (base lines or new). docs/live-draft-preview.md is a doc (2 pointer lines edited), not code.
+
+Nine files in scope: base total 5063 -> after total 2623 (original files only)
+
+  802 docs/live-draft-preview.md (base 802)
+  140 domain/engine/EngineFileParseOps.scala (base new)
+  196 domain/engine/EngineSourceLoadOps.scala (base new)
+  352 domain/engine/EngineTreeWalkOps.scala (base new)
+  269 domain/engine/InProcessPipelineEngine.scala (base 1010)
+   92 domain/engine/PipelineEngineTypes.scala (base new)
+  383 services/insights/InsightRenderService.scala (base 401)
+   27 services/insights/InsightRenderTypes.scala (base new)
+  184 services/pipelines/PipelineProposalService.scala (base 711)
+  316 services/pipelines/PipelineRunExecutor.scala (base 526)
+  103 services/pipelines/PipelineRunSucceededWrites.scala (base 422)
+  113 services/pipelines/PipelineServiceLaneChecks.scala (base new)
+  371 services/pipelines/PipelineService.scala (base 475)
+  135 services/pipelines/ProposalCreateOps.scala (base new)
+  106 services/pipelines/ProposalDryRunOps.scala (base new)
+  134 services/pipelines/ProposalResolveOps.scala (base new)
+  199 services/pipelines/ProposalStructureOps.scala (base new)
+  229 services/pipelines/RunExecutorSuccessOps.scala (base new)
+  336 services/pipelines/RunSucceededWritesChain.scala (base new)
+  123 services/proposals/AuthoringStreamingOps.scala (base new)
+  363 services/proposals/DashboardAuthoringService.scala (base 471)
+  379 services/workspace/WorkspaceContextComputations.scala (base 538)
+  155 services/workspace/WorkspaceContextEntryOps.scala (base new)
+  165 services/workspace/WorkspaceContextJoinHints.scala (base new)
+  116 services/workspace/WorkspaceContextPipelineOps.scala (base new)
+  255 services/workspace/WorkspaceContextService.scala (base 509)
+
+largest file:   383 services/insights/InsightRenderService.scala (base 401)

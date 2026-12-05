@@ -1,0 +1,12 @@
+HEL-1984: origin/main f1c6e869a (SQL source read memory bounds) merged into the branch; clean merge, no conflict. It shares no file with this branch's diff but changes domain/engine/SourceReadLimits.scala and the SQL connector files the engine code reads, so everything was re-run.
+
+Verbatim checker at the merged head: RESULT clean (check-split-output-merged-f1c6e869a.txt).
+
+Bytecode comparison, main f1c6e869a compiled in a detached scratch worktree (removed) vs the head (bytecode-compare-merged-f1c6e869a.txt): identical to bytecode-compare.txt except line 1, where the external-ref totals for InProcessPipelineEngine read "base 1992 after 1992" instead of "1990 / 1990". Both sides moved by the same 2 because main's SourceReadLimits change adds 2 external references to the ORIGINAL class; base equals after, only-base 2 / only-after 2 as before. The residual list, the init-order, EC and getLogger checks and "598 byte-identical, 0 differ, 0 only in after" outside the groups are unchanged.
+
+sbt testFull, 6 exact-partition shards (HELIO_TEST_SHARD_COUNT=6), lane DB helio_hel1984, -J-Xmx3g, nice 19, every shard exit 0 and 245-326 s (test-shards-merged-f1c6e869a.txt):
+  suites 1003 (147+168+172+172+172+172), succeeded 11868, canceled 7, failed 0, aborted 0.
+  Canceled 7 = the previous 5 opt-in measurement tests (OutputFilteredMetricMeasurementSpec x3, DatasetWriteSubmitLatencySpec, RunPathHeapSpec) plus 2 new env-gated tests from main (a SQL heap-evidence test gated by HELIO_SQL_HEAP_EVIDENCE_PATH and a loopback/delaying-proxy timing test marked gated).
+  Delta against the previous merged run (997 suites, 11820 succeeded, 5 canceled): +6 suites, +48 succeeded, +2 canceled = main's new SQL read specs.
+
+Line counts regenerated from the real post-prune files (line-counts-after.txt); every .scala file in git diff <base>...HEAD is at or under 400 (largest InsightRenderService.scala 383).

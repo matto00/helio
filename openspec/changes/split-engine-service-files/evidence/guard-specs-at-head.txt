@@ -1,0 +1,11 @@
+[info] RestSourceConstructionSiteSpec:
+[info] SchemaFieldStructuralGuardSpec:
+[info] ExistenceNotLeakedRoutesSpec:
+[info] CuratedDecodeGuardSpec:
+[info] RestRateLimitRetrySpec:
+[info] ShareTokenGenerationSpec:
+[info] SqlEgressSocketFactoriesSpec:
+[info] CredentialSurfaceEnumerationSpec:
+[info] OutputKindDriftSpec:
+[info] Suites: completed 9, aborted 0
+[info] Tests: succeeded 133, failed 0, canceled 0, ignored 0, pending 0
