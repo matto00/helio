@@ -1,0 +1,15 @@
+MUTATION: move DashboardProposalSchema above DashboardProposalExample in AssistantProposalDashboardSchemas.scala (forward reference -> uninitialised val), then restored.
+[info] - should expose exactly the five golden tools in order
+[info] - should keep test_connection's description and serialized input schema byte-identical *** FAILED ***
+[info]   java.lang.IllegalStateException:
+[info] - should keep propose_dashboard's description and serialized input schema byte-identical *** FAILED ***
+[info]   java.lang.IllegalStateException:
+[info] - should keep propose_pipeline's description and serialized input schema byte-identical *** FAILED ***
+[info]   java.lang.IllegalStateException:
+[info] - should keep propose_combined's description and serialized input schema byte-identical *** FAILED ***
+[info]   java.lang.IllegalStateException:
+[info] - should keep propose_patch_set's description and serialized input schema byte-identical *** FAILED ***
+[info]   java.lang.IllegalStateException:
+[info] - should keep the two Insight reads docs byte-identical *** FAILED ***
+[info]   java.lang.IllegalStateException:
+[info] Tests: succeeded 1, failed 6, canceled 0, ignored 0, pending 0

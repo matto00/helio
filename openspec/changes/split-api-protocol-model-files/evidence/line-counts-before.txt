@@ -1,0 +1,10 @@
+base af2a9bbea
+  1198 backend/src/main/scala/com/helio/api/ApiRoutes.scala
+   918 backend/src/main/scala/com/helio/domain/model/model.scala
+   655 backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala
+   653 backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala
+   459 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineAnalyzeProtocol.scala
+   458 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineStepProtocol.scala
+   451 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala
+   424 backend/src/main/scala/com/helio/domain/model/PipelineStep.scala
+  5216 total

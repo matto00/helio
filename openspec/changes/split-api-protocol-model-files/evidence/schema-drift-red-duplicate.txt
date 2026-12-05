@@ -1,0 +1,3 @@
+MUTATION 2: duplicate PipelineProposalOutputSchema into AssistantProposalPatchSetSchemas.scala
+Error: /home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/backend/src/main/scala/com/helio/api/protocols/assistant/{AssistantProposalDashboardSchemas.scala,AssistantProposalPatchSetSchemas.scala,AssistantProposalPipelineSchemas.scala,AssistantProposalSchemaSupport.scala,AssistantProposalToolSchemas.scala}: "val PipelineProposalOutputSchema: JsObject" is defined in 2 files (AssistantProposalPatchSetSchemas.scala, AssistantProposalPipelineSchemas.scala); it must appear exactly once
+exit=1

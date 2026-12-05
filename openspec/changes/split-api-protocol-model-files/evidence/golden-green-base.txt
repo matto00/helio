@@ -1,0 +1,9 @@
+GREEN on base (fixture generated from af2a9bbea tree with HELIO_GOLDEN_WRITE):
+[info] - should expose exactly the five golden tools in order
+[info] - should keep test_connection's description and serialized input schema byte-identical
+[info] - should keep propose_dashboard's description and serialized input schema byte-identical
+[info] - should keep propose_pipeline's description and serialized input schema byte-identical
+[info] - should keep propose_combined's description and serialized input schema byte-identical
+[info] - should keep propose_patch_set's description and serialized input schema byte-identical
+[info] - should keep the two Insight reads docs byte-identical
+[info] Tests: succeeded 7, failed 0, canceled 0, ignored 0, pending 0

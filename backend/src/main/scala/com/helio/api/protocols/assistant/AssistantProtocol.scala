@@ -11,8 +11,8 @@ import com.helio.services.workspace.WorkspaceAssistantTools
 // successful `propose_*` tool call can produce (`AssistantProposal`), and the streaming event shape
 // a later ticket's route can target (`AssistantStreamEvent`, design.md D7 — protocol type only, no
 // producer/route this ticket). The `propose_*` ClaudeTool schema definitions themselves live in
-// `AssistantProposalToolSchemas.scala` (same package) — split out purely to keep each file inside
-// CONTRIBUTING's file-size soft budget; `AssistantProtocol.assistantTools` (below) is still the one
+// `AssistantProposalToolSchemas.scala` and the `AssistantProposal*Schemas.scala` helper files (same package) —
+// split out purely to keep each file inside CONTRIBUTING's file-size soft budget; `AssistantProtocol.assistantTools` (below) is still the one
 // call site an `AssistantService` needs.
 
 /** `AssistantService.converse`'s buffered result (HEL-662 tasks.md 2.1; `fullHistory` added by

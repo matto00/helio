@@ -1,0 +1,255 @@
+HEL-1983 split method and proofs (base af2a9bbea; head = this branch)
+
+## 0. Method
+Every moved block was copied by BASE LINE RANGE from `git show af2a9bbea:<path>` by a generator (kept in evidence/split-generators.txt), never retyped.
+Ranges (1-based, inclusive, base lines):
+  ApiRoutes.scala: wiring holders 248-419 (CoreWiring), 420-669 (PipelineWiring), 670-898 (ServiceWiring); comment 900-914 + route tree 915-1197 -> ApiRoutesTree; constructor 94-244 and log 246 stay
+  model.scala: 7-120 UserAndTokenModels, 203-255 DashboardModels, 256-268 RestApiAuthModels, 373-388 SourceSchemaModels, 389-420 AccessModels, 421-470+519-578 PipelineOutputModels, 579-762 AlertModels, 763-918 AgentAndAuditModels; kept in place: PanelType, UserTier, FieldTypeCategory+DataFieldType, OutputKind (relative order unchanged)
+  PipelineStep.scala: 343-424 (object PipelineStepKind) -> PipelineStepKind.scala
+  DataSourceProtocol.scala: 12-161 + 365-447 -> DataSourceResponses.scala; 162-364 -> DataSourceRequestModels.scala
+  PipelineAnalyzeProtocol.scala: 23-201 -> PipelineAnalyzeStepResponses.scala
+  PipelineStepProtocol.scala: 16-177 + 254-298 -> PipelineStepResponses.scala
+  PipelineProtocol.scala: 141-334 -> PipelineRunModels.scala
+  AssistantProposalToolSchemas.scala: 32-164 -> AssistantProposalDashboardSchemas, 166-371 -> ...PipelineSchemas, 423-539 -> ...PatchSetSchemas, 653-654 enumSchema -> ...SchemaSupport; 373-421, 541-596 and the five tools 598-651 stay in the trait
+Imports of each new file are the base file's imports narrowed to the names the moved text uses.
+
+## 1. Line-multiset check (non-blank, whitespace-stripped lines): base file vs the files it was split into
+Normalisation: `private[api] `/`private[protocols] ` is read as `private ` and import lines are ignored (the visibility widening and import selection are the only intended edits besides the listed added lines).
+== backend/src/main/scala/com/helio/api/ApiRoutes.scala  ->  5 file(s)
+   base non-blank lines=1083 new=1250 removed-from-base=0 added=167
+   + x3 )
+   + x1 )(implicit system: ActorSystem[_])
+   + x3 )(implicit system: ActorSystem[_]) {
+   + x1 ).routes
+   + x3 *  class body. The vals are constructed here, in the order they were declared there; `ApiRoutes` constructs the
+   + x3 *  holders in sequence. Holders share one instance of each collaborator and add no state of their own. */
+   + x1 *  unchanged and in the same position relative to the wiring it reads). `ApiRoutes.routes` is the one instance of it. */
+   + x1 /** HEL-1983: part of `ApiRoutes`' service wiring (infrastructure, rate limits, auth and core services), moved verbatim out of `ApiRoutes`'s
+   + x1 /** HEL-1983: part of `ApiRoutes`' service wiring (pipeline, output, insight and proposal services), moved verbatim out of `ApiRoutes`'s
+   + x1 /** HEL-1983: part of `ApiRoutes`' service wiring (remaining services, Claude-backed services and route objects), moved verbatim out of `ApiRoutes`'s
+   + x1 /** HEL-1983: the `ApiRoutes` route tree, moved verbatim out of `ApiRoutes` (the `routes` expression is the base text,
+   + x1 // Evaluated last, exactly as the old `val routes` was the last val of the class body.
+   + x1 // HEL-1511: not private -- `Main` hands the SAME registry to the scheduler so a reaped run's terminal `failed` event
+   + x1 // HEL-1983: the service wiring lives in `ApiRoutes{Core,Pipeline,Service}Wiring` (constructed here, in the order the vals were declared
+   + x1 // HEL-415: exposed (not private) so Main.scala can hand the same instance to PipelineSchedulerService.
+   + x1 // The six public members of the former class body, forwarded to the same instances.
+   + x1 // in this class body); the route tree lives in `ApiRoutesTree`. `log` stays the one logger of this class and is passed in.
+   + x1 // reaches the SSE subscribers (local fan-out plus the cross-instance bus) exactly like a run's own events.
+   + x1 agentMemoryRepo: AgentMemoryRepository,
+   + x1 agentPreferencesRepo: AgentPreferencesRepository,
+   + x2 alertEventRepo: AlertEventRepository,
+   + x1 alertRuleRepo, alertEventRepo, pipelineScheduleRepo, dbContext, agentPreferencesRepo, agentMemoryRepo,
+   + x2 alertRuleRepo: AlertRuleRepository,
+   + x2 apiTokenRepo: ApiTokenRepository,
+   + x2 auditEventRepo: AuditEventRepository,
+   + x1 autoRunDebounceRepo, pipelineRunNotifyBus, productTelemetryConfig, claudeTransportFactory, outputHistoryRepo,
+   + x2 autoRunDebounceRepo: PipelineAutoRunDebounceRepository,
+   + x1 binaryRefRepo: BinaryRefRepository,
+   + x1 claudeConfigProvider, log
+   + x2 claudeConfigProvider: () => Either[String, ClaudeConfig],
+   + x1 claudeTransportFactory: Option[String => ClaudeTransport],
+   + x1 connector: RestApiConnectorDriver,
+   + x1 cookieConfig: CookieConfig,
+   + x1 core, dashboardRepo, panelRepo, dataSourceRepo, fileSystem, connector, userRepo, pipelineRepo, pipelineStepRepo,
+   + x1 core, pipelines, dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, fileSystem, userRepo, pipelineRepo,
+   + x1 core, pipelines, services, dashboardRepo, panelRepo, dataSourceRepo, userRepo, userPreferenceRepo,
+   + x3 core: ApiRoutesCoreWiring,
+   + x1 corsAllowedOrigins: Seq[String],
+   + x1 dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, userRepo, userSessionRepo, userPreferenceRepo,
+   + x4 dashboardRepo: DashboardRepository,
+   + x4 dataSourceRepo: DataSourceRepository,
+   + x2 dataSourceUrlIsBlocked: (String, InetAddress) => Boolean,
+   + x2 dataSourceUrlResolveHost: String => Try[Array[InetAddress]],
+   + x3 dbContext: DbContext,
+   + x1 draftPreviewAfterNode: DraftPreviewService.NodeHook,
+   + x2 draftPreviewConfig: DraftPreviewConfig,
+   + x1 draftPreviewEngine: Option[InProcessPipelineEngine],
+   + x1 extends Directives
+   + x2 fileSystem: FileSystem,
+   + x1 googleClientId: String,
+   + x1 googleClientSecret: String,
+   + x1 googleRedirectUri, corsAllowedOrigins, cookieConfig, dataSourceUrlResolveHost, dataSourceUrlIsBlocked,
+   + x1 googleRedirectUri: String,
+   + x1 imageUploadRepo: ImageUploadRepository,
+   + x4 log: Logger
+   + x1 mfaRepo: MfaRepository,
+   + x1 nodePayloadHistoryRepo, rateLimitConfig, draftPreviewConfig, log
+   + x1 nodePayloadHistoryRepo: NodePayloadHistoryRepository,
+   + x2 outputHistoryRepo: OutputHistoryRepository,
+   + x4 package com.helio.api
+   + x4 panelRepo: PanelRepository,
+   + x1 payloadHistoryConfig, rateLimitConfig, draftPreviewAfterNode, draftPreviewEngine, log
+   + x2 payloadHistoryConfig: PayloadHistoryConfig,
+   + x2 permissionRepo: ResourcePermissionRepository,
+   + x1 pipelineRepo, pipelineRunGuardConfig, productTelemetryConfig, payloadHistoryConfig, draftPreviewConfig, log
+   + x1 pipelineRepo, pipelineStepRepo, apiTokenRepo, dbContext, mfaRepo, auditEventRepo, pipelineRunGuardConfig,
+   + x4 pipelineRepo: PipelineRepository,
+   + x1 pipelineRunCache, pipelineRunRepo, binaryRefRepo, dataSourceUrlResolveHost, dataSourceUrlIsBlocked,
+   + x1 pipelineRunCache: PipelineRunCache,
+   + x3 pipelineRunGuardConfig: PipelineRunGuardConfig,
+   + x1 pipelineRunGuardRepo, pipelineRunGuardConfig, autoRunDebounceRepo, claudeConfigProvider, outputHistoryRepo,
+   + x1 pipelineRunGuardRepo: PipelineRunGuardRepository,
+   + x1 pipelineRunNotifyBus: PipelineRunNotifyBus,
+   + x2 pipelineRunRepo: PipelineRunRepository,
+   + x1 pipelineScheduleRepo: PipelineScheduleRepository,
+   + x1 pipelineStepRepo, pipelineRunRepo, apiTokenRepo, imageUploadRepo, googleClientId, googleClientSecret,
+   + x3 pipelineStepRepo: PipelineStepRepository,
+   + x2 pipelines: ApiRoutesPipelineWiring,
+   + x1 private final class ApiRoutesCoreWiring(
+   + x1 private final class ApiRoutesPipelineWiring(
+   + x1 private final class ApiRoutesServiceWiring(
+   + x1 private final class ApiRoutesTree(
+   + x3 private implicit val ec: ExecutionContextExecutor = system.executionContext
+   + x3 private implicit val mat: Materializer = SystemMaterializer(system).materializer
+   + x1 private val core = new ApiRoutesCoreWiring(
+   + x1 private val pipelines = new ApiRoutesPipelineWiring(
+   + x1 private val services = new ApiRoutesServiceWiring(
+   + x2 productTelemetryConfig: ProductTelemetryConfig,
+   + x2 rateLimitConfig: RateLimitConfig,
+   + x1 services: ApiRoutesServiceWiring,
+   + x1 sqlUrlIsBlocked: (String, InetAddress) => Boolean,
+   + x1 sqlUrlResolveHost, sqlUrlIsBlocked, alertRuleRepo, alertEventRepo, dbContext, auditEventRepo,
+   + x1 sqlUrlResolveHost: String => Try[Array[InetAddress]],
+   + x2 userPreferenceRepo: UserPreferenceRepository,
+   + x4 userRepo: UserRepository,
+   + x1 userSessionRepo: UserSessionRepository,
+   + x1 val autoRunTriggerServiceOpt: Option[AutoRunTriggerService] = core.autoRunTriggerServiceOpt
+   + x1 val insightRenderService: InsightRenderService = pipelines.insightRenderService
+   + x1 val pipelineRunService = pipelines.pipelineRunService
+   + x1 val resolvedNodePayloadHistoryRepo: NodePayloadHistoryRepository = core.resolvedNodePayloadHistoryRepo
+   + x1 val resolvedOutputHistoryRepo: OutputHistoryRepository = core.resolvedOutputHistoryRepo
+   + x1 val routes: Route = new ApiRoutesTree(
+   + x1 val runRegistry = core.runRegistry
+   + x1 with JsonProtocols {
+   + x4 }
+== backend/src/main/scala/com/helio/domain/model/model.scala  ->  9 file(s)
+   base non-blank lines=819 new=847 removed-from-base=0 added=28
+   + x1 // HEL-1983: alert rules, schedules and alert events,
+   + x1 // HEL-1983: conversation ids, agent preferences and memory, and the audit trail,
+   + x1 // HEL-1983: ids, users, sessions, API/share/connector-credential tokens and the auth-provider and resource-type enums,
+   + x1 // HEL-1983: inferred source schema and data-field types,
+   + x1 // HEL-1983: pipeline roots, pipelines, step/run ids, node references, Outputs, binary refs and image uploads,
+   + x1 // HEL-1983: resource metadata and the dashboard, appearance and layout types,
+   + x1 // HEL-1983: roles and resource permissions,
+   + x1 // HEL-1983: the REST connector auth ADT,
+   + x1 // HEL-1983: the rest of this package's top-level domain types live in sibling files (`UserAndTokenModels`,
+   + x1 // `AlertModels`, `AgentAndAuditModels`). `PanelType`, `DataFieldType` and `OutputKind` stay HERE, in this order,
+   + x1 // `DashboardModels`, `RestApiAuthModels`, `SourceSchemaModels`, `AccessModels`, `PipelineOutputModels`,
+   + x1 // because the schema-drift scripts and the frontend/helio-mcp drift guards read this file as text.
+   + x8 // moved verbatim from `model.scala` (same package: no import-site change).
+   + x8 package com.helio.domain.model
+== backend/src/main/scala/com/helio/domain/model/PipelineStep.scala  ->  2 file(s)
+   base non-blank lines=387 new=390 removed-from-base=0 added=3
+   + x1 // HEL-1983: `object PipelineStepKind`, moved verbatim from `PipelineStep.scala` (same package: no import-site change).
+   + x1 // `PipelineStep.Registry` stays in `PipelineStep.scala` (read as text by the frontend `stepNarrowing.upsertSource` test).
+   + x1 package com.helio.domain.model
+== backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala  ->  3 file(s)
+   base non-blank lines=576 new=584 removed-from-base=0 added=8
+   + x1 // HEL-1983: the create/infer/preview, row and dataset-schema request and response case classes,
+   + x1 // HEL-1983: the data-source response ADT (`DataSourceResponse`, its cases and companion) and the delete-conflict/reference responses,
+   + x2 // for these types stays in the protocol trait of that file.
+   + x2 // moved verbatim from `DataSourceProtocol.scala` (same package: no import-site change); every implicit format
+   + x2 package com.helio.api.protocols.sources
+== backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineAnalyzeProtocol.scala  ->  2 file(s)
+   base non-blank lines=401 new=405 removed-from-base=0 added=4
+   + x1 // HEL-1983: the analyze step response ADT (`AnalyzeStepResponse` and its cases),
+   + x1 // for these types stays in the protocol trait of that file.
+   + x1 // moved verbatim from `PipelineAnalyzeProtocol.scala` (same package: no import-site change); every implicit format
+   + x1 package com.helio.api.protocols.pipelines
+== backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineStepProtocol.scala  ->  2 file(s)
+   base non-blank lines=411 new=415 removed-from-base=0 added=4
+   + x1 // HEL-1983: the step response ADT (`PipelineStepResponse`, its cases and companion),
+   + x1 // for these types stays in the protocol trait of that file.
+   + x1 // moved verbatim from `PipelineStepProtocol.scala` (same package: no import-site change); every implicit format
+   + x1 package com.helio.api.protocols.pipelines
+== backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala  ->  2 file(s)
+   base non-blank lines=428 new=432 removed-from-base=0 added=4
+   + x1 // HEL-1983: the run, assertion, truncation and preview response case classes,
+   + x1 // for these types stays in the protocol trait of that file.
+   + x1 // moved verbatim from `PipelineProtocol.scala` (same package: no import-site change); every implicit format
+   + x1 package com.helio.api.protocols.pipelines
+== backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala  ->  5 file(s)
+   base non-blank lines=610 new=639 removed-from-base=2 added=31
+   - x1 *  `AssistantProtocol.scala` inside CONTRIBUTING's ~250-line soft budget. */
+   - x1 private def enumSchema(values: String*): JsObject =
+   + x1 *
+   + x1 *  HEL-1983: the dashboard, pipeline and patch-set schema fragments moved verbatim into the package-private
+   + x1 *  `AssistantProposalToolSchemas`. Shared outward: `PipelineProposalSchema` (`propose_combined`),
+   + x1 *  `AssistantProposalToolSchemas`; only `DashboardProposalSchema` is shared (`propose_combined` embeds it). */
+   + x1 *  `AssistantProposalToolSchemas`; only `PatchSetSchema` is shared. */
+   + x1 *  `AssistantProposal{Dashboard,Pipeline,PatchSet}Schemas` objects (shared helper: `AssistantProposalSchemaSupport`);
+   + x1 *  `AssistantProtocol.scala` inside CONTRIBUTING's ~250-line soft budget.
+   + x1 *  `PipelineProposalSourceSchema`, `OutputShapeDoc` and the two Insight reads docs (`propose_patch_set`). */
+   + x1 *  `private[protocols]`) out of `AssistantProposalToolSchemas`. */
+   + x1 *  this trait keeps the combined and `test_connection` schemas and the five public tools. */
+   + x1 /** HEL-1983: the `propose_dashboard` schema fragments (ProposalPanel / DashboardProposal), moved verbatim out of
+   + x1 /** HEL-1983: the `propose_patch_set` schema fragments (edit target, edit, examples), moved verbatim out of
+   + x1 /** HEL-1983: the `propose_pipeline` schema fragments (source, step, Output, example), moved verbatim out of
+   + x1 /** HEL-1983: the one helper every `AssistantProposal*Schemas` object shares, moved verbatim (`private` ->
+   + x1 // HEL-1983: the two Insight reads docs live with the pipeline schemas that embed them; forwarded here so
+   + x1 // `AssistantProtocol.InsightNewPipelineReadsDoc` (read by the golden spec) keeps its path.
+   + x1 def enumSchema(values: String*): JsObject =
+   + x4 package com.helio.api.protocols.assistant
+   + x1 private object AssistantProposalDashboardSchemas {
+   + x1 private object AssistantProposalPatchSetSchemas {
+   + x1 private object AssistantProposalPipelineSchemas {
+   + x1 private object AssistantProposalSchemaSupport {
+   + x1 private[assistant] val InsightExistingPipelineReadsDoc: String = AssistantProposalPipelineSchemas.InsightExistingPipelineReadsDoc
+   + x1 private[assistant] val InsightNewPipelineReadsDoc: String = AssistantProposalPipelineSchemas.InsightNewPipelineReadsDoc
+   + x4 }
+
+## 2. Protocol trait bodies byte-identical to base (diff of the text from the `trait` line to EOF; empty = identical)
+sources/DataSourceProtocol: trait body lines base=196 head=196 diff-lines=0
+pipelines/PipelineAnalyzeProtocol: trait body lines base=123 head=123 diff-lines=0
+pipelines/PipelineStepProtocol: trait body lines base=155 head=155 diff-lines=0
+pipelines/PipelineProtocol: trait body lines base=110 head=110 diff-lines=0
+
+## 3. ApiRoutes route tree: base lines 915-1197 vs ApiRoutesTree `val routes` expression (exact, no indentation change)
+base lines=283 tree lines compared=283 identical=True
+tree text after the expression is the class-closing brace: ['}', '']
+
+## 4. Val/def evaluation order (class-body members, in declaration order)
+base members=111
+head: ApiRoutes own=['log', 'core', 'pipelines', 'services', 'resolvedOutputHistoryRepo', 'resolvedNodePayloadHistoryRepo', 'autoRunTriggerServiceOpt', 'runRegistry', 'insightRenderService', 'pipelineRunService', 'routes']
+head sequence (log, then Core, Pipeline, Service holder members minus the per-holder ec/mat, then routes) equals base sequence: True
+construction order in ApiRoutes: core, pipelines, services, forwards (no construction), routes (new ApiRoutesTree(...).routes)
+new `lazy`/`def` introduced in the holders/tree (must be only transportFor, present at base): ['private[api] def transportFor(apiKey: String): ClaudeTranspo']
+
+## 5. Name-collision check for new files' wildcard imports (D1/D2)
+New model files import spray.json._ like the base file did; grep of top-level Js*/Json*/Deserialization*/Serialization*/Product*/Standard*/Basic*/Root* names in domain/model/ finds no class/object/trait that spray.json._ could shadow or be shadowed by:
+   (end: empty = none)
+PipelineStepKind.scala imports com.helio.domain.steps._; names that PipelineStep (same package) shares with that package:
+   (end: empty = none)
+
+## 6. JsonProtocols statelessness (a second instance in ApiRoutesTree holds no state): var / mutable / caches in the protocol traits
+   backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala:213:      val fields = mutable.Map[String, JsValue](
+   backend/src/main/scala/com/helio/api/protocols/patchsets/PatchSetProtocol.scala:112:      val fields = mutable.Map[String, JsValue]("kind" -> JsString(t.kind))
+   backend/src/main/scala/com/helio/api/protocols/patchsets/PatchSetProtocol.scala:155:      val fields = mutable.Map[String, JsValue](
+   backend/src/main/scala/com/helio/api/protocols/panels/PanelProtocol.scala:260:        val fields = mutable.Map.empty[String, JsValue]
+   backend/src/main/scala/com/helio/api/protocols/panels/PanelProtocol.scala:282:        val fields = mutable.Map.empty[String, JsValue]
+   backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProposalProtocol.scala:190:        val fields = mutable.Map[String, JsValue]()
+   backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProposalProtocol.scala:238:        val fields = mutable.Map[String, JsValue](
+   backend/src/main/scala/com/helio/api/protocols/proposals/DashboardProposalProtocol.scala:80:      val fields = mutable.Map[String, JsValue]("kind" -> JsString(c.kind), "c
+   backend/src/main/scala/com/helio/api/protocols/proposals/DashboardProposalProtocol.scala:112:      val fields = mutable.Map[String, JsValue](
+   (every hit above is a method-local builder inside a format write/read, no member state)
+
+## 7. Loggers: getLogger/getClass uses in the new ApiRoutes files (base: one, in ApiRoutes)
+   backend/src/main/scala/com/helio/api/ApiRoutes.scala:184:  private val log = LoggerFactory.getLogger(getClass)
+base ApiRoutes.scala:
+   246:  private val log = LoggerFactory.getLogger(getClass)
+
+## 8. Implicit members outside the protocol traits at base (they would be the ones whose move could change implicit resolution)
+   api/protocols/sources/DataSourceProtocol.scala: lines containing `implicit` BEFORE the `trait DataSourceProtocol` line = 1 -> // this trait declaring a second, competing implicit for the same type (which wo
+   api/protocols/pipelines/PipelineAnalyzeProtocol.scala: lines containing `implicit` BEFORE the `trait PipelineAnalyzeProtocol` line = 0
+   api/protocols/pipelines/PipelineStepProtocol.scala: lines containing `implicit` BEFORE the `trait PipelineStepProtocol` line = 1 -> *  already has an implicit root). A `rootId` naming a root of ANOTHER pipeline (
+   api/protocols/pipelines/PipelineProtocol.scala: lines containing `implicit` BEFORE the `trait PipelineProtocol` line = 0
+   domain/model/model.scala: code lines with `implicit` = 0
+   domain/model/PipelineStep.scala: code lines with `implicit` = 2 -> def evaluate(rows: Seq[Map[String, Any]], ctx: PipelineExecutionContext)(implici; def secondaryRows(dataSourceId: String, stepKind: String)(implicit ec: Execution
+   api/protocols/assistant/AssistantProposalToolSchemas.scala: code lines with `implicit` = 0
+   api/ApiRoutes.scala: code lines with `implicit` = 3 -> )(implicit system: ActorSystem[_]); private implicit val ec = system.executionContext; private implicit val mat: Materializer = SystemMaterializer(system).materializer
+   (the two protocol-file hits are comments, not code)
+   (ApiRoutes: the private implicit ec / mat vals, re-declared as private vals of each holder and of the tree, same expressions)
+
+## 9. Text readers (C6)
+model.scala readers untouched: panel-types.mjs (first def fromString = PanelType's, file order PanelType first), assistant-scala.mjs OutputKind block, frontend/helio-mcp canonicalFieldTypes drift guards (CanonicalWireValues stays in model.scala), stepNarrowing.upsertSource (PipelineStep.Registry stays in PipelineStep.scala).
+AssistantProposalToolSchemas readers re-pointed: check-schema-drift (exactly-once over AssistantProposal*.scala; red runs schema-drift-red-*.txt, old-reader-red-after-split.txt) and OutputKindDriftSpec (outputkinddrift-red-mutation.txt); golden spec reds golden-red-*.txt.

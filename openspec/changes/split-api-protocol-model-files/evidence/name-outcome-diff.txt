@@ -1,0 +1,28 @@
+names diff (base-full vs after-full; '>' = only after):
+10070a10071,10077
+> the assistant tool schemas should expose exactly the five golden tools in order
+> the assistant tool schemas should keep propose_combined's description and serialized input schema byte-identical
+> the assistant tool schemas should keep propose_dashboard's description and serialized input schema byte-identical
+> the assistant tool schemas should keep propose_patch_set's description and serialized input schema byte-identical
+> the assistant tool schemas should keep propose_pipeline's description and serialized input schema byte-identical
+> the assistant tool schemas should keep test_connection's description and serialized input schema byte-identical
+> the assistant tool schemas should keep the two Insight reads docs byte-identical
+
+(name,outcome) diff:
+10070a10071,10077
+> the assistant tool schemas should expose exactly the five golden tools in order	succeeded
+> the assistant tool schemas should keep propose_combined's description and serialized input schema byte-identical	succeeded
+> the assistant tool schemas should keep propose_dashboard's description and serialized input schema byte-identical	succeeded
+> the assistant tool schemas should keep propose_patch_set's description and serialized input schema byte-identical	succeeded
+> the assistant tool schemas should keep propose_pipeline's description and serialized input schema byte-identical	succeeded
+> the assistant tool schemas should keep test_connection's description and serialized input schema byte-identical	succeeded
+> the assistant tool schemas should keep the two Insight reads docs byte-identical	succeeded
+
+canceled marker lines: identical
+identical
+
+per-suite counts diff:
+44a45
+> 7	com.helio.api.protocols.assistant.AssistantProposalToolSchemasGoldenSpec
+
+totals: base testcases=11758 (distinct names 11750), after testcases=11765 (distinct 11757): +7 = the golden suite only. No known flake failed in any run.

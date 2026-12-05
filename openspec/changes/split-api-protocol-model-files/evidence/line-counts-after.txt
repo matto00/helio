@@ -1,0 +1,38 @@
+HEL-1983 head (working tree after fixes): every touched or created source file, largest first; the eight base files are listed first
+225 backend/src/main/scala/com/helio/api/ApiRoutes.scala
+243 backend/src/main/scala/com/helio/domain/model/model.scala
+201 backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala
+216 backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala
+279 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineAnalyzeProtocol.scala
+249 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineStepProtocol.scala
+256 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineProtocol.scala
+342 backend/src/main/scala/com/helio/domain/model/PipelineStep.scala
+
+   237 backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala
+   336 backend/src/main/scala/com/helio/api/ApiRoutesPipelineWiring.scala
+   313 backend/src/main/scala/com/helio/api/ApiRoutesServiceWiring.scala
+   369 backend/src/main/scala/com/helio/api/ApiRoutesTree.scala
+   144 backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalDashboardSchemas.scala
+   130 backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalPatchSetSchemas.scala
+   221 backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalPipelineSchemas.scala
+    11 backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalSchemaSupport.scala
+   189 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineAnalyzeStepResponses.scala
+   202 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineRunModels.scala
+   218 backend/src/main/scala/com/helio/api/protocols/pipelines/PipelineStepResponses.scala
+   213 backend/src/main/scala/com/helio/api/protocols/sources/DataSourceRequestModels.scala
+   244 backend/src/main/scala/com/helio/api/protocols/sources/DataSourceResponses.scala
+    39 backend/src/main/scala/com/helio/domain/model/AccessModels.scala
+   164 backend/src/main/scala/com/helio/domain/model/AgentAndAuditModels.scala
+   191 backend/src/main/scala/com/helio/domain/model/AlertModels.scala
+    60 backend/src/main/scala/com/helio/domain/model/DashboardModels.scala
+   119 backend/src/main/scala/com/helio/domain/model/PipelineOutputModels.scala
+    88 backend/src/main/scala/com/helio/domain/model/PipelineStepKind.scala
+    19 backend/src/main/scala/com/helio/domain/model/RestApiAuthModels.scala
+    22 backend/src/main/scala/com/helio/domain/model/SourceSchemaModels.scala
+   121 backend/src/main/scala/com/helio/domain/model/UserAndTokenModels.scala
+  3650 total
+
+max over all touched/created scala/mjs/ts files:
+   369 backend/src/main/scala/com/helio/api/ApiRoutesTree.scala
+   342 backend/src/main/scala/com/helio/domain/model/PipelineStep.scala
+   336 backend/src/main/scala/com/helio/api/ApiRoutesPipelineWiring.scala

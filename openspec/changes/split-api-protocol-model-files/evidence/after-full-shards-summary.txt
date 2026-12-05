@@ -1,0 +1,9 @@
+after-s0: log[blocks=1 testsRun=744 succeeded=744 canceled=1 failed=0 suites=91 aborted=0] xml[suites=91 testcases=745 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+after-s1: log[blocks=1 testsRun=1506 succeeded=1506 canceled=0 failed=0 suites=124 aborted=0] xml[suites=124 testcases=1506 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+after-s2: log[blocks=1 testsRun=1402 succeeded=1402 canceled=0 failed=0 suites=129 aborted=0] xml[suites=129 testcases=1402 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+after-s3: log[blocks=1 testsRun=1497 succeeded=1497 canceled=1 failed=0 suites=129 aborted=0] xml[suites=129 testcases=1498 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+after-s4: log[blocks=1 testsRun=1533 succeeded=1533 canceled=0 failed=0 suites=129 aborted=0] xml[suites=129 testcases=1533 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+after-s5: log[blocks=1 testsRun=1523 succeeded=1523 canceled=3 failed=0 suites=130 aborted=0] xml[suites=130 testcases=1526 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+after-s6: log[blocks=1 testsRun=1913 succeeded=1913 canceled=0 failed=0 suites=129 aborted=0] xml[suites=129 testcases=1913 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+after-s7: log[blocks=1 testsRun=1642 succeeded=1642 canceled=0 failed=0 suites=130 aborted=0] xml[suites=130 testcases=1642 skipped=0] match=YES projectPaths=own foreignWorktreePaths=0
+TOTAL testcases=11765 names=11765 distinct=11757 allMatch=True

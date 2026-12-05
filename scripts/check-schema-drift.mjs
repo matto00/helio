@@ -26,7 +26,7 @@ if (errors.length) {
     "Update either the schema in schemas/ or the case class under backend/.../api/protocols/ so they agree.\n" +
       "For panel-type enum mismatches, widen the diverging surface to match the backend canonical set " +
       "(PanelType.fromString / DataPanelKinds).\n" +
-      "For AssistantProposalToolSchemas.scala mismatches, update the tool's hand-rolled JsObject " +
+      "For AssistantProposal*.scala mismatches, update the tool's hand-rolled JsObject " +
       "schema (or the schemas/ JSON Schema it mirrors) so they agree.",
   );
   process.exit(1);
@@ -42,5 +42,5 @@ console.log(
   `panel-kind enum coverage: ${detectedPanelKindEnums.length} schema enums/const groups detected, each checked or exempted`,
 );
 console.log(
-  `AssistantProposalToolSchemas.scala in sync with schemas/ (${assistantToolSurfacesChecked} surfaces checked)`,
+  `AssistantProposal*.scala in sync with schemas/ (${assistantToolSurfacesChecked} surfaces checked)`,
 );

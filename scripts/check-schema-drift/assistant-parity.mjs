@@ -7,13 +7,13 @@ import { createAssistantScala } from "./assistant-scala.mjs";
 import { schemasDir } from "./paths.mjs";
 
 // --- AssistantProposalToolSchemas <-> tool-schema JSON Schema parity (HEL-928) ---
-// AssistantProposalToolSchemas.scala hand-rolls `JsObject` trees for each `propose_*`
+// The AssistantProposal*.scala files hand-roll `JsObject` trees for each `propose_*`
 // ClaudeTool's `inputSchema` rather than declaring `case class`es, so the case-class scanner
 // above structurally cannot see it — this file drifted from the JSON Schemas it's meant to
 // mirror with nothing catching it (this whole gap is exactly what HEL-928 found: the checked-
 // surface list here is a hardcoded array, not something a new tool-schema file registers itself
 // into, so it's silently invisible to this gate until someone remembers to add it — the same way
-// AssistantProposalToolSchemas.scala itself was). This section walks the same hand-rolled
+// AssistantProposalToolSchemas itself was). This section walks the same hand-rolled
 // `JsObject(...)` literals with a paren-balanced parser and diffs their property/enum sets
 // against the corresponding schemas/**/*.schema.json files (following $ref within a file's own
 // $defs).
@@ -184,11 +184,11 @@ export function checkAssistantToolParity(errors) {
       const parts = [`${label}:`];
       if (missingInScala.length)
         parts.push(
-          `  in JSON Schema, missing from AssistantProposalToolSchemas.scala: ${missingInScala.join(", ")}`,
+          `  in JSON Schema, missing from the AssistantProposal*.scala files: ${missingInScala.join(", ")}`,
         );
       if (missingInJson.length)
         parts.push(
-          `  in AssistantProposalToolSchemas.scala, missing from JSON Schema: ${missingInJson.join(", ")}`,
+          `  in the AssistantProposal*.scala files, missing from JSON Schema: ${missingInJson.join(", ")}`,
         );
       errors.push(parts.join("\n"));
     } else {

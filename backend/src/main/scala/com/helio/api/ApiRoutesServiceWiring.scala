@@ -1,0 +1,313 @@
+package com.helio.api
+
+import org.apache.pekko.actor.typed.ActorSystem
+import org.apache.pekko.http.scaladsl.model.HttpMethods
+import org.apache.pekko.http.scaladsl.model.headers.HttpOrigin
+import org.apache.pekko.http.cors.scaladsl.model.HttpOriginMatcher
+import org.apache.pekko.http.cors.scaladsl.settings.CorsSettings
+import org.apache.pekko.stream.{Materializer, SystemMaterializer}
+import com.helio.infrastructure.ai.{ClaudeClient, ClaudeConfig}
+import com.helio.api.http._
+import com.helio.api.routes.auth._
+import com.helio.domain.model.ConnectorId
+import com.helio.infrastructure.email.{EmailConfig, EmailSender, HttpResendEmailSender}
+import com.helio.services.agents.{AgentMemoryService, AgentPreferencesService}
+import com.helio.services.alerts.{AlertEventService, AlertRuleService}
+import com.helio.services.auth.{ApiTokenService, BetaAccessService, ChatAccessService, McpRefreshFamilyService, PermissionService, PipelinePermissionService}
+import com.helio.services.assistant.{AssistantConversationService, AssistantModelPolicy, AssistantService}
+import com.helio.services.ask.{AskAccess, AskDataService, AskReads}
+import com.helio.services.proposals.DashboardAuthoringService
+import com.helio.services.sources.{ConnectorCompletionService, ConnectorEntityService, ImageUploadService}
+import com.helio.infrastructure.persistence.sources.ConnectorCompletionTokenRepository
+import com.helio.services.sharing.ShareTokenService
+import com.helio.services.pipelines.{PipelineScheduleService, PipelineShapeService, PipelineStepCatalogService}
+import com.helio.services.hooks.HookTriggerService
+import com.helio.services.patchsets.{RefinementGrounding, RefinementService}
+import com.helio.services.workspace.{WorkspaceContextService, WorkspaceSearchService, WorkspaceTeardownService}
+import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
+import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
+import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, InviteCodeRepository, McpRefreshFamilyRepository, ResourcePermissionRepository, UserRepository}
+import com.helio.infrastructure.persistence.assistant.{AssistantConversationRepository, AssistantDailyUsageRepository}
+import com.helio.infrastructure.persistence.proposals.AuthoringConversationRepository
+import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
+import com.helio.infrastructure.persistence.dashboards.DashboardRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, ImageUploadRepository}
+import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.storage.FileSystem
+import com.helio.infrastructure.persistence.panels.PanelRepository
+import com.helio.infrastructure.persistence.workspace.WorkspaceTeardownRepository
+import java.net.InetAddress
+import scala.util.Try
+import org.slf4j.Logger
+import scala.concurrent.ExecutionContextExecutor
+
+/** HEL-1983: part of `ApiRoutes`' service wiring (remaining services, Claude-backed services and route objects), moved verbatim out of `ApiRoutes`'s
+ *  class body. The vals are constructed here, in the order they were declared there; `ApiRoutes` constructs the
+ *  holders in sequence. Holders share one instance of each collaborator and add no state of their own. */
+private[api] final class ApiRoutesServiceWiring(
+    core: ApiRoutesCoreWiring,
+    pipelines: ApiRoutesPipelineWiring,
+    dashboardRepo: DashboardRepository,
+    panelRepo: PanelRepository,
+    dataSourceRepo: DataSourceRepository,
+    permissionRepo: ResourcePermissionRepository,
+    fileSystem: FileSystem,
+    userRepo: UserRepository,
+    pipelineRepo: PipelineRepository,
+    pipelineStepRepo: PipelineStepRepository,
+    pipelineRunRepo: PipelineRunRepository,
+    apiTokenRepo: ApiTokenRepository,
+    imageUploadRepo: ImageUploadRepository,
+    googleClientId: String,
+    googleClientSecret: String,
+    googleRedirectUri: String,
+    corsAllowedOrigins: Seq[String],
+    cookieConfig: CookieConfig,
+    dataSourceUrlResolveHost: String => Try[Array[InetAddress]],
+    dataSourceUrlIsBlocked: (String, InetAddress) => Boolean,
+    alertRuleRepo: AlertRuleRepository,
+    alertEventRepo: AlertEventRepository,
+    pipelineScheduleRepo: PipelineScheduleRepository,
+    dbContext: DbContext,
+    agentPreferencesRepo: AgentPreferencesRepository,
+    agentMemoryRepo: AgentMemoryRepository,
+    claudeConfigProvider: () => Either[String, ClaudeConfig],
+    log: Logger
+)(implicit system: ActorSystem[_]) {
+
+  import core._
+  import pipelines._
+
+  private implicit val ec: ExecutionContextExecutor = system.executionContext
+  private implicit val mat: Materializer = SystemMaterializer(system).materializer
+
+  // HEL-904 task 3.6/4.1: `BoundPanelService` (`POST /api/panels/bound`) is
+  // deleted outright — design.md's P1.1 row lists it explicitly, and its
+  // `PanelBindingSpec`/bound-`*Panel.scala` dependencies no longer exist
+  // after this ticket's `PanelType` collapse.
+  private[api] val permissionService           = new PermissionService(permissionRepo, accessChecker)
+  // HEL-590: /api/dashboards/:id/share-tokens.
+  private[api] val shareTokenService = new ShareTokenService(shareTokenRepo, accessChecker)
+  private[api] val pipelinePermissionService   = new PipelinePermissionService(permissionRepo, accessChecker)
+  // Optional wiring mirrors the nullable constructor param: fixtures that
+  // don't pass an ApiTokenRepository get session-only auth and no /api/tokens.
+  // HEL-369: ApiTokenService now also takes pipelineRepo (always constructed
+  // above, never null) to validate a create request's scopedPipelineIds.
+  private[api] val apiTokenServiceOpt          = Option(apiTokenRepo).map(new ApiTokenService(_, pipelineRepo, auditService))
+  // HEL-1713: needs only `dbContext` (required), so it is mounted unconditionally like HomeSummaryRoutes.
+  private[api] val mcpRefreshFamilyService     = new McpRefreshFamilyService(new McpRefreshFamilyRepository(dbContext), auditService)
+  // HEL-369: same nullable-optional wiring pattern as apiTokenServiceOpt
+  // above — fixtures that don't pass a PipelineRunRepository simply don't
+  // get the /api/hooks/run route mounted (hookTriggerServiceOpt.fold(reject)).
+  private[api] val hookTriggerServiceOpt: Option[HookTriggerService] =
+    Option(pipelineRunRepo).map(new HookTriggerService(pipelineRunService, _, pipelineRepo))
+  // HEL-246: same optional-wiring pattern — fixtures that don't pass an
+  // ImageUploadRepository simply don't get the /api/uploads/image routes.
+  private[api] val imageUploadServiceOpt       = Option(imageUploadRepo).map(new ImageUploadService(_, fileSystem, auditService))
+  // HEL-447: same optional-wiring pattern — fixtures that don't pass an
+  // AlertRuleRepository simply don't get the /api/alert-rules routes.
+  // HEL-904 (task 3.1): a rule's targetOutputId is validated against the (always present)
+  // OutputRepository.
+  private[api] val alertRuleServiceOpt = Option(alertRuleRepo).map(new AlertRuleService(_, outputRepo))
+  // HEL-455: same optional-wiring pattern — fixtures that don't pass an
+  // AlertEventRepository simply don't get the /api/alerts routes.
+  private[api] val alertEventServiceOpt        = Option(alertEventRepo).map(new AlertEventService(_))
+  // HEL-414: same optional-wiring pattern — fixtures that don't pass a
+  // PipelineScheduleRepository simply don't get the
+  // /api/pipelines/:id/schedule routes.
+  private[api] val pipelineScheduleServiceOpt  = Option(pipelineScheduleRepo).map(new PipelineScheduleService(_, pipelineRepo, auditService))
+  // HEL-904 task 4.1: `MetricService`/`MetricRoutes` deleted outright —
+  // metrics no longer exist.
+  // HEL-472 (420-A): same optional-wiring pattern — fixtures that don't pass
+  // an AgentPreferencesRepository simply don't get the /api/preferences
+  // routes.
+  private[api] val agentPreferencesServiceOpt  = Option(agentPreferencesRepo).map(new AgentPreferencesService(_))
+  // HEL-478 (420-B): same optional-wiring pattern — fixtures that don't pass
+  // an AgentMemoryRepository simply don't get the /api/agent/memory routes.
+  // HEL-531 (420-E): also requires agentPreferencesServiceOpt (AgentMemoryService's new
+  // AgentPreferencesService dependency, design.md Decision 4) — a fixture that passes
+  // agentMemoryRepo without agentPreferencesRepo (none currently do) simply doesn't get the
+  // /api/agent/memory routes either, same nullable-optional discipline as every other pair here.
+  private[api] val agentMemoryServiceOpt: Option[AgentMemoryService] =
+    for {
+      memoryRepo      <- Option(agentMemoryRepo)
+      preferencesSvc  <- agentPreferencesServiceOpt
+    } yield new AgentMemoryService(memoryRepo, preferencesSvc)
+  // HEL-663: /api/assistant-conversations. fileSystem is always present (a required,
+  // non-nullable constructor param) — this is the same FileSystem instance dataSourceService/
+  // pipelineRunService/imageUploadServiceOpt already share, no new selection logic (design.md D2).
+  private[api] val assistantConversationService: AssistantConversationService =
+    new AssistantConversationService(new AssistantConversationRepository(dbContext), fileSystem)
+  // HEL-703: the tier gate. DashboardAuthoringRoutes/RefinementRoutes take it as an Option (their
+  // own optionality is unchanged by this ticket), so they are passed `Some(chatAccessService)`.
+  private[api] val chatAccessService: ChatAccessService =
+    new ChatAccessService(userRepo, new AssistantDailyUsageRepository(dbContext), userTierConfig)
+  // HEL-704 design.md D6: same fromEnv-once-inject-explicitly convention as ClaudeConfig above --
+  // a missing RESEND_API_KEY/HELIO_EMAIL_FROM degrades ONLY POST /api/beta-access/request to its
+  // own 503 (BetaAccessError.EmailUnconfigured), never the whole backend boot. Constructed once
+  // here (not per-request) since HttpResendEmailSender is a cheap, stateless wrapper over the
+  // shared Pekko HTTP client, mirroring HttpClaudeTransport's own reuse.
+  private val emailSenderOpt: Option[EmailSender] =
+    EmailConfig.fromEnv() match {
+      case Left(reason) =>
+        log.warn(s"POST /api/beta-access/request will return 503 (email unconfigured): $reason")
+        None
+      case Right(config) =>
+        Some(new HttpResendEmailSender(config))
+    }
+  // HEL-704: /api/beta-access. emailSenderOpt is an independently nullable dependency
+  // (env-sourced) -- a missing one degrades only the request-access flow internally
+  // (design.md D6), never the whole route family.
+  private[api] val betaAccessService: BetaAccessService =
+    new BetaAccessService(new InviteCodeRepository(dbContext), userRepo, userTierConfig, emailSenderOpt)
+  // HEL-391: dependency-free, mirrors ConnectorRoutes/ConnectorRegistry — no
+  // repository, so no nullable-optional wiring needed.
+  private[api] val pipelineShapeService        = new PipelineShapeService()
+  // HEL-1136: dependency-free, mirrors pipelineShapeService immediately above — no
+  // repository, so no nullable-optional wiring needed.
+  private[api] val pipelineStepCatalogService  = new PipelineStepCatalogService()
+  // HEL-366: /api/workspace/teardown (WorkspaceRoutes takes it as an Option; passed `Some`).
+  private[api] val workspaceTeardownService: WorkspaceTeardownService =
+    new WorkspaceTeardownService(new WorkspaceTeardownRepository(dbContext), fileSystem, auditService)
+  // HEL-821: /api/connectors routes. `EncryptedSecretBackend`/`EnvMasterKeyProvider` are consumed as-is (HEL-536) --
+  // no new encryption mechanism here (design.md).
+  // HEL-822 design.md Decision 5 (revised, round-4 CR2): wires the real `dependentCount`
+  // seam here (not `Main.scala` — the original design draft's wrong file) — `dataSourceRepo`
+  // is already in scope at this construction site. Reuses `connectorRepo` (constructed
+  // above, alongside `sourceService`) instead of building a second `ConnectorRepository`.
+  private[api] val connectorEntityService: ConnectorEntityService =
+    // HEL-879 design.md Decision 5: reuses the existing dataSourceUrl*
+    // seam/defaults rather than adding a second one.
+    new ConnectorEntityService(
+      connectorRepo,
+      dependentCount = (id: ConnectorId) => dataSourceRepo.countRestSourcesReferencing(id),
+      resolveHost = dataSourceUrlResolveHost,
+      isBlocked = dataSourceUrlIsBlocked
+    )
+  // HEL-955: completion routes.
+  // Expiry read once from env (design.md D9: min(configured, 24h)) -- fromEnv-once convention.
+  private val connectorCompletionTokenRepo: ConnectorCompletionTokenRepository =
+    new ConnectorCompletionTokenRepository(dbContext)
+  private[api] val connectorCompletionService: ConnectorCompletionService =
+    new ConnectorCompletionService(
+      connectorRepo,
+      connectorCompletionTokenRepo,
+      defaultExpiry = ConnectorCompletionService.clampExpiry(sys.env.get("CONNECTOR_COMPLETION_EXPIRY_MINUTES"))
+    )
+  // HEL-371: unconditional (not Option-guarded, unlike workspaceTeardownServiceOpt
+  // above) — every dependency (dashboardService/dataSourceService/dataTypeService/
+  // pipelineService) is already constructed unconditionally above, so there is
+  // no nullable-repo gate to check (design.md D2). HEL-372 design.md D7: takes
+  // dataTypeService (not the bare repo) — its listRows is the owner-scoping
+  // choke point sample rows need. HEL-521 (420-C): reuses the EXISTING
+  // agentPreferencesServiceOpt/agentMemoryServiceOpt values already constructed above (420-A/
+  // 420-B) — no new repo/service construction here, just threading the two already-Option-guarded
+  // collaborators into this one construction site (design.md Decision 2).
+  private[api] val workspaceContextService = new WorkspaceContextService(
+    dashboardService,
+    dataSourceService,
+    outputRepo,
+    pipelineService,
+    agentPreferencesServiceOpt,
+    agentMemoryServiceOpt,
+    Some(panelRepo),
+    // HEL-828 design.md Decision 5: reuses the EXISTING connectorRepo (constructed above,
+    // alongside sourceService/connectorEntityService) — no new ConnectorRepository here.
+    // The class's own params are Option-typed (optionality unchanged by this ticket): `Some`.
+    Some(connectorRepo),
+    Some(nodeSnapshotRepo),
+    // HEL-914 (performance fix): `pipelineStepRepo` is unconditionally constructed above (used by
+    // `pipelineService`/`pipelineRunService` etc. already) — always `Some` in production, exactly
+    // like `pipelineService` itself two lines up.
+    Some(pipelineStepRepo)
+  )
+  // HEL-397: the authoring routes' persistence collaborator.
+  private val authoringConversationRepo = new AuthoringConversationRepository(dbContext)
+  // HEL-392 (extended by HEL-397): gated on ClaudeConfig.fromEnv() — a missing ANTHROPIC_API_KEY
+  // degrades ONLY this route family to a clean 503, never a startup failure (mirrors HEL-390 D6's
+  // "no forced startup requirement"). Composes the already-constructed workspaceContextService/panelCapabilityService/
+  // proposalService above, plus a fresh ClaudeClient over the production HttpClaudeTransport.
+  private[api] val dashboardAuthoringServiceOpt: Option[DashboardAuthoringService] =
+    claudeConfigProvider() match {
+      case Left(reason) =>
+        log.warn(s"POST /api/authoring/dashboard disabled: $reason")
+        None
+      case Right(claudeConfig) =>
+        val claudeClient = new ClaudeClient(claudeConfig, transportFor(claudeConfig.apiKey))
+        Some(new DashboardAuthoringService(workspaceContextService, panelCapabilityService, proposalService, claudeClient, authoringConversationRepo))
+    }
+  // HEL-411: unconditional (not Option-guarded) — every dependency (dashboardRepo/panelRepo/
+  // pipelineService/workspaceContextService/panelCapabilityService) is already constructed
+  // unconditionally above, mirroring workspaceContextService's own "no nullable-repo gate to
+  // check" precedent (design.md D1). RefinementGrounding itself doubles as RefinementService's
+  // target-resolution + ACL check.
+  private val refinementGrounding = new RefinementGrounding(dashboardRepo, panelRepo, pipelineService, workspaceContextService, panelCapabilityService)
+  // HEL-411 design.md D3/D5: SAME nullable-optional wiring pattern as dashboardAuthoringServiceOpt
+  // above, gated on the SAME ClaudeConfig.fromEnv() + authoringConversationRepo (one shared
+  // conversation store, AC4 — no parallel gate). A fresh ClaudeClient/HttpClaudeTransport pair is
+  // constructed here rather than reusing dashboardAuthoringServiceOpt's local one (out of scope
+  // outside that match arm) — both are cheap, stateless wrappers over the same pooled Pekko HTTP
+  // client, so this costs nothing beyond one extra object allocation per process.
+  private[api] val refinementServiceOpt: Option[RefinementService] =
+    claudeConfigProvider() match {
+      case Left(reason) =>
+        log.warn(s"POST /api/refinements disabled: $reason")
+        None
+      case Right(claudeConfig) =>
+        val claudeClient = new ClaudeClient(claudeConfig, transportFor(claudeConfig.apiKey))
+        Some(new RefinementService(refinementGrounding, patchSetPreviewService, claudeClient, authoringConversationRepo))
+    }
+
+  // HEL-665 (reopened composer ticket) design.md D2: SAME nullable-optional wiring pattern as
+  // dashboardAuthoringServiceOpt/refinementServiceOpt above, gated on ClaudeConfig.fromEnv() alone.
+  // Constructs WorkspaceSearchService (HEL-661) for the first time anywhere in this file. A fresh
+  // ClaudeClient/HttpClaudeTransport pair is constructed here (never shared), mirroring both
+  // sibling *ServiceOpt vals' own "fresh client per service" convention exactly.
+  //
+  // HEL-904 task 3.2: no longer additionally gated on metricServiceOpt — WorkspaceSearchService's
+  // Metric branch is removed outright (not retargeted), so metricService is no longer one of its
+  // constructor dependencies.
+  private[api] val assistantServiceOpt: Option[AssistantService] =
+    claudeConfigProvider() match {
+      case Left(reason) =>
+        log.warn(s"POST /api/assistant-conversations/:id/converse disabled: $reason")
+        None
+      case Right(claudeConfig) =>
+        val claudeClient           = new ClaudeClient(claudeConfig, transportFor(claudeConfig.apiKey))
+        val workspaceSearchService = new WorkspaceSearchService(dashboardService, dataSourceService, outputRepo, pipelineService, workspaceContextService)
+        Some(new AssistantService(claudeClient, workspaceSearchService, panelCapabilityService, proposalService, pipelineProposalService, combinedProposalService, patchSetPreviewService, sourceService))
+    }
+
+  // HEL-1755: the allow-list/weights (shared catalog) and the server default (`CLAUDE_MODEL`), read once at wiring.
+  private[api] val assistantModelPolicy: AssistantModelPolicy =
+    new AssistantModelPolicy(
+      claudeModelCatalog,
+      claudeConfigProvider().toOption.map(_.model).getOrElse(ClaudeConfig.DefaultModel)
+    )
+
+  // HEL-1745: `POST /api/dashboards/:id/ask` and `/api/outputs/:id/ask`. Its own client (like every Claude-bearing
+  // service here); no key degrades the routes to 503. Reads use only the explicit-SQL gates in `AskAccess`.
+  private[api] val askAccess: AskAccess =
+    new AskAccess(accessChecker, outputRepo, pipelineService, panelRepo)
+  private[api] val askDataServiceOpt: Option[AskDataService] =
+    claudeConfigProvider() match {
+      case Left(reason) =>
+        log.warn(s"POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: $reason")
+        None
+      case Right(claudeConfig) =>
+        val claudeClient = new ClaudeClient(claudeConfig, transportFor(claudeConfig.apiKey))
+        Some(new AskDataService(claudeClient, assistantModelPolicy, askAccess, new AskReads(outputRepo, panelRepo, nodeSnapshotRepo, outputService, outputHistoryService)))
+    }
+
+  private[api] val auth  = new AuthRoutes(authService, authDirectives, cookieConfig)
+  private[api] val oauth = new OAuthRoutes(authService, googleClientId, googleClientSecret, googleRedirectUri, cookieConfig)
+  // HEL-702: constructed once (like auth/oauth above), not per-request — its
+  // public `verifyRoute` has no identity to resolve, and its authenticated
+  // `authenticatedRoutes(user)` is a method taking the identity the
+  // `authenticate` block below already resolved.
+  private[api] val mfaRoutesOpt: Option[MfaRoutes] = mfaServiceOpt.map(new MfaRoutes(_, cookieConfig))
+
+  private[api] val corsSettings = CorsSettings.defaultSettings
+    .withAllowedOrigins(HttpOriginMatcher(corsAllowedOrigins.map(HttpOrigin(_)): _*))
+    .withAllowedMethods(Seq(HttpMethods.GET, HttpMethods.POST, HttpMethods.PUT, HttpMethods.PATCH, HttpMethods.DELETE, HttpMethods.HEAD, HttpMethods.OPTIONS))
+}

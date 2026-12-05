@@ -1,0 +1,472 @@
+ import re, subprocess, os, glob, collections
+ WT="/home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983"
+ SRC=WT+"/backend/src/main/scala"
+ BASE="af2a9bbea"
+ def base_lines(path):
+     return subprocess.check_output(["git","-C",WT,"show",f"{BASE}:{path}"],text=True).split("\n")
+ _pkgnames={}
+ def pkg_names(pkg):
+     if pkg in _pkgnames: return _pkgnames[pkg]
+     names=set()
+     d=SRC+"/"+pkg.replace(".","/")
+     # base-tree names: use git ls-tree to avoid picking up files we generated
+     out=subprocess.check_output(["git","-C",WT,"ls-tree","--name-only",f"{BASE}","backend/src/main/scala/"+pkg.replace(".","/")+"/"],text=True).split()
+     for f in out:
+         if not f.endswith(".scala"): continue
+         txt=subprocess.check_output(["git","-C",WT,"show",f"{BASE}:{f}"],text=True)
+         if not re.search(r"^package "+re.escape(pkg)+r"\s*$",txt,re.M) and not re.search(r"^package "+re.escape(pkg.rsplit(".",1)[0])+r"\n+package",txt,re.M):
+             pass
+         for m in re.finditer(r"^(?:(?:final|sealed|abstract|implicit|private\[\w+\]|protected)\s+)*(?:case\s+)?(?:class|object|trait|type)\s+(\w+)",txt,re.M):
+             names.add(m.group(1))
+         # package object members
+         if f.endswith("package.scala"):
+             for m in re.finditer(r"^  (?:implicit\s+)?(?:lazy\s+)?(?:val|def|type|object|class|trait)\s+(\w+)",txt,re.M): names.add(m.group(1))
+     _pkgnames[pkg]=names
+     return names
+ def tokens(lines):
+     t=set()
+     for l in lines:
+         s=l.strip()
+         if s.startswith(("//","/**","*","*/")): continue
+         t.update(re.findall(r"[A-Za-z_]\w*",l))
+     return t
+ def select_imports(import_lines, body_lines, force=()):
+     toks=tokens(body_lines)
+     out=[]
+     for l in import_lines:
+         m=re.match(r"import (.+)\.\{(.*)\}$",l)
+         if m:
+             keep=[n.strip() for n in m.group(2).split(",") if n.strip().split(" => ")[0].strip() in toks or n.strip() in toks]
+             if keep: out.append("import %s.%s"%(m.group(1),keep[0]) if len(keep)==1 else "import %s.{%s}"%(m.group(1),", ".join(keep)))
+             continue
+         m=re.match(r"import (.+)\._$",l)
+         if m:
+             if l in force or m.group(1)=="spray.json" or (toks & pkg_names(m.group(1))): out.append(l)
+             continue
+         m=re.match(r"import (.+)\.(\w+)$",l)
+         if m:
+             if m.group(2) in toks: out.append(l)
+             continue
+         out.append(l)
+     return out
+ def build(base_path, spec, newdir=None, header_note=None, keep_blank_runs=True):
+     """spec: list of (newfilename, [(a,b),...], doc_comment). Ranges 1-based inclusive in base file.
+     Writes new files and the trimmed original. Returns dict of new file contents."""
+     L=base_lines(base_path)
+     if L and L[-1]=="": L=L[:-1]
+     pkgline=[l for l in L if l.startswith("package ")][0]
+     imports=[l for l in L if l.startswith("import ")]
+     moved=set()
+     for _,rngs,_ in spec:
+         for a,b in rngs:
+             for i in range(a,b+1):
+                 assert i not in moved,(base_path,i)
+                 moved.add(i)
+     d=os.path.dirname(WT+"/"+base_path)
+     for name,rngs,doc in spec:
+         body=[]
+         for a,b in rngs:
+             body+=L[a-1:b]+[""]
+         while body and body[-1]=="": body.pop()
+         imps=select_imports(imports,body)
+         txt=pkgline+"\n\n"+("\n".join(imps)+"\n\n" if imps else "")+doc.rstrip("\n")+"\n\n"+"\n".join(body)+"\n"
+         open(d+"/"+name,"w").write(txt)
+     out=[]
+     for i,l in enumerate(L,1):
+         if i in moved: continue
+         if l=="" and (i-1) in moved and out and out[-1]=="": continue
+         out.append(l)
+     open(WT+"/"+base_path,"w").write("\n".join(out)+"\n")
+ import re, sys
+ sys.path.insert(0,"/home/matt/Development/helio/.concertino/scratch/HEL-1983/gen")
+ from splitlib import *
+ P="backend/src/main/scala/com/helio/api/"
+ L=base_lines(P+"ApiRoutes.scala")
+ if L[-1]=="": L=L[:-1]
+ def rng(a,b): return L[a-1:b]
+ imports=[l for l in L[:92] if l.startswith("import ")]
+ CTOR=rng(94,244)
+ assert CTOR[0].startswith("final class ApiRoutes(") and CTOR[-1].strip()=="with JsonProtocols {",(CTOR[0],CTOR[-1])
+ # ---- constructor params: name -> type
+ params=collections=None
+ params={}
+ order=[]
+ for l in rng(95,241):
+     m=re.match(r"^    (\w+): (.*)$",l)
+     if not m: continue
+     name,rest=m.group(1),m.group(2)
+     typ=rest.split(" = ")[0].rstrip(",").rstrip()
+     params[name]=typ; order.append(name)
+ print("params",len(order),file=sys.stderr)
+ CH={"core":(248,419),"pipelines":(420,669),"services":(670,898)}
+ CLASS={"core":"ApiRoutesCoreWiring","pipelines":"ApiRoutesPipelineWiring","services":"ApiRoutesServiceWiring"}
+ MEMBER_RE=re.compile(r"^  (?:(private(?:\[\w+\])?) )?(?:(implicit) )?(?:(lazy) )?(val|def) (\w+)")
+ def members(a,b):
+     out=[]
+     for i in range(a,b+1):
+         m=MEMBER_RE.match(L[i-1])
+         if m: out.append((i,m.group(5),m.group(1)))
+     return out
+ mem={k:members(*v) for k,v in CH.items()}
+ def toks_of(lines): return tokens(lines)
+ chunk_tokens={k:toks_of(rng(*v)) for k,v in CH.items()}
+ TREE=(915,1197); TREE_COMMENT=(900,914)
+ tree_tokens=toks_of(rng(*TREE))
+ all_names={k:{n for _,n,_ in mem[k]} for k in mem}
+ LOCAL={"ec","mat"}
+ def other_uses(k):
+     """names defined in chunk k and used outside it"""
+     used=set()
+     for k2,t in list(chunk_tokens.items())+[("tree",tree_tokens)]:
+         if k2!=k: used|=t&all_names[k]
+     return used-LOCAL
+ # ApiRoutes' own text after construction also needs forwards -> counted as 'used outside'
+ PUBLIC={"resolvedOutputHistoryRepo","resolvedNodePayloadHistoryRepo","autoRunTriggerServiceOpt","runRegistry","insightRenderService","pipelineRunService"}
+ def ctor_used(tokset): return [p for p in order if p in tokset]
+ def holder_header(k):
+     deps=[]
+     order_k=list(CH)
+     for k2 in order_k[:order_k.index(k)]:
+         if chunk_tokens[k] & (all_names[k2]-LOCAL): deps.append(k2)
+     ps=ctor_used(chunk_tokens[k])
+     return deps,ps
+ def gen_holder(k):
+     a,b=CH[k]
+     deps,ps=holder_header(k)
+     outside=other_uses(k)
+     body=[]
+     for i in range(a,b+1):
+         l=L[i-1]
+         m=MEMBER_RE.match(l)
+         if m and m.group(5) in outside and m.group(1)=="private":
+             l=l.replace("  private ","  private[api] ",1)
+         body.append(l)
+     # collapse trailing blank
+     while body and body[-1]=="": body.pop()
+     uses_log=("log" in chunk_tokens[k])
+     args=[f"    {d}: {CLASS[d]}" for d in deps]+[f"    {p}: {params[p]}" for p in ps]+(["    log: Logger"] if uses_log else [])
+     head=[f"/** HEL-1983: part of `ApiRoutes`' service wiring ({'infrastructure, rate limits, auth and core services' if k=='core' else 'pipeline, output, insight and proposal services' if k=='pipelines' else 'remaining services, Claude-backed services and route objects'}), moved verbatim out of `ApiRoutes`'s",
+           " *  class body. The vals are constructed here, in the order they were declared there; `ApiRoutes` constructs the",
+           " *  holders in sequence. Holders share one instance of each collaborator and add no state of their own. */",
+           f"private[api] final class {CLASS[k]}("]
+     head+=[a_+("," if i<len(args)-1 else "") for i,a_ in enumerate(args)]
+     head+=[")(implicit system: ActorSystem[_]) {"]
+     imps_import=[f"  import {d}._" for d in deps]
+     pre=[""]+imps_import+([""] if imps_import else [])
+     if k!="core":
+         pre+=["  private implicit val ec = system.executionContext",
+               "  private implicit val mat: Materializer = SystemMaterializer(system).materializer"]
+     text=head+pre+[""]+body+["}"]
+     return text,deps,ps,uses_log
+ def finish(pkg, imports_src, text):
+     toks=tokens(text)
+     imps=select_imports(imports_src,text)
+     imps=[l for l in imps]
+     # external wildcard cors
+     for l in imports_src:
+         if "CorsDirectives._" in l and "cors" in toks and l not in imps: imps.append(l)
+     return "package com.helio.api\n\n"+"\n".join(imps)+"\n\n"+"\n".join(text)+"\n"
+ import os
+ d=WT+"/"+P
+ def write(name,txt): open(d+name,"w").write(txt)
+ holder_info={}
+ for k in CH:
+     text,deps,ps,ulog=gen_holder(k)
+     holder_info[k]=(deps,ps,ulog)
+     imps_pool=imports+["import org.slf4j.Logger"]
+     # holder text needs ActorSystem/Materializer/SystemMaterializer imports (already in pool)
+     write(CLASS[k]+".scala",finish("com.helio.api",imps_pool,text))
+ # ---- tree
+ tdeps=[k for k in CH if tree_tokens & (all_names[k]-LOCAL)]
+ tps=ctor_used(tree_tokens)
+ targs=[f"    {d}: {CLASS[d]}" for d in CH]+[f"    {p}: {params[p]}" for p in tps]+["    log: Logger"]
+ tree=["/** HEL-1983: the `ApiRoutes` route tree, moved verbatim out of `ApiRoutes` (the `routes` expression is the base text,",
+  " *  unchanged and in the same position relative to the wiring it reads). `ApiRoutes.routes` is the one instance of it. */",
+  "private[api] final class ApiRoutesTree("]
+ tree+=[a_+("," if i<len(targs)-1 else "") for i,a_ in enumerate(targs)]
+ tree+=[")(implicit system: ActorSystem[_])","    extends Directives","    with JsonProtocols {",""]
+ tree+=[f"  import {d}._" for d in CH]
+ tree+=["","  private implicit val ec = system.executionContext","  private implicit val mat: Materializer = SystemMaterializer(system).materializer",""]
+ tree+=rng(*TREE_COMMENT)+rng(*TREE)+["}"]
+ write("ApiRoutesTree.scala",finish("com.helio.api",imports+["import org.slf4j.Logger"],tree))
+ # ---- ApiRoutes
+ def call(k):
+     deps,ps,ulog=holder_info[k]
+     args=[{"core":"core","pipelines":"pipelines","services":"services"}[d] for d in deps]+ps+(["log"] if ulog else [])
+     lines=[]; cur="    "
+     for a_ in args:
+         if len(cur)+len(a_)+2>118: lines.append(cur.rstrip()); cur="    "
+         cur+=a_+", "
+     lines.append(cur.rstrip().rstrip(","))
+     return [f"  private val {k} = new {CLASS[k]}("]+lines+["  )"]
+ body=["  private val log = LoggerFactory.getLogger(getClass)",""]
+ body+=["  // HEL-1983: the service wiring lives in `ApiRoutes{Core,Pipeline,Service}Wiring` (constructed here, in the order the vals were declared",
+        "  // in this class body); the route tree lives in `ApiRoutesTree`. `log` stays the one logger of this class and is passed in."]
+ for k in CH: body+=call(k)
+ body+=["",
+  "  // The six public members of the former class body, forwarded to the same instances.",
+  "  val resolvedOutputHistoryRepo: OutputHistoryRepository = core.resolvedOutputHistoryRepo",
+  "  val resolvedNodePayloadHistoryRepo: NodePayloadHistoryRepository = core.resolvedNodePayloadHistoryRepo",
+  "  val autoRunTriggerServiceOpt: Option[AutoRunTriggerService] = core.autoRunTriggerServiceOpt",
+  "  // HEL-1511: not private -- `Main` hands the SAME registry to the scheduler so a reaped run's terminal `failed` event",
+  "  // reaches the SSE subscribers (local fan-out plus the cross-instance bus) exactly like a run's own events.",
+  "  val runRegistry = core.runRegistry",
+  "  // HEL-415: exposed (not private) so Main.scala can hand the same instance to PipelineSchedulerService.",
+  "  val insightRenderService: InsightRenderService = pipelines.insightRenderService",
+  "  val pipelineRunService = pipelines.pipelineRunService",
+  ""]
+ rargs=[f"{d}" for d in CH]+ctor_used(tree_tokens)+["log"]
+ cur="      "; lines=[]
+ for a_ in rargs:
+     if len(cur)+len(a_)+2>118: lines.append(cur.rstrip()); cur="      "
+     cur+=a_+", "
+ lines.append(cur.rstrip().rstrip(","))
+ body+=["  // Evaluated last, exactly as the old `val routes` was the last val of the class body.",
+        "  val routes: Route = new ApiRoutesTree("]+lines+["  ).routes","}"]
+ txt=CTOR+[""]+body
+ # drop the original 'private val log' duplicates: CTOR ends at 'with JsonProtocols {'
+ header_comment=[]
+ full=["package com.helio.api",""]
+ imps=select_imports(imports,txt)
+ full+=imps+[""]+txt
+ write("ApiRoutes.scala","\n".join(full)+"\n")
+ print("holder deps:",{k:v[:2] for k,v in holder_info.items()},file=sys.stderr)
+ print("tree params:",tps,file=sys.stderr)
+ import sys
+ sys.path.insert(0,"/home/matt/Development/helio/.concertino/scratch/HEL-1983/gen")
+ from splitlib import build
+ P="backend/src/main/scala/com/helio/api/protocols/"
+ def note(what, frm):
+     return f"// HEL-1983: {what},\n// moved verbatim from `{frm}` (same package: no import-site change); every implicit format\n// for these types stays in the protocol trait of that file."
+ build(P+"sources/DataSourceProtocol.scala",[
+  ("DataSourceResponses.scala",[(12,161),(365,447)],note("the data-source response ADT (`DataSourceResponse`, its cases and companion) and the delete-conflict/reference responses","DataSourceProtocol.scala")),
+  ("DataSourceRequestModels.scala",[(162,364)],note("the create/infer/preview, row and dataset-schema request and response case classes","DataSourceProtocol.scala")),
+ ])
+ build(P+"pipelines/PipelineAnalyzeProtocol.scala",[
+  ("PipelineAnalyzeStepResponses.scala",[(23,201)],note("the analyze step response ADT (`AnalyzeStepResponse` and its cases)","PipelineAnalyzeProtocol.scala")),
+ ])
+ build(P+"pipelines/PipelineStepProtocol.scala",[
+  ("PipelineStepResponses.scala",[(16,177),(254,298)],note("the step response ADT (`PipelineStepResponse`, its cases and companion)","PipelineStepProtocol.scala")),
+ ])
+ build(P+"pipelines/PipelineProtocol.scala",[
+  ("PipelineRunModels.scala",[(141,334)],note("the run, assertion, truncation and preview response case classes","PipelineProtocol.scala")),
+ ])
+ import sys
+ sys.path.insert(0,"/home/matt/Development/helio/.concertino/scratch/HEL-1983/gen")
+ from splitlib import build
+ P="backend/src/main/scala/com/helio/domain/model/"
+ def note(what):
+     return f"// HEL-1983: {what},\n// moved verbatim from `model.scala` (same package: no import-site change)."
+ build(P+"model.scala",[
+  ("UserAndTokenModels.scala",[(7,120)],note("ids, users, sessions, API/share/connector-credential tokens and the auth-provider and resource-type enums")),
+  ("DashboardModels.scala",[(203,255)],note("resource metadata and the dashboard, appearance and layout types")),
+  ("RestApiAuthModels.scala",[(256,268)],note("the REST connector auth ADT")),
+  ("SourceSchemaModels.scala",[(373,388)],note("inferred source schema and data-field types")),
+  ("AccessModels.scala",[(389,420)],note("roles and resource permissions")),
+  ("PipelineOutputModels.scala",[(421,470),(519,578)],note("pipeline roots, pipelines, step/run ids, node references, Outputs, binary refs and image uploads")),
+  ("AlertModels.scala",[(579,762)],note("alert rules, schedules and alert events")),
+  ("AgentAndAuditModels.scala",[(763,918)],note("conversation ids, agent preferences and memory, and the audit trail")),
+ ])
+ import sys
+ sys.path.insert(0,"/home/matt/Development/helio/.concertino/scratch/HEL-1983/gen")
+ from splitlib import build
+ P="backend/src/main/scala/com/helio/domain/model/"
+ build(P+"PipelineStep.scala",[
+  ("PipelineStepKind.scala",[(343,424)],"// HEL-1983: `object PipelineStepKind`, moved verbatim from `PipelineStep.scala` (same package: no import-site change).\n// `PipelineStep.Registry` stays in `PipelineStep.scala` (read as text by the frontend `stepNarrowing.upsertSource` test)."),
+ ])
+ import re, subprocess, sys
+ WT="/home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983"
+ P="backend/src/main/scala/com/helio/api/protocols/assistant/"
+ base=subprocess.check_output(["git","-C",WT,"show","af2a9bbea:"+P+"AssistantProposalToolSchemas.scala"],text=True).split("\n")
+ def rng(a,b): return base[a-1:b]   # 1-based inclusive
+ IMPORTS={
+  "SourceReadLimits":"import com.helio.domain.engine.SourceReadLimits",
+  "OutputKind":"import com.helio.domain.model.{OutputKind, PipelineStepKind}",
+  "PipelineStepKind":"import com.helio.domain.model.{OutputKind, PipelineStepKind}",
+  "ChartTypes":"import com.helio.domain.panels.{ChartTypes, OutputBindingSpec}",
+  "OutputBindingSpec":"import com.helio.domain.panels.{ChartTypes, OutputBindingSpec}",
+  "PatchSetTargetKinds":"import com.helio.domain.patchsets.PatchSetTargetKinds",
+  "OutputConfigValidation":"import com.helio.services.pipelines.OutputConfigValidation",
+  "ClaudeTool":"import com.helio.infrastructure.ai.ClaudeTool",
+ }
+ def imports_for(body, extra=()):
+     txt="\n".join(l for l in body if not l.strip().startswith(("//","*","/**")))
+     out=[]
+     for tok,line in IMPORTS.items():
+         if re.search(r"\b"+tok+r"\b",txt):
+             # narrow the grouped imports to the names used
+             m=re.match(r"import (.*)\.\{(.*)\}",line)
+             if m:
+                 names=[n.strip() for n in m.group(2).split(",") if re.search(r"\b"+n.strip()+r"\b",txt)]
+                 line="import %s.{%s}"%(m.group(1),", ".join(names))
+             if line not in out: out.append(line)
+     # merge `{A}` / `{B}` lines of one package into a single import
+     merged={}
+     for l in out:
+         m=re.match(r"import (.*)\.\{(.*)\}",l)
+         if m: merged.setdefault(m.group(1),[]).extend(n.strip() for n in m.group(2).split(","))
+         else: merged.setdefault(l,None)
+     out=[]
+     for k,v in merged.items():
+         if v is None: out.append(k)
+         else:
+             v=sorted(set(v))
+             out.append("import %s.%s"%(k,v[0]) if len(v)==1 else "import %s.{%s}"%(k,", ".join(v)))
+     out+=list(extra)
+     out.append("import spray.json._")
+     return sorted(set(out),key=lambda s:(s.startswith("import spray"),s)) 
+ def write(name,text):
+     open(WT+"/"+P+name,"w").write(text)
+ def widen(lines,names):
+     res=[]
+     for l in lines:
+         for n in names:
+             if re.match(r"  private val %s\b"%n,l):
+                 l=l.replace("  private val ","  private[protocols] val ",1)
+         res.append(l)
+     return res
+ pkg="package com.helio.api.protocols.assistant\n"
+ # Support
+ write("AssistantProposalSchemaSupport.scala", pkg+"""
+ import spray.json._
+ 
+ /** HEL-1983: the one helper every `AssistantProposal*Schemas` object shares, moved verbatim (`private` ->
+  *  `private[protocols]`) out of `AssistantProposalToolSchemas`. */
+ private[protocols] object AssistantProposalSchemaSupport {
+ 
+ """+"\n".join(rng(653,654)).replace("  private def enumSchema","  def enumSchema")+"\n}\n")
+ SUP="import com.helio.api.protocols.assistant.AssistantProposalSchemaSupport.enumSchema"
+ # Dashboard
+ body=widen(rng(32,164),["DashboardProposalSchema"])
+ write("AssistantProposalDashboardSchemas.scala", pkg+"\n"+"\n".join(imports_for(body,[SUP]))+"""
+ 
+ /** HEL-1983: the `propose_dashboard` schema fragments (ProposalPanel / DashboardProposal), moved verbatim out of
+  *  `AssistantProposalToolSchemas`; only `DashboardProposalSchema` is shared (`propose_combined` embeds it). */
+ private[protocols] object AssistantProposalDashboardSchemas {
+ 
+ """+"\n".join(body)+"\n}\n")
+ # Pipeline
+ body=widen(rng(166,371),["OutputShapeDoc","PipelineProposalSourceSchema","PipelineProposalSchema"])
+ write("AssistantProposalPipelineSchemas.scala", pkg+"\n"+"\n".join(imports_for(body,[SUP]))+"""
+ 
+ /** HEL-1983: the `propose_pipeline` schema fragments (source, step, Output, example), moved verbatim out of
+  *  `AssistantProposalToolSchemas`. Shared outward: `PipelineProposalSchema` (`propose_combined`),
+  *  `PipelineProposalSourceSchema`, `OutputShapeDoc` and the two Insight reads docs (`propose_patch_set`). */
+ private[protocols] object AssistantProposalPipelineSchemas {
+ 
+ """+"\n".join(body)+"\n}\n")
+ # PatchSet
+ body=widen(rng(423,539),["PatchSetSchema"])
+ write("AssistantProposalPatchSetSchemas.scala", pkg+"\n"+"\n".join(imports_for(body,[SUP,
+  "import com.helio.api.protocols.assistant.AssistantProposalPipelineSchemas.{InsightExistingPipelineReadsDoc, OutputShapeDoc, PipelineProposalSourceSchema}"]))+"""
+ 
+ /** HEL-1983: the `propose_patch_set` schema fragments (edit target, edit, examples), moved verbatim out of
+  *  `AssistantProposalToolSchemas`; only `PatchSetSchema` is shared. */
+ private[protocols] object AssistantProposalPatchSetSchemas {
+ 
+ """+"\n".join(body)+"\n}\n")
+ # Trait file
+ tb=rng(373,421)+[""]+rng(541,596)+[""]+rng(598,651)
+ header=rng(1,30)
+ # fix doc paragraph: last sentence of doc about split
+ imps=imports_for(tb,[
+  "import com.helio.api.protocols.assistant.AssistantProposalDashboardSchemas.DashboardProposalSchema",
+  "import com.helio.api.protocols.assistant.AssistantProposalPatchSetSchemas.PatchSetSchema",
+  "import com.helio.api.protocols.assistant.AssistantProposalPipelineSchemas.PipelineProposalSchema"])
+ fw=["",
+ "  // HEL-1983: the two Insight reads docs live with the pipeline schemas that embed them; forwarded here so",
+ "  // `AssistantProtocol.InsightNewPipelineReadsDoc` (read by the golden spec) keeps its path.",
+ "  private[assistant] val InsightNewPipelineReadsDoc: String = AssistantProposalPipelineSchemas.InsightNewPipelineReadsDoc",
+ "  private[assistant] val InsightExistingPipelineReadsDoc: String = AssistantProposalPipelineSchemas.InsightExistingPipelineReadsDoc",
+ ""]
+ hdr="\n".join(header)
+ hdr=hdr.replace(" *  `AssistantProtocol.scala` inside CONTRIBUTING's ~250-line soft budget. */"," *  `AssistantProtocol.scala` inside CONTRIBUTING's ~250-line soft budget.\n *\n *  HEL-1983: the dashboard, pipeline and patch-set schema fragments moved verbatim into the package-private\n *  `AssistantProposal{Dashboard,Pipeline,PatchSet}Schemas` objects (shared helper: `AssistantProposalSchemaSupport`);\n *  this trait keeps the combined and `test_connection` schemas and the five public tools. */")
+ # replace the import block (lines 3-9) of header
+ hdr=re.sub(r"import com\.helio.*?import spray\.json\._", "\n".join(imps), hdr, flags=re.S)
+ write("AssistantProposalToolSchemas.scala", hdr+"\n"+"\n".join(fw)+"\n"+"\n".join(tb)+"\n}\n")
+ import subprocess, sys, collections
+ WT="/home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983"
+ def lines(txt): return [l.strip().replace("private[api] ","private ").replace("private[protocols] ","private ") for l in txt.split("\n") if l.strip() and not l.strip().startswith("import ")]
+ def check(base_path, new_paths):
+     b=collections.Counter(lines(subprocess.check_output(["git","-C",WT,"show","af2a9bbea:"+base_path],text=True)))
+     n=collections.Counter()
+     for p in new_paths: n.update(lines(open(WT+"/"+p).read()))
+     removed=b-n; added=n-b
+     print(f"== {base_path}  ->  {len(new_paths)} file(s)")
+     print(f"   base non-blank lines={sum(b.values())} new={sum(n.values())} removed-from-base={sum(removed.values())} added={sum(added.values())}")
+     for l,c in sorted(removed.items()): print(f"   - x{c} {l[:150]}")
+     for l,c in sorted(added.items()): print(f"   + x{c} {l[:150]}")
+ if __name__=="__main__":
+     base=sys.argv[1]; check(base, sys.argv[2:])
+ import subprocess, re, sys, difflib, io, contextlib
+ sys.path.insert(0,"/home/matt/Development/helio/.concertino/scratch/HEL-1983/gen")
+ import verbatim
+ from splitlib import WT, base_lines
+ A="backend/src/main/scala/com/helio/api/"
+ PR=A+"protocols/"
+ M="backend/src/main/scala/com/helio/domain/model/"
+ out=io.StringIO()
+ def p(*a): print(*a,file=out)
+ def head(path): return open(WT+"/"+path).read().split("\n")
+ # 1 verbatim
+ p("## 1. Line-multiset check (non-blank, whitespace-stripped lines): base file vs the files it was split into")
+ p("Normalisation: `private[api] `/`private[protocols] ` is read as `private ` and import lines are ignored (the visibility widening and import selection are the only intended edits besides the listed added lines).")
+ def vb(base,news):
+     buf=io.StringIO()
+     with contextlib.redirect_stdout(buf): verbatim.check(base,news)
+     p(buf.getvalue().rstrip())
+ vb(A+"ApiRoutes.scala",[A+x for x in ["ApiRoutes.scala","ApiRoutesCoreWiring.scala","ApiRoutesPipelineWiring.scala","ApiRoutesServiceWiring.scala","ApiRoutesTree.scala"]])
+ vb(M+"model.scala",[M+x for x in ["model.scala","UserAndTokenModels.scala","DashboardModels.scala","RestApiAuthModels.scala","SourceSchemaModels.scala","AccessModels.scala","PipelineOutputModels.scala","AlertModels.scala","AgentAndAuditModels.scala"]])
+ vb(M+"PipelineStep.scala",[M+"PipelineStep.scala",M+"PipelineStepKind.scala"])
+ vb(PR+"sources/DataSourceProtocol.scala",[PR+"sources/"+x for x in ["DataSourceProtocol.scala","DataSourceResponses.scala","DataSourceRequestModels.scala"]])
+ vb(PR+"pipelines/PipelineAnalyzeProtocol.scala",[PR+"pipelines/"+x for x in ["PipelineAnalyzeProtocol.scala","PipelineAnalyzeStepResponses.scala"]])
+ vb(PR+"pipelines/PipelineStepProtocol.scala",[PR+"pipelines/"+x for x in ["PipelineStepProtocol.scala","PipelineStepResponses.scala"]])
+ vb(PR+"pipelines/PipelineProtocol.scala",[PR+"pipelines/"+x for x in ["PipelineProtocol.scala","PipelineRunModels.scala"]])
+ as_=PR+"assistant/"
+ vb(as_+"AssistantProposalToolSchemas.scala",[as_+x for x in ["AssistantProposalToolSchemas.scala","AssistantProposalDashboardSchemas.scala","AssistantProposalPipelineSchemas.scala","AssistantProposalPatchSetSchemas.scala","AssistantProposalSchemaSupport.scala"]])
+ # 2 trait bodies
+ p("\n## 2. Protocol trait bodies byte-identical to base (diff of the text from the `trait` line to EOF; empty = identical)")
+ for path in ["sources/DataSourceProtocol","pipelines/PipelineAnalyzeProtocol","pipelines/PipelineStepProtocol","pipelines/PipelineProtocol"]:
+     b=base_lines(PR+path+".scala"); h=head(PR+path+".scala")
+     name=path.split("/")[1]
+     def tb(L):
+         i=[k for k,l in enumerate(L) if re.match(r"trait "+name,l)][0]
+         return [l for l in L[i:] if True]
+     d=list(difflib.unified_diff(tb(b),[l for l in tb(h)],lineterm="",n=0))
+     d=[l for l in d if not l.startswith(("---","+++","@@"))]
+     p(f"{path}: trait body lines base={len(tb(b))} head={len(tb(h))} diff-lines={len(d)}")
+     for l in d[:10]: p("   "+l)
+ # 3 tree diff
+ p("\n## 3. ApiRoutes route tree: base lines 915-1197 vs ApiRoutesTree `val routes` expression (exact, no indentation change)")
+ b=base_lines(A+"ApiRoutes.scala")[914:1197]
+ t=head(A+"ApiRoutesTree.scala")
+ i=[k for k,l in enumerate(t) if l.startswith("  val routes: Route =")][0]
+ tt=t[i:i+len(b)]
+ p(f"base lines={len(b)} tree lines compared={len(tt)} identical={b==tt}")
+ p("tree text after the expression is the class-closing brace: "+repr(t[i+len(b):i+len(b)+2]))
+ # 4 evaluation order
+ p("\n## 4. Val/def evaluation order (class-body members, in declaration order)")
+ base=base_lines(A+"ApiRoutes.scala")
+ R=re.compile(r"^  (?:private(?:\[\w+\])? )?(?:implicit )?(?:lazy )?(?:val|def) (\w+)")
+ bo=[R.match(l).group(1) for l in base[245:] if R.match(l)]
+ ho=[]
+ ar=head(A+"ApiRoutes.scala")
+ hl=[R.match(l).group(1) for l in ar if R.match(l)]
+ core=[R.match(l).group(1) for l in head(A+"ApiRoutesCoreWiring.scala") if R.match(l)]
+ pip=[R.match(l).group(1) for l in head(A+"ApiRoutesPipelineWiring.scala") if R.match(l)]
+ srv=[R.match(l).group(1) for l in head(A+"ApiRoutesServiceWiring.scala") if R.match(l)]
+ p(f"base members={len(bo)}")
+ p(f"head: ApiRoutes own={hl}")
+ # head order: log, core.., pipelines.., services.., routes
+ cl=[x for x in core]; hp=[x for x in pip]
+ # core/pipeline/service holder members (ec/mat inserted at holder start in pipeline/service holders are extra private implicits)
+ extra={"ec","mat"}
+ hord=["log"]+core+[x for x in pip if x not in extra]+[x for x in srv if x not in extra]+["routes"]
+ p("head sequence (log, then Core, Pipeline, Service holder members minus the per-holder ec/mat, then routes) equals base sequence: "+str(hord==bo))
+ if hord!=bo:
+     sm=difflib.unified_diff(bo,hord,lineterm="",n=0)
+     for l in list(sm)[:40]: p("   "+l)
+ p("construction order in ApiRoutes: core, pipelines, services, forwards (no construction), routes (new ApiRoutesTree(...).routes)")
+ p("new `lazy`/`def` introduced in the holders/tree (must be only transportFor, present at base): "+str([l.strip()[:60] for f in ["ApiRoutesCoreWiring","ApiRoutesPipelineWiring","ApiRoutesServiceWiring","ApiRoutesTree"] for l in head(A+f+".scala") if re.match(r"^  (private(\[\w+\])? )?(lazy val|def) ",l)]))
+ open("/home/matt/Development/helio/.concertino/scratch/HEL-1983/split-method-checks.txt","w").write(out.getvalue())
+ print(out.getvalue()[-6000:])

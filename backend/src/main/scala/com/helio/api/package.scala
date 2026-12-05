@@ -145,7 +145,7 @@ package object api {
   // aliases removed outright — `DataTypeProtocol` (their home) is deleted;
   // DataTypes no longer exist.
   // HEL-904: InferredFieldResponse/InferredSchemaResponse moved from protocols.pipelines to
-  // protocols.sources — see DataSourceProtocol.scala. SchemaFieldResponse stayed in
+  // protocols.sources — see DataSourceRequestModels.scala. SchemaFieldResponse stayed in
   // protocols.pipelines (PipelineAnalyzeProtocol.scala) — it's load-bearing for the unrelated
   // pipeline-analyze-step response shapes in that same package.
   type InferredFieldResponse = protocols.sources.InferredFieldResponse

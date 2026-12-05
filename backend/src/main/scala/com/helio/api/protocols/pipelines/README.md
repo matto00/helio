@@ -8,8 +8,9 @@ are now consumed via `Output`s (see `PanelProtocol`'s `OutputConfig`), not
 DataTypes.
 
 Holds: `PipelineAnalyzeProposalProtocol`, `PipelineAnalyzeProtocol`,
-`PipelineProposalProtocol`, `PipelineProtocol`, `PipelineScheduleProtocol`,
-`PipelineShapeProtocol`, `PipelineStepConfigCodec`, `PipelineStepProtocol`.
+`PipelineAnalyzeStepResponses`, `PipelineProposalProtocol`, `PipelineProtocol`,
+`PipelineRunModels`, `PipelineScheduleProtocol`, `PipelineShapeProtocol`,
+`PipelineStepConfigCodec`, `PipelineStepProtocol`, `PipelineStepResponses`.
 
 Does NOT hold: protocol types for other domains, or business logic — every
 type here is a case class / spray-json `RootJsonFormat` (or a trait

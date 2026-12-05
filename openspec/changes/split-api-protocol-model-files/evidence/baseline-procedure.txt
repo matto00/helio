@@ -1,0 +1,5 @@
+HEL-1983 baseline (base af2a9bbea, untouched tree, before any file moves)
+Full: testFull in 8 exact-partition shards (HELIO_TEST_SHARD_INDEX=0..7, HELIO_TEST_SHARD_COUNT=8), lane DB helio_hel1983,
+nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false; test-reports moved aside before each run; XML counts cross-checked
+against ScalaTest's own totals in each captured log (see baseline-full-shards-summary.txt). (name, outcome): XML names plus
+the "!!! CANCELED !!!" marker lines (baseline-full-canceled-lines.txt).
