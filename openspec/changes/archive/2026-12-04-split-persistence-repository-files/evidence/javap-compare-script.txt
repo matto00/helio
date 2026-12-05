@@ -1,0 +1,124 @@
+"""D5.3: javap -p signature comparison, base vs after, for the six repository classes (+ their mixed-in trait interfaces).
+
+usage: javap_compare.py <base javap dir (javap-dump.sh output)> <after classes dir> <after repo root> <out>
+A method is compared by (name, return type, parameter types). Access is reported separately: in Scala 2.13 a trait method
+compiles to a `public default` interface method, so a private member that moved to a trait shows as JVM-public.
+Excluded as synthetic: $anonfun$/$deserializeLambda$/$init$/static trait forwarders `name$`/lambda$.
+"""
+import glob
+import os
+import re
+import subprocess
+import sys
+
+REPOS = [
+    ("PipelineStepRepository", "pipelines"),
+    ("DataSourceRepository", "sources"),
+    ("PipelineRunRepository", "pipelines"),
+    ("PipelineRepository", "pipelines"),
+    ("OutputRepository", "pipelines"),
+    ("NodeSnapshotRepository", "pipelines"),
+]
+PERSIST = "backend/src/main/scala/com/helio/infrastructure/persistence"
+PKG = "com.helio.infrastructure.persistence."
+TRAIT_HDR = re.compile(r"^private\[(\w+)\] trait (\w+) \{ self: (\w+) =>$")
+
+
+def sig(line):
+    m = re.match(r"^\s*((?:public|private|protected)\s+)?((?:static|final|abstract|default|synchronized|native)\s+)*(.+?)\s+([\w$<>]+)\((.*)\);$", line)
+    return m
+
+
+def methods(lines, trait=False):
+    out = {}
+    for l in lines:
+        if "(" not in l or l.lstrip().startswith("public class") or l.lstrip().startswith("public interface") or "class " in l.split("(")[0] and "{" in l:
+            continue
+        if re.search(r"\$anonfun\$|\$deserializeLambda\$|\$init\$|lambda\$|\$adapted", l):
+            continue
+        if " static " in l and re.search(r"\w+\$\(", l):  # trait static forwarders `name$(Trait, ...)`
+            continue
+        m = re.match(r"^\s*(public|private|protected)?\s*((?:static |final |abstract |default |synchronized )*)(.+?)\s+([\w$]+)\((.*)\);\s*$", l)
+        if not m:
+            # constructors / others
+            m2 = re.match(r"^\s*(public|private|protected)?\s*([\w.$]+)\((.*)\);\s*$", l)
+            if m2:
+                out[("<init>", m2.group(3))] = ((m2.group(1) or "package"), "")
+            continue
+        access, mods, ret, name, params = m.groups()
+        out[(name, params, ret)] = ((access or "package"), mods.strip())
+    return out
+
+
+def main(base_javap, classes, root, outp):
+    report = []
+    bad = 0
+    for cls, pkg in REPOS:
+        trait_names = []
+        for f in sorted(glob.glob(os.path.join(root, PERSIST, pkg, "*.scala"))):
+            first = [l for l in open(f).read().split("\n") if TRAIT_HDR.match(l)]
+            if first and TRAIT_HDR.match(first[0]).group(3) == cls:
+                trait_names.append(TRAIT_HDR.match(first[0]).group(2))
+        base = open(os.path.join(base_javap, cls + ".javap.txt")).read().split("\n")
+        bm = methods(base)
+        aft = subprocess.run(["javap", "-p", "-cp", classes, PKG + pkg + "." + cls], capture_output=True, text=True, check=True).stdout.split("\n")
+        am = methods(aft)
+        trait_methods = {}
+        for t in trait_names:
+            tl = subprocess.run(["javap", "-p", "-cp", classes, PKG + pkg + "." + t], capture_output=True, text=True, check=True).stdout.split("\n")
+            for k, v in methods(tl).items():
+                trait_methods[k] = (v[0], v[1], t)
+        report.append("== %s (traits: %s)" % (cls, ", ".join(trait_names) or "none"))
+        missing = []
+        access_changes = []
+        for k, (acc, mods) in sorted(bm.items()):
+            if k in am:
+                if am[k][0] != acc:
+                    access_changes.append((k, acc, am[k][0], "class"))
+            elif k in trait_methods:
+                if trait_methods[k][0] != acc:
+                    access_changes.append((k, acc, trait_methods[k][0], "in " + trait_methods[k][2]))
+            else:
+                # a private member of a class may be renamed by scalac when it moves into a trait (name-mangled)
+                missing.append(k)
+        added = [k for k in am if k not in bm]
+        added_t = [k for k in trait_methods if k not in bm]
+        report.append("  base methods compared: %d; same signature in class or a mixed-in trait: %d" % (len(bm), len(bm) - len(missing)))
+        for k, a, b, w in access_changes:
+            report.append("  access %s -> %s (%s): %s %s -> %s" % (a, b, w, k[0], "(%s)" % k[1] if len(k) > 1 else "", ""))
+        for k in missing:
+            report.append("  MISSING from the after type: %s(%s)" % (k[0], k[1]))
+            bad += 1
+        for k in added:
+            report.append("  added on the class: %s(%s) %s [%s]" % (k[0], k[1], "", am[k][0]))
+        for k in added_t:
+            report.append("  added in a trait: %s(%s) [%s]" % (k[0], k[1], trait_methods[k][2]))
+    # companion and nested classes: byte-identical javap
+    other = 0
+    for f in sorted(glob.glob(os.path.join(base_javap, "*.javap.txt"))):
+        n = os.path.basename(f)[: -len(".javap.txt")]
+        if n in [c for c, _ in REPOS]:
+            continue
+        pkg = "pipelines" if n.split("$")[0] != "DataSourceRepository" else "sources"
+        aft = subprocess.run(["javap", "-p", "-cp", classes, PKG + pkg + "." + n], capture_output=True, text=True).stdout.split("\n")
+        a = sorted(l for l in aft if l.strip() and not l.startswith("Compiled from"))
+        b = sorted(l for l in open(f).read().split("\n") if l.strip() and not l.startswith("Compiled from"))
+        if a != b:
+            # synthetic lambda-numbering noise only?
+            na = [re.sub(r"\$\d+", "$N", x) for x in a]
+            nb = [re.sub(r"\$\d+", "$N", x) for x in b]
+            if sorted(na) != sorted(nb):
+                report.append("  companion/nested class differs: %s" % n)
+                bad += 1
+            else:
+                report.append("  companion/nested class %s: identical apart from synthetic lambda numbering" % n)
+        other += 1
+    report.append("companion/nested classes compared: %d" % other)
+    report.append("RESULT: %s" % ("clean (every base method present with the same signature; see access/added lines)" if bad == 0 else "%d finding(s)" % bad))
+    open(outp, "w").write("\n".join(report) + "\n")
+    print("\n".join(report[-3:]))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:5]))

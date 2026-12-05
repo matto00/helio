@@ -31,7 +31,10 @@ final class RestPagedFetch(
     totalTimeout: FiniteDuration,
     // Test seam: replaces the deadline timer, so a test can prove the checks below hold in the window before it fires.
     startTimer: Option[(FiniteDuration, Runnable) => Cancellable] = None,
-    nowMillis: () => Long = RestRetryTiming.monotonicMillis
+    nowMillis: () => Long = RestRetryTiming.monotonicMillis,
+    // HEL-1961 D4b: the read's reservations. A page's row extraction runs as in-flight work that cannot START once the read is closed (the page is then
+    // dropped as the time-budget error) and, once started, keeps the page's parse reservation until it returns, even if the deadline completes the fetch.
+    reads: ReadReservations = ReadReservations.Off
 )(implicit ec: ExecutionContext) {
 
   private def originOf(uri: Uri): (String, String, Int) = (uri.scheme.toLowerCase, uri.authority.host.address.toLowerCase, uri.effectivePort)
@@ -78,11 +81,11 @@ final class RestPagedFetch(
           case Left(err)           => Future.successful(named(err))
           case Right(_) if overdue => Future.successful(budgetError)
           case Right(page) =>
-            toRows(page.json) match {
-              case Left(err) => Future.successful(named(err))
-              case Right(rows) =>
+            reads.extracting(toRows(page.json).map(rows => (rows, acc ++ rows))) match {
+              case None              => Future.successful(budgetError) // the read closed before extraction began
+              case Some(Left(err))   => Future.successful(named(err))
+              case Some(Right((rows, all))) =>
                 completed.set(n)
-                val all = acc ++ rows
                 if (all.size > cap) Future.successful(Right(PagedRows(all.take(cap), truncated = true, pages = n)))
                 else
                   RestPagination.next(pagination, firstUri, req.uri, n, page.json, page.headers, rows.size, seen) match {
@@ -122,11 +125,11 @@ final class RestPagedFetch(
               else
                 issue(firstReq.withUri(reapplyAuth(uri)), sameOrigin, bodyTimeout, timeLeft).map {
                   case Right(probe) if !overdue =>
-                    toRows(probe.json) match {
-                      case Right(probeRows) if probeRows.nonEmpty && probeRows != rows =>
+                    reads.extracting(toRows(probe.json)) match {
+                      case Some(Right(probeRows)) if probeRows.nonEmpty && probeRows != rows =>
                         Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Stopped(RestPagination.clampStop(pagination, rows.size))))
-                      case Right(_) => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Clean))
-                      case Left(_)  => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Inconclusive))
+                      case Some(Right(_)) => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Clean))
+                      case _              => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Inconclusive)) // extraction failed, or the read closed first
                     }
                   case _ => Right(PagedRows(rows, truncated = false, pages = 1, check = PagingCheck.Inconclusive))
                 }

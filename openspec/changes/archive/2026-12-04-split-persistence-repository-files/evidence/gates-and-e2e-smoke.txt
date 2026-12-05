@@ -1,0 +1,57 @@
+### npm run check:scala-quality
+  backend/src/test/scala/com/helio/spark/SparkJobSubmitterSpec.scala is 285 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testkit/VerifiedEmbeddedPostgresSpec.scala is 322 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/AskApiHarness.scala is 260 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala is 272 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala is 362 lines (soft budget 250); consider splitting
+  backend/src/test/scala/com/helio/testsupport/DraftUndoRlsFixture.scala is 255 lines (soft budget 250); consider splitting
+
+Scala code-quality check: clean (379 soft warning(s))
+exit=0
+### npm run check:node-root-encoding
+check-node-root-encoding: clean (6 file(s) scanned; SQL+Scala only -- see this script's header for what it does NOT cover)
+exit=0
+### npm run check:node-root-encoding:selftest
+PASS: (arm-reset) collapsed selectQuery: unmatched hit + stale entry
+PASS: (arm-reset) collapsed hit named
+PASS: (arm-reset) stale entry reported
+PASS: (missing file) NodeSnapshotRepository: 3 stale
+PASS: (missing file) BinaryRefRepository: 3 stale
+PASS: (missing file) file without entries: nothing
+
+All check-node-root-encoding selftest cases passed.
+exit=0
+### npm run check:schemas
+check-schema-drift: raw recursive walk found 204 entries under /home/matt/Development/helio/.claude/worktrees/task/split-persistence-repositories/HEL-1982/schemas
+schemas in sync with JsonProtocols (169 checked across 72 protocol files)
+panel-type enums in sync with backend canonical sets (11 surfaces checked)
+panel-kind enum coverage: 7 schema enums/const groups detected, each checked or exempted
+AssistantProposalToolSchemas.scala in sync with schemas/ (14 surfaces checked)
+exit=0
+### npm run check:openspec
+openspec/ is clean
+exit=0
+### RestSourceConstructionSiteSpec
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+
+### e2e smoke (Playwright, 2 workers, lane DB helio_hel1982, servers via start-servers.sh on 7414/10321, stopped with stop-servers.sh)
+Specs: e2e/hel1907-edit-source-settings.spec.ts e2e/hel1648-pipeline-scoped-source-sample.spec.ts e2e/hel910-pipeline-to-dashboard-flow.spec.ts e2e/hel1628-source-sample-label.spec.ts
+userCleanup: removed 0 of 9 conversation folders, 0 failed
+  7 passed (55.9s)
+
+### Cycle 2 (after import pruning and the PipelineLastRunOps rename): gates re-run; full testFull and e2e smoke not re-run (bytecode external references identical, evidence/bytecode-refs.txt)
+### npm run check:scala-quality
+
+Scala code-quality check: clean (379 soft warning(s))
+exit=0
+### npm run check:node-root-encoding
+check-node-root-encoding: clean (6 file(s) scanned; SQL+Scala only -- see this script's header for what it does NOT cover)
+exit=0
+### npm run check:node-root-encoding:selftest
+
+All check-node-root-encoding selftest cases passed.
+exit=0
+### npm run check:openspec
+openspec/ is clean
+exit=0

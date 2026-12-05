@@ -1,0 +1,362 @@
+"""HEL-1982 D5.1 (member-verbatim) and D5.2 (SQL / query / pool invariants) checker.
+
+usage: check_split.py <base dir with the six base files> <after repo root>
+exit 0 when clean, 1 with a list of findings. Never reads the generator config: it rediscovers the traits.
+"""
+import collections
+import glob
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scalamembers as sm
+
+REPOS = [
+    ("PipelineStepRepository", "pipelines"),
+    ("DataSourceRepository", "sources"),
+    ("PipelineRunRepository", "pipelines"),
+    ("PipelineRepository", "pipelines"),
+    ("OutputRepository", "pipelines"),
+    ("NodeSnapshotRepository", "pipelines"),
+]
+PERSIST = "backend/src/main/scala/com/helio/infrastructure/persistence"
+TOKENS = ["withUserContext", "withSystemContext", "withSystemPinnedSession", ".transactionally", "pg_advisory", "forUpdate", 'sql"', 'sqlu"']
+TRAIT_HDR = re.compile(r"^private\[(\w+)\] trait (\w+) \{ self: (\w+) =>$")
+errors = []
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def read(path):
+    ls = open(path).read().split("\n")
+    if ls and ls[-1] == "":
+        ls = ls[:-1]
+    return ls
+
+
+def strip_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def mentions(text, name):
+    return re.search(r"(?<![A-Za-z0-9_$])%s(?![A-Za-z0-9_$])" % re.escape(name), text) is not None
+
+
+def sql_literals(text):
+    """Full text of every sql"..." / sqlu"..." interpolation literal (raw, incl. quotes)."""
+    out = []
+    for m in re.finditer(r'(?<![A-Za-z0-9_])sqlu?"', text):
+        i = m.end()
+        if text.startswith('""', i):  # triple quote
+            j = text.index('"""', i + 2)
+            while text.startswith('"', j + 3):
+                j += 1
+            out.append(text[m.start(): j + 3])
+            continue
+        j = i
+        depth = 0
+        while True:
+            c = text[j]
+            if c == "\\":
+                j += 2
+                continue
+            if c == "$" and text.startswith("{", j + 1):
+                depth += 1
+                j += 2
+                continue
+            if depth:
+                if c == "{":
+                    depth += 1
+                elif c == "}":
+                    depth -= 1
+                j += 1
+                continue
+            if c == '"':
+                break
+            j += 1
+        out.append(text[m.start(): j + 1])
+    return out
+
+
+def parse_class_file(path, cls):
+    ls = read(path)
+    return sm.parse(ls, cls)
+
+
+def parse_trait(path):
+    ls = read(path)
+    hdr = None
+    for i, l in enumerate(ls):
+        if TRAIT_HDR.match(l):
+            hdr = i
+            break
+    if hdr is None:
+        return None
+    assert ls[-1] == "}", path
+    ms = sm.members(ls, hdr + 1, len(ls) - 1)
+    return {"lines": ls, "hdr": hdr, "members": ms, "scope": TRAIT_HDR.match(ls[hdr]).group(1), "name": TRAIT_HDR.match(ls[hdr]).group(2), "self": TRAIT_HDR.match(ls[hdr]).group(3)}
+
+
+def file_imports(lines):
+    out = []
+    for l in lines:
+        if re.match(r"^(object|class|trait|final case class|sealed trait|/\*\*)", l):
+            break
+        if l.startswith("import "):
+            out.append(l)
+    return out
+
+
+IMPLICIT_NAMES = ("setTextArray", "schemaFieldJsonFormat", "instantColumnType")
+
+
+def import_ok(line, base_imports):
+    """D1a (amended): a base import line verbatim, or one with unused non-implicit selectors removed."""
+    if line in base_imports:
+        return True
+    for b in base_imports:
+        if b.endswith("._") or b.endswith(".*"):
+            continue
+        mb = re.match(r"^(import .*?)\.?\{(.*)\}$", b)
+        if not mb:
+            continue
+        prefix, sels = mb.group(1), [x.strip() for x in mb.group(2).split(",")]
+        m2 = re.match(r"^(import .*?)\{(.*)\}$", line)
+        if m2 and m2.group(1) == prefix + "." :
+            keep = [x.strip() for x in m2.group(2).split(",")]
+        elif line.startswith(prefix + ".") and "{" not in line:
+            keep = [line[len(prefix) + 1:].strip()]
+        else:
+            continue
+        if keep and all(k in sels for k in keep) and all(not any(n in x for n in IMPLICIT_NAMES) for x in sels if x not in keep):
+            return True
+    return False
+
+
+def norm_header(lines):
+    t = " ".join(x.strip() for x in lines)
+    t = re.sub(r"private\[\w+\] val ", "", t)
+    t = re.sub(r"\s+extends .*\{\s*$", " {", t)
+    t = re.sub(r"\(\s+", "(", t)
+    t = re.sub(r"\s+\)", ")", t)
+    t = re.sub(r",\s*\)", ")", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def main(base_dir, root):
+    total = {"base": collections.Counter(), "after": collections.Counter()}
+    whole = {"base": collections.Counter(), "after": collections.Counter()}
+    sql_base, sql_after = collections.Counter(), collections.Counter()
+    widened_report = []
+    line_report = []
+    for cls, pkg in REPOS:
+        base = read(os.path.join(base_dir, cls + ".scala"))
+        bp = sm.parse(base, cls)
+        bmem = {m["name"]: m for m in bp["members"] if m["kind"] != "import"}
+        base_imports = file_imports(base)
+        base_class_imports = [m for m in bp["members"] if m["kind"] == "import"]
+        pdir = os.path.join(root, PERSIST, pkg)
+        orig_path = os.path.join(pdir, cls + ".scala")
+        orig = read(orig_path)
+        op = sm.parse(orig, cls)
+        traits = []
+        for f in sorted(glob.glob(os.path.join(pdir, "*.scala"))):
+            if f == orig_path:
+                continue
+            t = parse_trait(f)
+            if t and t["self"] == cls:
+                t["path"] = f
+                traits.append(t)
+        scope = pkg
+        # A. head / tail
+        ob = [l for l in orig[: op["class_start"]]]
+        bb = [l for l in base[: bp["class_start"]]]
+        o_imps = [l for l in ob if l.startswith("import ")]
+        for l in o_imps:
+            if not import_ok(l, [x for x in bb if x.startswith("import ")]):
+                err("%s: original import is not a base import or a selector subset of one: %s" % (cls, l))
+        for b in bb:
+            if b.startswith("import ") and (b.endswith("._") or any(n in b for n in IMPLICIT_NAMES)) and b not in ob:
+                err("%s: wildcard/implicit-bearing import removed: %s" % (cls, b))
+        if [l for l in ob if not l.startswith("import ")] != [l for l in bb if not l.startswith("import ")]:
+            # blank lines may collapse where a whole import group vanished; compare non-blank
+            if [l for l in ob if l.strip() and not l.startswith("import ")] != [l for l in bb if l.strip() and not l.startswith("import ")]:
+                err("%s: text before the class differs from base beyond import pruning" % cls)
+        if orig[op["class_end"] + 1:] != base[bp["class_end"] + 1:]:
+            err("%s: text after the class (companion) differs from base" % cls)
+        # B. header
+        bh = norm_header(base[bp["class_start"]: bp["header_end"] + 1])
+        oh_lines = orig[op["class_start"]: op["header_end"] + 1]
+        oh = norm_header(oh_lines)
+        if bh != oh:
+            err("%s: class header differs beyond ctor widening/extends:\n   base  %s\n   after %s" % (cls, bh, oh))
+        ext = re.search(r"extends\s+(.*)\{\s*$", " ".join(x.strip() for x in oh_lines))
+        ext_names = sorted(re.split(r"\s+with\s+", ext.group(1).strip())) if ext else []
+        if ext_names != sorted(t["name"] for t in traits):
+            err("%s: extends list %s != trait files %s" % (cls, ext_names, sorted(t["name"] for t in traits)))
+        for t in traits:
+            if t["scope"] != scope:
+                err("%s: trait scope %s != %s" % (t["name"], t["scope"], scope))
+        # members after
+        after = {}  # name -> (file label, member)
+        label_lines = {cls: orig}
+        for m in op["members"]:
+            if m["kind"] == "import":
+                continue
+            if m["name"] in after:
+                err("%s: member %s appears twice" % (cls, m["name"]))
+            after[m["name"]] = (cls, m)
+        for t in traits:
+            label_lines[t["name"]] = t["lines"]
+            ms = t["members"]
+            imps = [m for m in ms if m["kind"] == "import"]
+            if [m["text"] for m in imps] != [m["text"] for m in base_class_imports]:
+                err("%s: trait-body import lines differ from the base class-body import lines" % t["name"])
+            if not ms or ms[0]["kind"] != "import":
+                err("%s: first statement of the trait body is not the class-body import" % t["name"])
+            for m in ms:
+                if m["kind"] in ("val", "var"):
+                    err("%s: trait holds a %s (%s); only defs allowed" % (t["name"], m["kind"], m["name"]))
+                if m["kind"] == "import":
+                    continue
+                if m["name"] in after:
+                    err("%s: member %s appears twice (also in %s)" % (t["name"], m["name"], after[m["name"]][0]))
+                after[m["name"]] = (t["name"], m)
+            # residual non-member lines
+            covered = set()
+            for m in ms:
+                covered.update(range(m["start"], m["end"]))
+            ls = t["lines"]
+            tf_imports = []
+            for i, l in enumerate(ls):
+                if i in covered or l.strip() == "":
+                    continue
+                if i == t["hdr"] or i == len(ls) - 1 or l.startswith("package "):
+                    continue
+                if l.startswith("import "):
+                    tf_imports.append(l)
+                    continue
+                err("%s: unexpected non-member line %d: %s" % (t["name"], i + 1, l.strip()[:80]))
+            if ls[0] != base[0]:
+                err("%s: package line differs" % t["name"])
+            for l in tf_imports:
+                if not import_ok(l, base_imports):
+                    err("%s: import is neither a base file-level import nor a selector subset of one: %s" % (t["name"], l))
+            code = strip_comments("\n".join(ls))
+            if re.search(r"\bimplicit\s+(val|def|lazy|object|class)\b", code):
+                err("%s: declares an implicit definition" % t["name"])
+            if "Implicits" in code:
+                err("%s: mentions Implicits" % t["name"])
+        # C. every base member exactly once, identical but for widening
+        for n, bm in bmem.items():
+            if n not in after:
+                err("%s: base member %s missing after" % (cls, n))
+                continue
+            lab, am = after[n]
+            if am["kind"] != bm["kind"]:
+                err("%s.%s: kind changed" % (cls, n))
+            if am["text"] == bm["text"]:
+                continue
+            if len(am["text"]) != len(bm["text"]):
+                err("%s.%s: body differs (%d vs %d lines)" % (cls, n, len(bm["text"]), len(am["text"])))
+                continue
+            diffs = [(i, a, b) for i, (a, b) in enumerate(zip(bm["text"], am["text"])) if a != b]
+            ok = len(diffs) == 1 and diffs[0][1] == bm["decl"] and re.sub(
+                r"^(  )private (?=(?:(?:lazy|implicit|final) )*(?:def|val|var)\b)", r"\1private[%s] " % scope, bm["decl"], count=1) == diffs[0][2]
+            if not ok:
+                err("%s.%s: body differs beyond a private -> private[%s] widening: %s" % (cls, n, scope, diffs[:2]))
+            else:
+                widened_report.append((cls, n, lab, bm["decl"].strip(), diffs[0][2].strip()))
+        for n in after:
+            if n not in bmem and after[n][1]["kind"] != "import":
+                err("%s: extra member %s after" % (cls, n))
+        # D. widening iff cross-file reference
+        texts = collections.defaultdict(str)
+        for n, (lab, m) in after.items():
+            texts[lab] += "\n" + strip_comments("\n".join(m["text"]))
+        wnames = {r[1] for r in widened_report if r[0] == cls}
+        for n, bm in bmem.items():
+            if n not in after:
+                continue
+            lab = after[n][0]
+            plain_private = re.match(r"^  private (?!\[)", bm["decl"]) is not None
+            if not plain_private:
+                if n in wnames:
+                    err("%s.%s: widened but not a plain private member" % (cls, n))
+                continue
+            refs = [l for l, t in texts.items() if l != lab and mentions(t, n)]
+            if bool(refs) != (n in wnames):
+                err("%s.%s: widened=%s but cross-file refs=%s" % (cls, n, n in wnames, refs))
+        # ctor params
+        bh_params = re.findall(r"(?:\(|,)\s*(?:implicit\s+)?(\w+)\s*:", " ".join(base[bp["class_start"]: bp["header_end"] + 1]))
+        for p in bh_params:
+            plain = re.search(r"(?:\(|,)\s*(?:implicit\s+)?%s\s*:" % p, " ".join(oh_lines)) is not None
+            wid = re.search(r"private\[%s\] val %s\s*:" % (scope, p), " ".join(oh_lines)) is not None
+            used = any(mentions(t, p) for l, t in texts.items() if l != cls) or (p == "ec" and bool(traits))
+            if used != wid:
+                err("%s: ctor param %s widened=%s but used-in-traits=%s" % (cls, p, wid, used))
+            if wid:
+                widened_report.append((cls, "(ctor) " + p, cls, "ctor param " + p, "private[%s] val %s" % (scope, p)))
+        # line counts
+        line_report.append((cls + ".scala", len(orig)))
+        for t in traits:
+            line_report.append((t["name"] + ".scala", len(t["lines"])))
+        # D5.2
+        for n, bm in bmem.items():
+            if n not in after:
+                continue
+            bt = strip_comments("\n".join(bm["text"]))
+            at = strip_comments("\n".join(after[n][1]["text"]))
+            for tok in TOKENS:
+                cb, ca = bt.count(tok), at.count(tok)
+                total["base"][tok] += cb
+                total["after"][tok] += ca
+                if cb != ca:
+                    err("%s.%s: token %s count %d -> %d" % (cls, n, tok, cb, ca))
+            sb, sa = sql_literals(bt), sql_literals(at)
+            if collections.Counter(sb) != collections.Counter(sa):
+                err("%s.%s: sql literal multiset differs" % (cls, n))
+        sql_base.update(sql_literals(strip_comments("\n".join(base))))
+        aft_text = "\n".join(orig) + "\n" + "\n".join("\n".join(t["lines"]) for t in traits)
+        sql_after.update(sql_literals(strip_comments(aft_text)))
+        raw_b = "\n".join(base)
+        raw_a = "\n".join(orig) + "\n" + "\n".join("\n".join(t["lines"]) for t in traits)
+        for tok in TOKENS:
+            wb, wa = raw_b.count(tok), raw_a.count(tok)
+            whole["base"][tok] += wb
+            whole["after"][tok] += wa
+            if wb != wa:
+                err("%s: whole-file raw count of %s %d -> %d" % (cls, tok, wb, wa))
+    print("D5.1 member-verbatim:")
+    print("  widened members (private -> private[pkg]):")
+    for r in widened_report:
+        print("    %-24s %-34s in %-26s | %s  ->  %s" % r)
+    print("  line counts (limit ~400):")
+    for n, c in line_report:
+        print("    %5d %s%s" % (c, n, "   <-- OVER 400" if c > 400 else ""))
+        if c > 400:
+            err("%s has %d lines" % (n, c))
+    print("D5.2 SQL / pool invariants:")
+    print("  sql/sqlu literal multiset: base %d literals, after %d literals, equal=%s" % (sum(sql_base.values()), sum(sql_after.values()), sql_base == sql_after))
+    if sql_base != sql_after:
+        err("sql literal multiset (whole files) differs")
+    for tok in TOKENS:
+        print("  member-level %-26s base %4d  after %4d" % (tok, total["base"][tok], total["after"][tok]))
+    print("  whole-file raw counts, comments and companion objects included (base / after):")
+    for tok in TOKENS:
+        print("  %-26s base %4d  after %4d" % (tok, whole["base"][tok], whole["after"][tok]))
+    if errors:
+        print("FINDINGS (%d):" % len(errors))
+        for e in errors:
+            print("  - " + e)
+        return 1
+    print("RESULT: clean (no findings)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], sys.argv[2]))

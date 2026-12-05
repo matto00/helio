@@ -4,6 +4,8 @@ Pipeline, pipeline-step, pipeline-run, schedule, Output and node-snapshot persis
 
 Holds: `BinaryRefRepository`, `OutputRepository`, `NodeSnapshotRepository` (+ its package-private `NodeSnapshotFilterSql` SQL-fragment builders), `PipelineRepository`, `PipelineRunRepository`, `PipelineScheduleRepository`, `PipelineStepRepository`.
 
+Each large repository keeps its class, constructor and companion in `<Name>Repository.scala` and mixes in self-typed, package-private `<Entity><Group>Ops` traits (same package, same `this`, so a test subclass override still intercepts every internal call): `NodeSnapshotOverwriteOps`, `OutputWriteOps`, `PipelineLookupOps` / `PipelineWriteOps` / `PipelineLastRunOps`, `PipelineRunInsertOps` / `PipelineRunCapOps` / `PipelineRunLifecycleOps` / `PipelineRunReadOps`, and `PipelineStepUpsertOps` / `PipelineStepWriteOps` / `PipelineStepSpliceOps` / `PipelineStepReorderOps` / `PipelineStepDeleteOps` / `PipelineStepTopologyOps`. Traits hold only defs; vals stay in the class.
+
 Does NOT hold: repositories for other domains (this directory's tables only),
 or business logic/validation (that belongs in `services/pipelines/`). The ACL
 triad (`findById`/`findByIdOwned`/`findByIdInternal`, CONTRIBUTING.md)

@@ -296,6 +296,16 @@ scheduled runs still depend on an instance existing (for example kept warm by tr
 
 **Guard.** `npm run check:cloud-run-cpu` (CI and pre-commit) fails if either file loses the flag.
 
+## Container memory: `--memory=2Gi` (HEL-1961)
+
+Both backend deploy paths (`.github/workflows/cd-backend.yml`'s `flags:` and `infra/deploy-backend.sh`) pass `--memory=2Gi` (with
+`--cpu=1`, which Cloud Run allows up to 4 GiB). The `Dockerfile` sets `-XX:MaxRAMPercentage=75.0`, so the JVM heap is 1,536 MB.
+The default-limit REST read pools are sized on it: a 384 MB parse pool and a 256 MB body pool (`SourceReadLimits`). Before this the
+container was 1 GiB (768 MB heap). Cloud Run carries a revision's memory to later revisions unless a deploy changes it, so the value
+reaches production with the next release through the workflow that actually deploys; the lane that introduced it could not read the
+live value. **Guard.** `npm run check:cloud-run-cpu` (CI and pre-commit) fails if either file lacks exactly one `--memory=2Gi` or the
+two differ. Cost: a larger billed instance.
+
 ## Rolling back a bad Firebase Hosting deploy
 
 Firebase Hosting keeps a full history of deploys and supports one-click rollback.

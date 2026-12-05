@@ -1,0 +1,34 @@
+# memory rule stubbed out of the checker (export kept), so every memory case fails on its assertion
+PASS control: real workflow passes
+PASS control: real deploy script passes
+PASS control: real MCP deploy script passes
+PASS control: whole repo passes
+PASS workflow: flag removed
+PASS workflow: flag only in a comment does not satisfy
+PASS workflow: substring-only token rejected
+PASS workflow: positive --cpu-throttling rejected
+PASS workflow: no flags line
+PASS script: flag removed
+PASS script: flag only in a comment does not satisfy
+PASS script: positive --cpu-throttling rejected
+PASS script: no deploy invocation
+PASS mcp script: flag present is rejected
+PASS mcp script: flag absent passes
+PASS mcp script: flag only in a comment passes
+PASS mcp script: no deploy invocation
+PASS mcp script: deploy only in a comment is not a deploy
+PASS memory: real workflow carries --memory=2Gi
+PASS memory: real deploy script carries --memory=2Gi
+PASS memory: real paths agree
+FAIL workflow: --memory removed -- got []
+FAIL workflow: --memory only in a comment does not satisfy -- got []
+FAIL workflow: a value other than 2Gi -- got []
+FAIL workflow: two --memory tokens -- got []
+FAIL script: --memory removed -- got []
+FAIL script: a value other than 2Gi -- got []
+FAIL paths: mismatched memory between the workflow and the script -- got []
+PASS mcp file: missing fails
+PASS mcp file: present passes
+PASS backend rule unchanged: flag removed still fails alongside a passing MCP script
+7 selftest case(s) failed
+exit=1
