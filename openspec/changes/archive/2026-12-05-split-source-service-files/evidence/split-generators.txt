@@ -1,0 +1,396 @@
+HEL-1985 split generators (design D4): the two scripts that wrote every split file. Run as
+  python3 -I gen_split.py <target root> <report dir>
+Members are copied by line range from `git show 1c0faea99:<path>`, never retyped. Re-running it on a clean tree reproduces the committed files
+(the checkers in check-scripts.txt recompute everything independently and never read this configuration).
+
+=================================== scalamembers.py ===================================
+"""Member parser for the HEL-1985 split tooling (adapted from the HEL-1982 scalamembers).
+
+Parses a Scala file into: head (before the owner), header (owner header through the line ending in '{'),
+body members (indent 2, each with its leading comment block), tail (after the owner's closing brace).
+Owner is `class X` / `object X` / `final class X` at column 0.
+"""
+import re
+import sys
+
+DECL = re.compile(
+    r"^  (?:(?:private(?:\[\w+\])?|protected(?:\[\w+\])?|override|final|implicit|lazy|sealed|abstract)\s+)*"
+    r"(def|val|var|type|import|class|object|trait|case class|case object)\b\s*([A-Za-z0-9_`$]*)"
+)
+START = re.compile(r"^  (/\*\*|/\*|//|@)")
+
+
+def find_owner(lines, kind, name):
+    start = None
+    for i, l in enumerate(lines):
+        if re.match(r"^(?:final )?%s %s\b" % (kind, re.escape(name)), l):
+            start = i
+            break
+    if start is None:
+        raise SystemExit("%s %s not found" % (kind, name))
+    h = start
+    while not lines[h].rstrip().endswith("{"):
+        h += 1
+    e = h + 1
+    while lines[e] != "}":
+        e += 1
+    return start, h, e
+
+
+def members(lines, lo, hi):
+    out = []
+    cur = None
+    last_nonblank = lo
+    i = lo
+    while i < hi:
+        l = lines[i]
+        if l.strip() == "":
+            i += 1
+            continue
+        d = DECL.match(l)
+        s = START.match(l)
+        indent2 = l.startswith("  ") and not l.startswith("   ")
+        if indent2 and (d or s):
+            if cur is not None and cur.get("kind") is not None:
+                cur["end"] = last_nonblank
+                out.append(cur)
+                cur = None
+            if cur is None:
+                if s and not d:
+                    cur = {"start": i, "kind": None, "name": None}
+                else:
+                    cur = {"start": i, "kind": d.group(1), "name": d.group(2)}
+            else:
+                if d:
+                    cur["kind"] = d.group(1)
+                    cur["name"] = d.group(2)
+        last_nonblank = i + 1
+        i += 1
+    if cur is not None:
+        cur["end"] = last_nonblank
+        if cur["kind"] is None:
+            cur["kind"] = "comment"
+            cur["name"] = "trailing-comment"
+        out.append(cur)
+    for m in out:
+        m["text"] = lines[m["start"]:m["end"]]
+        m["decl"] = lines[m["start"]]
+        for k in range(m["start"], m["end"]):
+            if DECL.match(lines[k]):
+                m["decl"] = lines[k]
+                break
+    return out
+
+
+def parse(lines, kind, name):
+    cs, ch, ce = find_owner(lines, kind, name)
+    return {"lines": lines, "owner_start": cs, "header_end": ch, "owner_end": ce, "members": members(lines, ch + 1, ce)}
+
+
+def read(path):
+    ls = open(path).read().split("\n")
+    if ls and ls[-1] == "":
+        ls = ls[:-1]
+    return ls
+
+
+if __name__ == "__main__":
+    path, kind, name = sys.argv[1:4]
+    p = parse(read(path), kind, name)
+    print("owner lines %d-%d (1-based), header ends %d" % (p["owner_start"] + 1, p["owner_end"] + 1, p["header_end"] + 1))
+    for m in p["members"]:
+        print("%5d-%5d %4d %-6s %-40s | %s" % (m["start"] + 1, m["end"], m["end"] - m["start"], m["kind"], m["name"], m["decl"].strip()[:70]))
+
+=================================== gen_split.py ===================================
+"""HEL-1985 split generator. usage: gen_split.py <target root> <report dir>
+Reads the three base files with `git show <BASE>:<path>` (from the lane worktree) and writes the split files
+(original + trait files + top-level type files) under <target root). Members are copied by line range, never retyped.
+"""
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scalamembers as sm
+
+WT = "/home/matt/Development/helio/.claude/worktrees/task/split-source-service-files/HEL-1985"
+BASE = "1c0faea99"
+DIR = "backend/src/main/scala/com/helio/services/sources/"
+SCOPE = "sources"
+
+OWNERS = [
+    {
+        "file": "ContentSourceSupport.scala", "kind": "object", "name": "ContentSourceSupport",
+        "self": "ContentSourceSupport.type",
+        "traits": [
+            ("ContentSourceEgressOps", ["validateUrl", "validateAndResolve", "checkEgress", "checkResolvedHost", "checkEgressHost"]),
+        ],
+        "tops": [("EgressCheck.scala", "/** HEL-879 cycle-3: the typed outcome", "object EgressCheck {", ["scala.concurrent.duration._"])],
+        "ctor": [], "implicit_ctor": [],
+    },
+    {
+        "file": "SourceService.scala", "kind": "class", "name": "SourceService", "self": "SourceService",
+        "traits": [
+            ("SourceInferTestOps", ["inferSql", "inferRest", "testSql", "testRest"]),
+            ("SourceRefreshPreviewOps", ["refresh", "refreshSql", "refreshRest", "preview", "previewSql", "previewRest", "previewHead", "upsertInferredSchema", "toInferredSchema"]),
+        ],
+        "tops": [],
+        "ctor": ["dataSourceRepo", "connector", "auditService", "connectorRepo"], "implicit_ctor": ["ec"],
+    },
+    {
+        "file": "DataSourceService.scala", "kind": "class", "name": "DataSourceService", "self": "DataSourceService",
+        "traits": [
+            ("DataSourceCsvTextCreateOps", ["createCsv", "createCsvWithinLimits", "csvUrlErrorToServiceError", "createCsvUrl", "createTextUpload", "createTextUrl", "ingestText"]),
+            ("DataSourceBinaryCreateOps", ["createPdfUpload", "createPdfUrl", "pdfFields", "ingestPdf", "createImageUpload", "createImageUrl", "ingestImage"]),
+            ("DataSourceDeleteOps", ["delete", "deleteAfterPrecheck", "deleteBackingObject", "removeUnadoptedConnector", "isZeroRootViolation", "referenceConflict"]),
+            ("DataSourceRefreshOps", ["refresh", "applyStaticRefresh", "refreshCsv", "finishCsvRefresh", "inferAndStoreRefreshedSchema", "refreshText", "finishTextRefresh", "refreshPdf", "finishPdfRefresh", "refreshImage", "finishImageRefresh", "upsertSourceDataType"]),
+            ("DataSourceRowWriteOps", ["appendRows", "appendFormRow", "replaceRows", "patchRow", "deleteRow"]),
+            ("DataSourceRowReadOps", ["listRows", "getDatasetSchema", "getFieldAggregate", "updateDatasetSchema", "parseCursor", "parseLimit", "parseInstant"]),
+            ("DataSourcePreviewOps", ["preview", "previewStatic", "previewCsv", "infer", "inferWithinLimits"]),
+        ],
+        "tops": [("DataSourceRowResults.scala", "/** HEL-1077 design.md D6", None, ["scala.concurrent.duration._", "SourceConfigParsing._"])],
+        "ctor": ["dataSourceRepo", "fileSystem", "resolveHost", "isBlocked", "auditService", "autoRunTriggerService", "connectorRepo"],
+        "implicit_ctor": ["ec", "system"],
+    },
+]
+
+
+def base_lines(path):
+    t = subprocess.check_output(["git", "-C", WT, "show", "%s:%s" % (BASE, path)], text=True).split("\n")
+    if t and t[-1] == "":
+        t = t[:-1]
+    return t
+
+
+def strip_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def mentions(text, name):
+    return re.search(r"(?<![A-Za-z0-9_$])%s(?![A-Za-z0-9_$])" % re.escape(name), text) is not None
+
+
+def prune_imports(import_lines, body_text, force_drop=()):
+    """Textual rule of design D1: prune a named non-wildcard selector iff zero whole-word occurrences in non-import text."""
+    out, pruned = [], []
+    for l in import_lines:
+        if l == "":
+            out.append(l)
+            continue
+        if l.endswith("._"):
+            if l[len("import "):] in force_drop:
+                pruned.append(l)
+                continue
+            out.append(l)
+            continue
+        m = re.match(r"^import (.+)\.\{(.*)\}$", l)
+        if m:
+            sels = [s.strip() for s in m.group(2).split(",")]
+            keep = [s for s in sels if mentions(body_text, s.split("=>")[0].strip())]
+            pruned += ["%s.%s" % (m.group(1), s) for s in sels if s not in keep]
+            if not keep:
+                continue
+            out.append("import %s.%s" % (m.group(1), keep[0]) if len(keep) == 1 else "import %s.{%s}" % (m.group(1), ", ".join(keep)))
+            continue
+        m = re.match(r"^import (.+)\.(\w+)$", l)
+        if m:
+            if mentions(body_text, m.group(2)):
+                out.append(l)
+            else:
+                pruned.append(l)
+            continue
+        out.append(l)
+    res = []
+    for l in out:
+        if l == "" and (not res or res[-1] == ""):
+            continue
+        res.append(l)
+    while res and res[-1] == "":
+        res.pop()
+    return res, pruned
+
+
+def widen_decl(text, decl_line_idx):
+    t = list(text)
+    t[decl_line_idx] = re.sub(r"^  private (?!\[)", "  private[%s] " % SCOPE, t[decl_line_idx], count=1)
+    return t
+
+
+def main(root, report_dir):
+    split_method, mod_changes, pruned_report = [], [], []
+    outdir = os.path.join(root, DIR)
+    for o in OWNERS:
+        path = DIR + o["file"]
+        base = base_lines(path)
+        p = sm.parse(base, o["kind"], o["name"])
+        mem = {m["name"]: m for m in p["members"]}
+        assert len(mem) == len(p["members"]), "duplicate member names in " + o["name"]
+        label = {}
+        for tname, names in o["traits"]:
+            for n in names:
+                assert n in mem, n
+                assert n not in label
+                label[n] = tname
+        top_ranges = []  # (file, start, end(excl), force_drop)
+        for tf, start_marker, end_marker, force in o["tops"]:
+            s = next(i for i, l in enumerate(base) if l.startswith(start_marker))
+            if end_marker:
+                e0 = next(i for i, l in enumerate(base) if l.startswith(end_marker))
+                e = next(i for i in range(e0, len(base)) if base[i] == "}") + 1
+            else:
+                e = len(base)
+            top_ranges.append((tf, s, e, force))
+        label_of = lambda n: label.get(n, o["name"])
+        texts = {}
+        for m in p["members"]:
+            texts.setdefault(label_of(m["name"]), "")
+            texts[label_of(m["name"])] += "\n" + strip_comments("\n".join(m["text"]))
+        tail_text = strip_comments("\n".join(base[p["owner_end"] + 1:]))
+        texts[o["name"]] = texts.get(o["name"], "") + "\n" + tail_text
+        widened = {}
+        for m in p["members"]:
+            if m["kind"] not in ("def", "val", "var"):
+                continue
+            if re.match(r"^  private (?!\[)", m["decl"]):
+                lab = label_of(m["name"])
+                refs = sorted(l for l, t in texts.items() if l != lab and mentions(t, m["name"]))
+                if refs:
+                    widened[m["name"]] = refs
+        trait_text = "\n".join(t for l, t in texts.items() if l != o["name"])
+        # ---- owner file
+        hdr = base[p["owner_start"]: p["header_end"] + 1]
+        hdr_txt = "\n".join(hdr)
+        ctor_widen = [c for c in o["ctor"] if mentions(trait_text, c)]
+        for c in ctor_widen:
+            hdr_txt, n = re.subn(r"(?m)^(\s+)%s(\s*:)" % re.escape(c), r"\1private[%s] val %s\2" % (SCOPE, c), hdr_txt)
+            assert n == 1, (c, n)
+        imp_widen = []
+        for c in o["implicit_ctor"]:
+            if c == "ec" or mentions(trait_text, c) or (c == "system" and mentions(trait_text, "fetchUrl")):
+                hdr_txt, n = re.subn(r"(implicit |, )%s(\s*:)" % re.escape(c) if c == "ec" else r"(, )%s(\s*:)" % re.escape(c), lambda mm: mm.group(1) + "private[%s] val %s" % (SCOPE, c) + mm.group(2), hdr_txt)
+                assert n == 1, (c, n)
+                imp_widen.append(c)
+        for c in ctor_widen + imp_widen:
+            mod_changes.append("%s | (ctor) %s | %s | read by %s" % (o["name"], c, o["file"], ", ".join(t for t, _ in o["traits"])))
+        ext = [t for t, _ in o["traits"]]
+        assert hdr_txt.rstrip().endswith("{")
+        hdr_txt = hdr_txt.rstrip()[:-1].rstrip()
+        if o["kind"] == "object":
+            hdr_txt += " extends " + " with ".join(ext) + " {"
+        else:
+            hdr_txt += "\n    extends " + "\n    with ".join(ext) + " {"
+        new_hdr = hdr_txt.split("\n")
+        moved = set()
+        for tname, names in o["traits"]:
+            for n in names:
+                moved.add(n)
+        removed = [False] * len(base)
+        for n in moved:
+            m = mem[n]
+            s = m["start"]
+            for i in range(m["start"], m["end"]):
+                removed[i] = True
+            k = s - 1
+            while k > p["header_end"] and base[k].strip() == "":
+                removed[k] = True
+                k -= 1
+        for tf, s, e, _ in top_ranges:
+            for i in range(s, e):
+                removed[i] = True
+            k = s - 1
+            while k >= 0 and base[k].strip() == "":
+                removed[k] = True
+                k -= 1
+        body = []
+        for i, l in enumerate(base):
+            if removed[i]:
+                continue
+            if i == p["owner_start"]:
+                body.extend(new_hdr)
+                continue
+            if p["owner_start"] < i <= p["header_end"]:
+                continue
+            body.append(l)
+        for n, refs in widened.items():
+            if n in moved:
+                continue
+            m = mem[n]
+            idx = m["decl"]
+            for j, l in enumerate(body):
+                if l == idx:
+                    body[j] = re.sub(r"^  private (?!\[)", "  private[%s] " % SCOPE, l, count=1)
+                    break
+            else:
+                raise SystemExit("decl not found " + n)
+            mod_changes.append("%s.%s | %s | %s" % (o["name"], n, o["file"], ", ".join(refs)))
+        imps_idx = [i for i in range(p["owner_start"]) if base[i].startswith("import ")]
+        i0, i1 = imps_idx[0], imps_idx[-1]
+        nonimp = [l for l in body if not l.startswith("import ")]
+        region = [base[i] for i in range(i0, i1 + 1) if not removed[i] and (base[i].startswith("import ") or base[i] == "")]
+        pr_imps, pr = prune_imports(region, "\n".join(nonimp))
+        for x in pr:
+            pruned_report.append("%s | %s" % (o["file"], x))
+        out_lines = []
+        placed = False
+        for l in body:
+            if l.startswith("import "):
+                if not placed:
+                    out_lines.extend(pr_imps)
+                    placed = True
+                continue
+            out_lines.append(l)
+        tidy = []
+        hdr_pos = next(i for i, l in enumerate(out_lines) if l == new_hdr[0])
+        for i, l in enumerate(out_lines):
+            if l == "" and tidy and tidy[-1] == "" and i < hdr_pos:
+                continue
+            tidy.append(l)
+        write(os.path.join(outdir, o["file"]), tidy)
+        # ---- trait files
+        for tname, names in o["traits"]:
+            blocks = []
+            for n in names:
+                m = mem[n]
+                text = list(m["text"])
+                if n in widened:
+                    text = widen_decl(text, text.index(m["decl"]))
+                    mod_changes.append("%s.%s | %s | %s" % (o["name"], n, tname + ".scala", ", ".join(widened[n])))
+                blocks.append(text)
+                split_method.append("%s | %s | %s | base lines %d-%d" % (o["name"], n, tname + ".scala", m["start"] + 1, m["end"]))
+            body_txt = []
+            for b in blocks:
+                if body_txt:
+                    body_txt.append("")
+                body_txt.extend(b)
+            tr_imps, pr2 = prune_imports([base[i] for i in range(i0, i1 + 1) if base[i].startswith("import ") or base[i] == ""], "\n".join(body_txt))
+            for x in pr2:
+                pruned_report.append("%s | %s" % (tname + ".scala", x))
+            lines = [base[0], ""] + tr_imps + ["", "private[%s] trait %s { self: %s =>" % (SCOPE, tname, o["self"]), ""] + body_txt + ["}"]
+            write(os.path.join(outdir, tname + ".scala"), lines)
+        for m in p["members"]:
+            if m["name"] not in moved and m["kind"] != "import":
+                split_method.append("%s | %s | %s | base lines %d-%d" % (o["name"], m["name"], o["file"], m["start"] + 1, m["end"]))
+        # ---- top-level files
+        for tf, s, e, force in top_ranges:
+            seg = base[s:e]
+            tops_imps, pr3 = prune_imports([base[i] for i in range(i0, i1 + 1) if base[i].startswith("import ") or base[i] == ""], "\n".join(seg), force_drop=force)
+            for x in pr3:
+                pruned_report.append("%s | %s" % (tf, x))
+            write(os.path.join(outdir, tf), [base[0], ""] + tops_imps + [""] + seg)
+            split_method.append("%s | (top-level types) | %s | base lines %d-%d" % (o["name"], tf, s + 1, e))
+        split_method.append("")
+    os.makedirs(report_dir, exist_ok=True)
+    open(os.path.join(report_dir, "split-method.txt"), "w").write("\n".join(split_method) + "\n")
+    open(os.path.join(report_dir, "modifier-changes.txt"), "w").write("\n".join(mod_changes) + "\n")
+    open(os.path.join(report_dir, "pruned-imports.txt"), "w").write("\n".join(pruned_report) + "\n")
+
+
+def write(path, lines):
+    with open(path, "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

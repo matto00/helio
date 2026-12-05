@@ -1,0 +1,52 @@
+HEL-1985 task 3.2 / design D5.3: javap signature comparison (a) and per-group bytecode reference multiset comparison (b), base 1c0faea99 vs the split.
+Tool: bytecode_compare.py (check-scripts.txt). Group = one original class/object with its companion, nested/anonymous classes and every trait split from it
+(all class files, synthetic lambda classes included); owners in the group are normalised to SELF; a SELF member reference is keyed by member name only,
+so base `getfield SELF.x` equals after `invokevirtual/invokeinterface SELF.x()` and the invoke opcode is ignored for SELF method references; dropped as plumbing:
+trait forwarders and static `name$` accessors (and their bodies), `$init$`, `$deserializeLambda$`, `$anonfun$` self-calls; digits of `$anonfun$name$N` and of
+`name$N` captured-variable names are dropped; `com$helio$services$sources$<Owner>$$` name expansion of private members is stripped.
+
+=== (a) signatures (exit 0): every base method is present, same name/parameters/return type, in the after class or a mixed-in trait
+== ContentSourceSupport (base methods 44, after methods incl. traits 44)
+  access: hostCharsetPattern() private -> public (private[sources] val accessor, D2 widening)
+== SourceService (base methods 68, after methods incl. traits 71)
+  access private -> public (D2 widenings of private[sources]): audit(...), audit$default$3(), toInferredSchema(...)
+  added: dataSourceRepo(), connector(), ec()      (accessors of the three widened constructor parameters)
+== DataSourceService (base methods 125, after methods incl. traits 131)
+  access private -> public (D2 widenings): staticMaxRows, connectorCleanup, audit, audit$default$4, compensatingFileCreate, deleteStoredObject,
+    triggerAutoRunFireAndForget, triggerAutoRunAwaited, textMaxBytes, pdfMaxBytes, imageMaxBytes, csvUrlErrorToServiceError, pdfFields, parseInstant
+  public -> public default (now interface methods of DataSourceDeleteOps): isZeroRootViolation, referenceConflict (Scala's name-expanded accessors of
+    the formerly private members; the class keeps the mixin forwarders)
+  added: dataSourceRepo(), fileSystem(), resolveHost(), isBlocked(), ec(), system()   (accessors of the six widened constructor parameters)
+== EgressCheck (31), RowWriteRow (25), RowWriteResult (28), RowListResult (23), RowMutationResult (30): identical method sets, no additions.
+RESULT signatures: every base method present in the after group
+
+=== (b) references per group (exit 0, TOTAL UNEXPLAINED: 0)
+== ContentSourceSupport: base class files=3 after class files=4 base refs=678 after refs=690 missing=10 extra=22
+   - 5x InvokeDynamic apply:()Lscala/Function1;   + 5x InvokeDynamic apply:(LSELF;)Lscala/Function1;
+   - 5x InvokeDynamic apply:()Lscala/Function2;   + 5x InvokeDynamic apply:(LSELF;)Lscala/Function2;
+   + 12x class:checkcast SELF
+   (explained) the ten default-argument lambdas (`isBlocked = (_, addr) => isBlockedAddress(addr)` and `resolveHost = defaultResolveHost` of the five moved
+   egress methods) formerly referenced the `ContentSourceSupport` module statically and captured nothing; in the trait they call the same member through
+   the self type, so each captures the trait `this` (the one and only ContentSourceSupport instance). Same target, same arguments.
+   (explained) 12 self-type casts: `this.asInstanceOf[ContentSourceSupport.type]` the trait bodies need to call self members.
+   unexplained differences in group: 0
+== SourceService: base class files=7 after class files=9 base refs=1767 after refs=1819 missing=0 extra=52
+   + 1x SELF.connector, + 1x SELF.dataSourceRepo, + 1x SELF.ec   (accessor bodies of the widened constructor parameters)
+   + 49x class:checkcast SELF   (self-type casts)
+   unexplained differences in group: 0
+== DataSourceService: base class files=15 after class files=22 base refs=4251 after refs=4484 missing=0 extra=233
+   + 1x SELF.dataSourceRepo, ec, fileSystem, isBlocked, resolveHost, system   (accessor bodies of the six widened constructor parameters)
+   + 227x class:checkcast SELF   (self-type casts)
+   unexplained differences in group: 0
+   Reads of the implicit ExecutionContext and ActorSystem: `SELF.ec` and `SELF.system` occur the same number of times in every group before and after, apart from the
+   one accessor body each, so no Future runs on a different ExecutionContext and no fetchUrl on a different ActorSystem.
+== EgressCheck: base refs=162 after refs=162 missing=0 extra=0
+== RowWriteRow: base refs=79 after refs=79; RowWriteResult: 101 / 101; RowListResult: 77 / 77; RowMutationResult: 124 / 124   (all missing=0 extra=0)
+TOTAL UNEXPLAINED: 0   (raw differences before explanation: 317 = 22 + 52 + 233 + 10 missing)
+
+=== (c) logger: exactly one `LoggerFactory.getLogger` call per original class/object, none in a trait (check-split-output.txt); DataSourceDeleteAutoConnectorSpec
+(attaches an appender to `getLogger(classOf[DataSourceService])`) passes in the after run (tests-after.txt).
+
+=== (d) whole-build class comparison (classdiff.py): every class OUTSIDE the three groups is byte-identical, which proves every call site unchanged
+classes base 4660, after 4670; group classes excluded 35; byte-identical outside group 4617; differing outside group 0
+only in base (not group): []   only in after (not group): []   only in after (the new trait interfaces and their lambda classes): 18

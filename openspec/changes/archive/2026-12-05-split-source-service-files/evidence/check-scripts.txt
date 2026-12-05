@@ -1,0 +1,695 @@
+HEL-1985 proof tooling (design D5), committed verbatim as text. All ran from the main checkout's .concertino/scratch/HEL-1985/ with `python3 -I`.
+Contents: check_split.py (D5.1 + D5.2), bytecode_compare.py (D5.3 a/b), classdiff.py (whole-build class comparison), summarize.py (test outcomes),
+run_shard.sh (one testFull shard), red_runs.sh (D5.4). scalamembers.py and gen_split.py are in split-generators.txt.
+
+=================================== check_split.py ===================================
+"""HEL-1985 D5.1 (member-verbatim) and D5.2 (text invariants) checker.
+
+usage: check_split.py <after repo root>     (base files are read with `git show <BASE>:path` from the lane worktree)
+Rediscovers traits and top-level files itself; never reads the generator config. exit 0 clean, 1 with findings.
+"""
+import collections
+import glob
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scalamembers as sm
+
+WT = "/home/matt/Development/helio/.claude/worktrees/task/split-source-service-files/HEL-1985"
+BASE = "1c0faea99"
+DIR = "backend/src/main/scala/com/helio/services/sources/"
+SCOPE = "sources"
+OWNERS = [("ContentSourceSupport.scala", "object", "ContentSourceSupport", "ContentSourceSupport.type"),
+          ("SourceService.scala", "class", "SourceService", "SourceService"),
+          ("DataSourceService.scala", "class", "DataSourceService", "DataSourceService")]
+# top-level moves allowed: file -> (owner, wildcard imports allowed to be dropped because the file holds only data types)
+TOP_FILES = {"EgressCheck.scala": ("ContentSourceSupport", {"scala.concurrent.duration._"}),
+             "DataSourceRowResults.scala": ("DataSourceService", {"scala.concurrent.duration._", "SourceConfigParsing._"})}
+TRAIT_HDR = re.compile(r"^private\[(\w+)\] trait (\w+) \{ self: ([\w.]+) =>$")
+TOKENS = ["Future(", "Future {", "Future.successful", "Future.unit", "Future.failed", ".recover", ".map(", ".flatMap(", ".transform", ".foreach(", "blocking", "Await", "implicit", "getLogger", "log.", "sys.env", "system", "executionContext", "Materializer"]
+errors = []
+
+
+def err(m):
+    errors.append(m)
+
+
+def base_lines(path):
+    t = subprocess.check_output(["git", "-C", WT, "show", "%s:%s" % (BASE, path)], text=True).split("\n")
+    return t[:-1] if t and t[-1] == "" else t
+
+
+def strip_comments(text):
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def mentions(text, name):
+    return re.search(r"(?<![A-Za-z0-9_$])%s(?![A-Za-z0-9_$])" % re.escape(name), text) is not None
+
+
+def literals(src):
+    """Full text of every string literal (interpolations included, nested ones separately); comments skipped."""
+    out = []
+    n = len(src)
+
+    def code(i, stop_brace):
+        depth = 0
+        while i < n:
+            c = src[i]
+            if src.startswith("//", i):
+                j = src.find("\n", i)
+                i = n if j < 0 else j
+                continue
+            if src.startswith("/*", i):
+                j = src.find("*/", i + 2)
+                i = n if j < 0 else j + 2
+                continue
+            if c == "'":
+                m = re.match(r"'(\\.|\\u[0-9a-fA-F]{4}|[^\\'])'", src[i:i + 8])
+                if m:
+                    i += m.end()
+                    continue
+            if c == '"':
+                s = i
+                while s > 0 and (src[s - 1].isalnum() or src[s - 1] == "_"):
+                    s -= 1
+                prefix_start = s if s < i else i
+                i = string(i, prefix_start)
+                continue
+            if stop_brace:
+                if c == "{":
+                    depth += 1
+                elif c == "}":
+                    if depth == 0:
+                        return i + 1
+                    depth -= 1
+            i += 1
+        return i
+
+    def string(i, pstart):
+        interp = pstart < i
+        if src.startswith('"""', i):
+            j = i + 3
+            while True:
+                if interp and src.startswith("${", j):
+                    j = code(j + 2, True)
+                    continue
+                if src.startswith('"""', j):
+                    while src.startswith('"', j + 3):
+                        j += 1
+                    j += 3
+                    break
+                j += 1
+            out.append(src[pstart:j])
+            return j
+        j = i + 1
+        while True:
+            ch = src[j]
+            if ch == "\\":
+                j += 2
+                continue
+            if interp and ch == "$" and src.startswith("{", j + 1):
+                j = code(j + 2, True)
+                continue
+            if ch == '"':
+                j += 1
+                break
+            j += 1
+        out.append(src[pstart:j])
+        return j
+
+    code(0, False)
+    return out
+
+
+def file_imports(lines):
+    return [l for l in lines if l.startswith("import ")]
+
+
+def norm_header(lines):
+    t = " ".join(x.strip() for x in lines)
+    t = re.sub(r"private\[\w+\] val ", "", t)
+    t = re.sub(r"\s+extends .*\{\s*$", " {", t)
+    t = re.sub(r"\(\s+", "(", t)
+    t = re.sub(r"\s+\)", ")", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def import_ok(line, base_imports):
+    if line in base_imports:
+        return True
+    m2 = re.match(r"^(import .*?)\.\{(.*)\}$", line)
+    m3 = re.match(r"^(import .*)\.(\w+)$", line)
+    for b in base_imports:
+        mb = re.match(r"^(import .*?)\.\{(.*)\}$", b)
+        if not mb:
+            continue
+        sels = [x.strip() for x in mb.group(2).split(",")]
+        if m2 and m2.group(1) == mb.group(1) and all(k.strip() in sels for k in m2.group(2).split(",")):
+            return True
+        if m3 and m3.group(1) == mb.group(1) and m3.group(2) in sels:
+            return True
+    return False
+
+
+def check_pruned(label, lines, base_imps):
+    """every base named selector absent from this file's imports must have zero whole-word occurrences in its non-import text"""
+    kept = set()
+    for l in file_imports(lines):
+        m = re.match(r"^import (.+)\.\{(.*)\}$", l)
+        if m:
+            kept.update(m.group(1) + "." + x.strip() for x in m.group(2).split(","))
+        else:
+            kept.add(l[len("import "):])
+    text = "\n".join(l for l in lines if not l.startswith("import "))
+    n = 0
+    for b in base_imps:
+        m = re.match(r"^import (.+)\.\{(.*)\}$", b)
+        sels = ([m.group(1) + "." + x.strip() for x in m.group(2).split(",")] if m else [b[len("import "):]])
+        for q in sels:
+            if q.endswith("._") or q in kept:
+                continue
+            n += 1
+            if mentions(text, q.rsplit(".", 1)[1]):
+                err("%s: pruned import %s is still mentioned in the file" % (label, q))
+    return n
+
+
+def parse_trait(path):
+    ls = sm.read(path)
+    for i, l in enumerate(ls):
+        mm = TRAIT_HDR.match(l)
+        if mm:
+            assert ls[-1] == "}", path
+            return {"lines": ls, "hdr": i, "scope": mm.group(1), "name": mm.group(2), "self": mm.group(3),
+                    "members": sm.members(ls, i + 1, len(ls) - 1)}
+    return None
+
+
+def main(root):
+    sdir = os.path.join(root, DIR)
+    report = []
+    totals = {"base": collections.Counter(), "after": collections.Counter()}
+    lit_base, lit_after = collections.Counter(), collections.Counter()
+    all_after_files = {}
+    widened_report = []
+    pruned_counts = {}
+    for fname, kind, name, selfty in OWNERS:
+        base = base_lines(DIR + fname)
+        bp = sm.parse(base, kind, name)
+        bmem = {m["name"]: m for m in bp["members"]}
+        orig = sm.read(os.path.join(sdir, fname))
+        op = sm.parse(orig, kind, name)
+        traits = []
+        for f in sorted(glob.glob(os.path.join(sdir, "*.scala"))):
+            t = parse_trait(f)
+            if t and t["self"] == selfty:
+                t["path"] = f
+                traits.append(t)
+        tops = {}
+        for tf, (own, _) in TOP_FILES.items():
+            if own == name and os.path.exists(os.path.join(sdir, tf)):
+                tops[tf] = sm.read(os.path.join(sdir, tf))
+        # top-level files: moved segment byte-identical to a contiguous base block; remaining after-text is package+imports
+        top_seg_total = 0
+        removed_ranges = []
+        for tf, ls in tops.items():
+            body_start = max(i for i, l in enumerate(ls) if l.startswith("import ")) + 1
+            seg = ls[body_start:]
+            while seg and seg[0] == "":
+                seg = seg[1:]
+            found = None
+            for s in range(len(base) - len(seg) + 1):
+                if base[s:s + len(seg)] == seg:
+                    found = s
+                    break
+            if found is None:
+                err("%s: moved segment is not a contiguous byte-identical block of the base" % tf)
+            else:
+                removed_ranges.append((found, found + len(seg)))
+                top_seg_total += len(seg)
+            if ls[0] != base[0]:
+                err("%s: package line differs" % tf)
+            base_imps = file_imports(base)
+            for l in file_imports(ls):
+                if not import_ok(l, base_imps):
+                    err("%s: import is not a base import or a selector subset: %s" % (tf, l))
+            nonimp = "\n".join(l for l in ls if not l.startswith("import "))
+            allowed_drop = TOP_FILES[tf][1]
+            for b in base_imps:
+                if b not in ls and b.endswith("._") and b[7:] not in allowed_drop:
+                    err("%s: wildcard import dropped outside the allowed set: %s" % (tf, b))
+            for l in ls:
+                if re.search(r"\bimplicit\s+(val|def|lazy|object|class)\b", l):
+                    err("%s: declares an implicit definition" % tf)
+            all_after_files[tf] = ls
+            pruned_counts[tf] = check_pruned(tf, ls, base_imps)
+        # original file head/tail
+        base_noimp_head = [l for l in base[: bp["owner_start"]] if l.strip() and not l.startswith("import ")]
+        orig_noimp_head = [l for l in orig[: op["owner_start"]] if l.strip() and not l.startswith("import ")]
+        # top-level moved ranges inside head (EgressCheck) are removed from base head
+        base_removed = set()
+        for s, e in removed_ranges:
+            base_removed.update(range(s, e))
+        base_noimp_head2 = [base[i] for i in range(bp["owner_start"]) if i not in base_removed and base[i].strip() and not base[i].startswith("import ")]
+        if base_noimp_head2 != orig_noimp_head:
+            err("%s: text before the owner differs from base beyond imports and moved top-level types" % fname)
+        base_tail = [base[i] for i in range(bp["owner_end"] + 1, len(base)) if i not in base_removed]
+        while base_tail and base_tail[-1] == "":
+            base_tail.pop()
+        orig_tail = orig[op["owner_end"] + 1:]
+        while orig_tail and orig_tail[-1] == "":
+            orig_tail.pop()
+        bt = [l for l in base_tail if l != ""] if False else base_tail
+        if [l for l in bt if l.strip()] != [l for l in orig_tail if l.strip()]:
+            err("%s: text after the owner (companion) differs from base" % fname)
+        # imports of the original
+        base_imps = file_imports(base)
+        for l in file_imports(orig):
+            if not import_ok(l, base_imps):
+                err("%s: import is not a base import or a selector subset: %s" % (fname, l))
+        pruned_counts[fname] = check_pruned(fname, orig, base_imps)
+        for b in base_imps:
+            if b.endswith("._") and b not in orig:
+                err("%s: wildcard/implicit-bearing import removed: %s" % (fname, b))
+        # header
+        bh = norm_header(base[bp["owner_start"]: bp["header_end"] + 1])
+        oh_lines = orig[op["owner_start"]: op["header_end"] + 1]
+        oh = norm_header(oh_lines)
+        oh_norm = oh.replace("implicit private[sources] val", "implicit")
+        if bh != oh:
+            err("%s: header differs beyond ctor widening/extends:\n   base  %s\n   after %s" % (fname, bh, oh))
+        ext = re.search(r"extends\s+(.*)\{\s*$", " ".join(x.strip() for x in oh_lines))
+        ext_names = sorted(re.split(r"\s+with\s+", ext.group(1).strip())) if ext else []
+        if ext_names != sorted(t["name"] for t in traits):
+            err("%s: extends list %s != trait files %s" % (fname, ext_names, sorted(t["name"] for t in traits)))
+        # members after
+        after = {}
+        labels = {}
+        for m in op["members"]:
+            if m["kind"] == "import":
+                continue
+            if m["name"] in after:
+                err("%s: member %s appears twice" % (name, m["name"]))
+            after[m["name"]] = (fname, m)
+        for t in traits:
+            if t["scope"] != SCOPE:
+                err("%s: trait scope %s != %s" % (t["name"], t["scope"], SCOPE))
+            ls = t["lines"]
+            covered = set()
+            for m in t["members"]:
+                covered.update(range(m["start"], m["end"]))
+                if m["kind"] != "def":
+                    err("%s: trait holds a %s (%s); only defs allowed" % (t["name"], m["kind"], m["name"]))
+                if m["name"] in after:
+                    err("%s: member %s appears twice (also %s)" % (t["name"], m["name"], after[m["name"]][0]))
+                after[m["name"]] = (t["name"] + ".scala", m)
+            if ls[0] != base[0]:
+                err("%s: package line differs" % t["name"])
+            for i, l in enumerate(ls):
+                if i in covered or l.strip() == "" or i == t["hdr"] or i == len(ls) - 1 or i == 0:
+                    continue
+                if l.startswith("import "):
+                    if not import_ok(l, base_imps):
+                        err("%s: import is not a base import or a selector subset: %s" % (t["name"], l))
+                    continue
+                err("%s: unexpected non-member line %d: %s" % (t["name"], i + 1, l.strip()[:80]))
+            pruned_counts[t["name"] + ".scala"] = check_pruned(t["name"], ls, base_imps)
+            for b in base_imps:
+                if b.endswith("._") and b not in ls:
+                    err("%s: wildcard/implicit-bearing import removed: %s" % (t["name"], b))
+            code = strip_comments("\n".join(ls))
+            if re.search(r"\bimplicit\s+(val|def|lazy|object|class)\b", code):
+                err("%s: declares an implicit definition" % t["name"])
+            if "getLogger" in code or "LoggerFactory" in code and "import" not in code:
+                err("%s: creates a logger" % t["name"])
+            all_after_files[t["name"] + ".scala"] = ls
+        all_after_files[fname] = orig
+        # every base member exactly once; identical or widened
+        for n, bm in bmem.items():
+            if bm["kind"] == "import":
+                continue
+            if n not in after:
+                err("%s: base member %s missing after" % (name, n))
+                continue
+            lab, am = after[n]
+            if am["kind"] != bm["kind"]:
+                err("%s.%s: kind changed" % (name, n))
+            if am["text"] == bm["text"]:
+                continue
+            if len(am["text"]) != len(bm["text"]):
+                err("%s.%s: body differs (%d vs %d lines)" % (name, n, len(bm["text"]), len(am["text"])))
+                continue
+            diffs = [(i, a, b) for i, (a, b) in enumerate(zip(bm["text"], am["text"])) if a != b]
+            ok = len(diffs) == 1 and diffs[0][1] == bm["decl"] and re.sub(r"^  private (?!\[)", "  private[%s] " % SCOPE, bm["decl"], count=1) == diffs[0][2]
+            if not ok:
+                err("%s.%s: body differs beyond a private -> private[%s] widening: %s" % (name, n, SCOPE, diffs[:2]))
+            else:
+                widened_report.append((name, n, lab, bm["decl"].strip()[:60], diffs[0][2].strip()[:60]))
+        for n in after:
+            if n not in bmem:
+                err("%s: extra member %s after" % (name, n))
+        # widening iff cross-file reference (recomputed)
+        texts = collections.defaultdict(str)
+        for n, (lab, m) in after.items():
+            texts[lab] += "\n" + strip_comments("\n".join(m["text"]))
+        texts[fname] += "\n" + strip_comments("\n".join(orig[op["owner_end"] + 1:]))
+        wnames = {r[1] for r in widened_report if r[0] == name}
+        for n, bm in bmem.items():
+            if n not in after:
+                continue
+            lab = after[n][0]
+            plain = re.match(r"^  private (?!\[)", bm["decl"]) is not None
+            if not plain:
+                if n in wnames:
+                    err("%s.%s: widened but not a plain private member" % (name, n))
+                continue
+            refs = [l for l, t in texts.items() if l != lab and mentions(t, n)]
+            if bool(refs) != (n in wnames):
+                err("%s.%s: widened=%s but cross-file refs=%s" % (name, n, n in wnames, refs))
+        # ctor params
+        trait_texts = "\n".join(t for l, t in texts.items() if l != fname)
+        bh_params = re.findall(r"(?:\(|,)\s*(?:implicit\s+)?(?:@\S+\s+)?(\w+)\s*:", " ".join(base[bp["owner_start"]: bp["header_end"] + 1]))
+        ohj = " ".join(oh_lines)
+        for p in bh_params:
+            wid = re.search(r"private\[%s\] val %s\s*:" % (SCOPE, p), ohj) is not None
+            used = mentions(trait_texts, p)
+            implicit_p = re.search(r"\(implicit.*\b%s\s*:" % p, " ".join(base[bp["owner_start"]: bp["header_end"] + 1])) is not None
+            if implicit_p:
+                implicit_use = (p == "ec") or (p == "system" and mentions(trait_texts, "fetchUrl"))
+                if wid != (used or implicit_use) and not (wid is False and not used and not implicit_use):
+                    err("%s: implicit ctor param %s widened=%s used=%s implicit-use=%s" % (name, p, wid, used, implicit_use))
+            elif wid != used:
+                err("%s: ctor param %s widened=%s but read-by-traits=%s" % (name, p, wid, used))
+            if wid:
+                widened_report.append((name, "(ctor) " + p, fname, "ctor param " + p, "private[sources] val " + p))
+        # D5.2 per member tokens + literals
+        for n, bm in bmem.items():
+            if n not in after:
+                continue
+            bt_ = strip_comments("\n".join(bm["text"]))
+            at_ = strip_comments("\n".join(after[n][1]["text"]))
+            for tok in TOKENS:
+                cb, ca = bt_.count(tok), at_.count(tok)
+                totals["base"][tok] += cb
+                totals["after"][tok] += ca
+                if cb != ca:
+                    err("%s.%s: token %s count %d -> %d" % (name, n, tok, cb, ca))
+            if collections.Counter(literals(bt_)) != collections.Counter(literals(at_)):
+                err("%s.%s: string-literal multiset differs" % (name, n))
+        lit_base.update(literals("\n".join(base)))
+        for f in [fname] + [t["name"] + ".scala" for t in traits] + list(tops):
+            lit_after.update(literals("\n".join(all_after_files[f])))
+        # whole-file logger count: exactly one getLogger in the owner, none elsewhere
+        report.append("%s: getLogger calls base %d, owner after %d, traits %d" % (
+            name, "\n".join(strip_comments("\n".join(base)) for _ in [0]).count("getLogger"),
+            strip_comments("\n".join(orig)).count("getLogger"),
+            sum(strip_comments("\n".join(t["lines"])).count("getLogger") for t in traits)))
+        # line counts
+        for f in [fname] + [t["name"] + ".scala" for t in traits] + list(tops):
+            c = len(all_after_files[f])
+            report.append("  %5d %s%s" % (c, f, "   <-- OVER 400" if c > 400 else ""))
+            if c > 400:
+                err("%s has %d lines" % (f, c))
+    print("D5.1 member-verbatim:")
+    print("  widened (private -> private[%s]):" % SCOPE)
+    for r in widened_report:
+        print("    %-20s %-34s in %-30s | %s -> %s" % r)
+    print("  getLogger counts and line counts (limit ~400):")
+    for r in report:
+        print("    " + r)
+    print("  pruned named import selectors per file (each has zero whole-word occurrences in the file's non-import text):")
+    for k, v in pruned_counts.items():
+        print("    %4d %s" % (v, k))
+    print("D5.2 text invariants:")
+    print("  string literals: base %d, after %d, multisets equal=%s" % (sum(lit_base.values()), sum(lit_after.values()), lit_base == lit_after))
+    if lit_base != lit_after:
+        err("whole-set string-literal multiset differs: -%s +%s" % (list((lit_base - lit_after).items())[:3], list((lit_after - lit_base).items())[:3]))
+    for tok in TOKENS:
+        print("  member-level %-20s base %4d  after %4d" % (tok, totals["base"][tok], totals["after"][tok]))
+    if errors:
+        print("FINDINGS (%d):" % len(errors))
+        for e in errors:
+            print("  - " + e)
+        return 1
+    print("RESULT: clean (no findings)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))
+
+=================================== bytecode_compare.py ===================================
+"""HEL-1985 D5.3: javap signature comparison (a) and per-group bytecode reference multiset comparison (b), base vs after.
+
+usage: bytecode_compare.py <base classes dir> <after classes dir> <out signatures file> <out refs file>
+Group = one original class/object with its companion, nested/anonymous classes and every trait split from it (all class
+files whose name is the owner or trait name, optionally followed by `$...`). Owners in the group are normalised to SELF.
+Reference key for SELF members is the member NAME only (invoke opcode, owner class and descriptor ignored, so a base
+`getfield SELF.x` equals an after `invokevirtual/invokeinterface SELF.x()`). Dropped as plumbing: trait forwarders and
+static `name$` accessors, `$init$`, `$deserializeLambda$` bodies, `$anonfun$` self-calls. Digits of `$anonfun$name$N` are dropped.
+"""
+import collections
+import os
+import re
+import subprocess
+import sys
+
+PKG = "com/helio/services/sources/"
+GROUPS = {
+    "ContentSourceSupport": (["ContentSourceSupport"], ["ContentSourceSupport", "ContentSourceEgressOps"]),
+    "SourceService": (["SourceService"], ["SourceService", "SourceInferTestOps", "SourceRefreshPreviewOps"]),
+    "DataSourceService": (["DataSourceService"], ["DataSourceService", "DataSourceCsvTextCreateOps", "DataSourceBinaryCreateOps",
+                                                  "DataSourceDeleteOps", "DataSourceRefreshOps", "DataSourceRowWriteOps",
+                                                  "DataSourceRowReadOps", "DataSourcePreviewOps"]),
+    "EgressCheck": (["EgressCheck"], ["EgressCheck"]),
+    "RowWriteRow": (["RowWriteRow"], ["RowWriteRow"]),
+    "RowWriteResult": (["RowWriteResult"], ["RowWriteResult"]),
+    "RowListResult": (["RowListResult"], ["RowListResult"]),
+    "RowMutationResult": (["RowMutationResult"], ["RowMutationResult"]),
+}
+REF = re.compile(r"//\s*(Method|InterfaceMethod|Field|class|String|InvokeDynamic|long|double|float|int)\s+(.*)$")
+METHOD_HDR = re.compile(r"^  [^\s].*\(.*\)[^;]*;$")
+
+
+def group_files(cdir, names):
+    d = os.path.join(cdir, PKG)
+    out = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".class"):
+            continue
+        stem = f[:-6]
+        for n in names:
+            if stem == n or stem.startswith(n + "$"):
+                out.append(os.path.join(d, f))
+                break
+    return out
+
+
+def javap(args, path):
+    return subprocess.run(["javap"] + args + [path], capture_output=True, text=True, check=True).stdout
+
+
+def refs(cdir, names):
+    files = group_files(cdir, names)
+    selfre = re.compile(r"com/helio/services/sources/(?:%s)(?:\$[A-Za-z0-9_$]*)?(?![A-Za-z0-9_])" % "|".join(re.escape(n) for n in names))
+    c = collections.Counter()
+    for f in files:
+        skip = False
+        cur = ""
+        for line in javap(["-c", "-p"], f).split("\n"):
+            if METHOD_HDR.match(line):
+                m = re.search(r"([\w$<>]+)\(", line)
+                cur = m.group(1) if m else ""
+                skip = cur in ("$deserializeLambda$", "$init$") or cur.endswith("$")
+                continue
+            if skip:
+                continue
+            m = REF.search(line)
+            if not m:
+                continue
+            kind, sym = m.group(1), m.group(2).strip()
+            sym = selfre.sub("SELF", sym)
+            if kind in ("Method", "InterfaceMethod", "Field"):
+                owner_name = sym.split(":")[0]
+                if "." in owner_name:
+                    owner, name = owner_name.rsplit(".", 1)
+                else:
+                    owner, name = "SELF", owner_name
+                if owner == "SELF":
+                    name = re.sub(r"^com\$helio\$services\$sources\$[A-Za-z0-9_]+\$\$", "", name)
+                    name = re.sub(r"\$\d+$", "$N", name)
+                    if name.endswith("$") or name.startswith("$anonfun$") or name == "$init$" or name == "<init>":
+                        continue
+                    c[("SELF", name)] += 1
+                    continue
+                kind = "M" if kind != "Field" else "F"
+                sym = owner + "." + re.sub(r"\$anonfun\$([A-Za-z0-9_]+?)\$\d+", r"$anonfun$\1$N", name) + sym[len(owner_name):]
+            elif kind == "InvokeDynamic":
+                if sym.startswith("#") and "lambdaDeserialize" in sym:
+                    continue
+                sym = re.sub(r"^#\d+:", "", sym)
+                sym = re.sub(r"\$anonfun\$([A-Za-z0-9_]+?)\$\d+", r"$anonfun$\1$N", sym)
+            elif kind == "class":
+                op = re.search(r":\s+(\w+)\s", line)
+                kind = "class:" + (op.group(1) if op else "?")
+            sym = re.sub(r"\$anonfun\$([A-Za-z0-9_]+?)\$\d+", r"$anonfun$\1$N", sym)
+            c[(kind, sym)] += 1
+    return c, files
+
+
+def sigs(cdir, names):
+    """name, params, ret for every non-synthetic method in the group's class files (access ignored, reported separately)."""
+    out = {}
+    for f in group_files(cdir, names):
+        stem = os.path.basename(f)[:-6]
+        for l in javap(["-p"], f).split("\n"):
+            if "(" not in l or l.lstrip().startswith(("public class", "public final class", "public interface", "public abstract")):
+                continue
+            if re.search(r"\$anonfun\$|\$deserializeLambda\$|\$init\$|lambda\$|\$adapted", l):
+                continue
+            m = re.match(r"^\s*((?:public|private|protected)\s+)?((?:static |final |abstract |default |synchronized )*)(.+?)\s+([\w$<>]+)\((.*)\);\s*$", l)
+            if not m:
+                m2 = re.match(r"^\s*((?:public|private|protected)\s+)?([\w.$]+)\((.*)\);\s*$", l)
+                if m2:
+                    out[(stem, "<init>", m2.group(3), "")] = (m2.group(1) or "package-").strip()
+                continue
+            acc, mods, ret, name, params = m.groups()
+            name = re.sub(r"^com\$helio\$services\$sources\$[A-Za-z0-9_]+\$\$", "", name)
+            if " static " in " " + mods and name.endswith("$"):
+                continue
+            out[(stem, name, params, ret)] = ((acc or "package").strip(), mods.strip())
+    return out
+
+
+def main(bdir, adir, out_sig, out_refs):
+    lines_sig, lines_ref = [], []
+    bad = 0
+    for g, (bn, an) in GROUPS.items():
+        bs, as_ = sigs(bdir, bn), sigs(adir, an)
+        bkeys = {(k[1], k[2], k[3]): (k, v) for k, v in bs.items()}
+        akeys = {(k[1], k[2], k[3]): (k, v) for k, v in as_.items()}
+        lines_sig.append("== %s (base methods %d, after methods incl. traits %d)" % (g, len(bkeys), len(akeys)))
+        missing = [k for k in bkeys if k not in akeys]
+        for k in missing:
+            lines_sig.append("  MISSING after: %s(%s) -> %s" % k)
+            bad += 1
+        acc = [(k, bkeys[k][1], akeys[k][1], akeys[k][0][0]) for k in bkeys if k in akeys and bkeys[k][1] != akeys[k][1]]
+        added = [k for k in akeys if k not in bkeys]
+        for k, b, a, where in acc:
+            lines_sig.append("  access/modifier %s -> %s (now in %s): %s(%s)" % (b, a, where, k[0], k[1]))
+        for k in added:
+            lines_sig.append("  added in %s: %s(%s) -> %s [%s]" % (akeys[k][0][0], k[0], k[1], k[2], akeys[k][1]))
+        bf, af = group_files(bdir, bn), group_files(adir, an)
+        bc, bfiles = refs(bdir, bn)
+        ac, afiles = refs(adir, an)
+        missing_r, extra_r = bc - ac, ac - bc
+        lines_ref.append("== %s: base class files=%d after class files=%d base refs=%d after refs=%d missing=%d extra=%d" % (
+            g, len(bfiles), len(afiles), sum(bc.values()), sum(ac.values()), sum(missing_r.values()), sum(extra_r.values())))
+        for k, v in sorted(missing_r.items()):
+            lines_ref.append("   - %dx %s" % (v, k))
+        for k, v in sorted(extra_r.items()):
+            lines_ref.append("   + %dx %s" % (v, k))
+        # expected, explained additions (design D2/D1): accessor of a widened ctor param (once each), self-type checkcasts,
+        # and a default-argument lambda that now captures the trait `this` (paired with the same number of non-capturing ones)
+        ACC = {"dataSourceRepo", "connector", "ec", "fileSystem", "isBlocked", "resolveHost", "system"}
+        unexplained = []
+        miss2, ext2 = dict(missing_r), dict(extra_r)
+        for k in list(ext2):
+            v = ext2[k]
+            if k == ("class:checkcast", "SELF"):
+                lines_ref.append("   (explained) %dx %s: self-type casts the trait bodies need to call self members" % (v, k)); del ext2[k]
+            elif k[0] == "SELF" and k[1] in ACC and v <= 1:
+                lines_ref.append("   (explained) %dx %s: accessor of a widened constructor parameter" % (v, k)); del ext2[k]
+            elif k[0] == "InvokeDynamic" and k[1].startswith("apply:(LSELF;)"):
+                twin = ("InvokeDynamic", "apply:()" + k[1][len("apply:(LSELF;)"):])
+                if miss2.get(twin) == v:
+                    lines_ref.append("   (explained) %dx %s replaces %dx %s: default-argument lambda now captures the trait this" % (v, k, v, twin)); del ext2[k]; del miss2[twin]
+        unexplained = [("-", k, v) for k, v in miss2.items()] + [("+", k, v) for k, v in ext2.items()]
+        for sgn, k, v in unexplained:
+            lines_ref.append("   UNEXPLAINED %s %dx %s" % (sgn, v, k))
+        lines_ref.append("   unexplained differences in group: %d" % len(unexplained))
+        bad += len(unexplained)
+    lines_sig.append("RESULT signatures: %s" % ("every base method present in the after group (see access and added lines)" if not any("MISSING" in l for l in lines_sig) else "MISSING methods"))
+    lines_ref.append("TOTAL UNEXPLAINED: %d" % sum(int(l.split(":")[1]) for l in lines_ref if l.startswith("   unexplained differences")))
+    lines_ref.append("TOTAL DIFF REFS (raw, before explanation): %d" % sum(int(re.search(r"missing=(\d+) extra=(\d+)", l).group(1)) + int(re.search(r"missing=(\d+) extra=(\d+)", l).group(2)) for l in lines_ref if l.startswith("==")))
+    open(out_sig, "w").write("\n".join(lines_sig) + "\n")
+    open(out_refs, "w").write("\n".join(lines_ref) + "\n")
+    print(lines_sig[-1])
+    print(lines_ref[-1])
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:5]))
+
+=================================== classdiff.py ===================================
+import hashlib, os, sys, re
+b, a = sys.argv[1], sys.argv[2]
+G = re.compile(r"^(ContentSourceSupport|SourceService|DataSourceService|EgressCheck|RowWriteRow|RowWriteResult|RowListResult|RowMutationResult|ContentSourceEgressOps|SourceInferTestOps|SourceRefreshPreviewOps|DataSource(CsvTextCreate|BinaryCreate|Delete|Refresh|RowWrite|RowRead|Preview)Ops)(\$.*)?\.class$")
+def walk(r):
+    d = {}
+    for dp, _, fs in os.walk(r):
+        for f in fs:
+            if f.endswith(".class"):
+                p = os.path.join(dp, f)
+                d[os.path.relpath(p, r)] = p
+    return d
+bd, ad = walk(b), walk(a)
+def h(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
+only_b = sorted(k for k in bd if k not in ad)
+only_a = sorted(k for k in ad if k not in bd)
+diff = []
+same = 0
+grp = 0
+for k in bd:
+    if k in ad:
+        if G.match(os.path.basename(k)) and "services/sources/" in k:
+            grp += 1
+            continue
+        if h(bd[k]) == h(ad[k]): same += 1
+        else: diff.append(k)
+print("classes base %d after %d; group classes excluded %d; byte-identical outside group %d; differing outside group %d" % (len(bd), len(ad), grp, same, len(diff)))
+print("only in base (not group): %s" % [k for k in only_b if not G.match(os.path.basename(k))])
+print("only in after (not group): %s" % [k for k in only_a if not G.match(os.path.basename(k))])
+print("only in after (group trait classes): %d" % len([k for k in only_a if G.match(os.path.basename(k))]))
+print("differing outside group:"); [print("  " + k) for k in diff[:50]]
+
+=================================== run_shard.sh ===================================
+#!/bin/bash
+# usage: run_shard.sh <worktree> <label> <shard index> <shard count>
+# Runs one exact-partition shard of `sbt testFull` against the lane DB, saves the log and the JUnit XML under scratch.
+WT=$1; LABEL=$2; IDX=$3; CNT=$4
+S=/home/matt/Development/helio/.concertino/scratch/HEL-1985
+export DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1985
+export DB_USER=$USER
+export HELIO_TEST_SHARD_INDEX=$IDX HELIO_TEST_SHARD_COUNT=$CNT
+OUT=$S/runs/$LABEL-s$IDX
+mkdir -p $OUT
+cd $WT/backend || exit 1
+# move any previous reports aside so only this shard's XML is read
+REP=target/out/jvm/scala-2.13.15/helio-backend/test-reports; [ -d "$REP" ] || REP=
+if [ -n "$REP" ]; then rm -rf "$REP.prev" && mv "$REP" "$REP.prev"; fi
+START=$(date +%s)
+nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false testFull > $OUT/log.txt 2>&1
+RC=$?
+END=$(date +%s)
+REP=target/out/jvm/scala-2.13.15/helio-backend/test-reports; [ -d "$REP" ] || REP=
+if [ -n "$REP" ]; then rm -rf $OUT/xml && mkdir -p $OUT/xml && cp "$REP"/*.xml $OUT/xml/ 2>/dev/null; fi
+echo "shard $IDX $LABEL: exit=$RC seconds=$((END-START)) reportdir=$REP xml=$(ls $OUT/xml 2>/dev/null | wc -l)"
+grep -E "^\[info\] (Suites: completed|Tests: succeeded|All tests passed|\*\*\* )" $OUT/log.txt | tail -4
+
+=================================== summarize.py ===================================
+Reads runs/<label>-s<N>/{xml,log.txt}: per testcase "suite :: name :: outcome" (passed/failed/skipped from the JUnit XML), the sorted name and outcome lists, per-shard
+ScalaTest totals from the log ("Suites: completed N, aborted M", "Tests: succeeded ..."), and every log line containing CANCELED. Prints the totals and the sha256 of each sorted list.
+(About 50 lines of xml.etree parsing and sorting; the digests it printed are recorded in tests-before.txt and tests-after.txt.)
+
+=================================== red_runs.sh ===================================
+See checker-red-runs.txt for the mutations and their output: five mutations (message literal changed by one character; a val added to a trait; an implicit val ec2 added to a trait;
+the spray.json._ wildcard import removed from a trait file; `.map(_ => ())` of a moved method changed to run on `(system.executionContext)`), each applied with `sed -i` to a trial split
+written by gen_split.py into a detached worktree at 1c0faea99, followed by `check_split.py <trial>`; the fifth also runs `sbt compile` in the trial and `bytecode_compare.py` against the
+compiled base tree. The trial worktree was removed with `git worktree remove` afterwards.

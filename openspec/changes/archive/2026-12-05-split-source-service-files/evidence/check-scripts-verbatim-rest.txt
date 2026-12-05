@@ -1,0 +1,95 @@
+HEL-1985 cycle 2: the two scripts that check-scripts.txt only summarised, committed verbatim.
+
+=================================== summarize.py ===================================
+"""usage: summarize.py <label> -> writes runs/<label>-summary/{names,outcomes,canceled,shards}.txt and prints totals.
+Reads runs/<label>-s<N>/{xml,log.txt}. Outcome from the JUnit XML (passed/failed/skipped) plus the ScalaTest CANCELED marker lines."""
+import glob
+import hashlib
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+S = "/home/matt/Development/helio/.concertino/scratch/HEL-1985/runs"
+label = sys.argv[1]
+out = os.path.join(S, label + "-summary")
+os.makedirs(out, exist_ok=True)
+names, outcomes, shards, canceled = [], [], [], []
+tot_suites = tot_tests = 0
+for d in sorted(glob.glob(os.path.join(S, label + "-s[0-9]*")), key=lambda p: int(p.rsplit("-s", 1)[1])):
+    idx = d.rsplit("-s", 1)[1]
+    n_suites = n_tests = 0
+    for f in sorted(glob.glob(os.path.join(d, "xml", "*.xml"))):
+        r = ET.parse(f).getroot()
+        suite = r.get("name")
+        n_suites += 1
+        for tc in r.iter("testcase"):
+            outc = "passed"
+            if tc.find("failure") is not None or tc.find("error") is not None:
+                outc = "failed"
+            elif tc.find("skipped") is not None:
+                outc = "skipped"
+            nm = tc.get("name")
+            names.append("%s :: %s" % (suite, nm))
+            outcomes.append("%s :: %s :: %s" % (suite, nm, outc))
+            n_tests += 1
+    log = open(os.path.join(d, "log.txt"), errors="replace").read()
+    for l in log.split("\n"):
+        if "CANCELED" in l:
+            canceled.append("s%s: %s" % (idx, re.sub(r"\x1b\[[0-9;]*m", "", l).strip()))
+    m = re.findall(r"Suites: completed (\d+), aborted (\d+)", log)
+    t = re.findall(r"Tests: succeeded (\d+), failed (\d+), canceled (\d+), ignored (\d+), pending (\d+)", log)
+    shards.append("shard %s: xml suites=%d testcases=%d | scalatest %s %s" % (idx, n_suites, n_tests, m[-1] if m else "?", t[-1] if t else "?"))
+    tot_suites += n_suites
+    tot_tests += n_tests
+names.sort()
+outcomes.sort()
+canceled.sort()
+open(os.path.join(out, "names.txt"), "w").write("\n".join(names) + "\n")
+open(os.path.join(out, "outcomes.txt"), "w").write("\n".join(outcomes) + "\n")
+open(os.path.join(out, "canceled.txt"), "w").write("\n".join(canceled) + "\n")
+open(os.path.join(out, "shards.txt"), "w").write("\n".join(shards) + "\ntotal xml suites=%d testcases=%d\n" % (tot_suites, tot_tests))
+print("\n".join(shards))
+print("TOTAL xml suites=%d testcases=%d; failed=%d skipped=%d; canceled marker lines=%d" % (
+    tot_suites, tot_tests, sum(1 for o in outcomes if o.endswith(":: failed")), sum(1 for o in outcomes if o.endswith(":: skipped")), len(canceled)))
+print("names sha256 %s" % hashlib.sha256("\n".join(names).encode()).hexdigest())
+print("outcomes sha256 %s" % hashlib.sha256("\n".join(outcomes).encode()).hexdigest())
+
+=================================== red_runs.sh ===================================
+#!/bin/bash
+# HEL-1985 D5.4: mutate a trial split in a detached worktree and show each checker goes red. Output to stdout.
+S=/home/matt/Development/helio/.concertino/scratch/HEL-1985
+LANE=/home/matt/Development/helio/.claude/worktrees/task/split-source-service-files/HEL-1985
+M=$S/mut-wt
+D=$M/backend/src/main/scala/com/helio/services/sources
+regen() { python3 -I $S/gen_split.py $M $S/report-mut >/dev/null; }
+chk() { python3 -I $S/check_split.py $M 2>&1 | sed -n '/FINDINGS/,$p' | cut -c1-230 | head -${1:-8}; echo "rc=${PIPESTATUS[0]}"; }
+
+regen
+echo "### GREEN control: unmutated trial split (check_split.py)"
+python3 -I $S/check_split.py $M 2>&1 | tail -1
+
+echo; echo "### RED 1: one character of a message literal changed in a moved member (DataSourceDeleteOps: \"Data source not found\" -> \"Data source not foun\")"
+regen; sed -i '0,/"Data source not found"/s//"Data source not foun"/' $D/DataSourceDeleteOps.scala; chk
+
+echo; echo "### RED 2: a val moved into a trait (log in DataSourceDeleteOps)"
+regen; sed -i 's/^private\[sources\] trait DataSourceDeleteOps { self: DataSourceService =>$/&\n  private[sources] val extraVal = 1/' $D/DataSourceDeleteOps.scala; chk
+
+echo; echo "### RED 3: an extra implicit val ec in a trait (DataSourceDeleteOps)"
+regen; sed -i 's/^private\[sources\] trait DataSourceDeleteOps { self: DataSourceService =>$/&\n  implicit val ec2: scala.concurrent.ExecutionContext = scala.concurrent.ExecutionContext.global/' $D/DataSourceDeleteOps.scala; chk
+
+echo; echo "### RED 4: a pruned implicit-bearing wildcard import (spray.json._ removed from DataSourceRefreshOps)"
+regen; sed -i '/^import spray.json._$/d' $D/DataSourceRefreshOps.scala; chk
+
+echo; echo "### RED 5: a moved method's Future.map run on a different ExecutionContext (DataSourceDeleteOps deleteBackingObject: .map(_ => ()) -> .map(_ => ())(system.executionContext))"
+echo "(text checker result, then the bytecode check after compiling the mutated tree)"
+regen; sed -i 's/deleteStoredObject(p, "DataSourceService.delete").map(_ => ()))/deleteStoredObject(p, "DataSourceService.delete").map(_ => ())(system.executionContext))/' $D/DataSourceDeleteOps.scala
+grep -c "system.executionContext" $D/DataSourceDeleteOps.scala
+chk 3
+(cd $M/backend && nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false compile 2>&1 | tail -3)
+python3 -I $S/bytecode_compare.py $S/base-wt/backend/target/out/jvm/scala-2.13.15/helio-backend/classes $M/backend/target/out/jvm/scala-2.13.15/helio-backend/classes $S/sig-mut.txt $S/refs-mut.txt; echo "bytecode_compare rc=$?"
+echo "--- bytecode_compare.py on the mutated tree (rc above), unexplained differences:"
+grep -E "UNEXPLAINED|TOTAL UNEXPLAINED" $S/refs-mut.txt | cut -c1-220
+
+regen
+echo; echo "### GREEN control again after restoring: "; python3 -I $S/check_split.py $M 2>&1 | tail -1

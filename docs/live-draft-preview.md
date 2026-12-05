@@ -48,13 +48,13 @@ database path is cold (section 6), plus ~6-9 ms of evaluation for 500 rows, plus
   `PipelineRunPreview.scala:255`), re-read the source every call (`backend.execute`, `:280`), and return **10 rows**
   plus the total and per-step counts (`:293`, `:297`). A closure with an enabled AI step runs a real model call charged
   to the pipeline owner and needs owner/editor access (`:263-267`).
-- **Source row caps.** A `dataset` source is capped at 500 rows (`DataSourceService.scala:74,1427`), a CSV at
+- **Source row caps.** A `dataset` source is capped at 500 rows (`DataSourceService.scala:77,300`, `staticMaxRows` and `DatasetMaxRows`), a CSV at
   `CSV_MAX_ROWS` = 50,000 (`CsvLimits.scala:18`), and a `rest_api`/`sql` read at the head `MaxRunRows` = 1,000
   (`InProcessPipelineEngine.scala`, `EngineSourceLoadOps.scala:17,23`). So a run over a REST/SQL source never sees more than its first 1,000
   rows: a 1,000-row head sample is the run's own input, if the source has not changed. The existing source-level
-  previews return less: `SourceService.previewRest/previewSql` take 10 rows (`SourceService.scala:423,461`) and
+  previews return less: `SourceService.previewRest/previewSql` take 10 rows (`SourceRefreshPreviewOps.scala:80,93`, mixed into `SourceService`) and
   `GET /api/data-sources/:id/preview` is clamped to 500 and supports only csv/dataset
-  (`DataSourceService.scala:1349-1358`). No endpoint returns a 1,000-row REST/SQL sample today.
+  (`DataSourcePreviewOps.scala:14-26`, `preview`, mixed into `DataSourceService`). No endpoint returns a 1,000-row REST/SQL sample today.
 - **Rate limits.** The preview routes sit under the general `/api` limiter only (`ApiRoutes.scala:799`, 120 requests per
   60 s per principal, per instance: `RateLimitConfig.scala:11-12`). The HEL-505 limiters are different: the tighter
   source-fetch limiter (`ApiRoutes.scala:312-317`, default 30) is mounted inside `SourcePreviewRoutes` and

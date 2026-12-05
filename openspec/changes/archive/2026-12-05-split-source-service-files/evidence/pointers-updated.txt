@@ -1,0 +1,15 @@
+HEL-1985 task 2.5 / design D6: pointers that would have named the wrong file after the split, and what was done.
+
+UPDATED
+  docs/live-draft-preview.md:51  `DataSourceService.scala:74,1427`   -> `DataSourceService.scala:77,300`, `staticMaxRows` and `DatasetMaxRows` (both stay in DataSourceService.scala)
+  docs/live-draft-preview.md:55  `SourceService.scala:423,461`       -> `SourceRefreshPreviewOps.scala:80,93`, mixed into `SourceService` (previewSql / previewRest)
+  docs/live-draft-preview.md:57  `DataSourceService.scala:1349-1358` -> `DataSourcePreviewOps.scala:14-26`, `preview` (the 500 clamp and the csv/dataset-only dispatch), mixed into `DataSourceService` (corrected in cycle 2: cycle 1 named previewStatic)
+  backend/src/main/scala/com/helio/services/sources/README.md: one paragraph naming the mixin-trait layout (the "Holds:" list is unchanged; no script reads it)
+
+LEFT UNTOUCHED (hit list in hit-list-path-bound-guards.txt)
+  backend/src/test/.../SourceServiceBareUrlQueryParamsSpec.scala:33 `SourceService.scala:113` (historic test comment; test files are never edited)
+  frontend/src/features/sources/state/datasetRowsThunks.ts:33,48 `DataSourceService.scala`'s patchRow/deleteRow: the members now live in DataSourceRowWriteOps.scala but are
+    members of DataSourceService; the class name stays correct (frontend comment, not edited)
+  docs/superpowers/specs/* historical design docs name the classes only
+  The stale 5b pointers in ConnectorRegistry.scala, SqlConnectorDriver.scala, DataSource.scala and ConnectorRegistrySpec.scala (naming DataSourceProtocol.scala) are
+  NOT fixed here, per the ticket; mentioned for the PR body.

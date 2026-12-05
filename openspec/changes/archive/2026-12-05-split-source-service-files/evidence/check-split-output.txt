@@ -1,0 +1,73 @@
+HEL-1985 task 3.1: output of `python3 -I check_split.py <lane worktree>` (D5.1 member-verbatim, D5.2 text invariants) on the committed split.
+The widened-members table is condensed to owner, member, file (the declaration text is `private ...` -> `private[sources] ...` for each; full lines were printed
+by the tool); everything else is verbatim tool output. Exit code 0.
+
+D5.1 member-verbatim:
+  widened (private -> private[sources]):  [identical to modifier-changes.txt; 29 entries]
+    ContentSourceSupport log, hostCharsetPattern (in ContentSourceSupport.scala)
+    SourceService audit (SourceService.scala), toInferredSchema (SourceRefreshPreviewOps.scala), (ctor) dataSourceRepo, connector, ec
+    DataSourceService log, staticMaxRows, connectorCleanup, audit, compensatingFileCreate, deleteStoredObject, triggerAutoRunFireAndForget,
+      triggerAutoRunAwaited, textMaxBytes, pdfMaxBytes, imageMaxBytes (DataSourceService.scala); csvUrlErrorToServiceError (DataSourceCsvTextCreateOps.scala);
+      pdfFields (DataSourceBinaryCreateOps.scala); parseInstant (DataSourceRowReadOps.scala); (ctor) dataSourceRepo, fileSystem, resolveHost, isBlocked, ec, system
+  getLogger counts and line counts (limit ~400):
+    ContentSourceSupport: getLogger calls base 1, owner after 1, traits 0
+        288 ContentSourceSupport.scala
+        146 ContentSourceEgressOps.scala
+         15 EgressCheck.scala
+    SourceService: getLogger calls base 1, owner after 1, traits 0
+        324 SourceService.scala
+         85 SourceInferTestOps.scala
+        124 SourceRefreshPreviewOps.scala
+    DataSourceService: getLogger calls base 1, owner after 1, traits 0
+        307 DataSourceService.scala
+        193 DataSourceBinaryCreateOps.scala
+        236 DataSourceCsvTextCreateOps.scala
+        128 DataSourceDeleteOps.scala
+         85 DataSourcePreviewOps.scala
+        302 DataSourceRefreshOps.scala
+        154 DataSourceRowReadOps.scala
+        187 DataSourceRowWriteOps.scala
+         57 DataSourceRowResults.scala
+  pruned named import selectors per file (each has zero whole-word occurrences in the file's non-import text):
+      18 EgressCheck.scala
+       1 ContentSourceSupport.scala
+      14 ContentSourceEgressOps.scala
+      10 SourceService.scala
+      21 SourceInferTestOps.scala
+      18 SourceRefreshPreviewOps.scala
+      45 DataSourceRowResults.scala
+      23 DataSourceService.scala
+      43 DataSourceBinaryCreateOps.scala
+      41 DataSourceCsvTextCreateOps.scala
+      42 DataSourceDeleteOps.scala
+      43 DataSourcePreviewOps.scala
+      40 DataSourceRefreshOps.scala
+      36 DataSourceRowReadOps.scala
+      40 DataSourceRowWriteOps.scala
+D5.2 text invariants:
+  string literals: base 248, after 248, multisets equal=True
+  member-level Future(              base    0  after    0
+  member-level Future {             base    0  after    0
+  member-level Future.successful    base  141  after  141
+  member-level Future.unit          base   10  after   10
+  member-level Future.failed        base    1  after    1
+  member-level .recover             base   11  after   11
+  member-level .map(                base   54  after   54
+  member-level .flatMap(            base   21  after   21
+  member-level .transform           base    6  after    6
+  member-level .foreach(            base    1  after    1
+  member-level blocking             base    0  after    0
+  member-level Await                base    5  after    5
+  member-level implicit             base   10  after   10
+  member-level getLogger            base    3  after    3
+  member-level log.                 base    8  after    8
+  member-level sys.env              base    3  after    3
+  member-level system               base    8  after    8
+  member-level executionContext     base    2  after    2
+  member-level Materializer         base    2  after    2
+RESULT: clean (no findings)
+
+(The checker also enforces, with no finding: every base member appears exactly once after; trait files hold only defs, no implicit definition, no logger;
+non-member lines of a new file are only package, imports (base lines or selector subsets, wildcards kept except the two recorded in modifier-changes.txt),
+the trait header and braces; each moved top-level type segment is a contiguous byte-identical block of the base; the companion/tail text is unchanged;
+the class header differs from base only by `private[sources] val` and the extends list, which must equal the trait files found.)

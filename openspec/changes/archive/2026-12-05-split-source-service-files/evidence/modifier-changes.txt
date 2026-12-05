@@ -1,0 +1,61 @@
+HEL-1985 modifier changes (design D2 / constraint C3), and every import selector pruned (design D1).
+
+Rule: a plain `private` member, moved or not, becomes `private[sources]` (never public or protected) iff it is referenced (whole-word, comments
+stripped) from a different file than the one it ends up in; a constructor parameter a trait reads becomes `private[sources] val` in place; the
+implicit `ec` always (every trait reaches it implicitly) and `system` for DataSourceService (traits read it and call ContentSourceSupport.fetchUrl,
+which needs the implicit ActorSystem). `mat` is not read by any trait and stays as it was. No other body edit exists; each moved member
+is byte-identical to its base text except the one declaration line of a widened member. Recomputed independently by check_split.py in both
+directions (widened == referenced from another file; check-split-output.txt).
+
+Format: <owner>.<member> | file that holds it | referenced from
+ContentSourceSupport.log | ContentSourceSupport.scala | ContentSourceEgressOps
+ContentSourceSupport.hostCharsetPattern | ContentSourceSupport.scala | ContentSourceEgressOps
+SourceService | (ctor) dataSourceRepo | SourceService.scala | read by SourceInferTestOps, SourceRefreshPreviewOps
+SourceService | (ctor) connector | SourceService.scala | read by SourceInferTestOps, SourceRefreshPreviewOps
+SourceService | (ctor) ec | SourceService.scala | read by SourceInferTestOps, SourceRefreshPreviewOps
+SourceService.audit | SourceService.scala | SourceRefreshPreviewOps
+SourceService.toInferredSchema | SourceRefreshPreviewOps.scala | SourceInferTestOps
+DataSourceService | (ctor) dataSourceRepo | DataSourceService.scala | read by every DataSource*Ops trait
+DataSourceService | (ctor) fileSystem | DataSourceService.scala | read by every DataSource*Ops trait
+DataSourceService | (ctor) resolveHost | DataSourceService.scala | read by every DataSource*Ops trait
+DataSourceService | (ctor) isBlocked | DataSourceService.scala | read by every DataSource*Ops trait
+DataSourceService | (ctor) ec | DataSourceService.scala | read by every DataSource*Ops trait (implicit)
+DataSourceService | (ctor) system | DataSourceService.scala | read by every DataSource*Ops trait (implicit ActorSystem for fetchUrl)
+DataSourceService.log | DataSourceService.scala | DataSourceDeleteOps
+DataSourceService.staticMaxRows | DataSourceService.scala | DataSourceRefreshOps, DataSourceRowWriteOps
+DataSourceService.connectorCleanup | DataSourceService.scala | DataSourceDeleteOps
+DataSourceService.audit | DataSourceService.scala | DataSourceBinaryCreateOps, DataSourceCsvTextCreateOps, DataSourceDeleteOps, DataSourceRefreshOps, DataSourceRowReadOps, DataSourceRowWriteOps
+DataSourceService.compensatingFileCreate | DataSourceService.scala | DataSourceBinaryCreateOps, DataSourceCsvTextCreateOps
+DataSourceService.deleteStoredObject | DataSourceService.scala | DataSourceDeleteOps
+DataSourceService.triggerAutoRunFireAndForget | DataSourceService.scala | DataSourceRowWriteOps
+DataSourceService.triggerAutoRunAwaited | DataSourceService.scala | DataSourceRowWriteOps
+DataSourceService.textMaxBytes | DataSourceService.scala | DataSourceCsvTextCreateOps, DataSourceRefreshOps
+DataSourceService.pdfMaxBytes | DataSourceService.scala | DataSourceBinaryCreateOps, DataSourceRefreshOps
+DataSourceService.imageMaxBytes | DataSourceService.scala | DataSourceBinaryCreateOps, DataSourceRefreshOps
+DataSourceService.csvUrlErrorToServiceError | DataSourceCsvTextCreateOps.scala | DataSourceRefreshOps
+DataSourceService.pdfFields | DataSourceBinaryCreateOps.scala | DataSourceRefreshOps
+DataSourceService.parseInstant | DataSourceRowReadOps.scala | DataSourceRowWriteOps
+
+Companion objects are untouched (no private members exist in either companion, so no companion widening).
+
+Guard edits: none (no path-bound guard needed a target-file list change; RestSourceConstructionSiteSpec still reads SourceService.scala, where createRestWithConfig stays).
+
+Import selectors pruned (design D1 textual rule: a named, non-wildcard selector is dropped from a file only when its simple name has zero whole-word
+occurrences in that file's non-import text; each trait/top-level file starts from the original file's import lines). Wildcard imports are never
+pruned, with the two exceptions below. check_split.py re-verifies the zero-occurrence condition for every pruned selector in every file.
+
+Wildcard imports dropped (data-type-only files; deviation from "wildcards never pruned", recorded and enforced as a closed list in check_split.py):
+  EgressCheck.scala:           scala.concurrent.duration._   (file holds only a sealed trait and four case classes)
+  DataSourceRowResults.scala:  scala.concurrent.duration._, SourceConfigParsing._   (no duration or config parsing in the five result types; spray.json._ and com.helio.domain.model._ are kept)
+
+Pruned selectors in the three ORIGINAL files:
+  ContentSourceSupport.scala (1): scala.util.Failure
+  SourceService.scala (10): com.helio.domain.connectors.ReadOnlySqlGuard; com.helio.domain.connectors.RestPagination; com.helio.domain.engine.JsonFlattener; com.helio.domain.engine.SourceReadLimits; com.helio.api.protocols.sources.InferredFieldResponse; com.helio.api.protocols.sources.InferredSchemaResponse; com.helio.api.protocols.sources.PreviewSourceResponse; com.helio.api.protocols.sources.SqlInferRequest; com.helio.api.protocols.sources.SqlSourceConfigPayload; com.helio.api.protocols.sources.TestConnectionResponse
+  DataSourceService.scala (23): com.helio.services.FormSubmitError; com.helio.services.dashboards.DashboardWriteRefusal; com.helio.domain.engine.DatasetSchemaMigration; com.helio.domain.engine.SchemaInferenceEngine; com.helio.api.protocols.sources.CsvPreviewResponse; DatasetFieldResponse; DatasetSchemaResponse; DatasetSchemaUpdateResponse; FieldAggregateResponse; InferredFieldResponse; InferredSchemaResponse; SchemaFieldRejection; SchemaUpdateConflictResponse; StaticColumnPayload; StaticDataPayload; UpdateDatasetSchemaRequest (all com.helio.api.protocols.sources); com.helio.domain.connectors.SqlPoolRegistry; DatasetRowRow, RowListPage, RowMutationFailure (com.helio.infrastructure.persistence.sources.DataSourceRepository); java.nio.charset.StandardCharsets; java.nio.file.Paths; java.time.temporal.ChronoUnit
+
+Pruned selectors in the NEW files are exactly the original file's import selectors that the new file does not keep (kept imports are visible in
+each file): ContentSourceEgressOps 14, EgressCheck 19 (+ the duration wildcard), SourceInferTestOps 21, SourceRefreshPreviewOps 18,
+DataSourceCsvTextCreateOps 41, DataSourceBinaryCreateOps 43, DataSourceDeleteOps 42, DataSourceRefreshOps 40, DataSourceRowWriteOps 40,
+DataSourceRowReadOps 36, DataSourcePreviewOps 43, DataSourceRowResults 46 (+ the two wildcards). Every pruned selector is a type or object name used
+by name; the project compiles without it, and the D5.3(b) per-group bytecode reference comparison (bytecode-refs.txt) shows no implicit, overload or
+ExecutionContext resolution changed.
