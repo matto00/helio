@@ -59,3 +59,14 @@ regenerated weights:
   (c) the PR's own CI run must show every backend leg's step inside 720 s: pending at Delivery (task 5.2).
   The measured legs of the 3 input runs (supplementary, a different source than the model): 396/512/398/592, 564/402/538/607,
   358/350/330/377 s.
+
+Addendum: merge of origin/main c706c2527 (HEL-1943, merged as 3feffc7ca)
+  The merge was clean (no tsv conflict). The merged HEAD discovers 1004 suites (4 sbt testGrouping calls, exact-partition
+  check ran, all exit 0); exactly one has no row: com.helio.domain.connectors.ReadOnlySqlGuardCallSpec. Stale rows: 0.
+  Row added by the per-wave rule (fresh JUnit time + max(1.0, measured setup)) from PR #1377's CI run 47553134562 (attempt 1,
+  head 58aeadf6c, all green; the main run 47555291265 was still in progress): backend-junit-reports-shard-3, artifact
+  15946787988, extracted with backend/project/extract-fresh-junit.py over that leg's "Compile and test" window
+  2026-12-05T18:22:02Z-18:29:32Z. The four legs kept 240/254/255/255 = 1004 fresh reports, one per suite.
+  JUnit time 0.064 s; setup: the spec is pure (no EmbeddedPostgres, no beforeAll), so the floor 1.0 s applies.
+  Row: com.helio.domain.connectors.ReadOnlySqlGuardCallSpec<TAB>1.064, inserted in the generator's sort order (before
+  ReadOnlySqlGuardCharsAndMessagesSpec). The file now has 1004 rows, 0 missing, 0 stale.
