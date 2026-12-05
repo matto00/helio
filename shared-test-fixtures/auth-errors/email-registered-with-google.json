@@ -1,0 +1,7 @@
+{
+  "status": 409,
+  "body": {
+    "message": "This email is registered with Google sign-in. Continue with Google to sign in.",
+    "code": "EMAIL_REGISTERED_WITH_GOOGLE"
+  }
+}

@@ -5,6 +5,8 @@ import org.apache.pekko.http.scaladsl.model.{HttpHeader, StatusCode, StatusCodes
 import org.apache.pekko.http.scaladsl.model.headers.`Retry-After`
 import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
+import com.helio.api.protocols.auth.AuthErrorResponse
+import com.helio.services.auth.{AuthRefusal, AuthRefusalKind}
 import com.helio.api.{DraftCascadeImpactResponse, DraftCascadeRequiredResponse, ErrorResponse, JsonProtocols, PatchSetAlreadyAppliedResponse, PatchSetStaleResponse, StaleTargetResponse, StepConfigErrorResponse}
 import com.helio.api.protocols.dashboards.{DashboardResponse, LayoutConflictResponse}
 import com.helio.services.ServiceError
@@ -100,7 +102,15 @@ object ServiceResponse extends JsonProtocols {
       )
     case ServiceError.PatchSetAlreadyApplied(message) =>
       complete(statusCodeFor(e), PatchSetAlreadyAppliedResponse(message, PatchSetAlreadyAppliedCode))
+    case ServiceError.AuthRefused(refusal) =>
+      complete(statusCodeFor(e), AuthErrorResponse(refusal.message, refusal.code))
     case _ => complete(statusCodeFor(e), ErrorResponse(e.message))
+  }
+
+  /** HEL-1856: the single place an [[AuthRefusal]]'s kind becomes an HTTP status (`OAuthRoutes` uses it too). */
+  private[routes] def authRefusalStatus(refusal: AuthRefusal): StatusCode = refusal.kind match {
+    case AuthRefusalKind.Unverified => StatusCodes.Forbidden
+    case AuthRefusalKind.Conflict   => StatusCodes.Conflict
   }
 
   /** Wire `code` of a [[ServiceError.PatchSetAlreadyApplied]] body (HEL-1522). */
@@ -132,6 +142,7 @@ object ServiceResponse extends JsonProtocols {
     case ServiceError.PatchSetStale(_, _, _) => StatusCodes.Conflict
     case ServiceError.CascadeConfirmationRequired(_, _) => StatusCodes.UnprocessableEntity
     case ServiceError.PatchSetAlreadyApplied(_) => StatusCodes.Conflict
+    case ServiceError.AuthRefused(refusal)   => authRefusalStatus(refusal)
     case ServiceError.BadGateway(_)          => StatusCodes.BadGateway
     case ServiceError.InternalError(_)       => StatusCodes.InternalServerError
     case ServiceError.PayloadTooLarge(_)     => StatusCodes.RequestEntityTooLarge

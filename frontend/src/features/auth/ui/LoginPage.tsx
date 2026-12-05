@@ -7,6 +7,7 @@ import { API_BASE_URL } from "../../../config/env";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { isMfaRequiredResponse, login } from "../state/authSlice";
+import { loginErrorMessage } from "../utils/authErrorCodes";
 import { rememberReturnTo } from "../utils/postLoginReturnTo";
 import "./auth.css";
 
@@ -36,10 +37,8 @@ export function LoginPage() {
   const from = (location.state as AuthLocationState | null)?.from;
 
   const isLoading = submitStatus === "loading";
-  const oauthError =
-    searchParams.get("error") === "oauth_failed"
-      ? "Google sign-in failed. Please try again."
-      : null;
+  // HEL-1856: one distinct message per `?error=` value; an unknown value shows nothing.
+  const oauthError = loginErrorMessage(searchParams.get("error"));
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

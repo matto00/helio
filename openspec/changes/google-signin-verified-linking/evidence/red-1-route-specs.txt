@@ -1,0 +1,28 @@
+HEL-1856 red run 1 (unchanged production code, base 3a2db43d1).
+Command: export DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1856 DB_USER=$USER && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.auth.GoogleOAuthRefusalRoutesSpec com.helio.api.routes.auth.RegisterGoogleHintRoutesSpec com.helio.api.routes.auth.AuthErrorSeamSpec"
+(These specs use embedded Postgres; the exported lane DB URL is not read by them.)
+
+Tests: succeeded 1, failed 12, canceled 0, ignored 0, pending 0
+
+GoogleOAuthRefusalRoutesSpec
+- unverified NEW user ............ FAILED: 200 was not equal to 403 (:33)
+- absent email_verified .......... FAILED: 200 was not equal to 403 (:44)
+- profile with no email .......... FAILED: 200 was not equal to 403 (:54)
+- RETURNING user unverified ...... FAILED: 200 was not equal to 403 (:72)
+- password account collision ..... FAILED: 500 was not equal to 409 (:86)
+- other-google collision ......... FAILED: 500 was not equal to 409 (:98)
+- audit (3 refusals) ............. FAILED: 200 was not equal to 403, and 200 was not equal to 409 (:121)
+RegisterGoogleHintRoutesSpec
+- register on a Google email ..... FAILED: NoSuchElementException: key not found: code
+- password duplicate plain body .. PASSED (a guard for unchanged behaviour, not a red-first case)
+AuthErrorSeamSpec
+- google-email-unverified ........ FAILED: status 200 was not equal to 403
+- email-registered-with-password . FAILED: status 500 was not equal to 409
+- email-registered-with-other-google FAILED: status 500 was not equal to 409
+- email-registered-with-google ... FAILED: body {"message":"email already registered"} differs from the committed fixture
+
+HEL-1856 red run 2: GoogleSignInRaceSpec (task 4.6) against unchanged code.
+Result: Test / compileIncremental fails (the seam it exercises does not exist yet):
+- GoogleSignInRaceSpec.scala:22: value insertGoogleUser is not a member of UserRepository (did you mean upsertGoogleUser?)
+- :35: Right(...) found, LoginOutcome required (completeOAuth does not return an Either yet)
+- :45, :55: Left(AuthRefusal(...)) found, LoginOutcome required; "not found: value AuthRefusal"

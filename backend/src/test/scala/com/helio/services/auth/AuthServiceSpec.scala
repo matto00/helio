@@ -14,7 +14,6 @@ import org.flywaydb.core.Flyway
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import scala.util.Success
 import scala.concurrent.Future
 
 /** HEL-703 tasks.md 6.2 (design.md D4) — `AuthService.register`/`login`'s owner-email allowlist
@@ -108,7 +107,7 @@ class AuthServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll w
       import slick.jdbc.PostgresProfile.api._
       val events  = new ProductEventService(new ProductEventRepository(new DbContext(db, db)), SystemClock)
       val service = serviceWith(Set.empty, Some(events))
-      val profile = GoogleProfile("google-sub-1", Some("g@example.com"), Some("G"), None)
+      val profile = GoogleProfile("google-sub-1", Some("g@example.com"), Some("G"), None, emailVerified = true)
       def signups() = await(db.run(sql"SELECT COUNT(*) FROM product_events WHERE event = 'signup_completed'".as[Int].head))
       await(service.completeOAuth(profile))
       signups() shouldBe 1
@@ -123,7 +122,7 @@ class AuthServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll w
           Future.failed(new RuntimeException("telemetry store down"))
       }
       val service = serviceWith(Set.empty, Some(new ProductEventService(failing, SystemClock)))
-      await(service.completeOAuth(GoogleProfile("google-sub-2", Some("g2@example.com"), None, None))) should not be null
+      await(service.completeOAuth(GoogleProfile("google-sub-2", Some("g2@example.com"), None, None, emailVerified = true))) should not be null
     }
 
     "still succeeds when recording the signup event fails" in {
@@ -247,54 +246,64 @@ class AuthServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll w
       oauthUser(serviceWith(Set("owner@example.test")), googleProfile("g-str", "owner@example.test", Some(JsString("true")))).tier shouldBe "owner"
     }
 
-    "NOT grant owner to a new allowlisted user when email_verified is false" in {
+    // HEL-1856 (D10): a Google sign-in whose email is not verified is refused outright, so these no longer reach the tier.
+    def unverifiedRefusal = AuthRefusal(AuthRefusalKind.Unverified, "GOOGLE_EMAIL_UNVERIFIED", _: String)
+
+    "refuse (and create nothing for) a new allowlisted user when email_verified is false" in {
       cleanDb()
-      val user = oauthUser(serviceWith(Set("owner@example.test")), googleProfile("g-unv", "owner@example.test", Some(JsBoolean(false))))
-      user.tier shouldBe "free"
-      storedTier("owner@example.test") shouldBe "free"
+      val refusal = oauthRefusal(serviceWith(Set("owner@example.test")), googleProfile("g-unv", "owner@example.test", Some(JsBoolean(false))))
+      refusal shouldBe unverifiedRefusal(refusal.message)
+      userCount() shouldBe 0
     }
 
-    "NOT grant owner when email_verified is missing, and does not crash" in {
+    "refuse when email_verified is missing, and does not crash" in {
       cleanDb()
-      val user = oauthUser(serviceWith(Set("owner@example.test")), googleProfile("g-missing", "owner@example.test", None))
-      user.tier shouldBe "free"
+      val refusal = oauthRefusal(serviceWith(Set("owner@example.test")), googleProfile("g-missing", "owner@example.test", None))
+      refusal shouldBe unverifiedRefusal(refusal.message)
+      userCount() shouldBe 0
     }
 
-    "NOT grant owner for a malformed email_verified (number, null, other string)" in {
+    "refuse a malformed email_verified (number, null, other string)" in {
       cleanDb()
       val svc = serviceWith(Set("owner@example.test"))
       Seq[JsValue](JsNumber(1), JsNull, JsString("yes"), JsString("TRUE ")).zipWithIndex.foreach { case (v, i) =>
         cleanDb()
-        oauthUser(svc, googleProfile(s"g-bad-$i", "owner@example.test", Some(v))).tier shouldBe "free"
+        val refusal = oauthRefusal(svc, googleProfile(s"g-bad-$i", "owner@example.test", Some(v)))
+        refusal shouldBe unverifiedRefusal(refusal.message)
+        userCount() shouldBe 0
       }
     }
 
-    "NOT promote a RETURNING free user when the email is unverified" in {
+    "refuse (and NOT promote) a RETURNING free user when the email is unverified" in {
       cleanDb()
       oauthUser(serviceWith(Set.empty), googleProfile("g-ret-unv", "owner@example.test", Some(T))).tier shouldBe "free"
-      val user = oauthUser(serviceWith(Set("owner@example.test")), googleProfile("g-ret-unv", "owner@example.test", Some(JsBoolean(false))))
-      user.tier shouldBe "free"
+      val refusal = oauthRefusal(serviceWith(Set("owner@example.test")), googleProfile("g-ret-unv", "owner@example.test", Some(JsBoolean(false))))
+      refusal shouldBe unverifiedRefusal(refusal.message)
       storedTier("owner@example.test") shouldBe "free"
     }
 
-    "never demote an existing owner on an unverified sign-in" in {
+    "never demote an existing owner on an unverified sign-in (it is refused)" in {
       cleanDb()
       oauthUser(serviceWith(Set("owner@example.test")), googleProfile("g-keep", "owner@example.test", Some(T))).tier shouldBe "owner"
-      oauthUser(serviceWith(Set.empty), googleProfile("g-keep", "owner@example.test", Some(JsBoolean(false)))).tier shouldBe "owner"
+      val refusal = oauthRefusal(serviceWith(Set.empty), googleProfile("g-keep", "owner@example.test", Some(JsBoolean(false))))
+      refusal shouldBe unverifiedRefusal(refusal.message)
+      storedTier("owner@example.test") shouldBe "owner"
     }
 
-    "never treat the synthetic google:<sub>@helio.invalid address as owner-eligible" in {
+    "refuse a profile with no email and never create the synthetic google:<sub>@helio.invalid account" in {
       cleanDb()
       val noEmail = protocol.googleProfileFormat.read(JsObject("sub" -> JsString("g-noemail"), "email_verified" -> T))
-      oauthUser(serviceWith(Set("google:g-noemail@helio.invalid")), noEmail).tier shouldBe "free"
+      val refusal = oauthRefusal(serviceWith(Set("google:g-noemail@helio.invalid")), noEmail)
+      refusal shouldBe unverifiedRefusal(refusal.message)
+      userCount() shouldBe 0
     }
 
-    "fail (not create a duplicate) when a Google first sign-in collides with an existing password account's email" in {
+    "refuse with EMAIL_REGISTERED_WITH_PASSWORD (not create a duplicate) when a Google first sign-in collides with an existing password account's email" in {
       cleanDb()
       val svc = serviceWith(Set.empty)
       register(svc, "shared@example.test")
-      val outcome = await(svc.completeOAuth(googleProfile("g-collide", "Shared@Example.test", Some(T))).transform(Success(_)))
-      outcome.isFailure shouldBe true
+      val refusal = oauthRefusal(svc, googleProfile("g-collide", "Shared@Example.test", Some(T)))
+      refusal shouldBe AuthRefusal(AuthRefusalKind.Conflict, "EMAIL_REGISTERED_WITH_PASSWORD", refusal.message)
       userCount() shouldBe 1
     }
   }
@@ -330,11 +339,17 @@ class AuthServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll w
       loggedIn.contextListCollapsed shouldBe Some(true)
       loggedIn.dashboardTabs shouldBe Some(savedTabs)
 
-      val oauthOutcome = await(service.completeOAuth(GoogleProfile("g-prefs", Some("g-prefs@example.com"), None, None)))
-      val oauthUser    = oauthOutcome.asInstanceOf[LoginOutcome.SessionEstablished].result.response.user
+      val oauthOutcome = await(service.completeOAuth(GoogleProfile("g-prefs", Some("g-prefs@example.com"), None, None, emailVerified = true)))
+      val oauthUser = oauthOutcome match {
+        case Right(o: LoginOutcome.SessionEstablished) => o.result.response.user
+        case other                                     => fail(s"expected a session, got: $other")
+      }
       await(prefs.patchPrefs(UserId(oauthUser.id), PreferencesPatch(Some(250), None)))
-      val oauthAgain = await(service.completeOAuth(GoogleProfile("g-prefs", Some("g-prefs@example.com"), None, None)))
-      oauthAgain.asInstanceOf[LoginOutcome.SessionEstablished].result.response.user.preferences.get.contextListWidth shouldBe Some(250)
+      val oauthAgain = await(service.completeOAuth(GoogleProfile("g-prefs", Some("g-prefs@example.com"), None, None, emailVerified = true)))
+      oauthAgain match {
+        case Right(o: LoginOutcome.SessionEstablished) => o.result.response.user.preferences.get.contextListWidth shouldBe Some(250)
+        case other                                     => fail(s"expected a session, got: $other")
+      }
     }
 
     "keep the preference-less shape when no repository is wired" in {

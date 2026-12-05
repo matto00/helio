@@ -1,0 +1,40 @@
+HEL-1856 task 4.11: one mutation per new guard, each applied to the finished implementation, run, then reverted.
+All backend runs: export DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1856 DB_USER=$USER && nice -n 19 sbt -J-Xmx3g "testOnly <specs>"
+(the specs use embedded Postgres, so the exported URL is not read by them).
+
+M1 verification gate removed (GoogleSignInResolver.verifiedEmail returns Some(normalize(email or synthetic google:<sub>@helio.invalid)))
+   specs: GoogleOAuthRefusalRoutesSpec, GoogleSignInRaceSpec, RegisterGoogleHintRoutesSpec
+   RED: Tests succeeded 7, failed 5 (refused-NEW, absent claim, no-email, RETURNING unverified, audit)
+M2 email branch removed (lookup never calls findByEmail, so the email conflict reaches the insert)
+   RED: succeeded 7, failed 5 (password collision route, other-google route, audit, race: password row, race: other-google row)
+M3 other-Google branch removed (a row with another google_id is reported as EMAIL_REGISTERED_WITH_PASSWORD)
+   specs: GoogleOAuthRefusalRoutesSpec, GoogleSignInRaceSpec, AuthErrorSeamSpec
+   RED: succeeded 11, failed 3 (route other-google, race other-google, seam EMAIL_REGISTERED_WITH_OTHER_GOOGLE fixture)
+M4 23505 recover removed (flow(insert) with no recoverWith)
+   spec: GoogleSignInRaceSpec
+   RED: succeeded 0, failed 3 (same sub, password row, other-google row)
+M5 refusal audit removed (no audit(None, "auth.login.failed", ...) in completeOAuth's Left arm)
+   spec: GoogleOAuthRefusalRoutesSpec
+   RED: succeeded 6, failed 1 (the audit test)
+M6 register Google hint removed (registerConflict always the plain Conflict)
+   specs: RegisterGoogleHintRoutesSpec, AuthErrorSeamSpec
+   RED: succeeded 4, failed 2 (register route spec, seam EMAIL_REGISTERED_WITH_GOOGLE fixture)
+M7 client code mapping removed (loginErrorValueFor always returns "oauth_failed")
+   jest: authErrors.seam.test.tsx
+   RED: 3 failed, 2 passed (the three Google callback refusals)
+M8 register code dropped by the thunk (rejectValue is { message } only)
+   jest: authErrors.seam.test.tsx
+   first attempt: all 5 passed, because the server message equals the client hint copy, so the seam test could not fail;
+   added the test "the register code, not the message text, selects the Google hint" and re-ran:
+   RED: 1 failed, 5 passed (that test)
+
+Cycle 2 (evaluation-1.md change requests)
+M9 register 23505 recover always answers the plain conflict (AuthService register recover ignores the re-read row)
+   spec: GoogleSignInRaceSpec (new cases "register when a competing row appears before the insert")
+   RED: succeeded 4, failed 1 ("answer EMAIL_REGISTERED_WITH_GOOGLE when the competing row is a Google account").
+   Before the new test existed the evaluator found this mutation left 192 of 192 auth tests green.
+M10 RegisterPage shows a client constant instead of the server message for EMAIL_REGISTERED_WITH_GOOGLE
+   jest: authErrors.seam.test.tsx (server text "server wording: continue with google" must be what is shown)
+   RED: 1 failed, 6 passed. The unused client constant REGISTER_GOOGLE_HINT_MESSAGE was removed (design D8: the page renders the server's message).
+
+Every mutation was reverted; the final runs on the real code are green (backend shard: 458 passed, 0 failed; jest src/features/auth: 142 passed).

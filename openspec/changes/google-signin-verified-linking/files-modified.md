@@ -1,0 +1,30 @@
+- `backend/src/main/scala/com/helio/services/auth/AuthRefusal.scala` — new: `AuthRefusal`, `AuthRefusalKind`, the four codes and messages (D1, D2)
+- `backend/src/main/scala/com/helio/services/auth/GoogleSignInResolver.scala` — new: verified-email gate, google_id then email lookup, never-link branches, 23505 re-resolve (D3-D5)
+- `backend/src/main/scala/com/helio/services/auth/AuthService.scala` — `completeOAuth` returns `Either[AuthRefusal, LoginOutcome]`, refusal audit, register Google hint, `isUniqueViolation` widened (D2, D6, D7)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/UserRepository.scala` — `upsertGoogleUser` split into `updateReturningGoogleUser` and `insertGoogleUser` (D4)
+- `backend/src/main/scala/com/helio/services/ServiceError.scala` — `AuthRefused` variant with `message`
+- `backend/src/main/scala/com/helio/api/routes/ServiceResponse.scala` — `AuthRefused` arm before the catch-all, status mapping, `authRefusalStatus`
+- `backend/src/main/scala/com/helio/api/routes/auth/OAuthRoutes.scala` — completes a refusal with its status and `AuthErrorResponse`, no cookie
+- `backend/src/main/scala/com/helio/api/protocols/auth/AuthProtocol.scala` — `AuthErrorResponse` + format
+- `schemas/auth/auth-error-response.schema.json` — new contract
+- `shared-test-fixtures/auth-errors/google-email-unverified.json` — seam fixture
+- `shared-test-fixtures/auth-errors/email-registered-with-password.json` — seam fixture
+- `shared-test-fixtures/auth-errors/email-registered-with-other-google.json` — seam fixture
+- `shared-test-fixtures/auth-errors/email-registered-with-google.json` — seam fixture
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRefusalRoutesSpec.scala` — new: tasks 4.1-4.5, 4.12 (live DB checks)
+- `backend/src/test/scala/com/helio/api/routes/auth/RegisterGoogleHintRoutesSpec.scala` — new: task 4.7
+- `backend/src/test/scala/com/helio/api/routes/auth/AuthErrorSeamSpec.scala` — new: task 4.9
+- `backend/src/test/scala/com/helio/services/auth/GoogleSignInRaceSpec.scala` — new: task 4.6
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesSupport.scala` — additive helpers `googleCallback`, `registerViaRoute`, `sqlCount`
+- `backend/src/test/scala/com/helio/services/auth/AuthServiceSupport.scala` — D10 Either unwrap in `oauthUser`; new `oauthRefusal` helper
+- `backend/src/test/scala/com/helio/services/auth/AuthServiceSpec.scala` — D10: flips of :250/:257/:263/:272/:280/:286 and :293 to refusals, `emailVerified = true` at :111/:126/:333/:336, Either unwrap at :334/:337
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesSpec.scala` — D10: :284 flipped to 403, :308 flipped to 409, `emailVerified = true` at :182
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesCallbackSpec.scala` — D10: :50 flipped to 403, `emailVerified = true` at :78/:201/:260/:288
+- `frontend/src/features/auth/utils/authErrorCodes.ts` — new: codes, per-error login messages, mapping helpers (D8)
+- `frontend/src/features/auth/state/authSlice.ts` — `handleOAuthCallback` rejects with the Google code; `register` rejectValue `{message, code?}` (D8)
+- `frontend/src/features/auth/ui/OAuthCallbackPage.tsx` — routes a rejection to the four `/login?error=` values
+- `frontend/src/features/auth/ui/LoginPage.tsx` — one message per error value, unknown shows nothing
+- `frontend/src/features/auth/ui/RegisterPage.tsx` — Google hint for `EMAIL_REGISTERED_WITH_GOOGLE`
+- `frontend/src/features/auth/ui/authErrors.seam.test.tsx` — new: the three pages driven by the shared fixtures
+- `CLAUDE.md` — `HELIO_OWNER_EMAILS` row (task 3.1)
+- `openspec/changes/google-signin-verified-linking/evidence/` — red runs and mutation results as .txt

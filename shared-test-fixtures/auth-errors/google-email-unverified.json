@@ -1,0 +1,7 @@
+{
+  "status": 403,
+  "body": {
+    "message": "Your Google account's email address is not verified. Verify it with Google, then try again.",
+    "code": "GOOGLE_EMAIL_UNVERIFIED"
+  }
+}

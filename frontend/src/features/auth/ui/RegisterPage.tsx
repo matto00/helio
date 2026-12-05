@@ -6,7 +6,8 @@ import { TextField } from "../../../shared/ui/index";
 import { API_BASE_URL } from "../../../config/env";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
-import { register } from "../state/authSlice";
+import { register, type RegisterRejection } from "../state/authSlice";
+import { EMAIL_REGISTERED_WITH_GOOGLE } from "../utils/authErrorCodes";
 import { rememberReturnTo } from "../utils/postLoginReturnTo";
 import "./auth.css";
 
@@ -76,8 +77,14 @@ export function RegisterPage() {
     if (register.fulfilled.match(result)) {
       void navigate(from ? pathFromLocation(from) : "/home");
     } else {
-      const payload = result.payload as string | undefined;
-      setError(payload ? formatAuthError(payload) : "Registration failed.");
+      const rejection = result.payload as RegisterRejection | undefined;
+      if (rejection?.code === EMAIL_REGISTERED_WITH_GOOGLE) {
+        // HEL-1856: the email belongs to a Google account; the server's message already points the user at
+        // Google sign-in, so show it verbatim (it is not one of the lowercase fragments formatAuthError rewrites).
+        setError(rejection.message);
+      } else {
+        setError(rejection?.message ? formatAuthError(rejection.message) : "Registration failed.");
+      }
     }
   }
 

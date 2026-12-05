@@ -9,9 +9,10 @@ import org.apache.pekko.http.scaladsl.model.headers.`Set-Cookie`
 import org.apache.pekko.http.scaladsl.server.Directives
 import com.helio.api.routes.auth.OAuthRoutes
 import com.helio.api._
+import com.helio.api.http.{AuthDirectives, CookieConfig}
 import com.helio.domain.model.{ApiTokenId, AuditEvent, AuditEventId, AuditSource, UserId}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
-import com.helio.infrastructure.persistence.auth.{MfaRepository, OAuthStateRepository, UserRepository}
+import com.helio.infrastructure.persistence.auth.{MfaRepository, OAuthStateRepository, SlickUserSessionRepository, UserRepository}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.services.audit.AuditService
 import com.helio.services.auth.{AuthService, MfaService, UserTierConfig}
@@ -23,7 +24,7 @@ import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.slf4j.LoggerFactory
-import slick.jdbc.JdbcBackend
+import slick.jdbc.{JdbcBackend, SQLActionBuilder}
 import spray.json._
 import java.sql.Timestamp
 import java.time.Instant
@@ -145,6 +146,42 @@ trait GoogleOAuthRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { t
     rows
   }
 
+
+  /** HEL-1856: drives the REAL callback route (state issue, then callback) with a stubbed Google profile; returns the status,
+   *  raw body and whether a session cookie was set. No Google call is made. */
+  protected def googleCallback(profile: GoogleProfile, service: AuthService = makeAuthService()): (Int, String, Boolean) = {
+    val oauthRoutes = new OAuthRoutes(service, "test-client-id", "test-secret", "http://localhost/callback") {
+      override protected def exchangeCodeForTokenImpl(code: String): Future[String]             = Future.successful("stub-access")
+      override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] = Future.successful(profile)
+    }
+    val route = pathPrefix("api") { pathPrefix("auth") { oauthRoutes.routes } }
+    var state = ""
+    Get("/api/auth/google") ~> route ~> check {
+      state = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
+    }
+    Get(s"/api/auth/google/callback?code=c&state=$state") ~> route ~> check {
+      (status.intValue, responseAs[String], header[`Set-Cookie`].isDefined)
+    }
+  }
+
+  /** HEL-1856: POSTs a register body through the REAL `AuthRoutes` (the session repo is unused by `/register`). */
+  protected def registerViaRoute(service: AuthService, email: String): (Int, String) = {
+    val authRoutes = new AuthRoutes(
+      service,
+      new AuthDirectives(new SlickUserSessionRepository(db)(typedSystem.executionContext))(typedSystem.executionContext),
+      CookieConfig(secure = false)
+    )
+    val route = pathPrefix("api") { pathPrefix("auth") { authRoutes.routes } }
+    val body  = JsObject("email" -> JsString(email), "password" -> JsString("password123")).compactPrint
+    Post("/api/auth/register", HttpEntity(ContentTypes.`application/json`, body)) ~> route ~> check {
+      (status.intValue, responseAs[String])
+    }
+  }
+
+  protected def sqlCount(q: SQLActionBuilder): Int = {
+    import slick.jdbc.PostgresProfile.api._
+    await(db.run(q.as[Int].head))
+  }
 
   // Helper to extract the state param from a redirect URL
   protected def extractStateFromLocation(location: String): String =

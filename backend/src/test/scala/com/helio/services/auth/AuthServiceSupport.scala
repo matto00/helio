@@ -92,7 +92,17 @@ trait AuthServiceSupport extends BeforeAndAfterAll { this: AnyWordSpec with Matc
     protocol.googleProfileFormat.read(JsObject(fields))
   }
   protected def oauthUser(service: AuthService, profile: GoogleProfile) =
-    await(service.completeOAuth(profile)).asInstanceOf[LoginOutcome.SessionEstablished].result.response.user
+    await(service.completeOAuth(profile)) match {
+      case Right(LoginOutcome.SessionEstablished(result)) => result.response.user
+      case other                                          => fail(s"expected a session, got: $other")
+    }
+
+  /** HEL-1856: asserts the sign-in was refused and returns the refusal. */
+  protected def oauthRefusal(service: AuthService, profile: GoogleProfile): AuthRefusal =
+    await(service.completeOAuth(profile)) match {
+      case Left(refusal) => refusal
+      case other         => fail(s"expected a refusal, got: $other")
+    }
 
   /** The "manual DB grant" path (HEL-1852 ticket AC): an explicit tier write, not an allowlist side effect. */
   protected def grantTier(email: String, tier: UserTier): Unit =

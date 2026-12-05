@@ -1,6 +1,7 @@
 package com.helio.services
 
 import com.helio.domain.model.Dashboard
+import com.helio.services.auth.AuthRefusal
 
 /** Domain failure model returned by services on the `Left` channel of
  *  `Future[Either[ServiceError, A]]`.
@@ -57,6 +58,11 @@ object ServiceError {
   /** 422 for a draft save whose removals are not all covered by `confirmCascade` (HEL-1629); nothing was written.
    *  `ServiceResponse.completeError` emits it as `DraftCascadeRequiredResponse`. */
   final case class CascadeConfirmationRequired(impact: CascadeImpact, message: String) extends ServiceError
+  /** 403/409 for an auth attempt refused with a stable `code` (HEL-1856: a password sign-up on a Google account's email).
+   *  `ServiceResponse.completeError` emits it as `AuthErrorResponse`; the status comes from the refusal's kind. */
+  final case class AuthRefused(refusal: AuthRefusal) extends ServiceError {
+    override def message: String = refusal.message
+  }
   /** Upstream / external service failure — used by connector preview / refresh
    *  paths that propagate REST or SQL fetch errors back as 502. */
   final case class BadGateway(message: String) extends ServiceError
