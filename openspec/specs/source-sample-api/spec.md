@@ -41,8 +41,18 @@ respond `400` for `image` sources. It SHALL NOT write to the source or persist a
 - **THEN** the sample fails with `502` exactly as a run's read of that source fails, and no request reaches the host
 
 #### Scenario: Source read fails
-- **WHEN** the live source cannot be read
+- **WHEN** the live source cannot be read for an upstream reason (not a read-limit refusal)
 - **THEN** the response is `502` with a curated message that contains no row contents and no credentials
+
+#### Scenario: Source read refused by a read limit
+- **WHEN** the sample's read of the source is refused by a configuration or data read limit (for example a stored
+  `rowCap` outside the allowed range, a body over the source's body limit, or a body with too many JSON values)
+- **THEN** the response is `422` with the curated limit message naming the source, not `502`
+
+#### Scenario: Source read refused because the server is busy
+- **WHEN** the sample's read is refused because the instance's read pool or the account's concurrent-read slots stay
+  full for the bounded wait
+- **THEN** the response is `503` with a `Retry-After` header and the curated busy message naming the source
 
 ### Requirement: Sample requests are limited as source fetches, never as runs
 
