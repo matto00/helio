@@ -1,0 +1,15 @@
+== pipelines/NodeSnapshotRepository: base files=2 after files=3 base refs=1159 after refs=1160 missing=0 extra=1
+   + 1x ('InvokeDynamic', 'lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;')
+== pipelines/OutputRepository: base files=2 after files=3 base refs=1493 after refs=1494 missing=0 extra=1
+   + 1x ('InvokeDynamic', 'lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;')
+== pipelines/PipelineRepository: base files=2 after files=5 base refs=2795 after refs=2798 missing=0 extra=3
+   + 3x ('InvokeDynamic', 'lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;')
+== pipelines/PipelineRunRepository: base files=2 after files=6 base refs=2914 after refs=2918 missing=0 extra=4
+   + 4x ('InvokeDynamic', 'lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;')
+== sources/DataSourceRepository: base files=2 after files=8 base refs=5294 after refs=5299 missing=0 extra=5
+   + 5x ('InvokeDynamic', 'lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;')
+== pipelines/PipelineStepRepository: base files=2 after files=8 base refs=4798 after refs=4803 missing=5 extra=10
+   - 5x ('InvokeDynamic', 'apply:()Lscala/Function1;')
+   + 5x ('InvokeDynamic', 'apply:(LSELF;)Lscala/Function1;')
+   + 5x ('InvokeDynamic', 'lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;')
+TOTAL DIFF REFS: 29

@@ -1,0 +1,13 @@
+HEL-1982 delivery checks (orchestrator, before squash)
+
+4.1 Merge from main: origin/main == af2a9bbeaa4202f63c9ce7df8748910acccf4d63 (the base) at the final gate
+    (git fetch origin; git rev-parse origin/main), so the merge was a no-op. The final-gate skeptic resolved the
+    review base live and confirmed the same.
+4.2 Parent epic id: zero hits in `git diff af2a9bbea...HEAD`, in `git log af2a9bbea..HEAD --format=%B`, and in
+    every file of the change directory (including evaluation/skeptic reports).
+4.3 e2e smoke spec files:
+    - executor (cycle 1, 7/7 passed): e2e/hel1907-edit-source-settings.spec.ts,
+      e2e/hel1648-pipeline-scoped-source-sample.spec.ts, e2e/hel910-pipeline-to-dashboard-flow.spec.ts,
+      e2e/hel1628-source-sample-label.spec.ts
+    - evaluator (cycle 2, at HEAD 2492ed113, 26/26 passed, 2 workers, lane DB): the four above plus the hel1080,
+      hel1605, hel1087, hel908, hel1007 and hel1822 specs (named in evaluation-2.md).

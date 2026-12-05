@@ -1,0 +1,34 @@
+# Files modified (HEL-1982)
+
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotOverwriteOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputWriteOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineLastRunOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineLookupOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunCapOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunInsertOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunLifecycleOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunReadOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineRunRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepDeleteOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepReorderOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepSpliceOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepTopologyOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepUpsertOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepWriteOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/README.md`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceAppendOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceReadOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRowOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceSchemaOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWriteBackOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceWriteOps.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/README.md`
+- `docs/live-draft-preview.md`
+- `docs/superpowers/specs/2026-08-30-pipelines-outputs-remodel-design.md`
+- `scripts/check-node-root-encoding.mjs`

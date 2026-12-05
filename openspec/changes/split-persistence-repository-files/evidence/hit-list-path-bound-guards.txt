@@ -1,0 +1,43 @@
+D4a / D6 hit list: path- and file-name-bound references to the six repository files, at af2a9bbea (line numbers are that tree's).
+Searched: scripts backend/src/test .github frontend e2e helio-mcp backend/project backend/build.sbt package.json docs README.md (openspec excluded).
+
+=== PipelineStepRepository.scala
+backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSpec.scala:127:      // `executionOrder`'s tree traversal (PipelineStepRepository.scala:747-772: walk the trunk
+docs/live-draft-preview.md:431:| whole-pipeline or whole-subtree removal      | every existing `lockForDeletion` caller: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:
+docs/live-draft-preview.md:460:  Callers: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:279`
+frontend/src/features/pipelines/state/draftOps.test.ts:64:// PipelineStepRepository.scala spliceInsertReportingInternal (line ~699): the new row is the anchor's child at position 0 and
+frontend/src/features/pipelines/state/draftOps.test.ts:205:// attachTailInternalAction (PipelineStepRepository.scala ~810): a new child at max sibling position + 1, at least 1, nothing moved.
+frontend/src/features/pipelines/state/draftOps.test.ts:263:// reorderTrunkAction (PipelineStepRepository.scala ~906): the root's trunk is relinked, every trunk node at position 0; tails keep
+=== DataSourceRepository.scala
+backend/src/test/scala/com/helio/services/sources/RestSourceConstructionSiteSpec.scala:98:  private val excludedRehydrationFile = "backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala"
+docs/live-draft-preview.md:431:| whole-pipeline or whole-subtree removal      | every existing `lockForDeletion` caller: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:
+docs/live-draft-preview.md:460:  Callers: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:279`
+=== PipelineRunRepository.scala
+docs/live-draft-preview.md:464:- **Lock strength:** use `FOR NO KEY UPDATE` rather than `FOR UPDATE` for the pipeline row. `PipelineRunRepository.scala:343-349` (the HEL-1518 in-transaction run guard, the first action of a node's snapshot transaction, not run 
+=== PipelineRepository.scala
+docs/live-draft-preview.md:398:(`PipelineCreateTransaction.scala:76-87`; `PipelineRepository.scala:506`, which is `ctx.withUserContext(userId)`), aborts the whole
+docs/live-draft-preview.md:431:| whole-pipeline or whole-subtree removal      | every existing `lockForDeletion` caller: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:
+docs/live-draft-preview.md:460:  Callers: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:279`
+docs/live-draft-preview.md:613:- **RLS**: create runs under `withUserContext(ownerId)` (`PipelineRepository.scala:506`), whose `pipeline_steps_owner` and `outputs_insert`
+docs/superpowers/specs/2026-08-30-pipelines-outputs-remodel-design.md:11:The original intent for DataTypes — "define `User` once, use it in multiple panels across dashboards" (`notes/future-features.md`) — was never buildable. `PipelineRepository.create` (`bac
+=== OutputRepository.scala
+docs/live-draft-preview.md:431:| whole-pipeline or whole-subtree removal      | every existing `lockForDeletion` caller: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:
+docs/live-draft-preview.md:460:  Callers: `OutputRepository.scala:320`, `PipelineRepository.scala:519`, `PipelineStepRepository.scala:1015` and `:1205`, `DataSourceRepository.scala:279`
+scripts/check-node-root-encoding.mjs:49:  "backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputRepository.scala",
+scripts/check-node-root-encoding.selftest.mjs:71:    "backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputRepository.scala";
+scripts/check-node-root-encoding.selftest.mjs:191:  const v = scanTextForViolations(`${PERSISTENCE}OutputRepository.scala`, caseNoneNone(real[NS]));
+scripts/check-node-root-encoding.selftest.mjs:353:    scanTextForViolations(`${PERSISTENCE}OutputRepository.scala`, ""),
+=== NodeSnapshotRepository.scala
+scripts/check-node-root-encoding.mjs:50:  "backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala",
+scripts/check-node-root-encoding.mjs:107:const NODE_SNAPSHOT_REPO = `${PERSISTENCE}NodeSnapshotRepository.scala`;
+scripts/check-node-root-encoding.selftest.mjs:94:const NS = `${PERSISTENCE}NodeSnapshotRepository.scala`;
+
+=== package READMEs naming the six files or their members
+backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/README.md:5:Holds: `BinaryRefRepository`, `OutputRepository`, `NodeSnapshotRepository` (+ its package-private `NodeSnapshotFilterSql` SQL-fragment builders), `PipelineRepository`, `PipelineR
+backend/src/main/scala/com/helio/infrastructure/persistence/sources/README.md:5:Holds: `DataSourceRepository`, `ImageUploadRepository`, `StoredObjectDeletionRepository`.
+backend/src/main/scala/com/helio/services/hooks/README.md:10:(`PipelineRepository`, `PipelineRunRepository`) and never calls `db.run` directly
+
+=== Classification
+Path-bound guards (members pinned in place, design D4a / C8): scripts/check-node-root-encoding.mjs (+ .selftest.mjs) -> NodeSnapshotRepository.scala keeps overwriteRowsActionRendering, listRows, nodeFilterFragment (declaration text unchanged); backend/src/test/.../RestSourceConstructionSiteSpec.scala:98 -> DataSourceRepository.scala keeps rowToDomain.
+Stale pointers in test files, left untouched (test files are not edited): WorkspaceContextServiceSpec.scala:127, frontend/src/features/pipelines/state/draftOps.test.ts:64/205/263.
+Docs with file:line pointers (docs/live-draft-preview.md, docs/superpowers/specs/...): handled in task 2.7, see pointers-updated.txt.

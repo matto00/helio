@@ -1,0 +1,72 @@
+== PipelineStepRepository (traits: PipelineStepDeleteOps, PipelineStepReorderOps, PipelineStepSpliceOps, PipelineStepTopologyOps, PipelineStepUpsertOps, PipelineStepWriteOps)
+  base methods compared: 81; same signature in class or a mixed-in trait: 81
+  access private -> public (class): MaxDeleteAttempts () -> 
+  access private -> public (class): cycleCheckForUpsertAction (java.lang.String, java.lang.String, java.lang.String, java.lang.String, scala.Option<java.lang.String>) -> 
+  access private -> public (class): cycleCheckForUpsertAction$default$5 () -> 
+  access private -> public (class): encodeConfig (java.lang.String, java.lang.Object) -> 
+  access private -> public (class): firstRootIdAction (java.lang.String) -> 
+  access private -> public (class): permTable () -> 
+  access private -> public (class): pipelinesTable () -> 
+  access private -> public (class): rootRepoForCycleCheck () -> 
+  access private -> public (class): rootsTable () -> 
+  access private -> public (class): rowToDomain (com.helio.infrastructure.persistence.pipelines.PipelineStepRepository$PipelineStepRow) -> 
+  access private -> public (class): siblingsQuery (java.lang.String, scala.Option<com.helio.domain.model.PipelineStepId>) -> 
+  access private -> public (class): stepsTable () -> 
+  added on the class: ctx()  [public]
+  added on the class: locks()  [public]
+  added on the class: ec()  [public]
+== DataSourceRepository (traits: DataSourceAppendOps, DataSourceReadOps, DataSourceRowOps, DataSourceSchemaOps, DataSourceWriteBackOps, DataSourceWriteOps)
+  base methods compared: 76; same signature in class or a mixed-in trait: 76
+  access private -> public (class): domainToRow (com.helio.domain.model.DataSource) -> 
+  access private -> public (class): insertRowAction (com.helio.domain.model.DataSource, scala.Option<scala.collection.immutable.Vector<com.helio.domain.engine.SchemaField>>) -> 
+  access private -> public (class): insertRowAction$default$2 () -> 
+  access private -> public (class): lockSource (java.lang.String) -> 
+  access private -> public (class): referenceRepo () -> 
+  access private -> public (class): rowToDomain (com.helio.infrastructure.persistence.sources.DataSourceRepository$DataSourceRow) -> 
+  access private -> public (class): table () -> 
+  added on the class: ctx()  [public]
+  added on the class: locks()  [public]
+  added on the class: dashboardWriteGuard()  [public]
+  added on the class: ec()  [public]
+== PipelineRunRepository (traits: PipelineRunCapOps, PipelineRunInsertOps, PipelineRunLifecycleOps, PipelineRunReadOps)
+  base methods compared: 64; same signature in class or a mixed-in trait: 64
+  access private -> public (class): assertionsTable () -> 
+  access private -> public (class): concurrencyLockAction (java.lang.String) -> 
+  access private -> public (class): countAndInsertAction (java.util.UUID, java.lang.String, java.lang.String, java.time.Instant, java.lang.String, scala.Option<java.lang.String>, scala.Option<java.lang.String>, int) -> 
+  access private -> public (class): insertRunRowAction (java.lang.String, java.lang.String, java.time.Instant, java.lang.String, scala.Option<java.lang.String>, scala.Option<java.lang.String>) -> 
+  access private -> public (class): keyShareOwnerAction (java.lang.String) -> 
+  access private -> public (class): ownerInFlightRealRunsQuery (java.util.UUID) -> 
+  access private -> public (class): permTable () -> 
+  access private -> public (class): pipelineOwnedAction (java.lang.String, com.helio.domain.model.AuthenticatedUser) -> 
+  access private -> public (class): pipelinesTable () -> 
+  access private -> public (class): runsTable () -> 
+  access private -> public (class): submitterMayRunAction (java.lang.String, java.util.UUID, com.helio.domain.model.AuthenticatedUser) -> 
+  added on the class: ctx()  [public]
+  added on the class: ec()  [public]
+== PipelineRepository (traits: PipelineLastRunOps, PipelineLookupOps, PipelineWriteOps)
+  base methods compared: 53; same signature in class or a mixed-in trait: 53
+  access private -> public (class): permTable () -> 
+  access private -> public (class): pipelinesTable () -> 
+  access private -> public (class): rootRepo () -> 
+  access private -> public (class): rootsTable () -> 
+  access private -> public (class): rowToPipeline (com.helio.infrastructure.persistence.pipelines.PipelineRepository$PipelineRow) -> 
+  access private -> public (class): stepRepoForCycleCheck () -> 
+  added on the class: ctx()  [public]
+  added on the class: dataSourceRepo()  [public]
+  added on the class: ec()  [public]
+== OutputRepository (traits: OutputWriteOps)
+  base methods compared: 37; same signature in class or a mixed-in trait: 37
+  access private -> public (class): domainToRow (com.helio.domain.model.Output, spray.json.JsObject, scala.collection.immutable.Vector<com.helio.domain.engine.SchemaField>, int, scala.Option<java.lang.String>, scala.Option<java.lang.String>) -> 
+  access private -> public (class): domainToRow$default$6 () -> 
+  access private -> public (class): firstRootIdAction (java.lang.String) -> 
+  access private -> public (class): table () -> 
+  added on the class: ctx()  [public]
+  added on the class: locks()  [public]
+  added on the class: ec()  [public]
+== NodeSnapshotRepository (traits: NodeSnapshotOverwriteOps)
+  base methods compared: 27; same signature in class or a mixed-in trait: 27
+  added on the class: ctx()  [public]
+  added on the class: ec()  [public]
+  companion/nested class PipelineStepRepository$: identical apart from synthetic lambda numbering
+companion/nested classes compared: 105
+RESULT: clean (every base method present with the same signature; see access/added lines)

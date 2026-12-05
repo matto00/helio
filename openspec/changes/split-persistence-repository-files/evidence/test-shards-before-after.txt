@@ -1,0 +1,20 @@
+sbt testFull, exact-partition shards (HELIO_TEST_SHARD_COUNT=6, index 0..5), lane DB helio_hel1982, sbt -J-Xmx3g, nice 19, HEL924 group concurrency default (serial).
+before = detached worktree at af2a9bbea; after = this branch with the split. Project path lines in each log name its own tree.
+shard 0 before: Suites: completed 144, aborted 0 / Tests: succeeded 1337, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=296
+shard 0 after : Suites: completed 144, aborted 0 / Tests: succeeded 1337, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=228
+shard 1 before: Suites: completed 166, aborted 0 / Tests: succeeded 1852, failed 0, canceled 4, ignored 0, pending 0 / exit=0 seconds=285
+shard 1 after : Suites: completed 166, aborted 0 / Tests: succeeded 1852, failed 0, canceled 4, ignored 0, pending 0 / exit=0 seconds=238
+shard 2 before: Suites: completed 170, aborted 0 / Tests: succeeded 2271, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=283
+shard 2 after : Suites: completed 170, aborted 0 / Tests: succeeded 2271, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=243
+shard 3 before: Suites: completed 170, aborted 0 / Tests: succeeded 2595, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=282
+shard 3 after : Suites: completed 170, aborted 0 / Tests: succeeded 2595, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=239
+shard 4 before: Suites: completed 170, aborted 0 / Tests: succeeded 1829, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=274
+shard 4 after : Suites: completed 170, aborted 0 / Tests: succeeded 1829, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=279
+shard 5 before: Suites: completed 170, aborted 0 / Tests: succeeded 1869, failed 0, canceled 1, ignored 0, pending 0 / exit=0 seconds=331
+shard 5 after : Suites: completed 170, aborted 0 / Tests: succeeded 1869, failed 0, canceled 1, ignored 0, pending 0 / exit=0 seconds=306
+
+JUnit totals before: suites=990 tests=11758 {'passed': 11758}
+JUnit totals after : suites=990 tests=11758 {'passed': 11758}
+sorted (suite :: test name :: outcome) lists: byte-identical (tests-before-outcomes.txt vs tests-after-outcomes.txt)
+backend/src/test diff vs af2a9bbea: 0 lines (empty)
+Not canceled-vs-passed: junit reports both as passed; ScalaTest summary shows canceled 4 (shard 1) and 1 (shard 5) on both sides.

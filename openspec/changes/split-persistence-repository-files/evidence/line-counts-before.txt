@@ -1,0 +1,8 @@
+Line counts of the six files at af2a9bbea (wc -l, base copies)
+  1545 PipelineStepRepository.scala
+  1418 DataSourceRepository.scala
+   912 PipelineRunRepository.scala
+   821 PipelineRepository.scala
+   453 OutputRepository.scala
+   407 NodeSnapshotRepository.scala
+  5556 total
