@@ -1,0 +1,37 @@
+distinct executions: 183; distinct runs: 45; attempt>1 executions: 3
+non-success legs: [(47268595666, 0, 1, 'failure', 393), (47073482806, 1, 1, 'failure', 460), (47023137883, 0, 1, 'failure', 415)]
+
+ALL distinct executions (rerun re-executions counted)
+shard   n   min  median   p90   max  max_run         worst_pre worst_post  max-p90
+    0  47   304     400  543.0   611  47475184120        51        31  68
+    1  46   278   397.0  495.0   622  47475184120        57        21  127
+    2  45   274     402  517.6   614  46806264035        53        22  96
+    3  45   277     424  504.6   607  47501717636       106        19  102
+overall worst 622 s; legs >=630 s: 0; legs >=660 s: 0
+
+ATTEMPT 1 only
+shard   n   min  median   p90   max  max_run         worst_pre worst_post  max-p90
+    0  45   304     409  550.0   611  47475184120        51        31  61
+    1  45   278     395  495.6   622  47475184120        57        21  126
+    2  45   274     402  517.6   614  46806264035        53        22  96
+    3  45   277     424  504.6   607  47501717636       106        19  102
+overall worst 622 s; legs >=630 s: 0; legs >=660 s: 0
+
+MOST RECENT 10 RUNS (all executions)
+shard   n   min  median   p90   max  max_run         worst_pre worst_post  max-p90
+    0  10   358   393.5  580.4   611  47475184120        46        31  31
+    1  10   318   419.0  572.5   622  47475184120        54        18  50
+    2  10   330   444.5  538.2   540  47475184120        51        19  2
+    3  10   377   459.0  593.5   607  47501717636        95        19  14
+overall worst 622 s; legs >=630 s: 0; legs >=660 s: 0
+
+most recent 10 runs: [47510283000, 47501717636, 47492690829, 47481072709, 47475184120, 47471784709, 47468339435, 47419051703, 47381969266, 47378223696]
+top 8 slowest executions:
+   {'run': 47475184120, 'att': 1, 'shard': 1, 'concl': 'success', 'pre': 36, 'test': 622, 'post': 18}
+   {'run': 46806264035, 'att': 1, 'shard': 2, 'concl': 'success', 'pre': 43, 'test': 614, 'post': 17}
+   {'run': 47475184120, 'att': 1, 'shard': 0, 'concl': 'success', 'pre': 44, 'test': 611, 'post': 31}
+   {'run': 47501717636, 'att': 1, 'shard': 3, 'concl': 'success', 'pre': 78, 'test': 607, 'post': 17}
+   {'run': 46806264035, 'att': 1, 'shard': 0, 'concl': 'success', 'pre': 40, 'test': 595, 'post': 25}
+   {'run': 47510283000, 'att': 1, 'shard': 3, 'concl': 'success', 'pre': 81, 'test': 592, 'post': 16}
+   {'run': 47052620605, 'att': 1, 'shard': 1, 'concl': 'success', 'pre': 46, 'test': 584, 'post': 19}
+   {'run': 47471784709, 'att': 1, 'shard': 0, 'concl': 'success', 'pre': 45, 'test': 577, 'post': 27}

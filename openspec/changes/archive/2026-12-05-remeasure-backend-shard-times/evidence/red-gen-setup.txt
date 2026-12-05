@@ -1,0 +1,53 @@
+FFF.F
+======================================================================
+FAIL: test_applied_count_reported_on_stderr (__main__.GenSetup.test_applied_count_reported_on_stderr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matt/Development/helio/.claude/worktrees/task/remeasure-backend-shard-times/HEL-1936/backend/project/test_gen_test_suite_weights.py", line 68, in test_applied_count_reported_on_stderr
+    self.assertIn("setup rows applied: 2 of 3", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'setup rows applied: 2 of 3' not found in "gen-test-suite-weights: expected <run-label>=<dir>, got '--setup'\n"
+
+======================================================================
+FAIL: test_flag_applies_max_of_one_and_setup (__main__.GenSetup.test_flag_applies_max_of_one_and_setup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matt/Development/helio/.claude/worktrees/task/remeasure-backend-shard-times/HEL-1936/backend/project/test_gen_test_suite_weights.py", line 49, in test_flag_applies_max_of_one_and_setup
+    out = self.gen("--setup", self.setup)
+  File "/home/matt/Development/helio/.claude/worktrees/task/remeasure-backend-shard-times/HEL-1936/backend/project/test_gen_test_suite_weights.py", line 41, in gen
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : gen-test-suite-weights: expected <run-label>=<dir>, got '--setup'
+
+
+======================================================================
+FAIL: test_header_states_setup_file_and_rule (__main__.GenSetup.test_header_states_setup_file_and_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matt/Development/helio/.claude/worktrees/task/remeasure-backend-shard-times/HEL-1936/backend/project/test_gen_test_suite_weights.py", line 60, in test_header_states_setup_file_and_rule
+    header = self.gen("--setup", self.setup).splitlines()[0]
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matt/Development/helio/.claude/worktrees/task/remeasure-backend-shard-times/HEL-1936/backend/project/test_gen_test_suite_weights.py", line 41, in gen
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : gen-test-suite-weights: expected <run-label>=<dir>, got '--setup'
+
+
+======================================================================
+FAIL: test_unknown_setup_suite_is_ignored (__main__.GenSetup.test_unknown_setup_suite_is_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/matt/Development/helio/.claude/worktrees/task/remeasure-backend-shard-times/HEL-1936/backend/project/test_gen_test_suite_weights.py", line 56, in test_unknown_setup_suite_is_ignored
+    w = rows(self.gen("--setup", self.setup))
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matt/Development/helio/.claude/worktrees/task/remeasure-backend-shard-times/HEL-1936/backend/project/test_gen_test_suite_weights.py", line 41, in gen
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : gen-test-suite-weights: expected <run-label>=<dir>, got '--setup'
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.080s
+
+FAILED (failures=4)
+exit=1

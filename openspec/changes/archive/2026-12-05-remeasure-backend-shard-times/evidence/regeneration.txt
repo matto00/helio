@@ -1,0 +1,72 @@
+HEL-1936 weights regeneration (D5 / D5a)
+=========================================
+
+Inputs: the 3 most recent complete, all-green main push runs whose discovered suite set equals HEAD's (6240a6653, 1003 suites).
+  47510283000 (6240a6653), 47501717636 (27c2ad0d8), 47492690829 (f1c6e869a). A 4th candidate, 47481072709 (1c0faea99), kept
+  only 997 reports in total (before the SQL read-limit suites landed), so its suite set differs and it was NOT mixed in.
+  For each of the 3 runs: kept fresh reports per leg 239 / 253 / 255 / 256 = 1003 = the suites the build discovers, and the
+  1003 names equal the discovered set exactly (0 missing, 0 extra), checked by name against the testGrouping output.
+
+Artifacts (downloaded by exact artifact id with `gh api repos/<repo>/actions/artifacts/<id>/zip`; `Compile and test` windows
+from `gh api repos/<repo>/actions/runs/<run>/jobs`; extracted per leg with
+`python3 backend/project/extract-fresh-junit.py <zip> <step-start> <step-end> <dir>`):
+  47510283000: shard 0 15929345648  shard 1 15929246266  shard 2 15928847627  shard 3 15929261550
+  47501717636: shard 0 15925650948  shard 1 15925520905  shard 2 15925003847  shard 3 15924414689
+  47492690829: shard 0 15921731826  shard 1 15921296846  shard 2 15921556759  shard 3 15921217602
+  Step windows (UTC), shard 0/1/2/3:
+  47510283000: 10:37:26-10:44:02, 10:37:45-10:46:17, 10:37:35-10:44:13, 10:38:18-10:48:10
+  47501717636: 08:58:16-09:07:40, 08:58:28-09:05:10, 08:58:24-09:07:22, 08:58:51-09:08:58
+  47492690829: 07:11:21-07:17:19, 07:11:23-07:17:13, 07:11:18-07:16:48, 07:12:12-07:18:29
+
+Setup term (D5a): backend/project/test-suite-setup.tsv, 143 rows built from the archived wave evidence (infrastructure 30,
+services 23, patchsets-workspace 28, api-routes 33, pipelines-sources 29; sources named in the file's header), relative
+names mapped to fully qualified ones by unique suffix (0 unmatched, 0 ambiguous), only suites that still exist.
+Generator output on stderr: `gen-test-suite-weights: setup rows applied: 143 of 143` (applied == rows in the file).
+
+Command (exactly):
+  python3 backend/project/gen-test-suite-weights.py --setup backend/project/test-suite-setup.tsv \
+    47510283000=<dir> 47501717636=<dir> 47492690829=<dir> > backend/project/test-suite-weights.tsv
+  (each <dir> holds that run's four legs' fresh reports; the legs' reports are unioned inside a run.)
+Result: 1003 rows, mean of 3 runs, header written by the script (states the runs, the setup file, the rule
+max(1.0, setup) and how a later suite gets its row).
+
+Missing and stale rows
+  before (current tsv): 55 missing (priced at the 1.358 median), 1 stale (com.helio.services.insights.InsightRenderServiceSpec)
+  after (regenerated):  0 missing, 0 stale (checked against the 1003 suites of the real build's testGrouping)
+
+Generator test: backend/project/test_gen_test_suite_weights.py, red first (evidence/red-gen-setup.txt: 4 of 5 failed),
+green after: `Ran 5 tests ... OK` (no flag = old weights exactly; flag = max(1.0, setup); unknown setup suite ignored;
+header states the file and rule; applied count printed).
+
+D5b partition criteria (the HEL-1758 wall-time model: a leg's 4 groups from groupWithinShard, LPT onto 2 slots, makespan;
+partitions read from the real build, see before-shard-plan.txt for the method). Both partitions are priced with the SAME
+regenerated weights:
+  leg   BEFORE (main's tsv)  sum   makespan     AFTER (regenerated tsv)  sum   makespan
+   0     239 suites         699.5   368.4          242 suites           710.1   376.4
+   1     253 suites         673.1   341.4          253 suites           709.1   354.6
+   2     255 suites         664.7   332.7          254 suites           710.1   355.6
+   3     256 suites         802.3   403.2          254 suites           710.1   355.1
+  sum: longest/mean before 1.130 (802.3 / 709.9), after 1.000 (710.1 / 709.9)
+  makespan heaviest before 403.2 (leg 3), after 376.4 (leg 0: DraftPreviewHeapSpec alone is a 210.0 s group, a floor no
+  packing can lower); heaviest/mean before 1.116, after 1.044.
+  (a) no regression: after heaviest 376.4 <= before heaviest 403.2: PASS.
+  (b) budget: compile term = median over the 12 legs of the 3 input runs of (measured "Compile and test" step - that leg's
+  predicted makespan under the partition the run actually ran, i.e. the BEFORE column):
+    47510283000: 27.6 170.6 65.3 188.8     47501717636: 195.6 60.6 205.3 203.8     47492690829: -10.4 8.6 -2.7 -26.2
+    median 62.95 s. Predicted after-heaviest 376.4 + 62.95 = 439.3 s <= 480 s (HEL-1758's budget): PASS.
+    Caveat stated for the reader: the residual spread is wide (-26 to +205 s) because it carries runner-speed variation, not
+    only compile time; the worst residual (205.3) would put the after-heaviest at 581.7 s, still inside the 720 s deadline.
+  (c) the PR's own CI run must show every backend leg's step inside 720 s: pending at Delivery (task 5.2).
+  The measured legs of the 3 input runs (supplementary, a different source than the model): 396/512/398/592, 564/402/538/607,
+  358/350/330/377 s.
+
+Addendum: merge of origin/main c706c2527 (HEL-1943, merged as 3feffc7ca)
+  The merge was clean (no tsv conflict). The merged HEAD discovers 1004 suites (4 sbt testGrouping calls, exact-partition
+  check ran, all exit 0); exactly one has no row: com.helio.domain.connectors.ReadOnlySqlGuardCallSpec. Stale rows: 0.
+  Row added by the per-wave rule (fresh JUnit time + max(1.0, measured setup)) from PR #1377's CI run 47553134562 (attempt 1,
+  head 58aeadf6c, all green; the main run 47555291265 was still in progress): backend-junit-reports-shard-3, artifact
+  15946787988, extracted with backend/project/extract-fresh-junit.py over that leg's "Compile and test" window
+  2026-12-05T18:22:02Z-18:29:32Z. The four legs kept 240/254/255/255 = 1004 fresh reports, one per suite.
+  JUnit time 0.064 s; setup: the spec is pure (no EmbeddedPostgres, no beforeAll), so the floor 1.0 s applies.
+  Row: com.helio.domain.connectors.ReadOnlySqlGuardCallSpec<TAB>1.064, inserted in the generator's sort order (before
+  ReadOnlySqlGuardCharsAndMessagesSpec). The file now has 1004 rows, 0 missing, 0 stale.

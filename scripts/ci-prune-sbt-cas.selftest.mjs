@@ -192,6 +192,46 @@ try {
   // refuses without a compile output dir
   r = run("prune", f, { OUT_DIR: join(f.base, "missing") });
   check("prune refuses without a compile output dir", r.status === 1);
+
+  // HEL-1936: under a comma-decimal locale $EPOCHREALTIME reads "<s>,<us>"; the old `${EPOCHREALTIME/./}` kept the
+  // comma, bash arithmetic then took the comma-expression's last operand (the microseconds only), and a lap that
+  // crossed a whole-second boundary reported a silently wrong phase time (e.g. -796ms, exit 0). A `du` shim forces
+  // the size_before lap across a second boundary; the lap must then read 1000-4999 ms (the upper bound
+  // also catches a half-fixed script whose first lap, from the lap_prev initialiser, reads ~1.8e12 ms).
+  const localedef = spawnSync("sh", ["-c", "command -v localedef"], {
+    encoding: "utf8",
+  }).stdout.trim();
+  const realDu = spawnSync("sh", ["-c", "command -v du"], { encoding: "utf8" }).stdout.trim();
+  f = build();
+  fixtures.push(f);
+  const locDir = join(f.base, "loc");
+  mkdirSync(locDir, { recursive: true });
+  const built = localedef
+    ? spawnSync(localedef, ["-i", "de_DE", "-f", "UTF-8", join(locDir, "de_DE.UTF-8")], {
+        encoding: "utf8",
+      })
+    : null;
+  if (!built || built.status !== 0) {
+    const piece = localedef ? "the de_DE locale source (localedef failed)" : "localedef";
+    process.stdout.write(`SKIP comma-decimal locale lap case: missing ${piece}\n`);
+  } else {
+    const shim = join(f.base, "shim");
+    mkdirSync(shim, { recursive: true });
+    writeFileSync(join(shim, "du"), `#!/bin/sh\nsleep 1.2\nexec ${realDu} "$@"\n`);
+    chmodSync(join(shim, "du"), 0o755);
+    r = run("prune", f, {
+      LOCPATH: locDir,
+      LC_ALL: "de_DE.UTF-8",
+      PATH: `${shim}:${process.env.PATH}`,
+    });
+    const lap = /size_before=(-?\d+)ms/.exec(r.stdout);
+    check("comma-decimal locale: prune exits 0", r.status === 0, r.stderr + r.stdout);
+    check(
+      "comma-decimal locale: a lap across a second boundary reports 1000-4999 ms",
+      lap !== null && Number(lap[1]) >= 1000 && Number(lap[1]) < 5000,
+      `size_before lap ${lap ? lap[1] : "missing"} ms`,
+    );
+  }
 } finally {
   for (const f of fixtures) rmSync(f.base, { recursive: true, force: true });
 }
