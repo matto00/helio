@@ -12,6 +12,7 @@ import {
   updateUserPreferencesRequest,
 } from "../services/authService";
 import { queuePreferencesPatch } from "../services/preferencesSaveQueue";
+import { isGoogleSignInErrorCode, OAUTH_GENERIC_FAILURE } from "../utils/authErrorCodes";
 import type {
   AuthResponse,
   LoginResult,
@@ -91,18 +92,25 @@ export const login = createAsyncThunk<
 export const register = createAsyncThunk<
   AuthResponse,
   { email: string; password: string; displayName?: string },
-  { rejectValue: string }
+  { rejectValue: RegisterRejection }
 >("auth/register", async (payload, { rejectWithValue }) => {
   try {
     return await registerRequest(payload);
   } catch (err) {
-    const serverMessage =
-      isAxiosError(err) && typeof err.response?.data?.message === "string"
-        ? err.response.data.message
-        : null;
-    return rejectWithValue(serverMessage ?? "Registration failed.");
+    const data = isAxiosError(err) ? err.response?.data : undefined;
+    const message = typeof data?.message === "string" ? data.message : "Registration failed.";
+    // HEL-1856: a coded refusal (e.g. EMAIL_REGISTERED_WITH_GOOGLE) carries its `code` through to the page.
+    return rejectWithValue(
+      typeof data?.code === "string" ? { message, code: data.code } : { message },
+    );
   }
 });
+
+/** What a failed `register` rejects with: the server's `message`, plus its `code` when the refusal is coded (HEL-1856). */
+export interface RegisterRejection {
+  message: string;
+  code?: string;
+}
 
 export const handleOAuthCallback = createAsyncThunk<
   LoginResult,
@@ -111,8 +119,11 @@ export const handleOAuthCallback = createAsyncThunk<
 >("auth/handleOAuthCallback", async ({ code, state }, { rejectWithValue }) => {
   try {
     return await oauthCallbackRequest(code, state);
-  } catch {
-    return rejectWithValue("OAuth sign-in failed.");
+  } catch (err) {
+    // HEL-1856: a coded Google refusal rejects with its code so the callback page can route to a distinct login error;
+    // every other failure keeps the generic value.
+    const code = isAxiosError(err) ? err.response?.data?.code : undefined;
+    return rejectWithValue(isGoogleSignInErrorCode(code) ? code : OAUTH_GENERIC_FAILURE);
   }
 });
 

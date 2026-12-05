@@ -67,52 +67,51 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
     db.run(users += row).map(_ => user)
   }
 
-  /** Creates on first Google login, matches by `google_id` on subsequent logins. `ownerEligible`
-   *  (HEL-1852) is computed by `AuthService.completeOAuth` -- true only for a Google-VERIFIED email on
-   *  the owner allowlist -- so this repository never decides Owner itself: a NEW user is created
-   *  `owner` iff eligible (else `free`); a RETURNING user is promoted iff eligible and not already
+  /** A returning Google login (HEL-1856: the `google_id` lookup is `GoogleSignInResolver`'s, so it is not repeated here).
+   *  `ownerEligible` (HEL-1852) is computed by `AuthService.completeOAuth` -- true only for a Google-VERIFIED email on the
+   *  owner allowlist -- so this repository never decides Owner itself: the user is promoted iff eligible and not already
    *  `owner`, in the same update as the avatar refresh. Never demotes. */
-  def upsertGoogleUser(
+  def updateReturningGoogleUser(existingUser: User, avatarUrl: Option[String], ownerEligible: Boolean): Future[User] = {
+    val promoted = ownerEligible && existingUser.tier != UserTier.Owner
+    val newTier  = if (promoted) UserTier.Owner else existingUser.tier
+    val updateAction = users
+      .filter(_.id === UUID.fromString(existingUser.id.value))
+      .map(u => (u.avatarUrl, u.tier))
+      .update((avatarUrl, UserTier.asString(newTier)))
+    db.run(updateAction).map(_ => existingUser.copy(avatarUrl = avatarUrl, tier = newTier))
+  }
+
+  /** Inserts the first-time Google user: created `owner` iff `ownerEligible`, else `free`. A `lower(email)` collision
+   *  surfaces as the database's unique violation (23505); the caller (`GoogleSignInResolver`) recovers it. */
+  def insertGoogleUser(
       googleId: String,
       email: String,
       displayName: Option[String],
       avatarUrl: Option[String],
       ownerEligible: Boolean
-  ): Future[(User, Boolean)] = {
-    findByGoogleId(googleId).flatMap {
-      case Some(existingUser) =>
-        val promoted = ownerEligible && existingUser.tier != UserTier.Owner
-        val newTier  = if (promoted) UserTier.Owner else existingUser.tier
-        val updateAction = users
-          .filter(_.id === UUID.fromString(existingUser.id.value))
-          .map(u => (u.avatarUrl, u.tier))
-          .update((avatarUrl, UserTier.asString(newTier)))
-        db.run(updateAction).map(_ => (existingUser.copy(avatarUrl = avatarUrl, tier = newTier), false))
-
-      case None =>
-        val now  = Instant.now()
-        val tier = if (ownerEligible) UserTier.Owner else UserTier.Free
-        val newUser = User(
-          id          = UserId(UUID.randomUUID().toString),
-          email       = email,
-          displayName = displayName,
-          createdAt   = now,
-          googleId    = Some(googleId),
-          avatarUrl   = avatarUrl,
-          tier        = tier
-        )
-        val row = UserRow(
-          id           = UUID.fromString(newUser.id.value),
-          email        = newUser.email,
-          passwordHash = None,
-          displayName  = newUser.displayName,
-          createdAt    = newUser.createdAt,
-          googleId     = newUser.googleId,
-          avatarUrl    = newUser.avatarUrl,
-          tier         = UserTier.asString(newUser.tier)
-        )
-        db.run(users += row).map(_ => (newUser, true))
-    }
+  ): Future[User] = {
+    val now  = Instant.now()
+    val tier = if (ownerEligible) UserTier.Owner else UserTier.Free
+    val newUser = User(
+      id          = UserId(UUID.randomUUID().toString),
+      email       = email,
+      displayName = displayName,
+      createdAt   = now,
+      googleId    = Some(googleId),
+      avatarUrl   = avatarUrl,
+      tier        = tier
+    )
+    val row = UserRow(
+      id           = UUID.fromString(newUser.id.value),
+      email        = newUser.email,
+      passwordHash = None,
+      displayName  = newUser.displayName,
+      createdAt    = newUser.createdAt,
+      googleId     = newUser.googleId,
+      avatarUrl    = newUser.avatarUrl,
+      tier         = UserTier.asString(newUser.tier)
+    )
+    db.run(users += row).map(_ => newUser)
   }
 
   /** Persists a tier change directly -- a bare column update (the explicit "manual grant" path;
@@ -166,7 +165,7 @@ object UserRepository {
       googleId: Option[String] = None,
       avatarUrl: Option[String] = None,
       // HEL-703: kept as the raw wire string here (parsed/rendered via UserTier.fromString/
-      // asString at the rowToDomain/insert/upsertGoogleUser boundaries) -- mirrors
+      // asString at the rowToDomain/insert/insertGoogleUser boundaries) -- mirrors
       // AgentMemoryRepository's own AgentMemoryRow.kind: String convention.
       tier: String = "free"
   )

@@ -5,6 +5,7 @@ import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { Spinner } from "../../../shared/ui/Spinner";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { handleOAuthCallback, isMfaRequiredResponse } from "../state/authSlice";
+import { loginErrorValueFor } from "../utils/authErrorCodes";
 import { consumeReturnTo, safeReturnPath } from "../utils/postLoginReturnTo";
 import "./auth.css";
 
@@ -48,7 +49,9 @@ export function OAuthCallbackPage() {
           void navigate(safeReturnPath(consumeReturnTo()) ?? "/home", { replace: true });
         } else {
           consumeReturnTo();
-          void navigate("/login?error=oauth_failed", { replace: true });
+          // HEL-1856: a coded Google refusal gets its own login error; any other failure stays generic.
+          const errorValue = loginErrorValueFor(result.payload);
+          void navigate(`/login?error=${errorValue}`, { replace: true });
         }
       });
       return;

@@ -47,7 +47,7 @@ class GoogleOAuthRoutesCallbackSpec
     // `google:<sub>@helio.invalid` address. That shape can never coincidentally match a real
     // admin's allowlist entry, so a user who never shared their email stays `free` even when a
     // (realistic, unrelated) owner email is configured.
-    "a profile with no email falls back to google:<sub>@helio.invalid and stays free even with an allowlist configured" in {
+    "a profile with no email is refused with 403 (HEL-1856: no synthetic google:<sub>@helio.invalid account) even with an allowlist configured" in {
       cleanDb()
 
       val profile = GoogleProfile("google-sub-no-email", None, Some("No Email"), None)
@@ -65,17 +65,15 @@ class GoogleOAuthRoutesCallbackSpec
         stateParam = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
       }
       Get(s"/api/auth/google/callback?code=some-code&state=$stateParam") ~> route ~> check {
-        status shouldBe StatusCodes.OK
-        val resp = responseAs[AuthResponse]
-        resp.user.email shouldBe "google:google-sub-no-email@helio.invalid"
-        resp.user.tier shouldBe "free"
+        status shouldBe StatusCodes.Forbidden
+        responseAs[JsObject].fields("code") shouldBe JsString("GOOGLE_EMAIL_UNVERIFIED")
       }
     }
 
     "return 200 with same user on second login (returning Google user)" in {
       cleanDb()
 
-      val profile = GoogleProfile("google-sub-002", Some("bob@example.com"), Some("Bob"), Some("https://pic.url/bob"))
+      val profile = GoogleProfile("google-sub-002", Some("bob@example.com"), Some("Bob"), Some("https://pic.url/bob"), emailVerified = true)
 
       def makeOAuthRoutes() = new OAuthRoutes(makeAuthService(), "test-client-id", "test-secret", "http://localhost/callback") {
         override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
@@ -198,7 +196,7 @@ class GoogleOAuthRoutesCallbackSpec
     "return 200 {mfaRequired, challengeToken} with no Set-Cookie, instead of a session" in {
       cleanDb()
 
-      val profile = GoogleProfile("google-sub-mfa", Some("mfa-oauth@example.com"), Some("MFA User"), None)
+      val profile = GoogleProfile("google-sub-mfa", Some("mfa-oauth@example.com"), Some("MFA User"), None, emailVerified = true)
 
       // First callback (no MFA yet) creates the user — same happy-path
       // AuthService every other test in this file uses.
@@ -257,7 +255,7 @@ class GoogleOAuthRoutesCallbackSpec
     "write exactly one auth.register row and exactly one auth.login row for a first-time Google signup" in {
       cleanDb()
 
-      val profile = GoogleProfile("google-sub-audit-new", Some("audit-new@example.com"), Some("Audit New"), None)
+      val profile = GoogleProfile("google-sub-audit-new", Some("audit-new@example.com"), Some("Audit New"), None, emailVerified = true)
       val oauthRoutes = new OAuthRoutes(makeAuthService(withAudit = true), "test-client-id", "test-secret", "http://localhost/callback") {
         override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
           Future.successful("access-token-audit-new")
@@ -285,7 +283,7 @@ class GoogleOAuthRoutesCallbackSpec
       "design.md Test plan)" in {
       cleanDb()
 
-      val profile = GoogleProfile("google-sub-audit-returning", Some("audit-returning@example.com"), Some("Audit Returning"), None)
+      val profile = GoogleProfile("google-sub-audit-returning", Some("audit-returning@example.com"), Some("Audit Returning"), None, emailVerified = true)
       def makeOAuthRoutes() = new OAuthRoutes(makeAuthService(withAudit = true), "test-client-id", "test-secret", "http://localhost/callback") {
         override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
           Future.successful("access-token-audit-returning")

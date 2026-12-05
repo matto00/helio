@@ -179,7 +179,7 @@ class GoogleOAuthRoutesSpec
     "return 200 with AuthResponse for a new Google user" in {
       cleanDb()
 
-      val profile    = GoogleProfile("google-sub-001", Some("alice@example.com"), Some("Alice"), Some("https://pic.url/alice"))
+      val profile    = GoogleProfile("google-sub-001", Some("alice@example.com"), Some("Alice"), Some("https://pic.url/alice"), emailVerified = true)
       val oauthRoutes = new OAuthRoutes(makeAuthService(), "test-client-id", "test-secret", "http://localhost/callback") {
         override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
           Future.successful("access-token-abc")
@@ -280,8 +280,8 @@ class GoogleOAuthRoutesSpec
       storedTier shouldBe "owner"
     }
 
-    // HEL-1852: an allowlisted email Google reports as unverified (or does not report) never gets owner.
-    "does not assign owner to an allowlisted email Google reports unverified or without email_verified" in {
+    // HEL-1852 / HEL-1856: an allowlisted email Google reports as unverified (or does not report) never gets owner -- the sign-in is refused (403).
+    "refuses an allowlisted email Google reports unverified or without email_verified, so it never gets owner" in {
       Seq[(String, Option[JsValue])](("unverified", Some(JsBoolean(false))), ("missing", None)).foreach { case (label, verified) =>
         cleanDb()
         val profile = stubProfile(s"google-sub-unv-$label", "owner@example.test", verified, Some("Claimant"))
@@ -296,16 +296,17 @@ class GoogleOAuthRoutesSpec
           stateParam = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
         }
         Get(s"/api/auth/google/callback?code=some-code&state=$stateParam") ~> route ~> check {
-          status shouldBe StatusCodes.OK
-          responseAs[AuthResponse].user.tier shouldBe "free"
+          status shouldBe StatusCodes.Forbidden
+          responseAs[JsObject].fields("code") shouldBe JsString("GOOGLE_EMAIL_UNVERIFIED")
         }
+        import slick.jdbc.PostgresProfile.api._
+        sqlCount(sql"SELECT count(*) FROM users") shouldBe 0
       }
     }
 
-    // HEL-1852 (design D5): a Google first sign-in whose normalised email collides with an existing
-    // PASSWORD account is rendered by the callback's generic internal-failure handling (HEL-1856
-    // owns the linking rule) -- never an unhandled/leaky body, and no second row is created.
-    "renders a Google first sign-in colliding with an existing password account as the generic 500, creating no second row" in {
+    // HEL-1852 (design D5) / HEL-1856: a Google first sign-in whose normalised email collides with an existing
+    // PASSWORD account is refused with 409 EMAIL_REGISTERED_WITH_PASSWORD (no link) and no second row is created.
+    "refuses a Google first sign-in colliding with an existing password account with 409, creating no second row" in {
       cleanDb()
       import slick.jdbc.PostgresProfile.api._
       await(db.run(sqlu"INSERT INTO users (id, email, password_hash) VALUES (gen_random_uuid(), 'shared@example.test', 'x')"))
@@ -320,8 +321,8 @@ class GoogleOAuthRoutesSpec
         stateParam = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
       }
       Get(s"/api/auth/google/callback?code=some-code&state=$stateParam") ~> route ~> check {
-        status shouldBe StatusCodes.InternalServerError
-        responseAs[ErrorResponse].message shouldBe "Internal server error"
+        status shouldBe StatusCodes.Conflict
+        responseAs[JsObject].fields("code") shouldBe JsString("EMAIL_REGISTERED_WITH_PASSWORD")
       }
       await(db.run(sql"SELECT count(*) FROM users".as[Int].head)) shouldBe 1
     }

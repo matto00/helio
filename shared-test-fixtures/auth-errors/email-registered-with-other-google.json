@@ -1,0 +1,7 @@
+{
+  "status": 409,
+  "body": {
+    "message": "This email is already used by a different Google account. Sign in with the Google account you used before.",
+    "code": "EMAIL_REGISTERED_WITH_OTHER_GOOGLE"
+  }
+}

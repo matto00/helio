@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/auth-error-response.schema.json",
+  "title": "AuthErrorResponse",
+  "description": "A coded refusal from the auth surface: Google sign-in refused (403 unverified, 409 email held by another account) or password sign-up refused (409 email held by a Google account). The client picks its message by `code`.",
+  "type": "object",
+  "properties": {
+    "message": { "type": "string" },
+    "code": {
+      "type": "string",
+      "enum": [
+        "GOOGLE_EMAIL_UNVERIFIED",
+        "EMAIL_REGISTERED_WITH_PASSWORD",
+        "EMAIL_REGISTERED_WITH_OTHER_GOOGLE",
+        "EMAIL_REGISTERED_WITH_GOOGLE"
+      ]
+    }
+  },
+  "required": ["message", "code"],
+  "additionalProperties": false
+}

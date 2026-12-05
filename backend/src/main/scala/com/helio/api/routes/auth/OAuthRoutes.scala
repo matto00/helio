@@ -9,6 +9,8 @@ import org.apache.pekko.http.scaladsl.server.Route
 import org.apache.pekko.http.scaladsl.unmarshalling.Unmarshal
 import com.helio.api._
 import com.helio.api.http._
+import com.helio.api.protocols.auth.AuthErrorResponse
+import com.helio.api.routes.ServiceResponse
 import com.helio.services.auth.{AuthService, LoginOutcome}
 import org.slf4j.LoggerFactory
 import spray.json._
@@ -152,12 +154,15 @@ class OAuthRoutes(
       // HEL-702 design.md D3: same MFA-gate branch as AuthRoutes' login —
       // SessionEstablished behaves exactly as before; MfaRequired sets no
       // cookie and echoes no user object.
-      case Success(LoginOutcome.SessionEstablished(authResult)) =>
+      case Success(Right(LoginOutcome.SessionEstablished(authResult))) =>
         setCookie(SessionCookies.issue(authResult.token, cookieConfig)) {
           complete(StatusCodes.OK, authResult.response)
         }
-      case Success(LoginOutcome.MfaRequired(challengeToken)) =>
+      case Success(Right(LoginOutcome.MfaRequired(challengeToken))) =>
         complete(StatusCodes.OK, MfaRequiredResponse(mfaRequired = true, challengeToken = challengeToken))
+      // HEL-1856: a refused Google sign-in (unverified email, or an email another account holds) is a coded 403/409 with no cookie.
+      case Success(Left(refusal)) =>
+        complete(ServiceResponse.authRefusalStatus(refusal), AuthErrorResponse(refusal.message, refusal.code))
       case Failure(ex) if isUpstreamOAuthError(ex) => complete(StatusCodes.BadGateway, ErrorResponse("Failed to exchange authorization code"))
       case Failure(ex) =>
         // HEL-311: never echo raw exception text to the client — log the full
