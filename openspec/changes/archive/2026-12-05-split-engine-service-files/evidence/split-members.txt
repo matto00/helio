@@ -1,0 +1,322 @@
+HEL-1984 split method report (generated)
+
+## domain/engine/InProcessPipelineEngine.scala (base 1010 lines)
+  container class InProcessPipelineEngine at base lines 198-1010
+    withRowCap                         | def        |   214-224   | InProcessPipelineEngine.scala
+    execute                            | def        |   226-231   | InProcessPipelineEngine.scala
+    executeWithStepCounts              | def        |   233-270   | InProcessPipelineEngine.scala
+    evalOneStep                        | def        |   272-330   | InProcessPipelineEngine.scala
+    structuralRank                     | def        |   332-374   | EngineTreeWalkOps.scala
+    executeTree                        | def        |   376-655   | EngineTreeWalkOps.scala
+    requiredConfigProblems             | def        |   657-669   | EngineTreeWalkOps.scala
+    loadRows                           | def        |   671-675   | EngineSourceLoadOps.scala
+    loadRowsWithStats                  | def        |   677-852   | EngineSourceLoadOps.scala
+    makeContext                        | def        |   854-881   | InProcessPipelineEngine.scala
+    loadTextRowFromBytes               | def        |   883-892   | EngineFileParseOps.scala
+    loadPdfRowsFromBytes               | def        |   894-922   | EngineFileParseOps.scala
+    loadImageRowFromBytes              | def        |   924-950   | EngineFileParseOps.scala
+    csvRowsWithinLimits                | def        |   952-963   | EngineFileParseOps.scala
+    loadCsvRowsFromBytes               | def        |   965-978   | EngineFileParseOps.scala
+    parseCsvLine                       | def        |   980-1009  | EngineFileParseOps.scala
+  container object InProcessPipelineEngine at base lines 111-164
+    laneDependencyOf                   | def        |   113-126   | InProcessPipelineEngine.scala
+    MemoryLimitMessage                 | def        |   128-131   | InProcessPipelineEngine.scala
+    isBoxedFatal                       | def        |   133-140   | InProcessPipelineEngine.scala
+    unboxStackOverflow                 | def        |   142-146   | InProcessPipelineEngine.scala
+    dependentsClosure                  | def        |   148-163   | InProcessPipelineEngine.scala
+  extract base lines 24-110 (top-level types) -> PipelineEngineTypes.scala
+
+## services/pipelines/PipelineProposalService.scala (base 711 lines)
+  container class PipelineProposalService at base lines 54-677
+    PipelineProposalService            | import     |    68-68    | PipelineProposalService.scala
+    log                                | val        |    70-70    | PipelineProposalService.scala
+    inlineSourceCleanup                | val        |    72-75    | PipelineProposalService.scala
+    cleanupSource                      | def        |    77-82    | PipelineProposalService.scala
+    validate                           | def        |    84-102   | PipelineProposalService.scala
+    createDryRun                       | val        |   104-104   | PipelineProposalService.scala
+    dryRun                             | def        |   106-145   | ProposalDryRunOps.scala
+    rootDryRun                         | val        |   147-147   | PipelineProposalService.scala
+    DryRunRoot                         | type       |   149-149   | PipelineProposalService.scala
+    dryRunRootSchema                   | def        |   151-164   | ProposalDryRunOps.scala
+    inlineCsvRejection                 | def        |   166-169   | ProposalDryRunOps.scala
+    validateAllSourceReferences        | def        |   171-181   | ProposalDryRunOps.scala
+    validateSourceReference            | def        |   183-202   | ProposalDryRunOps.scala
+    apply                              | def        |   204-220   | PipelineProposalService.scala
+    resolveAllRoots                    | def        |   222-242   | ProposalResolveOps.scala
+    validateStructure                  | def        |   244-253   | ProposalStructureOps.scala
+    requireNonBlank                    | def        |   255-256   | ProposalStructureOps.scala
+    requireNonEmptyRoots               | def        |   258-259   | ProposalStructureOps.scala
+    validateAllSourceSelectors         | def        |   261-267   | ProposalStructureOps.scala
+    validateSourceSelector             | def        |   269-285   | ProposalStructureOps.scala
+    validateInlineSource               | def        |   287-313   | ProposalStructureOps.scala
+    requireConfig                      | def        |   315-317   | ProposalStructureOps.scala
+    validateRestConfig                 | def        |   319-329   | ProposalStructureOps.scala
+    validateSteps                      | def        |   331-354   | ProposalStructureOps.scala
+    validateStep                       | def        |   356-404   | ProposalStructureOps.scala
+    validateOutputs                    | def        |   406-428   | ProposalStructureOps.scala
+    resolveSource                      | def        |   430-452   | ProposalResolveOps.scala
+    resolveExistingSource              | def        |   454-459   | ProposalResolveOps.scala
+    resolveSqlSource                   | def        |   461-469   | ProposalResolveOps.scala
+    resolveRestSource                  | def        |   471-484   | ProposalResolveOps.scala
+    resolveStaticSource                | def        |   486-505   | ProposalResolveOps.scala
+    handleInlineCreated                | def        |   507-524   | ProposalResolveOps.scala
+    inlineName                         | def        |   526-527   | ProposalResolveOps.scala
+    rollback                           | def        |   530-554   | PipelineProposalService.scala
+    createPipeline                     | def        |   556-592   | ProposalCreateOps.scala
+    finishPipeline                     | def        |   594-655   | ProposalCreateOps.scala
+    rollbackAll                        | def        |   657-669   | ProposalCreateOps.scala
+    rollbackSourceOnly                 | def        |   671-676   | ProposalCreateOps.scala
+  container object PipelineProposalService at base lines 679-711
+    paginationProblem                  | def        |   681-683   | PipelineProposalService.scala
+    InlineSourceKinds                  | val        |   685-686   | PipelineProposalService.scala
+    ResolvedSource                     | case class |   688-710   | PipelineProposalService.scala
+
+## services/pipelines/PipelineRunExecutor.scala (base 526 lines)
+  container class PipelineRunExecutor at base lines 24-526
+    log                                | val        |    43-43    | PipelineRunExecutor.scala
+    support                            | import     |    44-44    | PipelineRunExecutor.scala
+    terminal                           | import     |    45-45    | PipelineRunExecutor.scala
+    succeeded                          | import     |    46-46    | PipelineRunExecutor.scala
+    runPipeline                        | def        |    48-97    | PipelineRunExecutor.scala
+    pipelineGone                       | def        |    99-100   | PipelineRunExecutor.scala
+    executeRun                         | def        |   102-226   | PipelineRunExecutor.scala
+    runAdmitted                        | def        |   228-299   | PipelineRunExecutor.scala
+    refuseOverPostWalkBudget           | def        |   301-316   | PipelineRunExecutor.scala
+    executeRunSuccess                  | def        |   318-382   | RunExecutorSuccessOps.scala
+    onRunSuccess                       | def        |   384-434   | RunExecutorSuccessOps.scala
+    lateFinisher                       | def        |   436-454   | RunExecutorSuccessOps.scala
+    runState                           | def        |   456-461   | RunExecutorSuccessOps.scala
+    unblockedChain                     | def        |   463-505   | RunExecutorSuccessOps.scala
+    applyPendingWriteBacks             | def        |   507-525   | RunExecutorSuccessOps.scala
+
+## services/pipelines/PipelineService.scala (base 475 lines)
+  container class PipelineService at base lines 37-292
+    costInputGathering                 | val        |    72-75    | PipelineService.scala
+    support                            | val        |    77-77    | PipelineService.scala
+    analyzeReads                       | val        |    78-78    | PipelineService.scala
+    contextAnalyzeReads                | val        |    79-79    | PipelineService.scala
+    nodeReads                          | val        |    80-80    | PipelineService.scala
+    proposalAnalyze                    | val        |    81-81    | PipelineService.scala
+    inlineSourceCleanup                | val        |    82-87    | PipelineService.scala
+    rootWrites                         | val        |    88-88    | PipelineService.scala
+    createTransaction                  | val        |    89-89    | PipelineService.scala
+    createWrites                       | val        |    90-90    | PipelineService.scala
+    refChecks                          | val        |    91-91    | PipelineService.scala
+    stepChecks                         | val        |    92-92    | PipelineService.scala
+    stepCreate                         | val        |    93-93    | PipelineService.scala
+    stepWrites                         | val        |    94-94    | PipelineService.scala
+    support                            | import     |    96-96    | PipelineService.scala
+    listSummaries                      | def        |    98-101   | PipelineService.scala
+    findSummaryById                    | def        |   103-108   | PipelineService.scala
+    create                             | def        |   110-111   | PipelineService.scala
+    updateName                         | def        |   113-129   | PipelineService.scala
+    delete                             | def        |   131-144   | PipelineService.scala
+    addRoot                            | def        |   146-147   | PipelineService.scala
+    removeRoot                         | def        |   149-150   | PipelineService.scala
+    analyze                            | def        |   152-153   | PipelineService.scala
+    analyzeConcise                     | def        |   155-156   | PipelineService.scala
+    laneTree                           | def        |   158-159   | PipelineService.scala
+    laneTreeGiven                      | def        |   161-166   | PipelineService.scala
+    listRootDataSourceIdsInternalBatch | def        |   168-171   | PipelineService.scala
+    rootIdsOfBatch                     | def        |   173-176   | PipelineService.scala
+    listByPipelineInternalBatch        | def        |   178-181   | PipelineService.scala
+    laneTreeFromRoots                  | def        |   183-189   | PipelineService.scala
+    capabilitiesAtNode                 | def        |   191-196   | PipelineService.scala
+    validateExpression                 | def        |   198-204   | PipelineService.scala
+    analyzeProposal                    | def        |   206-207   | PipelineService.scala
+    listSteps                          | def        |   209-232   | PipelineService.scala
+    contextStepsForOwner               | def        |   234-251   | PipelineService.scala
+    contextAnalyzeForOwner             | def        |   253-257   | PipelineService.scala
+    addStep                            | def        |   259-261   | PipelineService.scala
+    addStepReporting                   | def        |   263-264   | PipelineService.scala
+    updateStep                         | def        |   266-267   | PipelineService.scala
+    deleteStep                         | def        |   269-270   | PipelineService.scala
+    reorderSteps                       | def        |   272-273   | PipelineService.scala
+    duplicateStep                      | def        |   275-276   | PipelineService.scala
+    requireEditorAccess                | def        |   278-290   | PipelineService.scala
+  container object PipelineService at base lines 303-475
+    log                                | val        |   305-305   | PipelineService.scala
+    rootAddress                        | def        |   307-319   | PipelineService.scala
+    stepAddress                        | def        |   320-320   | PipelineService.scala
+    outputAddress                      | def        |   321-321   | PipelineService.scala
+    joinAddress                        | def        |   322-322   | PipelineService.scala
+    classifyDbError                    | def        |   324-361   | PipelineService.scala
+    validateLaneReference              | def        |   363-407   | PipelineServiceLaneChecks.scala
+    resolveRootTrunkAnchor             | def        |   409-448   | PipelineServiceLaneChecks.scala
+    descendantStepIds                  | def        |   450-463   | PipelineServiceLaneChecks.scala
+    classifyPsqlException              | def        |   465-474   | PipelineService.scala
+
+## services/pipelines/PipelineRunSucceededWrites.scala (base 422 lines)
+  container class PipelineRunSucceededWrites at base lines 28-422
+    log                                | val        |    49-49    | PipelineRunSucceededWrites.scala
+    deletedRecovery                    | val        |    50-50    | PipelineRunSucceededWrites.scala
+    support                            | import     |    51-51    | PipelineRunSucceededWrites.scala
+    terminal                           | import     |    52-52    | PipelineRunSucceededWrites.scala
+    historyConfigs                     | def        |    54-59    | PipelineRunSucceededWrites.scala
+    onUnblockedRunSuccess              | def        |    61-371   | RunSucceededWritesChain.scala
+    failIfLostTerminalWrite            | def        |   373-384   | PipelineRunSucceededWrites.scala
+    extractBinaryRefs                  | def        |   386-415   | PipelineRunSucceededWrites.scala
+    isBinaryRefShape                   | def        |   417-421   | PipelineRunSucceededWrites.scala
+
+## services/workspace/WorkspaceContextService.scala (base 509 lines)
+  container class WorkspaceContextService at base lines 54-509
+    StatsRowLimit                      | val        |    91-96    | WorkspaceContextService.scala
+    AgentMemoryTopN                    | val        |    98-103   | WorkspaceContextService.scala
+    assemble                           | def        |   105-194   | WorkspaceContextService.scala
+    buildAgentContext                  | def        |   196-232   | WorkspaceContextService.scala
+    buildConnectors                    | def        |   234-244   | WorkspaceContextService.scala
+    rankMemoryEntries                  | def        |   246-259   | WorkspaceContextService.scala
+    buildPipeline                      | def        |   261-334   | WorkspaceContextPipelineOps.scala
+    toStepEntry                        | def        |   336-342   | WorkspaceContextPipelineOps.scala
+    toPipelineEntry                    | def        |   344-365   | WorkspaceContextPipelineOps.scala
+    toDataSourceEntry                  | def        |   367-371   | WorkspaceContextEntryOps.scala
+    toDataTypeEntry                    | def        |   373-452   | WorkspaceContextEntryOps.scala
+    toDashboardEntry                   | def        |   454-461   | WorkspaceContextEntryOps.scala
+    dashboardPanels                    | def        |   463-485   | WorkspaceContextEntryOps.scala
+    panelCountFor                      | def        |   487-498   | WorkspaceContextEntryOps.scala
+    distinctPanelCount                 | def        |   500-508   | WorkspaceContextEntryOps.scala
+
+## services/workspace/WorkspaceContextComputations.scala (base 538 lines)
+  container trait WorkspaceContextComputations at base lines 34-538
+    SampleRowLimit                     | val        |    36-41    | WorkspaceContextComputations.scala
+    SampleColumnLimit                  | val        |    43-47    | WorkspaceContextComputations.scala
+    SampleCellCharLimit                | val        |    49-50    | WorkspaceContextComputations.scala
+    TruncationMarker                   | val        |    52-52    | WorkspaceContextComputations.scala
+    DistinctCountCap                   | val        |    54-57    | WorkspaceContextComputations.scala
+    ExampleValueLimit                  | val        |    59-60    | WorkspaceContextComputations.scala
+    MeanRoundingScale                  | val        |    62-67    | WorkspaceContextComputations.scala
+    DimensionCardinalityThreshold      | val        |    69-74    | WorkspaceContextComputations.scala
+    MaxColumnsPerNameBucket            | val        |    76-81    | WorkspaceContextJoinHints.scala
+    MaxJoinHints                       | val        |    83-87    | WorkspaceContextJoinHints.scala
+    MinDistinctForFullConfidence       | val        |    89-97    | WorkspaceContextJoinHints.scala
+    contentFieldNames                  | def        |    99-100   | WorkspaceContextComputations.scala
+    overflowStructuredFieldNames       | def        |   102-110   | WorkspaceContextComputations.scala
+    fieldCategory                      | def        |   112-116   | WorkspaceContextComputations.scala
+    TemporalNameTokens                 | val        |   118-118   | WorkspaceContextComputations.scala
+    IdentifierNameTokens               | val        |   119-119   | WorkspaceContextComputations.scala
+    normalizedNameTokens               | def        |   121-134   | WorkspaceContextComputations.scala
+    isTemporalName                     | def        |   136-137   | WorkspaceContextComputations.scala
+    isIdentifierName                   | def        |   139-140   | WorkspaceContextComputations.scala
+    classifySemanticRole               | def        |   142-177   | WorkspaceContextComputations.scala
+    sanitizeSampleRows                 | def        |   179-201   | WorkspaceContextComputations.scala
+    truncateCell                       | def        |   203-208   | WorkspaceContextComputations.scala
+    ColumnFold                         | case class |   210-225   | WorkspaceContextComputations.scala
+    computeColumnStats                 | def        |   227-252   | WorkspaceContextComputations.scala
+    computeColumnStatsForField         | def        |   254-354   | WorkspaceContextComputations.scala
+    roundToFourDecimals                | def        |   356-365   | WorkspaceContextComputations.scala
+    asNumeric                          | def        |   367-400   | WorkspaceContextComputations.scala
+    JoinCandidate                      | case class |   402-408   | WorkspaceContextJoinHints.scala
+    typeBucket                         | def        |   410-425   | WorkspaceContextJoinHints.scala
+    jaccard                            | def        |   427-436   | WorkspaceContextJoinHints.scala
+    joinHintConfidence                 | def        |   438-460   | WorkspaceContextJoinHints.scala
+    computeJoinHints                   | def        |   462-535   | WorkspaceContextJoinHints.scala
+
+## services/proposals/DashboardAuthoringService.scala (base 471 lines)
+  container class DashboardAuthoringService at base lines 51-471
+    turns                              | val        |    59-59    | DashboardAuthoringService.scala
+    EmptyWorkspaceMessage              | val        |    61-63    | DashboardAuthoringService.scala
+    GroundedContext                    | case class |    65-73    | DashboardAuthoringService.scala
+    AttemptOutcome                     | case class |    75-81    | DashboardAuthoringService.scala
+    author                             | def        |    84-95    | DashboardAuthoringService.scala
+    authorStreaming                    | def        |    97-105   | DashboardAuthoringService.scala
+    getConversation                    | def        |   107-114   | DashboardAuthoringService.scala
+    startBuffered                      | def        |   117-136   | DashboardAuthoringService.scala
+    lazyStreamAttempt                  | def        |   138-160   | DashboardAuthoringService.scala
+    startStreaming                     | def        |   162-173   | DashboardAuthoringService.scala
+    initialUserMessage                 | def        |   175-179   | DashboardAuthoringService.scala
+    continueBuffered                   | def        |   182-207   | DashboardAuthoringService.scala
+    continueStreaming                  | def        |   209-228   | DashboardAuthoringService.scala
+    continuationMessages               | def        |   230-231   | DashboardAuthoringService.scala
+    loadForContinuation                | def        |   233-257   | DashboardAuthoringService.scala
+    assembleGroundedContext            | def        |   259-280   | DashboardAuthoringService.scala
+    pipelineOutputTypes                | def        |   282-283   | DashboardAuthoringService.scala
+    fetchCapability                    | def        |   285-297   | DashboardAuthoringService.scala
+    degradeMessage                     | def        |   299-300   | DashboardAuthoringService.scala
+    parseAndValidate                   | def        |   302-312   | DashboardAuthoringService.scala
+    mapClaudeError                     | def        |   314-319   | DashboardAuthoringService.scala
+    totalTokensOf                      | def        |   321-324   | DashboardAuthoringService.scala
+    runAttempt                         | def        |   327-339   | DashboardAuthoringService.scala
+    runRepair                          | def        |   341-361   | DashboardAuthoringService.scala
+    streamAttempt                      | def        |   363-397   | AuthoringStreamingOps.scala
+    completeStream                     | def        |   399-433   | AuthoringStreamingOps.scala
+    runStreamingRepair                 | def        |   435-470   | AuthoringStreamingOps.scala
+
+## services/insights/InsightRenderService.scala (base 401 lines)
+  container class InsightRenderService at base lines 50-367
+    InsightRenderService               | import     |    72-72    | InsightRenderService.scala
+    log                                | val        |    74-74    | InsightRenderService.scala
+    inputs                             | val        |    75-75    | InsightRenderService.scala
+    timer                              | val        |    76-78    | InsightRenderService.scala
+    inFlight                           | val        |    80-82    | InsightRenderService.scala
+    listeners                          | val        |    84-84    | InsightRenderService.scala
+    addListener                        | def        |    85-85    | InsightRenderService.scala
+    afterRunSucceeded                  | def        |    87-89    | InsightRenderService.scala
+    renderForRun                       | def        |    91-101   | InsightRenderService.scala
+    refresh                            | def        |   103-115   | InsightRenderService.scala
+    startRequested                     | def        |   117-141   | InsightRenderService.scala
+    latestFor                          | def        |   143-144   | InsightRenderService.scala
+    lastBucket                         | val        |   146-148   | InsightRenderService.scala
+    passBusy                           | val        |   149-149   | InsightRenderService.scala
+    tickPass                           | def        |   151-163   | InsightRenderService.scala
+    runLocked                          | def        |   165-176   | InsightRenderService.scala
+    runCandidates                      | def        |   178-192   | InsightRenderService.scala
+    startRender                        | def        |   194-204   | InsightRenderService.scala
+    launch                             | def        |   206-214   | InsightRenderService.scala
+    observe                            | def        |   216-217   | InsightRenderService.scala
+    renderAuthorised                   | def        |   219-250   | InsightRenderService.scala
+    proceed                            | def        |   252-278   | InsightRenderService.scala
+    throttled                          | def        |   280-284   | InsightRenderService.scala
+    send                               | def        |   286-312   | InsightRenderService.scala
+    rowFor                             | def        |   314-344   | InsightRenderService.scala
+    resolveModel                       | def        |   346-352   | InsightRenderService.scala
+    write                              | def        |   354-363   | InsightRenderService.scala
+    notifyRendered                     | def        |   365-366   | InsightRenderService.scala
+  container object InsightRenderService at base lines 369-401
+    ViewerRefusal                      | val        |   371-372   | InsightRenderService.scala
+    LockKey                            | val        |   374-375   | InsightRenderService.scala
+    ResolvedModel                      | case class |   377-378   | InsightRenderService.scala
+    RenderContext                      | case class |   380-383   | InsightRenderService.scala
+    RenderResult                       | trait      |   385-385   | InsightRenderService.scala
+    RenderResult                       | object     |   386-394   | InsightRenderService.scala
+    refreshOf                          | def        |   396-397   | InsightRenderService.scala
+    sequentially                       | def        |   399-400   | InsightRenderService.scala
+  extract base lines 27-44 (top-level types) -> InsightRenderTypes.scala
+
+## widenings (file, container, member, now in, before, after, referenced from)
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | withRowCap | main | private def withRowCap[A](ds: DataSource)(f: Int => Future[A | private[engine] def withRowCap[A](ds: DataSource)(f: Int =>  | EngineSourceLoadOps
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | evalOneStep | main | private def evalOneStep(currentRows: Seq[Row], step: Pipelin | private[engine] def evalOneStep(currentRows: Seq[Row], step: | EngineTreeWalkOps
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | requiredConfigProblems | EngineTreeWalkOps | private def requiredConfigProblems(step: PipelineStep): Vect | private[engine] def requiredConfigProblems(step: PipelineSte | main
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | makeContext | main | private def makeContext( | private[engine] def makeContext( | EngineTreeWalkOps
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | loadTextRowFromBytes | EngineFileParseOps | private def loadTextRowFromBytes(path: String, bytes: Array[ | private[engine] def loadTextRowFromBytes(path: String, bytes | EngineSourceLoadOps
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | loadPdfRowsFromBytes | EngineFileParseOps | private def loadPdfRowsFromBytes(source: PdfSource, bytes: A | private[engine] def loadPdfRowsFromBytes(source: PdfSource,  | EngineSourceLoadOps
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | loadImageRowFromBytes | EngineFileParseOps | private def loadImageRowFromBytes(path: String, bytes: Array | private[engine] def loadImageRowFromBytes(path: String, byte | EngineSourceLoadOps
+  InProcessPipelineEngine.scala | InProcessPipelineEngine | csvRowsWithinLimits | EngineFileParseOps | private def csvRowsWithinLimits(c: CsvSource, bytes: Array[B | private[engine] def csvRowsWithinLimits(c: CsvSource, bytes: | EngineSourceLoadOps
+  PipelineProposalService.scala | PipelineProposalService | cleanupSource | main | private def cleanupSource(id: DataSourceId, implicitConnecto | private[pipelines] def cleanupSource(id: DataSourceId, impli | ProposalCreateOps
+  PipelineProposalService.scala | PipelineProposalService | createDryRun | main | private val createDryRun = new PipelineCreateDryRun(dataSour | private[pipelines] val createDryRun = new PipelineCreateDryR | ProposalDryRunOps
+  PipelineProposalService.scala | PipelineProposalService | dryRun | ProposalDryRunOps | private def dryRun(proposal: PipelineProposal, user: Authent | private[pipelines] def dryRun(proposal: PipelineProposal, us | main
+  PipelineProposalService.scala | PipelineProposalService | rootDryRun | main | private val rootDryRun = new PipelineRootDryRun(dataSourceRe | private[pipelines] val rootDryRun = new PipelineRootDryRun(d | ProposalDryRunOps
+  PipelineProposalService.scala | PipelineProposalService | DryRunRoot | main | private type DryRunRoot = PipelineRootDryRun.Root | private[pipelines] type DryRunRoot = PipelineRootDryRun.Root | ProposalDryRunOps
+  PipelineProposalService.scala | PipelineProposalService | inlineCsvRejection | ProposalDryRunOps | private def inlineCsvRejection(address: String): ServiceErro | private[pipelines] def inlineCsvRejection(address: String):  | ProposalResolveOps
+  PipelineProposalService.scala | PipelineProposalService | validateAllSourceReferences | ProposalDryRunOps | private def validateAllSourceReferences(roots: Vector[Pipeli | private[pipelines] def validateAllSourceReferences(roots: Ve | main
+  PipelineProposalService.scala | PipelineProposalService | resolveAllRoots | ProposalResolveOps | private def resolveAllRoots( | private[pipelines] def resolveAllRoots( | main
+  PipelineProposalService.scala | PipelineProposalService | inlineName | ProposalResolveOps | private def inlineName(source: PipelineProposalSource): Stri | private[pipelines] def inlineName(source: PipelineProposalSo | ProposalDryRunOps
+  PipelineProposalService.scala | PipelineProposalService | createPipeline | ProposalCreateOps | private def createPipeline( | private[pipelines] def createPipeline( | main
+  PipelineProposalService.scala | PipelineProposalService | rollbackSourceOnly | ProposalCreateOps | private def rollbackSourceOnly(resolved: ResolvedSource, use | private[pipelines] def rollbackSourceOnly(resolved: Resolved | ProposalResolveOps
+  PipelineProposalService.scala | PipelineProposalService | InlineSourceKinds | main | private val InlineSourceKinds: Set[String] = | private[pipelines] val InlineSourceKinds: Set[String] = | ProposalStructureOps
+  PipelineRunExecutor.scala | PipelineRunExecutor | log | main | private val log = LoggerFactory.getLogger(classOf[PipelineRu | private[pipelines] val log = LoggerFactory.getLogger(classOf | RunExecutorSuccessOps
+  PipelineRunExecutor.scala | PipelineRunExecutor | pipelineGone | main | private def pipelineGone(pipelineId: PipelineId): ServiceErr | private[pipelines] def pipelineGone(pipelineId: PipelineId): | RunExecutorSuccessOps
+  PipelineRunExecutor.scala | PipelineRunExecutor | executeRunSuccess | RunExecutorSuccessOps | private def executeRunSuccess( | private[pipelines] def executeRunSuccess( | main
+  PipelineRunSucceededWrites.scala | PipelineRunSucceededWrites | log | main | private val log = LoggerFactory.getLogger(classOf[PipelineRu | private[pipelines] val log = LoggerFactory.getLogger(classOf | RunSucceededWritesChain
+  PipelineRunSucceededWrites.scala | PipelineRunSucceededWrites | deletedRecovery | main | private val deletedRecovery = new PipelineRunDeletedRecovery | private[pipelines] val deletedRecovery = new PipelineRunDele | RunSucceededWritesChain
+  PipelineRunSucceededWrites.scala | PipelineRunSucceededWrites | historyConfigs | main | private def historyConfigs(outputs: Vector[Output]): Future[ | private[pipelines] def historyConfigs(outputs: Vector[Output | RunSucceededWritesChain
+  PipelineRunSucceededWrites.scala | PipelineRunSucceededWrites | failIfLostTerminalWrite | main | private def failIfLostTerminalWrite(runId: PipelineRunId, wo | private[pipelines] def failIfLostTerminalWrite(runId: Pipeli | RunSucceededWritesChain
+  PipelineRunSucceededWrites.scala | PipelineRunSucceededWrites | extractBinaryRefs | main | private def extractBinaryRefs(pipelineId: PipelineId, nodeSt | private[pipelines] def extractBinaryRefs(pipelineId: Pipelin | RunSucceededWritesChain
+  WorkspaceContextService.scala | WorkspaceContextService | StatsRowLimit | main | private val StatsRowLimit: Int = 500 | private[workspace] val StatsRowLimit: Int = 500 | WorkspaceContextEntryOps
+  WorkspaceContextComputations.scala | WorkspaceContextComputations | SampleColumnLimit | main | protected val SampleColumnLimit: Int = 40 | protected[workspace] val SampleColumnLimit: Int = 40 | WorkspaceContextService.scala:WorkspaceContextEntryOps
+  WorkspaceContextComputations.scala | WorkspaceContextComputations | contentFieldNames | main | protected def contentFieldNames(fields: Vector[DataField]):  | protected[workspace] def contentFieldNames(fields: Vector[Da | WorkspaceContextService.scala:WorkspaceContextEntryOps
+  WorkspaceContextComputations.scala | WorkspaceContextComputations | overflowStructuredFieldNames | main | protected def overflowStructuredFieldNames(fields: Vector[Da | protected[workspace] def overflowStructuredFieldNames(fields | WorkspaceContextService.scala:WorkspaceContextEntryOps
+  WorkspaceContextComputations.scala | WorkspaceContextComputations | roundToFourDecimals | main | private def roundToFourDecimals(v: Double): Double = | private[workspace] def roundToFourDecimals(v: Double): Doubl | WorkspaceContextJoinHints
+  DashboardAuthoringService.scala | DashboardAuthoringService | AttemptOutcome | main | private final case class AttemptOutcome(proposal: DashboardP | private[proposals] final case class AttemptOutcome(proposal: | AuthoringStreamingOps
+  DashboardAuthoringService.scala | DashboardAuthoringService | parseAndValidate | main | private def parseAndValidate(text: String, user: Authenticat | private[proposals] def parseAndValidate(text: String, user:  | AuthoringStreamingOps
+  DashboardAuthoringService.scala | DashboardAuthoringService | mapClaudeError | main | private def mapClaudeError(err: ClaudeError): AuthoringError | private[proposals] def mapClaudeError(err: ClaudeError): Aut | AuthoringStreamingOps
+  DashboardAuthoringService.scala | DashboardAuthoringService | streamAttempt | AuthoringStreamingOps | private def streamAttempt( | private[proposals] def streamAttempt( | main

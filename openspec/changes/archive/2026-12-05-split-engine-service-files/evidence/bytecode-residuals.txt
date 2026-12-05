@@ -1,0 +1,37 @@
+HEL-1984 bytecode comparison: the residuals, each explained (see bytecode-compare.txt for the raw output and
+bytecode-compare-script.txt for the tool; bytecode-dryrun-base-vs-base.txt is the empty-diff control, task 2.2).
+
+What is identical, per original class group (class + companion + nested/anonymous classes, plus the new traits after the split):
+- LoggerFactory.getLogger call sites: equal in every group (PipelineProposalService 1, PipelineRunExecutor 1, PipelineService 1,
+  PipelineRunSucceededWrites 1, InsightRenderService 1, others 0): no logger category changed.
+- <init> putfield order: equal for every class once the added `$init$` calls of the new (def-only) traits are set aside; those traits assign
+  no field. WorkspaceContextService's <init> additionally calls WorkspaceContextJoinHints.$init$ before WorkspaceContextComputations.$init$
+  (linearisation of `Computations extends JoinHints`).
+- WorkspaceContextComputations `$init$` field setters: the same 13 assigned fields, same literals (50, 50, 20 for the three moved constants);
+  the three join-hint setters now run in JoinHints.$init$ ahead of the remaining ten, which no code reads during initialisation.
+- ExecutionContext resolution: for every call that takes an ExecutionContext argument (base 46 sites over the nine groups, after 46), the
+  instruction pushing it is the class member `ec` in both (a `getfield ec` at the base, the `ec()` accessor now that `ec` is a
+  `private[pkg] val`; the tool folds the two to "member ec"). DashboardAuthoringService's two sites (assembleGroundedContext's
+  traverse -> member ec, and the AuthoringConversationTurns constructor call -> the implicit ec) are identical before and after.
+  Finding: the design's "local MdcPropagatingExecutionContext implicits next to the class ec" do not exist in this file at the base
+  (`git show af2a9bbea:...DashboardAuthoringService.scala | grep MdcPropagating` finds only two scaladoc mentions), so there is no
+  such call site to list; the streaming attempt/repair code that moved has no Future call that takes the EC as a last argument.
+- 598 other classes of the five packages (including the moved top-level types StepExecutionException, SourceReadStats, InvalidGraph,
+  LaneReferenceError, NodeKey/RootKey/StepKey, TreeWalkResult, InsightRenderConfig, InsightRefreshAccepted, InsightTickPass): `javap -c -p`
+  byte-identical to the base (the `Compiled from` source-file line aside).
+
+Residual external-reference differences (26 lines in total), and why:
+1. `lambdaDeserialize` bootstrap: one more per new trait that holds serialisable lambdas (scalac emits one per class/interface). Not a call
+   that runs at runtime unless a lambda is deserialised, which nothing here does.
+2. InProcessPipelineEngine: 2 lambdas (`apply:(I)Function1`, `apply:(RestSource,PagingSink,I)Function1`) and
+   PipelineRunSucceededWrites: 1 lambda (`apply:()Function1`): a lambda that was non-capturing in the class now captures `this` because it
+   sits in a trait (`apply:(LSELF;...)`). Same body, same semantics; it only holds a reference to the owner it already belonged to.
+3. WorkspaceContextService group (3 base-only, 17 after-only): (a) the moved JoinCandidate companion is now
+   `WorkspaceContextJoinHints$JoinCandidate$` instead of `WorkspaceContextComputations$JoinCandidate$` (class name moves with the trait);
+   (b) `computeJoinHints$` / `roundToFourDecimals$` forwarders are now owned by WorkspaceContextJoinHints; (c) calls from the moved
+   WorkspaceContextEntryOps to inherited members (`classifySemanticRole`, `computeColumnStats`, `sanitizeSampleRows`,
+   `contentFieldNames`, `overflowStructuredFieldNames`, `SampleColumnLimit`) are emitted against the declaring trait
+   `WorkspaceContextComputations` instead of the class itself (same method, resolved by virtual dispatch on the same object);
+   (d) +6 `class WorkspaceContextComputations` constant-pool references for the self-type casts, (e) one `$init$` reference.
+4. WorkspaceContextComputations group: +1 reference for the `WorkspaceContextJoinHints.$init$` call it now makes.
+No removed public method and no changed implicit resolution is seen in the external-reference multisets.

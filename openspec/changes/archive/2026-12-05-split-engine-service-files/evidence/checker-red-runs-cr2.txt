@@ -1,0 +1,6 @@
+== wild
+FINDINGS (1):
+  - services/pipelines/PipelineRunSucceededWrites.scala: file-level imports differ from base beyond non-implicit selector pruning: base import removed but not prunable: import scala.jdk.CollectionConv
+== impl
+FINDINGS (1):
+  - services/insights/InsightRenderTypes.scala: import is not a base file-level import (verbatim or non-implicit selector-pruned): import scala.concurrent.Future

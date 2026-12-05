@@ -1,0 +1,12 @@
+HEL-1984 pointers at head (design D6; dispositions of the base hits are in hit-list-path-bound-guards.txt)
+
+Updated (production-facing doc):
+- docs/live-draft-preview.md: "`InProcessPipelineEngine.scala:112,660,672`" -> "`InProcessPipelineEngine.scala`, `EngineSourceLoadOps.scala:17,23`"
+  (loadRows/loadRowsWithStats moved to EngineSourceLoadOps.scala); "`InProcessPipelineEngine.scala:521`" -> "`EngineSourceLoadOps.scala:23`,
+  `loadRowsWithStats`". The other line pointers in that doc (`PipelineRunExecutor.scala:144`, `PipelineService.scala:254-263`) already did
+  not match the base text; the code they describe did not move, so they were left alone.
+Recorded, not edited: PipelineStepRepository.scala:1178 (5a file; still true, see hit list), test-file comments (hit list 5-8, 10).
+Production comments in the nine files and new files: none cites a line number of a moved member.
+Guard counts at head (`Forbidden(` construction sites per file named in ExistenceNotLeakedRows): PipelineRunExecutor.scala 2, PipelineService.scala 1,
+InsightRenderService.scala 1 (RunExecutorSuccessOps.scala 0, PipelineServiceLaneChecks.scala 0): the map is unchanged and
+ExistenceNotLeakedRoutesSpec is green at head (guard-specs-at-head.txt).

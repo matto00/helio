@@ -50,7 +50,7 @@ database path is cold (section 6), plus ~6-9 ms of evaluation for 500 rows, plus
   to the pipeline owner and needs owner/editor access (`:263-267`).
 - **Source row caps.** A `dataset` source is capped at 500 rows (`DataSourceService.scala:77,300`, `staticMaxRows` and `DatasetMaxRows`), a CSV at
   `CSV_MAX_ROWS` = 50,000 (`CsvLimits.scala:18`), and a `rest_api`/`sql` read at the head `MaxRunRows` = 1,000
-  (`InProcessPipelineEngine.scala:112,660,672`). So a run over a REST/SQL source never sees more than its first 1,000
+  (`InProcessPipelineEngine.scala`, `EngineSourceLoadOps.scala:17,23`). So a run over a REST/SQL source never sees more than its first 1,000
   rows: a 1,000-row head sample is the run's own input, if the source has not changed. The existing source-level
   previews return less: `SourceService.previewRest/previewSql` take 10 rows (`SourceRefreshPreviewOps.scala:80,93`, mixed into `SourceService`) and
   `GET /api/data-sources/:id/preview` is clamped to 500 and supports only csv/dataset
@@ -214,7 +214,7 @@ file kinds was decision D; the owner ruled `head-1000-manual-refresh`: no larger
 
 **How it is taken and refreshed.** A new read-only endpoint (not an existing one: none returns 1,000 REST/SQL rows)
 returns `{rows, capturedAt, sourceRowCount, truncated}` built from `loadRowsWithStats` and `SourceReadStats`
-(`InProcessPipelineEngine.scala:521`; `truncationFields` already derives `truncated`/`availableRowCount`,
+(`EngineSourceLoadOps.scala:23`, `loadRowsWithStats`; `truncationFields` already derives `truncated`/`availableRowCount`,
 `PipelineRunPreview.scala:294`). Refresh is explicit (a button) plus an automatic first capture when the editor opens
 with nothing cached. It must **not** re-fetch a live REST/SQL source per edit: that is the exact behaviour of today's
 preview (`PipelineRunPreview.scala:280`) the owner wants gone.

@@ -1,0 +1,6 @@
+shard 0 before: Suites: completed 144, aborted 0 / Tests: succeeded 1337, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=238
+shard 1 before: Suites: completed 166, aborted 0 / Tests: succeeded 1852, failed 0, canceled 4, ignored 0, pending 0 / exit=0 seconds=266
+shard 2 before: Suites: completed 170, aborted 0 / Tests: succeeded 2271, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=256
+shard 3 before: Suites: completed 170, aborted 0 / Tests: succeeded 2595, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=256
+shard 4 before: Suites: completed 170, aborted 0 / Tests: succeeded 1829, failed 0, canceled 0, ignored 0, pending 0 / exit=0 seconds=262
+shard 5 before: Suites: completed 170, aborted 0 / Tests: succeeded 1869, failed 0, canceled 1, ignored 0, pending 0 / exit=0 seconds=300

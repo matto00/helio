@@ -1,0 +1,84 @@
+HEL-1984 D5.1 member-verbatim check (base af2a9bbea vs /home/matt/Development/helio/.claude/worktrees/task/split-engine-service-files/HEL-1984)
+widened members (modifier widening to the enclosing package, each referenced from another file):
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        withRowCap                   in InProcessPipelineEngine.scala  | private def withRowCap[A](ds: DataSource)(f: Int => Future[A]): Future  ->  private[engine] def withRowCap[A](ds: DataSource)(f: Int => Future[A])
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        evalOneStep                  in InProcessPipelineEngine.scala  | private def evalOneStep(currentRows: Seq[Row], step: PipelineStep, ctx  ->  private[engine] def evalOneStep(currentRows: Seq[Row], step: PipelineS
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        requiredConfigProblems       in EngineTreeWalkOps.scala        | private def requiredConfigProblems(step: PipelineStep): Vector[String]  ->  private[engine] def requiredConfigProblems(step: PipelineStep): Vector
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        makeContext                  in InProcessPipelineEngine.scala  | private def makeContext(  ->  private[engine] def makeContext(
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        loadTextRowFromBytes         in EngineFileParseOps.scala       | private def loadTextRowFromBytes(path: String, bytes: Array[Byte]): Se  ->  private[engine] def loadTextRowFromBytes(path: String, bytes: Array[By
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        loadPdfRowsFromBytes         in EngineFileParseOps.scala       | private def loadPdfRowsFromBytes(source: PdfSource, bytes: Array[Byte]  ->  private[engine] def loadPdfRowsFromBytes(source: PdfSource, bytes: Arr
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        loadImageRowFromBytes        in EngineFileParseOps.scala       | private def loadImageRowFromBytes(path: String, bytes: Array[Byte]): E  ->  private[engine] def loadImageRowFromBytes(path: String, bytes: Array[B
+  InProcessPipelineEngine.scala          InProcessPipelineEngine        csvRowsWithinLimits          in EngineFileParseOps.scala       | private def csvRowsWithinLimits(c: CsvSource, bytes: Array[Byte]): Fut  ->  private[engine] def csvRowsWithinLimits(c: CsvSource, bytes: Array[Byt
+  PipelineProposalService.scala          PipelineProposalService        cleanupSource                in PipelineProposalService.scala  | private def cleanupSource(id: DataSourceId, implicitConnector: Boolean  ->  private[pipelines] def cleanupSource(id: DataSourceId, implicitConnect
+  PipelineProposalService.scala          PipelineProposalService        createDryRun                 in PipelineProposalService.scala  | private val createDryRun = new PipelineCreateDryRun(dataSourceRepo)  ->  private[pipelines] val createDryRun = new PipelineCreateDryRun(dataSou
+  PipelineProposalService.scala          PipelineProposalService        dryRun                       in ProposalDryRunOps.scala        | private def dryRun(proposal: PipelineProposal, user: AuthenticatedUser  ->  private[pipelines] def dryRun(proposal: PipelineProposal, user: Authen
+  PipelineProposalService.scala          PipelineProposalService        rootDryRun                   in PipelineProposalService.scala  | private val rootDryRun = new PipelineRootDryRun(dataSourceRepo, source  ->  private[pipelines] val rootDryRun = new PipelineRootDryRun(dataSourceR
+  PipelineProposalService.scala          PipelineProposalService        DryRunRoot                   in PipelineProposalService.scala  | private type DryRunRoot = PipelineRootDryRun.Root  ->  private[pipelines] type DryRunRoot = PipelineRootDryRun.Root
+  PipelineProposalService.scala          PipelineProposalService        inlineCsvRejection           in ProposalDryRunOps.scala        | private def inlineCsvRejection(address: String): ServiceError =  ->  private[pipelines] def inlineCsvRejection(address: String): ServiceErr
+  PipelineProposalService.scala          PipelineProposalService        validateAllSourceReferences  in ProposalDryRunOps.scala        | private def validateAllSourceReferences(roots: Vector[PipelineProposal  ->  private[pipelines] def validateAllSourceReferences(roots: Vector[Pipel
+  PipelineProposalService.scala          PipelineProposalService        resolveAllRoots              in ProposalResolveOps.scala       | private def resolveAllRoots(  ->  private[pipelines] def resolveAllRoots(
+  PipelineProposalService.scala          PipelineProposalService        inlineName                   in ProposalResolveOps.scala       | private def inlineName(source: PipelineProposalSource): String =  ->  private[pipelines] def inlineName(source: PipelineProposalSource): Str
+  PipelineProposalService.scala          PipelineProposalService        createPipeline               in ProposalCreateOps.scala        | private def createPipeline(  ->  private[pipelines] def createPipeline(
+  PipelineProposalService.scala          PipelineProposalService        rollbackSourceOnly           in ProposalCreateOps.scala        | private def rollbackSourceOnly(resolved: ResolvedSource, user: Authent  ->  private[pipelines] def rollbackSourceOnly(resolved: ResolvedSource, us
+  PipelineProposalService.scala          PipelineProposalService        InlineSourceKinds            in PipelineProposalService.scala  | private val InlineSourceKinds: Set[String] =  ->  private[pipelines] val InlineSourceKinds: Set[String] =
+  PipelineRunExecutor.scala              PipelineRunExecutor            log                          in PipelineRunExecutor.scala      | private val log = LoggerFactory.getLogger(classOf[PipelineRunService])  ->  private[pipelines] val log = LoggerFactory.getLogger(classOf[PipelineR
+  PipelineRunExecutor.scala              PipelineRunExecutor            pipelineGone                 in PipelineRunExecutor.scala      | private def pipelineGone(pipelineId: PipelineId): ServiceError =  ->  private[pipelines] def pipelineGone(pipelineId: PipelineId): ServiceEr
+  PipelineRunExecutor.scala              PipelineRunExecutor            executeRunSuccess            in RunExecutorSuccessOps.scala    | private def executeRunSuccess(  ->  private[pipelines] def executeRunSuccess(
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     log                          in PipelineRunSucceededWrites.scala | private val log = LoggerFactory.getLogger(classOf[PipelineRunService])  ->  private[pipelines] val log = LoggerFactory.getLogger(classOf[PipelineR
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     deletedRecovery              in PipelineRunSucceededWrites.scala | private val deletedRecovery = new PipelineRunDeletedRecovery(pipelineR  ->  private[pipelines] val deletedRecovery = new PipelineRunDeletedRecover
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     historyConfigs               in PipelineRunSucceededWrites.scala | private def historyConfigs(outputs: Vector[Output]): Future[Map[String  ->  private[pipelines] def historyConfigs(outputs: Vector[Output]): Future
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     failIfLostTerminalWrite      in PipelineRunSucceededWrites.scala | private def failIfLostTerminalWrite(runId: PipelineRunId, won: Boolean  ->  private[pipelines] def failIfLostTerminalWrite(runId: PipelineRunId, w
+  PipelineRunSucceededWrites.scala       PipelineRunSucceededWrites     extractBinaryRefs            in PipelineRunSucceededWrites.scala | private def extractBinaryRefs(pipelineId: PipelineId, nodeStepId: Opti  ->  private[pipelines] def extractBinaryRefs(pipelineId: PipelineId, nodeS
+  WorkspaceContextService.scala          WorkspaceContextService        StatsRowLimit                in WorkspaceContextService.scala  | private val StatsRowLimit: Int = 500  ->  private[workspace] val StatsRowLimit: Int = 500
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   SampleColumnLimit            in WorkspaceContextComputations.scala | protected val SampleColumnLimit: Int = 40  ->  protected[workspace] val SampleColumnLimit: Int = 40
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   contentFieldNames            in WorkspaceContextComputations.scala | protected def contentFieldNames(fields: Vector[DataField]): Set[String  ->  protected[workspace] def contentFieldNames(fields: Vector[DataField]):
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   overflowStructuredFieldNames in WorkspaceContextComputations.scala | protected def overflowStructuredFieldNames(fields: Vector[DataField],   ->  protected[workspace] def overflowStructuredFieldNames(fields: Vector[D
+  WorkspaceContextComputations.scala     WorkspaceContextComputations   roundToFourDecimals          in WorkspaceContextComputations.scala | private def roundToFourDecimals(v: Double): Double =  ->  private[workspace] def roundToFourDecimals(v: Double): Double =
+  DashboardAuthoringService.scala        DashboardAuthoringService      AttemptOutcome               in DashboardAuthoringService.scala | private final case class AttemptOutcome(proposal: DashboardProposal, w  ->  private[proposals] final case class AttemptOutcome(proposal: Dashboard
+  DashboardAuthoringService.scala        DashboardAuthoringService      parseAndValidate             in DashboardAuthoringService.scala | private def parseAndValidate(text: String, user: AuthenticatedUser): F  ->  private[proposals] def parseAndValidate(text: String, user: Authentica
+  DashboardAuthoringService.scala        DashboardAuthoringService      mapClaudeError               in DashboardAuthoringService.scala | private def mapClaudeError(err: ClaudeError): AuthoringError = err mat  ->  private[proposals] def mapClaudeError(err: ClaudeError): AuthoringErro
+  DashboardAuthoringService.scala        DashboardAuthoringService      streamAttempt                in AuthoringStreamingOps.scala    | private def streamAttempt(  ->  private[proposals] def streamAttempt(
+line counts (limit 400):
+    140 domain/engine/EngineFileParseOps.scala
+    196 domain/engine/EngineSourceLoadOps.scala
+    352 domain/engine/EngineTreeWalkOps.scala
+    269 domain/engine/InProcessPipelineEngine.scala   (base 1010)
+     92 domain/engine/PipelineEngineTypes.scala
+    383 services/insights/InsightRenderService.scala   (base 401)
+     27 services/insights/InsightRenderTypes.scala
+    184 services/pipelines/PipelineProposalService.scala   (base 711)
+    316 services/pipelines/PipelineRunExecutor.scala   (base 526)
+    103 services/pipelines/PipelineRunSucceededWrites.scala   (base 422)
+    371 services/pipelines/PipelineService.scala   (base 475)
+    113 services/pipelines/PipelineServiceLaneChecks.scala
+    135 services/pipelines/ProposalCreateOps.scala
+    106 services/pipelines/ProposalDryRunOps.scala
+    134 services/pipelines/ProposalResolveOps.scala
+    199 services/pipelines/ProposalStructureOps.scala
+    229 services/pipelines/RunExecutorSuccessOps.scala
+    336 services/pipelines/RunSucceededWritesChain.scala
+    123 services/proposals/AuthoringStreamingOps.scala
+    363 services/proposals/DashboardAuthoringService.scala   (base 471)
+    379 services/workspace/WorkspaceContextComputations.scala   (base 538)
+    155 services/workspace/WorkspaceContextEntryOps.scala
+    165 services/workspace/WorkspaceContextJoinHints.scala
+    116 services/workspace/WorkspaceContextPipelineOps.scala
+    255 services/workspace/WorkspaceContextService.scala   (base 509)
+  InProcessPipelineEngine.scala: 95 string literals equal
+  InProcessPipelineEngine.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  PipelineProposalService.scala: 58 string literals equal
+  PipelineProposalService.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  PipelineRunExecutor.scala: 32 string literals equal
+  PipelineRunExecutor.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  PipelineService.scala: 40 string literals equal
+  PipelineService.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  PipelineRunSucceededWrites.scala: 27 string literals equal
+  PipelineRunSucceededWrites.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  WorkspaceContextService.scala: 10 string literals equal
+  WorkspaceContextService.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  WorkspaceContextComputations.scala: 39 string literals equal
+  WorkspaceContextComputations.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  DashboardAuthoringService.scala: 10 string literals equal
+  DashboardAuthoringService.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+  InsightRenderService.scala: 32 string literals equal
+  InsightRenderService.scala: tokens implicit,getLogger,Implicits,ExecutionContext,MdcPropagatingExecutionContext,Future,... equal
+RESULT: clean (no findings)

@@ -1,0 +1,23 @@
+HEL-1984 line counts before (base af2a9bbea, git show; wc -l)
+
+## The nine files in scope
+ 1010 domain/engine/InProcessPipelineEngine.scala
+  711 services/pipelines/PipelineProposalService.scala
+  538 services/workspace/WorkspaceContextComputations.scala
+  526 services/pipelines/PipelineRunExecutor.scala
+  509 services/workspace/WorkspaceContextService.scala
+  475 services/pipelines/PipelineService.scala
+  471 services/proposals/DashboardAuthoringService.scala
+  422 services/pipelines/PipelineRunSucceededWrites.scala
+  401 services/insights/InsightRenderService.scala
+
+## Informational: every other backend/src/main .scala file over 400 lines in domain/engine, services/pipelines, services/workspace, services/proposals, services/insights (not touched by this change)
+ 1010 domain/engine/InProcessPipelineEngine.scala
+  711 services/pipelines/PipelineProposalService.scala
+  538 services/workspace/WorkspaceContextComputations.scala
+  526 services/pipelines/PipelineRunExecutor.scala
+  509 services/workspace/WorkspaceContextService.scala
+  475 services/pipelines/PipelineService.scala
+  471 services/proposals/DashboardAuthoringService.scala
+  422 services/pipelines/PipelineRunSucceededWrites.scala
+  401 services/insights/InsightRenderService.scala

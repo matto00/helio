@@ -1,0 +1,41 @@
+== domain/engine/InProcessPipelineEngine: base classes 5, after classes 5 (traits: EngineTreeWalkOps,EngineSourceLoadOps,EngineFileParseOps); external refs base 1992 after 1992; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 7 entries, after 7 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 2 after 2; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+== services/pipelines/PipelineProposalService: base classes 6, after classes 6 (traits: ProposalDryRunOps,ProposalStructureOps,ProposalResolveOps,ProposalCreateOps); external refs base 1839 after 1839; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 11 entries, after 11 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 8 after 8; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+== services/pipelines/PipelineRunExecutor: base classes 9, after classes 9 (traits: RunExecutorSuccessOps); external refs base 792 after 792; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 16 entries, after 16 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 1 after 1; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+== services/pipelines/PipelineService: base classes 4, after classes 4 (traits: PipelineServiceLaneChecks); external refs base 680 after 680; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 17 entries, after 17 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 14 after 14; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+== services/pipelines/PipelineRunSucceededWrites: base classes 7, after classes 7 (traits: RunSucceededWritesChain); external refs base 703 after 703; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 18 entries, after 18 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 5 after 5; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+== services/workspace/WorkspaceContextService: base classes 5, after classes 5 (traits: WorkspaceContextPipelineOps,WorkspaceContextEntryOps); external refs base 656 after 656; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 14 entries, after 14 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 6 after 6; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+== services/workspace/WorkspaceContextComputations: base classes 5, after classes 5 (traits: WorkspaceContextJoinHints); external refs base 652 after 652; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 0 entries, after 0 entries, identical-after-removing-new-$init$-calls=True
+   trait $init$ field-setter order, base WorkspaceContextComputations.$init$ : ['SampleRowLimit_$eq', 'SampleColumnLimit_$eq', 'SampleCellCharLimit_$eq', 'TruncationMarker_$eq', 'DistinctCountCap_$eq', 'ExampleValueLimit_$eq', 'MeanRoundingScale_$eq', 'DimensionCardinalityThreshold_$eq', 'MaxColumnsPerNameBucket_$eq', 'MaxJoinHints_$eq', 'MinDistinctForFullConfidence_$eq', 'TemporalNameTokens_$eq', 'IdentifierNameTokens_$eq']
+   after JoinHints.$init$ then Computations.$init$ (linearisation order): ['SampleRowLimit_$eq', 'SampleColumnLimit_$eq', 'SampleCellCharLimit_$eq', 'TruncationMarker_$eq', 'DistinctCountCap_$eq', 'ExampleValueLimit_$eq', 'MeanRoundingScale_$eq', 'DimensionCardinalityThreshold_$eq', 'MaxColumnsPerNameBucket_$eq', 'MaxJoinHints_$eq', 'MinDistinctForFullConfidence_$eq', 'TemporalNameTokens_$eq', 'IdentifierNameTokens_$eq']
+   same multiset of assigned fields: True ; same literal values: see javap evidence
+   ExecutionContext call sites: base 0 after 0; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+== services/proposals/DashboardAuthoringService: base classes 8, after classes 8 (traits: AuthoringStreamingOps); external refs base 953 after 953; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 8 entries, after 8 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 2 after 2; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 0 after 0
+== services/insights/InsightRenderService: base classes 24, after classes 24 (traits: none); external refs base 1339 after 1339; only-base 0 only-after 0
+   <init> putfield/$init$ order: base 22 entries, after 22 entries, identical-after-removing-new-$init$-calls=True
+   ExecutionContext call sites: base 8 after 8; methods whose EC-source list differs: 0
+   LoggerFactory.getLogger call sites: base 1 after 1
+classes outside the groups (incl. the extracted top-level types): 598 byte-identical javap -c -p, 0 differ, 0 only in after: []
+RESULT: residual-only (see +/- lines above)

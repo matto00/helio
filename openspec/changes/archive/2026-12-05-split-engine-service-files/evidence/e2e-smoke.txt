@@ -1,0 +1,35 @@
+HEL-1984 e2e smoke at the merged head (f6c06f5a0), task 4.6. Playwright --workers=2, DEV_PORT=7416 BACKEND_PORT=10323, lane DB helio_hel1984 (DATABASE_URL jdbc form, DB_USER=$USER; e2e/support/db.cjs strips the jdbc: prefix).
+
+Run 1: backend started by scripts/concertino/start-servers.sh (normal dev mode). 5 spec files, 10 tests, 10 passed (53.2s):
+e2e/hel1096-run-to-update-affordance.spec.ts:131:7 › HEL-1096 run-to-update affordance (real backend) › a denied form submit shows the specific-rule toast; clicking 'Run to update' submits a real run 
+e2e/hel1096-run-to-update-affordance.spec.ts:187:7 › HEL-1096 run-to-update affordance (real backend) › a guard-rejected 'Run to update' (429) shows a distinct rate/concurrency-limited message, never 
+e2e/hel1094-sse-fan-out-panel-refresh.spec.ts:32:7 › HEL-1094 SSE fan-out panel refresh (real backend, default tick interval) › a form panel submit's downstream auto-run visibly refreshes a bound tabl
+e2e/hel1277-output-history-scrubber.spec.ts:57:7 › History view: scrub, changed-rows highlight, summary-only point (light)
+e2e/hel1277-output-history-scrubber.spec.ts:197:7 › dashboard chart panel draws a labelled "vs" overlay from config.compare (light)
+e2e/hel1277-output-history-scrubber.spec.ts:57:7 › History view: scrub, changed-rows highlight, summary-only point (dark)
+e2e/hel1277-output-history-scrubber.spec.ts:197:7 › dashboard chart panel draws a labelled "vs" overlay from config.compare (dark)
+e2e/hel910-pipeline-to-dashboard-flow.spec.ts:81:7 › HEL-910 source -> pipeline -> Outputs -> dashboard (live UI proof) › New pipeline with a manually-entered ('pasted') table -> three table Outputs -
+e2e/hel1648-pipeline-scoped-source-sample.spec.ts:34:7 › HEL-1648 pipeline-scoped source sample (live) › editor sees the label desktop + phone in both themes; viewer sees none and sends no request
+e2e/hel910-pipeline-to-dashboard-flow.spec.ts:205:7 › HEL-910 place an already-existing Output on a dashboard (<= 2 interactions) › empty-state 'Add panel' CTA -> click the Output card places it
+
+Run 2: KEYLESS backend (stop-servers.sh, then DEV_PORT/BACKEND_PORT/DATABASE_URL/DB_USER exported with ANTHROPIC_API_KEY= scripts/e2e-backend.sh lane-start, then start-servers.sh reusing it for the frontend). 5 spec files, 15 tests, 15 passed (59.4s):
+e2e/hel1743-insight-refresh.spec.ts:39:5 › insight refresh: run trigger, panel Refresh button, pin trigger (keyless backend)
+e2e/hel1744-insight-panel-free-tier-upsell.spec.ts:19:5 › insight: a free-tier pipeline owner with no render sees the upsell
+e2e/hel1744-insight-panel-author-and-public-viewer.spec.ts:37:9 › insight: author, two cited sentences, chip popover focus, public viewer (light desktop)
+e2e/hel1746-ask-ui-dashboard-drawer.spec.ts:53:9 › ask: keyboard-only drawer, cited answer, chip provenance, real pin placed (keyless failed state), focus return (light desktop)
+e2e/hel1746-ask-ui-dashboard-drawer.spec.ts:53:9 › ask: keyboard-only drawer, cited answer, chip provenance, real pin placed (keyless failed state), focus return (light phone)
+e2e/hel1744-insight-panel-author-and-public-viewer.spec.ts:37:9 › insight: author, two cited sentences, chip popover focus, public viewer (light phone)
+e2e/hel1746-ask-ui-dashboard-drawer.spec.ts:53:9 › ask: keyboard-only drawer, cited answer, chip provenance, real pin placed (keyless failed state), focus return (dark desktop)
+e2e/hel1746-ask-ui-dashboard-drawer.spec.ts:53:9 › ask: keyboard-only drawer, cited answer, chip provenance, real pin placed (keyless failed state), focus return (dark phone)
+e2e/hel1744-insight-panel-author-and-public-viewer.spec.ts:37:9 › insight: author, two cited sentences, chip popover focus, public viewer (dark desktop)
+e2e/hel1781-ask-shared-dashboard.spec.ts:228:9 › HEL-1781 ask about a shared dashboard › viewer (desktop): asks, sees a cited answer and no pin, opens provenance through the per-panel route only
+e2e/hel1781-ask-shared-dashboard.spec.ts:228:9 › HEL-1781 ask about a shared dashboard › viewer (phone): asks, sees a cited answer and no pin, opens provenance through the per-panel route only
+e2e/hel1781-ask-shared-dashboard.spec.ts:276:7 › HEL-1781 ask about a shared dashboard › editor with no pipeline grant: asks and sees no pin
+e2e/hel1781-ask-shared-dashboard.spec.ts:291:7 › HEL-1781 ask about a shared dashboard › free-tier grantee: the upsell, and no ask request
+e2e/hel1781-ask-shared-dashboard.spec.ts:305:7 › HEL-1781 ask about a shared dashboard › owner regression: the chip still reads the Output provenance route and a pin is offered
+e2e/hel1744-insight-panel-author-and-public-viewer.spec.ts:37:9 › insight: author, two cited sentences, chip popover focus, public viewer (dark phone)
+
+Coverage: pipeline create/run (hel910, hel1648, hel1094, hel1096, hel1277), insight panels and refresh (hel1743, hel1744 x2), ask grounded answers (hel1746, hel1781). No known-flake title failed; no retries.
+Residue: the specs delete their throwaway users (userCleanup / 'deleted 12 recorded throwaway user(s)' in run 1; run 2 likewise); nothing was left to delete by exact id.
+Servers stopped with scripts/concertino/stop-servers.sh; ports 7416 and 10323 confirmed free (ss).
+Not covered by any e2e run: proposal apply, workspace context assembly and dashboard authoring have no runnable e2e spec. hel665-message-composer and hel666-single-assistant-entry are quarantined in playwright.config.ts testIgnore (lines 95-100, HEL-951/HEL-960) and need a real ANTHROPIC_API_KEY. PipelineProposalService, WorkspaceContextService and DashboardAuthoringService are proved by testFull plus the bytecode identity (bytecode-compare.txt), not by e2e.

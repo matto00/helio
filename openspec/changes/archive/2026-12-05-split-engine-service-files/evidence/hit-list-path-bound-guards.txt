@@ -1,0 +1,36 @@
+HEL-1984 hit list: every non-archive reference to one of the nine file names (git grep -n at base af2a9bbea, archived openspec changes
+and this change's own directory excluded), with the disposition under design D6. The final column is re-checked at head in
+evidence/pointers-updated.txt.
+
+1. backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineStepRepository.scala:1178
+   "`PipelineRunSucceededWrites.scala` (the binary-refs write key)" -- a 5a file (C3: never edited). Disposition: still true after the
+   split: `extractBinaryRefs` / `isBinaryRefShape` (the binary-refs write key code) stay in PipelineRunSucceededWrites.scala (design D4).
+2. backend/src/main/scala/com/helio/services/workspace/WorkspaceContextBudget.scala:15 (comment about "705-line `WorkspaceContextService.scala`
+   (HEL-631, explicitly deferred"). Disposition: historical statement, file still exists, untouched.
+3. backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:15 (own scaladoc, "see ... `WorkspaceContextService.scala`").
+   Disposition: unchanged, still true (the trait is still mixed into WorkspaceContextService).
+4. backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRows.scala:153-155, 249, 258, 261 -- GUARD: counts `Forbidden(` construction
+   sites per file name (`PipelineService.scala` -> 1, `PipelineRunExecutor.scala` -> 2, `InsightRenderService.scala` -> 1).
+   Disposition: no re-point needed. The sites stay in the named files: PipelineRunExecutor's two are in `executeRun` admission (kept in the
+   class file), PipelineService's one is in `requireEditorAccess` (class file), InsightRenderService's one is in the companion (kept).
+   Proof at head: evidence/guard-specs-at-head.txt (ExistenceNotLeakedSpec re-run, green) plus the `Forbidden(` per-file counts in
+   evidence/pointers-updated.txt.
+5. backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesPersistenceSpec.scala:90 (comment "PipelineRunExecutor.scala").
+   Disposition: test file, not otherwise touched; the site it names (`RunResultResponse` construction from `outcome.stepCounts`) is in
+   PipelineRunExecutor.scala/RunExecutorSuccessOps.scala; recorded as a stale-ish pointer, not edited (C4 / D6: test files only when touched).
+6. backend/src/test/scala/com/helio/infrastructure/persistence/pipelines/V94OutputsMigrationTrunkOrderSpec.scala:239 (comment naming
+   `PipelineRunSucceededWrites.scala` as the node_snapshots/binary_refs key site). Disposition: the chain moved to RunSucceededWritesChain.scala,
+   binary-refs extraction stays; test file not touched, recorded.
+7. backend/src/test/scala/com/helio/services/pipelines/PipelineCycleDetectionServiceSupport.scala:59 (comment "PipelineProposalService.scala:511").
+   Disposition: line-number pointer already drifted before this change; test file not touched, recorded.
+8. backend/src/test/scala/com/helio/services/sources/RestSourceConstructionSiteSpec.scala:60 (comment: `resolveRestSource(` --
+   `PipelineProposalService.scala`'s only construction site). GUARD (whole-tree scan of backend/src/main for REST source construction sites).
+   Disposition: it scans every main .scala file, so it covers the moved `resolveRestSource` (now in ProposalResolveOps.scala) automatically;
+   the comment names the old file (test file, not touched). Re-run at head: evidence/guard-specs-at-head.txt.
+9. docs/live-draft-preview.md:53, 217, 602, 611 (line-number pointers into InProcessPipelineEngine.scala, PipelineRunExecutor.scala,
+   PipelineService.scala). Disposition: production-facing doc; updated at head where the pointed code moved (see pointers-updated.txt).
+10. frontend/src/features/pipelines/state/draftOps.test.ts:119 (comment "resolveRootTrunkAnchor ... (PipelineService.scala:414)").
+    Disposition: frontend test comment, not touched (this change is backend-only; the member now lives in PipelineServiceLaneChecks.scala).
+
+Other source-text-reading specs/guards named in the design (whole-tree scans, no file-name binding): CuratedDecodeGuardSpec (walks
+backend/src/main). Re-run at head together with the specs above (task 4.4).
