@@ -35,7 +35,10 @@ export const proposalReviewTsx = join(
   repoRoot,
   "frontend/src/features/dashboards/ui/ProposalReview.tsx",
 );
-export const assistantToolSchemasScala = join(
+// HEL-1983: the assistant tool schemas are split across every `AssistantProposal*.scala` file of this package
+// (the trait plus its `AssistantProposal*Schemas` helper objects); readers scan the whole set.
+export const assistantToolSchemasDir = join(
   repoRoot,
-  "backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala",
+  "backend/src/main/scala/com/helio/api/protocols/assistant",
 );
+export const assistantToolSchemasFilePattern = /^AssistantProposal.*\.scala$/;

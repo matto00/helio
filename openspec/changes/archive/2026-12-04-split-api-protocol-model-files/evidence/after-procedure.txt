@@ -1,0 +1,4 @@
+HEL-1983 after run (head 052358d5d, same procedure as baseline-procedure.txt): testFull in 8 exact-partition shards (HELIO_TEST_SHARD_INDEX=0..7,
+COUNT=8), lane DB helio_hel1983, nice -n 19 sbt -J-Xmx3g, test-reports moved aside before each run, XML counts == ScalaTest summary per shard
+(after-full-shards-summary.txt: allMatch=True, projectPaths=own). 0 failed, 0 aborted; every shard under 240 s.
+Result: names and (name, outcome) multisets equal the baseline except the 7 tests of AssistantProposalToolSchemasGoldenSpec (name-outcome-diff.txt).

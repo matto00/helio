@@ -1,10 +1,12 @@
-// Hand-rolled JsObject schema parsing for AssistantProposalToolSchemas.scala (moved verbatim from
-// the entry; the helpers that read the file's text close over it, loaded when the factory is called).
-import { readFileSync } from "node:fs";
+// Hand-rolled JsObject schema parsing for the AssistantProposal*.scala files (moved verbatim from the
+// entry; the helpers that read the files' text close over them, loaded when the factory is called).
+// HEL-1983: the schema vals are split across the trait file and its AssistantProposal*Schemas helper
+// objects, so each named val is looked up in the whole file set and must appear exactly once.
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { extractQuoted } from "./parse.mjs";
-import { assistantToolSchemasScala, repoRoot } from "./paths.mjs";
+import { assistantToolSchemasDir, assistantToolSchemasFilePattern, repoRoot } from "./paths.mjs";
 
 // Strip `//` and `/* */` comments before parsing — naive stripping would corrupt description
 // strings containing "://" (e.g. "https://dashboard.stripe.com/apikeys") or stray quotes inside
@@ -42,9 +44,18 @@ export function stripComments(src) {
 }
 
 export function createAssistantScala() {
-  const assistantSrc = stripComments(readFileSync(assistantToolSchemasScala, "utf8"));
+  const assistantFileNames = readdirSync(assistantToolSchemasDir)
+    .filter((f) => assistantToolSchemasFilePattern.test(f))
+    .sort();
+  if (assistantFileNames.length === 0)
+    throw new Error(`${assistantToolSchemasDir}: no AssistantProposal*.scala files found`);
+  const assistantFiles = assistantFileNames.map((name) => ({
+    name,
+    src: stripComments(readFileSync(join(assistantToolSchemasDir, name), "utf8")),
+  }));
+  const assistantFileSet = `${assistantToolSchemasDir}/{${assistantFileNames.join(",")}}`;
 
-  function findMatchingParen(src, openIdx) {
+  function findMatchingParen(src, openIdx, where = assistantFileSet) {
     let depth = 0;
     for (let i = openIdx; i < src.length; i++) {
       if (src[i] === "(") depth++;
@@ -53,7 +64,7 @@ export function createAssistantScala() {
         if (depth === 0) return i;
       }
     }
-    throw new Error(`${assistantToolSchemasScala}: unbalanced parens from index ${openIdx}`);
+    throw new Error(`${where}: unbalanced parens from index ${openIdx}`);
   }
 
   // Split a JsObject(...)'s inner body on top-level commas only — commas nested inside a
@@ -100,11 +111,19 @@ export function createAssistantScala() {
   // Extract the body of `[private] val <name>: JsObject = JsObject(...)`.
   function extractValBody(name) {
     const marker = new RegExp(`val\\s+${name}\\s*:\\s*JsObject\\s*=\\s*JsObject\\(`);
-    const m = marker.exec(assistantSrc);
-    if (!m) throw new Error(`${assistantToolSchemasScala}: could not find "val ${name}: JsObject"`);
+    const hits = assistantFiles.map((f) => ({ f, m: marker.exec(f.src) })).filter((h) => h.m);
+    if (hits.length === 0)
+      throw new Error(`${assistantFileSet}: could not find "val ${name}: JsObject" in any file`);
+    if (hits.length > 1)
+      throw new Error(
+        `${assistantFileSet}: "val ${name}: JsObject" is defined in ${hits.length} files (${hits
+          .map((h) => h.f.name)
+          .join(", ")}); it must appear exactly once`,
+      );
+    const { f, m } = hits[0];
     const openIdx = m.index + m[0].length - 1;
-    const closeIdx = findMatchingParen(assistantSrc, openIdx);
-    return assistantSrc.slice(openIdx + 1, closeIdx);
+    const closeIdx = findMatchingParen(f.src, openIdx, join(assistantToolSchemasDir, f.name));
+    return f.src.slice(openIdx + 1, closeIdx);
   }
 
   // Resolve a top-level `"properties" -> JsObject(...)` entry's body from a schema val's body.

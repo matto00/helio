@@ -43,6 +43,7 @@ com.helio.api.protocols.DraftPreviewSeamSpec	1.352
 com.helio.api.protocols.DraftSaveSeamSpec	1.029
 com.helio.api.protocols.InsightSeamSpec	2.905
 com.helio.api.protocols.SourceSampleSeamSpec	1.017
+com.helio.api.protocols.assistant.AssistantProposalToolSchemasGoldenSpec	1.015
 com.helio.api.protocols.assistant.AssistantProposalToolSchemasOutputConfigSpec	1.022
 com.helio.api.protocols.assistant.AssistantProposalToolSchemasSpec	1.013
 com.helio.api.protocols.assistant.AssistantStepSchemasSpec	1.010

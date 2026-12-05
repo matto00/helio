@@ -1,0 +1,11 @@
+e2e smoke: lane servers via start-servers.sh (dev 7415, backend 10322), lane DB helio_hel1983, 2 workers, head 052358d5d+ec-annotation; throwaway users deleted by the suite's own cleanup
+Running 7 tests using 2 workers
+  ✓  2 [dev] › e2e/hel1628-source-sample-label.spec.ts:108:7 › HEL-1628 source sample store and label (live) › captures once on open, never per edit, once per refresh, and a reload starts fresh (11.7s)
+  ✓  3 [dev] › e2e/hel1628-source-sample-label.spec.ts:150:7 › HEL-1628 source sample store and label (live) › the four label cases render in both themes (19.8s)
+  ✓  1 [dev] › e2e/hel1648-pipeline-scoped-source-sample.spec.ts:34:7 › HEL-1648 pipeline-scoped source sample (live) › editor sees the label desktop + phone in both themes; viewer sees none and sends no request (36.3s)
+  ✓  4 [dev] › e2e/hel1628-source-sample-label.spec.ts:201:7 › HEL-1628 source sample store and label (live) › phone viewport: the source card carries the label and refresh, one capture on open (5.9s)
+  ✓  5 [dev] › e2e/hel1907-edit-source-settings.spec.ts:59:7 › HEL-1907 edit source settings, live › a tuning edit sends only the touched key; an endpoint edit confirms first; untouched keys survive (7.3s)
+  ✓  6 [dev] › e2e/hel910-pipeline-to-dashboard-flow.spec.ts:81:7 › HEL-910 source -> pipeline -> Outputs -> dashboard (live UI proof) › New pipeline with a manually-entered ('pasted') table -> three table Outputs -> all placed on a dashboard (14.2s)
+  ✓  7 [dev] › e2e/hel910-pipeline-to-dashboard-flow.spec.ts:205:7 › HEL-910 place an already-existing Output on a dashboard (<= 2 interactions) › empty-state 'Add panel' CTA -> click the Output card places it (2.9s)
+userCleanup: removed 0 of 9 conversation folders, 0 failed
+  7 passed (55.2s)

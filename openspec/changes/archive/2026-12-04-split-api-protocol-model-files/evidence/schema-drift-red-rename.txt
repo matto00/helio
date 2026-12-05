@@ -1,0 +1,3 @@
+MUTATION 1: rename PipelineProposalStepSchema in AssistantProposalPipelineSchemas.scala
+Error: /home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/backend/src/main/scala/com/helio/api/protocols/assistant/{AssistantProposalDashboardSchemas.scala,AssistantProposalPatchSetSchemas.scala,AssistantProposalPipelineSchemas.scala,AssistantProposalSchemaSupport.scala,AssistantProposalToolSchemas.scala}: could not find "val PipelineProposalStepSchema: JsObject" in any file
+exit=1

@@ -1,0 +1,15 @@
+check-schema-drift: raw recursive walk found 204 entries under /home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/schemas
+file:///home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/scripts/check-schema-drift/assistant-scala.mjs:104
+    if (!m) throw new Error(`${assistantToolSchemasScala}: could not find "val ${name}: JsObject"`);
+                  ^
+
+Error: /home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala: could not find "val DashboardProposalSchema: JsObject"
+    at extractValBody (file:///home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/scripts/check-schema-drift/assistant-scala.mjs:104:19)
+    at scalaSchemaPropertyNames (file:///home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/scripts/check-schema-drift/assistant-scala.mjs:119:51)
+    at checkAssistantToolParity (file:///home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/scripts/check-schema-drift/assistant-parity.mjs:53:14)
+    at file:///home/matt/Development/helio/.claude/worktrees/task/split-api-protocol-model-files/HEL-1983/scripts/check-schema-drift.mjs:20:38
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2

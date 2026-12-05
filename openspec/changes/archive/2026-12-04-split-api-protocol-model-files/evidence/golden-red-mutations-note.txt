@@ -1,0 +1,3 @@
+Mutation 1 (golden-red-desc-mutation.txt): propose_dashboard description "(name + panels)" -> "(name + panel)" in AssistantProposalToolSchemas.scala: the propose_dashboard case FAILS.
+Mutation 2 (golden-red-schema-mutation.txt): a description inside the shared panel schema "panel-level" -> "panel level": the dashboard/combined tools FAIL.
+Both mutations were reverted with git checkout. Mutation 3 (forward-reference swap of two helper vals) is recorded after the split in golden-red-swap-mutation.txt.

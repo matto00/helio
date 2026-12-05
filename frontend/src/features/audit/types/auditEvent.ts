@@ -1,7 +1,7 @@
 // Audit event domain types — mirrors the backend `AuditEventResponse` wire
 // shape (`AuditEventProtocol.scala`, HEL-488).
 
-/** Mirrors backend `AuditSource` (`domain/model/model.scala`). `mcp` is a
+/** Mirrors backend `AuditSource` (`domain/model/AgentAndAuditModels.scala`). `mcp` is a
  *  legal wire value the DB CHECK constraint allows but is never actually
  *  produced today (no reliable signal distinguishes an MCP call from a
  *  plain PAT call) — design.md Decision 6/6a. The UI never infers "MCP"

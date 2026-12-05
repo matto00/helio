@@ -1,8 +1,8 @@
 # Protocols — Assistant
 
-Assistant conversation request/response types, and the workspace-assistant tool-call schemas (`AssistantProposalToolSchemas`, `AssistantStepSchemas`) offered to Claude's function-calling loop.
+Assistant conversation request/response types, and the workspace-assistant tool-call schemas (`AssistantProposalToolSchemas` and its `AssistantProposal{Dashboard,Pipeline,PatchSet}Schemas`/`AssistantProposalSchemaSupport` helper objects, `AssistantStepSchemas`) offered to Claude's function-calling loop.
 
-Holds: `AssistantConversationProtocol`, `AssistantProposalToolSchemas`, `AssistantProtocol`.
+Holds: `AssistantConversationProtocol`, `AssistantProposalDashboardSchemas`, `AssistantProposalPatchSetSchemas`, `AssistantProposalPipelineSchemas`, `AssistantProposalSchemaSupport`, `AssistantProposalToolSchemas`, `AssistantProtocol`.
 
 Does NOT hold: protocol types for other domains, or business logic — every
 type here is a case class / spray-json `RootJsonFormat` (or a trait

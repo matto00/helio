@@ -1,0 +1,369 @@
+package com.helio.api
+
+import org.apache.pekko.actor.typed.ActorSystem
+import org.apache.pekko.http.scaladsl.model.StatusCodes
+import org.apache.pekko.http.scaladsl.server.{Directives, Route}
+import org.apache.pekko.stream.{Materializer, SystemMaterializer}
+import com.helio.api.http._
+import com.helio.api.routes.agents._
+import com.helio.api.routes.alerts._
+import com.helio.api.routes.assistant._
+import com.helio.api.routes.audit._
+import com.helio.api.routes.auth._
+import com.helio.api.routes.dashboards._
+import com.helio.api.routes.home.HomeSummaryRoutes
+import com.helio.api.routes.hooks._
+import com.helio.api.routes.panels._
+import com.helio.api.routes.patchsets._
+import com.helio.api.routes.pipelines._
+import com.helio.api.routes.firstrun.FirstRunRoutes
+import com.helio.api.routes.proposals._
+import com.helio.api.routes.sources._
+import com.helio.api.routes.workspace._
+import com.helio.domain.model.DashboardId
+import com.helio.api.routes.ask.AskRoutes
+import com.helio.services.pipelines.draftpreview.DraftPreviewConfig
+import com.helio.services.pipelines.PipelineRunGuardConfig
+import com.helio.domain.history.PayloadHistoryConfig
+import com.helio.services.telemetry.ProductTelemetryConfig
+import com.helio.api.routes.telemetry.ProductEventRoutes
+import com.helio.api.routes.admin.AdminUsageRoutes
+import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository}
+import com.helio.infrastructure.persistence.pipelines.PipelineRepository
+import com.helio.infrastructure.persistence.dashboards.DashboardRepository
+import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.panels.PanelRepository
+import scala.collection.mutable.ListBuffer
+import scala.concurrent.Future
+import scala.util.{Failure, Success}
+import org.slf4j.Logger
+import scala.concurrent.ExecutionContextExecutor
+import org.apache.pekko.http.cors.scaladsl.CorsDirectives._
+
+/** HEL-1983: the `ApiRoutes` route tree, moved verbatim out of `ApiRoutes` (the `routes` expression is the base text,
+ *  unchanged and in the same position relative to the wiring it reads). `ApiRoutes.routes` is the one instance of it. */
+private[api] final class ApiRoutesTree(
+    core: ApiRoutesCoreWiring,
+    pipelines: ApiRoutesPipelineWiring,
+    services: ApiRoutesServiceWiring,
+    dashboardRepo: DashboardRepository,
+    panelRepo: PanelRepository,
+    dataSourceRepo: DataSourceRepository,
+    userRepo: UserRepository,
+    userPreferenceRepo: UserPreferenceRepository,
+    pipelineRepo: PipelineRepository,
+    pipelineRunGuardConfig: PipelineRunGuardConfig,
+    productTelemetryConfig: ProductTelemetryConfig,
+    payloadHistoryConfig: PayloadHistoryConfig,
+    draftPreviewConfig: DraftPreviewConfig,
+    log: Logger
+)(implicit system: ActorSystem[_])
+    extends Directives
+    with JsonProtocols {
+
+  import core._
+  import pipelines._
+  import services._
+
+  private implicit val ec: ExecutionContextExecutor = system.executionContext
+  private implicit val mat: Materializer = SystemMaterializer(system).materializer
+
+  // HEL-750: no ExceptionHandler/RejectionHandler was registered anywhere in the
+  // backend before this. Pekko's default handling for an unhandled exception or
+  // rejection runs OUTSIDE the `cors(corsSettings) { ... }` scope below (it's applied
+  // by the server binding, wrapping the route this class exposes), so the resulting
+  // failure response reached the client with no CORS headers at all -- surfacing to a
+  // browser as a confusing "CORS Missing Allow Origin" error instead of a clean 5xx.
+  // Registering `TopLevelErrorHandlers.topLevelExceptionHandler`/`topLevelRejectionHandler`
+  // immediately inside `cors(corsSettings)` guarantees `cors()` always sees the final
+  // response and attaches headers to it, regardless of how the request fails.
+  // `TopLevelErrorHandlers.corsRejectionHandler` wraps `cors(corsSettings)` from the
+  // OUTSIDE (fold-in, design.md D6) -- the only placement that can catch the
+  // `CorsRejection` `cors()` itself raises for a disallowed `Origin`, since that
+  // rejection is minted before control ever reaches the pair registered inside it.
+  // See `TopLevelErrorHandlers.scala` for the handlers themselves (extracted, design.md D5).
+
+  val routes: Route =
+    handleRejections(TopLevelErrorHandlers.corsRejectionHandler) {
+    cors(corsSettings) {
+      handleExceptions(TopLevelErrorHandlers.topLevelExceptionHandler) {
+      handleRejections(TopLevelErrorHandlers.topLevelRejectionHandler) {
+      traceContext.withTraceContext {
+      health.routes ~
+        pathPrefix("api") {
+          // HEL-287 D4: custom-header CSRF check for every non-GET request
+          // that carries the session cookie. Applied once, ahead of the
+          // public/authenticated split below, so it covers `logout` (moved
+          // into the authenticated tree) uniformly; register/login exempt
+          // themselves naturally since no cookie exists yet on the request
+          // that is about to mint one.
+          authDirectives.requireCsrfHeader {
+            // HEL-495 design.md D4: the outermost directive inside requireCsrfHeader,
+            // wrapping confineScopedToken (and everything beneath it) in its entirety
+            // so every request under /api — regardless of which of the three
+            // downstream auth branches ultimately handles it — is counted against its
+            // rate-limit bucket before any auth-confinement or route logic runs.
+            rateLimitDirective.rateLimit(exempt = DraftPreviewRoutes.isDraftPreviewRequest) {
+            // HEL-369 design.md Decision 2: the single confinement chokepoint
+            // for scoped tokens, wrapping the ENTIRE three-way branch split
+            // below (pathPrefix("auth") / optionalAuthenticate / authenticate).
+            // Placed here — between requireCsrfHeader and the concat — so no
+            // branch (present or future) ever gets a chance to independently
+            // resolve a scoped token's identity before this directive has
+            // confined it to /api/hooks/*. See AuthDirectives.confineScopedToken's
+            // scaladoc for the full resolution walkthrough and why a round-1
+            // design that applied this only inside the `authenticate` branch
+            // was rejected (it left optionalAuthenticate's identical
+            // token-resolution chain unconfined).
+            authDirectives.confineScopedToken { tokenScope =>
+            concat(
+              // HEL-702: mfaRoutesOpt's public verifyRoute (POST
+              // /api/auth/mfa/verify) sits alongside auth.routes/oauth.routes
+              // — like register/login/the OAuth callback, no session cookie
+              // exists on this request yet, so requireCsrfHeader above is
+              // naturally inert.
+              pathPrefix("auth") { concat(auth.routes, oauth.routes, mfaRoutesOpt.fold(reject: Route)(_.verifyRoute)) },
+              // HEL-955 design.md D5 / HEL-1923: the connector completion routes, so an unauthenticated human (or one
+              // whose browser holds a stale session cookie) can complete a pending Connector out-of-band, while a VALID
+              // session is still checked against ownership inside the service. Mounted ahead of
+              // optionalAuthenticate, which would `401` a present-but-unresolvable credential before the completion
+              // token is even read. The gate MUST be the non-consuming pathPrefixTest: the routes match the full
+              // path("connectors" / "completion" ...) themselves. Still behind rate-limiting and CSRF (both wrap this
+              // whole branch already); any non-matching request under the prefix falls through to the branches below.
+              pathPrefixTest("connectors" / "completion") {
+                authDirectives.completionIdentity { userOpt =>
+                  new ConnectorCompletionRoutes(connectorCompletionService, userOpt).routes
+                }
+              },
+              authDirectives.optionalAuthenticate { userOpt =>
+                concat(
+                  new PublicDashboardRoutes(panelRepo, aclDirective, userOpt, outputRepo, Option(pipelineRepo), Some(nodeSnapshotRepo), provenanceServiceOpt, Some(outputHistoryService), Some(outputInsightReadService), Some(dashboardRepo), Some(dataSourceRepo)).routes,
+                  imageUploadServiceOpt.fold(reject: Route)(svc => new PublicUploadRoutes(svc).routes)
+                )
+              },
+              authDirectives.authenticate { authenticatedUser =>
+                concat(
+                  // POST /api/auth/logout — cookie-derived identity; clears the cookie
+                  pathPrefix("auth") { auth.logoutRoute },
+                  // HEL-702: GET/POST /api/auth/mfa/... — status, enroll,
+                  // enroll/confirm, backup-codes/regenerate, disable.
+                  pathPrefix("auth") {
+                    mfaRoutesOpt.fold(reject: Route)(_.authenticatedRoutes(authenticatedUser))
+                  },
+                  // GET /api/auth/me — returns the current user profile
+                  pathPrefix("auth") {
+                    path("me") {
+                      get {
+                        val responseFuture = userRepo.findById(authenticatedUser.id).flatMap {
+                          case Some(user) => userResponses(user).map(Option(_))
+                          case None       => Future.successful(None)
+                        }
+
+                        onComplete(responseFuture) {
+                          case Success(Some(userResponse)) =>
+                            complete(StatusCodes.OK, userResponse)
+                          case Success(None) =>
+                            complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
+                          case Failure(ex) =>
+                            // HEL-311: log the full exception server-side; never echo
+                            // raw exception text in the client-facing body.
+                            log.error(s"GET /api/auth/me failed for user ${authenticatedUser.id.value}", ex)
+                            complete(StatusCodes.InternalServerError, ErrorResponse("Internal server error"))
+                        }
+                      }
+                    }
+                  },
+                  pathPrefix("users") {
+                    path("me" / "update") {
+                      patch {
+                        entity(as[UpdateUserPreferenceRequest]) { req =>
+                          val userId = authenticatedUser.id
+                          val futures = ListBuffer[Future[Unit]]()
+
+                          if (req.fields.contains("accentColor")) {
+                            req.user.accentColor.foreach { color =>
+                              futures += userPreferenceRepo.upsertGlobalPrefs(userId, color)
+                            }
+                          }
+
+                          if (req.fields.contains("zoomLevel")) {
+                            for {
+                              zoom <- req.user.zoomLevel
+                              dashId <- req.user.dashboardId
+                            } {
+                              futures += userPreferenceRepo.upsertDashboardZoom(userId, DashboardId(dashId), zoom)
+                            }
+                          }
+
+                          val updateFuture = Future.sequence(futures.toSeq)
+                          onComplete(updateFuture.flatMap(_ => userPreferenceRepo.getPreferences(userId))) {
+                            case Success(prefs) =>
+                              complete(StatusCodes.OK, UserPreferences(prefs.accentColor, prefs.zoomLevels, prefs.contextListWidth, prefs.contextListCollapsed, prefs.typeStyle, prefs.density, prefs.motion, prefs.dashboardTabs, prefs.assistantModel))
+                            case Failure(ex) =>
+                              // HEL-311: log the full exception server-side; never echo
+                              // raw exception text in the client-facing body.
+                              log.error(s"PATCH /api/users/me/update failed for user ${authenticatedUser.id.value}", ex)
+                              complete(StatusCodes.InternalServerError, ErrorResponse("Internal server error"))
+                          }
+                        }
+                      }
+                    }
+                  },
+                  new UserPreferencesRoutes(userPreferenceRepo, authenticatedUser, assistantModelPolicy.catalog).routes,
+                  new DashboardProposalRoutes(proposalService, authenticatedUser).routes,
+                  new DashboardContentsRoutes(dashboardContentsService, authenticatedUser).routes,
+                  new AutoLayoutRoutes(autoLayoutService, authenticatedUser).routes,
+                  new DashboardFolderRoutes(dashboardFolderService, authenticatedUser).routes,
+                  new DashboardChangesRoutes(dashboardChangesService, authenticatedUser).routes,
+                  new DashboardPanelStatusRoutes(dashboardPanelStatusService, aclDirective, authenticatedUser).routes,
+                  new DashboardRoutes(dashboardService, authenticatedUser).routes,
+                  new DashboardSnapshotRoutes(dashboardService, authenticatedUser).routes,
+                  // HEL-904: `BoundPanelRoutes`/`POST /api/panels/bound` removed
+                  // alongside `BoundPanelService` (see its deletion note above).
+                  new PanelRoutes(panelService, authenticatedUser).routes,
+                  new PermissionRoutes(permissionService, authenticatedUser).routes,
+                  new ShareTokenRoutes(shareTokenService, authenticatedUser).routes,
+                  new DataSourceRoutes(dataSourceService, authenticatedUser, Some(csvUploadGate), Some(sourceService.configEdit)).routes,
+                  // HEL-505 (design.md Decision 6): the tighter per-user rate limit is threaded
+                  // IN to each route class and applied AFTER its own internal path match, never
+                  // wrapped externally around the whole `.routes` value -- an external wrap here
+                  // would run the rate-limit check (and consume budget) for EVERY request that
+                  // merely REACHES this point in the outer `concat`, including one this route
+                  // class's own `pathPrefix` ultimately rejects (e.g. a `/api/pipelines/...`
+                  // request falling through toward `PipelineRoutes` below), since Pekko directives
+                  // run before the inner route's own match/reject is known. Found via this
+                  // ticket's own route-level test (`ApiRoutesPipelineRunGuardSpec`): an external
+                  // wrap here made `analyze` -- never intentionally wrapped -- start 429ing too.
+                  new DataSourcePreviewRoutes(dataSourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow, Some(csvUploadGate), sourceSampleService).routes,
+                  new SourceRoutes(sourceService, authenticatedUser).routes,
+                  new SourcePreviewRoutes(sourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow).routes,
+                  new ConnectorRoutes(authenticatedUser).routes,
+                  // HEL-821: `ConnectorEntityRoutes` is distinct from `ConnectorRoutes` above
+                  // (design.md Decision 7) -- serves the new /api/connectors entity CRUD surface,
+                  // HEL-955 task 5.1: mounted BEFORE ConnectorEntityRoutes so the literal
+                  // "pending" path segment is never shadowed by ConnectorEntityRoutes'
+                  // `ConnectorIdSegment` matcher.
+                  new ConnectorPendingRoutes(connectorCompletionService, authenticatedUser).routes,
+                  new ConnectorEntityRoutes(connectorEntityService, authenticatedUser).routes,
+                  // HEL-955 design.md D9: owner-initiated completion-token re-mint.
+                  new ConnectorCompletionTokenRoutes(connectorCompletionService, authenticatedUser).routes,
+                  // HEL-391: distinct top-level `pipeline-shapes` prefix, NOT nested under
+                  // `pipelines` — mount order relative to PipelineRoutes doesn't matter (design.md
+                  // Decision 6).
+                  new PipelineShapeRoutes(pipelineShapeService, authenticatedUser).routes,
+                  // HEL-1136: distinct top-level `pipeline-step-catalog` prefix, NOT nested under
+                  // `pipelines` — same reason `pipeline-shapes` is top-level immediately above
+                  // (design.md Decision 2); mount order relative to PipelineRoutes doesn't matter.
+                  new PipelineStepCatalogRoutes(pipelineStepCatalogService, authenticatedUser).routes,
+                  // HEL-1619: MUST precede PipelineRoutes -- its unconstrained PipelineIdSegment GET would
+                  // otherwise swallow the literal "context-details" segment as a pipeline id.
+                  new PipelineContextDetailsRoutes(pipelineService, pipelineRunService, authenticatedUser).routes,
+                  // HEL-1625: same shadowing reason as `context-details` above.
+                  new PipelineContextAnalyzeRoutes(pipelineService, authenticatedUser).routes,
+                  // HEL-1630: `POST /api/pipelines/:id/draft-preview`; MUST precede PipelineRoutes for the same shadowing
+                  // reason as above.
+                  new DraftPreviewRoutes(draftPreviewService, authenticatedUser, draftPreviewRateLimitDirective, draftPreviewGate, draftPreviewConfig).routes,
+                  new PipelineDraftRoutes(draftSaveService, authenticatedUser).routes,
+                  new PipelineRoutes(pipelineService, authenticatedUser, Some(draftSaveService)).routes,
+                  new PipelineStepRoutes(pipelineService, authenticatedUser).routes,
+                  // HEL-906: `/api/pipelines/:id/outputs` + `/api/outputs/:id`.
+                  new OutputRoutes(outputService, authenticatedUser, Some(outputHistoryService), Some((resolvedNodePayloadHistoryRepo, payloadHistoryConfig)), Some(outputInsightReadService), Some(InsightRefreshWiring(insightRenderService, insightRefreshRateLimitDirective, insightRefreshRateLimitPerWindow))).routes,
+                  provenanceServiceOpt.fold(reject: Route)(svc => new ProvenanceRoutes(svc, authenticatedUser).routes),
+                  new PipelineProposalRoutes(pipelineProposalService, authenticatedUser).routes,
+                  // HEL-387: brand-new top-level `proposals` prefix (design.md
+                  // D6) — shares no path space with any existing route, so
+                  // mount order relative to the others is irrelevant.
+                  new CombinedProposalRoutes(combinedProposalService, authenticatedUser).routes,
+                  new FirstRunRoutes(firstRunDashboardService, authenticatedUser).routes,
+                  // HEL-406: brand-new top-level `patch-sets` prefix (mirrors
+                  // `proposals` above) — shares no path space with any
+                  // existing route, so mount order is irrelevant.
+                  new PatchSetRoutes(patchSetApplyService, patchSetPreviewService, authenticatedUser).routes,
+                  // HEL-413: brand-new `patch-sets/:id/undo` path (id = applicationId) — own
+                  // route file since it's a path-segment id, unlike apply/preview's bare
+                  // PatchSet-in-body shape; mount order relative to PatchSetRoutes is irrelevant.
+                  new PatchSetUndoRoutes(patchSetUndoService, authenticatedUser).routes,
+                  new PipelineRunSubmitRoutes(pipelineRunService, authenticatedUser).routes,
+                  // HEL-1174: mounted BEFORE PipelineRunStatusRoutes so the literal "latest"
+                  // path segment (runs/latest) is never shadowed by PipelineRunStatusRoutes'
+                  // `path("runs" / Segment)` wildcard, which would otherwise bind runId = "latest"
+                  // and swallow this request (design-gate round 1, change request 2 — see
+                  // PipelineRunLatestRoutes.scala's own doc comment).
+                  new PipelineRunLatestRoutes(pipelineRunService, authenticatedUser).routes,
+                  new PipelineRunStatusRoutes(pipelineRunService, authenticatedUser).routes,
+                  new PipelineRunHistoryRoutes(pipelineRunService, authenticatedUser).routes,
+                  new PipelineRunStreamRoutes(pipelineRunService, authenticatedUser).routes,
+                  new PipelinePermissionRoutes(pipelinePermissionService, authenticatedUser).routes,
+                  apiTokenServiceOpt.fold(reject: Route)(svc => new ApiTokenRoutes(svc, authenticatedUser).routes),
+                  new McpRefreshFamilyRoutes(mcpRefreshFamilyService, authenticatedUser).routes,
+                  // HEL-369: the only route family that consumes `tokenScope`
+                  // (extracted by confineScopedToken above the branch split).
+                  // Every other route class in this list keeps taking a bare
+                  // `authenticatedUser`, exactly as before this change.
+                  hookTriggerServiceOpt.fold(reject: Route)(svc => new HookRoutes(svc, authenticatedUser, tokenScope).routes),
+                  imageUploadServiceOpt.fold(reject: Route)(svc => new UploadRoutes(svc, authenticatedUser).routes),
+                  alertRuleServiceOpt.fold(reject: Route)(svc => new AlertRuleRoutes(svc, authenticatedUser).routes),
+                  alertEventServiceOpt.fold(reject: Route)(svc => new AlertEventRoutes(svc, authenticatedUser).routes),
+                  pipelineScheduleServiceOpt.fold(reject: Route)(svc => new PipelineScheduleRoutes(svc, authenticatedUser).routes),
+                  // HEL-1578: GET /api/home-summary. Mounted unconditionally: it needs only `dbContext`, which is required.
+                  new HomeSummaryRoutes(homeSummaryService, authenticatedUser).routes,
+                  // HEL-663: /api/assistant-conversations. HEL-665 (reopened composer ticket)
+                  // design.md D3/D4: assistantServiceOpt is passed in as an independently
+                  // nullable dependency — only the POST /:id/converse route checks it and
+                  // degrades to its own 503 when it's None.
+                  new AssistantConversationRoutes(
+                    assistantConversationService, assistantServiceOpt, chatAccessService, authenticatedUser,
+                    assistantModelPolicy, userId => userPreferenceRepo.getPreferences(userId).map(_.assistantModel)
+                  ).routes,
+                  new AssistantModelRoutes(
+                    assistantModelPolicy, chatAccessService, authenticatedUser,
+                    userId => userPreferenceRepo.getPreferences(userId).map(_.assistantModel)
+                  ).routes,
+                  // HEL-371: WorkspaceRoutes takes the teardown service as an Option (its own
+                  // optionality is unchanged by this ticket) and gates only its `.../teardown`
+                  // sub-route on it (design.md D2).
+                  new WorkspaceRoutes(Some(workspaceTeardownService), workspaceContextService, authenticatedUser).routes,
+                  // HEL-392: mounted UNCONDITIONALLY (unlike the `.fold(reject)`-gated route
+                  // families above) — a missing ANTHROPIC_API_KEY must degrade this specific
+                  // route to a clean 503, not a bare 404 that looks like the path doesn't exist
+                  // (task 4.2). DashboardAuthoringRoutes itself handles the `None` case.
+                  new DashboardAuthoringRoutes(dashboardAuthoringServiceOpt, authenticatedUser, Some(chatAccessService)).routes,
+                  // HEL-1745: mounted UNCONDITIONALLY (a missing key is a 503, not a 404); signed-in dashboard/Output grantees only.
+                  new AskRoutes(askDataServiceOpt, askAccess, chatAccessService, assistantModelPolicy, authenticatedUser).routes,
+                  // HEL-411: mounted UNCONDITIONALLY, same reasoning as DashboardAuthoringRoutes
+                  // above — a missing ANTHROPIC_API_KEY/DbContext must degrade this route to a
+                  // clean 503, not a bare 404. RefinementRoutes itself handles the `None` case.
+                  new RefinementRoutes(refinementServiceOpt, authenticatedUser, Some(chatAccessService)).routes,
+                  // HEL-472 (420-A): same `.fold(reject)`-gated optional-wiring pattern as
+                  // metricServiceOpt above — fixtures that don't pass an
+                  // AgentPreferencesRepository simply don't get the /api/preferences routes
+                  // mounted.
+                  agentPreferencesServiceOpt.fold(reject: Route)(svc => new AgentPreferencesRoutes(svc, authenticatedUser).routes),
+                  // HEL-478 (420-B): same `.fold(reject)`-gated optional-wiring pattern as
+                  // agentPreferencesServiceOpt above — fixtures that don't pass an
+                  // AgentMemoryRepository simply don't get the /api/agent/memory routes mounted.
+                  agentMemoryServiceOpt.fold(reject: Route)(svc => new AgentMemoryRoutes(svc, authenticatedUser).routes),
+                  // HEL-704: a missing RESEND_API_KEY/HELIO_EMAIL_FROM degrades only the
+                  // request-access endpoint internally (BetaAccessService), not this mount.
+                  new BetaAccessRoutes(betaAccessService, authenticatedUser, Option(userPreferenceRepo)).routes,
+                  // HEL-488: same `.fold(reject)`-gated optional-wiring pattern as the repos
+                  // above — fixtures that don't pass an AuditEventRepository simply don't get
+                  // the GET /api/audit-events route mounted.
+                  auditEventRepoOpt.fold(reject: Route)(repo => new AuditEventRoutes(repo, authenticatedUser).routes),
+                  // HEL-1208: write-only product-telemetry ingestion, own rate limiter.
+                  new ProductEventRoutes(productEventService, authenticatedUser, productEventsRateLimitDirective, productTelemetryConfig.rateLimitPerWindow).routes,
+                  // HEL-1211: owner-only aggregate usage view; the gate is server-side (AdminAccessService).
+                  new AdminUsageRoutes(adminAccessService, adminUsageService, authenticatedUser).routes
+                )
+              }
+            )
+            }
+            }
+          }
+        }
+      }
+      }
+      }
+    }
+    }
+}

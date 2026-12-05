@@ -16,6 +16,7 @@ import spray.json._
 import spray.json.DefaultJsonProtocol._
 
 import java.nio.file.{Files, Paths}
+import scala.jdk.CollectionConverters._
 
 /** GUARD (HEL-1740, labelled as such): green on a correct tree, red only by mutation (drop `insight` from one site; every
  *  mutation is recorded in openspec/changes/register-insight-output-kind/drift-mutations.md).
@@ -31,6 +32,15 @@ class OutputKindDriftSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
     val p = Paths.get("..").resolve(rel)
     withClue(s"$rel must exist")(Files.exists(p) shouldBe true)
     new String(Files.readAllBytes(p), "UTF-8")
+  }
+
+  /** HEL-1983: the assistant tool schemas are split across the trait file and its `AssistantProposal*Schemas` helper
+   *  objects, so the scan covers every `AssistantProposal*.scala` file of the package (never a single file). */
+  private def assistantToolSchemaSources: String = {
+    val dir   = Paths.get("../backend/src/main/scala/com/helio/api/protocols/assistant")
+    val files = Files.list(dir).iterator().asScala.filter(p => p.getFileName.toString.matches("AssistantProposal.*\\.scala")).toVector.sortBy(_.toString)
+    withClue("AssistantProposal*.scala files: ")(files.map(_.getFileName.toString) should contain allOf ("AssistantProposalToolSchemas.scala", "AssistantProposalDashboardSchemas.scala"))
+    files.map(p => new String(Files.readAllBytes(p), "UTF-8")).mkString("\n")
   }
 
   private def nonEmpty[A](what: String, xs: Set[A]): Set[A] = { withClue(s"$what: extraction found nothing")(xs should not be empty); xs }
@@ -133,7 +143,7 @@ class OutputKindDriftSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       s"$tool's Output kind enum equals the canonical kinds" in { proposalKindEnum(tool) shouldBe canonical }
     }
     "keep no hand-written kind list in AssistantProposalToolSchemas.scala" in {
-      repoFile("backend/src/main/scala/com/helio/api/protocols/assistant/AssistantProposalToolSchemas.scala") should not include "\"timeline\", \"markdown\""
+      assistantToolSchemaSources should not include "\"timeline\", \"markdown\""
     }
     "KeysDoc documents every insight key and value inside its insight: segment" in {
       val doc = OutputConfigValidation.KeysDoc

@@ -37,7 +37,7 @@ export interface DataSourceResponse {
    *  when null (spray-json drops `Option = None`) — read as `tag ?? null`. */
   tag?: string | null;
   /** HEL-907 design.md Decision 6 / HEL-1940: the source's own inferred schema, exactly as
-   *  `GET /api/data-sources` sends it: a plain array of fields (`DataSourceProtocol.scala`
+   *  `GET /api/data-sources` sends it: a plain array of fields (`DataSourceResponses.scala`
    *  `inferredSchema: Vector[InferredFieldResponse]`; `schemas/sources/data-source.schema.json`), `[]` when none
    *  was inferred. Never the create envelope's `{fields}` (`InferredSchemaResponse`). The type is required to match
    *  the contract; the context reader still defaults an absent value to `[]` defensively. */
@@ -146,7 +146,7 @@ export interface RowsPreview {
 }
 
 /** `POST /api/sources` response (REST/SQL create) — mirrors the backend's
- *  `CreateSourceResponse` (`DataSourceProtocol.scala`). HEL-907 evaluator-final-1: this
+ *  `CreateSourceResponse` (`DataSourceRequestModels.scala`). HEL-907 evaluator-final-1: this
  *  interface used to declare a `dataType` field the backend has not sent since HEL-904 (the
  *  real field is `inferredSchema: Option[InferredSchemaResponse]`, a SIBLING of `source`, not
  *  nested inside it) -- every create silently reported `dataType: null`, which callers could
@@ -170,7 +170,7 @@ export interface CreateSourceResult {
 }
 
 // ── Dataset rows/schema (HEL-1081) — mirrors backend's
-// `DataSourceProtocol.scala` `RowResponseRow`/`RowListResponse`/`RowWriteResponse`/
+// `DataSourceRequestModels.scala` `RowResponseRow`/`RowListResponse`/`RowWriteResponse`/
 // `RowResponse`/`DatasetFieldResponse`/`DatasetSchemaResponse`/`DatasetSchemaUpdateResponse`.
 // Rows are POSITIONAL arrays (`data: unknown[]`), never keyed objects — see design.md
 // Decision 2.
