@@ -11,6 +11,7 @@ import {
   checkDeployScript,
   checkMcpDeployScript,
   checkMcpDeployFile,
+  checkMemoryParity,
 } from "./check-cloud-run-cpu.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -39,7 +40,7 @@ expect(
   "workflow: flag only in a comment does not satisfy",
   checkWorkflow(
     wf
-      .replaceAll(' --no-cpu-throttling"', '"')
+      .replaceAll(" --no-cpu-throttling", "")
       .replace(/^(\s*)flags:/m, "$1# --no-cpu-throttling\n$1flags:"),
   ),
   "missing --no-cpu-throttling",
@@ -103,6 +104,48 @@ expect(
   "mcp script: deploy only in a comment is not a deploy",
   checkMcpDeployScript("# gcloud run deploy x --no-cpu-throttling\n"),
   "no gcloud run deploy",
+);
+
+// HEL-1961: both backend deploy paths carry exactly one --memory=2Gi (the 384 MB default-read pool is sized on a 1,536 MB heap), and equal.
+expect("memory: real workflow carries --memory=2Gi", checkWorkflow(wf), null);
+expect("memory: real deploy script carries --memory=2Gi", checkDeployScript(sh), null);
+expect("memory: real paths agree", checkMemoryParity(wf, sh), null);
+expect(
+  "workflow: --memory removed",
+  checkWorkflow(wf.replaceAll(" --memory=2Gi", "")),
+  "missing --memory=2Gi",
+);
+expect(
+  "workflow: --memory only in a comment does not satisfy",
+  checkWorkflow(
+    wf.replaceAll(" --memory=2Gi", "").replace(/^(\s*)flags:/m, "$1# --memory=2Gi\n$1flags:"),
+  ),
+  "missing --memory=2Gi",
+);
+expect(
+  "workflow: a value other than 2Gi",
+  checkWorkflow(wf.replaceAll("--memory=2Gi", "--memory=1Gi")),
+  "--memory must be 2Gi",
+);
+expect(
+  "workflow: two --memory tokens",
+  checkWorkflow(wf.replaceAll(" --memory=2Gi", " --memory=2Gi --memory=2Gi")),
+  "more than one --memory",
+);
+expect(
+  "script: --memory removed",
+  checkDeployScript(sh.replace(/^\s*--memory=\S+ \\\n/m, "")),
+  "missing --memory=2Gi",
+);
+expect(
+  "script: a value other than 2Gi",
+  checkDeployScript(sh.replaceAll("--memory=2Gi", "--memory=1Gi")),
+  "--memory must be 2Gi",
+);
+expect(
+  "paths: mismatched memory between the workflow and the script",
+  checkMemoryParity(wf, sh.replaceAll("--memory=2Gi", "--memory=1Gi")),
+  "memory differs",
 );
 
 // File missing: a temp root with no infra/deploy-mcp.sh.

@@ -22,8 +22,14 @@ class RowCapReadPathsSpec extends AnyWordSpec with Matchers with PagingRunHarnes
       super.withPermit(limit, systemDefault) {
         if (limit > systemDefault) log.add("ACQUIRED")
         val f = read
-        if (limit > systemDefault) f.onComplete(_ => log.add("RELEASED"))
-        f
+        // RELEASED is logged inside the read future's own chain (as RowCapRunSpec does, HEL-1971), so whoever awaits the gate's future observes it
+        // only after RELEASED is in the log; an unawaited `onComplete` raced the test's read of the log.
+        if (limit > systemDefault)
+          f.transform { done =>
+            log.add("RELEASED")
+            done
+          }
+        else f
       }
   }
   override protected def largeReadGate: LargeReadGate = recordingGate
@@ -42,8 +48,9 @@ class RowCapReadPathsSpec extends AnyWordSpec with Matchers with PagingRunHarnes
 
   private def holding[A](body: => A): A = {
     val held = Promise[Either[String, Unit]]()
-    recordingGate.withPermit(tenMiB, 8L * 1024L * 1024L)(held.future)
-    try body finally held.success(Right(()))
+    val gated = recordingGate.withPermit(tenMiB, 8L * 1024L * 1024L)(held.future)
+    // The permit's RELEASED entry is awaited before the next test clears the log (an unawaited release leaked into it).
+    try body finally { held.success(Right(())); await(gated) }
   }
 
   "preview of a source" should {
@@ -56,7 +63,12 @@ class RowCapReadPathsSpec extends AnyWordSpec with Matchers with PagingRunHarnes
 
     "fail with the busy error while the only permit is held" in {
       val (_, raised) = seedWith("/body9mib", None, None, s""","maxResponseBytes":$tenMiB""")
-      holding(await(sourceService.preview(raised, dummyUser)).left.toOption.get.message should include(Busy))
+      holding(await(sourceService.preview(raised, dummyUser)).left.toOption.get.message should (include(Busy) and include("""Source "paged-body9mib":""")))
+    }
+
+    "name the source in a limit error of its preview (HEL-1961)" in {
+      val (_, raised) = seedWith("/body9mib", None, None, s""","maxResponseBytes":$tenMiB""")
+      holding(await(sourceService.preview(raised, dummyUser)).left.toOption.get.message should startWith("""Source "paged-body9mib": Server busy"""))
     }
 
     "extract its head of rows inside the permit: ACQUIRED, the request, EXTRACT, then RELEASED" in {

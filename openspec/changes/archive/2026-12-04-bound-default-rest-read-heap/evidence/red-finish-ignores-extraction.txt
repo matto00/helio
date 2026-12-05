@@ -1,0 +1,51 @@
+MUTATION finish-ignores-extraction: in src/main/scala/com/helio/domain/connectors/ReadReservations.scala replace [if (!lock.synchronized(extractingNow)) releaseHeldParse(p)] with [releaseHeldParse(p)]
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+10:36:40,821 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:36:40,822 |-INFO in ch.qos.logback.classic.util.ContextInitializer@70e374e0 - No custom configurators were discovered as a service.
+10:36:40,822 |-INFO in ch.qos.logback.classic.util.ContextInitializer@70e374e0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:36:40,822 |-INFO in ch.qos.logback.classic.util.ContextInitializer@70e374e0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:36:40,823 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:36:40,824 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:36:40,852 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:36:40,853 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@207f9e09 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:36:40,854 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:36:40,856 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:36:40,856 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@207f9e09 - value "plain" substituted for "${LOG_APPENDER}"
+10:36:40,857 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:36:40,857 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:36:40,857 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:36:40,859 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:36:40,875 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:36:40,875 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:36:40,875 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:36:40,875 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@207f9e09 - value "INFO" substituted for "${LOG_LEVEL}"
+10:36:40,875 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:36:40,875 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@207f9e09 - value "plain" substituted for "${LOG_APPENDER}"
+10:36:40,876 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:36:40,876 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1d1eed9f - End of configuration.
+10:36:40,876 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1c78ebd4 - Registering current configuration as safe fallback point
+10:36:40,878 |-INFO in ch.qos.logback.classic.util.ContextInitializer@70e374e0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 54 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+10:36:40.880 INFO  [com-helio-domain-connectors-DefaultReadExtractionSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] DefaultReadExtractionSpec:
+[info] A paged read
+[info] - should hold a page's parse reservation while its extraction runs past the deadline, and release it when extraction returns *** FAILED ***
+[info]   0 was not equal to 5000 (DefaultReadExtractionSpec.scala:54)
+[info] - should hold the HEL-1901 probe's parse reservation while its extraction runs past the deadline *** FAILED ***
+[info]   0 was not equal to 5000 (DefaultReadExtractionSpec.scala:73)
+10:36:41.900 INFO  [com-helio-domain-connectors-DefaultReadExtractionSpec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 1 second, 590 milliseconds.
+[info] Total number of tests run: 2
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.DefaultReadExtractionSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

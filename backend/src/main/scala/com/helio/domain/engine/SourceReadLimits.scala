@@ -26,14 +26,65 @@ object SourceReadLimits {
   /** D11: the curated error of an opt-in body over [[MaxJsonValues]]; the engine names the source (see [[forSource]]). */
   val TooManyValuesMessage: String = s"The response holds too many JSON values (more than $MaxJsonValues); select fewer records or narrow the response"
 
-  /** Names the source in a limit error (the value budget); every other connector error passes through unchanged. */
+  // ---- HEL-1961: default-limit (8 MiB) REST reads ------------------------------------------------------------------------------
+
+  private val Mb = 1024L * 1024L
+
+  /** D3: the parse-heap estimate one default-limit page may be admitted at, 25% of the modelled 1,536 MB prod heap (2 GiB x 75%). */
+  val DefaultReadBudgetMb: Long = 384L
+
+  /** D4: the per-instance parse pool every default-limit page reserves its estimate from. */
+  val DefaultReadPoolMb: Long = 384L
+
+  /** D4a: the per-instance pool of buffered 2xx bodies, reserved before the request is sent (thirty-two 8 MiB bodies). */
+  val DefaultReadBodyPoolMb: Long = 256L
+
+  /** D4a: default-limit requests one connector owner (or ephemeral caller) may have in flight at once (owner ruling 2). */
+  val PerPrincipalSlots: Int = 4
+
+  // D2 (measured, `measurements.md`): E = 82 B x values + 82 B x keys + 4.25 B x body bytes, an upper bound of at least 1.10 x the
+  // measured reading of every shape in `DefaultReadHeapSpec`, minimal at the densest body (one-digit numbers).
+  private val BytesPerValue = 82L
+  private val BytesPerKey   = 82L
+
+  /** The estimated parse heap in bytes of a body holding `values` JSON values and `keys` object keys in `bodyBytes` bytes. */
+  def estimateParseBytes(values: Long, keys: Long, bodyBytes: Long): Long = BytesPerValue * values + BytesPerKey * keys + bodyBytes * 17L / 4L
+
+  val DefaultReadBudgetBytes: Long   = DefaultReadBudgetMb * Mb
+  val DefaultReadPoolBytes: Long     = DefaultReadPoolMb * Mb
+  val DefaultReadBodyPoolBytes: Long = DefaultReadBodyPoolMb * Mb
+
+  private val TooDensePrefix = "The response is too dense to read safely"
+
+  /** D3: a default-limit page whose estimate is over [[DefaultReadBudgetMb]]; refused before it is decoded. */
+  def tooDenseMessage(values: Long, bodyBytes: Long): String =
+    s"$TooDensePrefix (about $values JSON values in ${math.max(1L, (bodyBytes + Mb - 1) / Mb)} MiB); select fewer records or narrow the response"
+
+  /** D4a: one owner (or ephemeral caller) is at its [[PerPrincipalSlots]] in-flight default-limit requests. */
+  val PerPrincipalBusyMessage: String =
+    s"Too many REST source reads are running at once for the account that owns this source's connector (at most $PerPrincipalSlots at a time); " +
+      "wait for its other runs, previews or schema checks of REST sources to finish, then try again"
+
+  /** The paging time-budget error's fixed prefix (`RestPagedFetch`'s `budgetError`). */
+  val PagingBudgetPrefix: String = "Pagination exceeded its"
+
+  private val PagePrefix = """^Page \d+: """.r
+
+  /** D4d: a limit message with its optional `Page n: ` prefix removed. */
+  private def withoutPagePrefix(err: String): String = PagePrefix.replaceFirstIn(err, "")
+
+  /** Names the source in every limit error, keeping a `Page n: ` prefix in the final text; every other connector error passes through. */
   def forSource(sourceName: String, err: String): String =
-    if (err == TooManyValuesMessage) s"""Source "$sourceName": $err""" else err
+    if (isLimitError(err)) s"""Source "$sourceName": $err""" else err
 
   /** True for the curated messages of a read refused by a limit (never carries a response body or a credential): the engine raises these
-   *  as a [[SourceReadLimitException]], which the run reports as is instead of the generic "Pipeline execution failed". */
-  def isLimitError(err: String): Boolean =
-    err == TooManyValuesMessage || err == LargeReadGate.BusyMessage
+   *  as a [[SourceReadLimitException]], which the run reports as is instead of the generic "Pipeline execution failed". A parameterised
+   *  message is matched by its fixed prefix, with or without the `Page n: ` prefix a later page's error carries (D4d). */
+  def isLimitError(err: String): Boolean = {
+    val e = withoutPagePrefix(err)
+    e == TooManyValuesMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage ||
+    e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix)
+  }
 
   private val RowCapRange   = s"rowCap must be an integer from 1 to $RowCapCeiling"
   private val BytesRange    = s"maxResponseBytes must be an integer from 1 to $MaxResponseBytesCeiling"

@@ -1,0 +1,22 @@
+RED on the current code (HEAD 9fe291b86 plus the new test only; no production change): the paging deadline lands between the post-page
+`overdue` check and entering `ReadReservations.extracting`. The test fires the captured deadline Runnable and finish() from inside the
+`nowMillis` read of that check (startTimer / nowMillis seams), then reports "not overdue". On this code the closed holder has already
+released the page's parse reservation, yet toRows still runs: the assertion `toRows not run OR parse.inUse > 0 while it runs` is false.
+Command: sbt -J-Xmx3g "testOnly com.helio.domain.connectors.DefaultReadExtractionSpec" (nice -n 19, lane DB). Exit 1.
+
+[info] DefaultReadExtractionSpec:
+[info] A paged read whose deadline lands between the overdue check and entering extraction
+[info] - should not extract the page, or keep its parse reservation while it does, and end with every pool at zero (paging-loop site) *** FAILED ***
+[info]   false was not equal to true (DefaultReadExtractionSpec.scala:80)
+[info] - should not extract the probe's page, or keep its parse reservation while it does, and end with every pool at zero (probe site) *** FAILED ***
+[info]   false was not equal to true (DefaultReadExtractionSpec.scala:95)
+[info] A paged read
+[info] - should hold a page's parse reservation while its extraction runs past the deadline, and release it when extraction returns
+[info] - should hold the HEL-1901 probe's parse reservation while its extraction runs past the deadline
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Total number of tests run: 4
+[info] Tests: succeeded 2, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.DefaultReadExtractionSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful

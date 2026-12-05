@@ -1,0 +1,45 @@
+MUTATION keys-never-incremented: in src/main/scala/com/helio/domain/connectors/JsonValueScan.scala replace [else keys += 1;] with [else keys += 0;]
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] JsonValueScanSpec:
+[info] JsonValueScan.scan keys (HEL-1961)
+[info] - should count the keys of a flat object, and none for arrays and scalars *** FAILED ***
+[info]   Counts(4, 0) was not equal to Counts(4, 3) (JsonValueScanSpec.scala:16)
+[info] - should count the keys of nested objects and of objects inside arrays *** FAILED ***
+[info]   0 was not equal to 7 (JsonValueScanSpec.scala:22)
+[info] - should count a key containing escaped quotes, colons and brackets once *** FAILED ***
+[info]   Counts(3, 0) was not equal to Counts(3, 2) (JsonValueScanSpec.scala:26)
+[info] - should count a key followed by whitespace before the colon *** FAILED ***
+[info]   Counts(3, 0) was not equal to Counts(3, 2) (JsonValueScanSpec.scala:30)
+[info] - should not count string values, even ones that look like keys, as keys *** FAILED ***
+[info]   Counts(5, 0) was not equal to Counts(5, 1) (JsonValueScanSpec.scala:34)
+[info] - should count an empty object as a value with no keys *** FAILED ***
+[info]   Counts(2, 0) was not equal to Counts(2, 1) (JsonValueScanSpec.scala:39)
+[info] - should keep counting keys across the 8 KiB buffer boundary *** FAILED ***
+[info]   Counts(150001, 0) was not equal to Counts(150001, 100000) (JsonValueScanSpec.scala:44)
+[info] JsonValueScan.count
+[info] - should count scalars, objects and arrays but not object keys
+[info] - should ignore structural characters, colons and escaped quotes inside strings
+[info] - should count multi-character tokens once and tolerate whitespace
+[info] - should stop as soon as the count passes the budget
+[info] - should scan a body larger than its buffer with the same count
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] DefaultReadHeapSpec:
+[info] A default-limit (8 MiB) REST read
+[info] - should measure the heap each shape holds *** FAILED ***
+[info]   S5a tiny objects Counts(2097153, 0) was not equal to Counts(2097153, 1048576) (DefaultReadHeapSpec.scala:117)
+[info] [hel1468-guard] ScalaTest summary: failed=8 aborted=0 unreadable=0
+[info] Run completed in 935 milliseconds.
+[info] Total number of tests run: 13
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 5, failed 8, canceled 0, ignored 0, pending 0
+[info] *** 8 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.JsonValueScanSpec
+[error] 	com.helio.domain.connectors.DefaultReadHeapSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

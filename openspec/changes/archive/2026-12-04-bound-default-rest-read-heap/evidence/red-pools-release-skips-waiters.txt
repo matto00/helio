@@ -1,0 +1,42 @@
+MUTATION pools-release-skips-waiters: in src/main/scala/com/helio/domain/connectors/DefaultReadPools.scala replace [if (used + w.weight <= capacity) { used += w.weight; handed += w }] with [if (false) { used += w.weight; handed += w }]
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-default-rest-read-heap/HEL-1961/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] DefaultReadPoolsSpec:
+[info] WeightedReadPool
+[info] - should never grant more than its capacity under concurrent acquires and releases *** FAILED ***
+[info]   A timeout occurred waiting for a future to complete. Waited 5 seconds. (DefaultReadPoolsSpec.scala:39)
+[info] - should grant a small reservation while a larger one waits *** FAILED ***
+[info]   A timeout occurred waiting for a future to complete. Waited 5 seconds. (DefaultReadPoolsSpec.scala:51)
+[info] - should fail a timed-out waiter and leak no capacity
+[info] - should cancel a pending waiter
+[info] PrincipalSlots
+[info] - should never let a principal hold more than its slots under concurrent acquires, including an entry removed at zero and recreated
+[info] - should leave the count unchanged for a timed-out waiter and free all four slots after the 5-read sequence
+[info] - should isolate principals: one at its cap does not block another
+[info] ReadReservations
+[info] - should take a slot and a body reservation before the request and release both on releaseAll, exactly once
+[info] - should shrink the body reservation to the Content-Length and never grow it
+[info] - should release the body and the slot when the parse reservation is granted, hand it to the read, and release it before the next page
+[info] - should refuse a request after finish, issue nothing and hold nothing; finish is idempotent
+[info] - should cancel a waiter pending at finish
+[info] - should NOT release a reservation held by in-flight work at finish; the page releases it when it ends
+[info] - should release a parse reservation at once when the read already finished while the page was parsing
+[info] - should end with the per-owner busy message when the principal is at its cap
+[info] - should end with the busy message when the body pool stays full, and give the slot back
+[info] SourceReadLimits
+[info] - should recognise every limit message with and without a Page n prefix and name the source
+[info] - should estimate the densest 8 MiB body under the 384 MB budget and a denser one over it
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 230 milliseconds.
+[info] Total number of tests run: 18
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.DefaultReadPoolsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 13 s, cache 93%, 27 disk cache hits, 2 onsite tasks

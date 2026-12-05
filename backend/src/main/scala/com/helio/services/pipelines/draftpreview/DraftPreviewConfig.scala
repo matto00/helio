@@ -21,14 +21,14 @@ object DraftPreviewConfig {
   val DefaultMaxInFlightPerPrincipal: Int = 2
 
   /** design.md D7: `min(8, floor(192 MB / peak))`, where 192 MB is 25 % of the production heap (`-XX:MaxRAMPercentage=75.0` in the
-   *  `Dockerfile` over `--memory=1Gi` in `infra/deploy-backend.sh`) and `peak` is the MAXIMUM over the worst request shapes (chain, comb,
+   *  `Dockerfile` over the container memory in `infra/deploy-backend.sh` and the CD workflow: 1 GiB when this budget was sized, 2 GiB since HEL-1961, i.e. a 1,536 MB heap; the 192 MB budget is unchanged) and `peak` is the MAXIMUM over the worst request shapes (chain, comb,
    *  lane-held, select-held, fresh-chain, doubling-5/6, and the four fan-out shapes) that `DraftPreviewHeapSpec` measures (evidence: `heap-measurement.txt`); it fails if this constant stops matching
    *  the formula or the maximum passes 96 MB. The bound is enforced and measured, not proven for every request the caps allow
    *  (owner rulings C6, C7): the draft walk finishes leaf children first, frames are released once unneeded (`retainOnly`),
    *  `DraftPreviewLimits.MaxLiveCells` fails the node that would pass the live-cell budget (text priced by length), and a
    *  `compute`/`stringops`/`splittext`/`extractheadings`/`chunkbytokencount`/`convertformat` node (and a `cast` to string, and a `pivot`'s column names) emits under a
    *  text budget (owner rulings C7, C8, C9). The kinds that only share or relabel existing text are priced once their frame lands.
-   *  Arithmetic: 768 MB prod heap x 25 % = 192 MB; measured maximum 74.6 MB over twelve shapes; floor(192 / 74.6) = 2. Bodies still being
+   *  Arithmetic: the former 768 MB prod heap x 25 % = 192 MB; measured maximum 74.6 MB over twelve shapes; floor(192 / 74.6) = 2. Bodies still being
    *  read are bounded separately: `maxReading = 4 x maxInFlight`, each at most 4 MiB. */
   val DefaultMaxInFlight: Int = 2
 

@@ -82,6 +82,11 @@
   "license": "GPL-3.0-only",
   "type": "commonjs",
   "overrides": {
+    "test-exclude": {
+      ".": "^7.0.2",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.8"
+    },
     "@babel/core": "^7.29.6",
     "@eslint/eslintrc": {
       "js-yaml": "^4.3.2"
