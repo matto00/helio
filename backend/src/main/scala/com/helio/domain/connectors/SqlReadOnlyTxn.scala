@@ -18,7 +18,8 @@ import scala.util.{Failure, Success, Try}
  *  message if either step fails or the flag is not 1.
  *
  *  Not stopped by it, and left to the lexer guard and least-privilege roles: PostgreSQL `COPY ... TO file`, mysql
- *  `SELECT ... INTO OUTFILE`. */
+ *  `SELECT ... INTO OUTFILE`, and a mysql `CALL` of a procedure with its own transaction control (`COMMIT; START
+ *  TRANSACTION READ WRITE; ...` writes anyway; HEL-1943: the lexer guard refuses `CALL` on mysql). */
 object SqlReadOnlyTxn {
 
   private val log = LoggerFactory.getLogger(getClass)

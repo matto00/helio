@@ -46,7 +46,14 @@ or comment, except an `INTO` used as a column label: directly preceded by `AS`; 
 `XMLELEMENT(` / `XMLPI(`. Keyword matching SHALL be token-based, and a postgresql numeric literal (digit groups `digit(_?digit)*`), including an exponent of
 `e|E`, optional sign and digits, SHALL end before a following letter (so `1into` and `1e+1into` yield an `INTO`
 token); in mysql an exponent number also ends before a letter (`1e1into` yields `INTO`) while any other digit-leading
-word is one identifier (`1into`). `CALL` SHALL NOT be rejected by this rule.
+word is one identifier (`1into`).
+In the mysql dialect and for an unknown dialect the guard SHALL reject, with the fixed message
+`Query must be read-only: CALL statements are not permitted`, a statement whose first keyword is `CALL` (after any
+leading `(`), and a statement written as a JDBC call escape (`{call ...}` or `{? = call ...}`, any case and spacing),
+both on the text as written (before connecting) and on the text the driver sends. This is an owner-approved exception to
+backward compatibility (HEL-1943): a stored procedure that does its own transaction control can write past the
+server-enforced read-only transaction on MySQL/MariaDB. In the postgresql dialect `CALL` SHALL NOT be rejected by this
+rule.
 Unterminated literals, quoted identifiers or comments SHALL be rejected. Matching SHALL be case-insensitive.
 
 #### Scenario: Comment-hidden stacked write is rejected
@@ -77,6 +84,20 @@ Unterminated literals, quoted identifiers or comments SHALL be rejected. Matchin
   `SELECT arr[1].into FROM a` or `SELECT xmlelement(name into)`
 - **THEN** the guard accepts it
 
+#### Scenario: MySQL CALL is refused
+- **WHEN** the dialect is mysql or unknown and the query is `CALL p()`, `call p(1)`, `/* x */ CALL p()`,
+  `{call p()}`, `{ CALL p() }`, the nested `{{call p()}}` or `{? = call f()}`
+- **THEN** the guard rejects it with `Query must be read-only: CALL statements are not permitted`, before any connection
+  is opened, and the connection test returns the same message
+
+#### Scenario: CALL as a name stays accepted on mysql
+- **WHEN** the dialect is mysql and the query is `SELECT ` + "`call`" + ` FROM t` or `SELECT 'call p()' AS s`
+- **THEN** the guard accepts it
+
+#### Scenario: PostgreSQL CALL is unchanged
+- **WHEN** the dialect is postgresql and the query is `CALL p()`
+- **THEN** this rule does not reject it
+
 ### Requirement: Re-check in the session's escape mode before running
 Before running a stored query or the connection probe, the system SHALL re-run the guard after connecting, lexing in
 the session's actual escape mode (postgresql `standard_conforming_strings`; mysql `NO_BACKSLASH_ESCAPES`,
@@ -92,7 +113,8 @@ mode that lexes cleanly rejects it.
 
 ### Requirement: Read-only queries stay accepted
 The guard SHALL accept every read-only query the previous keyword check accepted that is a single statement (except
-the owner-approved mysql executable-comment refusal),
+the owner-approved mysql executable-comment refusal and, for mysql and unknown dialects, the owner-approved `CALL`
+refusal),
 including CTEs, string literals containing `;` or the new keywords, quoted identifiers, a trailing `;`, comments, and
 unquoted identifiers named like an unreserved new keyword (e.g. a column `copy`), and `into` used as a qualified
 column name or output name.
