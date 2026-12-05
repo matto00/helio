@@ -78,6 +78,10 @@ object ServiceResponse extends JsonProtocols {
       respondWithHeader(`Retry-After`(retryAfterSeconds)) {
         complete(statusCodeFor(e), ErrorResponse(e.message))
       }
+    case ServiceError.ServiceUnavailable(_, retryAfterSeconds) =>
+      respondWithHeader(`Retry-After`(retryAfterSeconds)) {
+        complete(statusCodeFor(e), ErrorResponse(e.message))
+      }
     case ServiceError.StepConfigInvalid(stepId, stepKind, reason, message) =>
       complete(
         statusCodeFor(e),
@@ -136,5 +140,6 @@ object ServiceResponse extends JsonProtocols {
     case ServiceError.InternalError(_)       => StatusCodes.InternalServerError
     case ServiceError.PayloadTooLarge(_)     => StatusCodes.RequestEntityTooLarge
     case ServiceError.TooManyRequests(_, _)  => StatusCodes.TooManyRequests
+    case ServiceError.ServiceUnavailable(_, _) => StatusCodes.ServiceUnavailable
   }
 }

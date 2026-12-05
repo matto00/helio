@@ -75,4 +75,8 @@ object ServiceError {
   final case class TooManyRequests(retryAfterSeconds: Long, reason: String) extends ServiceError {
     override def message: String = reason
   }
+  /** 503 Service Unavailable with `Retry-After` (HEL-1964): a source read refused because this instance's read pool or the connector
+   *  owner's slots are full. Transient and not the caller's configuration, so unlike a 422 limit refusal a later retry can succeed;
+   *  `ServiceResponse.completeError` sends `retryAfterSeconds` as the `Retry-After` header, like [[TooManyRequests]]. */
+  final case class ServiceUnavailable(message: String, retryAfterSeconds: Long) extends ServiceError
 }

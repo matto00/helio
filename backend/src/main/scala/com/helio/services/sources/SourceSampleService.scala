@@ -9,7 +9,7 @@ import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.FileSystem
-import com.helio.services.ServiceError
+import com.helio.services.{ServiceError, SourceReadRefusal}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.slf4j.LoggerFactory
 
@@ -146,8 +146,9 @@ final class SourceSampleService(
             case _: NoSuchFileException =>
               Left(ServiceError.NotFound("Data file not found; the source may need to be re-uploaded"))
             case e: SourceReadLimitException =>
-              // HEL-1012: a read refused by a source limit; the message names the source and the limit (502, like every refused source read).
-              Left(ServiceError.BadGateway(e.getMessage))
+              // HEL-1012: a read refused by a source limit; the message names the source and the limit. HEL-1964: 422, or 503 with a retry-after when busy
+              // (it was 502, which says an upstream failed). This arm stays ahead of the exact-class IAE arm below.
+              Left(SourceReadRefusal.fromThrowable(e, e.getMessage).getOrElse(ServiceError.UnprocessableEntity(e.getMessage)))
             case e: IllegalArgumentException if e.getClass == classOf[IllegalArgumentException] =>
               // The engine's curated failures: source name/id and the reason, never rows or credentials.
               Left(ServiceError.BadGateway(e.getMessage))

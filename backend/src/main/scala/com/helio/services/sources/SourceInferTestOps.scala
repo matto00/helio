@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.services.ServiceError
+import com.helio.services.{ServiceError, SourceReadRefusal}
 import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, SqlConnectorDriver}
 import com.helio.api.protocols.sources.{InferredSchemaResponse, RestApiConfigPayload, SqlInferRequest, SqlSourceConfigPayload, TestConnectionResponse}
 import com.helio.domain.model._
@@ -15,7 +15,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
       case Right(sqlConfig) =>
         SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map {
-          case Left(err)     => Left(ServiceError.BadGateway(err))
+          case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
           case Right(schema) => Right(toInferredSchema(schema))
         }
     }
@@ -37,7 +37,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
           case Right(restConfig) =>
             connector.inferSchema(restConfig, ConnectorResolveContext.Owned(user)).map {
-              case Left(err)     => Left(ServiceError.BadGateway(err))
+              case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
               case Right(schema) => Right(toInferredSchema(schema))
             }
         }
@@ -48,7 +48,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
             // HEL-1013 D9: judged on the payload, before `RestEphemeral.from` dropped the (validated, never followed) pagination.
             val configured = payload.pagination.exists(_ != JsNull)
             connector.inferSchemaEphemeral(ephemeral, Some(user.id)).map {
-              case Left(err)     => Left(ServiceError.BadGateway(err))
+              case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
               case Right(schema) => Right(toInferredSchema(if (configured) schema.copy(looksPaged = false) else schema))
             }
         }

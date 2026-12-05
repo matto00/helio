@@ -84,8 +84,40 @@ object SourceReadLimits {
     val e = withoutPagePrefix(err)
     e == TooManyValuesMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage ||
     e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix)
   }
+
+  // ---- HEL-1964: statuses and curated text of the refusals that were generic ------------------------------------------------------
+
+  /** `Retry-After` of a busy refusal (503): the bounded busy wait is 30 s, so the pool was full that long; 10 s spaces a retry without stranding the caller. */
+  val BusyRetryAfterSeconds: Long = 10L
+
+  /** True for the two busy refusals (the instance read pool, the connector owner's slots), with or without a `Page n: ` prefix: the only limit refusals that
+   *  are transient and not the caller's configuration, so the only ones answered 503 instead of 422. */
+  def isBusyError(err: String): Boolean = {
+    val e = withoutPagePrefix(err)
+    e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage
+  }
+
+  /** The fixed prefix of [[bodyTooLargeMessage]]. */
+  val BodyTooLargePrefix: String = "The response body is larger than the "
+
+  /** A 2xx body over the body limit in force (a source's `maxResponseBytes` or the server default): names the limit and how to raise it. At the ceiling
+   *  there is nothing to raise, so it says so. */
+  def bodyTooLargeMessage(limit: Long): String =
+    if (limit >= MaxResponseBytesCeiling) s"$BodyTooLargePrefix$MaxResponseBytesCeiling-byte limit, which is maxResponseBytes's ceiling; narrow the response"
+    else s"$BodyTooLargePrefix$limit-byte limit; raise the source's maxResponseBytes (at most $MaxResponseBytesCeiling) or narrow the response"
+
+  /** The fixed prefix of [[maxRequestsMessage]]. */
+  val MaxRequestsPrefix: String = "Pagination did not finish within maxRequests"
+
+  /** A paged read that was still seeing more pages when it spent its `maxRequests`. */
+  def maxRequestsMessage(maxRequests: Int, ceiling: Int): String =
+    s"$MaxRequestsPrefix ($maxRequests requests) and the source has more pages; raise maxRequests (at most $ceiling) or narrow the query"
+
+  /** The fixed prefix of the error for a stored `maxResponseBytes` outside the allowed range (see [[bodyLimit]]). */
+  val StoredBodyLimitPrefix: String = "A stored maxResponseBytes of "
 
   // ---- HEL-1963: SQL reads (SqlRowReader) ---------------------------------------------------------------------------------------
 
@@ -197,9 +229,10 @@ object SourceReadLimits {
   /** The effective 2xx body limit of a REST config: its `maxResponseBytes` or `systemDefault`; a stored value out of range is a `Left`. */
   def bodyLimit(config: RestApiConfig, systemDefault: Long): Either[String, Long] =
     config.maxResponseBytes.fold[Either[String, Long]](Right(systemDefault))(n =>
-      checkMaxResponseBytesRange(n).left.map(msg => s"A stored maxResponseBytes of $n is outside the allowed range: $msg")
+      checkMaxResponseBytesRange(n).left.map(msg => s"$StoredBodyLimitPrefix$n is outside the allowed range: $msg")
     )
 }
 
-/** A read refused by a source limit (HEL-1012): its message names the source and the limit and is safe to show a client. */
-final class SourceReadLimitException(message: String) extends IllegalArgumentException(message)
+/** A read refused by a source limit (HEL-1012): its message names the source and the limit and is safe to show a client. `busy` (HEL-1964) is set only
+ *  for the two busy refusals ([[SourceReadLimits.isBusyError]]), which answer 503 with a retry-after where every other limit answers 422. */
+final class SourceReadLimitException(message: String, val busy: Boolean = false) extends IllegalArgumentException(message)

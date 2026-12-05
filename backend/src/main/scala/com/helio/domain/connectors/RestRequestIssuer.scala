@@ -136,11 +136,16 @@ private[connectors] final class RestRequestIssuer(
               RestResponseReads.errorText(response, code).map(text => PageOutcome.Completed(Left(text)))
             }
           }
-          .recover { case e =>
-            // HEL-311: keep the "Request failed" category prefix, drop the raw
-            // exception tail; log the cause.
-            log.error("REST source request failed", e)
-            PageOutcome.Completed(Left("Request failed"))
+          .recover {
+            // HEL-1964: a body over its size limit is the caller's configuration (maxResponseBytes), so it names the limit and how to raise it.
+            case e if RestResponseReads.isBodyTooLarge(e) =>
+              log.warn(s"REST source body over its $limit-byte limit")
+              PageOutcome.Completed(Left(SourceReadLimits.bodyTooLargeMessage(limit)))
+            case e =>
+              // HEL-311: keep the "Request failed" category prefix, drop the raw
+              // exception tail; log the cause.
+              log.error("REST source request failed", e)
+              PageOutcome.Completed(Left("Request failed"))
           }
 
   /** The 2xx body, held strictly: opt-in reads are counted against the value budget (HEL-1012 D11); default reads are counted, estimated and
@@ -197,9 +202,13 @@ private[connectors] final class RestRequestIssuer(
             if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity, limit).map(_ => Right(()))
             else RestResponseReads.errorText(response, code).map(Left(_))
           }
-          .recover { case e =>
-            log.error("REST source request failed", e)
-            Left("Request failed")
+          .recover {
+            case e if RestResponseReads.isBodyTooLarge(e) =>
+              log.warn(s"REST source body over its $limit-byte limit")
+              Left(SourceReadLimits.bodyTooLargeMessage(limit))
+            case e =>
+              log.error("REST source request failed", e)
+              Left("Request failed")
           }
     }
 }

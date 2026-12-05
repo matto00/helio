@@ -1,8 +1,8 @@
 package com.helio.services.sources
 
-import com.helio.services.ServiceError
+import com.helio.services.{ServiceError, SourceReadRefusal}
 import com.helio.domain.connectors.{ConnectorResolveContext, RestPagination, SqlConnectorDriver}
-import com.helio.domain.engine.{JsonFlattener, SourceReadLimits}
+import com.helio.domain.engine.JsonFlattener
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{InferredFieldResponse, InferredSchemaResponse, PreviewSourceResponse}
 import com.helio.domain.model._
@@ -41,7 +41,7 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
         // as-is rather than double-wrapping with a redundant prefix.
-        Future.successful(Left(ServiceError.BadGateway(err)))
+        Future.successful(Left(SourceReadRefusal.connectorFailure(err)))
       case Right(schema) =>
         val now = Instant.now()
         upsertInferredSchema(source, schema, now, user).map {
@@ -56,7 +56,7 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         // HEL-311: `err` is already a generic, curated category message
         // (RestApiConnectorDriver logs the raw cause server-side) — pass through
         // as-is rather than double-wrapping with a redundant prefix.
-        Future.successful(Left(ServiceError.BadGateway(err)))
+        Future.successful(Left(SourceReadRefusal.connectorFailure(err)))
       case Right(schema) =>
         val now = Instant.now()
         upsertInferredSchema(source, schema, now, user).map {
@@ -83,7 +83,7 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
         // as-is rather than double-wrapping with a redundant prefix.
-        Left(ServiceError.BadGateway(err))
+        Left(SourceReadRefusal.connectorFailure(err))
       case Right(rows) =>
         // HEL-904: companion-type computed fields are retired (ticket.md item 8 — "the
         // computed_fields concept is deleted"); preview no longer evaluates them.
@@ -94,7 +94,7 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
     // HEL-1012 D5: the head of rows is extracted INSIDE the large-read permit (`fetchExtract`), so the full body and parsed document are
     // released only once the 10 displayed rows exist. HEL-311: a `Left` is already a curated category message, passed through as-is.
     connector.fetchExtract(source.config, ConnectorResolveContext.Owned(user))(json => connector.toRowsEither(json, source.config.rootSelector).map(previewHead)).map {
-      case Left(err)   => Left(ServiceError.BadGateway(SourceReadLimits.forSource(source.name, err))) // HEL-1961: a limit message names the source
+      case Left(err)   => Left(SourceReadRefusal.namedConnectorFailure(err, source.name)) // HEL-1961: a limit message names the source
       case Right(rows) => Right(PreviewSourceResponse(rows, Vector.empty))
     }
 

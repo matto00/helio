@@ -1,6 +1,6 @@
 package com.helio.services.pipelines
 
-import com.helio.services.ServiceError
+import com.helio.services.{ServiceError, SourceReadRefusal}
 import com.helio.api.protocols.pipelines.TruncatedReadResponse
 import com.helio.domain.model.{DataSource, DataSourceId, PagingStopFact, Pipeline, PipelineId, TruncatedRead, TruncationSink}
 import com.helio.domain.engine.{SourceReadLimitException, SourceReadStats, StepExecutionException}
@@ -26,18 +26,24 @@ private[pipelines] final class PipelineRunSupport(
   private[pipelines] def logExecutionFailure(context: String, ex: Throwable): Unit = ex match {
     case see: StepExecutionException if see.isStepConfigError =>
       log.warn(s"$context: invalid step configuration at step ${see.stepId} (${see.stepKind}): ${see.reason}")
+    // HEL-1964: a refused source read (a limit or a busy gate) is expected, not a fault: one WARN, no stack.
+    case _ if SourceReadRefusal.fromThrowable(ex, ex.getMessage).isDefined =>
+      log.warn(s"$context: source read refused: ${ex.getMessage}")
     case _ => log.error(context, ex)
   }
 
   /** HEL-1147: the 422 for a failed execution. A step-configuration failure is the named
    *  [[ServiceError.StepConfigInvalid]] (same `message`, plus the failing step and clean reason);
-   *  everything else stays the unnamed [[ServiceError.UnprocessableEntity]]. */
+   *  everything else stays the unnamed [[ServiceError.UnprocessableEntity]]. HEL-1964: a source read refused by a limit (the primary, or the secondary of
+   *  a join/union/lookup, found on the cause chain) keeps its curated message, and a busy refusal is the 503 [[ServiceError.ServiceUnavailable]]. */
   private[pipelines] def executionFailureError(ex: Throwable): ServiceError = ex match {
     case see: StepExecutionException if see.isStepConfigError =>
       ServiceError.StepConfigInvalid(see.stepId, see.stepKind, see.reason, see.getMessage)
-    case see: StepExecutionException => ServiceError.UnprocessableEntity(see.getMessage)
-    case limit: SourceReadLimitException => ServiceError.UnprocessableEntity(limit.getMessage)
-    case _                           => ServiceError.UnprocessableEntity("Pipeline execution failed")
+    case see: StepExecutionException =>
+      SourceReadRefusal.fromThrowable(see.getCause, see.getMessage).getOrElse(ServiceError.UnprocessableEntity(see.getMessage))
+    case limit: SourceReadLimitException =>
+      SourceReadRefusal.fromThrowable(limit, limit.getMessage).getOrElse(ServiceError.UnprocessableEntity(limit.getMessage))
+    case _ => ServiceError.UnprocessableEntity("Pipeline execution failed")
   }
 
   /** HEL-861 (design D4): the run-wide truncation fields, computed once from the primary

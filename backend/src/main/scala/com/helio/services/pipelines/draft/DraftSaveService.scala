@@ -173,23 +173,13 @@ final class DraftSaveService(
       case Some(mode) =>
         runService.submit(pipelineId, isDry = mode == "dryRun", user).map {
           case Right(result) => Some(DraftRunStarted(result.runId, if (result.blocked) "blocked" else "succeeded"))
-          case Left(ServiceError.TooManyRequests(seconds, reason)) => Some(DraftRunNotStarted(429, Some(seconds), reason))
-          case Left(err) => Some(DraftRunNotStarted(statusOf(err), None, err.message))
+          case Left(err) => Some(DraftSaveService.runRefusal(err))
         }.recover {
           case ex =>
             log.warn(s"runAfterSave: the run for ${pipelineId.value} failed after its save committed", ex)
             Some(DraftRunNotStarted(500, None, "The run could not be started"))
         }
     }
-
-  private def statusOf(err: ServiceError): Int = err match {
-    case _: ServiceError.BadRequest | _: ServiceError.StepConfigInvalid => 400
-    case _: ServiceError.Forbidden                                       => 403
-    case _: ServiceError.NotFound                                        => 404
-    case _: ServiceError.Conflict | _: ServiceError.PatchSetStale        => 409
-    case _: ServiceError.UnprocessableEntity                             => 422
-    case _                                                               => 500
-  }
 
   /** `GET /api/pipelines/:id` with the fingerprint (and, with `includeDefinition`, the steps and Outputs it was computed
    *  from). The fingerprint covers other users' panels and alert rules, so it is computed on the privileged pool, and in ONE
@@ -210,4 +200,20 @@ final class DraftSaveService(
           case _: PipelineDefinitionGone => Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}"))
         }
     }
+}
+
+object DraftSaveService {
+
+  /** The `run` outcome of a save whose requested run was refused (the save itself has committed): the code a refusal would answer as a route,
+   *  with `retryAfterSeconds` when the refusal carries one (the guard's 429, and HEL-1964's 503 for a busy source read). */
+  private[services] def runRefusal(err: ServiceError): DraftRunNotStarted = err match {
+    case ServiceError.TooManyRequests(seconds, reason) => DraftRunNotStarted(429, Some(seconds), reason)
+    case ServiceError.ServiceUnavailable(message, seconds) => DraftRunNotStarted(503, Some(seconds), message)
+    case _: ServiceError.BadRequest | _: ServiceError.StepConfigInvalid => DraftRunNotStarted(400, None, err.message)
+    case _: ServiceError.Forbidden                                       => DraftRunNotStarted(403, None, err.message)
+    case _: ServiceError.NotFound                                        => DraftRunNotStarted(404, None, err.message)
+    case _: ServiceError.Conflict | _: ServiceError.PatchSetStale        => DraftRunNotStarted(409, None, err.message)
+    case _: ServiceError.UnprocessableEntity                             => DraftRunNotStarted(422, None, err.message)
+    case _                                                               => DraftRunNotStarted(500, None, err.message)
+  }
 }
