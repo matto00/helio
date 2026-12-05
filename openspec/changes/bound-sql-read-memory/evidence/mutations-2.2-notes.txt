@@ -1,0 +1,27 @@
+Task 2.2 mutation notes. Each mutation was applied to the committed implementation, the named specs were run, the failing tests recorded
+(mutations-2.2-run.txt, produced by mutations-2.2-script.sh.txt), and the file restored with git checkout.
+
+mutation                                              caught by (see run file for the full list)
+remove setFetchSize                                   "set the fixed PostgreSQL fetch size", "stream mysql row by row"
+remove maxResultBuffer                                props spec, single value over limit, many medium rows, pooled W3, pooled refused-connection, fetchPooled naming
+remove maxAllowedPacket                               props spec
+budget check >= (off by one)                          exact-boundary spec, mysql-reserve spec
+budget check removed                                  stop-at-first-row spec (rows pulled), boundary, reserve, budget curated message, pooled budget refusal
+close the result before aborting                      three abort-before-close order tests (budget, pgjdbc refusal, Connector/J refusal)
+drop the scheduled abort, keep the per-row check      the stalled-later-fetch specs: fake (abortLatch), fake (deadline not a limit), embedded PostgreSQL stalled fetch (row 501 sleeps 15 s)
+drop the per-row check                                the steady slow-stream spec (rows already buffered keep flowing after the abort) -- the only one that catches it
+map the deadline to SqlReadLimitException             7 specs
+do not poison the connection                          poisonsConnection spec
+map every 08S01 to the limit message                  "plain 08S01 is not a limit" spec
+fetchPooled returns Left for a limit refusal          pooled W3 spec, entry-points spec
+fetchPooled fails with SourceReadLimitException on a deadline   "fetchPooled returns Left(SQL execution failed) for a deadline"
+finish does not use the compare-and-set               SURVIVED the first spec set (the 40-iteration race spec is probabilistic); a deterministic spec was
+                                                      added (the final next() outlasts the deadline), and with it the mutation fails it
+                                                      (run: "report a deadline, not a success, when the timer fires during the call that ends the result")
+
+Not distinguishable by any observable behaviour (so no spec can catch it, and none is claimed): "check the budget after appending the row instead of
+before": the refusal fires at the same row and drops the kept rows either way; what the before-append order buys is that the row is never held in
+the result at the moment of refusal. This is recorded as an unproven mutation, not covered.
+
+Guards, not reds (they pass before and after, by design): R1-R8 identity digests, B1/B2 admission before the budget existed, "plain 08S01 is not a limit"
+on the old code, "dropped connection is generic" on the old code, the 40-iteration race spec.

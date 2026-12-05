@@ -1,0 +1,36 @@
+#!/bin/bash
+# HEL-1963 task 2.2: apply one named mutation, run the specs, record which tests go red, restore the file with git checkout.
+set -u
+WT=/home/matt/Development/helio/.claude/worktrees/bug/bound-sql-read-memory/HEL-1963
+S=/home/matt/Development/helio/.concertino/scratch/HEL-1963
+D=$WT/backend/src/main/scala/com/helio/domain/connectors
+export DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1963 DB_USER=$USER
+cd $WT/backend
+
+run() { # name file sedexpr specs...
+  local name="$1" file="$2" expr="$3"; shift 3
+  sed -i "$expr" "$D/$file"
+  if git diff --quiet -- "$D/$file"; then echo "MUTATION $name: NOT APPLIED (sed matched nothing)"; return; fi
+  nice -n 19 sbt -J-Xmx3g "testOnly $*" > "$S/mut-$name.out" 2>&1
+  echo "MUTATION $name: $(grep -ac '\*\*\* FAILED' "$S/mut-$name.out") failing test(s)"
+  grep -a '\*\*\* FAILED' "$S/mut-$name.out" | grep -a '^\[info\] - ' | cut -c1-200
+  git checkout -- "$D/$file"
+}
+
+R=com.helio.domain.connectors.SqlRowReaderSpec
+L=com.helio.domain.connectors.SqlReadLimitSpec
+run no-setFetchSize SqlRowReader.scala 's/^        stmt.setFetchSize(.*$/        \/\/ mutated: no fetch size/' $R
+run no-maxResultBuffer SqlConnectorDriver.scala 's/props.setProperty("maxResultBuffer", caps.fetchBufferBytes.toString)/()/' $R $L
+run no-maxAllowedPacket SqlConnectorDriver.scala 's/props.setProperty("maxAllowedPacket", caps.maxRowBytes.toString)/()/' $R
+run budget-off-by-one SqlRowReader.scala 's/estimate + reserve > caps.budgetBytes/estimate + reserve >= caps.budgetBytes/' $R
+run budget-never SqlRowReader.scala 's/if (estimate + reserve > caps.budgetBytes) throw/if (false) throw/' $R $L
+run close-before-abort SqlRowReader.scala 's/          if (mapped ne t) abort()/          if (rs != null) Try(rs.close()); if (mapped ne t) abort()/' $R
+run no-scheduled-abort SqlRowReader.scala 's/new Runnable { override def run(): Unit = if (state.compareAndSet(Running, TimedOut)) { abort(); () } }/new Runnable { override def run(): Unit = () }/' $R $L
+run no-per-row-check SqlRowReader.scala 's/if (System.nanoTime() - deadlineAt >= 0) {/if (false) {/' $R $L
+run deadline-as-limit SqlRowReader.scala 's/if (timedOut) SqlReadDeadlineException(caps.deadline.toSeconds)/if (timedOut) SqlReadLimitException("deadline")/' $R $L
+run no-poison SqlPooledAccess.scala 's/case _: SqlReadLimitException | _: SqlReadDeadlineException => true/case _: SqlReadLimitException | _: SqlReadDeadlineException => false/' $L
+run every-08S01-is-limit SqlRowReader.scala 's/s.getSQLState == "08S01" \&\& Option(s.getMessage).exists(_.contains("maxResultBuffer"))/s.getSQLState == "08S01"/' $R $L
+run fetchPooled-returns-Left SqlConnectorDriver.scala 's/case Left(SqlReadLimitException(msg)) => Future.failed(new SourceReadLimitException(s"""Source "${source.name}": $msg"""))/case Left(SqlReadLimitException(msg)) => Future.successful(Left(msg))/' $L
+run fetchPooled-deadline-as-limit-exception SqlConnectorDriver.scala 's/case Left(e)                          => Future.successful(Left(failureMessage(e)))/case Left(e: SqlReadDeadlineException) => Future.failed(new SourceReadLimitException("x"))\n      case Left(e)                          => Future.successful(Left(failureMessage(e)))/' $L
+run finish-vs-deadline-no-cas SqlRowReader.scala 's/if (!state.compareAndSet(Running, Finished)) throw SqlReadDeadlineException(caps.deadline.toSeconds)/state.set(Finished)/' $R
+echo ALL-DONE

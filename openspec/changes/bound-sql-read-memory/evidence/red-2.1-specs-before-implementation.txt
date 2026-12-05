@@ -1,0 +1,112 @@
+RED RUN (task 2.1), sbt testOnly SqlRowReaderSpec SqlReadLimitSpec SqlReadShapesSpec, taken on the branch BEFORE any limit behaviour existed.
+Production state at this run: seam-only (SqlReadCaps param threaded and ignored, exception types, SqlRowReader = the old row loop moved verbatim, poisonsConnection made private[connectors]); no fetch size, no maxResultBuffer/maxAllowedPacket, no estimate, no deadline.
+Passing here are GUARDS, not reds: R1-R8 identity digests, B1/B2 admitted (old code admits everything), plain-08S01-not-a-limit, dropped-connection-is-generic, the finish-vs-deadline race (vacuous without a deadline).
+
+[info] - should stop at the first row whose estimate passes the budget, pull no further row, and abort before it closes the result *** FAILED ***
+[info] - should admit a read whose estimate plus reserve equals the budget exactly and refuse one row more *** FAILED ***
+[info] - should charge the reserve of the dialect: the mysql reserve is one row, not a fetch batch *** FAILED ***
+[info] - should set the fixed PostgreSQL fetch size and the whole-read query timeout *** FAILED ***
+[info] - should stream mysql row by row with Integer.MIN_VALUE *** FAILED ***
+[info] - should carry maxResultBuffer on PostgreSQL and a maxAllowedPacket below 16 MiB - 1 on mysql *** FAILED ***
+[info] - should map the pgjdbc maxResultBuffer refusal (08S01 naming maxResultBuffer) to the PostgreSQL fetch message and abort first *** FAILED ***
+[info] - should NOT map a plain 08S01 communication failure to a limit message
+[info] - should map the real Connector/J packet-too-big exceptions to the mysql fetch message, abort first, and never drain *** FAILED ***
+[info] - should stop a steady slow stream promptly through the per-row check even when the driver keeps handing over buffered rows *** FAILED ***
+[info] - should end a later fetch that stalls past the deadline through the scheduled abort alone *** FAILED ***
+[info] - should report a deadline as SqlReadDeadlineException, never SqlReadLimitException, whatever the aborted driver throws *** FAILED ***
+[info] - should never both succeed and abort when the read finishes right at the deadline
+[info] The PostgreSQL fetch limit
+[info] - should refuse a single value over the limit with the curated message and no driver text *** FAILED ***
+[info] - should refuse many medium rows over one batch with the batch message, which does not say a row *** FAILED ***
+[info] - should not count a connection dropped mid-read as a limit refusal
+[info] - should refuse a 100 MiB value on a pooled source built with the default opener and the default limits (W3) *** FAILED ***
+[info] - should refuse a read whose estimate passes the budget with the curated budget message *** FAILED ***
+[info] A pooled source after a refusal
+[info] - should close the refused connection after the fetch limit and read again on a fresh one *** FAILED ***
+[info] - should close the refused connection after the per-read budget and read again on a fresh one *** FAILED ***
+[info] - should fail fetchPooled with a SourceReadLimitException that names the source, and return Left from every other entry point *** FAILED ***
+[info] - should poison a pooled connection for a limit refusal and for a deadline, and not for another failure *** FAILED ***
+[info] - should fail a slow stream whose every batch is inside the deadline at about the deadline, with the generic message, and discard the connection *** FAILED ***
+[info] - should fail a later fetch that stalls past the deadline at about the deadline through the scheduled abort *** FAILED ***
+[info] - should return Left("SQL execution failed") from fetchPooled for a deadline, never a SourceReadLimitException *** FAILED ***
+[info] The realistic shapes
+[info] - should read R1 unchanged: same rows, same order, same digest
+[info] - should read R2 unchanged: same rows, same order, same digest
+[info] - should read R3 unchanged: same rows, same order, same digest
+[info] - should read R4 unchanged: same rows, same order, same digest
+[info] - should read R5 unchanged: same rows, same order, same digest
+[info] - should read R6 unchanged: same rows, same order, same digest
+[info] - should read R7 unchanged: same rows, same order, same digest
+[info] - should read R8 unchanged: same rows, same order, same digest
+[info] The boundary shapes (provisional sizes)
+[info] - should admit B1 and B2 just under the budget
+[info] - should refuse B1-over and B2-over with the budget message *** FAILED ***
+[info] The worst shapes the ticket names
+[info] - should refuse W6 (500 documents of 70 KiB) by the batch limit and W2 (10 text columns of 2 KiB over 25,001 rows) by the budget *** FAILED ***
+[info] Tests: succeeded 12, failed 24, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SqlReadShapesSpec
+[error] 	com.helio.domain.connectors.SqlRowReaderSpec
+[error] 	com.helio.domain.connectors.SqlReadLimitSpec
+
+--- failure reasons (first line of each) ---
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSpec.$anonfun$new$2(SqlRowReaderSpec.scala:29)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSpec.$anonfun$new$3(SqlRowReaderSpec.scala:38)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSpec.$anonfun$new$4(SqlRowReaderSpec.scala:44)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   List("setQueryTimeout:30", "setMaxRows:1000000", "executeQuery", "next:true", "next:true", "next:true", "next:false", "rs.close", "stmt.close") did not contain element "setFetchSize:500" (SqlRowReaderSpec.scala:52)
+[info]   List("setQueryTimeout:30", "setMaxRows:1000000", "executeQuery", "next:true", "next:true", "next:true", "next:false", "rs.close", "stmt.close") did not contain element "setFetchSize:-2147483648" (SqlRowReaderSpec.scala:60)
+[info]   null was not equal to "33554432" (SqlRowReaderSpec.scala:65)
+[info]   java.sql.SQLException: Result set exceeded maxResultBuffer limit. Received:  33619219; Current limit: 33554432 was not equal to com.helio.domain.connectors.SqlReadLimitException: The query's rows are too large to read in batches within 32 MiB; select 
+[info]   com.mysql.cj.jdbc.exceptions.PacketTooBigException: Packet for query is too large (16,777,215 > 8,388,608). You can change this value on the server by setting the 'max_allowed_packet' variable. was not equal to com.helio.domain.connectors.SqlReadLimit
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSpec.$anonfun$new$19(SqlRowReaderSpec.scala:106)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSpec.$anonfun$new$21(SqlRowReaderSpec.scala:117)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)

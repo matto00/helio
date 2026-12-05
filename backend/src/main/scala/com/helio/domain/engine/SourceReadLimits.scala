@@ -83,8 +83,60 @@ object SourceReadLimits {
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
     e == TooManyValuesMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage ||
-    e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix)
+    e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix)
   }
+
+  // ---- HEL-1963: SQL reads (SqlRowReader) ---------------------------------------------------------------------------------------
+
+  /** D2: rows fetched per round trip on PostgreSQL (a fixed size; `adaptiveFetch` stays off). */
+  val SqlFetchRows: Int = 500
+
+  /** D2a: the whole-read deadline in seconds (also the statement's query timeout). */
+  val SqlReadTimeoutSeconds: Int = 30
+
+  /** D2: pgjdbc `maxResultBuffer`, the bytes one fetch batch may hold (per batch, never a percentage). */
+  val SqlFetchBufferBytes: Long = 32L * Mb
+
+  /** D3: Connector/J `maxAllowedPacket`, the largest mysql row; must stay below 16 MiB - 1 (a spec asserts it). */
+  val SqlMaxRowBytes: Long = 8L * Mb
+
+  /** D1: the heap one SQL read may hold (measured: `openspec/changes/bound-sql-read-memory/measurements.md`). */
+  val SqlReadBudgetMb: Long    = 192L
+  val SqlReadBudgetBytes: Long = SqlReadBudgetMb * Mb
+
+  // D4 (measured, `measurements.md`): a row costs SqlRowOverheadBytes + its values; a string SqlValueOverheadBytes + SqlBytesPerChar x length,
+  // a number SqlNumberBytes, a boolean or null SqlValueOverheadBytes. An upper bound of at least 1.10 x the full-path peak of every measured shape.
+  val SqlRowOverheadBytes: Long   = 256L
+  val SqlValueOverheadBytes: Long = 144L
+  val SqlBytesPerChar: Long       = 2L
+  val SqlNumberBytes: Long        = 200L
+
+  /** D3: Connector/J's row-by-row streaming fetch size. */
+  val SqlMysqlStreamingFetchSize: Int = Integer.MIN_VALUE
+
+  /** The estimated heap of one kept row from its already-priced values. */
+  def sqlRowBytes(valueBytes: Long): Long = SqlRowOverheadBytes + valueBytes
+  def sqlStringBytes(length: Int): Long   = SqlValueOverheadBytes + SqlBytesPerChar * length.toLong
+
+  val SqlPostgresFetchPrefix = "The query's rows are too large to read in batches within "
+  val SqlMysqlFetchPrefix    = "A row of the query result is larger than the "
+  val SqlBudgetPrefix        = "The query result is larger than the "
+
+  private val SqlAdvice = "select fewer or narrower columns (for example, leave out large text, json or binary columns)"
+
+  private def sqlSize(bytes: Long, unit: String): String =
+    if (bytes >= Mb) s"${bytes / Mb} $unit" else s"${bytes / 1024} K${unit.drop(1)}"
+
+  /** D5: a PostgreSQL batch over the fetch limit ("batch", not "row": true whether one value or many medium rows tipped it). */
+  def sqlPostgresFetchMessage(fetchBufferBytes: Long): String = s"$SqlPostgresFetchPrefix${sqlSize(fetchBufferBytes, "MiB")}; $SqlAdvice"
+
+  /** D5: a mysql row over the packet limit. */
+  def sqlMysqlFetchMessage(maxRowBytes: Long): String = s"$SqlMysqlFetchPrefix${sqlSize(maxRowBytes, "MiB")} a SQL source can read at once; $SqlAdvice"
+
+  /** D5: the running estimate passed the per-read budget. */
+  def sqlBudgetMessage(budgetBytes: Long): String =
+    s"$SqlBudgetPrefix${sqlSize(budgetBytes, "MB")} a SQL source read may hold; select fewer rows or narrower columns, or lower the source's row cap"
 
   private val RowCapRange   = s"rowCap must be an integer from 1 to $RowCapCeiling"
   private val BytesRange    = s"maxResponseBytes must be an integer from 1 to $MaxResponseBytesCeiling"

@@ -1,0 +1,50 @@
+MUTATION no-setFetchSize: 2 failing test(s)
+[info] - should set the fixed PostgreSQL fetch size and the whole-read query timeout *** FAILED ***
+[info] - should stream mysql row by row with Integer.MIN_VALUE *** FAILED ***
+MUTATION no-maxResultBuffer: 6 failing test(s)
+[info] - should carry maxResultBuffer on PostgreSQL and a maxAllowedPacket below 16 MiB - 1 on mysql *** FAILED ***
+[info] - should refuse a single value over the limit with the curated message and no driver text *** FAILED ***
+[info] - should refuse many medium rows over one batch with the batch message, which does not say a row *** FAILED ***
+[info] - should refuse a 100 MiB value on a pooled source built with the default opener and the default limits (W3) *** FAILED ***
+[info] - should close the refused connection after the fetch limit and read again on a fresh one *** FAILED ***
+[info] - should fail fetchPooled with a SourceReadLimitException that names the source, and return Left from every other entry point *** FAILED ***
+MUTATION no-maxAllowedPacket: 1 failing test(s)
+[info] - should carry maxResultBuffer on PostgreSQL and a maxAllowedPacket below 16 MiB - 1 on mysql *** FAILED ***
+MUTATION budget-off-by-one: 2 failing test(s)
+[info] - should admit a read whose estimate plus reserve equals the budget exactly and refuse one row more *** FAILED ***
+[info] - should charge the reserve of the dialect: the mysql reserve is one row, not a fetch batch *** FAILED ***
+MUTATION budget-never: 5 failing test(s)
+[info] - should stop at the first row whose estimate passes the budget, pull no further row, and abort before it closes the result *** FAILED ***
+[info] - should admit a read whose estimate plus reserve equals the budget exactly and refuse one row more *** FAILED ***
+[info] - should charge the reserve of the dialect: the mysql reserve is one row, not a fetch batch *** FAILED ***
+[info] - should refuse a read whose estimate passes the budget with the curated budget message *** FAILED ***
+[info] - should close the refused connection after the per-read budget and read again on a fresh one *** FAILED ***
+MUTATION close-before-abort: 3 failing test(s)
+[info] - should stop at the first row whose estimate passes the budget, pull no further row, and abort before it closes the result *** FAILED ***
+[info] - should map the pgjdbc maxResultBuffer refusal (08S01 naming maxResultBuffer) to the PostgreSQL fetch message and abort first *** FAILED ***
+[info] - should map the real Connector/J packet-too-big exceptions to the mysql fetch message, abort first, and never drain *** FAILED ***
+MUTATION no-scheduled-abort: 3 failing test(s)
+[info] - should end a later fetch that stalls past the deadline through the scheduled abort alone *** FAILED ***
+[info] - should report a deadline as SqlReadDeadlineException, never SqlReadLimitException, whatever the aborted driver throws *** FAILED ***
+[info] - should fail a later fetch that stalls past the deadline at about the deadline through the scheduled abort *** FAILED ***
+MUTATION no-per-row-check: 1 failing test(s)
+[info] - should stop a steady slow stream promptly through the per-row check even when the driver keeps handing over buffered rows *** FAILED ***
+MUTATION deadline-as-limit: 7 failing test(s)
+[info] - should stop a steady slow stream promptly through the per-row check even when the driver keeps handing over buffered rows *** FAILED ***
+[info] - should end a later fetch that stalls past the deadline through the scheduled abort alone *** FAILED ***
+[info] - should report a deadline as SqlReadDeadlineException, never SqlReadLimitException, whatever the aborted driver throws *** FAILED ***
+[info] - should never both succeed and abort when the read finishes right at the deadline *** FAILED ***
+[info] - should fail a slow stream whose every batch is inside the deadline at about the deadline, with the generic message, and discard the connection *** FAILED ***
+[info] - should fail a later fetch that stalls past the deadline at about the deadline through the scheduled abort *** FAILED ***
+[info] - should return Left("SQL execution failed") from fetchPooled for a deadline, never a SourceReadLimitException *** FAILED ***
+MUTATION no-poison: 1 failing test(s)
+[info] - should poison a pooled connection for a limit refusal and for a deadline, and not for another failure *** FAILED ***
+MUTATION every-08S01-is-limit: 1 failing test(s)
+[info] - should NOT map a plain 08S01 communication failure to a limit message *** FAILED ***
+MUTATION fetchPooled-returns-Left: 2 failing test(s)
+[info] - should refuse a 100 MiB value on a pooled source built with the default opener and the default limits (W3) *** FAILED ***
+[info] - should fail fetchPooled with a SourceReadLimitException that names the source, and return Left from every other entry point *** FAILED ***
+MUTATION fetchPooled-deadline-as-limit-exception: 1 failing test(s)
+[info] - should return Left("SQL execution failed") from fetchPooled for a deadline, never a SourceReadLimitException *** FAILED ***
+MUTATION finish-vs-deadline-no-cas: 0 failing test(s)
+ALL-DONE

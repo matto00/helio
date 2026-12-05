@@ -1,0 +1,30 @@
+import java.sql.*;
+import java.util.*;
+
+// Final-gate CR2: does an ordinary (non-limit, non-deadline) failure mid-stream on Connector/J make rs.close() drain the rest of the
+// streaming result with no time bound? A client-side getLong failure on a BIGINT UNSIGNED value above Long.MAX_VALUE at row 2; row 301 of a
+// 4 KiB-row result then stalls the server for 8 s. Without an abort, close() must read past row 301 and so waits out the stall.
+public class DrainProbe {
+  public static void main(String[] a) throws Exception {
+    Properties p = new Properties();
+    p.setProperty("user", "probe"); p.setProperty("password", "probe");
+    p.setProperty("maxAllowedPacket", String.valueOf(8L * 1024 * 1024));
+    for (String mode : new String[] { "close-without-abort", "abort-then-close" }) {
+      Connection c = DriverManager.getConnection("jdbc:mysql://127.0.0.1:33063/probe?useSSL=false&allowPublicKeyRetrieval=true", p);
+      c.setAutoCommit(false);
+      PreparedStatement st = c.prepareStatement(
+        "select seq, repeat('x', 4096), IF(seq = 2, CAST(18446744073709551615 AS UNSIGNED), 1) as big, IF(seq = 301, SLEEP(8), 0) from seq_1_to_1000");
+      st.setFetchSize(Integer.MIN_VALUE);
+      ResultSet rs = st.executeQuery();
+      int n = 0; String failure = "none";
+      try { while (rs.next()) { n++; rs.getString(2); rs.getLong(3); } } catch (SQLException e) { failure = e.getClass().getSimpleName() + " " + e.getSQLState(); }
+      long t0 = System.nanoTime();
+      if (mode.startsWith("abort")) c.abort(Runnable::run);
+      try { rs.close(); } catch (Exception e) { }
+      try { st.close(); } catch (Exception e) { }
+      long closeMs = (System.nanoTime() - t0) / 1_000_000;
+      try { c.close(); } catch (Exception e) { }
+      System.out.printf("%s: failed after %d rows (%s); cleanup took %d ms%n", mode, n, failure, closeMs);
+    }
+  }
+}

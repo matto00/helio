@@ -82,9 +82,11 @@ private[connectors] object SqlPooledAccess {
   }
 
   /** SQLSTATE class 08 (connection exception) or 57014 (query canceled) anywhere in the cause/next chain. */
-  private def poisonsConnection(e: Throwable): Boolean = {
+  private[connectors] def poisonsConnection(e: Throwable): Boolean = {
     def walk(t: Throwable, depth: Int): Boolean =
       depth < 20 && t != null && (t match {
+        // HEL-1963: a limit refusal or a deadline aborted the connection (a streaming result was not drained): never reuse it.
+        case _: SqlReadLimitException | _: SqlReadDeadlineException => true
         case s: SQLException =>
           Option(s.getSQLState).exists(st => st.startsWith("08") || st == "57014") || walk(s.getNextException, depth + 1) || walk(s.getCause, depth + 1)
         case other => walk(other.getCause, depth + 1)

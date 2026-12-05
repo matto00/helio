@@ -1,0 +1,3 @@
+== AFTER 2026-12-05T04:28:02.164187595Z (MB = 1,048,576 bytes; full-path = driver read + JsonFlattener.detectMapPaths + PipelineRowJson.jsRowToRow, JSON rows live)
+[AFTER mysql] MB1 25000 x text 3000c               ADMITTED                                                                                             rows  25000 row-loop     78.2 MB full-path     79.6 MB post     79.6 MB   0.40 s avgWire 3017 est    157.4 MB digest b52c02ad4a1e70ffdc35d135893636e070eeecec7a40bda186734574eafdd4f9
+[AFTER mysql] MB1 25000 x text 3600c               REFUSED: The query result is larger than the 192 MB a SQL source read may hold; select fewer rows or rows      0 row-loop     17.1 MB full-path     17.1 MB post      0.0 MB   0.26 s avgWire 0 est      0.0 MB digest 
