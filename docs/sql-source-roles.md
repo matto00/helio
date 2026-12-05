@@ -80,9 +80,9 @@ Grant nothing else. In particular never grant:
 
 - `FILE` (it lets `SELECT ... INTO OUTFILE` / `INTO DUMPFILE` write files on the server and `LOAD_FILE()` read them);
 - `SUPER` and the administrative privileges that replaced it (`READ_ONLY ADMIN`, `SET USER`, and so on);
-- `EXECUTE` on stored procedures or functions that write. Helio's lexical guard lets `CALL` through, and a procedure that does its
-  own transaction control can write even inside a read-only transaction (see "Residual risks"; tracked as HEL-1943). With no
-  `EXECUTE` grant the role cannot call them at all.
+- `EXECUTE` on stored procedures or functions that write. Since HEL-1943 Helio's lexical guard refuses `CALL` (and the JDBC
+  `{call ...}` escape) on mysql, because a procedure that does its own transaction control can write even inside a read-only
+  transaction. Withholding `EXECUTE` stays as defence in depth: with no grant the role cannot call them at all.
 
 ### `secure_file_priv`
 
@@ -128,9 +128,11 @@ on the server that handled the delete; other Helio servers close theirs within 1
 
 Copied from the read-only guard's release notes (HEL-547, PR #1333). Roles are the mitigation for each.
 
-- mysql `CALL` stays accepted by design. A pre-existing stored procedure that does its own transaction control
-  (`COMMIT; START TRANSACTION READ WRITE; ...`) can still write on MySQL/MariaDB. PostgreSQL refuses this
-  (`invalid transaction termination`). Mitigation: no `EXECUTE` on such procedures (HEL-1943).
+- mysql (and unknown-dialect) `CALL` is refused since HEL-1943, including the JDBC `{call ...}` escape, with
+  `Query must be read-only: CALL statements are not permitted`: a stored procedure that does its own transaction control
+  (`COMMIT; START TRANSACTION READ WRITE; ...`) writes past the read-only transaction on MySQL/MariaDB. An existing mysql
+  source whose query is a `CALL` now fails until rewritten as a `SELECT`. PostgreSQL refuses this inside a transaction
+  (`invalid transaction termination`) and keeps `CALL`. Defence in depth: no `EXECUTE` on such procedures.
 - MySQL older than 5.6.5, and MySQL-compatible engines without read-only transactions (for example TiDB with default settings),
   refuse every query and every connection test, because the read-only step fails closed.
 - PostgreSQL `COPY ... TO file` and MySQL `SELECT ... INTO OUTFILE` are not stopped by the read-only transaction. The lexer refuses

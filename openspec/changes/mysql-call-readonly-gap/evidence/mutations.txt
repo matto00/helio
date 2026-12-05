@@ -1,0 +1,17 @@
+MUTATIONS (tasks 3.1, 3.2), HEL-1943. Each applied to the committed implementation, run with
+nice -n 19 sbt -J-Xmx3g "testOnly ...ReadOnlySqlGuardCallSpec ...ReadOnlySqlGuardSpec", then reverted with git checkout
+(worktree clean after each). Baseline (unmutated): 261 tests, 0 failed.
+
+M-a drop D2(a) (first word CALL):        head.headOption.exists(isWord(_, "CALL")) || -> false ||
+    Tests: succeeded 216, failed 45. e.g. "[mysql] check refuses: CALL p()" FAILED (also the {call} forms: a covers them after the { run is dropped)
+M-b drop D2(b) (leading { run not dropped): dropWhile(t => isPunct "(" || isPunct "{") -> "(" only
+    Tests: succeeded 239, failed 22. e.g. "[mysql] check refuses: {call p()}", "{ CALL p() }" FAILED
+M-c drop D2(c) (? = call):               (head.lift(0).exists(isPunct(_, "?")) -> (false
+    Tests: succeeded 253, failed 8. "{? = call f()}" and "{?=call f()}" FAILED (mysql + oracle, check + checkSentText)
+M-d refuseCall always false:             refuseCall = dialect != PostgreSql -> refuseCall = false
+    Tests: succeeded 208, failed 53 (same as the red run: every CALL test red)
+M-e refuseCall always true:              refuseCall = dialect != PostgreSql -> refuseCall = true
+    Tests: succeeded 260, failed 1. "[postgresql] still accept CALL p()" FAILED
+M-f delete the `case SqlQueryRefusedException(msg) =>` arm (3 lines) in SqlConnectionProbe (task 3.2):
+    Tests: succeeded 260, failed 1. "[mysql] return the specific read-only-not-enforced message, not the generic connection failure" FAILED:
+    Left("SQL connection failed") was not equal to Left("Query could not be run: the database session could not be placed in a read-only transaction")

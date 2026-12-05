@@ -9,7 +9,8 @@ import java.nio.charset.StandardCharsets
  *  Order (D1): the previous keyword regex on the text the driver sends with its unchanged message, so every old rejection stays a
  *  rejection (including keywords inside literals); then, for mysql and any unknown dialect, the owner-approved refusal of
  *  executable comments (a slash-star followed by ! or M!); then a dialect-aware lex (comments removed, literal and quoted-identifier bodies
- *  blanked) and the statement checks on the masked tokens. Messages are fixed strings: never user text, never an echo.
+ *  blanked) and the statement checks on the masked tokens (HEL-1943: for mysql and unknown dialects these also refuse `CALL`
+ *  and the JDBC call escape, which the read-only transaction does not stop). Messages are fixed strings: never user text, never an echo.
  *
  *  [[check]] lexes in the servers' default escape mode (create/infer/test/propose, before any connection);
  *  [[checkInSession]] re-runs in the session's actual mode after connecting (D2a). */
@@ -103,7 +104,7 @@ object ReadOnlySqlGuard {
     val sent = wireText(query)
     oldKeywordCheck(sent)
       .flatMap(_ => executableCommentCheck(sent, dialect))
-      .flatMap(_ => scanAll(sent, scans, lenientUnterminated))
+      .flatMap(_ => scanAll(sent, scans, lenientUnterminated, refuseCall = dialect != PostgreSql))
   }
 
   private def oldKeywordCheck(query: String): Either[String, Unit] =
@@ -114,9 +115,9 @@ object ReadOnlySqlGuard {
   private def executableCommentCheck(query: String, dialect: String): Either[String, Unit] =
     if (dialect != PostgreSql && executableComment.findFirstIn(query).isDefined) Left(ExecutableCommentMessage) else Right(())
 
-  private def scanAll(query: String, scans: Vector[Scanner], lenientUnterminated: Boolean): Either[String, Unit] = {
+  private def scanAll(query: String, scans: Vector[Scanner], lenientUnterminated: Boolean, refuseCall: Boolean): Either[String, Unit] = {
     val results = scans.map { s =>
-      ReadOnlySqlLexer.lex(query, s.postgres, s.mode).toRight(UnterminatedMessage).flatMap(checkTokens(_, s.postgres))
+      ReadOnlySqlLexer.lex(query, s.postgres, s.mode).toRight(UnterminatedMessage).flatMap(checkTokens(_, s.postgres, refuseCall))
     }
     val considered =
       if (lenientUnterminated && results.exists(_ != Left(UnterminatedMessage))) results.filter(_ != Left(UnterminatedMessage))
@@ -130,14 +131,16 @@ object ReadOnlySqlGuard {
   private def isWord(t: SqlToken, word: String): Boolean =
     t.kind == TokenKind.Word && ReadOnlySqlLexer.asciiUpper(t.text) == word
 
-  private def checkTokens(tokens: Vector[SqlToken], postgres: Boolean): Either[String, Unit] = {
+  private def checkTokens(tokens: Vector[SqlToken], postgres: Boolean, refuseCall: Boolean): Either[String, Unit] = {
     val segments = tokens.foldLeft(Vector(false)) { (acc, t) =>
       if (isPunct(t, ";")) acc :+ false else acc.init :+ true
     }
     if (segments.count(identity) > 1) Left(StackedMessage)
     else {
       val statement = tokens.filterNot(isPunct(_, ";"))
-      leadingKeywordCheck(statement, postgres).flatMap(_ => intoCheck(statement))
+      leadingKeywordCheck(statement, postgres)
+        .flatMap(_ => if (refuseCall) callCheck(statement) else Right(()))
+        .flatMap(_ => intoCheck(statement))
     }
   }
 
@@ -150,6 +153,18 @@ object ReadOnlySqlGuard {
         else Left(keywordMessage(keyword))
       case _ => Right(())
     }
+
+  /** HEL-1943 (owner-approved): for mysql and unknown dialects a statement whose first keyword is `CALL`, or the JDBC call
+   *  escape `{call ...}` / `{? = call ...}`, is refused: a procedure with its own transaction control writes past the
+   *  server read-only transaction. After dropping any leading run of `(` and `{`, the statement is refused when it starts
+   *  with the word CALL (a), or with `? = CALL` (c). The `{` of (b) is covered by the run-dropping. */
+  private def callCheck(statement: Vector[SqlToken]): Either[String, Unit] = {
+    val head = statement.dropWhile(t => isPunct(t, "(") || isPunct(t, "{"))
+    val isCall =
+      head.headOption.exists(isWord(_, "CALL")) ||
+        (head.lift(0).exists(isPunct(_, "?")) && head.lift(1).exists(isPunct(_, "=")) && head.lift(2).exists(isWord(_, "CALL")))
+    if (isCall) Left(keywordMessage("CALL")) else Right(())
+  }
 
   /** MariaDB `ANALYZE [FORMAT = <w>] [(] SELECT|WITH|VALUES` is a read (INTO and stacking still apply). */
   private def mysqlAnalyzeIsRead(rest: Vector[SqlToken]): Boolean = {

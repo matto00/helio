@@ -1,0 +1,9 @@
+- `backend/src/main/scala/com/helio/domain/connectors/ReadOnlySqlGuard.scala` — `refuseCall` (dialect != postgresql) threaded to `checkTokens`; new `callCheck` refuses `CALL`, `{call}` and `{? = call}` with `keywordMessage("CALL")`
+- `backend/src/main/scala/com/helio/domain/connectors/SqlReadOnlyTxn.scala` — doc comment names mysql CALL-with-transaction-control as not stopped by the txn
+- `backend/src/test/scala/com/helio/domain/connectors/ReadOnlySqlGuardCallSpec.scala` — new: CALL shapes (mysql + unknown dialect, check and checkSentText), name-not-call accepts, pg CALL, lexer Punct proof, probe CALL + probe-mapping tests
+- `backend/src/test/scala/com/helio/domain/connectors/ReadOnlySqlGuardSpec.scala` — flipped "keeps ... CALL accepted" into a CALL-refused case
+- `docs/sql-source-roles.md` — CALL refused on mysql since HEL-1943; residual-risk entry rewritten
+- `openspec/changes/archive/2026-12-01-shared-readonly-sql-guard/design.md` — inline `Corrected (HEL-1943)` notes on the four CALL claims
+- `openspec/changes/mysql-call-readonly-gap/tasks.md` — tasks ticked
+- `openspec/changes/mysql-call-readonly-gap/evidence/red-run.txt` — red output on unchanged main code
+- `openspec/changes/mysql-call-readonly-gap/evidence/mutations.txt` — mutation results (3.1, 3.2)
