@@ -161,6 +161,26 @@ export async function holdRequests(
   return { releaseDashboards, releaseSummary };
 }
 
+const APP_BOOT_TIMEOUT_MS = 30_000;
+
+/** HEL-1850: navigates to `/home` (commit) and waits for the app to BOOT and answer `GET /api/dashboards`, so a
+ *  following default-5 s assertion measures the shelf render and not the unbundled dev server's module graph, which
+ *  alone takes ~5 s under CPU contention. Bounded, and the failure names what was late. Call after the gates are
+ *  released and BEFORE any assertion on Home content. */
+export async function gotoHomeAndAwaitDashboards(page: Page, onCommit?: () => void): Promise<void> {
+  const answered = page.waitForResponse(
+    (res) => res.request().method() === "GET" && /\/api\/dashboards(\?.*)?$/.test(res.url()),
+    { timeout: APP_BOOT_TIMEOUT_MS },
+  );
+  await page.goto("/home", { waitUntil: "commit" });
+  onCommit?.();
+  await answered.catch(() => {
+    throw new Error(
+      `Home never requested/received GET /api/dashboards within ${APP_BOOT_TIMEOUT_MS} ms of navigation commit (app boot or the request is late)`,
+    );
+  });
+}
+
 export async function recorded(page: Page): Promise<{ samples: Sample[]; shifts: ShiftEntry[] }> {
   return page.evaluate(
     () => (window as unknown as { __h1665: { samples: Sample[]; shifts: ShiftEntry[] } }).__h1665,
