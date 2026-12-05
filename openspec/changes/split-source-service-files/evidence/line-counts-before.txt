@@ -1,0 +1,20 @@
+Line counts at base 1c0faea99 (wc -l), HEL-1985 task 1.1.
+
+  1531 backend/src/main/scala/com/helio/services/sources/DataSourceService.scala
+   505 backend/src/main/scala/com/helio/services/sources/SourceService.scala
+   438 backend/src/main/scala/com/helio/services/sources/ContentSourceSupport.scala
+  2474 total
+
+All tracked backend/src/main Scala files over 400 lines at the base (git ls-files | wc -l):
+  1531 DataSourceService.scala            (this ticket, 5d)
+  1010 domain/engine/InProcessPipelineEngine.scala   (5c / HEL-1963 scope, untouched)
+   711 services/pipelines/PipelineProposalService.scala (5c)
+   538 services/workspace/WorkspaceContextComputations.scala (5c)
+   526 services/pipelines/PipelineRunExecutor.scala (5c)
+   509 services/workspace/WorkspaceContextService.scala (5c)
+   505 SourceService.scala                 (this ticket, 5d)
+   475 services/pipelines/PipelineService.scala (5c)
+   471 services/proposals/DashboardAuthoringService.scala (5c)
+   438 ContentSourceSupport.scala          (this ticket, 5d)
+   422 services/pipelines/PipelineRunSucceededWrites.scala (5c)
+   401 services/insights/InsightRenderService.scala (5c)

@@ -1,0 +1,32 @@
+HEL-1985 task 1.3: bytecode baseline at 1c0faea99 (compiled in a detached base worktree; `javap -p` and `javap -c -p` dumps kept in scratch).
+Class files in the base tree: 4660 (classes dir under backend/target/out/jvm/scala-2.13.15/helio-backend/classes).
+
+Group (class + companion + nested/anonymous classes) -> base class files / javap -p method lines (class file, module class) / reference multiset size
+  ContentSourceSupport  3 files   34 + 103 javap lines   678 refs
+  SourceService         7 files  117 + 14                1767 refs
+  DataSourceService    15 files  269 + 40                4251 refs
+  EgressCheck          10 files    3 + 6                  162 refs
+  RowWriteRow           2 files   28 + 11                  79 refs
+  RowWriteResult        2 files   33 + 15                 101 refs
+  RowListResult         2 files   27 + 10                  77 refs
+  RowMutationResult     2 files   37 + 11                 124 refs
+Base method counts (non-synthetic, signature = name+params+return): ContentSourceSupport 44, SourceService 68, DataSourceService 125,
+EgressCheck 31, RowWriteRow 25, RowWriteResult 28, RowListResult 23, RowMutationResult 30.
+
+sha256 (first 16 hex) of the base `javap -p` dumps:
+83fc363874635586 ContentSourceSupport$
+99fe1a914954fd0a ContentSourceSupport
+7a8c5b228048852c DataSourceService$
+3b239a2978448176 DataSourceService
+4a2793e43399e453 EgressCheck$
+6f1592c4d9b071b0 EgressCheck
+199bc0a8f8ea1a2a RowListResult$
+88134c9a4822aa37 RowListResult
+5666a3e9a28b17a0 RowMutationResult$
+9e1ce19496e309ee RowMutationResult
+d4fa7bae13992c37 RowWriteResult$
+60bdf2147871bd6d RowWriteResult
+6b4437a6ecff0d03 RowWriteRow$
+00cf2c5e02bcdd3f RowWriteRow
+f3ae594dd3456d84 SourceService$
+efb5e619f2e5daea SourceService

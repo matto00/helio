@@ -1,0 +1,23 @@
+HEL-1985 task 3.4: line counts after the split (wc -l), every touched or new file at or under ~400. Base: DataSourceService 1531, SourceService 505, ContentSourceSupport 438.
+
+   288 ContentSourceSupport.scala         (was 438)
+   146 ContentSourceEgressOps.scala       (new: validateUrl, validateAndResolve, checkEgress, checkResolvedHost, checkEgressHost)
+    15 EgressCheck.scala                  (new: EgressCheck trait + object, unchanged FQN)
+   324 SourceService.scala                (was 505)
+    85 SourceInferTestOps.scala           (new)
+   124 SourceRefreshPreviewOps.scala      (new)
+   307 DataSourceService.scala            (was 1531)
+   236 DataSourceCsvTextCreateOps.scala   (new)
+   193 DataSourceBinaryCreateOps.scala    (new)
+   128 DataSourceDeleteOps.scala          (new)
+   302 DataSourceRefreshOps.scala         (new)
+   187 DataSourceRowWriteOps.scala        (new)
+   154 DataSourceRowReadOps.scala         (new)
+    85 DataSourcePreviewOps.scala         (new)
+    57 DataSourceRowResults.scala         (new: RowWriteRow, RowWriteResult, RowListResult, RowMutationResult and companions, unchanged FQNs)
+  2631 total (base 2474 for the three files: the new total grows by the per-file package/imports/trait header lines)
+
+Soft (informational, 250-line) budget warnings from check:scala-quality for these files: ContentSourceSupport 289, DataSourceRefreshOps 303,
+DataSourceService 308, SourceService 325 (the warning counts the trailing line); total warnings 379 vs 378 at the base (the three base files already warned).
+
+Other touched files: docs/live-draft-preview.md (three pointer edits, D6), backend/src/main/scala/com/helio/services/sources/README.md (one paragraph).

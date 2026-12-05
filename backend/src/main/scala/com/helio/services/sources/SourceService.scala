@@ -2,10 +2,10 @@ package com.helio.services.sources
 
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestPagination, SqlConnectorDriver}
-import com.helio.domain.engine.{JsonFlattener, SchemaField, SourceReadLimits}
+import com.helio.domain.connectors.{ConnectorResolveContext, SqlConnectorDriver}
+import com.helio.domain.engine.SchemaField
 import com.helio.domain.connectors.RestApiConnectorDriver
-import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, InferredFieldResponse, InferredSchemaResponse, PreviewSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest, SqlInferRequest, SqlSourceConfigPayload, TestConnectionResponse}
+import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
 import spray.json._
@@ -31,8 +31,8 @@ import scala.util.{Failure, Success, Try}
  *  they all share. `preview*` is the one path that still calls `execute`/`fetch` directly — it
  *  needs raw rows for computed-field evaluation, not an inferred schema. */
 final class SourceService(
-    dataSourceRepo: DataSourceRepository,
-    connector:      RestApiConnectorDriver,
+    private[sources] val dataSourceRepo: DataSourceRepository,
+    private[sources] val connector:      RestApiConnectorDriver,
     // HEL-477: nullable-optional wiring mirrors this file's other DI.
     auditService: AuditService = null,
     // HEL-822: nullable-optional wiring mirrors auditService above. Required only for the
@@ -47,9 +47,11 @@ final class SourceService(
     // instance-level resolveHost/isBlocked for REST.
     val sqlResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
     val sqlIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
-)(implicit ec: ExecutionContext) {
+)(implicit private[sources] val ec: ExecutionContext)
+    extends SourceInferTestOps
+    with SourceRefreshPreviewOps {
 
-  private def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
+  private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)
       // HEL-477 design.md Decision 8: same data_source.create action as
       // DataSourceService's create variants — both produce the same
@@ -307,189 +309,6 @@ final class SourceService(
         }
       }
     }
-  }
-
-
-  def inferSql(request: SqlInferRequest): Future[Either[ServiceError, InferredSchemaResponse]] = {
-    SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(c => ReadOnlySqlGuard.check(c.query, c.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(c)).map(_ => c)) match {
-      case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-      case Right(sqlConfig) =>
-        SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map {
-          case Left(err)     => Left(ServiceError.BadGateway(err))
-          case Right(schema) => Right(toInferredSchema(schema))
-        }
-    }
-  }
-
-  /** HEL-822 design.md Decision 1c: a `connectorId`-carrying request resolves the real
-   *  Connector, ownership-scoped (`user`, task 2a.1/2a.3) — never persisting anything new. A
-   *  bare-`url` request (no `connectorId`) resolves ephemerally instead (task 2a.2) — never a
-   *  Connector round-trip, the trap round-2 CR2 flagged (a new `connectors` row on every
-   *  "Preview schema" click). */
-  def inferRest(payload: RestApiConfigPayload, user: AuthenticatedUser): Future[Either[ServiceError, InferredSchemaResponse]] =
-    if (payload.auth.isDefined)
-      Future.successful(Left(ServiceError.BadRequest("auth is not accepted on a REST source — auth lives on the referenced Connector")))
-    else (payload.connectorId, payload.url) match {
-      case (Some(_), Some(_)) => Future.successful(Left(ServiceError.BadRequest("provide exactly one of connectorId or url")))
-      case (None, None)       => Future.successful(Left(ServiceError.BadRequest("Missing required fields: connectorId or url")))
-      case (Some(_), None) =>
-        RestApiConfigPayload.toDomain(payload) match {
-          case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-          case Right(restConfig) =>
-            connector.inferSchema(restConfig, ConnectorResolveContext.Owned(user)).map {
-              case Left(err)     => Left(ServiceError.BadGateway(err))
-              case Right(schema) => Right(toInferredSchema(schema))
-            }
-        }
-      case (None, Some(_)) =>
-        RestEphemeral.from(payload) match {
-          case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-          case Right(ephemeral) =>
-            // HEL-1013 D9: judged on the payload, before `RestEphemeral.from` dropped the (validated, never followed) pagination.
-            val configured = payload.pagination.exists(_ != JsNull)
-            connector.inferSchemaEphemeral(ephemeral, Some(user.id)).map {
-              case Left(err)     => Left(ServiceError.BadGateway(err))
-              case Right(schema) => Right(toInferredSchema(if (configured) schema.copy(looksPaged = false) else schema))
-            }
-        }
-    }
-
-
-  def testSql(request: SqlInferRequest): Future[Either[ServiceError, TestConnectionResponse]] = {
-    SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(c => ReadOnlySqlGuard.check(c.query, c.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(c)).map(_ => c)) match {
-      case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-      case Right(sqlConfig) => ConnectionTest.run(SqlConnectorDriver, sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map(Right(_))
-    }
-  }
-
-  def testRest(payload: RestApiConfigPayload, user: AuthenticatedUser): Future[Either[ServiceError, TestConnectionResponse]] =
-    if (payload.auth.isDefined)
-      Future.successful(Left(ServiceError.BadRequest("auth is not accepted on a REST source — auth lives on the referenced Connector")))
-    else (payload.connectorId, payload.url) match {
-      case (Some(_), Some(_)) => Future.successful(Left(ServiceError.BadRequest("provide exactly one of connectorId or url")))
-      case (None, None)       => Future.successful(Left(ServiceError.BadRequest("Missing required fields: connectorId or url")))
-      case (Some(_), None) =>
-        RestApiConfigPayload.toDomain(payload) match {
-          case Left(err)         => Future.successful(Left(ServiceError.BadRequest(err)))
-          case Right(restConfig) => ConnectionTest.run(connector, restConfig, ConnectorResolveContext.Owned(user)).map(Right(_))
-        }
-      case (None, Some(_)) =>
-        RestEphemeral.from(payload) match {
-          case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-          case Right(ephemeral) =>
-            connector.testConnectionEphemeral(ephemeral).map {
-              case Right(())  => Right(TestConnectionResponse(ok = true, error = None))
-              case Left(err)  => Right(TestConnectionResponse(ok = false, error = Some(err)))
-            }
-        }
-    }
-
-  /** HEL-904 (design.md line 92): returns the refreshed `DataSource` itself (its
-   *  `inferredSchema` column now carries the re-inferred fields) rather than a
-   *  companion `DataType` — there is no companion type anymore. */
-  def refresh(sourceId: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
-    dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
-      case None =>
-        Future.successful(Left(ServiceError.NotFound("DataSource not found")))
-      case Some(s: SqlSource) =>
-        refreshSql(s, user)
-      case Some(r: RestSource) =>
-        refreshRest(r, user)
-      case Some(_) =>
-        Future.successful(Left(ServiceError.BadRequest("refresh is only supported for rest_api and sql sources via this endpoint")))
-    }.map {
-      case r @ Right(_) =>
-        audit(Some(sourceId.value), user, "data_source.refresh")
-        r
-      case l => l
-    }
-
-  private def refreshSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
-    SqlConnectorDriver.inferSchemaPooled(source, sqlResolveHost, sqlIsBlocked).flatMap {
-      case Left(err) =>
-        // HEL-311: `err` is already a generic, curated category message
-        // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
-        // as-is rather than double-wrapping with a redundant prefix.
-        Future.successful(Left(ServiceError.BadGateway(err)))
-      case Right(schema) =>
-        val now = Instant.now()
-        upsertInferredSchema(source, schema, now, user).map {
-          case Some(ds) => Right(ds)
-          case None     => Left(ServiceError.NotFound("Data source not found"))
-        }
-    }
-
-  private def refreshRest(source: RestSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
-    connector.inferSchema(source.config, ConnectorResolveContext.Owned(user)).flatMap {
-      case Left(err) =>
-        // HEL-311: `err` is already a generic, curated category message
-        // (RestApiConnectorDriver logs the raw cause server-side) — pass through
-        // as-is rather than double-wrapping with a redundant prefix.
-        Future.successful(Left(ServiceError.BadGateway(err)))
-      case Right(schema) =>
-        val now = Instant.now()
-        upsertInferredSchema(source, schema, now, user).map {
-          case Some(ds) => Right(ds)
-          case None     => Left(ServiceError.NotFound("Data source not found"))
-        }
-    }
-
-
-  def preview(sourceId: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
-    dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
-      case None =>
-        Future.successful(Left(ServiceError.NotFound("DataSource not found")))
-      case Some(s: SqlSource) =>
-        previewSql(s, user)
-      case Some(r: RestSource) =>
-        previewRest(r, user)
-      case Some(_) =>
-        Future.successful(Left(ServiceError.BadRequest("preview is only supported for rest_api and sql sources via this endpoint")))
-    }
-
-  private def previewSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
-    SqlConnectorDriver.executePooled(source, maxRows = 10, sqlResolveHost, sqlIsBlocked).map {
-      case Left(err) =>
-        // HEL-311: `err` is already a generic, curated category message
-        // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
-        // as-is rather than double-wrapping with a redundant prefix.
-        Left(ServiceError.BadGateway(err))
-      case Right(rows) =>
-        // HEL-904: companion-type computed fields are retired (ticket.md item 8 — "the
-        // computed_fields concept is deleted"); preview no longer evaluates them.
-        Right(PreviewSourceResponse(SqlConnectorDriver.toRows(rows), Vector.empty))
-    }
-
-  private def previewRest(source: RestSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
-    // HEL-1012 D5: the head of rows is extracted INSIDE the large-read permit (`fetchExtract`), so the full body and parsed document are
-    // released only once the 10 displayed rows exist. HEL-311: a `Left` is already a curated category message, passed through as-is.
-    connector.fetchExtract(source.config, ConnectorResolveContext.Owned(user))(json => connector.toRowsEither(json, source.config.rootSelector).map(previewHead)).map {
-      case Left(err)   => Left(ServiceError.BadGateway(SourceReadLimits.forSource(source.name, err))) // HEL-1961: a limit message names the source
-      case Right(rows) => Right(PreviewSourceResponse(rows, Vector.empty))
-    }
-
-  /** HEL-599 D5 / HEL-1015 D1/D6: the 10 displayed rows, flattened over the classification of the FULL batch (classifying only the displayed rows
-   *  would re-create the three-way divergence with inference, which always classifies over the full batch). A broken `rootSelector` is a `Left`
-   *  upstream. Non-object rows pass through unchanged, as in `jsRowToRow`. */
-  private def previewHead(jsRows: Vector[JsValue]): Vector[JsValue] = {
-    val mapPaths = JsonFlattener.detectMapPaths(jsRows.collect { case o: JsObject => o })
-    jsRows.take(10).map {
-      case obj: JsObject => JsonFlattener.flattenJsObject(obj, mapPaths)
-      case other         => other
-    }
-  }
-
-  /** HEL-904 (design.md line 92): writes the re-inferred schema straight onto the source's own
-   *  `inferred_schema` column via `DataSourceRepository.upsertInferredSchema` — there is no
-   *  companion `DataType` row to find-or-create anymore. */
-  private def upsertInferredSchema(source: DataSource, schema: InferredSchema, now: Instant, user: AuthenticatedUser): Future[Option[DataSource]] =
-    dataSourceRepo.upsertInferredSchema(source.id, SchemaInferenceFacade.toSchemaFields(schema), now, user)
-
-  private def toInferredSchema(schema: InferredSchema): InferredSchemaResponse = {
-    val fields = schema.fields.map(f =>
-      InferredFieldResponse(f.name, f.displayName, DataFieldType.asString(f.dataType), f.nullable)
-    ).toVector
-    InferredSchemaResponse(fields, pagingNotice = RestPagination.noticeFor(schema.looksPaged))
   }
 }
 

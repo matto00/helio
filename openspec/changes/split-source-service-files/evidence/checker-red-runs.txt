@@ -1,0 +1,52 @@
+HEL-1985 task 1.2 / design D5.4: red runs of the proof checkers against a MUTATED trial split.
+Trial split = the generator's output written into a detached worktree at base 1c0faea99 (scratch, removed afterwards);
+each mutation is applied to that copy only, then check_split.py (D5.1 member-verbatim, D5.2 text invariants) runs on it.
+RED 5 additionally compiles the mutated tree and runs bytecode_compare.py (D5.3 a/b) against the compiled base tree.
+Scripts: check_split.py, bytecode_compare.py, scalamembers.py (committed as .txt, see split-generators.txt commit).
+Lines cut to 230 columns where marked by the tool output below. Every mutation goes red in the check that claims it;
+the GREEN controls are the same checker on the unmutated trial split.
+
+### GREEN control: unmutated trial split (check_split.py)
+RESULT: clean (no findings)
+
+### RED 1: one character of a message literal changed in a moved member (DataSourceDeleteOps: "Data source not found" -> "Data source not foun")
+FINDINGS (3):
+  - DataSourceService.delete: body differs beyond a private -> private[sources] widening: [(15, '        Future.successful(Left(DataSourceDeleteError.plain(ServiceError.NotFound("Data source not found"))))', '        Future.succes...
+  - DataSourceService.delete: string-literal multiset differs
+  - whole-set string-literal multiset differs: -[('"Data source not found"', 1)] +[('"Data source not foun"', 1)]
+rc=1
+
+### RED 2: a val moved into a trait (extra `val` in DataSourceDeleteOps)
+FINDINGS (2):
+  - DataSourceDeleteOps: trait holds a val (extraVal); only defs allowed
+  - DataSourceService: extra member extraVal after
+rc=1
+
+### RED 3: an extra implicit val ec in a trait (DataSourceDeleteOps)
+FINDINGS (3):
+  - DataSourceDeleteOps: trait holds a val (ec2); only defs allowed
+  - DataSourceDeleteOps: declares an implicit definition
+  - DataSourceService: extra member ec2 after
+rc=1
+
+### RED 4: a pruned implicit-bearing wildcard import (spray.json._ removed from DataSourceRefreshOps)
+FINDINGS (1):
+  - DataSourceRefreshOps: wildcard/implicit-bearing import removed: import spray.json._
+rc=1
+
+### RED 5: a moved method's Future.map run on a different ExecutionContext
+(DataSourceDeleteOps deleteBackingObject: .map(_ => ()) -> .map(_ => ())(system.executionContext)); text checker, then the bytecode check on the compiled mutated tree
+FINDINGS (3):
+  - DataSourceService.deleteBackingObject: body differs beyond a private -> private[sources] widening: [(9, '    path.fold(Future.unit)(p => deleteStoredObject(p, "DataSourceService.delete").map(_ => ()))', '    path.fold(Future.u...
+  - DataSourceService.deleteBackingObject: token system count 0 -> 1
+rc=1
+bytecode_compare.py on the compiled mutated tree (D5.3 b, per group; "explained" additions are the expected D2/D1 ones):
+bytecode_compare rc=1
+   UNEXPLAINED + 2x ('SELF', 'system')
+   UNEXPLAINED + 1x ('M', 'org/apache/pekko/actor/typed/ActorSystem.executionContext:()Lscala/concurrent/ExecutionContextExecutor;')
+TOTAL UNEXPLAINED: 2
+(the clean split has TOTAL UNEXPLAINED: 0; one `system` read is the accessor of the widened ctor param, the second `SELF.system` read plus the
+ ActorSystem.executionContext reference are the injected different-ExecutionContext use)
+
+### GREEN control again after restoring the trial split
+RESULT: clean (no findings)

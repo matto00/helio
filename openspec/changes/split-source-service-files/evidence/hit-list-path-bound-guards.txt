@@ -1,0 +1,30 @@
+HEL-1985 task 1.0 / design D4a, D6: path- and file-name-bound references to the three files, at base 1c0faea99.
+Searched (git grep): scripts .github backend/src/test backend/project backend/build.sbt frontend e2e docs README.md package.json
+helio-mcp (openspec excluded). Patterns: DataSourceService.scala | SourceService.scala | ContentSourceSupport.scala |
+services/sources, plus the bare names DataSourceService / SourceService / ContentSourceSupport / EgressCheck /
+RowWriteRow / RowWriteResult / RowListResult / RowMutationResult in scripts/, .github/, backend/project, backend/build.sbt,
+package.json.
+
+PATH-BOUND GUARD (pins a member to its file)
+  backend/src/test/scala/com/helio/services/sources/RestSourceConstructionSiteSpec.scala:117
+    nonExcludedSites.head.file shouldBe "backend/src/main/scala/com/helio/services/sources/SourceService.scala"
+  -> the one create-time `RestSource(` construction (createRestWithConfig, SourceService.scala:293 at base) stays in
+     SourceService.scala (constraint C8). The spec scans every main .scala file for the token `RestSource(`; no new file
+     may contain it. `RestSource(` occurs once in the three files (SourceService.scala:293) and not in DataSourceService.scala.
+
+NO guard in scripts/, .github/, backend/project (test-suite-weights.tsv only lists test suite names, not main files),
+backend/build.sbt or package.json names any of the three files or the type names. No script scans services/sources.
+
+COMMENT / DOC POINTERS (not guards)
+  docs/live-draft-preview.md:51  `DataSourceService.scala:74,1427`   (staticMaxRows, DatasetMaxRows)    -> D6 update
+  docs/live-draft-preview.md:55  `SourceService.scala:423,461`       (previewRest/previewSql)           -> D6 update
+  docs/live-draft-preview.md:57  `DataSourceService.scala:1349-1358` (previewStatic)                     -> D6 update
+  backend/src/test/.../SourceServiceBareUrlQueryParamsSpec.scala:33  `SourceService.scala:113` (historic; test file, not edited)
+  frontend/src/features/sources/state/datasetRowsThunks.ts:33,48  `DataSourceService.scala`'s patchRow/deleteRow
+      (names the file/class; frontend comment, not edited; the members move to a trait mixed into DataSourceService, so the
+      class name stays correct, the file name is now DataSourceRowOps.scala for those members; left untouched per D6)
+  frontend/src/features/sources/{types/dataSource.ts,services/dataSourceServiceCreate.ts,ui/forms/ConnectorSelectField.tsx,
+      ui/DatasetRowGridLargeDataset.test.tsx}: frontend names `DataSourceService`/`SourceService`/`RowWriteRow` in
+      comments or as unrelated identifiers; not edited.
+  docs/superpowers/specs/2026-08-30-pipelines-outputs-remodel-design.md, 2026-09-10-interactive-data-writeback-design.md:
+      historical design docs naming the classes; not file-line pointers; not edited.

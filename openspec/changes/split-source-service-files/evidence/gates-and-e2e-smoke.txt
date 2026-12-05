@@ -1,0 +1,16 @@
+HEL-1985 tasks 3.5 and 3.6: gates and e2e smoke on the split tree (lane worktree, lane DB helio_hel1985 exported in the same command).
+
+### Gates (run fresh, exit codes)
+npm run check:scala-quality  -> "Scala code-quality check: clean (379 soft warning(s))"   exit=0   (base: 378; +1 from four >250-line files replacing three)
+npm run check:schemas        -> "schemas in sync with JsonProtocols (169 checked across 81 protocol files)" ... all four sections in sync   exit=0   (schema-drift check)
+npm run check:openspec       -> "openspec/ is clean"   exit=0
+RestSourceConstructionSiteSpec -> 3 tests passed inside the after testFull run (tests-after.txt); createRestWithConfig (the only RestSource( site) stays in SourceService.scala.
+sbt compile of the split tree: success. Pre-commit hook (.husky/pre-commit: lint, typecheck, format, schemas, openspec, scala-quality, jest 1096 suites / 11361 tests): runs and passes on
+every commit of this branch (a full hook run takes about 8 minutes).
+
+### e2e smoke (task 3.6, design D5.6): servers via scripts/concertino/start-servers.sh <worktree> 7417 10324, stopped with scripts/concertino/stop-servers.sh ("STOPPED ports=7417,10324")
+Backend started from this worktree's split code against the lane DB (DATABASE_URL, DB_USER exported in the same command; e2e/support/db.cjs reads DATABASE_URL from the process environment first).
+Command: npx playwright test e2e/hel1079-dataset-management-ui-live.spec.ts e2e/hel1080-dataset-row-grid-live.spec.ts e2e/hel1907-edit-source-settings.spec.ts e2e/hel1628-source-sample-label.spec.ts --workers=2
+Result: 13 passed (1.0m), 0 failed. Specs (full files): hel1079-dataset-management-ui-live (5 tests), hel1080-dataset-row-grid-live (4), hel1907-edit-source-settings (1), hel1628-source-sample-label (3: capture once on open, four label cases in both themes, phone viewport).
+Cleanup: "[HEL-1301 e2e] deleted 13 recorded throwaway user(s)" (the specs' own exact-id user cleanup), conversation folders removed 0 of 13, 0 failed.
+These specs drive the dataset create/schema/row flows (the moved DataSourceService row, schema and preview members) and the source edit and sample flows through real routes against this backend; the full per-method coverage is the testFull before/after comparison.

@@ -1,0 +1,25 @@
+HEL-1985 task 3.3 / design D5.5: `sbt testFull` after the split (commit 017578322 tree), same procedure as tests-before.txt
+(8 exact-partition shards, lane DB helio_hel1985, nice -n 19 sbt -J-Xmx3g). Test sources unchanged: `git diff 1c0faea99 -- backend/src/test` is 0 lines.
+
+shard 0: ScalaTest Suites completed 93,  aborted 0 | Tests succeeded 1048, failed 0, canceled 0 | XML suites 93,  testcases 1048 | exit 0, 270 s
+shard 1: ScalaTest Suites completed 125, aborted 0 | Tests succeeded 1275, failed 0, canceled 0 | XML suites 125, testcases 1275 | exit 0, 229 s
+shard 2: ScalaTest Suites completed 129, aborted 0 | Tests succeeded 1302, failed 0, canceled 0 | XML suites 129, testcases 1302 | exit 0, 211 s
+shard 3: ScalaTest Suites completed 130, aborted 0 | Tests succeeded 2341, failed 0, canceled 3 | XML suites 130, testcases 2344 | exit 0, 221 s
+shard 4: ScalaTest Suites completed 130, aborted 0 | Tests succeeded 1464, failed 0, canceled 1 | XML suites 130, testcases 1465 | exit 0, 223 s
+shard 5: ScalaTest Suites completed 130, aborted 0 | Tests succeeded 1397, failed 0, canceled 1 | XML suites 130, testcases 1398 | exit 0, 220 s
+shard 6: ScalaTest Suites completed 130, aborted 0 | Tests succeeded 1493, failed 0, canceled 0 | XML suites 130, testcases 1493 | exit 0, 205 s
+shard 7: ScalaTest Suites completed 130, aborted 0 | Tests succeeded 1500, failed 0, canceled 0 | XML suites 130, testcases 1500 | exit 0, 216 s
+
+TOTAL: suites 997, ScalaTest tests succeeded 11820 (+ 5 canceled) = 11825 JUnit testcases; failed 0; aborted 0; skipped 0.
+Identical to the baseline in every shard (counts above equal tests-before.txt line for line).
+
+Digest recipe: sha256 of the sorted lines joined by "\n" with no trailing newline (summarize.py: hashlib.sha256("\n".join(sorted_lines).encode())).
+Digests over the sorted lists, after run:
+  sorted "suite :: test name" lines (11825):             sha256 4c1ee9304449ad6820bea9a19e901cd234ca8af000d444308803b2c551cf0550
+  sorted "suite :: test name :: outcome" lines (11825):  sha256 b169ce0d3df8103f55000b7c41c5d134f5bc9fdddd33c990aa3243120121f6c8
+Both equal the baseline digests: `cmp` of the full sorted name lists and the full sorted (name, outcome) lists, before vs after, reports them byte-identical
+(NAMES-IDENTICAL, OUTCOMES-IDENTICAL); the five CANCELED marker lines (the same HELIO_MEASURE / heap-measurement tests) are identical too (CANCELED-IDENTICAL).
+No flaky-test difference occurred: none of the listed known flakes changed outcome.
+
+Pinned by name in the after run (all passed): RestSourceConstructionSiteSpec (3 tests, createRestWithConfig's RestSource( line still in SourceService.scala),
+DataSourceDeleteAutoConnectorSpec (logger identity of getLogger(classOf[DataSourceService])), ContentSourceSupportSpec, DataSourceService*Spec, SourceService*Spec.
