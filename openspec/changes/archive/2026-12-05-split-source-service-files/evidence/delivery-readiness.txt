@@ -1,0 +1,40 @@
+HEL-1985 tasks 4.1 to 4.3 (design D7): merge from main and re-proof.
+
+### 4.1 Merge
+git fetch origin; git merge origin/main -> clean merge commit c73bcbb99 (no conflicts; backend/project/test-suite-weights.tsv not touched by main).
+Main commits that came in since the base 1c0faea99: exactly one, f1c6e869a "HEL-1963 Bound SQL source read memory ..." (#1374): SqlConnectorDriver, SqlPooledAccess,
+SqlReadCaps, SqlRowReader, SourceReadLimits (domain/connectors, domain/engine), their tests, an archived openspec change and CLAUDE.md.
+It touched NOTHING under backend/src/main/scala/com/helio/services/sources/ and not docs/live-draft-preview.md
+(`git diff --stat 1c0faea99 origin/main -- backend/src/main/scala/com/helio/services/sources docs/live-draft-preview.md` is empty), so no re-split was needed.
+
+Re-run after the merge (lane DB helio_hel1985 exported in the same command):
+- sbt compile of the merged tree: success.
+- check_split.py on the merged tree: exit 0, "RESULT: clean (no findings)" (base files still 1c0faea99's, identical to origin/main's for these three).
+- bytecode_compare.py, base = a fresh detached worktree at f1c6e869a (origin/main, compiled; removed afterwards) vs the merged lane tree:
+  RESULT signatures: every base method present in the after group; TOTAL UNEXPLAINED 0 (raw 317, the same 317 as before the merge).
+- classdiff.py: classes base 4669, after 4679; group classes excluded 35; byte-identical outside the groups 4626; differing outside the groups 0; 18 new trait classes.
+- Targeted sbt: `testOnly com.helio.services.sources.* com.helio.api.routes.sources.DataSourceDeleteAutoConnectorRoutesSpec` -> Suites completed 44, aborted 0;
+  Tests succeeded 464, failed 0, canceled 3 (the HELIO_MEASURE report-only tests); "All tests passed."; rc=0.
+
+### 4.2 Tracked backend/src/main Scala files over 400 lines at the post-merge head (wc -l)
+  1010 backend/src/main/scala/com/helio/domain/engine/InProcessPipelineEngine.scala
+   711 backend/src/main/scala/com/helio/services/pipelines/PipelineProposalService.scala
+   538 backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala
+   526 backend/src/main/scala/com/helio/services/pipelines/PipelineRunExecutor.scala
+   509 backend/src/main/scala/com/helio/services/workspace/WorkspaceContextService.scala
+   475 backend/src/main/scala/com/helio/services/pipelines/PipelineService.scala
+   471 backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala
+   422 backend/src/main/scala/com/helio/services/pipelines/PipelineRunSucceededWrites.scala
+   401 backend/src/main/scala/com/helio/services/insights/InsightRenderService.scala
+Nine files remain over 400 (5c and HEL-1963 scope, untouched here); none is a services/sources file. So the PR must NOT close the wave ticket by keyword; the wave ticket
+closes after 5c (the driver closes it).
+
+### 4.3 Parent-epic id grep
+Not run with the id: the executor was not given the parent epic's id (ticket.md withholds it by design) and could not look it up. Commands for the check, to be run by whoever holds the id
+(replace <PARENT> in the shell only, never in a file):
+  git diff origin/main...HEAD | grep '^+' | grep -c "<PARENT>"        (expect 0)
+  git log origin/main..HEAD --format=%B | grep -c "<PARENT>"          (expect 0)
+Context measured without the id: the branch commits (6 at this point, merge included) carry only the id HEL-1985 in their messages; the added diff lines carry HEL-1985
+plus the HEL-nnn ticket references that already existed in the moved code and comments (and HEL-1949 and HEL-1984, the wave and 5c tickets, in the change's own planning files).
+Run by the orchestrator at head 31fc87cde (id substituted in the shell only): added diff lines 0 hits, branch commit messages 0 hits, branch name 0 hits,
+change directory files 0 hits. Re-run by the orchestrator at the final head before the PR.

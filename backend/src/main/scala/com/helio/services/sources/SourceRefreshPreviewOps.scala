@@ -1,0 +1,124 @@
+package com.helio.services.sources
+
+import com.helio.services.ServiceError
+import com.helio.domain.connectors.{ConnectorResolveContext, RestPagination, SqlConnectorDriver}
+import com.helio.domain.engine.{JsonFlattener, SourceReadLimits}
+import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.api.protocols.sources.{InferredFieldResponse, InferredSchemaResponse, PreviewSourceResponse}
+import com.helio.domain.model._
+import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import spray.json._
+
+import java.time.Instant
+
+import scala.concurrent.Future
+
+private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
+
+  /** HEL-904 (design.md line 92): returns the refreshed `DataSource` itself (its
+   *  `inferredSchema` column now carries the re-inferred fields) rather than a
+   *  companion `DataType` — there is no companion type anymore. */
+  def refresh(sourceId: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
+    dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
+      case None =>
+        Future.successful(Left(ServiceError.NotFound("DataSource not found")))
+      case Some(s: SqlSource) =>
+        refreshSql(s, user)
+      case Some(r: RestSource) =>
+        refreshRest(r, user)
+      case Some(_) =>
+        Future.successful(Left(ServiceError.BadRequest("refresh is only supported for rest_api and sql sources via this endpoint")))
+    }.map {
+      case r @ Right(_) =>
+        audit(Some(sourceId.value), user, "data_source.refresh")
+        r
+      case l => l
+    }
+
+  private def refreshSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
+    SqlConnectorDriver.inferSchemaPooled(source, sqlResolveHost, sqlIsBlocked).flatMap {
+      case Left(err) =>
+        // HEL-311: `err` is already a generic, curated category message
+        // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
+        // as-is rather than double-wrapping with a redundant prefix.
+        Future.successful(Left(ServiceError.BadGateway(err)))
+      case Right(schema) =>
+        val now = Instant.now()
+        upsertInferredSchema(source, schema, now, user).map {
+          case Some(ds) => Right(ds)
+          case None     => Left(ServiceError.NotFound("Data source not found"))
+        }
+    }
+
+  private def refreshRest(source: RestSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
+    connector.inferSchema(source.config, ConnectorResolveContext.Owned(user)).flatMap {
+      case Left(err) =>
+        // HEL-311: `err` is already a generic, curated category message
+        // (RestApiConnectorDriver logs the raw cause server-side) — pass through
+        // as-is rather than double-wrapping with a redundant prefix.
+        Future.successful(Left(ServiceError.BadGateway(err)))
+      case Right(schema) =>
+        val now = Instant.now()
+        upsertInferredSchema(source, schema, now, user).map {
+          case Some(ds) => Right(ds)
+          case None     => Left(ServiceError.NotFound("Data source not found"))
+        }
+    }
+
+  def preview(sourceId: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
+    dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
+      case None =>
+        Future.successful(Left(ServiceError.NotFound("DataSource not found")))
+      case Some(s: SqlSource) =>
+        previewSql(s, user)
+      case Some(r: RestSource) =>
+        previewRest(r, user)
+      case Some(_) =>
+        Future.successful(Left(ServiceError.BadRequest("preview is only supported for rest_api and sql sources via this endpoint")))
+    }
+
+  private def previewSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
+    SqlConnectorDriver.executePooled(source, maxRows = 10, sqlResolveHost, sqlIsBlocked).map {
+      case Left(err) =>
+        // HEL-311: `err` is already a generic, curated category message
+        // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
+        // as-is rather than double-wrapping with a redundant prefix.
+        Left(ServiceError.BadGateway(err))
+      case Right(rows) =>
+        // HEL-904: companion-type computed fields are retired (ticket.md item 8 — "the
+        // computed_fields concept is deleted"); preview no longer evaluates them.
+        Right(PreviewSourceResponse(SqlConnectorDriver.toRows(rows), Vector.empty))
+    }
+
+  private def previewRest(source: RestSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
+    // HEL-1012 D5: the head of rows is extracted INSIDE the large-read permit (`fetchExtract`), so the full body and parsed document are
+    // released only once the 10 displayed rows exist. HEL-311: a `Left` is already a curated category message, passed through as-is.
+    connector.fetchExtract(source.config, ConnectorResolveContext.Owned(user))(json => connector.toRowsEither(json, source.config.rootSelector).map(previewHead)).map {
+      case Left(err)   => Left(ServiceError.BadGateway(SourceReadLimits.forSource(source.name, err))) // HEL-1961: a limit message names the source
+      case Right(rows) => Right(PreviewSourceResponse(rows, Vector.empty))
+    }
+
+  /** HEL-599 D5 / HEL-1015 D1/D6: the 10 displayed rows, flattened over the classification of the FULL batch (classifying only the displayed rows
+   *  would re-create the three-way divergence with inference, which always classifies over the full batch). A broken `rootSelector` is a `Left`
+   *  upstream. Non-object rows pass through unchanged, as in `jsRowToRow`. */
+  private def previewHead(jsRows: Vector[JsValue]): Vector[JsValue] = {
+    val mapPaths = JsonFlattener.detectMapPaths(jsRows.collect { case o: JsObject => o })
+    jsRows.take(10).map {
+      case obj: JsObject => JsonFlattener.flattenJsObject(obj, mapPaths)
+      case other         => other
+    }
+  }
+
+  /** HEL-904 (design.md line 92): writes the re-inferred schema straight onto the source's own
+   *  `inferred_schema` column via `DataSourceRepository.upsertInferredSchema` — there is no
+   *  companion `DataType` row to find-or-create anymore. */
+  private def upsertInferredSchema(source: DataSource, schema: InferredSchema, now: Instant, user: AuthenticatedUser): Future[Option[DataSource]] =
+    dataSourceRepo.upsertInferredSchema(source.id, SchemaInferenceFacade.toSchemaFields(schema), now, user)
+
+  private[sources] def toInferredSchema(schema: InferredSchema): InferredSchemaResponse = {
+    val fields = schema.fields.map(f =>
+      InferredFieldResponse(f.name, f.displayName, DataFieldType.asString(f.dataType), f.nullable)
+    ).toVector
+    InferredSchemaResponse(fields, pagingNotice = RestPagination.noticeFor(schema.looksPaged))
+  }
+}
