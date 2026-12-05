@@ -1,0 +1,32 @@
+HEL-1850 / HEL-1633 fold-in: fix evidence (cycle 2, supersedes the cycle-1 version)
+
+CORRECTION: the cycle-1 version awaited the panels request BEFORE starting waitForPanelGrid and claimed the helper
+failability was "untouched". That was wrong: the evaluator showed the helper mutant "only the skeleton-unmounted step"
+went green against it (3/3), because the helper was no longer started while nothing had mounted. Fixed below.
+
+Fix (e2e/hel1633-panel-grid-ready.spec.ts):
+  - page.waitForRequest(GET /api/dashboards/<id>/panels) is registered BEFORE goto.
+  - waitForPanelGrid starts straight after goto (nothing mounted yet), its timeout = 30 s boot + 15 s = 45 s.
+  - Only the skeleton-presence check (the `.crossfade__skeleton .react-grid-item` toBeAttached and the 3 s fade CSS check)
+    first awaits the panels request, bounded 30 s, error naming the late app boot. Stretched fade, held panels response
+    and one-shot reads are unchanged.
+
+Helper failability against the FIXED spec, no load (cr2-mutA-*.out, cr2-mutB-*.out); panelGridReady.ts restored after:
+  (a) live-items step removed (only "skeleton unmounted"): 3/3 red   ("the loading skeleton has unmounted" expected 0, received 1)
+  (b) skeleton-unmounted step removed (only "live items"):  3/3 red   ("no skeleton stub is left among the grid items" expected 3, received 6)
+  Fixed spec unloaded with the real helper: 5/5 green (cr2-h1633-unloaded-*.out).
+
+Condition (ii) (taskset -c 0, 1 Playwright worker + 2 busy `sh -c 'while :; do :; done'` loops = 3 processes, each loop
+killed by exact PID), same session, spec at c706c2527 vs fix:
+  base: 3 runs, 3 failed (cr2-base-cond2-*.out)         fix: 5 runs, 5 passed (cr2-fix-cond2-*.out)
+Mutation of the new wait itself (removed), condition (ii): 3/3 red (h1633-mut-*.out, cycle 1; the other two mutants above
+are the failability proof).
+20 sequential unloaded runs, --workers=2: 20/20 passed (cr2-loop20-*.out). The base also passes unloaded and under
+  condition (i) (evidence-hel1633-base-red.txt): this loop is NON-DISCRIMINATING.
+5 runs at literal 4x CPU slowdown (HEL1651_CPU_THROTTLE=4, CDP Emulation.setCPUThrottlingRate; opt-in, unset opens no
+  CDP session): 5/5 passed (cr2-thr4-*.out). Not discriminating by itself (CDP throttle slows only the page).
+
+3.4 Sibling parts (cycle 1): dark-dashboards-first 25 passed, light-dashboards-first 21 passed, light-summary-first 23 passed.
+Cycle 2 re-check of the HEL-1850 spec file (selector/log changes only): condition (i), 21 passed (cr2-h1850-cond-i.out).
+
+Residue: global teardown deletes the recorded throwaway users by exact id; the lane DB is dropped at Delivery.

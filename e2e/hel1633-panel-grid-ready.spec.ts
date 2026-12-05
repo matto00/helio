@@ -1,23 +1,27 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
 import { CSRF_HEADER, registerAndLogin } from "./support/auth";
+import { maybeThrottleCpu } from "./support/cpuThrottle";
 import { waitForPanelGrid } from "./support/panelGridReady";
 
 // HEL-1633 - guard for `waitForPanelGrid`. After a dashboard load the loading skeleton's own `.react-grid-item`s
 // fade out under the real grid (HEL-1584 Crossfade); a count or measurement taken then can see the stubs. This spec
 // delays the panels fetch so the skeleton is on screen, stretches ONLY the skeleton's fade to 3 s (so a helper that
 // skips the "skeleton unmounted" wait is caught deterministically, not by poll timing), calls the helper straight
-// after `goto`, and then takes one-shot (non-retrying) reads: a retrying matcher would hide a broken helper because
-// the stubs unmount on their own a moment later.
+// after `goto` (before the app has mounted anything; its timeout covers the app boot), and then takes one-shot
+// (non-retrying) reads: a retrying matcher would hide a broken helper because the stubs unmount on their own a
+// moment later. HEL-1850: only the skeleton-presence check waits (bounded, messaged) for the app to boot and request
+// the panels, so the default 5 s window measures render, not the dev server's module graph under CPU contention.
 //
-// Failability (recorded in the HEL-1633 evidence, each red on 5/5 repetitions): the helper with only its
-// "skeleton unmounted" step returns before React mounts anything; with only its "live items" step it returns while
-// the stretched fade is still running.
+// Failability (recorded in the HEL-1633 and HEL-1850 evidence): the helper with only its "skeleton unmounted" step
+// returns before React mounts anything; with only its "live items" step it returns while the stretched fade is
+// still running.
 const AUTH = { prefix: "hel1633", displayName: "HEL-1633" } as const;
 const json = { [CSRF_HEADER]: "1" };
 const PANEL_COUNT = 3;
 const PANELS_DELAY_MS = 1500;
 const FADE_MS = 3000;
+const APP_BOOT_TIMEOUT_MS = 30_000;
 
 async function seedDashboard(request: APIRequestContext): Promise<string> {
   const dash = await request.post("/api/dashboards", {
@@ -64,6 +68,8 @@ test("waitForPanelGrid returns only once the real grid is up and the skeleton ha
   await registerAndLogin(page, request, { ...AUTH, isolate: true });
   const dashboardId = await seedDashboard(page.request);
   await page.setViewportSize({ width: 1600, height: 1000 });
+  // HEL-1850: opt-in (`HEL1651_CPU_THROTTLE=4`); unset opens no CDP session.
+  await maybeThrottleCpu(page);
 
   // Stretch only the skeleton layer's fade. The selector outranks Crossfade.css; `!important` makes it certain.
   await page.addInitScript((ms) => {
@@ -77,13 +83,27 @@ test("waitForPanelGrid returns only once the real grid is up and the skeleton ha
     await route.continue();
   });
 
+  // HEL-1850: the app boot (the unbundled dev server's module graph) can alone take longer than the default 5 s
+  // assertion window under CPU contention. Wait, bounded and messaged, for the panels request the app issues once
+  // booted; the skeleton is on screen from then until the held response returns, so the checks below still prove
+  // the scenario within their own default windows.
+  const panelsRequested = page.waitForRequest(
+    (req) => req.method() === "GET" && /\/api\/dashboards\/[^/]+\/panels$/.test(req.url()),
+    { timeout: APP_BOOT_TIMEOUT_MS },
+  );
   await page.goto(`/dashboards/${dashboardId}`, { waitUntil: "commit" });
-  // The helper starts immediately, while nothing has mounted yet; the checks below prove the scenario (stubs on
-  // screen, fade stretched) while it is waiting.
-  const ready = waitForPanelGrid(page, PANEL_COUNT, { timeout: 15_000 });
+  // The helper starts immediately, while nothing has mounted yet (the case this spec exists to catch: a helper
+  // with only its "skeleton unmounted" step passes vacuously then); its timeout covers the app boot. Only the
+  // skeleton-presence check below waits for the boot.
+  const ready = waitForPanelGrid(page, PANEL_COUNT, { timeout: APP_BOOT_TIMEOUT_MS + 15_000 });
   await Promise.all([
     ready,
     (async () => {
+      await panelsRequested.catch(() => {
+        throw new Error(
+          `the app never requested GET /api/dashboards/${dashboardId}/panels within ${APP_BOOT_TIMEOUT_MS} ms of navigation commit (app boot is late)`,
+        );
+      });
       await expect(page.locator(".crossfade__skeleton .react-grid-item").first()).toBeAttached();
       await expect(page.locator(".crossfade__skeleton")).toHaveCSS("transition-duration", "3s");
     })(),

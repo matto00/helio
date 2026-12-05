@@ -1,0 +1,41 @@
+HEL-1850 probe: base RED under a named reproducing condition (C15)
+
+Spec: e2e/hel1665-home-phone-stability-dark-summary-first.spec.ts (full file, 21 tests, --workers=2),
+base code (only a read-only diagnostic recorder, e2e/support/homeBootTimeline.ts, attached; it asserts nothing).
+Dev server: Vite dev (unbundled, ~1100 module requests per Home load), backend + Postgres local.
+
+Condition (i) "CPU contention" -- exact command, per run:
+  taskset -c 0,1 nice -n 19 timeout 500 sh -c 'while :; do :; done' &     (busy loop 1, exact PID killed after)
+  taskset -c 0,1 nice -n 19 timeout 500 sh -c 'while :; do :; done' &     (busy loop 2, exact PID killed after)
+  taskset -c 0,1 nice -n 19 timeout 450 npx playwright test e2e/hel1665-home-phone-stability-dark-summary-first.spec.ts --workers=2 --reporter=list
+Process count: 2 Playwright workers + 2 busy loops = 4, the browsers/workers confined to CPUs 0-1 together with the 2 loops
+(a 2-CPU slice shared 4 ways; the backend, Vite and Postgres are NOT pinned).
+
+Unloaded control (same file, same code): 21 passed, 1.3 min  (scratch: base-run0.out)
+
+Under condition (i), base:
+  run 1: 5 failed, 16 passed   (cond-i-run1.out)
+  run 2: 5 failed, 16 passed   (cond-i-run2.out)
+  run 3: 5 failed, 16 passed   (cond-i-run3.out)
+  Failing tests are all in the "Home data before the web font" group (dbf*), line 46 toHaveCount(4) received 0:
+  1024 light, 1280 light, 1440 light (runs 2,3; 1280 light in run1 too), 1024 dark, 1280 dark.
+  The sibling matrix tests (loadHome, 30 s runs-card wait) pass: they do not assert within 5 s of commit.
+
+Which of (a)-(d): (a)/(b) -- app boot slower than 5 s after commit; NOT (c) or (d).
+Recorded timeline of a failing test (ms since goto resolved with waitUntil "commit"), e.g. 1024x900 light run 1:
+      -9  document-start
+    4687  DOMContentLoaded                 <- the 1100-module Vite graph finished loading ~4.7 s after commit
+    4789  request /api/auth/me
+    5061  request /api/home-summary
+    5158  response /api/auth/me 200
+    5162  request /api/dashboards
+    5173  response /api/home-summary 200
+    (the 5 s assertion window is already over; no dashboards response, no shelf item yet)
+  1280x900 dark: DOMContentLoaded 4959, /api/auth/me 5033, /api/dashboards request 5332 (never answered inside the window).
+  A passing test under the same load: DOMContentLoaded 3129, dashboards 200 (bytes=3639, four dashboards) at 3620, shelf-item 3613.
+  Where a dashboards response was seen (1440x900 light run 1) it was 200 with 3639 bytes: the response is NOT empty or failed.
+
+HEL-1633 trace (run 47501717636, playwright-report-shard-3, artifact 15926220612) shows the same mechanism in CI:
+  commit 09:09:05.261; ~1100 module requests served in the first ~3 s (444/394/242 in seconds 0/1/2);
+  /api/auth/me issued at +3.44 s, /api/dashboards + /api/dashboard-folders at +4.13 s, dashboard-changes +4.71 s,
+  panels request +4.85 s. The test failed at 11.6 s on `.crossfade__skeleton .react-grid-item` toBeAttached (5 s default).

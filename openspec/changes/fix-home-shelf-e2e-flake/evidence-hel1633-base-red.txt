@@ -1,0 +1,17 @@
+HEL-1850 / HEL-1633 fold-in: base RED under a named condition (C15)
+
+Spec: e2e/hel1633-panel-grid-ready.spec.ts (1 test), base code, dev Vite server.
+
+Condition (i) as used for the Home spec (2 CPUs shared by 2 Playwright workers + 2 busy loops; only 1 test so 1 worker busy):
+  5 runs, 5 passed (13-15 s each). Does NOT reproduce: base green under (i).
+
+Condition (ii) "single-CPU contention" -- exact command per run:
+  taskset -c 0 nice -n 19 timeout 150 sh -c 'while :; do :; done' &     (busy loop 1; exact PID killed after)
+  taskset -c 0 nice -n 19 timeout 150 sh -c 'while :; do :; done' &     (busy loop 2; exact PID killed after)
+  taskset -c 0 nice -n 19 timeout 140 npx playwright test e2e/hel1633-panel-grid-ready.spec.ts --workers=1 --reporter=list
+Process count: 1 Playwright worker + 2 busy loops = 3, all on CPU 0 (backend, Vite and Postgres unpinned).
+Base: 3 runs, 3 FAILED (h1633-base-cond1cpu-{1,2,3}.out), each:
+  Locator: locator('.crossfade__skeleton .react-grid-item').first()  Expected: attached  Received: element(s) not found
+  Timeout: 5000ms
+  -- the identical failure to CI run 47501717636 (the 5 s default measured from navigation commit; the app boot
+  consumes it, see evidence-base-red.txt for the CI trace analysis: /api/dashboards at +4.13 s, panels request at +4.85 s).

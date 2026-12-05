@@ -1,0 +1,32 @@
+HEL-1850 fix evidence (cycle 3 relabel: evidence record only, no code change)
+
+Fix: e2e/support/homeLoadProbe.ts gotoHomeAndAwaitDashboards(): registers page.waitForResponse(GET /api/dashboards)
+BEFORE goto, then waits (bounded 30 s, error message names what was late) for the app to boot and the dashboards
+request to be answered; the spec's default-5 s shelf assertion then measures the shelf render, not the Vite
+dev-server module graph.
+
+DISCRIMINATING base-versus-fix comparison (NOT task 3.2), condition (i) (see evidence-base-red.txt for the exact command
+and process count: CPUs 0-1, 2 workers + 2 busy loops), full spec file (21 tests), --workers=2:
+  base (executor): run1 5 failed/16 passed, run2 5 failed/16 passed, run3 5 failed/16 passed  (15 failures in 3 runs)
+  base (evaluator, one run): 4 failed/17 passed.  base (skeptic, one run): 4 failed/17 passed.
+    The per-run base count is 4 or 5 of the 6 `dbf*` tests (the 1440 variants and one 1280 variant flip between runs);
+    "5 of 21" in evidence-base-red.txt is the executor's count, "4 of 21" is the evaluator's/skeptic's. Both are red.
+  fix : run1..run5 21 passed (0 failures in 5 runs; executor); evaluator 21/21; skeptic 21/21 twice.
+
+2.3 Mutation: with the post-goto wait removed (`void answered.catch(() => undefined)`), same condition, same file:
+  3 failed, 18 passed (mutation-run.out; skeptic: 5 failed/16 passed). Fixed helper restored byte-identical (diff -q).
+
+3.1 20 sequential runs, no load, --workers=2, nice -n 19, full spec file: 20/20 runs "21 passed" (~1.1 m each).
+  Base unloaded: 1 run, 21 passed (base-run0.out). The unloaded loop is therefore NON-DISCRIMINATING (the base passes
+  it too); the evidence for the fix is the condition-(i) comparison above.
+
+3.2 5 runs at the literal 4x CPU slowdown (HEL1651_CPU_THROTTLE=4, CDP Emulation.setCPUThrottlingRate rate 4; opt-in,
+  unset opens no CDP session), e2e/hel1665-home-phone-stability-dark-summary-first.spec.ts, --workers=2, nice -n 19,
+  on the FINAL code (head 18652be70, after e2fbaefb8): 5/5 "21 passed" (final-h1850-thr4-{1b,2,3,4,5}.out).
+  Run 1 of the first attempt was killed by my own `timeout 110` wrapper at test 19 of 21 with no failure
+  (exit 124, final-h1850-thr4-1.out, first run after a server restart); it was repeated with a 300 s timeout (1b) and passed.
+  NON-DISCRIMINATING: the base spec has no throttle hook so it cannot be run at 4x, and the CDP throttle slows only the
+  renderer, not Vite module serving or the backend. The discriminating evidence is the condition-(i) comparison above.
+  (Earlier cycle-1 runs at 4x, before the final code: 5/5, h1850-throttle4-{1..5}.out.)
+
+Gates: npm run lint exit 0, npm run format:check clean.

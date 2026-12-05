@@ -1,8 +1,10 @@
 import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { evidencePath } from "./support/evidencePath";
+import { installHomeBootTimeline } from "./support/homeBootTimeline";
 import {
   holdFonts,
+  gotoHomeAndAwaitDashboards,
   holdRequests,
   installRecorder,
   recorded,
@@ -41,9 +43,19 @@ for (const theme of ["light", "dark"] as const) {
       const gates = await holdRequests(page);
       gates.releaseDashboards();
       gates.releaseSummary();
-      await page.goto("/home", { waitUntil: "commit" });
+      const timeline = await installHomeBootTimeline(page);
+      await gotoHomeAndAwaitDashboards(page, timeline.markCommit);
       const home = page.getByRole("region", { name: "Home" });
-      await expect(home.locator(".home-shelf__item")).toHaveCount(4);
+      try {
+        await expect(home.locator(".home-shelf__item")).toHaveCount(4);
+      } catch (error) {
+        const report = await timeline.report();
+        console.log(`HEL1850-TIMELINE (${width}x900 ${theme})\n${report}`);
+        throw error;
+      }
+      if (process.env.HEL1850_TIMELINE === "1") {
+        console.log(`HEL1850-TIMELINE-OK (${width}x900 ${theme})\n${await timeline.report()}`);
+      }
       await expect(home.locator(".home-opening__sentence")).toHaveText(
         "All quiet: nothing has changed, failed or been missed.",
       );

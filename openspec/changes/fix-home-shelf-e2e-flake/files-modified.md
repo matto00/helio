@@ -1,0 +1,6 @@
+- `e2e/support/homeBootTimeline.ts` — diagnostic recorder: commit, app boot, /api/dashboards request/response, shelf mount timeline
+- `e2e/support/homeLoadProbe.ts` — gotoHomeAndAwaitDashboards: bounded (30 s, named message) wait on app boot + dashboards response before the 5 s shelf assertion
+- `e2e/hel1665-home-phone-stability-dark-summary-first.spec.ts` — uses the helper; prints the timeline when the shelf assertion fails
+- `e2e/support/hel1665-home-phone-stability.ts` — setup() calls the opt-in maybeThrottleCpu (no-op unless HEL1651_CPU_THROTTLE is set)
+- `e2e/hel1633-panel-grid-ready.spec.ts` — HEL-1633 fold-in: bounded, messaged wait for the panels request (registered before goto) before the skeleton checks; opt-in CPU throttle
+- `openspec/changes/fix-home-shelf-e2e-flake/evidence-*.txt` — base red / fix green evidence for both specs

@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { maybeThrottleCpu } from "./cpuThrottle";
 import { evidencePath } from "./evidencePath";
 import {
   framesWithRunsCard,
@@ -45,6 +46,8 @@ export async function setup(
 ) {
   await page.setViewportSize(size);
   await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+  // HEL-1850: opt-in (`HEL1651_CPU_THROTTLE=4`); unset opens no CDP session.
+  await maybeThrottleCpu(page);
 }
 
 /** Runs the held load in the given order and returns the settled recording. */
