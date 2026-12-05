@@ -1,0 +1,26 @@
+HEL-1964 red run (C12): the new and updated specs run against the signature-only stubs (SourceReadLimits.isBusyError/bodyTooLargeMessage/
+maxRequestsMessage return false/"", SourceReadRefusal returns None/BadGateway, ServiceUnavailable maps to 500, DraftSaveService.runRefusal has no
+503 arm). Full logs: /home/matt/Development/helio/.concertino/runs/HEL-1964/evidence/red-unit.log, red-db.log, red-out.log.
+
+Unit shard (6 specs): Tests: succeeded 43, failed 17
+  SourceReadRefusalSpec                          5 failed  (None / BadGateway where 422 / 503 is specified)
+  SourceReadLimitClassificationSpec              7 failed  (isBusyError false, isLimitError false for the new messages, message builders "")
+  ServiceResponseUnavailableSpec                 1 failed  (500 Internal Server Error was not equal to 503 Service Unavailable)
+  RestApiConnectorDriverErrorCapSpec             2 failed  (Left("Request failed") was not equal to Left(<curated body-limit message>), fetch and connection test)
+  RestApiConnectorDriverPaginationSpec           1 failed  (Left("Page 2: Request failed") was not equal to Left("Page 2: <curated body-limit message>"))
+  DraftSaveRunRefusalSpec                        1 failed  (DraftRunNotStarted(500, None, "busy") was not equal to DraftRunNotStarted(503, Some(10), "busy"))
+  GUARD (green before and after, labelled): RestApiConnectorDriverErrorCapSpec "a truncated 2xx body ... keep Request failed" passes now; it fails
+  only if the size mapping is widened to every EntityStreamException (mutation M3).
+
+DB shard (3 specs, embedded Postgres): Tests: succeeded 0, failed 29
+  SourceReadLimitSourceStatusSpec (13): sample/preview/refresh/infer answer BadGateway("Request failed" | the unmapped limit text) where 422 / 503 is specified
+  SourceReadLimitRunStatusSpec (9) and ProposalReadLimitStatusSpec (7): run, dry run, step preview, Output preview, apply, hook answer
+    UnprocessableEntity("Pipeline execution failed") where the curated message is specified, and UnprocessableEntity(<busy text>) where 503 is specified
+  Output preview case (red-out.log): after seeding an Output bound to the root, the source-level site raised
+    IllegalArgumentException("Pagination did not finish within maxRequests ...") and answered the generic message before the change.
+
+Representative failure lines:
+  Left(BadGateway("Request failed")) was not equal to Left(UnprocessableEntity("Source "paged-body9mib": The response body is larger than the 8388608-byte limit; raise the source's maxResponseBytes (at most 16777216) or narrow the response"))
+  Left(UnprocessableEntity("Pipeline execution failed")) was not equal to Left(UnprocessableEntity("Source "paged-endless": Pagination did not finish within maxRequests (2 requests) and the source has more pages; raise maxRequests (at most 100) or narrow the query"))
+  Left(UnprocessableEntity("Source "paged-rows10": Server busy with other large REST reads; try again shortly")) was not equal to Left(ServiceUnavailable("Source "paged-rows10": Server busy with other large REST reads; try again shortly", 10))
+  Left(BadGateway("The query's rows are too large to read in batches within 32 MiB; ...")) was not equal to Left(UnprocessableEntity("The query's rows are too large to read in batches within 32 MiB; ..."))

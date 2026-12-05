@@ -1,0 +1,39 @@
+HEL-1964 mutation proof (task 4.1). Each mutation is a one-line edit of production code, applied alone, the named specs run, the file restored.
+Harness: /home/matt/Development/helio/.concertino/scratch/HEL-1964/mutate.sh; per-mutation logs mut-<name>.log in the same directory.
+Result column: tests that turned red (every mutation turned at least one red; the unmutated tree is green).
+
+M01 sample route arm back to BadGateway (SourceSampleService, SourceReadLimitException arm)
+    -> RED SourceReadLimitSourceStatusSpec: sample body limit 422, sample maxRequests 422, sample busy 503 with retry-after (3)
+M02 previewSql back to BadGateway (SourceRefreshPreviewOps previewSql)            -> RED preview: SQL over-buffer 422 (1)
+M03 refreshSql back to BadGateway (SourceRefreshPreviewOps refreshSql)            -> RED refresh: SQL over-buffer 422 (1)
+M04 refreshRest back to BadGateway (SourceRefreshPreviewOps refreshRest)          -> RED refresh: REST body limit 422 (1)
+M05 bare-url REST infer back to BadGateway (SourceInferTestOps:51)                -> RED infer: bare-url body limit 422 and bare-url busy 503 (2)
+M06 analyze-proposal SQL site back to BadGateway (PipelineProposalAnalyze:284)    -> RED analyze-proposal: SQL root 422 (1)
+M07 analyze-proposal bare-url site back to BadGateway (PipelineProposalAnalyze:328) -> RED analyze-proposal: bare-url REST root 422 (1)
+M08 drop MaxRequestsPrefix from isLimitError
+    -> RED 8: sample maxRequests, isLimitError maxRequests, real-run maxRequests + errorLog, dry run, step preview JOIN SECONDARY (full message),
+       Output preview, apply-proposal existing-sourceId root, hook trigger (note 1: recorded against the step-preview secondary test)
+M09 drop the busy flag (EngineSourceLoadOps: busy = false)
+    -> RED 5: real run 503, apply 503, hook 503, sample 503, step preview 503
+M10 widen the size match to every EntityStreamException (RestResponseReads.isBodyTooLarge)
+    -> RED the GUARD "a truncated 2xx body keeps Request failed" (the only test that pins the narrowing; green before and after the change otherwise)
+M11 drop the Retry-After value (ServiceResponse 503 arm: Retry-After(0))          -> RED ServiceResponseUnavailableSpec: 503 with Retry-After 10 (1)
+M12 draft save without the 503 arm (DraftSaveService.runRefusal)                  -> RED DraftSaveRunRefusalSpec: code 503 with retryAfterSeconds (1)
+M13 executionFailureError ignores the cause chain of a StepExecutionException     -> RED step preview: join secondary maxRequests and body limit, full message (2)
+M14 drop StoredBodyLimitPrefix from isLimitError                                  -> RED isLimitError stored maxResponseBytes; source preview stored out-of-range 422 (2)
+M15 RestRequestIssuer body-limit message reverted to "Request failed" (issueOutcome recover)
+    -> RED ErrorCapSpec over-length/over-chunked fetch; PaginationSpec "Page 2: ..." (2)
+    (the first attempt at M15 targeted a line that did not match and changed nothing; it is reported as such by the harness and was redone.)
+
+Cycle 2 (evaluation-1 item 4; mutations applied and reverted with Edit, logs mut-M16.log / mut-M17.log):
+M16 remove the ServiceUnavailable arm of ServiceResponse.completeError (no Retry-After header)
+    -> RED SourceReadLimitRunRouteSpec 503 case ("None was not equal to Some("10")") and ServiceResponseUnavailableSpec (2)
+M17 ServiceUnavailable mapped to 502 in statusCodeFor
+    -> RED SourceReadLimitRunRouteSpec 503 case ("502 Bad Gateway was not equal to 503 Service Unavailable") (1)
+    (the new route spec was written against the already-implemented mapping, so its red is shown by these two named mutations, as the orchestrator allowed.)
+
+M18 (merge cycle) body-limit message reverted to "Request failed" in RestRequestIssuer.issueOutcome (applied/reverted with Edit, mut-M18.log)
+    -> RED SourceReadLimitRunRouteSpec 422 case ("Pipeline execution failed" was not equal to the curated body-limit message) (1)
+
+Guards (green before and after, labelled): RestApiConnectorDriverErrorCapSpec "accept a body of exactly 8388608 bytes" (existing success-path guard, untouched);
+the truncated-body test above is a guard of the narrowing and is failable by M10.

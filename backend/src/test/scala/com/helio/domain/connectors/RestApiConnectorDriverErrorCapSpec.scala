@@ -10,7 +10,7 @@ import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
-import java.net.InetAddress
+import java.net.{InetAddress, ServerSocket}
 import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future, Promise}
 import scala.util.{Failure, Success}
@@ -26,6 +26,8 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
   private var binding: Http.ServerBinding = _
   private var port: Int                   = _
   private def cfg(path: String)           = EphemeralRestConfig(url = s"http://localhost:$port/$path", method = "GET")
+
+  private val OverLimit = "The response body is larger than the 8388608-byte limit; raise the source's maxResponseBytes (at most 16777216) or narrow the response"
 
   private val admitLocalhost: (String, InetAddress) => Boolean =
     (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
@@ -129,13 +131,38 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
       await(driver.testConnectionEphemeral(cfg("exact-chunked"))) shouldBe Right(())
       await(driver.testConnectionEphemeral(cfg("exact-length"))) shouldBe Right(())
     }
-    "report Request failed for 8388609 bytes, chunked and with Content-Length, on fetch" in {
-      await(driver.fetchEphemeral(cfg("over-chunked"))) shouldBe Left("Request failed")
-      await(driver.fetchEphemeral(cfg("over-length"))) shouldBe Left("Request failed")
+    "report the curated body-limit message for 8388609 bytes, chunked and with Content-Length, on fetch" in {
+      await(driver.fetchEphemeral(cfg("over-chunked"))) shouldBe Left(OverLimit)
+      await(driver.fetchEphemeral(cfg("over-length"))) shouldBe Left(OverLimit)
     }
-    "report Request failed for 8388609 bytes, chunked and with Content-Length, on the connection test" in {
-      await(driver.testConnectionEphemeral(cfg("over-chunked"))) shouldBe Left("Request failed")
-      await(driver.testConnectionEphemeral(cfg("over-length"))) shouldBe Left("Request failed")
+    "report the curated body-limit message for 8388609 bytes, chunked and with Content-Length, on the connection test" in {
+      await(driver.testConnectionEphemeral(cfg("over-chunked"))) shouldBe Left(OverLimit)
+      await(driver.testConnectionEphemeral(cfg("over-length"))) shouldBe Left(OverLimit)
+    }
+  }
+
+  // HEL-1964: only a SIZE failure becomes the curated body-limit message; a truncated entity (an EntityStreamException that is not the size one) keeps "Request failed".
+  "RestApiConnectorDriver a truncated 2xx body (HEL-1964)" should {
+    "keep Request failed, never the body-limit message, on fetch and on the connection test" in {
+      val server = new ServerSocket(0, 5, InetAddress.getLoopbackAddress)
+      val t = new Thread(() => {
+        var n = 0
+        while (n < 2) {
+          val s = server.accept()
+          s.getInputStream.read(new Array[Byte](4096))
+          s.getOutputStream.write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 100\r\n\r\n[1,".getBytes("UTF-8"))
+          s.getOutputStream.flush()
+          s.close()
+          n += 1
+        }
+      })
+      t.setDaemon(true)
+      t.start()
+      try {
+        val truncated = EphemeralRestConfig(url = s"http://localhost:${server.getLocalPort}/truncated", method = "GET")
+        await(driver.fetchEphemeral(truncated)) shouldBe Left("Request failed")
+        await(driver.testConnectionEphemeral(truncated)) shouldBe Left("Request failed")
+      } finally server.close()
     }
   }
 

@@ -160,7 +160,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         )
       else
         withRowCap(r) { cap => connector.fetch(r.config, cap, ConnectorResolveContext.Internal).flatMap {
-          case Left(err)      => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(r.name, err)) else new IllegalArgumentException(err))
+          case Left(err)      => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(r.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
             // HEL-1901: a conclusive read is observed (set or clear); an inconclusive one records nothing.
             outcome.pagingCheck.foreach {

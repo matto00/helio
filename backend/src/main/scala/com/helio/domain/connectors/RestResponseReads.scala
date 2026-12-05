@@ -1,7 +1,7 @@
 package com.helio.domain.connectors
 
 import org.apache.pekko.actor.typed.ActorSystem
-import org.apache.pekko.http.scaladsl.model.{HttpResponse, ResponseEntity}
+import org.apache.pekko.http.scaladsl.model.{EntityStreamException, EntityStreamSizeException, HttpResponse, ResponseEntity}
 import org.apache.pekko.stream.Materializer
 import org.apache.pekko.stream.scaladsl.Sink
 
@@ -28,21 +28,35 @@ object RestResponseReads {
       .readBodyPrefix(response.entity.dataBytes, RemoteErrorText.MaxBodyBytes, 30.seconds)
       .map(prefix => RemoteErrorText.cap(s"HTTP $code: ${prefix.utf8String}"))
 
+  /** True only for a 2xx body that went past its size limit (HEL-1964): pekko's `toStrict(timeout, maxBytes)` fails both a declared Content-Length over the
+   *  limit and streamed bytes past it with `EntityStreamException("Request too large")`; [[countWithinLimit]] raises [[ResponseBodyTooLargeException]].
+   *  Any other failure (a truncated entity, a timeout) is not a size failure and keeps its generic message. */
+  def isBodyTooLarge(e: Throwable): Boolean = e match {
+    case _: ResponseBodyTooLargeException => true
+    case _: EntityStreamSizeException     => true
+    case x: EntityStreamException         => x.info.summary == "Request too large"
+    case _                                => false
+  }
+
   /** HEL-1877: a connection test needs only the status of a 2xx, but a body over the 2xx limit, the source's own `maxResponseBytes` or the server default (or slower than 30 s)
-   *  still reports `Request failed`, as `toStrict` did. The body is counted, never held; a declared Content-Length over
-   *  the limit fails at once and the entity is cancelled (releasing the connection) without being read. */
+   *  still fails the test. The body is counted, never held; a declared Content-Length over the limit fails at once and the entity is cancelled (releasing
+   *  the connection) without being read. HEL-1964: a body over the limit fails with [[ResponseBodyTooLargeException]], which the issuer maps to the
+   *  curated body-limit message; a slow body keeps `Request failed`. */
   def countWithinLimit(entity: ResponseEntity, limit: Long)(implicit mat: Materializer, ec: ExecutionContext): Future[Unit] = {
     entity.contentLengthOption match {
       case Some(length) if length > limit =>
         entity.dataBytes.runWith(Sink.cancelled)
-        Future.failed(new IllegalStateException(s"response body of $length bytes exceeds $limit"))
+        Future.failed(new ResponseBodyTooLargeException(s"response body of $length bytes exceeds $limit"))
       case _ =>
         entity.dataBytes
           .scan(0L)(_ + _.length)
-          .map { total => if (total > limit) throw new IllegalStateException(s"response body exceeds $limit bytes") else total }
+          .map { total => if (total > limit) throw new ResponseBodyTooLargeException(s"response body exceeds $limit bytes") else total }
           .completionTimeout(30.seconds)
           .runWith(Sink.ignore)
           .map(_ => ())
     }
   }
 }
+
+/** [[RestResponseReads.countWithinLimit]]'s size failure (HEL-1964), told apart from every other failure of the body stream. */
+final class ResponseBodyTooLargeException(message: String) extends RuntimeException(message)

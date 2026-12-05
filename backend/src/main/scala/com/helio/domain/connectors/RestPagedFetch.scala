@@ -1,5 +1,6 @@
 package com.helio.domain.connectors
 
+import com.helio.domain.engine.SourceReadLimits
 import org.apache.pekko.actor.Cancellable
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{HttpHeader, HttpRequest, Uri}
@@ -96,7 +97,7 @@ final class RestPagedFetch(
                     case Right(Some(next)) =>
                       if (n >= maxRequests)
                         Future.successful(
-                          Left(s"Pagination did not finish within maxRequests ($maxRequests requests) and the source has more pages; raise maxRequests (at most ${RestPagination.MaxMaxRequests}) or narrow the query")
+                          Left(SourceReadLimits.maxRequestsMessage(maxRequests, RestPagination.MaxMaxRequests))
                         )
                       else loop(first.withUri(reapplyAuth(next.uri)), n + 1, all, seen + next.key)
                   }

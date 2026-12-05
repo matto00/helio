@@ -1,6 +1,6 @@
 package com.helio.services.pipelines
 
-import com.helio.services.ServiceError
+import com.helio.services.{ServiceError, SourceReadRefusal}
 import com.helio.services.sources.{ContentSourceSupport, RestEphemeral, SourceService}
 import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, OutputAnalyzeResponse, PipelineAnalyzeProposalResponse, PipelineProposal, PipelineProposalSource, ProposalRestApiConfig, RootSourceSchemaResponse}
 import com.helio.api.protocols.sources.{RestApiConfigPayload, SqlSourceConfigPayload}
@@ -281,7 +281,7 @@ private[pipelines] final class PipelineProposalAnalyze(
                   case None      => (ContentSourceSupport.defaultResolveHost _, (h: String, addr: InetAddress) => ContentSourceSupport.isBlockedAddress(addr))
                 }
                 SqlConnectorDriver.inferSchema(domainConfig, ConnectorResolveContext.Internal, resolveHost, isBlocked).map {
-                  case Left(err)     => Left(ServiceError.BadGateway(err))
+                  case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
                   case Right(schema) => Right((name, toSchemaFields(schema)))
                 }
             }
@@ -318,14 +318,14 @@ private[pipelines] final class PipelineProposalAnalyze(
                           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
                           case Right(domainConfig) =>
                             c.inferSchema(domainConfig, ConnectorResolveContext.Owned(user)).map {
-                              case Left(err)     => Left(ServiceError.BadGateway(err))
+                              case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
                               case Right(schema) => Right((name, toSchemaFields(schema)))
                             }
                         }
                       case (None, Some(url)) =>
                         val ephemeral = RestEphemeral.build(ProposalRestApiConfig.toRestApiConfigPayload(payload))
                         c.inferSchemaEphemeral(ephemeral, Some(user.id)).map {
-                          case Left(err)     => Left(ServiceError.BadGateway(err))
+                          case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
                           case Right(schema) => Right((name, toSchemaFields(schema)))
                         }
                     }

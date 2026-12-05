@@ -222,7 +222,7 @@ class RestApiConnectorDriverPaginationSpec extends AnyWordSpec with Matchers wit
     "fail naming page 2 when its body exceeds the per-response limit" in {
       cleanLog()
       val result = run(config("/oversize", Some(RestPagination.Link()), Vector("p" -> "1")))
-      result shouldBe Left("Page 2: Request failed")
+      result shouldBe Left("Page 2: The response body is larger than the 8388608-byte limit; raise the source's maxResponseBytes (at most 16777216) or narrow the response")
     }
     "refuse a repeated cursor instead of spending the request budget" in {
       cleanLog()
