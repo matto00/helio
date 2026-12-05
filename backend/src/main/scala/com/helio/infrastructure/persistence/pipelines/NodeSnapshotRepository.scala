@@ -1,6 +1,6 @@
 package com.helio.infrastructure.persistence.pipelines
 
-import com.helio.domain.engine.{JsonTextLength, RunLimits}
+import com.helio.domain.engine.RunLimits
 import com.helio.domain.model.{DataFieldType, Page, PagedResult}
 import com.helio.infrastructure.persistence.DbContext
 import slick.jdbc.PostgresProfile.api._
@@ -85,7 +85,9 @@ object NodeSnapshotRepository {
  *  Additive-only at this task (1.5): the `node_snapshots` table does not
  *  exist yet (lands in the V94 migration, task 2.4) — this repository is
  *  compiling scaffolding only until then. No caller wires it in yet. */
-class NodeSnapshotRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
+class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit private[pipelines] val ec: ExecutionContext)
+    extends NodeSnapshotOverwriteOps {
+
   import NodeSnapshotFilterSql.{filterWhereFragment, orderByFragment}
 
 
@@ -95,74 +97,11 @@ class NodeSnapshotRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
   private val listRowsJsonParserSettings: JsonParserSettings =
     JsonParserSettings.default.withMaxNumberCharacters(400)
 
-  /** Atomically replace the snapshot for `(pipelineId, nodeStepId)` with
-   *  `rows`. Deletes all existing rows for that node first, then bulk-inserts
-   *  the new ones inside a single transaction — the old snapshot survives any
-   *  INSERT failure. An empty `rows` sequence clears the snapshot. */
-  /** `explicitRootId` (HEL-913 design.md R12/5.8c) scopes a root-bound (`nodeStepId = None`)
-   *  overwrite to ONE specific root, so writing root A's snapshot does not delete root B's --
-   *  without it, both roots' rows match the bare `node_step_id IS NULL` predicate and
-   *  "whichever root writes second wipes the other" (design.md R12's named bug). Defaulted to
-   *  `None` (auto-resolve the pipeline's first/only root, exactly today's single-root behavior)
-   *  so every pre-existing call site is unaffected; `PipelineRunService`'s multi-root-aware
-   *  write path passes the target root explicitly. */
-  def overwriteRows(
-      pipelineId: String,
-      nodeStepId: Option[String],
-      rows: Seq[JsObject],
-      explicitRootId: Option[String],
-      guard: Option[DBIO[Unit]] = None
-  ): Future[Unit] =
-    ctx.withSystemContext(overwriteRowsAction(pipelineId, nodeStepId, rows, explicitRootId, guard))
-
-  /** `overwriteRows` plus `andThen` (HEL-1271: the per-Output history insert) in ONE transaction,
-   *  so a failing `andThen` rolls back the replace. Run as two separate `withSystemContext` calls
-   *  this would silently commit the replace first -- `withSystemContext` already wraps each call in
-   *  its own transaction, so a bare `.transactionally` here would be a no-op, not the guarantee. */
-  def overwriteRowsWith(
-      pipelineId: String,
-      nodeStepId: Option[String],
-      rows: Seq[JsObject],
-      explicitRootId: Option[String],
-      andThen: DBIO[Unit],
-      guard: Option[DBIO[Unit]] = None
-  ): Future[Unit] =
-    ctx.withSystemContext(overwriteRowsAction(pipelineId, nodeStepId, rows, explicitRootId, guard).andThen(andThen))
-
   private[persistence] val SnapshotInsertBatchSize = 200
 
   /** HEL-1679 (design.md D2): a batch also closes once its rendered JSON text would pass this many characters (at least one row per batch), so a
    *  node of few, very wide rows is not rendered in one go. Never more than a row the run limit lets through (`RunLimits.MaxRowRenderChars`). */
   private[persistence] val SnapshotBatchMaxChars: Long = math.min(1048576L, RunLimits.MaxRowRenderChars)
-
-  /** Split `rows` into insert batches without rendering anything: a batch closes at `SnapshotInsertBatchSize` rows, or when the next row
-   *  would take its exact rendered length past `maxChars`; a batch always holds at least one row. Each entry keeps the row's index. */
-  private[persistence] def batchesOf(rows: Seq[JsObject], maxChars: Long): Iterator[Vector[(JsObject, Int)]] = {
-    val out     = Vector.newBuilder[Vector[(JsObject, Int)]]
-    var current = Vector.newBuilder[(JsObject, Int)]
-    var count   = 0
-    var chars   = 0L
-    rows.iterator.zipWithIndex.foreach { case (row, idx) =>
-      val len = JsonTextLength.chars(row)
-      if (count > 0 && (count >= SnapshotInsertBatchSize || chars + len > maxChars)) {
-        out += current.result(); current = Vector.newBuilder; count = 0; chars = 0L
-      }
-      current += ((row, idx)); count += 1; chars += len
-    }
-    if (count > 0) out += current.result()
-    out.result().iterator
-  }
-
-  /** The replace as a composable `DBIO` (unchanged SQL); runs nothing by itself. HEL-1518: `guard` (the success
-   *  chain's run guard) runs as the transaction's FIRST action, so a failing guard rolls back having written nothing;
-   *  `None` (backfill, other callers) leaves the replace exactly as before. */
-  def overwriteRowsAction(
-      pipelineId: String,
-      nodeStepId: Option[String],
-      rows: Seq[JsObject],
-      explicitRootId: Option[String],
-      guard: Option[DBIO[Unit]] = None
-  ): DBIO[Unit] = overwriteRowsActionRendering(pipelineId, nodeStepId, rows, explicitRootId, guard, _.compactPrint)
 
   /** [[overwriteRowsAction]] with the row-to-JSON-text step injectable, so a spec can observe WHEN each row is rendered (design.md cycle 4:
    *  the text of a node must be built one batch at a time, never all at once). Production always passes `_.compactPrint`. */

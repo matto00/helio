@@ -1,0 +1,125 @@
+HEL-1982 modifier changes (design D2 / constraint C3) and the single guard edit (C8)
+
+Rule: a plain `private` member, whether it moved or not, becomes private[pipelines] / private[sources] (never public or protected) iff it is
+referenced from a different file than the one it ends up in; a constructor parameter a trait uses becomes `private[pkg] val` (the implicit
+ExecutionContext `ec` always, because every trait reaches it implicitly). No other body edit exists. Recomputed independently by
+check_split.py (check-split-output.txt: widened == referenced-from-another-file, both directions).
+
+Format: <class>.<member> | file that holds it | referenced from
+OutputRepository.table | OutputRepository.scala | OutputWriteOps.scala
+OutputRepository.domainToRow | OutputRepository.scala | OutputWriteOps.scala
+OutputRepository.firstRootIdAction | OutputRepository.scala | OutputWriteOps.scala
+PipelineRepository.pipelinesTable | PipelineRepository.scala | PipelineLookupOps.scala, PipelineWriteOps.scala, PipelineLastRunOps.scala
+PipelineRepository.permTable | PipelineRepository.scala | PipelineLookupOps.scala
+PipelineRepository.rootsTable | PipelineRepository.scala | PipelineLookupOps.scala, PipelineWriteOps.scala
+PipelineRepository.rootRepo | PipelineRepository.scala | PipelineLookupOps.scala, PipelineWriteOps.scala
+PipelineRepository.stepRepoForCycleCheck | PipelineRepository.scala | PipelineWriteOps.scala
+PipelineRepository.rowToPipeline | PipelineRepository.scala | PipelineLookupOps.scala
+PipelineRunRepository.runsTable | PipelineRunRepository.scala | PipelineRunInsertOps.scala, PipelineRunLifecycleOps.scala, PipelineRunReadOps.scala
+PipelineRunRepository.pipelinesTable | PipelineRunRepository.scala | PipelineRunInsertOps.scala, PipelineRunCapOps.scala, PipelineRunLifecycleOps.scala, PipelineRunReadOps.scala
+PipelineRunRepository.assertionsTable | PipelineRunRepository.scala | PipelineRunReadOps.scala
+PipelineRunRepository.permTable | PipelineRunRepository.scala | PipelineRunCapOps.scala
+PipelineRunRepository.pipelineOwnedAction | PipelineRunInsertOps.scala | PipelineRunRepository.scala
+PipelineRunRepository.insertRunRowAction | PipelineRunInsertOps.scala | PipelineRunCapOps.scala
+PipelineRunRepository.ownerInFlightRealRunsQuery | PipelineRunInsertOps.scala | PipelineRunCapOps.scala
+PipelineRunRepository.countAndInsertAction | PipelineRunCapOps.scala | PipelineRunInsertOps.scala
+PipelineRunRepository.keyShareOwnerAction | PipelineRunCapOps.scala | PipelineRunInsertOps.scala
+PipelineRunRepository.submitterMayRunAction | PipelineRunCapOps.scala | PipelineRunRepository.scala
+PipelineRunRepository.concurrencyLockAction | PipelineRunCapOps.scala | PipelineRunInsertOps.scala
+DataSourceRepository.table | DataSourceRepository.scala | DataSourceReadOps.scala, DataSourceWriteOps.scala, DataSourceWriteBackOps.scala, DataSourceAppendOps.scala, DataSourceRowOps.scala, DataSourceSchemaOps.scala
+DataSourceRepository.referenceRepo | DataSourceRepository.scala | DataSourceReadOps.scala
+DataSourceRepository.rowToDomain | DataSourceRepository.scala | DataSourceReadOps.scala, DataSourceWriteOps.scala, DataSourceAppendOps.scala, DataSourceRowOps.scala
+DataSourceRepository.domainToRow | DataSourceRepository.scala | DataSourceWriteOps.scala
+DataSourceRepository.insertRowAction | DataSourceWriteOps.scala | DataSourceWriteBackOps.scala
+DataSourceRepository.lockSource | DataSourceRepository.scala | DataSourceAppendOps.scala, DataSourceRowOps.scala, DataSourceSchemaOps.scala
+PipelineStepRepository.stepsTable | PipelineStepRepository.scala | PipelineStepUpsertOps.scala, PipelineStepWriteOps.scala, PipelineStepSpliceOps.scala, PipelineStepReorderOps.scala, PipelineStepDeleteOps.scala, PipelineStepTopologyOps.scala
+PipelineStepRepository.pipelinesTable | PipelineStepRepository.scala | PipelineStepUpsertOps.scala, PipelineStepWriteOps.scala
+PipelineStepRepository.rootsTable | PipelineStepRepository.scala | PipelineStepReorderOps.scala
+PipelineStepRepository.permTable | PipelineStepRepository.scala | PipelineStepUpsertOps.scala
+PipelineStepRepository.rootRepoForCycleCheck | PipelineStepRepository.scala | PipelineStepUpsertOps.scala
+PipelineStepRepository.cycleCheckForUpsertAction | PipelineStepUpsertOps.scala | PipelineStepWriteOps.scala, PipelineStepSpliceOps.scala
+PipelineStepRepository.firstRootIdAction | PipelineStepRepository.scala | PipelineStepWriteOps.scala, PipelineStepSpliceOps.scala
+PipelineStepRepository.MaxDeleteAttempts | PipelineStepRepository.scala | PipelineStepDeleteOps.scala
+PipelineStepRepository.siblingsQuery | PipelineStepDeleteOps.scala | PipelineStepWriteOps.scala, PipelineStepSpliceOps.scala
+PipelineStepRepository.rowToDomain | PipelineStepRepository.scala | PipelineStepWriteOps.scala, PipelineStepSpliceOps.scala, PipelineStepReorderOps.scala
+PipelineStepRepository.encodeConfig | PipelineStepRepository.scala | PipelineStepWriteOps.scala, PipelineStepSpliceOps.scala
+
+Constructor parameters widened to `private[pkg] val` (used from trait bodies; `ec` implicitly):
+NodeSnapshotRepository: ctx, ec
+OutputRepository: ctx, locks, ec
+PipelineRepository: ctx, dataSourceRepo, ec
+PipelineRunRepository: ctx, ec
+DataSourceRepository: ctx, locks, dashboardWriteGuard, ec
+PipelineStepRepository: ctx, locks, ec
+
+Guard edit (C8, the only permitted one): scripts/check-node-root-encoding.mjs TARGET_FILES gains OutputWriteOps.scala and
+NodeSnapshotOverwriteOps.scala (every new trait split from a TARGET_FILES member). The three exempted NodeSnapshotRepository members
+(overwriteRowsActionRendering, listRows, nodeFilterFragment) stay in NodeSnapshotRepository.scala with unchanged declaration text,
+and DataSourceRepository.rowToDomain stays in DataSourceRepository.scala (RestSourceConstructionSiteSpec pins its RestSource(...) site).
+
+File-level import removals (design D1a as amended after evaluation cycle 1; imports change compile-time resolution only):
+unused NON-implicit imports/selectors are removed from the six originals and from the trait files; wildcard imports and implicit-bearing names
+(setTextArray, schemaFieldJsonFormat, instantColumnType) are never removed. Proven not to change any resolved implicit or overload by the before/after
+`javap -c -p` external-reference comparison in evidence/bytecode-refs.txt (same 29-reference residual as cycle 1: per-trait lambdaDeserialize and 5 `this`-capturing lambdas).
+Format: <file> | <base import line> | removed
+DataSourceAppendOps.scala | import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardWriteAccessRevoked, DashboardWriteGuard, DashboardWriteSite} | DashboardAccess, DashboardWriteGuard
+DataSourceAppendOps.scala | import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine} | DatasetSchemaMigration, SchemaInferenceEngine
+DataSourceAppendOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+DataSourceReadOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+DataSourceRepository.scala | import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardWriteAccessRevoked, DashboardWriteGuard, DashboardWriteSite} | DashboardWriteAccessRevoked, DashboardWriteSite
+DataSourceRepository.scala | import com.helio.infrastructure.persistence.panels.PanelRowLocks | whole line
+DataSourceRepository.scala | import com.helio.api.protocols.sources.{DataSourceConfigCodec, DatasetFieldDeclarationPayload} | DatasetFieldDeclarationPayload
+DataSourceRepository.scala | import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine} | DatasetSchemaMigration, SchemaInferenceEngine
+DataSourceRepository.scala | import com.helio.domain.engine.DatasetSchemaMigration.{FieldEditSpec, MigrationResult, SchemaUpdateRejection} | whole line
+DataSourceRepository.scala | import com.helio.domain.steps.{UpsertMode, UpsertSourceConfig, UpsertTarget} | whole line
+DataSourceRepository.scala | import com.helio.infrastructure.persistence.pipelines.{LockSite, PipelineDefinitionLocks, PipelineStepRepository} | LockSite, PipelineStepRepository
+DataSourceRepository.scala | import scala.collection.mutable.ArrayBuffer | whole line
+DataSourceRepository.scala | import scala.collection.mutable | whole line
+DataSourceRowOps.scala | import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine} | DatasetSchemaMigration, SchemaInferenceEngine
+DataSourceRowOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+DataSourceSchemaOps.scala | import com.helio.api.protocols.sources.{DataSourceConfigCodec, DatasetFieldDeclarationPayload} | DataSourceConfigCodec
+DataSourceSchemaOps.scala | import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine} | SchemaInferenceEngine
+DataSourceSchemaOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+DataSourceWriteBackOps.scala | import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine} | DatasetRowValidator, DatasetSchemaMigration
+DataSourceWriteBackOps.scala | import com.helio.domain.steps.{UpsertMode, UpsertSourceConfig, UpsertTarget} | UpsertSourceConfig
+DataSourceWriteBackOps.scala | import com.helio.infrastructure.persistence.pipelines.{LockSite, PipelineDefinitionLocks, PipelineStepRepository} | LockSite, PipelineDefinitionLocks
+DataSourceWriteBackOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+DataSourceWriteOps.scala | import com.helio.api.protocols.sources.{DataSourceConfigCodec, DatasetFieldDeclarationPayload} | DatasetFieldDeclarationPayload
+DataSourceWriteOps.scala | import com.helio.domain.engine.{DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaField, SchemaInferenceEngine} | DatasetRowValidator, DatasetSchemaMigration, PipelineRowJson, SchemaInferenceEngine
+DataSourceWriteOps.scala | import com.helio.infrastructure.persistence.pipelines.{LockSite, PipelineDefinitionLocks, PipelineStepRepository} | PipelineDefinitionLocks, PipelineStepRepository
+DataSourceWriteOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+NodeSnapshotOverwriteOps.scala | import com.helio.domain.engine.{JsonTextLength, RunLimits} | RunLimits
+NodeSnapshotOverwriteOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+NodeSnapshotRepository.scala | import com.helio.domain.engine.{JsonTextLength, RunLimits} | JsonTextLength
+OutputRepository.scala | import com.helio.infrastructure.persistence.panels.PanelRowLocks | whole line
+OutputWriteOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineLastRunOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineLookupOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineRepository.scala | import com.helio.infrastructure.persistence.panels.PanelRowLocks | whole line
+PipelineRunCapOps.scala | import com.helio.domain.model.{AssertionResult, AuthenticatedUser, PipelineId, PipelineRunId, UserId} | AssertionResult
+PipelineRunCapOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineRunInsertOps.scala | import com.helio.domain.model.{AssertionResult, AuthenticatedUser, PipelineId, PipelineRunId, UserId} | AssertionResult, UserId
+PipelineRunInsertOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineRunLifecycleOps.scala | import com.helio.domain.model.{AssertionResult, AuthenticatedUser, PipelineId, PipelineRunId, UserId} | AssertionResult
+PipelineRunLifecycleOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineRunReadOps.scala | import com.helio.domain.model.{AssertionResult, AuthenticatedUser, PipelineId, PipelineRunId, UserId} | UserId
+PipelineRunReadOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineRunRepository.scala | import com.helio.domain.model.{AssertionResult, AuthenticatedUser, PipelineId, PipelineRunId, UserId} | AssertionResult
+PipelineRunRepository.scala | import java.sql.Timestamp | whole line
+PipelineStepDeleteOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineStepReorderOps.scala | import com.helio.domain.pipelines.{LaneCycleOnReorderException, LaneCycleViolations, PipelineCycleValidator} | PipelineCycleValidator
+PipelineStepReorderOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineStepRepository.scala | import com.helio.infrastructure.persistence.panels.PanelRowLocks | whole line
+PipelineStepRepository.scala | import com.helio.domain.pipelines.{LaneCycleOnReorderException, LaneCycleViolations, PipelineCycleValidator} | whole line
+PipelineStepRepository.scala | import com.helio.domain.steps.{UpsertSourceConfig, UpsertTarget} | UpsertTarget
+PipelineStepRepository.scala | import com.helio.infrastructure.persistence.sources.DataSourceRepository | whole line
+PipelineStepRepository.scala | import scala.util.{Failure, Success, Try} | Try
+PipelineStepSpliceOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineStepTopologyOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineStepUpsertOps.scala | import com.helio.domain.pipelines.{LaneCycleOnReorderException, LaneCycleViolations, PipelineCycleValidator} | LaneCycleOnReorderException, LaneCycleViolations
+PipelineStepUpsertOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineStepUpsertOps.scala | import scala.util.{Failure, Success, Try} | Failure, Success
+PipelineStepWriteOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+PipelineWriteOps.scala | import scala.concurrent.{ExecutionContext, Future} | ExecutionContext
+
+Trait rename (evaluation cycle 1 suggestion): PipelineRunStateOps -> PipelineLastRunOps (mixed into PipelineRepository); members unchanged.

@@ -1,0 +1,24 @@
+### RED 1: one SQL character changed in a moved member (OutputWriteOps: 'SELECT count(*) FROM panels' -> 'SELECT count(*) FROM panelz')
+FINDINGS (3):
+  - OutputRepository.deleteIfUnboundInternal: body differs beyond a private -> private[pipelines] widening: [(14, '      bound      <- sql"SELECT count(*) FROM panels WHERE output_id = ${id.value}".as[Int].head', '      
+  - OutputRepository.deleteIfUnboundInternal: sql literal multiset differs
+  - sql literal multiset (whole files) differs
+rc=1
+
+### RED 2: one withUserContext changed to withSystemContext in a moved member (PipelineWriteOps line 20)
+FINDINGS (5):
+  - PipelineRepository.updateName: body differs beyond a private -> private[pipelines] widening: [(5, '    ctx.withUserContext(user.id.value)(', '    ctx.withSystemContext(user.id.value)(')]
+  - PipelineRepository.updateName: token withUserContext count 1 -> 0
+  - PipelineRepository.updateName: token withSystemContext count 0 -> 1
+  - PipelineRepository: whole-file raw count of withUserContext 18 -> 17
+  - PipelineRepository: whole-file raw count of withSystemContext 23 -> 24
+rc=1
+
+### RED 3: an added import scala.concurrent.ExecutionContext.Implicits.global in a trait file (PipelineStepDeleteOps)
+FINDINGS (2):
+  - PipelineStepDeleteOps: import not a verbatim base file-level import: import scala.concurrent.ExecutionContext.Implicits.global
+  - PipelineStepDeleteOps: mentions Implicits
+rc=1
+
+### GREEN control: unmutated trial split
+RESULT: clean (no findings)

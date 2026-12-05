@@ -1,0 +1,6 @@
+Pointers updated (design D6), task 2.7
+- docs/live-draft-preview.md: five file:line citations of moved members now name the new trait file and member (OutputWriteOps, PipelineWriteOps, PipelineStepDeleteOps, PipelineStepTopologyOps, DataSourceWriteOps, PipelineRunLifecycleOps). The old line numbers were already stale at the base.
+- docs/superpowers/specs/2026-08-30-pipelines-outputs-remodel-design.md: PipelineRepository.scala:208-238 (create) -> PipelineWriteOps.scala (create).
+- backend/.../persistence/pipelines/README.md and sources/README.md: list the new mixin traits.
+Left unchanged on purpose: test files (WorkspaceContextServiceSpec.scala:127, frontend draftOps.test.ts:64/205/263 stale pointers), production comments naming a file whose member did not move (OutputFilterCapability.scala, OutputService.scala), openspec/specs mentions whose members stayed (DataSourceRepository.rowToDomain, OutputRepository.domainToRow), archived openspec changes.
+e2e smoke spec files (task 4.3): e2e/hel1907-edit-source-settings.spec.ts, e2e/hel1648-pipeline-scoped-source-sample.spec.ts, e2e/hel910-pipeline-to-dashboard-flow.spec.ts, e2e/hel1628-source-sample-label.spec.ts

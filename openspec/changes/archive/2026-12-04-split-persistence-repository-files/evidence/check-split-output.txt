@@ -1,0 +1,104 @@
+D5.1 member-verbatim:
+  widened members (private -> private[pkg]):
+    PipelineStepRepository   stepsTable                         in PipelineStepRepository     | private val stepsTable     = TableQuery[PipelineStepTable]  ->  private[pipelines] val stepsTable     = TableQuery[PipelineStepTable]
+    PipelineStepRepository   pipelinesTable                     in PipelineStepRepository     | private val pipelinesTable = TableQuery[PipelineRepository.PipelineTable]  ->  private[pipelines] val pipelinesTable = TableQuery[PipelineRepository.PipelineTable]
+    PipelineStepRepository   rootsTable                         in PipelineStepRepository     | private val rootsTable     = TableQuery[PipelineRootRepository.PipelineRootTable]  ->  private[pipelines] val rootsTable     = TableQuery[PipelineRootRepository.PipelineRootTable]
+    PipelineStepRepository   permTable                          in PipelineStepRepository     | private val permTable      = TableQuery[ResourcePermissionRepository.ResourcePermissionTable]  ->  private[pipelines] val permTable      = TableQuery[ResourcePermissionRepository.ResourcePermissionTable]
+    PipelineStepRepository   rootRepoForCycleCheck              in PipelineStepRepository     | private lazy val rootRepoForCycleCheck = new PipelineRootRepository(ctx)  ->  private[pipelines] lazy val rootRepoForCycleCheck = new PipelineRootRepository(ctx)
+    PipelineStepRepository   cycleCheckForUpsertAction          in PipelineStepUpsertOps      | private def cycleCheckForUpsertAction(  ->  private[pipelines] def cycleCheckForUpsertAction(
+    PipelineStepRepository   firstRootIdAction                  in PipelineStepRepository     | private def firstRootIdAction(pipelineId: String): DBIO[String] =  ->  private[pipelines] def firstRootIdAction(pipelineId: String): DBIO[String] =
+    PipelineStepRepository   MaxDeleteAttempts                  in PipelineStepRepository     | private val MaxDeleteAttempts = 3  ->  private[pipelines] val MaxDeleteAttempts = 3
+    PipelineStepRepository   siblingsQuery                      in PipelineStepDeleteOps      | private def siblingsQuery(pipelineId: PipelineId, parentStepId: Option[PipelineStepId]) =  ->  private[pipelines] def siblingsQuery(pipelineId: PipelineId, parentStepId: Option[PipelineStepId]) =
+    PipelineStepRepository   rowToDomain                        in PipelineStepRepository     | private def rowToDomain(row: PipelineStepRow): PipelineStep = {  ->  private[pipelines] def rowToDomain(row: PipelineStepRow): PipelineStep = {
+    PipelineStepRepository   encodeConfig                       in PipelineStepRepository     | private def encodeConfig(kind: String, config: Any): String =  ->  private[pipelines] def encodeConfig(kind: String, config: Any): String =
+    PipelineStepRepository   (ctor) ctx                         in PipelineStepRepository     | ctor param ctx  ->  private[pipelines] val ctx
+    PipelineStepRepository   (ctor) locks                       in PipelineStepRepository     | ctor param locks  ->  private[pipelines] val locks
+    PipelineStepRepository   (ctor) ec                          in PipelineStepRepository     | ctor param ec  ->  private[pipelines] val ec
+    DataSourceRepository     table                              in DataSourceRepository       | private val table = TableQuery[DataSourceTable]  ->  private[sources] val table = TableQuery[DataSourceTable]
+    DataSourceRepository     referenceRepo                      in DataSourceRepository       | private val referenceRepo = new DataSourceReferenceRepository(ctx)  ->  private[sources] val referenceRepo = new DataSourceReferenceRepository(ctx)
+    DataSourceRepository     rowToDomain                        in DataSourceRepository       | private def rowToDomain(row: DataSourceRow): DataSource = {  ->  private[sources] def rowToDomain(row: DataSourceRow): DataSource = {
+    DataSourceRepository     domainToRow                        in DataSourceRepository       | private def domainToRow(ds: DataSource): DataSourceRow = {  ->  private[sources] def domainToRow(ds: DataSource): DataSourceRow = {
+    DataSourceRepository     insertRowAction                    in DataSourceWriteOps         | private def insertRowAction(source: DataSource, inferredSchema: Option[Vector[SchemaField]] = None): DBIO[Int] =  ->  private[sources] def insertRowAction(source: DataSource, inferredSchema: Option[Vector[SchemaField]] = None): DBIO[Int] =
+    DataSourceRepository     lockSource                         in DataSourceRepository       | private def lockSource(id: DataSourceId): DBIO[Unit] =  ->  private[sources] def lockSource(id: DataSourceId): DBIO[Unit] =
+    DataSourceRepository     (ctor) ctx                         in DataSourceRepository       | ctor param ctx  ->  private[sources] val ctx
+    DataSourceRepository     (ctor) locks                       in DataSourceRepository       | ctor param locks  ->  private[sources] val locks
+    DataSourceRepository     (ctor) dashboardWriteGuard         in DataSourceRepository       | ctor param dashboardWriteGuard  ->  private[sources] val dashboardWriteGuard
+    DataSourceRepository     (ctor) ec                          in DataSourceRepository       | ctor param ec  ->  private[sources] val ec
+    PipelineRunRepository    runsTable                          in PipelineRunRepository      | private val runsTable       = TableQuery[PipelineRunTable]  ->  private[pipelines] val runsTable       = TableQuery[PipelineRunTable]
+    PipelineRunRepository    pipelinesTable                     in PipelineRunRepository      | private val pipelinesTable  = TableQuery[PipelineRepository.PipelineTable]  ->  private[pipelines] val pipelinesTable  = TableQuery[PipelineRepository.PipelineTable]
+    PipelineRunRepository    assertionsTable                    in PipelineRunRepository      | private val assertionsTable = TableQuery[PipelineRunAssertionTable]  ->  private[pipelines] val assertionsTable = TableQuery[PipelineRunAssertionTable]
+    PipelineRunRepository    permTable                          in PipelineRunRepository      | private val permTable       = TableQuery[ResourcePermissionRepository.ResourcePermissionTable]  ->  private[pipelines] val permTable       = TableQuery[ResourcePermissionRepository.ResourcePermissionTable]
+    PipelineRunRepository    pipelineOwnedAction                in PipelineRunInsertOps       | private def pipelineOwnedAction(pipelineId: PipelineId, user: AuthenticatedUser) = {  ->  private[pipelines] def pipelineOwnedAction(pipelineId: PipelineId, user: AuthenticatedUser) = {
+    PipelineRunRepository    insertRunRowAction                 in PipelineRunInsertOps       | private def insertRunRowAction(  ->  private[pipelines] def insertRunRowAction(
+    PipelineRunRepository    ownerInFlightRealRunsQuery         in PipelineRunInsertOps       | private def ownerInFlightRealRunsQuery(ownerUuid: UUID) =  ->  private[pipelines] def ownerInFlightRealRunsQuery(ownerUuid: UUID) =
+    PipelineRunRepository    countAndInsertAction               in PipelineRunCapOps          | private def countAndInsertAction(  ->  private[pipelines] def countAndInsertAction(
+    PipelineRunRepository    keyShareOwnerAction                in PipelineRunCapOps          | private def keyShareOwnerAction(pipelineId: PipelineId): DBIO[Option[UUID]] =  ->  private[pipelines] def keyShareOwnerAction(pipelineId: PipelineId): DBIO[Option[UUID]] =
+    PipelineRunRepository    submitterMayRunAction              in PipelineRunCapOps          | private def submitterMayRunAction(pipelineId: PipelineId, ownerUuid: UUID, submitter: AuthenticatedUser): DBIO[Boolean] = {  ->  private[pipelines] def submitterMayRunAction(pipelineId: PipelineId, ownerUuid: UUID, submitter: AuthenticatedUser): DBIO[Boolean] = {
+    PipelineRunRepository    concurrencyLockAction              in PipelineRunCapOps          | private def concurrencyLockAction(userId: String): DBIO[Unit] =  ->  private[pipelines] def concurrencyLockAction(userId: String): DBIO[Unit] =
+    PipelineRunRepository    (ctor) ctx                         in PipelineRunRepository      | ctor param ctx  ->  private[pipelines] val ctx
+    PipelineRunRepository    (ctor) ec                          in PipelineRunRepository      | ctor param ec  ->  private[pipelines] val ec
+    PipelineRepository       pipelinesTable                     in PipelineRepository         | private val pipelinesTable   = TableQuery[PipelineTable]  ->  private[pipelines] val pipelinesTable   = TableQuery[PipelineTable]
+    PipelineRepository       permTable                          in PipelineRepository         | private val permTable        = TableQuery[ResourcePermissionRepository.ResourcePermissionTable]  ->  private[pipelines] val permTable        = TableQuery[ResourcePermissionRepository.ResourcePermissionTable]
+    PipelineRepository       rootsTable                         in PipelineRepository         | private val rootsTable       = TableQuery[PipelineRootRepository.PipelineRootTable]  ->  private[pipelines] val rootsTable       = TableQuery[PipelineRootRepository.PipelineRootTable]
+    PipelineRepository       rootRepo                           in PipelineRepository         | private val rootRepo = new PipelineRootRepository(ctx)  ->  private[pipelines] val rootRepo = new PipelineRootRepository(ctx)
+    PipelineRepository       stepRepoForCycleCheck              in PipelineRepository         | private val stepRepoForCycleCheck = new PipelineStepRepository(ctx)  ->  private[pipelines] val stepRepoForCycleCheck = new PipelineStepRepository(ctx)
+    PipelineRepository       rowToPipeline                      in PipelineRepository         | private def rowToPipeline(row: PipelineRow): Pipeline =  ->  private[pipelines] def rowToPipeline(row: PipelineRow): Pipeline =
+    PipelineRepository       (ctor) ctx                         in PipelineRepository         | ctor param ctx  ->  private[pipelines] val ctx
+    PipelineRepository       (ctor) dataSourceRepo              in PipelineRepository         | ctor param dataSourceRepo  ->  private[pipelines] val dataSourceRepo
+    PipelineRepository       (ctor) ec                          in PipelineRepository         | ctor param ec  ->  private[pipelines] val ec
+    OutputRepository         table                              in OutputRepository           | private val table = TableQuery[OutputTable]  ->  private[pipelines] val table = TableQuery[OutputTable]
+    OutputRepository         domainToRow                        in OutputRepository           | private def domainToRow(output: Output, config: JsObject, schema: Vector[SchemaField], position: Int, tag: Option[String], rootId: Option[String] = None): OutputRow =  ->  private[pipelines] def domainToRow(output: Output, config: JsObject, schema: Vector[SchemaField], position: Int, tag: Option[String], rootId: Option[String] = None): OutputRow =
+    OutputRepository         firstRootIdAction                  in OutputRepository           | private def firstRootIdAction(pipelineId: String): DBIO[String] =  ->  private[pipelines] def firstRootIdAction(pipelineId: String): DBIO[String] =
+    OutputRepository         (ctor) ctx                         in OutputRepository           | ctor param ctx  ->  private[pipelines] val ctx
+    OutputRepository         (ctor) locks                       in OutputRepository           | ctor param locks  ->  private[pipelines] val locks
+    OutputRepository         (ctor) ec                          in OutputRepository           | ctor param ec  ->  private[pipelines] val ec
+    NodeSnapshotRepository   (ctor) ctx                         in NodeSnapshotRepository     | ctor param ctx  ->  private[pipelines] val ctx
+    NodeSnapshotRepository   (ctor) ec                          in NodeSnapshotRepository     | ctor param ec  ->  private[pipelines] val ec
+  line counts (limit ~400):
+      296 PipelineStepRepository.scala
+      154 PipelineStepDeleteOps.scala
+      175 PipelineStepReorderOps.scala
+      257 PipelineStepSpliceOps.scala
+      287 PipelineStepTopologyOps.scala
+      184 PipelineStepUpsertOps.scala
+      289 PipelineStepWriteOps.scala
+      332 DataSourceRepository.scala
+      212 DataSourceAppendOps.scala
+      193 DataSourceReadOps.scala
+      283 DataSourceRowOps.scala
+      166 DataSourceSchemaOps.scala
+      221 DataSourceWriteBackOps.scala
+      123 DataSourceWriteOps.scala
+      306 PipelineRunRepository.scala
+      124 PipelineRunCapOps.scala
+      158 PipelineRunInsertOps.scala
+      176 PipelineRunLifecycleOps.scala
+      204 PipelineRunReadOps.scala
+      275 PipelineRepository.scala
+      142 PipelineLastRunOps.scala
+      214 PipelineLookupOps.scala
+      229 PipelineWriteOps.scala
+      338 OutputRepository.scala
+      137 OutputWriteOps.scala
+      346 NodeSnapshotRepository.scala
+       75 NodeSnapshotOverwriteOps.scala
+D5.2 SQL / pool invariants:
+  sql/sqlu literal multiset: base 61 literals, after 61 literals, equal=True
+  member-level withUserContext            base   55  after   55
+  member-level withSystemContext          base   87  after   87
+  member-level withSystemPinnedSession    base    0  after    0
+  member-level .transactionally           base   18  after   18
+  member-level pg_advisory                base    2  after    2
+  member-level forUpdate                  base    1  after    1
+  member-level sql"                       base   50  after   50
+  member-level sqlu"                      base   11  after   11
+  whole-file raw counts, comments and companion objects included (base / after):
+  withUserContext            base   72  after   72
+  withSystemContext          base  111  after  111
+  withSystemPinnedSession    base    0  after    0
+  .transactionally           base   19  after   19
+  pg_advisory                base    6  after    6
+  forUpdate                  base    1  after    1
+  sql"                       base   50  after   50
+  sqlu"                      base   11  after   11
+RESULT: clean (no findings)

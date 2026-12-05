@@ -1,0 +1,75 @@
+package com.helio.infrastructure.persistence.pipelines
+
+import com.helio.domain.engine.JsonTextLength
+import slick.jdbc.PostgresProfile.api._
+import spray.json._
+
+import scala.concurrent.Future
+
+private[pipelines] trait NodeSnapshotOverwriteOps { self: NodeSnapshotRepository =>
+
+  import NodeSnapshotFilterSql.{filterWhereFragment, orderByFragment}
+
+  /** Atomically replace the snapshot for `(pipelineId, nodeStepId)` with
+   *  `rows`. Deletes all existing rows for that node first, then bulk-inserts
+   *  the new ones inside a single transaction — the old snapshot survives any
+   *  INSERT failure. An empty `rows` sequence clears the snapshot. */
+  /** `explicitRootId` (HEL-913 design.md R12/5.8c) scopes a root-bound (`nodeStepId = None`)
+   *  overwrite to ONE specific root, so writing root A's snapshot does not delete root B's --
+   *  without it, both roots' rows match the bare `node_step_id IS NULL` predicate and
+   *  "whichever root writes second wipes the other" (design.md R12's named bug). Defaulted to
+   *  `None` (auto-resolve the pipeline's first/only root, exactly today's single-root behavior)
+   *  so every pre-existing call site is unaffected; `PipelineRunService`'s multi-root-aware
+   *  write path passes the target root explicitly. */
+  def overwriteRows(
+      pipelineId: String,
+      nodeStepId: Option[String],
+      rows: Seq[JsObject],
+      explicitRootId: Option[String],
+      guard: Option[DBIO[Unit]] = None
+  ): Future[Unit] =
+    ctx.withSystemContext(overwriteRowsAction(pipelineId, nodeStepId, rows, explicitRootId, guard))
+
+  /** `overwriteRows` plus `andThen` (HEL-1271: the per-Output history insert) in ONE transaction,
+   *  so a failing `andThen` rolls back the replace. Run as two separate `withSystemContext` calls
+   *  this would silently commit the replace first -- `withSystemContext` already wraps each call in
+   *  its own transaction, so a bare `.transactionally` here would be a no-op, not the guarantee. */
+  def overwriteRowsWith(
+      pipelineId: String,
+      nodeStepId: Option[String],
+      rows: Seq[JsObject],
+      explicitRootId: Option[String],
+      andThen: DBIO[Unit],
+      guard: Option[DBIO[Unit]] = None
+  ): Future[Unit] =
+    ctx.withSystemContext(overwriteRowsAction(pipelineId, nodeStepId, rows, explicitRootId, guard).andThen(andThen))
+
+  /** Split `rows` into insert batches without rendering anything: a batch closes at `SnapshotInsertBatchSize` rows, or when the next row
+   *  would take its exact rendered length past `maxChars`; a batch always holds at least one row. Each entry keeps the row's index. */
+  private[persistence] def batchesOf(rows: Seq[JsObject], maxChars: Long): Iterator[Vector[(JsObject, Int)]] = {
+    val out     = Vector.newBuilder[Vector[(JsObject, Int)]]
+    var current = Vector.newBuilder[(JsObject, Int)]
+    var count   = 0
+    var chars   = 0L
+    rows.iterator.zipWithIndex.foreach { case (row, idx) =>
+      val len = JsonTextLength.chars(row)
+      if (count > 0 && (count >= SnapshotInsertBatchSize || chars + len > maxChars)) {
+        out += current.result(); current = Vector.newBuilder; count = 0; chars = 0L
+      }
+      current += ((row, idx)); count += 1; chars += len
+    }
+    if (count > 0) out += current.result()
+    out.result().iterator
+  }
+
+  /** The replace as a composable `DBIO` (unchanged SQL); runs nothing by itself. HEL-1518: `guard` (the success
+   *  chain's run guard) runs as the transaction's FIRST action, so a failing guard rolls back having written nothing;
+   *  `None` (backfill, other callers) leaves the replace exactly as before. */
+  def overwriteRowsAction(
+      pipelineId: String,
+      nodeStepId: Option[String],
+      rows: Seq[JsObject],
+      explicitRootId: Option[String],
+      guard: Option[DBIO[Unit]] = None
+  ): DBIO[Unit] = overwriteRowsActionRendering(pipelineId, nodeStepId, rows, explicitRootId, guard, _.compactPrint)
+}

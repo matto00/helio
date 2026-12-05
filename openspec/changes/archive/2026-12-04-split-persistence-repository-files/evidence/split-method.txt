@@ -1,0 +1,278 @@
+HEL-1982 split method
+
+Base: af2a9bbea (the six files as `git show af2a9bbea:<path>`). Technique: a scratch generator (kept in scratch, not committed) parsed each
+base file into class-body members (indent-2 declarations with their leading scaladoc/comment block, through the line before the next
+member), assigned members to traits by name, and COPIED each member's line range verbatim from the base into NEW trait files (package line,
+verbatim subset of the base file-level imports, `private[<pkg>] trait <X> { self: <Repo> =>`, the base class-body import line(s) as the first
+statement(s), then the members separated by one blank line, closing brace). The original file is the base with the class body reduced to the
+members that stay (same text, same relative order, original blank-line gaps between neighbours kept), the class header gaining
+`extends <traits>` and the D2 ctor widenings, and the head (package, imports, scaladoc, companion objects) and the tail unchanged.
+The generated files were copied into the worktree with plain `cp`; nothing was edited by hand afterwards except the one-line-per-file
+TARGET_FILES edit in scripts/check-node-root-encoding.mjs (see modifier-changes.txt). Verified by evidence/check-split-output.txt (D5.1/D5.2) and
+evidence/javap-compare.txt. Companion objects were not touched (D3): every `*Row`, `*Table` and ADT keeps its fully qualified name.
+A trailing comment block of PipelineRunRepository (the `findLatestRunIdByOutputDataTypeIdInternal removed` note) stays in the class as kind `comment`.
+
+Members: <member> | kind | base lines (1-based, inclusive, incl. leading doc) | file that holds it after the split. [W] = D2 widening.
+
+## NodeSnapshotRepository (base 407 lines; class at 88-407, companion object kept in NodeSnapshotRepository.scala)
+NodeSnapshotFilterSql                    | import  |   89-89   | NodeSnapshotRepository.scala
+listRowsJsonParserSettings               | val     |   92-96   | NodeSnapshotRepository.scala
+overwriteRows                            | def     |   98-116  | NodeSnapshotOverwriteOps.scala
+overwriteRowsWith                        | def     |  118-130  | NodeSnapshotOverwriteOps.scala
+SnapshotInsertBatchSize                  | val     |  132-132  | NodeSnapshotRepository.scala
+SnapshotBatchMaxChars                    | val     |  134-136  | NodeSnapshotRepository.scala
+batchesOf                                | def     |  138-154  | NodeSnapshotOverwriteOps.scala
+overwriteRowsAction                      | def     |  156-165  | NodeSnapshotOverwriteOps.scala
+overwriteRowsActionRendering             | def     |  167-211  | NodeSnapshotRepository.scala
+listRows                                 | def     |  213-251  | NodeSnapshotRepository.scala
+nodeFilterFragment                       | def     |  253-260  | NodeSnapshotRepository.scala
+listRowsPaged                            | def     |  262-311  | NodeSnapshotRepository.scala
+listFieldCells                           | def     |  313-333  | NodeSnapshotRepository.scala
+hasAnyRow                                | def     |  335-346  | NodeSnapshotRepository.scala
+distinctValueCountCapped                 | def     |  348-369  | NodeSnapshotRepository.scala
+topDistinctValues                        | def     |  371-395  | NodeSnapshotRepository.scala
+countRows                                | def     |  397-406  | NodeSnapshotRepository.scala
+
+## OutputRepository (base 453 lines; class at 28-394, companion object kept in OutputRepository.scala)
+OutputRepository                         | import  |   30-30   | OutputRepository.scala
+table                                    | val     |   32-32   | OutputRepository.scala [W]
+rowToDomain                              | def     |   34-46   | OutputRepository.scala
+domainToRow                              | def     |   48-63   | OutputRepository.scala [W]
+firstRootIdAction                        | def     |   65-94   | OutputRepository.scala [W]
+listByPipelineInternal                   | def     |   96-106  | OutputRepository.scala
+listByPipelineAction                     | def     |  108-112  | OutputRepository.scala
+findAllByOwner                           | def     |  114-134  | OutputRepository.scala
+findByIdInternal                         | def     |  136-137  | OutputRepository.scala
+findByIdsInternal                        | def     |  139-144  | OutputRepository.scala
+findById                                 | def     |  146-152  | OutputRepository.scala
+findConfigById                           | def     |  154-160  | OutputRepository.scala
+findConfigsByIdsInternal                 | def     |  162-173  | OutputRepository.scala
+findConfigsByIdsAction                   | def     |  175-178  | OutputRepository.scala
+findAlertRuleDefinitionsInternal         | def     |  180-186  | OutputRepository.scala
+findAlertRuleDefinitionsAction           | def     |  188-198  | OutputRepository.scala
+findVisibleAlertRuleIds                  | def     |  200-209  | OutputRepository.scala
+findByIdOwned                            | def     |  211-229  | OutputRepository.scala
+insertInternal                           | def     |  231-253  | OutputWriteOps.scala
+insertInternalAction                     | def     |  255-290  | OutputWriteOps.scala
+updateSchemaInternal                     | def     |  292-296  | OutputWriteOps.scala
+updateOwned                              | def     |  298-336  | OutputRepository.scala
+findByOwned                              | def     |  338-342  | OutputRepository.scala
+deleteWithPanelsInternal                 | def     |  344-362  | OutputWriteOps.scala
+deleteIfUnboundInternal                  | def     |  364-383  | OutputWriteOps.scala
+deleteOutputsCoreAction                  | def     |  385-393  | OutputWriteOps.scala
+
+## PipelineRepository (base 821 lines; class at 15-723, companion object kept in PipelineRepository.scala)
+PipelineRepository                       | import  |   20-20   | PipelineRepository.scala
+pipelinesTable                           | val     |   22-22   | PipelineRepository.scala [W]
+dataSourcesTable                         | val     |   23-23   | PipelineRepository.scala
+permTable                                | val     |   24-24   | PipelineRepository.scala [W]
+rootsTable                               | val     |   25-25   | PipelineRepository.scala [W]
+rootRepo                                 | val     |   27-31   | PipelineRepository.scala [W]
+stepRepoForCycleCheck                    | val     |   33-36   | PipelineRepository.scala [W]
+exists                                   | def     |   38-44   | PipelineLookupOps.scala
+findById                                 | def     |   46-53   | PipelineLookupOps.scala
+findByIdInternal                         | def     |   55-68   | PipelineLookupOps.scala
+findByIdsInternal                        | def     |   70-76   | PipelineLookupOps.scala
+findByIdShared                           | def     |   78-108  | PipelineLookupOps.scala
+currentWriteAccessInternal               | def     |  110-114  | PipelineLookupOps.scala
+findByIdOwned                            | def     |  116-127  | PipelineLookupOps.scala
+listRootsInternal                        | def     |  129-131  | PipelineLookupOps.scala
+listRootDataSourceIdsInternal            | def     |  133-144  | PipelineLookupOps.scala
+findLastRunRowCountInternal              | def     |  146-156  | PipelineLookupOps.scala
+listRootDataSourceIdsInternalBatch       | def     |  158-183  | PipelineLookupOps.scala
+findPrimaryDataSourceIdOwned             | def     |  185-199  | PipelineLookupOps.scala
+findGrantRole                            | def     |  201-215  | PipelineLookupOps.scala
+checkPreviewAccessInternal               | def     |  217-238  | PipelineLookupOps.scala
+rowToPipeline                            | def     |  240-250  | PipelineRepository.scala [W]
+summaryQuery                             | def     |  252-267  | PipelineRepository.scala
+allRootsQuery                            | def     |  269-279  | PipelineRepository.scala
+rootsByPipelineId                        | def     |  281-284  | PipelineRepository.scala
+rootsAction                              | def     |  286-289  | PipelineRepository.scala
+rowToSummary                             | def     |  291-307  | PipelineRepository.scala
+findSummaryByIdShared                    | def     |  309-320  | PipelineRepository.scala
+findDefinitionHeadAction                 | def     |  322-329  | PipelineRepository.scala
+runPrivileged                            | def     |  331-334  | PipelineRepository.scala
+runPrivilegedSnapshot                    | def     |  336-340  | PipelineRepository.scala
+findSummaryById                          | def     |  342-351  | PipelineRepository.scala
+updateName                               | def     |  353-367  | PipelineWriteOps.scala
+create                                   | def     |  369-457  | PipelineWriteOps.scala
+createAction                             | def     |  459-528  | PipelineWriteOps.scala
+runTransactionally                       | def     |  530-550  | PipelineWriteOps.scala
+delete                                   | def     |  552-566  | PipelineWriteOps.scala
+findScheduleDefinitionInternal           | def     |  568-573  | PipelineLastRunOps.scala
+findScheduleDefinitionAction             | def     |  575-581  | PipelineLastRunOps.scala
+updateLastRun                            | def     |  583-607  | PipelineLastRunOps.scala
+updateLastRunInternal                    | def     |  609-641  | PipelineLastRunOps.scala
+updateLastSourceSchema                   | def     |  643-658  | PipelineLastRunOps.scala
+updateLastSourceSchemaInternal           | def     |  660-669  | PipelineLastRunOps.scala
+findLastSourceSchemaInternal             | def     |  671-679  | PipelineLastRunOps.scala
+findLastSourceSchema                     | def     |  681-695  | PipelineLastRunOps.scala
+listSummaries                            | def     |  697-722  | PipelineRepository.scala
+
+## PipelineRunRepository (base 912 lines; class at 30-774, companion object kept in PipelineRunRepository.scala)
+PipelineRunRepository                    | import  |   32-32   | PipelineRunRepository.scala
+runsTable                                | val     |   34-34   | PipelineRunRepository.scala [W]
+pipelinesTable                           | val     |   35-35   | PipelineRunRepository.scala [W]
+assertionsTable                          | val     |   36-36   | PipelineRunRepository.scala [W]
+permTable                                | val     |   37-37   | PipelineRunRepository.scala [W]
+pipelineOwnedAction                      | def     |   39-47   | PipelineRunInsertOps.scala [W]
+insertRun                                | def     |   49-68   | PipelineRunInsertOps.scala
+insertRunInternal                        | def     |   70-83   | PipelineRunInsertOps.scala
+insertRunRowAction                       | def     |   85-115  | PipelineRunInsertOps.scala [W]
+insertRunIfUnderConcurrencyCap           | def     |  117-171  | PipelineRunInsertOps.scala
+ownerInFlightRealRunsQuery               | def     |  173-181  | PipelineRunInsertOps.scala [W]
+countOwnerInFlightRealRunsInternal       | def     |  183-188  | PipelineRunCapOps.scala
+countAndInsertAction                     | def     |  190-209  | PipelineRunCapOps.scala [W]
+insertGranteeRunIfUnderOwnerCap          | def     |  211-247  | PipelineRunCapOps.scala
+keyShareOwnerAction                      | def     |  249-255  | PipelineRunCapOps.scala [W]
+checkRunAuthorizationInternal            | def     |  257-269  | PipelineRunCapOps.scala
+submitterMayRunAction                    | def     |  271-282  | PipelineRunCapOps.scala [W]
+concurrencyLockAction                    | def     |  284-291  | PipelineRunCapOps.scala [W]
+updateRunTerminal                        | def     |  293-320  | PipelineRunLifecycleOps.scala
+updateRunTerminalInternal                | def     |  322-341  | PipelineRunLifecycleOps.scala
+runStateInternal                         | def     |  343-353  | PipelineRunLifecycleOps.scala
+runGuardAction                           | def     |  355-369  | PipelineRunLifecycleOps.scala
+runOpenGuardAction                       | def     |  371-385  | PipelineRunLifecycleOps.scala
+stampHeartbeatsInternal                  | def     |  387-398  | PipelineRunLifecycleOps.scala
+reapStaleRunsInternal                    | def     |  400-452  | PipelineRunLifecycleOps.scala
+insertDryRun                             | def     |  454-465  | PipelineRunRepository.scala
+insertGranteeDryRun                      | def     |  467-484  | PipelineRunRepository.scala
+insertDryRunInternal                     | def     |  486-488  | PipelineRunRepository.scala
+dryRunRowAction                          | def     |  490-504  | PipelineRunRepository.scala
+deleteOldRuns                            | def     |  506-514  | PipelineRunRepository.scala
+deleteOldRunsInternal                    | def     |  516-549  | PipelineRunRepository.scala
+deleteOldDryRuns                         | def     |  551-559  | PipelineRunRepository.scala
+deleteOldDryRunsInternal                 | def     |  561-575  | PipelineRunRepository.scala
+listByPipeline                           | def     |  577-586  | PipelineRunReadOps.scala
+listByPipelineInternal                   | def     |  588-597  | PipelineRunReadOps.scala
+findByIdForPipelineInternal              | def     |  599-609  | PipelineRunReadOps.scala
+latestRunInternal                        | def     |  611-626  | PipelineRunReadOps.scala
+latestNonDryRunInternal                  | def     |  628-639  | PipelineRunReadOps.scala
+latestSuccessfulCompletedAtInternal      | def     |  641-657  | PipelineRunReadOps.scala
+hasActiveRunInternal                     | def     |  659-668  | PipelineRunReadOps.scala
+findActiveRunInternal                    | def     |  670-689  | PipelineRunReadOps.scala
+insertAssertions                         | def     |  692-718  | PipelineRunReadOps.scala
+listAssertionsByRun                      | def     |  720-731  | PipelineRunReadOps.scala
+latestRunIdsInternalBatch                | def     |  733-751  | PipelineRunReadOps.scala
+listAssertionsByRunsInternalBatch        | def     |  753-759  | PipelineRunReadOps.scala
+listAssertionsByRunInternal              | def     |  761-766  | PipelineRunReadOps.scala
+trailing-comment                         | comment |  768-773  | PipelineRunRepository.scala
+
+## DataSourceRepository (base 1418 lines; class at 28-1254, companion object kept in DataSourceRepository.scala)
+DataSourceRepository                     | import  |   34-34   | DataSourceRepository.scala
+log                                      | val     |   36-36   | DataSourceRepository.scala
+table                                    | val     |   38-38   | DataSourceRepository.scala [W]
+referenceRepo                            | val     |   40-40   | DataSourceRepository.scala [W]
+warnedRowIds                             | val     |   42-44   | DataSourceRepository.scala
+warnOnce                                 | def     |   46-48   | DataSourceRepository.scala
+rowToDomain                              | def     |   50-99   | DataSourceRepository.scala [W]
+pagingWarningOf                          | def     |  101-107  | DataSourceRepository.scala
+applyPagingObservationsInternal          | def     |  109-127  | DataSourceRepository.scala
+domainToRow                              | def     |  129-156  | DataSourceRepository.scala [W]
+findAll                                  | def     |  158-176  | DataSourceReadOps.scala
+findOwnedIds                             | def     |  178-184  | DataSourceReadOps.scala
+findByIdInternal                         | def     |  186-195  | DataSourceReadOps.scala
+findByIdsOwned                           | def     |  197-209  | DataSourceReadOps.scala
+findByIdsInternal                        | def     |  211-219  | DataSourceReadOps.scala
+findNameKindsInternal                    | def     |  221-231  | DataSourceReadOps.scala
+findByIdOwned                            | def     |  233-246  | DataSourceReadOps.scala
+findByIdOwnedByInternal                  | def     |  248-257  | DataSourceReadOps.scala
+countDatasetRows                         | def     |  259-275  | DataSourceReadOps.scala
+insert                                   | def     |  277-284  | DataSourceWriteOps.scala
+insertRowAction                          | def     |  286-294  | DataSourceWriteOps.scala [W]
+update                                   | def     |  296-319  | DataSourceWriteOps.scala
+readRawConfig                            | def     |  321-327  | DataSourceReadOps.scala
+delete                                   | def     |  329-352  | DataSourceWriteOps.scala
+readCreatedDatasetStamp                  | def     |  354-360  | DataSourceReadOps.scala
+datasetLaterWork                         | def     |  362-375  | DataSourceWriteOps.scala
+findReferences                           | def     |  377-382  | DataSourceReadOps.scala
+findReferencesFor                        | def     |  384-386  | DataSourceReadOps.scala
+countRestSourcesReferencing              | def     |  388-404  | DataSourceReadOps.scala
+findAllRestApiRawInternal                | def     |  406-417  | DataSourceReadOps.scala
+updateConfigInternal                     | def     |  419-422  | DataSourceWriteOps.scala
+upsertInferredSchema                     | def     |  424-436  | DataSourceWriteOps.scala
+insertDatasetSource                      | def     |  438-452  | DataSourceWriteBackOps.scala
+insertDatasetSourceAction                | def     |  454-476  | DataSourceWriteBackOps.scala
+mapWriteBackRows                         | def     |  478-494  | DataSourceWriteBackOps.scala
+writeExistingDatasetAction               | def     |  496-532  | DataSourceWriteBackOps.scala
+writeOutcomeToEither                     | def     |  534-540  | DataSourceWriteBackOps.scala
+newDatasetSourceAction                   | def     |  542-573  | DataSourceWriteBackOps.scala
+applyWriteBacks                          | def     |  575-624  | DataSourceWriteBackOps.scala
+ownedDatasetNameAction                   | def     |  626-637  | DataSourceWriteBackOps.scala
+lockSource                               | def     |  639-647  | DataSourceRepository.scala [W]
+appendRows                               | def     |  649-664  | DataSourceAppendOps.scala
+appendRowsAction                         | def     |  666-704  | DataSourceAppendOps.scala
+insertAppendedRowsAction                 | def     |  706-734  | DataSourceAppendOps.scala
+appendBuiltRow                           | def     |  736-753  | DataSourceAppendOps.scala
+appendBuiltRowKeyed                      | def     |  755-770  | DataSourceAppendOps.scala
+appendBuiltRowAction                     | def     |  772-841  | DataSourceAppendOps.scala
+replaceRows                              | def     |  843-860  | DataSourceRowOps.scala
+replaceRowsAction                        | def     |  862-904  | DataSourceRowOps.scala
+patchRow                                 | def     |  906-960  | DataSourceRowOps.scala
+deleteRow                                | def     |  962-999  | DataSourceRowOps.scala
+recomputeAfterMutation                   | def     | 1001-1021 | DataSourceRowOps.scala
+listRows                                 | def     | 1023-1061 | DataSourceRowOps.scala
+readDatasetRows                          | def     | 1063-1088 | DataSourceRowOps.scala
+getDeclaredSchema                        | def     | 1090-1102 | DataSourceSchemaOps.scala
+getDeclaredSchemaOwnedBy                 | def     | 1104-1113 | DataSourceSchemaOps.scala
+aggregateField                           | def     | 1115-1132 | DataSourceRowOps.scala
+updateDatasetSchema                      | def     | 1134-1174 | DataSourceSchemaOps.scala
+resolveEditSpecs                         | def     | 1176-1201 | DataSourceSchemaOps.scala
+persistMigrationAction                   | def     | 1203-1241 | DataSourceSchemaOps.scala
+applyMigrationForTest                    | def     | 1243-1253 | DataSourceSchemaOps.scala
+
+## PipelineStepRepository (base 1545 lines; class at 33-1461, companion object kept in PipelineStepRepository.scala)
+PipelineStepRepository                   | import  |   35-35   | PipelineStepRepository.scala
+stepsTable                               | val     |   37-37   | PipelineStepRepository.scala [W]
+pipelinesTable                           | val     |   38-38   | PipelineStepRepository.scala [W]
+rootsTable                               | val     |   39-39   | PipelineStepRepository.scala [W]
+permTable                                | val     |   40-40   | PipelineStepRepository.scala [W]
+rootRepoForCycleCheck                    | val     |   42-45   | PipelineStepRepository.scala [W]
+cycleCheckForUpsertAction                | def     |   47-100  | PipelineStepUpsertOps.scala [W]
+rewriteUpsertTargetAction                | def     |  102-173  | PipelineStepUpsertOps.scala
+findUpsertWriteEdges                     | def     |  175-204  | PipelineStepUpsertOps.scala
+findUpsertWriteEdgesFuture               | def     |  206-210  | PipelineStepUpsertOps.scala
+firstRootIdAction                        | def     |  212-221  | PipelineStepRepository.scala [W]
+listByPipeline                           | def     |  223-232  | PipelineStepRepository.scala
+findById                                 | def     |  234-242  | PipelineStepRepository.scala
+insertRootStep                           | def     |  244-281  | PipelineStepWriteOps.scala
+update                                   | def     |  283-313  | PipelineStepWriteOps.scala
+listByPipelineInternal                   | def     |  315-340  | PipelineStepRepository.scala
+domainOf                                 | def     |  342-343  | PipelineStepRepository.scala
+listWithRootIdsInternal                  | def     |  345-349  | PipelineStepRepository.scala
+listWithRootIdsAction                    | def     |  351-357  | PipelineStepRepository.scala
+listByPipelineInternalBatch              | def     |  359-385  | PipelineStepRepository.scala
+findByIdInternal                         | def     |  387-392  | PipelineStepRepository.scala
+insertInternal                           | def     |  394-416  | PipelineStepWriteOps.scala
+insertInternalAction                     | def     |  418-483  | PipelineStepWriteOps.scala
+lockPipelineOfStepRechecked              | def     |  485-492  | PipelineStepWriteOps.scala
+updateInternal                           | def     |  494-525  | PipelineStepWriteOps.scala
+updateAction                             | def     |  527-555  | PipelineStepWriteOps.scala
+positionScopedUpdateAction               | def     |  557-595  | PipelineStepWriteOps.scala
+insertAtInternal                         | def     |  597-636  | PipelineStepSpliceOps.scala
+spliceInsertAtInternal                   | def     |  638-697  | PipelineStepSpliceOps.scala
+spliceInsertReportingInternal            | def     |  699-764  | PipelineStepSpliceOps.scala
+attachTailInternal                       | def     |  766-813  | PipelineStepSpliceOps.scala
+attachTailInternalAction                 | def     |  815-837  | PipelineStepSpliceOps.scala
+reorderInternal                          | def     |  839-875  | PipelineStepReorderOps.scala
+reorderTrunkInternal                     | def     |  877-909  | PipelineStepReorderOps.scala
+reorderTrunkAction                       | def     |  911-973  | PipelineStepReorderOps.scala
+validateTrunkReorderRequest              | def     |  975-997  | PipelineStepReorderOps.scala
+deleteInternal                           | def     |  999-1050 | PipelineStepDeleteOps.scala
+MaxDeleteAttempts                        | val     | 1052-1052 | PipelineStepRepository.scala [W]
+deleteAttemptAction                      | def     | 1054-1111 | PipelineStepDeleteOps.scala
+deleteStepsCoreAction                    | def     | 1113-1118 | PipelineStepDeleteOps.scala
+removedByDeleteInternal                  | def     | 1120-1130 | PipelineStepDeleteOps.scala
+siblingsQuery                            | def     | 1132-1139 | PipelineStepDeleteOps.scala [W]
+trunkOf                                  | def     | 1142-1201 | PipelineStepTopologyOps.scala
+childrenOf                               | def     | 1203-1206 | PipelineStepTopologyOps.scala
+rootIdsOf                                | def     | 1208-1222 | PipelineStepTopologyOps.scala
+rootIdsOfBatch                           | def     | 1224-1246 | PipelineStepTopologyOps.scala
+rootIdOfStep                             | def     | 1248-1270 | PipelineStepTopologyOps.scala
+removeRootCascadeAction                  | def     | 1272-1308 | PipelineStepTopologyOps.scala
+childrenOfRoot                           | def     | 1310-1316 | PipelineStepTopologyOps.scala
+trunkOfRoot                              | def     | 1318-1332 | PipelineStepTopologyOps.scala
+tailsOf                                  | def     | 1334-1372 | PipelineStepTopologyOps.scala
+executionOrder                           | def     | 1374-1413 | PipelineStepTopologyOps.scala
+rowToDomain                              | def     | 1415-1456 | PipelineStepRepository.scala [W]
+encodeConfig                             | def     | 1458-1460 | PipelineStepRepository.scala [W]
