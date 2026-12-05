@@ -1,0 +1,404 @@
+[36mNPM audit report results:[0m
+{
+  "advisories": {
+    "@jest/core": {
+      "name": "@jest/core",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/reporters",
+        "@jest/transform",
+        "jest-config",
+        "jest-resolve-dependencies",
+        "jest-runner",
+        "jest-runtime",
+        "jest-snapshot"
+      ],
+      "effects": [
+        "jest",
+        "jest-cli"
+      ],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/@jest/core"
+      ],
+      "fixAvailable": {
+        "name": "jest",
+        "version": "25.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "@jest/expect": {
+      "name": "@jest/expect",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "jest-snapshot"
+      ],
+      "effects": [
+        "@jest/globals",
+        "jest-circus"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@jest/expect"
+      ],
+      "fixAvailable": true
+    },
+    "@jest/globals": {
+      "name": "@jest/globals",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/expect"
+      ],
+      "effects": [
+        "jest-runtime"
+      ],
+      "range": ">=28.0.0-alpha.0",
+      "nodes": [
+        "node_modules/@jest/globals"
+      ],
+      "fixAvailable": true
+    },
+    "@jest/reporters": {
+      "name": "@jest/reporters",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/transform"
+      ],
+      "effects": [],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/@jest/reporters"
+      ],
+      "fixAvailable": true
+    },
+    "@jest/transform": {
+      "name": "@jest/transform",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "babel-plugin-istanbul"
+      ],
+      "effects": [
+        "@jest/core",
+        "@jest/reporters",
+        "jest-runner",
+        "jest-runtime",
+        "jest-snapshot",
+        "ts-jest"
+      ],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/@jest/transform"
+      ],
+      "fixAvailable": {
+        "name": "ts-jest",
+        "version": "29.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "babel-jest": {
+      "name": "babel-jest",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/transform",
+        "babel-plugin-istanbul"
+      ],
+      "effects": [
+        "jest-config",
+        "ts-jest"
+      ],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/babel-jest"
+      ],
+      "fixAvailable": {
+        "name": "ts-jest",
+        "version": "29.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "babel-plugin-istanbul": {
+      "name": "babel-plugin-istanbul",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "test-exclude"
+      ],
+      "effects": [
+        "@jest/transform",
+        "babel-jest"
+      ],
+      "range": ">=5.1.2",
+      "nodes": [
+        "node_modules/babel-plugin-istanbul"
+      ],
+      "fixAvailable": {
+        "name": "ts-jest",
+        "version": "29.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "glob": {
+      "name": "glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1251594,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=14.0.5"
+        }
+      ],
+      "effects": [
+        "test-exclude"
+      ],
+      "range": "<=14.0.5",
+      "nodes": [
+        "node_modules/test-exclude/node_modules/glob"
+      ],
+      "fixAvailable": {
+        "name": "ts-jest",
+        "version": "29.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "jest": {
+      "name": "jest",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@jest/core",
+        "jest-cli"
+      ],
+      "effects": [
+        "ts-jest"
+      ],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/jest"
+      ],
+      "fixAvailable": {
+        "name": "jest",
+        "version": "25.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "jest-circus": {
+      "name": "jest-circus",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/expect",
+        "jest-runtime",
+        "jest-snapshot"
+      ],
+      "effects": [
+        "jest-config"
+      ],
+      "range": ">=25.2.4",
+      "nodes": [
+        "node_modules/jest-circus"
+      ],
+      "fixAvailable": true
+    },
+    "jest-cli": {
+      "name": "jest-cli",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/core",
+        "jest-config"
+      ],
+      "effects": [],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/jest-cli"
+      ],
+      "fixAvailable": true
+    },
+    "jest-config": {
+      "name": "jest-config",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "babel-jest",
+        "jest-circus",
+        "jest-runner"
+      ],
+      "effects": [],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/jest-config"
+      ],
+      "fixAvailable": true
+    },
+    "jest-resolve-dependencies": {
+      "name": "jest-resolve-dependencies",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "jest-snapshot"
+      ],
+      "effects": [],
+      "range": ">=27.0.0-next.0",
+      "nodes": [
+        "node_modules/jest-resolve-dependencies"
+      ],
+      "fixAvailable": true
+    },
+    "jest-runner": {
+      "name": "jest-runner",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/transform",
+        "jest-runtime"
+      ],
+      "effects": [
+        "jest-config"
+      ],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/jest-runner"
+      ],
+      "fixAvailable": true
+    },
+    "jest-runtime": {
+      "name": "jest-runtime",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/globals",
+        "@jest/transform",
+        "jest-snapshot"
+      ],
+      "effects": [
+        "jest-circus",
+        "jest-runner"
+      ],
+      "range": ">=25.1.0",
+      "nodes": [
+        "node_modules/jest-runtime"
+      ],
+      "fixAvailable": true
+    },
+    "jest-snapshot": {
+      "name": "jest-snapshot",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@jest/transform"
+      ],
+      "effects": [
+        "@jest/core",
+        "@jest/expect",
+        "jest-circus",
+        "jest-resolve-dependencies",
+        "jest-runtime"
+      ],
+      "range": ">=27.0.0-next.0",
+      "nodes": [
+        "node_modules/jest-snapshot"
+      ],
+      "fixAvailable": {
+        "name": "jest",
+        "version": "25.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "test-exclude": {
+      "name": "test-exclude",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "glob"
+      ],
+      "effects": [
+        "babel-plugin-istanbul"
+      ],
+      "range": ">=5.2.0",
+      "nodes": [
+        "node_modules/test-exclude"
+      ],
+      "fixAvailable": {
+        "name": "ts-jest",
+        "version": "29.1.2",
+        "isSemVerMajor": true
+      }
+    },
+    "ts-jest": {
+      "name": "ts-jest",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@jest/transform",
+        "babel-jest",
+        "jest"
+      ],
+      "effects": [],
+      "range": ">=25.10.0-alpha.1",
+      "nodes": [
+        "node_modules/ts-jest"
+      ],
+      "fixAvailable": {
+        "name": "ts-jest",
+        "version": "29.1.2",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 18,
+      "high": 0,
+      "critical": 0,
+      "total": 19
+    },
+    "dependencies": {
+      "prod": 83,
+      "dev": 536,
+      "optional": 27,
+      "peer": 3,
+      "peerOptional": 0,
+      "total": 621
+    }
+  }
+}
+[33mConsider not allowlisting paths: GHSA-fc5q-39xc-vjpf|@jest/console>*, GHSA-fc5q-39xc-vjpf|@jest/core>*, GHSA-fc5q-39xc-vjpf|@jest/environment>*, GHSA-fc5q-39xc-vjpf|@jest/expect>*, GHSA-fc5q-39xc-vjpf|@jest/fake-timers>*, GHSA-fc5q-39xc-vjpf|@jest/globals>*, GHSA-fc5q-39xc-vjpf|@jest/reporters>*, GHSA-fc5q-39xc-vjpf|@jest/test-result>*, GHSA-fc5q-39xc-vjpf|@jest/test-sequencer>*, GHSA-fc5q-39xc-vjpf|@jest/transform>*, GHSA-fc5q-39xc-vjpf|@types/jest>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/eslint-plugin>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/parser>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/type-utils>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/typescript-estree>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/utils>*, GHSA-fc5q-39xc-vjpf|anymatch>*, GHSA-fc5q-39xc-vjpf|babel-jest>*, GHSA-fc5q-39xc-vjpf|expect>*, GHSA-fc5q-39xc-vjpf|fdir>*, GHSA-fc5q-39xc-vjpf|jest-changed-files>*, GHSA-fc5q-39xc-vjpf|jest-circus>*, GHSA-fc5q-39xc-vjpf|jest-cli>*, GHSA-fc5q-39xc-vjpf|jest-config>*, GHSA-fc5q-39xc-vjpf|jest-each>*, GHSA-fc5q-39xc-vjpf|jest-environment-node>*, GHSA-fc5q-39xc-vjpf|jest-haste-map>*, GHSA-fc5q-39xc-vjpf|jest-message-util>*, GHSA-fc5q-39xc-vjpf|jest-mock>*, GHSA-fc5q-39xc-vjpf|jest-resolve-dependencies>*, GHSA-fc5q-39xc-vjpf|jest-resolve>*, GHSA-fc5q-39xc-vjpf|jest-runner>*, GHSA-fc5q-39xc-vjpf|jest-runtime>*, GHSA-fc5q-39xc-vjpf|jest-snapshot>*, GHSA-fc5q-39xc-vjpf|jest-util>*, GHSA-fc5q-39xc-vjpf|jest-watcher>*, GHSA-fc5q-39xc-vjpf|jest-worker>*, GHSA-fc5q-39xc-vjpf|jest>*, GHSA-fc5q-39xc-vjpf|micromatch>*, GHSA-fc5q-39xc-vjpf|picomatch>*, GHSA-fc5q-39xc-vjpf|tinyglobby>*, GHSA-fc5q-39xc-vjpf|ts-jest>*, GHSA-fc5q-39xc-vjpf|typescript-eslint>*.[0m
+[33mFound vulnerable advisory paths:[0m
+GHSA-c6wh-w8c3-cv3g|@jest/expect>jest-snapshot>@jest/transform>babel-plugin-istanbul>test-exclude>glob>
+GHSA-c6wh-w8c3-cv3g|@jest/globals>@jest/expect>jest-snapshot>@jest/transform>babel-plugin-istanbul>test-exclude>glob>
+GHSA-c6wh-w8c3-cv3g|@jest/reporters>@jest/transform>babel-plugin-istanbul>test-exclude>glob
+GHSA-c6wh-w8c3-cv3g|@jest/transform>babel-plugin-istanbul>test-exclude>glob>
+GHSA-c6wh-w8c3-cv3g|babel-jest>babel-plugin-istanbul>test-exclude>glob>
+GHSA-c6wh-w8c3-cv3g|jest-circus>jest-runtime>@jest/transform>babel-plugin-istanbul>test-exclude>glob>
+GHSA-c6wh-w8c3-cv3g|jest-cli>@jest/core>@jest/transform>babel-plugin-istanbul>test-exclude>glob
+GHSA-c6wh-w8c3-cv3g|jest-config>jest-runner>@jest/transform>babel-plugin-istanbul>test-exclude>glob
+GHSA-c6wh-w8c3-cv3g|jest-resolve-dependencies>jest-snapshot>@jest/transform>babel-plugin-istanbul>test-exclude>glob
+GHSA-c6wh-w8c3-cv3g|jest-runtime>@jest/transform>babel-plugin-istanbul>test-exclude>glob>
+GHSA-c6wh-w8c3-cv3g|jest-snapshot>@jest/transform>babel-plugin-istanbul>test-exclude>glob>
+GHSA-c6wh-w8c3-cv3g|ts-jest>jest>@jest/core>@jest/transform>babel-plugin-istanbul>test-exclude>glob
+[31mFailed security audit due to moderate vulnerabilities.
+Vulnerable advisories are:
+https://github.com/advisories/GHSA-c6wh-w8c3-cv3g[0m
+[31mExiting...[0m
+exit=1
