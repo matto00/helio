@@ -68,7 +68,8 @@ private[connectors] object SqlRowReader {
       }
     } finally {
       // The deadline stays armed through the closes: after an ordinary failure Connector/J's streaming `close()` drains the rest of the result,
-      // and only the timer can then abort it (a success or a refusal has already left RUNNING, so the timer is a no-op there).
+      // and only the timer can then abort it. After a success the state is already FINISHED, and a deadline or a refusal has already aborted the
+      // connection in the catch (a budget or packet refusal stays RUNNING until the compare-and-set below, but its abort has already happened).
       if (rs != null) Try(rs.close())
       if (stmt != null) Try(stmt.close())
       state.compareAndSet(Running, Finished)

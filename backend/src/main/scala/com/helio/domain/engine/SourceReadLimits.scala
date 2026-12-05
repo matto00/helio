@@ -101,7 +101,7 @@ object SourceReadLimits {
   /** D3: Connector/J `maxAllowedPacket`, the largest mysql row; must stay below 16 MiB - 1 (a spec asserts it). */
   val SqlMaxRowBytes: Long = 8L * Mb
 
-  /** D1: the heap one SQL read may hold (measured: `openspec/changes/bound-sql-read-memory/measurements.md`). */
+  /** D1: the heap one SQL read may hold (measured: `openspec/changes/archive/2026-12-04-bound-sql-read-memory/measurements.md`). */
   val SqlReadBudgetMb: Long    = 192L
   val SqlReadBudgetBytes: Long = SqlReadBudgetMb * Mb
 
