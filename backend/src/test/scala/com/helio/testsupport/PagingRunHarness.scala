@@ -3,7 +3,7 @@ package com.helio.testsupport
 import com.helio.api.JsonProtocols
 import com.helio.api.protocols.pipelines.RunResultResponse
 import com.helio.api.protocols.sources.DataSourceResponse
-import com.helio.domain.connectors.{LargeReadGate, RestApiConnectorDriver}
+import com.helio.domain.connectors.{DefaultReadPools, LargeReadGate, RestApiConnectorDriver, RestPagination}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
@@ -30,7 +30,7 @@ import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.{ConcurrentHashMap, ConcurrentLinkedQueue}
 import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
-import scala.concurrent.duration.DurationInt
+import scala.concurrent.duration.{DurationInt, FiniteDuration}
 import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.jdk.CollectionConverters._
 
@@ -108,6 +108,10 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
   /** HEL-1012: the large-read permit pool the driver under test uses; a test overrides it to shorten the wait or record the permit's scope. */
   protected def largeReadGate: LargeReadGate = LargeReadGate.shared
 
+  /** HEL-1961: the default-read slots and pools the driver under test uses, and its paging deadline; a test overrides them. */
+  protected def defaultReadPools: DefaultReadPools = DefaultReadPools.shared
+  protected def pagingDeadline: FiniteDuration = RestPagination.TotalTimeout
+
   private def connector(id: String): Connector =
     Connector(ConnectorId(id), dummyUser.id, id, DataSourceKind.RestApi, s"http://localhost:$port", "{}", Some(ConnectorCredentialId("cred")), Instant.EPOCH, Instant.EPOCH)
 
@@ -128,7 +132,7 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
       override def decryptForUse(id: ConnectorCredentialId, ownerId: UserId): Future[Option[String]] = Future.successful(Some("sekret"))
     }
     val blocked = (host: String, addr: java.net.InetAddress) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
-    driver = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing), largeReadGate = largeReadGate)
+    driver = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing), largeReadGate = largeReadGate, defaultReadPools = defaultReadPools, pagingTotalTimeout = pagingDeadline)
     sourceService = new SourceService(dataSourceRepo, driver, connectorRepo = connectorRepo)
     service = new PipelineRunService(
       new PipelineRepository(ctx, dataSourceRepo), new PipelineStepRepository(ctx), dataSourceRepo, new PipelineRunRepository(ctx),

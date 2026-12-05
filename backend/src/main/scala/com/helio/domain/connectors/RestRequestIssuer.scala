@@ -14,6 +14,7 @@ import java.net.InetAddress
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
+import scala.util.control.NonFatal
 
 /** The guarded request issuer of [[RestApiConnectorDriver]], moved out of the driver unchanged (HEL-1903). Logs under
  *  the driver's own category so every log line keeps its name. */
@@ -45,8 +46,8 @@ private[connectors] final class RestRequestIssuer(
   /** The server's default 2xx body limit; a source's own `maxResponseBytes` above it is an opt-in read (HEL-1012). */
   private[connectors] val defaultLimit: Long = RestResponseReads.maxStrictBytes(system)
 
-  private[connectors] def issueAndParse(request: HttpRequest, limit: Long = defaultLimit): Future[Either[String, JsValue]] =
-    issuePage(request, limit = limit).map(_.map(_.json))
+  private[connectors] def issueAndParse(request: HttpRequest, limit: Long = defaultLimit, reads: ReadReservations = ReadReservations.Off): Future[Either[String, JsValue]] =
+    issuePage(request, limit = limit, reads = reads).map(_.map(_.json))
 
   /** The one guarded request issuer for a REST fetch (HEL-1013 C3): the HEL-879 guard runs first, then `afterGuard`
    *  (the paging same-origin check), then the request is sent pinned to the validated address. `bodyTimeout` bounds the
@@ -55,16 +56,22 @@ private[connectors] final class RestRequestIssuer(
       request: HttpRequest,
       afterGuard: HttpRequest => Either[String, Unit] = _ => Right(()),
       bodyTimeout: () => Option[FiniteDuration] = () => Some(30.seconds),
-      limit: Long = defaultLimit
+      limit: Long = defaultLimit,
+      reads: ReadReservations = ReadReservations.Off
   ): Future[Either[String, PageResponse]] =
-    issueOutcome(limit)(request, afterGuard, bodyTimeout, _ => false).map {
+    issueOutcome(limit, reads)(request, afterGuard, bodyTimeout, _ => false).map {
       case PageOutcome.Completed(result) => result
       case PageOutcome.Retryable(code, _) => Left(s"HTTP $code")
     }
 
+  private val BudgetPassed = "Pagination total time budget exceeded"
+
   /** [[issuePage]] with HEL-597's seam: a status `retryable` accepts is returned as a [[PageOutcome.Retryable]] with its
-   *  body discarded unread, so no body can reach a message; everything else is exactly [[issuePage]]. */
-  private[connectors] def issueOutcome(limit: Long)(
+   *  body discarded unread, so no body can reach a message; everything else is exactly [[issuePage]].
+   *
+   *  HEL-1961: a default-limit read (`limit <= defaultLimit`, `reads` enabled) first takes its principal slot and its body reservation, BEFORE
+   *  the request is sent, scans every 2xx body, refuses one whose parse-heap estimate is over budget, and reserves the estimate before decoding. */
+  private[connectors] def issueOutcome(limit: Long, reads: ReadReservations = ReadReservations.Off)(
       request: HttpRequest,
       afterGuard: HttpRequest => Either[String, Unit],
       bodyTimeout: () => Option[FiniteDuration],
@@ -73,6 +80,35 @@ private[connectors] final class RestRequestIssuer(
     guardedPoolSettings(request).flatMap(settings => afterGuard(request).map(_ => settings)) match {
       case Left(err) => Future.successful(PageOutcome.Completed(Left(err)))
       case Right(settings) =>
+        if (reads.enabled && limit <= defaultLimit) reserved(limit, reads, bodyTimeout) { hold =>
+          send(settings, request, limit, bodyTimeout, retryable, Some(hold))
+        }
+        else send(settings, request, limit, bodyTimeout, retryable, None)
+    }
+
+  /** Takes the slot and the body reservation, then runs `send`; releases whatever the page still owns when its outcome is known. */
+  private def reserved(limit: Long, reads: ReadReservations, bodyTimeout: () => Option[FiniteDuration])(
+      send: PageHold => Future[PageOutcome]
+  ): Future[PageOutcome] =
+    if (bodyTimeout().isEmpty) Future.successful(PageOutcome.Completed(Left(BudgetPassed)))
+    else
+      reads.begin(limit, bodyTimeout).flatMap {
+        case Left(err) =>
+          Future.successful(PageOutcome.Completed(Left(if (bodyTimeout().isEmpty) BudgetPassed else err)))
+        case Right(hold) =>
+          if (bodyTimeout().isEmpty) { hold.releaseAll(); Future.successful(PageOutcome.Completed(Left(BudgetPassed))) }
+          else
+            (try send(hold) catch { case NonFatal(e) => Future.failed(e) }).transform { r => hold.releaseAll(); r }
+      }
+
+  private def send(
+      settings: ConnectionPoolSettings,
+      request: HttpRequest,
+      limit: Long,
+      bodyTimeout: () => Option[FiniteDuration],
+      retryable: Int => Boolean,
+      hold: Option[PageHold]
+  ): Future[PageOutcome] =
         Http(system.classicSystem)
           .singleRequest(request, settings = settings)
           .flatMap[PageOutcome] { response =>
@@ -85,27 +121,13 @@ private[connectors] final class RestRequestIssuer(
             // a redirect stub's body as though it were the real response.
             val code = response.status.intValue()
             if (code >= 200 && code < 300) {
+              hold.foreach(_.shrinkBody(response.entity.contentLengthOption))
               bodyTimeout() match {
                 case None =>
                   response.discardEntityBytes()
-                  Future.successful(PageOutcome.Completed(Left("Pagination total time budget exceeded")))
+                  Future.successful(PageOutcome.Completed(Left(BudgetPassed)))
                 case Some(timeout) =>
-                  response.entity.toStrict(timeout, limit).map { entity =>
-                    // HEL-1012 D11: an opt-in body is counted (no String, no AST) BEFORE it is decoded and parsed.
-                    if (limit > defaultLimit && JsonValueScan.count(entity.data, SourceReadLimits.MaxJsonValues) > SourceReadLimits.MaxJsonValues)
-                      PageOutcome.Completed(Left(SourceReadLimits.TooManyValuesMessage))
-                    else PageOutcome.Completed(
-                      Try(entity.data.utf8String.parseJson).toEither
-                        .map(PageResponse(_, response.headers))
-                        .left
-                        .map { e =>
-                          // HEL-311: keep the curated category prefix, drop the raw
-                          // parser-exception tail; log the cause.
-                          log.error("Failed to parse JSON response from REST source", e)
-                          "Failed to parse JSON response"
-                        }
-                    )
-                  }
+                  response.entity.toStrict(timeout, limit).flatMap(entity => decode(entity, response, limit, hold, bodyTimeout))
               }
             } else if (retryable(code)) {
               response.discardEntityBytes()
@@ -120,7 +142,49 @@ private[connectors] final class RestRequestIssuer(
             log.error("REST source request failed", e)
             PageOutcome.Completed(Left("Request failed"))
           }
+
+  /** The 2xx body, held strictly: opt-in reads are counted against the value budget (HEL-1012 D11); default reads are counted, estimated and
+   *  refused over budget, then reserve their estimate (HEL-1961 D3/D4) before the body is decoded and parsed. */
+  private def decode(
+      entity: HttpEntity.Strict,
+      response: HttpResponse,
+      limit: Long,
+      hold: Option[PageHold],
+      bodyTimeout: () => Option[FiniteDuration]
+  ): Future[PageOutcome] = {
+    def parse(): PageOutcome = PageOutcome.Completed(
+      Try(entity.data.utf8String.parseJson).toEither
+        .map(PageResponse(_, response.headers))
+        .left
+        .map { e =>
+          // HEL-311: keep the curated category prefix, drop the raw
+          // parser-exception tail; log the cause.
+          log.error("Failed to parse JSON response from REST source", e)
+          "Failed to parse JSON response"
+        }
+    )
+    hold match {
+      case None =>
+        // HEL-1012 D11: an opt-in body is counted (no String, no AST) BEFORE it is decoded and parsed.
+        if (limit > defaultLimit && JsonValueScan.count(entity.data, SourceReadLimits.MaxJsonValues) > SourceReadLimits.MaxJsonValues)
+          Future.successful(PageOutcome.Completed(Left(SourceReadLimits.TooManyValuesMessage)))
+        else Future.successful(parse())
+      case Some(h) =>
+        val counts   = JsonValueScan.scan(entity.data, Long.MaxValue / 4)
+        val estimate = SourceReadLimits.estimateParseBytes(counts.values, counts.keys, entity.data.length.toLong)
+        if (estimate > h.budgetBytes)
+          Future.successful(PageOutcome.Completed(Left(SourceReadLimits.tooDenseMessage(counts.values, entity.data.length.toLong))))
+        else
+          h.toParse(estimate, bodyTimeout).map { granted =>
+            if (!granted) PageOutcome.Completed(Left(if (bodyTimeout().isEmpty) BudgetPassed else LargeReadGate.BusyMessage))
+            else {
+              val outcome = parse()
+              outcome match { case PageOutcome.Completed(Right(_)) => h.parsed(); case _ => () }
+              outcome
+            }
+          }
     }
+  }
 
   private[connectors] def issueTest(request: HttpRequest, limit: Long = defaultLimit): Future[Either[String, Unit]] =
     guardedPoolSettings(request) match {

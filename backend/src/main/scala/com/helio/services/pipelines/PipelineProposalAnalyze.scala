@@ -324,7 +324,7 @@ private[pipelines] final class PipelineProposalAnalyze(
                         }
                       case (None, Some(url)) =>
                         val ephemeral = RestEphemeral.build(ProposalRestApiConfig.toRestApiConfigPayload(payload))
-                        c.inferSchemaEphemeral(ephemeral).map {
+                        c.inferSchemaEphemeral(ephemeral, Some(user.id)).map {
                           case Left(err)     => Left(ServiceError.BadGateway(err))
                           case Right(schema) => Right((name, toSchemaFields(schema)))
                         }

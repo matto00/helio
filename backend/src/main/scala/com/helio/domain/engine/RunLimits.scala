@@ -16,7 +16,7 @@ object RunLimits {
 
   /** Owner ruling 3: cells (rows x columns, plus the length-priced text they hold, see `CellWeight`) held across every frame the walk
    *  retains plus the frame a node just produced. Sized by `RunPathHeapSpec` so the worst measured run stays at or under 25% of the
-   *  768 MB production heap (192 MB); the measurement is recorded in this change's design.md (D6). */
+   *  768 MB production heap (192 MB; the heap is 1,536 MB since HEL-1961 raised the container to 2 GiB, and this budget, per run, is unchanged); the measurement is recorded in this change's design.md (D6). */
   val MaxLiveCells: Long = 2600000L
 
   /** Cells one row costs beyond its own values, for pricing a frame (and its JSON copy) in `postWalkCells`: the row map and the JSON object

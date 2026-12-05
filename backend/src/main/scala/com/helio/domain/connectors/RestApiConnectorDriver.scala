@@ -1,7 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimits}
-import com.helio.domain.model.{Connector, ConnectorId, DataSourceKind, EphemeralRestConfig, InferredSchema, RestApiConfig}
+import com.helio.domain.model.{Connector, EphemeralRestConfig, InferredSchema, RestApiConfig, UserId}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.services.sources.ContentSourceSupport
@@ -14,6 +14,7 @@ import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future}
 import java.net.InetAddress
 import scala.util.Try
+import scala.util.control.NonFatal
 
 /** Dependency-free companion object — see design.md Decision 1. `RestApiConnectorDriver` (the class)
  *  requires an `ActorSystem` to construct, so its `ConnectorMetadata` value lives here instead,
@@ -54,7 +55,9 @@ class RestApiConnectorDriver(
     // HEL-597: the retry/throttle clock, sleep and jitter; tests inject a fake one, production uses the real clock.
     retryTiming: Option[RestRetryTiming] = None,
     // HEL-1012 D5: the per-instance large-read permit pool; a test injects one with a short wait or a recording wrapper.
-    largeReadGate: LargeReadGate = LargeReadGate.shared
+    largeReadGate: LargeReadGate = LargeReadGate.shared,
+    // HEL-1961: the per-instance slots and body/parse pools of default-limit reads; a test injects its own.
+    defaultReadPools: DefaultReadPools = DefaultReadPools.shared
 )(implicit system: ActorSystem[_])
     extends ConnectorDriver[RestApiConfig] {
 
@@ -67,70 +70,31 @@ class RestApiConnectorDriver(
   private val timing = retryTiming.getOrElse(RestRetryTiming.live(system))
 
   /** HEL-597 D3: the engine read's issuer, retrying a rate-limited response and pacing requests per `config.rateLimit`. */
-  private def retrier(config: RestApiConfig, limit: Long): RestRetrier =
-    new RestRetrier(issuer.issueOutcome(limit), timing, config.rateLimit)
+  private def retrier(config: RestApiConfig, limit: Long, reads: ReadReservations): RestRetrier =
+    new RestRetrier(issuer.issueOutcome(limit, reads), timing, config.rateLimit)
 
   /** HEL-1012 D5/D6: runs one whole read of `config` under its effective 2xx body limit and, for an opt-in limit, under one large-read
    *  permit that is held until the bounded result the read returns exists. A stored limit out of range fails the read. */
-  private def limited[A](config: RestApiConfig)(read: Long => Future[Either[String, A]]): Future[Either[String, A]] =
-    limitOf(config).fold(err => Future.successful(Left(err)), limit => largeReadGate.withPermit(limit, issuer.defaultLimit)(read(limit)))
+  private def limited[A](config: RestApiConfig)(read: (Long, ReadReservations) => Future[Either[String, A]]): Future[Either[String, A]] =
+    limitOf(config).fold(err => Future.successful(Left(err)), limit => largeReadGate.withPermit(limit, issuer.defaultLimit)(withReads(limit)(read(limit, _))))
+
+  /** HEL-1961 D4b: a default-limit read gets one [[ReadReservations]] for its whole outermost scope, closed when the read's future completes;
+   *  an opt-in read reserves nothing here (it holds the large-read permit instead). */
+  private def withReads[A](limit: Long)(read: ReadReservations => Future[Either[String, A]]): Future[Either[String, A]] = {
+    val reads = if (limit > issuer.defaultLimit) ReadReservations.Off else ReadReservations(defaultReadPools)
+    (try read(reads) catch { case NonFatal(e) => Future.failed(e) }).transform { r => reads.finish(); r }
+  }
 
   private def limitOf(config: RestApiConfig): Either[String, Long] = SourceReadLimits.bodyLimit(config, issuer.defaultLimit)
 
-  /** Resolves `config.connectorId` per `resolveContext` (design.md Decision 11): `Owned`
-   *  scopes to the caller (`findByIdOwned`), `Internal` bypasses ownership
-   *  (`findByIdInternal`) — used only by the pipeline-execution path. A missing
-   *  `connectorRepoOpt` (test fixtures that never wire one) or an unresolved id both
-   *  produce the same curated `Left`, never a raw exception (task 2.3). */
+  private val resolver = new RestConnectorResolver(connectorRepoOpt, credentialRepoOpt)
   private def resolveConnector(connectorId: String, resolveContext: ConnectorResolveContext): Future[Either[String, Connector]] =
-    connectorRepoOpt match {
-      case None => Future.successful(Left("Connector not found"))
-      case Some(repo) =>
-        val found = resolveContext match {
-          case ConnectorResolveContext.Owned(user) => repo.findByIdOwned(ConnectorId(connectorId), user)
-          case ConnectorResolveContext.Internal     => repo.findByIdInternal(ConnectorId(connectorId))
-        }
-        found.map {
-          // HEL-845 design.md Decision 2b: rejected here, before any URI composition or
-          // credential decryption downstream in buildResolvedRequest -- the only guard reachable
-          // for a mismatched row that already exists (create-time checks in SourceService cannot
-          // reach a row created before this change, or via a caller that bypasses it). Curated:
-          // names neither the Connector's id, baseUrl, nor credential material.
-          case Some(c) if c.kind != DataSourceKind.RestApi =>
-            Left(s"Connector ${c.name} is a '${c.kind}' Connector; a REST source requires a '${DataSourceKind.RestApi}' Connector")
-          // HEL-955 design.md D4: the authoritative pending guard -- beside the existing kind
-          // guard, before URI composition and before any `decryptForUse` call, on BOTH the
-          // Owned and Internal branches (this method is the single funnel for both). Curated:
-          // names neither the completion token nor any credential material.
-          case Some(c) if c.isPending =>
-            Left(s"Connector ${c.name} is pending completion; a human must supply its credential before it can be used")
-          case Some(c) => Right(c)
-          // HEL-311: curated, never leaks the raw id or an internal message (task 2.3).
-          case None    => Left("Connector not found")
-        }
-    }
+    resolver.resolveConnector(connectorId, resolveContext)
+  private def credentialFor(connector: Connector): Future[Either[String, String]] = resolver.credentialFor(connector)
 
   /** Joins `baseUrl` and `endpoint` without naive string concatenation (see [[RestRequestComposer.joinUrl]]); public here
    *  because `RestSourceConnectorMigration` round-trips its URL split through this same join. */
   def joinUrl(baseUrl: String, endpoint: String): String = RestRequestComposer.joinUrl(baseUrl, endpoint)
-
-  /** The decrypted credential value for `connector` (`Left` when absent). Shared by [[buildResolvedRequest]] and the
-   *  HEL-1638 dry run's owned-connector path. */
-  private def credentialFor(connector: Connector): Future[Either[String, String]] =
-    (credentialRepoOpt, connector.credentialId) match {
-      case (_, None) =>
-        // HEL-955: unreachable in practice -- resolveConnector above already rejects a
-        // pending Connector -- but kept as a defensive, curated fail-closed branch rather
-        // than a `.get` that could throw, so a future refactor of resolveConnector cannot
-        // silently reopen a decrypt-of-nothing path.
-        Future.successful(Left("Connector credential not found"): Either[String, String])
-      case (None, Some(_)) => Future.successful(Right(""): Either[String, String])
-      case (Some(credRepo), Some(credentialId)) =>
-        credRepo.decryptForUse(credentialId, connector.ownerId).map {
-          case Some(plaintext) => Right(plaintext)
-          case None            => Left("Connector credential not found")
-        }
-    }
 
   /** Builds the full request for a Connector-resolved `RestApiConfig`: resolves `connectorId`
    *  → `Connector`, decrypts its credential, composes `baseUrl` + `endpoint` via `joinUrl` +
@@ -145,10 +109,11 @@ class RestApiConnectorDriver(
    *  `TemplateInterpolator` (design.md Decision 4) — it is used only by
    *  `buildAuthHeaders`/`injectAuthQueryParam`, so it is structurally unreachable by name from
    *  a template, regardless of what a `parameters` key is named. */
-  private def buildResolvedRequest(config: RestApiConfig, resolveContext: ConnectorResolveContext): Future[Either[String, HttpRequest]] =
+  private def buildResolvedRequest(config: RestApiConfig, resolveContext: ConnectorResolveContext, reads: ReadReservations): Future[Either[String, HttpRequest]] =
     resolveConnector(config.connectorId, resolveContext).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(connector) =>
+        reads.principal = connector.ownerId.value // HEL-1961 D4a: the tenant who configured the upstream owns the slots
         credentialFor(connector).map {
           case Left(err)              => Left(err)
           case Right(credentialValue) => RestRequestComposer.composeRequest(config, connector, credentialValue)
@@ -159,20 +124,20 @@ class RestApiConnectorDriver(
   /** The raw body of ONE request, whether or not `config.pagination` is set (only the run path pages, see
    *  the run-path `fetch` overload taking `maxRows`). */
   def fetch(config: RestApiConfig, resolveContext: ConnectorResolveContext): Future[Either[String, JsValue]] =
-    fetchOverride.fold(fetchFirstPage(config, resolveContext, issuer.defaultLimit).map(_.map(_.json)))(fn => fn(config))
+    fetchOverride.fold(withReads(issuer.defaultLimit)(reads => fetchFirstPage(config, resolveContext, issuer.defaultLimit, reads).map(_.map(_.json))))(fn => fn(config))
 
   /** HEL-1012 D5: [[fetch]] plus the caller's own extraction of what it keeps (a head of rows), both inside the one large-read permit, so the
    *  full body and parsed document are released only once the bounded result exists. `SourceService.previewRest` reads through this. */
   def fetchExtract[A](config: RestApiConfig, resolveContext: ConnectorResolveContext)(extract: JsValue => Either[String, A]): Future[Either[String, A]] =
-    limited(config) { limit =>
-      fetchOverride.fold(fetchFirstPage(config, resolveContext, limit).map(_.map(_.json)))(fn => fn(config)).map(_.flatMap(extract))
+    limited(config) { (limit, reads) =>
+      fetchOverride.fold(fetchFirstPage(config, resolveContext, limit, reads).map(_.map(_.json)))(fn => fn(config)).map(_.flatMap(extract))
     }
 
   /** HEL-1013 D8: the first (only) request of a source, body and headers, for every non-paging caller. */
-  private def fetchFirstPage(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long): Future[Either[String, PageResponse]] =
-    buildResolvedRequest(config, resolveContext).flatMap {
+  private def fetchFirstPage(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long, reads: ReadReservations): Future[Either[String, PageResponse]] =
+    buildResolvedRequest(config, resolveContext, reads).flatMap {
       case Left(err)      => Future.successful(Left(err))
-      case Right(request) => issuer.issuePage(request, limit = limit)
+      case Right(request) => issuer.issuePage(request, limit = limit, reads = reads)
     }
 
   /** HEL-826 design.md Decision 1 — `rootSelector = None` is byte-identical to pre-change
@@ -207,7 +172,7 @@ class RestApiConnectorDriver(
       @annotation.unused overrideIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
     limitOf(config).fold(err => Future.successful(Left(err)), limit =>
-      buildResolvedRequest(config, resolveContext).flatMap {
+      buildResolvedRequest(config, resolveContext, ReadReservations.Off).flatMap {
         case Left(err)       => Future.successful(Left(err))
         case Right(request)  => issuer.issueTest(request, limit)
       })
@@ -227,10 +192,10 @@ class RestApiConnectorDriver(
       @annotation.unused overrideResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       @annotation.unused overrideIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
-    limited(config)(limit => firstPageForInference(config, resolveContext, limit).map(_.flatMap(inferFromPage(config, _))))
+    limited(config)((limit, reads) => firstPageForInference(config, resolveContext, limit, reads).map(_.flatMap(inferFromPage(config, _))))
 
-  private def firstPageForInference(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long): Future[Either[String, PageResponse]] =
-    fetchOverride.fold(fetchFirstPage(config, resolveContext, limit))(fn => fn(config).map(_.map(PageResponse(_, Nil))))
+  private def firstPageForInference(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long, reads: ReadReservations): Future[Either[String, PageResponse]] =
+    fetchOverride.fold(fetchFirstPage(config, resolveContext, limit, reads))(fn => fn(config).map(_.map(PageResponse(_, Nil))))
 
   /** Page one's rows to a schema. A configured source's page one is not its size, so `observedRowCount` is withheld (HEL-1013 D8) and the paging
    *  notice is only ever raised for an unconfigured response. */
@@ -249,13 +214,14 @@ class RestApiConnectorDriver(
    *  here as it does in [[fetch]]. */
   def inferSchemaForConnector(config: RestApiConfig, connector: Connector, credentialValue: String)(implicit
       ec: ExecutionContext
-  ): Future[Either[String, InferredSchema]] = limited(config) { limit =>
+  ): Future[Either[String, InferredSchema]] = limited(config) { (limit, reads) =>
+    reads.principal = connector.ownerId.value
     val page: Future[Either[String, PageResponse]] = fetchOverride match {
       case Some(fn) => fn(config).map(_.map(PageResponse(_, Nil)))
       case None =>
         RestRequestComposer.composeRequest(config, connector, credentialValue) match {
           case Left(err)      => Future.successful(Left(err))
-          case Right(request) => issuer.issuePage(request, limit = limit)
+          case Right(request) => issuer.issuePage(request, limit = limit, reads = reads)
         }
     }
     page.map(_.flatMap(inferFromPage(config, _)))
@@ -285,23 +251,23 @@ class RestApiConnectorDriver(
       @annotation.unused overrideResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       @annotation.unused overrideIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
-    limited(config) { limit =>
+    limited(config) { (limit, reads) =>
       config.pagination match {
         // HEL-1013 D8: `fetchOverride` has no notion of a page, so a wired override keeps today's single call.
-        case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext, limit)
+        case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext, limit, reads)
         case _ =>
-          fetchWithRetry(config, resolveContext, limit).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).map { all =>
+          fetchWithRetry(config, resolveContext, limit, reads).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).map { all =>
             FetchOutcome(all.take(maxRows), truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong), pagingCheck = Some(PagingCheck.Clean))
           })
       }
     }
 
   /** The unpaged ENGINE read (HEL-597 D2): [[fetch]]'s request, retried and throttled; `fetchOverride` replaces it as there. */
-  private def fetchWithRetry(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long): Future[Either[String, JsValue]] =
+  private def fetchWithRetry(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long, reads: ReadReservations): Future[Either[String, JsValue]] =
     fetchOverride.fold(
-      buildResolvedRequest(config, resolveContext).flatMap {
+      buildResolvedRequest(config, resolveContext, reads).flatMap {
         case Left(err)      => Future.successful(Left(err))
-        case Right(request) => retrier(config, limit).issue(request, _ => Right(()), () => Some(30.seconds), () => None).map(_.map(_.json))
+        case Right(request) => retrier(config, limit, reads).issue(request, _ => Right(()), () => Some(30.seconds), () => None).map(_.map(_.json))
       }
     )(fn => fn(config))
 
@@ -312,11 +278,13 @@ class RestApiConnectorDriver(
       pagination: RestPagination,
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
-      limit: Long
+      limit: Long,
+      reads: ReadReservations
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
     resolveConnector(config.connectorId, resolveContext).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(connector) =>
+        reads.principal = connector.ownerId.value
         credentialFor(connector).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(credentialValue) =>
@@ -326,11 +294,12 @@ class RestApiConnectorDriver(
                 val authShape = ConnectorAuthShape.parse(connector.config)
                 new RestPagedFetch(
                   system,
-                  retrier(config, limit).issue,
+                  retrier(config, limit, reads).issue,
                   json => toRowsEither(json, config.rootSelector),
                   uri => RestRequestComposer.injectAuthQueryParam(uri, authShape, credentialValue),
                   pagingTotalTimeout,
-                  nowMillis = timing.nowMillis
+                  nowMillis = timing.nowMillis,
+                  reads = reads
                 ).fetch(request, pagination, maxRows).map(_.map { paged =>
                   if (paged.truncated) FetchOutcome(paged.rows, truncated = true, availableRowCount = None, pagesFetched = Some(paged.pages), pagingCheck = Some(paged.check))
                   else FetchOutcome(paged.rows, truncated = false, availableRowCount = Some(paged.rows.size.toLong), pagingCheck = Some(paged.check))
@@ -345,7 +314,7 @@ class RestApiConnectorDriver(
    *  Connector-resolving and ephemeral paths uniformly, rather than needing a second override
    *  hook. Never persisted/decoded; `connectorId` here is a fixed sentinel-shaped placeholder
    *  with no meaning beyond "this call came from the ephemeral path in a test fixture". */
-  def fetchEphemeral(config: EphemeralRestConfig): Future[Either[String, JsValue]] =
+  def fetchEphemeral(config: EphemeralRestConfig, caller: Option[UserId] = None): Future[Either[String, JsValue]] =
     fetchOverride match {
       case Some(fn) =>
         RestApiConfig.rejectBodyOnSafeMethod(config.method, config.body) match {
@@ -365,7 +334,8 @@ class RestApiConnectorDriver(
       case None =>
         RestRequestComposer.buildEphemeralRequest(config) match {
           case Left(err)      => Future.successful(Left(err))
-          case Right(request) => issuer.issueAndParse(request)
+          case Right(request) =>
+            withReads(issuer.defaultLimit) { reads => caller.foreach(u => reads.principal = u.value); issuer.issueAndParse(request, reads = reads) }
         }
     }
 
@@ -375,21 +345,25 @@ class RestApiConnectorDriver(
       case Right(request) => issuer.issueTest(request, config.maxResponseBytes.getOrElse(issuer.defaultLimit))
     }
 
-  def inferSchemaEphemeral(config: EphemeralRestConfig): Future[Either[String, InferredSchema]] = {
+  /** `caller` is the principal whose slots a default-limit read takes (HEL-1961 D4a): the user who asked for the bare-URL infer. */
+  def inferSchemaEphemeral(config: EphemeralRestConfig, caller: Option[UserId] = None): Future[Either[String, InferredSchema]] = {
     val limit = config.maxResponseBytes.getOrElse(issuer.defaultLimit)
-    largeReadGate.withPermit(limit, issuer.defaultLimit)(fetchEphemeralPage(config, limit).map(_.flatMap(page =>
-      toRowsEither(page.json, config.rootSelector)
-        .map(rows => SchemaInferenceEngine.inferSchemaFromRows(rows).copy(looksPaged = RestPagination.looksPaged(page.headers, page.json))))))
+    largeReadGate.withPermit(limit, issuer.defaultLimit)(withReads(limit) { reads =>
+      caller.foreach(u => reads.principal = u.value)
+      fetchEphemeralPage(config, limit, reads).map(_.flatMap(page =>
+        toRowsEither(page.json, config.rootSelector)
+          .map(rows => SchemaInferenceEngine.inferSchemaFromRows(rows).copy(looksPaged = RestPagination.looksPaged(page.headers, page.json)))))
+    })
   }
 
   /** [[fetchEphemeral]] with the response headers (the paging notice reads a `Link` header). */
-  private def fetchEphemeralPage(config: EphemeralRestConfig, limit: Long): Future[Either[String, PageResponse]] =
+  private def fetchEphemeralPage(config: EphemeralRestConfig, limit: Long, reads: ReadReservations): Future[Either[String, PageResponse]] =
     fetchOverride match {
-      case Some(_) => fetchEphemeral(config).map(_.map(PageResponse(_, Nil)))
+      case Some(_) => fetchEphemeral(config, None).map(_.map(PageResponse(_, Nil)))
       case None =>
         RestRequestComposer.buildEphemeralRequest(config) match {
           case Left(err)      => Future.successful(Left(err))
-          case Right(request) => issuer.issuePage(request, limit = limit)
+          case Right(request) => issuer.issuePage(request, limit = limit, reads = reads)
         }
     }
 }
