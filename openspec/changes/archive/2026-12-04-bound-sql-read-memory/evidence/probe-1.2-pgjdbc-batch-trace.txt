@@ -1,0 +1,18 @@
+Task 1.2 driver batch-size trace, pgjdbc 42.7.13, lane DB helio_hel1963, java.util.logging org.postgresql=FINEST.
+Query: select g, repeat('x', 100) from generate_series(1,1300) g order by g ; setFetchSize(500); autocommit off; maxResultBuffer=33554432.
+Full log is in the main checkout's .concertino/scratch/HEL-1963/probe12/trace-out.txt (153 KB); the relevant lines:
+
+ADAPTIVE_FETCH_DEFAULT=false
+FINEST:  FE=> Execute(portal=C_1,limit=500)
+FINEST:  FE=> Execute(portal=C_1,limit=500)
+FINEST:  FE=> Execute(portal=C_1,limit=500)
+ROWS=1300
+
+Three Executes, each limit=500 (500 + 500 + 300 rows); adaptiveFetch is off by default and is not set by the driver code.
+
+Chosen detection key (design D5): a PSQLException with SQLSTATE 08S01 whose message contains "maxResultBuffer" (pgjdbc text
+"Result set exceeded maxResultBuffer limit. Received: N; Current limit: 33554432"). A server-terminated connection
+(pg_terminate_backend from a second session) is SQLSTATE 57P01 "FATAL: terminating connection due to administrator command"; an
+pair (08S01 + "maxResultBuffer") is what the refusal carries; a bare 08S01 (also a generic communication-failure code) is not
+enough. A raw socket drop was not separately probed; the red spec drops a connection with pg_terminate_backend and pins the result.
+The message goes through pgjdbc's GT.tr, so the spec pins the JVM locale to English.

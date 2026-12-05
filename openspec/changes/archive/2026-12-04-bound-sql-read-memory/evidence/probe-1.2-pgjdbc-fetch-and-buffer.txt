@@ -1,0 +1,15 @@
+fetch500: ADMITTED rows=1300 connClosed=false 0.02s adaptiveFetch=false
+R6: ADMITTED rows=5000 connClosed=false 0.08s adaptiveFetch=false
+R7: ADMITTED rows=6000 connClosed=false 0.08s adaptiveFetch=false
+W6 exception:
+   cause[0] org.postgresql.util.PSQLException sqlstate=08S01 msg=Result set exceeded maxResultBuffer limit. Received:  33619219; Current limit: 33554432
+W6: REFUSED/FAILED rows=0 connClosed=true 0.05s adaptiveFetch=n/a
+W6-499rows: ADMITTED rows=400 connClosed=false 0.04s adaptiveFetch=false
+batch64KiB-avg: ADMITTED rows=600 connClosed=false 0.05s adaptiveFetch=false
+W3-100MiB exception:
+   cause[0] org.postgresql.util.PSQLException sqlstate=08S01 msg=Result set exceeded maxResultBuffer limit. Received:  104857601; Current limit: 33554432
+W3-100MiB: REFUSED/FAILED rows=0 connClosed=true 0.07s adaptiveFetch=n/a
+W3 heap after (post-GC) minus before: 0.0 MB
+dropped connection exception:
+   cause[0] org.postgresql.util.PSQLException sqlstate=57P01 msg=FATAL: terminating connection due to administrator command
+dropped: victim closed=true

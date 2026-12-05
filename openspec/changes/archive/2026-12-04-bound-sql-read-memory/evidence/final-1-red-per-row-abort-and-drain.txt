@@ -1,0 +1,31 @@
+FINAL-GATE ROUND 1 (CR1 + CR2): spec run on the committed production code (no production change yet).
+
+[info] - should stop at the first row whose estimate passes the budget, pull no further row, and abort before it closes the result
+[info] - should admit a read whose estimate plus reserve equals the budget exactly and refuse one row more
+[info] - should charge the reserve of the dialect: the mysql reserve is one row, not a fetch batch
+[info] - should set the fixed PostgreSQL fetch size and the whole-read query timeout
+[info] - should stream mysql row by row with Integer.MIN_VALUE
+[info] - should carry maxResultBuffer on PostgreSQL and a maxAllowedPacket below 16 MiB - 1 on mysql
+[info] - should map the pgjdbc maxResultBuffer refusal (08S01 naming maxResultBuffer) to the PostgreSQL fetch message and abort first
+[info] - should NOT map a plain 08S01 communication failure to a limit message
+[info] - should map the real Connector/J packet-too-big exceptions to the mysql fetch message, abort first, and never drain
+[info] - should stop a steady slow stream promptly through the per-row check even when the driver keeps handing over buffered rows
+[info] - should end a later fetch that stalls past the deadline through the scheduled abort alone
+[info] - should report a deadline as SqlReadDeadlineException, never SqlReadLimitException, whatever the aborted driver throws
+[info] - should report a deadline, not a success, when the timer fires during the call that ends the result (the finish loses the compare-and-set)
+[info] - should abort from the reader thread, before the result is closed, when only the per-row check can reach the deadline
+[info] - should keep the deadline armed while an ordinary failure's cleanup drains the result, so a drain cannot outlast the deadline *** FAILED ***
+[info] - should never both succeed and abort when the read finishes right at the deadline
+[info] Tests: succeeded 15, failed 1, canceled 0, ignored 0, pending 0
+
+=== CR1 mutation: SqlRowReader catch block, a deadline exit never aborts on the reader thread ===
+-          if (mapped ne t) abort()
+-          else if (t.isInstanceOf[SqlReadLimitException] || t.isInstanceOf[SqlReadDeadlineException]) abort()
++          if (mapped.isInstanceOf[SqlReadLimitException]) abort()
+[info] - should abort from the reader thread, before the result is closed, when only the per-row check can reach the deadline *** FAILED ***
+[info] - should keep the deadline armed while an ordinary failure's cleanup drains the result, so a drain cannot outlast the deadline *** FAILED ***
+[info] Tests: succeeded 26, failed 2, canceled 0, ignored 0, pending 0
+
+=== CR2 real Connector/J probe (MariaDB 13.0.2, drain after a non-limit failure; probe13/DrainProbe.java) ===
+close-without-abort: failed after 2 rows (SQLDataException 22003); cleanup took 7994 ms
+abort-then-close: failed after 2 rows (SQLDataException 22003); cleanup took 0 ms

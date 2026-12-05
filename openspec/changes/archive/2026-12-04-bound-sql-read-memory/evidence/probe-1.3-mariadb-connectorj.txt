@@ -1,0 +1,30 @@
+driver 8.3
+server 13.0.2-MariaDB max_allowed_packet=67108864 client maxAllowedPacket=8388608
+b-7MiB-value: COMPLETED rows=1 readMs=32 cleanupMs=9 totalMs=41 heapPeakGrowthMB=8.2 heapAfterMB=8.2
+a-20MiB-value exception:
+   cause[0] com.mysql.cj.jdbc.exceptions.PacketTooBigException sqlstate=S1000 msg=Packet for query is too large (16,777,215 > 8,388,608). You can change this value on the server by setting the 'max_allowed_packet' variable.
+a-20MiB-value: FAILED PacketTooBigException rows=0 readMs=57 cleanupMs=0 totalMs=57 heapPeakGrowthMB=0.0 heapAfterMB=0.0
+c-early-stop-100-of-25000x4KiB: EARLY STOP at row 100 rows=100 readMs=7 cleanupMs=1 totalMs=8 heapPeakGrowthMB=0.0 heapAfterMB=-0.0
+c-full-25000x4KiB-reference: COMPLETED rows=25000 readMs=265 cleanupMs=0 totalMs=265 heapPeakGrowthMB=0.0 heapAfterMB=0.0
+d2a-stall-row101-per-row-only(15s stall): PER-ROW DEADLINE at row 1 rows=1 readMs=15009 cleanupMs=0 totalMs=15009 heapPeakGrowthMB=0.0 heapAfterMB=-0.0
+d2a-stall-row101-with-timer-abort exception:
+   cause[0] com.mysql.cj.jdbc.exceptions.CommunicationsException sqlstate=08S01 msg=Communications link failure
+
+The last packet successfully received from the server was 2,000 milliseconds ago. The last packet sent successfully to the server w
+   cause[1] com.mysql.cj.exceptions.CJCommunicationsException sqlstate=- msg=Communications link failure
+
+The last packet successfully received from the server was 2,000 milliseconds ago. The last packet sent successfully to the server w
+   cause[2] java.net.SocketException sqlstate=- msg=Socket closed
+d2a-stall-row101-with-timer-abort: FAILED CommunicationsException rows=0 readMs=2007 cleanupMs=0 totalMs=2007 heapPeakGrowthMB=0.0 heapAfterMB=-0.0
+d2a-midstream-row101-per-row-only: PER-ROW DEADLINE at row 100 rows=100 readMs=15007 cleanupMs=0 totalMs=15008 heapPeakGrowthMB=0.0 heapAfterMB=-0.0
+d2a-midstream-row101-with-timer-abort exception:
+   cause[0] java.sql.SQLException sqlstate=S1000 msg=Error retrieving record: Unexpected Exception: java.net.SocketException message given: Socket closed
+
+Nested Stack Trace:
+
+
+** BEGIN NESTED EXCEPTION ** 
+
+java.
+   cause[1] java.net.SocketException sqlstate=- msg=Socket closed
+d2a-midstream-row101-with-timer-abort: FAILED SQLException rows=99 readMs=2001 cleanupMs=0 totalMs=2001 heapPeakGrowthMB=0.0 heapAfterMB=-0.0

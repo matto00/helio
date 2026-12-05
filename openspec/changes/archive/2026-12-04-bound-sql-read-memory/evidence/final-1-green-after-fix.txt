@@ -1,0 +1,10 @@
+FINAL-GATE ROUND 1: after the fix (finally closes rs/stmt first, then CAS RUNNING->FINISHED, then cancels the timer).
+First shard run: 949 passed, 1 failed (RestApiConnectorDriverPendingGuardSpec, a 10 s Future timeout in a REST spec; passes alone 3/3 and in the next full shard run; unrelated to SQL code).
+[info] Tests: succeeded 949, failed 1, canceled 2, ignored 0, pending 0
+RestApiConnectorDriverPendingGuardSpec alone: [info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+Second full shard run (connectors.* + engine SQL/SourceReadLimits specs):
+[info] Suites: completed 54, aborted 0
+[info] Tests: succeeded 950, failed 0, canceled 2, ignored 0, pending 0
+New specs now green (SqlRowReaderSpec):
+[info] - should abort from the reader thread, before the result is closed, when only the per-row check can reach the deadline
+[info] - should keep the deadline armed while an ordinary failure's cleanup drains the result, so a drain cannot outlast the deadline

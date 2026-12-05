@@ -1,6 +1,6 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.engine.SchemaInferenceEngine
+import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimitException, SourceReadLimits}
 import com.helio.domain.model.{InferredSchema, SqlSource, SqlSourceConfig}
 import com.helio.services.sources.{ContentSourceSupport, EgressCheck}
 import org.slf4j.LoggerFactory
@@ -87,7 +87,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
    *  pgjdbc to connect on the calling thread: a non-zero value moves the connect onto a driver
    *  thread where the [[EgressConnectGuard]] thread-local is unset and the production denylist
    *  would apply instead of an injected one. */
-  private[connectors] def connectionProperties(config: SqlSourceConfig): Properties = {
+  private[connectors] def connectionProperties(config: SqlSourceConfig, caps: SqlReadCaps = SqlReadCaps.default): Properties = {
     val props = new Properties()
     props.setProperty("user", config.user)
     props.setProperty("password", config.password)
@@ -95,8 +95,12 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       case "postgresql" =>
         props.setProperty("socketFactory", classOf[PgEgressSocketFactory].getName)
         props.setProperty("loginTimeout", "0")
+        // Bytes one fetch batch may hold (per batch, design D2). pgjdbc refuses before it allocates the oversized row.
+        props.setProperty("maxResultBuffer", caps.fetchBufferBytes.toString)
       case _ =>
         props.setProperty("socketFactory", classOf[MysqlEgressSocketFactory].getName)
+        // The largest packet the client accepts, below 16 MiB - 1 so every oversized row is refused packet by packet (design D3).
+        props.setProperty("maxAllowedPacket", caps.maxRowBytes.toString)
     }
     props
   }
@@ -141,14 +145,15 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       config: SqlSourceConfig,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-      connectIsBlocked: Option[InetAddress => Boolean] = None
+      connectIsBlocked: Option[InetAddress => Boolean] = None,
+      caps: SqlReadCaps = SqlReadCaps.default
   ): Connection = {
     validateConfigShape(config).left.foreach(msg => throw SqlConfigRefusedException(msg))
     checkConfigEgress(config, resolveHost, isBlocked, failOnUnresolvable = true) match {
       case Left(msg) => throw SqlEgressRefusedException(msg)
       case Right(()) =>
         val predicate = connectIsBlocked.getOrElse((addr: InetAddress) => isBlocked(config.host, addr))
-        try EgressConnectGuard.withPredicate(predicate)(DriverManager.getConnection(buildJdbcUrl(config), connectionProperties(config)))
+        try EgressConnectGuard.withPredicate(predicate)(DriverManager.getConnection(buildJdbcUrl(config), connectionProperties(config, caps)))
         catch {
           case e: Exception =>
             refusalInCauseChain(e).foreach(r => throw r)
@@ -162,77 +167,57 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
 
   /** Executes the query and returns rows as a sequence of column-name → JsValue maps.
    *  Uses `scala.concurrent.blocking` to avoid starving the Pekko dispatcher.
-   *  Query timeout is set to 30 seconds; row count is capped at `maxRows`. */
+   *  The whole read (every fetch batch, not only the execute) runs under one deadline of `SourceReadLimits.SqlReadTimeoutSeconds`, and its
+   *  heap under the limits of [[SqlReadCaps]]; row count is capped at `maxRows`. */
   def execute(
       config: SqlSourceConfig,
       maxRows: Int,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      caps: SqlReadCaps = SqlReadCaps.default
   )(implicit ec: ExecutionContext)
       : Future[Either[String, Seq[Map[String, JsValue]]]] =
-    runGuarded(config, maxRows) { body =>
-      val conn = connect(config, resolveHost, isBlocked)
+    executeRaw(config, maxRows, resolveHost, isBlocked, caps).map(_.left.map(failureMessage))
+
+  /** [[execute]] with the failure kept as the `Throwable`, so [[fetchPooled]] can tell a limit refusal from any other failure (design D5). */
+  private def executeRaw(
+      config: SqlSourceConfig,
+      maxRows: Int,
+      resolveHost: String => Try[Array[InetAddress]],
+      isBlocked: (String, InetAddress) => Boolean,
+      caps: SqlReadCaps
+  )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
+    runGuarded(config, maxRows, caps) { body =>
+      val conn = connect(config, resolveHost, isBlocked, caps = caps)
       try body(conn)
       finally {
         SqlReadOnlyTxn.end(conn)
-        conn.close()
+        Try(conn.close())
       }
     }
 
   /** The one query path of the unpooled and pooled reads: only how a connection is acquired and released (`withConn`)
    *  differs. HEL-547 D6: re-checks the stored query (preview, refresh, inferSchema, fetch, pipeline runs all come here), in
    *  the default mode before connecting and in the session's actual mode after, before it is prepared. */
-  private def runGuarded(config: SqlSourceConfig, maxRows: Int)(
+  private def runGuarded(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps)(
       withConn: (Connection => Seq[Map[String, JsValue]]) => Seq[Map[String, JsValue]]
-  )(implicit ec: ExecutionContext): Future[Either[String, Seq[Map[String, JsValue]]]] =
+  )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
     Future {
       blocking {
         Try {
           ReadOnlySqlGuard.check(config.query, config.dialect).left.foreach(msg => throw SqlQueryRefusedException(msg))
-          withConn(conn => queryRows(conn, config, maxRows))
-        }.toEither.left.map(failureMessage)
+          withConn(conn => queryRows(conn, config, maxRows, caps))
+        }.toEither
       }
     }
 
-  private def queryRows(conn: Connection, config: SqlSourceConfig, maxRows: Int): Seq[Map[String, JsValue]] = {
+  private def queryRows(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps): Seq[Map[String, JsValue]] = {
     SqlDriverSendCheck
       .check(conn, config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))
       .left.foreach(msg => throw SqlQueryRefusedException(msg))
     // Defence in depth: the database itself refuses a write (e.g. a side-effecting function) in this transaction.
     SqlReadOnlyTxn.begin(conn, config.dialect)
-    val stmt = conn.prepareStatement(config.query)
-    try {
-      stmt.setQueryTimeout(30)
-      stmt.setMaxRows(maxRows)
-      val rs = stmt.executeQuery()
-      try {
-        val meta     = rs.getMetaData
-        val colCount = meta.getColumnCount
-        val rows     = mutable.ArrayBuffer.empty[Map[String, JsValue]]
-        while (rs.next()) {
-          val row = (1 to colCount).map { i =>
-            val colName = meta.getColumnLabel(i)
-            val jsVal: JsValue = meta.getColumnType(i) match {
-              case Types.INTEGER | Types.BIGINT | Types.SMALLINT | Types.TINYINT =>
-                val v = rs.getLong(i)
-                if (rs.wasNull()) JsNull else JsNumber(v)
-              case Types.FLOAT | Types.DOUBLE | Types.REAL | Types.DECIMAL | Types.NUMERIC =>
-                val v = rs.getDouble(i)
-                if (rs.wasNull()) JsNull else JsNumber(BigDecimal(v))
-              case Types.BOOLEAN | Types.BIT =>
-                val v = rs.getBoolean(i)
-                if (rs.wasNull()) JsNull else JsBoolean(v)
-              case _ =>
-                val v = rs.getString(i)
-                if (rs.wasNull()) JsNull else JsString(v)
-            }
-            colName -> jsVal
-          }.toMap
-          rows += row
-        }
-        rows.toSeq
-      } finally Try(rs.close())
-    } finally Try(stmt.close())
+    SqlRowReader.read(conn, config, maxRows, caps)
   }
 
   // HEL-952 task 3.1: surface the guard's own refusal message verbatim (non-sensitive — hostname/address-class only)
@@ -247,6 +232,12 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     case SqlQueryRefusedException(msg) =>
       log.warn(s"SQL execution refused by the read-only guard: $msg")
       msg
+    case SqlReadLimitException(msg) =>
+      log.warn(s"SQL read refused by a read limit: $msg")
+      msg
+    case e: SqlReadDeadlineException =>
+      log.warn(s"SQL read stopped at its whole-read deadline (${e.seconds} s)")
+      "SQL execution failed"
     case e if SqlReadOnlyTxn.isViolation(e) =>
       log.warn("SQL execution refused by the database's read-only transaction", e)
       ReadOnlySqlGuard.ReadOnlyViolationMessage
@@ -263,10 +254,21 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       maxRows: Int,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-      registry: SqlPoolRegistry = SqlPoolRegistry.default
+      registry: SqlPoolRegistry = SqlPoolRegistry.default,
+      caps: SqlReadCaps = SqlReadCaps.default
   )(implicit ec: ExecutionContext): Future[Either[String, Seq[Map[String, JsValue]]]] =
-    if (source.config.dialect != "postgresql") execute(source.config, maxRows, resolveHost, isBlocked)
-    else runGuarded(source.config, maxRows)(body => SqlPooledAccess.withConnection(source, resolveHost, isBlocked, registry)(body))
+    executePooledRaw(source, maxRows, resolveHost, isBlocked, registry, caps).map(_.left.map(failureMessage))
+
+  private def executePooledRaw(
+      source: SqlSource,
+      maxRows: Int,
+      resolveHost: String => Try[Array[InetAddress]],
+      isBlocked: (String, InetAddress) => Boolean,
+      registry: SqlPoolRegistry,
+      caps: SqlReadCaps
+  )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
+    if (source.config.dialect != "postgresql") executeRaw(source.config, maxRows, resolveHost, isBlocked, caps)
+    else runGuarded(source.config, maxRows, caps)(body => SqlPooledAccess.withConnection(source, resolveHost, isBlocked, registry)(body))
 
   /** HEL-534: [[inferSchema]] (100-row sample) for a saved source, pooled. */
   def inferSchemaPooled(
@@ -283,9 +285,15 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       maxRows: Int,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-      registry: SqlPoolRegistry = SqlPoolRegistry.default
+      registry: SqlPoolRegistry = SqlPoolRegistry.default,
+      caps: SqlReadCaps = SqlReadCaps.default
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
-    executePooled(source, maxRows + 1, resolveHost, isBlocked, registry).map(_.map(outcomeOf(_, maxRows)))
+    executePooledRaw(source, maxRows + 1, resolveHost, isBlocked, registry, caps).flatMap {
+      case Right(rows)                      => Future.successful(Right(outcomeOf(rows, maxRows)))
+      // A limit refusal fails the future with the named exception the run/dry-run/sample paths already surface (design D5); a deadline stays a Left.
+      case Left(SqlReadLimitException(msg)) => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(source.name, msg)))
+      case Left(e)                          => Future.successful(Left(failureMessage(e)))
+    }
 
   /** Converts rows to the shared row shape and runs schema inference via the
    *  `SchemaInferenceEngine.inferSchemaFromRows` facade (HEL-473). */
