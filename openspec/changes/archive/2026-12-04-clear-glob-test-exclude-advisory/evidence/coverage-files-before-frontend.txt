@@ -1,0 +1,6 @@
+frontend/src/features/panels/state/outputFreshness.ts
+frontend/src/shared/session/sessionReset.ts
+frontend/src/test/networkGuard.ts
+frontend/src/utils/aggregate.ts
+frontend/src/utils/blankLabel.ts
+total
