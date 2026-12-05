@@ -123,3 +123,27 @@ regenerate the golden fixture per D3, re-run affected proof.
 - Self-approved: no spec delta (`skip_specs: true`); file names within D1-D4 left to the executor under these rules.
 - Wiring holders over traits-with-abstract-members: keeps evaluation order explicit and checkable.
 - If a split would force changing a public member, the constructor, or a format, the executor escalates.
+
+## Gate-Chain Implications Checklist
+
+Hook-invoked script touched: `scripts/check-schema-drift.mjs` (via `npm run check:schemas` in `.husky/pre-commit`) and
+its modules `scripts/check-schema-drift/{paths,assistant-scala,assistant-parity}.mjs`. Only the reader's file set
+changed (the `AssistantProposal*.scala` set instead of one file, exactly-once per schema val).
+
+**What does it execute?** `node scripts/check-schema-drift.mjs`: pure Node file reads (`readFileSync`/directory scans)
+of `schemas/`, the Scala protocol sources and a few TS files, then string/regex comparison. No child process, no git
+command, no network.
+
+**What environment does it inherit, and from where?** The Husky pre-commit shell's environment (npm run). It reads no
+environment variable; paths are derived from its own file location (`import.meta.url`), not the cwd or GIT_* vars.
+
+**Does it write anything outside its own sandbox?** No. It writes nothing at all (grep of the entry and modules finds
+no write, mkdir, exec or spawn call); it only prints and sets an exit code.
+
+**Does it behave differently from a linked worktree than from a main checkout?** No. Paths resolve from the script's
+own directory, so in a linked worktree it reads that worktree's files; it never consults `.git`. The isolation run
+(`test-gate-in-isolation.sh`, hook-shaped env from a linked worktree) passed: evidence
+`.concertino/runs/HEL-1983/evidence/.concertino/gate-chain-isolation-evidence/scripts__check-schema-drift.mjs.md`.
+
+**What happens on its first run?** The same as every run: it reads the current tree and passes or fails; there is no
+cache, state file or initialisation step.
