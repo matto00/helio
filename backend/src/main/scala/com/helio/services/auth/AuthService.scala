@@ -95,7 +95,9 @@ final class AuthService(
     // HEL-1574: when present, every session-returning response carries the user's preferences.
     preferenceRepo: Option[UserPreferenceRepository] = None,
     // HEL-499: email-keyed failed-login lockout; `None` keeps every fixture that does not wire one unthrottled.
-    loginThrottle: Option[LoginThrottle] = None
+    loginThrottle: Option[LoginThrottle] = None,
+    // HEL-1989: the one place a login password is checked against a hash, so a test can count the bcrypt calls.
+    verifyPassword: (String, String) => Boolean = AuthService.bcryptVerify
 )(implicit ec: ExecutionContext) {
 
   import AuthService._
@@ -180,16 +182,16 @@ final class AuthService(
     userRepo.findByEmail(req.email).flatMap {
       case None =>
         // Run dummy bcrypt to equalise timing — prevents user enumeration via response time.
-        req.password.isBcryptedBounded(DummyHash)
+        verifyPassword(req.password, DummyHash)
         rejected
       case Some(user) =>
         userRepo.getPasswordHash(user.id).flatMap {
           case None =>
             // HEL-499 D4: an account with no password (Google-only) pays the same bcrypt as an unknown email, so its
             // response time does not reveal that the account exists.
-            req.password.isBcryptedBounded(DummyHash)
+            verifyPassword(req.password, DummyHash)
             rejected
-          case Some(hash) if req.password.isBcryptedBounded(hash) =>
+          case Some(hash) if verifyPassword(req.password, hash) =>
             // HEL-1852: password login never changes the tier (no allowlist promotion); the MFA
             // gate decides whether a session is minted or a challenge is returned.
             finishLogin(user).flatMap { outcome =>
@@ -328,6 +330,9 @@ object AuthService {
    *  Must remain the same string the pre-CS2b `AuthRoutes` used. */
   private[services] val DummyHash =
     "$2a$12$WnXAlhcaBqZYNJqSnJmFNeY38EqpqKpUwHiMw.xsJp7yDt0hXJqP2"
+
+  /** Production password check: the bounded bcrypt verification. */
+  val bcryptVerify: (String, String) => Boolean = (password, hash) => password.isBcryptedBounded(hash)
 
   private val rng = new SecureRandom()
 

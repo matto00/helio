@@ -91,6 +91,8 @@ class LoginAttemptsGrantsSpec extends AnyWordSpec with Matchers with BeforeAndAf
       priv(sql"SELECT relforcerowsecurity FROM pg_class WHERE relname = 'login_attempts'".as[Boolean].head) shouldBe true
       priv(sql"SELECT count(*) FROM pg_policies WHERE tablename = 'login_attempts' AND qual = 'false'".as[Int].head) shouldBe 1
     }
+    // HEL-1989: admit's single `INSERT ... ON CONFLICT DO UPDATE ... RETURNING` runs here as helio_privileged on the
+    // conflict path (attempts 2..6), so it needs SELECT, INSERT and UPDATE from V152's own GRANT alone.
     "admit, refuse and reset through the real privileged pool" in {
       val repo = new LoginAttemptRepository(ctx)
       val cfg  = LoginThrottleConfig.Defaults
