@@ -1,7 +1,0 @@
-- `e2e/hel1631-draft-mode-server-step-and-navigation.spec.ts` — wait for Step 4's own saved-step preview (registered before the click, 30 s, messaged) before the recorder starts; fixes the line-79 test race
-- `e2e/hel1763-output-editor-preview-scroll.spec.ts` — canvas readiness gate bounded at 30 s with a message; opt-in `maybeThrottleCpu` hook (the existing HEL1651_CPU_THROTTLE precedent) so the contention condition is reproducible
-- `e2e/hel1724-panel-stack-ready.spec.ts` — bounded messaged waitForRequest on the app's panels request (registered before the commit goto, awaited only in the skeleton branch; waitForPanelStack start unchanged)
-- `openspec/changes/bound-boot-wait-commit-specs/evidence-hel1724-base-red.txt`, `evidence-hel1724-fix-green.txt` — hel1724 base red 4/30 / fix green 30/30 under (i), plus both helper failure modes still failing
-- `openspec/changes/bound-boot-wait-commit-specs/audit.txt` — per-spec audit, one labelled block per spec (weakness, base result, changed)
-- `openspec/changes/bound-boot-wait-commit-specs/probe-hel1763.txt`, `probe-hel1631.txt` — CI trace analysis and local reproduction
-- `openspec/changes/bound-boot-wait-commit-specs/evidence-hel1631-base-red.txt`, `evidence-hel1631-fix-green.txt`, `evidence-hel1763-base-red.txt`, `evidence-hel1763-fix-green.txt` — base red / fix green under the same named conditions, plus mutation checks
