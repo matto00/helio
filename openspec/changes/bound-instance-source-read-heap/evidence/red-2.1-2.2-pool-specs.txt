@@ -1,0 +1,11 @@
+HEL-1987 task 2.8 red evidence, specs 2.1 and 2.2, run BEFORE any production code (base b3c00e159 plus the two spec files).
+Command: nice -n 19 sbt -J-Xmx3g "Test/compile" ; summary of the compiler errors (sorted, unique):
+
+SourceRowsPoolSpec.scala:   not found: type ClaimBudget / value ClaimBudget      (the claim budget does not exist)
+SourceRowsPoolSpec.scala:   not found: type RowsHold, RowsAccount                (the hold and its accounts do not exist)
+SourceRowsPoolSpec.scala:17 too many arguments (found 3, expected 1) for constructor WeightedReadPool: (capacity: Long)   (no fairness option, no injected clock)
+SourceRowsPoolSpec.scala:194-197 value SourceRowsPoolMb / SourceRowsRequestWaitSeconds / SourceRowsBackgroundWaitSeconds / SourceRowsFairnessMillis is not a member of object SourceReadLimits
+SourceRowsDeadlockSpec.scala: not found: type RowsHold / value ClaimBudget; value claim, open, charge, settle, close are not a member of Nothing
+[error] (Test / compileIncremental) Compilation failed
+
+So both specs are red by construction: the surfaces they pin (ClaimBudget, RowsHold, RowsAccount, the fairness constructor options of WeightedReadPool, the ruled limits) are absent on main.

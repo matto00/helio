@@ -4,6 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.RunResultResponse
 import com.helio.api.routes.pipelines.RunStatusEvent
 import com.helio.domain.model.{AssertionSink, AuthenticatedUser, DataSource, Pipeline, PipelineId, PipelineRunId, PipelineStep, PipelineStepKind, TruncationSink, UserId, WriteBackSink}
+import com.helio.domain.connectors.ClaimBudget
 import com.helio.domain.engine.{NodeKey, NodeOutcome, PipelineExecutionBackend, RootKey, RunLimits, StepExecutionException, StepKey}
 import com.helio.domain.steps.StepConfigError
 import com.helio.domain.util.Clock
@@ -128,7 +129,10 @@ private[pipelines] final class PipelineRunExecutor(
     val assertionSink = new AssertionSink
     // HEL-861 (design D8): caller-supplied output parameter mirroring assertionSink exactly --
     // constructed here, before the engine call, and merged with the primary read's stats below.
-    val truncationSink = new TruncationSink
+    // HEL-1987 D5: a run no HTTP request awaits (the scheduler, dataset-write auto-runs) waits per claim; every other trigger is request-bound.
+    val truncationSink = new TruncationSink(
+      if (triggerSource == TriggerSource.Scheduled || triggerSource == TriggerSource.AutoRun) ClaimBudget.background() else ClaimBudget.request()
+    )
     // HEL-1100 (design.md Decision 2): caller-supplied output parameter every `upsertsource`
     // step's evaluated write is deferred into. Constructed here (mirrors assertionSink/
     // truncationSink) so it's ready before the engine call; only read back below, in the

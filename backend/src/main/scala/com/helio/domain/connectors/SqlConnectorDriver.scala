@@ -174,10 +174,11 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       maxRows: Int,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-      caps: SqlReadCaps = SqlReadCaps.default
+      caps: SqlReadCaps = SqlReadCaps.default,
+      rows: RowsHold = null
   )(implicit ec: ExecutionContext)
       : Future[Either[String, Seq[Map[String, JsValue]]]] =
-    executeRaw(config, maxRows, resolveHost, isBlocked, caps).map(_.left.map(failureMessage))
+    executeRaw(config, maxRows, resolveHost, isBlocked, caps, rows).map(_.left.map(failureMessage))
 
   /** [[execute]] with the failure kept as the `Throwable`, so [[fetchPooled]] can tell a limit refusal from any other failure (design D5). */
   private def executeRaw(
@@ -185,9 +186,10 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       maxRows: Int,
       resolveHost: String => Try[Array[InetAddress]],
       isBlocked: (String, InetAddress) => Boolean,
-      caps: SqlReadCaps
+      caps: SqlReadCaps,
+      rows: RowsHold
   )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
-    runGuarded(config, maxRows, caps) { body =>
+    runGuarded(config, maxRows, caps, rows) { body =>
       val conn = connect(config, resolveHost, isBlocked, caps = caps)
       try body(conn)
       finally {
@@ -199,25 +201,38 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
   /** The one query path of the unpooled and pooled reads: only how a connection is acquired and released (`withConn`)
    *  differs. HEL-547 D6: re-checks the stored query (preview, refresh, inferSchema, fetch, pipeline runs all come here), in
    *  the default mode before connecting and in the session's actual mode after, before it is prepared. */
-  private def runGuarded(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps)(
+  private def runGuarded(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, rows: RowsHold)(
       withConn: (Connection => Seq[Map[String, JsValue]]) => Seq[Map[String, JsValue]]
-  )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
-    Future {
-      blocking {
-        Try {
-          ReadOnlySqlGuard.check(config.query, config.dialect).left.foreach(msg => throw SqlQueryRefusedException(msg))
-          withConn(conn => queryRows(conn, config, maxRows, caps))
-        }.toEither
-      }
+  )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] = {
+    // HEL-1987 D2/C1: the claim is the only waiting acquisition, taken BEFORE the connection (a waiting read holds none), outside the blocking body.
+    val own     = rows == null
+    val unit    = if (own) new RowsHold(SourceRowsPool.shared, ClaimBudget.request()) else rows
+    val reserve = caps.driverReserve(config.dialect)
+    val claim   = SourceReadLimits.sqlClaimBytes(maxRows, reserve, caps.budgetBytes)
+    // D4a: inside a run's group the read starts once the free share covers its whole claim (or it is the only root running).
+    unit.claimAndOpen(claim).flatMap {
+      case None =>
+        if (own) unit.close()
+        Future.successful(Left(SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)))
+      case Some(acct) =>
+        Future {
+          blocking {
+            Try {
+              ReadOnlySqlGuard.check(config.query, config.dialect).left.foreach(msg => throw SqlQueryRefusedException(msg))
+              withConn(conn => queryRows(conn, config, maxRows, caps, acct))
+            }.toEither
+          }
+        }.transform { r => acct.settle(); if (own) unit.close(); r }
     }
+  }
 
-  private def queryRows(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps): Seq[Map[String, JsValue]] = {
+  private def queryRows(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, acct: RowsAccount): Seq[Map[String, JsValue]] = {
     SqlDriverSendCheck
       .check(conn, config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))
       .left.foreach(msg => throw SqlQueryRefusedException(msg))
     // Defence in depth: the database itself refuses a write (e.g. a side-effecting function) in this transaction.
     SqlReadOnlyTxn.begin(conn, config.dialect)
-    SqlRowReader.read(conn, config, maxRows, caps)
+    SqlRowReader.read(conn, config, maxRows, caps, acct)
   }
 
   // HEL-952 task 3.1: surface the guard's own refusal message verbatim (non-sensitive — hostname/address-class only)
@@ -234,6 +249,9 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       msg
     case SqlReadLimitException(msg) =>
       log.warn(s"SQL read refused by a read limit: $msg")
+      msg
+    case SqlRowsBusyException(msg) =>
+      log.warn("SQL read refused: the per-instance rows pool is full")
       msg
     case e: SqlReadDeadlineException =>
       log.warn(s"SQL read stopped at its whole-read deadline (${e.seconds} s)")
@@ -255,9 +273,10 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
       registry: SqlPoolRegistry = SqlPoolRegistry.default,
-      caps: SqlReadCaps = SqlReadCaps.default
+      caps: SqlReadCaps = SqlReadCaps.default,
+      rows: RowsHold = null
   )(implicit ec: ExecutionContext): Future[Either[String, Seq[Map[String, JsValue]]]] =
-    executePooledRaw(source, maxRows, resolveHost, isBlocked, registry, caps).map(_.left.map(failureMessage))
+    executePooledRaw(source, maxRows, resolveHost, isBlocked, registry, caps, rows).map(_.left.map(failureMessage))
 
   private def executePooledRaw(
       source: SqlSource,
@@ -265,10 +284,11 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       resolveHost: String => Try[Array[InetAddress]],
       isBlocked: (String, InetAddress) => Boolean,
       registry: SqlPoolRegistry,
-      caps: SqlReadCaps
+      caps: SqlReadCaps,
+      rows: RowsHold
   )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
-    if (source.config.dialect != "postgresql") executeRaw(source.config, maxRows, resolveHost, isBlocked, caps)
-    else runGuarded(source.config, maxRows, caps)(body => SqlPooledAccess.withConnection(source, resolveHost, isBlocked, registry)(body))
+    if (source.config.dialect != "postgresql") executeRaw(source.config, maxRows, resolveHost, isBlocked, caps, rows)
+    else runGuarded(source.config, maxRows, caps, rows)(body => SqlPooledAccess.withConnection(source, resolveHost, isBlocked, registry)(body))
 
   /** HEL-534: [[inferSchema]] (100-row sample) for a saved source, pooled. */
   def inferSchemaPooled(
@@ -286,12 +306,15 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
       registry: SqlPoolRegistry = SqlPoolRegistry.default,
-      caps: SqlReadCaps = SqlReadCaps.default
+      caps: SqlReadCaps = SqlReadCaps.default,
+      rowsHold: RowsHold = null
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
-    executePooledRaw(source, maxRows + 1, resolveHost, isBlocked, registry, caps).flatMap {
+    executePooledRaw(source, maxRows + 1, resolveHost, isBlocked, registry, caps, rowsHold).flatMap {
       case Right(rows)                      => Future.successful(Right(outcomeOf(rows, maxRows)))
       // A limit refusal fails the future with the named exception the run/dry-run/sample paths already surface (design D5); a deadline stays a Left.
       case Left(SqlReadLimitException(msg)) => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(source.name, msg)))
+      // HEL-1987 D3: the rows pool being full is a busy refusal (503 + Retry-After on every route), named for the source.
+      case Left(SqlRowsBusyException(msg))  => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(source.name, msg), busy = true))
       case Left(e)                          => Future.successful(Left(failureMessage(e)))
     }
 

@@ -1,0 +1,43 @@
+# Files modified (HEL-1987)
+
+Declared by the orchestrator at Delivery, from the branch diff against its merge-base with origin/main (74500902e). Each path was checked to be in this ticket's scope; the evaluator and skeptic reviewed them.
+
+- `CLAUDE.md`
+- `backend/src/main/scala/com/helio/domain/connectors/DefaultReadPools.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/RestPagedFetch.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/RestRowEstimate.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/SourceRowsPool.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/SqlPooledAccess.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala`
+- `backend/src/main/scala/com/helio/domain/engine/EnginePreReadOps.scala`
+- `backend/src/main/scala/com/helio/domain/engine/EngineSourceLoadOps.scala`
+- `backend/src/main/scala/com/helio/domain/engine/EngineTreeWalkOps.scala`
+- `backend/src/main/scala/com/helio/domain/engine/InProcessExecutionBackend.scala`
+- `backend/src/main/scala/com/helio/domain/engine/InProcessPipelineEngine.scala`
+- `backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala`
+- `backend/src/main/scala/com/helio/domain/model/AssertionResult.scala`
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunBackfill.scala`
+- `backend/src/main/scala/com/helio/services/pipelines/PipelineRunExecutor.scala`
+- `backend/src/main/scala/com/helio/services/sources/SourceSampleService.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/DefaultReadStub.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsDeadlockSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsFairnessWorkloadSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsPoolSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsRestSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsSqlSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/SqlRowReaderSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsAfterHeapSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsConcurrentHeapSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsDraftRefusalSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsGroupAllotmentSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsJoinDeadlineSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsKeptHeapSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsRunSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsShapes.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsTextPdfHeapSpec.scala`
+- `backend/src/test/scala/com/helio/domain/engine/SourceRowsWorkloadSpec.scala`
+- `backend/src/test/scala/com/helio/services/SourceRowsRefusalSpec.scala`
+- `backend/src/test/scala/com/helio/services/sources/SourceRowsSampleBusySpec.scala`
+- `backend/src/test/scala/com/helio/testsupport/RunBackendFixture.scala`

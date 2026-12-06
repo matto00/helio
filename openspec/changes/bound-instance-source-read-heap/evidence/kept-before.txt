@@ -1,0 +1,25 @@
+HEL-1987 task 1.2 raw report: SourceRowsKeptHeapSpec on main 9004b57f4 (HELIO_ROWS_HEAP_EVIDENCE_PATH), nice -n 19 sbt -J-Xmx3g, forked test JVM -Xmx3g
+js = JSON rows alone; full = JSON rows + engine rows live (in-read peak after extraction); kept = engine rows alone. MB = 1,048,576.
+== REST kept rows 2026-12-06T05:24:25.440874013Z (MB = 1,048,576; full = JSON rows + engine rows, kept = engine rows)
+REST SL sleeper 1300B default-cap             rows   1000 pageRows   1000 js     3.6 full     4.5 kept     3.1 MB perRowFull     4693 perRowKept     3225 feat values 21000 keys 18000 chars 1013944 keyChars 172000
+REST SL sleeper 1300B single page 12900       rows  12900 pageRows  12900 js    46.2 full    56.6 kept    38.7 MB perRowFull     4603 perRowKept     3142 feat values 270900 keys 232200 chars 13079760 keyChars 2218800
+REST SL sleeper 1300B paged 25000 (4 pages)   rows  25000 pageRows   6500 js    89.7 full   110.0 kept    75.0 MB perRowFull     4612 perRowKept     3145 feat values 525000 keys 450000 chars 25348364 keyChars 4300000
+REST S2 flat 660B default-cap                 rows   1000 pageRows   1000 js     1.9 full     2.2 kept     1.6 MB perRowFull     2344 perRowKept     1630 feat values 10000 keys 9000 chars 595252 keyChars 10000
+REST S2 flat 660B opt-in 25000 single         rows  25000 pageRows  25000 js    46.5 full    55.6 kept    38.5 MB perRowFull     2331 perRowKept     1616 feat values 250000 keys 225000 chars 14809047 keyChars 250000
+REST R2 nested orders default-cap             rows   1000 pageRows   1000 js     4.2 full     5.7 kept     1.8 MB perRowFull     5949 perRowKept     1844 feat values 35000 keys 30000 chars 103230 keyChars 142000
+REST R2 nested orders paged 25000             rows  25000 pageRows   8000 js   104.7 full   142.2 kept    44.3 MB perRowFull     5964 perRowKept     1858 feat values 875000 keys 750000 chars 2872230 keyChars 3550000
+REST R3 40-field wide 25000 single            rows  25000 pageRows  25000 js   112.6 full   153.9 kept    99.4 MB perRowFull     6456 perRowKept     4168 feat values 1025000 keys 1000000 chars 2063900 keyChars 2750000
+REST R4 time-series pairs 25000 single        rows  25000 pageRows  25000 js     5.3 full     9.9 kept     2.2 MB perRowFull      417 perRowKept       93 feat values 75000 keys 0 chars 0 keyChars 0
+REST R5 long text 4KB 1000                    rows   1000 pageRows   1000 js     4.5 full     4.6 kept     4.2 MB perRowFull     4790 perRowKept     4374 feat values 4000 keys 3000 chars 4056890 keyChars 11000
+REST R5 long text 4KB opt-in 4000             rows   4000 pageRows   4000 js    18.0 full    18.3 kept    16.6 MB perRowFull     4790 perRowKept     4361 feat values 16000 keys 12000 chars 16230890 keyChars 44000
+REST S5d 4-field objects 25000 single         rows  25000 pageRows  25000 js    16.1 full    19.7 kept     8.1 MB perRowFull      825 perRowKept      341 feat values 125000 keys 100000 chars 0 keyChars 100000
+== CSV kept rows 2026-12-06T05:24:30.845331364Z
+CSV C1 50000 x 6 short                 rows  50000 cols    6 bytes   2700030 (  2.6 MiB) rawBytesLive    4.0 bytes+rows    25.7 kept    21.7 MB keptPerByte  8.43 peakPerByte  9.98
+CSV C2 15000 x 20 x 50ch (byte cap)    rows  15000 cols   20 bytes  15300110 ( 14.6 MiB) rawBytesLive   16.0 bytes+rows    51.6 kept    35.6 MB keptPerByte  2.44 peakPerByte  3.53
+CSV C3 1000 x 300 x 50ch (cell cap)    rows   1000 cols  300 bytes  15301990 ( 14.6 MiB) rawBytesLive   16.0 bytes+rows    52.2 kept    36.2 MB keptPerByte  2.48 peakPerByte  3.58
+CSV C4 50000 x 1 x 300ch (row cap)     rows  50000 cols    1 bytes  15050005 ( 14.4 MiB) rawBytesLive   16.0 bytes+rows    33.8 kept    17.8 MB keptPerByte  1.24 peakPerByte  2.35
+CSV C5 2 MiB realistic 20000 x 8 x 12ch rows  20000 cols    8 bytes   2080040 (  2.0 MiB) rawBytesLive    2.0 bytes+rows    14.1 kept    12.1 MB keptPerByte  6.12 peakPerByte  7.13
+== Dataset kept rows 2026-12-06T05:24:32.713207833Z (row cap 500)
+DATASET D1 500 x 20 short        rows   500 cols   20 rawJs    0.72 raw+rows    1.19 kept    0.83 MB perRowFull     2486 feat values 10501 chars 66000
+DATASET D2 500 x 200 cols        rows   500 cols  200 rawJs    6.71 raw+rows   10.38 kept    6.70 MB perRowFull    21776 feat values 100501 chars 678000
+DATASET D3 500 x 10 x 2KB text   rows   500 cols   10 rawJs    4.10 raw+rows    4.39 kept    4.28 MB perRowFull     9216 feat values 5501 chars 4000000

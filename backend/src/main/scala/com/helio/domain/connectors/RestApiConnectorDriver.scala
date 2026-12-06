@@ -251,14 +251,24 @@ class RestApiConnectorDriver(
       @annotation.unused overrideResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       @annotation.unused overrideIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
-    limited(config) { (limit, reads) =>
-      config.pagination match {
-        // HEL-1013 D8: `fetchOverride` has no notion of a page, so a wired override keeps today's single call.
-        case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext, limit, reads)
-        case _ =>
-          fetchWithRetry(config, resolveContext, limit, reads).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).map { all =>
-            FetchOutcome(all.take(maxRows), truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong), pagingCheck = Some(PagingCheck.Clean))
-          })
+    fetchInUnit(config, maxRows, resolveContext, null)
+
+  /** [[fetch]] inside the caller's rows unit (a run's group, a secondary's, or `null` for a standalone unit on the shared rows pool). */
+  def fetchInUnit(config: RestApiConfig, maxRows: Int, resolveContext: ConnectorResolveContext, rows: RowsHold)(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
+    // HEL-1987 D2/C1: the rows claim is taken before the read's first slot/body acquisition (rows pool first, then slot, body, parse).
+    RowsUnit.run(rows, SourceReadLimits.restClaimBytes(maxRows)) { account => // D4a: inside a run's group it starts once the free share covers its whole claim (or it is the only root running)
+      limited(config) { (limit, reads) =>
+        config.pagination match {
+          // HEL-1013 D8: `fetchOverride` has no notion of a page, so a wired override keeps today's single call.
+          case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext, limit, reads, account)
+          case _ =>
+            // The page's kept rows are charged before its parse reservation is released (the read's scope ends after this map).
+            fetchWithRetry(config, resolveContext, limit, reads).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).flatMap { all =>
+              val kept = all.take(maxRows)
+              if (account != null && !account.charge(RestRowEstimate.bytes(kept))) Left(SourceReadLimits.SourceRowsBusyMessage)
+              else Right(FetchOutcome(kept, truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong), pagingCheck = Some(PagingCheck.Clean)))
+            })
+        }
       }
     }
 
@@ -279,7 +289,8 @@ class RestApiConnectorDriver(
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
       limit: Long,
-      reads: ReadReservations
+      reads: ReadReservations,
+      account: RowsAccount
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
     resolveConnector(config.connectorId, resolveContext).flatMap {
       case Left(err) => Future.successful(Left(err))
@@ -299,7 +310,8 @@ class RestApiConnectorDriver(
                   uri => RestRequestComposer.injectAuthQueryParam(uri, authShape, credentialValue),
                   pagingTotalTimeout,
                   nowMillis = timing.nowMillis,
-                  reads = reads
+                  reads = reads,
+                  account = account
                 ).fetch(request, pagination, maxRows).map(_.map { paged =>
                   if (paged.truncated) FetchOutcome(paged.rows, truncated = true, availableRowCount = None, pagesFetched = Some(paged.pages), pagingCheck = Some(paged.check))
                   else FetchOutcome(paged.rows, truncated = false, availableRowCount = Some(paged.rows.size.toLong), pagingCheck = Some(paged.check))

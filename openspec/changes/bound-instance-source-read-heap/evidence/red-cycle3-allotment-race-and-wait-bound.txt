@@ -1,0 +1,12 @@
+HEL-1987 cycle 3 red run, BEFORE the fix (base 8f7f81387 plus the new cases of SourceRowsGroupAllotmentSpec). Committed together with the fix (the hook runs the suite).
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.engine.SourceRowsGroupAllotmentSpec"
+Workload (c) shape (2 x SQL claim 192 MB, 2 x REST claim 40 MB) on an idle 352 MB pool; the loaders now read until a LATCH is completed in the order the case names, so the completion order is controlled, not scheduled.
+
+[info] - should be admitted whole when sql2 finishes before sql1 *** FAILED ***
+[info]   refused on an idle pool: Source "rest2": Server busy holding other source reads' rows ...        <- evaluation-2 CR1 reproduced deterministically (sql2's surplus is only 48 MB: rest1 takes 40, rest2 starts with the 8 MB fragment)
+[info] - should be admitted whole when sql1 finishes before sql2                                          (green: a control, sql1's surplus of 80 MB covers both REST roots)
+[info] - should be admitted whole when both REST roots finish before both SQL roots                       (green: a control, the REST roots are queued behind the SQL roots, they cannot finish first)
+[info] - should end in the curated busy refusal at the unit's claim budget, not wait for a slow sibling (evaluation-2 CR2) *** FAILED ***
+[info]   expected a busy refusal at the budget, got Success(PipelineExecutionOutcome(...))                 <- on the current code sql2 starts at once with a 160 MB share and never waits, so there is no bounded wait to test; after the fix sql2 waits for sql1 and must be bounded by the budget
+[info] - the older sleep-based order cases: one of four FAILED this time (order sql1, rest1, sql2, rest2), passing in others: the scheduler-dependent flake evaluation-2 found
+Tests: succeeded 6, failed 3

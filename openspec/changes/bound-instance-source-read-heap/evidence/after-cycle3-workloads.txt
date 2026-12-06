@@ -1,0 +1,5 @@
+HEL-1987 cycle 3: workloads end to end after the claim-sized start rule (SourceRowsWorkloadSpec, real embedded PostgreSQL, a real REST driver against a local paged stub, real 352 MB pool, 5 repetitions each, at most 4 reads at once; nice -n 19 sbt -J-Xmx3g)
+[AFTER D4a cycle 3] scenario c-fast (REST upstream faster than the SQL reads) reps 5 pool 352 MB peakPoolInUse 352.0 MB; (c) ok(25000) 0.8s, 0.6s, 0.6s, 0.6s, 0.6s; poolInUseAtEnd 0.0 MB
+[AFTER D4a cycle 3] scenario c-slow (REST upstream 1,000 ms a page, slower than the SQL reads) reps 5 peakPoolInUse 352.0 MB; (c) ok(25000) 6.7s, 6.5s, 6.5s, 6.5s, 6.5s; poolInUseAtEnd 0.0 MB
+[AFTER D4a cycle 3] scenario d reps 5 peakPoolInUse 352.0 MB; run ok(25000) 0.9/0.6/0.5/0.6/0.5 s | sample ok(1000) 0.5/0.3/0.3/0.3/0.3 s; poolInUseAtEnd 0.0 MB
+Latch-ordered cases (SourceRowsGroupAllotmentSpec, completion order controlled): sql2 first, sql1 first, REST first: all admitted; the red run of the same cases on the cycle-2 rule is red-cycle3-allotment-race-and-wait-bound.txt.

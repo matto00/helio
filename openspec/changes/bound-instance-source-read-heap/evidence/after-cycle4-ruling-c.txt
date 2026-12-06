@@ -1,0 +1,8 @@
+HEL-1987 cycle 4 after the fix (SourceRowsWorkloadSpec, real embedded PostgreSQL + REST stub, real 352 MB pool, 3 repetitions each; nice -n 19 sbt -J-Xmx3g)
+[c-slowsql: the first SQL root read through DelayingTcpProxy 300 ms a turn (about 16 s), request-bound 10 s budget] REFUSED busy at 10.0 s x3, always Source "sql2" (the second large root); the REST roots were not refused
+[c-slowsql-bg: the same, background 30 s budget] ok(25000) 17.5 s, 16.7 s, 16.8 s
+[c-fast] ok(25000) 0.9 s, 0.6 s, 0.6 s
+[c-slow: REST 1,000 ms a page] ok(25000) 6.8 s, 6.5 s, 6.4 s
+Mutations (SourceRowsGroupAllotmentSpec, each turned its new case red, reverted):
+B1 head-of-line barrier restored (a ticket starts only if every ticket before it starts, and a fitting new root queues behind a waiting one): "start ahead of a large head that does not fit" FAILED (read-end times: rest1 after sql1)
+B2 the in-unit timeout restored for a background (per-claim) budget: "NOT be bounded for a BACKGROUND unit" FAILED (Source "sql2": Server busy ...)

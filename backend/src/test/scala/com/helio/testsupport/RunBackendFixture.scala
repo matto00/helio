@@ -1,7 +1,8 @@
 package com.helio.testsupport
 
 import com.helio.domain.engine.PipelineRowJson.Row
-import com.helio.domain.engine.{InProcessExecutionBackend, InProcessPipelineEngine, NodeKey, PipelineExecutionOutcome, SourceReadStats}
+import com.helio.domain.connectors.RowsHold
+import com.helio.domain.engine.{InProcessExecutionBackend, InProcessPipelineEngine, NodeKey, PipelineExecutionOutcome, PreRead, SourceReadStats}
 import com.helio.domain.model._
 import com.helio.domain.steps._
 import com.helio.infrastructure.persistence.pipelines.PipelineStepRepository
@@ -38,7 +39,9 @@ trait RunBackendFixture {
 
   protected def engineOver(frames: Map[String, Seq[Row]]): InProcessPipelineEngine =
     new InProcessPipelineEngine(new LocalFileSystem(Paths.get("/"))) {
-      override def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository, pagingSink: PagingSink): Future[(Seq[Row], SourceReadStats)] =
+      // HEL-1987: the stub replaces the whole load (the signature gained the rows unit and the pre-read), so it reads nothing before it.
+      override def preRead(ds: DataSource, dataSourceRepo: DataSourceRepository): Future[Option[PreRead]] = Future.successful(None)
+      override def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository, pagingSink: PagingSink, rowsHold: RowsHold, pre: Option[PreRead]): Future[(Seq[Row], SourceReadStats)] =
         Future.successful((frames(ds.name), SourceReadStats(truncated = false, availableRowCount = None)))
     }
 

@@ -1,0 +1,23 @@
+HEL-1987 task 4.2 / 2.7 evidence. Each mutation was applied to main code, the named spec run (nice -n 19 sbt -J-Xmx3g testOnly), the failure recorded, then the mutation reverted (a final run of all new specs is green: 59 tests, 0 failed).
+
+2.7 (D10) red BEFORE the fix, on the shared timer thread:
+  SqlRowReaderSpec "fire a second read's deadline on time while a first read's abort blocks": FAILED, "15.000575203 was not less than 3.0" (the second read ended only when the latch timed out). Green after the abort pool (16 + 1 = 17 tests in SqlRowReaderSpec, SqlReadLimitSpec 12, all green).
+
+M1  release no longer stops at an aged waiter (fairness walk in WeightedReadPool.release):
+    SourceRowsPoolSpec "queue a new small claim behind an aged waiter and keep it ungranted across a release ..." FAILED (true was not equal to false).
+M2  acquire ignores aged waiters (check fairness in release only):
+    SourceRowsPoolSpec the same case FAILED (true was not equal to false). So fairness is red both ways (release-only and acquire-only variants).
+M3  apply fairness to tryGrow:
+    SourceRowsPoolSpec "let a holder's grow that fits bypass the aged waiter" FAILED (false was not equal to true).
+M4  drop the message from isBusyError:
+    SourceRowsRefusalSpec "be a limit refusal and a busy refusal ..." and "answer 503 with Retry-After on a raw connector error ..." FAILED (UnprocessableEntity instead of ServiceUnavailable).
+M5  close the secondary hold on load completion:
+    SourceRowsRunSpec "keep a secondary load's rows held until its unit closes" FAILED (0 was not equal to 68000).
+M6  skip the close on a root failure:
+    SourceRowsRunSpec "take ONE group claim ... never hold one while waiting" FAILED (170600 was not equal to 0: the pool leaked the failed run's group).
+M7  file/dataset roots contribute 0 to the group claim:
+    SourceRowsRunSpec "make a dataset-only run wait under contention ..." FAILED (true was not equal to false: it failed at once) and "fail a waiting dataset-only run busy only after the bound" FAILED.
+M8  paged REST rows not charged:
+    SourceRowsRestSpec "charge every page of a paged read ..." FAILED (0 was not equal to 121608) and "charge nothing for the HEL-1901 probe page" FAILED (0 was not equal to 696).
+
+NOT mutation-tested (not built or not applicable): grow made to wait (the red-by-construction double in SourceRowsDeadlockSpec stands in), claim per root instead of per run, release REST rows before charging (M8 covers the charge, not the order), fairness off for the rows pool (SourceRowsPool.shared is untested by a spec: it is a constructor argument), per-claim waits for a request-bound unit with joins (spec 2.6's two-join real-timeout case was not written, see cycle1-done.md).

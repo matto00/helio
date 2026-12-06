@@ -82,7 +82,7 @@ object SourceReadLimits {
    *  message is matched by its fixed prefix, with or without the `Page n: ` prefix a later page's error carries (D4d). */
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
-    e == TooManyValuesMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage ||
+    e == TooManyValuesMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
     e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix)
@@ -97,8 +97,41 @@ object SourceReadLimits {
    *  are transient and not the caller's configuration, so the only ones answered 503 instead of 422. */
   def isBusyError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
-    e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage
+    e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage
   }
+
+  // ---- HEL-1987: the per-instance rows pool (owner ruling 2026-12-06, design D12; measurements.md) -----------------------------------
+
+  /** D12.1: the heap the rows of concurrent source reads may hold, per instance, until the run walk takes them over. */
+  val SourceRowsPoolMb: Long    = 352L
+  val SourceRowsPoolBytes: Long = SourceRowsPoolMb * Mb
+
+  /** D12.4: one shared claim deadline per HTTP request; 30 s per claim for background units (scheduler, auto-runs, Output backfill). */
+  val SourceRowsRequestWaitSeconds: Int    = 10
+  val SourceRowsBackgroundWaitSeconds: Int = 30
+
+  /** D5: a waiter older than this is aged; nothing queued behind it is granted ahead of it. Ruled: 10 s, the request bound. */
+  val SourceRowsFairnessMillis: Long = 10000L // owner ruling 2026-12-06T17:29Z, option 2: the request bound
+
+  /** D12.2: claim bytes per row of a SQL read (7.1 KiB) and of a REST read (8 KiB), from the task 1 fit. */
+  val SourceRowsClaimBytesPerSqlRow: Long  = 7271L
+  val SourceRowsClaimBytesPerRestRow: Long = 8192L
+
+  /** The claim of a SQL read: its driver reserve plus the rows it may keep, never past the per-read budget. */
+  def sqlClaimBytes(maxRows: Int, driverReserve: Long, budgetBytes: Long = SqlReadBudgetBytes): Long =
+    driverReserve + math.max(0L, math.min(budgetBytes - driverReserve, maxRows.toLong * SourceRowsClaimBytesPerSqlRow))
+
+  /** The claim of a REST read of up to `maxRows` rows. */
+  def restClaimBytes(maxRows: Int): Long = maxRows.toLong * SourceRowsClaimBytesPerRestRow
+
+  /** D12.2: the kept-rows estimate of REST rows (and of a dataset's row arrays): 8 B per row, 152 B per JSON value, 36 B per key, 2 B per string char. */
+  def restRowBytes(rows: Long, values: Long, keys: Long, chars: Long): Long = 8L * rows + 152L * values + 36L * keys + 2L * chars
+
+  /** D12.3: the CSV/text/PDF estimate from the allocation-free `CsvLimits.scan` counts and the byte length: 8 B per row, 76 B per cell, 2.45 B per byte. */
+  def csvClaimBytes(rows: Long, cells: Long, bytes: Long): Long = 8L * rows + 76L * cells + bytes * 49L / 20L
+
+  val SourceRowsBusyMessage: String =
+    s"Server busy holding other source reads' rows (at most $SourceRowsPoolMb MB per server at a time); try again shortly"
 
   /** The fixed prefix of [[bodyTooLargeMessage]]. */
   val BodyTooLargePrefix: String = "The response body is larger than the "

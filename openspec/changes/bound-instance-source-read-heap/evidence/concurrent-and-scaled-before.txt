@@ -1,0 +1,11 @@
+HEL-1987 task 1.3 raw report: SourceRowsConcurrentHeapSpec on main 9004b57f4. 4 workers (machine cap), each on its own thread through the real read path, rows HELD until all four finish; background after-GC sampler. nice -n 19 sbt -J-Xmx3g.
+
+-- forked test JVM -Xmx3g (HELIO_TEST_JVM_XMX unset)
+[BEFORE] scenario sql4   workers B2 sql 25000x28 + B2 sql 25000x28 + B2 sql 25000x28 + B2 sql 25000x28 maxHeap 3072 MB peak 528.5 MB allHeldAfterGc 528.5 MB in 1.8 s outcome COMPLETED (no error)
+[BEFORE] scenario mixed  workers B2 sql 25000x28 + B2 sql 25000x28 + REST R3 25000 single + CSV 15000x20x50 (14.6 MiB) maxHeap 3072 MB peak 470.2 MB allHeldAfterGc 470.2 MB in 1.7 s outcome COMPLETED (no error)
+[BEFORE] scenario rest4  workers REST R3 25000 single + REST R3 25000 single + REST R3 25000 single + REST R3 25000 single maxHeap 3072 MB peak 615.8 MB allHeldAfterGc 615.8 MB in 2.1 s outcome COMPLETED (no error)
+
+-- scaled proof: HELIO_TEST_JVM_XMX=400m (forked test JVM -Xmx400m)
+[BEFORE scaled -Xmx400m] scenario sql4   workers B2 sql 25000x28 + B2 sql 25000x28 + B2 sql 25000x28 + B2 sql 25000x28 maxHeap 400 MB peak 372.0 MB allHeldAfterGc 263.1 MB in 6.8 s outcome ERROR OutOfMemoryError: Java heap space
+[BEFORE scaled -Xmx400m] scenario rest4  workers REST R3 25000 single + REST R3 25000 single + REST R3 25000 single + REST R3 25000 single maxHeap 400 MB peak 371.9 MB allHeldAfterGc 153.5 MB in 3.0 s outcome ERROR OutOfMemoryError: Java heap space
+[BEFORE scaled -Xmx400m] scenario mixed  workers B2 sql 25000x28 + B2 sql 25000x28 + REST R3 25000 single + CSV 15000x20x50 (14.6 MiB) maxHeap 400 MB peak 372.7 MB allHeldAfterGc 204.6 MB in 7.6 s outcome ERROR OutOfMemoryError: Java heap space

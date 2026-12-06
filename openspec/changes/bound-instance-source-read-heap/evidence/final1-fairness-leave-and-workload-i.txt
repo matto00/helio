@@ -1,0 +1,21 @@
+HEL-1987 final-gate round 1 (skeptic-final-1.md). Committed together with the fix.
+
+== CR1 red run on 790e434f6 (SourceRowsPoolSpec, injected clock, ruled fairness mode)
+[info] - should grant a small claim queued behind an aged waiter at once when that waiter TIMES OUT (final-gate CR1) *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [400 milliseconds]
+[info] - should grant a small claim queued behind an aged waiter at once when that waiter is CANCELLED by close (final-gate CR1) *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [400 milliseconds]
+Tests: succeeded 18, failed 2
+(the same 2 cases, run again with the fix removed as mutation W1 "no re-walk when a waiter leaves": FAILED both; with the fix: green, 42 tests of SourceRowsPoolSpec, DefaultReadPoolsSpec, SourceRowsDeadlockSpec)
+
+== CR2 workload (i): SourceRowsFairnessWorkloadSpec, pool 352 MB, fairness 1,000 ms, real clock. A holder keeps 300 MB (so only 52 MB is free); a BACKGROUND 352 MB group claim (30 s bound) waits; a trickle of small 39 MB REQUEST-BOUND claims (10 s bound, the default-cap PostgreSQL read) arrives, each holding 200 ms once granted.
+scenario a: the holder leaves at 8 s, the large claim is granted at 8.0 s and holds 6 s; trickle every 250 ms for 12 s (49 claims)
+  WITH the CR1 fix:    large granted at 8,015 ms; small granted 37 (32 queued over 1 s, max wait 9,765 ms), REFUSED 12 (arrivals 1,250 to 4,000 ms)
+  WITHOUT the CR1 fix: large granted at 8,016 ms; small granted 37 (32 queued over 1 s, max wait 9,766 ms), REFUSED 12 (arrivals 1,250 to 4,000 ms)   [identical: the leave path is not used here]
+  OPTION fairness 10,000 ms: large granted at 8,201 ms; small granted 49, REFUSED 0 (16 queued over 1 s, max wait 5,951 ms)
+  OPTION fairness off (0): large granted at 8,200 ms; small granted 49, REFUSED 0 (16 queued over 1 s: the pool is full while the large holds it)
+scenario b: the holder keeps 300 MB for 45 s, so the large claim times out at its 30 s bound; trickle every 500 ms for 44 s (89 claims)
+  WITH the CR1 fix:    large refused at 30,015 ms; small granted 51 (29 queued over 1 s, max wait 9,515 ms), REFUSED 38 (arrivals 1,500 to 20,000 ms)
+  WITHOUT the CR1 fix: large refused at 30,017 ms; small granted 21 (18 queued over 1 s, max wait 9,517 ms), REFUSED 68 (arrivals 1,500 to 35,000 ms)  [30 more small claims stranded and refused at their own bound after the aged claim had left]
+  OPTION fairness 10,000 ms: large refused at 30,013 ms; small granted 69, REFUSED 20 (arrivals 10,500 to 20,000 ms)
+  OPTION fairness off (0): large refused at 30,013 ms; small granted 89, REFUSED 0 (max wait 1 ms)

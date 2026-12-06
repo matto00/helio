@@ -1,0 +1,23 @@
+HEL-1987 task 1.6: coefficient fits, computed offline from kept-before.txt (python3 -I, stdlib+numpy; scripts kept in the lane scratch, not shipped).
+
+bytes-only CSV factor: required = 10.98 (vs peak bytes+rows), 9.27 (vs kept rows only)
+rows/cells/bytes CSV fit: perRow 8 B, perCell 76 B, perByte 2.45 B, est/peak ratios C1..C5 = 1.11, 1.12, 1.10, 1.16, 1.18 (max 1.18)
+
+REST restRowBytes candidate = 8 B x rows + 152 B x JSON values + 36 B x object keys + 2 B x string chars (UTF-16 worst case), fitted at >= 1.10 x the in-read full peak (JSON rows + engine rows live):
+  SL sleeper 1000            est     5.6 MB full     4.5 MB ratio 1.25  est/row   5876 B
+  SL sleeper 12900           est    72.3 MB full    56.6 MB ratio 1.28  est/row   5876 B
+  SL sleeper paged 25000     est   140.1 MB full   110.0 MB ratio 1.27  est/row   5876 B
+  S2 flat 1000               est     2.9 MB full     2.2 MB ratio 1.32  est/row   3043 B
+  S2 flat 25000              est    72.4 MB full    55.6 MB ratio 1.30  est/row   3037 B
+  R2 orders 1000             est     6.3 MB full     5.7 MB ratio 1.11  est/row   6614 B
+  R2 orders 25000            est   158.3 MB full   142.2 MB ratio 1.11  est/row   6638 B
+  R3 wide 25000              est   187.0 MB full   153.9 MB ratio 1.22  est/row   7845 B
+  R4 pairs 25000             est    11.1 MB full     9.9 MB ratio 1.12  est/row    464 B
+  R5 text 1000               est     8.4 MB full     4.6 MB ratio 1.83  est/row   8838 B
+  R5 text 4000               est    33.7 MB full    18.3 MB ratio 1.84  est/row   8839 B
+  S5d 25000                  est    21.7 MB full    19.7 MB ratio 1.10  est/row    912 B
+Dataset: the SAME function applied to the dataset rows JsArray (values counted over the row arrays and cells) vs raw JSON + parsed rows live:
+  D1 500x20     est  1.65 MB full  1.19 MB ratio 1.39
+  D2 500x200    est 15.87 MB full 10.38 MB ratio 1.53
+  D3 500x10x2KB est  8.43 MB full  4.39 MB ratio 1.92
+=> restRowBytes passes the 1.10 x fit on the dataset shapes; no separate SourceRowsClaimBytesPerDatasetValue is needed.
