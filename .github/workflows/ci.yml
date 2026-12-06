@@ -377,7 +377,7 @@ jobs:
       # HEL-1287: JUnit XML (one per suite, `time` attribute) is the per-suite profile source.
       - name: Upload backend JUnit reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-junit-reports-shard-${{ matrix.shard }}
           path: backend/target/**/test-reports/*.xml
@@ -385,7 +385,7 @@ jobs:
           retention-days: 14
       - name: Upload sbt hang diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbt-diagnostics-backend-shard-${{ matrix.shard }}
           path: ${{ runner.temp }}/sbt-diagnostics
@@ -597,7 +597,7 @@ jobs:
 
       - name: Upload sbt hang diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbt-diagnostics-security
           path: ${{ runner.temp }}/sbt-diagnostics
@@ -782,7 +782,7 @@ jobs:
           retention-days: 14
       - name: Upload sbt hang diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbt-diagnostics-e2e-shard-${{ matrix.shard }}
           path: ${{ runner.temp }}/sbt-diagnostics
@@ -888,7 +888,7 @@ jobs:
           retention-days: 14
       - name: Upload sbt hang diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbt-diagnostics-e2e-prod-build
           path: ${{ runner.temp }}/sbt-diagnostics
