@@ -1,9 +1,0 @@
-- `backend/src/main/scala/com/helio/services/auth/MfaService.scala` — `requireSession` (single Forbidden producer), `SessionRequiredMessage`, guard first in all five authenticated methods
-- `backend/src/main/scala/com/helio/api/routes/auth/MfaRoutes.scala` — `sessionOnly` guard inside each matched route before body parsing
-- `backend/src/test/scala/com/helio/api/routes/auth/MfaSessionOnlyRoutesSpec.scala` — new route-level and service-level spec with real minted PAT and DB snapshots
-- `backend/src/test/scala/com/helio/api/routes/auth/MfaApiRoutesSupport.scala` — wire a real `ApiTokenRepository` and `AuditEventRepository` into the shared test tree
-- `backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala` — HEL-483 PAT-confirm test rewritten to assert the 403 and no audit row
-- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRows.scala` — pin `MfaService.scala -> 1`
-- `openspec/changes/archive/2026-10-02-collapse-owner-only-existence-leak/forbidden-classification.md` — classification row for `MfaService.requireSession`
-- `CLAUDE.md` — key-endpoint bullet for the session-only MFA routes
-- `openspec/changes/mfa-routes-require-session/` — tasks, evidence (red-run, green-run, mutations), this file
