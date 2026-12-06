@@ -1,0 +1,16 @@
+Green runs after the implementation (MfaService.requireSession + MfaRoutes.sessionOnly + pin/classification), 2026-12-06
+
+Pin red first (after D1/D2, before the pin edit):
+  ExistenceNotLeakedRoutesSpec: "pin the per-file count of ServiceError.Forbidden producers so none ships unclassified" FAILED
+  (update expectedForbiddenProducers AND forbidden-classification.md together: ... "MfaService.scala" -> 1 ...)
+  same run: MfaSessionOnlyRoutesSpec + AuditMutationInstrumentationRefreshSpec all green (88 of 89 passed).
+
+After the pin + forbidden-classification.md row:
+Shard 1: testOnly com.helio.api.routes.auth.* com.helio.services.auth.* com.helio.api.AuditMutationInstrumentation*
+         com.helio.api.ApiTokenSessionOnlySpec com.helio.api.routes.dashboards.PublicRouteOwnerIdLeakApiSpec
+  Total number of tests run: 315; Suites: completed 34, aborted 0; Tests: succeeded 315, failed 0, canceled 1
+  (one canceled test in this shard; not identified, not one of the HEL-1995 specs, whose tests all succeeded)
+grep -rln "auth/mfa\|MfaService" backend/src/test returns 14 files (the 12 of design.md Context plus MfaSessionOnlyRoutesSpec and ExistenceNotLeakedRows).
+Shard 2: testOnly com.helio.api.http.* com.helio.api.routes.auth.MfaSessionOnlyRoutesSpec
+  Total number of tests run: 228; Suites: completed 13, aborted 0; Tests: succeeded 228, failed 0, canceled 0
+  (includes ExistenceNotLeakedRoutesSpec green with the pin)

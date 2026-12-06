@@ -10,7 +10,7 @@ import com.helio.api.http._
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.auth.MfaService
 
-import scala.concurrent.ExecutionContextExecutor
+import scala.concurrent.{ExecutionContextExecutor, Future}
 
 /** TOTP MFA endpoints (HEL-702, design.md D6): the authenticated enrollment/
  *  status/backup-code/disable surface (`authenticatedRoutes`, mounted inside
@@ -53,32 +53,43 @@ final class MfaRoutes(
     pathPrefix("mfa") {
       concat(
         pathEndOrSingleSlash {
-          get { ServiceResponse.run(mfaService.status(user))(identity) }
+          get { sessionOnly(user) { ServiceResponse.run(mfaService.status(user))(identity) } }
         },
         path("enroll") {
-          post { ServiceResponse.run(mfaService.startEnrollment(user))(identity) }
+          post { sessionOnly(user) { ServiceResponse.run(mfaService.startEnrollment(user))(identity) } }
         },
         path("enroll" / "confirm") {
           post {
-            entity(as[MfaConfirmRequest]) { request =>
-              ServiceResponse.run(mfaService.confirmEnrollment(request, user))(identity)
+            sessionOnly(user) {
+              entity(as[MfaConfirmRequest]) { request =>
+                ServiceResponse.run(mfaService.confirmEnrollment(request, user))(identity)
+              }
             }
           }
         },
         path("backup-codes" / "regenerate") {
           post {
-            entity(as[MfaReauthRequest]) { request =>
-              ServiceResponse.run(mfaService.regenerateBackupCodes(request, user))(identity)
+            sessionOnly(user) {
+              entity(as[MfaReauthRequest]) { request =>
+                ServiceResponse.run(mfaService.regenerateBackupCodes(request, user))(identity)
+              }
             }
           }
         },
         path("disable") {
           post {
-            entity(as[MfaReauthRequest]) { request =>
-              ServiceResponse.runNoContent(mfaService.disable(request, user))
+            sessionOnly(user) {
+              entity(as[MfaReauthRequest]) { request =>
+                ServiceResponse.runNoContent(mfaService.disable(request, user))
+              }
             }
           }
         }
       )
     }
+
+  /** HEL-1995: a PAT caller is refused with the service's 403 BEFORE the body is parsed (inside the method directive, so a
+   *  wrong method on a matched path is still rejected as before), so the answer is the same whatever the body. */
+  private def sessionOnly(user: AuthenticatedUser)(inner: => Route): Route =
+    ServiceResponse.runWith(Future.successful(mfaService.requireSession(user)))(_ => inner)
 }

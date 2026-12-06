@@ -226,6 +226,10 @@ object ExistenceNotLeakedRows {
     // call, so the answer names no token and cannot distinguish a real token id from an absent one; it depends only on the caller's
     // credential type, the mirror image of `McpRefreshFamilyService` below. Not an oracle. Legitimate.
     "ApiTokenService.scala"          -> 2,
+    // HEL-1995: `MfaService.requireSession` refuses a PAT caller (`user.tokenId` defined) on every authenticated MFA method before any
+    // repository call; the answer depends only on the credential type, never on the account's MFA state or the code supplied. Not an
+    // oracle. Legitimate.
+    "MfaService.scala"               -> 1,
     "AccessCheckerImpl.scala"        -> 1,
     "AutoLayoutService.scala"        -> 1,
     "DashboardContentsService.scala" -> 1,

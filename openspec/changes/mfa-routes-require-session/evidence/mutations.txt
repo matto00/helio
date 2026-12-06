@@ -1,0 +1,17 @@
+Mutations (design.md D4), each run on MfaSessionOnlyRoutesSpec after green, then reverted. 2026-12-06
+
+m1  route guard dropped (MfaRoutes.sessionOnly body = inner), service guard kept
+    -> 1 failed / 12 passed: "be refused before the body is parsed, so a malformed body is 403 not 400": 400 Bad Request was not equal to 403 Forbidden
+
+m2  both guards dropped for `disable` (route sessionOnly -> identity, service disable unguarded)
+    -> 4 failed / 9 passed: disable with valid TOTP (204 vs 403), disable with valid backup code (204 vs 403),
+       malformed body (400 vs 403), and the direct MfaService check (false was not equal to true)
+
+m3  predicate inverted (tokenId.isEmpty)
+    -> 13 failed / 0 passed: every session path (enableMfa, MfaApiRoutesSupport.scala:159 "403 was not equal to 200"), the
+       PAT cases (200 vs 403 on enroll for an un-enrolled user), the session parity case
+
+m4  service guard removed from every method, route guard kept (D2 masks it through the routes)
+    -> 1 failed / 12 passed: only the direct MfaService check "refuse every method with Forbidden and touch no row" (false was not equal to true)
+
+All four reverted; the final tree is the green run of green-run.txt.

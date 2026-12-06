@@ -44,7 +44,19 @@ final class MfaService(
       auditService.record(actorUserId, tokenId, source, action, "user", actorUserId.map(_.value), metadata)
 
 
-  def status(user: AuthenticatedUser): Future[Either[ServiceError, MfaStatusResponse]] =
+  /** HEL-1995: managing MFA takes a session. A Personal Access Token (`tokenId` defined) is refused before any repository
+   *  call, so nothing is read or written; the answer depends only on the credential type, never on the account's MFA
+   *  state or the code supplied. The file's single `ServiceError.Forbidden` producer. */
+  def requireSession(user: AuthenticatedUser): Either[ServiceError, Unit] =
+    if (user.tokenId.isDefined) Left(ServiceError.Forbidden(SessionRequiredMessage)) else Right(())
+
+  private def sessionOnly[A](user: AuthenticatedUser)(onSession: => Future[Either[ServiceError, A]]): Future[Either[ServiceError, A]] =
+    requireSession(user) match {
+      case Left(refused) => Future.successful(Left(refused))
+      case Right(_)      => onSession
+    }
+
+  def status(user: AuthenticatedUser): Future[Either[ServiceError, MfaStatusResponse]] = sessionOnly(user) {
     mfaRepo.findUserMfa(user.id).flatMap {
       case None =>
         Future.successful(Right(MfaStatusResponse(enabled = false, verifiedAt = None, backupCodesRemaining = 0)))
@@ -59,12 +71,13 @@ final class MfaService(
           )
         }
     }
+  }
 
 
   /** 409 if already enabled; otherwise generates a fresh secret and upserts
    *  a disabled row (re-issuing replaces any prior unconfirmed secret —
    *  `totp-mfa-enrollment` spec). */
-  def startEnrollment(user: AuthenticatedUser): Future[Either[ServiceError, MfaEnrollResponse]] =
+  def startEnrollment(user: AuthenticatedUser): Future[Either[ServiceError, MfaEnrollResponse]] = sessionOnly(user) {
     mfaRepo.findUserMfa(user.id).flatMap {
       case Some(existing) if existing.enabled =>
         Future.successful(Left(ServiceError.Conflict("MFA is already enabled")))
@@ -86,11 +99,12 @@ final class MfaService(
             }
         }
     }
+  }
 
   /** Verifies `code` against the pending (unconfirmed) secret; on success
    *  enables MFA and issues a fresh set of backup codes, returned in
    *  plaintext exactly once. */
-  def confirmEnrollment(req: MfaConfirmRequest, user: AuthenticatedUser): Future[Either[ServiceError, MfaBackupCodesResponse]] =
+  def confirmEnrollment(req: MfaConfirmRequest, user: AuthenticatedUser): Future[Either[ServiceError, MfaBackupCodesResponse]] = sessionOnly(user) {
     mfaRepo.findUserMfa(user.id).flatMap {
       case Some(mfa) if !mfa.enabled =>
         TotpSupport.verify(mfa.totpSecret, req.code, mfa.lastUsedStep) match {
@@ -103,18 +117,21 @@ final class MfaService(
         }
       case _ => Future.successful(Left(InvalidCode))
     }
+  }
 
-  def regenerateBackupCodes(req: MfaReauthRequest, user: AuthenticatedUser): Future[Either[ServiceError, MfaBackupCodesResponse]] =
+  def regenerateBackupCodes(req: MfaReauthRequest, user: AuthenticatedUser): Future[Either[ServiceError, MfaBackupCodesResponse]] = sessionOnly(user) {
     requireCurrentAuth(req.code, user)(issueBackupCodes(user.id, confirmStep = None)).map { result =>
       if (result.isRight) audit(Some(user.id), "auth.mfa.backup_codes.regenerate", source = user.source, tokenId = user.tokenId)
       result
     }
+  }
 
-  def disable(req: MfaReauthRequest, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+  def disable(req: MfaReauthRequest, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] = sessionOnly(user) {
     requireCurrentAuth(req.code, user)(mfaRepo.deleteUserMfa(user.id).map(Right(_))).map { result =>
       if (result.isRight) audit(Some(user.id), "auth.mfa.disable", source = user.source, tokenId = user.tokenId)
       result
     }
+  }
 
 
   /** `Some(challengeToken)` iff the user has MFA enabled — `None` tells
@@ -271,6 +288,9 @@ final class MfaService(
 }
 
 object MfaService {
+
+  /** HEL-1995: the 403 text for a PAT caller of an authenticated MFA method (see [[MfaService.requireSession]]). */
+  val SessionRequiredMessage: String = "Managing MFA requires signing in"
 
   /** Uniform failure for every MFA credential-proof rejection (wrong/expired/
    *  unknown/attempt-capped code or challenge) -- evaluation-1.md CR1: the

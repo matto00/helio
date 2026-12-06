@@ -1,0 +1,34 @@
+Red run against UNMODIFIED main code (no MfaService/MfaRoutes change), 2026-12-06
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.auth.MfaSessionOnlyRoutesSpec com.helio.api.AuditMutationInstrumentationRefreshSpec"
+(only [info]/[error] lines kept; Flyway boots at v154)
+
+[info] AuditMutationInstrumentationRefreshSpec:
+[info] - should refuse MfaService.confirmEnrollment invoked by a PAT-authenticated caller with 403 and record no auth.mfa.enable audit event *** FAILED ***
+[info]   200 OK was not equal to 403 Forbidden (AuditMutationInstrumentationRefreshSpec.scala:90)
+[info] (8 data source refresh tests: passed)
+[info] MfaSessionOnlyRoutesSpec:
+[info] - should be refused on disable with a valid current TOTP, and change nothing *** FAILED ***
+[info]   204 No Content was not equal to 403 Forbidden
+[info] - should be refused on disable with a valid unused backup code, and consume nothing *** FAILED ***
+[info]   204 No Content was not equal to 403 Forbidden
+[info] - should be refused on backup-codes/regenerate with a valid TOTP, and change nothing *** FAILED ***
+[info]   200 OK was not equal to 403 Forbidden
+[info] - should be refused on backup-codes/regenerate with a valid backup code, and consume nothing *** FAILED ***
+[info]   200 OK was not equal to 403 Forbidden
+[info] - should be refused on enroll/confirm with a valid code for the pending secret, and leave it unconfirmed *** FAILED ***
+[info]   200 OK was not equal to 403 Forbidden
+[info] - should be refused on enroll for an un-enrolled user, and create no pending secret *** FAILED ***
+[info]   200 OK was not equal to 403 Forbidden
+[info] - should be refused on enroll for an enabled user (not the 409 a session gets), and rotate nothing *** FAILED ***
+[info]   409 Conflict was not equal to 403 Forbidden
+[info] - should be refused on status, for an un-enrolled and for an enabled user alike *** FAILED ***
+[info]   200 OK was not equal to 403 Forbidden
+[info] - should be refused before the body is parsed, so a malformed body is 403 not 400 *** FAILED ***
+[info]   400 Bad Request was not equal to 403 Forbidden
+[info] - should keep the method directive: a wrong method on a matched path is rejected as before      (GREEN by design: a PAT GET on /disable is 405 on unmodified code; design.md D2 holds)
+[info] - should stay 403 for a scoped PAT on disable (refused earlier by the scope check), changing nothing   (GREEN by design, design.md D3)
+[info] - should behave exactly as before: status, regenerate and disable all succeed   (session parity, GREEN)
+[info] - should refuse every method with Forbidden and touch no row, even given a valid code *** FAILED ***
+[info]   false was not equal to true (MfaSessionOnlyRoutesSpec.scala:227)
+[info] Tests: succeeded 11, failed 11, canceled 0, ignored 0, pending 0
+[error] Failed tests: AuditMutationInstrumentationRefreshSpec, MfaSessionOnlyRoutesSpec
