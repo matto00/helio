@@ -1,0 +1,16 @@
+HEL-1987 cycle 2, item 1 red run, BEFORE the D4a code (base 54192197f plus the spec file SourceRowsGroupAllotmentSpec). Committed together with the fix (the pre-commit hook runs the suite, so a red spec cannot be committed alone; no --no-verify).
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.engine.SourceRowsGroupAllotmentSpec"
+Workload (c) shape on an idle 352 MB injected pool: 2 x SQL roots (claim 192 MB, in flight 144 MB, kept 112 MB) + 2 x REST roots (claim 40 MB, 28 MB); claims sum to 464 MB, so the group claim is the whole pool.
+
+[info] - should be admitted whole, never refused busy, with the roots in the order sql1, sql2, rest1, rest2 *** FAILED ***
+[info]   refused on an idle pool: Source "rest2": Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly
+[info] - should be admitted whole, never refused busy, with the roots in the order rest1, rest2, sql1, sql2 *** FAILED ***
+[info]   refused on an idle pool: Source "sql1": Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly
+[info] - should be admitted whole, never refused busy, with the roots in the order sql1, rest1, sql2, rest2 *** FAILED ***
+[info]   refused on an idle pool: Source "rest2": Server busy ...
+[info] - should be admitted whole, never refused busy, with the roots in the order rest1, sql1, rest2, sql2 *** FAILED ***
+[info]   refused on an idle pool: Source "sql2": Server busy ...
+[info] - should be admitted whole five times in a row *** FAILED ***
+[info] Tests: succeeded 0, failed 5, canceled 0, ignored 0, pending 0
+
+Reading: with the open-order allotment of cycle 1 workload (c) is refused busy on an IDLE pool in every root order (a root that opens late gets a share too small for its first charge and the pool is already the group's). This is evaluation-1 item 1, confirmed.

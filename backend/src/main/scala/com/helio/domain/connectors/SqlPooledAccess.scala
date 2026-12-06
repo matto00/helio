@@ -86,7 +86,7 @@ private[connectors] object SqlPooledAccess {
     def walk(t: Throwable, depth: Int): Boolean =
       depth < 20 && t != null && (t match {
         // HEL-1963: a limit refusal or a deadline aborted the connection (a streaming result was not drained): never reuse it.
-        case _: SqlReadLimitException | _: SqlReadDeadlineException => true
+        case _: SqlReadLimitException | _: SqlReadDeadlineException | _: SqlRowsBusyException => true
         case s: SQLException =>
           Option(s.getSQLState).exists(st => st.startsWith("08") || st == "57014") || walk(s.getNextException, depth + 1) || walk(s.getCause, depth + 1)
         case other => walk(other.getCause, depth + 1)

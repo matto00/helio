@@ -176,7 +176,10 @@ private[engine] trait EngineTreeWalkOps { this: InProcessPipelineEngine =>
     var evaluatedIds: Set[NodeKey] = rootIds.map(rid => RootKey(rid): NodeKey).toSet ++ externalLanes.keys.map(sid => StepKey(sid): NodeKey)
     var counts: Map[String, Long] = Map.empty
 
-    val ctx = contextTransform(makeContext(dataSourceRepo, assertionSink, truncationSink, stepId => nodeOutcomes.get(StepKey(stepId)).map(_.rows), writeBackSink, ownerUserId, truncationSink.paging))
+    val baseCtx = makeContext(dataSourceRepo, assertionSink, truncationSink, stepId => nodeOutcomes.get(StepKey(stepId)).map(_.rows), writeBackSink, ownerUserId, truncationSink.paging)
+    val ctx     = contextTransform(baseCtx)
+    // HEL-1987: a transform that replaced `loadSource` (the draft preview's stand-in, which refuses every read) keeps it: a node must not swap in a real loader.
+    val sourceLoaderReplaced = ctx.loadSource ne baseCtx.loadSource
 
     rootFrames.foreach { case (rid, rows) => onNodeProgress(RootKey(rid), rows.size.toLong) }
 
@@ -196,7 +199,16 @@ private[engine] trait EngineTreeWalkOps { this: InProcessPipelineEngine =>
     // HEL-905 (design.md Decision 7): a disabled node is transparent -- it is never
     // evaluated; its incoming frame passes through unchanged.
     def evalNode(step: PipelineStep, currentRows: Seq[Row]): Future[Seq[Row]] =
-      if (step.enabled) evalOneStep(currentRows, step, nodeContext, buildLanePath) else Future.successful(currentRows)
+      if (!step.enabled) Future.successful(currentRows)
+      else {
+        // HEL-1987 D4: a join/union/lookup reads at most one secondary, and the walk evaluates one node at a time, so each node gets its own
+        // rows unit (claimed by the secondary load, under the run's claim budget) held until this node's future completes, success or failure.
+        val hold = newRunHold(truncationSink.claimBudget)
+        val nctx = nodeContext
+        val nodeCtx = if (sourceLoaderReplaced) nctx else nctx.copy(loadSource = secondaryLoader(dataSourceRepo, truncationSink, truncationSink.paging)(hold))
+        evalOneStep(currentRows, step, nodeCtx, buildLanePath)
+          .transform { r => hold.close(); r }
+      }
 
     // HEL-1630 (owner ruling C7), HEL-1660 (owner ruling 4): with a live-cell budget the node's context carries a text budget whose
     // running total is what the request or run has left under it (the parent is still retained, so `held` includes it), so a

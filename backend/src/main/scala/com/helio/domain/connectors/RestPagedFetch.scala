@@ -35,7 +35,10 @@ final class RestPagedFetch(
     nowMillis: () => Long = RestRetryTiming.monotonicMillis,
     // HEL-1961 D4b: the read's reservations. A page's row extraction runs as in-flight work that cannot START once the read is closed (the page is then
     // dropped as the time-budget error) and, once started, keeps the page's parse reservation until it returns, even if the deadline completes the fetch.
-    reads: ReadReservations = ReadReservations.Off
+    reads: ReadReservations = ReadReservations.Off,
+    // HEL-1987 D2: the read's rows account. Each page's kept rows are charged (non-waiting) as they are extracted, BEFORE the page's parse
+    // reservation or the opt-in permit is released at the next `begin`/`finish`, so extracted rows are never priced by neither.
+    account: RowsAccount = null
 )(implicit ec: ExecutionContext) {
 
   private def originOf(uri: Uri): (String, String, Int) = (uri.scheme.toLowerCase, uri.authority.host.address.toLowerCase, uri.effectivePort)
@@ -85,6 +88,9 @@ final class RestPagedFetch(
             reads.extracting(toRows(page.json).map(rows => (rows, acc ++ rows))) match {
               case None              => Future.successful(budgetError) // the read closed before extraction began
               case Some(Left(err))   => Future.successful(named(err))
+              case Some(Right((rows, all))) if account != null && !account.charge(RestRowEstimate.bytes(rows.take(math.max(0, cap - acc.size)))) =>
+                // the rows pool is full right now: a non-waiting refusal, the read ends and its unit releases everything
+                Future.successful(named(SourceReadLimits.SourceRowsBusyMessage))
               case Some(Right((rows, all))) =>
                 completed.set(n)
                 if (all.size > cap) Future.successful(Right(PagedRows(all.take(cap), truncated = true, pages = n)))

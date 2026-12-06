@@ -21,22 +21,34 @@ object Acquisition {
  *  capacity is granted at once, even while a larger one waits (no head-of-line blocking); one that does not fit waits (as a `Future`,
  *  parking no thread) up to `maxWait`, is re-checked in arrival order on every release, and fails (`false`) on timeout. A waiter can be
  *  cancelled. Siblings of [[LargeReadGate]], which is untouched. */
-class WeightedReadPool(val capacity: Long) {
+class WeightedReadPool(val capacity: Long, val fairnessMillis: Long = 0L, clock: () => Long = () => System.nanoTime()) {
 
-  private final class Waiter(val weight: Long, val promise: Promise[Boolean])
+  private final class Waiter(val weight: Long, val promise: Promise[Boolean]) { val since: Long = clock() }
 
   private val lock    = new Object
   private var used    = 0L
   private val waiters = mutable.ArrayBuffer.empty[Waiter]
 
+  /** HEL-1987 D5: with fairness on (`fairnessMillis` > 0), a waiter that has waited that long is aged: a new claim queues behind it, and a release
+   *  stops granting at it. Off (0) for HEL-1961's pools, which are unchanged. */
+  private def aged(w: Waiter): Boolean = fairnessMillis > 0 && clock() - w.since >= fairnessMillis * 1000000L
+
   def acquire(weight: Long, maxWait: FiniteDuration): Acquisition = {
     require(weight >= 0 && weight <= capacity, s"weight $weight is outside the pool capacity $capacity")
     lock.synchronized {
-      if (used + weight <= capacity) { used += weight; Acquisition.granted }
+      // A zero-weight claim cannot starve anyone, so it is granted at once even behind an aged waiter.
+      val behindAged = weight > 0 && fairnessMillis > 0 && waiters.exists(aged)
+      if (!behindAged && used + weight <= capacity) { used += weight; Acquisition.granted }
       else {
         val waiter = new Waiter(weight, Promise[Boolean]())
         waiters += waiter
-        val drop = () => { lock.synchronized(waiters -= waiter); waiter.promise.trySuccess(false); () }
+        val drop = () => {
+          val removed = lock.synchronized { val i = waiters.indexOf(waiter); if (i >= 0) { waiters.remove(i); true } else false }
+          waiter.promise.trySuccess(false)
+          // Fairness (final-gate CR1): a waiter that leaves (timeout or cancel) may have been the aged one a release was stopping at, so the
+          // waiters it blocked are re-checked at once, with nothing freed. Fairness off (HEL-1961's pools): nothing blocked, behaviour unchanged.
+          if (removed && fairnessMillis > 0) release(0L)
+        }
         if (maxWait <= Duration.Zero) { drop(); new Acquisition(waiter.promise.future, () => ()) }
         else {
           val timeout = WeightedReadPool.timer.schedule(new Runnable { def run(): Unit = drop() }, maxWait.toMillis, TimeUnit.MILLISECONDS)
@@ -52,9 +64,11 @@ class WeightedReadPool(val capacity: Long) {
       used -= weight
       val handed = mutable.ArrayBuffer.empty[Waiter]
       val it     = waiters.iterator
-      while (it.hasNext) {
+      var stop   = false
+      while (!stop && it.hasNext) {
         val w = it.next()
         if (used + w.weight <= capacity) { used += w.weight; handed += w }
+        else if (aged(w)) stop = true // nothing queued after an aged waiter is granted ahead of it
       }
       waiters --= handed
       handed
@@ -63,6 +77,12 @@ class WeightedReadPool(val capacity: Long) {
       // A waiter that timed out between the grant and here lost the race: hand its weight back.
       if (!w.promise.trySuccess(true)) release(w.weight)
     }
+  }
+
+  /** HEL-1987 D5: a holder's non-waiting growth. Granted if it fits the free capacity, refused at once otherwise (including a weight over the
+   *  capacity, which `acquire` would reject with an exception). Never queues and never consults fairness, so a running load can always finish. */
+  def tryGrow(weight: Long): Boolean = lock.synchronized {
+    if (weight >= 0 && weight <= capacity - used) { used += weight; true } else false
   }
 
   /** Capacity currently in use (granted, not released); for tests. */

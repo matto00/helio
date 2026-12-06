@@ -1,10 +1,10 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.{ConnectorResolveContext, SqlConnectorDriver}
+import com.helio.domain.connectors.{ClaimBudget, ConnectorResolveContext, RowsHold, SqlConnectorDriver}
 import com.helio.domain.connectors.PagingCheck
 import com.helio.domain.model.{PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
-import PipelineRowJson.{Row, parseStaticRows}
+import PipelineRowJson.Row
 import spray.json.JsObject
 import java.time.Instant
 import scala.concurrent.Future
@@ -19,93 +19,36 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
 
   /** Load the initial rows for a pipeline's source data source, plus whether the read was
    *  truncated by `SourceReadLimits.rowCap` and the true total when known (HEL-861, design D5). Static /
-   *  CSV / text / PDF / image are uncapped and always report `SourceReadStats(false, None)`. */
-  def loadRowsWithStats(ds: DataSource, dataSourceRepo: DataSourceRepository, pagingSink: PagingSink = PagingSink.discard): Future[(Seq[Row], SourceReadStats)] = ds match {
-    case s: DatasetSource =>
-      // HEL-1074: swapped off `readRawConfig`/`config` onto `dataset_rows` (Decision 9) --
-      // `config` is cleared to `{}` for every migrated `dataset`-kind source.
-      dataSourceRepo.readDatasetRows(s.id).map {
-        case None      => (Seq.empty, SourceReadStats(truncated = false, availableRowCount = None))
-        case Some(obj) => (parseStaticRows(obj), SourceReadStats(truncated = false, availableRowCount = None))
-      }
-    case c: CsvSource =>
-      c.config.sourceUrl match {
-        case Some(url) =>
-          // HEL-862 design.md Decision 4: the load-bearing branch for AC3 — a
-          // scheduled run never calls DataSourceService.refreshCsv, so this
-          // engine-level re-fetch is the only thing that keeps a scheduled
-          // run from serving the original snapshot forever.
-          urlFetch("csv", url).flatMap {
-            case Left(err) =>
-              Future.failed(
-                new IllegalArgumentException(
-                  "CSV data source '" + c.name + "' (id=" + c.id.value + "): " + err
-                )
-              )
-            case Right(bytes) =>
-              csvRowsWithinLimits(c, bytes)
-          }
-        case None =>
-          if (c.config.path.isEmpty)
-            Future.failed(
-              new IllegalArgumentException(
-                "CSV data source '" + c.name + "' (id=" + c.id.value +
-                  ") is missing required config key 'path'"
-              )
-            )
-          else fileSystem.read(c.config.path).flatMap(bytes => csvRowsWithinLimits(c, bytes))
-      }
-    case t: TextSource =>
-      t.config.sourceUrl match {
-        case Some(url) =>
-          // HEL-881 design.md Decision 1/2: mirrors the CSV branch above — a
-          // scheduled/manual/preview run never calls
-          // DataSourceService.refreshText, so this engine-level re-fetch is
-          // the only thing that keeps a run from serving the snapshot
-          // captured at creation time forever.
-          urlFetch("text", url).flatMap {
-            case Left(err) =>
-              Future.failed(
-                new IllegalArgumentException(
-                  "Text data source '" + t.name + "' (id=" + t.id.value + "): " + err
-                )
-              )
-            case Right(bytes) =>
-              Future.successful((loadTextRowFromBytes(t.config.path, bytes), SourceReadStats(truncated = false, availableRowCount = None)))
-          }
-        case None =>
-          if (t.config.path.isEmpty)
-            Future.failed(
-              new IllegalArgumentException(
-                "Text data source '" + t.name + "' (id=" + t.id.value +
-                  ") is missing required config key 'path'"
-              )
-            )
-          else fileSystem.read(t.config.path).map(bytes => (loadTextRowFromBytes(t.config.path, bytes), SourceReadStats(truncated = false, availableRowCount = None)))
-      }
-    case p: PdfSource =>
-      p.config.sourceUrl match {
-        case Some(url) =>
-          // HEL-881 design.md Decision 1/2: same shared seam as text/CSV.
-          urlFetch("pdf", url).flatMap {
-            case Left(err) =>
-              Future.failed(
-                new IllegalArgumentException(
-                  "PDF data source '" + p.name + "' (id=" + p.id.value + "): " + err
-                )
-              )
-            case Right(bytes) =>
-              loadPdfRowsFromBytes(p, bytes).map(rows => (rows, SourceReadStats(truncated = false, availableRowCount = None)))
-          }
-        case None =>
-          if (p.config.path.isEmpty)
-            Future.failed(
-              new IllegalArgumentException(
-                "PDF data source '" + p.name + "' (id=" + p.id.value +
-                  ") is missing required config key 'path'"
-              )
-            )
-          else fileSystem.read(p.config.path).flatMap(loadPdfRowsFromBytes(p, _)).map(rows => (rows, SourceReadStats(truncated = false, availableRowCount = None)))
+   *  CSV / text / PDF / image are uncapped and always report `SourceReadStats(false, None)`.
+   *
+   *  HEL-1987 D4: `rowsHold` is the loader unit the rows are claimed in: a run's group (already claimed), a secondary's (claimed by this load), or
+   *  `null` for a standalone load, which makes its own unit on the shared rows pool. `pre` is a CSV/text/PDF/dataset root's raw input already read
+   *  by the run (the group claim needs it before any root starts). */
+  def loadRowsWithStats(
+      ds: DataSource,
+      dataSourceRepo: DataSourceRepository,
+      pagingSink: PagingSink = PagingSink.discard,
+      rowsHold: RowsHold = null,
+      pre: Option[PreRead] = None
+  ): Future[(Seq[Row], SourceReadStats)] =
+    // A standalone load (the sample, a preview) makes its own unit on this engine's rows pool (the injectable seam), closed when the load ends.
+    if (rowsHold == null && !ds.isInstanceOf[ImageSource]) {
+      val own = newRunHold(ClaimBudget.request())
+      loadInUnit(ds, dataSourceRepo, pagingSink, own, pre).transform { r => own.close(); r }
+    } else loadInUnit(ds, dataSourceRepo, pagingSink, rowsHold, pre)
+
+  private def loadInUnit(
+      ds: DataSource,
+      dataSourceRepo: DataSourceRepository,
+      pagingSink: PagingSink,
+      rowsHold: RowsHold,
+      pre: Option[PreRead]
+  ): Future[(Seq[Row], SourceReadStats)] = ds match {
+    case _: DatasetSource | _: CsvSource | _: TextSource | _: PdfSource =>
+      // Pre-read while holding nothing, then claim, then parse (design D2).
+      pre.fold(preRead(ds, dataSourceRepo))(p => Future.successful(Some(p))).flatMap {
+        case Some(p) => loadPreRead(ds, p, rowsHold)
+        case None    => Future.failed(new IllegalArgumentException("No input could be read for source " + ds.name))
       }
     case i: ImageSource =>
       i.config.sourceUrl match {
@@ -159,7 +102,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
           )
         )
       else
-        withRowCap(r) { cap => connector.fetch(r.config, cap, ConnectorResolveContext.Internal).flatMap {
+        withRowCap(r) { cap => connector.fetchInUnit(r.config, cap, ConnectorResolveContext.Internal, rowsHold).flatMap {
           case Left(err)      => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(r.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
             // HEL-1901: a conclusive read is observed (set or clear); an inconclusive one records nothing.
@@ -177,7 +120,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
             }
         } }
     case s: SqlSource =>
-      withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked).flatMap {
+      withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked, rowsHold = rowsHold).flatMap {
         case Left(err)      => Future.failed(new IllegalArgumentException(err))
         case Right(outcome) =>
           Future.successful {

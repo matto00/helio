@@ -1,0 +1,27 @@
+HEL-1987 cycle 2 evidence (nice -n 19 sbt -J-Xmx3g, one measurement JVM at a time, at most 4 concurrent reads; real 352 MB pool).
+
+== Workloads end to end (SourceRowsWorkloadSpec: embedded PostgreSQL SQL roots, a real RestApiConnectorDriver against a local paged Sleeper stub, real CSV and dataset loads; each through InProcessExecutionBackend.execute or the engine's standalone unit) after D4a (largest-claim-first allotment)
+[AFTER D4a] scenario c-fast reps 5 pool 352 MB peakPoolInUse 352.0 MB; rep 1: (c) ok(25000) 0.8s ; rep 2: ok 0.4s ; rep 3: ok 0.4s ; rep 4: ok 0.4s ; rep 5: ok 0.5s; poolInUseAtEnd 0.0 MB
+[AFTER D4a] scenario c-slow (REST upstream 1,000 ms a page, 5 pages) reps 5 pool 352 MB peakPoolInUse 352.0 MB; rep 1: (c) ok(25000) 6.8s ; rep 2: ok 6.4s ; rep 3: ok 6.4s ; rep 4: ok 6.3s ; rep 5: ok 6.3s; poolInUseAtEnd 0.0 MB
+[AFTER D4a] scenario d reps 5: a SQL sample (default cap, standalone unit) 300 ms after (c): run ok 0.4-0.8 s, sample ok(1000) 0.2-0.5 s every rep
+[AFTER D4a] scenario f reps 5 (peakPoolInUse 226.9 MB): 2 CSV-rooted runs (20,000 x 8 x 12 ch, 2 MiB) + 1 dataset-rooted run (500 rows) + 1 R1 25,001-row SQL run, 4 concurrent: every one ok, 0.0-0.3 s
+[AFTER D4a] scenario g reps 5 (peakPoolInUse 304.3 MB): a 25,000-row R2 SQL secondary load beside 3 R1 25,001-row SQL runs, 4 concurrent: every one ok, 0.3-0.9 s
+(c) was refused busy on an IDLE pool in every root order BEFORE D4a: see red-cycle2-d4a-group-allotment.txt.
+
+== Text and PDF kept heap (SourceRowsTextPdfHeapSpec, real files; estimate = SourceReadLimits.csvClaimBytes; PDF built with PDFBox, the extractor's own library)
+TEXT 1 MiB ASCII                        bytes    1.00 MiB estimate    2.45 MB peak(bytes+row)    4.00 MB est/peak 0.61
+TEXT 15 MiB ASCII (CSV cap size)        bytes   15.00 MiB estimate   36.75 MB peak(bytes+row)   32.00 MB est/peak 1.15
+TEXT 5 MiB Latin-1 (e-acute, 2 B UTF-8) bytes    5.00 MiB estimate   12.25 MB peak(bytes+row)   10.00 MB est/peak 1.22
+TEXT 15 MiB CJK (3 B UTF-8, UTF-16 heap) bytes   15.00 MiB estimate   36.75 MB peak(bytes+row)   28.00 MB est/peak 1.31
+PDF  realistic 40 pages x 2 KB          bytes 0.01 MiB chars 79200   estimateBeforeLoad 0.02 MB estimateAfterTrueUp 0.17 MB peak 6.54 MB (first PDFBox use: about 6 MB of one-time library heap)
+PDF  400 pages x 4 KB                   bytes 0.09 MiB chars 1843500 estimateBeforeLoad 0.21 MB estimateAfterTrueUp 3.69 MB peak 1.96 MB post/peak 1.89 pre/peak 0.11
+PDF  compressible 100 pages x 20 KB     bytes 0.02 MiB chars 2000000 estimateBeforeLoad 0.05 MB estimateAfterTrueUp 3.86 MB peak 1.96 MB post/peak 1.97 pre/peak 0.02
+
+== Cycle-2 mutations (each turned its spec red; reverted; the final full run of the touched shards is green)
+J1  per-claim waits (1 s each) for a request-bound node unit instead of the shared deadline: SourceRowsJoinDeadlineSpec FAILED, "1.611710333 was not less than 1.35" (shared deadline: 1.0 s).
+S1  the standalone engine load given the 30 s background budget instead of the 10 s request budget: SourceRowsSampleBusySpec FAILED both cases (TimeoutException after 18 s; the bound server answered Pekko's generic 503 with no Retry-After: "None was not equal to Some(10)").
+D1  a node's secondary loader allowed to replace a loadSource that the context transform refused: SourceRowsDraftRefusalSpec FAILED ("false was not equal to true").
+F1  the shared rows pool built with fairness off: SourceRowsPoolSpec "build the shared rows pool ... with fairness on" FAILED (0 was not equal to 1000).
+G1  RowsHold.grow made to WAIT (800 ms acquire): SourceRowsDeadlockSpec "complete or fail at once with 4 readers" FAILED (800 was not less than 500).
+P1  a claim per root instead of the run's one group claim (each root given a null hold): SourceRowsRunSpec FAILED 3 of 6 ("take ONE group claim": 10000.24 ms was not less than 2000; the dataset-only wait and the two-root admit cases too).
+R1  REST rows charged only AFTER the parse reservation is released: SourceRowsRestSpec FAILED 3 of 6 (parse reservation in use at the charge: 0 was not greater than 0).

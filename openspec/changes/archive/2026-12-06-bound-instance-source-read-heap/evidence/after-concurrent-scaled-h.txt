@@ -1,0 +1,18 @@
+HEL-1987 task 5.1 raw AFTER reports (SourceRowsAfterHeapSpec, base = this branch, nice -n 19 sbt -J-Xmx3g). Each worker is its own unit on the pool and closes when its read ends; the peak is the heap during the reads and the peak pool-accounted bytes.
+
+-- real 352 MB pool, forked test JVM -Xmx3g
+[AFTER] scenario sql4      pool 352 MB maxHeap 3072 MB peakHeap 147.6 MB peakPoolInUse 346.5 MB total 2.2 s; workers: B2 sql 25000x28 -> ok(25000 rows) in 1.0 s | B2 sql 25000x28 -> ok(25000 rows) in 1.3 s | B2 sql 25000x28 -> ok(25000 rows) in 1.8 s | B2 sql 25000x28 -> ok(25000 rows) in 2.2 s
+[AFTER] scenario mixed     pool 352 MB maxHeap 3072 MB peakHeap 197.6 MB peakPoolInUse 346.5 MB total 2.2 s; workers: B2 sql 25000x28 -> ok(25000 rows) in 1.9 s | B2 sql 25000x28 -> ok(25000 rows) in 2.2 s | REST R3 25000 -> ok(25000 rows) in 1.0 s | CSV 14.6 MiB -> ok(15000 rows) in 0.3 s
+[AFTER] scenario rest4     pool 352 MB maxHeap 3072 MB peakHeap 147.9 MB peakPoolInUse 195.3 MB total 3.3 s; workers: REST R3 25000 -> ok(25000 rows) in 2.6 s | REST R3 25000 -> ok(25000 rows) in 1.8 s | REST R3 25000 -> ok(25000 rows) in 1.0 s | REST R3 25000 -> ok(25000 rows) in 3.3 s
+[AFTER] scenario sqlsmall4 pool 352 MB maxHeap 3072 MB peakHeap 131.0 MB peakPoolInUse 349.9 MB total 0.6 s; workers: B2 sql 8000x28 -> ok(8000 rows) in 0.6 s | (x4, all four admitted together)
+
+-- scaled proof: forked test JVM -Xmx400m (400/1536 of the prod heap) with an injected 92 MB pool (352 x 400/1536)
+[AFTER scaled -Xmx400m] scenario sql4      pool 92 MB maxHeap 400 MB peakHeap 22.8 MB peakPoolInUse 92.0 MB total 0.9 s; workers: B2 25000x28 -> BUSY (curated message) in 0.3 / 0.7 / 0.5 / 0.9 s
+[AFTER scaled -Xmx400m] scenario rest4     pool 92 MB maxHeap 400 MB peakHeap 121.2 MB peakPoolInUse 92.0 MB total 0.9 s; workers: REST R3 25000 -> BUSY in 0.7 / 0.5 / 0.9 / 0.3 s
+[AFTER scaled -Xmx400m] scenario mixed     pool 92 MB maxHeap 400 MB peakHeap 127.7 MB peakPoolInUse 92.0 MB total 1.0 s; workers: B2 -> BUSY in 0.8 s, B2 -> BUSY in 0.6 s, REST R3 -> BUSY in 0.3 s, CSV 14.6 MiB -> ok(15000 rows) in 0.9 s
+[AFTER scaled -Xmx400m] scenario sqlsmall4 pool 92 MB maxHeap 400 MB peakHeap 32.6 MB peakPoolInUse 87.5 MB total 0.9 s; workers: B2 8000x28 -> ok in 0.7 / 0.9 / 0.4 / 0.6 s (one at a time)
+(BEFORE, the same scenarios at -Xmx400m: all three ended in OutOfMemoryError; see concurrent-and-scaled-before.txt.)
+
+-- D9 (i-b) workload (h): four default-cap (1,000-row, 30-column) PostgreSQL reads, injected 100 MB pool (claim about 38.9 MiB each: ceiling 2)
+[AFTER (h) scaled pool] scenario h      pool 100 MB peakPoolInUse 83.9 MB total 0.3 s; workers: R4 1000x30 -> ok(1000 rows) in 0.2 / 0.3 / 0.3 / 0.2 s
+[AFTER (h) scaled pool] scenario hslow  pool 100 MB (2,000 ms per server-to-client turn: a read takes about 12 s) peakPoolInUse 77.9 MB total 12.1 s; workers: R4 -> BUSY in 10.0 s, R4 -> BUSY in 10.0 s, R4 -> ok(1000 rows) in 12.1 s, R4 -> ok(1000 rows) in 12.1 s

@@ -157,6 +157,21 @@ class SqlRowReaderSpec extends AnyWordSpec with Matchers {
       } finally release.countDown()
     }
 
+    "fire a second read's deadline on time while a first read's abort blocks (HEL-1987 D10: the timer thread never runs an abort)" in {
+      // Read 1 stalls until its timer aborts; its abort then blocks. Read 2 stalls in a fetch the same way, so only ITS scheduled abort can end it:
+      // red while the abort runs on the one shared timer thread (read 2's task queues behind the blocked abort), green once it is handed off.
+      val release = new CountDownLatch(1)
+      lazy val busy: FakeStreamingJdbc = new FakeStreamingJdbc(10,
+        onNext = n => if (n == 3) busy.abortLatch.await(15, TimeUnit.SECONDS), onAbort = () => release.await(30, TimeUnit.SECONDS))
+      try {
+        read(busy, SqlReadCaps.default.copy(deadline = 300.millis)).failed.get shouldBe a[SqlReadDeadlineException]
+        lazy val second: FakeStreamingJdbc = new FakeStreamingJdbc(10, onNext = n => if (n == 3) second.abortLatch.await(15, TimeUnit.SECONDS))
+        val start = System.nanoTime()
+        read(second, SqlReadCaps.default.copy(deadline = 300.millis)).failed.get shouldBe a[SqlReadDeadlineException]
+        ((System.nanoTime() - start) / 1e9) should be < 3.0
+      } finally release.countDown()
+    }
+
     "keep the deadline armed while an ordinary failure's cleanup drains the result, so a drain cannot outlast the deadline" in {
       // Connector/J's streaming close() reads the rest of the result off the socket; model it with a close that blocks until the abort.
       val fake  = new FakeStreamingJdbc(10, onNext = n => if (n == 3) throw new SQLException("Value out of range", "22003"), closeBlocksUntilAbort = true)

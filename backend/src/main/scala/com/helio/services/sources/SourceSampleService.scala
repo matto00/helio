@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.pipelines.PipelineStepConfigCodec
 import com.helio.api.protocols.sources.SourceSampleResponse
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, WeightedReadPool}
 import com.helio.domain.engine.{InProcessPipelineEngine, PipelineAnalyzeService, SourceReadLimitException}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
@@ -51,7 +51,9 @@ final class SourceSampleService(
     isBlocked: (String, InetAddress) => Boolean,
     pipelineRepo: PipelineRepository,
     pipelineStepRepo: PipelineStepRepository,
-    clock: Clock = SystemClock
+    clock: Clock = SystemClock,
+    // HEL-1987: the rows pool the sample's unit claims from; a spec injects its own full pool.
+    rowsPool: WeightedReadPool = null
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -61,7 +63,8 @@ final class SourceSampleService(
     connector,
     SourceUrlFetch.seam(system, resolveHost, isBlocked),
     resolveHost,
-    isBlocked
+    isBlocked,
+    rowsPoolOverride = rowsPool
   )
 
   private val notFound = Left(ServiceError.NotFound("Data source not found"))

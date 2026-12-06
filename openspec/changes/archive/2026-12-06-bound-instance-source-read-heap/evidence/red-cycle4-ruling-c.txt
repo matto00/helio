@@ -1,0 +1,16 @@
+HEL-1987 cycle 4 (owner ruling C, 2026-12-06T10:03Z) red run, BEFORE the fix (base e033d43fc plus the new cases of SourceRowsGroupAllotmentSpec). Committed together with the fix.
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.engine.SourceRowsGroupAllotmentSpec"   (latch-controlled completion order, as cycle 3)
+
+[info] - should NOT be bounded for a BACKGROUND unit: the queued large root waits for a sibling slower than the per-claim bound and the run succeeds (owner ruling C) *** FAILED ***
+[info]   a background run must wait for its slow sibling, got Source "sql2": Server busy holding other source reads' rows ...
+        (per-claim bound 300 ms, sibling sql1 reads 1.5 s: the queued sql2 is refused at 300 ms on the current code)
+[info] - should start ahead of a large head that does not fit, and succeed while the large root waits (owner ruling C) *** FAILED ***
+[info]   read-end times Map(sql2 -> ...319, sql1 -> ...530, rest2 -> ...622, rest1 -> ...893): 493585998693893 was not less than 493585998494530
+        (the REST roots queue behind the head sql2 and read only AFTER sql1 had ended)
+[info] the older cases (sql2/sql1/REST-first admission, the request-bound bound at 500 ms, the sleep-based orders) stay green
+Tests: succeeded 9, failed 2
+
+Measurement against the CURRENT code (SourceRowsWorkloadSpec c-slowsql / c-slowsql-bg: the first 25,000-row SQL root read through HEL-1963's DelayingTcpProxy at 300 ms a turn, a read of about 16-17 s), 3 repetitions each, real 352 MB pool:
+[request-bound 10 s budget]  REFUSED busy at 10.0 s every repetition (Source "sql2" twice, Source "rest2" once: the small REST roots are refused too, head-of-line)
+[background 30 s budget]     ok(25000) 17.7 s, 16.8 s, 16.8 s (the 30 s budget is not reached: a SQL root cannot outlast it, its own deadline is 30 s)
+[a 2,000 ms-a-turn first-root probe (a read of about 100 s, stopped by its own 30 s deadline): refused busy at 10.0 s request-bound, at 30.0 s background]

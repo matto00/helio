@@ -1,5 +1,7 @@
 package com.helio.domain.model
 
+import com.helio.domain.connectors.ClaimBudget
+
 /** One rule's pass/fail outcome, evaluated against the row set at an `assert`
  *  step's position in the pipeline (HEL-509 / 419-B). One `AssertionResult`
  *  per RULE — aggregated across the whole row set, never one per row
@@ -55,7 +57,13 @@ final case class TruncatedRead(dataSourceName: String, rowsRead: Long, available
  *  was itself truncated. Every truncated read observed anywhere in a run — primary or secondary —
  *  is appended here. `synchronized` guards concurrent `record`/`reads` access, same rationale as
  *  `AssertionSink`. */
-final class TruncationSink {
+final class TruncationSink(
+    /** HEL-1987 D5: how long this run's rows-pool claims may wait. It rides on the sink for the same reason `paging` does: the sink is the one
+     *  per-run object every execution seam already threads (the backend trait has several implementations and test doubles, so a new
+     *  parameter there would break them). Default: a request-bound budget started when the sink is built (when the request's source work starts);
+     *  background triggers (scheduler, auto-runs, Output backfill) pass `ClaimBudget.background()`. */
+    val claimBudget: ClaimBudget = ClaimBudget.request()
+) {
   /** HEL-1901: the run's paged-read observations ride on this sink, so every execution seam that already threads it (the
    *  backend trait, `executeTree`, `makeContext`) carries them with no new parameter. Only the run executor reads it;
    *  previews, backfill and samples build a sink nobody reads. */

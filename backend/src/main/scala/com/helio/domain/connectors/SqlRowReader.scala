@@ -14,6 +14,10 @@ import scala.util.Try
  *  from `SourceReadLimits`; it carries no value, query fragment or driver text. */
 final case class SqlReadLimitException(curated: String) extends RuntimeException(curated)
 
+/** HEL-1987 D3: a SQL read whose rows no longer fit the per-instance rows pool (its claim, then a non-waiting grow). Its message is the curated
+ *  `SourceRowsBusyMessage`; the connection is aborted and discarded like a limit refusal's, and the route answers 503 with `Retry-After`. */
+final case class SqlRowsBusyException(curated: String) extends RuntimeException(curated)
+
 /** HEL-1963 design D2a: the whole-read deadline passed. NOT a limit refusal: it maps to the generic "SQL execution failed", exactly as a
  *  timed-out read did before, and the connection it ran on is discarded. */
 final case class SqlReadDeadlineException(seconds: Long) extends RuntimeException(s"SQL read deadline of $seconds s exceeded")
@@ -39,13 +43,19 @@ private[connectors] object SqlRowReader {
     val t = new Thread(r, "sql-read-deadline"); t.setDaemon(true); t
   }
 
-  def read(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps): Seq[Map[String, JsValue]] = {
+  /** Daemon threads (created on demand, one per abort in flight) that run a deadline's `abort`. */
+  private val aborts = Executors.newCachedThreadPool { r =>
+    val t = new Thread(r, "sql-read-abort"); t.setDaemon(true); t
+  }
+
+  def read(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, account: RowsAccount = null): Seq[Map[String, JsValue]] = {
     val state      = new AtomicInteger(Running)
     val aborted    = new AtomicBoolean(false)
     val abort      = () => if (aborted.compareAndSet(false, true)) Try(conn.abort(_.run()))
     val deadlineAt = System.nanoTime() + caps.deadline.toNanos
     val task = deadlines.schedule(
-      new Runnable { override def run(): Unit = if (state.compareAndSet(Running, TimedOut)) { abort(); () } },
+      // HEL-1987 D10: the timer thread only flips the state and hands the abort to the abort pool, so an abort that blocks cannot delay another read's deadline.
+      new Runnable { override def run(): Unit = if (state.compareAndSet(Running, TimedOut)) { aborts.execute(new Runnable { def run(): Unit = { abort(); () } }) } },
       caps.deadline.toNanos, TimeUnit.NANOSECONDS)
     var stmt: PreparedStatement = null
     var rs: ResultSet           = null
@@ -56,14 +66,19 @@ private[connectors] object SqlRowReader {
         stmt.setMaxRows(maxRows)
         stmt.setFetchSize(if (config.dialect == "mysql") SourceReadLimits.SqlMysqlStreamingFetchSize else caps.fetchRows)
         rs = stmt.executeQuery()
-        val rows = loop(rs, state, deadlineAt, caps, caps.driverReserve(config.dialect))
+        val reserve = caps.driverReserve(config.dialect)
+        // HEL-1987 D2: the driver's batch reserve is charged before the first row, each row's estimate before the row is kept, all non-waiting.
+        if (account != null && !account.charge(reserve)) throw SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)
+        val rows = loop(rs, state, deadlineAt, caps, reserve, account)
         if (!state.compareAndSet(Running, Finished)) throw SqlReadDeadlineException(caps.deadline.toSeconds)
+        // The read is over: the reserve is no longer held, the claim shrinks to the estimate of the kept rows.
+        if (account != null) account.refund(reserve)
         rows
       } catch {
         case t: Throwable =>
           val mapped = classify(t, state.get() == TimedOut, caps)
           if (mapped ne t) abort()
-          else if (t.isInstanceOf[SqlReadLimitException] || t.isInstanceOf[SqlReadDeadlineException]) abort()
+          else if (t.isInstanceOf[SqlReadLimitException] || t.isInstanceOf[SqlReadDeadlineException] || t.isInstanceOf[SqlRowsBusyException]) abort()
           throw mapped
       }
     } finally {
@@ -77,11 +92,12 @@ private[connectors] object SqlRowReader {
     }
   }
 
-  private def loop(rs: ResultSet, state: AtomicInteger, deadlineAt: Long, caps: SqlReadCaps, reserve: Long): Seq[Map[String, JsValue]] = {
+  private def loop(rs: ResultSet, state: AtomicInteger, deadlineAt: Long, caps: SqlReadCaps, reserve: Long, account: RowsAccount): Seq[Map[String, JsValue]] = {
     val meta     = rs.getMetaData
     val colCount = meta.getColumnCount
     val rows     = mutable.ArrayBuffer.empty[Map[String, JsValue]]
     var estimate = 0L
+    var charged  = 0L
     while (rs.next()) {
       var valueBytes = 0L
       val row = (1 to colCount).map { i =>
@@ -106,6 +122,11 @@ private[connectors] object SqlRowReader {
       }.toMap
       estimate += SourceReadLimits.sqlRowBytes(valueBytes)
       if (estimate + reserve > caps.budgetBytes) throw SqlReadLimitException(SourceReadLimits.sqlBudgetMessage(caps.budgetBytes))
+      // The per-read budget refusal above wins over busy. Then the row's estimate is charged to the rows pool without waiting.
+      if (account != null) {
+        if (!account.charge(estimate - charged)) throw SqlRowsBusyException(SourceReadLimits.SourceRowsBusyMessage)
+        charged = estimate
+      }
       if (System.nanoTime() - deadlineAt >= 0) {
         state.compareAndSet(Running, TimedOut)
         throw SqlReadDeadlineException(caps.deadline.toSeconds)

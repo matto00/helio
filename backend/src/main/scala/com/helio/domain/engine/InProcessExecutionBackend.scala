@@ -1,6 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.model.{AssertionSink, DataSource, Pipeline, PipelineRootId, PipelineStep, PipelineStepId, TruncationSink, WriteBackSink}
+import com.helio.domain.engine.PipelineRowJson.Row
 import com.helio.infrastructure.persistence.pipelines.PipelineStepRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 
@@ -49,11 +50,35 @@ final class InProcessExecutionBackend(engine: InProcessPipelineEngine, stepRepo:
         val onlyRootId = PipelineRootId(roots.head._1)
         Future.successful(steps.filter(_.parentStepId.isEmpty).map(_.id -> onlyRootId).toMap)
       } else stepRepo.rootIdsOf(pipeline.id)
+    // HEL-1987 D4: the run's rows unit. Pre-read the file/dataset roots (holding nothing), take ONE group claim for every root before any root
+    // starts, load the file/dataset roots first (charged deterministically), then the SQL/REST roots. Closed before the walk takes the frames
+    // over, and on any root failure (a root still in flight then finds its charges refused).
+    val hold = engine.newRunHold(truncationSink.claimBudget, group = true)
+    def loadRoots(): Future[Vector[(String, Seq[Row], SourceReadStats)]] =
+      Future.sequence(roots.map { case (rootId, ds) => engine.preRead(ds, dataSourceRepo).map(pre => (rootId, ds, pre)) }).flatMap { pres =>
+        val claims = pres.map { case (_, ds, pre) => engine.rootClaim(ds, pre) }
+        hold.claim(engine.groupClaim(claims)).flatMap {
+          case false => Future.failed(new SourceReadLimitException(SourceReadLimits.SourceRowsBusyMessage, busy = true))
+          case true =>
+            def load(rootId: String, ds: DataSource, pre: Option[PreRead]) =
+              engine.loadRowsWithStats(ds, dataSourceRepo, truncationSink.paging, hold, pre).map { case (rows, stats) => (rootId, rows, stats) }
+            val (fileRoots, remote0) = pres.partition(_._3.isDefined)
+            // D4a: the remote roots take their shares LARGEST CLAIM FIRST (ties by root position): the big reads get a share that covers their in-flight
+            // peak, and the small ones start when a big one finishes and shrinks. Starting the small ones first would hand the big ones what is left, too
+            // little for their peak, on a pool the group fills.
+            val remoteRoots = remote0.zipWithIndex.sortBy { case ((_, ds, pre), i) => (-engine.rootClaim(ds, pre), i) }.map(_._1)
+            Future.sequence(fileRoots.map { case (id, ds, pre) => load(id, ds, pre) }).flatMap { files =>
+              Future.sequence(remoteRoots.map { case (id, ds, pre) => load(id, ds, pre) }).map { remote =>
+                val byId = (files ++ remote).map(r => r._1 -> r).toMap
+                roots.map(r => byId(r._1)) // the roots' own order (lowest position first)
+              }
+            }
+        }
+      }.transform { r => if (r.isFailure) hold.close(); r }
     for {
       rootIdOfStep <- rootIdOfStepF
-      loaded       <- Future.sequence(roots.map { case (rootId, dataSource) =>
-                        engine.loadRowsWithStats(dataSource, dataSourceRepo, truncationSink.paging).map { case (rows, stats) => (rootId, rows, stats) }
-                      })
+      loaded       <- loadRoots()
+      _             = hold.close() // the walk's tally takes the frames over
       rootFrames    = loaded.map { case (rootId, rows, _) => (rootId, rows) }
       // R10: primaryStats/sourceRowCount are reported from the LOWEST-positioned root (`roots`
       // is position-ordered by the caller) -- the same tiebreak `TreeWalkResult.rows` uses, so a

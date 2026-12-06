@@ -40,6 +40,8 @@ trait DefaultReadStub extends BeforeAndAfterAll { this: Suite with HelioRouteTes
   protected def reset(path: String): Unit            = { arrived.remove(path); blocks.remove(path); () }
 
   protected def ids(from: Int, n: Int): String = (from until from + n).map(i => s"""{"id":$i}""").mkString("[", ",", "]")
+  protected def wideRows(page: Int): String =
+    (0 until 2).map(i => s"""{"id":${page * 10 + i},"t":"${"w" * 20000}"}""").mkString("[", ",", "]")
   protected def json(body: String): HttpResponse = HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, body))
 
   /** Headers go out at once; the body is held until the path's block is completed (no Content-Length: chunked). */
@@ -68,6 +70,8 @@ trait DefaultReadStub extends BeforeAndAfterAll { this: Suite with HelioRouteTes
       // a short page one (2 of 4), then the HEL-1901 probe: a chunked body held open
       case "/probe"      => Future.successful(if (page == 1) json(ids(1, 2)) else chunked(path, ids(10, 2)))
       // page two is far denser than page one, so a tiny parse pool admits page one and makes page two wait
+      // HEL-1987: two wide rows (about 20,000 characters each, over the rows claim per row) a page for pages 1 and 2, then an empty page
+      case "/wide"       => Future.successful(json(if (page <= 2) wideRows(page) else "[]"))
       case "/p2big"      => Future.successful(json(if (page == 1) ids(1, 3) else ids(10, 60)))
       case _             => Future.successful(HttpResponse(StatusCodes.NotFound))
     }

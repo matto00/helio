@@ -1,7 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.ai.AiStepClient
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, RowsHold, WeightedReadPool}
 import com.helio.domain.model.{PagingSink, AssertionSink, DataSource, PipelineExecutionContext, PipelineStep, TruncatedRead, TruncationSink, WriteBackSink}
 import com.helio.domain.steps.{JoinStep, LimitLabel, LookupStep, SecondaryInput, StepConfigError, UnionStep}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -116,8 +116,10 @@ class InProcessPipelineEngine(
     // HEL-1106 (design.md D2): nullable-default convention mirrors urlFetch/sqlResolveHost
     // above -- the real AiStepClient PipelineRunService threads through, defaulting to
     // AiStepClient.Unavailable so every existing test fixture that omits it keeps compiling.
-    aiStepClient: AiStepClient = AiStepClient.Unavailable
-)(implicit private[engine] val ec: ExecutionContext) extends EngineTreeWalkOps with EngineSourceLoadOps with EngineFileParseOps {
+    aiStepClient: AiStepClient = AiStepClient.Unavailable,
+    // HEL-1987: the rows pool this engine's units claim from; `null` is the instance's shared pool. A spec injects its own (the route specs hold it full).
+    private[engine] val rowsPoolOverride: WeightedReadPool = null
+)(implicit private[engine] val ec: ExecutionContext) extends EngineTreeWalkOps with EngineSourceLoadOps with EngineFileParseOps with EnginePreReadOps {
 
   /** Row bound for a real `rest_api`/`sql` run (design.md D2) — distinct from
    *  `previewStep`'s pre-existing 10-row preview cap (unchanged; preview
@@ -242,6 +244,16 @@ class InProcessPipelineEngine(
    *  needing the engine reference itself; a truncated secondary-source read (design D8 — `join`,
    *  `union`, `lookup` all re-enter through this one choke point) is appended to `truncationSink`
    *  so the run never asserts completeness it cannot support. */
+  /** HEL-1987 D4: the secondary-source loader of one node, with that node's own rows unit (`hold`): claimed by the load, held until the walk closes it
+   *  after the consuming step's future completes. */
+  private[engine] def secondaryLoader(dataSourceRepo: DataSourceRepository, truncationSink: TruncationSink, pagingSink: PagingSink)(hold: RowsHold): DataSource => Future[Seq[Row]] =
+    (ds: DataSource) =>
+      loadRowsWithStats(ds, dataSourceRepo, pagingSink, hold).map { case (rows, stats) =>
+        if (stats.truncated)
+          truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched, stats.rowCap))
+        rows
+      }
+
   private[engine] def makeContext(
       dataSourceRepo: DataSourceRepository,
       assertionSink: AssertionSink,
@@ -253,12 +265,8 @@ class InProcessPipelineEngine(
   ): PipelineExecutionContext =
     PipelineExecutionContext(
       dataSourceRepo = dataSourceRepo,
-      loadSource = (ds: DataSource) =>
-        loadRowsWithStats(ds, dataSourceRepo, pagingSink).map { case (rows, stats) =>
-          if (stats.truncated)
-            truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched, stats.rowCap))
-          rows
-        },
+      // A standalone unit per load (null hold); the tree walk replaces this per node with the node's own hold (see `evalNode`).
+      loadSource = secondaryLoader(dataSourceRepo, truncationSink, pagingSink)(null),
       assertionSink = assertionSink,
       resolveLane = resolveLane,
       writeBackSink = writeBackSink,
