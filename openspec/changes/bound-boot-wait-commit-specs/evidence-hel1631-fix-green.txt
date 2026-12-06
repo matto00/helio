@@ -1,0 +1,14 @@
+HEL-1988 evidence: hel1631-draft-mode-server-step-and-navigation.spec.ts:48, WITH the fix (waitForResponse for the Step 4
+saved-step preview, registered before the click, 30 s bound, named message; recording starts after it).
+DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19, `-g "server-only" --retries=0`.
+
+Condition A (same as base): condition (i), --workers=2, --repeat-each=20:   run 1: 20 passed, 0 failed;  run 2: 20 passed, 0 failed
+   (base: 3 failed of 40 in the same two blocks of 20).
+Condition B (same as base): unloaded --workers=1 --repeat-each=40:   40 passed, 0 failed   (base: 4 failed of 40).
+
+Guarantee kept (mutation, fix in place): useStepPreviewFetch's `if (paused) return;` replaced by a 300 ms timer that runs the saved-step
+fetch while paused (the product issuing a saved-step preview during a draft edit): the spec FAILS at its (now) line 93,
+"Received + 3: GET /api/pipelines/<id>/steps/<id>/preview". Reverted afterwards (git checkout).
+No-wait regression: none of the "no request" claims was loosened; the filter on /draft-preview is untouched.
+
+Full spec file, 10 sequential unloaded runs (--workers=2): 10 x "7 passed".

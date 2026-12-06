@@ -60,6 +60,14 @@ test("waitForPanelStack returns only once the real phone stack is up and the ske
     await route.continue();
   });
 
+  // HEL-1988: the skeleton checks below are asserted with the default 5 s window, which on a `commit` navigation includes
+  // the dev module graph's boot. The app's own panels request (issued once the dashboard page has mounted, held for
+  // PANELS_DELAY_MS by the route above) is the boot signal: awaited only in the skeleton branch, bounded and messaged,
+  // registered before `goto`, so `waitForPanelStack` below still starts straight after commit.
+  const panelsRequested = page.waitForRequest(
+    (r) => new URL(r.url()).pathname === `/api/dashboards/${dashboardId}/panels`,
+    { timeout: 30_000 },
+  );
   await page.goto(`/dashboards/${dashboardId}`, { waitUntil: "commit" });
   // The helper starts immediately, while nothing has mounted yet; the checks below prove the scenario (stubs on
   // screen, fade stretched) while it is waiting. They target the panels-level skeleton layer, the one that holds
@@ -71,6 +79,11 @@ test("waitForPanelStack returns only once the real phone stack is up and the ske
   await Promise.all([
     ready,
     (async () => {
+      await panelsRequested.catch((error: unknown) => {
+        throw new Error(
+          `the app never requested the dashboard's panels within 30 s of commit (boot too slow): ${String(error)}`,
+        );
+      });
       await expect(panelsSkeleton.locator(".mobile-panel-stack__item").first()).toBeAttached();
       await expect(panelsSkeleton).toHaveCSS("transition-duration", "3s");
     })(),

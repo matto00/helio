@@ -1,0 +1,77 @@
+HEL-1988 audit: every in-scope spec (all `waitUntil: "commit"` users on base 8fa37ce76 plus the two named flakes).
+Condition (i) = two `taskset -c 0,1 nice -n 19` busy loops + the spec pinned to CPUs 0-1 at --workers=2. DEV_PORT=7420 BACKEND_PORT=10327.
+Changed: 3 specs (hel1763:158, hel1631:48, hel1724).
+
+----------------------------------------------------------------------
+hel1763-output-editor-preview-scroll.spec.ts:158
+  navigation:     plain goto (load), NOT commit
+  first assertion: openEditor line 73, canvas toBeVisible (5 s default)
+  weakness:       YES (the open-to-canvas chain is ~1 s; a 4 s CI runner stall landed inside the 5 s window)
+  base result:    RED at CPU throttle 16x, 3 of 10 (evidence-hel1763-base-red.txt); condition (i): 45/45 green
+  changed:        YES - canvas readiness gate bounded 30 s with a message; opt-in maybeThrottleCpu hook (HEL1651_CPU_THROTTLE)
+  fix result:     green 10/10 under the same 16x condition (evidence-hel1763-fix-green.txt)
+
+----------------------------------------------------------------------
+hel1631-draft-mode-server-step-and-navigation.spec.ts:48
+  navigation:     plain goto (load) + click on Step 4
+  first assertion: recordApi starts after "Destination field" visible; line 79 asserts every non-draft-preview request
+  weakness:       YES (test race, not boot: the selection's own saved-step preview lands at the recorder start)
+  base result:    RED 3/40 under (i); 4/40 unloaded --workers=1 --repeat-each=40 (evidence-hel1631-base-red.txt)
+  changed:        YES - waitForResponse of the Step 4 saved preview, registered before the click, 30 s, messaged
+  fix result:     green 0/40 red under (i) and 0/40 unloaded (evidence-hel1631-fix-green.txt)
+
+----------------------------------------------------------------------
+hel1724-panel-stack-ready.spec.ts:63
+  navigation:     goto dashboard, waitUntil "commit" (line 63)
+  first assertion: Promise.all: waitForPanelStack (line 70, 15 s) in parallel with toBeAttached (line 74) and toHaveCSS (line 75) on the
+                  React-rendered panels skeleton, both default 5 s
+  weakness:       YES (lines 74-75, default 5 s from commit; the 15 s bound is waitForPanelStack only)
+  base result:    RED under (i), 4 of 30, all at line 74 "element(s) not found", 5000 ms (evidence-hel1724-base-red.txt)
+  changed:        YES - bounded (30 s) messaged waitForRequest on the app's panels request, registered before goto, awaited only in the
+                  skeleton branch; waitForPanelStack still starts straight after commit
+  fix result:     green 30/30 under (i); both documented helper failure modes still fail 3/3 (evidence-hel1724-fix-green.txt)
+
+----------------------------------------------------------------------
+hel1562-landing-page.spec.ts:88-89 ("stale hint ...")
+  navigation:     goto "/" commit, then waitForURL "/login" commit
+  first assertion: expect.poll localStorage hint is null (line 90, 5 s default)
+  weakness:       by reading: yes. Not shown red.
+  base result:    NOT red: condition (i) 30/30 green; probe at CDP CPU throttle 1x/6x/12x/20x 16/16 green, hint cleared within 0.4 s of the
+                  /login commit (the inline head script clears it on the redirect, before app boot)
+  changed:        NO (weakness by reading, not shown red, unchanged)
+
+----------------------------------------------------------------------
+hel1634-logout-user-switch.spec.ts:178
+  navigation:     waitForURL "/home" commit after a form submit
+  first assertion: waitForTimeout(2000), then a negative leak check; then a nav click (action timeout) and toBeVisible 15 s
+  weakness:       no flake weakness (the fixed pause makes the early check at worst vacuous; positive checks carry 15 s)
+  base result:    not run
+  changed:        NO
+
+----------------------------------------------------------------------
+hel1678-home-large-font.spec.ts:55
+  navigation:     goto /home commit
+  first assertion: expect.poll framesWithRunsCard, 30 s (line 56)
+  weakness:       no (already bounded 30 s, HEL-1850 style)
+  base result:    not run
+  changed:        NO
+
+----------------------------------------------------------------------
+support/hel1665-home-phone-stability.ts:61 (loadHome, called by the four hel1665-home-phone-stability-* spec files)
+  navigation:     goto /home commit
+  first assertion: expect.poll runs card, 30 s (line 62)
+  weakness:       no (already bounded 30 s)
+  base result:    not run
+  changed:        NO
+
+----------------------------------------------------------------------
+hel1633-panel-grid-ready.spec.ts, support/homeLoadProbe.ts, support/homeBootTimeline.ts
+  navigation:     commit via gotoHomeAndAwaitDashboards
+  first assertion: 30 s bounded wait registered before goto (the HEL-1850 pattern itself)
+  weakness:       no (already fixed)
+  base result:    not run
+  changed:        NO
+
+----------------------------------------------------------------------
+Notes for the PR: hel1763's 16x throttle is a stand-in for the CI runner I/O stall, not a natural reproduction. HEL1651_CPU_THROTTLE now
+also throttles hel1763 when set suite-wide (harmless: the canvas gate is 30 s).

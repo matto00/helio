@@ -1,0 +1,15 @@
+HEL-1988 evidence: hel1631-draft-mode-server-step-and-navigation.spec.ts:48 ("a server-only step updates ..."), BASE (no fix).
+DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19, `-g "server-only" --retries=0`.
+
+Condition A (named): condition (i) = two `taskset -c 0,1 nice -n 19 timeout S sh -c 'while :; do :; done'` busy loops, spec pinned
+  `taskset -c 0,1`, --workers=2, --repeat-each=20.
+  run 1:  17 passed, 3 FAILED     all 3 at spec.ts:79:67  expect(requests.filter(r => !r.includes("/draft-preview"))).toEqual([])
+          Expected - 1 / Received + 3: one stray "GET /api/pipelines/<id>/steps/<stepId>/preview"
+  run 2 (a second, independent 20, same condition, after the fix runs, fix stashed = mutation check):  20 passed, 0 failed
+  pooled condition (i) base: 3 failed of 40.
+
+Condition B: unloaded, --workers=1 --repeat-each=40:   36 passed, 4 FAILED, all at spec.ts:79:67 (same stray request).
+             unloaded, --workers=1 --repeat-each=12 (earlier probe):  11 passed, 1 failed (same line, same request).
+
+Failing request in every case = Step 4's own saved-step preview, issued by useStepPreviewFetch's activation on the click, landing
+around the moment "Destination field" becomes visible (recorder start). See probe-hel1631.txt.
