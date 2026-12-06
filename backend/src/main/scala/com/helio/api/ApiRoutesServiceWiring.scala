@@ -310,4 +310,7 @@ private[api] final class ApiRoutesServiceWiring(
   private[api] val corsSettings = CorsSettings.defaultSettings
     .withAllowedOrigins(HttpOriginMatcher(corsAllowedOrigins.map(HttpOrigin(_)): _*))
     .withAllowedMethods(Seq(HttpMethods.GET, HttpMethods.POST, HttpMethods.PUT, HttpMethods.PATCH, HttpMethods.DELETE, HttpMethods.HEAD, HttpMethods.OPTIONS))
+    // HEL-1990: `Retry-After` is not CORS-safelisted, so without this a browser on another origin (the Firebase-hosted web app
+    // against Cloud Run) cannot read it from any 429/503 this tree answers.
+    .withExposedHeaders(Seq("Retry-After"))
 }
