@@ -3,12 +3,11 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import type { Location } from "react-router-dom";
 
 import { TextField } from "../../../shared/ui/index";
-import { API_BASE_URL } from "../../../config/env";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { isMfaRequiredResponse, login } from "../state/authSlice";
 import { loginErrorMessage } from "../utils/authErrorCodes";
-import { rememberReturnTo } from "../utils/postLoginReturnTo";
+import { useGoogleSignIn } from "./useGoogleSignIn";
 import "./auth.css";
 
 interface AuthLocationState {
@@ -58,13 +57,8 @@ export function LoginPage() {
     }
   }
 
-  function handleGoogleSignIn() {
-    // The OAuth round trip is a full-page navigation away from the SPA, so
-    // `from` (in-memory router state) can't survive it — stash it in
-    // sessionStorage for OAuthCallbackPage to pick back up (F-081).
-    rememberReturnTo(from ? pathFromLocation(from) : null);
-    window.location.href = `${API_BASE_URL}/api/auth/google`;
-  }
+  // HEL-1857: stashes `from` (F-081), starts the flow with a credentialed request and navigates to the consent URL.
+  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   return (
     <div className="auth-page">
@@ -116,7 +110,12 @@ export function LoginPage() {
 
         <div className="auth-divider">or</div>
 
-        <button type="button" className="auth-google-btn" onClick={handleGoogleSignIn}>
+        <button
+          type="button"
+          className="auth-google-btn"
+          onClick={google.start}
+          disabled={google.pending}
+        >
           <span>G</span>
           Continue with Google
         </button>

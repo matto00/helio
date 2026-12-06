@@ -89,7 +89,7 @@ object LoginThrottle {
       case _           => "***"
     }
 
-  /** Whole minutes, rounded up, at least 1: the wait is in the body because a cross-origin browser cannot read `Retry-After`. */
+  /** Whole minutes, rounded up, at least 1: the wait is in the body for display; `Retry-After` is also exposed to cross-origin clients through CORS (HEL-1990). */
   def lockoutMessage(retryAfterSeconds: Long): String = {
     val minutes = math.max(1L, (retryAfterSeconds + 59L) / 60L)
     s"Too many sign-in attempts. Try again in $minutes ${if (minutes == 1L) "minute" else "minutes"}."

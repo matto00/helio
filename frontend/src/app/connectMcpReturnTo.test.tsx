@@ -20,6 +20,7 @@ jest.mock("../features/auth/services/authService", () => ({
   getMeRequest: jest.fn(),
   oauthCallbackRequest: jest.fn(),
   mfaVerifyRequest: jest.fn(),
+  startGoogleSignIn: jest.fn(() => new Promise<string>(() => {})),
 }));
 
 // The app shell drags in the whole workspace chrome; the wrappers under test do not need it.

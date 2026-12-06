@@ -13,6 +13,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import org.slf4j.LoggerFactory
 import slick.jdbc.JdbcBackend
 
+import java.util.concurrent.ConcurrentHashMap
 import scala.collection.mutable.ArrayBuffer
 import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext, Future}
@@ -73,7 +74,7 @@ class OAuthStateRepositorySpec extends AnyWordSpec with Matchers with BeforeAndA
    *  method, other than the underlying EmbeddedPostgres storage. This is what makes 4.1
    *  meaningful: unlike two `new AuthService(...)`s over the pre-fix companion map, these two
    *  instances hold no in-memory state in common. */
-  private def newRepository(): OAuthStateRepository = {
+  private def newRepository(): BoundRepository = {
     val db = trackedDb()
     // The embedded instance connects as the Postgres superuser, so both "pools" here are the
     // same superuser connection — that's fine for THIS spec (it isolates the in-memory-sharing
@@ -81,8 +82,19 @@ class OAuthStateRepositorySpec extends AnyWordSpec with Matchers with BeforeAndA
     // RlsPolicyGuardSpec already make. The grant itself is verified separately (tasks.md 1.4),
     // against a non-superuser-migrated database, because this embedded harness cannot catch a
     // missing GRANT either way.
-    new OAuthStateRepository(new DbContext(db, db))
+    new BoundRepository(new OAuthStateRepository(new DbContext(db, db)))
   }
+
+  /** HEL-1857: the spec's view of a repository. It remembers each issued state's binding nonce (in a map shared by every
+   *  instance, standing in for the browser's cookie), so the HEL-1019 scenarios below keep reading "issue, then validate
+   *  with the browser that issued it". Wrong-binding behaviour is asserted in `OAuthStateRepositoryBindingSpec`. */
+  private final class BoundRepository(repo: OAuthStateRepository) {
+    def issue(): Future[String] = repo.issue().map { issued => nonces.put(issued.state, issued.bindingNonce); issued.state }
+    def validateAndConsume(state: String): Future[Boolean] =
+      repo.validateAndConsume(state, nonces.getOrDefault(state, "")).map(_.isDefined)
+  }
+
+  private val nonces = new ConcurrentHashMap[String, String]()
 
   /** Out-of-band read, on a connection entirely separate from any `OAuthStateRepository` under
    *  test — used to assert durability (the row actually landed in Postgres) and to delete a row
@@ -125,7 +137,7 @@ class OAuthStateRepositorySpec extends AnyWordSpec with Matchers with BeforeAndA
 
     "still succeed after the issuing instance is entirely discarded" in {
       cleanTable()
-      var issuer: OAuthStateRepository = newRepository()
+      var issuer: BoundRepository = newRepository()
       val state                        = await(issuer.issue())
       issuer = null // discard — nothing else in the JVM references the issuing instance
 

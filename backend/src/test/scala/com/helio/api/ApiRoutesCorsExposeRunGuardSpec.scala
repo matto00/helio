@@ -4,6 +4,7 @@ import com.helio.domain.model.{AuthenticatedUser, PipelineId, PipelineRunId, Use
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.pipelines.{PipelineRunGuardRepository, PipelineRunRepository}
 import com.helio.services.pipelines.PipelineRunGuardConfig
+import com.helio.services.ratelimit.RateLimitConfig
 import com.helio.testsupport.{CorsExposeAssertions, DraftSaveApiFixture, DraftSaveSeed}
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, StatusCodes}
 import slick.jdbc.PostgresProfile.api._
@@ -23,6 +24,9 @@ class ApiRoutesCorsExposeRunGuardSpec extends DraftSaveApiFixture with CorsExpos
   override protected def pipelineRunRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PipelineRunRepository = {
     runRepo = new PipelineRunRepository(ctx); runRepo
   }
+  // Pinned (not `fromEnv()`): an exported RATE_LIMIT_REQUESTS_PER_WINDOW of 3 or less would make the general `/api` limiter refuse
+  // the 4th request before the run guard this spec measures (same reason as `CorsExposeApiBase.newRoutes`).
+  override protected def rateLimitConfig: RateLimitConfig = RateLimitConfig(120, 60)
   override protected def pipelineRunGuardConfig: PipelineRunGuardConfig =
     PipelineRunGuardConfig(rateLimitPerWindow = 3, rateWindowSeconds = 60, maxConcurrent = 2, concurrencyRetryAfterSeconds = 15, sourceFetchRateLimitPerWindow = 100)
 

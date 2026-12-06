@@ -1,0 +1,33 @@
+HEL-1857 task 4.1: each mutation applied alone to a green tree, the named specs run, then the mutation reverted
+(git diff after the series shows only the intended tokenEndpoint hook in OAuthRoutes).
+
+Backend (nice -n 19 sbt -J-Xmx3g testOnly ...):
+M1 drop the binding predicate (AND binding_hash = ? -> AND ? <> '')
+   RED: OAuthStateRepositoryBindingSpec "delete nothing for a wrong binding, leaving the state usable by the right one";
+        "refuse a legacy row with no binding or verifier for any binding..."; GoogleOAuthBindingRoutesSpec "refuse a binding cookie from a different start or legacy kickoff"
+M2 consume by state alone (DELETE ... RETURNING code_verifier, binding_hash) then compare the binding in Scala
+   RED: the same three tests (a wrong binding burns the legitimate browser's state)
+M3 drop the callback's setCookie(OAuthBindingCookie.clear)
+   RED: GoogleOAuthPkceSpec "clear the binding cookie: success, access_denied, ... 500"; "clear the binding cookie on an MFA-required response..."
+M4 drop code_challenge / code_challenge_method from the consent URL
+   RED: GoogleOAuthBindingRoutesSpec "answer 200 with an S256 consent URL..."; "set the binding cookie and carry the S256 challenge";
+        GoogleOAuthPkceSpec "carry a code_challenge equal to base64url(SHA-256(stored verifier))" (+ 2 cookie-clear tests that parse the URL)
+M5 send no code_verifier on the real exchange (form field removed)
+   RED: GoogleOAuthTokenExchangeSpec "post code, grant_type and the stored code_verifier, and return the access token"
+M6 build the binding cookie with Secure=false / SameSite=Lax instead of from CookieConfig
+   RED: GoogleOAuthBindingRoutesSpec "be HttpOnly; Secure; SameSite=None; Max-Age=300; Path=/api/auth/google under COOKIE_SECURE=true";
+        GoogleOAuthPkceSpec both clear-cookie tests (they assert Secure and SameSite=None)
+
+Frontend (npx jest --maxWorkers=3 ...):
+F1 navigate to the legacy URL instead of the returned authorizationUrl
+   RED: 2 failed in GoogleSignIn.test.tsx ("calls the start service and navigates to the exact authorizationUrl it returns", Login and Register)
+F2 key the fallback on 404/405 only (what a lazy "older server" check would do)
+   RED: 8 failed: "falls back to the legacy redirect on a 401 from an older server | a 500 | a network error | a malformed body", Login and Register
+F3 drop the in-flight guard (the ref)
+   First attempt SURVIVED: fireEvent.click is wrapped in act, so the disabled attribute had already been applied. The test was
+   strengthened to dispatch both clicks inside one act(), then
+   RED: 2 failed ("starts no second request while one is pending, and is usable again after a bfcache restore", Login and Register)
+F4 drop the pageshow persisted reset
+   RED: the same two tests (the button stays disabled after the restore)
+F5 drop the httpClient 401 exemption for /api/auth/google/start
+   RED: httpClient.googleStart.test.ts "neither clears auth nor navigates to /login on a 401 from /api/auth/google/start"

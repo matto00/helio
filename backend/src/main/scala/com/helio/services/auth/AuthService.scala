@@ -267,13 +267,13 @@ final class AuthService(
   /** HEL-1019: delegates to the injected [[OAuthStateStore]] (Postgres-backed in production) so
    *  the state survives across processes. `Future`-returning because the store is now a database
    *  call — see design.md Decision "the state API becomes asynchronous". */
-  def generateCsrfState(): Future[String] =
+  def generateCsrfState(): Future[IssuedOAuthState] =
     stateStore.issue()
 
-  /** HEL-1019: delegates to the injected [[OAuthStateStore]]. `Future[Boolean]`, see
-   *  `generateCsrfState` above. */
-  def validateCsrfState(state: String): Future[Boolean] =
-    stateStore.validateAndConsume(state)
+  /** HEL-1019: delegates to the injected [[OAuthStateStore]]. HEL-1857: consumes the state only for the browser that
+   *  holds `bindingNonce`, and yields the PKCE verifier stored with it (`None` = refused). */
+  def validateCsrfState(state: String, bindingNonce: String): Future[Option[String]] =
+    stateStore.validateAndConsume(state, bindingNonce)
 
 
   private def authResultOf(session: UserSession, user: User): Future[AuthResult] =

@@ -1,0 +1,22 @@
+HEL-1857 tasks 1.0 / 1.1 / 1.2 red run at HEAD 17e458bdb (no implementation code yet).
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.auth.GoogleOAuthBindingRoutesSpec com.helio.api.routes.auth.GoogleOAuthStartSeamSpec"
+Exit: sbt reported "8 TESTS FAILED" (Tests: succeeded 1, failed 8). The one passing test is the "session cookie, no CSRF header -> 403, no state issued" guard (already true at HEAD).
+
+Task 1.0 measured seam status at HEAD: a signed-out POST /api/auth/google/start with the CSRF header, through the full ApiRoutes tree, answers 401.
+  GoogleOAuthStartSeamSpec: "401 was not equal to 200"; "measured HEAD status for a signed-out start: 401"
+
+GoogleOAuthBindingRoutesSpec:
+POST /api/auth/google/start
+- should answer 200 with an S256 consent URL, no-store and a binding cookie *** FAILED ***  Request was rejected
+GET /api/auth/google (legacy redirect)
+- should set the binding cookie and carry the S256 challenge *** FAILED ***  None was empty
+GET /api/auth/google/callback binding
+- should accept the browser that started the flow and exchange once *** FAILED ***  Request was rejected
+- should refuse a callback with no binding cookie: 400, no exchange, no session, state still usable *** FAILED ***  Request was rejected
+- should refuse a binding cookie from a different start or legacy kickoff *** FAILED ***  Request was rejected
+the binding cookie attributes (HEL-1857 D4)
+- should be HttpOnly; Secure; SameSite=None; Max-Age=300; Path=/api/auth/google under COOKIE_SECURE=true *** FAILED ***  Request was rejected
+- should be HttpOnly; SameSite=Lax without Secure under COOKIE_SECURE unset *** FAILED ***  Request was rejected
+GoogleOAuthStartSeamSpec:
+- should answer a signed-out caller with 200, the consent URL and a binding cookie *** FAILED ***  401 was not equal to 200
+- should be refused with a session cookie but no CSRF header, and issue no state   (passes at HEAD: a guard, not a red)

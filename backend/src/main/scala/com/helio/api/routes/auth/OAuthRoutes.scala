@@ -3,15 +3,15 @@ package com.helio.api.routes.auth
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
-import org.apache.pekko.http.scaladsl.model.headers.RawHeader
+import org.apache.pekko.http.scaladsl.model.headers.{`Cache-Control`, CacheDirectives, RawHeader}
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import org.apache.pekko.http.scaladsl.unmarshalling.Unmarshal
 import com.helio.api._
 import com.helio.api.http._
-import com.helio.api.protocols.auth.AuthErrorResponse
+import com.helio.api.protocols.auth.{AuthErrorResponse, GoogleOAuthStartResponse}
 import com.helio.api.routes.ServiceResponse
-import com.helio.services.auth.{AuthService, LoginOutcome}
+import com.helio.services.auth.{AuthService, IssuedOAuthState, LoginOutcome}
 import org.slf4j.LoggerFactory
 import spray.json._
 
@@ -51,17 +51,23 @@ class OAuthRoutes(
 
   private implicit val ec: ExecutionContextExecutor = system.executionContext
 
-  protected def exchangeCodeForTokenImpl(code: String): Future[String] = {
+  /** Google's token endpoint; a hook only so a spec can point the real exchange at a local server. */
+  protected def tokenEndpoint: String = "https://oauth2.googleapis.com/token"
+
+  /** `codeVerifier` is the PKCE verifier stored with the consumed state (HEL-1857); Google checks it against the
+   *  `code_challenge` it saw at kickoff. No default, so a stale override fails to compile instead of dropping it. */
+  protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] = {
     val formData = FormData(
       "code"          -> code,
       "client_id"     -> googleClientId,
       "client_secret" -> googleClientSecret,
       "redirect_uri"  -> googleRedirectUri,
-      "grant_type"    -> "authorization_code"
+      "grant_type"    -> "authorization_code",
+      "code_verifier" -> codeVerifier
     )
     val request = HttpRequest(
       method = HttpMethods.POST,
-      uri    = "https://oauth2.googleapis.com/token",
+      uri    = tokenEndpoint,
       entity = formData.toEntity
     )
     Http()(system.classicSystem).singleRequest(request).flatMap { response =>
@@ -101,51 +107,83 @@ class OAuthRoutes(
 
   val routes: Route =
     concat(
+      // HEL-1857: the SPA starts the flow with a credentialed request, so the binding cookie is created in the SPA's
+      // own context (design.md D0). The route sits inside the tree's `requireCsrfHeader`, which asks for the CSRF
+      // header only when a `helio_session` cookie is present.
+      path("google" / "start") {
+        post {
+          startFlow { issued =>
+            complete(StatusCodes.OK, GoogleOAuthStartResponse(buildGoogleAuthUrl(issued)))
+          }
+        }
+      },
+      // Legacy top-level kickoff, kept for SPA bundles cached before HEL-1857: same issuance, same binding cookie.
       path("google") {
         get {
-          // HEL-1019: generateCsrfState is now a database call (Future[String]) — the state
-          // store moved out of process memory so a callback landing on a different Cloud Run
-          // instance (or a cold-booted one) can still validate it. `onSuccess` rather than
-          // `Await.result`: CLAUDE.md forbids blocking the Pekko dispatcher.
-          onSuccess(authService.generateCsrfState()) { state =>
-            redirect(buildGoogleAuthUrl(state), StatusCodes.Found)
+          startFlow { issued =>
+            redirect(buildGoogleAuthUrl(issued), StatusCodes.Found)
           }
         }
       },
       path("google" / "callback") {
         get {
-          parameters("code".?, "error".?, "state".?) { (codeOpt, errorOpt, stateOpt) =>
-            handleCallback(codeOpt, errorOpt, stateOpt)
+          // HEL-1857 D5: every response this route completes itself clears the binding cookie. An exception that
+          // escapes the route is answered by `TopLevelErrorHandlers` outside it (no clear; the cookie expires with
+          // the state). Deliberately no local `handleExceptions`: it would keep that path from the top-level handler
+          // that the HEL-1861 redaction guard depends on.
+          setCookie(OAuthBindingCookie.clear(cookieConfig)) {
+            parameters("code".?, "error".?, "state".?) { (codeOpt, errorOpt, stateOpt) =>
+              optionalCookie(OAuthBindingCookie.Name) { bindingOpt =>
+                handleCallback(codeOpt, errorOpt, stateOpt, bindingOpt.map(_.value))
+              }
+            }
           }
         }
       }
     )
 
-  private def handleCallback(codeOpt: Option[String], errorOpt: Option[String], stateOpt: Option[String]): Route = {
-    // HEL-1019: validateCsrfState is now a database call (Future[Boolean]) — see routes above.
-    // The state check MUST still happen, and be rejected with the same 400, before any
-    // authorization-code exchange with Google is attempted.
-    val stateValidF: Future[Boolean] = stateOpt match {
-      case None        => Future.successful(false)
-      case Some(state) => authService.validateCsrfState(state)
-    }
-    onSuccess(stateValidF) { stateValid =>
-      if (!stateValid)
-        complete(StatusCodes.BadRequest, ErrorResponse("Invalid or missing OAuth state parameter"))
-      else errorOpt match {
-        case Some("access_denied") => complete(StatusCodes.BadRequest, ErrorResponse("OAuth access denied"))
-        case Some(err)             => complete(StatusCodes.BadRequest, ErrorResponse(s"OAuth error: $err"))
-        case None => codeOpt match {
-          case None       => complete(StatusCodes.BadRequest, ErrorResponse("OAuth error: missing authorization code"))
-          case Some(code) => completeOAuthExchange(code)
+  /** Issues a state (HEL-1019: a database call, `onSuccess` rather than a blocking `Await`) and sets the binding cookie
+   *  and `no-store` on whatever `respond` answers, so no intermediary caches a `Set-Cookie`-bearing response. */
+  private def startFlow(respond: IssuedOAuthState => Route): Route =
+    onSuccess(authService.generateCsrfState()) { issued =>
+      respondWithHeader(`Cache-Control`(CacheDirectives.`no-store`)) {
+        setCookie(OAuthBindingCookie.issue(issued.bindingNonce, cookieConfig)) {
+          respond(issued)
         }
       }
     }
+
+  private def handleCallback(
+      codeOpt: Option[String],
+      errorOpt: Option[String],
+      stateOpt: Option[String],
+      bindingOpt: Option[String]
+  ): Route = {
+    // The state check MUST still happen, and be rejected with the same 400, before any authorization-code exchange
+    // with Google is attempted. HEL-1857: a missing state or binding cookie is refused without a database call; a
+    // wrong binding deletes nothing. The result is the PKCE verifier stored with the state.
+    val verifierF: Future[Option[String]] = (stateOpt, bindingOpt) match {
+      case (Some(state), Some(binding)) => authService.validateCsrfState(state, binding)
+      case _                            => Future.successful(None)
+    }
+    onSuccess(verifierF) {
+      case None =>
+        complete(StatusCodes.BadRequest, ErrorResponse("Invalid or missing OAuth state parameter"))
+      case Some(verifier) =>
+        errorOpt match {
+          case Some("access_denied") => complete(StatusCodes.BadRequest, ErrorResponse("OAuth access denied"))
+          case Some(err)             => complete(StatusCodes.BadRequest, ErrorResponse(s"OAuth error: $err"))
+          case None => codeOpt match {
+            case None       => complete(StatusCodes.BadRequest, ErrorResponse("OAuth error: missing authorization code"))
+            case Some(code) => completeOAuthExchange(code, verifier)
+          }
+        }
+    }
   }
 
-  private def completeOAuthExchange(code: String): Route = {
+  private def completeOAuthExchange(code: String, codeVerifier: String): Route = {
     val result = for {
-      accessToken <- exchangeCodeForTokenImpl(code)
+      accessToken <- exchangeCodeForTokenImpl(code, codeVerifier)
       profile     <- fetchGoogleProfileImpl(accessToken)
       outcome     <- authService.completeOAuth(profile)
     } yield outcome
@@ -172,13 +210,15 @@ class OAuthRoutes(
     }
   }
 
-  private def buildGoogleAuthUrl(state: String): String = {
+  private def buildGoogleAuthUrl(issued: IssuedOAuthState): String = {
     val params = Map(
-      "client_id"     -> googleClientId,
-      "redirect_uri"  -> googleRedirectUri,
-      "response_type" -> "code",
-      "scope"         -> "openid email profile",
-      "state"         -> state
+      "client_id"             -> googleClientId,
+      "redirect_uri"          -> googleRedirectUri,
+      "response_type"         -> "code",
+      "scope"                 -> "openid email profile",
+      "state"                 -> issued.state,
+      "code_challenge"        -> issued.codeChallenge,
+      "code_challenge_method" -> "S256"
     )
     val queryString = params.map { case (k, v) =>
       s"${URLEncoder.encode(k, StandardCharsets.UTF_8)}=${URLEncoder.encode(v, StandardCharsets.UTF_8)}"

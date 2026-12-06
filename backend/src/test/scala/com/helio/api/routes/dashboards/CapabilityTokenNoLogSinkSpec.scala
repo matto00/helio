@@ -4,7 +4,7 @@ import ch.qos.logback.classic.{Level, LoggerContext}
 import ch.qos.logback.classic.spi.{ILoggingEvent, ThrowableProxyUtil}
 import ch.qos.logback.core.AppenderBase
 import com.helio.api.JsonProtocols
-import com.helio.api.http.AuthDirectives
+import com.helio.api.http.{AuthDirectives, OAuthBindingCookie}
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.testkit.HelioRouteTest
 import com.helio.testsupport.OutputInsightApiHarness
@@ -12,7 +12,7 @@ import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.event.Logging
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpMethods, HttpRequest}
-import org.apache.pekko.http.scaladsl.model.headers.RawHeader
+import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -139,7 +139,10 @@ class CapabilityTokenNoLogSinkSpec
       val oauthState           = "canary-oauth-state-" + newId()
       val unknownToken         = "canary-unknown-share-" + newId()
       val completion           = "canary-completion-" + newId()
-      val canaries             = Seq(shareToken, oauthCode, oauthState, unknownToken, completion)
+      // HEL-1857: a well-formed binding cookie, so the NUL state still reaches the callback's DELETE (a cookieless request
+      // is now a plain 400 and would never reach the top-level handler this guard forces). Its nonce is also a canary.
+      val bindingNonce         = "canary-oauth-binding-" + newId()
+      val canaries             = Seq(shareToken, oauthCode, oauthState, unknownToken, completion, bindingNonce)
 
       appender.events.clear()
       // Success and 404 on the public routes, token in the query and in the header.
@@ -159,7 +162,7 @@ class CapabilityTokenNoLogSinkSpec
         get(s"/api/dashboards/$dashId/panels/$badPanel/history?token=$shareToken"),
         get(s"/api/dashboards/$dashId/panels/$badPanel/insight", headerName -> shareToken),
         // OAuth callback: the state lookup fails (NUL byte) and reaches the top-level handler.
-        get(s"/api/auth/google/callback?code=$oauthCode&state=$oauthState%00")
+        get(s"/api/auth/google/callback?code=$oauthCode&state=$oauthState%00").addHeader(Cookie(OAuthBindingCookie.Name -> bindingNonce))
       )
       forced.foreach(r => send(r))
       // Rejection case, NOT a forced exception: a completion token in a query string on a POST-only route is a 405 that

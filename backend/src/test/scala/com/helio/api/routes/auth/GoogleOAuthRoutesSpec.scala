@@ -71,8 +71,7 @@ class GoogleOAuthRoutesSpec
       // First get a valid state by hitting the initiation route
       var stateParam = ""
       Get("/api/auth/google") ~> route ~> check {
-        val location = header("Location").map(_.value()).getOrElse("")
-        stateParam = location.split("state=").last.split("&").head
+        stateParam = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
       }
 
       Get(s"/api/auth/google/callback?error=access_denied&state=$stateParam") ~> route ~> check {
@@ -88,8 +87,7 @@ class GoogleOAuthRoutesSpec
 
       var stateParam = ""
       Get("/api/auth/google") ~> route ~> check {
-        val location = header("Location").map(_.value()).getOrElse("")
-        stateParam = location.split("state=").last.split("&").head
+        stateParam = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
       }
 
       Get(s"/api/auth/google/callback?error=server_error&state=$stateParam") ~> route ~> check {
@@ -116,6 +114,11 @@ class GoogleOAuthRoutesSpec
       cleanDb()
       val oauthRoutes = new OAuthRoutes(makeAuthService(), "test-client-id", "test-secret", "http://localhost/callback")
       val route: Route = pathPrefix("api") { pathPrefix("auth") { oauthRoutes.routes } }
+
+      // A well-formed binding cookie from a real kickoff, so the request reaches the state lookup this test is named for
+      // (without a cookie the route short-circuits before it).
+      Get("/api/auth/google") ~> route ~> check { extractStateFromLocation(header("Location").map(_.value()).getOrElse("")) }
+      boundNonce should not be empty
 
       Get("/api/auth/google/callback?code=some-code&state=bad-state") ~> route ~> check {
         status shouldBe StatusCodes.BadRequest
@@ -147,7 +150,7 @@ class GoogleOAuthRoutesSpec
     "return 400 with the exact body on replay of an already-consumed state (tasks.md 4.5)" in {
       cleanDb()
       val oauthRoutes = new OAuthRoutes(makeAuthService(), "test-client-id", "test-secret", "http://localhost/callback") {
-        override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
+        override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] =
           Future.failed(new RuntimeException("Google token exchange failed: 400 Bad Request"))
         override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] =
           Future.successful(GoogleProfile("x", None, None, None))
@@ -181,7 +184,7 @@ class GoogleOAuthRoutesSpec
 
       val profile    = GoogleProfile("google-sub-001", Some("alice@example.com"), Some("Alice"), Some("https://pic.url/alice"), emailVerified = true)
       val oauthRoutes = new OAuthRoutes(makeAuthService(), "test-client-id", "test-secret", "http://localhost/callback") {
-        override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
+        override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] =
           Future.successful("access-token-abc")
         override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] =
           Future.successful(profile)
@@ -190,8 +193,7 @@ class GoogleOAuthRoutesSpec
 
       var stateParam = ""
       Get("/api/auth/google") ~> route ~> check {
-        val location = header("Location").map(_.value()).getOrElse("")
-        stateParam = location.split("state=").last.split("&").head
+        stateParam = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
       }
 
       Get(s"/api/auth/google/callback?code=auth-code-123&state=$stateParam") ~> route ~> check {
@@ -205,8 +207,9 @@ class GoogleOAuthRoutesSpec
         resp.user.tier shouldBe "free"
         // HEL-287 CodeQL #8: the session token is delivered via `Set-Cookie`
         // only — never in the JSON body.
-        header[`Set-Cookie`].map(_.cookie.name) shouldBe Some("helio_session")
-        header[`Set-Cookie`].map(_.cookie.value) should not be Some("")
+        val sessionCookie = headers.collectFirst { case `Set-Cookie`(c) if c.name == "helio_session" => c }
+        sessionCookie should not be empty
+        sessionCookie.map(_.value) should not be Some("")
       }
     }
 
@@ -217,7 +220,7 @@ class GoogleOAuthRoutesSpec
       val profile = stubProfile("google-sub-owner-create", "owner-create@example.com", Some(JsBoolean(true)), Some("Owner"))
       val tierConfig = UserTierConfig(Set("owner-create@example.com"), UserTierConfig.DefaultBetaDailyMessageLimit)
       val oauthRoutes = new OAuthRoutes(makeAuthService(tierConfig), "test-client-id", "test-secret", "http://localhost/callback") {
-        override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
+        override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] =
           Future.successful("access-token-owner-create")
         override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] =
           Future.successful(profile)
@@ -244,7 +247,7 @@ class GoogleOAuthRoutesSpec
 
       def routesWith(tierConfig: UserTierConfig): Route = {
         val oauthRoutes = new OAuthRoutes(makeAuthService(tierConfig), "test-client-id", "test-secret", "http://localhost/callback") {
-          override protected def exchangeCodeForTokenImpl(code: String): Future[String] =
+          override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] =
             Future.successful("access-token-owner-promote")
           override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] =
             Future.successful(profile)
@@ -287,7 +290,7 @@ class GoogleOAuthRoutesSpec
         val profile = stubProfile(s"google-sub-unv-$label", "owner@example.test", verified, Some("Claimant"))
         val tierConfig = UserTierConfig(Set("owner@example.test"), UserTierConfig.DefaultBetaDailyMessageLimit)
         val oauthRoutes = new OAuthRoutes(makeAuthService(tierConfig), "test-client-id", "test-secret", "http://localhost/callback") {
-          override protected def exchangeCodeForTokenImpl(code: String): Future[String] = Future.successful("access-token-unv")
+          override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] = Future.successful("access-token-unv")
           override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] = Future.successful(profile)
         }
         val route: Route = pathPrefix("api") { pathPrefix("auth") { oauthRoutes.routes } }
@@ -312,7 +315,7 @@ class GoogleOAuthRoutesSpec
       await(db.run(sqlu"INSERT INTO users (id, email, password_hash) VALUES (gen_random_uuid(), 'shared@example.test', 'x')"))
       val profile = stubProfile("google-sub-collide", "Shared@Example.test", Some(JsBoolean(true)))
       val oauthRoutes = new OAuthRoutes(makeAuthService(), "test-client-id", "test-secret", "http://localhost/callback") {
-        override protected def exchangeCodeForTokenImpl(code: String): Future[String] = Future.successful("access-token-collide")
+        override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] = Future.successful("access-token-collide")
         override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] = Future.successful(profile)
       }
       val route: Route = pathPrefix("api") { pathPrefix("auth") { oauthRoutes.routes } }

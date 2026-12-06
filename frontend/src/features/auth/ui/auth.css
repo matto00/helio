@@ -263,6 +263,7 @@
 /* `.auth-loading__spinner` is now the shared `Spinner` primitive (size `2xl`) — see
  * ProtectedRoute.tsx / OAuthCallbackPage.tsx (F-190). */
 
+.auth-google-btn:disabled,
 .auth-secondary-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;

@@ -5,11 +5,11 @@ import ch.qos.logback.core.read.ListAppender
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.model._
-import org.apache.pekko.http.scaladsl.model.headers.`Set-Cookie`
-import org.apache.pekko.http.scaladsl.server.Directives
+import org.apache.pekko.http.scaladsl.model.headers.{Cookie, `Set-Cookie`}
+import org.apache.pekko.http.scaladsl.server.{Directives, Route}
 import com.helio.api.routes.auth.OAuthRoutes
 import com.helio.api._
-import com.helio.api.http.{AuthDirectives, CookieConfig}
+import com.helio.api.http.{AuthDirectives, CookieConfig, OAuthBindingCookie}
 import com.helio.domain.model.{ApiTokenId, AuditEvent, AuditEventId, AuditSource, UserId}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.auth.{MfaRepository, OAuthStateRepository, SlickUserSessionRepository, UserRepository}
@@ -29,6 +29,7 @@ import spray.json._
 import java.sql.Timestamp
 import java.time.Instant
 import java.util.UUID
+import java.util.concurrent.ConcurrentLinkedQueue
 import scala.concurrent.{Await, Future}
 import scala.concurrent.duration.DurationInt
 
@@ -109,6 +110,7 @@ trait GoogleOAuthRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { t
 
   protected def cleanDb(): Unit = {
     import slick.jdbc.PostgresProfile.api._
+    boundNonce = "" // each test starts with no implicit binding cookie (order-independent)
     // HEL-471: audit_events is append-only (BEFORE TRUNCATE/UPDATE/DELETE trigger) — it cannot be
     // part of this TRUNCATE; per-test filtering on `allAuditRows()` reads without wiping.
     await(db.run(sqlu"TRUNCATE TABLE mfa_login_challenges, mfa_backup_codes, user_mfa, user_sessions, users, oauth_states RESTART IDENTITY CASCADE"))
@@ -151,7 +153,7 @@ trait GoogleOAuthRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { t
    *  raw body and whether a session cookie was set. No Google call is made. */
   protected def googleCallback(profile: GoogleProfile, service: AuthService = makeAuthService()): (Int, String, Boolean) = {
     val oauthRoutes = new OAuthRoutes(service, "test-client-id", "test-secret", "http://localhost/callback") {
-      override protected def exchangeCodeForTokenImpl(code: String): Future[String]             = Future.successful("stub-access")
+      override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] = Future.successful("stub-access")
       override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] = Future.successful(profile)
     }
     val route = pathPrefix("api") { pathPrefix("auth") { oauthRoutes.routes } }
@@ -160,8 +162,25 @@ trait GoogleOAuthRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { t
       state = extractStateFromLocation(header("Location").map(_.value()).getOrElse(""))
     }
     Get(s"/api/auth/google/callback?code=c&state=$state") ~> route ~> check {
-      (status.intValue, responseAs[String], header[`Set-Cookie`].isDefined)
+      (status.intValue, responseAs[String], headers.exists { case `Set-Cookie`(c) => c.name == "helio_session"; case _ => false })
     }
+  }
+
+  /** HEL-1857: every token exchange the route attempted, as `(code, codeVerifier)`. The ONE place a spec observes the exchange. */
+  protected val exchanges = new ConcurrentLinkedQueue[(String, String)]()
+
+  /** HEL-1857: real `OAuthRoutes` whose Google legs are stubbed; the exchange is recorded in [[exchanges]]. */
+  protected def recordingRoutes(
+      service: AuthService = makeAuthService(),
+      cookieConfig: CookieConfig = CookieConfig(secure = false),
+      profile: GoogleProfile = GoogleProfile("google-sub-bind", Some("bind@example.test"), Some("Bind"), None, emailVerified = true),
+      exchange: => Future[String] = Future.successful("stub-access")
+  ): Route = {
+    val oauthRoutes = new OAuthRoutes(service, "test-client-id", "test-secret", "http://localhost/callback", cookieConfig) {
+      override protected def exchangeCodeForTokenImpl(code: String, codeVerifier: String): Future[String] = { exchanges.add((code, codeVerifier)); exchange }
+      override protected def fetchGoogleProfileImpl(accessToken: String): Future[GoogleProfile] = Future.successful(profile)
+    }
+    pathPrefix("api") { pathPrefix("auth") { oauthRoutes.routes } }
   }
 
   /** HEL-1856: POSTs a register body through the REAL `AuthRoutes` (the session repo is unused by `/register`). */
@@ -183,7 +202,25 @@ trait GoogleOAuthRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { t
     await(db.run(q.as[Int].head))
   }
 
-  // Helper to extract the state param from a redirect URL
-  protected def extractStateFromLocation(location: String): String =
+  /** HEL-1857: the binding-cookie nonce set by the most recent legacy kickoff read through [[extractStateFromLocation]]. */
+  protected var boundNonce: String = ""
+
+  /** HEL-1857: the specs that predate the binding drive kickoff, then callback, in sequence. A callback built with `Get`
+   *  carries the cookie of the last kickoff those specs read, as the browser that started the flow would. The
+   *  binding specs (`GoogleOAuthBindingRoutesSpec`, `GoogleOAuthPkceSpec`) never call [[extractStateFromLocation]], so
+   *  their callbacks carry exactly the cookie they set explicitly. */
+  override val Get = new RequestBuilder(HttpMethods.GET) {
+    override def apply(uri: String): HttpRequest = {
+      val request = super.apply(uri)
+      if (boundNonce.nonEmpty && uri.startsWith("/api/auth/google/callback")) request.addHeader(Cookie(OAuthBindingCookie.Name -> boundNonce))
+      else request
+    }
+  }
+
+  // Helper to extract the state param from a redirect URL; also remembers the kickoff response's binding cookie
+  // (call it inside the `check` of the kickoff request).
+  protected def extractStateFromLocation(location: String): String = {
+    headers.collectFirst { case `Set-Cookie`(c) if c.name == OAuthBindingCookie.Name => c.value }.foreach(boundNonce = _)
     location.split("state=").last.split("&").head
+  }
 }
