@@ -222,6 +222,10 @@ object ExistenceNotLeakedRows {
    *  gate (HEL-1393): reached only after `previewAtNode`'s `findByIdShared(.., Some(user))` returned the pipeline, so
    *  the caller already knew it existed; a just-revoked caller can tell 403 from 404 (HEL-1503 ruling A). */
   val expectedForbiddenProducers: Map[String, Int] = Map(
+    // HEL-1858: `ApiTokenService.create`/`revoke` refuse a PAT caller (`user.tokenId` defined) before validation or any repository
+    // call, so the answer names no token and cannot distinguish a real token id from an absent one; it depends only on the caller's
+    // credential type, the mirror image of `McpRefreshFamilyService` below. Not an oracle. Legitimate.
+    "ApiTokenService.scala"          -> 2,
     "AccessCheckerImpl.scala"        -> 1,
     "AutoLayoutService.scala"        -> 1,
     "DashboardContentsService.scala" -> 1,

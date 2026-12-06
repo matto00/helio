@@ -5,7 +5,9 @@ import com.helio.domain.model.ApiToken
 import spray.json._
 
 
-/** `expiresInDays` is optional: absent on the wire means a non-expiring token.
+/** `expiresInDays` is optional: absent on the wire means the default lifetime
+ *  (`ApiTokenService.DefaultExpiryDays`, 90 days, HEL-1858); the maximum is
+ *  `ApiTokenService.MaxExpiryDays` (365), a larger value is a `400`.
  *  spray-json omits `None` when writing and reads a missing field as `None`,
  *  so no normalization beyond validation is needed.
  *

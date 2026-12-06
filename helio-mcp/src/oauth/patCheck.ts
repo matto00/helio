@@ -1,7 +1,8 @@
 /**
- * Asks the Helio backend whether a PAT is still accepted, via `GET /api/tokens` (PAT-callable;
- * a scoped PAT is refused with a non-200). Used by the consent callback (before issuing a code)
- * and by the `/mcp` liveness gate (design D4, D5).
+ * Asks the Helio backend whether a PAT is still accepted, via `GET /api/auth/me` (read-only, lists
+ * no tokens, PAT-callable; a scoped PAT is refused with a non-200). Used by the consent callback
+ * (before issuing a code) and by the `/mcp` liveness gate (design D4, D5). HEL-1858: this moved off
+ * the token-list route so the probe never touches token management.
  */
 
 import { buildRequestUrl } from "../requestUrl.js";
@@ -22,7 +23,7 @@ export async function checkPat(
   timeoutMs = 3000,
 ): Promise<PatStatus> {
   try {
-    const url = buildRequestUrl(apiBaseUrl, "/api/tokens");
+    const url = buildRequestUrl(apiBaseUrl, "/api/auth/me");
     const res = await fetch(url, {
       method: "GET",
       headers: { Authorization: `Bearer ${pat}`, Accept: "application/json" },

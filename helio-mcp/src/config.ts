@@ -4,7 +4,7 @@
  * - `HELIO_API_BASE_URL` — base URL of a Helio backend
  *   (default `https://api.helioapp.dev`, the production API).
  * - `HELIO_PAT` — a Personal Access Token (`helio_pat_…`) minted via
- *   `POST /api/tokens` (HEL-148 Phase 1). Required; we fail fast with a clear
+ *   `POST /api/tokens` with a session, i.e. in Settings (HEL-148 Phase 1; a PAT cannot mint one, HEL-1858). Required; we fail fast with a clear
  *   message when it is absent so the server never starts half-authenticated.
  */
 
@@ -92,7 +92,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   if (!pat) {
     throw new Error(
       "HELIO_PAT is not set. Mint a Personal Access Token with " +
-        "`POST /api/tokens` (see helio-mcp/README.md) and export it, e.g.\n" +
+        "`POST /api/tokens` while signed in (Settings, or see helio-mcp/README.md) and export it, e.g.\n" +
         "  export HELIO_PAT=helio_pat_xxxxxxxx",
     );
   }

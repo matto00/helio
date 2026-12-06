@@ -1,0 +1,9 @@
+RED (task 5.6a): the UNMODIFIED helio-mcp verify harness (scripts/verify.ts + verifyFixtures.ts) against the lane backend
+running the MODIFIED code (backend :10197, DB helio_hel1858). The bootstrap PAT was minted with a throwaway session
+(register + POST /api/tokens with the session cookie); its value is not recorded.
+Command: HELIO_API_BASE_URL=http://localhost:10197 HELIO_PAT=<bootstrap> npx tsx scripts/verify.ts
+
+verify failed: Error: mint token failed: HTTP 403 {"message":"Creating or revoking API tokens requires signing in"}
+    at mintRunToken (helio-mcp/scripts/verifyFixtures.ts:60:11)
+    at async main (helio-mcp/scripts/verify.ts:56:14)
+exit=1

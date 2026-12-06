@@ -1,0 +1,38 @@
+RED run (task 5.1) - backend/src/test/scala/com/helio/api/ApiTokenSessionOnlySpec.scala against UNMODIFIED production code.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.ApiTokenSessionOnlySpec"
+(output filtered to the result lines; PAT values omitted)
+
+POST /api/tokens with a PAT
+- should be refused with 403 and create no token *** FAILED ***
+  201 Created was not equal to 403 Forbidden (ApiTokenSessionOnlySpec.scala:47)
+- should be refused before validation, so a bad body from a PAT is 403 not 400 *** FAILED ***
+  201 Created was not equal to 403 Forbidden (ApiTokenSessionOnlySpec.scala:57)
+DELETE /api/tokens/:id with a PAT
+- should be refused with 403 and leave the token authenticating *** FAILED ***
+  204 No Content was not equal to 403 Forbidden (ApiTokenSessionOnlySpec.scala:70)
+- should refuse a PAT revoking itself *** FAILED ***
+  204 No Content was not equal to 403 Forbidden (ApiTokenSessionOnlySpec.scala:82)
+A session
+- should still create then revoke a token
+An unscoped PAT
+- should still list tokens (metadata only) with GET /api/tokens
+- should still create a refresh family (PAT-only route, unchanged)
+GET /api/auth/me as the PAT liveness probe
+- should answer 200 for a live PAT
+- should answer 401 for a revoked PAT
+- should answer 401 for an expired PAT
+- should answer 403 for a scoped PAT
+POST /api/tokens expiry
+- should default to 90 days after creation when expiresInDays is absent *** FAILED ***
+  java.util.NoSuchElementException: key not found: expiresAt
+- should accept the 365-day maximum
+- should refuse 366 days with 400 naming the maximum and create no token *** FAILED ***
+  201 Created was not equal to 400 Bad Request (ApiTokenSessionOnlySpec.scala:191)
+ApiTokenService with a PAT caller
+- should write no audit event and no row for a create or a revoke *** FAILED ***
+  Right(CreateApiTokenResponse(<id>, "x", <token redacted>, "2026-12-06T09:55:10.752682728Z", None)) was not equal to Left(class com.helio.services.ServiceError$Forbidden) (ApiTokenSessionOnlySpec.scala:210)
+
+Tests: succeeded 8, failed 7, canceled 0, ignored 0, pending 0
+*** 7 TESTS FAILED ***
+The 8 passing tests are the unchanged-behaviour guards (session create/revoke, PAT GET /api/tokens, PAT refresh family,
+the /api/auth/me probe 200/401/401/403, the 365 acceptance).

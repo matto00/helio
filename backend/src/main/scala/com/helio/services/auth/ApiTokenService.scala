@@ -49,7 +49,8 @@ final class ApiTokenService(
       rawRequest: CreateApiTokenRequest,
       user: AuthenticatedUser
   ): Future[Either[ServiceError, CreateApiTokenResponse]] =
-    RequestValidation.validateCreateApiTokenRequest(rawRequest) match {
+    if (user.tokenId.isDefined) Future.successful(Left(ServiceError.Forbidden(SessionRequiredMessage)))
+    else RequestValidation.validateCreateApiTokenRequest(rawRequest) match {
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
       case Right(req) =>
         validateScope(req.scopedPipelineIds, user).flatMap {
@@ -64,7 +65,7 @@ final class ApiTokenService(
               name              = req.name.trim,
               createdAt         = now,
               lastUsedAt        = None,
-              expiresAt         = req.expiresInDays.map(days => now.plus(days.toLong, ChronoUnit.DAYS)),
+              expiresAt         = Some(now.plus(req.expiresInDays.getOrElse(DefaultExpiryDays).toLong, ChronoUnit.DAYS)),
               scopedPipelineIds = req.scopedPipelineIds.map(_.toSet)
             )
             apiTokenRepo.create(token).map { created =>
@@ -114,7 +115,8 @@ final class ApiTokenService(
 
   /** Existence-not-leaked: unknown and cross-user ids both map to 404. */
   def revoke(id: ApiTokenId, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
-    apiTokenRepo.revoke(id, user).map {
+    if (user.tokenId.isDefined) Future.successful(Left(ServiceError.Forbidden(SessionRequiredMessage)))
+    else apiTokenRepo.revoke(id, user).map {
       case true  =>
         audit("token.revoke", Some(id.value), user)
         Right(())
@@ -127,6 +129,15 @@ object ApiTokenService {
   /** Raw-token namespace prefix. AuthDirectives uses it to skip the PAT
    *  lookup for bearer values that cannot be PATs. */
   val TokenPrefix: String = "helio_pat_"
+
+  /** HEL-1858: a token created without `expiresInDays` lives this long. */
+  val DefaultExpiryDays: Int = 90
+
+  /** HEL-1858: the largest `expiresInDays` a create accepts (a larger value is a 400, never clamped). */
+  val MaxExpiryDays: Int = 365
+
+  /** HEL-1858: creating or revoking a token takes a session; a PAT caller (`tokenId` defined) gets this 403. */
+  val SessionRequiredMessage: String = "Creating or revoking API tokens requires signing in"
 
   private val rng = new SecureRandom()
 

@@ -28,10 +28,11 @@ endpoints. The only backend addition is Personal Access Token authentication.
 Agents authenticate with a **Personal Access Token** (PAT) — a durable, hashed,
 revocable credential distinct from a login session (HEL-148 Phase 1).
 
-- Mint: `POST /api/tokens` (while logged in) → returns a raw `helio_pat_…` token
-  **once**; only its SHA-256 hash is stored.
+- Mint: `POST /api/tokens` with a **session** (signed in, e.g. Settings; a PAT gets `403`, HEL-1858) → returns a
+  raw `helio_pat_…` token **once**; only its SHA-256 hash is stored. `expiresInDays` defaults to 90 and is at most
+  365 (`400` above, never clamped), so every token expires.
 - Use: `Authorization: Bearer helio_pat_…` on any authenticated route.
-- Manage: `GET /api/tokens` (metadata only), `DELETE /api/tokens/:id` (revoke).
+- Manage: `GET /api/tokens` (metadata only; a PAT may read it), `DELETE /api/tokens/:id` (revoke; session only).
 
 A PAT resolves to the same `AuthenticatedUser` a session does, so it inherits
 that user's exact row visibility — RLS is neither bypassed nor weakened. Revoked
@@ -44,10 +45,10 @@ a **scoped** token instead — see
 below.
 
 ```bash
-SESSION=$(curl -s -X POST http://localhost:8080/api/auth/login \
-  -H 'Content-Type: application/json' -d '{"email":"you@example.com","password":"…"}' | jq -r .token)
-export HELIO_PAT=$(curl -s -X POST http://localhost:8080/api/tokens \
-  -H "Authorization: Bearer $SESSION" -H 'Content-Type: application/json' \
+curl -s -c cookies.txt -X POST http://localhost:8080/api/auth/login \
+  -H 'Content-Type: application/json' -d '{"email":"you@example.com","password":"…"}' > /dev/null
+export HELIO_PAT=$(curl -s -b cookies.txt -X POST http://localhost:8080/api/tokens \
+  -H 'X-Helio-Requested-With: 1' -H 'Content-Type: application/json' \
   -d '{"name":"fable-mcp"}' | jq -r .token)
 ```
 
@@ -62,8 +63,9 @@ viewer grantee can never trigger a run, so a token scoped to one would mint
 successfully but never work).
 
 ```bash
-export HELIO_HOOK_PAT=$(curl -s -X POST http://localhost:8080/api/tokens \
-  -H "Authorization: Bearer $HELIO_PAT" -H 'Content-Type: application/json' \
+# Minting takes a session (the cookie jar from the login above); a PAT cannot mint a token.
+export HELIO_HOOK_PAT=$(curl -s -b cookies.txt -X POST http://localhost:8080/api/tokens \
+  -H 'X-Helio-Requested-With: 1' -H 'Content-Type: application/json' \
   -d '{"name":"helio-news-rebuild","scopedPipelineIds":["<pipeline-id>"]}' | jq -r .token)
 ```
 

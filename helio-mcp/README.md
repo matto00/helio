@@ -23,17 +23,20 @@ of the root Helio npm workspace.
 ## Creating a PAT
 
 In the Helio web app, open **Settings** and create a token under **Personal access tokens**; copy it (it is shown **once**).
-For a local development backend you can mint one with the API instead:
+Creating or revoking a token takes a signed-in **session** (a PAT cannot mint or revoke tokens, HEL-1858), and a token
+expires after 90 days unless you pick another lifetime (at most 365 days). For a local development backend you can
+mint one with the API using a session cookie instead:
 
 ```bash
-SESSION=$(curl -s -X POST http://localhost:8080/api/auth/login \
+# Sign in (the session is a cookie); the CSRF header is required on every cookie-authenticated write
+curl -s -c cookies.txt -X POST http://localhost:8080/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"you@example.com","password":"…"}' | jq -r .token)
+  -d '{"email":"you@example.com","password":"…"}' > /dev/null
 
 # Mint a PAT
-curl -s -X POST http://localhost:8080/api/tokens \
-  -H "Authorization: Bearer $SESSION" -H 'Content-Type: application/json' \
-  -d '{"name":"fable-mcp"}' | jq -r .token
+curl -s -b cookies.txt -X POST http://localhost:8080/api/tokens \
+  -H 'X-Helio-Requested-With: 1' -H 'Content-Type: application/json' \
+  -d '{"name":"fable-mcp","expiresInDays":90}' | jq -r .token
 # → helio_pat_xxxxxxxx…  (copy this now; it is never shown again)
 ```
 
@@ -105,7 +108,7 @@ as a remote connector. The stdio entry point above is unchanged. Connector URL: 
 How it works: helio-mcp is the OAuth authorization server (SDK `mcpAuthRouter`: registration, authorize, token;
 its own handler serves `/.well-known/oauth-authorization-server`, with `grant_types_supported` stated as exactly
 `["authorization_code","refresh_token"]`). PKCE `S256` is required. `/authorize` sends the browser to the Helio web
-app's `/connect/mcp` consent page; Allow mints a named 90-day PAT through the existing `POST /api/tokens` and
+app's `/connect/mcp` consent page; Allow mints a named 90-day PAT through the existing `POST /api/tokens` (with the signed-in session) and
 form-POSTs it back to `/oauth/callback`; the access token is that PAT sealed (AES-256-GCM) with
 `HELIO_MCP_TOKEN_KEY`. Any instance can serve any request, and every `/mcp` call acts as the PAT's user.
 
@@ -500,11 +503,9 @@ npm run build
 HELIO_API_BASE_URL=http://localhost:8080 HELIO_PAT=helio_pat_… npm run verify
 ```
 
-`HELIO_PAT` is only the bootstrap credential. Each run mints its own PAT
-(`expiresInDays: 1`, named `HEL-1264 verify <runId>`), runs the server under
-it, and at the end deletes every pipeline and inline data source it created and
-revokes the PAT, each by exact id and each confirmed (404 / 401). A failed
-teardown prints the id and exits non-zero.
+The run drives the server under `HELIO_PAT` itself and mints and revokes no token (creating or revoking a PAT takes a
+session, HEL-1858; create `HELIO_PAT` in Settings first). At the end it deletes every pipeline and inline data source
+it created, each by exact id and each confirmed (404). A failed teardown prints the id and exits non-zero.
 
 The write payloads are built by `scripts/verifyPayloads.ts`.
 `scripts/verifyPayloads.test.ts` (collected by the root Jest run) sends each one
@@ -574,7 +575,7 @@ src/
 scripts/
   verify.ts          end-to-end harness (real MCP client over stdio)
   verifyPayloads.ts  pure builders for verify's write-tool payloads
-  verifyFixtures.ts  verify's PAT mint/revoke + exact-id teardown
+  verifyFixtures.ts  verify's exact-id fixture ledger + teardown (mints no PAT)
   verifyIsolated.ts  `npm run verify:isolated` entry (HEL-1297)
   isolatedRun.ts     isolated run lifecycle: dedicated DB, backend JVM, harness, teardown
   isolatedDb.ts      psql/createdb/dropdb helpers and backend/.env parsing

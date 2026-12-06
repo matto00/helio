@@ -1,0 +1,17 @@
+Final-gate round 1, change request 1: Settings API-tokens table, light and dark, measured in the running app
+(lane frontend :7290, backend :10197, headless Playwright script scratch/measure_final.mjs, throwaway users, 3 tokens each).
+Screenshots (main checkout .concertino/scratch/HEL-1858/): card-light-375.png, card-dark-375.png (the card), final-{light,dark}-{375,768,1100,1440}.png.
+
+Fix: ApiTokensTableScroll (useScrollEdges -> --left/--right classes, labelled keyboard region while overflowing) around the table;
+sticky Actions column (position: sticky; right: 0; z-index: 1) with fill and edge cue gated on the scroller's --left/--right classes.
+Deviation from the recipe, deliberate: the sticky fill is --app-surface, not --app-bg, because this table sits in the --app-surface
+card (measured: sticky cell rgb(253,252,250) == card rgb(253,252,250) light, rgb(26,24,22) == rgb(26,24,22) dark, no detached band).
+
+375 x 800, both themes (identical numbers):
+  scroller class             scroll + --right (cue on), role="region"
+  scroller                   left 41, right 334, clientWidth 293, scrollWidth 392
+  Revoke at scrollLeft 0     left 260/261, right 322  -> inside the scroller 41..334 (VISIBLE without scrolling)
+  .app-content               scrollWidth 375 == clientWidth 375
+768 / 1100 / 1440, both themes: scroller class = scroll only (no cue), no region role, clientWidth == scrollWidth == 638,
+  Revoke visible (e.g. 662..723 inside 97..735), sticky cell background transparent (inert), .app-content scrollWidth == clientWidth
+  (768 / 1044 / 1384). No regression.

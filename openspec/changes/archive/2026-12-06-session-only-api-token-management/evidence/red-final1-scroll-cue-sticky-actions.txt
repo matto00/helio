@@ -1,0 +1,10 @@
+RED (final-gate round 1, change request 1): the updated frontend/src/features/settings/ui/ApiTokensSection.scroll.test.tsx
+against cb697b2fc (bare overflow-x scroller, no useScrollEdges, no sticky Actions column).
+Command: npm --prefix frontend test -- --maxWorkers=3 --testPathPatterns=ApiTokensSection.scroll
+Tests:       3 failed, 2 passed, 5 total
+  failing: paints the shared scroll-edge cue on the scroller           (no .api-tokens-section__table-scroll--left/--right rule)
+  failing: pins the Revoke column with the sticky Actions recipe       (no position: sticky on .api-tokens-list-table__td--actions)
+  failing: marks the scroller with the --right cue and makes it a labelled keyboard region (plain div, no useScrollEdges)
+  passing (already true): wraps the table in its own scroller; positioned overflow-x: auto
+Measured defect (skeptic-final-1.md): at 375 px the scroller clips the table at the LAST USED boundary; Expires and Revoke are
+invisible and nothing signals that the table scrolls.

@@ -1,0 +1,20 @@
+Mutation checks (task 5.7). Each mutation applied to production code, the named specs run, the mutation reverted.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.ApiTokenSessionOnlySpec [com.helio.api.ApiTokenAuthSpec]"
+
+M1: remove the tokenId guard in ApiTokenService.create and .revoke (condition replaced by `false`)
+  5 failures in ApiTokenSessionOnlySpec (succeeded 10, failed 5):
+  - PAT POST refused with 403          : 201 Created was not equal to 403 Forbidden
+  - bad body from a PAT is 403 not 400 : 400 Bad Request was not equal to 403 Forbidden
+  - PAT DELETE refused with 403        : 204 No Content was not equal to 403 Forbidden
+  - PAT revoking itself                : 204 No Content was not equal to 403 Forbidden
+  - service: no audit event and no row : Right(CreateApiTokenResponse(...)) was not equal to Left(Forbidden)
+
+M2: disable the max check in RequestValidation.validateCreateApiTokenRequest (`false && ...`)
+  - refuse 366 days with 400           : 201 Created was not equal to 400 Bad Request
+
+M3: change the default from DefaultExpiryDays to 1 day in ApiTokenService.create
+  - ApiTokenSessionOnlySpec default 90 days : PT24H was not equal to PT2160H
+  - ApiTokenAuthSpec returns raw token once : 1.0 was not 90.0 plus or minus 0.001
+  (M2 and M3 run together: Tests: succeeded 37, failed 3)
+
+All three mutations reverted; the unmutated run is green (see task 5.8 gate output).

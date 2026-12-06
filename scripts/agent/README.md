@@ -16,13 +16,14 @@ export HELIO_PAT=helio_pat_…                       # required; mint via POST /
 
 Dependencies: `bash`, `curl`, `jq`.
 
-Mint a PAT (see also `helio-mcp/README.md`):
+Mint a PAT with a signed-in session (Settings, or the cookie-jar recipe below; a PAT cannot mint a token, HEL-1858; see
+also `helio-mcp/README.md`):
 
 ```bash
-SESSION=$(curl -s -X POST "$HELIO_API_BASE_URL/api/auth/login" \
-  -H 'Content-Type: application/json' -d '{"email":"you@example.com","password":"…"}' | jq -r .token)
-export HELIO_PAT=$(curl -s -X POST "$HELIO_API_BASE_URL/api/tokens" \
-  -H "Authorization: Bearer $SESSION" -H 'Content-Type: application/json' \
+curl -s -c cookies.txt -X POST "$HELIO_API_BASE_URL/api/auth/login" \
+  -H 'Content-Type: application/json' -d '{"email":"you@example.com","password":"…"}' > /dev/null
+export HELIO_PAT=$(curl -s -b cookies.txt -X POST "$HELIO_API_BASE_URL/api/tokens" \
+  -H 'X-Helio-Requested-With: 1' -H 'Content-Type: application/json' \
   -d '{"name":"agent-shell"}' | jq -r .token)
 ```
 

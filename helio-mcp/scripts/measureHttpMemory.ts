@@ -29,7 +29,7 @@ async function main(): Promise<void> {
     req.on("data", () => undefined);
     req.on("end", () => {
       res.setHeader("Content-Type", "application/json");
-      if (req.url?.startsWith("/api/tokens")) return void res.end("[]");
+      if (req.url?.startsWith("/api/auth/me")) return void res.end("{}");
       res.statusCode = 201;
       res.end(JSON.stringify({ id: "ds1", name: "m", type: "csv" }));
     });

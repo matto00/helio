@@ -25,6 +25,6 @@
       "format": "date-time"
     }
   },
-  "required": ["id", "name", "token", "createdAt"],
+  "required": ["id", "name", "token", "createdAt", "expiresAt"],
   "additionalProperties": false
 }
