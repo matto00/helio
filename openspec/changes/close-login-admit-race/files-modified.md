@@ -1,6 +1,0 @@
-- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/LoginAttemptRepository.scala` — admit is one locking upsert RETURNING the row (D1); decide unchanged
-- `backend/src/main/scala/com/helio/services/auth/AuthService.scala` — defaulted `verifyPassword` constructor parameter; all three bcrypt calls go through it (D4)
-- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/LoginAttemptAdmitRaceSpec.scala` — deterministic second-connection race tests (reset-style, cleanupStale predicate)
-- `backend/src/test/scala/com/helio/services/auth/AuthServiceBcryptCountSpec.scala` — exact bcrypt call counts and DummyHash argument
-- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/LoginAttemptsGrantsSpec.scala` — comment: the upsert already runs as helio_privileged there
-- `openspec/changes/close-login-admit-race/evidence/` — red-race-main.txt, green-after-fix.txt, mutations.txt
