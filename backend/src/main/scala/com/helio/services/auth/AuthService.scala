@@ -93,7 +93,9 @@ final class AuthService(
     // call site compiling and simply records no event.
     productEventService: Option[ProductEventService] = None,
     // HEL-1574: when present, every session-returning response carries the user's preferences.
-    preferenceRepo: Option[UserPreferenceRepository] = None
+    preferenceRepo: Option[UserPreferenceRepository] = None,
+    // HEL-499: email-keyed failed-login lockout; `None` keeps every fixture that does not wire one unthrottled.
+    loginThrottle: Option[LoginThrottle] = None
 )(implicit ec: ExecutionContext) {
 
   import AuthService._
@@ -162,30 +164,48 @@ final class AuthService(
     RequestValidation.validateLoginRequest(rawRequest) match {
       case Left(err)  => Future.successful(Left(ServiceError.BadRequest(err)))
       case Right(req) =>
-        userRepo.findByEmail(req.email).flatMap {
-          case None =>
-            // Run dummy bcrypt to equalise timing — prevents user enumeration via response time.
-            req.password.isBcryptedBounded(DummyHash)
-            auditFailedLogin(req.email)
-            Future.successful(Left(ServiceError.Unauthorized()))
-          case Some(user) =>
-            userRepo.getPasswordHash(user.id).flatMap {
-              case None =>
-                auditFailedLogin(req.email)
-                Future.successful(Left(ServiceError.Unauthorized()))
-              case Some(hash) if req.password.isBcryptedBounded(hash) =>
-                // HEL-1852: password login never changes the tier (no allowlist promotion); the MFA
-                // gate decides whether a session is minted or a challenge is returned.
-                finishLogin(user).map { outcome =>
-                  auditLoginOutcome(user.id, outcome)
-                  Right(outcome)
-                }
-              case Some(_) =>
-                auditFailedLogin(req.email)
-                Future.successful(Left(ServiceError.Unauthorized()))
-            }
+        // HEL-499: a locked email is refused before any lookup or bcrypt, identically for known and unknown accounts.
+        loginThrottle.fold[Future[Either[ServiceError, LoginThrottle.Attempt]]](Future.successful(Right(LoginThrottle.NoAttempt)))(_.admit(req.email)).flatMap {
+          case Left(refused)  => Future.successful(Left(refused))
+          case Right(attempt) => attemptLogin(req, attempt)
         }
     }
+
+  private def attemptLogin(req: LoginRequest, attempt: LoginThrottle.Attempt): Future[Either[ServiceError, LoginOutcome]] = {
+    def rejected: Future[Either[ServiceError, LoginOutcome]] = {
+      auditFailedLogin(req.email)
+      attempt.failed()
+      Future.successful(Left(ServiceError.Unauthorized()))
+    }
+    userRepo.findByEmail(req.email).flatMap {
+      case None =>
+        // Run dummy bcrypt to equalise timing — prevents user enumeration via response time.
+        req.password.isBcryptedBounded(DummyHash)
+        rejected
+      case Some(user) =>
+        userRepo.getPasswordHash(user.id).flatMap {
+          case None =>
+            // HEL-499 D4: an account with no password (Google-only) pays the same bcrypt as an unknown email, so its
+            // response time does not reveal that the account exists.
+            req.password.isBcryptedBounded(DummyHash)
+            rejected
+          case Some(hash) if req.password.isBcryptedBounded(hash) =>
+            // HEL-1852: password login never changes the tier (no allowlist promotion); the MFA
+            // gate decides whether a session is minted or a challenge is returned.
+            finishLogin(user).flatMap { outcome =>
+              auditLoginOutcome(user.id, outcome)
+              // HEL-499: only an established session clears the count; a challenge gives its charge back.
+              val settled = outcome match {
+                case LoginOutcome.SessionEstablished(_) => attempt.established()
+                case LoginOutcome.MfaRequired(_)        => attempt.challenged()
+              }
+              settled.map(_ => Right(outcome))
+            }
+          case Some(_) =>
+            rejected
+        }
+    }
+  }
 
   /** HEL-477 design.md Decision 4: `metadata = {identifier}` only — the raw
    *  password is never passed to `record` in the first place, not

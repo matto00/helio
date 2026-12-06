@@ -1,0 +1,7 @@
+{
+  "status": 429,
+  "retryAfter": "900",
+  "body": {
+    "message": "Too many sign-in attempts. Try again in 15 minutes."
+  }
+}

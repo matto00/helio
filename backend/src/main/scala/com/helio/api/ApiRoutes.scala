@@ -23,6 +23,8 @@ import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, Node
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, ImageUploadRepository}
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.domain.util.{Clock, SystemClock}
+import com.helio.services.auth.LoginThrottleConfig
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import org.slf4j.LoggerFactory
@@ -176,7 +178,11 @@ final class ApiRoutes(
     draftPreviewConfig: DraftPreviewConfig = DraftPreviewConfig.fromEnv(),
     // HEL-1630: test-only seam, see DraftPreviewService.NodeHook; production never overrides it.
     draftPreviewAfterNode: DraftPreviewService.NodeHook = DraftPreviewService.NoHook,
-    draftPreviewEngine: Option[InProcessPipelineEngine] = None
+    draftPreviewEngine: Option[InProcessPipelineEngine] = None,
+    // HEL-499: email-keyed login lockout; a spec passes its own config and a controllable clock (cooldown expiry,
+    // deterministic Retry-After) instead of depending on the process environment or the wall clock.
+    loginThrottleConfig: LoginThrottleConfig = LoginThrottleConfig.fromEnv(),
+    loginThrottleClock: Clock = SystemClock
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -189,7 +195,7 @@ final class ApiRoutes(
     dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, userRepo, userSessionRepo, userPreferenceRepo,
     pipelineRepo, pipelineStepRepo, apiTokenRepo, dbContext, mfaRepo, auditEventRepo, pipelineRunGuardConfig,
     autoRunDebounceRepo, pipelineRunNotifyBus, productTelemetryConfig, claudeTransportFactory, outputHistoryRepo,
-    nodePayloadHistoryRepo, rateLimitConfig, draftPreviewConfig, log
+    nodePayloadHistoryRepo, rateLimitConfig, draftPreviewConfig, loginThrottleConfig, loginThrottleClock, log
   )
   private val pipelines = new ApiRoutesPipelineWiring(
     core, dashboardRepo, panelRepo, dataSourceRepo, fileSystem, connector, userRepo, pipelineRepo, pipelineStepRepo,

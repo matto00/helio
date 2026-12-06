@@ -3,6 +3,7 @@ package com.helio.services.pipelines
 import com.helio.api.routes.pipelines.PipelineRunRegistry
 import com.helio.domain.model.{AuditSource, AuthenticatedUser, PipelineId, PipelineSchedule}
 import com.helio.domain.util.{Clock, CronSchedule}
+import com.helio.services.auth.LoginThrottle
 import com.helio.services.insights.InsightTickPass
 import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.services.sources.StoredObjectDeletionService
@@ -62,7 +63,9 @@ final class PipelineSchedulerService(
     // object of a deleted image_uploads / file-backed data_sources row is removed. Skipped when not wired.
     storedObjectDeletionService: StoredObjectDeletionService = null,
     // HEL-1743 D5: nullable-optional like the collaborators above -- the `daily` and `on_run` catch-up insight renders.
-    insightTickPass: InsightTickPass = null
+    insightTickPass: InsightTickPass = null,
+    // HEL-499: nullable-optional like the collaborators above -- sweeps expired `login_attempts` rows. Skipped when not wired.
+    loginThrottle: LoginThrottle = null
 )(implicit ec: ExecutionContext) {
 
   require(pipelineStepRepo != null, "PipelineSchedulerService: pipelineStepRepo is required (HEL-1384 fire-time config gate)")
@@ -167,6 +170,13 @@ final class PipelineSchedulerService(
       val _ = Future.delegate(insightTickPass.tickPass(now)).recover { case ex =>
         log.error("PipelineSchedulerService: insight render pass failed", ex)
         ()
+      }
+    }
+    // HEL-499: stale login-attempt rows. Same recover-and-log shape as the rate-window cleanup above; never fails the tick.
+    if (loginThrottle != null) {
+      val _ = Future.delegate(loginThrottle.cleanupStale()).recover { case ex =>
+        log.error("PipelineSchedulerService: login_attempts cleanup failed", ex)
+        0
       }
     }
     candidatesWork.zip(cleanupWork).zip(autoRunWork).zip(telemetryWork).map(_ => ())

@@ -154,6 +154,8 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "connector_completion_tokens" -> None,
     // V105 — oauth_states, deny-all (no owner column; unauthenticated writer) (HEL-1019)
     "oauth_states" -> Some(Set("oauth_states_deny_all")),
+    // V152 — login_attempts, deny-all (no owner column; keyed by a hash of the attempted email; privileged pool only) (HEL-499)
+    "login_attempts" -> Some(Set("login_attempts_deny_all")),
     // V106 — dataset_rows, indirect owner via data_source_id -> data_sources.owner_id (HEL-1074)
     "dataset_rows" -> None,
     // V109 — pipeline_run_rate_window, direct owner (user_id is part of the composite PK),

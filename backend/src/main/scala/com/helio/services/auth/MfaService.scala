@@ -24,7 +24,9 @@ final class MfaService(
     // HEL-477: nullable-optional wiring mirrors the rest of this ticket's DI.
     auditService: AuditService = null,
     // HEL-1574: when present, the session established by `verifyLogin` carries the user's preferences.
-    preferenceRepo: Option[UserPreferenceRepository] = None
+    preferenceRepo: Option[UserPreferenceRepository] = None,
+    // HEL-499: shared with AuthService; `None` leaves verify unthrottled (fixtures).
+    loginThrottle: Option[LoginThrottle] = None
 )(implicit ec: ExecutionContext) {
 
   import MfaService._
@@ -139,16 +141,46 @@ final class MfaService(
    *  them, per the `mfa-login-gate` spec). */
   def verifyLogin(req: MfaVerifyRequest): Future[Either[ServiceError, AuthResult]] =
     mfaRepo.findChallengeByToken(req.challengeToken).flatMap {
-      case Some(challenge) if challenge.attempts < MaxAttempts && challenge.expiresAt.isAfter(Instant.now()) =>
-        mfaRepo.findUserMfa(challenge.userId).flatMap {
-          case Some(mfa) if mfa.enabled =>
-            verifyCurrentCode(mfa, req.code, challenge.userId).flatMap {
-              case true  => establishSession(req.challengeToken, challenge.userId)
-              case false => recordFailedAttempt(req.challengeToken, challenge.userId)
-            }
-          case _ => recordFailedAttempt(req.challengeToken, challenge.userId)
+      case Some(challenge) if challenge.expiresAt.isAfter(Instant.now()) =>
+        // HEL-499: the throttle is keyed on the challenge user's email and runs BEFORE the code check, so a locked account
+        // is refused (and its challenge attempts left untouched) whatever the code. An unknown or expired challenge has no
+        // email to key on and stays the uniform InvalidCode.
+        admit(challenge.userId).flatMap {
+          case Left(refused)  => Future.successful(Left(refused))
+          case Right(attempt) => verifyAdmitted(req, challenge, attempt)
         }
       case _ => Future.successful(Left(InvalidCode))
+    }
+
+  private def admit(userId: UserId): Future[Either[ServiceError, LoginThrottle.Attempt]] =
+    loginThrottle match {
+      case None           => Future.successful(Right(LoginThrottle.NoAttempt))
+      case Some(throttle) =>
+        userRepo.findById(userId).flatMap {
+          case Some(user) => throttle.admit(user.email)
+          case None       => Future.successful(Left(InvalidCode))
+        }
+    }
+
+  private def verifyAdmitted(req: MfaVerifyRequest, challenge: MfaLoginChallenge, attempt: LoginThrottle.Attempt): Future[Either[ServiceError, AuthResult]] =
+    if (challenge.attempts >= MaxAttempts) {
+      attempt.failed()
+      Future.successful(Left(InvalidCode))
+    } else
+      mfaRepo.findUserMfa(challenge.userId).flatMap {
+        case Some(mfa) if mfa.enabled =>
+          verifyCurrentCode(mfa, req.code, challenge.userId).flatMap {
+            case true  => establishSession(req.challengeToken, challenge.userId).flatMap(settle(_, attempt))
+            case false => recordFailedAttempt(req.challengeToken, challenge.userId, attempt)
+          }
+        case _ => recordFailedAttempt(req.challengeToken, challenge.userId, attempt)
+      }
+
+  /** A session was established: clear the count. Any other result (the user vanished) is a failure of the attempt. */
+  private def settle(result: Either[ServiceError, AuthResult], attempt: LoginThrottle.Attempt): Future[Either[ServiceError, AuthResult]] =
+    result match {
+      case Right(_) => attempt.established().map(_ => result)
+      case Left(_)  => attempt.failed(); Future.successful(result)
     }
 
 
@@ -173,7 +205,7 @@ final class MfaService(
       }
     } yield result
 
-  private def recordFailedAttempt(challengeToken: String, userId: UserId): Future[Either[ServiceError, AuthResult]] =
+  private def recordFailedAttempt(challengeToken: String, userId: UserId, attempt: LoginThrottle.Attempt): Future[Either[ServiceError, AuthResult]] =
     mfaRepo.incrementChallengeAttempts(challengeToken).map { _ =>
       // HEL-477 design.md Decision 6: `MfaService.verifyLogin` failing ->
       // auth.login.failed. `actorUserId = None` (mirrors AuthService's
@@ -181,6 +213,7 @@ final class MfaService(
       // established), the challenge's known userId is captured in metadata
       // instead.
       audit(None, "auth.login.failed", JsObject("userId" -> JsString(userId.value)))
+      attempt.failed()
       Left(InvalidCode)
     }
 

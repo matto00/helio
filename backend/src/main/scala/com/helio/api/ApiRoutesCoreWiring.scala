@@ -7,7 +7,7 @@ import com.helio.api.http._
 import com.helio.api.routes.HealthRoutes
 import com.helio.api.routes.pipelines._
 import com.helio.domain.model.{DashboardId, DataSourceId, PanelId, PipelineId}
-import com.helio.services.auth.{AuthService, MfaService, UserResponseAssembler, UserTierConfig}
+import com.helio.services.auth.{AuthService, LoginThrottle, LoginThrottleConfig, MfaService, UserResponseAssembler, UserTierConfig}
 import com.helio.services.home.HomeSummaryService
 import com.helio.services.sharing.ShareTokenValidatorImpl
 import com.helio.infrastructure.persistence.sharing.ShareTokenRepository
@@ -17,13 +17,13 @@ import com.helio.services.pipelines.{AutoRunTriggerService, PipelineRunGuardConf
 import com.helio.services.ratelimit.{InMemoryRateLimiter, RateLimitConfig}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.services.audit.AuditService
-import com.helio.domain.util.SystemClock
+import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.persistence.telemetry.ProductEventRepository
 import com.helio.services.telemetry.{ProductEventService, ProductTelemetryConfig}
 import com.helio.infrastructure.persistence.telemetry.ProductUsageRepository
 import com.helio.services.auth.AdminAccessService
 import com.helio.services.telemetry.AdminUsageService
-import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, MfaRepository, OAuthStateRepository, ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
+import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, LoginAttemptRepository, MfaRepository, OAuthStateRepository, ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.persistence.pipelines.{NodePayloadHistoryRepository, NodeSnapshotRepository, OutputHistoryRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRootRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.dashboards.{DashboardChangesRepository, DashboardFolderRepository, DashboardRepository}
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, StoredObjectDeletionRepository}
@@ -58,6 +58,8 @@ private[api] final class ApiRoutesCoreWiring(
     nodePayloadHistoryRepo: NodePayloadHistoryRepository,
     rateLimitConfig: RateLimitConfig,
     draftPreviewConfig: DraftPreviewConfig,
+    loginThrottleConfig: LoginThrottleConfig,
+    loginThrottleClock: Clock,
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -217,8 +219,10 @@ private[api] final class ApiRoutesCoreWiring(
   // below — fixtures that don't pass an MfaRepository get `mfaServiceOpt =
   // None`, which AuthService's own defaulted ctor param treats identically
   // to the feature being entirely absent (design.md D3).
+  // HEL-499: ONE login throttle, shared by password login and MFA verify, so both count against the same email.
+  private[api] val loginThrottle = new LoginThrottle(new LoginAttemptRepository(dbContext), loginThrottleConfig, loginThrottleClock, auditService)
   private[api] val mfaServiceOpt: Option[MfaService] =
-    Option(mfaRepo).map(new MfaService(_, userRepo, auditService, Option(userPreferenceRepo)))
+    Option(mfaRepo).map(new MfaService(_, userRepo, auditService, Option(userPreferenceRepo), Some(loginThrottle)))
   // HEL-1019: OAuthStateRepository doesn't touch the DB at construction time.
   private val oauthStateStore   = new OAuthStateRepository(dbContext)
   // HEL-1208: AuthService takes the product-event service as an Option (its own optionality is
@@ -228,7 +232,7 @@ private[api] final class ApiRoutesCoreWiring(
   private[api] val adminAccessService = new AdminAccessService(userRepo)
 
   private[api] val productEventService = new ProductEventService(new ProductEventRepository(dbContext), SystemClock)
-  private[api] val authService       = new AuthService(userRepo, userTierConfig, mfaServiceOpt, auditService, oauthStateStore, Some(productEventService), Option(userPreferenceRepo))
+  private[api] val authService       = new AuthService(userRepo, userTierConfig, mfaServiceOpt, auditService, oauthStateStore, Some(productEventService), Option(userPreferenceRepo), Some(loginThrottle))
   private[api] val dashboardFolderService = new DashboardFolderService(new DashboardFolderRepository(dbContext), accessChecker)
   private[api] val dashboardChangesService = new DashboardChangesService(new DashboardChangesRepository(dbContext))
   // HEL-1578: Home reuses the change-signal service for `dashboardIds` (never a second query).
