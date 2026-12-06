@@ -128,6 +128,31 @@
 
 /* ── Table (mirrors AgentMemoryList.css / MetricListTable.css) ── */
 
+/* HEL-1858: the Expires column makes the table wider than a phone-width card. It scrolls inside the card, so the
+   Revoke action stays reachable and the page itself never scrolls sideways. */
+.api-tokens-section__table-scroll {
+  /* Positioned so the absolutely placed `.sr-only` Actions header text is contained here instead of widening
+     `.app-content` (an absolute descendant is only clipped by a scroller that is its containing block). */
+  position: relative;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Scroll-edge cue (`useScrollEdges`, the same shadows as `.connectors-page__scroll`): there is more table off-screen. */
+.api-tokens-section__table-scroll--left {
+  box-shadow: inset 12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);
+}
+
+.api-tokens-section__table-scroll--right {
+  box-shadow: inset -12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);
+}
+
+.api-tokens-section__table-scroll--left.api-tokens-section__table-scroll--right {
+  box-shadow:
+    inset 12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent),
+    inset -12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);
+}
+
 .api-tokens-list-table {
   width: 100%;
   border-collapse: collapse;
@@ -154,11 +179,43 @@
   vertical-align: top;
 }
 
+/* HEL-1858: Revoke (a destructive action with an inline confirm) must stay reachable when the table scrolls, so the
+   Actions column is sticky (DESIGN.md's sticky Actions recipe, as on Connectors). Inert while the table fits. */
 .api-tokens-list-table__th--actions,
 .api-tokens-list-table__td--actions {
+  position: sticky;
+  right: 0;
+  z-index: 1;
   width: 1%;
   white-space: nowrap;
   text-align: right;
+}
+
+/* Opaque fill only while overflowing. The recipe's `--app-bg` is for a table on the page canvas; this table sits in
+   the `--app-surface` card, so `--app-surface` is its real backdrop (and `--app-bg` would read as a detached band). */
+.api-tokens-section__table-scroll--left .api-tokens-list-table__td--actions,
+.api-tokens-section__table-scroll--right .api-tokens-list-table__td--actions,
+.api-tokens-section__table-scroll--left .api-tokens-list-table__th--actions,
+.api-tokens-section__table-scroll--right .api-tokens-list-table__th--actions {
+  background: var(--app-surface);
+}
+
+@media (hover: hover) {
+  .api-tokens-section__table-scroll--left
+    .api-tokens-list-table__row:hover
+    .api-tokens-list-table__td--actions,
+  .api-tokens-section__table-scroll--right
+    .api-tokens-list-table__row:hover
+    .api-tokens-list-table__td--actions {
+    background: var(--app-surface-soft);
+  }
+}
+
+/* The scroller's own `--right` inset shadow paints under the opaque sticky column, so the cue moves onto the sticky
+   column's left edge, gated on the same class. */
+.api-tokens-section__table-scroll--right .api-tokens-list-table__td--actions,
+.api-tokens-section__table-scroll--right .api-tokens-list-table__th--actions {
+  box-shadow: inset 8px 0 8px -8px color-mix(in srgb, var(--app-text) 35%, transparent);
 }
 
 .api-tokens-list-table__row-error {

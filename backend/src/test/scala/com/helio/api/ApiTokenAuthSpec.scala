@@ -53,19 +53,19 @@ class ApiTokenAuthSpec
 
     "return the raw token once and persist only its SHA-256 hash" in {
       cleanDb()
-      // expiresInDays deliberately absent: spray-json must read the missing
-      // optional field as None (non-expiring token).
+      // expiresInDays deliberately absent: spray-json reads the missing
+      // optional field as None, which HEL-1858 turns into the 90-day default.
       val (id, raw) = createPat(sessionA, "fable-mcp")
 
       raw should fullyMatch regex "helio_pat_[0-9a-f]{64}"
 
-      val (storedHash, expiresAt) = await(ctx.withSystemContext(
-        sql"SELECT token_hash, expires_at::text FROM api_tokens WHERE id = $id::uuid"
-          .as[(String, Option[String])].head
+      val (storedHash, expiryDays) = await(ctx.withSystemContext(
+        sql"SELECT token_hash, EXTRACT(EPOCH FROM (expires_at - created_at)) / 86400 FROM api_tokens WHERE id = $id::uuid"
+          .as[(String, Double)].head
       ))
       storedHash shouldBe ApiTokenService.sha256Hex(raw)
       storedHash should not be raw
-      expiresAt shouldBe None
+      expiryDays shouldBe ApiTokenService.DefaultExpiryDays.toDouble +- 0.001
 
       // The raw token exists nowhere in the database.
       val rawHits = await(ctx.withSystemContext(

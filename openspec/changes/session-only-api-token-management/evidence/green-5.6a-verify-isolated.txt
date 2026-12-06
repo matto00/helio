@@ -1,0 +1,21 @@
+GREEN (task 5.6a): the modified verify harness (no mint/revoke) against the modified backend.
+Command: cd helio-mcp && nice -n 19 npm run verify:isolated      exit=0
+(after `cd backend && nice -n 19 sbt -J-Xmx3g assembly` and `npm run build`; PAT values not recorded)
+
+========================================================================
+teardown
+========================================================================
+  deleted pipeline 76d1ed6a-82ae-4e13-98b7-b311c47c7bfc (confirmed 404)
+  deleted data source d0ab2678-442e-4c63-9642-e1e80e884408 (confirmed 404)
+========================================================================
+VERIFY OK
+========================================================================
+harness window end 02:16:07.328 exit 0
+  stopped harness pid 4054624
+  revoked bootstrap PAT 8cf71d3a-f9ab-4bca-8317-620723de4029 (confirmed 401)
+  stopped backend JVM pid 4054054 (port 44615 no longer answers)
+  dropped database helio_verify_e1d4564c4d9b (confirmed absent from pg_database)
+ISOLATED VERIFY OK (teardown confirmed)
+
+Also: plain `npm run verify` against the lane backend (:10197) with a session-minted bootstrap PAT exited 0 (VERIFY OK;
+stdout not captured, exit status only), the bootstrap PAT being revoked with its session afterwards.

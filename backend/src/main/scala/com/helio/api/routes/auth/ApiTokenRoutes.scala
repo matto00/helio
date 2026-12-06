@@ -14,8 +14,9 @@ import scala.concurrent.ExecutionContextExecutor
 
 /** Personal Access Token management (HEL-148 Phase 1): `/api/tokens`.
  *
- *  Mounted inside the authenticated block — a PAT is created while logged in
- *  (session or an existing PAT). Token minting/hashing lives in
+ *  Mounted inside the authenticated block. HEL-1858: `POST` and `DELETE` take a
+ *  session (a PAT caller gets `403` from the service); `GET` stays PAT-readable.
+ *  Token minting/hashing lives in
  *  [[ApiTokenService]]; the raw token appears only in the creation response. */
 final class ApiTokenRoutes(
     apiTokenService: ApiTokenService,

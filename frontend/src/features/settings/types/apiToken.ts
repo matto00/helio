@@ -19,8 +19,8 @@ export interface ApiTokenResponse {
 }
 
 /** `POST /api/tokens` request body. Only `name` is required on the backend. Settings never sends
- *  `expiresInDays` (a token it creates is non-expiring); the MCP connector consent page (HEL-1709)
- *  does, for a 90-day token. `scopedPipelineIds` is not modeled: every token created from this UI is
+ *  `expiresInDays`, so a token it creates gets the server default of 90 days (HEL-1858; the maximum is
+ *  365, a larger value is a `400`); the MCP connector consent page (HEL-1709) sends 90 explicitly. `scopedPipelineIds` is not modeled: every token created from this UI is
  *  unscoped. */
 export interface CreateApiTokenRequest {
   name: string;
@@ -35,5 +35,6 @@ export interface CreateApiTokenResponse {
   name: string;
   token: string;
   createdAt: string;
+  /** Always set on create since HEL-1858 (default 90 days); the list shape stays nullable for legacy rows. */
   expiresAt: string | null;
 }

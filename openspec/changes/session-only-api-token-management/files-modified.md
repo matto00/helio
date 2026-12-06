@@ -1,0 +1,30 @@
+- `backend/src/main/scala/com/helio/services/auth/ApiTokenService.scala` — DefaultExpiryDays/MaxExpiryDays constants, session-only guard on create/revoke, default 90-day expiry
+- `backend/src/main/scala/com/helio/api/http/RequestValidation.scala` — reject expiresInDays above the 365 maximum
+- `backend/src/main/scala/com/helio/api/protocols/auth/ApiTokenProtocol.scala` — doc comment: default/maximum lifetime
+- `backend/src/main/scala/com/helio/api/routes/auth/ApiTokenRoutes.scala` — doc comment: POST/DELETE session-only, GET PAT-readable
+- `backend/src/main/resources/db/migration/V153__cap_api_token_expiry.sql` — RLS-safe cap of existing PAT expiry to 365 days
+- `backend/src/test/scala/com/helio/api/ApiTokenSessionOnlySpec.scala` — new: PAT 403 on create/revoke, default/max expiry, /api/auth/me probe, no audit event
+- `backend/src/test/scala/com/helio/api/ApiTokenAuthSpec.scala` — no-expiresInDays create now asserts the 90-day default
+- `backend/src/test/scala/com/helio/services/assistant/CredentialSurfaceEnumerationSpec.scala` — patCheck.ts justification names GET /api/auth/me
+- `schemas/auth/create-api-token-request.schema.json` — expiresInDays maximum 365, default 90 documented
+- `schemas/auth/create-api-token-response.schema.json` — expiresAt required on create
+- `helio-mcp/src/oauth/patCheck.ts` — liveness probe moved to GET /api/auth/me
+- `helio-mcp/src/oauth/patCheck.test.ts` — probe path and status-mapping tests
+- `helio-mcp/src/testing/httpHarness.ts` — liveness stub answers /api/auth/me
+- `helio-mcp/scripts/measureHttpMemory.ts` — liveness stub answers /api/auth/me
+- `helio-mcp/scripts/verify.ts` — runs under HELIO_PAT directly, no mint/revoke
+- `helio-mcp/scripts/verifyFixtures.ts` — mintRunToken and token teardown removed
+- `helio-mcp/src/config.ts`, `helio-mcp/src/httpErrors.ts`, `helio-mcp/src/httpApp.test.ts` — hint text says tokens are created with a session (Settings)
+- `helio-mcp/README.md` — session-based mint recipe, verify harness description
+- `frontend/src/features/settings/ui/ApiTokensSection.tsx` — Expires column (date / Expired / Never expires)
+- `frontend/src/features/settings/ui/ApiTokensSection.test.tsx` — expiry column tests
+- `frontend/src/features/settings/types/apiToken.ts` — corrected expiry comments
+- `docs/agent-native.md`, `scripts/agent/README.md`, `scripts/agent/_lib.sh` — mint examples rewritten to a session cookie
+- `frontend/src/features/settings/ui/ApiTokensSection.css` — cycle 2: table scrolls inside its own positioned card scroller
+- `frontend/src/features/settings/ui/ApiTokensSection.scroll.test.tsx` — cycle 2: structural guard for the scroller wrapper and its CSS
+- `helio-mcp/src/testing/httpHarness.ts`, `helio-mcp/src/httpApp.test.ts` — cycle 2: livenessOverride/livenessChecks rename; final round: /api/auth/me stub returns a user-shaped object
+- `frontend/src/features/settings/ui/ApiTokensTableScroll.tsx` — final round: useScrollEdges wrapper (edge cue classes, labelled region while overflowing)
+- `frontend/src/features/settings/ui/ApiTokensSection.tsx`/`.css` — final round: scroller component, scroll-edge shadows, sticky Actions column for Revoke
+- `frontend/src/theme/test/elevationTokenGuardCssFixtures.ts` — final round: four pinned elevation exceptions for ApiTokensSection.css (same values as Connectors); declaration added by the orchestrator at Delivery after squash-branch.sh flagged the omission
+- `CLAUDE.md` — /api/tokens key-endpoint entry
+- `openspec/changes/session-only-api-token-management/evidence/*.txt` — red/green/mutation/probe evidence

@@ -155,7 +155,7 @@ describe("PAT liveness", () => {
     const { accessToken } = await fullFlow(mcp, "helio_pat_alice");
     for (const override of [503, 429, 0]) {
       mcp.skewMs += 2000;
-      backend.tokensOverride = override;
+      backend.livenessOverride = override;
       const res = await mcpPost(mcp, accessToken, LIST);
       expect(res.status).toBe(200);
     }
@@ -237,7 +237,7 @@ describe("stdio is unchanged", () => {
     expect(err).toBeInstanceOf(HelioAuthError);
     expect((err as Error).message).toBe(
       "Unauthorized (401): the Helio PAT was rejected. It may be revoked, " +
-        "expired, or wrong. Mint a fresh token via POST /api/tokens and update HELIO_PAT.",
+        "expired, or wrong. Create a fresh token in Helio Settings (signed in) and update HELIO_PAT.",
     );
   });
 });

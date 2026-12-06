@@ -8,7 +8,7 @@
 #
 # Config (env):
 #   HELIO_API_BASE_URL   base URL of a running backend (default http://localhost:8080)
-#   HELIO_PAT            a helio_pat_… token minted via POST /api/tokens (required)
+#   HELIO_PAT            a helio_pat_… token minted via POST /api/tokens with a session, e.g. in Settings (required)
 #
 # Dependencies: bash, curl, jq. Nothing else.
 
@@ -22,7 +22,7 @@ _need curl
 _need jq
 
 if [ -z "${HELIO_PAT:-}" ]; then
-  echo "error: HELIO_PAT is not set. Mint one with POST /api/tokens (see scripts/agent/README.md)." >&2
+  echo "error: HELIO_PAT is not set. Create one in Settings or with POST /api/tokens while signed in (see scripts/agent/README.md)." >&2
   exit 1
 fi
 

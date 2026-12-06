@@ -6,9 +6,10 @@
  * running backend, printing the results. Run via `npm run verify` with
  * `HELIO_API_BASE_URL` and `HELIO_PAT` set to a live backend + valid PAT.
  *
- * `HELIO_PAT` is only the BOOTSTRAP credential: the run mints its own short-lived PAT, drives the
- * server under that, and revokes it by exact id at the end. Every fixture it creates (pipeline,
- * inline source) is deleted by exact id and confirmed gone; a failed teardown exits non-zero.
+ * The server runs under `HELIO_PAT` directly: creating or revoking a PAT takes a session, so this
+ * harness neither mints nor revokes one (create the PAT in Settings, or `verify:isolated` mints and
+ * revokes its own with a throwaway session). Every fixture it creates (pipeline, inline source) is
+ * deleted by exact id and confirmed gone; a failed teardown exits non-zero.
  *
  * This is the "connect a real MCP client" evidence the Phase-2 gate asks for.
  */
@@ -18,7 +19,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { randomBytes } from "node:crypto";
-import { mintRunToken, newLedger, teardown, type MintedToken } from "./verifyFixtures.js";
+import { newLedger, teardown } from "./verifyFixtures.js";
 import {
   buildAddInvalidParamsCall,
   buildAddMetricOutputCall,
@@ -48,17 +49,15 @@ async function main(): Promise<void> {
   const runId = randomBytes(4).toString("hex");
   const ledger = newLedger();
   const log = (line: string): void => void process.stdout.write(`${line}\n`);
-  let minted: MintedToken | null = null;
   let client: Client | null = null;
   let runError: unknown = null;
 
   try {
-    minted = await mintRunToken(baseUrl, bootstrapPat, runId);
-    log(`run ${runId}: minted token ${minted.id} (revoked at the end)`);
+    log(`run ${runId}: driving the server under HELIO_PAT (no token minted or revoked)`);
     const transport = new StdioClientTransport({
       command: process.execPath,
       args: [serverEntry],
-      env: { HELIO_API_BASE_URL: baseUrl, HELIO_PAT: minted.token, PATH: process.env.PATH ?? "" },
+      env: { HELIO_API_BASE_URL: baseUrl, HELIO_PAT: bootstrapPat, PATH: process.env.PATH ?? "" },
     });
     client = new Client({ name: "helio-mcp-verify", version: "0.1.0" });
     await client.connect(transport);
@@ -69,7 +68,7 @@ async function main(): Promise<void> {
 
   if (client) await client.close();
   section("teardown");
-  const failures = await teardown(baseUrl, bootstrapPat, ledger, minted, log);
+  const failures = await teardown(baseUrl, bootstrapPat, ledger, log);
   for (const f of failures) process.stderr.write(`TEARDOWN FAILED: ${f}\n`);
   if (runError) throw runError;
   if (failures.length > 0) throw new Error(`teardown left residue: ${failures.join("; ")}`);

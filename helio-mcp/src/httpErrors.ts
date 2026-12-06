@@ -51,7 +51,7 @@ export class HelioAuthError extends HelioApiError {
       url,
       hint ??
         "Unauthorized (401): the Helio PAT was rejected. It may be revoked, " +
-          "expired, or wrong. Mint a fresh token via POST /api/tokens and update HELIO_PAT.",
+          "expired, or wrong. Create a fresh token in Helio Settings (signed in) and update HELIO_PAT.",
     );
     this.name = "HelioAuthError";
   }

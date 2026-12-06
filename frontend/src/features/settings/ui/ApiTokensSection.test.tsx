@@ -141,6 +141,29 @@ describe("ApiTokensSection — populated render", () => {
   });
 });
 
+describe("ApiTokensSection — expiry column (HEL-1858)", () => {
+  it("shows the expiry date of a token that expires in the future", () => {
+    const expiresAt = "2099-01-01T00:00:00Z";
+    renderSection([{ ...tokenA, expiresAt }]);
+
+    expect(screen.getByRole("columnheader", { name: "Expires" })).toBeInTheDocument();
+    expect(screen.getByText(new Date(expiresAt).toLocaleString())).toBeInTheDocument();
+    expect(screen.queryByText("Expired")).not.toBeInTheDocument();
+  });
+
+  it("says 'Expired' for a token whose expiry is in the past", () => {
+    renderSection([{ ...tokenA, expiresAt: "2020-01-01T00:00:00Z" }]);
+
+    expect(screen.getByText("Expired")).toBeInTheDocument();
+  });
+
+  it("says 'Never expires' for a token with no expiry, not a fabricated date", () => {
+    renderSection([tokenA]);
+
+    expect(screen.getByText("Never expires")).toBeInTheDocument();
+  });
+});
+
 describe("ApiTokensSection — empty state", () => {
   it("renders an empty state, not a blank list, when there are no tokens", () => {
     renderSection([]);

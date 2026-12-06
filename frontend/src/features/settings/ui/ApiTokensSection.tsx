@@ -19,12 +19,21 @@ import {
   revokeApiTokenThunk,
 } from "../state/settingsSlice";
 import type { ApiTokenResponse } from "../types/apiToken";
+import { ApiTokensTableScroll } from "./ApiTokensTableScroll";
 import "./ApiTokensSection.css";
 import { Copy, Key } from "lucide-react";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 
 function formatLastUsed(lastUsedAt: string | null): string {
   return lastUsedAt === null ? "Never used" : new Date(lastUsedAt).toLocaleString();
+}
+
+/** HEL-1858: every token created now expires; a legacy row may still carry `null` until its migration cap. The
+ *  list returns expired rows, so a past date reads "Expired" rather than a bare date. */
+function formatExpiry(expiresAt: string | null): string {
+  if (expiresAt === null) return "Never expires";
+  const at = new Date(expiresAt);
+  return at.getTime() <= Date.now() ? "Expired" : at.toLocaleString();
 }
 
 interface ApiTokensSectionProps {
@@ -130,53 +139,59 @@ export function ApiTokensSection({ tokens }: ApiTokensSectionProps) {
           description="Create a token to let an agent (like helio-mcp) authenticate as you."
         />
       ) : (
-        <table className="api-tokens-list-table">
-          <thead>
-            <tr>
-              <th className="eyebrow api-tokens-list-table__th">Name</th>
-              <th className="eyebrow api-tokens-list-table__th">Created</th>
-              <th className="eyebrow api-tokens-list-table__th">Last used</th>
-              <th className="eyebrow api-tokens-list-table__th api-tokens-list-table__th--actions">
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {tokens.map((token) => {
-              const isConfirming = confirmRevokeId === token.id;
-              return (
-                <tr key={token.id} className="api-tokens-list-table__row">
-                  <td className="api-tokens-list-table__td">{token.name}</td>
-                  <td className="api-tokens-list-table__td">
-                    {new Date(token.createdAt).toLocaleString()}
-                  </td>
-                  <td className="api-tokens-list-table__td">{formatLastUsed(token.lastUsedAt)}</td>
-                  <td className="api-tokens-list-table__td api-tokens-list-table__td--actions">
-                    {isConfirming ? (
-                      <ConfirmInline
-                        confirmAriaLabel={`Confirm revoke ${token.name}`}
-                        onConfirm={() => handleRevoke(token.id)}
-                        onCancel={() => setConfirmRevokeId(null)}
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        className="api-tokens-list-table__revoke-btn"
-                        aria-label={`Revoke ${token.name}`}
-                        onClick={() => setConfirmRevokeId(token.id)}
-                      >
-                        Revoke
-                      </button>
-                    )}
-                    <div className="api-tokens-list-table__row-error">
-                      <InlineError error={revokeError[token.id] ?? null} />
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <ApiTokensTableScroll>
+          <table className="api-tokens-list-table">
+            <thead>
+              <tr>
+                <th className="eyebrow api-tokens-list-table__th">Name</th>
+                <th className="eyebrow api-tokens-list-table__th">Created</th>
+                <th className="eyebrow api-tokens-list-table__th">Last used</th>
+                <th className="eyebrow api-tokens-list-table__th">Expires</th>
+                <th className="eyebrow api-tokens-list-table__th api-tokens-list-table__th--actions">
+                  <span className="sr-only">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {tokens.map((token) => {
+                const isConfirming = confirmRevokeId === token.id;
+                return (
+                  <tr key={token.id} className="api-tokens-list-table__row">
+                    <td className="api-tokens-list-table__td">{token.name}</td>
+                    <td className="api-tokens-list-table__td">
+                      {new Date(token.createdAt).toLocaleString()}
+                    </td>
+                    <td className="api-tokens-list-table__td">
+                      {formatLastUsed(token.lastUsedAt)}
+                    </td>
+                    <td className="api-tokens-list-table__td">{formatExpiry(token.expiresAt)}</td>
+                    <td className="api-tokens-list-table__td api-tokens-list-table__td--actions">
+                      {isConfirming ? (
+                        <ConfirmInline
+                          confirmAriaLabel={`Confirm revoke ${token.name}`}
+                          onConfirm={() => handleRevoke(token.id)}
+                          onCancel={() => setConfirmRevokeId(null)}
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          className="api-tokens-list-table__revoke-btn"
+                          aria-label={`Revoke ${token.name}`}
+                          onClick={() => setConfirmRevokeId(token.id)}
+                        >
+                          Revoke
+                        </button>
+                      )}
+                      <div className="api-tokens-list-table__row-error">
+                        <InlineError error={revokeError[token.id] ?? null} />
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </ApiTokensTableScroll>
       )}
     </div>
   );

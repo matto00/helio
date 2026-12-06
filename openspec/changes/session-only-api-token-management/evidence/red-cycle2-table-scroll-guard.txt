@@ -1,0 +1,9 @@
+RED (cycle 2, change request 1): frontend/src/features/settings/ui/ApiTokensSection.scroll.test.tsx against the CURRENT
+markup and CSS (table is a direct child of the card; no overflow-x rule).
+Command: npm --prefix frontend test -- --maxWorkers=3 --testPathPatterns=ApiTokensSection.scroll
+
+  x wraps the tokens table in its own horizontal scroller     (Expected the element to have class api-tokens-section__table-scroll)
+  x styles that scroller with overflow-x: auto                (rule not found in ApiTokensSection.css, Received: null)
+Tests:       2 failed, 2 total
+
+Measured defect (evaluation-1.md): at 375 px the table is 449 px in a 325 px card, Revoke at x = 418..478 (off screen).

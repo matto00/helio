@@ -1,13 +1,9 @@
 /**
- * Direct-HTTP side of the verify harness: PAT mint/revoke and the exact-id fixture ledger.
+ * Direct-HTTP side of the verify harness: the exact-id fixture ledger and its teardown.
  * Deliberately NOT routed through the MCP server under test, so teardown does not depend on it
- * still being alive.
+ * still being alive. It never mints or revokes a PAT (HEL-1858: creating or revoking one takes a
+ * session, which this harness does not hold).
  */
-
-export interface MintedToken {
-  id: string;
-  token: string;
-}
 
 export interface Ledger {
   pipelineIds: string[];
@@ -45,24 +41,6 @@ function safeParse(text: string): unknown {
   }
 }
 
-/** `expiresInDays: 1` is the crash backstop: a run killed before `finally` still self-expires. */
-export async function mintRunToken(
-  baseUrl: string,
-  bootstrapPat: string,
-  runId: string,
-): Promise<MintedToken> {
-  const res = await http(baseUrl, bootstrapPat, "POST", "/api/tokens", {
-    name: `HEL-1264 verify ${runId}`,
-    expiresInDays: 1,
-  });
-  const created = res.json as { id?: string; token?: string };
-  if (res.status !== 201 && res.status !== 200) {
-    throw new Error(`mint token failed: HTTP ${res.status} ${JSON.stringify(res.json)}`);
-  }
-  if (!created.id || !created.token) throw new Error("mint token: response lacked id/token");
-  return { id: created.id, token: created.token };
-}
-
 async function deleteAndConfirm(
   baseUrl: string,
   pat: string,
@@ -83,12 +61,11 @@ async function deleteAndConfirm(
   return null;
 }
 
-/** Pipelines first (a source with a rooting pipeline cannot be deleted), then sources, then the PAT. */
+/** Pipelines first (a source with a rooting pipeline cannot be deleted), then sources. */
 export async function teardown(
   baseUrl: string,
   bootstrapPat: string,
   ledger: Ledger,
-  minted: MintedToken | null,
   log: (line: string) => void,
 ): Promise<string[]> {
   const failures: string[] = [];
@@ -121,21 +98,6 @@ export async function teardown(
         log,
       ),
     );
-  }
-  if (minted) {
-    const del = await http(baseUrl, bootstrapPat, "DELETE", `/api/tokens/${minted.id}`);
-    if (del.status >= 300) {
-      failures.push(`token ${minted.id}: revoke returned HTTP ${del.status}`);
-    } else {
-      const probe = await http(baseUrl, minted.token, "GET", "/api/pipelines");
-      if (probe.status !== 401) {
-        failures.push(
-          `token ${minted.id}: still authenticates after revoke (HTTP ${probe.status})`,
-        );
-      } else {
-        log(`  revoked token ${minted.id} (confirmed 401)`);
-      }
-    }
   }
   return failures;
 }

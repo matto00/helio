@@ -10,8 +10,10 @@
       "maxLength": 100
     },
     "expiresInDays": {
+      "description": "HEL-1858: absent means 90 days. A value above 365 is a 400, never clamped.",
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "maximum": 365
     },
     "scopedPipelineIds": {
       "description": "HEL-369: optional pipeline-id allow-list. Absent (default) means an unscoped, full-access PAT. When present, must be non-empty; each id must be a pipeline the caller owns or has editor access to (viewer-only access is rejected -- a viewer can never trigger a run). A scoped token authenticates ONLY POST /api/hooks/run, confined to these pipeline ids.",

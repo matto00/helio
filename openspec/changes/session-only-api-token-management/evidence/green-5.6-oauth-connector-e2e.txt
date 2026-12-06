@@ -1,0 +1,26 @@
+Seam (task 5.6, design D7b): helio-mcp e2e/oauthConnector.ts against the lane backend (:10197, DB helio_hel1858).
+Sequence: cd helio-mcp && npm run build   (immediately before the run)
+  built dist/oauth/patCheck.js: occurrences of "/api/auth/me" = 2, occurrences of "/api/tokens" = 0
+Command: BACKEND_URL=http://localhost:10197 APP_URL=http://localhost:7290 npx tsx e2e/oauthConnector.ts
+
+PASS  no token: 401 with WWW-Authenticate resource_metadata
+PASS  alice: first connect needs authorization (401 -> discovery -> registration)
+PASS  alice: client id was registered dynamically
+PASS  alice: public client, no secret issued
+PASS  alice: /authorize redirects to the Helio consent page
+PASS  alice: consent info shows client name + redirect host
+PASS  alice: callback redirects to the client with a code and the original state
+PASS  alice: token exchange stored an access token
+PASS  alice: listTools returns the helio tool set  (81 tools)
+PASS  alice: create_dashboard via MCP
+PASS  alice: create_content_panel (markdown) succeeded
+PASS  alice: panel read back over REST as that user (markdown content present)  (HTTP 200)
+PASS  bob: first connect needs authorization ... (all bob checks PASS)
+PASS  bob: sees none of alice's dashboards (isolation)
+PASS  bob: alice's dashboard panels are not readable by bob over REST  (HTTP 404)
+PASS  tampered token: 401
+PASS  alice: PAT revoked through Settings' endpoint  (HTTP 204)
+PASS  revoked PAT inside the 2s liveness window: tool error telling the user to reconnect
+PASS  revoked PAT after the window: 401 with error=invalid_token
+cleanup: PAT 88277ada-... revoke -> HTTP 204
+ALL CHECKS PASSED

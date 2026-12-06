@@ -1,0 +1,26 @@
+Migration RLS probe (task 5.3, design D3). Run on the lane DB helio_hel1858 with psql, in a throwaway schema
+(probe_hel1858) holding a copy of api_tokens' shape and V42's exact ENABLE+FORCE and owner policy, owned by a
+NOSUPERUSER NOBYPASSRLS NOLOGIN role (probe_owner_hel1858), the position of Flyway's `helio` role in prod.
+Seeded rows: no-expiry (NULL), far (+1000 days), near (+30 days). Schema and role dropped afterwards.
+Script: .concertino/scratch/HEL-1858/rls_probe.sql (main checkout scratch)
+
+=== RED: migration body WITHOUT the NO FORCE bracket, as the non-BYPASSRLS owner ===
+psql:rls_probe.sql:24: ERROR:  unrecognized configuration parameter "app.current_user_id"
+   name    | still_null | days_left
+-----------+------------+-----------
+ far       | f          |      1000
+ near      | f          |        30
+ no-expiry | t          |
+=> the un-bracketed UPDATE raised a policy error; no row was capped (the policy reads current_setting without missing_ok).
+
+=== GREEN: migration body WITH the NO FORCE ... FORCE bracket, as the same role ===
+ALTER TABLE
+UPDATE 2
+ALTER TABLE
+   name    | still_null | days_left
+-----------+------------+-----------
+ far       | f          |       365
+ near      | f          |        30
+ no-expiry | f          |       365
+ relforcerowsecurity = t   (FORCE restored)
+=> the two target rows are capped at 365 days, the 30-day row is untouched, FORCE is back on.

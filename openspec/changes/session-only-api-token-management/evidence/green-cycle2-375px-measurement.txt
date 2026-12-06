@@ -1,0 +1,20 @@
+Cycle 2, change request 1: Settings API-tokens table at a 375 x 800 viewport, light and dark, measured in the running app
+(lane frontend :7290, backend :10197) with a Playwright script (scratch measure375.mjs; throwaway users, 3 tokens each).
+Screenshots: .concertino/scratch/HEL-1858/tokens-light-375.png, tokens-dark-375.png (main checkout).
+
+BEFORE the wrapper (evaluator, evaluation-1.md): table 449 px in a 325 px card, Revoke at x = 418..478, off screen.
+
+Intermediate probe (wrapper with overflow-x: auto only): the card's scroller held the table, BUT .app-content scrollWidth was
+421 against a 375 viewport. Cause: the table header's `.sr-only` Actions span is position: absolute, its containing block was
+outside the scroller, so it was not clipped. Fix: `position: relative` on the scroller.
+
+AFTER (.api-tokens-section__table-scroll { position: relative; overflow-x: auto; max-width: 100% }), identical in both themes:
+  viewport                         375
+  card                             left 24, right 351
+  scroller (card's own)            left 41, right 334, clientWidth 293, scrollWidth 392   -> holds the overflow
+  table width                      392
+  .app-content scrollWidth         375  (== viewport, == clientWidth 375)
+  document scrollWidth             375
+  Revoke after scrolling the card's scroller to its end: right edge 322 <= card right edge 351 (inside the card)
+=> both acceptance forms hold: the card's own scroller holds the overflow, .app-content scrollWidth equals the viewport
+   width, and Revoke is reachable inside the card.

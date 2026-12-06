@@ -1,0 +1,11 @@
+RED run (task 5.4): helio-mcp/src/oauth/patCheck.test.ts against the UNMODIFIED patCheck.ts (probes /api/tokens).
+Command: npx jest --config jest.config.cjs --maxWorkers=3 helio-mcp/src/oauth/patCheck.test.ts
+
+    x RED-FIRST a trailing-slash prefixed base requests https://h/helio/api/auth/me
+    x GUARD a prefixed base without a trailing slash keeps its prefix
+    v RED-FIRST a base that is not an absolute URL is unknown and sends nothing
+    x RED-FIRST probes GET /api/auth/me and never a /api/tokens path
+    v GUARD status 200 maps to live ... 401 rejected, 403 refused, 404 refused, 429/500/503 unknown, network error unknown
+    Expected: "https://h/helio/api/auth/me"   Received: "https://h/helio/api/tokens"
+    Expected: "/api/auth/me"                  Received: "/api/tokens"
+Tests:       3 failed, 9 passed, 12 total

@@ -13,9 +13,9 @@ export interface StubBackend {
   readonly url: string;
   /** PAT -> accepted? Missing = 401. */
   readonly pats: Map<string, "live" | "revoked" | "scoped">;
-  /** When set, `/api/tokens` answers this status (or hangs on 0) for every PAT. */
-  tokensOverride: number | undefined;
-  readonly tokenChecks: string[];
+  /** When set, `/api/auth/me` (the liveness probe) answers this status (or hangs on 0) for every PAT. */
+  livenessOverride: number | undefined;
+  readonly livenessChecks: string[];
   readonly dashboardRequests: string[];
   /** Refresh-token families the stub holds, by family id (mirrors `mcp_refresh_families`). */
   readonly families: Map<string, StubFamily>;
@@ -48,8 +48,8 @@ export async function startBackend(): Promise<StubBackend> {
   const backend: StubBackend = {
     url: "",
     pats,
-    tokensOverride: undefined,
-    tokenChecks: [],
+    livenessOverride: undefined,
+    livenessChecks: [],
     dashboardRequests: [],
     families: new Map(),
     familyBodies: [],
@@ -66,12 +66,12 @@ export async function startBackend(): Promise<StubBackend> {
     const json = (status: number, body: unknown): void => {
       res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(body));
     };
-    if (req.url?.startsWith("/api/tokens")) {
-      backend.tokenChecks.push(pat);
-      if (backend.tokensOverride === 0) return; // hang
-      if (backend.tokensOverride !== undefined)
-        return json(backend.tokensOverride, { message: "x" });
-      if (state === "live") return json(200, []);
+    if (req.url?.startsWith("/api/auth/me")) {
+      backend.livenessChecks.push(pat);
+      if (backend.livenessOverride === 0) return; // hang
+      if (backend.livenessOverride !== undefined)
+        return json(backend.livenessOverride, { message: "x" });
+      if (state === "live") return json(200, { id: "u1", email: "stub@helio.test", tier: "free" });
       if (state === "scoped") return json(403, { message: "scoped" });
       return json(401, { message: "Unauthorized" });
     }

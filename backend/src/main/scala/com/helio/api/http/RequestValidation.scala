@@ -3,6 +3,7 @@ package com.helio.api.http
 import com.helio.api.protocols.auth.{CreateApiTokenRequest, LoginRequest, RedeemInviteCodeRequest, RegisterRequest}
 import com.helio.domain.panels.ChartTypes
 import com.helio.domain.util.EmailNormalizer
+import com.helio.services.auth.ApiTokenService
 
 object RequestValidation {
 
@@ -130,6 +131,8 @@ object RequestValidation {
       Left(s"name must be at most $MaxApiTokenNameLength characters")
     else if (req.expiresInDays.exists(_ < 1))
       Left("expiresInDays must be a positive number of days")
+    else if (req.expiresInDays.exists(_ > ApiTokenService.MaxExpiryDays))
+      Left(s"expiresInDays must be at most ${ApiTokenService.MaxExpiryDays}")
     // HEL-369: `scopedPipelineIds` present-but-empty is rejected outright
     // (a scope with no pipelines can never trigger anything, so it is a
     // caller mistake, not a legitimate "scope to nothing"); blank ids inside

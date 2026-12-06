@@ -86,6 +86,36 @@ export const BOX_SHADOW_EXCEPTIONS: Pin[] = [
     count: 1,
     note: "scroll-fade inset, ConnectorsPage's own 8px variant (D0) — the fourth distinct value",
   },
+  // HEL-1858: the Settings API-tokens table reuses the Connectors scroll-edge cue (DESIGN.md: shared `useScrollEdges`
+  // shadows and the sticky Actions recipe, whose edge cue moves onto the sticky column).
+  {
+    file: "features/settings/ui/ApiTokensSection.css",
+    declaration:
+      "box-shadow: inset 12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);",
+    count: 1,
+    note: "scroll-fade inset, left edge — same value as ConnectorsPage (HEL-1858)",
+  },
+  {
+    file: "features/settings/ui/ApiTokensSection.css",
+    declaration:
+      "box-shadow: inset -12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);",
+    count: 1,
+    note: "scroll-fade inset, right edge — same value as ConnectorsPage (HEL-1858)",
+  },
+  {
+    file: "features/settings/ui/ApiTokensSection.css",
+    declaration:
+      "box-shadow: inset 12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent), inset -12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);",
+    count: 1,
+    note: "scroll-fade inset, combined form — same value as ConnectorsPage (HEL-1858)",
+  },
+  {
+    file: "features/settings/ui/ApiTokensSection.css",
+    declaration:
+      "box-shadow: inset 8px 0 8px -8px color-mix(in srgb, var(--app-text) 35%, transparent);",
+    count: 1,
+    note: "sticky Actions column's own-edge cue, same 8px value as ConnectorsPage (HEL-1858)",
+  },
   {
     file: "features/pipelines/ui/PipelineListTable.css",
     declaration:
