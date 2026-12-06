@@ -1,0 +1,17 @@
+GREEN (with .withExposedHeaders(Seq("Retry-After")) on corsSettings):
+  sbt "testOnly com.helio.api.ApiRoutesCorsExpose* com.helio.api.ApiRoutesCorsErrorHandlingSpec"
+  Total number of tests run: 22   Tests: succeeded 22, failed 0
+  Wider: + com.helio.api.http.RateLimit* com.helio.api.routes.pipelines.DraftPreview* ApiRoutesPipelineRunGuardSpec
+  Total number of tests run: 90   Tests: succeeded 90, failed 0
+
+MUTATION 1 (Retry-After replaced by X-Mutation in the exposed list; reverted):
+  sbt "testOnly com.helio.api.ApiRoutesCorsExpose*"
+  Tests: succeeded 2, failed 12 -- all 12 per-path tests red, each:
+    Access-Control-Expose-Headers=List(x-mutation): List("x-mutation") did not contain element "retry-after"
+  (the 2 passing are the invariants guard, which does not depend on the exposed list)
+
+MUTATION 2 (PATCH removed from the allowed methods; reverted) -- invariants guard is failable:
+  sbt "testOnly com.helio.api.ApiRoutesCorsExposeRateLimitersSpec"
+  Tests: succeeded 5, failed 1
+    "still answer a preflight from the allowed origin with the same methods and credentials" FAILED:
+    Some(HashSet(HEAD, OPTIONS, PUT, GET, POST, DELETE)) was not equal to Some(HashSet(PATCH, HEAD, OPTIONS, PUT, GET, POST, DELETE))

@@ -1,0 +1,28 @@
+RED RUN (before the change): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.ApiRoutesCorsExpose* com.helio.api.ApiRoutesCorsErrorHandlingSpec"
+corsSettings has no withExposedHeaders. Output filtered to the result lines (full sbt log not kept).
+Every one of the 12 per-path tests fails ONLY on the expose-headers assertion: status, Retry-After, Access-Control-Allow-Origin and
+the path's own distinguishing message/count assertions had already passed (they come first in assertReadableRefusal).
+
+[info] ApiRoutesCorsExposeSourceBusySpec  (row 9, 503)
+[info] - FAILED  Access-Control-Expose-Headers=List(): List() did not contain element "retry-after"
+[info] ApiRoutesCorsExposeServiceRefusalsSpec
+[info] - row 10 login lockout          FAILED  same assertion ("429 at request 3")
+[info] - row 11 CSV upload gate        FAILED  same assertion ("429 at upload 3")
+[info] - row 12 propose-time budget    FAILED  same assertion
+[info] ApiRoutesCorsExposeDraftPreviewSpec
+[info] - row 3 draft-preview rate      FAILED  same assertion (429 at exactly request 5 = budget 4 + 1 checked after)
+[info] - row 4 draft-preview busy      FAILED  same assertion
+[info] ApiRoutesCorsExposeRunGuardSpec
+[info] - row 7 run guard rate window   FAILED  same assertion
+[info] - row 8 run guard concurrency   FAILED  same assertion
+[info] ApiRoutesCorsExposeRateLimitersSpec
+[info] - row 1 general /api limiter    FAILED  same assertion
+[info] - row 2 source-fetch limiter    FAILED  same assertion
+[info] - row 5 product-events limiter  FAILED  same assertion
+[info] - row 6 insight-refresh limiter FAILED  same assertion ("429 at request 7")
+[info] - invariants guard: preflight methods/credentials        passed
+[info] - invariants guard: disallowed origin 403, no headers    passed
+[info] ApiRoutesCorsErrorHandlingSpec: 8 tests passed
+[info] Total number of tests run: 22
+[info] Tests: succeeded 10, failed 12, canceled 0, ignored 0, pending 0
+[info] *** 12 TESTS FAILED ***
