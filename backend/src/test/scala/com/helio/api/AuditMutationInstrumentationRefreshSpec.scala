@@ -52,7 +52,7 @@ class AuditMutationInstrumentationRefreshSpec
 
   "MFA actions via PAT (HEL-483)" should {
 
-    "record MfaService.confirmEnrollment invoked by a PAT-authenticated caller with source=pat and the token's id" in {
+    "refuse MfaService.confirmEnrollment invoked by a PAT-authenticated caller with 403 and record no auth.mfa.enable audit event" in {
       import slick.jdbc.PostgresProfile.api._
       val realUserId = UUID.randomUUID().toString
       await(db.run(sqlu"""INSERT INTO users (id, email, created_at) VALUES ($realUserId::uuid, ${s"mfa-pat-$realUserId@helio.test"}, now())"""))
@@ -76,8 +76,7 @@ class AuditMutationInstrumentationRefreshSpec
 
       // Mint a PAT for this same user (session-authenticated), then confirm
       // enrollment authenticated by the PAT instead of the session cookie —
-      // `MfaService.confirmEnrollment` has `user: AuthenticatedUser` in
-      // scope and IS reachable by a PAT caller (design.md Decision 5).
+      // HEL-1995: the PAT caller is now refused (403, nothing written).
       var rawPat = ""
       Post("/api/tokens", HttpEntity(ContentTypes.`application/json`, """{"name":"mfa-confirm-pat"}"""))
         .withHeaders(Cookie(SessionCookies.Name -> session), csrfHeader) ~> routes ~> check {
@@ -87,13 +86,15 @@ class AuditMutationInstrumentationRefreshSpec
 
       Post("/api/auth/mfa/enroll/confirm", MfaConfirmRequest(totpCodeFor(secret)))
         .withHeaders(Authorization(OAuth2BearerToken(rawPat))) ~> routes ~> check {
-        status shouldBe StatusCodes.OK
+        status shouldBe StatusCodes.Forbidden
+        responseAs[String].parseJson.asJsObject.fields("message") shouldBe JsString("Managing MFA requires signing in")
       }
 
-      val rows = eventuallyAuditRows(r => r.action == "auth.mfa.enable" && r.actorUserId.contains(UserId(realUserId)))
-      rows should have size 1
-      AuditSource.asString(rows.head.source) shouldBe "pat"
-      rows.head.actorTokenId shouldBe defined
+      // HEL-1995: the refusal records no audit event, and the pending secret stays unconfirmed.
+      Thread.sleep(500)
+      allAuditRows().filter(r => r.action == "auth.mfa.enable" && r.actorUserId.contains(UserId(realUserId))) shouldBe empty
+      await(db.run(sql"SELECT enabled FROM user_mfa WHERE user_id = $realUserId::uuid".as[Boolean].head)) shouldBe false
+      await(db.run(sql"SELECT verified_at IS NULL FROM user_mfa WHERE user_id = $realUserId::uuid".as[Boolean].head)) shouldBe true
     }
   }
 
