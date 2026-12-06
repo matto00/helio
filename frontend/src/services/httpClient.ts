@@ -38,7 +38,14 @@ export function setupAuthInterceptor(
         // disable re-auth) or have none yet (login-time verify). A global
         // logout + hard navigate here would blow away the on-page inline
         // error before the component can render it (design.md D7).
-        if (!url.includes("/api/auth/me") && !url.includes("/api/auth/mfa")) {
+        // HEL-1857: also skip `/api/auth/google/start`. An older backend answers a signed-out start with 401 (the path
+        // is unmatched and falls through to `authenticate`); the caller falls back to the legacy redirect, which a
+        // sign-out plus an SPA navigation to /login here would race.
+        if (
+          !url.includes("/api/auth/me") &&
+          !url.includes("/api/auth/mfa") &&
+          !url.includes("/api/auth/google/start")
+        ) {
           dispatch({ type: "auth/clearAuth" });
           navigate("/login");
         }

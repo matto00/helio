@@ -1,0 +1,16 @@
+HEL-1857 tasks 1.3 / 1.4 / 1.5 red runs at HEAD 17e458bdb plus only the new spec files (no implementation code).
+
+Backend (1.3 GoogleOAuthPkceSpec, 1.4 OAuthStateRepositoryBindingSpec) -- compile-red.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "Test/compile"   -> exit 1
+[error] GoogleOAuthPkceSpec.scala:80:30: value state is not a member of String
+[error]       callback(route, issued.state, Some(issued.bindingNonce))._1 shouldBe 200
+[error] GoogleOAuthPkceSpec.scala:80:49: value bindingNonce is not a member of String
+[error] GoogleOAuthPkceSpec.scala:82:54: value codeVerifier is not a member of String
+(OAuthStateStore.issue() returns Future[String] at HEAD; the new specs need the issued state, binding nonce and verifier,
+and validateAndConsume(state, binding): Future[Option[String]].)
+
+Frontend (1.5) -- command (from frontend/): nice -n 19 npx jest --maxWorkers=3 src/features/auth/ui/GoogleSignIn.test.tsx src/services/httpClient.googleStart.test.ts src/features/auth/services/startGoogleSignIn.test.ts
+FAIL src/features/auth/services/startGoogleSignIn.test.ts   (compile-red: startGoogleSignIn is not exported by authService)
+FAIL src/services/httpClient.googleStart.test.ts            (assertion-red: "neither clears auth nor navigates to /login on a 401 from /api/auth/google/start" fails; the control "still handles a 401 from another route" passes)
+FAIL src/features/auth/ui/GoogleSignIn.test.tsx             (compile-red: TS2307 Cannot find module '../utils/navigateTo')
+Test Suites: 3 failed, 3 total ; Tests: 1 failed, 1 passed, 2 total

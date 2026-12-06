@@ -1,0 +1,157 @@
+// HEL-1857 task 4.2 / design D4: does the binding cookie survive the SPA's credentialed cross-site requests?
+//
+// Real Set-Cookie headers on the response to a credentialed cross-site fetch from the SPA-site page (never
+// context.addCookies). Two cookies are set by one POST /api/auth/google/start response:
+//   NONE: the exact attribute string asserted by GoogleOAuthBindingRoutesSpec under CookieConfig(secure = true)
+//         (HttpOnly; Secure; SameSite=None; Max-Age=300; Path=/api/auth/google)
+//   LAX : the same minus Secure with SameSite=Lax (the dev/CI string; Secure is dropped so it is valid over http)
+// Sites: SPA page on http://localhost:A, "backend" on http://127.0.0.1:B (different sites), a third-site page on
+// http://127.0.0.2:C, and a same-site control page on http://127.0.0.1:D (same site as the backend, different port).
+// The server records the request line and the raw Cookie header of every callback request (positive control that the
+// request reached it), so an absent Lax cookie cannot be a request that never arrived.
+const http = require("node:http");
+const { chromium } = require("/home/matt/Development/helio/node_modules/playwright-core");
+
+const NONE_ATTRS = "Max-Age=300; Path=/api/auth/google; Secure; HttpOnly; SameSite=None";
+const LAX_ATTRS = "Max-Age=300; Path=/api/auth/google; HttpOnly; SameSite=Lax";
+const log = [];
+
+function listen(handler, host = "127.0.0.1") {
+  return new Promise((resolve) => {
+    const s = http.createServer(handler);
+    s.listen(0, host, () => resolve(s));
+  });
+}
+
+(async () => {
+  const pages = {};
+  const pageHandler = (_req, res) => {
+    res.setHeader("content-type", "text/html");
+    res.end("<!doctype html><title>probe</title>");
+  };
+  const spa = await listen(pageHandler);
+  const third = await listen(pageHandler, "127.0.0.2");
+  const same = await listen(pageHandler);
+  const allowed = new Set();
+
+  const backend = await listen((req, res) => {
+    const origin = req.headers.origin;
+    if (origin && allowed.has(origin)) {
+      res.setHeader("access-control-allow-origin", origin);
+      res.setHeader("access-control-allow-credentials", "true");
+      res.setHeader("access-control-allow-headers", "x-helio-requested-with");
+    }
+    if (req.method === "OPTIONS") {
+      res.statusCode = 204;
+      return res.end();
+    }
+    if (req.method === "POST" && req.url === "/api/auth/google/start") {
+      res.setHeader("set-cookie", [`helio_oauth_binding=NONEVAL; ${NONE_ATTRS}`, `helio_probe_lax=LAXVAL; ${LAX_ATTRS}`]);
+      res.setHeader("content-type", "application/json");
+      return res.end(JSON.stringify({ ok: true }));
+    }
+    if (req.url.startsWith("/api/auth/google/callback") || req.url === "/other-path") {
+      const entry = { requestLine: `${req.method} ${req.url}`, origin: origin || null, cookieHeader: req.headers.cookie || null };
+      log.push(entry);
+      res.setHeader("content-type", "application/json");
+      return res.end(JSON.stringify(entry));
+    }
+    res.statusCode = 404;
+    res.end();
+  });
+
+  const A = `http://localhost:${spa.address().port}`;
+  const C = `http://127.0.0.2:${third.address().port}`;
+  const D = `http://127.0.0.1:${same.address().port}`;
+  const B = `http://127.0.0.1:${backend.address().port}`;
+  [A, C, D].forEach((o) => allowed.add(o));
+
+  const browser = await chromium.launch();
+  const context = await browser.newContext();
+  const result = { versions: { chromium: browser.version() }, origins: { spa: A, backend: B, thirdSite: C, sameSiteControl: D } };
+
+  async function callFrom(origin, url, init, ctx = context) {
+    const page = await ctx.newPage();
+    await page.goto(origin + "/");
+    const out = await page.evaluate(
+      async ([u, i]) => {
+        try {
+          const r = await fetch(u, { credentials: "include", headers: { "X-Helio-Requested-With": "1" }, ...i });
+          return { status: r.status, body: await r.text() };
+        } catch (e) {
+          return { error: String(e) };
+        }
+      },
+      [url, init || {}],
+    );
+    await page.close();
+    return out;
+  }
+
+  // 1. The D0 start shape: credentialed cross-site POST from the SPA-site page; the cookies are set by that response.
+  result.start = await callFrom(A, `${B}/api/auth/google/start`, { method: "POST" });
+  const stored = (await context.cookies()).filter((c) => c.domain === "127.0.0.1").map((c) => ({ name: c.name, path: c.path, secure: c.secure, httpOnly: c.httpOnly, sameSite: c.sameSite, expires: c.expires > 0 }));
+  result.storedCookiesForBackend = stored;
+
+  // 2. The SPA's callback: credentialed cross-site GET to the sub-path from the SPA-site page.
+  const before = log.length;
+  result.callbackFromSpaSite = await callFrom(A, `${B}/api/auth/google/callback?code=c&state=s`);
+  result.callbackFromSpaSite.serverSaw = log.slice(before);
+  // 3. The same from a page on a different (third) site.
+  const b2 = log.length;
+  result.callbackFromThirdSite = await callFrom(C, `${B}/api/auth/google/callback?code=c&state=s`);
+  result.callbackFromThirdSite.serverSaw = log.slice(b2);
+  // 4. Path control: a path outside /api/auth/google must get neither cookie.
+  const b3 = log.length;
+  result.otherPathFromSpaSite = await callFrom(A, `${B}/other-path`);
+  result.otherPathFromSpaSite.serverSaw = log.slice(b3);
+  // 5. Same-site control, in a FRESH browser context: the same start response set from a same-site page stores both
+  // cookies, and a same-site callback sends both. Then the SPA-site (cross-site) page calls the callback in that same
+  // context: the Lax cookie IS stored there and still is not sent cross-site (the "sent" half of the SameSite rule;
+  // step 2 above shows the "set" half: a Lax cookie on a cross-site response is never stored).
+  const ctx2 = await browser.newContext();
+  result.control = { startFromSameSite: await callFrom(D, `${B}/api/auth/google/start`, { method: "POST" }, ctx2) };
+  result.control.storedCookies = (await ctx2.cookies()).filter((c) => c.domain === "127.0.0.1").map((c) => c.name);
+  const b4 = log.length;
+  result.callbackFromSameSite = await callFrom(D, `${B}/api/auth/google/callback?code=c&state=s`, {}, ctx2);
+  result.callbackFromSameSite.serverSaw = log.slice(b4);
+  const b4b = log.length;
+  result.callbackFromSpaSiteWithLaxStored = await callFrom(A, `${B}/api/auth/google/callback?code=c&state=s`, {}, ctx2);
+  result.callbackFromSpaSiteWithLaxStored.serverSaw = log.slice(b4b);
+  await ctx2.close();
+  // 6. Top-level navigation GET from the SPA-site page (the legacy kickoff's callback shape): Lax is sent on a top-level GET.
+  const b5 = log.length;
+  const navPage = await context.newPage();
+  await navPage.goto(A + "/");
+  await navPage.evaluate((u) => { window.location.href = u; }, `${B}/api/auth/google/callback?code=c&state=s`);
+  await navPage.waitForURL(/api\/auth\/google\/callback/);
+  result.topLevelNavigationFromSpaSite = { serverSaw: log.slice(b5) };
+  await navPage.close();
+
+  const has = (entry, name) => !!entry && !!entry.cookieHeader && entry.cookieHeader.split("; ").some((c) => c.startsWith(name + "="));
+  const spaSaw = result.callbackFromSpaSite.serverSaw[0];
+  const thirdSaw = result.callbackFromThirdSite.serverSaw[0];
+  const otherSaw = result.otherPathFromSpaSite.serverSaw[0];
+  const sameSaw = result.callbackFromSameSite.serverSaw[0];
+  const navSaw = result.topLevelNavigationFromSpaSite.serverSaw[0];
+  result.verdicts = {
+    crossSiteStartResponseStoredOnlyTheNoneCookie: stored.length === 1 && stored[0].name === "helio_oauth_binding",
+    laxCookieSetOnSameSiteStoredAndSentSameSite: has(sameSaw, "helio_probe_lax") && has(sameSaw, "helio_oauth_binding"),
+    laxCookieStoredButNotSentCrossSite_expectedFalse: has(result.callbackFromSpaSiteWithLaxStored.serverSaw[0], "helio_probe_lax"),
+    noneCookieSentCrossSiteWithLaxStored: has(result.callbackFromSpaSiteWithLaxStored.serverSaw[0], "helio_oauth_binding"),
+    noneCookieSentOnCrossSiteCredentialedCallbackFromSpaSite: has(spaSaw, "helio_oauth_binding"),
+    noneCookieSentOnCrossSiteCredentialedCallbackFromThirdSite: has(thirdSaw, "helio_oauth_binding"),
+    laxCookieSentOnCrossSiteCredentialedCallback_expectedFalse: has(spaSaw, "helio_probe_lax"),
+    laxCookieSentFromThirdSite_expectedFalse: has(thirdSaw, "helio_probe_lax"),
+    noneCookieNotSentOutsideItsPath_expectedFalse: has(otherSaw, "helio_oauth_binding"),
+    sameSiteControlSendsBoth: has(sameSaw, "helio_oauth_binding") && has(sameSaw, "helio_probe_lax"),
+    topLevelNavigationSendsLax: has(navSaw, "helio_probe_lax"),
+    topLevelNavigationSendsNone: has(navSaw, "helio_oauth_binding"),
+  };
+  console.log(JSON.stringify(result, null, 2));
+  await browser.close();
+  [spa, third, same, backend].forEach((s) => s.close());
+})().catch((e) => {
+  console.error("PROBE ERROR", e);
+  process.exit(1);
+});

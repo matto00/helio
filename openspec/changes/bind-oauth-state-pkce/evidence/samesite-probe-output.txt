@@ -1,0 +1,113 @@
+{
+  "versions": {
+    "chromium": "140.0.7339.186"
+  },
+  "origins": {
+    "spa": "http://localhost:42535",
+    "backend": "http://127.0.0.1:34747",
+    "thirdSite": "http://127.0.0.2:43579",
+    "sameSiteControl": "http://127.0.0.1:41361"
+  },
+  "start": {
+    "status": 200,
+    "body": "{\"ok\":true}"
+  },
+  "storedCookiesForBackend": [
+    {
+      "name": "helio_oauth_binding",
+      "path": "/api/auth/google",
+      "secure": true,
+      "httpOnly": true,
+      "sameSite": "None",
+      "expires": true
+    }
+  ],
+  "callbackFromSpaSite": {
+    "status": 200,
+    "body": "{\"requestLine\":\"GET /api/auth/google/callback?code=c&state=s\",\"origin\":\"http://localhost:42535\",\"cookieHeader\":\"helio_oauth_binding=NONEVAL\"}",
+    "serverSaw": [
+      {
+        "requestLine": "GET /api/auth/google/callback?code=c&state=s",
+        "origin": "http://localhost:42535",
+        "cookieHeader": "helio_oauth_binding=NONEVAL"
+      }
+    ]
+  },
+  "callbackFromThirdSite": {
+    "status": 200,
+    "body": "{\"requestLine\":\"GET /api/auth/google/callback?code=c&state=s\",\"origin\":\"http://127.0.0.2:43579\",\"cookieHeader\":\"helio_oauth_binding=NONEVAL\"}",
+    "serverSaw": [
+      {
+        "requestLine": "GET /api/auth/google/callback?code=c&state=s",
+        "origin": "http://127.0.0.2:43579",
+        "cookieHeader": "helio_oauth_binding=NONEVAL"
+      }
+    ]
+  },
+  "otherPathFromSpaSite": {
+    "status": 200,
+    "body": "{\"requestLine\":\"GET /other-path\",\"origin\":\"http://localhost:42535\",\"cookieHeader\":null}",
+    "serverSaw": [
+      {
+        "requestLine": "GET /other-path",
+        "origin": "http://localhost:42535",
+        "cookieHeader": null
+      }
+    ]
+  },
+  "control": {
+    "startFromSameSite": {
+      "status": 200,
+      "body": "{\"ok\":true}"
+    },
+    "storedCookies": [
+      "helio_oauth_binding",
+      "helio_probe_lax"
+    ]
+  },
+  "callbackFromSameSite": {
+    "status": 200,
+    "body": "{\"requestLine\":\"GET /api/auth/google/callback?code=c&state=s\",\"origin\":\"http://127.0.0.1:41361\",\"cookieHeader\":\"helio_oauth_binding=NONEVAL; helio_probe_lax=LAXVAL\"}",
+    "serverSaw": [
+      {
+        "requestLine": "GET /api/auth/google/callback?code=c&state=s",
+        "origin": "http://127.0.0.1:41361",
+        "cookieHeader": "helio_oauth_binding=NONEVAL; helio_probe_lax=LAXVAL"
+      }
+    ]
+  },
+  "callbackFromSpaSiteWithLaxStored": {
+    "status": 200,
+    "body": "{\"requestLine\":\"GET /api/auth/google/callback?code=c&state=s\",\"origin\":\"http://localhost:42535\",\"cookieHeader\":\"helio_oauth_binding=NONEVAL\"}",
+    "serverSaw": [
+      {
+        "requestLine": "GET /api/auth/google/callback?code=c&state=s",
+        "origin": "http://localhost:42535",
+        "cookieHeader": "helio_oauth_binding=NONEVAL"
+      }
+    ]
+  },
+  "topLevelNavigationFromSpaSite": {
+    "serverSaw": [
+      {
+        "requestLine": "GET /api/auth/google/callback?code=c&state=s",
+        "origin": null,
+        "cookieHeader": "helio_oauth_binding=NONEVAL"
+      }
+    ]
+  },
+  "verdicts": {
+    "crossSiteStartResponseStoredOnlyTheNoneCookie": true,
+    "laxCookieSetOnSameSiteStoredAndSentSameSite": true,
+    "laxCookieStoredButNotSentCrossSite_expectedFalse": false,
+    "noneCookieSentCrossSiteWithLaxStored": true,
+    "noneCookieSentOnCrossSiteCredentialedCallbackFromSpaSite": true,
+    "noneCookieSentOnCrossSiteCredentialedCallbackFromThirdSite": true,
+    "laxCookieSentOnCrossSiteCredentialedCallback_expectedFalse": false,
+    "laxCookieSentFromThirdSite_expectedFalse": false,
+    "noneCookieNotSentOutsideItsPath_expectedFalse": false,
+    "sameSiteControlSendsBoth": true,
+    "topLevelNavigationSendsLax": false,
+    "topLevelNavigationSendsNone": true
+  }
+}

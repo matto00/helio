@@ -90,7 +90,8 @@ abstract class CorsExposeApiBase
 
   /** A new assembled route tree; every parameter is an existing `ApiRoutes` constructor argument. */
   protected def newRoutes(
-      rateLimitConfig: RateLimitConfig = RateLimitConfig.fromEnv(),
+      // Pinned (not `fromEnv()`): an exported RATE_LIMIT_REQUESTS_PER_WINDOW of 3 or less would make request-count checks ambiguous.
+      rateLimitConfig: RateLimitConfig = RateLimitConfig(120, 60),
       guardConfig: PipelineRunGuardConfig = PipelineRunGuardConfig.fromEnv(),
       telemetryConfig: ProductTelemetryConfig = ProductTelemetryConfig.fromEnv(),
       loginConfig: LoginThrottleConfig = LoginThrottleConfig.Defaults,

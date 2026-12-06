@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/google-oauth-start-response.schema.json",
+  "title": "GoogleOAuthStartResponse",
+  "description": "HEL-1857: the body of POST /api/auth/google/start (public; the CSRF header is required only when a session cookie is sent). The response also sets the HttpOnly `helio_oauth_binding` cookie that binds the issued `state` to the calling browser, and carries Cache-Control: no-store. The client navigates the page to `authorizationUrl`.",
+  "type": "object",
+  "properties": {
+    "authorizationUrl": {
+      "description": "The Google consent URL, carrying the issued `state` and a PKCE `code_challenge` (method S256).",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://accounts\\.google\\.com/o/oauth2/v2/auth\\?"
+    }
+  },
+  "required": ["authorizationUrl"],
+  "additionalProperties": false
+}

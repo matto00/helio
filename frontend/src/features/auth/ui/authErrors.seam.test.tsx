@@ -22,6 +22,7 @@ jest.mock("../services/authService", () => ({
   logoutRequest: jest.fn(),
   getMeRequest: jest.fn(),
   oauthCallbackRequest: jest.fn(),
+  startGoogleSignIn: jest.fn(() => new Promise<string>(() => {})),
 }));
 
 const mockedAuthService = jest.mocked(authService);

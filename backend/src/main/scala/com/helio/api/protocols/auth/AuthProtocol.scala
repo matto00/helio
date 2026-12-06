@@ -48,6 +48,8 @@ final case class GoogleProfile(sub: String, email: Option[String], name: Option[
 /** HEL-1856: a coded refusal from the auth surface (Google sign-in refused, or a password sign-up on a Google account's
  *  email); the client picks its message by `code`. Contract: `schemas/auth/auth-error-response.schema.json`. */
 final case class AuthErrorResponse(message: String, code: String)
+/** HEL-1857: the body of `POST /api/auth/google/start`. Contract: `schemas/auth/google-oauth-start-response.schema.json`. */
+final case class GoogleOAuthStartResponse(authorizationUrl: String)
 final case class UserPreferencePayload(zoomLevel: Option[Double], accentColor: Option[String], dashboardId: Option[String])
 final case class UpdateUserPreferenceRequest(fields: Vector[String], user: UserPreferencePayload)
 
@@ -75,6 +77,7 @@ trait AuthProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val userResponseFormat: RootJsonFormat[UserResponse]       = jsonFormat7(UserResponse.apply)
   implicit val authResponseFormat: RootJsonFormat[AuthResponse]       = jsonFormat2(AuthResponse.apply)
   implicit val authErrorResponseFormat: RootJsonFormat[AuthErrorResponse] = jsonFormat2(AuthErrorResponse.apply)
+  implicit val googleOAuthStartResponseFormat: RootJsonFormat[GoogleOAuthStartResponse] = jsonFormat1(GoogleOAuthStartResponse.apply)
 
   // Google OAuth — read-only since we only ingest Google's userinfo payload.
   implicit val googleProfileFormat: RootJsonReader[GoogleProfile] = new RootJsonReader[GoogleProfile] {

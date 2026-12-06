@@ -1,0 +1,31 @@
+- `CLAUDE.md` — Key-endpoints entry for `POST /api/auth/google/start`, the binding cookie and PKCE
+- `backend/src/main/resources/db/migration/V153__oauth_states_binding_and_pkce.sql` — nullable `binding_hash`, `code_verifier` on `oauth_states`
+- `backend/src/main/scala/com/helio/api/http/OAuthBindingCookie.scala` — the binding cookie (issue/clear, Secure/SameSite from `CookieConfig`)
+- `backend/src/main/scala/com/helio/api/protocols/auth/AuthProtocol.scala` — `GoogleOAuthStartResponse` and its format
+- `backend/src/main/scala/com/helio/api/routes/auth/OAuthRoutes.scala` — `POST google/start`, shared issuance with the legacy GET, bound callback that clears the cookie, `code_verifier` on the exchange, `tokenEndpoint` hook
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/OAuthStateRepository.scala` — nonce + verifier issuance, single `DELETE ... RETURNING code_verifier` consume with the binding in the predicate
+- `backend/src/main/scala/com/helio/services/auth/AuthService.scala` — delegation to the new store signatures
+- `backend/src/main/scala/com/helio/services/auth/LoginThrottle.scala` — folded nit: `lockoutMessage` doc comment (Retry-After exposed since HEL-1990)
+- `backend/src/main/scala/com/helio/services/auth/OAuthStateStore.scala` — `IssuedOAuthState`, new store contract, S256 helper
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthBindingRoutesSpec.scala` — new: binding refusal, start, legacy GET, cookie attributes
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthPkceSpec.scala` — new: S256 challenge, verifier on exchange, cookie cleared on every route-completed outcome
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthStartSeamSpec.scala` — new: start through the full `ApiRoutes` tree (measured 401 at HEAD, CSRF rule)
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthTokenExchangeSpec.scala` — new: the real exchange posts `code_verifier` (local stub server)
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesSpec.scala` — exchange override signature; kickoff cookie capture
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesCallbackSpec.scala` — same, and the MFA assertion narrowed to "no session cookie"
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesSupport.scala` — exchange recording helper, kickoff cookie capture, bound callback requests
+- `backend/src/test/scala/com/helio/api/routes/dashboards/CapabilityTokenNoLogSinkSpec.scala` — forced OAuth callback gains a binding cookie; nonce joins the canaries; assertions unchanged
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/OAuthStateRepositoryBindingSpec.scala` — new: wrong binding, legacy NULL row, right binding once
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/OAuthStateRepositorySpec.scala` — HEL-1019 scenarios run through a nonce-remembering wrapper
+- `backend/src/test/scala/com/helio/testsupport/CorsExposeApiBase.scala` — folded nit: `newRoutes` pins `RateLimitConfig(120, 60)`
+- `frontend/src/features/auth/services/authService.ts` — `startGoogleSignIn()`
+- `frontend/src/features/auth/ui/useGoogleSignIn.ts` — shared Google button behavior: start, fallback, pending, pageshow reset
+- `frontend/src/features/auth/utils/navigateTo.ts` — mockable top-level navigation
+- `frontend/src/features/auth/ui/LoginPage.tsx`, `RegisterPage.tsx`, `auth.css` — use the hook; disabled style for the pending button
+- `frontend/src/services/httpClient.ts` — 401 exemption for `/api/auth/google/start`
+- `frontend/src/features/auth/ui/GoogleSignIn.test.tsx`, `frontend/src/services/httpClient.googleStart.test.ts`, `frontend/src/features/auth/services/startGoogleSignIn.test.ts` — new frontend tests
+- `frontend/src/features/auth/ui/LoginPage.test.tsx`, `RegisterPage.test.tsx`, `LoginPage.lockout.test.tsx`, `authErrors.seam.test.tsx`, `frontend/src/app/connectMcpReturnTo.test.tsx` — `startGoogleSignIn` added to the `authService` factory mocks
+- `schemas/auth/google-oauth-start-response.schema.json` — contract of the start response
+- `openspec/changes/bind-oauth-state-pkce/evidence/` — red runs, mutation record, SameSite probe script and raw output
+- `backend/src/test/scala/com/helio/api/ApiRoutesCorsExposeRunGuardSpec.scala` — cycle 2: pins `RateLimitConfig(120, 60)` through the fixture hook (passes with RATE_LIMIT_REQUESTS_PER_WINDOW=3)
+- `openspec/changes/bind-oauth-state-pkce/design.md` — cycle 2: D11 documents the `tokenEndpoint` test hook

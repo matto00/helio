@@ -71,6 +71,20 @@ export async function oauthCallbackRequest(code: string, state?: string): Promis
   return response.data;
 }
 
+const GOOGLE_CONSENT_PREFIX = "https://accounts.google.com/";
+
+/** HEL-1857: starts Google sign-in with a credentialed request, so the server's binding cookie is created in the SPA's own
+ *  context. Resolves to the consent URL to navigate to; rejects on any failure or malformed answer (the caller falls back to
+ *  the legacy redirect). Only a Google consent URL is ever returned. */
+export async function startGoogleSignIn(): Promise<string> {
+  const response = await httpClient.post<{ authorizationUrl?: unknown }>("/api/auth/google/start");
+  const url = response?.data?.authorizationUrl;
+  if (typeof url !== "string" || !url.startsWith(GOOGLE_CONSENT_PREFIX)) {
+    throw new Error("Google sign-in start returned no authorization URL");
+  }
+  return url;
+}
+
 /** spray-json omits `Option`-typed fields entirely when `None` rather than
  *  serializing `null` (documented codebase gotcha, see `settingsService.ts`'s
  *  `normalizePreferences`) — `verifiedAt: Option[Instant]` on the backend

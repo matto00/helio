@@ -3,12 +3,11 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { Location } from "react-router-dom";
 
 import { TextField } from "../../../shared/ui/index";
-import { API_BASE_URL } from "../../../config/env";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { register, type RegisterRejection } from "../state/authSlice";
 import { EMAIL_REGISTERED_WITH_GOOGLE } from "../utils/authErrorCodes";
-import { rememberReturnTo } from "../utils/postLoginReturnTo";
+import { useGoogleSignIn } from "./useGoogleSignIn";
 import "./auth.css";
 
 interface AuthLocationState {
@@ -88,12 +87,8 @@ export function RegisterPage() {
     }
   }
 
-  function handleGoogleSignUp() {
-    // See LoginPage's handleGoogleSignIn — same sessionStorage relay across
-    // the full-page OAuth round trip (F-081).
-    rememberReturnTo(from ? pathFromLocation(from) : null);
-    window.location.href = `${API_BASE_URL}/api/auth/google`;
-  }
+  // See LoginPage: same start request, return-path relay (F-081) and legacy fallback (HEL-1857).
+  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   return (
     <div className="auth-page">
@@ -160,7 +155,12 @@ export function RegisterPage() {
 
         <div className="auth-divider">or</div>
 
-        <button type="button" className="auth-google-btn" onClick={handleGoogleSignUp}>
+        <button
+          type="button"
+          className="auth-google-btn"
+          onClick={google.start}
+          disabled={google.pending}
+        >
           <span>G</span>
           Continue with Google
         </button>

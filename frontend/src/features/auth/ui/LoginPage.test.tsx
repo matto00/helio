@@ -15,6 +15,8 @@ jest.mock("../services/authService", () => ({
   logoutRequest: jest.fn(),
   getMeRequest: jest.fn(),
   oauthCallbackRequest: jest.fn(),
+  // HEL-1857: never settles, so a Google click stashes the return path without navigating.
+  startGoogleSignIn: jest.fn(() => new Promise<string>(() => {})),
 }));
 
 const mockedAuthService = jest.mocked(authService);
