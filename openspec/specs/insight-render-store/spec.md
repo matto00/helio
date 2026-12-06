@@ -64,7 +64,8 @@ grantees; a `viewer` grantee SHALL get every other field and none of these. The 
 
 ### Requirement: Public insight read
 `GET /api/dashboards/:d/panels/:p/insight` SHALL authorize the dashboard with the same sharing-aware dashboard ACL and
-`?token=` parameter as the public history route, before resolving the panel, and SHALL return only the
+share token (the `X-Share-Token` header, else the `?token=` query parameter) as the public history route, before
+resolving the panel, and SHALL return only the
 newest `ok` render's markdown, creation time and citations reduced to `id`, `field`, `number`, `date`, `capturedAt`,
 `isPct` and an optional `panelId`. `panelId` SHALL be present only when a panel on the same dashboard is bound to the
 cited Output, and SHALL then name one such panel, chosen deterministically. It SHALL NOT expose cost, model, token
