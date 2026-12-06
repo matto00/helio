@@ -1,0 +1,29 @@
+HEL-499 green run and named mutations (executor, backend/, nice -n 19 sbt -J-Xmx3g "testOnly ...")
+
+== Green, after implementation (7 suites)
+LoginThrottleConfigSpec, LoginThrottleSpec, LoginAttemptRepositorySpec, LoginAttemptsGrantsSpec (original harness version),
+LoginLockoutRoutesSpec, LoginLockoutAuditSpec, LoginLockoutSeamSpec
+[info] Total number of tests run: 53
+[info] Tests: succeeded 53, failed 0, canceled 0, ignored 0, pending 0
+
+== Mutations (each applied, run, reverted; reverted state re-verified with git diff)
+M1 "drop UPDATE from V152's GRANT"
+   1st attempt on the shared ProductTelemetryDbHarness: spec stayed GREEN (4/4). Root cause: V38's ALTER DEFAULT PRIVILEGES
+   grants helio_privileged DML on every table the migration role creates, so the harness cannot see a missing explicit GRANT
+   (vacuous guard, exactly the trap the V105 header warns about). Fixed: LoginAttemptsGrantsSpec now migrates to V151, REVOKEs the
+   default table privileges, then applies V152, so V152's GRANT is the sole source. Re-run under M1:
+   [info] - should hold SELECT, INSERT, UPDATE and DELETE on login_attempts *** FAILED ***
+   [info] - should admit, refuse and reset through the real privileged pool *** FAILED ***
+   [info] - should show no row to the ordinary (RLS-bound) pool *** FAILED ***
+   [info] Tests: succeeded 1, failed 3
+M3 "an established session does not reset the count" (LoginThrottle.Charged.established -> Future.unit)
+   FAILED: "reset the count when a session is established", "reset the count when verify establishes a session"  (23 pass, 2 fail)
+M4 "a challenge is not refunded" (Charged.challenged -> Future.unit)
+   FAILED: "neither count nor reset on a correct password that yields a challenge", "count failed mfa/verify codes ... at the maximum",
+           "refuse verify with 429 for a challenge issued by a Google sign-in on a locked email"  (22 pass, 3 fail)
+M5 "the window never expires" (LoginAttemptRepository.decide: expired = lockEnd.isDefined)
+   FAILED: LoginLockoutRoutesSpec "treat a window that expires as a new window", LoginAttemptRepositorySpec "start a new window once the window has elapsed"
+M6 "MFA verify not throttled" (MfaService built with loginThrottle = None)
+   FAILED: mfa/verify seam fixture, "count failed mfa/verify codes ...", "reset ... when verify establishes a session",
+           "refuse verify ... Google sign-in on a locked email", audit "lockout with the account email when failed mfa/verify codes reach the maximum" (5 fail)
+M2 "no dummy bcrypt for a Google-only account" = the measurement's before state (measurements.md): 401 medians 187.9 / 192.3 / 10.4 ms, test FAILED.

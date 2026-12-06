@@ -17,13 +17,13 @@ import com.helio.domain.util.SystemClock
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
 import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
-import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, MfaRepository, ResourcePermissionRepository, SlickUserSessionRepository, UserPreferenceRepository, UserRepository}
+import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, LoginAttemptRepository, MfaRepository, ResourcePermissionRepository, SlickUserSessionRepository, UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.persistence.pipelines.{BinaryRefRepository, NodePayloadHistoryRepository, OutputHistoryRepository, OutputInsightRepository, OutputRepository, PipelineAutoRunDebounceRepository, PipelineRepository, PipelineRunGuardRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.{Database, DbContext}
 import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteGuard}
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
-import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
+import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, LoginThrottle, LoginThrottleConfig}
 import com.helio.services.sources.{ContentSourceSupport, RestSourceConnectorMigration, StoredObjectDeletionService}
 import com.helio.infrastructure.storage.{GcsFileSystem, LocalFileSystem}
 import com.helio.infrastructure.persistence.panels.PanelRepository
@@ -318,7 +318,9 @@ object Main {
         registry = apiRoutes.runRegistry,
         storedObjectDeletionService = storedObjectDeletionService,
         // HEL-1743 D5: the SAME service the run path and the refresh route use; `daily` renders at 06:00 UTC on this tick.
-        insightTickPass = apiRoutes.insightRenderService
+        insightTickPass = apiRoutes.insightRenderService,
+        // HEL-499: same env-sourced limits as the routes' throttle (it only needs the window to judge a row stale).
+        loginThrottle = new LoginThrottle(new LoginAttemptRepository(ctx), LoginThrottleConfig.fromEnv(), SystemClock)
       )
       context.spawn(PipelineSchedulerActor(pipelineSchedulerService, schedulerTickInterval), "pipeline-scheduler")
       // HEL-1167: the real system clock -- the write path's fire_at comes from Instant.now().

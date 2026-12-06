@@ -1,0 +1,66 @@
+HEL-499 red run 1 (tests + stubs + migration V152 + wiring params; no behavior implemented)
+Command (backend/): nice -n 19 sbt -J-Xmx3g "testOnly <suites>"   (stdout read, filtered with grep; saved by hand)
+State: LoginThrottleConfig parses nothing (always defaults); LoginAttemptRepository stores nothing (admit -> Admitted(1));
+LoginThrottle admits everything; AuthService/MfaService do not use the throttle. Migration V152 present (table exists).
+
+== Group A: com.helio.services.auth.LoginThrottleConfigSpec, LoginThrottleSpec, LoginAttemptRepositorySpec(table absent at that time), LoginAttemptsGrantsSpec
+(first run, BEFORE V152 existed: login_attempts missing)
+[info] Total number of tests run: 35
+[info] Tests: succeeded 9, failed 26, canceled 0, ignored 0, pending 0
+[info] *** 26 TESTS FAILED ***
+(LoginAttemptRepositorySpec / LoginAttemptsGrantsSpec failed on: relation "login_attempts" does not exist)
+
+== Group B: LoginAttemptRepositorySpec + LoginAttemptsGrantsSpec (after V152 added, stubs in place)
+[info] LoginAttemptsGrantsSpec:
+[info] - should hold SELECT, INSERT, UPDATE and DELETE on login_attempts            (passes: the migration grants them)
+[info] - should see login_attempts guarded by a forced deny-all policy                (passes: the migration does this)
+[info] - should admit, refuse and reset through the real privileged pool *** FAILED ***
+[info]   Admitted(1) was not an instance of ...LoginAttemptRepository$Refused
+[info] - should show no row to the ordinary (RLS-bound) pool *** FAILED ***
+[info]   0 was not equal to 1 (LoginAttemptsGrantsSpec.scala:39)
+[info] LoginAttemptRepositorySpec:
+[info] - should admit the first max attempts, locking on the max-th, and refuse the next ... *** FAILED ***
+[info]   Vector(Admitted(1), Admitted(1), Admitted(1), Admitted(1), Admitted(1)) was not equal to Vector(Admitted(1) .. Admitted(5))
+[info] - should write nothing on a refusal *** FAILED ***
+[info] - should report at least 1 second of Retry-After *** FAILED ***   (Admitted(1) was not equal to Refused(1))
+[info] - should start a new window once the window has elapsed                        (passes vacuously against the stub)
+[info] - should start a fresh count after the cooldown has elapsed                    (passes vacuously against the stub)
+[info] - should key each email separately                                             (passes vacuously against the stub)
+[info] - should never admit more than max attempts under concurrency *** FAILED ***   (25 was not equal to 5)
+[info] - should be seen by an independently constructed repository on the same database *** FAILED ***
+[info] - should give back one charge and lift a lock that the refunded charge caused *** FAILED ***   (None was not equal to Some(4))
+[info] - should never take the count below zero and ignore a missing row *** FAILED ***
+[info] - should delete the row so the next failures start from zero                   (passes vacuously against the stub)
+[info] - should delete rows whose window and lock are over and keep live ones *** FAILED ***
+(Group B: the 4 vacuous passes are failable by mutations recorded in green-run evidence: drop window reset, drop cooldown reset.)
+
+== Group C: com.helio.api.routes.auth.LoginLockoutRoutesSpec, LoginLockoutAuditSpec, LoginLockoutSeamSpec
+[info] LoginLockoutAuditSpec:
+[info] - should write one auth.lockout audit event ... *** FAILED ***     (401 was not equal to 429)
+[info] - should write the lockout for an unknown email too *** FAILED ***   (0 was not equal to 1)
+[info] - should write the lockout with the account email when failed mfa/verify codes reach the maximum *** FAILED ***  (Vector() had size 0 instead of expected size 1)
+[info] LoginLockoutSeamSpec:
+[info] - should write the login 429 as the committed fixture *** FAILED ***      (login-locked.json status: 200 was not equal to 429)
+[info] - should write the mfa/verify 429 as the committed fixture *** FAILED ***  (mfa-verify-locked.json status: 401 was not equal to 429)
+[info] LoginLockoutRoutesSpec:
+[info] - should refuse the attempt after the maximum with 429, Retry-After and no cookie ... *** FAILED ***   (200 was not equal to 429)
+[info] - should accept the correct password again once the cooldown has elapsed *** FAILED ***
+[info] - should treat a window that expires as a new window                           (passes: no lock exists to expire)
+[info] - should lock an unknown email with the same status, headers and body as a known one *** FAILED ***
+[info] - should fail a Google-only account with the same 401 body as an unknown email (passes: bodies are already equal; timing is D4's measurement)
+[info] - should key the lock on the normalized email *** FAILED ***
+[info] - should reset the count when a session is established                        (passes vacuously: no count exists)
+[info] - should hold across two independently constructed backends on one database *** FAILED ***
+[info] - should neither count nor reset on a correct password that yields a challenge *** FAILED ***   (None was not equal to Some(3))
+[info] - should get 429 and no challenge when locked, even with the correct password *** FAILED ***
+[info] - should count failed mfa/verify codes and refuse a valid code at the maximum *** FAILED ***   (None was not equal to Some(5))
+[info] - should reset the count when verify establishes a session                      (passes vacuously)
+[info] - should refuse verify with 429 for a challenge issued by a Google sign-in on a locked email *** FAILED ***
+[info] Total number of tests run: 18
+[info] Tests: succeeded 4, failed 14, canceled 0, ignored 0, pending 0
+[info] *** 14 TESTS FAILED ***
+
+== Group D: frontend (jest, whole suite ran, 3 workers)
+LoginPage.lockout.test.tsx and MfaVerifyPage.lockout.test.tsx are GREEN already: the thunks surface data.message and the pages render it,
+so no page code change is needed (tasks.md 3.1: "change page code only if red"). They are guarded by the fixtures: a fixture message change
+that the server does not write is caught by LoginLockoutSeamSpec, which is red here (status 200/401 vs 429).

@@ -100,7 +100,7 @@ trait MfaApiRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { this: 
 
   protected def cleanDb(): Unit = {
     import slick.jdbc.PostgresProfile.api._
-    await(db.run(sqlu"TRUNCATE TABLE mfa_login_challenges, mfa_backup_codes, user_mfa, user_sessions, users RESTART IDENTITY CASCADE"))
+    await(db.run(sqlu"TRUNCATE TABLE login_attempts, mfa_login_challenges, mfa_backup_codes, user_mfa, user_sessions, users RESTART IDENTITY CASCADE"))
   }
 
   protected val csrfHeader = RawHeader(AuthDirectives.CsrfHeaderName, AuthDirectives.CsrfHeaderValue)

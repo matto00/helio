@@ -156,8 +156,11 @@ class MfaApiRoutesSpec
           status shouldBe StatusCodes.Unauthorized
         }
       }
+      // HEL-499: five failed codes also reach the email lockout maximum, so the next attempt is refused by the
+      // lockout (429) before the capped challenge is even consulted; either way a correct code is not accepted.
       Post("/api/auth/mfa/verify", MfaVerifyRequest(challengeToken, totpCodeFor(secret))) ~> apiRoutes ~> check {
-        status shouldBe StatusCodes.Unauthorized
+        status shouldBe StatusCodes.TooManyRequests
+        header[`Set-Cookie`] shouldBe None
       }
     }
 
