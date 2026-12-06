@@ -1,0 +1,11 @@
+After D1 (locking upsert RETURNING) and D4 (verifyPassword seam).
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly <spec list>"
+
+Run 1 (new + auth specs): LoginAttemptAdmitRaceSpec, LoginAttemptRepositorySpec, LoginAttemptsGrantsSpec, com.helio.services.auth.*, com.helio.api.routes.auth.LoginLockout* : all listed tests passed (no FAILED lines).
+Run 2:
+[info] LoginAttemptAdmitRaceSpec: 2 tests passed (reset-style and cleanupStale-predicate)
+[info] LoginAttemptRepositorySpec: 12 tests passed (incl. "never admit more than max attempts under concurrency")
+[info] AuthServiceBcryptCountSpec: 4 tests passed
+[info] LoginLockoutAuditSpec: 3 tests passed
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 21, failed 0, canceled 0, ignored 0, pending 0

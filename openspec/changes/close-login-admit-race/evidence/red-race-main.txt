@@ -1,0 +1,13 @@
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.infrastructure.persistence.auth.LoginAttemptAdmitRaceSpec"
+Code under test: UNMODIFIED LoginAttemptRepository (main 8fa37ce76), new spec only.
+
+[info] admit
+[info] - should charge a fresh count, not error, when a reset deletes the row while the admit waits on its lock *** FAILED ***
+[info]   admit failed: java.util.NoSuchElementException: empty result setSome( when invoking statement SELECT failure_count, window_started_at, locked_until FROM login_attempts WHERE email_key = ? FOR UPDATE) (LoginAttemptAdmitRaceSpec.scala:91)
+[info] - should charge a fresh count, not error, when cleanupStale's predicate deletes the row while the admit waits *** FAILED ***
+[info]   admit failed: java.util.NoSuchElementException: empty result setSome( when invoking statement SELECT failure_count, window_started_at, locked_until FROM login_attempts WHERE email_key = ? FOR UPDATE) (LoginAttemptAdmitRaceSpec.scala:106)
+[info] Tests: succeeded 0, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+(the wait-detection assertion, the not-completed assertion and the DELETE row count == 1 assertion all passed before the failure)
+
+ANNOTATION (added in cycle 2, recorded output above unaltered): this recording came from a draft one line shorter; in the committed spec the failing lines are 92 and 107.

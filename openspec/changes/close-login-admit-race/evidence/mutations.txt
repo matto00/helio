@@ -1,0 +1,23 @@
+Mutations (each applied, run, reverted; code restored to the D1/D4 implementation afterwards).
+
+D3(a): admit = INSERT ... ON CONFLICT DO NOTHING + plain SELECT without FOR UPDATE.
+  LoginAttemptRepositorySpec x3 runs: each
+  [info] - should never admit more than max attempts under concurrency *** FAILED ***
+  [info] Tests: succeeded 11, failed 1   (RED 3/3)
+
+D3(b): upsert and decide in two separate ctx.withSystemContext calls.
+  LoginAttemptRepositorySpec x3 runs: each
+  [info] - should never admit more than max attempts under concurrency *** FAILED ***
+  [info] Tests: succeeded 11, failed 1   (RED 3/3)
+
+D4(a): delete the dummy verifyPassword call in the no-hash (Google-only) branch.
+  AuthServiceBcryptCountSpec:
+  [info] - should verify exactly once against the dummy hash for a Google-only account *** FAILED ***
+  [info]   List() was not equal to List("$2a$12$WnXAlhcaBqZYNJqSnJmFNeY38EqpqKpUwHiMw.xsJp7yDt0hXJqP2")
+  [info] Tests: succeeded 3, failed 1   (RED)
+
+D4(b): delete the dummy verifyPassword call in the unknown-email branch.
+  AuthServiceBcryptCountSpec:
+  [info] - should verify exactly once against the dummy hash for an unknown email *** FAILED ***
+  [info]   List() was not equal to List("$2a$12$WnXAlhcaBqZYNJqSnJmFNeY38EqpqKpUwHiMw.xsJp7yDt0hXJqP2")
+  [info] Tests: succeeded 3, failed 1   (RED)

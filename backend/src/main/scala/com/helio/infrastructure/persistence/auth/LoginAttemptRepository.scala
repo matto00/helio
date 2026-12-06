@@ -14,8 +14,10 @@ import scala.concurrent.{ExecutionContext, Future}
  *  unauthenticated requests, before any identity exists, and the table's deny-all policy makes that the only path.
  *  Time is passed in (never read from the database clock) so the injected `Clock` drives windows and cooldowns in tests.
  *
- *  Admission is charge-before-check: ONE transaction inserts the row if absent, locks it `FOR UPDATE`, and either refuses
- *  (a live lock, no write) or charges one attempt, so concurrent requests can never exceed the configured maximum. A
+ *  Admission is charge-before-check: ONE transaction runs a single locking upsert that always
+ *  returns the email's row (creating it if absent; Postgres retries the insert if a concurrent delete removed the row
+ *  while it waited) and holds that row's lock until commit. It then either refuses (a live lock; the upsert wrote only
+ *  a no-op row version, no value changes) or charges one attempt, so concurrent requests can never exceed the configured maximum. A
  *  caller then [[reset]]s on an established session, [[refund]]s a charge that turned out to be an MFA challenge, or lets
  *  the charge stand as a failure. */
 class LoginAttemptRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
@@ -23,9 +25,15 @@ class LoginAttemptRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
 
   def admit(emailKey: String, now: Instant, cfg: LoginThrottleConfig): Future[Admission] = {
     val nowTs = Timestamp.from(now)
+    // HEL-1989: ONE statement creates-or-locks the row and returns it. A plain `DO NOTHING` insert followed by a
+    // `SELECT ... FOR UPDATE` could wake to a row a concurrent `reset`/`cleanupStale` had just deleted (no row, a 500);
+    // `DO UPDATE` waits on the conflicting row's lock and, if that row was deleted meanwhile, inserts a fresh one, so
+    // exactly one row always comes back and stays locked until `decide`'s write commits.
     val action = for {
-      _   <- sqlu"INSERT INTO login_attempts (email_key, failure_count, window_started_at) VALUES ($emailKey, 0, $nowTs) ON CONFLICT (email_key) DO NOTHING"
-      row <- sql"SELECT failure_count, window_started_at, locked_until FROM login_attempts WHERE email_key = $emailKey FOR UPDATE".as[(Int, Timestamp, Option[Timestamp])].head
+      row <- sql"""INSERT INTO login_attempts (email_key, failure_count, window_started_at)
+                   VALUES ($emailKey, 0, $nowTs)
+                   ON CONFLICT (email_key) DO UPDATE SET failure_count = login_attempts.failure_count
+                   RETURNING failure_count, window_started_at, locked_until""".as[(Int, Timestamp, Option[Timestamp])].head
       out <- decide(emailKey, row, now, cfg)
     } yield out
     // No request-bound user exists for a pre-authentication attempt; login_attempts' deny-all policy makes the privileged pool the only path.
