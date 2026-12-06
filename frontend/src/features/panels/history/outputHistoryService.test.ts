@@ -30,10 +30,10 @@ describe("outputHistoryService", () => {
     expect(get).toHaveBeenCalledWith("/api/outputs/out-1/history/pt-1/rows");
   });
 
-  it("reads the public panel route with the share token as a query param", async () => {
+  it("reads the public panel route with the share token in the X-Share-Token header", async () => {
     await fetchPublicOutputHistory("dash-1", "panel-1", "tok");
     expect(get).toHaveBeenCalledWith("/api/dashboards/dash-1/panels/panel-1/history", {
-      params: { token: "tok" },
+      headers: { "X-Share-Token": "tok" },
     });
   });
 });

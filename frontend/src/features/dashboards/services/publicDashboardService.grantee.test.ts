@@ -1,4 +1,4 @@
-// HEL-1780 D2: a signed-in dashboard grantee reads every per-panel route with NO share token; an empty `token=` would reach
+// HEL-1780 D2: a signed-in dashboard grantee reads every per-panel route with NO share token; an empty share token would reach
 // `authorizeResourceWithSharing` as `Some("")`. Each per-panel service omits the param when the token is absent, and a share
 // viewer still sends its token.
 import { httpClient } from "../../../services/httpClient";
@@ -21,8 +21,9 @@ beforeEach(() => {
   });
 });
 
-function sentParams(): Record<string, unknown> {
-  return (get.mock.calls[0][1] as { params?: Record<string, unknown> } | undefined)?.params ?? {};
+type Sent = { params?: Record<string, unknown>; headers?: Record<string, string> };
+function sent(): Sent {
+  return (get.mock.calls[0][1] as Sent | undefined) ?? {};
 }
 
 type Call = () => Promise<unknown>;
@@ -44,13 +45,15 @@ const WITH: Array<[string, Call]> = [
 ];
 
 describe("per-panel services and the share token (HEL-1780 D2)", () => {
-  it.each(WITHOUT)("%s omits `token` when none is given", async (_name, call) => {
+  it.each(WITHOUT)("%s omits the share-token header when none is given", async (_name, call) => {
     await call();
-    expect("token" in sentParams()).toBe(false);
+    expect("headers" in sent()).toBe(false);
+    expect("token" in (sent().params ?? {})).toBe(false);
   });
 
   it.each(WITH)("%s still sends a share viewer's token", async (_name, call) => {
     await call();
-    expect(sentParams().token).toBe("tok");
+    expect(sent().headers?.["X-Share-Token"]).toBe("tok");
+    expect("token" in (sent().params ?? {})).toBe(false);
   });
 });

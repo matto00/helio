@@ -1,0 +1,30 @@
+HEL-1861 red run: new tests against main behaviour (no implementation yet). Excerpts of real runner output; values shown are test canaries.
+
+== backend: sbt testOnly com.helio.api.routes.dashboards.CapabilityTokenNoLogSinkSpec ==
+(the guard drives the real ApiRoutes tree; forced exceptions: an undecodable panel on share routes, OAuth callback state with a NUL byte)
+[info] - should reach a log event when the top-level exception handler runs on the real tree *** FAILED ***
+[info]   a log event contains the capability cap-share-52c61197-...: Some("Unhandled exception evaluating GET http://example.com/api/dashboards/2de70d0f-.../panels?token=cap-share-52c61197-...") was not equal to None (CapabilityTokenNoLogSinkSpec.scala:181)
+[info] Tests: succeeded 0, failed 1
+Earlier probe of the same spec (handler-line non-vacuity), OAuth path forced the handler:
+  "Unhandled exception evaluating GET http://example.com/api/auth/google/callback?code=canary-oauth-code-...&state=canary-oauth-state-...%00"
+
+== backend: sbt testOnly com.helio.api.routes.dashboards.ShareTokenHeaderRoutesSpec ==
+[info] - should authorize a valid share token sent in the header on a private dashboard *** FAILED ***
+[info]   404 was not equal to 200 (ShareTokenHeaderRoutesSpec.scala:65)
+[info] - should let the header beat the query in both directions *** FAILED ***
+[info]   404 was not equal to 200 (ShareTokenHeaderRoutesSpec.scala:71)
+[info] - should treat an empty header as absent and fall back to the query   (passes on main: no header read at all)
+[info] - should keep accepting the query token alone                           (passes: the fallback contract)
+[info] - should read the header on every public sub-route ... *** FAILED ***
+[info]   [rows] "{"message":"Dashboard not found"}" included substring "Dashboard not found"
+[info] - should admit the header in a CORS preflight from an allowed origin    (passes on main: default allowed headers are any)
+[info] Tests: succeeded 3, failed 3
+
+== frontend: jest src/features/dashboards/services/shareTokenHeader.test.ts ==
+Tests: 9 failed, 9 passed, 18 total
+(9 failed = every sender's "sends the token in the share-token header and never in params"; 9 passed = the no-token cases)
+
+== e2e: playwright e2e/hel1861-share-token-header.spec.ts (dev servers on 7293/10200, lane DB) ==
+  1 failed: Error: an /api/ URL carries the token
+  Expected substring: not "token="
+  Received string: "http://localhost:7293/api/dashboards/<id>/panels?token=<test token>"

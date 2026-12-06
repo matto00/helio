@@ -44,7 +44,8 @@ object TopLevelErrorHandlers extends Directives with JsonProtocols {
    */
   val topLevelExceptionHandler: ExceptionHandler = ExceptionHandler { case ex: Throwable =>
     extractRequest { req =>
-      log.error(s"Unhandled exception evaluating ${req.method.value} ${req.uri}", ex)
+      // HEL-1861: query values are masked (a share token or OAuth code/state must never reach a log).
+      log.error(s"Unhandled exception evaluating ${LogSafeUri.render(req.method.value, req.uri)}", ex)
       complete(StatusCodes.InternalServerError, ErrorResponse("Internal server error"))
     }
   }

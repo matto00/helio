@@ -72,7 +72,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "rows") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters(
+            (parameters(
               "offset".as[Int].withDefault(Page.Default.offset),
               "limit".as[Int].withDefault(Page.Default.limit),
               // HEL-1190 design.md D6 (task 1.2) — same `sort`/`filter` shape/parsing as the
@@ -80,11 +80,8 @@ final class PublicDashboardRoutes(
               // verbatim); `filter`'s named columns are additionally gated to this panel's own
               // configured control columns inside `resolveRows` (D5/D6, owner ruling C11).
               "sort".optional,
-              "filter".optional,
-              // HEL-590: `?token=<share token>` -- the share URL itself must carry the credential
-              // (design.md D1); part of the published contract per the sibling spec.md.
-              "token".optional
-            ) { (offsetRaw, limitRaw, sortRaw, filterRaw, token) =>
+              "filter".optional
+            ) & ShareTokenDirective.shareToken) { (offsetRaw, limitRaw, sortRaw, filterRaw, token) =>
               if (offsetRaw < 0)
                 complete(StatusCodes.BadRequest, ErrorResponse("offset must not be negative"))
               else
@@ -110,7 +107,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "filter-capabilities") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters("token".optional) { token =>
+            ShareTokenDirective.shareToken { token =>
               aclDirective.authorizeResourceWithSharing(
                 "dashboard",
                 dashboardId,
@@ -127,7 +124,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "distinct-values") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters("column", "token".optional) { (column, token) =>
+            (parameter("column") & ShareTokenDirective.shareToken) { (column, token) =>
               aclDirective.authorizeResourceWithSharing(
                 "dashboard",
                 dashboardId,
@@ -146,7 +143,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "output-meta") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters("token".optional) { token =>
+            ShareTokenDirective.shareToken { token =>
               aclDirective.authorizeResourceWithSharing(
                 "dashboard",
                 dashboardId,
@@ -163,7 +160,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "history") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters("limit".optional, "since".optional, "token".optional) { (limitRaw, sinceRaw, token) =>
+            (parameters("limit".optional, "since".optional) & ShareTokenDirective.shareToken) { (limitRaw, sinceRaw, token) =>
               OutputHistoryQueryParsing.parse(limitRaw, sinceRaw) match {
                 case Left(err) => complete(StatusCodes.BadRequest, ErrorResponse(err))
                 case Right(q) =>
@@ -184,7 +181,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "insight") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters("token".optional) { token =>
+            ShareTokenDirective.shareToken { token =>
               // HEL-1742: the dashboard gate runs BEFORE the resolver, exactly like `history`.
               aclDirective.authorizeResourceWithSharing(
                 "dashboard",
@@ -202,7 +199,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "form-schema") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters("token".optional) { token =>
+            ShareTokenDirective.shareToken { token =>
               // HEL-1587: the dashboard gate runs BEFORE the resolver, exactly like `insight`/`history`.
               aclDirective.authorizeResourceWithSharing(
                 "dashboard",
@@ -224,7 +221,7 @@ final class PublicDashboardRoutes(
       pathPrefix(Segment / "provenance") { panelId =>
         pathEndOrSingleSlash {
           get {
-            parameters("token".optional) { token =>
+            ShareTokenDirective.shareToken { token =>
               aclDirective.authorizeResourceWithSharing(
                 "dashboard",
                 dashboardId,
@@ -240,11 +237,10 @@ final class PublicDashboardRoutes(
       } ~
       pathEndOrSingleSlash {
         get {
-          parameters(
+          (parameters(
             "offset".as[Int].withDefault(Page.Default.offset),
-            "limit".as[Int].withDefault(Page.Default.limit),
-            "token".optional
-          ) { (offsetRaw, limitRaw, token) =>
+            "limit".as[Int].withDefault(Page.Default.limit)
+          ) & ShareTokenDirective.shareToken) { (offsetRaw, limitRaw, token) =>
             if (offsetRaw < 0)
               complete(StatusCodes.BadRequest, ErrorResponse("offset must not be negative"))
             else {

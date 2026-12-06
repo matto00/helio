@@ -1,4 +1,5 @@
 import { httpClient } from "../../../services/httpClient";
+import { shareTokenHeaders } from "../../dashboards/services/shareTokenHeaders";
 
 /** HEL-1744 D4 -- `GET /api/outputs/:id/insight` and the public `GET /api/dashboards/:d/panels/:p/insight`, folded into one
  *  client shape. The shapes below deliberately declare NO model, token, cost, run-id, digest or trigger field, and each
@@ -115,7 +116,7 @@ export async function fetchPublicPanelInsight(
 ): Promise<InsightData> {
   const response = await httpClient.get<Raw>(
     `/api/dashboards/${dashboardId}/panels/${panelId}/insight`,
-    { params: token === undefined ? undefined : { token } },
+    shareTokenHeaders(token),
   );
   return {
     render: mapRender(response.data.render, "renderedAt"),

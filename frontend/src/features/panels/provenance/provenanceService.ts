@@ -1,4 +1,5 @@
 import { httpClient } from "../../../services/httpClient";
+import { shareTokenHeaders } from "../../dashboards/services/shareTokenHeaders";
 
 /** HEL-1207 — `GET /api/outputs/:id/provenance` and the public
  *  `GET /api/dashboards/:dashboardId/panels/:panelId/provenance` (HEL-1206), folded into ONE
@@ -48,7 +49,7 @@ export async function fetchPublicProvenance(
 ): Promise<Provenance> {
   const response = await httpClient.get<Provenance>(
     `/api/dashboards/${dashboardId}/panels/${panelId}/provenance`,
-    { params: token === undefined ? undefined : { token } },
+    shareTokenHeaders(token),
   );
   return response.data;
 }

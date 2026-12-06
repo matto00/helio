@@ -40,8 +40,8 @@ export interface PublicPanelDataResult {
 
 /** HEL-1190 design.md D1 (task 3.1) — the public/anonymous equivalent of `usePanelData` +
  *  `useOutputMeta` combined into ONE hook (mirrors `usePanelData`'s returned shape so
- *  `PanelContent`'s existing props line up unchanged), fetching `.../panels/:panelId/rows?token=`
- *  and `.../output-meta?token=` instead of the authenticated, session-cookie-based
+ *  `PanelContent`'s existing props line up unchanged), fetching `.../panels/:panelId/rows`
+ *  and `.../output-meta` (share token in the `X-Share-Token` header) instead of the authenticated, session-cookie-based
  *  `fetchPanelPage`/`getOutputById`. No "Load more" affordance on this path (v1 scoping — the
  *  public viewer renders one page, up to `PAGE_SIZE` rows, under the current combined filter;
  *  pagination parity with the authenticated grid is not part of this ticket's scope).

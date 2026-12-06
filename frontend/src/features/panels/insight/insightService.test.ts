@@ -104,7 +104,7 @@ describe("insightService", () => {
     });
     const data = await fetchPublicPanelInsight("d-1", "pan-9", "tok");
     expect(http.get).toHaveBeenCalledWith("/api/dashboards/d-1/panels/pan-9/insight", {
-      params: { token: "tok" },
+      headers: { "X-Share-Token": "tok" },
     });
     expect(data.lastAttempt).toBeNull();
     expect(data.render?.citations).toEqual([

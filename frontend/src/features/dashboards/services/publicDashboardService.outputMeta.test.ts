@@ -18,7 +18,7 @@ describe("fetchPublicOutputMeta", () => {
     });
     const meta = await fetchPublicOutputMeta("d1", "p1", "tok");
     expect(mockedHttpClient.get).toHaveBeenCalledWith("/api/dashboards/d1/panels/p1/output-meta", {
-      params: { token: "tok" },
+      headers: { "X-Share-Token": "tok" },
     });
     expect(meta).toEqual({
       kind: "table",
