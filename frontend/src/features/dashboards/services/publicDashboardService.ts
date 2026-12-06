@@ -1,5 +1,5 @@
 // HEL-590 CR1 -- HTTP wrapper for the public, optional-auth `GET /api/dashboards/:id/panels`
-// endpoint when read with a share-link `?token=`. Deliberately separate from
+// endpoint when read with a share-link token (sent in the `X-Share-Token` header). Deliberately separate from
 // `panelService.fetchPanels` (authenticated dashboards never carry a token) so this call site's
 // single-outcome-on-failure contract (see `PublicDashboardViewerPage.tsx`) isn't accidentally
 // shared with, or weakened by, the authenticated path's normal error handling.
@@ -9,6 +9,7 @@ import type { Panel } from "../../panels/types/panel";
 import type { DashboardLayout } from "../types/dashboard";
 import type { DatasetFieldType } from "../../sources/types/dataSource";
 import type { PagedResult } from "../../../types/models";
+import { shareTokenHeaders } from "./shareTokenHeaders";
 import { preloadChartPanel } from "../../panels/ui/renderers/chartPanelModule";
 import {
   isFilterActive,
@@ -34,7 +35,7 @@ export async function fetchPublicDashboardPanels(
 ): Promise<PublicDashboardPanels> {
   const response = await httpClient.get<PagedResult<Panel> & { layout?: DashboardLayout }>(
     `/api/dashboards/${dashboardId}/panels`,
-    { params: { token } },
+    shareTokenHeaders(token),
   );
   // A missing `layout` (an older server) degrades to empty breakpoints: every panel is then auto-placed.
   return {
@@ -58,7 +59,7 @@ export async function fetchPublicFormSchema(
 ): Promise<{ fields: PublicFormFieldDeclaration[] }> {
   const response = await httpClient.get<{ fields: PublicFormFieldDeclaration[] }>(
     `/api/dashboards/${dashboardId}/panels/${panelId}/form-schema`,
-    { params: { token } },
+    shareTokenHeaders(token),
   );
   return response.data;
 }
@@ -89,12 +90,11 @@ export async function fetchPublicPanelRows(
 ): Promise<PublicPanelRowsResult> {
   // HEL-1773: `token` is absent for a signed-in dashboard grantee, whom the route admits by their grant alone.
   const params: Record<string, string | number> = { offset, limit };
-  if (token !== undefined) params.token = token;
   if (sort) params.sort = `${sort.column}:${sort.direction}`;
   if (isFilterActive(filter)) params.filter = JSON.stringify(filter);
   const response = await httpClient.get<PublicPanelRowsResult>(
     `/api/dashboards/${dashboardId}/panels/${panelId}/rows`,
-    { params },
+    { params, ...shareTokenHeaders(token) },
   );
   return response.data;
 }
@@ -114,7 +114,7 @@ export async function fetchPublicOutputMeta(
     config: Record<string, unknown>;
     schema: OutputSchemaField[];
   }>(`/api/dashboards/${dashboardId}/panels/${panelId}/output-meta`, {
-    params: token === undefined ? undefined : { token },
+    ...shareTokenHeaders(token),
   });
   const { kind, config, schema } = response.data;
   // HEL-1760: start loading the chart code now; it overlaps the rows fetch instead of waiting for the chart to mount.
@@ -131,7 +131,7 @@ export async function fetchPublicFilterCapabilities(
 ): Promise<OutputFilterCapabilitiesResponse> {
   const response = await httpClient.get<OutputFilterCapabilitiesResponse>(
     `/api/dashboards/${dashboardId}/panels/${panelId}/filter-capabilities`,
-    { params: token === undefined ? undefined : { token } },
+    shareTokenHeaders(token),
   );
   return response.data;
 }
@@ -149,7 +149,8 @@ export async function fetchPublicDistinctValues(
     values: Array<{ value: string; count: number }>;
   }>(`/api/dashboards/${dashboardId}/panels/${panelId}/distinct-values`, {
     // HEL-1780: a signed-in grantee sends no token (the route admits them by their grant).
-    params: token === undefined ? { column } : { token, column },
+    params: { column },
+    ...shareTokenHeaders(token),
   });
   return response.data;
 }

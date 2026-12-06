@@ -1,0 +1,32 @@
+HEL-1861 mutation runs (each mutation applied to the implemented tree, spec run, mutation reverted).
+
+M1 revert redaction: TopLevelErrorHandlers logs `${req.method.value} ${req.uri}` again.
+   sbt testOnly ...CapabilityTokenNoLogSinkSpec
+   [info] - should reach a log event when the top-level exception handler runs on the real tree *** FAILED ***
+   [info]   a log event contains the capability cap-share-...: Some("Unhandled exception evaluating GET http://example.com/api/dashboards/<id>/panels?token=cap-share-...")
+   Restored: the same spec is green with LogSafeUri.render in place.
+
+M2 one sender back to params: provenanceService.fetchPublicProvenance sends `{ params: { token } }`.
+   jest shareTokenHeader.test.ts: Tests: 1 failed, 17 passed, 18 total (the provenance "sends the token in the share-token header" case).
+
+M3 swap precedence: ShareTokenDirective reads the query before the header.
+   sbt testOnly ...ShareTokenHeaderRoutesSpec
+   [info] - should let the header beat the query in both directions *** FAILED ***
+   [info]   404 was not equal to 200 (ShareTokenHeaderRoutesSpec.scala:71)
+   [info] Tests: succeeded 5, failed 1
+
+Exemption note (CapabilityTokenNoLogSinkSpec): with every logger forced to ALL, Slick's DEBUG statement tracing prints the
+bound OAuth `state` of the callback's own DELETE (`slick.jdbc.JdbcBackend.statement`). The production root level is INFO
+(logback.xml, LOG_LEVEL default INFO), so it is not emitted there. The guard exempts `slick.*` events for the `state`
+canary only; every other canary is scanned in every event, slick included.
+
+Cycle 2 (tightened guard: per-forced-request handler-line assertion, explicit OAuth callback line, slick exemption limited to events below INFO)
+M1 again (raw req.uri logged): CapabilityTokenNoLogSinkSpec FAILED: a log event contains the capability cap-share-...: "Unhandled exception evaluating GET http://example.com/api/dashboards/<id>/panels?token=cap-share-..."
+M4 OAuth path no longer reaches the handler's log line (handler skips logging for /api/auth*): CapabilityTokenNoLogSinkSpec FAILED:
+   handler lines for /api/auth/google/callback (need 1) in List(Unhandled exception evaluating GET /api/dashboards/<id>/panels?token=<redacted>, ...)
+Both mutations reverted; the spec is green on the real tree.
+
+Cycle 3 (exact path match of handler lines)
+M5 both forced `panels` requests made non-throwing (wrong share token in query and header): CapabilityTokenNoLogSinkSpec FAILED:
+   handler lines for /api/dashboards/<id>/panels (need 2) in List(Unhandled exception evaluating GET /api/dashboards/<id>/panels/<panel>/rows?token=<redacted>&li...
+   (the rows/history/insight lines no longer satisfy the panels path). Reverted; the spec is green.

@@ -1,0 +1,4 @@
+{
+  "_comment": "HEL-1861: the request header that carries a dashboard share token on the public dashboard routes. Read by the backend route specs and the frontend jest/e2e specs so client and server cannot drift on the wire.",
+  "headerName": "X-Share-Token"
+}

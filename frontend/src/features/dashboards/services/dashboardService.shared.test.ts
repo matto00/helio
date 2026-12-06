@@ -35,14 +35,15 @@ describe("per-panel reads without a share token", () => {
     });
   });
 
-  it("rows: no token param when the token is absent, the token when given", async () => {
+  it("rows: no token header when the token is absent, the header when given", async () => {
     await fetchPublicPanelRows("d1", "p1", undefined, 0, 50);
     expect(get).toHaveBeenLastCalledWith("/api/dashboards/d1/panels/p1/rows", {
       params: { offset: 0, limit: 50 },
     });
     await fetchPublicPanelRows("d1", "p1", "tok", 0, 50);
     expect(get).toHaveBeenLastCalledWith("/api/dashboards/d1/panels/p1/rows", {
-      params: { token: "tok", offset: 0, limit: 50 },
+      params: { offset: 0, limit: 50 },
+      headers: { "X-Share-Token": "tok" },
     });
   });
 

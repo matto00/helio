@@ -1,7 +1,8 @@
 import { httpClient } from "../../../services/httpClient";
+import { shareTokenHeaders } from "../../dashboards/services/shareTokenHeaders";
 
 /** HEL-1275 — client shapes of L3's `GET /api/outputs/:id/history` and the public
- *  `GET /api/dashboards/:dashboardId/panels/:panelId/history?token=`, folded into ONE shape: the
+ *  `GET /api/dashboards/:dashboardId/panels/:panelId/history` (share token in the `X-Share-Token` header), folded into ONE shape: the
  *  public variant structurally has no `outputId`/`runId`/`triggerSource`, so those are optional. */
 export interface HistoryResolvedPoint {
   capturedAt: string;
@@ -105,7 +106,7 @@ export async function fetchPublicOutputHistory(
 ): Promise<OutputHistory> {
   const response = await httpClient.get<OutputHistory>(
     `/api/dashboards/${dashboardId}/panels/${panelId}/history`,
-    { params: token === undefined ? undefined : { token } },
+    shareTokenHeaders(token),
   );
   return response.data;
 }

@@ -11,7 +11,9 @@ describe("publicDashboardService (HEL-1587)", () => {
       data: { items: [{ id: "p" }], total: 1, offset: 0, limit: 50, layout },
     });
     const result = await fetchPublicDashboardPanels("d1", "tok");
-    expect(get).toHaveBeenCalledWith("/api/dashboards/d1/panels", { params: { token: "tok" } });
+    expect(get).toHaveBeenCalledWith("/api/dashboards/d1/panels", {
+      headers: { "X-Share-Token": "tok" },
+    });
     expect(result.panels).toEqual([{ id: "p" }]);
     expect(result.layout).toEqual(layout);
   });
@@ -30,7 +32,7 @@ describe("publicDashboardService (HEL-1587)", () => {
     });
     const result = await fetchPublicFormSchema("d1", "p1", "tok");
     expect(get).toHaveBeenCalledWith("/api/dashboards/d1/panels/p1/form-schema", {
-      params: { token: "tok" },
+      headers: { "X-Share-Token": "tok" },
     });
     expect(result.fields).toEqual([{ name: "qty", type: "integer", required: true }]);
   });
