@@ -1,0 +1,18 @@
+HEL-1991 full backend suite in shards on the renamed tree. Each: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly <patterns>" (no redirects).
+sbt testOnly with package wildcards partitions every spec package; every shard ended "All tests passed", hel1468-guard failed=0 aborted=0 unreadable=0.
+
+shard                                                   suites  tests  failed  canceled  runtime
+com.helio.infrastructure.*                               149    1279    0       0        3m26s
+com.helio.domain.*                                       213    4324    0       2        1m47s
+com.helio.services.*                                     346    3124    0       6        7m56s
+com.helio.api.routes.pipelines.*                         108    1141    0       0        5m18s
+api.http/protocols + routes admin,agents,alerts,ask,     109    1135    0       0        2m58s
+  assistant,audit,auth,dashboards,firstrun,home,hooks,mcp,telemetry
+api.routes panels,patchsets,proposals,sources + routes   257    2517    0       0        10m01s
+  root specs + eval, spark, testkit, testsupport
+  (this one ran 602 s: over the 600 s Bash timeout, so the harness moved it to the background; it completed green by itself.
+   Split it further if rerun.)
+default-package DevEnvSpec, ScalaTestSummaryGuardSpec +    30     310    0       0        1m29s
+  com.helio.api root specs (ApiRoutes*, ApiToken*, Audit*, InlineSourceLeak..., NodePayloadWiring, OutputHistoryPayloadsAvailable, SourceConfigEditRoutes)
+total                                                   1212   13830   0
+Also: FlywayNonSuperuserMigrationSpec (inside infrastructure shard and run alone): passed.

@@ -1,0 +1,43 @@
+HEL-1991 RED evidence: unchanged tree (HEAD 3a4d75ab3), two V153 migrations on disk.
+Method: (a) cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.infrastructure.persistence.FlywayNonSuperuserMigrationSpec"
+        (b) fresh lane DB helio_hel1991 (createdb), DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1991?user=$USER
+            DB_USER=$USER exported in the same command as scripts/concertino/start-servers.sh <worktree> 7423 10330 HEL-1991
+
+origin/main migration tail (git ls-tree origin/main, after fetch):
+V150__dashboard_write_access_fn.sql
+V151__data_source_paging_warning.sql
+V152__login_attempts.sql
+V153__cap_api_token_expiry.sql
+V153__oauth_states_binding_and_pkce.sql
+
+(a) Spec output (excerpt, paths shortened):
+[info] - should apply cleanly with real RLS policies enforced on Flyway's own connection *** FAILED ***
+[info]   org.flywaydb.core.api.FlywayException: Found more than one migration with version 153
+[info] Offenders:
+[info] -> ...!/db/migration/V153__oauth_states_binding_and_pkce.sql (SQL)
+[info] -> ...!/db/migration/V153__cap_api_token_expiry.sql (SQL)
+[info] Total number of tests run: 1
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.infrastructure.persistence.FlywayNonSuperuserMigrationSpec
+
+(b) Lane-DB boot (start-servers.sh): "FAIL backend did not become healthy at http://localhost:10330/health within 300s"
+Backend log excerpt:
+09:37:47.855 INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/helio_hel1991?user=matt (PostgreSQL 18.6)
+FATAL: helio backend failed to start
+org.flywaydb.core.api.FlywayException: Found more than one migration with version 153
+Offenders:
+-> ...!/db/migration/V153__oauth_states_binding_and_pkce.sql
+-> ...!/db/migration/V153__cap_api_token_expiry.sql
+Lane DB afterwards: no tables (nothing migrated).
+
+Task 1.2a (read-only SELECT on shared helio DB, no writes):
+SELECT installed_rank, version, description, success FROM flyway_schema_history ORDER BY installed_rank DESC LIMIT 5
+ 142 | 146 | auto run debounce triggered by     | t
+ 141 | 145 | output insights                    | t
+ 140 | 144 | auto run debounce write generation | t
+ 139 | 141 | outputs kind insight               | t
+ 138 | 140 | assistant conversation model       | t
+SELECT version FROM flyway_schema_history WHERE version IN ('153','154') -> 0 rows.
+Conclusion: the shared dev DB has no V153/V154 row; no checksum/repair concern from the rename.
