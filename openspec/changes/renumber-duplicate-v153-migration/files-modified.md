@@ -1,0 +1,6 @@
+- `backend/src/main/resources/db/migration/V154__cap_api_token_expiry.sql` — git mv from V153__cap_api_token_expiry.sql (100% rename, same blob SHA 2ee60cf3), removes the duplicate Flyway version 153
+- `CLAUDE.md` — `/api/tokens` line: migration V153 -> V154
+- `openspec/changes/renumber-duplicate-v153-migration/evidence/red-duplicate-v153.txt` — red spec + lane boot + shared-DB read-only check
+- `openspec/changes/renumber-duplicate-v153-migration/evidence/green-v154.txt` — rename identity, green spec, lane boot rows, RLS probe with mutation
+- `openspec/changes/renumber-duplicate-v153-migration/evidence/backend-test-shards.txt` — full backend suite in shards
+- `openspec/changes/renumber-duplicate-v153-migration/tasks.md` — checkboxes ticked

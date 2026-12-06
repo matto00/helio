@@ -1,0 +1,37 @@
+HEL-1991 GREEN evidence (tree with V153__cap_api_token_expiry.sql git-mv'd to V154).
+
+1.3 Rename byte-identity
+  blob SHA before (HEAD:V153__cap_api_token_expiry.sql) = 2ee60cf3f9e68f8eec2237d5c47567a0a1419f7b
+  blob SHA after  (index:V154__cap_api_token_expiry.sql) = 2ee60cf3f9e68f8eec2237d5c47567a0a1419f7b
+  git diff --cached -M --summary: rename backend/src/main/resources/db/migration/{V153__cap_api_token_expiry.sql => V154__cap_api_token_expiry.sql} (100%)
+  git fetch origin main then ls-tree: V154 not present on origin/main (tail was V152, V153 x2).
+  git grep V153|cap_api_token_expiry outside archive and this change: only OAuthStateRepository.scala:60 ("issued before V153"), which names the OAuth migration (kept).
+
+2.1 Spec: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.infrastructure.persistence.FlywayNonSuperuserMigrationSpec"
+  [info] - should apply cleanly with real RLS policies enforced on Flyway's own connection
+  [info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+  [info] All tests passed.
+
+2.1 Lane boot: dropdb/createdb helio_hel1991; DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1991?user=$USER and DB_USER=$USER
+  exported in the same command as scripts/concertino/start-servers.sh <worktree> 7423 10330 HEL-1991:
+  READY backend=http://localhost:10330/health
+  READY frontend=http://localhost:7423
+  SELECT installed_rank, version, description, success FROM flyway_schema_history WHERE version::int >= 150 ORDER BY installed_rank
+   146 | 150 | dashboard write access fn     | t
+   147 | 151 | data source paging warning     | t
+   148 | 152 | login attempts                 | t
+   149 | 153 | oauth states binding and pkce  | t
+   150 | 154 | cap api token expiry           | t
+  total rows 150, max installed_rank 150, all success = t. Servers stopped with stop-servers.sh (STOPPED ports=7423,10330).
+
+2.2 RLS probe (HEL-1858 method): throwaway schema probe_hel1991 on the lane DB, api_tokens shape with V42's ENABLE+FORCE and owner
+  policy, owned by NOSUPERUSER NOBYPASSRLS NOLOGIN role probe_owner_hel1991 (SET ROLE to it: rolsuper f, rolbypassrls f).
+  Seeded: no-expiry (NULL), far (+1000d), near (+30d), plus400 (+400d). Schema and role dropped afterwards.
+  Script: .concertino/scratch/HEL-1991/rls_probe.sql (main checkout scratch)
+  RED mutation (the UPDATE without the NO FORCE bracket):
+    ERROR:  unrecognized configuration parameter "app.current_user_id"
+    far 1000d, near 30d, no-expiry still NULL, plus400 400d  => nothing capped
+  GREEN (the real committed V154 file run via \i as the same role):
+    UPDATE 3
+    far 365d, near 30d (untouched), no-expiry 365d, plus400 365d
+    relforcerowsecurity = t (FORCE restored)
