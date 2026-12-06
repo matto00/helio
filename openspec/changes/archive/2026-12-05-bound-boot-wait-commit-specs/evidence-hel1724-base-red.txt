@@ -1,0 +1,14 @@
+HEL-1988 evidence: hel1724-panel-stack-ready.spec.ts (one test), BASE (no fix).
+DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19, --retries=0.
+
+Weakness (read): `page.goto(..., { waitUntil: "commit" })` at line 63, then in the Promise.all skeleton branch
+`expect(panelsSkeleton.locator(".mobile-panel-stack__item").first()).toBeAttached()` (line 74) and `toHaveCSS("transition-duration", "3s")`
+(line 75), both with the default 5 s expect window; only waitForPanelStack (line 70) has 15 s. The skeleton is React-rendered, so app boot
+is inside that 5 s.
+
+Named condition: condition (i) = two `taskset -c 0,1 nice -n 19 timeout S sh -c 'while :; do :; done'` busy loops, spec pinned
+`taskset -c 0,1`, --workers=2, --repeat-each=30 (same count as the hel1562 probe).
+  result: 26 passed, 4 FAILED, each:
+    Error: expect(locator).toBeAttached() failed
+    Expected: attached   Received: <element(s) not found>   Timeout: 5000ms
+    at e2e/hel1724-panel-stack-ready.spec.ts:74

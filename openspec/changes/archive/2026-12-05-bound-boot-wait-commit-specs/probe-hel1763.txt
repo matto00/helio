@@ -1,0 +1,41 @@
+HEL-1988 probe: e2e/hel1763-output-editor-preview-scroll.spec.ts:158 (base 8fa37ce76, no fix code)
+Env for every run: DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19.
+
+== 1. CI evidence (run 47578386499, e2e leg 5, attempt 1; artifacts playwright-report-shard-5 15958540239 (trace survived),
+   playwright-json-shard-5 15958340741, e2e-runner-shard-5 15957669575) ==
+Failure: line 73 expect(canvas).toBeVisible(), "element(s) not found", 5000 ms. The slow stage is NOT app boot: the spec uses a plain
+goto (load), the spine rows were visible and the Output sheet was open.
+Trace timeline (ms from trace start):
+  7284  goto /pipelines/<id> (load)           9379  data-theme attr ok         9424 spine row visible wait; /api/* responses 9.6-9.7 s
+  10540 click "Open hel1763 chart output"     10643 capabilities/panels/rows(limit=1) responses
+  10664 Name visible (10716)                  10717 "Checking column types" count 0 (10760)
+  10761 expect(canvas).toBeVisible() starts (5000 ms window ends at ~15766)
+  10933 chart lazy chunks load: ChartPanel.tsx, echarts-for-react, echarts_core/charts/components/renderers, ... (10.93-11.09 s)
+  10936 GET /api/outputs/<id>/history 200     11031 POST /api/pipelines/<id>/preview?outputId= 200 (8 rows)
+  11597 console: [ECharts] Specified `grid.containLabel` ...  => ECharts was initialised, i.e. the canvas existed ~0.8 s into the window
+  16165 expect ends: failed
+The trace's last DOM snapshot (taken when the expect ended) contains
+  .output-preview-pane__chart > ... > <canvas style="width: 644px; height: 240px">   (so the product DID render the canvas)
+Runner load samples (e2e-runner-shard-5 load.ndjson, 1 s cadence, 4 vCPU, 16 GB): the sampler itself shows two 4 s holes around this
+test: no sample between +5.1 s and +9.1 s (the login POST took 3251 ms in that hole) and none between +12.1 s and +16.1 s (the
+failing window): the sample at +12.1 s has iowait 36 %, the next at +16.1 s has iowait 98 %, user 0.4 %. I.e. the whole runner VM
+stalled on I/O for ~4 s inside the 5 s window, after the canvas had been created.
+Root cause (CI): a ~4 s runner stall (I/O wait) inside the canvas assertion's 5 s window. The normal chain after the click
+(rows/panels/capabilities -> POST preview -> lazy chart chunks -> ECharts init) takes ~0.5-1.2 s, leaving < 4 s of headroom; Playwright's
+poll could not observe the canvas that existed. Not the HEL-1850 cause (no boot involved) and not a product defect (canvas present).
+
+== 2. Local reproduction, base spec unchanged ==
+a) condition (i) (two taskset -c 0,1 nice -n 19 busy loops + pinned --workers=2), whole spec file x5: 25/25 tests passed.
+b) condition (i), `-g desktop --repeat-each=20`: 20/20 passed. (Plain CPU contention does not move this window: chain ~1 s.)
+c) probe spec (temporary; same openEditor sequence plus timeline), time from "Name visible" to "canvas visible":
+     unloaded                      0.5 - 0.9 s     (3 runs)
+     CPU throttle 4x (CDP)         0.4 s           (3 runs)
+     CPU throttle 8x               3.0 - 3.5 s     (3 runs, canvas at 3.95-4.7 s after click)
+     CPU throttle 12x              4.2 - 4.3 s     (3 runs: one at 5.0 s after click)
+     CPU throttle 16x              4.1 s, 0.5 s, 5.1 s   (3 runs; the 5.1 s run is past the 5000 ms window)
+     renderer main thread blocked 2500 ms right after the sheet opens: canvas 2.9-3.5 s after the block started (pass)
+     renderer main thread blocked 4000 ms:   canvas 4.9-5.0 s after the block started (3 runs, passing by < 0.2 s)
+   The block reproduces the CI shape exactly: responses are received by the browser process but the page cannot run the poll; the
+   chain's requests all complete only AFTER the block ends (panels/rows/capabilities at +4.0 s, POST preview at +4.1 s).
+d) The unloaded chain is ~0.8 s, so the margin is ~4.2 s: a stall or slowdown beyond that fails the 5 s window; the 16x throttle
+   straddles the limit and is the named contention condition used for the base-red / fix-green pair (see evidence-hel1763-*.txt).

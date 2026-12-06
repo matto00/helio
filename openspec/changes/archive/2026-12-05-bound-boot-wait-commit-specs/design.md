@@ -1,0 +1,42 @@
+## Context
+
+See proposal.md (Why). HEL-1850 (c1856b5ec, archive `openspec/changes/archive/2026-12-05-fix-home-shelf-e2e-flake/`) established the mechanism and the evidence bar: base red under condition (i) "CPU contention" (two `taskset -c 0,1 nice -n 19` busy loops plus the spec at `--workers=2` confined to CPUs 0-1), with a read-only boot-timeline recorder (`e2e/support/homeBootTimeline.ts`) naming which stage was late, then the fix green under the same condition. Its fix pattern: `gotoHomeAndAwaitDashboards` in `e2e/support/homeLoadProbe.ts` registers `page.waitForResponse` for the app's precondition request BEFORE `goto(..., { waitUntil: "commit" })`, bounds it at 30 s with a message naming the late request, and leaves the asserted check on its own default 5 s window. In `hel1633-panel-grid-ready.spec.ts` the wait had to be placed so the spec still catches its mutant (the helper must not start late).
+
+Files using `waitUntil: "commit"` on base 8fa37ce76 (8): `hel1562-landing-page`, `hel1633-panel-grid-ready` (already fixed), `hel1634-logout-user-switch`, `hel1678-home-large-font`, `hel1724-panel-stack-ready` specs; `support/hel1665-home-phone-stability.ts`, `support/homeBootTimeline.ts`, `support/homeLoadProbe.ts` (the last two are the HEL-1850 pattern itself).
+
+Two named main flakes, with CI artifacts still available (read-only `gh api`):
+- `hel1763-output-editor-preview-scroll:158`, run 47578386499 (bbd25d47c), e2e leg 5 attempt 1, line 73 `expect(canvas).toBeVisible()` not found at 5000 ms. Artifacts: `playwright-report-shard-5` (id 15958540239, expires 2026-12-12; download FIRST, may hold a trace), `playwright-json-shard-5` (two ids: 15958340741 and 15957979367, one per attempt), `e2e-runner-shard-5`. `openEditor` uses plain `page.goto` (load), then waits for the theme attribute, spine rows, `document.fonts.ready`, opens the Output sheet, waits for `Name` and for "Checking column types" to vanish; the canvas check is the first assertion after the chart preview starts. Candidate slow stages: Output rows/preview request, chart library chunk load (a lazy chunk under Vite dev), or the chart render itself; or a product state where the preview pane never renders a chart.
+- `hel1631-draft-mode-server-step-and-navigation:48`, run 47593711850 (8fa37ce76), e2e leg 7 attempt 1, line 79 `requests.filter(r => !r.includes("/draft-preview"))` held one `GET /api/pipelines/:id/steps/:stepId/preview`. Artifacts: `playwright-report-shard-7` (id 15963858682, expires 2026-12-13), `playwright-json-shard-7`, `e2e-runner-shard-7`. Recording starts only after `Destination field` is visible, so a saved-step preview the step panel issues on open but late (under load) would land inside the window. Whether that is a test race (precondition request not awaited before recording) or a product race (draft mode issuing a saved-step preview it should not) is unknown.
+
+## Goals / Non-Goals
+
+**Goals:**
+- AC1: a committed audit listing every in-scope spec (all `waitUntil: "commit"` users above plus the two named flakes) with: navigation form, first assertion after navigation and its timeout, whether the weakness applies, and the red/green result.
+- AC2: per changed spec, base red and fix green under the same named condition, committed as `.txt`.
+- AC3: `hel1763:158` root cause with evidence (CI trace/timings + local reproduction), whether or not it matches HEL-1850.
+- The hel1631 stray request explained with evidence and either fixed here (test race; or small product race with a red-first unit test) or reported.
+
+**Non-Goals:**
+- Raising the global expect timeout or Playwright config timeouts.
+- Rebalancing CI shards; touching other C11 flakes.
+- Changing a spec that cannot be shown red (it is listed, not changed).
+- Filing tickets (the driver decides on any reported product bug).
+
+## Decisions
+
+1. **Probe before fix (binding, per spec).** No spec is changed until its base is shown red under a named condition with a recorder naming the late stage. Conditions to try, in order, recording runs/failures of each: (i) HEL-1850's condition (i) verbatim; (ii) (i) plus the 4x CDP CPU throttle where the suspected slow stage is in the renderer (chart render); (iii) CI-order replay of the failing shard's neighbouring tests where the CI json shows overlap. Every loop is sequential, Playwright `--workers=2` max, all under `nice -n 19`, busy loops killed by exact PID.
+   - **Alternative rejected:** patch every `commit` spec with the pattern on reasoning alone. Rejected by the ticket AC (red per changed spec) and the driver brief.
+2. **hel1763 first.** Download and read the shard-5 report/trace before any local run. Instrument with a read-only recorder (a hel1763-specific timeline: goto, spine rows visible, sheet open, `/api/outputs/:id/rows` or the preview's own request issue/response, chart chunk script load, canvas attach) so a red run names the stage. Fix at the confirmed stage: if it is a precondition request or a lazy chunk, a bounded (30 s), messaged wait on that signal registered before the action that triggers it; the canvas assertion keeps its own window. If it is a product defect (chart never renders), a red-first unit test and a product fix (small) or a report.
+3. **hel1631.** Read the shard-7 trace for when the stray `GET .../steps/:stepId/preview` was issued relative to the Step 4 click and the `Destination field` visibility. Then read the product code that issues that request (`frontend/src/features/pipelines/**`) to decide whether draft mode should ever issue it. Test race: wait for that saved-step preview response (bounded, messaged, registered before the click) before starting the recording, keeping every "no request" claim intact for the window that matters. Product race: a red-first, mutation-failable jest test; fix here only if small, else report with evidence.
+4. **Audit scope for the `commit` specs.** For each of the five spec files and `support/hel1665-home-phone-stability.ts`: read the first assertion after each `waitUntil: "commit"` navigation. If it already waits on a bounded precondition (as `loadHome`'s 30 s runs-card poll does) or asserts something not dependent on app boot (e.g. the static landing HTML), the audit records "no weakness" with the line. Where the weakness applies, run the spec file under condition (i): red → apply the pattern; not red after the attempted conditions → listed as "weakness by reading, not shown red, unchanged".
+5. **Shared helper.** If two or more specs need the same wait, generalise `homeLoadProbe.ts`'s wait into one small `e2e/support/` helper (e.g. `gotoAndAwaitResponse(page, url, predicate, label)`) rather than copying it; `homeLoadProbe.ts` and `hel1633` keep behaving identically (their spec files pass once after the refactor). No file created or grown past ~400 lines.
+6. **Keep each spec's guarantee.** For any spec whose purpose is a timing/readiness guarantee (e.g. `hel1724-panel-stack-ready`, like `hel1633`), the wait must not move the point the spec measures from; show the spec's mutant (or the spec's own documented failure mode) still fails after the fix, recorded as `.txt`.
+7. **Evidence locations.** Scratch/tool output under the main checkout's `.concertino/scratch/HEL-1988/`; reviewer-checkable evidence as committed `.txt` in this change dir (`audit.txt`, `evidence-<spec>-base-red.txt`, `evidence-<spec>-fix-green.txt`, `probe-hel1763.txt`, `probe-hel1631.txt`); anything a follow-up references in `.concertino/runs/HEL-1988/evidence/`.
+
+## Risks / Trade-offs
+
+- [A CI-only mechanism does not reproduce locally] → if hel1763 or hel1631 cannot be made red, do not ship a cause-specific fix: raise an ESCALATION with options `instrument-only` (ship the read-only recorder so the next CI failure names its stage), `ci-evidence-fix` (fix on the CI trace evidence alone, if the trace names the stage unambiguously), `halt`.
+- [A wait masks a real product delay] → bounded at 30 s with a message naming the late signal, so a genuine regression still fails loudly.
+- [A product race in hel1631 grows beyond small] → reported, not fixed here; the e2e spec is not loosened to hide it (no filter that drops the stray request).
+- [Throttled loops are slow] → chunk under the 600 s Bash timeout, sequential only.
+- [Lane DB] → the lane-private DB `helio_hel1988` is exported in the same command as start-servers.sh and every Playwright/cleanup run; `e2e/support/db.cjs` otherwise falls back to the shared dev DB.

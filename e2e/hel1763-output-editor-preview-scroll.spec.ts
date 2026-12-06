@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
+import { maybeThrottleCpu } from "./support/cpuThrottle";
 import { evidencePath } from "./support/evidencePath";
 import { spineRows } from "./support/pipelineSpine";
 import { settleTransitions } from "./support/settleTransitions";
@@ -65,12 +66,19 @@ async function openEditor(page: Page, pipelineId: string, theme: Theme): Promise
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
   await expect(spineRows(page).first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
+  // HEL-1988: opt-in (`HEL1651_CPU_THROTTLE=16`) slows only the sheet's open-to-canvas chain; unset opens no CDP session.
+  await maybeThrottleCpu(page);
   await page.getByRole("button", { name: `Open ${OUTPUT_NAME} output` }).click();
   const s = outputSheet(page);
   await expect(s.getByLabel("Name")).toBeVisible();
   await expect(s.getByText("Checking column types")).toHaveCount(0);
   const canvas = s.locator(".output-preview-pane__chart canvas").first();
-  await expect(canvas).toBeVisible();
+  // HEL-1988: readiness gate, not the measured guarantee (the geometry below is). Its chain (rows, preview POST, lazy chart
+  // chunks, ECharts init) takes ~1 s, but a 4 s runner stall landed inside the old 5 s window on CI after the canvas existed.
+  await expect(
+    canvas,
+    "the chart canvas was not attached within 30 s of opening the Output sheet (preview POST -> chart chunks -> ECharts)",
+  ).toBeVisible({ timeout: 30_000 });
   await expect
     .poll(async () => (await canvas.boundingBox())?.height ?? 0, { message: "canvas has a size" })
     .toBeGreaterThan(20);

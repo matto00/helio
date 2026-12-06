@@ -1,0 +1,14 @@
+HEL-1988 evidence: hel1724-panel-stack-ready.spec.ts, WITH the fix: `page.waitForRequest` for the app's own
+GET /api/dashboards/<id>/panels, registered BEFORE the `commit` goto, bounded 30 s with a named message, awaited only inside the skeleton
+branch of the Promise.all (before line 74's toBeAttached). waitForPanelStack is not moved: it still starts straight after commit, as the
+spec's own comment requires. The skeleton assertions keep their default 5 s windows (now counted from the request, i.e. after boot).
+DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19, --retries=0.
+
+Same condition as base: condition (i), --workers=2, --repeat-each=30:  30 passed, 0 failed   (base: 4 failed of 30).
+
+Guarantee kept (the spec's two documented failure modes, fix in place, unloaded, --repeat-each=3, support/panelGridReady.ts mutated
+then restored with git checkout):
+  - helper without its "skeleton unmounted" step: 3/3 FAIL  ("no skeleton stub is left among the stack items")
+  - helper without its "live items" step:         3/3 FAIL  ("the loading skeleton has unmounted")
+
+Full spec file, 10 sequential unloaded runs (--workers=2): 10 x "1 passed".

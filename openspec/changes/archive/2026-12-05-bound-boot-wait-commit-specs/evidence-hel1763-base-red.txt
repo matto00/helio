@@ -1,0 +1,12 @@
+HEL-1988 evidence: hel1763-output-editor-preview-scroll.spec.ts:158 (desktop test), BASE canvas gate (default 5 s), with only the
+opt-in harness hook `await maybeThrottleCpu(page)` before the Output click (unset = no CDP session, identical to base).
+DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19, `-g desktop --workers=1 --retries=0 --repeat-each=10`.
+
+Named condition: renderer CPU throttle during the open-to-canvas chain, HEL1651_CPU_THROTTLE=16 (CDP Emulation.setCPUThrottlingRate 16,
+applied immediately before the click). Reproduces the CI chain: canvas lands ~0.5-1 s after Name visible normally, 4-5+ s at 12-16x.
+  result: 7 passed, 3 FAILED. Each failure: expect(locator).toBeVisible() failed, Locator: getByRole('dialog', ...)
+          .locator('.output-preview-pane__chart canvas').first(), Received: <element(s) not found>, Timeout: 5000ms
+          (the same message as CI run 47578386499 attempt 1).
+Not red under: condition (i) CPU contention (25/25 whole-file tests, 20/20 desktop), CPU throttle <= 12x (see probe-hel1763.txt).
+Root cause on CI = a ~4 s runner I/O stall inside the window (probe-hel1763.txt section 1); the 16x throttle is the local stand-in
+that makes the same chain exceed 5 s. This is a simulation of the CI mechanism, not a natural reproduction.

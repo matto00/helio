@@ -1,0 +1,42 @@
+HEL-1988 probe: e2e/hel1631-draft-mode-server-step-and-navigation.spec.ts:48 (base 8fa37ce76, no fix code)
+Env for every run: DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19.
+
+== 1. CI evidence (run 47593711850, e2e leg 7, attempt 1; artifacts playwright-report-shard-7 15963858682, playwright-json-shard-7 15964257126) ==
+Failure: spec line 79, expect(requests.filter(r => !r.includes("/draft-preview"))).toEqual([]) received exactly one
+  "GET /api/pipelines/<id>/steps/<stepId>/preview".
+Trace timeline (ms from trace start; the spec's own steps):
+  4551  GET .../steps/<step1>/preview 200      (page open: the selected step's saved preview, awaited by openPipeline)
+  5182  click getByRole("button", { name: /^Step 4:/ })
+  5289  expect(Destination field).toBeVisible() starts
+  5348  GET .../steps/26fdd02a-.../preview 200  <- the stray: the saved-step preview of Step 4 itself (the clicked step)
+  5348  expect(Destination field).toBeVisible() ends  (visible), recordApi(page) is registered here
+  5349  first fill "out0"
+=> the request was issued in the same millisecond window in which the recorder was registered: 166 ms after the click.
+
+== 2. Product code (what issues the request) ==
+frontend/src/features/pipelines/hooks/useStepPreviewFetch.ts: on activation of a step preview (`wanted`, not `paused`), with no
+fingerprint fetched yet (`lastFetchedFingerprint.current === null`), the effect calls runFetch() immediately -> `await beforeFetch()`
+(tracker.whenIdle) -> fetchStepPreview => GET /api/pipelines/:id/steps/:stepId/preview. It is `paused` only once a draft is ACTIVE
+(StepPreviewTable: paused: draftActive). Selecting a step never has a draft yet, so the first selection of a step issues exactly one
+saved-step preview, by design, after the click commits. The spec's recorder starts at "Destination field visible", which can precede
+that passive effect + beforeFetch; the draft only becomes active at the first fill.
+Verdict: TEST RACE, not a product race (draft mode issues no saved-step preview while a draft is active; the request is the normal
+selection preview, issued before any edit). Not deterministic in ORDER relative to the recorder, deterministic in EXISTENCE: the CI
+attempt-2 pass counted 2 saved-step previews for this test (step 1 on open, step 4 on click).
+
+== 3. Local reproduction, base spec unchanged ==
+a) condition (i) (two taskset -c 0,1 nice -n 19 busy loops + spec pinned to CPUs 0-1, --workers=2), `-g "server-only"`, 10 sequential
+   single runs: 10 passed, 0 failed (the race did not fire).
+b) unloaded, `--workers=1 --repeat-each=12`: 11 passed, 1 FAILED at line 79 with
+   Received: ["GET /api/pipelines/7ffe9cc5-.../steps/19b2590c-.../preview"].
+c) condition (i), `--workers=2 --repeat-each=20`, `-g "server-only"`: 17 passed, 3 FAILED, each at line 79 (Expected - 1 / Received + 3: the one
+   stray saved-step preview).   => NAMED RED CONDITION: "(i) + --repeat-each=20".
+d) probe spec (temporary, same sequence plus a timeline), unloaded, 4 repeats: 2 of 4 had the stray; timeline of a failing repeat:
+     click 1ms, clicked 35ms, destination visible 60ms, recording started 60ms, REQ GET .../steps/<step4>/preview 62ms
+   and of a passing repeat:
+     click 1ms, clicked 30ms, REQ GET .../steps/<step4>/preview 51ms, destination visible 145ms, recording started 145ms
+   With a 4x CPU throttle: 2 of 4 failed (request at 205 ms / 183 ms vs recording at 200 ms / 179 ms); 8x: 0 of 4 failed (request
+   at ~390 ms, before "visible" at ~430 ms). The stray is always the Step 4 saved-step preview (step id printed in each probe line).
+
+Conclusion: test race. Fix = wait for the Step 4 saved-step preview response (registered before the click, 30 s bound, named
+message) before the recorder starts. The request is issued on every first selection of a step (useStepPreviewFetch activation).

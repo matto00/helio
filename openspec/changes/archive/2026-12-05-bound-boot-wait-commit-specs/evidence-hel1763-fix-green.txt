@@ -1,0 +1,17 @@
+HEL-1988 evidence: hel1763-output-editor-preview-scroll.spec.ts:158, WITH the fix: the canvas readiness gate in openEditor is a
+30 s bounded, messaged toBeVisible (the geometry polls/asserts that follow keep their default 5 s windows).
+DEV_PORT=7420 BACKEND_PORT=10327, lane DB helio_hel1988, nice -n 19.
+
+Same condition as base (HEL1651_CPU_THROTTLE=16, -g desktop --workers=1 --retries=0 --repeat-each=10):  10 passed, 0 failed
+   (base: 3 failed of 10).
+
+Guarantee kept (mutation, fix in place, unthrottled): OutputPreviewPane's chart branch returns an empty `.output-preview-pane__chart`
+div (no ChartRenderer): the spec FAILS after the 30 s bound with
+   "the chart canvas was not attached within 30 s of opening the Output sheet (preview POST -> chart chunks -> ECharts)",
+   Received: <element(s) not found>, Timeout: 30000ms.  Reverted afterwards (git checkout).
+
+Full spec file (5 tests), 10 sequential unloaded runs (--workers=2): 10 x "5 passed".
+
+Note: unlike the HEL-1850 pattern (bounded wait on a request, asserted check keeps 5 s) the chain's slow stage here follows the
+last request (the POST preview was answered ~0.5 s before the CI stall began), so a request wait could not have absorbed it; the
+canvas gate itself is the readiness precondition and is bounded instead.

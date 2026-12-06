@@ -52,9 +52,23 @@ test.describe("HEL-1631 draft mode (live)", () => {
     const creds = await registerAndLogin(page, request, { ...AUTH, label: "server" });
     const { pipelineId, stepIds } = await seed(page, creds.email, { serverStep: true });
     await openPipeline(page, pipelineId);
+    // HEL-1988: selecting a step issues that step's own saved-step preview (`useStepPreviewFetch` activation, before any draft
+    // exists). It lands a few ms either side of "Destination field visible", so wait for it, registered BEFORE the click, so
+    // the recording below starts after it and holds only what the edits cause.
+    const selectionPreview = page.waitForResponse(
+      (r) =>
+        r.request().method() === "GET" &&
+        new URL(r.url()).pathname === `/api/pipelines/${pipelineId}/steps/${stepIds[3]}/preview`,
+      { timeout: 30_000 },
+    );
     await page.getByRole("button", { name: /^Step 4:/ }).click();
     const destination = page.getByRole("textbox", { name: "Destination field" });
     await expect(destination).toBeVisible();
+    await selectionPreview.catch((error: unknown) => {
+      throw new Error(
+        `Step 4's saved-step preview (the selection request) never came back within 30 s: ${String(error)}`,
+      );
+    });
 
     const recording = recordApi(page);
     const started = Date.now();
