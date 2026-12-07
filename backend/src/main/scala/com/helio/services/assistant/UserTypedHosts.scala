@@ -18,9 +18,10 @@ object UserTypedHosts {
   private val BarePorts     = Seq(80, 443, 5432, 3306)
   private val TrailingPunct = """[.:!?]+$""".r
 
-  def from(history: Seq[ClaudeToolMessage], message: String): Set[HostKey] = {
-    UserOwnText.texts(history, message).flatMap(keysOf).toSet
-  }
+  def from(history: Seq[ClaudeToolMessage], message: String): Set[HostKey] = fromTexts(UserOwnText.texts(history, message))
+
+  /** HEL-2007: extraction from already-selected user texts (refinement keeps its own turns, not a tool-message history). */
+  def fromTexts(texts: Seq[String]): Set[HostKey] = texts.flatMap(keysOf).toSet
 
   private def keysOf(text: String): Seq[HostKey] = {
     val fromUrls = UrlPattern.findAllMatchIn(text).flatMap(m => urlKeys(m.group(1).toLowerCase, m.group(2))).toSeq

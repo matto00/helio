@@ -68,6 +68,10 @@ trait RefinementServiceSupport extends BeforeAndAfterAll { this: AnyWordSpec wit
   protected var patchSetPreviewService: PatchSetPreviewService = _
   protected var refinementGrounding: RefinementGrounding       = _
   protected var conversationRepo: AuthoringConversationRepository = _
+  // HEL-2007: kept so a spec can build its own PatchSetPreviewService over a real SourceService.
+  protected var dbCtx: DbContext                          = _
+  protected var accessCheckerFixture: AccessChecker       = _
+  protected var outputRepoFixture: OutputRepository       = _
 
   protected def await[T](f: Future[T]): T = Await.result(f, 10.seconds)
 
@@ -82,6 +86,7 @@ trait RefinementServiceSupport extends BeforeAndAfterAll { this: AnyWordSpec wit
 
     db = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
     val ctx = new DbContext(db, db)
+    dbCtx = ctx
 
     dashboardRepo    = new DashboardRepository(ctx)
     panelRepo         = new PanelRepository(ctx)
@@ -97,12 +102,14 @@ trait RefinementServiceSupport extends BeforeAndAfterAll { this: AnyWordSpec wit
     )
     val permissionRepo = new ResourcePermissionRepository(ctx)
     val accessChecker: AccessChecker = new AccessCheckerImpl(permissionRepo, registry)
+    accessCheckerFixture = accessChecker
     val tmpDir = newTempDir("helio-refinement-spec")
     val fs     = new LocalFileSystem(tmpDir)
 
     // HEL-904 task 3.12/4.1: WorkspaceContextService takes OutputRepository now (dataTypeService
     // no longer exists).
     val outputRepo     = new OutputRepository(ctx)
+    outputRepoFixture  = outputRepo
     dashboardService   = new DashboardService(dashboardRepo, accessChecker, outputRepo = outputRepo)
     panelService        = new PanelService(panelRepo, accessChecker, dashboardRepo, outputRepo = outputRepo)
     dataSourceService   = new DataSourceService(dataSourceRepo, fs)

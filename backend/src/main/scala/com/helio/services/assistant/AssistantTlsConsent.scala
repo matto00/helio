@@ -12,7 +12,7 @@ import spray.json._
  *  mention, a bare "yes", a question, a sentence with a negation anywhere in it, or the word `insecure` used descriptively.
  *  False negatives are acceptable (fail closed); the assistant asks the user to reply with the word `insecure`, which is the
  *  one form that never depends on the looser phrases. One request covers the rest of the conversation. */
-private[assistant] object AssistantTlsConsent {
+private[services] object AssistantTlsConsent {
 
   /** What `insecure` means; the same fact the SQL source UI warning states. */
   private val Meaning =
@@ -34,7 +34,10 @@ private[assistant] object AssistantTlsConsent {
 
   /** Has the user, in their own messages of this conversation, asked for TLS verification to be turned off? */
   def askedForInsecure(history: Seq[ClaudeToolMessage], message: String): Boolean =
-    UserOwnText.texts(history, message).exists(asks)
+    askedForInsecureIn(UserOwnText.texts(history, message))
+
+  /** HEL-2007: the same consent decision over already-selected user texts (the refinement conversation's own turns). */
+  def askedForInsecureIn(texts: Seq[String]): Boolean = texts.exists(asks)
 
   /** `Right` for an absent, null or exactly `"verify"` `tlsMode`, and for anything with consent; otherwise the refusal.
    *  Anything else without consent (`"INSECURE"`, `false`, a number) is a downgrade: the gate never relies on the service's
