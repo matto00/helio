@@ -1,0 +1,20 @@
+Excerpt of sbt output (hand-curated), not a raw log; the evaluator reproduced M2 and M3 from the raw JUnit report.
+M1: pipeline half dropped from OutputStanding.Predicate (shared by liveOutputIds and pipelineFedDashboardIds).
+File: backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputStandingOps.scala (never committed, restored)
+
+Removed lines (replaced by a lone "  )" closing the outer paren):
+      |  AND (o.owner_id = pl.owner_id
+      |    OR EXISTS (SELECT 1 FROM resource_permissions rp
+      |               WHERE rp.resource_type = 'pipeline' AND rp.resource_id = pl.id
+      |                 AND rp.grantee_id = o.owner_id AND rp.role = 'editor')))
+
+Statements affected: the pipelineFedDashboardIds statement (list flag) and the liveOutputIds statement (panel list outputAccess).
+
+Result of full DashboardPipelineFedFlagSpec (11 tests; 9 passed, 2 failed):
+[info] - should be false when the creator holds the dashboard editor grant but no grant on the Output's pipeline *** FAILED ***
+[info]   Map("Creator standing" -> Some(true)) was not equal to Map("Creator standing" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:166)
+[info] - should be false when the creator holds only a viewer grant on the Output's pipeline *** FAILED ***
+[info]   Map("Creator standing" -> Some(true)) was not equal to Map("Creator standing" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:173)
+[info] - should be true when the creator holds an editor grant on the Output's pipeline   (green, positive control)
+All 8 pre-existing cases (including the removed-Output cases) stayed green under M1.
+(The flag assertion fails first in each case, so the following panelOutputAccess assertion is not reached in this run.)

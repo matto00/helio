@@ -31,6 +31,29 @@ class DashboardPipelineFedFlagSpec extends TwoUserRlsApiFixture with OutputHisto
              VALUES ($resourceType, $resourceId, $grantee::uuid, $role, now())"""
     ))
 
+  /** HEL-2014: an Output created by `creator` on someone else's `pipelineId` (the shared fixture always makes the
+   *  creator the pipeline owner). Root id equals the pipeline id, as in `seedPipelineWithOutput`. */
+  private def seedOutputOnPipeline(pipelineId: String, creator: String): String = {
+    val oid = UUID.randomUUID().toString
+    await(privilegedDb.run(
+      sqlu"""INSERT INTO outputs (id, pipeline_id, node_step_id, owner_id, name, kind, config, root_id)
+             VALUES ($oid, $pipelineId, NULL, $creator::uuid, 'creator out', 'metric', '{}'::jsonb, $pipelineId)"""
+    ))
+    oid
+  }
+
+  /** A dashboard owned by A whose only output panel is bound to B's Output on A's pipeline; B holds the dashboard `editor`
+   *  grant, so only the pipeline half of the standing predicate can remove the panel. Returns (dashboard id, pipeline id): the pipeline id lets a case add a grant on it. */
+  private def dashboardWithCreatorOutputOnForeignPipeline(): (String, String) = {
+    reset()
+    val (pipelineId, _) = seedPipelineWithOutput(userA)
+    val creatorOutput   = seedOutputOnPipeline(pipelineId, userB)
+    val dash            = seedDashboard(userA, "Creator standing")
+    seedPanel(dash, userA, "output", Some(creatorOutput))
+    grant("dashboard", dash, userB, "editor")
+    (dash, pipelineId)
+  }
+
   private def panelOutputAccess(user: String, dashboardId: String): Vector[Option[String]] =
     req(HttpMethods.GET, s"/api/dashboards/$dashboardId/panels", user) ~> routes ~> check {
       status shouldBe StatusCodes.OK
@@ -134,6 +157,30 @@ class DashboardPipelineFedFlagSpec extends TwoUserRlsApiFixture with OutputHisto
       grant("dashboard", dash, userB, "editor")
       listFlags(userC, "?include=shared") shouldBe Map("Live shared" -> Some(JsTrue))
       listFlags(userB, "?include=shared") shouldBe Map("Live shared" -> Some(JsTrue))
+    }
+
+    // HEL-2014: the pipeline half of the standing predicate. Listed as owner A (A's own list), so the dashboard half
+    // passes for B's Output (B is a dashboard editor) and only B's missing pipeline editor standing can remove it.
+    "be false when the creator holds the dashboard editor grant but no grant on the Output's pipeline" in {
+      val (dash, _) = dashboardWithCreatorOutputOnForeignPipeline()
+      listFlags(userA) shouldBe Map("Creator standing" -> Some(JsFalse))
+      panelOutputAccess(userA, dash) shouldBe Vector(Some("removed"))
+    }
+
+    "be false when the creator holds only a viewer grant on the Output's pipeline" in {
+      val (dash, pipelineId) = dashboardWithCreatorOutputOnForeignPipeline()
+      grant("pipeline", pipelineId, userB, "viewer")
+      listFlags(userA) shouldBe Map("Creator standing" -> Some(JsFalse))
+      panelOutputAccess(userA, dash) shouldBe Vector(Some("removed"))
+    }
+
+    // Positive control: same fixture with a pipeline editor grant is live, so the two cases above are red only for the
+    // missing pipeline half, not for a broken dashboard half or join.
+    "be true when the creator holds an editor grant on the Output's pipeline" in {
+      val (dash, pipelineId) = dashboardWithCreatorOutputOnForeignPipeline()
+      grant("pipeline", pipelineId, userB, "editor")
+      listFlags(userA) shouldBe Map("Creator standing" -> Some(JsTrue))
+      panelOutputAccess(userA, dash) shouldBe Vector(None)
     }
 
     "omit the flag on create and rename responses" in {

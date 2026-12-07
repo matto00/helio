@@ -1,0 +1,17 @@
+Excerpt of sbt output (hand-curated), not a raw log.
+DashboardPipelineFedFlagSpec on unmutated code (sbt testOnly com.helio.api.routes.dashboards.DashboardPipelineFedFlagSpec), exit 0
+[info] GET /api/dashboards
+[info] - should flag exactly the dashboards with a bound output panel
+[info] - should not report another user's panels
+[info] - should be false for the owner when every output panel's Output is removed
+[info] - should be false for a named grantee listing a dashboard whose every Output panel is removed
+[info] - should be false when the creator's editor grant on the dashboard was revoked (viewer only)
+[info] - should be true when one live Output panel sits beside a removed one
+[info] - should be true for a named grantee listing a dashboard whose Output is live
+[info] - should be false when the creator holds the dashboard editor grant but no grant on the Output's pipeline
+[info] - should be false when the creator holds only a viewer grant on the Output's pipeline
+[info] - should be true when the creator holds an editor grant on the Output's pipeline
+[info] - should omit the flag on create and rename responses
+[info] Total number of tests run: 11
+[info] Tests: succeeded 11, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
