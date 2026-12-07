@@ -1,0 +1,12 @@
+Task 2.3 mutation (NOT committed, reverted): PublicPanelHistoryResolver.resolveHistory got one extra read,
+  outputRepo.findByIdInternal(output.id).flatMap(_ => outputRepo.findConfigsByIdsInternal(...))
+Run: testOnly com.helio.api.routes.pipelines.OutputHistoryQueryCountSpec
+
+[HEL-1273 count] public: 3 points app=0 priv=11; 150 points app=0 priv=11
+[info] - should issue the same named statements (both pools counted) at 3 points and at 150 points *** FAILED ***
+[info]   unexpected statement priv:select outputs(row) (SQL: select "id", "pipeline_id", "node_step_id", "owner_id", "name", "kind", "config", "schema", "position", "tag", "created_at", "updated_at", "root_id" from "outpu)
+[info]   ... was not empty (OutputHistoryQueryCountSpec.scala:110)
+[info] Tests: succeeded 2, failed 1
+
+The two authenticated tests stayed green; the public test failed naming the extra statement (the multiset catches a second
+copy of a label that is already in the list).

@@ -1,0 +1,22 @@
+Task 2.1: labels observed on the real history routes (two separate sbt runs of OutputHistoryQueryCountSpec, lists empty so every statement was reported
+as "unexpected"; the spec prints one line per measured request). Counts were identical across runs and across 3 and 150 points
+([HEL-1273 count] authenticated: 3 points app=4 priv=3; 150 points app=4 priv=3; public: 3 points app=0 priv=10; 150 points app=0 priv=10).
+Only the first measured request of each test printed (the first assertion threw); the 150-point sequence is proven equal by the pinned exact-match run.
+
+Raw SQL prefixes behind the labels (first run):
+ app:set_config                                SELECT set_config('app.current_user_id', ?, true)   (the RLS context, one per app-pool transaction)
+ app:select outputs(row)                       select "id", "pipeline_id", "node_step_id", ... from "outputs" ...   (findById)
+ app:select outputs(config)                    select "config" from "outputs" where "id" = ...   (findConfigById)
+ priv:select output_snapshot_history(row) x2   select "id", "output_id", ... "payload_id" from "output_snapshot_history"   (listRecent, nearest-at-or-before)
+ priv:select output_snapshot_history(min)      select min("captured_at") from "output_snapshot_history" ...   (earliest; skipped on the baseline-found path)
+ public:
+ priv:select dashboards(row)                   select "id", "name", ... from "dashboards" where "id" = ...
+ priv:select resource_permissions(exists)      select exists(select "resource_type", "role", ... from "resource_permissions" where ...)
+ priv:select panels(count)                     select count(1) from "panels" where ("dashboard_id" = ...) and (... exists(select "resource_type", ...
+ priv:select panels(row)                       select "id", "dashboard_id", "title", ... from "panels" ...
+ priv:select outputs(id)                       SELECT o.id FROM outputs o JOIN pipelines pl ON pl.id = o.pipeline_id JOIN dashboards d ON d.id = ? WHERE o.id = ANY(?) ...   (HEL-1863 creator standing, OutputStandingOps.scala)
+ priv:select outputs(row)                      select "id", "pipeline_id", ... from "outputs" ...
+ priv:select outputs(id,config)                select "id", "config" from "outputs" where "id" in (...)
+ priv:select output_snapshot_history(row) x2 / (min)   as above
+
+Run 1 and run 2 produced the identical label sequences above.
