@@ -14,7 +14,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
     SqlSourceConfigPayload.toDomainChecked(request.config).flatMap(c => ReadOnlySqlGuard.check(c.query, c.dialect).flatMap(_ => SqlConnectorDriver.validateConfigShape(c)).map(_ => c)) match {
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
       case Right(sqlConfig) =>
-        SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked).map {
+        SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Internal, sqlResolveHost, sqlIsBlocked, sqlRowsClaim).map {
           case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
           case Right(schema) => Right(toInferredSchema(schema))
         }

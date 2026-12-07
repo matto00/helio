@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, PatchDataSourceRequest, RestApiConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
-import com.helio.domain.connectors.{RestApiConnectorDriver, SqlConnectorDriver}
+import com.helio.domain.connectors.{RestApiConnectorDriver, SqlRowsClaim}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ServiceError
@@ -27,7 +27,8 @@ final class SourceConfigEditService(
     connector:      RestApiConnectorDriver,
     auditService:   AuditService,
     sqlResolveHost: String => Try[Array[InetAddress]],
-    sqlIsBlocked:   (String, InetAddress) => Boolean
+    sqlIsBlocked:   (String, InetAddress) => Boolean,
+    sqlRowsClaim:   SqlRowsClaim
 )(implicit ec: ExecutionContext) {
   import SourceConfigEditService._
 
@@ -112,7 +113,7 @@ final class SourceConfigEditService(
     Future.unit.flatMap { _ =>
       saved match {
         case r: RestSource => CreateSourceEnvelope.build(connector, r.config, r, now, dataSourceRepo, user)
-        case s: SqlSource  => CreateSourceEnvelope.build(SqlConnectorDriver, s.config, s, now, dataSourceRepo, user, resolveHost = sqlResolveHost, isBlocked = sqlIsBlocked)
+        case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, sqlRowsClaim)
         case other         => Future.successful(plain(other))
       }
     }.recover {

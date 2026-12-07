@@ -1,0 +1,30 @@
+HEL-2000 red run (task 1.6), 2026-12-07
+Command: cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2000?user=$USER nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.sources.SqlDirectClaimRoutesSpec com.helio.services.sources.SqlDirectClaimResidualsSpec com.helio.services.sources.SqlDirectClaimBoundSpec com.helio.services.sources.SqlDirectCallerInventoryGuardSpec"
+Source of the figures below: the forked JUnit XML reports (target/out/jvm/scala-2.13.15/helio-backend/test-reports/TEST-*.xml); the console stdout of a run is truncated by the tool.
+
+State under test: the plumbing is in place (SqlRowsClaim value, the defaulted `claim` parameters on the driver entry points, CreateSourceEnvelope.buildSql, the
+SourceService.sqlRowsClaim seam passed on rows 1-7) but SqlConnectorDriver.runGuarded still builds its own unit from the hard-coded
+`new RowsHold(SourceRowsPool.shared, ClaimBudget.request())`, i.e. the injected pool and budget are IGNORED. This is the "injected pool ignored (claim on
+`shared`)" mutation, and it is what main does today for a spec that cannot inject anything.
+
+SqlDirectClaimRoutesSpec: tests=8 failures=7 (the 8th is the connection-test GUARD, green by design: it must not wait on the pool)
+  row 1 refresh                   FAIL  2 was not equal to 0   (sqlResolveHost calls: the read connected; pooled path = validation 0 + withConnection 1 + opener 1)
+  row 2 source preview            FAIL  2 was not equal to 0
+  row 3 SQL infer                 FAIL  1 was not equal to 0   (unpooled path: connect 1)
+  row 4 analyze-proposal          FAIL  1 was not equal to 0
+  row 5 POST /api/sources         FAIL  2 was not equal to 1   (1 create-time validation + 1 connect)
+  row 6 config edit (query)       FAIL  2 was not equal to 1
+  row 7 inline-root dry run       FAIL  2 was not equal to 1
+  row 8 GUARD connection test     PASS
+SqlDirectClaimResidualsSpec: tests=4 failures=4
+  proposal validate (silent 200)  FAIL  2 was not equal to 1
+  proposal validate (fieldMapping 400) FAIL 2 was not equal to 1
+  proposal apply (201 blocked)    FAIL  4 was not equal to 2   (dry run 1 + connect 1, createSql 1 + connect 1)
+  POST /api/pipelines             FAIL  2 was not equal to 1
+SqlDirectClaimBoundSpec: tests=1 failures=1
+  refresh through a bound server, pool full at the real 10 s budget: FAIL  200 OK was not equal to 503 Service Unavailable
+SqlDirectCallerInventoryGuardSpec: tests=4 failures=0 (a GUARD over the tree as it is; its red-under-one-added-call cases are inside the spec and pass)
+
+Real connection-attempt delta per spec (skeptic-design-4 note 3): +1 on every unpooled path (infer, analyze, create, config edit, dry run, validate,
+pipelines create), +2 on the pooled refresh/preview paths (SqlPooledAccess.withConnection plus the registry opener's connect), +2 on proposal apply (one
+read in the dry run, one in createSql).

@@ -1,8 +1,8 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceResponse, FieldOverridePayload, InferredFieldResponse, InferredSchemaResponse}
-import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema}
-import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestPagination}
+import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema, SqlSourceConfig}
+import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestPagination, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 
@@ -45,7 +45,30 @@ object CreateSourceEnvelope {
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
-    connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked).flatMap {
+    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides)
+
+  /** HEL-2000 D2: [[build]] for a SQL source, whose schema read takes its own rows-pool claim from `claim` (no `ConnectorDriver` trait change). */
+  def buildSql(
+      config:         SqlSourceConfig,
+      source:         DataSource,
+      now:            Instant,
+      dataSourceRepo: DataSourceRepository,
+      user:           AuthenticatedUser,
+      resolveHost:    String => Try[Array[InetAddress]],
+      isBlocked:      (String, InetAddress) => Boolean,
+      claim:          SqlRowsClaim
+  )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
+    envelope(SqlConnectorDriver.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked, claim), source, now, dataSourceRepo, user, Map.empty)
+
+  private def envelope(
+      inference:      Future[Either[String, InferredSchema]],
+      source:         DataSource,
+      now:            Instant,
+      dataSourceRepo: DataSourceRepository,
+      user:           AuthenticatedUser,
+      overrides:      Map[String, FieldOverridePayload]
+  )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
+    inference.flatMap {
       case Left(err) =>
         Future.successful(CreateSourceResponse(
           source         = DataSourceResponse.fromDomain(source),

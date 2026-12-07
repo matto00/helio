@@ -3,7 +3,6 @@ package com.helio.domain.connectors
 import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimitException, SourceReadLimits}
 import com.helio.domain.model.{InferredSchema, SqlSource, SqlSourceConfig}
 import com.helio.services.sources.{ContentSourceSupport, EgressCheck}
-import org.slf4j.LoggerFactory
 import spray.json._
 
 import java.net.InetAddress
@@ -35,8 +34,6 @@ final case class SqlConfigRefusedException(refusalMessage: String) extends Runti
 final case class SqlQueryRefusedException(refusalMessage: String) extends RuntimeException(refusalMessage)
 
 object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
-
-  private val log = LoggerFactory.getLogger(getClass)
 
   val metadata: ConnectorMetadata = ConnectorMetadata(
     kind = "sql",
@@ -184,10 +181,11 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
       caps: SqlReadCaps = SqlReadCaps.default,
-      rows: RowsHold = null
+      rows: RowsHold = null,
+      claim: SqlRowsClaim = SqlRowsClaim.default
   )(implicit ec: ExecutionContext)
       : Future[Either[String, Seq[Map[String, JsValue]]]] =
-    executeRaw(config, maxRows, resolveHost, isBlocked, caps, rows).map(_.left.map(failureMessage))
+    executeRaw(config, maxRows, resolveHost, isBlocked, caps, rows, claim).map(_.left.map(failureMessage))
 
   /** [[execute]] with the failure kept as the `Throwable`, so [[fetchPooled]] can tell a limit refusal from any other failure (design D5). */
   private def executeRaw(
@@ -196,9 +194,10 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       resolveHost: String => Try[Array[InetAddress]],
       isBlocked: (String, InetAddress) => Boolean,
       caps: SqlReadCaps,
-      rows: RowsHold
+      rows: RowsHold,
+      claim: SqlRowsClaim
   )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
-    runGuarded(config, maxRows, caps, rows) { body =>
+    runGuarded(config, maxRows, caps, rows, claim) { body =>
       val conn = connect(config, resolveHost, isBlocked, caps = caps)
       try body(conn)
       finally {
@@ -210,12 +209,13 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
   /** The one query path of the unpooled and pooled reads: only how a connection is acquired and released (`withConn`)
    *  differs. HEL-547 D6: re-checks the stored query (preview, refresh, inferSchema, fetch, pipeline runs all come here), in
    *  the default mode before connecting and in the session's actual mode after, before it is prepared. */
-  private def runGuarded(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, rows: RowsHold)(
+  private def runGuarded(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, rows: RowsHold, claimSource: SqlRowsClaim)(
       withConn: (Connection => Seq[Map[String, JsValue]]) => Seq[Map[String, JsValue]]
   )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] = {
     // HEL-1987 D2/C1: the claim is the only waiting acquisition, taken BEFORE the connection (a waiting read holds none), outside the blocking body.
     val own     = rows == null
-    val unit    = if (own) new RowsHold(SourceRowsPool.shared, ClaimBudget.request()) else rows
+    // HEL-2000 D2: a direct read's own request-bound unit takes its pool and budget from the caller's [[SqlRowsClaim]] (default: the shared pool, 10 s).
+    val unit    = if (own) claimSource.newUnit() else rows
     val reserve = caps.driverReserve(config.dialect)
     val claim   = SourceReadLimits.sqlClaimBytes(maxRows, reserve, caps.budgetBytes)
     // D4a: inside a run's group the read starts once the free share covers its whole claim (or it is the only root running).
@@ -244,38 +244,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     SqlRowReader.read(conn, config, maxRows, caps, acct)
   }
 
-  // HEL-952 task 3.1: surface the guard's own refusal message verbatim (non-sensitive — hostname/address-class only)
-  // rather than the generic category message, so a caller can tell "the guard refused this" apart from any other failure.
-  private def failureMessage(e: Throwable): String = e match {
-    case SqlEgressRefusedException(msg) =>
-      log.warn(s"SQL execution refused by egress guard: $msg")
-      msg
-    case SqlConfigRefusedException(msg) =>
-      log.warn(s"SQL execution refused: $msg")
-      msg
-    case _: SqlTlsRefusedException =>
-      log.warn("SQL execution refused: the server did not pass TLS verification")
-      SqlTls.RefusedMessage
-    case SqlQueryRefusedException(msg) =>
-      log.warn(s"SQL execution refused by the read-only guard: $msg")
-      msg
-    case SqlReadLimitException(msg) =>
-      log.warn(s"SQL read refused by a read limit: $msg")
-      msg
-    case SqlRowsBusyException(msg) =>
-      log.warn("SQL read refused: the per-instance rows pool is full")
-      msg
-    case e: SqlReadDeadlineException =>
-      log.warn(s"SQL read stopped at its whole-read deadline (${e.seconds} s)")
-      "SQL execution failed"
-    case e if SqlReadOnlyTxn.isViolation(e) =>
-      log.warn("SQL execution refused by the database's read-only transaction", e)
-      ReadOnlySqlGuard.ReadOnlyViolationMessage
-    case e =>
-      // HEL-311: keep the "SQL execution failed" category prefix (not sensitive), drop the raw JDBC/driver message tail, log the cause.
-      log.error("SQL execution failed", e)
-      "SQL execution failed"
-  }
+  private def failureMessage(e: Throwable): String = SqlFailureMessage(e)
 
   /** HEL-534: as [[execute]] for a SAVED source, on a connection from the source's pool (postgresql only; any other dialect
    *  runs the unpooled path unchanged). See [[SqlPooledAccess]]. */
@@ -286,9 +255,10 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
       registry: SqlPoolRegistry = SqlPoolRegistry.default,
       caps: SqlReadCaps = SqlReadCaps.default,
-      rows: RowsHold = null
+      rows: RowsHold = null,
+      claim: SqlRowsClaim = SqlRowsClaim.default
   )(implicit ec: ExecutionContext): Future[Either[String, Seq[Map[String, JsValue]]]] =
-    executePooledRaw(source, maxRows, resolveHost, isBlocked, registry, caps, rows).map(_.left.map(failureMessage))
+    executePooledRaw(source, maxRows, resolveHost, isBlocked, registry, caps, rows, claim).map(_.left.map(failureMessage))
 
   private def executePooledRaw(
       source: SqlSource,
@@ -297,19 +267,21 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       isBlocked: (String, InetAddress) => Boolean,
       registry: SqlPoolRegistry,
       caps: SqlReadCaps,
-      rows: RowsHold
+      rows: RowsHold,
+      claim: SqlRowsClaim
   )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
-    if (source.config.dialect != "postgresql") executeRaw(source.config, maxRows, resolveHost, isBlocked, caps, rows)
-    else runGuarded(source.config, maxRows, caps, rows)(body => SqlPooledAccess.withConnection(source, resolveHost, isBlocked, registry)(body))
+    if (source.config.dialect != "postgresql") executeRaw(source.config, maxRows, resolveHost, isBlocked, caps, rows, claim)
+    else runGuarded(source.config, maxRows, caps, rows, claim)(body => SqlPooledAccess.withConnection(source, resolveHost, isBlocked, registry)(body))
 
   /** HEL-534: [[inferSchema]] (100-row sample) for a saved source, pooled. */
   def inferSchemaPooled(
       source: SqlSource,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-      registry: SqlPoolRegistry = SqlPoolRegistry.default
+      registry: SqlPoolRegistry = SqlPoolRegistry.default,
+      claim: SqlRowsClaim = SqlRowsClaim.default
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
-    executePooled(source, maxRows = 100, resolveHost, isBlocked, registry).map(_.map(rows => inferSchema(rows)))
+    executePooled(source, maxRows = 100, resolveHost, isBlocked, registry, claim = claim).map(_.map(rows => inferSchema(rows)))
 
   /** HEL-534: [[fetch]] (the `maxRows + 1` truncation probe) for a saved source, pooled. */
   def fetchPooled(
@@ -321,7 +293,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       caps: SqlReadCaps = SqlReadCaps.default,
       rowsHold: RowsHold = null
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
-    executePooledRaw(source, maxRows + 1, resolveHost, isBlocked, registry, caps, rowsHold).flatMap {
+    executePooledRaw(source, maxRows + 1, resolveHost, isBlocked, registry, caps, rowsHold, SqlRowsClaim.default).flatMap {
       case Right(rows)                      => Future.successful(Right(outcomeOf(rows, maxRows)))
       // A limit refusal fails the future with the named exception the run/dry-run/sample paths already surface (design D5); a deadline stays a Left.
       case Left(SqlReadLimitException(msg)) => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(source.name, msg)))
@@ -366,7 +338,17 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
-    execute(config, maxRows = 100, resolveHost, isBlocked).map(_.map(rows => inferSchema(rows)))
+    inferSchema(config, resolveContext, resolveHost, isBlocked, SqlRowsClaim.default)
+
+  /** HEL-2000 D2: [[inferSchema]] with the pool and budget its own request-bound unit claims from (the trait method above is the default). */
+  def inferSchema(
+      config: SqlSourceConfig,
+      resolveContext: ConnectorResolveContext,
+      resolveHost: String => Try[Array[InetAddress]],
+      isBlocked: (String, InetAddress) => Boolean,
+      claim: SqlRowsClaim
+  )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
+    execute(config, maxRows = 100, resolveHost, isBlocked, claim = claim).map(_.map(rows => inferSchema(rows)))
 
   /** HEL-861 design D3: probes with `maxRows + 1` — the JDBC cap (`execute`'s `setMaxRows`) never
    *  lets rows beyond the cap arrive, so the true total is unknowable without a second `COUNT(*)`
