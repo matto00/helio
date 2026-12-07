@@ -1,0 +1,62 @@
+Full-resolver probe (replaces the SQL-parser-only probe of cycle 3, which could not see the other resolvers).
+
+Method: the skeptic's Q.java (scratch/HEL-1996/skeptic3/probe/.../Q.java), run unchanged against flyway-core 10.20.1 with
+nice -n 19. It builds the REAL CompositeMigrationResolver over a directory with a default ClassicConfiguration (helio's
+Database.scala sets only `.locations("classpath:db/migration")`, so every other setting is the default), feeds it the
+directory through the resource filter copied from Scanner.getResources, and prints either the resolved migrations or
+Flyway's own error. 16 case directories (scratch/HEL-1996/probe3/cases); raw output scratch/HEL-1996/probe3/out.txt.
+
+Why the SQL resolver alone is not the whole story: CompositeMigrationResolver.java lines 69-78 (sources jar) register
+  SqlMigrationResolver, ScanningJavaMigrationResolver, every plugin MigrationResolver
+  (configuration.getPluginRegister().getPlugins(MigrationResolver.class)), then ScriptMigrationResolver.
+META-INF/services/org.flywaydb.core.extensibility.Plugin in flyway-core-10.20.1.jar registers
+  org.flywaydb.core.api.migration.baseline.BaselineMigrationResolver  (B...sql)
+so Community resolves versioned SCRIPT migrations (V + .cmd/.bat/.ps1/.py/.sh/.bash, any case, or no extension) and
+baseline migrations in addition to V...sql and R__...sql.
+
+Results (file names -> Flyway's answer):
+ctl     V155__a.sql V155__b.sql                      ERROR "Found more than one migration with version 155" (SQL, SQL)
+sh      V155__a.sql V155__b.sh                       ERROR same (SQL, SCRIPT)
+noext   V155__a.sql V155__b   (no extension)         ERROR same (SQL, SCRIPT)
+py_upper V155__a.sql V155__b.PY                      ERROR same (SQL, SCRIPT): script suffix is case-insensitive
+bat     V155__a.sql V155__b.bat V156__c.cmd V157__d.ps1 V158__e.bash   ERROR same for 155 (.bat is SCRIPT); .cmd/.ps1/.bash resolve too
+vnodesc V155.sql V155.sh                             ERROR same (description optional for scripts too)
+bb      B155__a.sql B155__b.sql                      ERROR "Found more than one migration with version 155" (SQL_BASELINE, SQL_BASELINE)
+bsql_nodesc B155.sql B155.SQL                        ERROR same (SQL_BASELINE): optional description, case-insensitive suffix
+bv      V155__a.sql B155__b.sql                      no error: resolved as SQL and SQL_BASELINE (BaselineResolvedMigration.canCompareWith: B only vs B)
+bscript B155__a.sql B155__b.sh                       no error; B155__b.sh resolved as SQL_BASELINE (a B name with a non-.sql suffix is still picked up)
+uu      U155__a.sql U155__b.sql                      no error: undo is not resolved in Community
+rr      R__a.sql R__b.sql                            no error: repeatable, version null
+lowerv  V155__a.sql v155__b.sh                       no error: lower-case v is not resolved (prefix is case-sensitive)
+readme  V1__a.sql README.md                          no error: README.md is not resolved by Flyway
+txt     V1__a.sql V2__b.txt                          no error: .txt is not resolved by Flyway
+ssql    V155__a.sql V155__b.sh.bak                   no error: .bak is not resolved
+
+Consequences for the check (design.md D2):
+ - V...sql is one version space; B...sql is a separate one (B vs V never clash).
+ - Versioned scripts (V + script suffix or no extension) and B names with other suffixes are real Flyway migrations the check
+   does not parse, so it fails closed: any file under the migration directory that is not V<version>[__desc].sql or
+   B<version>[__desc].sql (prefix case-sensitive, .sql case-insensitive) is reported as unrecognised. Repeatable R__ files
+   are included (see the same-description rows below): they are not supported until description clashes are checked.
+ - That is stricter than Flyway for README.md, .txt, .bak and a lower-case v (Flyway ignores them); the owner ruled
+   fail-closed, and the current tree has none of them.
+
+Cycle 5 addendum: repeatable same-description rows (skeptic's probe, scratch/HEL-1996/skeptic4/probe-out.txt, same Q.java
+over the real CompositeMigrationResolver of flyway-core 10.20.1; not re-run):
+rcase   R__a.sql R__a.SQL                    ERROR "Found more than one repeatable migration with description a" (SQL, SQL)
+rdup    s1/R__a.sql s2/R__a.sql              ERROR same (the same name in two subdirectories)
+rspace  R__a_b.sql "R__a b.sql"             ERROR "... with description a b" (`_` equals a space)
+rcaseDesc R__A.sql R__a.sql                  no error (description case matters)
+rdiff   R__a.sql R__b.sql                    no error (different descriptions)
+Same probe run, versioned rows, all ERROR "Found more than one migration with version N": V01__a.sql + V1__b.sql (1),
+V1.0__b.sql + V1__a.sql (1.0), B1.0__b.sql + B1__a.sql (1.0), V1_1__a.sql + V1.1__b.sql (1.1), V155__.sql + V155__x.sql,
+V155.sql + V155__x.sql, V1___x.sql + V1__y.sql, s1/V155__a.sql + s2/V155__a.sql (155); B155__a.sql + V155__a.sql no error.
+Cycle 6 addendum: class-based migration (skeptic's java-probe.txt / java-check.txt, evidence/.concertino/scratch/HEL-1996/skeptic5/
+under the run dir; not re-probed). Flyway's ScanningJavaMigrationResolver reads classes in package db.migration at the
+same classpath:db/migration location:
+java    V1__a.sql + class db.migration.V1__J         ERROR "Found more than one migration with version 1" (JDBC, SQL)
+ctl     V1__a.sql only                               no error
+check   the same tree (backend/src/main/scala/db/migration/V1__J.java + resources V1__a.sql): check-migration-versions prints
+        "OK: no duplicate migration versions", exit 0 -- a KNOWN, DOCUMENTED non-coverage (design.md Non-Goals). Helio has no
+        class-based migration today.
+Owner ruling: no description comparison; every R__ file fails closed as unsupported (design.md D2).

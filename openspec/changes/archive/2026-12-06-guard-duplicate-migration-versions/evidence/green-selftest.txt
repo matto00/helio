@@ -1,0 +1,23 @@
+$ npm run check:migration-versions:selftest      (cycle 5: every R__ file fails closed)
+== scripts/check-migration-versions.selftest.mjs ==  28 PASS, then:
+check-migration-versions selftest passed
+== scripts/check-migration-versions.forms.selftest.mjs ==
+PASS pure: B155 clashes with B155
+PASS pure: V155 and B155 do not clash (separate version spaces)
+PASS cli: V155__a.sql + V155__b.sh (script .sh) is red, naming the unrecognised file
+PASS cli: V155__a.sql + V155__b (no extension) is red, naming the unrecognised file
+PASS cli: V155__a.sql + V155__b.PY (upper-case .PY) is red, naming the unrecognised file
+PASS cli: B155 + B155 is red (baseline clash), naming both files
+PASS cli: V155 + B155 passes (control)
+PASS cli: an unrecognised file (README.md) fails and the message names it
+PASS cli: a single R__ file fails, naming the unsupported repeatable file
+PASS cli: R__a.sql + R__a.SQL fails, naming the unsupported repeatable file
+PASS cli: the same R__a.sql in two subdirectories fails, naming the unsupported repeatable file
+PASS cli: R__a_b.sql + 'R__a b.sql' fails, naming the unsupported repeatable file
+PASS cli: a lower-case v name is unrecognised and named
+check-migration-versions forms selftest passed
+exit=0
+
+$ node scripts/check-migration-versions.mjs   -> OK: no duplicate migration versions in working tree ... (exit 0; the tree has no R__ file)
+$ node scripts/check-migration-versions.mjs --ref 3a4d75ab3   -> exit 1: version 153 used by V153__cap_api_token_expiry.sql and
+  V153__oauth_states_binding_and_pkce.sql; next free version V154.

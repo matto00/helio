@@ -1,0 +1,5 @@
+== with Java db.migration.V1__J + V1__a.sql
+RESULT: Found more than one migration with version 1 | Offenders: | -> /home/matt/Development/helio/.concertino/scratch/HEL-1996/skeptic5/cp/ (JDBC) | -> /home/matt/Development/helio/.concertino/scratch/HEL-1996/skeptic5/cp/db/migration/V1__a.sql (SQL)
+== control: only V1__a.sql
+  resolved 1 SQL V1__a.sql
+RESULT: no duplicate error

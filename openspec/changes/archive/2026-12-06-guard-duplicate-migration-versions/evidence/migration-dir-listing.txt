@@ -1,0 +1,11 @@
+Recursive listing of backend/src/main/resources/db/migration/ at this branch's HEAD (find . ; find . -type f ; find . -type d):
+
+entries (find .)            151  (the directory itself + 150 files)
+files   (find . -type f)    150
+subdirectories              0
+files NOT matching ^V[0-9]+__[A-Za-z0-9_]+\.sql$    0
+
+So every file is a plain V<n>__<description>.sql (versions V1..V154 with gaps at V138-139 and V142-143). There is no README,
+.gitkeep, script, extensionless, R__, B or U file today, hence the fail-closed allowlist (V/B/R only) does not newly fail the
+current tree, and no harmless non-migration file needed a deliberate exemption. `node scripts/check-migration-versions.mjs`
+on the real tree prints OK (exit 0); `--ref 3a4d75ab3` still names V153 x2 and V154 (exit 1).

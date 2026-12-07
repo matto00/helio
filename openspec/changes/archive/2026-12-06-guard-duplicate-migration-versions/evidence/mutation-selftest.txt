@@ -1,0 +1,28 @@
+Mutation: in scripts/check-migration-versions.mjs findClashes, `.filter(([, files]) => files.length > 1)` changed to
+`.filter(([, files]) => files.length > 1 && false)` (no clash is ever reported). Reverted afterwards (git diff empty).
+
+$ node scripts/check-migration-versions.selftest.mjs      (message text trimmed to 200 chars per line)
+FAIL repro: exactly one clash -- []
+FAIL repro: message names both V153 files and V154
+PASS clean list has no clash
+FAIL V153 and V0153 clash -- no clash
+FAIL V153 and V153_0 clash -- no clash
+FAIL V1_2 and V1.2 clash -- no clash
+PASS V1_2 and V1_20 do not clash
+PASS R__ and non-.sql files are ignored
+FAIL three-way clash lists all three
+PASS next free version is highest + 1
+PASS a clash is found among basenames only
+PASS control: the real tree passes
+FAIL cli: duplicate inside a subdirectory is caught -- OK: no duplicate migration versions in working tree ...
+PASS cli: an empty listing fails closed
+PASS cli: a clean directory passes
+FAIL cli --ref: a commit with a duplicate is red, naming both files and the next version -- OK: no duplicate migration versions in ref ee8e21e8...
+PASS cli --ref: a clean commit passes
+PASS cli --ref: an unknown ref fails, naming it
+PASS cli --ref: a commit with no migrations fails closed
+FAIL cli --ref 3a4d75ab3: the real V153 duplicate is red -- OK: no duplicate migration versions in ref 3a4d75ab3
+9 check(s) failed
+exit=1
+
+The subprocess default-mode case, the subprocess --ref duplicate case and the real-commit --ref case all go red (C6).

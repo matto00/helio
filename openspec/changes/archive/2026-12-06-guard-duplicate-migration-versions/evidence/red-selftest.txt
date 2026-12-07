@@ -1,0 +1,7 @@
+$ node scripts/check-migration-versions.selftest.mjs   (before scripts/check-migration-versions.mjs exists)
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '.../scripts/check-migration-versions.mjs' imported from .../scripts/check-migration-versions.selftest.mjs
+  code: 'ERR_MODULE_NOT_FOUND'
+exit=1
+
+Note (C6): this module-not-found red is NOT the proof of the assertions. The meaningful red is
+evidence/mutation-selftest.txt (findClashes disabled, CLI subprocess and --ref cases included).

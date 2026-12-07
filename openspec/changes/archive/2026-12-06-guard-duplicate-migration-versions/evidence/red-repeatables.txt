@@ -1,0 +1,14 @@
+Red run of the repeatable (R__) cases against the script as of e40ae0596 (R__ still on the allowlist). Each case drives the
+real CLI as a subprocess. Flyway 10.20.1 refuses all three pair shapes ("Found more than one repeatable migration with
+description a"; see evidence/flyway-name-forms-probe.txt), and the old check printed OK for them. Owner ruling: no
+description-comparison logic; every R__ file fails closed as unsupported.
+
+$ node scripts/check-migration-versions.forms.selftest.mjs      (only non-PASS lines shown; the other 12 cases PASS)
+FAIL cli: a single R__ file fails, naming the unsupported repeatable file -- OK: no duplicate migration versions in working tree ...
+FAIL cli: R__a.sql + R__a.SQL fails, naming the unsupported repeatable file -- OK: no duplicate migration versions in working tree ...
+FAIL cli: the same R__a.sql in two subdirectories fails, naming the unsupported repeatable file -- OK: no duplicate migration versions in working tree ...
+FAIL cli: R__a_b.sql + 'R__a b.sql' fails, naming the unsupported repeatable file -- OK: no duplicate migration versions in working tree ...
+4 check(s) failed
+exit=1
+
+The former case "repeatable R__ files pass (no version to clash on)" was changed to expect failure.
