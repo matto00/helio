@@ -28,7 +28,8 @@ class OutputRepository(
     private[pipelines] val ctx: DbContext,
     private[pipelines] val locks: PipelineDefinitionLocks = PipelineDefinitionLocks.Enforced
 )(implicit private[pipelines] val ec: ExecutionContext)
-    extends OutputWriteOps {
+    extends OutputWriteOps
+    with OutputStandingOps {
 
   import OutputRepository._
 

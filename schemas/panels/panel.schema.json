@@ -41,6 +41,11 @@
       "type": ["string", "null"],
       "description": "ISO-8601 timestamp of the most recent pipeline run that wrote to this panel's bound DataType; null when unbound or never run."
     },
+    "outputAccess": {
+      "type": "string",
+      "enum": ["removed"],
+      "description": "HEL-1863, read time only: present (as `removed`) on an `output` panel of the panel-list read (`GET /api/dashboards/:id/panels`) whose bound Output's creator no longer has edit standing (dashboard owner or `editor` grantee, AND the Output's pipeline owner or `editor` grantee), so the Output is withheld. Omitted on every other panel and every other route. Never persisted: ignored on create, update and batch update."
+    },
     "layout": {
       "type": ["object", "null"],
       "description": "Decision-15 server-owned default grid placement (HEL-909) — present on the create responses (`POST /api/panels` for every panel kind, each item of `POST /api/panels/batch`, `POST /api/panels/:id/duplicate`) as the lg item; absent/null everywhere else (layout otherwise lives on the dashboard's own `layout` field).",

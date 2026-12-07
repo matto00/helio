@@ -29,7 +29,9 @@ import {
 } from "../../panels/ui/grid/panelGridConfig";
 import { useProcessedWidth } from "../../panels/ui/grid/useProcessedWidth";
 import "../../panels/ui/grid/PanelGrid.css";
+import { isOutputRemoved } from "../../panels/state/panelNarrowing";
 import { PublicPanelBody, PublicPanelTitleRow } from "./PublicPanelBody";
+import { PublicRemovedPanel } from "./PublicRemovedPanel";
 
 interface PublicPanelGridProps {
   dashboardId: string;
@@ -96,15 +98,21 @@ export function PublicPanelGrid({
             className="panel-grid-card public-dashboard-viewer__card"
             aria-label={panel.title}
           >
-            <PublicPanelTitleRow
-              panel={panel}
-              dashboardId={dashboardId}
-              token={token}
-              headingLevel="h2"
-            />
-            <div className="public-dashboard-viewer__card-body">
-              <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
-            </div>
+            {isOutputRemoved(panel) ? (
+              <PublicRemovedPanel panel={panel} headingLevel="h2" />
+            ) : (
+              <>
+                <PublicPanelTitleRow
+                  panel={panel}
+                  dashboardId={dashboardId}
+                  token={token}
+                  headingLevel="h2"
+                />
+                <div className="public-dashboard-viewer__card-body">
+                  <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
+                </div>
+              </>
+            )}
           </section>
         </div>
       ))}

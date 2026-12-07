@@ -8,7 +8,8 @@ import "./PanelDetailModal.appearance.css";
 import "./PanelDetailModal.mobile.css";
 import { Modal } from "../../../../shared/ui/Modal";
 import { accumulatePanelUpdate } from "../../state/panelsSlice";
-import { isOutputPanel } from "../../state/panelNarrowing";
+import { isOutputPanel, isOutputRemoved } from "../../state/panelNarrowing";
+import { RemovedPanelState } from "../removed/RemovedPanelState";
 import { useAppDispatch } from "../../../../hooks/reduxHooks";
 import { useCanEditPanels } from "../../../dashboards/state/dashboardAccessContext";
 import { usePanelReadScope, useHistorySourceFor } from "../../state/panelReadScope";
@@ -43,7 +44,26 @@ interface PanelDetailModalProps {
   expandFrom?: DOMRectReadOnly | null;
 }
 
-export function PanelDetailModal({
+/** HEL-1863: the guard ABOVE `usePanelDetailData` (and every other data hook of the live modal): a panel the list marked
+ *  `removed` gets the removed state and no request, even if some stale state reaches here. */
+export function PanelDetailModal(props: PanelDetailModalProps) {
+  if (isOutputRemoved(props.panel)) {
+    return (
+      <Modal
+        open
+        size="md"
+        title={props.panel.title}
+        ariaLabel={`${props.panel.title} settings`}
+        onClose={props.onClose}
+      >
+        <RemovedPanelState />
+      </Modal>
+    );
+  }
+  return <LivePanelDetailModal {...props} />;
+}
+
+function LivePanelDetailModal({
   panel,
   onClose,
   initialMode = "view",

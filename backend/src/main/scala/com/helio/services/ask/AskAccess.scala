@@ -44,12 +44,15 @@ class AskAccess(
           case AskScope.OutputScope(id) => Future.successful(Right(ScopeSnapshot(Vector(ScopedOutput(id, Vector.empty)))))
           case AskScope.DashboardScope(id) =>
             // The dashboard gate above is the authority, hence `accessAlreadyGranted`.
-            panelRepo.findAllByDashboardId(DashboardId(id), Some(user), Page(offset = 0, limit = Page.MaxLimit), accessAlreadyGranted = true).map { paged =>
+            panelRepo.findAllByDashboardId(DashboardId(id), Some(user), Page(offset = 0, limit = Page.MaxLimit), accessAlreadyGranted = true).flatMap { paged =>
               val bound = paged.items.collect { case p: OutputPanel if p.outputId.isDefined => p.outputId.get.value -> p }
-              val grouped = bound.foldLeft(VectorMap.empty[String, Vector[OutputPanel]]) { case (acc, (oid, p)) =>
-                acc.updated(oid, acc.getOrElse(oid, Vector.empty) :+ p)
+              // HEL-1863: only Outputs whose creator still has edit standing are in scope (re-resolved on every tool call).
+              outputRepo.liveOutputIds(DashboardId(id), bound.map(_._1)).map { live =>
+                val grouped = bound.filter { case (oid, _) => live.contains(oid) }.foldLeft(VectorMap.empty[String, Vector[OutputPanel]]) {
+                  case (acc, (oid, p)) => acc.updated(oid, acc.getOrElse(oid, Vector.empty) :+ p)
+                }
+                Right(ScopeSnapshot(grouped.map { case (oid, ps) => ScopedOutput(oid, ps) }.toVector))
               }
-              Right(ScopeSnapshot(grouped.map { case (oid, ps) => ScopedOutput(oid, ps) }.toVector))
             }
         }
     }

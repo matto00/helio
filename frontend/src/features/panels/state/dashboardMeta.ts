@@ -5,6 +5,7 @@
 import type { Output } from "../../pipelines/types/output";
 import type { PipelineSummary } from "../../pipelines/types/pipelineStep";
 import type { Panel } from "../types/panel";
+import { isOutputRemoved } from "./panelNarrowing";
 import type { PanelStatusSnapshot } from "./panelStatusStore";
 
 /** At most this many source names are shown; the rest collapse into "+N". */
@@ -38,8 +39,9 @@ export function feedingOutputIds(panels: readonly Panel[]): string[] {
   for (const panel of panels) {
     // Optional chaining: since HEL-1646 this runs on every `PanelList` render (the pipeline-fed flag sync), so a
     // panel without a `config` must read as unbound rather than crash the page.
+    // HEL-1863: a removed panel's Output is withheld, so it never feeds a dashboard-level fetch.
     const outputId =
-      panel.type === "output"
+      panel.type === "output" && !isOutputRemoved(panel)
         ? (panel.config as { outputId?: string } | undefined)?.outputId
         : undefined;
     if (outputId) ids.add(outputId);

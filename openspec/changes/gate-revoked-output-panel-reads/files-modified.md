@@ -1,0 +1,40 @@
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputStandingOps.scala` — new: the standing predicate (`OutputStanding.Predicate`) and `liveOutputIds`/`isLive` (one privileged-pool statement)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputRepository.scala` — mixes in `OutputStandingOps`
+- `backend/src/main/scala/com/helio/api/routes/dashboards/PublicPanelOutputResolver.scala` — non-live Output -> "Output not found"; `panelIdsByOutput` live only
+- `backend/src/main/scala/com/helio/api/routes/dashboards/PublicPanelRowsResolver.scala` — non-live Output -> empty page
+- `backend/src/main/scala/com/helio/api/routes/dashboards/PublicPanelListResolver.scala` — `outputAccess: "removed"`, no dataAsOf/orphaned for a non-live panel
+- `backend/src/main/scala/com/helio/api/protocols/panels/PanelProtocol.scala` — response-only `outputAccess` (jsonFormat13), no domain field
+- `backend/src/main/scala/com/helio/services/dashboards/DashboardPanelStatusService.scala` — omit non-live panels and their sources
+- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardChangesRepository.scala` — standing predicate in the data query
+- `backend/src/main/scala/com/helio/services/ask/AskAccess.scala` — dashboard ask scope holds live Outputs only
+- `backend/src/test/scala/com/helio/testsupport/PanelOutputStandingFixture.scala` — fixture: standing world, callers (user, share link, anonymous), grant helpers
+- `backend/src/test/scala/com/helio/api/routes/dashboards/PanelOutputStandingRoutesSpec.scala` — every route x every caller, revoke/downgrade/pipeline revoke/re-grant/public
+- `backend/src/test/scala/com/helio/api/routes/dashboards/PanelOutputAccessSeamSpec.scala` — writes/compares the seam fixture
+- `backend/src/test/scala/com/helio/services/ask/AskAccessStandingSpec.scala` — ask scope standing
+- `shared-test-fixtures/panel-output-access/removed-panel-list.json` — seam fixture (real panel-list response)
+- `schemas/panels/panel.schema.json` — optional read-time `outputAccess` enum `removed`
+- `frontend/src/features/panels/types/panel.ts` — `outputAccess?: "removed"`
+- `frontend/src/features/panels/state/panelNarrowing.ts` — `isOutputRemoved`
+- `frontend/src/features/panels/state/dashboardMeta.ts` — `feedingOutputIds` skips removed panels
+- `frontend/src/features/panels/state/panelsSliceState.ts` — `replacePanelFromServer` carries the marker while the Output is unchanged
+- `frontend/src/features/panels/ui/removed/RemovedPanelState.tsx` — role-based "Access removed" and generic "unavailable" states
+- `frontend/src/features/panels/ui/removed/RemovedPanelCard.tsx` — hook-free desktop card (owner rebind via OutputPicker swap)
+- `frontend/src/features/panels/ui/removed/RemovedPanelStackItem.tsx` — hook-free phone item
+- `frontend/src/features/panels/ui/PanelCardHeader.tsx` — `removed` / `onBind` props
+- `frontend/src/features/panels/ui/grid/DesktopPanelGrid.tsx` — chooses the removed card above `PanelCard`
+- `frontend/src/features/panels/ui/grid/MobilePanelStack.tsx` — chooses the removed item above `MobileStackPanelBody`
+- `frontend/src/features/panels/ui/detailModal/PanelDetailModal.tsx` — hook-free guard above `usePanelDetailData`
+- `frontend/src/features/dashboards/ui/PublicRemovedPanel.tsx` — public viewer's unavailable panel
+- `frontend/src/features/dashboards/ui/PublicPanelGrid.tsx` — chooses it in the grid
+- `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.tsx` — chooses it in the stack
+- `frontend/src/features/panels/ui/removed/removedPanel.mountSites.test.tsx` — jest: states per role, no requests, rebind, modal guard
+- `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.removed.test.tsx` — jest: public grid and stack
+- `frontend/src/features/panels/state/removedPanel.state.test.ts` — jest: marker survives writes, fan-out, seam fixture through both decoders
+- `e2e/hel1863-revoked-creator-output-panel.spec.ts` — Playwright: revoke, then owner/viewer/share views
+- `openspec/changes/gate-revoked-output-panel-reads/evidence/*.txt` — red backend, red frontend, green and mutation evidence
+- `openspec/changes/gate-revoked-output-panel-reads/tasks.md` — checkboxes
+- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputHistoryQueryCountSpec.scala` — public bound 9 -> 10 for the one standing statement (still count-independent)
+- `frontend/src/features/panels/ui/removed/RemovedPanelStackItem.css` and `.test.tsx` — cycle 2: styled phone actions, 44px expanders, ConfirmInline
+- `frontend/src/features/panels/ui/removed/RemovedPanelStackItem.test.tsx` — cycle 2: jest for the phone item (declared in full for squash-branch.sh)
+- `frontend/src/features/panels/ui/removed/RemovedPanelCard.css` — final gate: removed card `cursor: default` at raised specificity
+- `frontend/src/shared/ui/EmptyState.tsx` — final gate (C9): no description paragraph when the description is empty

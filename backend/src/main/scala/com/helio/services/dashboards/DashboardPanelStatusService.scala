@@ -51,8 +51,11 @@ final class DashboardPanelStatusService(
     // One page at `Page.MaxLimit`, the panel list's own ceiling: a panel beyond the 500th in panel order is omitted from
     // `items` and contributes no source (the panel list itself would not return it either).
     panelRepo.findAllByDashboardId(DashboardId(dashboardId), Some(user), Page(0, Page.MaxLimit), accessAlreadyGranted = true).flatMap { paged =>
-      val bound = paged.items.collect { case op: OutputPanel => op.outputId.map(outputId => op.id.value -> outputId.value) }.flatten
+      val allBound = paged.items.collect { case op: OutputPanel => op.outputId.map(outputId => op.id.value -> outputId.value) }.flatten
       for {
+        // HEL-1863: a panel whose Output's creator lost edit standing contributes no item and no source.
+        live      <- outputRepo.liveOutputIds(DashboardId(dashboardId), allBound.map(_._2))
+        bound      = allBound.filter { case (_, outputId) => live.contains(outputId) }
         outputs   <- outputRepo.findByIdsInternal(bound.map(_._2).distinct)
         pipelines <- pipelineRepo.findByIdsInternal(outputs.map(_.node.pipelineId).distinct)
         resolved   = resolve(bound, outputs, pipelines)

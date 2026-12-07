@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "appearance": {
+        "background": "transparent",
+        "color": "inherit",
+        "transparency": 0.0
+      },
+      "config": {
+        "controls": [],
+        "outputId": "id-1"
+      },
+      "dashboardId": "id-2",
+      "dataAsOf": "2026-01-01T00:00:00Z",
+      "id": "id-3",
+      "meta": {
+        "createdAt": "2026-01-01T00:00:00Z",
+        "lastUpdated": "2026-01-01T00:00:00Z"
+      },
+      "title": "P",
+      "type": "output"
+    },
+    {
+      "appearance": {
+        "background": "transparent",
+        "color": "inherit",
+        "transparency": 0.0
+      },
+      "config": {
+        "controls": [
+          {
+            "column": "team",
+            "id": "team-ctl",
+            "kind": "dropdown",
+            "label": "Team"
+          }
+        ],
+        "outputId": "id-4"
+      },
+      "dashboardId": "id-2",
+      "id": "id-5",
+      "meta": {
+        "createdAt": "2026-01-01T00:00:00Z",
+        "lastUpdated": "2026-01-01T00:00:00Z"
+      },
+      "outputAccess": "removed",
+      "title": "P",
+      "type": "output"
+    }
+  ],
+  "layout": {
+    "lg": [],
+    "md": [],
+    "sm": [],
+    "xs": []
+  },
+  "limit": 200,
+  "offset": 0,
+  "total": 2
+}

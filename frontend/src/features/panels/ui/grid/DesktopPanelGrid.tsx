@@ -48,6 +48,8 @@ import { useLayoutSave } from "../../hooks/useLayoutSave";
 import type { LayoutFlush } from "../../hooks/usePanelUpdatesFlush";
 import { PanelDetailModal } from "../detailModal/PanelDetailModal";
 import { PanelCard } from "../PanelCard";
+import { RemovedPanelCard } from "../removed/RemovedPanelCard";
+import { isOutputRemoved } from "../../state/panelNarrowing";
 import { useDensity } from "../../../../theme/ThemeProvider";
 import { useKeyedEntrance } from "../../../../shared/motion/useKeyedEntrance";
 import {
@@ -233,25 +235,46 @@ export function DesktopPanelGrid({
                   : undefined
               }
             >
-              <PanelCard
-                panel={panel}
-                theme={theme}
-                isDragging={interaction.isDragging}
-                dashboardId={dashboardId}
-                isEditingTitle={isEditingTitle}
-                editingTitle={isEditingTitle ? title.editingTitle : ""}
-                editingTitleError={isEditingTitle ? title.editingTitleError : null}
-                isConfirmingDelete={isConfirmingDelete}
-                onMouseDown={detail.handleMouseDown}
-                onCardClick={detail.handleCardClick}
-                onStartEdit={detail.handleStartEdit}
-                onTitleChange={title.handleTitleChange}
-                onTitleKeyDown={title.handleTitleKeyDown}
-                onTitleBlur={title.handleTitleBlur}
-                onRequestDelete={detail.handleRequestDelete}
-                onCancelDelete={detail.handleCancelDelete}
-                onDetail={detail.handleDetail}
-              />
+              {/* HEL-1863: chosen HERE, above every data hook (`PanelCard` owns them): a removed Output panel
+                  mounts a hook-free card that requests nothing and never opens the detail view. */}
+              {isOutputRemoved(panel) ? (
+                <RemovedPanelCard
+                  panel={panel}
+                  theme={theme}
+                  dashboardId={dashboardId}
+                  isEditingTitle={isEditingTitle}
+                  editingTitle={isEditingTitle ? title.editingTitle : ""}
+                  editingTitleError={isEditingTitle ? title.editingTitleError : null}
+                  isConfirmingDelete={isConfirmingDelete}
+                  onMouseDown={detail.handleMouseDown}
+                  onStartEdit={detail.handleStartEdit}
+                  onTitleChange={title.handleTitleChange}
+                  onTitleKeyDown={title.handleTitleKeyDown}
+                  onTitleBlur={title.handleTitleBlur}
+                  onRequestDelete={detail.handleRequestDelete}
+                  onCancelDelete={detail.handleCancelDelete}
+                />
+              ) : (
+                <PanelCard
+                  panel={panel}
+                  theme={theme}
+                  isDragging={interaction.isDragging}
+                  dashboardId={dashboardId}
+                  isEditingTitle={isEditingTitle}
+                  editingTitle={isEditingTitle ? title.editingTitle : ""}
+                  editingTitleError={isEditingTitle ? title.editingTitleError : null}
+                  isConfirmingDelete={isConfirmingDelete}
+                  onMouseDown={detail.handleMouseDown}
+                  onCardClick={detail.handleCardClick}
+                  onStartEdit={detail.handleStartEdit}
+                  onTitleChange={title.handleTitleChange}
+                  onTitleKeyDown={title.handleTitleKeyDown}
+                  onTitleBlur={title.handleTitleBlur}
+                  onRequestDelete={detail.handleRequestDelete}
+                  onCancelDelete={detail.handleCancelDelete}
+                  onDetail={detail.handleDetail}
+                />
+              )}
             </div>
           );
         })}

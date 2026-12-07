@@ -27,7 +27,7 @@ import scala.concurrent.ExecutionContext
  *  JDBC `execute*` for exactly one request, from the route with an already-resolved caller (session
  *  authentication, which is history-independent, is excluded: `OutputRoutes` is built with a fixed
  *  user and `PublicDashboardRoutes` with `userOpt = None`). Bounds, derived in design.md D3:
- *  authenticated <= 7 (findById 2 + findConfigById 2 + 3 history reads), anonymous public <= 9. */
+ *  authenticated <= 7 (findById 2 + findConfigById 2 + 3 history reads), anonymous public <= 10 (9 + HEL-1863's one standing statement). */
 class OutputHistoryQueryCountSpec
     extends AnyWordSpec
     with Matchers
@@ -49,7 +49,8 @@ class OutputHistoryQueryCountSpec
   override def afterAll(): Unit  = { stopHarness(); super.afterAll() }
 
   private val AuthenticatedBound = 7
-  private val PublicBound        = 9
+  // 9 -> 10 (HEL-1863): the one creator-standing statement every public panel route now runs; still independent of point count.
+  private val PublicBound        = 10
 
   private val T: Instant = Instant.now().minus(3, ChronoUnit.DAYS).truncatedTo(ChronoUnit.MILLIS)
 
@@ -128,7 +129,7 @@ class OutputHistoryQueryCountSpec
   }
 
   "the public history route (anonymous caller, publicly shared dashboard)" should {
-    "issue the same number of executes (<= 9, both pools counted) at 3 points and at 150 points" in {
+    "issue the same number of executes (<= 10, both pools counted) at 3 points and at 150 points" in {
       val (_, small) = seedOutputWithPoints(3, "7d")
       val (_, large) = seedOutputWithPoints(150, "7d")
       val (dSmall, pSmall) = seedPublicPanel(small)

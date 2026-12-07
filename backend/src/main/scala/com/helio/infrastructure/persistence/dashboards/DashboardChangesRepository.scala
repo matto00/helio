@@ -2,6 +2,7 @@ package com.helio.infrastructure.persistence.dashboards
 
 import com.helio.domain.model.{DashboardChange, DashboardOutputChange, UserId}
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.pipelines.OutputStanding
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.SetParameter
 
@@ -21,8 +22,9 @@ import scala.concurrent.{ExecutionContext, Future}
  *     the newest `captured_at`. No other column is read.
  *
  *  The data query is shaped so that the cost is one index probe per distinct bound Output, never a walk of history:
- *  the inner join to `outputs` only drops a panel bound to a deleted Output, and the surviving Outputs reach the LATERAL
- *  `LIMIT 1` probe of the `(output_id, captured_at DESC)` index. */
+ *  the inner joins to `outputs`, `pipelines` and `dashboards` drop a panel bound to a deleted Output, and the standing
+ *  predicate (HEL-1863: two indexed EXISTS probes per Output) drops an Output whose creator lost edit standing; the
+ *  surviving Outputs reach the LATERAL `LIMIT 1` probe of the `(output_id, captured_at DESC)` index. */
 class DashboardChangesRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
 
   private implicit val setTextArray: SetParameter[Seq[String]] = SetParameter { (v, pp) =>
@@ -39,8 +41,11 @@ class DashboardChangesRepository(ctx: DbContext)(implicit ec: ExecutionContext) 
     sql"""SELECT o.dashboard_id, o.output_id, h.captured_at
           FROM (SELECT DISTINCT p.dashboard_id, p.output_id
                 FROM panels p
-                JOIN outputs ot ON ot.id = p.output_id
-                WHERE p.dashboard_id = ANY($ids) AND p.kind = 'output') o
+                JOIN outputs o ON o.id = p.output_id
+                JOIN pipelines pl ON pl.id = o.pipeline_id
+                JOIN dashboards d ON d.id = p.dashboard_id
+                -- HEL-1863: only an Output whose creator still has edit standing is reported
+                WHERE p.dashboard_id = ANY($ids) AND p.kind = 'output' AND #${OutputStanding.Predicate}) o
           LEFT JOIN LATERAL (SELECT captured_at FROM output_snapshot_history
                              WHERE output_id = o.output_id
                              ORDER BY captured_at DESC LIMIT 1) h ON true""".as[(String, String, Option[Timestamp])]
