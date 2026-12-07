@@ -134,7 +134,7 @@ private[protocols] trait AssistantProposalToolSchemas {
           "The per-kind config payload selected by type: rest_api {connectorId, endpoint?, method?, " +
             "queryParams?, headers?, pagination?, rateLimit?, rowCap?, maxResponseBytes?} (connectorId must reference an already-created Connector; " +
             "auth lives on the Connector, never here); " +
-            "sql {dialect, host, port, database, user, password, query, rowCap?}. Must be the EXACT config " +
+            s"sql {dialect, host, port, database, user, password, query, rowCap?, ${AssistantProposalPipelineSchemas.SqlTlsModeDoc}}. Must be the EXACT config " +
             "you intend to pass to propose_pipeline/propose_combined's inline source, pagination " +
             "and rateLimit, rowCap and maxResponseBytes included — verification is by exact equality."
         )

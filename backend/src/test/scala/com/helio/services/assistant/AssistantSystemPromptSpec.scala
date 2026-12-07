@@ -39,6 +39,12 @@ class AssistantSystemPromptSpec extends AnyWordSpec with Matchers {
       AssistantSystemPrompt.text should include("never both branches on the SAME root")
     }
 
+    // HEL-2011: the prompt states the consent rule the code enforces.
+    "tell the model never to set tlsMode insecure unless the user asked, and to ask after a TLS refusal" in {
+      AssistantSystemPrompt.text should include("NEVER set tlsMode to \"insecure\" unless the user asked for it in their own message")
+      AssistantSystemPrompt.text should include("reply with the word insecure")
+    }
+
     // HEL-914 task 9.5: anchors the roots[]/rootClientId/parentId/per-root-test_connection
     // corrections so a future change cannot silently regress to the singular-source prose.
     "describes roots as a non-empty array with per-root branch exclusivity, never a singular source object" in {

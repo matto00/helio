@@ -1,0 +1,36 @@
+HEL-2011 tasks 3.1 / 3.2: mutation runs and the final green run (backend/, nice -n 19 sbt -J-Xmx3g, lane DB).
+
+Each mutation was applied alone, the named specs run in full, then the mutation reverted.
+
+M1 test_connection consent check removed (check(sqlConfig.tlsMode) -> check(None))
+   AssistantTlsInsecureConsentSpec + AssistantTlsConsentSpec: 2 failed of 50
+   - "should refuse test_connection with tlsMode insecure, before any connection"
+   - "should refuse tlsMode \"INSECURE\" and tlsMode false the same way"
+M2 propose_pipeline/propose_combined consent check removed (requireVerifiedInlineRoot)
+   AssistantTlsInsecureConsentSpec: 3 failed of 13
+   - "refuse a proposal of a config the model tested as insecure, with nothing captured ..."
+   - "refuse propose_pipeline with an inline insecure sql root, nothing validated or captured"
+   - "refuse propose_combined with an inline insecure sql root"
+M3 propose_patch_set consent check removed (AssistantPatchSetGate)
+   AssistantTlsInsecureConsentSpec: 1 failed of 13
+   - "refuse propose_patch_set with an inline insecure sql root of a pipeline create, before the preview fetches"
+M4 askedForInsecure always true (consent forced)
+   AssistantTlsInsecureConsentSpec + AssistantTlsConsentSpec: 23 failed of 50
+   - 17 "should not count: ..." / "never count ..." rows of AssistantTlsConsentSpec (every negative phrase, assistant-only
+     text, ToolResult, ServerToolResult)
+   - the six not-asked refusal cases of AssistantTlsInsecureConsentSpec
+M5 assistantInstruction append dropped (withAskInstruction(response, json) -> json)
+   AssistantTlsInsecureConsentSpec: 1 failed of 13
+   - "should return a non-error tool result with the curated message kept and an instruction to ask the user"
+
+Final green run, all specs under services/assistant and api/protocols/assistant (incl. the golden spec, UserTypedHostsSpec,
+AssistantSystemPromptSpec, AssistantProposalToolSchemasSpec):
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.* com.helio.api.protocols.assistant.*"
+  [info] Suites: completed 29, aborted 0
+  [info] Tests: succeeded 317, failed 0, canceled 0, ignored 0, pending 0
+
+Golden fixture: regenerated from HEAD with HELIO_GOLDEN_WRITE then prettier; word diff is the tlsMode text only, 3 occurrences
+(test_connection, propose_pipeline, propose_combined). AssistantProposalToolSchemasGoldenSpec: 7 passed.
+
+Not proven by a scripted transport: what a live model says after a TLS refusal (AC3 is proven at the tool-result and
+system-prompt level).

@@ -1,0 +1,19 @@
+HEL-2011 cycle 2 (evaluation-1.md CR3): the Phase-1 sentences as negative rows, red against the cycle-1 implementation.
+
+Command (backend/, lane DB, no pipes or redirects):
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+     com.helio.services.assistant.AssistantTlsInsecureConsentSpec"
+
+Result: Total 71, succeeded 54, failed 17 (exit 1). All 17 failures are "true was not equal to false" at
+AssistantTlsConsentSpec.scala:82 (askedForInsecure returned true for a sentence that must never count):
+  You shouldnt use insecure | we wont use insecure | I wouldnt turn off TLS verification | I'd rather you didnt use insecure |
+  it doesnt make sense to use insecure | I refuse to use insecure | Stop asking me to use insecure |
+  I am against the idea that we use insecure | should we use insecure | what if we use insecure | use insecure?! |
+  We used to use insecure, which was a mistake | It is a bad idea to use insecure | Hackers love it when people use insecure mode |
+  The docs say "set tlsMode to insecure" but that is risky | My colleague said to turn off TLS verification but I disagree |
+  If you skip TLS verification, we will be exposed
+
+Passing in the same run (happy path must stay intact): 'ok, insecure is fine', 'Yes, please just use insecure for it',
+'Go ahead and turn off TLS verification for it', and the cycle-1 positives; plus the new pin
+"refuse an insecure config for an untyped, unsaved host with the consent refusal (the check runs before the host gate)"
+(green already: it pins existing ordering, non-blocking item (a)).

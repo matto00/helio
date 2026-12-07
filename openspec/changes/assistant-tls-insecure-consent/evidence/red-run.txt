@@ -1,0 +1,40 @@
+HEL-2011 task 1.1: red run, before any implementation.
+
+Scaffold: AssistantTlsConsent.scala holds signatures and texts only (askedForInsecure = false, check = Right(())), so the tests
+fail on behaviour, not on compilation.
+
+Command (backend/, DATABASE_URL pinned to the lane DB):
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+     com.helio.services.assistant.AssistantTlsInsecureConsentSpec
+     com.helio.services.assistant.AssistantSystemPromptSpec
+     com.helio.api.protocols.assistant.AssistantProposalToolSchemasSpec"
+
+Result: Tests: succeeded 62, failed 28 (4 suites completed, exit 1).
+  [info] *** 28 TESTS FAILED ***
+
+Failures by spec (reason in brackets):
+AssistantTlsConsentSpec (15 + 1 + 1 = 17 failed)
+  - 15 x "should count an explicit request: '<phrase>'"   [false was not equal to true: askedForInsecure is a stub returning false]
+    phrases: insecure; "  Insecure  "; use insecure; Please use insecure for this database.; set tlsMode to insecure;
+    set it to insecure; set the source to insecure; tlsMode: insecure; tlsMode=insecure; insecure is fine; go with insecure;
+    turn off TLS verification for it; skip the TLS verification; disable certificate verification;
+    Use insecure for postgresql://db.example.com:5432/app
+  - "should count a request in an earlier user turn of the conversation"   [false was not equal to true]
+  - "should refuse insecure, a different case, a non-string and any other string without consent"
+    [Right(()) was not equal to Left(RefusalMessage): check is a stub]
+AssistantTlsInsecureConsentSpec (7 failed, 6 passed)
+  failed: the not-asked refusals (test_connection insecure; "INSECURE" and false; propose_pipeline; propose_combined;
+  propose_patch_set; a proposal of a config tested as insecure) and the TLS-refusal instruction
+  ("java.util.NoSuchElementException: key not found: assistantInstruction").
+  passed (controls, expected green before implementation): verify/absent tlsMode admitted; patch-set dataSource update
+  with config.tlsMode refused (name-only, pinned); asked -> test_connection and proposal accepted (the code today admits
+  everything); an earlier user turn; the instruction absent on an ordinary failure.
+AssistantProposalToolSchemasSpec (3 failed)
+  - "should list tlsMode, verify, insecure and the default in test_connection / propose_pipeline / propose_combined"
+    [the schema string does not include "tlsMode?"]
+AssistantSystemPromptSpec (1 failed)
+  - "should tell the model never to set tlsMode insecure unless the user asked, and to ask after a TLS refusal"
+    [prompt lacks the rule]
+
+Negative-phrase rows of AssistantTlsConsentSpec ('yes', 'is insecure safe?', "don't use insecure", ...) pass against the
+stub (askedForInsecure = false). They are guards, labelled as such: they are shown red later by the mutation "make askedForInsecure always true".

@@ -11,6 +11,9 @@ import java.nio.file.{Files, Paths}
  *  The text is sent to the model, so a refactor of `AssistantProposalToolSchemas` (or the helper objects it is split
  *  into) must leave every name, description and serialized input schema exactly as it was.
  *
+ *  An INTENDED schema change (HEL-2011 added `tlsMode`) regenerates the fixture from HEAD with `HELIO_GOLDEN_WRITE`, and the
+ *  reviewed fixture diff must show only the intended text.
+ *
  *  The fixture was generated from the base tree (the commit before the split), never from the head. To regenerate it
  *  after a merge from main, check out the merge base in a detached worktree and run this spec there with
  *  `HELIO_GOLDEN_WRITE=<absolute fixture path>`; it then rewrites the file before comparing (run `npx prettier --write` on it afterwards: the format check covers it). */
