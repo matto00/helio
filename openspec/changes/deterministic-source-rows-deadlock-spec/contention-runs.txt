@@ -1,0 +1,11 @@
+HEL-2004 task 2.7: full SourceRowsDeadlockSpec under CPU contention, zero failures.
+Method (HEL-1850, archive 2026-12-05-fix-home-shelf-e2e-flake, condition (i)): two `taskset -c 0,1 nice -n 19 sh -c 'while :; do :; done'`
+busy loops (2 load workers, under the 4-worker cap) plus the test run confined to the same CPUs:
+  taskset -c 0,1 nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SourceRowsDeadlockSpec" x25 (one sbt session)
+Load PIDs stopped by exact PID (kill <pid> <pid>) after each batch; batch 1 PIDs 3736719 3736722, batch 2 PIDs 3754887 3754888.
+
+Batch 1:  25 [info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+          (each run took 1.5 to 2.3 s versus ~0.6 s uncontended, so the contention was real)
+Batch 2:  25 [info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+
+Total 50 of 50 contended runs: 0 failures.

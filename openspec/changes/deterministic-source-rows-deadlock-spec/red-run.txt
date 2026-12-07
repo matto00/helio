@@ -1,0 +1,15 @@
+HEL-2004 task 2.1: red run of the CURRENT (pre-rewrite) SourceRowsDeadlockSpec under the probe's forcing
+(reader i starts i*100 ms late; see probe.txt). Full spec file, nice -n 19 sbt -J-Xmx3g testOnly.
+
+[info] SourceRowsDeadlockSpec:
+[info] Readers whose combined growth passes the capacity
+[info] - should stall on the round-1 design (a waiting grow), finishing only after the wait bound: the red the new design removes *** FAILED ***
+[info]   results=Vector(true, true, true, true) ms=303: 0 was not greater than or equal to 1 (SourceRowsDeadlockSpec.scala:51)
+[info] - should complete or fail at once with 2 readers on the shipped design
+[info] - should complete or fail at once with 4 readers on the shipped design
+[info] Run completed in 1 second, 326 milliseconds.
+[info] Tests: succeeded 2, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests: com.helio.domain.connectors.SourceRowsDeadlockSpec
+
+Same assertion and the same all-true results vector as the CI failures (ms=2, ms=15 there).

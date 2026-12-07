@@ -1,0 +1,1 @@
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsDeadlockSpec.scala` — rewritten deterministic: prefix + CyclicBarrier, deferred release, published-handle stall gate, counting pool; no elapsed-ms assertion

@@ -1,0 +1,11 @@
+HEL-2004 task 2.6: full SourceRowsDeadlockSpec, 50 sequential runs, zero failures.
+Two sbt sessions of 25 consecutive `testOnly` commands each, `nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SourceRowsDeadlockSpec" x25`
+(runs are real, not cached: each prints its own "Run completed in ~600-700 milliseconds" line).
+
+Session 1 (summarised with `grep -E "Tests:|FAILED|elapsed" | sort | uniq -c`):
+     25 [info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+Session 2:
+     25 [info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+     (Run completed in 594 ... 705 milliseconds each)
+
+Total 50 of 50 runs: 3 tests succeeded, 0 failed.
