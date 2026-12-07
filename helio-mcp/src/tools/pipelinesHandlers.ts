@@ -23,6 +23,7 @@
  */
 
 import type { HelioApi, StaticColumn } from "../helioApi.js";
+import { TLS_WARNING, tlsWarningOf } from "../tlsWarning.js";
 import type {
   OutputResponse,
   PipelineProposalOutput,
@@ -42,6 +43,8 @@ export interface CreatePipelineResult extends PipelineSummaryResponse {
    *  so this is a follow-up `GET /api/pipelines/:id/outputs` read, attached here purely for the
    *  caller's convenience. */
   outputs?: OutputResponse[];
+  /** HEL-1864: present only when an inline SQL root was created with `tlsMode: "insecure"`; names each such root. */
+  tlsWarning?: string;
 }
 
 export interface CreatePipelineSourceInput {
@@ -68,7 +71,7 @@ async function resolveSource(
   api: HelioApi,
   pipelineName: string,
   source: CreatePipelineSourceInput,
-): Promise<{ sourceDataSourceId: string; createdSourceId?: string }> {
+): Promise<{ sourceDataSourceId: string; createdSourceId?: string; tlsWarning?: string }> {
   if (source.sourceId) return { sourceDataSourceId: source.sourceId };
 
   const name = source.name?.trim() || pipelineName;
@@ -113,8 +116,16 @@ async function resolveSource(
         password: config.password as string,
         query: config.query as string,
         rowCap: config.rowCap as number | undefined,
+        // HEL-1864: forwarded, never dropped: a dropped opt-out would silently become `verify`.
+        tlsMode: config.tlsMode as "verify" | "insecure" | undefined,
       });
-      return { sourceDataSourceId: result.source.id, createdSourceId: result.source.id };
+      return {
+        sourceDataSourceId: result.source.id,
+        createdSourceId: result.source.id,
+        ...(tlsWarningOf(result.source).tlsWarning
+          ? { tlsWarning: `Source "${name}": ${TLS_WARNING}` }
+          : {}),
+      };
     }
     default:
       throw new Error(
@@ -146,14 +157,25 @@ async function resolveRoots(
   api: HelioApi,
   pipelineName: string,
   roots: CreatePipelineRootInput[],
-): Promise<{ resolved: { sourceId: string; clientId?: string }[]; createdSourceIds: string[] }> {
+): Promise<{
+  resolved: { sourceId: string; clientId?: string }[];
+  createdSourceIds: string[];
+  tlsWarnings: string[];
+}> {
   const resolved: { sourceId: string; clientId?: string }[] = [];
   const createdSourceIds: string[] = [];
+  const tlsWarnings: string[] = [];
   for (const root of roots) {
     let sourceDataSourceId: string;
     let createdSourceId: string | undefined;
     try {
-      ({ sourceDataSourceId, createdSourceId } = await resolveSource(api, pipelineName, root));
+      let tlsWarning: string | undefined;
+      ({ sourceDataSourceId, createdSourceId, tlsWarning } = await resolveSource(
+        api,
+        pipelineName,
+        root,
+      ));
+      if (tlsWarning) tlsWarnings.push(tlsWarning);
     } catch (err) {
       if (createdSourceIds.length > 0) {
         const message = err instanceof Error ? err.message : String(err);
@@ -168,7 +190,7 @@ async function resolveRoots(
     resolved.push({ sourceId: sourceDataSourceId, clientId: root.clientId });
     if (createdSourceId) createdSourceIds.push(createdSourceId);
   }
-  return { resolved, createdSourceIds };
+  return { resolved, createdSourceIds, tlsWarnings };
 }
 
 export async function createPipelineHandler(
@@ -181,7 +203,13 @@ export async function createPipelineHandler(
     outputs?: PipelineProposalOutput[];
   },
 ): Promise<CreatePipelineResult> {
-  const { resolved, createdSourceIds } = await resolveRoots(api, input.name, input.roots);
+  const { resolved, createdSourceIds, tlsWarnings } = await resolveRoots(
+    api,
+    input.name,
+    input.roots,
+  );
+  // HEL-1864: an inline SQL root created with tlsMode "insecure" is reported by name; the warning rides on the result.
+  const tls = tlsWarnings.length > 0 ? { tlsWarning: tlsWarnings.join(" ") } : {};
 
   let summary: PipelineSummaryResponse;
   try {
@@ -206,9 +234,9 @@ export async function createPipelineHandler(
 
   if (input.outputs && input.outputs.length > 0) {
     const created = await api.listOutputsByPipeline(summary.id);
-    return { ...summary, outputs: created.items };
+    return { ...summary, outputs: created.items, ...tls };
   }
-  return summary;
+  return { ...summary, ...tls };
 }
 
 /** `add_outputs_from_shape(pipelineId, stepId?, shapeId, params, outputName, outputKind?)`
@@ -279,15 +307,16 @@ export async function addOutputsFromShapeHandler(
 export async function addPipelineRootHandler(
   api: HelioApi,
   input: { pipelineId: string; source: CreatePipelineSourceInput },
-): Promise<PipelineRootSummaryResponse> {
-  const { sourceDataSourceId, createdSourceId } = await resolveSource(
+): Promise<PipelineRootSummaryResponse & { tlsWarning?: string }> {
+  const { sourceDataSourceId, createdSourceId, tlsWarning } = await resolveSource(
     api,
     input.pipelineId,
     input.source,
   );
 
   try {
-    return await api.addPipelineRoot(input.pipelineId, { sourceId: sourceDataSourceId });
+    const root = await api.addPipelineRoot(input.pipelineId, { sourceId: sourceDataSourceId });
+    return tlsWarning ? { ...root, tlsWarning } : root;
   } catch (err) {
     if (createdSourceId) {
       const message = err instanceof Error ? err.message : String(err);

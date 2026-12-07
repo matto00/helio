@@ -4,6 +4,7 @@ import com.helio.domain.engine.{SourceReadLimitException, SourceReadLimits}
 import com.helio.domain.model.{DataSourceId, SqlSource, SqlSourceConfig, UserId}
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.SqlTestTls
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
@@ -35,7 +36,7 @@ class SqlReadLimitSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll 
   private val admitLocalhost: (String, InetAddress) => Boolean =
     (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
 
-  private def config(query: String) = SqlSourceConfig("postgresql", "localhost", pg.getPort, "postgres", "postgres", "postgres", query)
+  private def config(query: String) = SqlTestTls.insecure(SqlSourceConfig("postgresql", "localhost", pg.getPort, "postgres", "postgres", "postgres", query))
   private def source(query: String) =
     SqlSource(DataSourceId("s-hel1963"), "orders", UserId("u-hel1963"), Instant.now(), Instant.now(), config(query))
   private def await[T](f: Future[T]): T = Await.result(f, 60.seconds)

@@ -1,0 +1,38 @@
+HEL-1864 task 2.7a / design D6 (a)(i): the WHOLE backend suite, run AFTER the Verify default and the SqlTls mapping landed and BEFORE any existing spec was edited.
+Per leg, from backend/ (foreground, timeout 600000):
+  DATABASE_URL=<lane DB helio_hel1864, user only> DB_USER=matt HELIO_TEST_SHARD_INDEX=I HELIO_TEST_SHARD_COUNT=8 nice -n 19 sbt -J-Xmx3g testFull
+Output was filtered in the pipe to the result lines (no shell redirect, C4); each leg finished well under 600 s, so COUNT=16 was not needed.
+The 5 TLS specs written first (SqlTlsSpec, SqlTlsPostgresSpec, SqlTlsMysqlSpec, SqlTlsRunStatusSpec, the migration spec) and the two additions
+(SourceConfigEditSpec, SqlConnectionPoolSpec) are green in every leg and appear in no failure list below.
+
+LEG 0: Tests: succeeded 1026, failed 5   (Total 1031)
+  Failed suites: PipelineRunRoutesSpec, SqlConnectionPoolSpec, SqlSourceRowCapSpec
+  - POST /pipelines/:id/run returns 200 with populated rows for a healthy sql source
+  - return more than 1000 rows with a rowCap above 1000, untruncated (R1 SQL) / truncate at its rowCap and report that cap / cap at exactly 1000 with no rowCap (R2 SQL)
+  - reuse one REAL pgjdbc connection (same backend pid) when read through the connect chokepoint
+LEG 1: Tests: succeeded 1455, failed 4   (Total 1459)
+  Failed suites: InProcessPipelineEngineConnectorsSpec, SourceSampleServiceSpec
+  - loadRows: SqlSource fetches via SqlConnectorDriver ...; loadRowsWithStats: a SQL source with more rows than the cap ...
+  - report a truncated SQL read with an unknown total as sourceRowCount None; encode SQL integers losslessly as doubles
+LEG 2: Tests: succeeded 1412, failed 12   (Total 1424)
+  Failed suites: SourceRowsSqlSpec, SqlConnectorTlsSpec, PipelineRunServiceSourceExecutionSpec, SourceReadLimitSourceStatusSpec
+  - SqlConnectorTlsSpec: complete sslmode=require and report an encrypted session; use TLS through SqlConnectorDriver.connect (driver default sslmode=prefer)
+  - SourceRowsSqlSpec: 5 pool/claim tests; SourceReadLimitSourceStatusSpec: 3 x "answer 422 for a SQL ... over the fetch limit"
+LEG 3: Tests: succeeded 2317, failed 19   (Total 2336)
+  Failed suites: PipelineAnalyzeProposalRoutesSpec, SourceServiceInferAndRefreshSpec, SqlSourcePoolingServiceSpec, SqlReadShapesSpec
+LEG 4: Tests: succeeded 1726, failed 4, canceled 4   (Total 1730)
+  Failed suites: PipelineApplyProposalRollbackSpec, SourceCreatePostInsertCleanupSpec, SourceServiceSpec
+LEG 5: Tests: succeeded 1341, failed 2, canceled 2   (Total 1343)
+  Failed suites: ProposalReadLimitStatusSpec, DataSourceRoutesConnectionStaticSpec
+LEG 6: Tests: succeeded 1424, failed 36, canceled 9   (Total 1460)
+  Failed suites: SqlConnectorSpec (includes "build a MySQL JDBC URL with SSL disabled", the intended D6 (b) rewrite), SqlConnectorGuardSpec,
+                 SqlSourceReadLimitEngineSpec, SqlConnectorEgressGuardSpec, AuditMutationInstrumentationRefreshSpec
+LEG 7: Tests: succeeded 1457, failed 12, canceled 1   (Total 1469)
+  Failed suites: SqlReadLimitSpec, SqlConnectorRebindingSpec
+
+RED SET (suites red under the Verify default):
+PipelineRunRoutesSpec, SqlConnectionPoolSpec, SqlSourceRowCapSpec, InProcessPipelineEngineConnectorsSpec, SourceSampleServiceSpec,
+SourceRowsSqlSpec, SqlConnectorTlsSpec, PipelineRunServiceSourceExecutionSpec, SourceReadLimitSourceStatusSpec, PipelineAnalyzeProposalRoutesSpec,
+SourceServiceInferAndRefreshSpec, SqlSourcePoolingServiceSpec, SqlReadShapesSpec, PipelineApplyProposalRollbackSpec, SourceCreatePostInsertCleanupSpec,
+SourceServiceSpec, ProposalReadLimitStatusSpec, DataSourceRoutesConnectionStaticSpec, SqlConnectorSpec, SqlConnectorGuardSpec, SqlSourceReadLimitEngineSpec,
+SqlConnectorEgressGuardSpec, AuditMutationInstrumentationRefreshSpec, SqlReadLimitSpec, SqlConnectorRebindingSpec   (25 suites)

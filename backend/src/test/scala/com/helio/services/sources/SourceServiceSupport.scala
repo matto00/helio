@@ -2,6 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.sources.RestApiConfigPayload
 import com.helio.api.protocols.sources.SqlSourceConfigPayload
+import com.helio.testsupport.SqlTestTls
 import com.helio.services.sources.SourceService
 import com.helio.domain.connectors.RestApiConnectorDriver
 import org.apache.pekko.actor.typed.ActorSystem
@@ -80,7 +81,7 @@ trait SourceServiceSupport extends HelioRouteTest with BeforeAndAfterAll { this:
   /** A SQL config that queries the embedded Postgres instance itself — same pattern
    *  `SqlConnectorSpec.liveConfig` uses, so `SqlConnectorDriver.execute` runs a real query. */
   protected def sqlConfig(query: String): SqlSourceConfigPayload =
-    SqlSourceConfigPayload(
+    SqlTestTls.insecure(SqlSourceConfigPayload(
       dialect  = "postgresql",
       host     = "localhost",
       port     = embeddedPostgres.getPort,
@@ -88,7 +89,7 @@ trait SourceServiceSupport extends HelioRouteTest with BeforeAndAfterAll { this:
       user     = "postgres",
       password = "postgres",
       query    = query
-    )
+    ))
 
   /** A `RestApiConnectorDriver` whose response is driven by an in-memory function rather than a real HTTP
    *  request. `RestApiConnectorDriver.inferSchema`/the trait `fetch(config, maxRows)` both delegate to the

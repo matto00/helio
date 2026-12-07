@@ -180,6 +180,11 @@
                 "minimum": 1,
                 "maximum": 25000,
                 "description": "HEL-1012: this source's row cap (default 1000); out of range is a 400, never clamped."
+              },
+              "tlsMode": {
+                "type": ["string", "null"],
+                "enum": ["verify", "insecure", null],
+                "description": "HEL-1864: `verify` (the default when absent or null) requires verified TLS; `insecure` is the owner-only opt-out (encrypts when offered, never verified). Any other value is a 400 naming tlsMode."
               }
             },
             "additionalProperties": false

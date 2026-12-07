@@ -1,0 +1,15 @@
+HEL-1864 task 2.7a / design D6 (a)(ii): causal attribution control. ONLY the default flipped, uncommitted, reverted immediately after.
+
+PROBE DIFF (backend/src/main/scala/com/helio/domain/model/SourceConfigs.scala, object SqlTlsMode; the single constant every default reads):
+-  val Default: SqlTlsMode = Verify
++  val Default: SqlTlsMode = Insecure
+(reverted; `grep -n "val Default" ...` afterwards shows `val Default: SqlTlsMode = Verify`; git never saw the probe)
+
+Run, from backend/ (DATABASE_URL = lane DB helio_hel1864):
+  nice -n 19 sbt -J-Xmx3g "testOnly <the 12 red suites of legs 0-3>"
+    Tests: succeeded 127, failed 1   -> the one failure is MY new SqlConnectionPoolSpec case "close the old pool when the stored tlsMode changes ..." (it assumes a Verify default; both
+                                         modes are Insecure under the probe). Every pre-existing red spec of those suites is GREEN under the probe.
+  nice -n 19 sbt -J-Xmx3g "testOnly <the 13 red suites of legs 4-7>"
+    Tests: succeeded 170, failed 1   -> the one failure is SqlConnectorSpec "build a MySQL JDBC URL with SSL disabled" (asserts the removed useSSL=false literal; rewritten under D6 (b)).
+                                         Every other pre-existing red spec is GREEN under the probe.
+Conclusion: all 25 suites of the red set are admitted (red under Verify, green under the probe) apart from the two named cases, neither a fixture defect.

@@ -1,8 +1,10 @@
-// HEL-1907 D8: the SQL half of the edit-settings form: the query and the row cap are editable; the connection (dialect, host, port,
-// database, user, password) is fixed when the source is created and is shown, never as an input.
+// HEL-1907 D8: the SQL half of the edit-settings form: the query, the row cap and (HEL-1864) the TLS verification setting are editable;
+// the connection (dialect, host, port, database, user, password) is fixed when the source is created and is shown, never as an input.
 
 import { FormField } from "../../../shared/ui/FormField";
 import { Textarea } from "../../../shared/ui/Textarea";
+import { Toggle } from "../../../shared/ui/Toggle";
+import { SqlTlsWarning } from "./SqlTlsWarning";
 import type { EditSourceSettingsForm } from "../editSettings/useEditSourceSettings";
 import type { SqlSource } from "../types/dataSource";
 import { IntegerField } from "./forms/RestReadLimitsField";
@@ -58,6 +60,16 @@ export function EditSourceSettingsSql({ source, form, errors }: EditSourceSettin
           aria-describedby={errors.query ? "edit-source-query-error" : undefined}
         />
       </FormField>
+
+      <div className="edit-source-settings__tls">
+        <Toggle
+          id="edit-source-verify-tls"
+          label="Verify TLS certificate (recommended)"
+          checked={state.tlsMode === "verify"}
+          onChange={(on) => set("tlsMode", on ? "verify" : "insecure")}
+        />
+        {state.tlsMode === "insecure" ? <SqlTlsWarning /> : null}
+      </div>
 
       <IntegerField
         label="Row cap"

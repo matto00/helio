@@ -1,0 +1,71 @@
+- `CLAUDE.md` — source docs: the `tlsMode` bullet, `tlsMode` as the one editable SQL connection field
+- `backend/src/main/resources/db/migration/V155__sql_sources_tls_mode_grandfather.sql` — grandfathers every existing SQL source as `insecure` (NO FORCE / FORCE RLS bracket)
+- `backend/src/main/scala/com/helio/domain/model/SourceConfigs.scala` — `SqlTlsMode` ADT (`Default` = Verify) and `tlsMode` as the last field of `SqlSourceConfig`
+- `backend/src/main/scala/com/helio/api/protocols/sources/SourceConfigPayloads.scala` — `tlsMode` last field of the payload, checked decode (400 naming `tlsMode`), type-only stored decode, `fromDomain` writes it
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceConfigCodec.scala` — `jsonFormat9` for the stored codec
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala` — `jsonFormat9` for the wire codec
+- `backend/src/main/scala/com/helio/domain/connectors/SqlTls.scala` — NEW: the one (dialect, mode) to driver Properties mapping, pgjdbc SSL factory and hostname verifier, typed refusal and classification
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` — URL carries no TLS key; `connect` takes `testTrustStore`, classifies a TLS refusal (Verify only); `failureMessage` and `fetchPooled` carry it
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectionProbe.scala` — the connection test surfaces the curated message
+- `backend/src/main/scala/com/helio/domain/connectors/SqlPoolRegistry.scala` — `tlsMode` joins the pool fingerprint (C17)
+- `backend/src/main/scala/com/helio/domain/engine/SourceReadLimits.scala` — `isLimitError` equality check for `SqlTls.RefusedMessage`
+- `backend/src/main/scala/com/helio/services/sources/SourceConfigEditService.scala` — `tlsMode` is editable and tuning-only
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsSpec.scala` — NEW: mapping table, payload validation, stored decode, fingerprint
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsPostgresSpec.scala` — NEW: Postgres verify refusals, positive control, insecure behaviour against fakes
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsMysqlSpec.scala` — NEW: MySQL verify refusals, positive control, insecure behaviour against fakes
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsTestCerts.scala` — NEW: test-runtime keytool certificates
+- `backend/src/test/scala/com/helio/domain/connectors/FakePgTlsServer.scala` — NEW: fake Postgres front door
+- `backend/src/test/scala/com/helio/domain/connectors/FakeMysqlTlsServer.scala` — NEW: fake MySQL front door
+- `backend/src/test/scala/com/helio/services/pipelines/SqlTlsRunStatusSpec.scala` — NEW: run errorLog, dry run, sample, preview, refresh, infer all 422 with the message
+- `backend/src/test/scala/com/helio/infrastructure/persistence/SqlSourcesTlsModeGrandfatherMigrationSpec.scala` — NEW: migration on the non-superuser harness
+- `backend/src/test/scala/com/helio/testsupport/SqlTestTls.scala` — NEW: the one `insecure` helper for existing specs (design D6 (a)(iii))
+- `backend/src/test/scala/com/helio/services/sources/SqlTlsModeEditSpec.scala` — NEW: tlsMode edit is tuning-only (no read, null resets, bad value 400)
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsPoolSpec.scala` — NEW: a tlsMode change closes the old pool (C17)
+- `backend/src/test/scala/com/helio/api/routes/sources/SqlTlsRoutesSpec.scala` — NEW: HTTP route proof: connection test, create, PATCH, sample, dry run, step and Output preview
+- `backend/src/test/scala/com/helio/api/routes/pipelines/SqlTlsAnalyzeProposalRoutesSpec.scala` — NEW: analyze-proposal 422 with the exact message
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectionPoolSpec.scala` — existing real-connection case wrapped by `SqlTestTls`
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorDriverSpec.scala` — D6 (b): URL assertion rewritten against `SqlTls`; builder wrapped
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorTlsSpec.scala` — D6 (c): prefer becomes explicit Insecure, new Verify refusal and Verify positive control
+- `backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala` — `SqlTestTls` wrapper at its payload builder (mapped red spec)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineAnalyzeProposalRoutesSupport.scala` — wrapper at the shared payload builder (PipelineAnalyzeProposalRoutesSpec)
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineApplyProposalRollbackSpec.scala` — `"tlsMode":"insecure"` in its inline SQL root JSON
+- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineRunRoutesSpec.scala` — `"tlsMode":"insecure"` in its live SQL config JSON
+- `backend/src/test/scala/com/helio/api/routes/sources/DataSourceRoutesConnectionStaticSpec.scala` — `"tlsMode":"insecure"` in `sqlBody`
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsSqlSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorEgressGuardSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorGuardSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorRebindingSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/domain/connectors/SqlReadLimitSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/domain/connectors/SqlReadMeasure.scala` — wrapper at `configFor` (SqlReadShapesSpec's builder)
+- `backend/src/test/scala/com/helio/domain/engine/InProcessPipelineEngineConnectorsSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/domain/engine/SqlSourceReadLimitEngineSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/domain/engine/SqlSourceRowCapSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceSeedSupport.scala` — `"tlsMode":"insecure"` in `seedSqlDs` JSON (PipelineRunServiceSourceExecutionSpec)
+- `backend/src/test/scala/com/helio/services/pipelines/ProposalReadLimitStatusSpec.scala` — `"tlsMode":"insecure"` in its inline SQL root JSON
+- `backend/src/test/scala/com/helio/services/sources/SourceCreatePostInsertCleanupSpec.scala` — wrapper at its payload builder
+- `backend/src/test/scala/com/helio/services/sources/SourceReadLimitSourceStatusSpec.scala` — wrapper at its payload and config builders
+- `backend/src/test/scala/com/helio/services/sources/SourceSampleServiceSpec.scala` — wrapper at its config builder
+- `backend/src/test/scala/com/helio/services/sources/SourceServiceSupport.scala` — wrapper at the shared `sqlConfig` payload builder (SourceServiceSpec, SourceServiceInferAndRefreshSpec)
+- `backend/src/test/scala/com/helio/services/sources/SqlSourcePoolingServiceSpec.scala` — wrapper at its config and payload builders
+- `schemas/sources/data-source.schema.json` — optional `tlsMode` enum on the SQL config
+- `schemas/sources/patch-data-source-request.schema.json` — optional `tlsMode` on the config patch
+- `schemas/pipelines/create-pipeline-request.schema.json` — optional `tlsMode` on `sqlConfig`
+- `schemas/pipelines/pipeline-proposal.schema.json` — `tlsMode` in the SQL config prose
+- `frontend/src/features/sources/types/dataSource.ts` — `SqlTlsMode` and `tlsMode?` on the SQL config type
+- `frontend/src/features/sources/types/sourceConfigEdit.ts` — doc: `tlsMode` is a SQL patch key
+- `frontend/src/features/sources/sqlTlsWarning.ts` — NEW: the warning constant (pinned by the seam fixture)
+- `frontend/src/features/sources/ui/SqlTlsWarning.tsx` / `SqlTlsWarning.css` — NEW: the shared warning component (warning-surface tokens, icon + text)
+- `frontend/src/features/sources/ui/forms/SqlTab.tsx` — "Verify TLS certificate (recommended)" control, on by default; `buildConfig` always sends `tlsMode`
+- `frontend/src/features/sources/editSettings/editSourceSettings.ts` — `tlsMode` form state, SQL patch key, never shaping
+- `frontend/src/features/sources/ui/EditSourceSettingsSql.tsx` / `EditSourceSettings.css` — the control prefilled, warning while insecure
+- `frontend/src/features/sources/ui/SourceDetailPanel.tsx` — the warning for an insecure SQL source with the settings form closed
+- `frontend/src/features/sources/ui/SqlTlsUi.test.tsx` — NEW: Jest for all of the above
+- `helio-mcp/src/tlsWarning.ts` — NEW: the warning constant and helpers
+- `helio-mcp/src/helioApi/sources.ts` — `createSqlDataSource` forwards `tlsMode`
+- `helio-mcp/src/tools/writePipelineSteps.ts` — `create_sql_data_source` accepts `tlsMode`, result carries `tlsWarning`
+- `helio-mcp/src/tools/updateDataSource.ts` — `update_data_source` accepts `tlsMode`, result carries `tlsWarning`
+- `helio-mcp/src/tools/pipelinesHandlers.ts` — inline SQL root forwards `tlsMode`; `create_pipeline` and `add_root` results carry `tlsWarning`
+- `helio-mcp/src/tools/readLists.ts` — the full `list_data_sources` item carries `tlsWarning`; lean unchanged
+- `helio-mcp/src/tools/pipelines.ts` — `add_root` description names `tlsWarning`
+- `helio-mcp/src/tools/sqlTls.test.ts` — NEW: MCP tests (incl. `add_root`)
+- `shared-test-fixtures/sql-tls/warning.json` — NEW: seam fixture pinning the warning text in frontend and MCP

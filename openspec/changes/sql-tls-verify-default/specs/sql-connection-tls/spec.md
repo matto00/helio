@@ -1,0 +1,144 @@
+## Purpose
+
+Defines how a SQL source's connection is protected in transit: TLS with server verification by default, a per-source
+opt-out the owner controls, how the opt-out is surfaced, and how existing sources were grandfathered.
+
+## ADDED Requirements
+
+### Requirement: SQL sources connect with verified TLS by default
+
+A `sql` source's config SHALL accept an optional `tlsMode` of `verify` or `insecure`; an absent `tlsMode` SHALL mean
+`verify`. Any other value or type SHALL be a `400` naming `tlsMode`, never coerced. Under `verify` every connection to
+the source (runs, dry runs, previews, samples, refresh, infer, create and the connection test) SHALL require TLS, verify
+the server certificate against the server's default trusted certificate authorities, and verify that the certificate
+matches the configured host (Postgres `verify-full`, MySQL `VERIFY_IDENTITY`). A server that offers no TLS, presents a
+certificate no trusted authority signed, or presents a certificate for another host SHALL be refused before the password
+is sent in a form an impostor can read and before any query runs.
+
+#### Scenario: New source defaults to verify
+
+- **WHEN** an owner creates a SQL source with no `tlsMode`
+- **THEN** connections to it use verified TLS
+
+#### Scenario: Untrusted certificate is refused (Postgres)
+
+- **WHEN** a Postgres source in `verify` mode points at a server presenting a self-signed certificate
+- **THEN** the connection fails with the curated TLS message and no query runs
+
+#### Scenario: Untrusted certificate is refused (MySQL)
+
+- **WHEN** a MySQL source in `verify` mode points at a server presenting a self-signed certificate
+- **THEN** the connection fails with the curated TLS message and no handshake response carrying credentials is sent
+
+#### Scenario: Host mismatch is refused (MySQL)
+
+- **WHEN** a MySQL source in `verify` mode points at a server whose trusted certificate names another host
+- **THEN** the connection fails with the curated TLS message
+
+#### Scenario: Server without TLS is refused under verify
+
+- **WHEN** a source in `verify` mode points at a server that does not offer TLS
+- **THEN** the connection fails with the curated TLS message
+
+#### Scenario: Bad tlsMode is refused
+
+- **WHEN** an owner creates a SQL source with `tlsMode: "off"` or `tlsMode: true`
+- **THEN** the response is `400` naming `tlsMode` and nothing is stored
+
+### Requirement: The insecure opt-out encrypts when offered but never verifies
+
+Under `tlsMode: "insecure"` a connection SHALL use TLS when the server offers it, SHALL NOT verify the certificate or
+host, and SHALL still connect to a server that offers no TLS (Postgres `prefer`, MySQL `PREFERRED`).
+
+#### Scenario: Opt-out connects to a self-signed server
+
+- **WHEN** a source in `insecure` mode points at a server presenting a self-signed certificate
+- **THEN** the connection succeeds
+
+#### Scenario: Opt-out connects to a MySQL server without TLS
+
+- **WHEN** a MySQL source in `insecure` mode points at a server that does not offer TLS
+- **THEN** the client proceeds with the login handshake instead of refusing
+
+### Requirement: A TLS failure names the opt-out
+
+A connection to a `verify` source refused for a TLS reason (no TLS offered, an untrusted certificate, or a certificate
+for another host) SHALL surface one curated message that contains no host, user, password, certificate content or
+driver text, says the server did not pass TLS verification, and names setting the source's `tlsMode` to `insecure` as
+the opt-out. It SHALL reach every surface that shows a SQL connection or execution failure: a run's error log (named for
+the source), a dry run and step/Output preview (`422`), the sample, source preview, refresh, infer and
+analyze-proposal routes (`422`),
+create and config-edit `fetchError`, and the connection test's error. A connection failure of an `insecure` source SHALL
+NOT carry this message; it keeps the existing generic SQL failure message.
+
+#### Scenario: Run error names the opt-out
+
+- **WHEN** a pipeline run reads a `verify` SQL source whose server certificate is untrusted
+- **THEN** the run's error names the source and carries the curated TLS message, which mentions `tlsMode` and `"insecure"`
+
+#### Scenario: Sample route answers 422
+
+- **WHEN** the owner requests the sample of a `verify` SQL source whose server offers no TLS
+- **THEN** the response is `422` with the curated TLS message
+
+#### Scenario: Host mismatch is a TLS failure
+
+- **WHEN** a `verify` source's server presents a certificate a trusted authority signed for another host
+- **THEN** the connection fails with the curated TLS message
+
+#### Scenario: Insecure failures keep the generic message
+
+- **WHEN** an `insecure` source's connection fails during a broken TLS handshake
+- **THEN** the error is the existing generic SQL failure message, not the TLS message
+
+### Requirement: Only the owner controls the opt-out, and it is always visible
+
+Only the source's owner SHALL be able to set or change `tlsMode`, at create (web form, `POST /api/sources`, inline
+pipeline roots including helio-mcp `create_pipeline`'s, helio-mcp `create_sql_data_source`) or later by config edit
+(web settings form, `PATCH /api/data-sources/:id`, helio-mcp `update_data_source`). Every `insecure` SQL source SHALL
+show the warning "TLS verification is off: this database's password and data can be read or changed in transit." on the
+SQL create form when the opt-out is chosen, on the source detail panel whether or not its settings form is open, in
+the source's settings form, in the helio-mcp `create_sql_data_source`, `update_data_source`, `create_pipeline` and
+`add_root` (for an inline SQL root) results, and on its item
+in the full (non-lean) helio-mcp data source listing. Lean listings and the workspace-context summary,
+which carry no per-source warnings, are unchanged.
+
+#### Scenario: Grantee cannot change tlsMode
+
+- **WHEN** an editor grantee patches a SQL source's `tlsMode`
+- **THEN** the response is the same `404` a stranger gets and nothing changes
+
+#### Scenario: Detail panel warns with settings closed
+
+- **WHEN** the owner opens a grandfathered `insecure` SQL source and does not open Edit settings
+- **THEN** the detail panel shows the warning
+
+#### Scenario: MCP update can switch the mode
+
+- **WHEN** an agent calls helio-mcp `update_data_source` with `config: {tlsMode: "insecure"}` on a SQL source it owns
+- **THEN** the source is updated and the result carries the warning
+
+#### Scenario: MCP output warns
+
+- **WHEN** an agent creates a SQL source with `tlsMode: "insecure"` through helio-mcp, or lists sources (not lean)
+  including one
+- **THEN** the tool output carries the warning text for that source
+
+### Requirement: Existing SQL sources were grandfathered as insecure
+
+Every SQL source that existed before this change SHALL be stored with `tlsMode: "insecure"` (owner ruling 2026-12-07),
+so it keeps connecting, shows the warning, and its owner can switch it to `verify`.
+
+#### Scenario: Pre-existing MySQL source keeps working
+
+- **WHEN** a MySQL source created before this change reads from a server without TLS after the upgrade
+- **THEN** it still connects, and its settings show the warning
+
+### Requirement: A pool never crosses TLS modes
+
+A pooled SQL connection opened under one `tlsMode` SHALL NOT be reused after the source's `tlsMode` changes.
+
+#### Scenario: Switching to verify drops the old pool
+
+- **WHEN** an owner switches a pooled source from `insecure` to `verify`
+- **THEN** the next read opens a new connection under `verify`

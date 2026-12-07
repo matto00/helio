@@ -13,6 +13,7 @@ import com.helio.api.routes.sources.SourceRoutes
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
+import com.helio.testsupport.SqlTestTls
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.stream.{Materializer, SystemMaterializer}
@@ -94,7 +95,7 @@ class SourceCreatePostInsertCleanupSpec extends AnyWordSpec with Matchers with H
 
   private def sqlRequest(query: String) = SqlCreateSourceRequest(
     s"sql-${UUID.randomUUID()}", DataSourceKind.Sql,
-    SqlSourceConfigPayload("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query)
+    SqlTestTls.insecure(SqlSourceConfigPayload("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query))
   )
 
   private def bareUrlRequest() = CreateSourceRequest(

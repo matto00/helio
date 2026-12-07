@@ -115,7 +115,7 @@ object SqlPoolRegistry {
   /** SHA-256 over length-prefixed fields (no concatenation ambiguity), hex; never logged. */
   def fingerprint(config: SqlSourceConfig): String = {
     val md = MessageDigest.getInstance("SHA-256")
-    Seq(config.dialect, config.host, config.port.toString, config.database, config.user, config.password).foreach { f =>
+    Seq(config.dialect, config.host, config.port.toString, config.database, config.user, config.password, config.tlsMode.wire).foreach { f =>
       val bytes = f.getBytes(StandardCharsets.UTF_8)
       md.update(ByteBuffer.allocate(4).putInt(bytes.length).array())
       md.update(bytes)

@@ -1,0 +1,16 @@
+/* HEL-1864: the insecure-TLS warning, the warning-surface treatment the paged-read warning uses (tokens only, both themes). */
+.sql-tls-warning {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--app-warning-surface);
+  color: var(--app-text);
+  border-radius: var(--app-radius-sm);
+  font-size: var(--text-xs);
+}
+
+.sql-tls-warning__icon {
+  flex: none;
+}

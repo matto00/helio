@@ -53,6 +53,9 @@ export interface RestApiSourceConfig {
   headers?: Record<string, string>;
 }
 
+/** HEL-1864: `verify` (the default when absent) requires verified TLS; `insecure` is the owner-only opt-out. */
+export type SqlTlsMode = "verify" | "insecure";
+
 export interface SqlSourceConfig {
   dialect: "postgresql" | "mysql";
   host: string;
@@ -61,6 +64,7 @@ export interface SqlSourceConfig {
   user: string;
   password: string;
   query: string;
+  tlsMode?: SqlTlsMode;
 }
 
 interface DataSourceBase {

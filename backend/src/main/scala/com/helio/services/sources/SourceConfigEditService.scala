@@ -132,7 +132,7 @@ object SourceConfigEditService {
 
   private val RestEditable: Set[String] =
     Set("pagination", "rateLimit", "rowCap", "maxResponseBytes", "endpoint", "method", "queryParams", "headers", "body", "bodyContentType", "rootSelector", "parameters")
-  private val SqlEditable: Set[String]  = Set("rowCap", "query")
+  private val SqlEditable: Set[String]  = Set("rowCap", "query", "tlsMode")
   /** Fixed once the source exists: the connector and every SQL connection field (the password is never client-writable). */
   private val CreateOnly: Set[String]   = Set("connectorId", "url", "auth", "dialect", "host", "port", "database", "user", "password")
   private val NotNullable: Set[String]  = Set("endpoint", "method", "query")

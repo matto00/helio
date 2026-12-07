@@ -1,0 +1,15 @@
+HEL-1864 task 2.8 mutation (C12): revert the verify mapping per dialect in SqlTls.properties, show the refusal specs go red, restore. Never committed.
+
+M1 Postgres verify -> Map("sslmode" -> "prefer")   (the pre-change behaviour)
+  nice -n 19 sbt -J-Xmx3g "testOnly SqlTlsSpec SqlTlsPostgresSpec SqlConnectorTlsSpec SqlTlsRunStatusSpec"
+  Tests: succeeded 20, failed 14. Red: SqlTlsPostgresSpec "refused ... send no StartupMessage" (self-signed, and no-TLS), "refused (host mismatch)",
+  "be the mode that connects where verify is refused (embedded Postgres, no TLS)"; SqlConnectorTlsSpec "refuse the same self-signed server under Verify";
+  SqlTlsSpec both Postgres verify mapping rows; SqlTlsRunStatusSpec all 6 surfaces (real run, dry run, sample, preview, refresh, infer).
+  Restored; SqlTlsPostgresSpec green again.
+
+M2 MySQL verify -> Map("sslMode" -> "DISABLED")     (the pre-change useSSL=false)
+  nice -n 19 sbt -J-Xmx3g "testOnly SqlTlsSpec SqlTlsMysqlSpec SqlConnectorSpec"
+  Tests: succeeded 26, failed 9. Red: SqlTlsMysqlSpec "refused ... no HandshakeResponse" (self-signed), "surface the exact curated message through execute",
+  "refused (host mismatch)", "complete TLS and send the HandshakeResponse over it" (positive control), "refused ... without CLIENT_SSL";
+  SqlTlsSpec three MySQL mapping rows + "every TLS key in Properties"; SqlConnectorSpec "carry MySQL verify and insecure only as Properties".
+  Restored; SqlTlsSpec + SqlTlsMysqlSpec + SqlTlsPostgresSpec: Tests: succeeded 31, failed 0.

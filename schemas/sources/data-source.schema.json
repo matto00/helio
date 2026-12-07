@@ -280,6 +280,11 @@
               "minimum": 1,
               "maximum": 25000,
               "description": "HEL-1012: this source's row cap for a pipeline run; absent means the default 1000. Over 25000 or not an integer is a 400, never clamped."
+            },
+            "tlsMode": {
+              "type": "string",
+              "enum": ["verify", "insecure"],
+              "description": "HEL-1864: how the connection is protected in transit. `verify` (the default when absent) requires TLS and verifies the server certificate and host (Postgres verify-full, MySQL VERIFY_IDENTITY, JVM default trust store); `insecure` is the owner-only opt-out (encrypts when offered, never verified). Any other value is a 400 naming tlsMode."
             }
           },
           "additionalProperties": false

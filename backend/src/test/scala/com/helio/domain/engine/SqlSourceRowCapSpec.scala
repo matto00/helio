@@ -4,6 +4,7 @@ import com.helio.domain.model.{DataSourceId, SqlSource, SqlSourceConfig, UserId}
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.SqlTestTls
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
@@ -32,7 +33,7 @@ class SqlSourceRowCapSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
   private def source(total: Int, rowCap: Option[Int]): SqlSource =
     SqlSource(
       DataSourceId("ds-sql-cap"), "sql-cap", UserId("00000000-0000-0000-0000-000000000001"), Instant.now(), Instant.now(),
-      SqlSourceConfig("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", s"SELECT * FROM generate_series(1, $total) AS n", rowCap)
+      SqlTestTls.insecure(SqlSourceConfig("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", s"SELECT * FROM generate_series(1, $total) AS n", rowCap))
     )
 
   "a SQL source" should {

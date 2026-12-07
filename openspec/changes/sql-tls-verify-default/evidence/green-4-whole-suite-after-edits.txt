@@ -1,0 +1,12 @@
+HEL-1864 task 2.75 / design D6 (a)(v): the SAME 8 shards (HELIO_TEST_SHARD_INDEX=0..7, HELIO_TEST_SHARD_COUNT=8, nice -n 19 sbt -J-Xmx3g testFull, from backend/)
+re-run after the SqlTestTls / "tlsMode":"insecure" edits and the D6 (b)/(c) rewrites. Result lines (output filtered in the pipe):
+
+LEG 0: Total number of tests run: 1031 ; Tests: succeeded 1031, failed 0, canceled 0
+LEG 1: Total number of tests run: 1459 ; Tests: succeeded 1459, failed 0, canceled 0
+LEG 2: Total number of tests run: 1426 ; Tests: succeeded 1426, failed 0, canceled 0
+LEG 3: Total number of tests run: 2336 ; Tests: succeeded 2336, failed 0, canceled 0
+LEG 4: Total number of tests run: 1730 ; Tests: succeeded 1730, failed 0, canceled 4   (the same 4 cancels as the red run: environment assumptions)
+LEG 5: Total number of tests run: 1343 ; Tests: succeeded 1343, failed 0, canceled 2   (same as the red run)
+LEG 6: Total number of tests run: 1461 ; Tests: succeeded 1461, failed 0, canceled 9   (same as the red run)
+LEG 7: Total number of tests run: 1469 ; Tests: succeeded 1469, failed 0, canceled 1   (same as the red run)
+Every one of the 25 red-set suites is green; no suite outside the red set changed state.
