@@ -289,7 +289,7 @@ class AssistantToolExecutorSpec extends AnyWordSpec with Matchers with Assistant
       val config         = restConfig("https://lm-api-reads.espn.com/does-not-resolve")
       val sourceService = mock(classOf[SourceService])
       when(sourceService.testRest(config, user)).thenReturn(Future.successful(Right(TestConnectionResponse(ok = false, error = Some("DNS resolution failed")))))
-      val executor = newExecutor(sourceService = sourceService)
+      val executor = newExecutor(sourceService = sourceService, typedHosts = Set(HostKey("lm-api-reads.espn.com", 443)))
 
       val input  = JsObject("type" -> JsString("rest_api"), "config" -> executorJson.restApiConfigPayloadFormat.write(config))
       val result = await(executor.execute("test_connection", input))

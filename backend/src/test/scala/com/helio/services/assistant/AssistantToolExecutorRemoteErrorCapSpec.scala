@@ -31,7 +31,7 @@ class AssistantToolExecutorRemoteErrorCapSpec extends AnyWordSpec with Matchers 
 
   private lazy val toolExecutor: AssistantToolExecutor = {
     val driver = new RestApiConnectorDriver(isBlocked = admitLocalhost)
-    new AssistantToolExecutor(null, null, null, null, null, null, new SourceService(null, driver), AuthenticatedUser(UserId(UUID.randomUUID().toString)))
+    new AssistantToolExecutor(null, null, null, null, null, null, new SourceService(null, driver), AuthenticatedUser(UserId(UUID.randomUUID().toString)), Set(HostKey("localhost", port)))
   }
 
   override def beforeAll(): Unit = {

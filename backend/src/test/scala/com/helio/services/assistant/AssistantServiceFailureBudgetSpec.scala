@@ -83,7 +83,7 @@ class AssistantServiceFailureBudgetSpec extends AnyWordSpec with AssistantServic
       def tc(id: String) = Future.successful(toolUseResponse(id, "test_connection", input))
       val transport = new FakeToolTransport(Vector(tc("t1"), tc("t2"), tc("t3"), tc("never")))
 
-      val result = awaitRight(newService(outputRepo, dsRepo, transport, sourceService).converse(Seq.empty, "Connect it", user))
+      val result = awaitRight(newService(outputRepo, dsRepo, transport, sourceService).converse(Seq.empty, "Connect https://api.example.com/data", user))
 
       result.stopReason shouldBe "failure_budget"
       result.failedToolCalls shouldBe 3

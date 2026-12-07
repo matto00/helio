@@ -37,7 +37,20 @@ private[assistant] object AssistantStopMessages {
       }
     }
 
-  def failureBudgetMessage(failed: Seq[FailedToolCall], proposalCaptured: Boolean): String = {
+  /** HEL-1862 D9: shown when every failure that ended the turn was a refused `test_connection`. Names no host. */
+  val RefusalOnlyMessage: String =
+    "I stopped because the assistant tried to contact a server that isn't one of your saved sources and that you haven't " +
+      "mentioned. If you want to connect to a new API, paste its URL in your message."
+
+  /** A refused call: a `test_connection` failure whose text starts with the gate's fixed prefix. */
+  private def isRefusal(f: FailedToolCall): Boolean =
+    f.name == "test_connection" && f.message.startsWith(AssistantConnectionGate.RefusalPrefix)
+
+  def failureBudgetMessage(failed: Seq[FailedToolCall], proposalCaptured: Boolean): String =
+    if (failed.nonEmpty && failed.forall(isRefusal)) RefusalOnlyMessage
+    else generalFailureMessage(failed, proposalCaptured)
+
+  private def generalFailureMessage(failed: Seq[FailedToolCall], proposalCaptured: Boolean): String = {
     val n     = failed.size
     val names = failed.map(_.name).toSet
     val what =
@@ -46,7 +59,8 @@ private[assistant] object AssistantStopMessages {
       else if (names.forall(_.startsWith("propose_"))) s"I couldn't put together a valid proposal after $n tries."
       else if (names.subsetOf(Set("find", "get_resource"))) s"I couldn't read what I needed from your workspace after $n tries."
       else s"I stopped after $n tool calls failed."
-    val last = failed.lastOption.map(_.message.linesIterator.nextOption().getOrElse("").trim.take(MaxErrorChars)).filter(_.nonEmpty)
+    // A refusal is never the quoted "last error": it names the refused host.
+    val last = failed.filterNot(isRefusal).lastOption.map(_.message.linesIterator.nextOption().getOrElse("").trim.take(MaxErrorChars)).filter(_.nonEmpty)
     val lastError = last.map(e => s" The last error was: ${e.stripSuffix(".")}.").getOrElse("")
     s"$what$lastError Tell me what to change, or ask me to try again."
   }

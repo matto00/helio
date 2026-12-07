@@ -152,7 +152,8 @@ private[protocols] trait AssistantProposalToolSchemas {
         "finalizing a propose_pipeline/propose_combined call whose source is an inline rest_api/sql " +
         "config — that call is rejected unless this tool already returned ok = true for the " +
         "IDENTICAL config earlier in the same turn. Not required for a sourceId-referenced source " +
-        "or an inline csv/static source.",
+        "or an inline csv/static source. Only reaches hosts of the user's saved sources or connectors, or hosts the " +
+        "user typed in this conversation; if a host is refused, do not retry, ask the user to paste or confirm the URL.",
     inputSchema = TestConnectionSchema
   )
 

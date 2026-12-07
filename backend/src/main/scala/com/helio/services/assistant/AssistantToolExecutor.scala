@@ -50,7 +50,11 @@ final class AssistantToolExecutor(
     combinedProposalService: CombinedProposalService,
     patchSetPreviewService: PatchSetPreviewService,
     sourceService: SourceService,
-    user: AuthenticatedUser
+    user: AuthenticatedUser,
+    // HEL-1862: hosts the user typed in this conversation (fixed before the loop) and the caller's saved hosts; both
+    // default to nothing, so a construction site that wires neither refuses every test_connection (fail closed).
+    typedHosts: Set[HostKey] = Set.empty,
+    hostLookup: SavedHostLookup = SavedHostLookup.Empty
 ) extends ClaudeToolExecutor
     with WorkspaceResourceSearchProtocol
     with PanelCapabilityProtocol
@@ -91,6 +95,8 @@ final class AssistantToolExecutor(
    *  increments only when a successfully-decoded proposal's `validate`/`preview` call returns `Left`.
    *  Integer counts only — never the failing `tool_use.input` payload or its deserialization error
    *  text (design.md D7, mirrors this class's own privacy discipline for `find`/`get_resource`). */
+  private val turnHosts = new TurnApprovedHosts(typedHosts, hostLookup, user)
+
   private val proposeAttemptsCounter: AtomicInteger           = new AtomicInteger(0)
   private val proposeDecodeFailuresCounter: AtomicInteger     = new AtomicInteger(0)
   private val proposeValidationFailuresCounter: AtomicInteger = new AtomicInteger(0)
@@ -191,11 +197,13 @@ final class AssistantToolExecutor(
           case Failure(e) =>
             Future.successful(Left(s"test_connection: invalid config — ${Option(e.getMessage).getOrElse(e.getClass.getName)}"))
           case Success(restConfig) =>
-            sourceService.testRest(restConfig, user).map {
-              case Left(err) => Left(err.message)
-              case Right(response) =>
-                if (response.ok) verifiedConfigs.updateAndGet(_ + VerifiedConfig.Rest(restConfig))
-                Right(response.toJson.compactPrint)
+            admitted(AssistantConnectionGate.checkRest(restConfig, _)) {
+              sourceService.testRest(restConfig, user).map {
+                case Left(err) => Left(err.message)
+                case Right(response) =>
+                  if (response.ok) verifiedConfigs.updateAndGet(_ + VerifiedConfig.Rest(restConfig))
+                  Right(response.toJson.compactPrint)
+              }
             }
         }
       case Some("sql") =>
@@ -203,17 +211,24 @@ final class AssistantToolExecutor(
           case Failure(e) =>
             Future.successful(Left(s"test_connection: invalid config — ${Option(e.getMessage).getOrElse(e.getClass.getName)}"))
           case Success(sqlConfig) =>
-            sourceService.testSql(SqlInferRequest("sql", sqlConfig)).map {
-              case Left(err) => Left(err.message)
-              case Right(response) =>
-                if (response.ok) verifiedConfigs.updateAndGet(_ + VerifiedConfig.Sql(sqlConfig))
-                Right(response.toJson.compactPrint)
+            admitted(AssistantConnectionGate.checkSql(sqlConfig, _)) {
+              sourceService.testSql(SqlInferRequest("sql", sqlConfig)).map {
+                case Left(err) => Left(err.message)
+                case Right(response) =>
+                  if (response.ok) verifiedConfigs.updateAndGet(_ + VerifiedConfig.Sql(sqlConfig))
+                  Right(response.toJson.compactPrint)
+              }
             }
         }
       case other =>
         Future.successful(Left(s"test_connection: unrecognized or missing 'type': ${other.getOrElse("<absent>")}"))
     }
   }
+
+  /** HEL-1862: runs `call` only when the gate admits the target; a refusal is a `Left` and never reaches the service,
+   *  so `verifiedConfigs` stays untouched and a later `propose_*` for that host is still refused. */
+  private def admitted(check: ApprovedHosts => Either[String, Unit])(call: => Future[Either[String, String]])(implicit ec: ExecutionContext): Future[Either[String, String]] =
+    turnHosts.approved.flatMap(a => check(a).fold(refusal => Future.successful(Left(refusal)), _ => call))
 
 
   /** HEL-756 tasks.md 1.4/1.5 (design.md D1/D4) — `Right(())` for a `sourceId` source (existing,
@@ -324,16 +339,27 @@ final class AssistantToolExecutor(
       case Right(decoded) =>
         // HEL-1458: a model-emitted fingerprint is discarded; the review page stamps its own from the preview it shows.
         val patchSet = PatchSetFingerprintStamping.strip(decoded)
-        patchSetPreviewService.preview(patchSet, user).map {
-          case Left(err) =>
+        // HEL-1862 D10: a pipeline create's inline rest/sql root makes the preview fetch the model's own target, so it
+        // must first have passed the gated test_connection (same rule as propose_pipeline); refused before any fetch.
+        AssistantPatchSetGate.firstUnverifiedRoot(patchSet, verifiedConfigs.get()) match {
+          case Some(refusal) =>
             proposeValidationFailuresCounter.incrementAndGet()
-            Left(err.message)
-          case Right(preview) =>
-            // HEL-1522: the review hand-off reads the persisted tool_result, so the minted id travels there.
-            val proposalId = UUID.randomUUID().toString
-            capturedProposal.set(Some(AssistantProposal.Patch(patchSet.copy(proposalId = Some(proposalId)), preview)))
-            Right(JsObject(preview.toJson.asJsObject.fields + ("proposalId" -> JsString(proposalId))).compactPrint)
+            Future.successful(Left(refusal))
+          case None => previewPatchSet(patchSet)
         }
+    }
+  }
+
+  private def previewPatchSet(patchSet: PatchSet)(implicit ec: ExecutionContext): Future[Either[String, String]] = {
+    patchSetPreviewService.preview(patchSet, user).map {
+      case Left(err) =>
+        proposeValidationFailuresCounter.incrementAndGet()
+        Left(err.message)
+      case Right(preview) =>
+        // HEL-1522: the review hand-off reads the persisted tool_result, so the minted id travels there.
+        val proposalId = UUID.randomUUID().toString
+        capturedProposal.set(Some(AssistantProposal.Patch(patchSet.copy(proposalId = Some(proposalId)), preview)))
+        Right(JsObject(preview.toJson.asJsObject.fields + ("proposalId" -> JsString(proposalId))).compactPrint)
     }
   }
 

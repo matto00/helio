@@ -44,7 +44,9 @@ final class AssistantService(
     pipelineProposalService: PipelineProposalService,
     combinedProposalService: CombinedProposalService,
     patchSetPreviewService: PatchSetPreviewService,
-    sourceService: SourceService
+    sourceService: SourceService,
+    // HEL-1862: the caller's saved hosts for the test_connection gate; the default approves nothing beyond typed hosts.
+    savedHostLookup: SavedHostLookup = SavedHostLookup.Empty
 )(implicit ec: ExecutionContext) {
 
   /** The configured Claude model id (HEL-667 design.md D6 telemetry) — thin passthrough so
@@ -71,7 +73,10 @@ final class AssistantService(
       combinedProposalService,
       patchSetPreviewService,
       sourceService,
-      user
+      user,
+      // HEL-1862: computed here, before the loop, from the user's OWN text only, so no same-turn tool result can add a host.
+      UserTypedHosts.from(history, message),
+      savedHostLookup
     )
     val request = ClaudeToolRequest(
       history = seedHistory(history, message),
