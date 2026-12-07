@@ -1,5 +1,0 @@
-- `backend/src/test/scala/com/helio/testsupport/StatementLabel.scala` — SQL-text statement label function, `Observed`, multiset diff naming unexpected/missing statements
-- `backend/src/test/scala/com/helio/testsupport/StatementLabelSpec.scala` — unit spec for the label function and diff (real Slick SQL)
-- `backend/src/test/scala/com/helio/testsupport/CountingDataSource.scala` — recording overload (`StatementLog`, per-pool) beside the unchanged count-only `wrap`; prepareCall gap documented
-- `backend/src/test/scala/com/helio/api/routes/pipelines/OutputHistoryQueryCountSpec.scala` — bare bounds replaced by named statement lists; few-vs-many assertions unchanged
-- `openspec/changes/name-history-route-statements/evidence/*.txt` — red run, observed labels, mutation runs
