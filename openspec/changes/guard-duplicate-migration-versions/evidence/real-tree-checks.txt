@@ -1,0 +1,11 @@
+$ node scripts/check-migration-versions.mjs
+OK: no duplicate migration versions in working tree <worktree>/backend/src/main/resources/db/migration
+exit=0
+
+$ node scripts/check-migration-versions.mjs --ref 3a4d75ab3
+Duplicate Flyway migration version(s) in ref 3a4d75ab3:
+  version 153 is used by 2 files:
+    - V153__cap_api_token_expiry.sql
+    - V153__oauth_states_binding_and_pkce.sql
+Rename the newer migration(s) to the next free version: V154.
+exit=1

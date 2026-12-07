@@ -1,0 +1,7 @@
+- `scripts/check-migration-versions.mjs` — the guard: Flyway-equal duplicate detection, working-tree and `--ref` modes, fail-closed
+- `scripts/check-migration-versions.selftest.mjs` — selftest incl. CLI subprocess, `--ref` throwaway repo, V153 reproduction
+- `scripts/check-migration-versions.forms.selftest.mjs` — Flyway name-form, allowlist, baseline and repeatable CLI cases (cycles 4-5)
+- `package.json` — `check:migration-versions` and `:selftest` scripts
+- `.github/workflows/ci.yml` — both steps in the `frontend` job, with the AC2-gap / CON-287 comment
+- `openspec/changes/guard-duplicate-migration-versions/tasks.md` — checkboxes
+- `openspec/changes/guard-duplicate-migration-versions/evidence/*.txt` — red, green, mutation, real-tree runs

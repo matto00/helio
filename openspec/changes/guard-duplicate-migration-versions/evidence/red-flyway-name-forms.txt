@@ -1,0 +1,12 @@
+Red run of the new name-form cases against the CURRENT regex /^V(\d+(?:[._]\d+)*)__.+\.sql$/ (skeptic-final-2 CR1/CR2).
+
+$ node scripts/check-migration-versions.selftest.mjs      (only non-PASS lines shown; the other 22 cases PASS)
+FAIL V155__a.sql clashes with V155__b.SQL -- no clash
+FAIL V155__a.sql clashes with V155__.sql -- no clash
+FAIL V155__a.sql clashes with V155.sql -- no clash
+FAIL V155__a.sql clashes with V155__b.Sql -- no clash
+FAIL cli: an upper-case-suffix duplicate is red, naming both files -- OK: no duplicate migration versions in working tree ...
+FAIL cli: a no-description duplicate is red, naming both files -- OK: no duplicate migration versions in working tree ...
+
+6 check(s) failed
+exit=1

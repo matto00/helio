@@ -1,0 +1,7 @@
+== tree:
+./backend/src/main/scala/db/migration/V1__J.java
+./backend/src/main/resources/db/migration/V1__a.sql
+OK: no duplicate migration versions in working tree /home/matt/Development/helio/.concertino/scratch/HEL-1996/skeptic5/javaroot/backend/src/main/resources/db/migration
+exit=0
+OK: no duplicate migration versions in working tree /home/matt/Development/helio/.concertino/scratch/HEL-1996/skeptic5/javaroot/backend/src/main/resources/db/migration
+exit=0

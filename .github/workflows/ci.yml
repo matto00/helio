@@ -163,6 +163,13 @@ jobs:
       # HEL-1428: every ci.yml job must be in ci-complete.needs (fail-closed). The hook runs the check, and in CI the
       # `ci-complete` job itself does (HEL-1462: not here, or dropping `frontend` from needs would disarm it); the selftest is CI-only.
       - run: npm run check:ci-complete-needs:selftest
+      # HEL-1996: two Flyway migrations with one version stop the backend (HEL-1991: two PRs both took V153). This runs on the
+      # PR merge ref and on push to main. KNOWN GAP (owner ruling, 2026-12-06): ci-complete is not "up to date"-strict, so a
+      # sibling merged after a PR's run is not seen for human merges; the push-to-main run detects it, and lane merges will
+      # be covered once CON-287 ships (the auditor will re-run this script with --ref against the PR merged with current
+      # main); until then the lane-brief `git ls-tree origin/main` step remains.
+      - run: npm run check:migration-versions
+      - run: npm run check:migration-versions:selftest
       # HEL-1299: cache-budget tooling. CI-only on purpose, like the other selftests above that avoid touching
       # `.husky/**`; check:precommit-ci-parity only requires hook checks to appear here, not the reverse.
       # HEL-1758: the backend cache-key script's selftest (temp git repo; CI-only like the selftests above, no `.husky/**` change).

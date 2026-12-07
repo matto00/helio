@@ -1,0 +1,14 @@
+Red run of the new case against the script BEFORE the `-z` fix (skeptic-final-1 CR1/CR2).
+
+$ node scripts/check-migration-versions.selftest.mjs      (only non-PASS lines shown; the other 20 cases PASS)
+FAIL cli --ref: a same-version pair with a non-ASCII name is red, naming both files -- Duplicate Flyway migration version(s) in ref HEAD:
+  version 2 is used by 2 files:
+    - V2__b.sql
+    - V2__dup.sql
+Rename the newer migration(s) to the next free version: V4.
+
+1 check(s) failed
+exit=1
+
+The output reports only the unrelated V2 pair left in the repo; the V3__a.sql / V3__café.sql pair was silently
+dropped (git C-quotes the non-ASCII path, its basename ends in `"` and fails the .sql regex).

@@ -1,0 +1,19 @@
+Red run of scripts/check-migration-versions.forms.selftest.mjs against the script as of 044316528 (V...sql only), before the allowlist
+and the B version space. Every case drives the real CLI as a subprocess (--root <scratch tree>).
+
+$ node scripts/check-migration-versions.forms.selftest.mjs      (message text trimmed)
+FAIL pure: B155 clashes with B155 -- no clash
+PASS pure: V155 and B155 do not clash (separate version spaces)
+FAIL cli: V155__a.sql + V155__b.sh (script .sh) is red, naming the unrecognised file -- OK: no duplicate migration versions in working tree ...
+FAIL cli: V155__a.sql + V155__b (no extension) is red, naming the unrecognised file -- OK: no duplicate migration versions in working tree ...
+FAIL cli: V155__a.sql + V155__b.PY (upper-case .PY) is red, naming the unrecognised file -- OK: no duplicate migration versions in working tree ...
+FAIL cli: B155 + B155 is red (baseline clash), naming both files -- OK: no duplicate migration versions in working tree ...
+PASS cli: V155 + B155 passes (control)
+FAIL cli: an unrecognised file (README.md) fails and the message names it -- OK: no duplicate migration versions in working tree ...
+PASS cli: repeatable R__ files pass (no version to clash on)
+FAIL cli: a lower-case v name is unrecognised and named -- OK: no duplicate migration versions in working tree ...
+7 check(s) failed
+exit=1
+
+The three script-suffix trees and the B+B tree are ones the real Flyway 10.20.1 CompositeMigrationResolver refuses
+("Found more than one migration with version 155"); the old check printed OK for all four (see flyway-name-forms-probe.txt).
