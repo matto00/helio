@@ -1,0 +1,20 @@
+HEL-2000 mutations (task 3.1), 2026-12-07. Each was applied to the final implementation, the named specs run, the failure messages read from the forked JUnit XML
+(target/out/jvm/scala-2.13.15/helio-backend/test-reports), then the mutation reverted (git diff shows only the intended change).
+
+M1  "no claim in the own-unit branch": SqlConnectorDriver.runGuarded, `val claim = if (own) 0L else SourceReadLimits.sqlClaimBytes(...)` (a zero claim is granted at once, nothing waits).
+    SqlDirectClaimRoutesSpec   tests=8 failures=7  (rows 1-7 red: sqlResolveHost count 2/2/1/1/2/2/2 against the stated 0/0/0/0/1/1/1; row 8 guard green)
+    SqlDirectClaimResidualsSpec tests=4 failures=4 (2 vs 1, 2 vs 1, 4 vs 2, 2 vs 1)  [first run, before the two patch-set preview cases were added]
+    SqlDirectClaimResidualsSpec re-run with the patch-set preview cases: tests=6 failures=6 (validate 2 vs 1 x2, apply 4 vs 2, patch-set preview 2 vs 1 x2, POST /api/pipelines 2 vs 1)
+    (the patch-set cases were added after the committed red run; their red is this M1 run, M2 gives the same count delta since a read on the shared pool also connects)
+    SqlDirectClaimBoundSpec    tests=1 failures=1  ("104.69 was not greater than or equal to 9000.0": it answered at once instead of waiting the 10 s budget; its status was
+                                                    503 anyway, from the first row charge, which is why the elapsed-time and resolve assertions carry the discriminator)
+
+M2  "injected pool ignored (claim on shared)": the committed red run, evidence/red-baseline.txt (runGuarded builds `new RowsHold(SourceRowsPool.shared, ClaimBudget.request())`):
+    Routes 7 of 8 red, Residuals 4 of 4 red, Bound 1 of 1 red ("200 OK was not equal to 503 Service Unavailable").
+
+M3  "connection test routed through a claim" (named mutation of the GUARD, skeptic-design-4 note 5): SourceInferTestOps.testSql runs
+    `SqlConnectorDriver.inferSchema(..., sqlRowsClaim)` and maps it to a TestConnectionResponse.
+    SqlDirectClaimRoutesSpec   tests=8 failures=1  ("GUARD: the SQL connection test (row 8)": "0 was not equal to 1": it never connected, it waited on the full pool)
+
+Inventory guard (SqlDirectCallerInventoryGuardSpec): red under one added call is asserted INSIDE the spec on the real tree plus a synthetic added call, once in an
+already-listed file (SourceService.scala, a per-pair count change a set comparison would miss) and once in a new file; a call named only in comments is ignored.

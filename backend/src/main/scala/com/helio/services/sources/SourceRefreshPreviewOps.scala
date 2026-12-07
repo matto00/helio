@@ -36,7 +36,7 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
     }
 
   private def refreshSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
-    SqlConnectorDriver.inferSchemaPooled(source, sqlResolveHost, sqlIsBlocked).flatMap {
+    SqlConnectorDriver.inferSchemaPooled(source, sqlResolveHost, sqlIsBlocked, claim = sqlRowsClaim).flatMap {
       case Left(err) =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through
@@ -78,7 +78,7 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
     }
 
   private def previewSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
-    SqlConnectorDriver.executePooled(source, maxRows = 10, sqlResolveHost, sqlIsBlocked).map {
+    SqlConnectorDriver.executePooled(source, maxRows = 10, sqlResolveHost, sqlIsBlocked, claim = sqlRowsClaim).map {
       case Left(err) =>
         // HEL-311: `err` is already a generic, curated category message
         // (SqlConnectorDriver logs the raw JDBC cause server-side) — pass through

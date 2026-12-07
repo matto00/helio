@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.domain.connectors.{ConnectorResolveContext, SqlConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
@@ -46,7 +46,9 @@ final class SourceService(
     // without weakening the guard for any other host, mirroring `connector`'s own
     // instance-level resolveHost/isBlocked for REST.
     val sqlResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-    val sqlIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+    val sqlIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+    // HEL-2000 D2: the pool and budget every direct SQL read of this service claims its own request-bound unit from; production keeps the default.
+    val sqlRowsClaim: SqlRowsClaim = SqlRowsClaim.default
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
     with SourceRefreshPreviewOps {
@@ -61,7 +63,7 @@ final class SourceService(
 
   private val log = LoggerFactory.getLogger(classOf[SourceService])
   /** HEL-1907: the owner's config merge-patch over this service's own deps. */
-  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked)
+  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim)
 
   /** HEL-1475: lets `PipelineService` build its [[InlineSourceCleanup]] over the SAME connector repository this service
    *  synthesizes implicit Connectors through. */
@@ -103,7 +105,7 @@ final class SourceService(
         )
         dataSourceRepo.insert(source, user).flatMap { inserted =>
           cleaningUpOnFailure(inserted, user) {
-            CreateSourceEnvelope.build(SqlConnectorDriver, sqlConfig, inserted, now, dataSourceRepo, user, resolveHost = sqlResolveHost, isBlocked = sqlIsBlocked).map { response =>
+            CreateSourceEnvelope.buildSql(sqlConfig, inserted, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, sqlRowsClaim).map { response =>
               audit(Some(inserted.id.value), user)
               Right(response)
             }
@@ -248,7 +250,7 @@ final class SourceService(
     validateSqlCreate(request).flatMap(sqlConfig => beforeFetch().map(_ => sqlConfig)) match {
       case Left(err) => Future.successful(Left(err))
       case Right(sqlConfig) =>
-        SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Owned(user), sqlResolveHost, sqlIsBlocked).map {
+        SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Owned(user), sqlResolveHost, sqlIsBlocked, sqlRowsClaim).map {
           case Left(err)     => Right(SourceService.InlineDryRunSchema(Vector.empty, Some(err)))
           case Right(schema) => Right(SourceService.InlineDryRunSchema(SchemaInferenceFacade.toSchemaFields(schema), None))
         }

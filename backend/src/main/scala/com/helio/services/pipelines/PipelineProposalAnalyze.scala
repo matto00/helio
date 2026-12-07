@@ -6,7 +6,7 @@ import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputReque
 import com.helio.api.protocols.sources.{RestApiConfigPayload, SqlSourceConfigPayload}
 import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, DataSourceKind, InferredSchema, OutputKind, PipelineStepKind}
 import com.helio.domain.engine.{AnalyzeSchemaWarnings, PipelineAnalyzeService, SchemaField}
-import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestApiConnectorDriver, SqlConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestApiConnectorDriver, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import spray.json._
 
@@ -276,11 +276,12 @@ private[pipelines] final class PipelineProposalAnalyze(
                 // override `sourceService` was constructed with (Option-guarded — this
                 // constructor param is nullable, matching every other optional collaborator in
                 // this file), rather than always falling back to real DNS/denylist here.
-                val (resolveHost, isBlocked) = Option(sourceService) match {
-                  case Some(svc) => (svc.sqlResolveHost, svc.sqlIsBlocked)
-                  case None      => (ContentSourceSupport.defaultResolveHost _, (h: String, addr: InetAddress) => ContentSourceSupport.isBlockedAddress(addr))
+                // HEL-2000 D2: the service's rows claim too; a null service falls back to the default.
+                val (resolveHost, isBlocked, claim) = Option(sourceService) match {
+                  case Some(svc) => (svc.sqlResolveHost, svc.sqlIsBlocked, svc.sqlRowsClaim)
+                  case None      => (ContentSourceSupport.defaultResolveHost _, (h: String, addr: InetAddress) => ContentSourceSupport.isBlockedAddress(addr), SqlRowsClaim.default)
                 }
-                SqlConnectorDriver.inferSchema(domainConfig, ConnectorResolveContext.Internal, resolveHost, isBlocked).map {
+                SqlConnectorDriver.inferSchema(domainConfig, ConnectorResolveContext.Internal, resolveHost, isBlocked, claim).map {
                   case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
                   case Right(schema) => Right((name, toSchemaFields(schema)))
                 }
