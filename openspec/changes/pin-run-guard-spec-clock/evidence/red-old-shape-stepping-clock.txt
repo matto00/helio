@@ -1,0 +1,23 @@
+HEL-1993 task 2.1: RED run. Mutation D2 (a "wall clock" stepping 00:00:59 for guard calls 1-2, then 00:01:01 from call 3,
+applied at PipelineRunGuardRepository.incrementRateIfUnderLimit via a mixed-in trait) against the CURRENT, unpinned row 7 shape.
+Command (from <worktree>/backend):
+  nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false 'set Test / javaOptions += "-DLOG_LEVEL=ERROR"' "testOnly com.helio.api.ApiRoutesCorsExposeRunGuardSpec"
+Exit code: 1 (project path: hel-1993/backend; build loaded from the worktree)
+
+[info] ApiRoutesCorsExposeRunGuardSpec:
+[info] the pipeline-run guard rate window (row 7)
+[info] - should answer a 429 whose Retry-After a cross-origin caller can read, at exactly its budget + 1 (dry runs count, admit no row) *** FAILED ***
+[info]   6 was not equal to 4 (ApiRoutesCorsExposeRunGuardSpec.scala:61)
+[info] the pipeline-run guard concurrency cap (row 8)
+[info] - should answer a 429 whose Retry-After a cross-origin caller can read once the owner has maxConcurrent non-terminal runs
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 4 seconds, 875 milliseconds.
+[info] Total number of tests run: 2
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.ApiRoutesCorsExposeRunGuardSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+
+Signature `6 was not equal to 4` is identical to the CI failure on PR #1390.

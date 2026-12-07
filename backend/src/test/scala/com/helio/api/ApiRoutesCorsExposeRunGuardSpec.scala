@@ -11,7 +11,7 @@ import slick.jdbc.PostgresProfile.api._
 
 import java.time.Instant
 import java.util.UUID
-import scala.concurrent.ExecutionContext
+import scala.concurrent.{ExecutionContext, Future}
 
 /** HEL-1990 rows 7 and 8: the DB-backed pipeline-run guard (HEL-505) answers its rate-window and concurrency-cap `429`s with a
  *  `Retry-After` a cross-origin browser can read. A REAL `PipelineRunGuardRepository` and `PipelineRunRepository` are wired into the
@@ -20,7 +20,15 @@ class ApiRoutesCorsExposeRunGuardSpec extends DraftSaveApiFixture with CorsExpos
 
   private var runRepo: PipelineRunRepository = _
 
-  override protected def pipelineRunGuardRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PipelineRunGuardRepository = new PipelineRunGuardRepository(ctx)
+  // HEL-1993: the guard buckets `now` into epoch-aligned 60 s windows, so a loop reading the real clock can straddle a minute
+  // boundary (two windows each admit the budget, the 429 arrives late). Every guard call is pinned mid-window instead; the real SQL,
+  // `bucketStart` and `Retry-After` arithmetic still run, only the instant the production executor passes in is replaced.
+  private class PinnedWindowGuardRepo(ctx: DbContext)(implicit ec: ExecutionContext) extends PipelineRunGuardRepository(ctx) {
+    override def incrementRateIfUnderLimit(userId: UserId, limit: Int, windowSeconds: Int, now: Instant): Future[Either[Long, Unit]] =
+      super.incrementRateIfUnderLimit(userId, limit, windowSeconds, PinnedWindowGuardRepo.PinnedNow)
+  }
+  private object PinnedWindowGuardRepo { val PinnedNow: Instant = Instant.parse("2026-01-01T00:30:30Z") } // 30 s into a window: Retry-After 30
+  override protected def pipelineRunGuardRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PipelineRunGuardRepository = new PinnedWindowGuardRepo(ctx)
   override protected def pipelineRunRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PipelineRunRepository = {
     runRepo = new PipelineRunRepository(ctx); runRepo
   }

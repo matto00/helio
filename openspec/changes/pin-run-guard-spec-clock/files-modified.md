@@ -1,0 +1,4 @@
+- `backend/src/test/scala/com/helio/api/ApiRoutesCorsExposeRunGuardSpec.scala` — guard repository subclass pins `now` to 2026-01-01T00:30:30Z so row 7's loop lands in one window; assertions unchanged
+- `openspec/changes/pin-run-guard-spec-clock/evidence/red-old-shape-stepping-clock.txt` — red run of the boundary mutation against the old shape
+- `openspec/changes/pin-run-guard-spec-clock/evidence/green-new-shape-stepping-clock.txt` — same mutation against the new shape, green
+- `openspec/changes/pin-run-guard-spec-clock/tasks.md` — checkboxes
