@@ -1,0 +1,11 @@
+HEL-2004 task 2.8: sibling SourceRows* specs, once, after the rewrite.
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SourceRowsPoolSpec com.helio.domain.connectors.SourceRowsFairnessWorkloadSpec com.helio.domain.connectors.SourceRowsRestSpec com.helio.domain.connectors.SourceRowsSqlSpec"
+
+[info] SourceRowsPoolSpec:
+[info] SourceRowsRestSpec:
+[info] SourceRowsFairnessWorkloadSpec:
+[info] SourceRowsSqlSpec:
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 33, failed 0, canceled 1, ignored 0, pending 0
+[info] All tests passed.
+(One canceled test, not a failure; the siblings are untouched by this change.)
