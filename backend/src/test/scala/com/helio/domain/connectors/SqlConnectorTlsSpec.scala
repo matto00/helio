@@ -1,6 +1,6 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.model.SqlSourceConfig
+import com.helio.domain.model.{SqlSourceConfig, SqlTlsMode}
 import com.helio.testkit.TempDirectorySupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -12,6 +12,7 @@ import java.net.InetAddress
 import java.nio.file.{Files, Path}
 import java.nio.file.attribute.PosixFilePermissions
 import java.sql.{Connection, DriverManager, SQLException}
+import java.util.UUID
 import scala.util.{Success, Try}
 
 /** HEL-998 D4: pgjdbc wraps the factory's plain socket in TLS itself after the SSLRequest exchange,
@@ -47,7 +48,19 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
     try tlsPostgres.foreach(_.close())
     finally super.afterAll()
 
-  private def config(port: Int) = SqlSourceConfig("postgresql", "localhost", port, "postgres", "postgres", "postgres", "SELECT 1")
+  // HEL-1864 D6 (c): the sslmode=require cases build Properties for Insecure (no verifying factory), keeping their meaning.
+  private def config(port: Int, mode: SqlTlsMode = SqlTlsMode.Insecure) =
+    SqlSourceConfig("postgresql", "localhost", port, "postgres", "postgres", "postgres", "SELECT 1", tlsMode = mode)
+
+  /** The server's own openssl certificate (CN=localhost) as a PKCS12 trust store, so a Verify read can trust exactly it through the test seam. */
+  private def trustOfServerCert(): SqlTls.TestTrust = {
+    val store    = certDir.resolve("trust.p12")
+    val password = UUID.randomUUID().toString
+    val exit = new ProcessBuilder("keytool", "-importcert", "-noprompt", "-alias", "srv", "-file", certDir.resolve("server.crt").toString,
+      "-keystore", store.toString, "-storetype", "PKCS12", "-storepass", password).redirectErrorStream(true).start().waitFor()
+    require(exit == 0, "keytool failed to build the trust store")
+    SqlTls.TestTrust(store.toString, password)
+  }
 
   private def sessionUsesTls(conn: Connection): Boolean = {
     val rs = conn.createStatement().executeQuery("SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()")
@@ -66,12 +79,33 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       finally conn.close()
     }
 
-    "use TLS through SqlConnectorDriver.connect (driver default sslmode=prefer)" in {
+    "use TLS through SqlConnectorDriver.connect under an explicit Insecure mode (sslmode=prefer)" in {
       assume(tlsPostgres.isDefined, "openssl unavailable: cannot mint a certificate for the TLS proof")
       val conn = SqlConnectorDriver.connect(
-        config(tlsPostgres.get.getPort),
+        config(tlsPostgres.get.getPort, SqlTlsMode.Insecure),
         _ => Success(Array(InetAddress.getByName("93.184.216.34"))),
         (_, _) => false
+      )
+      try sessionUsesTls(conn) shouldBe true
+      finally conn.close()
+    }
+
+    "refuse the same self-signed server under Verify with SqlTlsRefusedException" in {
+      assume(tlsPostgres.isDefined, "openssl unavailable: cannot mint a certificate for the TLS proof")
+      intercept[SqlTlsRefusedException](SqlConnectorDriver.connect(
+        config(tlsPostgres.get.getPort, SqlTlsMode.Verify),
+        _ => Success(Array(InetAddress.getByName("93.184.216.34"))),
+        (_, _) => false
+      ))
+    }
+
+    "run a real query end to end under Verify once the server certificate is trusted through the test seam" in {
+      assume(tlsPostgres.isDefined, "openssl unavailable: cannot mint a certificate for the TLS proof")
+      val conn = SqlConnectorDriver.connect(
+        config(tlsPostgres.get.getPort, SqlTlsMode.Verify),
+        _ => Success(Array(InetAddress.getByName("93.184.216.34"))),
+        (_, _) => false,
+        testTrustStore = Some(trustOfServerCert())
       )
       try sessionUsesTls(conn) shouldBe true
       finally conn.close()

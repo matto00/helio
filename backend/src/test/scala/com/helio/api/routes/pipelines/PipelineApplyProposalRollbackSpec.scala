@@ -80,7 +80,7 @@ class PipelineApplyProposalRollbackSpec extends PipelineApplyProposalSpecBase {
       val body =
         s"""{"pipelineName":"Sql Run Success","roots":[{"type":"sql","name":"Inline Sql",
            |"config":{"dialect":"postgresql","host":"localhost","port":$sqlPort,"database":"postgres",
-           |"user":"postgres","password":"postgres","query":"SELECT 1 AS one"}}],
+           |"user":"postgres","password":"postgres","query":"SELECT 1 AS one","tlsMode":"insecure"}}],
            |"steps":[{"clientId":"s1","type":"limit","config":{"count":10}}],
            |"outputs":[{"kind":"table","name":"Out","nodeStepClientId":"s1"}]}""".stripMargin
       var pipelineId = ""

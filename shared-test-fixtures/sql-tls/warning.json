@@ -1,0 +1,4 @@
+{
+  "description": "HEL-1864: the one insecure-TLS warning sentence (owner ruling 2026-12-07). The frontend (features/sources/sqlTlsWarning.ts) and helio-mcp (tlsWarning.ts) each hold a constant; both tests read this file so the two strings cannot drift.",
+  "warning": "TLS verification is off: this database's password and data can be read or changed in transit."
+}

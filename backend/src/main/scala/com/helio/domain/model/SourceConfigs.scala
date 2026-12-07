@@ -3,6 +3,24 @@ package com.helio.domain.model
 import com.helio.domain.connectors.{RestPagination, RestRateLimit}
 import org.apache.pekko.http.scaladsl.model.{ContentType, ContentTypes}
 
+/** HEL-1864 D1: how a SQL source's connection is protected in transit. `Verify` (the default) requires TLS and verifies the server certificate and
+ *  host; `Insecure` is the owner-only opt-out (encrypt when offered, never verify). Wire values `"verify"` / `"insecure"`. */
+sealed trait SqlTlsMode { def wire: String }
+
+object SqlTlsMode {
+  case object Verify   extends SqlTlsMode { val wire = "verify" }
+  case object Insecure extends SqlTlsMode { val wire = "insecure" }
+
+  /** What a source with no `tlsMode` means (new sources, and a stored config lacking the key). The single place that says so. */
+  val Default: SqlTlsMode = Verify
+
+  def parse(value: String): Option[SqlTlsMode] = value match {
+    case Verify.wire   => Some(Verify)
+    case Insecure.wire => Some(Insecure)
+    case _             => None
+  }
+}
+
 /** The REST and SQL source configs, moved out of `model.scala` unchanged (HEL-1012 D8) so that file does not grow. */
 final case class SqlSourceConfig(
     dialect: String,
@@ -13,7 +31,9 @@ final case class SqlSourceConfig(
     password: String,
     query: String,
     // HEL-1012: per-source row cap; `None` is `SourceReadLimits.DefaultRowCap`. Range-checked at write and again at read time, never clamped.
-    rowCap: Option[Int] = None
+    rowCap: Option[Int] = None,
+    // HEL-1864: LAST field, defaulted, so every positional call site keeps its meaning. An absent stored value is `Verify` (fail closed).
+    tlsMode: SqlTlsMode = SqlTlsMode.Default
 )
 
 

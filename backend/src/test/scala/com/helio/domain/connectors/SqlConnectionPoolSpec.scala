@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import com.helio.domain.model.DataSourceId
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.SqlTestTls
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
@@ -32,7 +33,7 @@ class SqlConnectionPoolSpec extends AnyWordSpec with Matchers with SqlPoolSpecSu
 
     "reuse one REAL pgjdbc connection (same backend pid) when read through the connect chokepoint" in {
       val admitLocalhost: (String, InetAddress) => Boolean = (h, a) => if (h == "localhost") false else ContentSourceSupport.isBlockedAddress(a)
-      val src = source(query = PidQuery).copy(config = source().config.copy(host = "localhost", port = embedded.getPort, database = "postgres", user = "postgres", password = "postgres"))
+      val src = source(query = PidQuery).copy(config = SqlTestTls.insecure(source().config.copy(host = "localhost", port = embedded.getPort, database = "postgres", user = "postgres", password = "postgres")))
       val reg = new SqlPoolRegistry()
       try {
         val pid1 = value(await(SqlConnectorDriver.executePooled(src, 10, ContentSourceSupport.defaultResolveHost, admitLocalhost, reg)))

@@ -1,0 +1,9 @@
+HEL-1864 task 2.4: each classifier trigger probed (a temporary spec, deleted, never committed) against the fakes; the printed cause chain of the SqlTlsRefusedException
+(outermost first) shows which of the five typed triggers of design D4 carries each refusal. No text match is involved anywhere.
+
+pg self-signed      : SqlTlsRefusedException <- PSQLException <- SSLHandshakeException <- ValidatorException <- SunCertPathBuilderException            trigger 1 (SSLException)
+pg no-TLS (N)       : SqlTlsRefusedException <- PSQLException                                                                                          trigger 4 (CONNECTION_REJECTED + driver localizer text)
+pg host mismatch    : SqlTlsRefusedException <- PSQLException <- SqlTlsHostMismatchException                                                           trigger 2 (the typed exception survives pgjdbc's wrapping: no escalation needed)
+mysql self-signed   : SqlTlsRefusedException <- CommunicationsException <- CJCommunicationsException <- SSLHandshakeException <- CertificateException ...   trigger 1 (and 3)
+mysql host mismatch : SqlTlsRefusedException <- CommunicationsException <- CJCommunicationsException <- IOException <- CertificateException               trigger 3 (CertificateException)
+mysql no CLIENT_SSL : SqlTlsRefusedException <- SQLNonTransientConnectionException <- UnableToConnectException                                          trigger 5 (UnableToConnectException, message == Messages.getString("MysqlIO.15"))

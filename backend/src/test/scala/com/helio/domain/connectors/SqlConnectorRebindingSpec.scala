@@ -1,7 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.model.SqlSourceConfig
-import com.helio.testsupport.AcceptRecordingListener
+import com.helio.testsupport.{AcceptRecordingListener, SqlTestTls}
 import com.helio.services.sources.ContentSourceSupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -31,7 +31,7 @@ class SqlConnectorRebindingSpec extends AnyWordSpec with Matchers with BeforeAnd
     _ => Success(Array(InetAddress.getByName("93.184.216.34")))
 
   private def config(dialect: String, port: Int): SqlSourceConfig =
-    SqlSourceConfig(dialect, "localhost", port, "postgres", "postgres", "postgres", "SELECT 1")
+    SqlTestTls.insecure(SqlSourceConfig(dialect, "localhost", port, "postgres", "postgres", "postgres", "SELECT 1"))
 
   "SqlConnectorDriver.connect with a rebinding resolver (public for the guard, loopback for the driver)" should {
 

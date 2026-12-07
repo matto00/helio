@@ -7,7 +7,7 @@ import type { RestPaginationBody } from "../pagination/restPagination";
 
 /** A merge-patch over the stored config: an absent key keeps its stored value, an explicit `null` clears an optional one. Only the keys
  *  the user changed are present. REST keys: endpoint, method, queryParams, headers, body, bodyContentType, rootSelector, parameters,
- *  pagination, rateLimit, rowCap, maxResponseBytes. SQL keys: query, rowCap. */
+ *  pagination, rateLimit, rowCap, maxResponseBytes. SQL keys: query, rowCap, tlsMode (HEL-1864). */
 export type SourceConfigPatch = Record<string, unknown>;
 
 /** The wire `rateLimit` object: only the sub-fields the user filled. */

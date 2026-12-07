@@ -9,6 +9,7 @@ import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.testkit.{HelioRouteTest, TempDirectorySupport, VerifiedEmbeddedPostgres}
+import com.helio.testsupport.SqlTestTls
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -84,7 +85,7 @@ class SourceSampleServiceSpec extends AnyWordSpec with Matchers with HelioRouteT
 
   private def sqlSource(id: String, query: String) =
     SqlSource(sourceId(id), "sql-src", owner, now, now,
-      SqlSourceConfig("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query))
+      SqlTestTls.insecure(SqlSourceConfig("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query)))
 
   "SourceSampleService" should {
 

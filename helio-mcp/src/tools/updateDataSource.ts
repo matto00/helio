@@ -17,6 +17,7 @@ import {
   rowCapSchema,
 } from "./restDataSourceSchema.js";
 import { guarded } from "./writeResult.js";
+import { withTlsWarning } from "../tlsWarning.js";
 
 const queryParamPair = z.object({ name: z.string(), value: z.string() }).strict();
 const clearable = <T extends z.ZodType>(schema: T) => schema.nullable().optional();
@@ -39,6 +40,8 @@ export const updateDataSourceConfigSchema = z
     maxResponseBytes: clearable(maxResponseBytesSchema),
     // SQL data-shaping.
     query: z.string().min(1).optional(),
+    // SQL TLS (HEL-1864): the one editable connection field; tuning-only (never reads the source); null resets to `verify`.
+    tlsMode: clearable(z.enum(["verify", "insecure"])),
   })
   .strict()
   .refine((config) => Object.keys(config).length > 0, {
@@ -53,7 +56,7 @@ export interface UpdateDataSourceBody {
 }
 
 const CREATE_ONLY_NOTE =
-  "the connector and the SQL connection fields (dialect, host, port, database, user, password) cannot be changed after the source is created";
+  "the connector and the SQL connection fields (dialect, host, port, database, user, password) cannot be changed after the source is created; tlsMode is the one that can";
 
 function describe(error: z.ZodError): string {
   return error.issues
@@ -91,7 +94,9 @@ export async function updateDataSourceHandler(
   api: HelioApi,
   args: { dataSourceId: string; name?: string; config?: unknown },
 ) {
-  return guarded(() => api.updateDataSource(args.dataSourceId, buildUpdateDataSourceBody(args)));
+  return guarded(async () =>
+    withTlsWarning(await api.updateDataSource(args.dataSourceId, buildUpdateDataSourceBody(args))),
+  );
 }
 
 export const UPDATE_DATA_SOURCE_DESCRIPTION =
@@ -99,10 +104,13 @@ export const UPDATE_DATA_SOURCE_DESCRIPTION =
   "delete-and-recreate round trip (a source a pipeline reads cannot be deleted). At least one of `name` or `config` is required.\n" +
   "`config` is a merge-patch: an omitted key keeps its stored value; `null` on an optional key resets it to its default. REST keys: " +
   "`endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector`, `parameters` (data-shaping), " +
-  "`pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` (tuning). SQL keys: `query` (data-shaping), `rowCap`. Bounds are the " +
+  "`pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` (tuning). SQL keys: `query` (data-shaping), `rowCap`, `tlsMode` " +
+  '("verify", the default, or the owner-only opt-out "insecure"; tuning-only, null resets to verify; the result carries `tlsWarning` ' +
+  "while the source is insecure). Bounds are the " +
   "create tools' (`rowCap` 1..25000, `maxResponseBytes` 1..16777216, `pagination` and `rateLimit` as in create_rest_data_source); an " +
   "out-of-range value is refused before any request, never clamped. The connector (`connectorId`), a bare `url`, auth secrets and the " +
-  "SQL connection fields (dialect, host, port, database, user, password) cannot be changed after create and are refused by name.\n" +
+  "SQL connection fields (dialect, host, port, database, user, password) cannot be changed after create and are refused by name; " +
+  "`tlsMode` is the one SQL connection setting that can.\n" +
   "A data-shaping change re-reads the source and RE-DETECTS every column type (a type picked at create is not kept); a pipeline that " +
   "reads the source uses the new config on its next run (nothing auto-runs; `analyze` reports schema drift). A tuning-only edit never " +
   "reads the source. A `pagination` or `rowCap` change clears the source's stored paging warning.\n" +

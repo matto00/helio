@@ -125,7 +125,7 @@ trait PipelineRunServiceSeedSupport extends PipelineRunServiceLifecycleSupport {
     val dsId = UUID.randomUUID().toString
     val dsConfig =
       s"""{"dialect":"postgresql","host":"localhost","port":$port,"database":"postgres",
-         |"user":"postgres","password":"postgres","query":"SELECT 1 AS one"}""".stripMargin
+         |"user":"postgres","password":"postgres","query":"SELECT 1 AS one","tlsMode":"insecure"}""".stripMargin
     await(db.run(sqlu"""INSERT INTO data_sources
       (id, name, source_type, config, owner_id, created_at, updated_at)
       VALUES ($dsId, 'ds-sql', 'sql', $dsConfig,

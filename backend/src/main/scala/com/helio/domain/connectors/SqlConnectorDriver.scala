@@ -78,7 +78,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     case "postgresql" =>
       s"jdbc:postgresql://${config.host}:${config.port}/${config.database}"
     case "mysql" =>
-      s"jdbc:mysql://${config.host}:${config.port}/${config.database}?useSSL=false&allowPublicKeyRetrieval=true"
+      s"jdbc:mysql://${config.host}:${config.port}/${config.database}"
     case other =>
       throw SqlConfigRefusedException(s"Unsupported SQL dialect '$other': supported dialects are ${supportedDialects.mkString(", ")}")
   }
@@ -87,8 +87,14 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
    *  pgjdbc to connect on the calling thread: a non-zero value moves the connect onto a driver
    *  thread where the [[EgressConnectGuard]] thread-local is unset and the production denylist
    *  would apply instead of an injected one. */
-  private[connectors] def connectionProperties(config: SqlSourceConfig, caps: SqlReadCaps = SqlReadCaps.default): Properties = {
+  private[connectors] def connectionProperties(
+      config: SqlSourceConfig,
+      caps: SqlReadCaps = SqlReadCaps.default,
+      testTrustStore: Option[SqlTls.TestTrust] = None
+  ): Properties = {
     val props = new Properties()
+    // HEL-1864: every TLS key, from the one mapping; set first so none of the keys below can be shadowed by it.
+    SqlTls.properties(config.dialect, config.tlsMode, testTrustStore).foreach { case (k, v) => props.setProperty(k, v) }
     props.setProperty("user", config.user)
     props.setProperty("password", config.password)
     config.dialect match {
@@ -146,17 +152,20 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
       connectIsBlocked: Option[InetAddress => Boolean] = None,
-      caps: SqlReadCaps = SqlReadCaps.default
+      caps: SqlReadCaps = SqlReadCaps.default,
+      // HEL-1864 D2: test-only trust seam; production callers never pass it.
+      testTrustStore: Option[SqlTls.TestTrust] = None
   ): Connection = {
     validateConfigShape(config).left.foreach(msg => throw SqlConfigRefusedException(msg))
     checkConfigEgress(config, resolveHost, isBlocked, failOnUnresolvable = true) match {
       case Left(msg) => throw SqlEgressRefusedException(msg)
       case Right(()) =>
         val predicate = connectIsBlocked.getOrElse((addr: InetAddress) => isBlocked(config.host, addr))
-        try EgressConnectGuard.withPredicate(predicate)(DriverManager.getConnection(buildJdbcUrl(config), connectionProperties(config, caps)))
+        try EgressConnectGuard.withPredicate(predicate)(DriverManager.getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore)))
         catch {
           case e: Exception =>
             refusalInCauseChain(e).foreach(r => throw r)
+            SqlTls.classify(config.tlsMode, e).foreach(r => throw r)
             throw e
         }
     }
@@ -244,6 +253,9 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     case SqlConfigRefusedException(msg) =>
       log.warn(s"SQL execution refused: $msg")
       msg
+    case _: SqlTlsRefusedException =>
+      log.warn("SQL execution refused: the server did not pass TLS verification")
+      SqlTls.RefusedMessage
     case SqlQueryRefusedException(msg) =>
       log.warn(s"SQL execution refused by the read-only guard: $msg")
       msg
@@ -314,6 +326,8 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       // A limit refusal fails the future with the named exception the run/dry-run/sample paths already surface (design D5); a deadline stays a Left.
       case Left(SqlReadLimitException(msg)) => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(source.name, msg)))
       // HEL-1987 D3: the rows pool being full is a busy refusal (503 + Retry-After on every route), named for the source.
+      // HEL-1864 D4: a TLS refusal of a `verify` source is a config refusal (422) named for the source, exactly like a read limit.
+      case Left(_: SqlTlsRefusedException)  => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(source.name, SqlTls.RefusedMessage)))
       case Left(SqlRowsBusyException(msg))  => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(source.name, msg), busy = true))
       case Left(e)                          => Future.successful(Left(failureMessage(e)))
     }

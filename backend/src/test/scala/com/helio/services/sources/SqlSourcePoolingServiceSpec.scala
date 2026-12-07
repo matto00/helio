@@ -7,7 +7,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.testkit.{HelioRouteTest, TempDirectorySupport, VerifiedEmbeddedPostgres}
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{SqlTestTls, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -69,7 +69,7 @@ class SqlSourcePoolingServiceSpec extends AnyWordSpec with Matchers with HelioRo
 
   private val PidQuery = "SELECT pg_backend_pid() AS pid"
 
-  private def config(query: String = PidQuery) = SqlSourceConfig("postgresql", "localhost", embedded.getPort, "postgres", "postgres", "postgres", query)
+  private def config(query: String = PidQuery) = SqlTestTls.insecure(SqlSourceConfig("postgresql", "localhost", embedded.getPort, "postgres", "postgres", "postgres", query))
 
   private def saved(): SqlSource = {
     val now = Instant.now()
@@ -139,7 +139,7 @@ class SqlSourcePoolingServiceSpec extends AnyWordSpec with Matchers with HelioRo
     "open a fresh connection and create no pool for infer, test-connection and create-time sampling" in {
       freshRegistry()
       val before  = registry.poolCount
-      val payload = SqlSourceConfigPayload("postgresql", "localhost", embedded.getPort, "postgres", "postgres", "postgres", "SELECT 1 AS one")
+      val payload = SqlTestTls.insecure(SqlSourceConfigPayload("postgresql", "localhost", embedded.getPort, "postgres", "postgres", "postgres", "SELECT 1 AS one"))
       await(sources.inferSql(SqlInferRequest(DataSourceKind.Sql, payload))).isRight shouldBe true
       await(sources.testSql(SqlInferRequest(DataSourceKind.Sql, payload))).isRight shouldBe true
       await(sources.createSql(SqlCreateSourceRequest("created", DataSourceKind.Sql, payload), user)).isRight shouldBe true

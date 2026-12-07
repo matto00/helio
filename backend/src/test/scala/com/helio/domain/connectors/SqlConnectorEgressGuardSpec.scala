@@ -4,6 +4,7 @@ import com.helio.domain.model.SqlSourceConfig
 import com.helio.services.sources.{ContentSourceSupport, EgressCheck}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.SqlTestTls
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -47,7 +48,7 @@ class SqlConnectorEgressGuardSpec extends AnyWordSpec with Matchers with BeforeA
     if (embeddedPostgres != null) embeddedPostgres.close()
 
   private def loopbackConfig(host: String = "localhost", query: String = "SELECT 1 AS one"): SqlSourceConfig =
-    SqlSourceConfig(
+    SqlTestTls.insecure(SqlSourceConfig(
       dialect  = "postgresql",
       host     = host,
       port     = embeddedPostgres.getPort,
@@ -55,7 +56,7 @@ class SqlConnectorEgressGuardSpec extends AnyWordSpec with Matchers with BeforeA
       user     = "postgres",
       password = "postgres",
       query    = query
-    )
+    ))
 
   private def await[T](f: Future[T]): T = Await.result(f, 15.seconds)
 

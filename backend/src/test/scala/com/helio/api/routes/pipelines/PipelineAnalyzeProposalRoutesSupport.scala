@@ -1,6 +1,6 @@
 package com.helio.api.routes.pipelines
 
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{SqlTestTls, UserSeeding}
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.api.routes.pipelines.PipelineRoutes
 import com.helio.services.sources.{ContentSourceSupport, SourceService}
@@ -151,7 +151,7 @@ trait PipelineAnalyzeProposalRoutesSupport extends HelioRouteTest with BeforeAnd
   /** A SQL config that queries the embedded Postgres instance itself — same
    *  pattern `SourceServiceSupport.sqlConfig`/`SqlConnectorSpec.liveConfig` use. */
   protected def sqlConfigPayload(query: String, port: Int = embeddedPostgres.getPort): SqlSourceConfigPayload =
-    SqlSourceConfigPayload(
+    SqlTestTls.insecure(SqlSourceConfigPayload(
       dialect  = "postgresql",
       host     = "localhost",
       port     = port,
@@ -159,7 +159,7 @@ trait PipelineAnalyzeProposalRoutesSupport extends HelioRouteTest with BeforeAnd
       user     = "postgres",
       password = "postgres",
       query    = query
-    )
+    ))
 
   protected val noInlineSource = PipelineProposalSource(
     sourceId = None, `type` = None, name = None,

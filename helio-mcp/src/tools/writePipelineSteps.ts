@@ -12,6 +12,7 @@ import type { HelioApi } from "../helioApi.js";
 import { addPipelineStepHandler } from "./assertSchemas.js";
 import { guarded } from "./writeResult.js";
 import { rowCapSchema } from "./restDataSourceSchema.js";
+import { withTlsWarning } from "../tlsWarning.js";
 
 export function registerWritePipelineStepTools(server: McpServer, api: HelioApi): void {
   server.registerTool(
@@ -28,7 +29,11 @@ export function registerWritePipelineStepTools(server: McpServer, api: HelioApi)
         "the response includes the re-inferred `inferredSchema`; on failure it returns " +
         "`inferredSchema: null` and a fetchError message. The password is redacted server-side and " +
         "never appears in this tool's result. Build a pipeline over the returned source id " +
-        "(create_pipeline, with an `outputs[]` entry) to produce a panel-bindable Output.",
+        "(create_pipeline, with an `outputs[]` entry) to produce a panel-bindable Output. " +
+        "TLS (HEL-1864): the connection REQUIRES TLS and verifies the server certificate and host against the server's " +
+        'default trusted authorities (`tlsMode` "verify", the default); a server with no TLS or an untrusted certificate ' +
+        'is refused with a message naming `tlsMode`. `tlsMode: "insecure"` is the owner-only opt-out (encrypts when offered, ' +
+        "never verified): the result then carries `tlsWarning`.",
       inputSchema: {
         name: z.string().min(1),
         dialect: z.string().min(1),
@@ -39,21 +44,25 @@ export function registerWritePipelineStepTools(server: McpServer, api: HelioApi)
         password: z.string(),
         query: z.string().min(1),
         rowCap: rowCapSchema.optional(),
+        tlsMode: z.enum(["verify", "insecure"]).optional(),
       },
     },
-    ({ name, dialect, host, port, database, user, password, query, rowCap }) =>
-      guarded(() =>
-        api.createSqlDataSource({
-          name,
-          dialect,
-          host,
-          port,
-          database,
-          user,
-          password,
-          query,
-          rowCap,
-        }),
+    ({ name, dialect, host, port, database, user, password, query, rowCap, tlsMode }) =>
+      guarded(async () =>
+        withTlsWarning(
+          await api.createSqlDataSource({
+            name,
+            dialect,
+            host,
+            port,
+            database,
+            user,
+            password,
+            query,
+            rowCap,
+            tlsMode,
+          }),
+        ),
       ),
   );
 
