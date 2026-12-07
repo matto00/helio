@@ -99,6 +99,9 @@ interface PanelBase {
   meta: ResourceMeta;
   appearance: PanelAppearance;
   ownerId?: string;
+  /** HEL-1863, read time only (the panel-list read): `removed` when the bound Output's creator no longer has edit
+   *  standing on the dashboard and the Output's pipeline, so the server withholds the Output. Never sent on a write. */
+  outputAccess?: "removed";
   /** Frontend-only polling interval; not persisted by the backend. */
   refreshInterval?: number | null;
   /** Decision-15 server-owned default grid placement (HEL-909) — present

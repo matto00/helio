@@ -90,27 +90,44 @@ final class PublicPanelListResolver(
         // panel, same async-resolve-then-merge shape — this is the app's one true
         // panel-READ path, so it's where Requirement 3's "reported as orphaned wherever
         // the panel's controls are read" is actually enforced.
-        Future.sequence(paged.items.map(panel =>
-          for {
-            dataAsOf    <- resolveDataAsOf(panel)
-            orphanedIds <- resolveOrphanedControlIds(panel)
-          } yield (panel, dataAsOf, orphanedIds)
-        ))
-          .map { rows =>
-            val responses = rows.map { case (panel, dataAsOf, orphanedIds) =>
-              // HEL-1197/HEL-1216: `ownerId` and `meta.createdBy` (the creator's id) go only
-              // to the dashboard's owner or that panel's own creator -- never to an
-              // anonymous, share-token-only, or authenticated non-owner grantee/stranger.
-              val ownerView = access == ResourceAccess.Owner || userOpt.exists(_.id.value == panel.ownerId.value)
-              PanelResponse.fromDomain(panel, dataAsOf, orphanedControlIds = Some(orphanedIds), includeOwnerId = ownerView)
-            }
-            (responses, paged)
+        // HEL-1863: one standing query for the page's Output panels; a panel whose Output is not live is marked `removed`
+        // and gets no `dataAsOf` and no orphan computation (nothing about that Output is read).
+        val boundIds = paged.items.collect { case op: OutputPanel => op.outputId.map(_.value) }.flatten
+        outputRepo.liveOutputIds(DashboardId(dashboardId), boundIds).flatMap { live =>
+          def isRemoved(panel: Panel): Boolean = panel match {
+            case op: OutputPanel => op.outputId.exists(id => !live.contains(id.value))
+            case _               => false
           }
-          .flatMap { case (responses, paged) =>
-            storedLayoutFor(dashboardId, paged.items.map(_.id.value).toSet).map { layout =>
-              PublicPanelListResponse(responses, paged.total, paged.offset, paged.limit, layout)
+          Future.sequence(paged.items.map(panel =>
+            if (isRemoved(panel)) Future.successful((panel, Option.empty[String], Set.empty[String]))
+            else
+              for {
+                dataAsOf    <- resolveDataAsOf(panel)
+                orphanedIds <- resolveOrphanedControlIds(panel)
+              } yield (panel, dataAsOf, orphanedIds)
+          ))
+            .map { rows =>
+              val responses = rows.map { case (panel, dataAsOf, orphanedIds) =>
+                // HEL-1197/HEL-1216: `ownerId` and `meta.createdBy` (the creator's id) go only
+                // to the dashboard's owner or that panel's own creator -- never to an
+                // anonymous, share-token-only, or authenticated non-owner grantee/stranger.
+                val ownerView = access == ResourceAccess.Owner || userOpt.exists(_.id.value == panel.ownerId.value)
+                PanelResponse.fromDomain(
+                  panel,
+                  dataAsOf,
+                  orphanedControlIds = if (isRemoved(panel)) None else Some(orphanedIds),
+                  includeOwnerId = ownerView,
+                  outputAccess = if (isRemoved(panel)) Some("removed") else None
+                )
+              }
+              (responses, paged)
             }
-          }
+            .flatMap { case (responses, paged) =>
+              storedLayoutFor(dashboardId, paged.items.map(_.id.value).toSet).map { layout =>
+                PublicPanelListResponse(responses, paged.total, paged.offset, paged.limit, layout)
+              }
+            }
+        }
       }
 
   /** HEL-1587 design D1: the dashboard's stored layout, each breakpoint filtered to the ids of the panels in THIS response

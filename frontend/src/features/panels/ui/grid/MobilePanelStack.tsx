@@ -32,7 +32,7 @@ import { useTheme } from "../../../../theme/ThemeProvider";
 import { useIsPhoneShell } from "../../../../app/shell/useIsPhoneShell";
 import { usePullToRefresh } from "../../../../shared/motion/usePullToRefresh";
 import { entranceClassProps, useKeyedEntrance } from "../../../../shared/motion/useKeyedEntrance";
-import { getOutputId } from "../../state/panelNarrowing";
+import { getOutputId, isOutputRemoved } from "../../state/panelNarrowing";
 import { useInsightChrome } from "../../insight/insightChromeStore";
 import { usePanelData } from "../../hooks/usePanelData";
 import { usePanelReadScope } from "../../state/panelReadScope";
@@ -44,6 +44,7 @@ import { getPanelCardStyle } from "../PanelCard";
 import { PanelCardBody } from "../PanelCardBody";
 import { PanelProvenance } from "../../provenance/PanelProvenance";
 import { PanelDetailModal } from "../detailModal/PanelDetailModal";
+import { RemovedPanelStackItem } from "../removed/RemovedPanelStackItem";
 import { PullRefreshIndicator } from "./PullRefreshIndicator";
 import {
   PullRefreshContext,
@@ -265,6 +266,19 @@ export function MobilePanelStack({
                 ? ({ "--mobile-panel-height": `${heightPolicy.height}px` } as CSSProperties)
                 : {}),
             };
+
+            // HEL-1863: chosen here, above `MobileStackPanelBody` (which owns `usePanelData`): a removed Output panel
+            // mounts a hook-free item that requests nothing and never opens the detail modal.
+            if (isOutputRemoved(panel)) {
+              return (
+                <RemovedPanelStackItem
+                  key={panel.id}
+                  panel={panel}
+                  className={`panel-grid-card mobile-panel-stack__item mobile-panel-stack__item--${panel.type}${entrance.className ? ` ${entrance.className}` : ""}`}
+                  style={style}
+                />
+              );
+            }
 
             return (
               <article

@@ -32,9 +32,15 @@ final class PublicPanelOutputResolver(
         case Some(op: OutputPanel) =>
           op.outputId match {
             case Some(outputId) =>
-              outputRepo.findByIdInternal(outputId).map {
-                case Some(output) => Right((op, output))
-                case None         => Left(ServiceError.NotFound("Output not found"))
+              // HEL-1863: a non-live Output (its creator lost edit standing) is the same "Output not found" as an
+              // unresolvable one, before anything about it is read. Every route resolving through here inherits it.
+              outputRepo.isLive(DashboardId(dashboardId), outputId.value).flatMap {
+                case false => Future.successful(Left(ServiceError.NotFound("Output not found")))
+                case true =>
+                  outputRepo.findByIdInternal(outputId).map {
+                    case Some(output) => Right((op, output))
+                    case None         => Left(ServiceError.NotFound("Output not found"))
+                  }
               }
             case None => Future.successful(Left(ServiceError.NotFound("Output not found")))
           }
@@ -46,11 +52,14 @@ final class PublicPanelOutputResolver(
    *  query `resolvePanelOutput` uses), for the public insight read. Called only after the dashboard ACL and
    *  `resolvePanelOutput` succeeded. An Output placed twice maps to the lowest panel id, so the answer is deterministic. */
   def panelIdsByOutput(dashboardId: String): Future[Map[String, String]] =
-    panelRepo.findAllByDashboardId(DashboardId(dashboardId), userOpt, Page(offset = 0, limit = Page.MaxLimit), accessAlreadyGranted = true).map { paged =>
-      paged.items
-        .collect { case op: OutputPanel => op.outputId.map(_.value -> op.id.value) }
-        .flatten
-        .groupBy(_._1)
-        .map { case (outputId, pairs) => outputId -> pairs.map(_._2).min }
+    panelRepo.findAllByDashboardId(DashboardId(dashboardId), userOpt, Page(offset = 0, limit = Page.MaxLimit), accessAlreadyGranted = true).flatMap { paged =>
+      val bound = paged.items.collect { case op: OutputPanel => op.outputId.map(_.value -> op.id.value) }.flatten
+      // HEL-1863: only live Outputs are mapped to a panel.
+      outputRepo.liveOutputIds(DashboardId(dashboardId), bound.map(_._1)).map { live =>
+        bound
+          .filter { case (outputId, _) => live.contains(outputId) }
+          .groupBy(_._1)
+          .map { case (outputId, pairs) => outputId -> pairs.map(_._2).min }
+      }
     }
 }

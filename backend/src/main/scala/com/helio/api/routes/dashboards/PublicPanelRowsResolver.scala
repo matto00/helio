@@ -59,7 +59,11 @@ final class PublicPanelRowsResolver(
         case Some(op: OutputPanel) =>
           (op.outputId, nodeSnapshotRepoOpt) match {
             case (Some(outputId), Some(nodeSnapshotRepo)) =>
-              outputRepo.findByIdInternal(outputId).flatMap {
+              // HEL-1863: a non-live Output (creator lost edit standing) answers the same empty page as an unresolvable one.
+              outputRepo.isLive(DashboardId(dashboardId), outputId.value).flatMap {
+                case false => Future.successful(Option.empty[Output])
+                case true  => outputRepo.findByIdInternal(outputId)
+              }.flatMap {
                 case None => Future.successful(Right(emptyPage(page)))
                 case Some(output) =>
                   PublicOutputControlScope

@@ -87,7 +87,8 @@ export function EmptyState({
         {renderIcon(icon, "ui-empty-state__icon")}
       </div>
       <p className="ui-empty-state__title">{title}</p>
-      <p className="ui-empty-state__description">{description}</p>
+      {/* An empty description (title-only state, HEL-1863 C9) renders no paragraph, so no stray gap. */}
+      {description === "" ? null : <p className="ui-empty-state__description">{description}</p>}
       {cta !== undefined || secondaryCta !== undefined ? (
         <div className="ui-empty-state__actions">
           {cta !== undefined ? (

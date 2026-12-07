@@ -39,6 +39,10 @@ interface PanelCardHeaderProps {
   handleTitleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleTitleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   handleTitleBlur: () => void;
+  /** HEL-1863: the removed-Output card. No Refresh, Fullscreen, inspect, Customize or Duplicate; the menu is Rename and
+   *  Delete (owner and editor only, a viewer gets no menu) plus `onBind` ("Bind to another Output") for the owner. */
+  removed?: boolean;
+  onBind?: () => void;
 }
 
 export function PanelCardHeader({
@@ -63,26 +67,36 @@ export function PanelCardHeader({
   handleTitleInputChange,
   handleTitleKeyDown,
   handleTitleBlur,
+  removed = false,
+  onBind,
 }: PanelCardHeaderProps) {
   // HEL-1773: a viewer's menu offers only what reads (view details, inspect); an editor keeps every panel edit the
   // server allows. The move handle is the layout-edit drag handle, so it is an edit affordance too.
   const canEdit = useCanEditPanels();
-  const menuItems: ActionsMenuItem[] = canEdit
-    ? [
-        { label: "Rename", onClick: handleRename },
-        { label: "Customize", onClick: handleDetail },
-        {
-          label: "Duplicate",
-          onClick: handleDuplicate,
-          disabled: isPending(panel.id),
-        },
-        ...(chartInspectConfig ? [{ label: "Inspect", onClick: handleOpenInspectFromMenu }] : []),
-        { label: "Delete", onClick: handleRequestDelete, danger: true },
-      ]
-    : [
-        { label: "View details", onClick: handleDetail },
-        ...(chartInspectConfig ? [{ label: "Inspect", onClick: handleOpenInspectFromMenu }] : []),
-      ];
+  const menuItems: ActionsMenuItem[] = removed
+    ? canEdit
+      ? [
+          { label: "Rename", onClick: handleRename },
+          ...(onBind ? [{ label: "Bind to another Output", onClick: onBind }] : []),
+          { label: "Delete", onClick: handleRequestDelete, danger: true },
+        ]
+      : []
+    : canEdit
+      ? [
+          { label: "Rename", onClick: handleRename },
+          { label: "Customize", onClick: handleDetail },
+          {
+            label: "Duplicate",
+            onClick: handleDuplicate,
+            disabled: isPending(panel.id),
+          },
+          ...(chartInspectConfig ? [{ label: "Inspect", onClick: handleOpenInspectFromMenu }] : []),
+          { label: "Delete", onClick: handleRequestDelete, danger: true },
+        ]
+      : [
+          { label: "View details", onClick: handleDetail },
+          ...(chartInspectConfig ? [{ label: "Inspect", onClick: handleOpenInspectFromMenu }] : []),
+        ];
   return (
     <div className="panel-grid-card__top">
       <div className="panel-grid-card__title-area">
@@ -139,7 +153,7 @@ export function PanelCardHeader({
                   renaming. `refresh` and `isRefreshing` come from the single
                   `usePanelData(panel)` call in `PanelCard` — no prop-threading
                   through `PanelCardBody` needed for this button. */}
-            {outputId && (
+            {outputId && !removed && (
               <IconButton
                 icon={
                   isRefreshing ? (
@@ -161,7 +175,7 @@ export function PanelCardHeader({
                   `divider`/`form`). Kept visible during title-editing, like
                   the Refresh control above, since it's unrelated to
                   renaming. */}
-            {isFullscreenEligible(panel) && (
+            {!removed && isFullscreenEligible(panel) && (
               <IconButton
                 icon={<Maximize2 aria-hidden="true" size={ICON_SIZE.sm} />}
                 variant="secondary"
@@ -172,7 +186,7 @@ export function PanelCardHeader({
                 onClick={handleOpenFullscreen}
               />
             )}
-            {isEditingTitle ? null : (
+            {isEditingTitle || menuItems.length === 0 ? null : (
               <ActionsMenu label={`${panel.title} panel actions`} items={menuItems} />
             )}
             {canEdit && (

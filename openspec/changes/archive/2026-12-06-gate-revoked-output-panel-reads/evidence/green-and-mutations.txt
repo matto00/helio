@@ -1,0 +1,30 @@
+HEL-1863 GREEN and MUTATION evidence (C12). Backend command shape (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly <specs>"
+
+GREEN after implementation
+  PanelOutputStandingRoutesSpec + PanelOutputAccessSeamSpec + AskAccessStandingSpec: Tests: succeeded 12, failed 0
+  (seam fixture generated once with HEL1863_WRITE_FIXTURE=1, then every later run compares to the committed file)
+  com.helio.api.routes.dashboards.* com.helio.services.ask.* com.helio.api.routes.ask.* com.helio.api.protocols.*: 685 passed, 0 failed
+  the 3 specs + com.helio.services.dashboards.* services.panels.* infrastructure.persistence.* api.http.*: Suites 166, Tests 1587 passed, 0 failed
+  frontend: jest features/panels/ui + features/dashboards + removedPanel specs: 313 suites, 3210 tests passed; tsc, eslint (root),
+  prettier check, npm --prefix frontend run build, check:e2e-types all clean
+  Playwright (lane DB helio_hel1863, dev 7295, backend 10202): e2e/hel1863-revoked-creator-output-panel.spec.ts 1 passed (owner and
+  viewer see "Access removed", share-link holder "This panel is unavailable.", no rows/meta/history/provenance/insight request).
+
+COUNTS: the 3 new specs hold 12 tests at cycle 1 (routes 9, ask scope 2, seam 1). The mutation runs executed routes + ask scope = 11
+  tests (the seam spec does not depend on the predicate's clauses). Cycle 2 added the create and batch-update marker tests, so
+  routes 11, ask 2, seam 1 = 14 tests, all green with DashboardChangesRoutesSpec (27 tests across the four specs).
+Cycle 2: RemovedPanelStackItem.test.tsx (4 tests: Delete -> shared Confirm dispatches deletePanel, Cancel, role actions, 44px expanders).
+
+Cycle 3 live measurement (Playwright, lane DB helio_hel1863, dev 7295, owner at 390x844, delete-confirm state; elementFromPoint down the
+  button centre line at 0.25px steps; 43.75px is DESIGN.md §3's bisection result for a full 44px expander):
+    [HEL-1863 phone confirm] Delete <title> (Confirm): painted=28px hit region=43.75px
+    [HEL-1863 phone confirm] Cancel:                   painted=28px hit region=43.75px
+  (before the fix the ConfirmInline buttons painted 25px and hit 42.5px). Fix: min-height var(--control-sm) on the ConfirmInline
+  buttons so every row is 28px under the 16px gap; pinned by RemovedPanelStackItem.test.tsx and the e2e assertion >= 43.75.
+
+MUTATIONS of OutputStandingOps.scala (each applied, the 11 routes+ask tests run, then reverted; the file is back to the shipped predicate)
+  M1 drop the dashboard clause (replaced by TRUE):            7 of 11 tests FAILED (revoke, re-grant, public+revoke, downgrade, panel-status/changes, write-marker, ask scope)
+  M2 drop the pipeline clause (replaced by TRUE):             2 FAILED  (pipeline-grant revoke route test; ask pipeline-grant test)
+  M3 admit viewer (dashboard clause role IN editor,viewer):   2 FAILED  ("downgrading the creator to viewer ... a viewer grant never counts"; ask scope downgrade)
+  M4 admit the public (NULL-grantee) grant on the dashboard:  3 FAILED  (incl. "withhold from an anonymous public viewer on a public dashboard (a public grant never keeps it live)")
+  M5 run the standing query under withUserContext(<non-grantee>) instead of the privileged pool (RLS hides the grants): 11 of 11 FAILED
