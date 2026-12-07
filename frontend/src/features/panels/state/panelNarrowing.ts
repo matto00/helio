@@ -28,6 +28,10 @@ export const isImagePanel = (p: Panel): p is ImagePanel => p.type === "image";
 export const isDividerPanel = (p: Panel): p is DividerPanel => p.type === "divider";
 export const isFormPanel = (p: Panel): p is FormPanel => p.type === "form";
 
+/** HEL-1863: an Output panel the panel-list read marked `removed` (its Output's creator lost edit standing). The one
+ *  predicate every mount point, fan-out and entry action branches on, so no request is made for such a panel. */
+export const isOutputRemoved = (p: Panel): boolean => p.outputAccess === "removed";
+
 /** Returns the placement's bound Output id, or `null` for a non-output panel
  *  or an unset placement. */
 export function getOutputId(panel: Panel): string | null {

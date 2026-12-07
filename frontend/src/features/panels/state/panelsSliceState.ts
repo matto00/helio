@@ -90,7 +90,22 @@ export function withPendingOverlay(panel: Panel, fields: PanelUpdateFields | und
 export function replacePanelFromServer(state: PanelsState, serverPanel: Panel): void {
   state.items = state.items.map((panel) =>
     panel.id === serverPanel.id
-      ? withPendingOverlay(serverPanel, state.pendingPanelUpdates[serverPanel.id])
+      ? withPendingOverlay(
+          carryOutputAccess(panel, serverPanel),
+          state.pendingPanelUpdates[serverPanel.id],
+        )
       : panel,
   );
+}
+
+/** HEL-1863: `outputAccess` is read at list time only, so a write response (title, appearance, controls, layout, the
+ *  batch save) never carries it. A stored panel's marker is carried onto the response while the bound Output is unchanged;
+ *  a write that changes the Output (a rebind) drops it, and the next list read is authoritative. */
+function carryOutputAccess(stored: Panel, serverPanel: Panel): Panel {
+  if (stored.outputAccess !== "removed" || serverPanel.outputAccess !== undefined)
+    return serverPanel;
+  if (stored.type !== "output" || serverPanel.type !== "output") return serverPanel;
+  return stored.config.outputId === serverPanel.config.outputId
+    ? { ...serverPanel, outputAccess: "removed" }
+    : serverPanel;
 }

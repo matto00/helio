@@ -1,0 +1,5 @@
+/* HEL-1863: a removed Output panel's card has no detail view to open, so it does not invite a click. The drag handle keeps
+   its own cursor. Two classes so it beats `.panel-grid-card { cursor: pointer }` whatever the stylesheet order. */
+.panel-grid-card.panel-grid-card--removed {
+  cursor: default;
+}

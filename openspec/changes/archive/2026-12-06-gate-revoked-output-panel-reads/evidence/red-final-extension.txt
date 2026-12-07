@@ -1,0 +1,9 @@
+HEL-1863 final-gate extension: RED run before the fix (C6/C12).
+Jest (frontend/): nice -n 19 npx jest --maxWorkers=3 --testPathPatterns "PublicDashboardViewerPage.removed"
+  x shows the generic unavailable state in the grid and never names access or people   (no title-only state, no centring body)
+  x shows it in the phone stack too                                                    (body line still rendered)
+  Tests: 2 failed, 2 total
+Playwright (lane DB helio_hel1863, dev 7295): e2e/hel1863-revoked-creator-output-panel.spec.ts, 1 failed
+  expect(locator).toHaveCSS("cursor", "default") on article.panel-grid-card--removed
+  Expected string: "default"   Received string: "pointer"
+  (the single-class .panel-grid-card--removed loses to .panel-grid-card's cursor: pointer on specificity/order)

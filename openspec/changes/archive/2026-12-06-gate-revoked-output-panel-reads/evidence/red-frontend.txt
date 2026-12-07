@@ -1,0 +1,25 @@
+HEL-1863 RED run (before any implementation code), frontend jest. C6/C12.
+Command (from frontend/): nice -n 19 npx jest --maxWorkers=3 --testPathPatterns "removedPanel|PublicDashboardViewerPage.removed"
+
+FAIL src/features/panels/state/removedPanel.state.test.ts
+  Test suite failed to run: ENOENT ... shared-test-fixtures/panel-output-access/removed-panel-list.json
+  (the seam fixture is written by the backend spec once the gate exists; the marker/rebind/fan-out tests in this file
+   cannot run until implementation either: replacePanelFromServer and feedingOutputIds know no marker)
+
+FAIL src/features/panels/ui/removed/removedPanel.mountSites.test.tsx   Tests: 6 failed, 6 total
+  a removed Output panel on the desktop grid
+    x shows the owner the access-removed state with delete and rebind, and requests nothing
+    x shows an editor delete but no rebind
+    x shows a viewer the state with no actions and no menu
+    x opens no detail view when the card is clicked
+    x owner rebind opens the Output picker without any request for the removed Output
+  a removed Output panel on the phone stack
+    x shows the state with no data request
+  (the live PanelCard / MobileStackPanelBody mount today and call usePanelData and getOutputById for the removed panel)
+
+FAIL src/features/dashboards/ui/PublicDashboardViewerPage.removed.test.tsx   Tests: 2 failed, 2 total
+  x shows the generic unavailable state in the grid and never names access or people
+     TypeError: Cannot read properties of undefined (reading 'then')  (PublicOutputPanelBody fetches rows/meta for the panel)
+  x shows it in the phone stack too
+
+Test Suites: 3 failed, 3 total

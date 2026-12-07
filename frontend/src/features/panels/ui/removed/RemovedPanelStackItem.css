@@ -1,0 +1,61 @@
+/* HEL-1863: the actions of a removed Output panel's phone-stack item. Compact painted buttons (the `--control-sm` height)
+   with a 44px touch expander, not an inflated box -- see `shared/ui/tapTarget.css`. */
+
+.mobile-panel-stack__removed-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Every row is --control-sm (28px) tall: the action buttons by `min-height`, and the ConfirmInline buttons (25px by their
+     own 4px/8px padding at 12px font) by the rule below. Each row carries a 44px expander, so a 16px gap tiles them exactly. */
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.mobile-panel-stack__removed-actions .ui-confirm-inline button {
+  min-height: var(--control-sm);
+}
+
+.mobile-panel-stack__removed-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-sm);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    border-color var(--app-transition),
+    background-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .mobile-panel-stack__removed-btn:hover {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface-soft);
+    color: var(--app-text);
+  }
+}
+
+/* Touch gate, not a width gate. */
+@media (max-width: 768px), (pointer: coarse) {
+  .mobile-panel-stack__removed-btn,
+  .mobile-panel-stack__removed-actions .ui-confirm-inline button {
+    position: relative;
+  }
+
+  .mobile-panel-stack__removed-btn::after,
+  .mobile-panel-stack__removed-actions .ui-confirm-inline button::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}

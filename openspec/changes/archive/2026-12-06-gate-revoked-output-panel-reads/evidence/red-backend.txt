@@ -1,0 +1,36 @@
+HEL-1863 RED run (before any implementation code), backend. C6/C12.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.PanelOutputStandingRoutesSpec com.helio.api.routes.dashboards.PanelOutputAccessSeamSpec com.helio.services.ask.AskAccessStandingSpec"
+Output filtered to [info]/[error] lines. The two passing tests are the LIVE baselines (every route 200 with data for owner, viewer,
+share link, anonymous public; the owner's own Output): they prove the seeding and routes work, so each failure below is the
+missing gate, not a broken fixture.
+
+[info] PanelOutputAccessSeamSpec:
+[info] - should equal the committed seam fixture and carry no user, owner or grant id *** FAILED ***
+[info]   false was not equal to true (PanelOutputAccessSeamSpec.scala:44)      (fixture file does not exist yet)
+[info] AskAccessStandingSpec:
+[info] - should include the creator's Outputs while live and drop them on revoke, downgrade and pipeline-grant loss, restoring on re-grant *** FAILED ***
+[info]   Set(...) contained element "<B's table Output id>" (AskAccessStandingSpec.scala:32)        (revoked creator's Output still in ask scope)
+[info] - should drop an Output whose creator lost the pipeline grant even on a dashboard the creator edits *** FAILED ***
+[info]   HashSet(...) contained element "<Output id on C's pipeline>" (AskAccessStandingSpec.scala:47)
+[info] PanelOutputStandingRoutesSpec:
+[info] a panel whose creator holds standing
+[info] - should serve every route to the owner, a viewer, a share-link holder and a public viewer            (passed: live baseline)
+[info] - should keep the owner's own Output live whatever grants exist                                       (passed: baseline)
+[info] revoking the creator's dashboard grant
+[info] - should withhold every route from the owner, a viewer and a share-link holder *** FAILED ***
+[info]   removed as owner: rows {"columns":["region","team","amount"],"items":[{"region":"East",...},{"region":"West",...}],"total":2} 2 was not equal to 0
+[info] - should restore every route when the creator is granted editor again *** FAILED ***   (same: rows still served after revoke)
+[info] - should withhold from an anonymous public viewer on a public dashboard (a public grant never keeps it live) *** FAILED ***   (same)
+[info] downgrading the creator to viewer
+[info] - should withhold every route (a viewer grant never counts) *** FAILED ***   (same)
+[info] revoking the creator's pipeline grant
+[info] - should withhold the Output on a dashboard the creator owns *** FAILED ***
+[info]   1 was not equal to 0 (PanelOutputStandingRoutesSpec.scala:117)
+[info] panel-status and dashboard-changes
+[info] - should report the creator's panel while live and omit it, its sources and its Output after the revoke *** FAILED ***
+[info]   Set(...) contained element "<B's table panel id>" (PanelOutputStandingRoutesSpec.scala:149)   (revoked panel still in panel-status items)
+[info] a panel write carrying outputAccess
+[info] - should store nothing, and the next list reflects live standing only *** FAILED ***
+[info]   java.util.NoSuchElementException: key not found: outputAccess  (the list after revoke has no marker)
+[info] Tests: succeeded 2, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***

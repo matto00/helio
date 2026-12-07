@@ -26,7 +26,9 @@ import { fetchPublicDashboardPanels } from "../services/publicDashboardService";
 import { orderPanelsForMobileStack, panelGridConfig } from "../../panels/ui/grid/panelGridConfig";
 import type { Panel } from "../../panels/types/panel";
 import type { DashboardLayout } from "../types/dashboard";
+import { isOutputRemoved } from "../../panels/state/panelNarrowing";
 import { PublicPanelBody, PublicPanelTitleRow } from "./PublicPanelBody";
+import { PublicRemovedPanel } from "./PublicRemovedPanel";
 import { resolveDashboardLayout } from "../state/dashboardLayout";
 import { PublicPanelGrid } from "./PublicPanelGrid";
 
@@ -138,13 +140,19 @@ function PublicDashboardContent({
         <ul className="public-dashboard-viewer__panel-list" aria-label="Dashboard panels">
           {stackPanels.map((panel) => (
             <li key={panel.id} className="public-dashboard-viewer__panel-row">
-              <PublicPanelTitleRow
-                panel={panel}
-                dashboardId={dashboardId}
-                token={token}
-                headingLevel="span"
-              />
-              <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
+              {isOutputRemoved(panel) ? (
+                <PublicRemovedPanel panel={panel} headingLevel="span" />
+              ) : (
+                <>
+                  <PublicPanelTitleRow
+                    panel={panel}
+                    dashboardId={dashboardId}
+                    token={token}
+                    headingLevel="span"
+                  />
+                  <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
+                </>
+              )}
             </li>
           ))}
         </ul>
