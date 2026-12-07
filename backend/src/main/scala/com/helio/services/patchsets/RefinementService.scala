@@ -2,6 +2,7 @@ package com.helio.services.patchsets
 
 import com.helio.services.proposals.{AuthoringErrorKind, AuthoringHistoryBudget}
 import com.helio.services.ServiceError
+import com.helio.services.assistant.SavedHostLookup
 import com.helio.services.proposals.AuthoringError
 import com.helio.infrastructure.ai.{ClaudeClient, ClaudeError, ClaudeErrorMessages, ClaudeMessage, ClaudeRequest, ClaudeRole, TokenUsage}
 import com.helio.api.protocols.patchsets.{PatchSet, RefinementRequest, RefinementResponse}
@@ -38,8 +39,13 @@ final class RefinementService(
     refinementGrounding: RefinementGrounding,
     patchSetPreviewService: PatchSetPreviewService,
     claudeClient: ClaudeClient,
-    conversationRepo: AuthoringConversationRepository
+    conversationRepo: AuthoringConversationRepository,
+    // HEL-2007: what the caller owns, for the inline-root host rule. The default fails closed (nothing saved); a null is a
+    // wiring bug and must fail loudly here, never be absorbed as "empty" by the gate's fail-closed load.
+    savedHostLookup: SavedHostLookup = SavedHostLookup.Empty
 )(implicit ec: ExecutionContext) {
+
+  require(savedHostLookup != null, "RefinementService needs a SavedHostLookup (SavedHostLookup.Empty is the fail-closed default)")
 
   private val turns = new RefinementConversationTurns(conversationRepo)
 
@@ -61,7 +67,7 @@ final class RefinementService(
       case Left(err) => Future.successful(Left(AuthoringError.plain(err)))
       case Right(ctx) =>
         val userMessage = ClaudeMessage(ClaudeRole.User, RefinementPrompt.userMessage(ctx, request.message))
-        runAttempt(Vector(userMessage), user).flatMap {
+        runAttempt(Vector(userMessage), user, Seq(request.message)).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(outcome) =>
             turns
@@ -83,7 +89,10 @@ final class RefinementService(
         val messages     = AuthoringHistoryBudget.trim(prior.apiHistory, AuthoringHistoryBudget.DefaultMaxHistoryTokens) :+ userMessage
         // No new grounding-assembly on a continued turn — grounding is only ever (re-)assembled on
         // turn 1, mirroring DashboardAuthoringService's identical design.md D3 precedent.
-        runAttempt(messages, user).flatMap {
+        // The user's own words (design D4): the stored display turns of role `user` (each the raw message as typed) plus this
+        // message. NEVER `apiHistory`: its turn 1 embeds the server's grounding and the repair turns are server-written.
+        val userTexts = prior.displayTurns.filter(_.role == "user").map(_.text) :+ request.message
+        runAttempt(messages, user, userTexts).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(outcome) =>
             turns.persistContinuation(prior, user, request.message, userMessage, outcome.finalResponseText, outcome.patchSet, totalTokensOf(outcome)).map {
@@ -120,17 +129,22 @@ final class RefinementService(
     }
 
 
-  private def parseAndValidate(text: String, user: AuthenticatedUser): Future[Either[String, PatchSet]] =
+  private def parseAndValidate(text: String, user: AuthenticatedUser, userTexts: Seq[String]): Future[Either[String, PatchSet]] =
     RefinementParsing.parsePatchSet(text) match {
       case Left(err) => Future.successful(Left(err))
       case Right(parsed) =>
         // HEL-1458: the preview that validates the patch set also issues its fingerprints; the stamped set is what is
         // returned and stored, so a later apply (including MCP's) refuses targets that changed since.
         val patchSet = PatchSetFingerprintStamping.strip(parsed)
-        patchSetPreviewService.preview(patchSet, user).map {
-          // HEL-1522: the stored copy carries a server-minted proposalId, so re-opening it yields the same id.
-          case Right(preview) => Right(PatchSetFingerprintStamping.stamp(patchSet, preview).copy(proposalId = Some(UUID.randomUUID().toString)))
-          case Left(err)      => Left(err.message)
+        // HEL-2007: the host and TLS rule runs BEFORE the preview, whose dry run is a live request to an inline root's host.
+        RefinementPatchSetGate.check(patchSet, user, userTexts, savedHostLookup).flatMap {
+          case Some(refusal) => Future.successful(Left(refusal))
+          case None =>
+            patchSetPreviewService.preview(patchSet, user).map {
+              // HEL-1522: the stored copy carries a server-minted proposalId, so re-opening it yields the same id.
+              case Right(preview) => Right(PatchSetFingerprintStamping.stamp(patchSet, preview).copy(proposalId = Some(UUID.randomUUID().toString)))
+              case Left(err)      => Left(err.message)
+            }
         }
     }
 
@@ -145,13 +159,13 @@ final class RefinementService(
 
   // ── Claude call + one repair round-trip (design.md D2) ──────────────────
 
-  private def runAttempt(messages: Vector[ClaudeMessage], user: AuthenticatedUser): Future[Either[AuthoringError, AttemptOutcome]] =
+  private def runAttempt(messages: Vector[ClaudeMessage], user: AuthenticatedUser, userTexts: Seq[String]): Future[Either[AuthoringError, AttemptOutcome]] =
     claudeClient.send(ClaudeRequest(messages)).flatMap {
       case Left(err) => Future.successful(Left(mapClaudeError(err)))
       case Right(resp) =>
-        parseAndValidate(resp.text, user).flatMap {
+        parseAndValidate(resp.text, user, userTexts).flatMap {
           case Right(patchSet) => Future.successful(Right(AttemptOutcome(patchSet, resp.text, resp.usage)))
-          case Left(errText)   => runRepair(messages, resp.text, errText, resp.usage, user)
+          case Left(errText)   => runRepair(messages, resp.text, errText, resp.usage, user, userTexts)
         }
     }
 
@@ -160,7 +174,8 @@ final class RefinementService(
       priorResponseText: String,
       errorText: String,
       tokensSoFar: TokenUsage,
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      userTexts: Seq[String]
   ): Future[Either[AuthoringError, AttemptOutcome]] = {
     val repairMessages = priorMessages :+
       ClaudeMessage(ClaudeRole.Assistant, priorResponseText) :+
@@ -169,7 +184,7 @@ final class RefinementService(
       case Left(err) => Future.successful(Left(mapClaudeError(err)))
       case Right(resp) =>
         val tokens = TokenUsage(tokensSoFar.inputTokens + resp.usage.inputTokens, tokensSoFar.outputTokens + resp.usage.outputTokens)
-        parseAndValidate(resp.text, user).map {
+        parseAndValidate(resp.text, user, userTexts).map {
           case Right(patchSet) => Right(AttemptOutcome(patchSet, resp.text, tokens))
           case Left(errText2)  => Left(AuthoringError.kinded(AuthoringErrorKind.InvalidProposal, ServiceError.UnprocessableEntity(errText2), tokens))
         }

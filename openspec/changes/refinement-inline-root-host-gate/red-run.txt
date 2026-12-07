@@ -1,0 +1,33 @@
+HEL-2007 red run (before any gate code).
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.patchsets.RefinementHostGateSpec com.helio.services.patchsets.RefinementWiredHostGateSpec"
+Source of the result lines: sbt test-reports XML (TEST-*.xml) of that run, because the sbt console output is truncated.
+State: RefinementService takes an unused `savedHostLookup` constructor parameter (so the tests compile); no gate exists.
+
+NOTE (honest scope of this record): the SQL cases in this run reached the refusal assertion (result.isLeft) first, so they are red
+for "the injected host / insecure tlsMode was accepted". Their "0 accepts / >= 1 accept" counters were not yet meaningful: the SQL
+drivers resolve the host themselves, so the fixture was reachable only as `localhost`, not as the named test host used here. The test
+fixture was corrected after this run (RefinementEgressFixture.sqlHost = "localhost") and the SQL cases are re-proved red by mutation
+M1 in mutation-runs.txt (gate call removed), against the final fixture, together with their working controls (>= 1 accept) in the
+green run. The commit that follows this one also moves two inline names to an import (hook finding) with no behaviour change.
+
+RefinementHostGateSpec: tests=8 failures=8 errors=0
+  FAIL an inline rest_api root should make no request to a host the user never typed, and refuse with a value-free message (control: typed host)
+       false was not equal to true   (result.isLeft: the injected host was ACCEPTED and previewed)
+  FAIL an inline rest_api root should admit a saved host the user did not type, and refuse the same root with no saved host
+       false was not equal to true   (the same root with no saved host was accepted)
+  FAIL an inline rest_api root should refuse a host that appears only in grounding the server wrote (turn 1) and admit it once the user types it
+       false was not equal to true
+  FAIL an inline rest_api root should refuse a grounding-only host on a continuation turn (it sits in the persisted turn-1 history) and admit it when typed
+       false was not equal to true
+  FAIL an inline rest_api root should still refuse a repaired patch set that repeats the host the repair prompt named (server-written text is not the user's)
+       false was not equal to true
+  FAIL an inline rest_api root should accept a repaired patch set that drops the refused root
+       1 was not equal to 0          (the refused root's host received 1 request before the repair)
+  FAIL an inline sql root should open no connection to a host the user never typed (control: typed host)
+       false was not equal to true
+  FAIL an inline sql root should open no connection with tlsMode insecure unless the user asked, even for an admitted host (control: consent)
+       false was not equal to true
+
+RefinementWiredHostGateSpec: tests=1 failures=1 errors=0
+  FAIL POST /api/refinements through the wired ApiRoutes should admit an inline rest root whose host is one of the caller's saved sources, and refuse it for a caller with none
+       200 was not equal to 422     (a caller with NO saved source got 200 for the injected host)

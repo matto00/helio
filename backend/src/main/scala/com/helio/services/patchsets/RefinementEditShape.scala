@@ -272,7 +272,9 @@ object RefinementEditShape {
       "required \u2014 \"roots\" is a NON-EMPTY array, one element per pipeline root, each EITHER an existing\n" +
       "\"sourceId\" OR an inline source spec (\"type\"/\"name\"/one of \"sqlConfig\"/\"restConfig\"/\"staticConfig\");\n" +
       "\"sourceDataSourceId\" is RETIRED and hard-rejected (HEL-913, no alias, no default) \u2014 never emit it;\n" +
-      "\"tag\"/\"steps\"/\"outputs\" optional). create is NOT offered in this flow for pipelineStep or\n" +
+      "\"tag\"/\"steps\"/\"outputs\" optional). An inline rest/sql root may use ONLY a host the user typed in their own message or a\n" +
+      "saved source/connector's host (prefer an existing \"sourceId\"), and must not set sqlConfig.tlsMode unless the user asked\n" +
+      "for it; any other host or tlsMode is refused before it is contacted. create is NOT offered in this flow for pipelineStep or\n" +
       "output (the assistant's propose_patch_set supports them, with a target.ref for an output so a panel can bind to it;\n" +
       "refinement edits one existing resource and has no intra-set references \u2014 never emit one of\n" +
       "those). \"dataType\" is not a valid target.kind at all anymore \u2014 never emit any edit targeting\n" +

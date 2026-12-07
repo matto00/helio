@@ -1,0 +1,36 @@
+HEL-2007 mutation runs (design D7 and the round-2 notes). Each mutation was applied to the committed green implementation,
+the specs below were run, the result read, and the file restored with `git checkout --` (worktree clean afterwards).
+Specs run: RefinementHostGateSpec (8), RefinementWiredHostGateSpec (1), RefinementPatchSetGateSpec (13 unit tests).
+Green baseline (no mutation): 9/9 for the first two specs, all 22 with the unit spec; assistant (26 suites, 311 tests) and
+patchsets/routes (69 suites, 651 tests) also green.
+
+M1 Remove the gate call (RefinementService.parseAndValidate: RefinementPatchSetGate.check replaced by Future.successful(None))
+   RED 9 of 9 (all of RefinementHostGateSpec and the wired spec). The named cases:
+   - injected REST host:          "make no request to a host the user never typed ..."  false was not equal to true (isLeft)
+   - injected SQL host:           "open no connection to a host the user never typed ..." false was not equal to true
+   - insecure without consent:    "open no connection with tlsMode insecure unless the user asked ..." false was not equal to true
+   - repair-path / grounding-only / continuation / saved-host cases and the wired spec (200 was not equal to 422) also red.
+
+M2 Skip the host check for SQL (RefinementPatchSetGate.refusal: the sqlDecision branch returns None)
+   RED 2: RefinementHostGateSpec "open no connection to a host the user never typed (control: typed host)" (false was not equal to true)
+          RefinementPatchSetGateSpec "refuse tlsMode insecure first, ahead of the host ..." (the verify-mode host refusal is gone)
+
+M3 Skip the TLS check (the AssistantTlsConsent.check branch made unreachable with `false &&`)
+   RED 2: RefinementHostGateSpec "open no connection with tlsMode insecure unless the user asked ..." (false was not equal to true)
+          RefinementPatchSetGateSpec "refuse tlsMode insecure first ..." (None.get: no refusal)
+
+M4 Feed apiHistory instead of display turns (RefinementService.continueBuffered userTexts from prior.apiHistory user messages)
+   RED 1, the NAMED case: RefinementHostGateSpec "refuse a grounding-only host on a continuation turn (it sits in the persisted
+   turn-1 history) and admit it when typed" (false was not equal to true). Everything else stayed green, so this is the case
+   that pins the user-text source.
+
+M5 Wire SavedHostLookup.Empty into the refinement service in ApiRoutesServiceWiring
+   RED 1: RefinementWiredHostGateSpec "admit an inline rest root whose host is one of the caller's saved sources ..."
+   422 was not equal to 200 (the saver's own saved host was refused: "other: 422", "saver: 422"). The service-level specs, which
+   inject their own lookup, stayed green: exactly the gap the wired spec exists to close.
+
+M6 Restore the old declaration order (savedHostLookup declared AFTER refinementServiceOpt in ApiRoutesServiceWiring)
+   RED: RefinementWiredHostGateSpec ABORTED in beforeAll:
+   IllegalArgumentException: requirement failed: RefinementService needs a SavedHostLookup (SavedHostLookup.Empty is the fail-closed default)
+     at RefinementService.<init>(RefinementService.scala:48) at ApiRoutesServiceWiring.<init>(ApiRoutesServiceWiring.scala:262)
+   i.e. the null lookup fails loudly at construction instead of being absorbed as "nothing saved".

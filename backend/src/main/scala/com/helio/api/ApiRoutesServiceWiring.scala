@@ -248,6 +248,13 @@ private[api] final class ApiRoutesServiceWiring(
   // constructed here rather than reusing dashboardAuthoringServiceOpt's local one (out of scope
   // outside that match arm) — both are cheap, stateless wrappers over the same pooled Pekko HTTP
   // client, so this costs nothing beyond one extra object allocation per process.
+  // HEL-1862: the assistant's test_connection gate reads the caller's own connectors and sql/rest sources, owner-scoped.
+  // HEL-2007: the refinement service's inline-root host rule reads the same lookup. This val MUST stay declared above
+  // `refinementServiceOpt`: this class's vals initialise in declaration order, so a later declaration would hand the refinement
+  // service `null` (RefinementService rejects it at construction rather than treating it as "nothing saved").
+  private val savedHostLookup: SavedHostLookup =
+    new RepositorySavedHostLookup(connectorRepo, new DataSourceHostProjection(dbContext))
+
   private[api] val refinementServiceOpt: Option[RefinementService] =
     claudeConfigProvider() match {
       case Left(reason) =>
@@ -255,7 +262,7 @@ private[api] final class ApiRoutesServiceWiring(
         None
       case Right(claudeConfig) =>
         val claudeClient = new ClaudeClient(claudeConfig, transportFor(claudeConfig.apiKey))
-        Some(new RefinementService(refinementGrounding, patchSetPreviewService, claudeClient, authoringConversationRepo))
+        Some(new RefinementService(refinementGrounding, patchSetPreviewService, claudeClient, authoringConversationRepo, savedHostLookup))
     }
 
   // HEL-665 (reopened composer ticket) design.md D2: SAME nullable-optional wiring pattern as
@@ -267,10 +274,6 @@ private[api] final class ApiRoutesServiceWiring(
   // HEL-904 task 3.2: no longer additionally gated on metricServiceOpt — WorkspaceSearchService's
   // Metric branch is removed outright (not retargeted), so metricService is no longer one of its
   // constructor dependencies.
-  // HEL-1862: the assistant's test_connection gate reads the caller's own connectors and sql/rest sources, owner-scoped.
-  private val assistantSavedHostLookup: SavedHostLookup =
-    new RepositorySavedHostLookup(connectorRepo, new DataSourceHostProjection(dbContext))
-
   private[api] val assistantServiceOpt: Option[AssistantService] =
     claudeConfigProvider() match {
       case Left(reason) =>
@@ -279,7 +282,7 @@ private[api] final class ApiRoutesServiceWiring(
       case Right(claudeConfig) =>
         val claudeClient           = new ClaudeClient(claudeConfig, transportFor(claudeConfig.apiKey))
         val workspaceSearchService = new WorkspaceSearchService(dashboardService, dataSourceService, outputRepo, pipelineService, workspaceContextService)
-        Some(new AssistantService(claudeClient, workspaceSearchService, panelCapabilityService, proposalService, pipelineProposalService, combinedProposalService, patchSetPreviewService, sourceService, assistantSavedHostLookup))
+        Some(new AssistantService(claudeClient, workspaceSearchService, panelCapabilityService, proposalService, pipelineProposalService, combinedProposalService, patchSetPreviewService, sourceService, savedHostLookup))
     }
 
   // HEL-1755: the allow-list/weights (shared catalog) and the server default (`CLAUDE_MODEL`), read once at wiring.

@@ -1,0 +1,15 @@
+- `backend/src/main/scala/com/helio/services/patchsets/RefinementPatchSetGate.scala` — new: TLS consent then host rule over a refinement patch set's inline rest/sql roots, before the preview
+- `backend/src/main/scala/com/helio/services/patchsets/RefinementService.scala` — takes a SavedHostLookup (null rejected), builds the user's own text from display turns, runs the gate before preview
+- `backend/src/main/scala/com/helio/services/patchsets/RefinementEditShape.scala` — one prompt sentence: inline roots only use a typed or saved host and no tlsMode unless asked
+- `backend/src/main/scala/com/helio/api/ApiRoutesServiceWiring.scala` — shared savedHostLookup declared above refinementServiceOpt and passed to both services
+- `backend/src/main/scala/com/helio/services/assistant/AssistantConnectionGate.scala` — host decision factored out (restDecision/sqlDecision); checkRest/checkSql messages unchanged
+- `backend/src/main/scala/com/helio/services/assistant/InlineFetchRoots.scala` — new: the one walk of which patch-set roots fetch, shared by both gates
+- `backend/src/main/scala/com/helio/services/assistant/AssistantPatchSetGate.scala` — now walks InlineFetchRoots; messages unchanged
+- `backend/src/main/scala/com/helio/services/assistant/AssistantTlsConsent.scala` — askedForInsecureIn(texts) entry point; object widened to private[services]
+- `backend/src/main/scala/com/helio/services/assistant/UserTypedHosts.scala` — fromTexts(texts) entry point; from delegates to it
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementHostGateSpec.scala` — network-level egress cases, each zero paired with a positive control
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementWiredHostGateSpec.scala` — POST /api/refinements through the real ApiRoutes admits a saved host
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementPatchSetGateSpec.scala` — unit tests of the gate, the shared walk and the new entry points
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementEgressFixture.scala` — counting loopback REST server and SQL socket, reached through admitted names
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementServiceSupport.scala` — keeps ctx/access checker/output repo so a spec can build its own preview service
+- `openspec/changes/refinement-inline-root-host-gate/red-run.txt`, `mutation-runs.txt`, `tasks.md` — evidence and task state
