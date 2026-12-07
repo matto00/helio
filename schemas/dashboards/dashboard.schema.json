@@ -34,7 +34,7 @@
     },
     "hasPipelineFedPanels": {
       "type": "boolean",
-      "description": "HEL-1646: true when the dashboard has at least one output panel bound to an Output. Emitted only by GET /api/dashboards (list items); other single-dashboard responses omit it, and a client keeps a previously-known value. Lets the phone skeleton reserve the refreshed-line slot before panels load."
+      "description": "HEL-1646: true when the dashboard has at least one output panel whose bound Output is live on it (HEL-2002: the HEL-1863 creator-standing predicate; a panel the panel list reports as outputAccess \"removed\" does not count). Emitted only by GET /api/dashboards (list items); other single-dashboard responses omit it, and a client keeps a previously-known value. Lets the phone skeleton reserve the refreshed-line slot before panels load."
     },
     "accessRole": {
       "type": "string",

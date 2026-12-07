@@ -1,0 +1,10 @@
+HEL-2002 task 2.1: statements per GET /api/dashboards BEFORE the change
+Spec: DashboardListStatementCountSpec (CountingDataSource on helio_app_test and helio_privileged pools)
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.DashboardListStatementCountSpec"
+
+[info]   + HEL-2002 statements (app, privileged): owner list 2 dashboards=(5,0), 30=(5,0); shared list 2 dashboards=(5,0), 30=(5,0)
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+
+Reading: 5 app-pool JDBC execute calls and 0 privileged, independent of page size (2 vs 30), for the owner list and
+the shared list. The flag accounts for 2 of the 5 (set_config + the panels select under user context).
+The counter sees execute* calls only: not transaction BEGIN/COMMIT (autocommit toggling) nor the pool's SET ROLE init.

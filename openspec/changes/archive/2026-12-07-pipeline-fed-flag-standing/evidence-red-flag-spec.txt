@@ -1,0 +1,19 @@
+HEL-2002 task 3.1 (C12): RED run of the full DashboardPipelineFedFlagSpec before any implementation
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.DashboardPipelineFedFlagSpec"
+
+[info] - should flag exactly the dashboards with a bound output panel
+[info] - should not report another user's panels
+[info] - should be false for the owner when every output panel's Output is removed *** FAILED ***
+[info]   Map("Removed only" -> Some(true)) was not equal to Map("Removed only" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:93)
+[info] - should be false for a named grantee listing a dashboard whose every Output panel is removed *** FAILED ***
+[info]   Map("Removed shared" -> Some(true)) was not equal to Map("Removed shared" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:104)
+[info] - should be false when the creator's editor grant on the dashboard was revoked (viewer only) *** FAILED ***
+[info]   Map("Viewer creator" -> Some(true)) was not equal to Map("Viewer creator" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:114)
+[info] - should be true when one live Output panel sits beside a removed one
+[info] - should be true for a named grantee listing a dashboard whose Output is live
+[info] - should omit the flag on create and rename responses
+[info] Tests: succeeded 5, failed 3, canceled 0, ignored 0, pending 0
+
+Note: the three red cases are the removed-only cases (owner, named grantee, revoked-editor creator). The live+removed
+and live-for-named-grantee (e) cases already pass pre-change; (e) is the guard for the system-vs-user-context mutation
+(task 3.3, C15). The server flag red stands in for the phone layout-shift red (no e2e run).

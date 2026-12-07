@@ -88,7 +88,7 @@ final class DashboardService(
       if (includeShared) dashboardRepo.findAllVisiblePaged(user.id, page)
       else findAll(user, page).map(r => r.copy(items = r.items.map(d => (d, DashboardRepository.AccessRoleOwner))))
     pageF.flatMap { result =>
-      dashboardRepo.pipelineFedDashboardIds(user.id, result.items.map(_._1.id)).map { fed =>
+      outputRepo.pipelineFedDashboardIds(result.items.map(_._1.id)).map { fed =>
         result.copy(items = result.items.map { case (d, role) => DashboardListItem(d, fed.contains(d.id), role) })
       }
     }

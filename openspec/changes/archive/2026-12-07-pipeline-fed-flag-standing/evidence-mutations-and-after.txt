@@ -1,0 +1,33 @@
+HEL-2002 evidence: after-change statement counts, mutations, parity
+
+== Task 2.2: statements per GET /api/dashboards AFTER (DashboardListStatementCountSpec, same fixture as before) ==
+[info]   + HEL-2002 statements (app, privileged): owner list 2 dashboards=(3,1), 30=(3,1); shared list 2 dashboards=(3,1), 30=(3,1)
+BEFORE (evidence-statements-before.txt): (5,0) for every case.
+Whole request: 5 -> 4 execute calls (app+privileged). The flag statement went from 2 (set_config + panels select under user
+context) to 1 (one privileged-pool statement; withSystemContext issues no set_config). Independent of page size (2 vs 30).
+Counter limits: counts JDBC execute* calls only; does not see BEGIN/COMMIT (autocommit toggling) or the pool's SET ROLE init.
+
+== Task 3.3 mutation 1: predicate splice replaced by "AND TRUE" (DashboardPipelineFedFlagSpec) ==
+[info] - should be false for the owner when every output panel's Output is removed *** FAILED ***
+[info]   Map("Removed only" -> Some(true)) was not equal to Map("Removed only" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:93)
+[info] - should be false for a named grantee listing a dashboard whose every Output panel is removed *** FAILED ***
+[info]   Map("Removed shared" -> Some(true)) was not equal to Map("Removed shared" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:104)
+[info] - should be false when the creator's editor grant on the dashboard was revoked (viewer only) *** FAILED ***
+[info]   Map("Viewer creator" -> Some(true)) was not equal to Map("Viewer creator" -> Some(false)) (DashboardPipelineFedFlagSpec.scala:114)
+[info] Tests: succeeded 5, failed 3, canceled 0, ignored 0, pending 0
+
+== Task 3.3 mutation 2 (C15): withSystemContext -> withUserContext(<a grantee user id>) ==
+[info] - should flag exactly the dashboards with a bound output panel *** FAILED ***
+[info] - should be true when one live Output panel sits beside a removed one *** FAILED ***
+[info]   Map("Live and removed" -> Some(false)) was not equal to Map("Live and removed" -> Some(true)) (DashboardPipelineFedFlagSpec.scala:124)
+[info] - should be true for a named grantee listing a dashboard whose Output is live *** FAILED ***
+[info]   Map("Live shared" -> Some(false)) was not equal to Map("Live shared" -> Some(true)) (DashboardPipelineFedFlagSpec.scala:135)
+[info] Tests: succeeded 5, failed 3, canceled 0, ignored 0, pending 0
+Case (e) (live for a named grantee) goes red as C15 requires. Both mutations were reverted.
+
+== Task 1.3 panel-set parity (D2) ==
+panels_select is helio_can_access_dashboard(dashboard_id) (V36, SECURITY DEFINER): owner and named grantee already saw every
+panel of an admitted dashboard under the old user-context query, and the panel-list route reads every panel in system
+context, so the old and new panel sets are equal. Executable parity: the removed-only tests assert the panel-list route
+(GET /api/dashboards/:id/panels) reports outputAccess "removed" for every output panel of each dashboard whose flag is false,
+and the live+removed test asserts the {removed, live} mix.

@@ -1,7 +1,7 @@
 package com.helio.api.routes.dashboards
 
-import com.helio.domain.model.{DashboardId, UserId}
-import com.helio.infrastructure.persistence.dashboards.DashboardRepository
+import com.helio.domain.model.DashboardId
+import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.testsupport.{JsonSchemaValidation, OutputHistoryFixtures, TwoUserRlsApiFixture}
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, StatusCodes}
 import slick.jdbc.JdbcBackend
@@ -156,10 +156,12 @@ class DashboardSharedListRoutesSpec extends TwoUserRlsApiFixture with OutputHist
       editorList shouldBe Vector("Shared board")
       ownerList shouldBe Vector("Shared board")
 
-      // (2) pipelineFedDashboardIds for the shared id as the viewer (panels_select is grant-aware), helio_app_test.
-      val fed = await(new DashboardRepository(ctx)(ExecutionContext.global)
-        .pipelineFedDashboardIds(UserId(userB), Vector(DashboardId(dash))))
-      log(s"(2) role=helio_app_test viewer pipelineFedDashboardIds=${fed.map(_.value)}")
+      // (2) the page-wide pipeline-fed statement for the shared id (HEL-2002): it runs in SYSTEM context (the creator's
+      //     grants are invisible to a dashboard-only viewer under RLS, see (3)), so this is no longer an RLS fact; it
+      //     asserts the live Output of a dashboard shared to a viewer still counts.
+      val fed = await(new OutputRepository(ctx)(ExecutionContext.global)
+        .pipelineFedDashboardIds(Vector(DashboardId(dash))))
+      log(s"(2) role=helio_privileged (system context) pipelineFedDashboardIds=${fed.map(_.value)}")
       fed.map(_.value) shouldBe Set(dash)
 
       // (3) the bound Output row itself, as the dashboard-only viewer and editor (helio_app_test): 0 rows, which is why
