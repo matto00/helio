@@ -21,7 +21,7 @@ Preview, refresh, pipeline-run and source-sample (`GET /api/data-sources/:id/sam
 - **THEN** each preview opens and closes its own connection
 
 ### Requirement: Pools never share a connection across sources or credentials
-A pool SHALL belong to exactly one saved source (by source id and owner) and to exactly one connection fingerprint (dialect, host, port, database, user and password). Two different sources SHALL never receive a connection from the same pool, even when their connection configs are identical. When a source's connection fingerprint differs from the fingerprint its existing pool was created for, the existing pool SHALL be closed (with all its idle connections) before the read proceeds on a new pool. The fingerprint SHALL NOT expose the password in any log line, pool name or error message.
+A pool SHALL belong to exactly one saved source (by source id and owner) and to exactly one connection fingerprint (dialect, host, port, database, user, password and TLS mode). Two different sources SHALL never receive a connection from the same pool, even when their connection configs are identical. When a source's connection fingerprint differs from the fingerprint its existing pool was created for, the existing pool SHALL be closed (with all its idle connections) before the read proceeds on a new pool. The fingerprint SHALL NOT expose the password in any log line, pool name or error message.
 
 #### Scenario: Two sources with identical configs get separate connections
 - **WHEN** two saved sources with byte-identical connection configs are each read once
@@ -29,6 +29,10 @@ A pool SHALL belong to exactly one saved source (by source id and owner) and to 
 
 #### Scenario: Credential change closes the old pool
 - **WHEN** a saved source is read, its stored password changes, and it is read again
+- **THEN** the second read does not reuse the first read's connection and the first connection is closed
+
+#### Scenario: TLS mode change closes the old pool
+- **WHEN** a saved source is read, its stored `tlsMode` changes, and it is read again
 - **THEN** the second read does not reuse the first read's connection and the first connection is closed
 
 ### Requirement: Every borrow is reset and re-enters the read-only transaction
