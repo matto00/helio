@@ -1,0 +1,47 @@
+HEL-2013 task 1.x: per-step timeline of the EXISTING single test (e2e/hel1863-revoked-creator-output-panel.spec.ts:47),
+before any restructuring. Instrumented copy (temporary, not committed) printed `[TL] <step>=<ms since previous mark>`.
+
+== CI evidence (read-only gh run view --log, job e2e (6)) ==
+ green:  run 47786177946 24.2 s | run 47752115020 26.5 s | run 47739499044 21.5 s | run 47731053620 24.5 s
+ red:    run 47738079856 job 146362716006: "Test timeout of 30000ms" at spec line 220 (share reload); users registered 03:08:41.1,
+         test marked failed 03:09:12.8 (30.0 s)
+         run 47780815351 job 146499077994: "Test timeout of 30000ms" pending on the share page's first `Unavailable` toBeVisible.
+ The spec has no row in e2e/shard-weights.tsv (`48s (defaulted)`). Green CI is 21.5-26.5 s of a 30 s budget: a 3.5-8.5 s margin.
+
+== Local, unloaded (5 runs, nice -n 19, --workers=2, one test so one worker busy) ==
+ total per test: 13.8 s, 12.5 s, 12.9 s, 12.5 s, 12.5 s
+ steps (ms, runs 2-5 typical): register3 ~730 | dash+grants+source+pipeline+output ~300 | run+poll ~120 | panel+share+live+revoke ~150
+   owner goto->first visible ~1440 | owner reload light ~1340 (+screenshot ~100) | owner reload dark ~1320 (+~100)
+   phone reload ~950 | phone bisection ~1280 | viewer goto+asserts ~1420 | share goto+asserts ~1180 | share reload light ~950 | dark ~900
+
+== Local, HEL-1850 condition (i): 2 busy loops (taskset -c 0,1 nice -n 19 sh -c 'while :; do :; done', PIDs 1499596 1499597,
+   stopped by exact PID by the script's EXIT trap) + `taskset -c 0,1 nice -n 19 npx playwright test ... --workers=2`.
+   The dev/backend servers were NOT pinned. 5 sequential runs. ==
+ total per test: 25.3 s, 25.6 s, 26.4 s, 25.0 s, 24.9 s   (CI green analogue: 21.5-26.5 s; the contention reproduces the near-budget)
+ steps (ms), run 1 / run 5:
+   register3                      881 / 830
+   dash..output                   385 / 337
+   run + poll                     164 / 138
+   panel + share + live + revoke  187 / 188
+   owner goto -> first visible   3384 / 3571
+   owner reload light            3466 / 3320   (+ screenshot 65 / 74)
+   owner reload dark             3188 / 2821   (+ screenshot 105 / 189)
+   phone reload                  2226 / 2181
+   phone bisection               1081 / 1031
+   viewer goto + asserts         3468 / 3433
+   share goto + asserts          2656 / 2645
+   share reload light            2072 / 2101   (+ screenshot 102 / 98)
+   share reload dark             1744 / 1810   (+ screenshot 89 / 97)
+   final rows route                28 / 16
+
+== Attribution ==
+ Seed (3 registrations, dash, grants, source, pipeline, output, run poll, panel, share token, live check, revoke): ~1.6 s contended
+ (~1.2 s unloaded) = about 6 % of the test. The pipeline run poll is ~0.15 s: not slow.
+ Eight full page boots (owner goto, 2 owner reloads, phone reload, viewer goto, share goto, 2 share reloads) = ~21.6 s of ~25.3 s
+ contended (~85 %), each 1.7-3.5 s contended vs 0.9-1.5 s unloaded. Screenshots total ~0.5 s, the phone bisection ~1.1 s.
+ No API route is slow (every API step is 0.1-0.4 s even under contention); the time is the React dev-build page boot under CPU
+ contention, repeated 8 times in one 30 s budget: the HEL-1850 mechanism, not a product route. STOP condition NOT triggered.
+ The three audiences each need their own boots (owner 4: goto + 2 theme reloads + phone reload = ~12.4 s contended;
+ viewer 1 = ~3.5 s; share 3 = ~6.5 s), so a split gives each test well under 15 s contended plus its own 30 s budget.
+ Honest limit: no local run timed out (max 26.4 s); the CI reds (30 s) are the tail of this same distribution
+ (CI green 21.5-26.5 s). Local contention is an analogue; the PR's CI is the final measurement.
