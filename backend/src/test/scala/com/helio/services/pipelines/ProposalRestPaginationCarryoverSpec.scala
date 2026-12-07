@@ -14,7 +14,7 @@ import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, O
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
-import com.helio.services.assistant.AssistantToolExecutor
+import com.helio.services.assistant.{AssistantToolExecutor, HostKey}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.{OutputControlsValidator, PanelCapabilityService, PanelService}
@@ -205,7 +205,8 @@ class ProposalRestPaginationCarryoverSpec extends AnyWordSpec with Matchers with
       combinedService,
       null,
       sourceService,
-      owner
+      owner,
+      Set(HostKey("localhost", port))
     )
   }
 

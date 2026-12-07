@@ -1,0 +1,27 @@
+HEL-1862 red run (tasks 1.1-1.7), recorded before any implementation code.
+
+Command (worktree backend/, lane DB env exported in the same command):
+  DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1862?user=$USER DB_USER=$USER nice -n 19 sbt -J-Xmx3g "Test/compile"
+
+Result: [error] 100 errors found / [error] (Test / compileIncremental) Compilation failed
+
+Why red: every new spec names the production types the design introduces, and none exists yet:
+  not found: value HostKey                     (HostKeySpec, UserTypedHostsSpec, AssistantConnectionGateSpec)
+  not found: value UserTypedHosts              (UserTypedHostsSpec)
+  not found: value AssistantConnectionGate / ApprovedHosts / SavedHosts / SavedHostLookup / RepositorySavedHostLookup
+                                               (AssistantConnectionGateSpec, SavedHostLookupSpec, AssistantToolExecutorSupport)
+  object DataSourceHostProjection is not a member of package com.helio.infrastructure.persistence.sources
+                                               (SavedHostLookupSpec)
+  AssistantToolExecutor has no typedHosts / hostLookup parameters (AssistantToolExecutorSupport.newExecutor)
+  AssistantStopMessagesRefusalSpec and the AssistantSystemPromptSpec additions compile, but fail the whole
+  test module because the module does not compile.
+
+New spec files written:
+  HostKeySpec, UserTypedHostsSpec, AssistantConnectionGateSpec, SavedHostLookupSpec,
+  AssistantTestConnectionInjectionSpec (D8), AssistantStopMessagesRefusalSpec (D9),
+  RestRequestComposerJoinUrlAuthoritySpec (a pin, expected green on today's code),
+  plus the AssistantSystemPromptSpec additions (D7) and newExecutor parameters in AssistantToolExecutorSupport.
+
+Note: the compile failure is the red state for the type-dependent specs. Behavioural red for the injection spec
+(AssistantTestConnectionInjectionSpec) and the D9/D7 specs is recorded again as mutation evidence in task 3.1
+(gate call removed -> the two injection cases fail because testRest is invoked).

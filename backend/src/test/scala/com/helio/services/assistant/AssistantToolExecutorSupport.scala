@@ -59,8 +59,16 @@ trait AssistantToolExecutorSupport { this: AnyWordSpec with Matchers =>
       patchSetPreviewService: PatchSetPreviewService = null,
       sourceService: SourceService = mock(classOf[SourceService]),
       pipelineProposalServiceOverride: PipelineProposalService = null,
-      outputRepo: OutputRepository = null
+      outputRepo: OutputRepository = null,
+      // HEL-1862: the typed hosts of the turn and the saved hosts the gate may admit; a lookup override drives failure cases.
+      typedHosts: Set[HostKey] = ExampleHosts,
+      savedHosts: SavedHosts = SavedHosts.Empty,
+      savedLookup: Option[AuthenticatedUser => Future[SavedHosts]] = None
   ): AssistantToolExecutor = {
+    val hostLookup: SavedHostLookup = savedLookup match {
+      case Some(f) => new SavedHostLookup { def load(u: AuthenticatedUser): Future[SavedHosts] = f(u) }
+      case None    => SavedHostLookup.fixed(savedHosts)
+    }
     // HEL-904 task 3.12/3.2: WorkspaceContextService/WorkspaceSearchService take the SAME
     // `outputRepo` param this helper already threads through to `dashboardProposalService` --
     // `dataTypeService` is no longer a collaborator of either.
@@ -92,10 +100,16 @@ trait AssistantToolExecutorSupport { this: AnyWordSpec with Matchers =>
       combinedProposalService,
       patchSetPreviewService,
       sourceService,
-      user
+      user,
+      typedHosts,
+      hostLookup
     )
   }
 
+
+  /** HEL-1862: the hosts `restConfig()` and `sqlConfig()` target, approved as if the user had typed them, so the specs that
+   *  exercise `test_connection` dispatch (not the gate) reach the service. The gate's own specs name hosts outside this set. */
+  protected val ExampleHosts: Set[HostKey] = Set(HostKey("api.example.com", 443), HostKey("db.example.com", 5432))
 
   protected def restConfig(url: String = "https://api.example.com/data"): RestApiConfigPayload =
     RestApiConfigPayload(url = Some(url), method = Some("GET"), auth = None, headers = None)

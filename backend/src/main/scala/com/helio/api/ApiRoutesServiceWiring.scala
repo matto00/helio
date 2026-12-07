@@ -14,7 +14,7 @@ import com.helio.infrastructure.email.{EmailConfig, EmailSender, HttpResendEmail
 import com.helio.services.agents.{AgentMemoryService, AgentPreferencesService}
 import com.helio.services.alerts.{AlertEventService, AlertRuleService}
 import com.helio.services.auth.{ApiTokenService, BetaAccessService, ChatAccessService, McpRefreshFamilyService, PermissionService, PipelinePermissionService}
-import com.helio.services.assistant.{AssistantConversationService, AssistantModelPolicy, AssistantService}
+import com.helio.services.assistant.{AssistantConversationService, AssistantModelPolicy, AssistantService, RepositorySavedHostLookup, SavedHostLookup}
 import com.helio.services.ask.{AskAccess, AskDataService, AskReads}
 import com.helio.services.proposals.DashboardAuthoringService
 import com.helio.services.sources.{ConnectorCompletionService, ConnectorEntityService, ImageUploadService}
@@ -31,7 +31,7 @@ import com.helio.infrastructure.persistence.assistant.{AssistantConversationRepo
 import com.helio.infrastructure.persistence.proposals.AuthoringConversationRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
-import com.helio.infrastructure.persistence.sources.{DataSourceRepository, ImageUploadRepository}
+import com.helio.infrastructure.persistence.sources.{DataSourceHostProjection, DataSourceRepository, ImageUploadRepository}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.infrastructure.persistence.panels.PanelRepository
@@ -267,6 +267,10 @@ private[api] final class ApiRoutesServiceWiring(
   // HEL-904 task 3.2: no longer additionally gated on metricServiceOpt — WorkspaceSearchService's
   // Metric branch is removed outright (not retargeted), so metricService is no longer one of its
   // constructor dependencies.
+  // HEL-1862: the assistant's test_connection gate reads the caller's own connectors and sql/rest sources, owner-scoped.
+  private val assistantSavedHostLookup: SavedHostLookup =
+    new RepositorySavedHostLookup(connectorRepo, new DataSourceHostProjection(dbContext))
+
   private[api] val assistantServiceOpt: Option[AssistantService] =
     claudeConfigProvider() match {
       case Left(reason) =>
@@ -275,7 +279,7 @@ private[api] final class ApiRoutesServiceWiring(
       case Right(claudeConfig) =>
         val claudeClient           = new ClaudeClient(claudeConfig, transportFor(claudeConfig.apiKey))
         val workspaceSearchService = new WorkspaceSearchService(dashboardService, dataSourceService, outputRepo, pipelineService, workspaceContextService)
-        Some(new AssistantService(claudeClient, workspaceSearchService, panelCapabilityService, proposalService, pipelineProposalService, combinedProposalService, patchSetPreviewService, sourceService))
+        Some(new AssistantService(claudeClient, workspaceSearchService, panelCapabilityService, proposalService, pipelineProposalService, combinedProposalService, patchSetPreviewService, sourceService, assistantSavedHostLookup))
     }
 
   // HEL-1755: the allow-list/weights (shared catalog) and the server default (`CLAUDE_MODEL`), read once at wiring.
