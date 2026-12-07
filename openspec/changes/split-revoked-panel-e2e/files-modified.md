@@ -1,4 +1,0 @@
-- `e2e/hel1863-revoked-creator-output-panel.spec.ts` — one 30 s test split into four per-audience tests over one serial beforeAll seed
-- `openspec/changes/split-revoked-panel-e2e/evidence-baseline-timeline.txt` — measured step timeline of the old test (CI + local, unloaded + contended)
-- `openspec/changes/split-revoked-panel-e2e/evidence-after-split.txt` — per-test times, mutations and coverage map of the split
-- `openspec/changes/split-revoked-panel-e2e/tasks.md` — checkboxes
