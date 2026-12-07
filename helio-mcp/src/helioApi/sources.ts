@@ -259,6 +259,8 @@ export class HelioApiSources extends HelioApiPanels {
     password: string;
     query: string;
     rowCap?: number;
+    /** HEL-1864: `verify` (the default when absent) or the owner-only opt-out `insecure`. */
+    tlsMode?: "verify" | "insecure";
   }): Promise<CreateSourceResult> {
     const raw = await this.http.post<RawCreateSourceResponse>("/api/sources", {
       name: input.name,
@@ -272,6 +274,7 @@ export class HelioApiSources extends HelioApiPanels {
         password: input.password,
         query: input.query,
         rowCap: input.rowCap,
+        tlsMode: input.tlsMode,
       },
     });
     return {

@@ -1,0 +1,20 @@
+HEL-1864 cycle 2: the 8 shards re-run (HELIO_TEST_SHARD_INDEX=0..7, HELIO_TEST_SHARD_COUNT=8, nice -n 19 sbt -J-Xmx3g testFull, backend/, lane DB) after the
+new spec files (SqlTlsModeEditSpec, SqlTlsPoolSpec, SqlTlsRoutesSpec, SqlTlsAnalyzeProposalRoutesSpec) changed the shard distribution. Result lines as printed (filtered in the pipe):
+LEG 0: Total number of tests run: 989  ; Tests: succeeded 989,  failed 0, canceled 3
+LEG 1: Total number of tests run: 1514 ; Tests: succeeded 1514, failed 0, canceled 2
+LEG 2: Total number of tests run: 1360 ; Tests: succeeded 1360, failed 0, canceled 2
+LEG 3: Total number of tests run: 2127 ; Tests: succeeded 2127, failed 0, canceled 0
+LEG 4: Total number of tests run: 1493 ; Tests: succeeded 1493, failed 0, canceled 0
+LEG 5: Total number of tests run: 1705 ; Tests: succeeded 1705, failed 0, canceled 0
+LEG 6: Total number of tests run: 1572 ; Tests: succeeded 1572, failed 0, canceled 8
+LEG 7: Total number of tests run: 1502 ; Tests: succeeded 1502, failed 0, canceled 1
+
+New specs, run on their own (testOnly), raw "- should" lines:
+SqlTlsRoutesSpec
+ - should report the exact message as the connection test error
+ - should carry the exact message as the create fetchError
+ - should carry the exact message as the config PATCH fetchError for a data-shaping key
+ - should answer the sample route 422 with the source-named message
+ - should answer a dry run, a step preview and an Output preview 422 with the source-named message
+ Tests: succeeded 5, failed 0 (first run failed at the Output preview, 200 OK was not equal to 422: no Output existed to read, fixed by seeding one bound to the root)
+SqlTlsAnalyzeProposalRoutesSpec / SqlTlsModeEditSpec / SqlTlsPoolSpec: all succeeded (3 + the pool case), run together: Tests: succeeded 17, failed 0 with SqlConnectionPoolSpec.

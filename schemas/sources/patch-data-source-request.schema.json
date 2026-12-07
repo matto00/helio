@@ -34,7 +34,12 @@
         },
         "rowCap": { "type": ["integer", "null"], "minimum": 1, "maximum": 25000 },
         "maxResponseBytes": { "type": ["integer", "null"], "minimum": 1, "maximum": 16777216 },
-        "query": { "type": "string" }
+        "query": { "type": "string" },
+        "tlsMode": {
+          "type": ["string", "null"],
+          "enum": ["verify", "insecure", null],
+          "description": "HEL-1864: SQL only. The one editable connection field: `verify` or `insecure`; null clears it back to the default `verify`. Tuning-only (no re-read). Owner only."
+        }
       },
       "additionalProperties": false
     }

@@ -1,0 +1,33 @@
+HEL-2004 task 2.4/2.5: mutation record. Swaps were made in the TEST file only (temporary edits, reverted); no product code touched.
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SourceRowsDeadlockSpec"
+
+Baseline (rewritten spec, no mutation): 3 tests pass.
+
+MUTATION (b): red case with `pool.tryGrow` as the grow (no reader ever waits):
+  [info] - should park every reader on a waiting grow once their prefixes fill the pool (the round-1 stall), and end only when cancelled *** FAILED ***
+  [info]   waiting=0 inUse=100 done=Vector(true, true, true, true): false was not equal to true (SourceRowsDeadlockSpec.scala:83)
+  (the two shipped cases still pass; run took 10 s = the poll ceiling, not an asserted elapsed time)
+  Failing assertion: the stall gate (`stalled shouldBe true`): nothing parked, waiting == 0.
+
+MUTATION (a): both shipped cases (n=2 and n=4) with a test `RowsHold` subclass whose `grow` is the round-1 waiting grow
+  (`Await.result(pool.acquire(need, 30.seconds).future, 30.seconds)`):
+  - should refuse at once, never wait ... with 2 readers on the shipped design *** FAILED ***   java.util.concurrent.TimeoutException at Rig.results (SourceRowsDeadlockSpec.scala:59)
+  - should refuse at once, never wait ... with 4 readers on the shipped design *** FAILED ***   java.util.concurrent.TimeoutException at Rig.results (SourceRowsDeadlockSpec.scala:59)
+  [info] Tests: succeeded 1, failed 2 (the red case passes: it does not use RowsHold)
+  Failing assertion: the readers did not terminate within the ceiling (a parked, never-granted acquisition). The second signal
+  (post-claim acquire count 0) is asserted after results and so is not reached when termination already failed; it would also be > 0
+  since the first prefix step already calls acquire.
+
+The round-1 design is therefore caught by the red case's stall gate being the positive proof (it passes only when every reader is
+parked on a pending acquisition), and the shipped design's cases fail if growth ever waits.
+
+Task 2.5 grep for any elapsed-ms assertion (backend/src/test/scala/com/helio/domain/connectors/SourceRowsDeadlockSpec.scala):
+  grep -n "nanoTime\|ms should\|elapsed"  ->
+  81:        val deadline = System.nanoTime() + Ceiling.toNanos
+  82:        while (!stalled && System.nanoTime() < deadline) Thread.sleep(5)
+  Only the poll CEILING for waiting on a published state; nothing asserts an elapsed time, no `ms` value exists.
+
+MUTATION (c), measured by the evaluator (evaluation-1.md, the evaluator's run, not the executor's): shipped cases with growth through a
+  NON-waiting `acquire(need, Duration.Zero)`. The readers terminate, so only the post-claim acquire count catches it:
+  n=2: "9 was not equal to 0"; n=4: "10 was not equal to 0" (SourceRowsDeadlockSpec.scala:115).
+  This proves the "never waits" count assertion is failable on its own, which mutation (a) did not reach.

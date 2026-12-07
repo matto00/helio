@@ -1,0 +1,40 @@
+HEL-1864 task 2.7a / design D6 (a)(ii)-(iii): admitted specs = RED under the Verify default (red-2-whole-suite-verify-default.txt)
+AND GREEN under the uncommitted `SqlTlsMode.Default = Insecure` probe (red-3-insecure-probe.txt). Each maps to exactly ONE edit target.
+Edit shapes allowed: S1 = wrap the Scala builder in SqlTestTls.insecure(...) (backend/src/test/scala/com/helio/testsupport/SqlTestTls.scala, one overload per type);
+                     S2 = add "tlsMode":"insecure" to a JSON SQL config literal.  Plus the two rewrites design D6 (b)/(c) sanction by name (marked B / C).
+Red failure message, unless another is given: the whole refusal text "The database server did not pass TLS verification (it offered no TLS, or its certificate is untrusted
+or for another host). If it has no publicly trusted certificate for its host, set the source's tlsMode to \"insecure\" ..." surfacing as Left(..)/422/SourceReadLimitException/SqlTlsRefusedException
+(the embedded zonky Postgres offers no TLS, so a Verify read is refused as designed).
+
+ 1 com.helio.api.routes.pipelines.PipelineRunRoutesSpec                    -> PipelineRunRoutesSpec.scala (S2, JSON liveConfig)        red: 422 Unprocessable Content was not equal to 200 OK
+ 2 com.helio.domain.connectors.SqlConnectionPoolSpec                       -> SqlConnectionPoolSpec.scala (S1)                          red: expected a read, got Left(<refusal>)
+ 3 com.helio.domain.engine.SqlSourceRowCapSpec                             -> SqlSourceRowCapSpec.scala (S1)                            red: SourceReadLimitException: Source "sql-cap": <refusal>
+ 4 com.helio.domain.engine.InProcessPipelineEngineConnectorsSpec           -> InProcessPipelineEngineConnectorsSpec.scala (S1)          red: SourceReadLimitException: Source "sql-src": <refusal>
+ 5 com.helio.services.sources.SourceSampleServiceSpec                      -> SourceSampleServiceSpec.scala (S1)                        red: expected a sample, got UnprocessableEntity(Source "sql-src": <refusal>)
+ 6 com.helio.domain.connectors.SourceRowsSqlSpec                           -> SourceRowsSqlSpec.scala (S1)                              red: Left(<refusal>) / read failed
+ 7 com.helio.domain.connectors.SqlConnectorTlsSpec                         -> SqlConnectorTlsSpec.scala (C)                             red: PSQLException SSL error: (certificate_unknown) PKIX path building failed (sslmode=require case); SqlTlsRefusedException: <refusal> (prefer case)
+ 8 com.helio.services.pipelines.PipelineRunServiceSourceExecutionSpec      -> services/pipelines/PipelineRunServiceSeedSupport.scala (S2, seedSqlDs JSON)  red: Left(UnprocessableEntity("Source \"ds-sql\": <refusal>"))
+ 9 com.helio.services.sources.SourceReadLimitSourceStatusSpec              -> SourceReadLimitSourceStatusSpec.scala (S1)                red: Left(UnprocessableEntity("<refusal>")) where the over-buffer message was expected
+10 com.helio.api.routes.pipelines.PipelineAnalyzeProposalRoutesSpec        -> api/routes/pipelines/PipelineAnalyzeProposalRoutesSupport.scala (S1, sqlConfigPayload)  red: 422 Unprocessable Content was not equal to 200 OK
+11 com.helio.services.sources.SourceServiceInferAndRefreshSpec             -> services/sources/SourceServiceSupport.scala (S1, sqlConfig)   red: UnprocessableEntity("<refusal>") ; refresh failed: UnprocessableEntity(<refusal>)
+12 com.helio.services.sources.SqlSourcePoolingServiceSpec                  -> SqlSourcePoolingServiceSpec.scala (S1)                    red: NoSuchElementException None.get / false was not equal to true
+13 com.helio.domain.connectors.SqlReadShapesSpec                           -> domain/connectors/SqlReadMeasure.scala (S1, configFor)    red: scala.MatchError: Left(<refusal>)
+14 com.helio.api.routes.pipelines.PipelineApplyProposalRollbackSpec        -> PipelineApplyProposalRollbackSpec.scala (S2, JSON inline root)  red (verbatim, evaluation-1.md): true was not equal to false (PipelineApplyProposalRollbackSpec.scala:90)
+15 com.helio.services.sources.SourceCreatePostInsertCleanupSpec            -> SourceCreatePostInsertCleanupSpec.scala (S1)              red (verbatim, evaluation-1.md): Expected exception java.lang.IllegalStateException to be thrown, but no exception was thrown (SourceCreatePostInsertCleanupSpec.scala:113); 201 Created was not equal to 500 Internal Server Error (:165)
+16 com.helio.services.sources.SourceServiceSpec                            -> services/sources/SourceServiceSupport.scala (S1, same builder as 11)  red: create returned fetchError (<refusal>)
+17 com.helio.services.pipelines.ProposalReadLimitStatusSpec                -> ProposalReadLimitStatusSpec.scala (S2, JSON inline sql root)  red: 422 <refusal> where the SQL read-limit message was expected
+18 com.helio.api.routes.sources.DataSourceRoutesConnectionStaticSpec       -> DataSourceRoutesConnectionStaticSpec.scala (S2, sqlBody JSON)  red: {"error":"<refusal>"} where ok=true was expected
+19 com.helio.domain.connectors.SqlConnectorSpec (SqlConnectorDriverSpec.scala) -> SqlConnectorDriverSpec.scala (B + S1)                  red: Left(<refusal>); the URL test also red under the probe (asserts the removed useSSL=false literal): rewrite B
+20 com.helio.domain.connectors.SqlConnectorGuardSpec                       -> SqlConnectorGuardSpec.scala (S1)                          red: false was not equal to true / Left(<refusal>)
+21 com.helio.domain.engine.SqlSourceReadLimitEngineSpec                    -> SqlSourceReadLimitEngineSpec.scala (S1)                   red: SourceReadLimitException naming the source with <refusal> instead of the SQL limit prefix
+22 com.helio.domain.connectors.SqlConnectorEgressGuardSpec                 -> SqlConnectorEgressGuardSpec.scala (S1)                    red: Left(<refusal>)
+23 com.helio.api.AuditMutationInstrumentationRefreshSpec                   -> AuditMutationInstrumentationRefreshSpec.scala (S1)        red: 422 Unprocessable Content was not equal to 200 OK / 502
+24 com.helio.domain.connectors.SqlReadLimitSpec                            -> SqlReadLimitSpec.scala (S1)                               red: Left(<refusal>) / SourceReadLimitException
+25 com.helio.domain.connectors.SqlConnectorRebindingSpec                   -> SqlConnectorRebindingSpec.scala (S1)                      red: SqlTlsRefusedException / false (connect and run a query when the hook admits the address)
+
+Red in BOTH Verify and the probe (investigated, not fixtures): only SqlConnectorSpec's "build a MySQL JDBC URL with SSL disabled" (row 19), a deliberate assertion of the removed
+`useSSL=false&allowPublicKeyRetrieval=true` URL, rewritten against SqlTls per D6 (b); and my own new SqlConnectionPoolSpec case "close the old pool when the stored tlsMode changes", which
+assumes a Verify default (so it is red only under the probe, by construction: both modes become Insecure).
+Added edit target (not a spec): backend/src/test/scala/com/helio/testsupport/SqlTestTls.scala.
+Green-but-no-longer-connecting (left UNEDITED, named in the PR body): RowCapCreateAndSampleSpec (create returns fetchError, asserts only rowCap storage), and any other
+spec whose assertions never required a connection.

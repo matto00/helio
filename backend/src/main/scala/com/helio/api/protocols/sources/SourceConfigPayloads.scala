@@ -17,7 +17,9 @@ final case class SqlSourceConfigPayload(
     password: String,
     query: String,
     // HEL-1012: the raw per-source row cap, validated by the write functions and read type-only on stored decode.
-    rowCap: Option[JsValue] = None
+    rowCap: Option[JsValue] = None,
+    // HEL-1864: the raw TLS mode (`"verify"` / `"insecure"`), validated by `toDomainChecked`, read type-only (unknown = verify) on stored decode.
+    tlsMode: Option[JsValue] = None
 )
 
 final case class RestApiAuthPayload(
@@ -72,12 +74,26 @@ object SqlSourceConfigPayload {
       user     = p.user,
       password = p.password,
       query    = p.query,
-      rowCap   = p.rowCap.filter(_ != JsNull).map(v => SourceReadLimits.parseRowCap(v).fold(msg => throw DeserializationException(msg), identity))
+      rowCap   = p.rowCap.filter(_ != JsNull).map(v => SourceReadLimits.parseRowCap(v).fold(msg => throw DeserializationException(msg), identity)),
+      // Absent or null is the default; a present value that is not a known mode (wrong type or text) fails closed to Verify.
+      tlsMode  = p.tlsMode.filter(_ != JsNull).fold(SqlTlsMode.Default)(v => v match { case JsString(s) => SqlTlsMode.parse(s).getOrElse(SqlTlsMode.Verify); case _ => SqlTlsMode.Verify })
     )
 
-  /** Write path: type AND range, a `Left` naming `rowCap` and the range for anything out of bounds. */
+  /** HEL-1864: absent or `null` is `Verify`; `"verify"` / `"insecure"` are themselves; anything else is a message naming `tlsMode`, never coerced. */
+  def validatedTlsMode(raw: Option[JsValue]): Either[String, SqlTlsMode] = raw match {
+    case None | Some(JsNull) => Right(SqlTlsMode.Default)
+    case Some(JsString(s))   => SqlTlsMode.parse(s).toRight(TlsModeMessage)
+    case Some(_)             => Left(TlsModeMessage)
+  }
+
+  val TlsModeMessage: String = "tlsMode must be \"verify\" or \"insecure\""
+
+  /** Write path: type AND range, a `Left` naming `rowCap` and the range for anything out of bounds, and `tlsMode` when it is not a known mode. */
   def toDomainChecked(p: SqlSourceConfigPayload): Either[String, SqlSourceConfig] =
-    SourceReadLimits.validatedRowCap(p.rowCap).map(cap => toDomain(p.copy(rowCap = None)).copy(rowCap = cap))
+    for {
+      cap  <- SourceReadLimits.validatedRowCap(p.rowCap)
+      mode <- validatedTlsMode(p.tlsMode)
+    } yield toDomain(p.copy(rowCap = None, tlsMode = None)).copy(rowCap = cap, tlsMode = mode)
 
   def fromDomain(c: SqlSourceConfig): SqlSourceConfigPayload =
     SqlSourceConfigPayload(
@@ -88,7 +104,8 @@ object SqlSourceConfigPayload {
       user     = c.user,
       password = c.password,
       query    = c.query,
-      rowCap   = c.rowCap.map(n => JsNumber(n))
+      rowCap   = c.rowCap.map(n => JsNumber(n)),
+      tlsMode  = Some(JsString(c.tlsMode.wire))
     )
 
   /** Declares `password` as the one secret field on this payload — `get` returns `None` for an

@@ -97,7 +97,7 @@ class PipelineRunRoutesSpec
       val cache = new PipelineRunCache()
       val liveConfig =
         s"""{"dialect":"postgresql","host":"localhost","port":${embeddedPostgres.getPort},
-           |"database":"postgres","user":"postgres","password":"postgres","query":"SELECT 1 AS one"}""".stripMargin
+           |"database":"postgres","user":"postgres","password":"postgres","query":"SELECT 1 AS one","tlsMode":"insecure"}""".stripMargin
       val dsId = seedDsWithConfig("sql", liveConfig)
       val pid  = seedPipeline(dsId)
       Post(s"/pipelines/${pid.value}/run") ~> makeRoutes(cache) ~> check {

@@ -7,6 +7,7 @@ import com.helio.domain.model.SqlSourceConfig
 import com.helio.services.sources.ContentSourceSupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.SqlTestTls
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -40,7 +41,7 @@ class SqlConnectorSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll 
    *  deliberately invalid SQL — `testConnection` must never send it (Scenario: "SQL testConnection
    *  does not execute the query", spec.md). */
   private def liveConfig(query: String = "NOT VALID SQL AT ALL"): SqlSourceConfig =
-    SqlSourceConfig(
+    SqlTestTls.insecure(SqlSourceConfig(
       dialect  = "postgresql",
       host     = "localhost",
       port     = embeddedPostgres.getPort,
@@ -48,7 +49,7 @@ class SqlConnectorSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll 
       user     = "postgres",
       password = "postgres",
       query    = query
-    )
+    ))
 
   private def config(dialect: String, host: String = "localhost", port: Int = 5432) =
     SqlSourceConfig(
@@ -69,11 +70,19 @@ class SqlConnectorSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll 
       url shouldBe "jdbc:postgresql://db.example.com:5433/testdb"
     }
 
-    "build a MySQL JDBC URL with SSL disabled" in {
+    // HEL-1864 D6 (b): the URL no longer carries any TLS key; the mapping lives in SqlTls and is asserted per mode.
+    "build a MySQL JDBC URL with no TLS key in it" in {
       val url = SqlConnectorDriver.buildJdbcUrl(config("mysql", "db.example.com", 3306))
-      url should startWith("jdbc:mysql://db.example.com:3306/testdb")
-      url should include("useSSL=false")
-      url should include("allowPublicKeyRetrieval=true")
+      url shouldBe "jdbc:mysql://db.example.com:3306/testdb"
+    }
+
+    "carry MySQL verify and insecure only as Properties, from SqlTls" in {
+      val verify   = SqlConnectorDriver.connectionProperties(config("mysql", "db.example.com", 3306))
+      val insecure = SqlConnectorDriver.connectionProperties(SqlTestTls.insecure(config("mysql", "db.example.com", 3306)))
+      verify.getProperty("sslMode") shouldBe "VERIFY_IDENTITY"
+      verify.getProperty("allowPublicKeyRetrieval") shouldBe null
+      insecure.getProperty("sslMode") shouldBe "PREFERRED"
+      insecure.getProperty("allowPublicKeyRetrieval") shouldBe "true"
     }
 
     "use default port for postgresql when 5432 is specified" in {

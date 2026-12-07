@@ -55,7 +55,7 @@ class DataSourceRoutesConnectionStaticSpec
 
     def sqlBody(port: Int, query: String = "NOT VALID SQL AT ALL", password: String = "postgres"): String =
       s"""{"type": "sql", "config": {"dialect": "postgresql", "host": "localhost", "port": $port,
-         |"database": "postgres", "user": "postgres", "password": "$password", "query": "$query"}}""".stripMargin
+         |"database": "postgres", "user": "postgres", "password": "$password", "query": "$query", "tlsMode": "insecure"}}""".stripMargin
 
     "return 200 with ok=true and no 'error' key on the wire for a successful SQL connection" in {
       // The query is deliberately invalid SQL — testConnection only opens+closes the

@@ -6,7 +6,7 @@ import com.helio.domain.connectors.LargeReadGate
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
-import com.helio.testsupport.PagingRunHarness
+import com.helio.testsupport.{PagingRunHarness, SqlTestTls}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.PostgresProfile
@@ -50,13 +50,13 @@ class SourceReadLimitSourceStatusSpec extends AnyWordSpec with Matchers with Pag
   private def sqlService = new SourceService(dataSourceRepo, driver, connectorRepo = null, sqlResolveHost = ContentSourceSupport.defaultResolveHost, sqlIsBlocked = admitLocalhost)
 
   private def sqlPayload(query: String) =
-    SqlSourceConfigPayload("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query, None)
+    SqlTestTls.insecure(SqlSourceConfigPayload("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query, None))
 
   /** A stored `sql` source over the over-buffer query (owner = the dummy user), as preview and refresh read it. */
   private def seedSql(query: String): DataSourceId = {
     import PostgresProfile.api._
     val id  = UUID.randomUUID().toString
-    val cfg = DataSourceConfigCodec.encodeSql(SqlSourceConfig("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query, None))
+    val cfg = DataSourceConfigCodec.encodeSql(SqlTestTls.insecure(SqlSourceConfig("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query, None)))
     await(db.run(sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)
              VALUES ($id, 'sql-over', 'sql', $cfg, '00000000-0000-0000-0000-000000000001'::uuid, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')"""))
     DataSourceId(id)

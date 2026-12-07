@@ -21,7 +21,7 @@ import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.sources.{DataSourceService, SourceService}
-import com.helio.testsupport.PdfFixtures
+import com.helio.testsupport.{PdfFixtures, SqlTestTls}
 import spray.json._
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -225,7 +225,7 @@ class AuditMutationInstrumentationRefreshSpec
     // ── SourceService.refresh: sql kind covered end-to-end via HTTP (embedded Postgres) ──
 
     def sqlConfigPayload(query: String): SqlSourceConfigPayload =
-      SqlSourceConfigPayload(
+      SqlTestTls.insecure(SqlSourceConfigPayload(
         dialect  = "postgresql",
         host     = "localhost",
         port     = embeddedPostgres.getPort,
@@ -233,7 +233,7 @@ class AuditMutationInstrumentationRefreshSpec
         user     = "postgres",
         password = "postgres",
         query    = query
-      )
+      ))
 
     "write exactly one data_source.refresh row on a successful sql refresh (end-to-end via HTTP)" in {
       cleanDb()

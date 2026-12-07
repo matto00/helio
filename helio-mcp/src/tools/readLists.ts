@@ -9,6 +9,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
 import { READ_RESPONSE_CAP_CHARS, fitToCap, renderListPage, stoppedBy } from "../responseCap.js";
+import { tlsWarningOf } from "../tlsWarning.js";
 import { INFERRED_SCHEMA_TYPES_NOTE } from "./canonicalColumnTypes.js";
 import { guardedText } from "./toolResult.js";
 
@@ -32,12 +33,14 @@ export function registerListDataSources(server: McpServer, api: HelioApi): void 
         "teardown_resources would discover for that tag, without deleting anything. A REST source " +
         "carries `pagingWarning` ({reason, message, observedAt}) only while its last paged read stopped " +
         "early (page_size_clamped or next_path_missing): its rows are then incomplete, and `message` " +
-        "says what to change. PAGED and CAPPED: the default page is " +
+        'says what to change. A SQL source created or switched to `tlsMode: "insecure"` (HEL-1864; every source that predates ' +
+        "it was grandfathered as insecure) carries `tlsWarning`: its password and data can be read or changed in transit. " +
+        "PAGED and CAPPED: the default page is " +
         `${DEFAULT_SOURCES_LIMIT} sources (\`limit\`, max 500, with \`offset\`), and a response is never longer than ` +
         `${CAP_TEXT} characters (shortened to whole entries; the one exception, flagged \`oversizedEntity: true\`, is a single entry that alone is larger); a larger \`limit\` with \`lean\` returns more per call. The response is {items, total, offset, limit, page}; ` +
         "`page` says how many were returned of `total`, why it stopped (`stoppedBy`: end, limit or cap) and, when more remain, " +
         "`page.next` holds the exact arguments (`offset`) of the next call: repeat until it is absent to read every source. " +
-        "`lean: true` returns only {id, name, type, tag} per entry (no schema, no `pagingWarning`): use it to find a source " +
+        "`lean: true` returns only {id, name, type, tag} per entry (no schema, no `pagingWarning`, no `tlsWarning`): use it to find a source " +
         "cheaply, then read the one you need." +
         INFERRED_SCHEMA_TYPES_NOTE,
       inputSchema: {
@@ -59,7 +62,7 @@ export function registerListDataSources(server: McpServer, api: HelioApi): void 
               type: s.type,
               ...(s.tag ? { tag: s.tag } : {}),
             }))
-          : page.items;
+          : page.items.map((s) => ({ ...s, ...tlsWarningOf(s) }));
         return renderListPage(items, page.total, start, effectiveLimit);
       }),
   );

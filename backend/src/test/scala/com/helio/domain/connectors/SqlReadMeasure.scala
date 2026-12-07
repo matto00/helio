@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import com.helio.domain.engine.{JsonFlattener, PipelineRowJson, SourceReadLimits}
 import com.helio.domain.model.SqlSourceConfig
 import com.helio.services.sources.ContentSourceSupport
+import com.helio.testsupport.SqlTestTls
 import spray.json._
 
 import java.lang.management.ManagementFactory
@@ -57,7 +58,7 @@ object SqlReadMeasure {
       }.sum)
     }.sum
 
-  def configFor(port: Int, query: String): SqlSourceConfig = SqlSourceConfig("postgresql", "localhost", port, "postgres", "postgres", "postgres", query)
+  def configFor(port: Int, query: String): SqlSourceConfig = SqlTestTls.insecure(SqlSourceConfig("postgresql", "localhost", port, "postgres", "postgres", "postgres", query))
 
   def mysqlConfigFor(port: Int, query: String): SqlSourceConfig = SqlSourceConfig("mysql", "localhost", port, "probe", "probe", "probe", query)
 

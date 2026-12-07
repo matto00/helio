@@ -1,0 +1,27 @@
+HEL-2004 probe (tasks 1.1, 1.2)
+
+Command (worktree backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SourceRowsDeadlockSpec"
+Forcing: the CURRENT spec, with one temporary line added after `started.await()` in `readers(...)`:
+    Thread.sleep(i * 100L)   // reader i starts i*100 ms late
+(reverted afterwards; spec at HEAD is unchanged by the probe).
+
+Observed (stdout):
+  [info] SourceRowsDeadlockSpec:
+  [info] Readers whose combined growth passes the capacity
+  [info] - should stall on the round-1 design (a waiting grow), finishing only after the wait bound: the red the new design removes *** FAILED ***
+  [info]   results=Vector(true, true, true, true) ms=303: 0 was not greater than or equal to 1 (SourceRowsDeadlockSpec.scala:51)
+  [info] - should complete or fail at once with 2 readers on the shipped design
+  [info] - should complete or fail at once with 4 readers on the shipped design
+  [info] Tests: succeeded 2, failed 1
+
+Root cause (confirmed by the probe): the red case only orders readers by a `started` latch BEFORE the first grow. Each reader
+needs 60 of the 100 units in six 10-unit steps and releases as soon as it returns. When reader i starts late (here by
+sleeping; on CI by the scheduler, a 2-vCPU runner running 4 threads), reader 0 takes all six steps and RELEASES its 60
+before reader 1 begins; the readers run one after another, nobody ever finds the pool full, nobody parks, all four return
+`true`, and `count(!_) >= 1` fails. The same state gives the CI figures: ms=2 (job 146327100179) and ms=15 (main
+249b43f64, job 146362716059): the elapsed time is just how long the sequential run took, not a clock-resolution matter
+(ms=303 here is the 100/200/300 ms stagger itself). The outcome depends on interleaving, which the spec does not control.
+
+Pool code is NOT implicated: WeightedReadPool / RowsHold behave as documented (all grants fit the free capacity at the time;
+release returns the weight). With sequential readers, "all true" is the correct pool answer. Test-only fix is in scope; no
+escalation.

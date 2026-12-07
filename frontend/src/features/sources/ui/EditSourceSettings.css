@@ -14,6 +14,13 @@
   color: var(--app-text-muted);
 }
 
+.edit-source-settings__tls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
 .edit-source-settings__readonly {
   display: flex;
   flex-direction: column;

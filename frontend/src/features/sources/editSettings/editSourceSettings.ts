@@ -11,7 +11,7 @@ import {
   type RestPaginationFormState,
 } from "../pagination/restPagination";
 import type { KeyValueEntry } from "../hooks/useRestSourceForm";
-import type { RestSource, SqlSource } from "../types/dataSource";
+import type { RestSource, SqlSource, SqlTlsMode } from "../types/dataSource";
 import type {
   RestConfigRead,
   RestRateLimitBody,
@@ -40,6 +40,8 @@ export interface EditFormState {
   rowCap: string;
   maxResponseBytes: string;
   query: string;
+  /** HEL-1864: SQL only; absent on a stored config means `verify`. */
+  tlsMode: SqlTlsMode;
 }
 
 /** One control = one key of the patch. A control is "touched" once the user changed it, whatever value it ends on. */
@@ -59,7 +61,7 @@ const REST_KEYS: EditKey[] = [
   "rowCap",
   "maxResponseBytes",
 ];
-const SQL_KEYS: EditKey[] = ["query", "rowCap"];
+const SQL_KEYS: EditKey[] = ["query", "rowCap", "tlsMode"];
 
 /** Keys whose change makes the server re-read the source and re-detect its column types (backend `SourceConfigEditService`). */
 const SHAPING_KEYS: readonly string[] = [
@@ -119,10 +121,16 @@ export function initEditState(source: RestSource | SqlSource): EditFormState {
     rowCap: "",
     maxResponseBytes: "",
     query: "",
+    tlsMode: "verify",
   };
   if (source.type === "sql") {
     const c = source.config as SqlSourceConfigRead;
-    return { ...base, query: c.query, rowCap: text(c.rowCap) };
+    return {
+      ...base,
+      query: c.query,
+      rowCap: text(c.rowCap),
+      tlsMode: c.tlsMode === "insecure" ? "insecure" : "verify",
+    };
   }
   const c = source.config as unknown as RestConfigRead;
   return {
@@ -150,6 +158,7 @@ export function initEditState(source: RestSource | SqlSource): EditFormState {
 interface SqlSourceConfigRead {
   query: string;
   rowCap?: number;
+  tlsMode?: SqlTlsMode;
 }
 
 const orNull = (s: string): string | null => (s.trim() === "" ? null : s.trim());
@@ -261,6 +270,9 @@ export function buildConfigPatch(
       case "query":
         if (state.query.trim() === "") errors.query = "Query is required.";
         else patch.query = state.query.trim();
+        break;
+      case "tlsMode":
+        patch.tlsMode = state.tlsMode;
         break;
     }
   }

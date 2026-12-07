@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import com.helio.domain.model.SqlSourceConfig
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.SqlTestTls
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
@@ -53,7 +54,7 @@ class SqlConnectorGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfte
   override def afterAll(): Unit = pg.close()
 
   private def cfg(query: String, database: String = "postgres", port: Int = -1, password: String = "postgres") =
-    SqlSourceConfig("postgresql", "localhost", if (port < 0) pg.getPort else port, database, "postgres", password, query)
+    SqlTestTls.insecure(SqlSourceConfig("postgresql", "localhost", if (port < 0) pg.getPort else port, database, "postgres", password, query))
 
   /** A resolveHost seam that counts how often `connect` reached the egress check (one call per connection attempt). */
   private final class CountingResolver {

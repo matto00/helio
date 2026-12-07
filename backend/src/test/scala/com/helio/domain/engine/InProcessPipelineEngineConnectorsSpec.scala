@@ -9,6 +9,7 @@ import com.helio.domain.model.{DataSource, DataSourceId, Pipeline, PipelineExecu
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.SqlTestTls
 import com.helio.testkit.HelioRouteTest
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -53,7 +54,7 @@ class InProcessPipelineEngineConnectorsSpec extends AnyWordSpec with Matchers wi
     super.afterAll()
   }
   private def liveSqlConfig(query: String = "SELECT 1 AS one"): SqlSourceConfig =
-    SqlSourceConfig(
+    SqlTestTls.insecure(SqlSourceConfig(
       dialect  = "postgresql",
       host     = "localhost",
       port     = embeddedPostgres.getPort,
@@ -61,7 +62,7 @@ class InProcessPipelineEngineConnectorsSpec extends AnyWordSpec with Matchers wi
       user     = "postgres",
       password = "postgres",
       query    = query
-    )
+    ))
 
   "InProcessPipelineEngine" should {
 

@@ -30,6 +30,9 @@ object SqlConnectionProbe {
         case SqlConfigRefusedException(msg) =>
           log.warn(s"SQL connection refused: $msg")
           msg
+        case _: SqlTlsRefusedException =>
+          log.warn("SQL connection refused: the server did not pass TLS verification")
+          SqlTls.RefusedMessage
         case SqlQueryRefusedException(msg) =>
           log.warn(s"SQL connection test refused: $msg")
           msg

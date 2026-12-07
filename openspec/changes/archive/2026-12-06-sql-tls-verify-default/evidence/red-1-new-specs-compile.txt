@@ -1,0 +1,20 @@
+HEL-1864 red evidence (C12), task 1.3: the new specs written BEFORE any implementation.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "Test/compile"
+Result: Compilation failed, 77 errors, because none of the production symbols the specs pin exist yet.
+(Excerpt of the sbt output, the tail as printed; the spec files are
+ SqlTlsSpec, SqlTlsPostgresSpec, SqlTlsMysqlSpec, SqlTlsRunStatusSpec, SqlSourcesTlsModeGrandfatherMigrationSpec,
+ plus additions to SourceConfigEditSpec and SqlConnectionPoolSpec.)
+
+[error] .../SqlTlsSpec.scala:77:87: value tlsMode is not a member of com.helio.domain.model.SqlSourceConfig
+[error] .../SqlTlsSpec.scala:77:111: not found: value SqlTlsMode
+[error] .../SqlTlsSpec.scala:90:74: value tlsMode is not a member of com.helio.api.protocols.sources.SqlSourceConfigPayload
+[error] .../SqlTlsSpec.scala:96:51: value tlsMode is not a member of com.helio.domain.model.SqlSourceConfig
+[error] .../SqlTlsTestCerts.scala:26:37: not found: value SqlTls
+[error] .../SqlTlsRunStatusSpec.scala:4:8: object SqlTls is not a member of package com.helio.domain.connectors
+[error] .../SqlTlsRunStatusSpec.scala:88:124: unknown parameter name: tlsMode
+[error] .../SourceConfigEditSpec.scala:166:15: value tlsMode is not a member of com.helio.domain.model.SqlSourceConfig
+[error] .../SourceConfigEditSpec.scala:166:81: not found: value SqlTlsMode
+[error] .../SourceConfigEditSpec.scala:168:85: value tlsMode is not a member of com.helio.domain.model.SqlSourceConfig
+[error] 77 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 28 s, cache 94%, 16 disk cache hits, 1 onsite task

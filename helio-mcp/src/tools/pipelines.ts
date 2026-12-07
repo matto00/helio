@@ -182,7 +182,9 @@ export function registerPipelineTools(server: McpServer, api: HelioApi): void {
         "source.sourceId. For an inline source, this tool issues the source-create call FIRST, " +
         "then the add-root call; if the SECOND call fails, the already-created source is " +
         "reported as orphaned in the error message. A new root starts with no steps -- it is an " +
-        "empty lane until steps are attached to it via add_pipeline_step's own rootId parameter.",
+        "empty lane until steps are attached to it via add_pipeline_step's own rootId parameter. " +
+        'An inline `sql` source created with `config.tlsMode: "insecure"` (HEL-1864, the owner-only TLS opt-out) ' +
+        "makes the result carry `tlsWarning`.",
       inputSchema: {
         pipelineId: z.string().min(1),
         source: createPipelineSourceSchema,

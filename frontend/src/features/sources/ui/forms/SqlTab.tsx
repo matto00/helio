@@ -1,13 +1,14 @@
 import { useState } from "react";
 
 import "./SqlTab.css";
-import { DataGrid, TextField, Textarea } from "../../../../shared/ui/index";
+import { DataGrid, TextField, Textarea, Toggle } from "../../../../shared/ui/index";
 import type { ColumnDef } from "../../../../shared/ui/index";
 import { useAppDispatch } from "../../../../hooks/reduxHooks";
 import { inferSqlSource } from "../../state/sourcesSlice";
 import type { InferredField } from "../../types/dataSource";
 import type { SqlSourceConfig } from "../../services/dataSourceService";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
+import { SqlTlsWarning } from "../SqlTlsWarning";
 
 const INFERRED_FIELD_COLUMNS: ColumnDef[] = [
   { key: "name", header: "Field name" },
@@ -39,6 +40,8 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [query, setQuery] = useState("");
+  // HEL-1864: verification is on by default; turning it off is the owner-only opt-out and shows the warning.
+  const [verifyTls, setVerifyTls] = useState(true);
 
   const [isTesting, setIsTesting] = useState(false);
   const [testError, setTestError] = useState<string | null>(null);
@@ -50,7 +53,17 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
   }
 
   function buildConfig(): SqlSourceConfig {
-    return { dialect, host, port, database, user: username, password, query };
+    // tlsMode is ALWAYS sent, so infer, the connection test and create all honour the control.
+    return {
+      dialect,
+      host,
+      port,
+      database,
+      user: username,
+      password,
+      query,
+      tlsMode: verifyTls ? "verify" : "insecure",
+    };
   }
 
   async function handleTestConnection() {
@@ -170,6 +183,16 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+      </div>
+
+      <div className="add-source-modal__field">
+        <Toggle
+          id="sql-verify-tls"
+          label="Verify TLS certificate (recommended)"
+          checked={verifyTls}
+          onChange={setVerifyTls}
+        />
+        {verifyTls ? null : <SqlTlsWarning />}
       </div>
 
       <p className="add-source-modal__hint" id="sql-role-hint">

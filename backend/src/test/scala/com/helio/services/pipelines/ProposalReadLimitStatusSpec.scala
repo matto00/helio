@@ -63,7 +63,7 @@ class ProposalReadLimitStatusSpec extends AnyWordSpec with Matchers with PagingR
     s"""{"type":"rest_api","name":"inline-$path","config":{"url":"http://localhost:$port/$path","method":"GET"$extra}}"""
 
   private def sqlRoot(query: String): String =
-    s"""{"type":"sql","name":"inline-sql","config":{"dialect":"postgresql","host":"localhost","port":${embeddedPostgres.getPort},"database":"postgres","user":"postgres","password":"postgres","query":"$query"}}"""
+    s"""{"type":"sql","name":"inline-sql","config":{"dialect":"postgresql","host":"localhost","port":${embeddedPostgres.getPort},"database":"postgres","user":"postgres","password":"postgres","query":"$query","tlsMode":"insecure"}}"""
 
   private def existing(id: DataSourceId): String = s"""{"sourceId":"${id.value}"}"""
 
