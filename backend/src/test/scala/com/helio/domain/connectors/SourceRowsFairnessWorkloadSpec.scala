@@ -12,8 +12,14 @@ import scala.concurrent.Await
 import scala.concurrent.duration._
 import scala.jdk.CollectionConverters._
 
-/** HEL-1987 final-gate CR2, workload (i) (design D5/D9 iv): a whole-pool BACKGROUND group claim (352 MB, up to 30 s) waiting on the ruled pool (352 MB, 1,000 ms
- *  fairness) against a trickle of small REQUEST-BOUND claims (39 MB, the default-cap PostgreSQL read, a 10 s bound). Records how long the small claims queue and
+object SourceRowsFairnessWorkloadSpec {
+  /** The evidence line's opening: the label, scenario and the pool values the run used. */
+  def evidenceHeader(label: String, scenario: String, fairnessMs: Long, poolBytes: Long): String =
+    s"[$label] workload (i) scenario $scenario: pool ${poolBytes / (1024L * 1024L)} MB, fairness $fairnessMs ms,"
+}
+
+/** HEL-1987 final-gate CR2, workload (i) (design D5/D9 iv): a whole-pool BACKGROUND group claim (352 MB, up to 30 s) waiting on the ruled pool (`SourceReadLimits.SourceRowsPoolBytes`, with
+ *  `SourceReadLimits.SourceRowsFairnessMillis` fairness, or the `HELIO_ROWS_FAIRNESS_MS` override; the evidence line prints the values it ran with) against a trickle of small REQUEST-BOUND claims (39 MB, the default-cap PostgreSQL read, a 10 s bound). Records how long the small claims queue and
  *  whether any is refused at its bound. Gated by `HELIO_ROWS_HEAP_EVIDENCE_PATH` + `HELIO_ROWS_FAIRNESS_SCENARIO` (`a`: the large claim is granted at 8 s, then holds 6 s;
  *  `b`: it times out at 30 s). Real clock, real timers. */
 class SourceRowsFairnessWorkloadSpec extends AnyWordSpec with Matchers {
@@ -27,6 +33,14 @@ class SourceRowsFairnessWorkloadSpec extends AnyWordSpec with Matchers {
 
   private def append(text: String): Unit =
     Files.write(Paths.get(evidencePath.get), (text + "\n").getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.APPEND)
+
+  "The workload evidence header" should {
+    "name the fairness and pool values the pool was built with" in {
+      val header = SourceRowsFairnessWorkloadSpec.evidenceHeader("AFTER", "a", 2500L, 100L * Mb)
+      header should include("fairness 2500 ms")
+      header should include("pool 100 MB")
+    }
+  }
 
   "Workload (i): a waiting background group claim against a trickle of small request-bound claims" should {
     "record the queueing and refusals of the small claims (gated)" in {
@@ -66,7 +80,7 @@ class SourceRowsFairnessWorkloadSpec extends AnyWordSpec with Matchers {
       val granted = all.filter(_.granted)
       val queued  = granted.filter(_.waitedMs > 1000)
       val refused = all.filterNot(_.granted)
-      append(f"[$label] workload (i) scenario $sc: pool 352 MB, fairness 1000 ms, large claim 352 MB background (30 s): ${largeOutcome.get}%s; ${all.size}%d small 39 MB request-bound claims (10 s bound) every $stepMs%d ms: " +
+      append(f"${SourceRowsFairnessWorkloadSpec.evidenceHeader(label, sc, fairnessMs, SourceReadLimits.SourceRowsPoolBytes)}%s large claim 352 MB background (30 s): ${largeOutcome.get}%s; ${all.size}%d small 39 MB request-bound claims (10 s bound) every $stepMs%d ms: " +
         f"granted ${granted.size}%d (queued over 1 s: ${queued.size}%d, max wait ${(granted.map(_.waitedMs) :+ 0L).max}%d ms), REFUSED at the 10 s bound ${refused.size}%d (arrivals refused: ${refused.map(_.arrivedMs).minOption.getOrElse(-1L)}%d to ${refused.map(_.arrivedMs).maxOption.getOrElse(-1L)}%d ms); pool in use at the end ${pool.inUse / Mb}%d MB")
     }
   }

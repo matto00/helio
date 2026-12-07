@@ -1,0 +1,4 @@
+- `backend/src/main/scala/com/helio/domain/connectors/DefaultReadPools.scala` — WeightedReadPool: lock-held scan split from lock-free completion; zero-wait acquire completes its refusal and handed grants after the lock; test-only lockHeldByCurrentThread
+- `backend/src/test/scala/com/helio/domain/connectors/WeightedReadPoolLockScopeSpec.scala` — new: lock-scope probe plus guards; cycle 2: latch-based race-free probe and fairness-on timed/cancel lock-scope guards (152 lines)
+- `backend/src/test/scala/com/helio/domain/connectors/SourceRowsFairnessWorkloadSpec.scala` — evidence header prints the fairness and pool values it ran with; ungated label test; doc comment fixed
+- `openspec/changes/complete-waiters-outside-pool-lock/evidence/*.txt` — red, mutation, repeat and contention evidence
