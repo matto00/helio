@@ -1,0 +1,2 @@
+- `backend/src/test/scala/com/helio/api/routes/dashboards/DashboardPipelineFedFlagSpec.scala` — pipeline-half standing cases (no grant, viewer grant, editor positive control) plus a spec-local creator-Output helper
+- `openspec/changes/test-pipeline-standing-half/evidence-green-unmutated.txt`, `evidence-m1-red.txt`, `evidence-m2-red.txt` — green and mutation-red evidence

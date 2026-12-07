@@ -1,0 +1,15 @@
+Excerpt of the sbt run's JUnit report (target/.../TEST-com.helio.api.routes.dashboards.DashboardPipelineFedFlagSpec.xml), not a raw log.
+M3: pipeline half dropped ONLY in liveOutputIds (panel list outputAccess); pipelineFedDashboardIds (list flag) untouched.
+File: backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputStandingOps.scala (never committed, restored)
+
+Mutated snippet, in the liveOutputIds statement, replacing `AND #${OutputStanding.Predicate}`:
+                WHERE o.id = ANY($ids)
+                  AND (o.owner_id = d.owner_id
+                    OR EXISTS (SELECT 1 FROM resource_permissions rp
+                               WHERE rp.resource_type = 'dashboard' AND rp.resource_id = d.id
+                                 AND rp.grantee_id = o.owner_id AND rp.role = 'editor'))
+
+Result of full DashboardPipelineFedFlagSpec: tests=11, failures=2. The flag assertions pass; the panel-list assertions fail:
+- "be false when the creator holds the dashboard editor grant but no grant on the Output's pipeline": Vector(None) was not equal to Vector(Some("removed")) (DashboardPipelineFedFlagSpec.scala:167)
+- "be false when the creator holds only a viewer grant on the Output's pipeline": same message (DashboardPipelineFedFlagSpec.scala:174)
+Positive control and the 8 pre-existing cases green. Together with M2 (flag statement) this shows both statements are independently guarded.
