@@ -1,0 +1,6 @@
+Task 1.1 red run (before StatementLabel/Observed exist).
+Command: cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2003?user=matt DB_USER=matt nice -n 19 sbt -J-Xmx3g "testOnly com.helio.testsupport.StatementLabelSpec"
+
+[error] StatementLabelSpec.scala:47:19: not found: value StatementLabel   (and Observed; 24 errors in total, every use of the helper)
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.testsupport.StatementLabelSpec

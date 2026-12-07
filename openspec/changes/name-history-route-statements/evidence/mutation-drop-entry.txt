@@ -1,0 +1,10 @@
+Task 2.4 mutation (NOT committed, reverted): removed the HEL-1863 entry "priv:select outputs(id)" from PublicStatements.
+
+[HEL-1273 count] public: 3 points app=0 priv=10; 150 points app=0 priv=10
+[info] - should issue the same named statements (both pools counted) at 3 points and at 150 points *** FAILED ***
+[info]   unexpected statement priv:select outputs(id) (SQL: SELECT o.id FROM outputs o JOIN pipelines pl ON pl.id = o.pipeline_id JOIN dashboards d ON d.id = ? WHERE o.id = ANY(?) AND ((o.owner_id = d.owner_id OR EXISTS )
+[info] Tests: succeeded 2, failed 1
+
+Dropping a name from the list makes the real statement "unexpected" (the cap shrinks and the route still runs it), naming it. The
+"missing expected statement" message (a listed statement that stopped running) is proven by StatementLabelSpec
+("name a missing statement on an exact check"), since removing a real read from production code was out of scope for this test-only change.
