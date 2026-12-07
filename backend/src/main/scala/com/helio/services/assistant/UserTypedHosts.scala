@@ -1,6 +1,6 @@
 package com.helio.services.assistant
 
-import com.helio.infrastructure.ai.{ClaudeContentBlock, ClaudeRole, ClaudeToolMessage}
+import com.helio.infrastructure.ai.ClaudeToolMessage
 
 import scala.util.Try
 
@@ -19,8 +19,7 @@ object UserTypedHosts {
   private val TrailingPunct = """[.:!?]+$""".r
 
   def from(history: Seq[ClaudeToolMessage], message: String): Set[HostKey] = {
-    val texts = history.filter(_.role == ClaudeRole.User).flatMap(_.content).collect { case ClaudeContentBlock.Text(t) => t } :+ message
-    texts.flatMap(keysOf).toSet
+    UserOwnText.texts(history, message).flatMap(keysOf).toSet
   }
 
   private def keysOf(text: String): Seq[HostKey] = {

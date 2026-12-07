@@ -138,7 +138,11 @@ object AssistantSystemPrompt {
       "rejected unless this tool already returned ok = true for EACH inline root's IDENTICAL " +
       "config earlier in the same turn. Not required for a sourceId-referenced root or an inline " +
       "csv/static root. test_connection only reaches hosts of the user's saved sources or connectors, or hosts the user " +
-      "typed in this conversation. If a host is refused, do not retry; ask the user to paste or confirm the URL.\n" +
+      "typed in this conversation. If a host is refused, do not retry; ask the user to paste or confirm the URL. " +
+      "A sql config's tlsMode defaults to \"verify\": NEVER set tlsMode to \"insecure\" unless the user asked for it in their own message " +
+      "(the server refuses it otherwise). If a verify test is refused for TLS, explain it, say that insecure means the connection is " +
+      "encrypted only when the server offers TLS and the certificate is never verified, so the password and data can be read or changed " +
+      "in transit, and ask whether to turn verification off for that source, telling the user to reply with the word insecure to confirm.\n" +
       "- propose_dashboard(dashboardName, panels): propose a NEW dashboard bound to EXISTING " +
       "pipeline-output Outputs. Applying it ALWAYS creates a new dashboard, even if one with that name exists, so never " +
       "use it to add to an existing dashboard (use propose_patch_set).\n" +

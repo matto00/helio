@@ -12,6 +12,11 @@ import spray.json._
  *  `PipelineProposalSourceSchema`, `OutputShapeDoc` and the two Insight reads docs (`propose_patch_set`). */
 private[assistant] object AssistantProposalPipelineSchemas {
 
+  /** HEL-2011: the sql config's `tlsMode` key as the model reads it (test_connection and the inline roots share it). The
+   *  rule is also enforced in code (`AssistantTlsConsent`), so this text only keeps the model from trying. */
+  val SqlTlsModeDoc: String =
+    "tlsMode?: \"verify\" (default) | \"insecure\" - never send insecure unless the user asked for it in their own message"
+
   /** HEL-1639 D3/D7: how an Output's chart/table shape is written, generated from the binding specs so it cannot drift:
    *  `config.fieldMapping` maps each slot to a column name that exists AT the Output's node. */
   private[assistant] val OutputShapeDoc: String = {
@@ -66,7 +71,7 @@ private[assistant] object AssistantProposalPipelineSchemas {
             "actual key value — you are never given a key to leak, and the review UI renders this " +
             "string as display-only instructions, never as a value that can flow anywhere near the " +
             "credential itself; " +
-            "sql {dialect, host, port, database, user, password, query, rowCap?}; " +
+            s"sql {dialect, host, port, database, user, password, query, rowCap?, $SqlTlsModeDoc}; " +
             "static {columns, rows}."
         )
       ),

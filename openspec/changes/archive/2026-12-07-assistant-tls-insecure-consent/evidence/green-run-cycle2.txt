@@ -1,0 +1,22 @@
+HEL-2011 cycle 2: fix for evaluation-1.md CR1/CR2 (AssistantTlsConsent.scala), green run and mutation re-run.
+
+Fix: NegationWords gains the apostrophe-less contractions (wont, shouldnt, wouldnt, mustnt, didnt, doesnt, isnt, arent, wasnt,
+werent, couldnt, neednt, havent, hasnt, hadnt, aint) and refuse/refused/refuses/stop/against/without; a sentence containing `?`
+anywhere is skipped; every instruction form (including tlsMode:/= insecure) is anchored to the sentence start after the lead-ins
+please|ok|okay|yes|sure|fine|then|just|go ahead and.
+
+Green, the two specs in full (no pipes): Tests: succeeded 71, failed 0 (the 17 rows red in red-run-cycle2.txt are green; the
+happy-path positives 'ok, insecure is fine', 'Yes, please just use insecure for it', 'Go ahead and turn off TLS verification for it'
+and every cycle-1 positive still count).
+
+Mutation re-run, askedForInsecure forced true (UserOwnText.texts(...).exists(_ => true)), same two specs in full:
+  Tests: succeeded 30, failed 41 (exit 1): every "should not count" row (cycle-1 and the 17 new ones), the three
+  assistant-only / ToolResult / ServerToolResult rows, and the not-asked converse cases. Reverted afterwards.
+
+Full run, no pipes:
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.* com.helio.api.protocols.assistant.*"
+  [info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+  [info] Suites: completed 29, aborted 0
+  [info] Tests: succeeded 338, failed 0, canceled 0, ignored 0, pending 0
+
+File lengths: AssistantTlsConsent.scala 87, AssistantToolExecutor.scala 387 (unchanged this cycle).

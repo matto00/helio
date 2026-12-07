@@ -54,7 +54,10 @@ final class AssistantToolExecutor(
     // HEL-1862: hosts the user typed in this conversation (fixed before the loop) and the caller's saved hosts; both
     // default to nothing, so a construction site that wires neither refuses every test_connection (fail closed).
     typedHosts: Set[HostKey] = Set.empty,
-    hostLookup: SavedHostLookup = SavedHostLookup.Empty
+    hostLookup: SavedHostLookup = SavedHostLookup.Empty,
+    // HEL-2011: whether the user asked, in their own words, to turn TLS verification off; false (the default) refuses every
+    // non-`verify` sql tlsMode, so a construction site that wires nothing fails closed.
+    tlsConsent: Boolean = false
 ) extends ClaudeToolExecutor
     with WorkspaceResourceSearchProtocol
     with PanelCapabilityProtocol
@@ -211,13 +214,18 @@ final class AssistantToolExecutor(
           case Failure(e) =>
             Future.successful(Left(s"test_connection: invalid config — ${Option(e.getMessage).getOrElse(e.getClass.getName)}"))
           case Success(sqlConfig) =>
-            admitted(AssistantConnectionGate.checkSql(sqlConfig, _)) {
-              sourceService.testSql(SqlInferRequest("sql", sqlConfig)).map {
-                case Left(err) => Left(err.message)
-                case Right(response) =>
-                  if (response.ok) verifiedConfigs.updateAndGet(_ + VerifiedConfig.Sql(sqlConfig))
-                  Right(response.toJson.compactPrint)
-              }
+            // HEL-2011: the consent check runs first, so a refusal makes no host lookup and no connection.
+            AssistantTlsConsent.check(sqlConfig.tlsMode, tlsConsent) match {
+              case Left(refusal) => Future.successful(Left(refusal))
+              case Right(_) =>
+                admitted(AssistantConnectionGate.checkSql(sqlConfig, _)) {
+                  sourceService.testSql(SqlInferRequest("sql", sqlConfig)).map {
+                    case Left(err) => Left(err.message)
+                    case Right(response) =>
+                      if (response.ok) verifiedConfigs.updateAndGet(_ + VerifiedConfig.Sql(sqlConfig))
+                      Right(AssistantTlsConsent.withAskInstruction(response, response.toJson).compactPrint)
+                  }
+                }
             }
         }
       case other =>
@@ -256,9 +264,12 @@ final class AssistantToolExecutor(
             case _                                                                             => unverified
           }
         case Some("sql") =>
-          source.sqlConfig match {
-            case Some(config) if verifiedConfigs.get().contains(VerifiedConfig.Sql(config)) => Right(())
-            case _                                                                            => unverified
+          // HEL-2011: consent first, so a refused downgrade is never reported as "not tested".
+          AssistantTlsConsent.check(source.sqlConfig.flatMap(_.tlsMode), tlsConsent).left.map(msg => s"$toolName: roots[$idx]: $msg").flatMap { _ =>
+            source.sqlConfig match {
+              case Some(config) if verifiedConfigs.get().contains(VerifiedConfig.Sql(config)) => Right(())
+              case _                                                                            => unverified
+            }
           }
         case _ => Right(())
       }
@@ -341,7 +352,7 @@ final class AssistantToolExecutor(
         val patchSet = PatchSetFingerprintStamping.strip(decoded)
         // HEL-1862 D10: a pipeline create's inline rest/sql root makes the preview fetch the model's own target, so it
         // must first have passed the gated test_connection (same rule as propose_pipeline); refused before any fetch.
-        AssistantPatchSetGate.firstUnverifiedRoot(patchSet, verifiedConfigs.get()) match {
+        AssistantPatchSetGate.firstRefusedRoot(patchSet, verifiedConfigs.get(), tlsConsent) match {
           case Some(refusal) =>
             proposeValidationFailuresCounter.incrementAndGet()
             Future.successful(Left(refusal))

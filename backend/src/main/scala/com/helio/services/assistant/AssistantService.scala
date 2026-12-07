@@ -76,7 +76,9 @@ final class AssistantService(
       user,
       // HEL-1862: computed here, before the loop, from the user's OWN text only, so no same-turn tool result can add a host.
       UserTypedHosts.from(history, message),
-      savedHostLookup
+      savedHostLookup,
+      // HEL-2011: likewise from the user's own text only; without it the executor refuses a non-verify sql tlsMode.
+      AssistantTlsConsent.askedForInsecure(history, message)
     )
     val request = ClaudeToolRequest(
       history = seedHistory(history, message),

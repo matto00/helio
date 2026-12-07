@@ -1,0 +1,18 @@
+HEL-2011 cycle 3 (evaluation-2.md CR1 + hardening): new negative rows, red against 3a54c76ee.
+
+Command (backend/, lane DB, unpiped, unredirected):
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+     com.helio.services.assistant.AssistantTlsInsecureConsentSpec"
+
+Result: Total 78, succeeded 71, failed 7 (exit 1). Each failure is "true was not equal to false" in AssistantTlsConsentSpec
+(askedForInsecure returned true for text that must never count):
+  CR1 (bare word matched per sentence):
+    The old server was bad. Insecure. Slow. Let's fix it.
+    What do you think of our old config? Insecure.
+    Honestly? Insecure.
+  Hardening (negation or retraction in another sentence, or a missing refusal word):
+    Use insecure... NOT
+    Use insecure, they said, but I disagree
+    Use insecure lol jk
+    Use insecure. Wait, scratch that.
+The 71 passing include every happy-path row and the earlier-turn case.

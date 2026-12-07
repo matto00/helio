@@ -55,6 +55,19 @@ class AssistantProposalToolSchemasSpec
     }
   }
 
+  // HEL-2011: the sql config descriptions list tlsMode with its two values, its default and the user-asked rule.
+  "the sql config descriptions" should {
+    Seq("test_connection", "propose_pipeline", "propose_combined").foreach { name =>
+      s"list tlsMode, verify, insecure and the default in $name" in {
+        val schema = AssistantProtocol.assistantTools.find(_.name == name).getOrElse(fail(s"no tool $name")).inputSchema.compactPrint
+        schema should include("tlsMode?")
+        schema should include("\\\"verify\\\" (default)")
+        schema should include("\\\"insecure\\\"")
+        schema should include("unless the user asked for it in their own message")
+      }
+    }
+  }
+
   "propose_dashboard's schema examples" should {
     "each decode to a DashboardProposal with no DeserializationException" in {
       val examples = examplesOf("propose_dashboard")

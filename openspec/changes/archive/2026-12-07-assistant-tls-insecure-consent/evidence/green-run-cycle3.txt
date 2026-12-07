@@ -1,0 +1,21 @@
+HEL-2011 cycle 3: fix for evaluation-2.md CR1 and the hardening items (AssistantTlsConsent.scala).
+
+Fix:
+- The bare word `insecure` is matched against the WHOLE text block (after the lead-ins), no longer per sentence; it is out of Forms.
+- A text block consents only when NO sentence in it carries a negation or refusal word (a retraction in a later sentence voids the block).
+- NegationWords gains disagree, kidding, jk, scratch.
+
+Green, the two specs in full: Tests: succeeded 78, failed 0 (the 7 rows red in red-run-cycle3.txt are green; all happy-path rows and the
+earlier-turn case stay green). A false negative such as "Yes. Insecure." is accepted (design D2).
+
+Mutation re-run, askedForInsecure forced true (UserOwnText.texts(...).exists(_ => true)), AssistantTlsConsentSpec in full, unpiped:
+  Tests: succeeded 23, failed 41 (exit 1): every "should not count" row (cycle-1, cycle-2 and cycle-3 rows) and the assistant-only,
+  ToolResult and ServerToolResult rows. Reverted afterwards.
+
+Full run, unpiped, unredirected:
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.* com.helio.api.protocols.assistant.*"
+  [info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+  [info] Suites: completed 29, aborted 0
+  [info] Tests: succeeded 345, failed 0, canceled 0, ignored 0, pending 0
+
+File lengths: AssistantTlsConsent.scala 95, AssistantToolExecutor.scala 387 (unchanged).
