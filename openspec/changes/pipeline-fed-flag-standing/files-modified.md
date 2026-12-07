@@ -1,8 +1,0 @@
-- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputStandingOps.scala` — page-wide `pipelineFedDashboardIds` splicing `OutputStanding.Predicate`, system context
-- `backend/src/main/scala/com/helio/services/dashboards/DashboardService.scala` — list flag now computed via `outputRepo`
-- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardRepository.scala` — old user-context flag query deleted
-- `backend/src/test/scala/com/helio/api/routes/dashboards/DashboardPipelineFedFlagSpec.scala` — removed-only, live+removed, live-for-grantee cases, panel-list parity
-- `backend/src/test/scala/com/helio/api/routes/dashboards/DashboardListStatementCountSpec.scala` — statements per list request independent of page size
-- `backend/src/test/scala/com/helio/api/routes/dashboards/DashboardSharedListRoutesSpec.scala` — block (2) migrated to the new method, label/comment updated
-- `schemas/dashboards/dashboard.schema.json` — `hasPipelineFedPanels` description states the live-Output rule
-- `openspec/changes/pipeline-fed-flag-standing/` — tasks, evidence-*.txt
