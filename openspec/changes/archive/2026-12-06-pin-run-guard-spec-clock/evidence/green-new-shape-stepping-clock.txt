@@ -1,0 +1,19 @@
+HEL-1993 task 3.2: the SAME stepping-clock mutation (same trait, same seam: it replaces the `now` argument of
+incrementRateIfUnderLimit) layered beneath the pin: `new PinnedWindowGuardRepo(ctx) with SteppingWallClock`.
+The mutation supplies 00:00:59 for calls 1-2 and 00:01:01 from call 3; the pin discards it and uses 2026-01-01T00:30:30Z.
+Command (from <worktree>/backend):
+  nice -n 19 sbt -J-Xmx3g -batch -Dsbt.server.autostart=false 'set Test / javaOptions += "-DLOG_LEVEL=ERROR"' "testOnly com.helio.api.ApiRoutesCorsExposeRunGuardSpec"
+Exit code: 0
+
+[info] ApiRoutesCorsExposeRunGuardSpec:
+[info] the pipeline-run guard rate window (row 7)
+[info] - should answer a 429 whose Retry-After a cross-origin caller can read, at exactly its budget + 1 (dry runs count, admit no row)
+[info] the pipeline-run guard concurrency cap (row 8)
+[info] - should answer a 429 whose Retry-After a cross-origin caller can read once the owner has maxConcurrent non-terminal runs
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Total number of tests run: 2
+[info] Tests: succeeded 2, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+
+Honest reading: the spec no longer depends on the `now` production passes. The pin discards whatever instant arrives, so this is
+insensitivity to the production clock, not a stronger property. The assertion (`sent shouldBe 4`, `assertReadableRefusal`) is unchanged.
