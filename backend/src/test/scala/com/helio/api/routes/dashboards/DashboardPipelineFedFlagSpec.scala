@@ -25,8 +25,22 @@ class DashboardPipelineFedFlagSpec extends TwoUserRlsApiFixture with OutputHisto
   private def reset(): Unit =
     await(privilegedDb.run(sqlu"TRUNCATE dashboards, pipelines, data_sources, resource_permissions CASCADE"))
 
-  private def listFlags(user: String): Map[String, Option[JsValue]] =
-    req(HttpMethods.GET, "/api/dashboards", user) ~> routes ~> check {
+  private def grant(resourceType: String, resourceId: String, grantee: String, role: String): Unit =
+    await(privilegedDb.run(
+      sqlu"""INSERT INTO resource_permissions (resource_type, resource_id, grantee_id, role, created_at)
+             VALUES ($resourceType, $resourceId, $grantee::uuid, $role, now())"""
+    ))
+
+  private def panelOutputAccess(user: String, dashboardId: String): Vector[Option[String]] =
+    req(HttpMethods.GET, s"/api/dashboards/$dashboardId/panels", user) ~> routes ~> check {
+      status shouldBe StatusCodes.OK
+      responseAs[String].parseJson.asJsObject.fields("items").asInstanceOf[JsArray].elements.map { e =>
+        e.asJsObject.fields.get("outputAccess").map(_.convertTo[String])
+      }
+    }
+
+  private def listFlags(user: String, query: String = ""): Map[String, Option[JsValue]] =
+    req(HttpMethods.GET, s"/api/dashboards$query", user) ~> routes ~> check {
       status shouldBe StatusCodes.OK
       responseAs[String].parseJson.asJsObject.fields("items").asInstanceOf[JsArray].elements.map { e =>
         val o = e.asJsObject
@@ -66,6 +80,60 @@ class DashboardPipelineFedFlagSpec extends TwoUserRlsApiFixture with OutputHisto
       seedDashboard(userB, "B")
       seedPanel(a, userA, "output", Some(o1))
       listFlags(userB) shouldBe Map("B" -> Some(JsFalse))
+    }
+
+    // HEL-2002: the flag counts only panels whose Output is live (the HEL-1863 creator-standing predicate).
+    // Roles: A owns the dashboard, B created a foreign Output on B's own pipeline and holds no grant on A's
+    // dashboard (so the panel is removed), C is a named viewer of the dashboard.
+    "be false for the owner when every output panel's Output is removed" in {
+      reset()
+      val (_, foreign) = seedPipelineWithOutput(userB)
+      val dash = seedDashboard(userA, "Removed only")
+      seedPanel(dash, userA, "output", Some(foreign))
+      listFlags(userA) shouldBe Map("Removed only" -> Some(JsFalse))
+      // parity with the panel list: every output panel of this dashboard reports removed
+      panelOutputAccess(userA, dash) shouldBe Vector(Some("removed"))
+    }
+
+    "be false for a named grantee listing a dashboard whose every Output panel is removed" in {
+      reset()
+      val (_, foreign) = seedPipelineWithOutput(userB)
+      val dash = seedDashboard(userA, "Removed shared")
+      seedPanel(dash, userA, "output", Some(foreign))
+      grant("dashboard", dash, userC, "viewer")
+      listFlags(userC, "?include=shared") shouldBe Map("Removed shared" -> Some(JsFalse))
+      panelOutputAccess(userC, dash) shouldBe Vector(Some("removed"))
+    }
+
+    "be false when the creator's editor grant on the dashboard was revoked (viewer only)" in {
+      reset()
+      val (_, foreign) = seedPipelineWithOutput(userB)
+      val dash = seedDashboard(userA, "Viewer creator")
+      seedPanel(dash, userA, "output", Some(foreign))
+      grant("dashboard", dash, userB, "viewer")
+      listFlags(userA) shouldBe Map("Viewer creator" -> Some(JsFalse))
+    }
+
+    "be true when one live Output panel sits beside a removed one" in {
+      reset()
+      val (_, live)    = seedPipelineWithOutput(userA)
+      val (_, foreign) = seedPipelineWithOutput(userB)
+      val dash = seedDashboard(userA, "Live and removed")
+      seedPanel(dash, userA, "output", Some(foreign))
+      seedPanel(dash, userA, "output", Some(live))
+      listFlags(userA) shouldBe Map("Live and removed" -> Some(JsTrue))
+      panelOutputAccess(userA, dash).toSet shouldBe Set(Some("removed"), None)
+    }
+
+    "be true for a named grantee listing a dashboard whose Output is live" in {
+      reset()
+      val (_, live) = seedPipelineWithOutput(userA)
+      val dash = seedDashboard(userA, "Live shared")
+      seedPanel(dash, userA, "output", Some(live))
+      grant("dashboard", dash, userC, "viewer")
+      grant("dashboard", dash, userB, "editor")
+      listFlags(userC, "?include=shared") shouldBe Map("Live shared" -> Some(JsTrue))
+      listFlags(userB, "?include=shared") shouldBe Map("Live shared" -> Some(JsTrue))
     }
 
     "omit the flag on create and rename responses" in {

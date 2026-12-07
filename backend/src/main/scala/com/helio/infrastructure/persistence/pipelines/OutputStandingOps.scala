@@ -48,6 +48,27 @@ private[pipelines] trait OutputStandingOps { self: OutputRepository =>
         .map(_.toSet)
   }
 
+  /** HEL-2002: of `dashboardIds`, those with at least one output panel whose bound Output is live on that dashboard under the
+   *  same predicate (`OutputStanding.Predicate`): one statement for the whole page, on the privileged pool, so the dashboard
+   *  list's `hasPipelineFedPanels` agrees with the panel list's `outputAccess` (a removed panel never counts). System context
+   *  for the same reason as `liveOutputIds` (the creator's grants are invisible to the caller under RLS). Safe because the
+   *  ids are the page the caller's own list query already admitted, and the result is a subset of them with no row content. */
+  def pipelineFedDashboardIds(dashboardIds: Vector[DashboardId]): Future[Set[DashboardId]] = {
+    val ids = dashboardIds.map(_.value).distinct
+    if (ids.isEmpty) Future.successful(Set.empty)
+    else
+      ctx
+        .withSystemContext(
+          sql"""SELECT DISTINCT p.dashboard_id FROM panels p
+                JOIN dashboards d ON d.id = p.dashboard_id
+                JOIN outputs o ON o.id = p.output_id
+                JOIN pipelines pl ON pl.id = o.pipeline_id
+                WHERE p.dashboard_id = ANY($ids) AND p.kind = 'output' AND p.output_id IS NOT NULL
+                  AND #${OutputStanding.Predicate}""".as[String]
+        )
+        .map(_.map(DashboardId(_)).toSet)
+  }
+
   def isLive(dashboardId: DashboardId, outputId: String): Future[Boolean] =
     liveOutputIds(dashboardId, Vector(outputId)).map(_.contains(outputId))
 }
