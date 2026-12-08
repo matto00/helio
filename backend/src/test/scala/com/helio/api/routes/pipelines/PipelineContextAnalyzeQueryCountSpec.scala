@@ -5,7 +5,7 @@ import com.helio.domain.{FilterCondition, FilterConfig, JoinConfig, SelectConfig
 import com.helio.domain.steps.SecondaryInput
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
-import com.helio.testsupport.{ContextAnalyzeApiFixture, CountingDataSource}
+import com.helio.testsupport.{ContextAnalyzeApiFixture, CountingDataSource, Observed, StatementLabel, StatementLog}
 import spray.json._
 
 import java.util.UUID
@@ -20,11 +20,37 @@ class PipelineContextAnalyzeQueryCountSpec extends ContextAnalyzeApiFixture {
 
   private val appCount  = new AtomicInteger(0)
   private val privCount = new AtomicInteger(0)
+  private val log       = new StatementLog
 
   override protected def wrapPool(role: Option[String], ds: DataSource): DataSource = role match {
-    case Some("helio_app_test")   => CountingDataSource.wrap(ds, appCount)
-    case Some("helio_privileged") => CountingDataSource.wrap(ds, privCount)
+    case Some("helio_app_test")   => CountingDataSource.wrap(ds, appCount, log, "app")
+    case Some("helio_privileged") => CountingDataSource.wrap(ds, privCount, log, "priv")
     case _                        => ds
+  }
+
+  /** HEL-2017: every statement `GET /api/pipelines/context-analyze` runs, as `pool:label` (see `StatementLabel`). */
+  private val ContextAnalyzeStatements: Vector[String] = Vector(
+    "app:set_config",                                       // PipelineRepository.listSummaries: ctx.withUserContext sets app.current_user_id
+    "app:select pipelines(row)",                            // PipelineRepository.listSummaries: summaryQuery over the caller's pipelines
+    "app:select pipeline_roots(row)",                       // PipelineRepository.listSummaries: rootsByPipelineId (roots joined to their source names)
+    "priv:select pipeline_steps(row)",                      // PipelineStepRepository.listByPipelineInternalBatch: every step of every pipeline
+    "priv:select pipeline_steps(pipeline_id,id,root_id)",   // PipelineStepTopologyOps.rootIdsOfBatch: each step's root
+    "priv:select pipeline_roots(pipeline_id,id,data_source_id)", // PipelineLookupOps.listRootDataSourceIdsInternalBatch: each pipeline's roots
+    "app:set_config",                                       // DataSourceReadOps.findByIdsOwned: ctx.withUserContext sets app.current_user_id
+    "app:select data_sources(row)",                         // DataSourceReadOps.findByIdsOwned: the caller-owned root / upsert-target sources
+    "priv:select data_sources(row)"                         // DataSourceReadOps.findByIdsInternal: the join secondary sources (system context)
+  )
+  private val ContextAnalyzeBound = ContextAnalyzeStatements.size
+
+  /** The statements recorded by the most recent `measure`. */
+  private var lastObserved: Vector[Observed] = Vector.empty
+
+  /** Fails naming every unexpected statement and every listed statement that no longer runs. */
+  private def assertStatements(observed: Vector[Observed]): Unit = {
+    // scalastyle:off println
+    observed.foreach(o => println(s"[HEL-2017 observed] ${o.label} || ${o.sql.take(160)}"))
+    val problems = StatementLabel.problems(observed, ContextAnalyzeStatements, exact = true)
+    withClue(problems.mkString("\n", "\n", "\n")) { problems shouldBe empty }
   }
 
   /** Reading ONE secondary source by id throws for this id, as a per-pipeline analysis fault would. */
@@ -63,8 +89,9 @@ class PipelineContextAnalyzeQueryCountSpec extends ContextAnalyzeApiFixture {
   /** (app pool executes, privileged pool executes) for ONE request, after a warm-up request. */
   private def measure(): (Int, Int) = {
     contextAnalyze(userA)
-    appCount.set(0); privCount.set(0)
+    appCount.set(0); privCount.set(0); log.clear()
     contextAnalyze(userA)
+    lastObserved = log.snapshot()
     (appCount.get, privCount.get)
   }
 
@@ -73,13 +100,17 @@ class PipelineContextAnalyzeQueryCountSpec extends ContextAnalyzeApiFixture {
     "execute the same number of statements for 10 and for 200 pipelines of the same shape" in {
       seedShape(10)
       val small = measure()
+      val sObserved = lastObserved
       contextItems(userA) should have size 10
       seedShape(200)
       val large = measure()
+      val lObserved = lastObserved
       contextItems(userA) should have size 200
       info(s"statements at 10 pipelines: app=${small._1} privileged=${small._2}; at 200: app=${large._1} privileged=${large._2}")
       large shouldBe small
-      (large._1 + large._2) should be <= 16
+      assertStatements(sObserved)
+      assertStatements(lObserved)
+      (large._1 + large._2) should be <= ContextAnalyzeBound
     }
 
     "omit a pipeline whose analysis fails, return the others, and answer 200" in {
