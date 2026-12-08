@@ -8,6 +8,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { isMfaRequiredResponse, login } from "../state/authSlice";
 import { loginErrorMessage } from "../utils/authErrorCodes";
 import { useGoogleSignIn } from "./useGoogleSignIn";
+import { LegalLinks } from "./LegalLinks";
 import "./auth.css";
 
 interface AuthLocationState {
@@ -126,6 +127,7 @@ export function LoginPage() {
             Create one
           </Link>
         </p>
+        <LegalLinks />
       </div>
     </div>
   );

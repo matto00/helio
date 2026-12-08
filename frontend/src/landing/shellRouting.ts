@@ -9,8 +9,18 @@
  */
 const PASS_THROUGH_PREFIXES = ["/api/", "/health", "/@", "/src/", "/node_modules/"];
 
-export function shellHtmlFor(pathname: string): "index.html" | "app.html" | null {
+/** The static legal pages (HEL-1855), each served at its clean path. `firebase.json` rewrites the same two paths. */
+const STATIC_PAGES: Readonly<Record<string, "privacy.html" | "terms.html">> = {
+  "/privacy": "privacy.html",
+  "/terms": "terms.html",
+};
+
+export function shellHtmlFor(
+  pathname: string,
+): "index.html" | "privacy.html" | "terms.html" | "app.html" | null {
   if (pathname === "/" || pathname === "/index.html") return "index.html";
+  const page = STATIC_PAGES[pathname];
+  if (page !== undefined) return page;
   if (pathname === "/app.html") return null;
   if (PASS_THROUGH_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return null;
   const lastSegment = pathname.slice(pathname.lastIndexOf("/") + 1);

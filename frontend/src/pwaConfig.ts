@@ -56,6 +56,10 @@ export const navigateFallback = "/app.html";
 // to the network, which serves the landing page. Without this, a browser holding the previous
 // service worker would be shown the app shell at `/` forever.
 //
+// HEL-1855: `/privacy` and `/terms` are static pages too. The precache answers the bare paths with
+// `privacy.html`/`terms.html` (Workbox's clean-URL matching); a query string misses it and must reach the network
+// rather than get the app shell.
+//
 // HEL-1709: `/connect/` too. The consent page must be delivered with Firebase's anti-framing headers
 // (`firebase.json`); a service-worker navigate-fallback answer would be served from the precache
 // without them, so those navigations always go to the network.
@@ -63,6 +67,7 @@ export const navigateFallbackDenylist = [
   /^\/api\//,
   /^\/(\?.*)?$/,
   /^\/index\.html(\?.*)?$/,
+  /^\/(privacy|terms)(\.html)?(\?.*)?$/,
   /^\/connect\//,
 ];
 
