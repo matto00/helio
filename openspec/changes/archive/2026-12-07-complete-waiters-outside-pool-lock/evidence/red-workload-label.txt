@@ -1,0 +1,7 @@
+HEL-2001 task 1.2: RED run of SourceRowsFairnessWorkloadSpec with the evidence header extracted keeping today's literal text.
+Source: sbt JUnit report TEST-com.helio.domain.connectors.SourceRowsFairnessWorkloadSpec.xml
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SourceRowsFairnessWorkloadSpec"
+
+tests=2 errors=0 failures=1 skipped=0 (the gated workload test is assumed-away without its env vars)
+FAILED  The workload evidence header should name the fairness and pool values the pool was built with:
+        "[AFTER] workload (i) scenario a: pool 352 MB, fairness 1000 ms," did not include substring "fairness 2500 ms"

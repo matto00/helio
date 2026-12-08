@@ -35,7 +35,11 @@ class WeightedReadPool(val capacity: Long, val fairnessMillis: Long = 0L, clock:
 
   def acquire(weight: Long, maxWait: FiniteDuration): Acquisition = {
     require(weight >= 0 && weight <= capacity, s"weight $weight is outside the pool capacity $capacity")
-    lock.synchronized {
+    // HEL-2001: every waiter promise is completed after the pool lock is released; the lock-held sections only decide. `refused` is the
+    // caller's own zero-wait waiter and `handed` the waiters its re-scan granted, completed in that order once the lock is released.
+    var refused: Option[Waiter] = None
+    var handed: Seq[Waiter]     = Nil
+    val acquisition = lock.synchronized {
       // A zero-weight claim cannot starve anyone, so it is granted at once even behind an aged waiter.
       val behindAged = weight > 0 && fairnessMillis > 0 && waiters.exists(aged)
       if (!behindAged && used + weight <= capacity) { used += weight; Acquisition.granted }
@@ -49,34 +53,48 @@ class WeightedReadPool(val capacity: Long, val fairnessMillis: Long = 0L, clock:
           // waiters it blocked are re-checked at once, with nothing freed. Fairness off (HEL-1961's pools): nothing blocked, behaviour unchanged.
           if (removed && fairnessMillis > 0) release(0L)
         }
-        if (maxWait <= Duration.Zero) { drop(); new Acquisition(waiter.promise.future, () => ()) }
-        else {
+        if (maxWait <= Duration.Zero) {
+          // The same transitions `drop` makes (remove, then the fairness re-scan), done here under the lock; completions follow the section.
+          val i = waiters.indexOf(waiter)
+          val removed = i >= 0
+          if (removed) waiters.remove(i)
+          refused = Some(waiter)
+          if (removed && fairnessMillis > 0) handed = releaseLocked(0L)
+          new Acquisition(waiter.promise.future, () => ())
+        } else {
           val timeout = WeightedReadPool.timer.schedule(new Runnable { def run(): Unit = drop() }, maxWait.toMillis, TimeUnit.MILLISECONDS)
           waiter.promise.future.onComplete(_ => timeout.cancel(false))(ExecutionContext.parasitic)
           new Acquisition(waiter.promise.future, drop)
         }
       }
     }
+    refused.foreach(_.promise.trySuccess(false))
+    complete(handed)
+    acquisition
   }
 
-  def release(weight: Long): Unit = {
-    val granted = lock.synchronized {
-      used -= weight
-      val handed = mutable.ArrayBuffer.empty[Waiter]
-      val it     = waiters.iterator
-      var stop   = false
-      while (!stop && it.hasNext) {
-        val w = it.next()
-        if (used + w.weight <= capacity) { used += w.weight; handed += w }
-        else if (aged(w)) stop = true // nothing queued after an aged waiter is granted ahead of it
-      }
-      waiters --= handed
-      handed
+  def release(weight: Long): Unit = complete(lock.synchronized(releaseLocked(weight)))
+
+  /** The lock-held scan of a release: frees `weight`, hands the free capacity to the queue in arrival order (stopping at an aged waiter that does
+   *  not fit) and returns the handed waiters, whose promises the caller completes with [[complete]] AFTER leaving the lock. Lock must be held. */
+  private def releaseLocked(weight: Long): Seq[Waiter] = {
+    used -= weight
+    val handed = mutable.ArrayBuffer.empty[Waiter]
+    val it     = waiters.iterator
+    var stop   = false
+    while (!stop && it.hasNext) {
+      val w = it.next()
+      if (used + w.weight <= capacity) { used += w.weight; handed += w }
+      else if (aged(w)) stop = true // nothing queued after an aged waiter is granted ahead of it
     }
-    granted.foreach { w =>
-      // A waiter that timed out between the grant and here lost the race: hand its weight back.
-      if (!w.promise.trySuccess(true)) release(w.weight)
-    }
+    waiters --= handed
+    handed.toSeq
+  }
+
+  /** Completes handed waiters; must be called without the pool lock. */
+  private def complete(handed: Seq[Waiter]): Unit = handed.foreach { w =>
+    // A waiter that timed out between the grant and here lost the race: hand its weight back.
+    if (!w.promise.trySuccess(true)) release(w.weight)
   }
 
   /** HEL-1987 D5: a holder's non-waiting growth. Granted if it fits the free capacity, refused at once otherwise (including a weight over the
@@ -90,6 +108,9 @@ class WeightedReadPool(val capacity: Long, val fairnessMillis: Long = 0L, clock:
 
   /** Reservations still waiting; for tests. */
   def waiting: Int = lock.synchronized(waiters.size)
+
+  /** True when the calling thread holds the pool lock; test-only probe for "no waiter promise is completed under the lock". */
+  private[connectors] def lockHeldByCurrentThread: Boolean = Thread.holdsLock(lock)
 }
 
 object WeightedReadPool {

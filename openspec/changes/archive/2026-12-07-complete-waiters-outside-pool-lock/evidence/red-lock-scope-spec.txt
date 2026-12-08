@@ -1,0 +1,13 @@
+HEL-2001 task 1.1: RED run of WeightedReadPoolLockScopeSpec against today's WeightedReadPool logic
+(only the test-only accessor lockHeldByCurrentThread added). Source: sbt JUnit report
+TEST-com.helio.domain.connectors.WeightedReadPoolLockScopeSpec.xml, command:
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.WeightedReadPoolLockScopeSpec"
+
+tests=6 errors=0 failures=1 skipped=0
+FAILED  complete another waiter's grant outside the pool lock when a zero-wait claim's refusal re-scans (probe)
+        TestFailedException: true was not equal to false   (probe.heldLock: W's grant completed with the pool lock held)
+PASSED  complete a direct release's grant outside the pool lock (guard)
+PASSED  complete a timed refusal outside the pool lock (guard)
+PASSED  complete a cancel outside the pool lock (guard)
+PASSED  return an already-refused future for a zero-wait claim that does not fit (behaviour guard, not a lock-scope guard)
+PASSED  grant waiters released by a refusal's fairness re-scan in arrival order (behaviour guard)
