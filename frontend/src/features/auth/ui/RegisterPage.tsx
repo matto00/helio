@@ -8,6 +8,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { register, type RegisterRejection } from "../state/authSlice";
 import { EMAIL_REGISTERED_WITH_GOOGLE } from "../utils/authErrorCodes";
 import { useGoogleSignIn } from "./useGoogleSignIn";
+import { LegalLinks } from "./LegalLinks";
 import "./auth.css";
 
 interface AuthLocationState {
@@ -171,6 +172,7 @@ export function RegisterPage() {
             Sign in
           </Link>
         </p>
+        <LegalLinks />
       </div>
     </div>
   );

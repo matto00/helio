@@ -36,6 +36,22 @@ describe("pwaConfig", () => {
     });
   });
 
+  describe("the legal pages are never answered with the app shell (HEL-1855)", () => {
+    const denied = (path: string) => navigateFallbackDenylist.some((pattern) => pattern.test(path));
+
+    it.each(["/privacy", "/privacy?ref=x", "/terms", "/terms.html", "/terms?ref=x"])(
+      "denylists %s",
+      (path) => {
+        expect(denied(path)).toBe(true);
+      },
+    );
+
+    it("does not denylist look-alike app routes", () => {
+      expect(denied("/privacy-settings")).toBe(false);
+      expect(denied("/terms/extra")).toBe(false);
+    });
+  });
+
   describe("the MCP consent page is always fetched from the network (HEL-1709)", () => {
     const denied = (path: string) => navigateFallbackDenylist.some((pattern) => pattern.test(path));
 

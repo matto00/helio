@@ -1,0 +1,86 @@
+/* The privacy and terms pages (HEL-1855): one readable column under the landing nav. Everything else (nav, buttons,
+   footer, tokens) comes from landing.css and theme.css, so these pages follow the marketing page's look and theme. */
+.legal {
+  max-width: 44rem;
+  padding-block: var(--space-10) calc(var(--space-10) * 2);
+}
+.legal h1 {
+  font-weight: var(--weight-semibold);
+  font-size: var(--landing-h2-size);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.legal-meta {
+  margin-top: var(--space-4);
+  color: var(--app-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+.legal-lede {
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  color: var(--app-text-muted);
+}
+.legal-summary {
+  margin-top: var(--space-7);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+}
+.legal-summary h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+.legal-summary ul {
+  margin: var(--space-3) 0 0;
+}
+.legal section {
+  margin-top: var(--space-9);
+}
+.legal section h2 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+.legal section h3 {
+  margin-top: var(--space-5);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+.legal p,
+.legal li {
+  color: var(--app-text);
+}
+.legal section p,
+.legal section ul {
+  margin-top: var(--space-3);
+}
+.legal ul {
+  padding-left: var(--space-5);
+}
+.legal li + li {
+  margin-top: var(--space-2);
+}
+.legal a {
+  color: var(--app-text);
+  text-decoration: underline;
+  text-decoration-color: var(--app-border-strong);
+  text-underline-offset: 0.2em;
+}
+@media (hover: hover) {
+  .legal a:hover {
+    text-decoration-color: var(--app-text);
+  }
+}
+.legal code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+/* An owner decision still to be made. Visible on purpose so an unfilled one can't pass as policy text. */
+.legal-todo {
+  padding: 0 var(--space-1);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-warning-surface);
+  color: var(--app-text);
+}

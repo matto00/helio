@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Privacy Policy · Helio</title>
+    <meta
+      name="description"
+      content="What Helio collects, how it is used and shared, and the choices you have."
+    />
+    <link rel="canonical" href="https://helioapp.dev/privacy" />
+    <link rel="icon" type="image/svg+xml" href="/orbit-mark.svg" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ed" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0e0d" />
+
+    <!-- Runs before first paint: the theme follows the stored Helio theme (`helio-theme`, theme/theme.ts), else the
+         system scheme. Unlike index.html there is no signed-in redirect: a signed-in user must be able to read this. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("helio-theme");
+          var dark = stored
+            ? stored === "dark"
+            : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="
+        this.media = 'all';
+        this.onload = null;
+      "
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script type="module" src="/src/landing/legal.ts"></script>
+  </head>
+  <body class="landing">
+    <header class="nav">
+      <div class="nav-in">
+        <a class="brand" href="/">
+          <svg width="18" height="18" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="5.5" stroke-width="1.25" opacity=".9" />
+            <path d="M 7 1.5 A 5.5 5.5 0 0 1 12.5 7" stroke-width="1.75" stroke-linecap="round" />
+            <circle cx="7" cy="7" r="1.5" />
+          </svg>
+          Helio
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="/privacy" aria-current="page">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/login">Sign in</a>
+        </nav>
+        <a class="btn btn-primary btn-sm tap-expand-44" href="/register">Start free</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="legal">
+        <h1>Privacy Policy</h1>
+        <p class="legal-meta">Effective <mark class="legal-todo">[EFFECTIVE DATE]</mark></p>
+        <p class="legal-lede">
+          This policy explains what Helio collects when you use helioapp.dev, the Helio app, its API
+          and its MCP server, what we do with it, and the choices you have. Helio is run by
+          <mark class="legal-todo">[OPERATOR: your name or company]</mark> ("we", "us"). Questions
+          go to <mark class="legal-todo">[CONTACT EMAIL]</mark>.
+        </p>
+
+        <div class="legal-summary">
+          <h2>The short version</h2>
+          <ul>
+            <li>
+              We collect what it takes to run your account and your workspace: how you sign in, and
+              the data you bring to Helio.
+            </li>
+            <li>
+              We don't sell your data, show ads, or use third-party analytics or advertising
+              cookies.
+            </li>
+            <li>
+              From Google we receive only your name, email address and profile picture, and we use
+              them only to sign you in.
+            </li>
+            <li>
+              Helio's assistant sends your messages, and the workspace data it reads to answer them,
+              to Anthropic to write its replies.
+            </li>
+          </ul>
+        </div>
+
+        <section id="collect">
+          <h2>1. What we collect</h2>
+          <h3>Account details</h3>
+          <p>
+            Your email address, an optional display name, and your password, which we store only as
+            a one-way hash. If you turn on two-step verification, we store its secret and your
+            backup codes. We also keep your plan (free or beta) and your settings, such as theme,
+            accent color and zoom.
+          </p>
+          <h3>Google sign-in</h3>
+          <p>
+            If you sign in with Google, we ask Google only for basic profile access (the
+            <code>openid</code>, <code>email</code> and <code>profile</code> scopes). Google sends
+            us your Google account ID, your email address and whether Google has verified it, your
+            name, and a link to your profile picture. See
+            <a href="#google">Google user data</a> below.
+          </p>
+          <h3>Your workspace</h3>
+          <p>
+            Everything you create in or bring to Helio: files you upload (such as CSV files and
+            images), data sources and their connection details (addresses, query settings, and
+            credentials such as API keys and database passwords), the data Helio fetches from them,
+            pipelines, outputs and their history, dashboards, panels, folders, alerts, share links
+            and access tokens.
+          </p>
+          <h3>Assistant conversations (beta)</h3>
+          <p>
+            The messages you send Helio's assistant and its replies, the short notes it keeps to
+            remember your preferences, and the AI-written insights it adds to your outputs.
+          </p>
+          <h3>Usage and security records</h3>
+          <ul>
+            <li>
+              A small set of product events we record ourselves, such as finishing sign-up or seeing
+              your first dashboard, so we can tell whether Helio works for new users.
+            </li>
+            <li>A count of your assistant messages each day, to apply daily limits.</li>
+            <li>
+              A log of changes made in your workspace and whether each came from the app, an access
+              token or a connected agent.
+            </li>
+            <li>Counts of failed sign-in attempts per email address, to stop password guessing.</li>
+            <li>
+              Request logs kept by our hosting provider, which include your IP address, your
+              browser's user agent and the address requested.
+            </li>
+          </ul>
+          <h3>Messages to us</h3>
+          <p>
+            If you ask for beta access, Helio emails us your account email so we can reply. If you
+            email us, we keep the conversation.
+          </p>
+        </section>
+
+        <section id="use">
+          <h2>2. How we use it</h2>
+          <ul>
+            <li>To sign you in, keep your account secure and prevent abuse.</li>
+            <li>
+              To do what you ask: fetch your sources, run pipelines on their schedules, draw
+              dashboards, send alerts, serve share links, and answer you through the assistant, the
+              API and the MCP server.
+            </li>
+            <li>To fix bugs and to see, in aggregate, how Helio is used.</li>
+            <li>
+              To contact you about your account, for example about beta access or a security issue.
+            </li>
+          </ul>
+          <p>
+            We don't sell or rent your personal information, we don't share it for advertising, and
+            we don't use your workspace data to train AI models.
+          </p>
+        </section>
+
+        <section id="google">
+          <h2>3. Google user data</h2>
+          <p>
+            Helio uses Google only for sign-in. The Google account ID, email address, verified
+            status, name and profile picture link that Google shares with us are used to create your
+            account, sign you in, and show your name and picture in the app. We don't request access
+            to Gmail, Drive, Calendar or any other Google data. We don't sell Google user data, use
+            it for advertising, or share it with anyone except the hosting providers listed below,
+            which store it so Helio can run.
+          </p>
+          <p>
+            Helio's use and transfer of information received from Google APIs adheres to the
+            <a href="https://developers.google.com/terms/api-services-user-data-policy"
+              >Google API Services User Data Policy</a
+            >, including the Limited Use requirements.
+          </p>
+        </section>
+
+        <section id="sharing">
+          <h2>4. Who we share it with</h2>
+          <p>We use a few service providers to run Helio. Each gets only what its job needs:</p>
+          <ul>
+            <li>
+              <strong>Google Cloud</strong> (Cloud Run, Cloud SQL, Cloud Storage, Secret Manager and
+              Cloud Logging) runs Helio's server, database and file storage, in the United States
+              (us-west1, Oregon).
+            </li>
+            <li>
+              <strong>Firebase Hosting</strong>, part of Google, serves this website and the app.
+            </li>
+            <li>
+              <strong>Anthropic</strong> runs the AI models behind the assistant, AI pipeline steps,
+              dashboard drafting and insights. It receives your messages and the workspace data
+              those features read. Under its commercial terms, Anthropic does not train its models
+              on this data.
+            </li>
+            <li>
+              <strong>Resend</strong> sends the email that tells us you asked for beta access.
+            </li>
+            <li>
+              <strong>Google Fonts</strong> serves the fonts on our pages, so Google receives your
+              IP address and browser details when a page loads.
+            </li>
+          </ul>
+          <h3>Assistant web search</h3>
+          <p>
+            When you use the in-app assistant, it may search the web to research things like an
+            API's documentation. The assistant writes these search queries itself, and they are sent
+            to Anthropic and its search provider. The assistant is instructed not to include text
+            from your dashboards or data in a query, but we cannot guarantee that a query never
+            contains text from your workspace.
+          </p>
+          <p>Your data also goes where you send it:</p>
+          <ul>
+            <li>
+              Helio contacts the APIs, databases and addresses you set up as sources, using the
+              credentials you gave it.
+            </li>
+            <li>
+              Agents and MCP clients you connect, or give an access token, can read and change your
+              workspace within the access you granted. What they do with that data is covered by
+              their own terms.
+            </li>
+            <li>
+              Anyone with a share link you create can view that dashboard until you revoke it.
+            </li>
+          </ul>
+          <p>
+            We may also disclose information if the law requires it, to protect the safety or rights
+            of users or others, or as part of a merger or sale of Helio, in which case this policy
+            keeps applying to your data.
+          </p>
+        </section>
+
+        <section id="cookies">
+          <h2>5. Cookies and local storage</h2>
+          <p>Helio uses only what it needs to work:</p>
+          <ul>
+            <li>
+              <code>helio_session</code>, a cookie that keeps you signed in. It is strictly
+              necessary.
+            </li>
+            <li>
+              A short-lived cookie that ties a Google sign-in to the browser that started it. It is
+              cleared when sign-in finishes.
+            </li>
+            <li>
+              Your browser's local storage, for preferences like theme and sidebar state, recently
+              visited pages, unsaved drafts, product events waiting to be sent, and a note that you
+              are signed in so the home page can take you straight to the app.
+            </li>
+            <li>
+              A service worker that caches the app's own files so it loads quickly and can install.
+            </li>
+          </ul>
+          <p>We don't use analytics or advertising cookies, so there is no cookie banner.</p>
+        </section>
+
+        <section id="retention">
+          <h2>6. How long we keep it</h2>
+          <ul>
+            <li>Account and workspace data: while your account is open.</li>
+            <li>
+              Output history: 30 days on the free plan and 90 days on beta. Step-by-step run data:
+              not kept on the free plan, 7 days on beta.
+            </li>
+            <li>
+              Product events: 90 days, after which only daily totals remain. The sign-up and
+              first-dashboard events are kept until your account is deleted.
+            </li>
+            <li>Request logs: <mark class="legal-todo">[LOG RETENTION, e.g. 30 days]</mark>.</li>
+            <li>
+              After you delete your account, we delete your data within
+              <mark class="legal-todo">[N]</mark> days, and it leaves our backups within
+              <mark class="legal-todo">[N]</mark> days.
+            </li>
+          </ul>
+        </section>
+
+        <section id="rights">
+          <h2>7. Your choices and rights</h2>
+          <p>
+            You can edit or delete most of your workspace in the app at any time. To delete your
+            account or get a copy of your data, email
+            <mark class="legal-todo">[CONTACT EMAIL]</mark> and we'll do it within 30 days.
+            Self-service deletion and export are coming.
+          </p>
+          <p>
+            Depending on where you live, including the EU, the UK and California, you may have the
+            right to access, correct, delete or export your personal information, to object to or
+            restrict how we use it, and to complain to your data protection authority. We won't
+            treat you differently for using these rights. We don't sell or "share" personal
+            information as California law defines those terms.
+          </p>
+          <p>
+            If you are in the EEA or the UK, we rely on these legal bases: performing our contract
+            with you (running your account and workspace), our legitimate interests (keeping Helio
+            secure and improving it), and your consent where we ask for it. Your data is stored and
+            processed in the United States.
+          </p>
+        </section>
+
+        <section id="security">
+          <h2>8. Security</h2>
+          <p>
+            Traffic to Helio is encrypted in transit, passwords are hashed, connection credentials
+            are encrypted at rest, and the database scopes every row to its owner. No system is
+            perfectly secure. If you find a vulnerability, please report it as described in our
+            <a href="https://github.com/matto00/helio/blob/main/SECURITY.md">security policy</a>.
+          </p>
+        </section>
+
+        <section id="children">
+          <h2>9. Children</h2>
+          <p>
+            Helio is not meant for anyone under
+            <mark class="legal-todo">[MINIMUM AGE, e.g. 13 or 16]</mark>, and we don't knowingly
+            collect their information. If you think a child has given us information, contact us and
+            we'll delete it.
+          </p>
+        </section>
+
+        <section id="changes">
+          <h2>10. Changes</h2>
+          <p>
+            We'll update the date at the top when this policy changes, and tell you by email or in
+            the app before a significant change takes effect.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>11. Contact</h2>
+          <p>
+            <mark class="legal-todo">[OPERATOR: your name or company]</mark>,
+            <mark class="legal-todo">[CONTACT EMAIL]</mark>.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <div>
+        <span>Helio · built in public</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/matto00/helio">GitHub</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/login">Sign in</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

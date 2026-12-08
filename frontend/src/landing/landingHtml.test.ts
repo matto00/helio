@@ -37,4 +37,10 @@ describe("landing index.html", () => {
     expect(html).not.toContain("/src/main.tsx");
     expect(html).not.toContain('id="root"');
   });
+
+  it("links to the privacy policy and terms from its footer (HEL-1855, Google brand verification)", () => {
+    const footer = html.slice(html.indexOf('<footer class="foot">'));
+    expect(footer).toContain('href="/privacy"');
+    expect(footer).toContain('href="/terms"');
+  });
 });

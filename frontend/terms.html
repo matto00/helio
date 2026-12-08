@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Terms of Service · Helio</title>
+    <meta name="description" content="The terms for using Helio, its app, API and MCP server." />
+    <link rel="canonical" href="https://helioapp.dev/terms" />
+    <link rel="icon" type="image/svg+xml" href="/orbit-mark.svg" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ed" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0e0d" />
+
+    <!-- Runs before first paint: the theme follows the stored Helio theme (`helio-theme`, theme/theme.ts), else the
+         system scheme. Unlike index.html there is no signed-in redirect: a signed-in user must be able to read this. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("helio-theme");
+          var dark = stored
+            ? stored === "dark"
+            : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="
+        this.media = 'all';
+        this.onload = null;
+      "
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script type="module" src="/src/landing/legal.ts"></script>
+  </head>
+  <body class="landing">
+    <header class="nav">
+      <div class="nav-in">
+        <a class="brand" href="/">
+          <svg width="18" height="18" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="5.5" stroke-width="1.25" opacity=".9" />
+            <path d="M 7 1.5 A 5.5 5.5 0 0 1 12.5 7" stroke-width="1.75" stroke-linecap="round" />
+            <circle cx="7" cy="7" r="1.5" />
+          </svg>
+          Helio
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms" aria-current="page">Terms</a>
+          <a href="/login">Sign in</a>
+        </nav>
+        <a class="btn btn-primary btn-sm tap-expand-44" href="/register">Start free</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="legal">
+        <h1>Terms of Service</h1>
+        <p class="legal-meta">Effective <mark class="legal-todo">[EFFECTIVE DATE]</mark></p>
+        <p class="legal-lede">
+          These terms cover your use of Helio at helioapp.dev, including the app, its API and its
+          MCP server. Helio is run by
+          <mark class="legal-todo">[OPERATOR: your name or company]</mark> ("we", "us"). By creating
+          an account or using Helio, you agree to these terms and to our
+          <a href="/privacy">Privacy Policy</a>.
+        </p>
+
+        <section id="beta">
+          <h2>1. Helio is in beta</h2>
+          <p>
+            Helio is an early product. Features will change, some may be removed, and the service
+            may be interrupted. Bugs can lose or corrupt data, so keep your own copy of anything you
+            can't afford to lose.
+          </p>
+        </section>
+
+        <section id="account">
+          <h2>2. Your account</h2>
+          <p>
+            You must be at least <mark class="legal-todo">[MINIMUM AGE]</mark> to use Helio. Give
+            accurate sign-up details, keep your password, two-step codes and access tokens secure,
+            and tell us if you think someone else has used your account. You are responsible for
+            what happens under your account, including what agents and MCP clients do with access
+            you granted them. If you use Helio for an organization, you confirm you are allowed to
+            accept these terms for it.
+          </p>
+        </section>
+
+        <section id="your-data">
+          <h2>3. Your data</h2>
+          <p>
+            You keep all rights to the data, files and content you bring to Helio. You give us
+            permission to store, copy, process, transmit and display it only as needed to run Helio
+            for you, including sending it to the service providers named in our
+            <a href="/privacy#sharing">Privacy Policy</a>.
+          </p>
+          <p>
+            You are responsible for having the right to use the data you upload and the sources you
+            connect, and for following the terms of those services. Don't put payment card numbers,
+            government ID numbers, health records or similar sensitive data in Helio.
+          </p>
+        </section>
+
+        <section id="connections">
+          <h2>4. Connections, agents and share links</h2>
+          <p>
+            Helio fetches data from the APIs, databases and addresses you set up, using the
+            credentials you provide. Connect only systems you are authorized to access. Agents and
+            MCP clients you connect, and access tokens you create, act with your permissions until
+            you revoke them. A share link lets anyone who has it view that dashboard, so share links
+            with care.
+          </p>
+        </section>
+
+        <section id="ai">
+          <h2>5. AI features</h2>
+          <p>
+            The assistant, AI pipeline steps, dashboard drafting and insights are generated by AI
+            models. Their output can be wrong, incomplete or out of date. Check it before you rely
+            on it, and don't use it as the only basis for decisions with legal, financial, medical
+            or other serious consequences. Beta plans have daily message limits, shown in the app.
+          </p>
+        </section>
+
+        <section id="acceptable-use">
+          <h2>6. Acceptable use</h2>
+          <p>Don't use Helio to:</p>
+          <ul>
+            <li>
+              break the law or infringe anyone's rights, including privacy and intellectual
+              property;
+            </li>
+            <li>
+              access, probe or disrupt other users' data or Helio's systems, except security
+              research under our
+              <a href="https://github.com/matto00/helio/blob/main/SECURITY.md">security policy</a>;
+            </li>
+            <li>
+              fetch from or attack systems you aren't authorized to use, or send unreasonable load
+              through Helio to anyone;
+            </li>
+            <li>get around rate limits, plan limits, or other usage controls;</li>
+            <li>
+              upload malware, or generate content that is illegal, abusive or meant to deceive;
+            </li>
+            <li>resell or offer Helio as a service to others without our written permission.</li>
+          </ul>
+        </section>
+
+        <section id="plans">
+          <h2>7. Plans and limits</h2>
+          <p>
+            Helio is currently free. Beta access is by invitation or request. We may change plan
+            limits. If we introduce paid plans, we'll show the price and terms before you are
+            charged.
+          </p>
+        </section>
+
+        <section id="open-source">
+          <h2>8. Open source</h2>
+          <p>
+            Helio's source code is published under the
+            <a href="https://github.com/matto00/helio/blob/main/LICENSE"
+              >GNU General Public License v3</a
+            >. That license governs the code. These terms govern the hosted service at helioapp.dev.
+          </p>
+        </section>
+
+        <section id="ending">
+          <h2>9. Ending your use</h2>
+          <p>
+            You can stop using Helio at any time and ask us to delete your account as described in
+            the
+            <a href="/privacy#rights">Privacy Policy</a>. We may suspend or close an account that
+            breaks these terms or puts Helio or other users at risk, and we'll tell you why unless
+            the law or safety prevents it. We may also shut Helio down; if we do, we'll give
+            reasonable notice so you can export your data.
+          </p>
+        </section>
+
+        <section id="disclaimers">
+          <h2>10. Disclaimers</h2>
+          <p>
+            Helio is provided "as is" and "as available", without warranties of any kind, express or
+            implied, including warranties of merchantability, fitness for a particular purpose,
+            accuracy and non-infringement, to the fullest extent the law allows.
+          </p>
+        </section>
+
+        <section id="liability">
+          <h2>11. Limitation of liability</h2>
+          <p>
+            To the fullest extent the law allows, we are not liable for indirect, incidental,
+            special, consequential or punitive damages, or for lost profits, revenue or data. Our
+            total liability for any claim about Helio is limited to the greater of what you paid us
+            in the 12 months before the claim and
+            <mark class="legal-todo">[AMOUNT, e.g. US$50]</mark>.
+          </p>
+        </section>
+
+        <section id="indemnity">
+          <h2>12. Indemnity</h2>
+          <p>
+            If a claim against us arises from your data, your connections or your breach of these
+            terms, you agree to cover our reasonable costs of dealing with it, to the extent the law
+            allows.
+          </p>
+        </section>
+
+        <section id="changes">
+          <h2>13. Changes to these terms</h2>
+          <p>
+            We'll update the date at the top when these terms change, and tell you by email or in
+            the app before a significant change takes effect. If you keep using Helio after that,
+            the new terms apply.
+          </p>
+        </section>
+
+        <section id="law">
+          <h2>14. Governing law</h2>
+          <p>
+            These terms are governed by the laws of
+            <mark class="legal-todo">[STATE AND COUNTRY]</mark>, and disputes go to the courts of
+            <mark class="legal-todo">[COUNTY, STATE]</mark>, except where the law where you live
+            gives you the right to bring a claim there.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>15. Contact</h2>
+          <p>
+            <mark class="legal-todo">[OPERATOR: your name or company]</mark>,
+            <mark class="legal-todo">[CONTACT EMAIL]</mark>.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <div>
+        <span>Helio · built in public</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/matto00/helio">GitHub</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/login">Sign in</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

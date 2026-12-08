@@ -13,7 +13,11 @@ const INDEX = `<!doctype html><html><head><title>Helio</title>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="t">
 <meta name="twitter:description" content="d"><meta name="twitter:image" content="https://helioapp.dev/landing/og.jpg">
 <script type="module" src="/assets/landing-abc.js"></script></head>
-<body><h1>Give me a dashboard for</h1><p>50 messages a day.</p></body></html>`;
+<body><h1>Give me a dashboard for</h1><p>50 messages a day.</p>
+<footer><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer></body></html>`;
+const legalPage = (route) => `<!doctype html><html><head><title>Legal</title>
+<link rel="canonical" href="https://helioapp.dev${route}" />
+<script type="module" src="/assets/legal-abc.js"></script></head><body><h1>Legal</h1></body></html>`;
 const FIREBASE = {
   hosting: {
     headers: [
@@ -24,7 +28,11 @@ const FIREBASE = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ],
-    rewrites: [{ source: "**", destination: "/app.html" }],
+    rewrites: [
+      { source: "/privacy", destination: "/privacy.html" },
+      { source: "/terms", destination: "/terms.html" },
+      { source: "**", destination: "/app.html" },
+    ],
   },
 };
 const PLAN = "export const BETA_DAILY_MESSAGE_LIMIT = 50;";
@@ -36,6 +44,10 @@ function fixture(mutate = {}) {
   writeFileSync(join(dir, "landing/og.jpg"), "x");
   writeFileSync(join(dir, "index.html"), mutate.index ?? INDEX);
   writeFileSync(join(dir, "app.html"), '<div id="root"></div>');
+  if (mutate.privacy !== null)
+    writeFileSync(join(dir, "privacy.html"), mutate.privacy ?? legalPage("/privacy"));
+  writeFileSync(join(dir, "terms.html"), legalPage("/terms"));
+  writeFileSync(join(dir, "assets/legal-abc.js"), mutate.legalChunk ?? "console.log(2);");
   writeFileSync(
     join(dir, "assets/landing-abc.js"),
     mutate.chunk ?? 'import "./shared-def.js";console.log(1);',
@@ -103,6 +115,47 @@ expectRed(
     { hosting: { ...FIREBASE.hosting, rewrites: [{ source: "**", destination: "/index.html" }] } },
   ),
   '"/app.html"',
+);
+
+// HEL-1855: the legal pages.
+expectRed(
+  run({ index: INDEX.replace('<a href="/privacy">Privacy</a>', "") }),
+  "does not link to /privacy",
+);
+expectRed(run({ privacy: null }), "privacy.html is missing");
+expectRed(run({ privacy: legalPage("/privacy").replace('/privacy"', '/"') }), "canonical URL");
+expectRed(
+  run({ privacy: legalPage("/privacy").replace("<body>", '<body><div id="root"></div>') }),
+  "React root",
+);
+expectRed(run({ legalChunk: 'import axios from "axios";' }), "reachable from privacy.html");
+expectRed(
+  run(
+    {},
+    {
+      hosting: {
+        ...FIREBASE.hosting,
+        rewrites: [
+          { source: "**", destination: "/app.html" },
+          { source: "/privacy", destination: "/privacy.html" },
+          { source: "/terms", destination: "/terms.html" },
+        ],
+      },
+    },
+  ),
+  "rewrite /privacy to /privacy.html ahead of the SPA fallback",
+);
+expectRed(
+  run(
+    {},
+    {
+      hosting: {
+        ...FIREBASE.hosting,
+        rewrites: FIREBASE.hosting.rewrites.filter((r) => r.source !== "/terms"),
+      },
+    },
+  ),
+  "rewrite /terms",
 );
 
 assert.equal(headerRuleMatches({ regex: "^[^.]*$" }, "/dashboards/abc"), true);

@@ -6,6 +6,13 @@ describe("shellHtmlFor", () => {
   });
 
   it.each([
+    ["/privacy", "privacy.html"],
+    ["/terms", "terms.html"],
+  ])("serves the static legal page for %s", (path, page) => {
+    expect(shellHtmlFor(path)).toBe(page);
+  });
+
+  it.each([
     "/home",
     "/dashboards/abc",
     "/dashboards/abc/panels",
@@ -25,6 +32,8 @@ describe("shellHtmlFor", () => {
     "/manifest.webmanifest",
     "/sw.js",
     "/app.html",
+    "/privacy.html",
+    "/terms.html",
   ])("serves the built file %s as-is", (path) => {
     expect(shellHtmlFor(path)).toBeNull();
   });

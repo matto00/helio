@@ -6,6 +6,9 @@
 //     reachable from it.
 //   - dist/app.html is the SPA shell, and the service worker falls back to it.
 //   - firebase.json rewrites to a file that exists; `/`, `/home` and deep links are `no-cache`, `/assets/**` is not.
+//   - HEL-1855: dist/privacy.html and dist/terms.html are static pages (canonical URL, no React root, no React or axios
+//     in their chunks), firebase.json serves them at `/privacy` and `/terms` ahead of the SPA fallback, and the landing
+//     page links to both (Google brand verification needs the privacy policy linked from the homepage).
 // Usage: node scripts/check-landing-build.mjs [distDir]   (CI: after `npm --prefix frontend run build`)
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -34,6 +37,12 @@ const FORBIDDEN_IN_LANDING_CHUNKS = [
 ];
 
 const read = (p) => readFileSync(p, "utf8");
+
+/** HEL-1855: the static legal pages, as `[file, clean path]`. */
+export const LEGAL_PAGES = [
+  ["privacy.html", "/privacy"],
+  ["terms.html", "/terms"],
+];
 
 /** Same matching as Firebase Hosting: a glob `source` (`**` any, `*` within a segment) or an RE2 `regex`. */
 export function headerRuleMatches(rule, path) {
@@ -103,6 +112,25 @@ export function checkLandingBuild({ distDir, firebaseJson, planNumbersSource }) 
     }
   }
 
+  for (const [file, route] of LEGAL_PAGES) {
+    if (!index.includes(`href="${route}"`)) fail(`index.html does not link to ${route}`);
+    const pagePath = join(distDir, file);
+    if (!existsSync(pagePath)) {
+      fail(`${file} is missing`);
+      continue;
+    }
+    const page = read(pagePath);
+    if (!page.includes(`<link rel="canonical" href="https://helioapp.dev${route}"`))
+      fail(`${file} lacks its canonical URL https://helioapp.dev${route}`);
+    if (/id="root"/.test(page)) fail(`${file} has the React root`);
+    for (const chunk of reachableChunks(distDir, page)) {
+      const code = read(join(distDir, chunk));
+      for (const [name, pattern] of FORBIDDEN_IN_LANDING_CHUNKS) {
+        if (pattern.test(code)) fail(`${chunk} (reachable from ${file}) contains ${name}`);
+      }
+    }
+  }
+
   if (existsSync(appPath) && !/id="root"/.test(read(appPath)))
     fail("app.html lacks the React root");
   const swPath = join(distDir, "sw.js");
@@ -122,6 +150,15 @@ export function checkLandingBuild({ distDir, firebaseJson, planNumbersSource }) 
   for (const d of destinations)
     if (!existsSync(join(distDir, d)))
       fail(`firebase.json rewrites to ${d}, which is not in the build`);
+  // Firebase applies the first matching rewrite, so a legal page's rule must come before the `**` SPA fallback.
+  const fallbackAt = hosting.rewrites.findIndex((r) => r.source === "**");
+  for (const [file, route] of LEGAL_PAGES) {
+    const at = hosting.rewrites.findIndex(
+      (r) => r.source === route && r.destination === `/${file}`,
+    );
+    if (at === -1 || (fallbackAt !== -1 && at > fallbackAt))
+      fail(`firebase.json does not rewrite ${route} to /${file} ahead of the SPA fallback`);
+  }
   for (const path of ["/", "/home", "/dashboards/abc"]) {
     if (!cacheControlsFor(hosting.headers, path).includes("no-cache"))
       fail(`firebase.json does not mark ${path} no-cache`);

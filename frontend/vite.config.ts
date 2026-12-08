@@ -73,12 +73,15 @@ export default defineConfig({
       },
     }),
   ],
-  // Two HTML entries: `index.html` is the static landing page served at `/`, `app.html` is the
-  // SPA shell every other path falls back to.
+  // Static HTML entries: `index.html` is the landing page served at `/`, `privacy.html` and `terms.html` are the
+  // legal pages served at `/privacy` and `/terms` (HEL-1855), and `app.html` is the SPA shell every other path
+  // falls back to.
   build: {
     rolldownOptions: {
       input: {
         index: resolve(import.meta.dirname, "index.html"),
+        privacy: resolve(import.meta.dirname, "privacy.html"),
+        terms: resolve(import.meta.dirname, "terms.html"),
         app: resolve(import.meta.dirname, "app.html"),
       },
     },
