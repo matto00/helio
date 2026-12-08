@@ -1,1 +1,0 @@
-- `backend/src/test/scala/com/helio/api/routes/pipelines/PipelineContextAnalyzeQueryCountSpec.scala` — recording pool wrap, named 9-statement expected list (exact match at 10 and 200 pipelines), bound = list size

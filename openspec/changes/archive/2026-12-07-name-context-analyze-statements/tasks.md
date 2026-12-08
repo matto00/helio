@@ -11,7 +11,7 @@
 
 ## 2. Red first
 
-- [x] 2.1 Write `ContextAnalyzeStatements` with an assertion helper using `StatementLabel.problems(..., exact = true)` and run the spec red (e.g. expected list deliberately empty or recording not yet asserted correctly) so it fails naming the observed statements; commit the red output as `.txt`
+- [x] 2.1 Write `ContextAnalyzeStatements` with an assertion helper using `StatementLabel.problems(..., exact = true)` and run the spec red (e.g. expected list deliberately empty or recording not yet asserted correctly) so it fails naming the observed statements; save the red output as `.txt` (deviation: kept as evidence in `.concertino/runs/HEL-2017/evidence/red-empty-list.txt`, NOT committed before implementation; the final-gate skeptic reproduced both mutations independently instead)
 
 ## 3. Implement
 
