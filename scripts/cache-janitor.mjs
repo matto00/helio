@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // HEL-1299 D4: delete superseded `refs/heads/main` Actions cache entries of an explicit allowlist of families,
-// keeping the newest KEEP of each. Anything else (other refs, unknown families, npm / setup-sbt entries) is never
-// selected. Deletion is by cache id, every deletion is logged as `key ref size_in_bytes`.
+// keeping the newest KEEP of each. HEL-2036: also delete every `refs/pull/N/merge` entry whose PR N is no longer
+// open (this replaced the PR-close `pull_request_target` workflow, which GitHub blocks on public repos by default).
+// Anything else (other refs, unknown families, npm / setup-sbt entries) is never selected. Deletion is by cache id,
+// every deletion is logged as `key ref size_in_bytes`.
 //
 // Usage: node scripts/cache-janitor.mjs [--dry-run] [--repo owner/name]
 // Needs `gh` authenticated with `actions: write` (GH_TOKEN in the workflow). --dry-run makes only GET requests.
@@ -42,6 +44,18 @@ export function selectDeletions(caches) {
   return doomed;
 }
 
+export const PR_REF_RE = /^refs\/pull\/(\d+)\/merge$/;
+
+/** Pure: the `refs/pull/N/merge` entries whose PR N is not in `openPrs` (a Set of PR numbers). `openPrs` null means
+ *  the open-PR lookup failed: select nothing (fail closed, never delete an open PR's cache on a bad lookup). */
+export function selectClosedPrDeletions(caches, openPrs) {
+  if (!(openPrs instanceof Set)) return [];
+  return caches.filter((c) => {
+    const m = PR_REF_RE.exec(c.ref);
+    return m !== null && !openPrs.has(Number(m[1]));
+  });
+}
+
 function gh(args) {
   const r = spawnSync("gh", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) throw new Error(`gh ${args.join(" ")} failed: ${r.stderr}`);
@@ -55,6 +69,19 @@ function listCaches(repo) {
   return pages.flatMap((p) => p.actions_caches ?? []);
 }
 
+/** The open PR numbers, or null when the lookup fails. */
+function listOpenPrs(repo) {
+  try {
+    const pages = JSON.parse(
+      gh(["api", "--paginate", "--slurp", `repos/${repo}/pulls?state=open&per_page=100`]),
+    );
+    return new Set(pages.flat().map((p) => p.number));
+  } catch (e) {
+    console.log(`::error::open-PR lookup failed, no PR caches deleted: ${e.message}`);
+    return null;
+  }
+}
+
 function main() {
   const argv = process.argv.slice(2);
   const dryRun = argv.includes("--dry-run");
@@ -62,8 +89,10 @@ function main() {
   const repo = ri >= 0 ? argv[ri + 1] : process.env.GITHUB_REPOSITORY;
   if (!repo || !/^[\w.-]+\/[\w.-]+$/.test(repo))
     throw new Error("need --repo owner/name or GITHUB_REPOSITORY");
+  // Caches first, then open PRs: a PR opened between the two calls is then in the open set, never deleted.
   const caches = listCaches(repo);
-  const doomed = selectDeletions(caches);
+  const openPrs = listOpenPrs(repo);
+  const doomed = [...selectDeletions(caches), ...selectClosedPrDeletions(caches, openPrs)];
   let bytes = 0;
   for (const c of doomed) {
     bytes += c.size_in_bytes;
@@ -75,6 +104,8 @@ function main() {
   console.log(
     `${dryRun ? "dry-run: would delete" : "deleted"} ${doomed.length} of ${caches.length} entries, ${bytes} bytes`,
   );
+  // Main pruning still ran; fail the run so a broken lookup is red, not a silent backlog of PR caches.
+  if (openPrs === null) process.exitCode = 1;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

@@ -3,6 +3,8 @@ name: Cache Janitor
 # HEL-1299 D4: delete superseded refs/heads/main Actions cache entries of an explicit family allowlist
 # (see scripts/cache-janitor.mjs), keeping the newest of each. Runs after CI on main, every 6 hours (catches the
 # CodeQL overlay-base databases, whose dynamic workflow is not a reliable workflow_run source), or on demand.
+# HEL-2036: it also deletes the caches of every closed PR's refs/pull/N/merge ref (formerly a pull_request_target
+# workflow on PR close, which GitHub blocks on public repos by default); pull-requests: read lists the open PRs.
 on:
   workflow_run:
     workflows: [CI]
@@ -19,6 +21,7 @@ on:
 
 permissions:
   actions: write
+  pull-requests: read
 
 concurrency:
   group: cache-janitor
