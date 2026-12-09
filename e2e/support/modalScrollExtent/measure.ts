@@ -7,12 +7,18 @@ interface Geometry {
   body: { scrollHeight: number; clientHeight: number; contentBottom: number };
 }
 
-/** Waits for every finite animation (the modal's open animation scales the dialog, which skews rects mid-flight). */
+/** Waits for every finite, time-based animation (the modal's open animation scales the dialog, which skews rects
+ *  mid-flight). A scroll-driven animation (the panel scroll-fade mask, `animation-timeline: scroll(self)`, on every
+ *  panel body inside Inspect and the fullscreen dialog) has one iteration but is driven by a scroll offset, not by the
+ *  clock: it never reports `finished` while its scroller sits short of the end, so it is not something to wait for. */
 export async function settleAnimations(dialog: Locator): Promise<void> {
   await dialog.page().evaluate(async () => {
     const finite = document
       .getAnimations()
-      .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
+      .filter(
+        (a) =>
+          a.timeline === document.timeline && a.effect?.getComputedTiming().iterations !== Infinity,
+      );
     await Promise.all(finite.map((a) => a.finished.catch(() => undefined)));
   });
 }

@@ -37,7 +37,7 @@ export function finishCell(cell: string, results: ElementResult[], counts: Count
   }
 
   // Task 2.7 — "any exemption is a reviewed diff entry with a written
-  // reason", never a bulk allowlist. These three are the ONLY exemptions
+  // reason", never a bulk allowlist. The entries in isExempt below are the ONLY exemptions
   // in this run, each independently confirmed by reading the real
   // component CSS, not guessed:
   //   1. `.accent-picker__swatch` (Settings, accent colour picker) — its
@@ -80,7 +80,14 @@ export function finishCell(cell: string, results: ElementResult[], counts: Count
       // table overflows, so it appears at 768/390) is a scroll CONTAINER, not a hover control: it has no hover
       // affordance by design and a hover state on a pane the pointer merely crosses would be noise. Hover-only (the
       // `r.forced === "hover"` guard above); its focus ring stays asserted. Keyed on the class token.
-      r.desc.includes("[connectors-page__scroll]"));
+      r.desc.includes("[connectors-page__scroll]") ||
+      // HEL-2030 (flat-panels redesign): the ACTIVE dashboard tab's name button gets no hover wash. The active tab is
+      // the page's current location (aria-selected, raised to the command bar's surface, 2px accent top edge, medium
+      // weight), so hovering it has nothing to preview and selecting it does nothing; the old wash covered only the
+      // name (the close control is a sibling), leaving the raised tab half-shaded. Narrow on purpose: it needs BOTH
+      // the tab button's class token AND `[current]` (aria-selected="true"), so an inactive tab's hover, which
+      // washes the whole tab, stays asserted, as does every other current/selected control.
+      (r.desc.includes("[dashboard-tab__button]") && r.desc.includes("[current]")));
 
   const failures = results.filter((r) => r.verdict === "fail" && !isExempt(r));
   const exempted = results.filter((r) => r.verdict === "fail" && isExempt(r));

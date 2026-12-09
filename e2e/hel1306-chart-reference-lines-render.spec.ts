@@ -187,6 +187,9 @@ for (const { theme, width } of CASES) {
           bandColour: carrier?.markArea?.data?.[0]?.[0]?.itemStyle?.color,
           extent: m.getComponent("yAxis").axis.scale.getExtent(),
           barWidth: m.getSeriesByIndex(0).getData().getItemLayout(0)?.width,
+          gridX: (
+            m.getComponent("grid") as unknown as { coordinateSystem: { getRect(): { x: number } } }
+          ).coordinateSystem.getRect().x,
           legendData: JSON.stringify(opt.legend?.[0]?.data ?? []),
         };
       });
@@ -200,15 +203,24 @@ for (const { theme, width } of CASES) {
         return {
           extent: m.getComponent("yAxis").axis.scale.getExtent(),
           barWidth: m.getSeriesByIndex(0).getData().getItemLayout(0)?.width,
+          gridX: (
+            m.getComponent("grid") as unknown as { coordinateSystem: { getRect(): { x: number } } }
+          ).coordinateSystem.getRect().x,
         };
       });
       console.log(`[HEL-1306 e2e] ${label} plain bar ${JSON.stringify(plain)}`);
       expect(plain!.extent[1]).toBeLessThan(95);
-      // The marks must not change the bar width (an empty bar carrier halves it).
-      // Desktop: identical. At 375px the wider value labels ("100" vs "40") take a few px of plot width
-      // under the compact `containLabel` grid, so allow that, nowhere near the carrier's 50% halving.
-      if (width === 1440) expect(info!.barWidth).toBe(plain!.barWidth);
-      else expect(info!.barWidth! / plain!.barWidth!).toBeGreaterThan(0.95);
+      // The marks must not change the bar width (an empty bar carrier halves it). The grid now sits at the canvas
+      // edge and ECharts' outer bounds shrink it just enough to keep the value-axis labels on the canvas, so the plot
+      // follows the widest label: the marked chart's axis runs to 100 ("100") and the plain one's to 40 ("40"), about
+      // one digit (~7px, ~1px per bar of five) of plot width, at desktop and phone alike. That is the axis, not the
+      // marks (the grid's left edge moves by the label width and nothing else), and nowhere near the carrier's 50%
+      // halving, so the same tolerance applies at every width.
+      expect(
+        info!.gridX,
+        "the plot's left edge follows the value-axis label width",
+      ).toBeGreaterThan(plain!.gridX);
+      expect(info!.barWidth! / plain!.barWidth!).toBeGreaterThan(0.95);
       // Band label: above the bars at desktop; hidden in the compact 375 stack (design D5).
       const zs = await withChart(markedCard, (chart) => {
         const list = chart.getZr().storage.getDisplayList(true) as Array<{
