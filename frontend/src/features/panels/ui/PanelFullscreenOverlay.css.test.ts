@@ -54,7 +54,9 @@ describe("PanelFullscreenOverlay.css — scroll-edge covers match the dialog sur
     expect(dialogBackground).toBe("var(--app-surface-strong)");
     const body = findRuleBody(css, ".panel-fullscreen-overlay {");
     expect(body).toMatch(
-      new RegExp(`--panel-surface:\\s*${dialogBackground!.replace(/[()]/g, "\\$&")}\\s*;`),
+      new RegExp(
+        `--panel-surface:\\s*${dialogBackground!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*;`,
+      ),
     );
   });
 });
