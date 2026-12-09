@@ -1,64 +1,101 @@
-/* `.page-shell` (PageShell.tsx) already provides display/flex-direction/
- * padding; only override the deliberate settings-specific properties here
- * (a tighter gap than the default, and a max column width) so the primitive
- * stays the single source of the container's own geometry (HEL-725). */
+/* `.page-shell` (PageShell.tsx) already provides display/flex-direction/padding; only the settings-specific
+ * properties live here: a tighter gap than the default and ONE content column for the whole page, centred in the
+ * available width so the page does not hug the left edge of a wide window (the PipelineDetailPage precedent:
+ * `max-width` + auto inline margins). Every section and every control inside it is bounded by this column; no
+ * section sets its own narrower max-width. */
 .settings-page {
+  --settings-label-col: 148px;
+
   gap: var(--space-5);
-  max-width: 720px;
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
 }
 
 .settings-page__sections {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
 }
 
-.settings-page__section {
+/* --- Section: intro (heading + description), then rows. Flat: no card, no raised background; consecutive sections
+   are separated by a hairline. --- */
+.settings-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-5);
+  min-width: 0;
+  padding-block: var(--space-6);
 }
 
-.settings-page__section-heading {
+.settings-section:first-child {
+  padding-top: 0;
+}
+
+.settings-section + .settings-section {
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+.settings-section__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.settings-section__heading {
   margin: 0;
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   color: var(--app-text);
 }
 
-/* HEL-745: theme toggle relocated here from CommandBar.tsx. Matches
-   PreferencesEditor.css's `.preferences-editor__add-btn` hairline-border
-   secondary-button recipe for visual consistency with this page's other
-   controls -- see design.md "no mobile 44px floor" decision (this page has
-   never applied the mobile tap-target floor to any of its buttons). */
-.settings-page__theme-toggle {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-3);
-  height: var(--control-sm);
-  border: 1px solid var(--app-border-subtle);
-  border-radius: var(--app-radius-sm);
-  background: transparent;
+.settings-section__description {
+  margin: 0;
   color: var(--app-text-muted);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-  transition:
-    background-color var(--app-transition),
-    border-color var(--app-transition),
-    color var(--app-transition);
+  font-size: var(--text-sm);
 }
 
-@media (hover: hover) {
-  .settings-page__theme-toggle:hover {
-    border-color: var(--app-border-strong);
-    /* HEL-866 evaluation-2.md cycle 3 (CR6) — real backdrop is `--app-bg`
-     (the settings page canvas), where `--app-surface-raised` clears 1.10
-     in both themes (1.161 dark / 1.119 light). Reverted from `--app-
-     surface-soft` (1.034 dark / 1.054 light on this backdrop). */
-    background: var(--app-surface-raised);
-    color: var(--app-text);
+/* --- Row: mono eyebrow label in a fixed left column, control on the right (the HEL-1572 Appearance pattern). --- */
+.settings-row {
+  display: grid;
+  grid-template-columns: var(--settings-label-col) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.settings-row__label {
+  /* Optically centres the eyebrow on the first line of a --control-md control. */
+  padding-top: var(--space-2);
+  color: var(--app-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.settings-row__control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  width: 100%;
+}
+
+/* Helper text under a control (same recipe as `.ui-form-field__hint`). */
+.settings-row__hint {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 768px) {
+  .settings-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .settings-row__label {
+    padding-top: 0;
+  }
+
+  .settings-row__label--empty {
+    display: none;
   }
 }

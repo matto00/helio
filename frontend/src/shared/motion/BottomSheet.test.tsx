@@ -59,7 +59,12 @@ function renderSheet(
   const view = render(
     props.motion ? (
       <ThemeProvider
-        preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion: props.motion }}
+        preferredAppearance={{
+          typeStyle: "sans",
+          density: "comfortable",
+          motion: props.motion,
+          canvas: "plain",
+        }}
       >
         {sheet}
       </ThemeProvider>
@@ -202,7 +207,14 @@ describe("BottomSheet motion", () => {
     function Harness({ seen, onClosedSample }: { seen: string[]; onClosedSample?: () => void }) {
       const [open, setOpen] = useState(true);
       return (
-        <ThemeProvider preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion }}>
+        <ThemeProvider
+          preferredAppearance={{
+            typeStyle: "sans",
+            density: "comfortable",
+            motion,
+            canvas: "plain",
+          }}
+        >
           <BottomSheet
             open={open}
             title="Step 1"

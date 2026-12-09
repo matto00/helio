@@ -19,6 +19,8 @@
             r.dataset.typeStyle = c.typeStyle;
           if (["comfortable", "compact"].indexOf(c.density) >= 0) r.dataset.density = c.density;
           if (["full", "subtle", "off"].indexOf(c.motion) >= 0) r.dataset.motion = c.motion;
+          if (["dots", "plain", "tonal", "grain"].indexOf(c.canvas) >= 0)
+            r.dataset.canvas = c.canvas;
         } catch (e) {}
       })();
     </script>

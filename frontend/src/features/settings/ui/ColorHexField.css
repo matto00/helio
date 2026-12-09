@@ -1,0 +1,50 @@
+/* Swatch + hex color control (ColorHexField.tsx). The hex field takes the free width, capped so a 7-character value
+   does not stretch across the whole control column. */
+.color-hex-field {
+  display: grid;
+  grid-template-columns: var(--control-md) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 320px;
+}
+
+/* The trailing button sits outside the 320px swatch + hex width, so every hex field on the page lines up. */
+.color-hex-field--with-trailing {
+  grid-template-columns: var(--control-md) minmax(0, 1fr) var(--control-md);
+  max-width: calc(320px + var(--control-md) + var(--space-2));
+}
+
+/* The native picker, painted as a plain square swatch. Unstyled, Chromium draws its swatch inside a padded wrapper
+   with a border of its own, which is what made the old full-width panel-style pickers read as an empty, double-
+   bordered box (a dark fill on a dark page) or a solid white bar. */
+.color-hex-field__swatch {
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: 0;
+  /* F-233: `--app-swatch-ring` keeps the swatch boundary legible whatever the theme and the fill color. */
+  border: 1px solid var(--app-swatch-ring);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.color-hex-field__swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-hex-field__swatch::-webkit-color-swatch {
+  border: none;
+  border-radius: 0;
+}
+
+.color-hex-field__swatch::-moz-color-swatch {
+  border: none;
+  border-radius: 0;
+}
+
+.color-hex-field__swatch:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}

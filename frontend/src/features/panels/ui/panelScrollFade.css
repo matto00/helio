@@ -1,0 +1,38 @@
+/* Scroll fade for internally scrolling panel bodies (markdown, text, table, form, collection).
+   The content fades out at an edge only while more of it lies past that edge: a scroll-driven animation
+   (`animation-timeline: scroll(self)`) moves two edge lengths, and a mask fades the content over them.
+   - Content that fits has an inactive scroll timeline, so the animation has no effect, both lengths stay at
+     their 0px initial value, and nothing is drawn. This is the point: no bars when everything is visible.
+   - It is a mask, not painted covers, so it works over any background (flat panels on a grain canvas, a
+     dashboard background image, a story card, the fullscreen dialog) without knowing its colour. The old
+     recipe painted `--panel-surface` covers that showed as bands wherever that colour did not match.
+   - A browser without scroll-driven animations shows no fade; the thin scrollbar still marks the region. */
+@property --scroll-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes panel-scroll-fade {
+  0% {
+    --scroll-fade-top: 0px;
+    --scroll-fade-bottom: var(--space-6);
+  }
+
+  10%,
+  90% {
+    --scroll-fade-top: var(--space-6);
+    --scroll-fade-bottom: var(--space-6);
+  }
+
+  100% {
+    --scroll-fade-top: var(--space-6);
+    --scroll-fade-bottom: 0px;
+  }
+}

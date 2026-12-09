@@ -37,12 +37,8 @@
   min-height: 0;
   overflow-y: auto;
   position: relative;
-  /* Neutral dot field — canvas texture, confined to the work area. Painted as
-     a background (not an overlay) so it never sits above interactive chrome,
-     and derived from the text color so it stays neutral under any accent or
-     dashboard background override. */
-  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
-  background-size: 26px 26px;
+  /* The canvas texture (the user's `canvas` appearance preference) is painted as a background here, never as an
+     overlay above interactive chrome: see App.canvas.css. */
 }
 
 /* F-019: visually-hidden per-route heading. Most routed pages render no

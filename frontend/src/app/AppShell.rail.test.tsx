@@ -289,7 +289,7 @@ describe("authenticated shell: icon rail and context list (HEL-1574)", () => {
       const list = await screen.findByRole("complementary", { name: "Data Pipelines list" });
       expect(within(list).getByRole("region", { name: "Recent" })).toBeInTheDocument();
       expect(within(list).getByRole("region", { name: "Scheduled" })).toBeInTheDocument();
-      expect(within(list).getByRole("link", { name: "View all pipelines" })).toBeInTheDocument();
+      expect(within(list).queryByRole("link", { name: "View all pipelines" })).toBeNull();
     });
 
     it("keeps the Assistant's conversation list", async () => {

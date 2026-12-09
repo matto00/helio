@@ -1,3 +1,5 @@
+@import "../panelScrollFade.css";
+
 /* Timeline panel body (HEL-317). A vertical, ordered event list — marker +
    connector + time + description per entry — visually distinct from a
    line/bar chart. Overrides the base `.panel-content` centering so entries
@@ -9,6 +11,18 @@
   justify-content: flex-start;
   overflow-y: auto;
   padding: var(--space-3);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+  /* Edge fade only while there is more to scroll to (`../panelScrollFade.css`). */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--scroll-fade-top),
+    #000 calc(100% - var(--scroll-fade-bottom)),
+    transparent
+  );
+  animation: panel-scroll-fade linear both;
+  animation-timeline: scroll(self);
 }
 
 .panel-content__timeline-list {

@@ -20,6 +20,7 @@ import { BetaAccessSection } from "./BetaAccessSection";
 import { useScrollToHashSection } from "./useScrollToHashSection";
 import { MfaSecuritySection } from "./MfaSecuritySection";
 import { PreferencesEditor } from "./PreferencesEditor";
+import { SettingsSection } from "./SettingsLayout";
 import { PageHeader } from "../../../shared/ui/PageHeader";
 import { PageShell } from "../../../shared/ui/PageShell";
 import { PageStatus } from "../../../shared/ui/PageStatus";
@@ -48,15 +49,18 @@ export function SettingsPage() {
       <PageHeader title="Settings" />
 
       <div className="settings-page__sections">
-        {/* HEL-728/HEL-745: accent and the light/dark toggle live here, immediate-apply with no Save button;
+        {/* HEL-728/HEL-745: accent and the light/dark mode live here, immediate-apply with no Save button;
             HEL-1572 adds type style, density and motion (see AppearanceSection). */}
         <AppearanceSection />
 
         {/* HEL-1755: owner/beta only (renders nothing for free). */}
         <AssistantModelSection />
 
-        <section className="settings-page__section">
-          <h2 className="settings-page__section-heading">Preferences</h2>
+        <SettingsSection
+          title="Preferences"
+          headingId="settings-preferences-heading"
+          description="Defaults the assistant applies when it builds charts and panels for you."
+        >
           {preferencesLoading && (
             <PageStatus status="loading" size="section" loadingLabel="Loading preferences" />
           )}
@@ -66,10 +70,13 @@ export function SettingsPage() {
           {!preferencesLoading && !preferences.error && preferences.data !== null && (
             <PreferencesEditor preferences={preferences.data} />
           )}
-        </section>
+        </SettingsSection>
 
-        <section className="settings-page__section">
-          <h2 className="settings-page__section-heading">Agent memory</h2>
+        <SettingsSection
+          title="Agent memory"
+          headingId="settings-agent-memory-heading"
+          description="Facts, goals and notes the assistant has stored about you."
+        >
           {agentMemoryLoading && (
             <PageStatus status="loading" size="section" loadingLabel="Loading agent memory" />
           )}
@@ -79,23 +86,29 @@ export function SettingsPage() {
           {!agentMemoryLoading && !agentMemory.error && (
             <AgentMemoryList entries={agentMemory.items} />
           )}
-        </section>
+        </SettingsSection>
 
         {/* HEL-702 design.md D7: `MfaSecuritySection` owns its own
             fetch/loading/error state independently of the F-047 per-section
             gates above -- no reason to block rendering Security on the
             unrelated preferences/agent-memory fetches. */}
-        <section className="settings-page__section">
-          <h2 className="settings-page__section-heading">Security</h2>
+        <SettingsSection
+          title="Security"
+          headingId="settings-security-heading"
+          description="Protect your account with a second sign-in step."
+        >
           <MfaSecuritySection />
-        </section>
+        </SettingsSection>
 
         {/* HEL-727: `apiTokens` follows the F-047 own-loading/error-gate
             pattern (Preferences/Agent memory above), fetched from this
             page's own useEffect -- unlike `MfaSecuritySection`, which owns
             its fetch internally. */}
-        <section className="settings-page__section">
-          <h2 className="settings-page__section-heading">Personal access tokens</h2>
+        <SettingsSection
+          title="Personal access tokens"
+          headingId="settings-api-tokens-heading"
+          description="Tokens let an agent (like helio-mcp) act as you through the API."
+        >
           {apiTokensLoading && (
             <PageStatus
               status="loading"
@@ -107,19 +120,26 @@ export function SettingsPage() {
             <PageStatus status="failed" size="section" message={apiTokens.error} />
           )}
           {!apiTokensLoading && !apiTokens.error && <ApiTokensSection tokens={apiTokens.items} />}
-        </section>
+        </SettingsSection>
 
-        <section id="beta-access" className="settings-page__section">
-          <h2 className="settings-page__section-heading">Beta access</h2>
+        <SettingsSection
+          id="beta-access"
+          title="Beta access"
+          headingId="settings-beta-access-heading"
+          description="Ask for access to Beta features, or redeem an invite code."
+        >
           <BetaAccessSection />
-        </section>
+        </SettingsSection>
 
         {/* HEL-488: read-only audit history -- own fetch/loading/error state,
             same F-047 pattern as MfaSecuritySection above. */}
-        <section className="settings-page__section">
-          <h2 className="settings-page__section-heading">Audit history</h2>
+        <SettingsSection
+          title="Audit history"
+          headingId="settings-audit-history-heading"
+          description="Changes made by you and your tokens, newest first."
+        >
           <AuditHistorySection />
-        </section>
+        </SettingsSection>
       </div>
     </PageShell>
   );

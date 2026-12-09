@@ -29,11 +29,14 @@ export function getPanelCardStyle(
   theme: "dark" | "light",
 ): CSSProperties {
   const style = {} as CSSProperties & Record<string, string>;
-  style["--panel-surface-override"] = buildPanelSurface(
-    theme,
-    appearance.background,
-    appearance.transparency,
-  );
+  // Flat panels: the surface override exists only when the user picked a colour; otherwise the card stays transparent.
+  if (appearance.background !== "transparent") {
+    style["--panel-surface-override"] = buildPanelSurface(
+      theme,
+      appearance.background,
+      appearance.transparency,
+    );
+  }
   style["--panel-text-override"] = resolvePanelTextColor(
     theme,
     appearance.background,

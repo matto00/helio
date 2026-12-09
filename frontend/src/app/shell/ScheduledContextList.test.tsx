@@ -124,15 +124,22 @@ describe("ScheduledContextList", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it("offers View all and the add action", async () => {
+  it("offers View all on a detail page and the add action", async () => {
     fetchMock.mockResolvedValue({ items: [], sources: [] });
-    const { store } = renderList("sources");
+    const { store } = renderList("sources", "/sources/s-1");
     expect(await screen.findByRole("link", { name: "View all sources" })).toHaveAttribute(
       "href",
       "/sources",
     );
     screen.getByRole("button", { name: "Add source" }).click();
     expect(store.getState().sources.addModalOpen).toBe(true);
+  });
+
+  it("hides View all on the list page itself", async () => {
+    fetchMock.mockResolvedValue({ items: [], sources: [] });
+    renderList("sources");
+    await screen.findByText("Nothing scheduled.");
+    expect(screen.queryByRole("link", { name: "View all sources" })).not.toBeInTheDocument();
   });
 
   it("says so when the scheduled items cannot load", async () => {

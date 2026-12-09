@@ -201,7 +201,7 @@ test.describe("HEL-1392 desktop <-> phone crossing request burst", () => {
     );
     const inspect = page.getByRole("dialog", { name: `Inspect ${seed.piePanelTitle}` });
     await expect(inspect).toBeVisible();
-    await inspect.getByRole("button", { name: /^Filter dashboard by region = / }).click();
+    await inspect.getByRole("button", { name: /^Filter by region = / }).click();
     await expect(page.getByRole("status").filter({ hasText: "Filtered by region" })).toBeVisible();
     await quiet(rec);
     const from = rec.size();

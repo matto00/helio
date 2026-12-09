@@ -15,7 +15,9 @@ import { type Paint, paint, INSTANCES, seed, open } from "./support/hel1735-feat
 // Desktop: the same controls hovered by a mouse (`(hover: hover)` true) must paint the values recorded from the
 // pre-change CSS (DESKTOP_HOVER below), read through the HEL-1790 settle helpers.
 
-// Hover paint of each named control, recorded from the UNCHANGED CSS on desktop (hover: hover).
+// Hover paint of each named control on desktop (hover: hover). Recorded from the pre-redesign CSS, then re-recorded for
+// the two controls the flat redesign moved: T1 (the active tab no longer washes, so the instance is an inactive tab) and
+// P3 (Settings is flat on the canvas now, so its add-colour wash is the rung for the page backdrop).
 const DESKTOP_HOVER: Record<string, Record<string, Paint>> = {
   dark: {
     "P1 home card": {
@@ -43,7 +45,7 @@ const DESKTOP_HOVER: Record<string, Record<string, Paint>> = {
       opacity: "1",
     },
     "P3 settings add color": {
-      backgroundColor: "rgb(38, 35, 32)",
+      backgroundColor: "rgb(35, 32, 25)",
       borderTopColor: "rgba(242, 239, 233, 0.18)",
       borderLeftColor: "rgba(242, 239, 233, 0.18)",
       color: "rgb(242, 239, 233)",
@@ -66,7 +68,7 @@ const DESKTOP_HOVER: Record<string, Record<string, Paint>> = {
       boxShadow: "none",
       opacity: "1",
     },
-    "T1 active dashboard tab": {
+    "T1 inactive dashboard tab": {
       backgroundColor: "rgb(38, 35, 32)",
       borderTopColor: "rgb(242, 239, 233)",
       borderLeftColor: "rgb(242, 239, 233)",
@@ -154,7 +156,7 @@ const DESKTOP_HOVER: Record<string, Record<string, Paint>> = {
       opacity: "1",
     },
     "P3 settings add color": {
-      backgroundColor: "rgb(239, 236, 230)",
+      backgroundColor: "rgb(255, 255, 255)",
       borderTopColor: "rgba(33, 29, 25, 0.2)",
       borderLeftColor: "rgba(33, 29, 25, 0.2)",
       color: "rgb(33, 29, 25)",
@@ -177,8 +179,8 @@ const DESKTOP_HOVER: Record<string, Record<string, Paint>> = {
       boxShadow: "none",
       opacity: "1",
     },
-    "T1 active dashboard tab": {
-      backgroundColor: "rgb(239, 236, 230)",
+    "T1 inactive dashboard tab": {
+      backgroundColor: "rgb(255, 255, 255)",
       borderTopColor: "rgb(33, 29, 25)",
       borderLeftColor: "rgb(33, 29, 25)",
       color: "rgb(33, 29, 25)",
@@ -264,6 +266,7 @@ for (const ctx of ["P", "T"] as const)
         const s = await seed(page, `d${ctx}${theme}`);
         const recorded: Record<string, Paint> = {};
         for (const inst of mine) {
+          await inst.prepare?.(page, s);
           await open(page, inst.route(s), theme);
           expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(true);
           const control = inst.control(page);

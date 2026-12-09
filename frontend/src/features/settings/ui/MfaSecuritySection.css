@@ -1,8 +1,9 @@
+/* Inside a shared `.settings-row` control column (SettingsPage.css), which bounds its width. */
 .mfa-security-section {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 640px;
+  width: 100%;
 }
 
 .mfa-security-section__loading {
@@ -109,7 +110,8 @@
   padding: var(--space-4);
   border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-lg);
-  background: var(--app-surface);
+  /* Flat like the rest of Settings: a hairline groups the transient re-auth form, no raised fill. */
+  background: transparent;
 }
 
 .mfa-security-section__prompt-hint {

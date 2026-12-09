@@ -39,3 +39,28 @@ describe("PanelFullscreenOverlay.css — HEL-584 design.md Decision 1a definite 
     expect(body).toMatch(/height:\s*100%\s*;/);
   });
 });
+
+// The scroll-edge covers of a table and of markdown (`PanelContent.layout.css`, `MarkdownPanel.css`) paint in
+// `--panel-surface`, falling back to `--app-surface`. Inside the fullscreen dialog neither is the surface behind them:
+// the dialog paints `--app-surface-strong` (`shared/ui/Modal.css`), so the covers showed as dark bands above and
+// below a table and long text. The overlay sets `--panel-surface` to the dialog's own surface.
+describe("PanelFullscreenOverlay.css — scroll-edge covers match the dialog surface", () => {
+  const modalCss = fs.readFileSync(path.join(__dirname, "../../../shared/ui/Modal.css"), "utf-8");
+
+  it("sets --panel-surface on the overlay to the surface the dialog itself paints", () => {
+    const dialogBackground = /background:\s*(var\(--[\w-]+\))\s*;/.exec(
+      findRuleBodyIn(modalCss, ".ui-modal {"),
+    )?.[1];
+    expect(dialogBackground).toBe("var(--app-surface-strong)");
+    const body = findRuleBody(css, ".panel-fullscreen-overlay {");
+    expect(body).toMatch(
+      new RegExp(`--panel-surface:\\s*${dialogBackground!.replace(/[()]/g, "\\$&")}\\s*;`),
+    );
+  });
+});
+
+function findRuleBodyIn(source: string, selector: string): string {
+  const at = source.indexOf(selector);
+  if (at === -1) throw new Error(`Selector "${selector}" not found`);
+  return source.slice(source.indexOf("{", at) + 1, source.indexOf("}", at));
+}

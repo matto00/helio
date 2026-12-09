@@ -33,7 +33,7 @@ describe("buildSummarySentence", () => {
 
   it("states plainly that all is quiet when nothing happened", () => {
     expect(sentenceText(buildSummarySentence(quiet))).toBe(
-      "All quiet: nothing has changed, failed or been missed.",
+      "All quiet: nothing failed or needs you.",
     );
   });
 

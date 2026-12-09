@@ -1,15 +1,9 @@
-/* F-151: matches the bordered `--app-surface` card treatment used by its
-   sibling Settings sections (`.preferences-editor__section`,
-   `.beta-access-section`) -- previously this list floated directly on the
-   page canvas with no container at all, the odd one out of the three. */
+/* F-151 kept the empty and populated states in one shared `.agent-memory-list` wrapper so the section looks the same
+   either way. The wrapper is flat now (no card border or raised background), like every Settings section. */
 .agent-memory-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--app-border-subtle);
-  border-radius: var(--app-radius-lg);
-  background: var(--app-surface);
 }
 
 .agent-memory-list__toolbar {
@@ -59,9 +53,11 @@
   border-bottom: 1px solid var(--app-border-subtle);
 }
 
+/* HEL-866 — the table sits on the page canvas (`--app-bg`), where `--app-surface-raised` clears the 1.10 hover floor
+   in both themes and `--app-surface-soft` does not (same measurement as the audit table rows). */
 @media (hover: hover) {
   .agent-memory-list-table__row:hover {
-    background: var(--app-surface-soft);
+    background: var(--app-surface-raised);
   }
 }
 

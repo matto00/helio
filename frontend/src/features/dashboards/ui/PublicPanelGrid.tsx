@@ -32,6 +32,8 @@ import "../../panels/ui/grid/PanelGrid.css";
 import { isOutputRemoved } from "../../panels/state/panelNarrowing";
 import { PublicPanelBody, PublicPanelTitleRow } from "./PublicPanelBody";
 import { PublicRemovedPanel } from "./PublicRemovedPanel";
+import { useStoryLayout } from "../../panels/ui/grid/story/useStoryLayout";
+import { PublicStoryGridCard } from "./PublicStoryCard";
 
 interface PublicPanelGridProps {
   dashboardId: string;
@@ -67,6 +69,11 @@ export function PublicPanelGrid({
   );
   const { gridStyle, handleWidthChange } = useProcessedWidth(width);
   const metrics = gridMetrics(useDensity());
+  // POC (story panels): each story's members become ONE static item sized to its exact content height, with the panels
+  // under it re-flowed (`useStoryLayout`, the same derived, render-only layout as the signed-in grid's view mode). This
+  // grid is never editable and has no `onLayoutChange`, so nothing here can be saved. A removed Output panel never joins.
+  const livePanels = useMemo(() => panels.filter((panel) => !isOutputRemoved(panel)), [panels]);
+  const story = useStoryLayout(livePanels, resolvedLayout, layouts, width, false);
 
   return (
     <Responsive
@@ -78,7 +85,7 @@ export function PublicPanelGrid({
       width={width}
       style={gridStyle}
       onWidthChange={handleWidthChange}
-      layouts={layouts}
+      layouts={story.layouts}
       breakpoints={rglBreakpoints}
       cols={panelGridConfig.cols}
       rowHeight={metrics.rowHeight}
@@ -88,34 +95,49 @@ export function PublicPanelGrid({
       resizeConfig={{ enabled: false }}
       compactor={noCompactor}
     >
-      {panels.map((panel) => (
-        <div
-          key={panel.id}
-          data-panel-id={panel.id}
-          data-short-card={shortCardIds.has(panel.id) ? "" : undefined}
-        >
-          <section
-            className="panel-grid-card public-dashboard-viewer__card"
-            aria-label={panel.title}
-          >
-            {isOutputRemoved(panel) ? (
-              <PublicRemovedPanel panel={panel} headingLevel="h2" />
-            ) : (
-              <>
-                <PublicPanelTitleRow
-                  panel={panel}
-                  dashboardId={dashboardId}
-                  token={token}
-                  headingLevel="h2"
-                />
-                <div className="public-dashboard-viewer__card-body">
-                  <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
-                </div>
-              </>
-            )}
-          </section>
+      {story.stories.map(({ group, members }) => (
+        <div key={group.key} data-story-key={group.key}>
+          <PublicStoryGridCard
+            group={group}
+            members={members}
+            dashboardId={dashboardId}
+            token={token}
+            rowHeight={metrics.rowHeight}
+            marginY={metrics.margin[1]}
+            onHeight={story.reportHeight}
+          />
         </div>
       ))}
+      {panels
+        .filter((panel) => !story.memberIds.has(panel.id))
+        .map((panel) => (
+          <div
+            key={panel.id}
+            data-panel-id={panel.id}
+            data-short-card={shortCardIds.has(panel.id) ? "" : undefined}
+          >
+            <section
+              className="panel-grid-card public-dashboard-viewer__card"
+              aria-label={panel.title}
+            >
+              {isOutputRemoved(panel) ? (
+                <PublicRemovedPanel panel={panel} headingLevel="h2" />
+              ) : (
+                <>
+                  <PublicPanelTitleRow
+                    panel={panel}
+                    dashboardId={dashboardId}
+                    token={token}
+                    headingLevel="h2"
+                  />
+                  <div className="public-dashboard-viewer__card-body">
+                    <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
+                  </div>
+                </>
+              )}
+            </section>
+          </div>
+        ))}
     </Responsive>
   );
 }

@@ -1,8 +1,16 @@
-.panel-content {
+@import "./panelScrollFade.css";
+
+/* Zero specificity on purpose (`PanelContent.base.css.test.ts`): this is the floor every panel kind overrides, and
+   the kinds live in separate stylesheets injected in import-graph order. A bare `.panel-content` tied a lone
+   `.panel-content--collection` / `--timeline` rule and, loading later, beat it, so a collection lost its grid and a
+   timeline clipped its first entry. With `:where` every variant wins by intent, not sheet order. */
+:where(.panel-content) {
   flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  /* `safe` centring: content that fits is centred; content that overflows starts at the top/left edge instead of
+     being centred past it, where it could never be scrolled to (an overflowing text panel lost its first lines). */
+  align-items: safe center;
+  justify-content: safe center;
   padding: var(--space-3) var(--space-4);
   min-height: 0;
 }
@@ -80,18 +88,21 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
-  background:
-    linear-gradient(var(--panel-surface-override, var(--app-surface)) 40%, transparent),
-    linear-gradient(transparent, var(--panel-surface-override, var(--app-surface)) 60%) 0 100%,
-    linear-gradient(color-mix(in srgb, currentColor 16%, transparent), transparent),
-    linear-gradient(transparent, color-mix(in srgb, currentColor 16%, transparent)) 0 100%;
-  background-repeat: no-repeat;
-  background-size:
-    100% var(--space-6),
-    100% var(--space-6),
-    100% var(--space-2),
-    100% var(--space-2);
-  background-attachment: local, local, scroll, scroll;
+  /* Edge fade only while there is more to scroll to (`panelScrollFade.css`). */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--scroll-fade-top),
+    #000 calc(100% - var(--scroll-fade-bottom)),
+    transparent
+  );
+  animation: panel-scroll-fade linear both;
+  animation-timeline: scroll(self);
+}
+
+/* A table keeps its sticky header and filter row crisp: it fades only at the bottom edge. */
+.panel-content--table {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--scroll-fade-bottom)), transparent);
 }
 
 .panel-content--text {

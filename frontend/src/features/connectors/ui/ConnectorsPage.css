@@ -173,6 +173,8 @@
 .connectors-page__scroll--left .connectors-page__th--actions,
 .connectors-page__scroll--right .connectors-page__th--actions {
   background: var(--app-bg);
+  background-image: var(--canvas-fill-layer, none);
+  background-size: var(--canvas-fill-size, auto);
 }
 
 @media (hover: hover) {

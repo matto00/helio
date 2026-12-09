@@ -26,7 +26,7 @@
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 
-import { useEffect, useMemo, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, type CSSProperties } from "react";
 import { Responsive } from "react-grid-layout";
 
 import { createScaledStrategy, getBreakpointFromWidth, noCompactor } from "react-grid-layout/core";
@@ -65,6 +65,11 @@ import { useGridLayoutInteraction } from "./useGridLayoutInteraction";
 import { usePanelDetailState } from "./usePanelDetailState";
 import { usePanelTitleEditing } from "./usePanelTitleEditing";
 import { useProcessedWidth } from "./useProcessedWidth";
+import { StoryPanelCard } from "./story/StoryPanelCard";
+import { useStoryLayout } from "./story/useStoryLayout";
+
+// POC story panels: RGL's layout echo of the derived (composite) layout must never reach the save path.
+const ignoreLayoutChange = () => {};
 
 interface DesktopPanelGridProps {
   dashboardId: string;
@@ -194,8 +199,19 @@ export function DesktopPanelGrid({
     clearCommitFlag,
     armCommitFlag,
   });
+  // POC story panels (view mode only): same-titled adjacent panels render as one composite grid item.
+  const story = useStoryLayout(panels, resolvedLayout, layouts, width, isEditingLayout);
   const { gridStyle, handleWidthChange } = useProcessedWidth(width);
   const metrics = gridMetrics(useDensity());
+  // POC story panels, edit mode: a story is one block; what RGL reports is expanded back to the members' own integer
+  // items here, so the save path, undo history and repair only ever see real panels.
+  const { expandLayout } = story;
+  const { handleLayoutChange } = interaction;
+  const handleStoryEditLayoutChange = useCallback<typeof handleLayoutChange>(
+    (current, all) =>
+      handleLayoutChange(current === undefined ? current : expandLayout(current), all),
+    [expandLayout, handleLayoutChange],
+  );
 
   return (
     <>
@@ -204,7 +220,7 @@ export function DesktopPanelGrid({
         width={width}
         style={gridStyle}
         onWidthChange={handleWidthChange}
-        layouts={layouts}
+        layouts={story.layouts}
         breakpoints={rglBreakpoints}
         cols={panelGridConfig.cols}
         rowHeight={metrics.rowHeight}
@@ -218,9 +234,31 @@ export function DesktopPanelGrid({
         onResizeStart={interaction.handleResizeStart}
         onDragStop={interaction.handleDragStop}
         onResizeStop={interaction.handleResizeStop}
-        onLayoutChange={interaction.handleLayoutChange}
+        onLayoutChange={
+          !story.active
+            ? interaction.handleLayoutChange
+            : story.editing
+              ? handleStoryEditLayoutChange
+              : ignoreLayoutChange
+        }
       >
+        {story.stories.map(({ group, members }) => (
+          <div key={group.key}>
+            <StoryPanelCard
+              group={group}
+              members={members}
+              dashboardId={dashboardId}
+              theme={theme}
+              rowHeight={metrics.rowHeight}
+              marginY={metrics.margin[1]}
+              onHeight={story.reportHeight}
+              editing={story.editing}
+              onEditMember={detail.handleDetail}
+            />
+          </div>
+        ))}
         {panels.map((panel) => {
+          if (story.memberIds.has(panel.id)) return null;
           const isEditingTitle = title.editingTitleId === panel.id;
           const isConfirmingDelete = detail.confirmDeletePanelId === panel.id;
           const entrance = entranceOf(panel.id);

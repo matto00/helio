@@ -39,7 +39,7 @@ const solidDashboard: Dashboard = {
   id: "d1",
   name: "Test Dashboard",
   meta: baseMeta,
-  appearance: { background: "#1a2035", gridBackground: "#1c2e4a" },
+  appearance: { background: "#20232f", gridBackground: "#263040" },
   layout: { lg: [], md: [], sm: [], xs: [] },
 };
 

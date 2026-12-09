@@ -1,4 +1,5 @@
 import "./TimelineRenderer.css";
+import { formatColumnValue } from "./columnFormatting";
 
 interface TimelineRendererProps {
   /** Bound-column mapping from the Output's `TimelineOutputConfig`. */
@@ -9,6 +10,27 @@ interface TimelineRendererProps {
   rawRows?: string[][] | null;
   /** Column names aligned to each `rawRows` row. */
   headers?: string[] | null;
+}
+
+/** An ISO-8601 date or date-time (`2026-12-05`, `2026-12-05T00:00:00Z`). Anything else (`06:40`, `42`, free text) is shown as given. */
+const ISO_DATE =
+  /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+const MIDNIGHT_UTC = /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|\+00:?00)?)?$/;
+
+/** The entry's time as people read it, in the app's date format (the table `date` column format, medium). A date or a
+ *  midnight-UTC stamp is a calendar day, so it is shown as that UTC day in every timezone; a stamp with a time of day
+ *  keeps the viewer's timezone and adds the time. Values that are not ISO dates are returned unchanged. */
+export function formatTimelineTime(raw: string): string {
+  const value = raw.trim();
+  if (!ISO_DATE.test(value)) return raw;
+  if (MIDNIGHT_UTC.test(value)) {
+    return formatColumnValue({ type: "date" }, value, { timeZone: "UTC" });
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return raw;
+  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(
+    date,
+  );
 }
 
 interface TimelineEntry {
@@ -79,7 +101,13 @@ export function TimelineRenderer({ fieldMapping, sort, rawRows, headers }: Timel
           >
             <span className="panel-content__timeline-marker" aria-hidden="true" />
             <div className="panel-content__timeline-body">
-              <span className="panel-content__timeline-time">{entry.time}</span>
+              {ISO_DATE.test(entry.time.trim()) ? (
+                <time className="panel-content__timeline-time" dateTime={entry.time.trim()}>
+                  {formatTimelineTime(entry.time)}
+                </time>
+              ) : (
+                <span className="panel-content__timeline-time">{entry.time}</span>
+              )}
               <span className="panel-content__timeline-event">{entry.event}</span>
             </div>
           </li>

@@ -1,4 +1,13 @@
-/* Settings → Assistant (HEL-1755): one FormField + the shared Select. Tokens only (DESIGN.md). */
-.assistant-model-section {
+/* Settings → Assistant (HEL-1755): the shared Select in a Settings row. Tokens only (DESIGN.md). The select keeps a
+   readable width rather than stretching across the whole control column. */
+.assistant-model-section__select {
+  width: 100%;
   max-width: 360px;
+}
+
+/* Same recipe as `.ui-form-field__error`. */
+.assistant-model-section__error {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-error);
 }

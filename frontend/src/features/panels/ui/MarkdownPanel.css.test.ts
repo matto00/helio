@@ -29,8 +29,17 @@ describe("MarkdownPanel.css — F-038 scroll affordance", () => {
     expect(body).toMatch(/scrollbar-width:\s*thin\s*;/);
   });
 
-  it("layers a position-aware scroll-shadow background (local covers over fixed shadows)", () => {
+  it("fades content edges with a scroll-driven mask, only while there is more to scroll", () => {
     const body = findRuleBody(css, ".markdown-panel {");
-    expect(body).toMatch(/background-attachment:\s*local,\s*local,\s*scroll,\s*scroll\s*;/);
+    expect(body).toMatch(/animation-timeline:\s*scroll\(self\)\s*;/);
+    expect(body).toMatch(
+      /mask-image:[^;]*var\(--scroll-fade-top\)[^;]*var\(--scroll-fade-bottom\)/,
+    );
+  });
+
+  it("paints no surface-coloured covers (they showed as bands over non-matching backgrounds)", () => {
+    const body = findRuleBody(css, ".markdown-panel {");
+    expect(body).not.toMatch(/background-attachment/);
+    expect(body).not.toMatch(/--panel-surface/);
   });
 });

@@ -54,7 +54,8 @@ test("Home load (375x667 light): a longer opening sentence moves the timeline by
     parseFloat(getComputedStyle(document.querySelector(".home-opening__sentence")!).lineHeight),
   );
   const lines = Math.round(settled.sentenceH! / lineHeight);
-  const extra = (lines - 2) * lineHeight;
+  // The default sentence is one line at 375px now ("All quiet: nothing failed or needs you."), so extra lines are lines - 1.
+  const extra = (lines - 1) * lineHeight;
   const result = {
     lines,
     lineHeight,
@@ -82,7 +83,7 @@ test("Home load (375x667 light): a longer opening sentence moves the timeline by
 
 // C1: Home desktop (1280, fine pointer) settled layout equals numbers measured on base 647734111.
 // PINNED was measured on the unmodified base code (e2e-evidence/HEL-1665/base/desktop-1280-{light,dark}.json, identical
-// in both themes), not in the same run as the change under test. The first-run (zero dashboards) head is exempt.
+// in both themes), not in the same run as the change under test; the side-column entries were re-measured for HEL-2030. The first-run (zero dashboards) head is exempt.
 const PINNED: Record<string, number> = {
   "opening.top": 72,
   "opening.height": 55,
@@ -96,8 +97,12 @@ const PINNED: Record<string, number> = {
   "runsHead.height": 17,
   "firstTimelineRow.top": 447,
   "firstTimelineRow.height": 64,
-  "sideFirstCard.top": 393,
-  "sideFirstCard.height": 89,
+  // The side column since the redesign: the "Recently changed" feed first (measured with this change; the base had no
+  // feed), then the card that used to be first (its height, 89, is the base number).
+  "recent.top": 393,
+  "recent.height": 209.5625,
+  "sideNextCard.top": 622.5625,
+  "sideNextCard.height": 89,
 };
 
 for (const theme of ["light", "dark"] as const) {
@@ -131,7 +136,8 @@ for (const theme of ["light", "dark"] as const) {
         runsCard: r(runs),
         runsHead: r(runs.querySelector(".home-section__head")),
         firstTimelineRow: r(timelineEl.firstElementChild),
-        sideFirstCard: r(side.firstElementChild),
+        recent: r(side.querySelector(":scope > .home-recent")),
+        sideNextCard: r(side.querySelector(":scope > .home-recent + *")),
       };
     });
     const flat: Record<string, number> = {};

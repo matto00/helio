@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/auth/update-user-preferences-request.schema.json",
   "title": "UpdateShellPreferencesRequest",
-  "description": "Body of PATCH /api/users/me/preferences (HEL-1574, HEL-1572, HEL-1575): any non-empty subset of the shell keys (contextListWidth, contextListCollapsed), appearance keys (typeStyle, density, motion) and `dashboardTabs` (replaces the stored tab set as a whole: at most 20 tabs, unique non-empty ids of at most 64 characters, `activeId` null or one of the tab ids); unknown fields and out-of-range/unknown values are rejected with 400. Only the fields present are stored. `motion: null` removes the saved motion choice so the user follows the OS reduce-motion setting again. HEL-1755: `assistantModel: null` removes the saved default model.",
+  "description": "Body of PATCH /api/users/me/preferences (HEL-1574, HEL-1572, HEL-1575): any non-empty subset of the shell keys (contextListWidth, contextListCollapsed), appearance keys (typeStyle, density, motion) and `dashboardTabs` (replaces the stored tab set as a whole: at most 20 tabs, unique non-empty ids of at most 64 characters, `activeId` null or one of the tab ids); unknown fields and out-of-range/unknown values are rejected with 400. Only the fields present are stored. `motion: null` removes the saved motion choice so the user follows the OS reduce-motion setting again. HEL-1755: `assistantModel: null` removes the saved default model. `canvas` is the work-area canvas style; `canvas: null` removes the saved choice so the client default (`plain`) applies.",
   "type": "object",
   "properties": {
     "contextListWidth": {
@@ -24,6 +24,10 @@
     "motion": {
       "type": ["string", "null"],
       "enum": ["full", "subtle", "off", null]
+    },
+    "canvas": {
+      "type": ["string", "null"],
+      "enum": ["dots", "plain", "tonal", "grain", null]
     },
     "dashboardTabs": {
       "$ref": "#/$defs/DashboardTabsPref"

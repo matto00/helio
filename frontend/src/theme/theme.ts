@@ -41,19 +41,24 @@ export interface DashboardAppearancePreset {
 // stays close to the raw colors shown here in both themes. Dark presets read well
 // on the dark app theme; the light presets below give the light theme options
 // that don't wash out. Any preset works in either theme.
+//
+// Softened (saturation cut to about 55 % for the dark presets, 60 % for the light ones, hue and
+// lightness kept) by migration V156, which rewrote dashboards that stored a pair of the old values.
+// `dashboardAppearancePresets.migrationSync.test.ts` pins these to that migration's new values: a
+// further change needs a new migration, since a dashboard stores the hexes, not a preset key.
 export const DASHBOARD_APPEARANCE_PRESETS: DashboardAppearancePreset[] = [
-  { label: "Twilight", background: "#1a2035", gridBackground: "#1c2e4a" },
-  { label: "Forest", background: "#0d2115", gridBackground: "#132a1e" },
-  { label: "Plum", background: "#1e1035", gridBackground: "#261540" },
-  { label: "Ember", background: "#2a1005", gridBackground: "#331508" },
-  { label: "Storm", background: "#141824", gridBackground: "#1a2030" },
-  { label: "Teal", background: "#061e20", gridBackground: "#0a2a2e" },
-  { label: "Rose", background: "#250e15", gridBackground: "#301220" },
-  { label: "Gold", background: "#1e1804", gridBackground: "#2a2208" },
-  { label: "Paper", background: "#ece4d3", gridBackground: "#f6efe1" },
-  { label: "Mist", background: "#e0e6ef", gridBackground: "#eef2f8" },
-  { label: "Sage", background: "#e2eadd", gridBackground: "#eef3ea" },
-  { label: "Blush", background: "#f0e2e5", gridBackground: "#f9edef" },
+  { label: "Twilight", background: "#20232f", gridBackground: "#263040" },
+  { label: "Forest", background: "#121c16", gridBackground: "#18251e" },
+  { label: "Plum", background: "#20182d", gridBackground: "#281f36" },
+  { label: "Ember", background: "#22130d", gridBackground: "#291912" },
+  { label: "Storm", background: "#181a20", gridBackground: "#1f222b" },
+  { label: "Teal", background: "#0c191a", gridBackground: "#122426" },
+  { label: "Rose", background: "#201317", gridBackground: "#291920" },
+  { label: "Gold", background: "#18150a", gridBackground: "#221e10" },
+  { label: "Paper", background: "#e7e2d8", gridBackground: "#f2eee5" },
+  { label: "Mist", background: "#e3e7ec", gridBackground: "#f0f2f6" },
+  { label: "Sage", background: "#e3e7e0", gridBackground: "#eef1ec" },
+  { label: "Blush", background: "#ede5e7", gridBackground: "#f7eff1" },
 ];
 
 export function isTheme(value: string | null): value is Theme {

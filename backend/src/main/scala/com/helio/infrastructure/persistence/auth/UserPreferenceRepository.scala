@@ -24,7 +24,9 @@ final case class UserPreferencesData(
     // HEL-1575: the saved dashboard tab set; None = never set (or an invalid stored value, dropped on read).
     dashboardTabs: Option[DashboardTabsPref] = None,
     // HEL-1755: the default assistant model id; None = unset, or a stored id that is no longer selectable (dropped on read).
-    assistantModel: Option[String] = None
+    assistantModel: Option[String] = None,
+    // The work-area canvas style; None = never set (the client defaults to `plain`).
+    canvas: Option[String] = None
 )
 
 /** HEL-1572: a validated partial update. `motion` is `None` = leave, `Some(None)` = clear (follow the OS),
@@ -38,7 +40,9 @@ final case class PreferencesPatch(
     // HEL-1575: replaces the stored tab set as a whole.
     dashboardTabs: Option[DashboardTabsPref] = None,
     // HEL-1755: `None` = leave, `Some(None)` = clear (server default), `Some(Some(id))` = set (caller validated).
-    assistantModel: Option[Option[String]] = None
+    assistantModel: Option[Option[String]] = None,
+    // `None` = leave, `Some(None)` = clear (back to the client default), `Some(Some(v))` = set.
+    canvas: Option[Option[String]] = None
 )
 
 /** `catalog` (HEL-1755) decides which stored `assistantModel` values are still selectable on read; the default reads
@@ -107,7 +111,8 @@ class UserPreferenceRepository(db: JdbcBackend.Database, catalog: ClaudeModelCat
         enum("density", Densities),
         enum("motion", MotionLevels),
         tabs,
-        assistantModel
+        assistantModel,
+        enum("canvas", CanvasStyles)
       )
     }
   }
@@ -125,11 +130,13 @@ class UserPreferenceRepository(db: JdbcBackend.Database, catalog: ClaudeModelCat
       patch.density.map(v => "density" -> (JsString(v): JsValue)),
       patch.motion.flatten.map(v => "motion" -> (JsString(v): JsValue)),
       patch.dashboardTabs.map(t => "dashboardTabs" -> tabsJson(t)),
-      patch.assistantModel.flatten.map(v => "assistantModel" -> (JsString(v): JsValue))
+      patch.assistantModel.flatten.map(v => "assistantModel" -> (JsString(v): JsValue)),
+      patch.canvas.flatten.map(v => "canvas" -> (JsString(v): JsValue))
     ).flatten.toMap
     val cleared = Vector(
       Option.when(patch.motion.contains(None))("motion"),
-      Option.when(patch.assistantModel.contains(None))("assistantModel")
+      Option.when(patch.assistantModel.contains(None))("assistantModel"),
+      Option.when(patch.canvas.contains(None))("canvas")
     ).flatten
     if (fields.isEmpty && cleared.isEmpty) Future.unit else mergePrefs(userId, JsObject(fields), cleared)
   }
@@ -189,6 +196,7 @@ object UserPreferenceRepository {
   val TypeStyles: Set[String]   = Set("sans", "mono", "serif")
   val Densities: Set[String]    = Set("comfortable", "compact")
   val MotionLevels: Set[String] = Set("full", "subtle", "off")
+  val CanvasStyles: Set[String] = Set("dots", "plain", "tonal", "grain")
 
   final case class UserDashboardZoomRow(
       userId: UUID,

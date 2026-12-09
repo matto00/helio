@@ -1,3 +1,5 @@
+@import "../panelScrollFade.css";
+
 /* Collection panel body (HEL-247). Overrides the base `.panel-content`
    centering so items flow from the top and the body scrolls vertically inside
    the panel on desktop (table-panel precedent). Both layouts use design tokens
@@ -14,17 +16,10 @@
      1. A themed, always-visible thin scrollbar (`scrollbar-width`/-color`
         plus the WebKit pseudo-elements) so the region reads as "scrollable"
         even before the user touches it.
-     2. A CSS-only "scroll shadow": two gradient layers that scroll WITH the
-        content (`background-attachment: local`, sized/colored to match the
-        panel's own surface so they cover the content, not paint over it)
-        stacked on two gradient layers fixed to the viewport
-        (`background-attachment: scroll`, a faint `currentColor` wash). At
-        rest the local layer exactly hides the scroll layer at whichever
-        edge has no more content (nothing scrolled past); scrolling reveals
-        the shadow only at the edge(s) that do have more content. No JS,
-        degrades to plain scrolling if unsupported. (This can't be factored
-        into one shared class/file: the renderers that use it live outside
-        this package's file ownership for this sweep.) */
+     2. An edge fade that appears only while more content lies past that edge
+        (a scroll-driven mask; the mechanics and why it replaced painted
+        `--panel-surface` covers are in `../panelScrollFade.css`). Content
+        that fits draws no fade at all. */
 .panel-content--collection {
   align-items: stretch;
   justify-content: flex-start;
@@ -32,18 +27,16 @@
   padding: var(--space-3);
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
-  background:
-    linear-gradient(var(--panel-surface-override, var(--app-surface)) 40%, transparent),
-    linear-gradient(transparent, var(--panel-surface-override, var(--app-surface)) 60%) 0 100%,
-    linear-gradient(color-mix(in srgb, currentColor 16%, transparent), transparent),
-    linear-gradient(transparent, color-mix(in srgb, currentColor 16%, transparent)) 0 100%;
-  background-repeat: no-repeat;
-  background-size:
-    100% var(--space-6),
-    100% var(--space-6),
-    100% var(--space-2),
-    100% var(--space-2);
-  background-attachment: local, local, scroll, scroll;
+  /* Edge fade only while there is more to scroll to (`panelScrollFade.css`). */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--scroll-fade-top),
+    #000 calc(100% - var(--scroll-fade-bottom)),
+    transparent
+  );
+  animation: panel-scroll-fade linear both;
+  animation-timeline: scroll(self);
 }
 
 .panel-content--collection::-webkit-scrollbar {
@@ -95,16 +88,39 @@
   text-align: center;
 }
 
-/* Values bound in a collection are often text phrases, not short numerals, so
-   the standalone metric's `white-space: nowrap` (W4.4 — sized for a one-line
-   numeric band) would overflow the tile and overlap its neighbors. Wrap
-   instead: the collection body scrolls vertically, so extra lines are safe.
-   `overflow-wrap: anywhere` guards a single unbreakable token; the tightened
-   line-height replaces the standalone metric's `line-height: 1`, which would
-   collide wrapped lines. */
+/* Values bound in a collection are often text phrases, not short numerals, so the standalone metric's
+   `white-space: nowrap` (W4.4 -- sized for a one-line numeric band) would overflow the tile. The value row is a
+   wrapping flex line instead: the figure (glyph + number) is one nowrap item that is never split, and the unit is
+   its own item that wraps by WHOLE words under it (`overflow-wrap: break-word`, never `anywhere`: that broke "-19"
+   and "Candidates" character by character). The collection body scrolls vertically, so extra lines are safe. The
+   tightened line-height replaces the standalone metric's `line-height: 1`, which would collide wrapped lines. */
 .panel-content__collection-item .panel-content__metric-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: var(--space-1);
   font-size: var(--text-2xl);
   white-space: normal;
-  overflow-wrap: anywhere;
   line-height: 1.15;
+  max-width: 100%;
+}
+
+.panel-content__collection-item .panel-content__metric-figure {
+  white-space: nowrap;
+}
+
+.panel-content__collection-item .panel-content__metric-unit {
+  /* Its own line under the figure in every tile, so tiles of one panel line up whatever the unit's length. */
+  flex-basis: 100%;
+  text-align: center;
+  margin-left: 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.panel-content__collection-item .panel-content__metric-label {
+  max-width: 100%;
+  overflow-wrap: break-word;
 }

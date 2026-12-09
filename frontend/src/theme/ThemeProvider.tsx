@@ -11,7 +11,13 @@ import {
 
 import type { AppearancePreferencesPatch } from "../features/auth/types/user";
 import { applyAccentTokens } from "./appearance";
-import { DEFAULT_DENSITY, type Density, type Motion, type TypeStyle } from "./appearancePrefs";
+import {
+  DEFAULT_DENSITY,
+  type CanvasStyle,
+  type Density,
+  type Motion,
+  type TypeStyle,
+} from "./appearancePrefs";
 import { useAppearanceState, type PreferredAppearance } from "./useAppearanceState";
 import { useOsReducedMotion } from "./useOsReducedMotion";
 import {
@@ -39,6 +45,9 @@ interface ThemeContextValue {
   setMotion: (value: Motion | null) => void;
   /** The motion level in effect: the saved choice, else Off under OS reduce-motion, else Full. */
   effectiveMotion: Motion;
+  /** The work-area canvas style (default Plain), applied as `data-canvas` on the root. */
+  canvas: CanvasStyle;
+  setCanvas: (value: CanvasStyle) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -144,6 +153,8 @@ export function ThemeProvider({
       motion: appearance.motion,
       setMotion: appearance.setMotion,
       effectiveMotion,
+      canvas: appearance.canvas,
+      setCanvas: appearance.setCanvas,
     }),
     // `setAccentColor` is recreated each render (closes over the latest
     // `onAccentChange` prop, matching its pre-F-106 effect-dependency

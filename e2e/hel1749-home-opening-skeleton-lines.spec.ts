@@ -210,8 +210,8 @@ for (const theme of ["light", "dark"] as const) {
         const p = await probe(page);
         expect(p.frags.length, "bar fragments").toBe(lineCount(p));
         for (const f of p.frags) expect(f.w).toBeGreaterThan(0);
-        if (width === 431 || width === 604) expect(p.frags.length).toBe(2);
-        if (width === 605 || width === 1280) expect(p.frags.length).toBe(1);
+        // The default sentence ("All quiet: nothing failed or needs you.") is one line in Sans from 431px up.
+        if (width >= 431) expect(p.frags.length).toBe(1);
 
         const style = await page.evaluate((barSel) => {
           const bar = document.querySelector(barSel) as HTMLElement;
@@ -284,6 +284,11 @@ for (const theme of ["light", "dark"] as const) {
       }) => {
         if (mode === "os") await page.emulateMedia({ reducedMotion: "reduce" });
         await openPlaceholder(page, request, theme, 500, `rm${mode}${theme}`);
+        // The shorter default sentence no longer wraps in Sans at 500px, so Mono (a wider face) supplies the two lines
+        // this test is about.
+        await page.evaluate(() => {
+          document.documentElement.dataset.typeStyle = "mono";
+        });
         if (mode === "off") {
           await page.evaluate(() => {
             document.documentElement.dataset.motion = "off";
@@ -313,7 +318,8 @@ for (const theme of ["light", "dark"] as const) {
         expect(style.image).toBe("none");
         expect(style.color).toBe(style.soft);
         const { p } = await expectBarLook(page, 500);
-        expect(p.frags.length).toBe(2);
+        expect(p.frags.length, "one bar per line, and the sentence wraps").toBe(lineCount(p));
+        expect(p.frags.length).toBeGreaterThanOrEqual(2);
         if (mode === "os") {
           writeFileSync(
             evidencePath("HEL-1749", `lines-${theme}-500-reduced.png`),

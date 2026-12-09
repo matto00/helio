@@ -78,9 +78,7 @@ describe("PanelInspectView — tasks.md 4.1 (header text)", () => {
     });
 
     expect(await screen.findByText("Showing rows for quarter: (blank)")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Filter dashboard by quarter = (blank)" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Filter by quarter = (blank)" })).toBeInTheDocument();
   });
 
   it("renders an empty state, not a header, when nothing is selected", () => {
@@ -142,7 +140,7 @@ describe("PanelInspectView — tasks.md 4.4 (clear/return control)", () => {
       );
     });
 
-    const clearButton = await screen.findByRole("button", { name: "Clear selection" });
+    const clearButton = await screen.findByRole("button", { name: "Clear" });
     clearButton.click();
 
     expect(onClear).toHaveBeenCalledTimes(1);
@@ -183,7 +181,7 @@ describe("PanelInspectView — tasks.md 4.4 (clear/return control)", () => {
 describe("PanelInspectView — HEL-588 (Filter dashboard action)", () => {
   it("renders no filter action in the empty state (nothing selected)", () => {
     renderInspectView();
-    expect(screen.queryByRole("button", { name: /Filter dashboard by/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Filter by/ })).not.toBeInTheDocument();
   });
 
   it("dispatches setCrossFilter with the current selection and closes Inspect (not onClear)", async () => {
@@ -197,7 +195,7 @@ describe("PanelInspectView — HEL-588 (Filter dashboard action)", () => {
     });
 
     const filterButton = await screen.findByRole("button", {
-      name: "Filter dashboard by quarter = Q1",
+      name: "Filter by quarter = Q1",
     });
     filterButton.click();
 
@@ -218,14 +216,14 @@ describe("PanelInspectView — HEL-588 (Filter dashboard action)", () => {
         selectDataPoint({ panelId: "panel-1", dimension: "quarter", value: "Q1", series: "West" }),
       );
     });
-    (await screen.findByRole("button", { name: "Filter dashboard by quarter = Q1" })).click();
+    (await screen.findByRole("button", { name: "Filter by quarter = Q1" })).click();
 
     act(() => {
       store.dispatch(
         selectDataPoint({ panelId: "panel-1", dimension: "quarter", value: "Q2", series: "East" }),
       );
     });
-    (await screen.findByRole("button", { name: "Filter dashboard by quarter = Q2" })).click();
+    (await screen.findByRole("button", { name: "Filter by quarter = Q2" })).click();
 
     expect(store.getState().panels.crossFilter).toMatchObject({ value: "Q2" });
   });
@@ -244,7 +242,7 @@ describe("PanelInspectView — HEL-588 (Filter dashboard action)", () => {
     });
 
     const filterButton = await screen.findByRole("button", {
-      name: "Filter dashboard by quarter = Q1",
+      name: "Filter by quarter = Q1",
     });
     expect(filterButton.tagName).toBe("BUTTON");
     expect(filterButton).not.toHaveAttribute("disabled");

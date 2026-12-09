@@ -162,7 +162,12 @@ export function focusAfterRowDeleted(neighbourLabel: string | null, pageSelector
       neighbour.focus();
       return;
     }
-    const heading = document.querySelector<HTMLElement>(`${pageSelector} h1`);
+    // The list pages carry no visible h1 of their own: the shell's visually-hidden route heading is the landmark,
+    // and the page container itself the last resort.
+    const heading =
+      document.querySelector<HTMLElement>(`${pageSelector} h1`) ??
+      document.querySelector<HTMLElement>("#app-main-content h1") ??
+      document.querySelector<HTMLElement>(pageSelector);
     if (heading !== null) {
       heading.tabIndex = -1;
       heading.focus();

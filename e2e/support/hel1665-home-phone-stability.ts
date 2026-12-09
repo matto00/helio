@@ -15,12 +15,13 @@ import {
 // Shared by the parts of the HEL-1665 spec (split by HEL-1778); moved verbatim from the original spec file.
 export const TOLERANCE = 0.5;
 export const VIEWPORTS = [
-  { width: 375, height: 667, sentenceLines: 2 },
-  { width: 375, height: 812, sentenceLines: 2 },
-  { width: 430, height: 932, sentenceLines: 2 },
-  // Inside the 431-604px band, still the phone shell, where the default sentence is two lines (HEL-1665 cycle 2).
-  { width: 480, height: 900, sentenceLines: 2 },
-  { width: 540, height: 900, sentenceLines: 2 },
+  { width: 375, height: 667, sentenceLines: 1 },
+  { width: 375, height: 812, sentenceLines: 1 },
+  { width: 430, height: 932, sentenceLines: 1 },
+  // Inside the 431-604px band, still the phone shell. The default sentence ("All quiet: nothing failed or needs you.") is
+  // one line here now; it was two lines until HEL-2030 shortened it (HEL-1665 cycle 2 measured the two-line band).
+  { width: 480, height: 900, sentenceLines: 1 },
+  { width: 540, height: 900, sentenceLines: 1 },
   // HEL-1737: 605-613 is the band where the fallback-rendered default sentence is wider than the content box while the
   // web font's still fits, so the loading placeholder wrapped to two lines before the font arrived (30px).
   { width: 605, height: 900, sentenceLines: 1 },

@@ -3,7 +3,7 @@ import type { DashboardTabsWire } from "../../dashboards/tabs/tabTypes";
 // Auth domain types — extracted from `types/models.ts` as part of CS4 cycle 1
 // to colocate types with their feature folder.
 
-import type { Density, Motion, TypeStyle } from "../../../theme/appearancePrefs";
+import type { CanvasStyle, Density, Motion, TypeStyle } from "../../../theme/appearancePrefs";
 
 export interface UserPreferences {
   accentColor: string | null;
@@ -18,6 +18,8 @@ export interface UserPreferences {
   density?: Density;
   /** HEL-1572: absent = follow the OS reduce-motion setting. */
   motion?: Motion;
+  /** The work-area canvas style. Absent until the user first sets it (the client then uses Plain). */
+  canvas?: CanvasStyle;
   /** HEL-1575: the saved open-tab set. Absent until the user first opens a tab; the server omits unset
    *  `lastViewedAt`/`ownWriteAt`/`activeId`, so every one of those may be missing (normalise on read). */
   dashboardTabs?: DashboardTabsWire;
@@ -36,6 +38,7 @@ export interface AppearancePreferencesPatch {
   typeStyle?: TypeStyle;
   density?: Density;
   motion?: Motion | null;
+  canvas?: CanvasStyle;
 }
 
 /** HEL-1755: `assistantModel` of the same endpoint; `null` removes the saved default (the server default applies). */

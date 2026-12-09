@@ -223,7 +223,8 @@ test.describe("HEL-1574 shell rail and context list", () => {
     const list = page.getByRole("complementary", { name: "Data Pipelines list" });
     await expect(list.getByRole("region", { name: "Recent" })).toBeVisible();
     await expect(list.getByRole("region", { name: "Scheduled" })).toBeVisible();
-    await expect(list.getByRole("link", { name: "View all pipelines" })).toBeVisible();
+    // "View all" is for detail pages only: on the list page itself it would point at the page you are on.
+    await expect(list.getByRole("link", { name: "View all pipelines" })).toHaveCount(0);
   });
 
   test("the folder holding the open dashboard can be collapsed, and the saved state survives a reload", async ({

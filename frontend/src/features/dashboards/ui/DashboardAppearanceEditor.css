@@ -8,10 +8,33 @@
   overflow-y: auto;
 }
 
-.dashboard-appearance-editor__header {
+.dashboard-appearance-editor__body {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.dashboard-appearance-editor__header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--app-border-subtle);
+}
+
+.dashboard-appearance-editor__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.dashboard-appearance-editor__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dashboard-appearance-editor__fields {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
 }
 
@@ -22,20 +45,7 @@
 
 .dashboard-appearance-editor__label {
   display: block;
-  margin-bottom: var(--space-1);
   color: var(--app-text-muted);
-}
-
-.dashboard-appearance-editor__swatch {
-  width: var(--control-sm);
-  height: var(--control-sm);
-  border: 1px solid var(--app-border-strong);
-  border-radius: var(--app-radius-pill);
-}
-
-.dashboard-appearance-editor__swatches {
-  display: inline-flex;
-  gap: var(--space-2);
 }
 
 .dashboard-appearance-editor__field {
@@ -51,7 +61,7 @@
      (DESIGN.md §3): sized for visual color-swatch clarity, not a button/input
      of the usual kind. */
   width: 52px;
-  height: 36px;
+  height: var(--control-md);
   border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-md);
   background: transparent;
@@ -85,16 +95,14 @@
 .dashboard-appearance-editor__presets {
   display: flex;
   flex-wrap: wrap;
-  /* HEL-830: 6px -> 4px, dense preset-chip cluster reads loose at 8px */
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
 .appearance-preset {
   display: flex;
   align-items: center;
-  /* HEL-830: 6px -> 4px, dense preset-chip cluster reads loose at 8px */
-  gap: var(--space-1);
-  padding: 4px var(--space-2) 4px 4px;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
   border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-md);
   background: transparent;

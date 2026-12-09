@@ -235,7 +235,7 @@ test.describe("HEL-588 cross-filter panels (real backend, real browser)", () => 
     await expect(inspectDialog.getByText(/^Showing rows for region: /)).toBeVisible();
 
     const filterButton = inspectDialog.getByRole("button", {
-      name: /^Filter dashboard by region = /,
+      name: /^Filter by region = /,
     });
     await expect(filterButton).toBeVisible();
     // Whichever region the pixel-scan click happened to land a slice on —
@@ -299,7 +299,7 @@ test.describe("HEL-588 cross-filter panels (real backend, real browser)", () => 
     await clickPieChart(chartCard, page);
     const inspectDialog = page.getByRole("dialog", { name: `Inspect ${chartPanelTitle}` });
     await expect(inspectDialog).toBeVisible();
-    await inspectDialog.getByRole("button", { name: /^Filter dashboard by region = / }).click();
+    await inspectDialog.getByRole("button", { name: /^Filter by region = / }).click();
 
     const indicator = page.getByRole("status").filter({ hasText: "Filtered by region" });
     await expect(indicator).toBeVisible();

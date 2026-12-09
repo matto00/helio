@@ -162,7 +162,7 @@ test.describe("HEL-588 cross-filter panels (real backend, real browser)", () => 
     const inspectDialog = page.getByRole("dialog", { name: `Inspect ${chartPanelTitle}` });
     await expect(inspectDialog).toBeVisible();
     const filterButton = inspectDialog.getByRole("button", {
-      name: /^Filter dashboard by region = /,
+      name: /^Filter by region = /,
     });
     const filterButtonText = (await filterButton.textContent()) ?? "";
     // Only "East" is reliably reachable by a pixel-scan click here (150

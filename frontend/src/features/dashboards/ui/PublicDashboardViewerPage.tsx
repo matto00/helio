@@ -31,6 +31,9 @@ import { PublicPanelBody, PublicPanelTitleRow } from "./PublicPanelBody";
 import { PublicRemovedPanel } from "./PublicRemovedPanel";
 import { resolveDashboardLayout } from "../state/dashboardLayout";
 import { PublicPanelGrid } from "./PublicPanelGrid";
+import { PublicStoryListItem } from "./PublicStoryCard";
+import { computeStoryGroups, storyStackEntries } from "../../panels/ui/grid/story/storyGroups";
+import { isStoryPanelsEnabled } from "../../panels/ui/grid/story/storyPrefs";
 
 import "./PublicDashboardViewerPage.css";
 import { Link2 } from "lucide-react";
@@ -113,10 +116,19 @@ function PublicDashboardContent({
   const showGrid = width >= panelGridConfig.breakpoints.sm;
   // The phone stack reads in the stored xs arrangement (y, then x), exactly as the signed-in `MobilePanelStack` orders it,
   // not in the API's newest-first order.
-  const stackPanels = useMemo(
-    () => orderPanelsForMobileStack(panels, resolveDashboardLayout(panels, layout).xs),
-    [panels, layout],
-  );
+  // POC (story panels): with the flag on, each story (adjacent same-title panels in that same xs layout) is one entry.
+  const storiesEnabled = isStoryPanelsEnabled();
+  const stackEntries = useMemo(() => {
+    const xs = resolveDashboardLayout(panels, layout).xs;
+    const ordered = orderPanelsForMobileStack(panels, xs);
+    const groups = storiesEnabled
+      ? computeStoryGroups(
+          ordered.filter((panel) => !isOutputRemoved(panel)),
+          xs,
+        )
+      : [];
+    return storyStackEntries(ordered, groups);
+  }, [panels, layout, storiesEnabled]);
   return (
     <div
       ref={containerRef}
@@ -138,23 +150,37 @@ function PublicDashboardContent({
         />
       ) : (
         <ul className="public-dashboard-viewer__panel-list" aria-label="Dashboard panels">
-          {stackPanels.map((panel) => (
-            <li key={panel.id} className="public-dashboard-viewer__panel-row">
-              {isOutputRemoved(panel) ? (
-                <PublicRemovedPanel panel={panel} headingLevel="span" />
-              ) : (
-                <>
-                  <PublicPanelTitleRow
-                    panel={panel}
-                    dashboardId={dashboardId}
-                    token={token}
-                    headingLevel="span"
-                  />
-                  <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
-                </>
-              )}
-            </li>
-          ))}
+          {stackEntries.map((entry) => {
+            if (entry.kind === "story") {
+              return (
+                <PublicStoryListItem
+                  key={entry.key}
+                  group={entry.group}
+                  members={entry.members}
+                  dashboardId={dashboardId}
+                  token={token}
+                />
+              );
+            }
+            const { panel } = entry;
+            return (
+              <li key={panel.id} className="public-dashboard-viewer__panel-row">
+                {isOutputRemoved(panel) ? (
+                  <PublicRemovedPanel panel={panel} headingLevel="span" />
+                ) : (
+                  <>
+                    <PublicPanelTitleRow
+                      panel={panel}
+                      dashboardId={dashboardId}
+                      token={token}
+                      headingLevel="span"
+                    />
+                    <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

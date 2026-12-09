@@ -112,7 +112,14 @@ describe("useIndicatorSlide", () => {
     "never leaves the snap state outside Full (%s), so it cannot slide at Full speed",
     (motion) => {
       const wrap = (active: string) => (
-        <ThemeProvider preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion }}>
+        <ThemeProvider
+          preferredAppearance={{
+            typeStyle: "sans",
+            density: "comfortable",
+            motion,
+            canvas: "plain",
+          }}
+        >
           <Rail active={active} />
         </ThemeProvider>
       );

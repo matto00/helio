@@ -16,7 +16,9 @@ function Shown({ value }: { value: number | null }) {
 
 function renderValue(value: number | null, motion: Motion = "full") {
   const wrap = (v: number | null) => (
-    <ThemeProvider preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion }}>
+    <ThemeProvider
+      preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion, canvas: "plain" }}
+    >
       <Shown value={v} />
     </ThemeProvider>
   );

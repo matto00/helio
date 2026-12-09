@@ -14,3 +14,22 @@
   border-radius: var(--app-radius-sm);
   font-size: var(--text-xs);
 }
+
+/* The filter action may be long ("Filter by region = North America"): it takes the room the footer
+   has, never wraps, and truncates its label with an ellipsis instead of growing past the fixed control height. */
+.ui-modal-btn.panel-inspect-view__filter-btn {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.panel-inspect-view__filter-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Owner ruling 2026-12-08: the Inspect footer actions use regular weight, not the modal buttons' medium. */
+.ui-modal-btn.panel-inspect-view__footer-btn {
+  font-weight: var(--weight-regular);
+}

@@ -1,6 +1,7 @@
 import { makeTextPanel } from "../../../test/panelFixtures";
 import type { DashboardLayout, DashboardLayoutItem } from "../types/dashboard";
 import { findOverlaps } from "./breakpointLayout";
+import { compactLayout } from "./breakpointLayout";
 import { tidyLayout } from "./tidyLayout";
 
 const item = (
@@ -135,5 +136,25 @@ describe("tidyLayout (HEL-1576 D8)", () => {
     const snapshot = JSON.stringify(layout);
     tidyLayout(layout, panels("a", "b"));
     expect(JSON.stringify(layout)).toBe(snapshot);
+  });
+});
+
+describe("tidyLayout with the story flag unset (standing constraint C1)", () => {
+  it("compacts same-title adjacent panels exactly as main does (plain compactLayout, no story block)", () => {
+    const layout: DashboardLayout = {
+      ...empty,
+      lg: [
+        item("a", 0, 0, 6, 3),
+        item("b", 6, 0, 6, 5),
+        item("c", 0, 3, 6, 2),
+        item("d", 0, 12, 12, 3),
+      ],
+    };
+    const titled = ["a", "b", "c", "d"].map((id) =>
+      makeTextPanel({ id, title: id === "d" ? "Other" : "Same title" }),
+    );
+    window.localStorage.removeItem("helio.storyPanels");
+    const tidied = tidyLayout(layout, titled);
+    expect(tidied.lg).toEqual(compactLayout(layout.lg, 12));
   });
 });

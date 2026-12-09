@@ -35,9 +35,7 @@ test.describe("HEL-1578 Home page (real backend)", () => {
     await registerAndLogin(page, request, { ...AUTH, label: "new" });
     await expect(page).toHaveURL(/\/home$/);
     const home = page.getByRole("region", { name: "Home" });
-    await expect(
-      home.getByText("All quiet: nothing has changed, failed or been missed."),
-    ).toBeVisible();
+    await expect(home.getByText("All quiet: nothing failed or needs you.")).toBeVisible();
     await expect(home.getByRole("button", { name: "Set up step by step" })).toBeVisible();
     await expect(home.getByText("No pipeline runs yet")).toBeVisible();
     await expect(home.getByText("Nothing needs attention.")).toBeVisible();
@@ -103,7 +101,7 @@ test.describe("HEL-1578 Home page (real backend)", () => {
     const attention = home.getByRole("region", { name: "Needs attention" });
     await expect(attention.getByText(/source returned 0 rows/)).toBeVisible();
     await expect(home.getByText("One run failed, everything else is quiet.")).toBeVisible();
-    await expect(home.getByRole("link", { name: /HEL-1578 Dashboard/ })).toBeVisible();
+    await expect(home.locator("a.home-card", { hasText: "HEL-1578 Dashboard" })).toBeVisible();
     await fontsReady(page);
 
     const timeline = home.getByRole("group", { name: "Pipeline runs, last 24 hours" });
@@ -136,8 +134,12 @@ test.describe("HEL-1578 Home page (real backend)", () => {
     });
     await attention.getByRole("button", { name: "Retry" }).click();
     await expect.poll(() => runPosts.length).toBe(1);
-    // The run may take a while: the button stays disabled and readable, then the summary refreshes once.
-    await expect(attention.getByRole("button", { name: /Retry|Running…/ })).toBeVisible();
+    // A static-source run finishes in about 100 ms (measured on main and on this branch: "Running…" shows for ~110 ms,
+    // "Retry" for another ~100 ms), so asserting the transient button raced the refetch and passed on main by timing
+    // luck. The outcome is what matters: the summary refreshes and the failure reads as resolved by the later run,
+    // with no Retry left.
+    await expect(attention.getByText(/Resolved by a later run/)).toBeVisible();
+    await expect(attention.getByRole("button", { name: /Retry|Running…/ })).toHaveCount(0);
     await expect.poll(() => summaryRequests.length, { timeout: 60_000 }).toBeGreaterThanOrEqual(2);
     expect(runPosts).toHaveLength(1);
   });

@@ -1,0 +1,381 @@
+/* POC: the composite "story" panel (`StoryPanelCard.tsx`). Builds on `.panel-grid-card` (flat card, container
+   `panel-card`, padding, footer). The composite NEVER scrolls: `.story-card__content` takes its natural height, which
+   depends only on the card's width (no %-of-height, no `cqh`), so measuring it cannot feed back into itself; the grid
+   item is grown to fit it. Members with unbounded content scroll inside their own capped slot.
+   Base rules are the `stack` arrangement; `media-left`/`media-right` apply only when the composite is wide enough
+   (narrower falls back to stack); `overlay` puts the title and caption on the image. */
+
+.story-card {
+  cursor: default;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.story-card__content {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.story-card__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.story-card__media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.story-card__figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.story-card .image-panel-frame {
+  height: auto;
+  flex: 1 1 auto;
+}
+
+/* Stack: the image runs full width at 16:9, capped so a very wide composite does not become all picture. */
+.story-card__figure .image-panel {
+  flex: none;
+  aspect-ratio: 16 / 9;
+  max-height: 420px;
+  border-radius: var(--app-radius-md);
+}
+
+/* Everything below the media, top to bottom: the metric strip, then members (a chart + table pair on one row). Charts,
+   tables and metrics use the full story width; only text members get the reading measure. */
+.story-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.story-card__member {
+  min-width: 0;
+}
+
+.story-card__member .panel-content {
+  padding-inline: 0;
+}
+
+/* Text: capped at a readable measure, left-aligned with the title; unbounded text scrolls inside its own slot. */
+.story-card__member[data-role="text"] {
+  max-width: 72ch;
+}
+
+.story-card__member .markdown-panel,
+.story-card__member .panel-content--text {
+  height: auto;
+  max-height: 32rem;
+  padding: 0;
+}
+
+/* Metrics: a headline strip of equal columns that wraps on narrow widths; each sizes to its content and sits
+   left-aligned under the title instead of centred in a tall block. */
+.story-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4);
+}
+
+.story-card__metric-label {
+  margin: 0 0 var(--space-1);
+  color: var(--app-text-muted);
+}
+
+.story-card__member[data-role="metric"] .panel-content--metric {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+/* Charts: a fixed drawing height in the story, not their standalone panel height. */
+.story-card__member[data-role="chart"],
+.story-card__member[data-role="other"] {
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+}
+
+/* Tables: natural height up to a cap, then they scroll inside their slot (the story itself never scrolls). */
+.story-card__member[data-role="table"] {
+  display: flex;
+  flex-direction: column;
+  max-height: 360px;
+}
+
+.story-card__member[data-role="table"] > .crossfade,
+.story-card__member[data-role="table"] .crossfade__layer,
+.story-card__member[data-role="table"] .panel-content--table {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* Chart + table: stacked chart-above-table, side by side (chart 60%) once the story is wide enough. */
+.story-card__pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@container panel-card (min-width: 720px) {
+  .story-card__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .story-card__pair > .story-card__member[data-role="table"] {
+    max-height: 320px;
+  }
+}
+
+/* Media left/right: two equal columns. The row is as tall as the taller side; the image fills its column (cover). */
+@container panel-card (min-width: 560px) {
+  .story-card[data-has-media][data-arrangement="media-left"] .story-card__layout,
+  .story-card[data-has-media][data-arrangement="media-right"] .story-card__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--space-5);
+  }
+
+  .story-card[data-has-media][data-arrangement="media-right"] .story-card__media {
+    order: 2;
+  }
+
+  .story-card[data-has-media][data-arrangement="media-left"] .story-card__figure,
+  .story-card[data-has-media][data-arrangement="media-right"] .story-card__figure {
+    flex: 1 1 auto;
+  }
+
+  .story-card[data-has-media][data-arrangement="media-left"] .story-card__figure .image-panel,
+  .story-card[data-has-media][data-arrangement="media-right"] .story-card__figure .image-panel {
+    flex: 1 1 auto;
+    aspect-ratio: 16 / 10;
+    max-height: none;
+  }
+}
+
+/* Overlay: the title and caption sit on a scrim over the image's bottom edge, and the text follows below the image
+   (the composite grows to show it). The header keeps only the arrangement menu, floated over the image's top-right
+   corner. The scrim is a fixed dark gradient with white text in both themes: it sits on a photo. */
+.story-card[data-has-media][data-arrangement="overlay"] .story-card__top {
+  position: absolute;
+  top: calc(clamp(var(--space-3), 2vw, var(--space-5)) + var(--space-2));
+  right: calc(clamp(var(--space-3), 2vw, var(--space-5)) + var(--space-2));
+  z-index: 1;
+}
+
+.story-card[data-has-media][data-arrangement="overlay"] .story-card__top .actions-menu__trigger {
+  background: rgb(10 9 8 / 0.55);
+  color: #fff;
+}
+
+.story-card[data-has-media][data-arrangement="overlay"] .story-card__figure .image-panel {
+  max-height: 520px;
+}
+
+.story-card__scrim {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-8) var(--space-5) var(--space-4);
+  border-radius: 0 0 var(--app-radius-md) var(--app-radius-md);
+  background: linear-gradient(to top, rgb(10 9 8 / 0.82), rgb(10 9 8 / 0.45) 55%, transparent);
+  color: #fff;
+}
+
+.story-card__overlay-title {
+  margin: 0;
+  font-size: clamp(var(--text-lg), 2vw, var(--text-2xl));
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.story-card__overlay-caption {
+  margin: 0;
+  max-width: 72ch;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.86);
+}
+
+/* The story header: the title one step larger and weightier than a single panel's (`.panel-grid-card__title`:
+   clamp(sm, 1.1vw, lg), semibold), with a hairline under it across the story's width, so the composite reads as one
+   titled section on the flat canvas. No hairline when the title sits on the image (`overlay`). The hairline is inside
+   `.story-card__content`, so the height measurement covers it. */
+.story-card__top .panel-grid-card__title {
+  font-size: clamp(var(--text-base), 1.3vw, var(--text-xl));
+  font-weight: var(--weight-bold);
+}
+
+.story-card:not([data-title-on-media]) .story-card__top {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--app-border-subtle);
+}
+
+/* The story's fullscreen view (`StoryFullscreen`): the same layout rules, at full size, inside the single-panel
+   fullscreen dialog (`.panel-fullscreen-overlay`, which has a definite height). Here the story scrolls (the grid's
+   no-scroll rule is about the grid card), charts and tables are taller, and text is no longer capped in height. It is
+   its own `panel-card` container, so the width rules above (pair side by side, media left/right) apply to the
+   dialog's width. */
+.story-card--full {
+  container: panel-card / inline-size;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-right: var(--space-2);
+}
+
+.story-card--full .story-card__figure .image-panel {
+  max-height: min(56vh, 640px);
+}
+
+.story-card--full[data-has-media][data-arrangement="overlay"] .story-card__figure .image-panel {
+  max-height: min(64vh, 720px);
+}
+
+.story-card--full .story-card__member[data-role="chart"],
+.story-card--full .story-card__member[data-role="other"] {
+  height: min(56vh, 560px);
+}
+
+.story-card--full .story-card__member[data-role="table"],
+.story-card--full .story-card__pair > .story-card__member[data-role="table"] {
+  max-height: min(56vh, 560px);
+}
+
+.story-card--full .story-card__member .markdown-panel,
+.story-card--full .story-card__member .panel-content--text {
+  max-height: none;
+}
+
+/* A member's slot: its actions bar, then its content filling the rest of the member's height. */
+.story-full__slot {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.story-full__slot > .panel-content,
+.story-full__slot > .crossfade {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.story-full__member-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+/* A story as one card in a single-column stack (`StoryStackCard`: the phone stack and the public share list). The card
+   is content-sized like the stack's other intrinsic cards (inline-size containment, never `size`, so it does not collapse
+   against the auto-height stack), and its members take the heights a phone card gives the same content today
+   (`MobilePanelStack.css`): an Output's content is capped at 60dvh and scrolls inside its own area, a chart draws at the
+   stack's 100px canvas height, text is fully intrinsic. The story itself never scrolls. Two-column arrangements never
+   apply here (`stackArrangement`), and a column this narrow is under the pair's side-by-side width anyway. */
+.story-card.story-card--stack {
+  container: panel-card / inline-size;
+  height: auto;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.story-card--stack .story-card__member[data-role="chart"],
+.story-card--stack .story-card__member[data-role="other"] {
+  height: auto;
+}
+
+.story-card--stack .story-card__member[data-role="table"] {
+  max-height: none;
+}
+
+.story-card--stack .story-card__member[data-panel-type="output"] .panel-content {
+  max-height: 60dvh;
+  overflow-y: auto;
+}
+
+.story-card--stack .story-card__member[data-panel-type="output"] .chart-panel__canvas {
+  height: 100px;
+}
+
+.story-card--stack .story-card__member .markdown-panel,
+.story-card--stack .story-card__member .panel-content--text {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+/* A metric strip of two per row at phone width (the desktop 12rem minimum would give one). */
+.story-card--stack .story-card__metrics {
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+}
+
+/* A member's own row: its metric label (if any) and its trailing controls (the phone stack's provenance trigger). */
+.story-card__member-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.story-card__member-head .story-card__metric-label {
+  margin: 0;
+}
+
+/* Overlay in a stack: there is no header to float, so the scrim title is the only title. */
+.story-card--stack[data-has-media][data-arrangement="overlay"] .story-card__figure .image-panel {
+  max-height: none;
+}
+
+/* The share view keeps each member's body mounted in a host element it moves between slots (`PublicStoryCard`): the
+   slot and host pass the member's flex column straight through, so a member's content sizes exactly as when it is the
+   member's direct child. */
+.story-card__member-slot,
+.story-card__member-host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.story-card__member[data-role="table"] .story-card__member-host > .crossfade {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* Layout edit mode: the story is one block at its members' stored box in WHOLE rows, which can be shorter than the
+   content (the view later sizes it to the content exactly). The block keeps the edit surface and hairline every edit-mode
+   card gets (`.panel-grid--editing .panel-grid-card`), and its content scrolls inside it rather than spilling. */
+.story-card[data-editing] .story-card__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.story-card__edit-hint {
+  color: var(--app-text-muted);
+}

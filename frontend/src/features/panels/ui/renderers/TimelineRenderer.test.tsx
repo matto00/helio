@@ -102,3 +102,44 @@ describe("TimelineRenderer — degradation at the data edges", () => {
     expect(screen.getByText(longEvent)).toBeInTheDocument();
   });
 });
+
+describe("TimelineRenderer -- human dates (chess calendar)", () => {
+  const utcDay = (iso: string) =>
+    new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" }).format(
+      new Date(iso),
+    );
+
+  it("shows an ISO midnight timestamp as a medium date, never the raw string", () => {
+    const { container } = render(
+      <TimelineRenderer
+        fieldMapping={FIELD_MAPPING}
+        sort="asc"
+        rawRows={[["2026-12-05T00:00:00Z", "London Rapidplay"]]}
+        headers={HEADERS}
+      />,
+    );
+    const time = container.querySelector(".panel-content__timeline-time");
+    expect(time).toHaveTextContent(utcDay("2026-12-05T00:00:00Z"));
+    expect(time?.textContent).not.toMatch(/T00:00:00Z/);
+  });
+
+  it("keeps the raw value as the machine-readable datetime and leaves non-date times untouched", () => {
+    const { container } = render(
+      <TimelineRenderer
+        fieldMapping={FIELD_MAPPING}
+        sort="asc"
+        rawRows={[
+          ["2026-12-05T00:00:00Z", "dated"],
+          ["06:40", "clock"],
+        ]}
+        headers={HEADERS}
+      />,
+    );
+    const times = container.querySelectorAll(".panel-content__timeline-time");
+    const dated = Array.from(times).find((t) => t.getAttribute("datetime"));
+    expect(dated?.getAttribute("datetime")).toBe("2026-12-05T00:00:00Z");
+    const clock = Array.from(times).find((t) => t.textContent === "06:40");
+    expect(clock).toBeDefined();
+    expect(clock?.getAttribute("datetime")).toBeNull();
+  });
+});

@@ -7,6 +7,14 @@ import { HomePage } from "./HomePage";
 jest.mock("../services/homeService");
 import { fetchHomeSummary } from "../services/homeService";
 
+// The page also reads each shelf dashboard's panels (card icons, key numbers) and `GET /api/dashboard-changes` (the
+// recently changed feed). An account with no panels and no change signals is the baseline these tests assume.
+jest.mock("../../panels/services/panelService");
+import { fetchPanels } from "../../panels/services/panelService";
+
+jest.mock("../../dashboards/tabs/dashboardChangesService");
+import { fetchDashboardChanges } from "../../dashboards/tabs/dashboardChangesService";
+
 jest.mock("../hooks/useCoarsePointer");
 import { useCoarsePointer } from "../hooks/useCoarsePointer";
 
@@ -65,6 +73,14 @@ const dashboards = [
   dashboard("d2", "News", "2026-10-12T00:00:00Z"),
 ];
 
+beforeEach(() => {
+  (fetchPanels as jest.MockedFunction<typeof fetchPanels>).mockResolvedValue([]);
+  (fetchDashboardChanges as jest.MockedFunction<typeof fetchDashboardChanges>).mockResolvedValue({
+    serverNow: "2026-10-13T09:12:00Z",
+    items: [],
+  });
+});
+
 describe("HomePage", () => {
   beforeEach(() => {
     fetchMock.mockReset();
@@ -95,7 +111,12 @@ describe("HomePage", () => {
     expect(screen.getByRole("region", { name: "Home" })).toBeInTheDocument();
     expect(await screen.findByText(/One run failed/)).toBeInTheDocument();
     expect(screen.getByText(/everything else is quiet/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Markets/ })).toHaveAttribute("href", "/dashboards/d1");
+    // The shelf card, not the recently changed feed: both now link a dashboard by name.
+    expect(
+      within(screen.getByRole("region", { name: "Dashboards" })).getByRole("link", {
+        name: /Markets/,
+      }),
+    ).toHaveAttribute("href", "/dashboards/d1");
     expect(screen.getByRole("link", { name: /All 2/ })).toHaveAttribute("href", "/dashboards");
     expect(screen.getByRole("region", { name: "Needs attention" })).toHaveTextContent(
       "source returned 0 rows",
@@ -138,11 +159,11 @@ describe("HomePage", () => {
     const ghost = status.querySelector(".home-opening__ghost");
     expect(ghost).toHaveAttribute("aria-hidden", "true");
     const bar = ghost?.querySelector(".ui-skeleton.home-opening__ghost-bar");
-    expect(bar).toHaveTextContent("All quiet: nothing has changed, failed or been missed.");
+    expect(bar).toHaveTextContent("All quiet: nothing failed or needs you.");
     expect(status.querySelectorAll(".ui-skeleton")).toHaveLength(1);
     // Nothing selecting the real sentence may match the placeholder (HEL-1572's no-flash probe reads it by class).
     expect(container.querySelector(".home-opening__sentence")).toBeNull();
-    expect(ghost).toHaveTextContent("All quiet: nothing has changed, failed or been missed.");
+    expect(ghost).toHaveTextContent("All quiet: nothing failed or needs you.");
   });
 
   it("never claims nothing needs attention or nothing is scheduled while the summary is pending", () => {
@@ -167,7 +188,11 @@ describe("HomePage", () => {
     fetchMock.mockRejectedValueOnce(new Error("boom"));
     renderHome(<HomePage />, { dashboards });
     expect(await screen.findByText("Run activity isn't available right now.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Markets/ })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("region", { name: "Dashboards" })).getByRole("link", {
+        name: /Markets/,
+      }),
+    ).toBeInTheDocument();
     fetchMock.mockResolvedValueOnce(populated);
     fireEvent.click(screen.getAllByRole("button", { name: "Try again" })[0]);
     expect(await screen.findByText(/One run failed/)).toBeInTheDocument();
@@ -180,9 +205,7 @@ describe("HomePage", () => {
       await waitFor(() =>
         expect(screen.queryByRole("status", { name: "Loading summary" })).not.toBeInTheDocument(),
       );
-      expect(
-        screen.getByText("All quiet: nothing has changed, failed or been missed."),
-      ).toBeInTheDocument();
+      expect(screen.getByText("All quiet: nothing failed or needs you.")).toBeInTheDocument();
       expect(screen.getByText("Drop zone")).toBeInTheDocument();
       expect(screen.getByText("No pipeline runs yet")).toBeInTheDocument();
       expect(screen.getByText("Nothing needs attention.")).toBeInTheDocument();

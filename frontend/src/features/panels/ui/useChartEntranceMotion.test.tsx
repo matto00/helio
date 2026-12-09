@@ -73,7 +73,9 @@ describe("useChartEntranceMotion", () => {
 
   function mount(option: EChartsOption, motion: Motion = "full") {
     const wrap = (o: EChartsOption) => (
-      <ThemeProvider preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion }}>
+      <ThemeProvider
+        preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion, canvas: "plain" }}
+      >
         <Probe option={o} />
       </ThemeProvider>
     );

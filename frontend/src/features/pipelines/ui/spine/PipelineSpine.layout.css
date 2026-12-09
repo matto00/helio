@@ -243,6 +243,8 @@
   border: 1px solid var(--app-border-strong);
   border-radius: var(--app-radius-pill);
   background: var(--app-bg);
+  background-image: var(--canvas-fill-layer, none);
+  background-size: var(--canvas-fill-size, auto);
   color: var(--app-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-xs);

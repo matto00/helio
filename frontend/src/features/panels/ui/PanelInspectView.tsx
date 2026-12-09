@@ -152,21 +152,26 @@ export function PanelInspectView({
           {selection && (
             <button
               type="button"
-              className="ui-modal-btn ui-modal-btn--primary"
+              className="ui-modal-btn ui-modal-btn--primary panel-inspect-view__footer-btn panel-inspect-view__filter-btn"
               onClick={handleFilterDashboard}
+              title={`Filter by ${selection.dimension} = ${selectionValueLabel(selection.value)}`}
             >
-              Filter dashboard by {selection.dimension} ={" "}
-              <span className={selection.value === "" ? "selection-value--blank" : "mono"}>
-                {selectionValueLabel(selection.value)}
+              {/* One inline label, so the button's flex gap cannot split the sentence from its value into
+                  two wrapping columns; a long value truncates with an ellipsis (full text in `title`). */}
+              <span className="panel-inspect-view__filter-label">
+                Filter by {selection.dimension} ={" "}
+                <span className={selection.value === "" ? "selection-value--blank" : "mono"}>
+                  {selectionValueLabel(selection.value)}
+                </span>
               </span>
             </button>
           )}
           <button
             type="button"
-            className="ui-modal-btn ui-modal-btn--secondary"
+            className="ui-modal-btn ui-modal-btn--secondary panel-inspect-view__footer-btn"
             onClick={selection ? onClear : onClose}
           >
-            {selection ? "Clear selection" : "Close"}
+            {selection ? "Clear" : "Close"}
           </button>
         </>
       }

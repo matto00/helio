@@ -175,7 +175,7 @@ describe("Data Pipelines overview: Delete row action (HEL-1574, owner ruling 202
       ).not.toBeInTheDocument(),
     );
     await waitFor(() => expect(document.activeElement).not.toBe(document.body));
-    expect(document.activeElement?.tagName).toBe("H1");
+    expect(document.activeElement).toHaveClass("pipelines-page");
   });
 
   it("after a refused delete, focus returns to the row's Delete button", async () => {

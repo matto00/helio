@@ -49,8 +49,16 @@ explains what changed.
    dashboard backgrounds from tinting the whole UI. **Carve-out (HEL-774):**
    the phone bottom tab bar (`BottomNav`) alone is exempt — it is a translucent
    "liquid glass" floating capsule, bound by a stated, measured contrast floor
-   instead; see "Surfaces & the opacity invariant" in §3 and §12. No other
-   surface is exempt.
+   instead; see "Surfaces & the opacity invariant" in §3 and §12.
+   **Carve-out (flat panels, HEL-2030):** a dashboard panel card in view mode is
+   flat: no card background, border or shadow, so its content sits directly on
+   the page canvas (the user's own panel colour, `--panel-surface-override`, is
+   the only fill it paints). This is a deliberate change of this principle for
+   view-mode panels only: edit mode still paints the opaque surface with a
+   hairline border, and popovers, modals and menus stay opaque. Anything inside
+   a panel that must hide content scrolling beneath it paints `--panel-surface`
+   (the colour behind the card), not `--app-surface`. No other surface is
+   exempt.
 3. **Accent discipline.** The user-selected accent goes on the **primary
    action, selection, active indicators and focus** — and nowhere else:
    solid primary buttons (with `--app-accent-ink` text), the active
@@ -68,7 +76,8 @@ explains what changed.
    changed overnight", not "Dashboard modification events detected"); motion
    with a little give (§10); an opinionated hierarchy — one primary action,
    one clear title per view, quiet everything else. Hairline borders, soft
-   layered shadows, tabular numerals. **[judgment]** If an element is there to
+   layered shadows (not on view-mode panel cards, which are flat), tabular
+   numerals. **[judgment]** If an element is there to
    look busy rather than to say or do something, remove it.
 6. **Themes-ready.** Nothing hardcodes the accent or a font family. Every new
    rule and surface must work with any accent preset and with the heading
@@ -124,14 +133,14 @@ hardcode a value a token exists for.** **[mechanical]**
 
 ### Color (themed; tokens are `--app-*`)
 
-| Purpose           | Tokens                                                                                                                                                                                                                                                         |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Text              | `--app-text`, `--app-text-muted`                                                                                                                                                                                                                               |
-| Canvas / surfaces | `--app-bg` (canvas) → `--app-surface-soft` (recessed wells/inputs; **also the default interactive-state background — see the HEL-866 note below**) → `--app-surface` (cards/chrome) → `--app-surface-raised` → `--app-surface-strong` (modals/popovers/toasts) |
-| Accent (user-set) | `--app-accent`, `--app-accent-ink`, `--app-accent-strong` (hover; ink-aware, runtime-written: mixed away from the ink so ink-on-hover stays >= 4.5:1), `--app-accent-surface` / `--app-accent-dim` (selection washes), `--app-accent-mid` (selection borders)  |
-| Border            | `--app-border-subtle` (default hairline), `--app-border-strong` (hover/emphasis) — **neutral, never accent-tinted**                                                                                                                                            |
-| Intent            | `--app-success`, `--app-warning`, `--app-error` (+ `--app-*-surface` washes), `--app-info` (→ accent). `--app-danger` aliases error.                                                                                                                           |
-| Overlay / texture | `--app-overlay` (modal backdrop), `--canvas-dot` (neutral dot field)                                                                                                                                                                                           |
+| Purpose           | Tokens                                                                                                                                                                                                                                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text              | `--app-text`, `--app-text-muted`                                                                                                                                                                                                                                                                                 |
+| Canvas / surfaces | `--app-bg` (canvas) → `--app-surface-soft` (recessed wells/inputs; **also the default interactive-state background — see the HEL-866 note below**) → `--app-surface` (cards/chrome; a view-mode panel card no longer paints it, §0.2) → `--app-surface-raised` → `--app-surface-strong` (modals/popovers/toasts) |
+| Accent (user-set) | `--app-accent`, `--app-accent-ink`, `--app-accent-strong` (hover; ink-aware, runtime-written: mixed away from the ink so ink-on-hover stays >= 4.5:1), `--app-accent-surface` / `--app-accent-dim` (selection washes), `--app-accent-mid` (selection borders)                                                    |
+| Border            | `--app-border-subtle` (default hairline), `--app-border-strong` (hover/emphasis) — **neutral, never accent-tinted**                                                                                                                                                                                              |
+| Intent            | `--app-success`, `--app-warning`, `--app-error` (+ `--app-*-surface` washes), `--app-info` (→ accent). `--app-danger` aliases error.                                                                                                                                                                             |
+| Overlay / texture | `--app-overlay` (modal backdrop), `--canvas-dot` (neutral dot field, one of the four canvas styles), `--canvas-grain` (the grain canvas noise), `--canvas-fill-layer` + `--canvas-fill-size` (the dots/grain layer opaque sticky and pinned fills lay over their colour; unset on plain and tonal)               |
 
 **Contrast audit (HEL-533).** Every text-capable foreground token's measured
 WCAG ratio against every neutral surface and intent-tint composite is
@@ -173,7 +182,7 @@ idioms (dashed drop-target outlines), or semantic tinting, not a default hairlin
 - **[mechanical]** No hardcoded hex/rgb/rgba in component CSS or TSX where a
   token applies. Intent colors always come from the intent tokens.
 - **Documented exception:** accent _preset swatches_ (`AccentPicker`),
-  dashboard appearance presets, and chart series palettes are **data**, not
+  dashboard appearance presets (softened by migration V156; `theme.ts` and the migration must stay in sync, a test pins them), and chart series palettes are **data**, not
   styling — literal colors are fine there.
 
 ### Surfaces & the opacity invariant
@@ -259,9 +268,21 @@ var(--app-radius-pill)` and uses `-3px`, which keeps the ring inside the
   reading CSS source — `backdrop-filter` is a compositing operation whose
   result cannot be read off a stylesheet.
 
-- The dot-grid texture is painted only on canvas areas (`.app-content`,
-  auth pages) via `--canvas-dot`, derived from the text color — never the
-  accent, never as an overlay above interactive chrome.
+- The canvas texture is the user's choice (Settings, Appearance, Canvas: dots,
+  plain, tonal or grain; default **plain**, stored as the `canvas` preference and
+  applied as `data-canvas` on `<html>` before first paint, `app/App.canvas.css`).
+  It is painted only on canvas areas (`.app-content`; the auth pages keep their
+  dot field) as a translucent layer over `--app-bg`, never from the accent, never
+  as an overlay above interactive chrome, and not at all over a dashboard
+  background override. The dots use `--canvas-dot`, derived from the text color.
+  An opaque sticky or pinned fill that must hide scrolling content (a sticky table
+  header, an overflow-pinned actions column) lays `--canvas-grain` over its
+  `--app-bg` so it is not a flat hole in the grain.
+- The **edit-mode grid guide** (`PanelGrid.editGuide.css`): while a dashboard's
+  layout is being edited, one neutral dot per gutter crossing plus an outer ring
+  show the grid; it is hidden on the dots canvas (which already paints dots). Edit
+  mode also paints each panel as a surface with a hairline border, so panels read
+  as movable blocks.
 
 ### Spacing (theme-invariant; 4px base)
 
@@ -424,8 +445,13 @@ separates (Appendix A.4 for the worked example).
   measurement showed the token looked like a different, worse shape at that
   size — the same "locally tidier, globally worse" trap HEL-441 hit with
   motion durations. Each site carries an inline comment recording why.
-- Shadow: `--app-shadow-card` (resting cards), `--app-shadow-soft`
-  (overlays/hover-lift). Borders do the separating; shadows stay soft.
+- Shadow: `--app-shadow-card` (resting cards other than dashboard panels, which
+  are flat in view mode), `--app-shadow-soft` (overlays; a panel card's lift while
+  dragged or resized). Borders do the separating; shadows stay soft.
+- **Panel scroll hint (flat panels).** A scrolling panel body shows its overflow
+  with a scroll-driven mask (`features/panels/ui/panelScrollFade.css`), only while
+  the content overflows; it replaces the painted `--panel-surface` cover gradients,
+  which showed as bands wherever that colour did not match the canvas.
   **Two families of `box-shadow` declarations exist that neither elevation
   token applies to** (HEL-442 D0): zero-blur "spread ring" focus/selection
   indicators (`0 0 0 3px var(--app-accent-dim)` and similar — a different
@@ -531,16 +557,21 @@ and the context list, every trigger drops its hairline at every width (`cmd-btn`
 FRAME the app rather than being content, and a row of controls each in its own
 box reads heavier than what it frames. Hover backgrounds are kept, so feedback
 survives. This is scoped to those surfaces, deliberately NOT to the
-primitives: the same recipes keep their border everywhere else, and especially
-on panel cards, where it separates a control from busy content rather than
-from flat chrome. Note each recipe re-asserts `border-color` on hover, so a
+primitives: the same recipes keep their border everywhere else. On a panel card the
+header controls (refresh, fullscreen, actions menu) are hidden at rest in view
+mode and appear on hover or keyboard focus (opacity only, so they stay in the
+tab order; always shown in edit mode, on `(hover: none)`, while refreshing, with
+a menu open or a delete confirm pending); when shown they keep their border,
+where it separates a control from busy content. Note each recipe re-asserts `border-color` on hover, so a
 borderless override must list `:hover` alongside the base selector or the
 outline returns on pointer-over. **[mechanical]**
 
 ### Icon-only buttons
 
 Icon-only controls (kebab menus, close buttons, theme toggle, sidebar
-collapse, row-action icons) use the shared `IconButton` primitive
+collapse, row-action icons) use the shared `IconButton` primitive (the pipeline
+spine's row and card menu trigger is its quiet variant: borderless, muted, inset
+from the row's shaded edge)
 (`frontend/src/shared/ui/IconButton.tsx`) — never a hand-rolled
 `<button className="...">` square. It formalizes the same
 Ghost/Secondary/Danger recipes above at icon-only sizing:
@@ -600,9 +631,10 @@ detection) **+ [judgment]**
 Utilities in `theme.css`: **`.page-title`** (a section page's `<h1>` —
 `--font-heading` at `--text-2xl`, `--weight-semibold`; do not re-derive it
 per page, which is how `SettingsPage` and `ConnectorsPage` drifted apart).
-`.page-title` and `PageHeader` remain the section-page title until the shell
-tickets (§9) migrate those pages to the tab/breadcrumb model; do not remove
-or restyle them ahead of that ·
+`.page-title` and `PageHeader` remain the Settings page title (Sources,
+Pipelines and Connectors no longer draw an in-page title: the shell's visually
+hidden per-route heading names them); do not remove or restyle them ahead of the
+shell tickets (§9) ·
 **`.eyebrow`** · **`.sr-only`**. `shared/ui/tapTarget.css` carries the
 `.tap-expand-44` utility and the canonical tap-target rationale (§3).
 
@@ -612,8 +644,9 @@ The six sidebar sections share one shape. Dashboards is the deliberate
 exception — that route IS the canvas, and a dashboard's useful representation
 is visual, not a table row.
 
-- **`/<section>` is an overview**: `.page-title` `<h1>` in a `__header`,
-  then a list table, then the create action in a `__toolbar` BELOW the table.
+- **`/<section>` is an overview**: a list table (no in-page title on Sources,
+  Pipelines and Connectors: the shell heading names the page), then the create
+  action in a `__toolbar` BELOW the table.
   Geometry is identical across every one of them — `padding: var(--space-5)
 var(--space-6)`, `gap: var(--space-7)` on the page container — so switching
   sections doesn't shift the title. Verified equal on all five.
@@ -734,10 +767,10 @@ regardless of which direction is active.
 **A null or blank category or selection value reads "(blank)".** In a
 client-aggregated chart (axis, pie slice, legend, tooltip, including the Output
 editor preview), in an Output history grouped series, and in a selection
-header/button (cross-filter indicator, Inspect header and its "Filter
-dashboard" button), a null or empty value is shown as "(blank)", never as
+header/button (cross-filter indicator, Inspect header and its "Filter by
+{dim} = {value}" button, whose secondary button reads "Clear"), a null or empty value is shown as "(blank)", never as
 "null" or an empty string. This is presentation only: the stored selection
-value stays `""`, so click-to-select and "Filter dashboard" still match the
+value stays `""`, so click-to-select and "Filter by" still match the
 blank rows. Where the value sits in its own span (the cross-filter indicator
 and the Inspect button) the placeholder is set in the body face, italic, not
 in monospace (it is copy, not a data value); the Inspect header is plain text.
@@ -1057,7 +1090,7 @@ DESIGN.md edit".
   server-side. Data Pipelines and Data Sources: a compact **Recent** group and a
   **Scheduled** group with each item's next run (sources show the soonest run
   among the scheduled pipelines they feed), never a copy of the section's table;
-  each links to "View all". Assistant keeps its conversation list. Connectors,
+  each links to "View all" only while a detail page of the section is open (on the overview the rail already leads there). Assistant keeps its conversation list. Connectors,
   Settings and the review routes have no list. Pipeline and source **delete**
   is a row action on the Data Pipelines and Data Sources overview tables, never in a list and never in a detail
   page's header (owner ruling 2026-10-14, which HEL-1579 inherits). **[judgment]**
@@ -1085,6 +1118,8 @@ DESIGN.md edit".
     `--app-warning`, which can match an accent preset (Yellow, dark): no accent
     preset equals the primary text colour in either theme. The tab's
     accessible name gains ", changed since you last viewed".
+  - **Hover.** An inactive tab washes as a whole (name and close together); the
+    active tab gets no whole-tab wash.
   - **Keyboard.** Left/Right, Home/End move focus; Enter/Space activate;
     **Delete** (or Backspace) closes the focused tab; Alt+Shift+Left/Right
     reorder. The close "x" is a pointer-only control (`aria-hidden`, not
@@ -1116,7 +1151,9 @@ DESIGN.md edit".
 - **Edit layout.** Panels are moved and resized only while Edit layout is on
   (an `aria-pressed` toggle that reads "Done" while on; Escape also leaves it,
   unless focus is in an editable element, a menu or dialog is open, or a drag is
-  in progress). The drag handle and resize handles are not shown otherwise.
+  in progress). The drag handle and resize handles are not shown otherwise. Edit mode
+  paints each panel as a surface with a hairline border and shows the grid guide
+  (§3).
   Undo, Redo (shown with their `⌘Z` / `⇧⌘Z` shortcuts, which work in and out of
   edit mode) and **Tidy layout** appear only while editing. Tidy layout closes
   empty rows by moving panels up, as one undoable change that is saved like any
@@ -1138,9 +1175,16 @@ DESIGN.md edit".
   Section pages keep `PageHeader`/`.page-title` until the shell tickets migrate
   them (§6).
 - **Home page (HEL-1578).** A mono date eyebrow and one plain-language sentence
-  (templated, never a model), a shelf of up to four dashboard cards (layout
-  thumbnail, name, relative time, a "changed since your last visit" dot), a 24h
-  pipeline-run timeline, Needs attention and Up next. Run status is carried by
+  (templated, never a model), a key numbers strip (headline numbers with their change, in neutral ink, and the
+  source dashboard; it renders nothing while loading, so an account without key
+  numbers never moves, and for one that has them it pushes the shelf and timeline
+  down once by its rendered height plus the one row gap that comes with its
+  grid row, and nothing else moves: an owner-approved exception to the
+  load-stability rule), a shelf of up to four dashboard cards (an icon preview of the layout, falling back to
+  the layout thumbnail; name, relative time, a "changed since your last visit"
+  dot), a "Recently changed" feed, a 24h pipeline-run timeline, Needs attention
+  and Up next. The quiet headline reads "All quiet:
+  nothing failed or needs you." Run status is carried by
   shape as well as colour (succeeded a filled circle, failed a filled diamond,
   running a ring with a centre dot, scheduled a hollow ring). The changed dot,
   the "now" line and the secondary buttons are never accent-coloured (§0.3).

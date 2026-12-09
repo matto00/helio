@@ -231,7 +231,7 @@ test.describe("HEL-1780 grantees get panel features through per-panel routes", (
       );
       const inspect = page.getByRole("dialog", { name: `Inspect ${NAMES.chart}` });
       await expect(inspect).toBeVisible();
-      const filterButton = inspect.getByRole("button", { name: /^Filter dashboard by region = / });
+      const filterButton = inspect.getByRole("button", { name: /^Filter by region = / });
       const label = (await filterButton.textContent()) ?? "";
       const matched = REGIONS.find((r) => label.includes(r))!;
       await filterButton.click();

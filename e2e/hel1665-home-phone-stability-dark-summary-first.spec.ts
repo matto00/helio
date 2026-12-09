@@ -57,7 +57,7 @@ for (const theme of ["light", "dark"] as const) {
         console.log(`HEL1850-TIMELINE-OK (${width}x900 ${theme})\n${await timeline.report()}`);
       }
       await expect(home.locator(".home-opening__sentence")).toHaveText(
-        "All quiet: nothing has changed, failed or been missed.",
+        "All quiet: nothing failed or needs you.",
       );
       await expect(home.locator('[aria-label="Pipeline runs, last 24 hours"]')).toBeVisible();
       await expect.poll(() => fonts.held(), { timeout: 15_000 }).toBeGreaterThan(0);
