@@ -36,8 +36,7 @@ quiet sentence when nothing was. No language model SHALL be called.
 ### Requirement: Dashboard shelf
 
 The shelf SHALL show up to four cards: dashboards showing the changed dot first, then by last update, newest first.
-Each card SHALL link to the dashboard and show a thumbnail of panel boxes drawn from the saved layout (no live data),
-the name, a relative update time and, when changed, a dot with ", changed since your last visit" in its accessible name.
+Each card SHALL link to the dashboard and show an icon preview of the saved layout (soft blocks, one per story, with the panel-type icon on large blocks; the plain layout thumbnail of panel boxes while the dashboard's panel list has not loaded), the name, a relative update time and, when changed, a dot with ", changed since your last visit" in its accessible name.
 The dot SHALL use the same colour token and rule as HEL-1575's changed tab marker (owner ruling `data-or-edit`: new data
 or someone else's edit since your last view, never your own saves) and SHALL clear once the user opens that dashboard.
 "Last view" SHALL be a per-dashboard view stamp recorded in server time only for the dashboard the dashboard view
@@ -77,8 +76,12 @@ An "All N →" link SHALL open `/dashboards`.
 - **THEN** that dashboard's card shows the dot
 
 #### Scenario: Thumbnail from layout
-- **WHEN** a dashboard has three panels in its saved large layout
+- **WHEN** a dashboard has three panels in its saved large layout and its panel list has not loaded
 - **THEN** its card thumbnail shows three boxes in their relative positions
+
+#### Scenario: Icon preview once the panels are known
+- **WHEN** the dashboard's panel list has loaded
+- **THEN** its card shows an icon preview of the layout, with the panel-type icon on each large block
 
 ### Requirement: Pipeline run timeline
 
@@ -177,8 +180,8 @@ desktop width, in light and dark themes, in either order in which the dashboards
 for a user with dashboards, pipelines and the default opening sentence ("All quiet: …"): the shelf heading SHALL be the same height in
 every state, the shelf's skeleton cards SHALL be the same height as the loaded cards, the timeline card's heading SHALL
 show the status legend while loading, and the opening line's placeholder SHALL be the default opening sentence itself, hidden, so it is the height of that
-sentence at every width and under every type style (under Mono the default sentence is two lines at 1280
-and the placeholder wraps likewise; measured 0px in Sans, Serif and Mono at 375×667 and 1280×900). When the loaded opening sentence has a different number
+sentence at every width and under every type style (the default sentence, "All quiet: nothing failed or needs you.", is one line in Sans at every measured width from 375px; under a wider face it wraps and
+the placeholder wraps likewise; measured 0px in Sans, Serif and Mono at 375×667 and 1280×900). When the loaded opening sentence has a different number
 of lines from the default at that width, the timeline MAY move by the
 height of the line difference only; when the loaded summary has no pipelines, the legend MAY disappear. Every Home
 section-head link SHALL keep a touch target of at least 44×44px on a coarse pointer or at ≤768px, without growing its
@@ -192,7 +195,7 @@ heading and mono fonts arrive the runs card top SHALL move by at most 4px at 375
 wide, in light and dark themes, under the CI-like font set (Ubuntu noble with Liberation and DejaVu installed, as on CI's
 e2e legs) and with DejaVu as the only fallback; at those widths the hidden default sentence SHALL have the same line
 count in the fallback as in the web font. The same bound (at most 4px) SHALL hold under the CI-like font set and with DejaVu
-as the only fallback at every width from 605 to 613px and at 1440px, light and dark. In the Sans type style, from 37.8125em wide (605px at a 16px default font size, the width where the web font's default sentence first fits one line) upward, the hidden loading placeholder SHALL be held to one line (`white-space: nowrap`), because the fallback faces render the default sentence a whole pixel wider than the web font and a size-adjust cannot close that; the real opening sentence is not changed. Across every viewport width from 320 to 1300px the placeholder SHALL have the same height in each fallback face as in the web font. The opening sentence's and its placeholder's maximum width SHALL
+as the only fallback at every width from 605 to 613px and at 1440px, light and dark. In the Sans type style, from 37.8125em wide (605px at a 16px default font size, the width where the previous, longer default sentence first fit one line; the current default sentence is one line from 375px, and the rule is kept) upward, the hidden loading placeholder SHALL be held to one line (`white-space: nowrap`), because the fallback faces render the default sentence a whole pixel wider than the web font and a size-adjust cannot close that; the real opening sentence is not changed. Across every viewport width from 320 to 1300px the placeholder SHALL have the same height in each fallback face as in the web font. The opening sentence's and its placeholder's maximum width SHALL
 be a font-independent measure (in `em`, per type style) equal to the web font's own `40ch` for that style, so the cap
 does not change when the web font replaces the fallback, and with the web fonts loaded the settled sentence wraps as it
 did with a `40ch` cap. When the summary data has settled before the web fonts arrive, the run timeline card's top edge
@@ -212,11 +215,11 @@ Under a larger browser default font size (Home is sized in rem) Home SHALL rende
 
 #### Scenario: Timeline does not move on load
 - **WHEN** a user with four dashboards, at least one pipeline and the default opening sentence opens `/home` while the dashboards list and the home summary are still loading, at 375×667, 375×812, 430×932, 480×900, 540×900, 620×900, 1024×900 or 1280×900, in light or dark theme, with the two responses arriving in either order
-- **THEN** neither the run timeline card's top edge nor the top of its content moves (0px) at any point between the loading state and the settled state with the "All N" link shown
+- **THEN** neither the run timeline card's top edge nor the top of its content moves (0px) at any point between the loading state and the settled state with the "All N" link shown; this holds for an account with no key numbers, and an account that has them moves by the key numbers strip's rendered height plus the one row gap that comes with its grid row, once, when it arrives (owner-approved exception, ruling of 2026-12-09)
 
 #### Scenario: A longer opening sentence moves the timeline by its extra line only
-- **WHEN** a user's loaded opening sentence is three lines at 375px (one more than the default there)
-- **THEN** the timeline's content moves by one sentence line and by nothing else
+- **WHEN** a user's loaded opening sentence is three lines at 375px (two more than the one-line default there)
+- **THEN** the timeline's content moves by two sentence lines and by nothing else
 
 #### Scenario: Timeline heading and first row start above the nav on a short phone
 - **WHEN** a user with four dashboards and at least one pipeline opens `/home` at 375×667, in light or dark theme
@@ -246,10 +249,10 @@ Known accepted residual (not a requirement): In data-first order (dashboards lis
 
 ### Requirement: Opening line placeholder shows one skeleton bar per line
 
-While the home summary is loading, the opening line's placeholder (the hidden default sentence) SHALL show one skeleton bar per rendered line of that hidden sentence, each bar spanning that line's text, at every viewport width and in every type style, in light and dark themes, so that at 431-604px (where the Sans default sentence is two lines) it shows two bars and never a single bar centred across both lines. The bars SHALL use the shared skeleton look (the same surface tokens, corner radius and shimmer as the other skeletons), each bar about as thick as the existing single bar (0.8 of the sentence's font size) with a visible gap of at least 8px between consecutive bars and SHALL follow the shared skeleton's reduced-motion and motion-off behaviour (no shimmer, a flat fill). The bars SHALL NOT change the placeholder's size or wrapping, so the placeholder stays the height of the default sentence at every width; the sentence text itself SHALL NOT be visible and SHALL stay hidden from assistive technology.
+While the home summary is loading, the opening line's placeholder (the hidden default sentence) SHALL show one skeleton bar per rendered line of that hidden sentence, each bar spanning that line's text, at every viewport width and in every type style, in light and dark themes, so that wherever the default sentence wraps (for example in the Mono type style at 500px) it shows one bar per line and never a single bar centred across several lines. The bars SHALL use the shared skeleton look (the same surface tokens, corner radius and shimmer as the other skeletons), each bar about as thick as the existing single bar (0.8 of the sentence's font size) with a visible gap of at least 8px between consecutive bars and SHALL follow the shared skeleton's reduced-motion and motion-off behaviour (no shimmer, a flat fill). The bars SHALL NOT change the placeholder's size or wrapping, so the placeholder stays the height of the default sentence at every width; the sentence text itself SHALL NOT be visible and SHALL stay hidden from assistive technology.
 
 #### Scenario: Two lines, two bars
-- **WHEN** a user opens Home at a width from 431 to 604px in the Sans type style, light or dark, and the summary has not arrived
+- **WHEN** a user opens Home at 500px in the Mono type style, where the default sentence wraps to two lines, light or dark, and the summary has not arrived
 - **THEN** the placeholder shows two skeleton bars, one on each line of the hidden default sentence, and no bar spans both lines
 
 #### Scenario: Bars do not merge
@@ -257,7 +260,7 @@ While the home summary is loading, the opening line's placeholder (the hidden de
 - **THEN** consecutive bars are separated by a visible gap of at least 8px and each bar has rounded ends
 
 #### Scenario: One line, one bar
-- **WHEN** the hidden default sentence is one line (Sans from 605px wide)
+- **WHEN** the hidden default sentence is one line (Sans from 431px wide)
 - **THEN** the placeholder shows exactly one skeleton bar
 
 #### Scenario: Reduced motion
@@ -267,3 +270,37 @@ While the home summary is loading, the opening line's placeholder (the hidden de
 #### Scenario: Layout unchanged
 - **WHEN** the summary arrives with the default opening sentence
 - **THEN** the run timeline card does not move (0px), as before this change
+
+### Requirement: Key numbers strip
+Above the shelf, Home SHALL show up to six key numbers: the headline value of the metric Outputs on the shelf dashboards, in shelf order then reading order, one per Output. Each SHALL show the panel's title (or the Output's name), the value, its change against a baseline, a tiny sparkline when the history has at least two distinct values, and the source dashboard's name, and SHALL link to that dashboard. The change SHALL use the server's compare window when the Output configures one, and otherwise the previous recorded run. It SHALL read as text and a shape ("▲ 4.2%", "▼ 1%") in neutral ink, never red or green; "No change" only when the value did not move (within 0.05%), and "First reading" when there is no earlier value. A metric with no stored value SHALL be skipped, and the strip SHALL render nothing when there is nothing to show, so a new or quiet account is unchanged. It reads each shelf dashboard's panels and Outputs lazily after the page paints and never blocks the page. It SHALL show no placeholder while loading, so an account with no key numbers never moves. For an account that has key numbers, the strip arrives after the page paints and the shelf and the run timeline MAY move down, once, by the strip's rendered height plus the one row gap that comes with its grid row (135px at 375px wide, 143px at 1280px), and nothing else moves: an owner-approved exception to the "Timeline does not move on load" rule (owner ruling of 2026-12-09, recorded in the change's ticket.md, Owner Rulings).
+
+#### Scenario: A real change is shown
+- **WHEN** a shelf dashboard's metric Output has a history whose newest value is 1100 and previous run's value is 1000
+- **THEN** its key number reads "▲ 10%" against the previous run
+
+#### Scenario: No change only when flat
+- **WHEN** the newest and previous values are equal
+- **THEN** the key number reads "No change"
+
+#### Scenario: Nothing to show
+- **WHEN** no shelf dashboard has a metric Output with a stored value
+- **THEN** the strip renders nothing
+
+#### Scenario: Arrival moves the page by the strip's footprint, once
+- **WHEN** a user with four dashboards, a pipeline and a metric Output on a shelf dashboard opens `/home` cold, at 375 or 1280px wide, light or dark
+- **THEN** the shelf and the run timeline card move down by exactly the strip's footprint, its rendered height plus the one row gap that comes with its grid row (within 1px), once when it arrives, and nothing else moves, before or after it has settled
+
+#### Scenario: No key numbers, no movement
+- **WHEN** a user with no metric Output on a shelf dashboard opens `/home` cold
+- **THEN** the strip renders nothing, at any point, and the shelf and timeline do not move (0px)
+
+### Requirement: Recently changed feed
+Home SHALL show a "Recently changed" feed of what moved in the last seven days, newest first, at most six entries: a metric Output's new high or low, new pipeline data on a shelf dashboard, and an edit to one (one entry per dashboard per kind, one per Output). Each entry SHALL link to its dashboard and show a relative time. It SHALL sit at the top of the side column, above Needs attention and Up next, and render nothing when there is nothing to list.
+
+#### Scenario: Feed lists recent changes
+- **WHEN** a shelf dashboard received new pipeline data two hours ago
+- **THEN** the feed lists it with a link to the dashboard and the relative time
+
+#### Scenario: Nothing to list
+- **WHEN** nothing changed in the last seven days
+- **THEN** the "Recently changed" section is not rendered

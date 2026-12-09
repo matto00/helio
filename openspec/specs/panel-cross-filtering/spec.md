@@ -19,7 +19,7 @@ selection SHALL leave the active cross-filter unchanged (idempotent, not a toggl
 
 #### Scenario: Opening Inspect and clicking the filter action sets the dashboard's cross-filter
 - **WHEN** the user opens the Inspect view for a selection mapped to column "quarter", category
-  "Q1", and activates its "Filter dashboard by quarter: Q1" action
+  "Q1", and activates its "Filter by quarter = Q1" action
 - **THEN** the dashboard's active cross-filter becomes `dimension: "quarter", value: "Q1"`
 - **AND** the Inspect view closes
 

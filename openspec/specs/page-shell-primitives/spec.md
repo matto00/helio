@@ -67,8 +67,9 @@ disabled while `status` remains `"loading"` on a subsequent retry).
 top-level container through `PageShell` and their top-level fetch's loading/error state through
 `PageStatus` instead of a hand-rolled equivalent. (`TypeRegistryPage`, `TypeDetailPage`, `MetricsPage`,
 and `MetricDetailPage` are explicitly out of scope — see `design.md` Decision 0; they are removed
-outright by HEL-909, not migrated here.) Of these nine, only `SourcesPage`, `PipelinesPage`, and
-`SettingsPage` render a title today; each of these three SHALL render that title through `PageHeader`.
+outright by HEL-909, not migrated here.) Of these nine, only `SettingsPage` renders an in-page title; it SHALL render that title through `PageHeader`.
+`SourcesPage` and `PipelinesPage` (and the Connectors page) render no in-page title: the shell's visually hidden per-route heading
+names the page, so a second visible title would repeat it.
 `ChatPage` and `PipelineDetailPage` render no title today (`PipelineDetailPage` has only the bespoke
 `PipelineDetailHeader` chip row) and SHALL NOT gain a `PageHeader` in this change (see `design.md`
 Decision 4) — only their container/status presentation is migrated. No listed route's own `.css` file
@@ -88,9 +89,9 @@ stylesheet once every instance is migrated.
   rule
 
 #### Scenario: Headers are visually consistent across the three routes that have one
-- **WHEN** any two of `SourcesPage`, `PipelinesPage`, and `SettingsPage` are rendered
-- **THEN** their title font, size, weight, and header spacing are identical (both compose the same
-  `PageHeader`), even where one has actions or a back link and the other does not
+- **WHEN** `SourcesPage`, `PipelinesPage` or the Connectors page is rendered
+- **THEN** no `PageHeader` element is present (there is no in-page title) and the page is named by the shell's visually hidden heading
+- **AND** `SettingsPage` still renders its title through `PageHeader`
 
 #### Scenario: ChatPage and PipelineDetailPage render no PageHeader
 - **WHEN** `ChatPage` or `PipelineDetailPage` is rendered after migration

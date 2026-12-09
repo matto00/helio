@@ -8,7 +8,7 @@ The frontend SHALL register a `/sources` route via React Router that renders `So
 
 #### Scenario: Navigating to /sources shows SourcesPage
 - **WHEN** the user navigates to `/sources`
-- **THEN** `SourcesPage` is rendered with "Data Sources" and "Type Registry" section headings visible
+- **THEN** `SourcesPage` is rendered and the page is named "Data Sources" by the shell's visually hidden heading (the page draws no visible title of its own)
 
 #### Scenario: Navigating to / shows dashboard view
 - **WHEN** the user is on `/sources` and clicks the Dashboards nav link

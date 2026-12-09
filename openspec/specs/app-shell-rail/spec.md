@@ -75,8 +75,8 @@ Sources routes, a Recent group and a Scheduled group of sources that feed a sche
 next run among those pipelines (both from one `GET /api/pipeline-schedules` request, see
 `pipeline-schedule-list-api`); on Assistant routes, the existing conversation list; on Home, Connectors, Settings and
 review routes, no context list (rail only, without changing the saved collapsed state). Recent groups SHALL come from
-the existing recent-visits history, show at most 8 items, and offer a "View all" link to the section overview and the
-section's add action. The Sources and Pipelines lists SHALL NOT list every item of the section.
+the existing recent-visits history, show at most 8 items, and offer the section's add action. The "View all" link to the section overview SHALL show only while a
+detail page of the section is open; on the overview itself it is hidden, since the rail already leads there. The Sources and Pipelines lists SHALL NOT list every item of the section.
 
 #### Scenario: Pipelines list no longer duplicates the table
 - **WHEN** a user with 30 pipelines, 2 of them recently visited, opens `/pipelines`

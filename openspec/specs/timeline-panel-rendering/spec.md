@@ -20,6 +20,11 @@ as a timeline — visually distinct from a line/bar chart. Entries SHALL be orde
 - **THEN** the panel renders one entry per loaded row, each showing the time value and the event text
 - **AND** entries appear in ascending time order by default, with a marker and connector per entry
 
+#### Scenario: ISO dates read as human dates
+- **WHEN** a `time` value is an ISO date or timestamp
+- **THEN** it is shown as a human-readable date (a midnight-UTC stamp as that UTC calendar day in every timezone, a stamp with a time of day in the viewer's timezone with the time), inside a `<time>` element carrying the raw value
+- **AND** a value that is not an ISO date is shown unchanged
+
 #### Scenario: Reverse-chronological sort
 
 - **WHEN** the timeline Output's `config.sort` is `"desc"`

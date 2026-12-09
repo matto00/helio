@@ -31,7 +31,7 @@ panel card.
 ### Requirement: A collection Output renders one metric item per loaded row
 An `output` panel bound to a collection-kind Output SHALL render one item per loaded row of the Output's rows, each item
 produced by applying the Output's `fieldMapping` (`value`, `label`, `unit` slots) to that row. Each item SHALL reuse the
-Metric renderer (large value with optional adjacent unit, label) and apply the Output's `format` and `conditionalFormats`
+Metric renderer (large value, its unit on its own line beneath the value, label) and apply the Output's `format` and `conditionalFormats`
 to its own raw value.
 
 #### Scenario: Multi-row Output expands to N items
