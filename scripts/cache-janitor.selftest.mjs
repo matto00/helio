@@ -143,6 +143,41 @@ check(
   );
 }
 
+// HEL-2036: closed PRs' merge-ref caches. PR 7 is closed, PR 9 open; other refs and look-alikes are never selected.
+{
+  const prListing = [
+    mk("node-cache-Linux-x64-npm-pr7", 1, "refs/pull/7/merge"),
+    mk("backend-compile-v3-Linux-pr7", 2, "refs/pull/7/merge"),
+    mk("node-cache-Linux-x64-npm-pr9", 1, "refs/pull/9/merge"),
+    mk("node-cache-Linux-x64-npm-main", 1, MAIN),
+    mk("node-cache-Linux-x64-npm-head", 1, "refs/pull/7/head"),
+    mk("node-cache-Linux-x64-npm-branch", 1, "refs/heads/feature/pull/7/merge"),
+    mk("node-cache-Linux-x64-npm-tag", 1, "refs/tags/v1"),
+  ];
+  const sel = (open) => keys(mod.selectClosedPrDeletions(prListing, open));
+  check(
+    "closed PR's merge-ref caches selected, open PR's kept",
+    JSON.stringify(sel(new Set([9]))) ===
+      JSON.stringify(["backend-compile-v3-Linux-pr7", "node-cache-Linux-x64-npm-pr7"]),
+    `got ${JSON.stringify(sel(new Set([9])))}`,
+  );
+  check(
+    "no non-merge-ref entry is ever selected, even with no open PRs",
+    JSON.stringify(sel(new Set())) ===
+      JSON.stringify([
+        "backend-compile-v3-Linux-pr7",
+        "node-cache-Linux-x64-npm-pr7",
+        "node-cache-Linux-x64-npm-pr9",
+      ]),
+    `got ${JSON.stringify(sel(new Set()))}`,
+  );
+  check("failed open-PR lookup (null) selects nothing", sel(null).length === 0);
+  check(
+    "main-family pruning never selects a PR-ref entry",
+    mod.selectDeletions(prListing).every((c) => c.ref === MAIN),
+  );
+}
+
 if (failed) {
   process.stdout.write(`${failed} check(s) failed\n`);
   process.exit(1);
