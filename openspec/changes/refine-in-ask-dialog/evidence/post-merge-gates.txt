@@ -1,0 +1,13 @@
+HEL-2032 post-merge gates. Merge commit 3787c5cc5 (origin/main 5e4b57e25, HEL-2028 panel groups), no conflicts.
+
+npm ci (frontend): found 0 vulnerabilities
+npm run lint (frontend, --max-warnings=0): clean
+npx tsc --noEmit (frontend): clean
+npm run format:check: All matched files use Prettier code style!
+openspec validate refine-in-ask-dialog --type change: Change 'refine-in-ask-dialog' is valid
+Full frontend jest (npm test, 3 workers, DATABASE_URL = lane DB): Test Suites: 1145 passed, 1145 total; Tests: 11732 passed, 11732 total
+Playwright (2 workers, lane DB, own ports 7464/10371), in full:
+  e2e/hel2032-refine-in-ask-dialog.spec.ts, e2e/hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts,
+  e2e/hel813-mobile-touch-target-floor.spec.ts, e2e/hel1583-glass-nav-light.spec.ts, e2e/hel1583-glass-nav-dark.spec.ts
+  68 passed (2.8m)
+Servers stopped with stop-servers.sh (STOPPED ports=7464,10371).

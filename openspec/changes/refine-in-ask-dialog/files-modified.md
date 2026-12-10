@@ -1,0 +1,27 @@
+- `frontend/src/features/dashboards/ui/RefinementDialog.tsx` — new: Refine with AI on the shared BottomSheet size md (replaces the drawer); ask-ordered form/status/result/error
+- `frontend/src/features/dashboards/ui/RefinementDialog.css` — new: refinement-only pieces (description, thread, review row, error block); reuses `ask.css` classes (a CSS import across features, chosen over duplicating the ask form rules)
+- `frontend/src/features/dashboards/hooks/useRefinementConversation.ts` — new: the per-dashboard conversation state moved out of the component, behaviour unchanged; field/submit disabled only while pending; `retry()` re-sends the last message
+- `frontend/src/features/dashboards/hooks/useRefinement.ts` — added an `attempt` key (retry must re-send the SAME message: the effect would not re-fire on an unchanged message) and `errorRetryable`; a minimal hook change, stated per the round-2 skeptic's note 1
+- `frontend/src/features/dashboards/services/refinementService.ts` — `RefinementRequestError.retryable` (false for InvalidProposal, BudgetExceeded, 403/429 and other 4xx; true for a connection failure, 5xx and ModelFailure), the refine analogue of `askErrorRetryable`
+- `frontend/src/shared/chrome/useRestoreFocusAfterClose.ts` — new shared hook extracted from `AskDrawer` (focus returns to the opener's kebab when the menu-item opener has unmounted); not under `shared/motion/` because `motionPrimitiveLiterals.test.ts` scans that directory
+- `frontend/src/features/ask/ui/AskDrawer.tsx` — uses the shared hook (behaviour unchanged; its tests still pass)
+- `frontend/src/features/dashboards/ui/RefinementChatDrawer.tsx` — deleted (replaced by the dialog)
+- `frontend/src/features/dashboards/ui/RefinementChatDrawer.css` — deleted
+- `frontend/src/features/dashboards/ui/RefinementChatDrawer.test.tsx` — deleted
+- `frontend/src/features/dashboards/ui/RefinementDialog.test.tsx`, `RefinementDialog.conversation.test.tsx`, `frontend/src/features/dashboards/test/RefinementDialogFixtures.tsx` — new tests (the drawer's behavioural assertions kept, plus the ask-presentation, retry, InvalidProposal edit-and-submit, non-retryable and focus cases)
+- `frontend/src/features/dashboards/services/refinementService.test.ts` — `retryable`
+- `frontend/src/features/dashboards/hooks/useRefinement.test.ts` — attempt key, `errorRetryable`, `retryable`
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.tsx` — removed the assistant button, the narrow-tier "Open assistant" kebab item and the `onOpenQuickLauncher` prop
+- `frontend/src/app/CommandBar.tsx` — assistant button hidden on the dashboard view only
+- `frontend/src/app/App.tsx` — mounts `RefinementDialog`; no `onOpenQuickLauncher` to the meta row; comments
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.test.tsx` — button absent; prop removed
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.editMode.test.tsx` — prop removed
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.narrowWidth.test.tsx` — button and kebab item absent
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.roles.test.tsx` — button absent per role
+- `frontend/src/app/dashboardMeta/DashboardMetaRow.scopeSwitch.test.tsx` — prop removed
+- `frontend/src/app/dashboardMeta/DashboardFreshness.shared.test.tsx`, `frontend/src/app/AppShell.dashboardMetaRow.test.tsx`, `frontend/src/app/CommandBar.test.tsx` — assert the button's absence on the dashboard view; the prop removed
+- `frontend/src/shared/chrome/MobileNavSheet.subtle.css.test.ts` — drawer case removed (BottomSheet's `fadeSheet` is covered by its own tests)
+- `frontend/src/shared/chrome/shortcuts.ts`, `shortcuts.test.ts`, `navDestinations.ts`, `frontend/src/shared/ui/Modal.css.test.ts`, `Spinner.tsx`, `frontend/src/features/assistant/ui/QuickLauncherOverlay.tsx`, `ProposalHandoff.tsx`, `frontend/src/features/patchSets/README.md`, `DESIGN.md` — comments/docs that cited the drawer or the dashboard-view assistant button
+- `e2e/hel2032-refine-in-ask-dialog.spec.ts` — new e2e (desktop + 390 px, light + dark): Refine from the kebab, faked `POST /api/refinements` built from the lane's real ids, retry, result, Review & apply, apply and undo on the real backend; conversations via the rail (desktop) and Home > Open assistant > Browse all conversations (phone)
+- `e2e/hel813-mobile-touch-target-floor.spec.ts`, `e2e/support/hel1583-glass-nav/menus.ts`, `e2e/hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts`, `e2e/hel666-single-assistant-entry.spec.ts` (quarantined: edited for correctness only) — the assistant button is asserted on Home / non-dashboard routes and absent on the dashboard view
+- `openspec/changes/refine-in-ask-dialog/` — tasks ticked, `evidence/red-unit.txt`, `evidence/mutations.txt`

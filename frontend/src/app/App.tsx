@@ -7,7 +7,7 @@ import { CreatePipelineModal } from "../features/pipelines/ui/CreatePipelineModa
 import { AddSourceModal } from "../features/sources/ui/AddSourceModal";
 import { OutputPicker } from "../features/panels/ui/OutputPicker";
 import { QuickLauncherOverlay } from "../features/assistant/ui/QuickLauncherOverlay";
-import { RefinementChatDrawer } from "../features/dashboards/ui/RefinementChatDrawer";
+import { RefinementDialog } from "../features/dashboards/ui/RefinementDialog";
 import { PanelAskProvider } from "../features/ask/PanelAskContext";
 import { usePanelAskState } from "../features/ask/usePanelAskState";
 import { AskDrawer } from "../features/ask/ui/AskDrawer";
@@ -163,7 +163,6 @@ export function AppShell() {
               {usesDashboardMetaRow(location.pathname, isPhoneShell) ? (
                 <DashboardMetaRow
                   onOpenRefinement={() => setIsRefinementOpen(true)}
-                  onOpenQuickLauncher={() => setIsQuickLauncherOpen(true)}
                   setDraftAppearance={setDraftAppearance}
                 />
               ) : (
@@ -223,7 +222,7 @@ export function AppShell() {
                 onClose={() => setIsMobileNavSheetOpen(false)}
               />
             </div>
-            {/* F-045: mounted at the shell level (like RefinementChatDrawer/
+            {/* F-045: mounted at the shell level (like RefinementDialog/
           QuickLauncherOverlay below) so the sidebar's pipelines "+" works from
           any route, not just the pipelines list — previously it only set
           `createModalOpen` in Redux with nothing mounted to read it outside
@@ -244,7 +243,7 @@ export function AppShell() {
             {/* HEL-516 design.md D1/D3/D3b — mounted at the shell, skipped ONLY on the exact route
           `/` (which mounts its own instance via `PanelList`). Gated on `selectedDashboardId`
           because `OutputPicker`'s `dashboardId` prop is required (mirrors
-          `RefinementChatDrawer`'s gate just below), and additionally withheld until
+          `RefinementDialog`'s gate just below), and additionally withheld until
           `currentDashboardPanelsReady` so `currentDashboardPanels` is never stale/wrong (D3b) —
           never pass `[]`. */}
             {!onDashboardView &&
@@ -257,17 +256,18 @@ export function AppShell() {
                   onClose={() => dispatch(setPanelCreationModalOpen(false))}
                 />
               )}
-            {/* HEL-411 design.md D6 — gated on selectedDashboardId !== null: RefinementChatDrawer's
-          dashboardId prop is required (the drawer always targets the currently-open dashboard,
-          never a user-typed id), so it's simply not mounted when nothing is selected. */}
+            {/* HEL-411 design.md D6 — gated on selectedDashboardId !== null: RefinementDialog's
+          dashboardId prop is required (the dialog always targets the currently-open dashboard,
+          never a user-typed id), so it's simply not mounted when nothing is selected. HEL-2032: the
+          ask's presentation (the shared BottomSheet), kept mounted while closed so the thread survives. */}
             {selectedDashboardId !== null && (
-              <RefinementChatDrawer
+              <RefinementDialog
                 open={isRefinementOpen}
                 onClose={() => setIsRefinementOpen(false)}
                 dashboardId={selectedDashboardId}
               />
             )}
-            {/* HEL-2031 -- "Ask about this panel", mounted beside the refinement drawer; only for the selected dashboard. */}
+            {/* HEL-2031 -- "Ask about this panel", mounted beside the refinement dialog; only for the selected dashboard. */}
             {selectedDashboardId !== null &&
               ask.dashboardId === selectedDashboardId &&
               ask.panelId !== null && (
@@ -279,7 +279,7 @@ export function AppShell() {
                   restoreFocusSelector={ask.restoreFocusSelector}
                 />
               )}
-            {/* HEL-665 design.md D7 — unconditional (unlike RefinementChatDrawer above): the
+            {/* HEL-665 design.md D7 — unconditional (unlike RefinementDialog above): the
           quick-launcher has no per-route/per-dashboard dependency, matching its trigger button's
           own unconditional visibility. */}
             <QuickLauncherOverlay

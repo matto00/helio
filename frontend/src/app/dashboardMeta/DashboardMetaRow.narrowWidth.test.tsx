@@ -28,14 +28,9 @@ const tierMock = jest.mocked(useMetaRowTier);
 function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
   const selected = opts.selected ?? true;
   const onOpenRefinement = jest.fn();
-  const onOpenQuickLauncher = jest.fn();
   const ctx = renderWithStore(
     <>
-      <DashboardMetaRow
-        onOpenRefinement={onOpenRefinement}
-        onOpenQuickLauncher={onOpenQuickLauncher}
-        setDraftAppearance={jest.fn()}
-      />
+      <DashboardMetaRow onOpenRefinement={onOpenRefinement} setDraftAppearance={jest.fn()} />
       <ShareProbe />
     </>,
     {
@@ -52,7 +47,7 @@ function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
     // The desktop (movable) grid is on screen; the stack below `sm` is covered by its own test.
     if (opts.stack !== true) ctx.store.dispatch(setDesktopGridDashboardId("d1"));
   });
-  return { ...ctx, onOpenRefinement, onOpenQuickLauncher };
+  return { ...ctx, onOpenRefinement };
 }
 
 beforeEach(() => {
@@ -82,13 +77,12 @@ describe("DashboardMetaRow narrow-width ladder (HEL-1576 D3)", () => {
     }
   });
 
-  it.each([2, 3] as const)(
-    "tier %i with no dashboard selected: the assistant button is still rendered",
+  it.each([0, 1, 2, 3] as const)(
+    "tier %i with no dashboard selected: no assistant button (HEL-2032)",
     (tier) => {
       tierMock.mockReturnValue(tier);
-      const { onOpenQuickLauncher } = setup({ selected: false });
-      fireEvent.click(screen.getByRole("button", { name: "Open assistant" }));
-      expect(onOpenQuickLauncher).toHaveBeenCalledTimes(1);
+      setup({ selected: false });
+      expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
     },
   );
 
@@ -107,30 +101,28 @@ describe("DashboardMetaRow narrow-width ladder (HEL-1576 D3)", () => {
     jest.useRealTimers();
   });
 
-  it("tier 2: Share and the assistant move into the kebab, with the same handlers and names", () => {
+  it("tier 2: Share moves into the kebab, which carries no Open assistant item (HEL-2032)", () => {
     tierMock.mockReturnValue(2);
-    const { onOpenQuickLauncher } = setup();
+    setup();
     expect(screen.queryByRole("button", { name: "Share dashboard" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Dashboard actions" }));
+    expect(screen.queryByRole("menuitem", { name: "Open assistant" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("menuitem", { name: "Share dashboard" }));
     expect(screen.getByTestId("share-target")).toHaveTextContent("Quarterly Revenue");
-    fireEvent.click(screen.getByRole("button", { name: "Dashboard actions" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: "Open assistant" }));
-    expect(onOpenQuickLauncher).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("button", { name: "Add panel" })).toHaveTextContent("Add panel");
   });
 });
 
 // HEL-2031: the dashboard-level ask moved into each panel's menu; the meta row carries no ask control at any tier.
 describe("DashboardMetaRow has no Ask about this dashboard (HEL-2031)", () => {
-  it.each([0, 1] as const)("tier %i: no Ask button, assistant button kept", (tier) => {
+  it.each([0, 1] as const)("tier %i: no Ask button, no assistant button (HEL-2032)", (tier) => {
     tierMock.mockReturnValue(tier);
     setup();
     expect(
       screen.queryByRole("button", { name: "Ask about this dashboard" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Open assistant" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
   });
 
   it("Add panel stays the one accent control", () => {

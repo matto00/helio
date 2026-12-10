@@ -15,7 +15,7 @@ interface ProposalHandoffProps {
 
 /** "Proposal ready" card (design.md D4) — offers a "Review proposal" action for every kind,
  *  reusing the *exact* `navigate(..., {state: {...}})` mechanism `AuthoringChatDrawer`/
- *  `RefinementChatDrawer` already use (no new hand-off machinery). HEL-739 closed the last gap:
+ *  `RefinementDialog` already use (no new hand-off machinery). HEL-739 closed the last gap:
  *  `pipeline`/`combined` now navigate to their own review routes exactly like `dashboard`/`patch`
  *  already did, replacing the former informational-only fallback card. */
 export function ProposalHandoff({ extraction }: ProposalHandoffProps) {

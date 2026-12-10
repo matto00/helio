@@ -1,0 +1,21 @@
+HEL-2032 red run, before any implementation code.
+Command (from frontend/): nice -n 19 npx jest --maxWorkers=3 RefinementDialog useRefinement refinementService DashboardMetaRow AppShell.dashboardMetaRow CommandBar.test
+
+Suites (stdout as read):
+FAIL src/app/CommandBar.test.tsx
+FAIL src/app/dashboardMeta/DashboardMetaRow.test.tsx
+FAIL src/app/dashboardMeta/DashboardMetaRow.narrowWidth.test.tsx
+FAIL src/app/dashboardMeta/DashboardMetaRow.roles.test.tsx
+FAIL src/features/dashboards/services/refinementService.test.ts
+FAIL src/app/AppShell.dashboardMetaRow.test.tsx
+FAIL src/features/dashboards/hooks/useRefinement.test.ts
+FAIL src/features/dashboards/ui/RefinementDialog.test.tsx
+    src/features/dashboards/ui/RefinementDialog.test.tsx:6:34 - error TS2307: Cannot find module './RefinementDialog' or its corresponding type declarations.
+
+Test Suites: 8 failed, 2 passed, 10 total
+Tests:       21 failed, 71 passed, 92 total
+
+Notes: RefinementDialog.test.tsx fails at import (the component does not exist yet), so its
+individual tests are not counted in the 21 failed tests; the other 7 suites fail on assertions
+(assistant button still rendered at every tier / on the phone dashboard view; the hook has no
+`attempt` / `errorRetryable`; the service sets no `retryable`).

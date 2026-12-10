@@ -1,4 +1,4 @@
-import { MessagesSquare, PencilRuler, Plus, Share2 } from "lucide-react";
+import { PencilRuler, Plus, Share2 } from "lucide-react";
 import { useRef } from "react";
 
 import { useSaveState } from "../../context/SaveStateContext";
@@ -24,7 +24,6 @@ import { useSharedDashboardMeta } from "../../features/panels/hooks/usePanelStat
 import type { Panel } from "../../features/panels/types/panel";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { ActionsMenu, type ActionsMenuItem } from "../../shared/chrome/ActionsMenu";
-import { formatCombo, isMacPlatform, shortcuts } from "../../shared/chrome/shortcuts";
 import { IconButton } from "../../shared/ui/IconButton";
 import { ICON_SIZE } from "../../shared/ui/iconSize";
 import { DashboardMetaEditTools } from "./DashboardMetaEditTools";
@@ -39,7 +38,6 @@ const KEBAB_TRIGGER_SELECTOR = '.dashboard-meta-row button[aria-label="Dashboard
 
 interface DashboardMetaRowProps {
   onOpenRefinement: () => void;
-  onOpenQuickLauncher: () => void;
   setDraftAppearance: (appearance: DashboardAppearance | null) => void;
 }
 
@@ -47,15 +45,11 @@ interface DashboardMetaRowProps {
  * HEL-1576: the dashboard view's chrome row. On the rail shell's dashboard view it REPLACES the command
  * bar (design D1, owner answer 1): it reuses the command bar's grid slot through the `app-command-bar`
  * root class, and absorbs what the command bar carried there (the save state, the appearance editor,
- * the assistant button and the actions kebab). It states facts (panel count, last refresh, sources),
+ * and the actions kebab; HEL-2032 removed the assistant button: conversations are on the rail, ⌘J and ⌘K). It states facts (panel count, last refresh, sources),
  * carries no title and no dashboard name (the tab, the context list and ⌘K carry identity), and holds
  * the dashboard actions: Edit layout (with Undo/Redo/Tidy while on), Share and the one primary, Add panel.
  */
-export function DashboardMetaRow({
-  onOpenRefinement,
-  onOpenQuickLauncher,
-  setDraftAppearance,
-}: DashboardMetaRowProps) {
+export function DashboardMetaRow({ onOpenRefinement, setDraftAppearance }: DashboardMetaRowProps) {
   const dispatch = useAppDispatch();
   const { flush } = useSaveState();
   const shareDialog = useShareDialog();
@@ -101,11 +95,6 @@ export function DashboardMetaRow({
   const iconOnly = tier >= 1;
   const shareInKebab = tier >= 2;
 
-  const quickLauncherCombo = shortcuts.find((s) => s.id === "quick-launcher")?.combo;
-  const quickLauncherLabel = quickLauncherCombo
-    ? formatCombo(quickLauncherCombo, { mac: isMacPlatform() }).join("+")
-    : "";
-
   function openShare() {
     if (!selectedDashboard) return;
     shareDialog.open({
@@ -126,20 +115,9 @@ export function DashboardMetaRow({
     if (isOwner) {
       kebabItems.push({ label: "Share", ariaLabel: "Share dashboard", onClick: openShare });
     }
-    kebabItems.push({ label: "Open assistant", onClick: onOpenQuickLauncher });
   }
 
   const editLabel = isEditing ? "Done" : "Edit layout";
-  const assistantButton = (
-    <IconButton
-      icon={<MessagesSquare size={ICON_SIZE.md} />}
-      variant="secondary"
-      size="sm"
-      onClick={onOpenQuickLauncher}
-      aria-label="Open assistant"
-      title={`Assistant (${quickLauncherLabel})`}
-    />
-  );
 
   return (
     <header
@@ -226,7 +204,6 @@ export function DashboardMetaRow({
             onPreviewChange={setDraftAppearance}
           />
         )}
-        {(!shareInKebab || !selectedDashboard) && assistantButton}
         {selectedDashboard && kebabItems.length > 0 && (
           <ActionsMenu label="Dashboard actions" items={kebabItems} />
         )}

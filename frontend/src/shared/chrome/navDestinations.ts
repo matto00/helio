@@ -70,7 +70,7 @@ const settingsPath = sections.find((entry) => entry.label === "Settings")?.path 
 /** The phone tab bar (HEL-1583, owner answer `assistant-to-header`): Home, Dashboards, Data, Pipelines, Me. Derived from
  * `homeAlias` and the registry's own destinations: only the labels ("Data", "Pipelines") and the extra
  * `activePrefixes` are phone-specific. Connectors, Assistant and Usage stay rail-only destinations; the phone reaches
- * them through the Data sub-row, the header's "Open assistant" button and the Me menu. */
+ * them through the Data sub-row, the header's "Open assistant" button (on every non-dashboard route, HEL-2032) and the Me menu. */
 export const phoneNavTabs: PhoneNavTab[] = [
   { kind: "route", ...homeAlias },
   { kind: "route", ...navEntry("dashboards") },

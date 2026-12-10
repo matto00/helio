@@ -72,14 +72,7 @@ function setup(ui: React.ReactElement, accessRole: "viewer" | "editor") {
 
 describe.each(["viewer", "editor"] as const)("a %s's freshness line", (role) => {
   it("the desktop meta row shows the refresh fact and the source from the status route", async () => {
-    setup(
-      <DashboardMetaRow
-        onOpenRefinement={jest.fn()}
-        onOpenQuickLauncher={jest.fn()}
-        setDraftAppearance={jest.fn()}
-      />,
-      role,
-    );
+    setup(<DashboardMetaRow onOpenRefinement={jest.fn()} setDraftAppearance={jest.fn()} />, role);
     expect(await screen.findByText(/^refreshed 9 hours ago$/)).toBeInTheDocument();
     expect(screen.getByText(/Sales CSV/)).toBeInTheDocument();
     expect(statusMock).toHaveBeenCalledWith("d1");

@@ -71,6 +71,32 @@ describe("postRefinement", () => {
     await expect(postRefinement(request)).rejects.toBeInstanceOf(RefinementRequestError);
   });
 
+  it.each([
+    [403, null, false],
+    [429, null, false],
+    [422, "InvalidProposal", false],
+    [422, "BudgetExceeded", false],
+    [502, "ModelFailure", true],
+    [500, null, true],
+  ])("marks a %i %s failure retryable=%s (HEL-2032)", async (status, kind, retryable) => {
+    mockedHttpClient.post.mockRejectedValueOnce(
+      Object.assign(new Error("x"), {
+        isAxiosError: true,
+        response: { status, data: { message: "m", kind } },
+      }),
+    );
+    await expect(
+      postRefinement({ target: { kind: "dashboard", id: "d" }, message: "m" }),
+    ).rejects.toMatchObject({ retryable });
+  });
+
+  it("marks a connection failure (no response) retryable", async () => {
+    mockedHttpClient.post.mockRejectedValueOnce(new Error("Network Error"));
+    await expect(
+      postRefinement({ target: { kind: "dashboard", id: "d" }, message: "m" }),
+    ).rejects.toMatchObject({ message: "Connection failed", retryable: true });
+  });
+
   it("throws a RefinementRequestError with kind null when the error body carries no kind (e.g. a missing/foreign conversationId)", async () => {
     const apiError = Object.assign(new Error("Not Found"), {
       isAxiosError: true,

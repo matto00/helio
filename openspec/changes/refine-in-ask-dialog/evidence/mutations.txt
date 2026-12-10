@@ -1,0 +1,23 @@
+HEL-2032 mutation evidence (each mutation applied alone, targeted jest run, then reverted; all fail as intended).
+
+1. Banner retry that does not re-send (useRefinementConversation.retry: setAttempt((n) => n + 1) -> setAttempt((n) => n)):
+   FAIL RefinementDialog states > the banner retry re-sends the last message: a SECOND POST with the same body
+   Tests: 1 failed, 21 passed, 22 total
+
+2. Wrong presentation (RefinementDialog BottomSheet size="md" -> size="full", the full-viewport sheet instead of the 540px dialog):
+   FAIL RefinementDialog presentation (HEL-2032) > is the shared BottomSheet at size md, named Refine with AI, and no drawer exists
+   Tests: 1 failed, 21 passed, 22 total
+
+3. Re-added phone assistant button on the dashboard view (CommandBar: removed `&& !onDashboardView`):
+   FAIL CommandBar - HEL-2032 assistant button > is absent on the dashboard view
+   FAIL CommandBar - HEL-2032 assistant button > is absent on a dashboard route with an id
+
+4. Retry offered for every failure (refinementService.isRetryable: last line -> return true):
+   FAIL postRefinement > marks a 403 null failure retryable=false (HEL-2032)
+   FAIL postRefinement > marks a 429 null failure retryable=false (HEL-2032)
+   FAIL RefinementDialog states > 403 TIER_FORBIDDEN: ... no retry
+   FAIL RefinementDialog states > 429 CHAT_LIMIT_REACHED: ... no retry
+   (3 and 4 together: Tests: 6 failed, 48 passed, 54 total)
+
+The meta row's removed button is covered by the DashboardMetaRow*.test.tsx absence assertions (the component no
+longer has the prop or the element; re-adding it would also need the prop back, so it fails at typecheck as well).

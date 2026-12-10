@@ -9,7 +9,8 @@ export function glassNavMenuTests(theme: "light" | "dark") {
     page,
     request,
   }) => {
-    await openAt(page, request, 375, theme, `free${theme}`);
+    // HEL-2032: the dashboard view has no assistant button; it is on Home.
+    await openAt(page, request, 375, theme, `free${theme}`, "/home");
     await expect(page.getByRole("button", { name: "User menu" })).toHaveCount(0);
     await page.getByRole("button", { name: "Open assistant" }).click();
     const dialog = page.getByRole("dialog", { name: "Assistant conversation" });
@@ -22,7 +23,7 @@ export function glassNavMenuTests(theme: "light" | "dark") {
     page,
     request,
   }) => {
-    await openAt(page, request, 375, theme, `beta${theme}`);
+    await openAt(page, request, 375, theme, `beta${theme}`, "/home");
     setUserTierForTest(await currentUserId(page.request), "beta");
     await page.reload();
     await expect(page.locator(".bottom-nav")).toBeVisible();
