@@ -1,0 +1,9 @@
+Mutation runs for SourceListTable.tlsBadge.test.tsx (cd frontend && nice -n 19 npm test -- --testPathPatterns=SourceListTable.tlsBadge --maxWorkers=3)
+
+Baseline (implementation present): 8 passed (see green run in the final gate).
+
+M1: predicate inverted (config.tlsMode !== "insecure")
+    Tests: 4 failed, 4 passed, 8 total   -> RED (the insecure row loses its badge; verify / absent-tlsMode SQL rows gain one)
+M2: badge hidden (predicate ANDed with source.id === "", never true)
+    Tests: 2 failed, 6 passed, 8 total   -> RED (the two positive tests fail: label test and exactly-one-on-insecure-row test)
+Both mutations reverted afterwards.

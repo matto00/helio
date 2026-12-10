@@ -1,0 +1,13 @@
+RED run, against unmodified SourceListTable.tsx (no badge rendered).
+Command: cd frontend && nice -n 19 npm test -- --testPathPatterns=SourceListTable.tlsBadge --maxWorkers=3
+Exit code: 1
+(Abbreviated: the DOM dumps jest prints per failure are omitted; the tool output was itself truncated.)
+
+FAIL src/features/sources/ui/SourceListTable.tlsBadge.test.tsx
+  - labels the badge with the seam-pinned warning sentence
+      TestingLibraryElementError: Unable to find an accessible element with the role "img" and name
+      "TLS verification is off: this database's password and data can be read or changed in transit."
+  - shows exactly one badge, on the insecure SQL row
+      TestingLibraryElementError: Unable to find an accessible element with the role "img" and name
+      "TLS verification is off: this database's password and data can be read or changed in transit."
+  (the negative cases - verify / absent tlsMode / dataset / csv / rest rows - pass vacuously before the change, as expected)
