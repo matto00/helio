@@ -187,11 +187,14 @@ for (const { theme, width } of CASES) {
           bandColour: carrier?.markArea?.data?.[0]?.[0]?.itemStyle?.color,
           extent: m.getComponent("yAxis").axis.scale.getExtent(),
           barWidth: m.getSeriesByIndex(0).getData().getItemLayout(0)?.width,
-          plotWidth: (
-            m.getComponent("grid") as unknown as {
-              coordinateSystem: { getRect(): { width: number } };
-            }
-          ).coordinateSystem.getRect().width,
+          ...(() => {
+            const r = (
+              m.getComponent("grid") as unknown as {
+                coordinateSystem: { getRect(): { x: number; width: number } };
+              }
+            ).coordinateSystem.getRect();
+            return { plotWidth: r.width, plotRight: r.x + r.width };
+          })(),
           legendData: JSON.stringify(opt.legend?.[0]?.data ?? []),
         };
       });
@@ -205,21 +208,32 @@ for (const { theme, width } of CASES) {
         return {
           extent: m.getComponent("yAxis").axis.scale.getExtent(),
           barWidth: m.getSeriesByIndex(0).getData().getItemLayout(0)?.width,
-          plotWidth: (
-            m.getComponent("grid") as unknown as {
-              coordinateSystem: { getRect(): { width: number } };
-            }
-          ).coordinateSystem.getRect().width,
+          ...(() => {
+            const r = (
+              m.getComponent("grid") as unknown as {
+                coordinateSystem: { getRect(): { x: number; width: number } };
+              }
+            ).coordinateSystem.getRect();
+            return { plotWidth: r.width, plotRight: r.x + r.width };
+          })(),
         };
       });
       console.log(`[HEL-1306 e2e] ${label} plain bar ${JSON.stringify(plain)}`);
       expect(plain!.extent[1]).toBeLessThan(95);
       // The marks must not change the bar width (an empty bar carrier halves it). The grid sits at the canvas edge and
-      // ECharts' outer bounds shrink it just enough to keep the value-axis labels on the canvas, so the plot follows
-      // the widest label: the marked chart's axis runs to 100 ("100") and the plain one's to 40 ("40"), about one digit
-      // (~7px) of plot width. So the bar widths may differ, but only by exactly the plot widths' ratio: anything else
-      // (a carrier bar, a changed grid margin on one chart) breaks the equality. The 0.95 floor stays as the coarse
-      // guard against the carrier's 50% halving.
+      // ECharts' outer bounds shrink it just enough to keep the value-axis labels on the canvas, so the plot's LEFT edge
+      // follows the widest label (the marked axis runs to "100", the plain one's to "40": about one digit, ~7px) and the
+      // bar widths may differ by that much. Three assertions, each catching a different break:
+      // - the plot's RIGHT edge is the same on both charts (0.5px): only the label side differs, so a marks-induced
+      //   change to the right/top/bottom margin shows here. A bar is a fixed fraction of plotWidth / categories, so
+      //   no bar-width assertion can see a pure plot-width change.
+      // - the bar-width ratio equals the plot-width ratio: the bars themselves are not changed by the marks (a carrier
+      //   bar, a different gap) beyond the plot width.
+      // - the ratio stays above 0.95: the coarse guard against the carrier's 50% halving and any large shrink.
+      expect(
+        Math.abs(info!.plotRight - plain!.plotRight),
+        `plot right edge ${info!.plotRight} vs ${plain!.plotRight}`,
+      ).toBeLessThan(0.5);
       const barRatio = info!.barWidth! / plain!.barWidth!;
       const plotRatio = info!.plotWidth / plain!.plotWidth;
       expect(
