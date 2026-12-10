@@ -1,0 +1,42 @@
+HEL-2010 before-measurements (unchanged CSS, main 4ede941cc). Source: e2e/hel2010-source-warning-spacing.spec.ts run against the live dev stack (7442/10349).
+Values are vertical CSS px: bottom edge of the first element to top edge of the second (getBoundingClientRect). Format M|width|theme|label|px.
+Identical in light and dark and at 1280 and 390 px for every row (the panel and modal stacks are width-independent), listed once per width below.
+
+--- panel (REST source with paging warning; SQL source with insecure tlsMode) ---
+rest closed header(prev sibling)->paging warning     8
+rest closed paging warning->next sibling             12
+rest OPEN settings actions row->paging warning       0    <-- AC1 defect (expect 12)
+rest open paging warning->next sibling               12
+rest re-closed prev->paging warning                  8
+sql closed prev->panel TLS warning                   8
+sql closed TLS warning->next sibling                 12
+sql OPEN actions row->panel TLS warning              0    <-- AC1 defect (expect 12)
+sql open panel TLS warning->next sibling             12
+
+--- SQL settings form (TLS group) ---
+toggle->TLS warning                                  8
+TLS warning->Row cap field                           28   <-- AC2 defect (expect 16/16)
+
+--- add-source modal, SQL tab, "Verify TLS" off ---
+toggle->TLS warning                                  8
+TLS warning->#sql-role-hint                          20   <-- uneven (expect 8/8)
+host field->port field                               0    (pre-existing, unchanged by this ticket)
+#sql-role-hint->query field                          0    (pre-existing, unchanged by this ticket)
+
+Raw log lines (desktop|light shown; desktop|dark, phone|light, phone|dark are numerically identical):
+M|desktop|light|rest closed prev->paging|8
+M|desktop|light|rest closed paging->next|12
+M|desktop|light|rest open actions->paging|0
+M|desktop|light|rest open paging->next|12
+M|desktop|light|rest reclosed prev->paging|8
+M|desktop|light|sql closed prev->tls|8
+M|desktop|light|sql closed tls->next|12
+M|desktop|light|sql open actions->panel tls|0
+M|desktop|light|sql open panel tls->next|12
+M|desktop|light|sql form toggle->tls|8
+M|desktop|light|sql form tls->row cap field|28
+M|desktop|light|sql reclosed prev->tls|8
+M|desktop|light|modal toggle->tls|8
+M|desktop|light|modal tls->role hint|20
+M|desktop|light|modal host field->port field|0
+M|desktop|light|modal role hint->query field|0

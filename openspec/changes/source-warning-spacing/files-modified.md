@@ -1,0 +1,5 @@
+- `e2e/hel2010-source-warning-spacing.spec.ts` — new computed-box spec (panel warnings, SQL settings form, add-source modal; 1280/390, both themes)
+- `frontend/src/features/sources/ui/SqlTlsWarning.css` — drops the outer margin-bottom that leaked into flex/gap layouts
+- `frontend/src/features/sources/ui/EditSourceSettings.css` — TLS group gap --space-2 to --space-4 (16/16 around the warning)
+- `frontend/src/features/sources/ui/SourceDetailPanel.css` — 12 px gap between the open settings form and the warning that follows it
+- `openspec/changes/source-warning-spacing/` — tasks, red-run, before/after measurements, mutations, screenshots
