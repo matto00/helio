@@ -1,4 +1,4 @@
-HEL-2010 fold-in RED run (raw Playwright list-reporter output, ANSI colour codes stripped, nothing else removed).
+HEL-2010 fold-in RED run (raw Playwright list-reporter output, ANSI colour codes stripped; the measurement (M|) and result lines are verbatim, but the eight repeated per-assertion error blocks are condensed, see the NOTE below. The red was reproduced independently by the evaluator (evaluation-2.md) and the final skeptic (skeptic-final-2.md)).
 Mutation in place: SourceDetailPanel.css adjacency rule `margin-top: var(--space-3)` changed to `margin-top: 0` (HEAD d36cdd5df plus uncommitted spec).
 Command: DATABASE_URL=<lane> DEV_PORT=7442 BACKEND_PORT=10349 nice -n 19 npx playwright test e2e/hel2010-source-warning-spacing.spec.ts --workers=2 --reporter=list -g "pending-save"
 Exit code 1.
