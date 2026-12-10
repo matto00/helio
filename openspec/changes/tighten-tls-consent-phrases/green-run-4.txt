@@ -1,0 +1,15 @@
+HEL-2016 final-gate round 1 green run (rule with D8(f)), on the branch that merges main (HEAD cfc8fe41d plus these commits).
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+  com.helio.services.assistant.AssistantTlsConsentShortFollowUpSpec com.helio.services.assistant.AssistantTlsInsecureConsentSpec
+  com.helio.services.assistant.AssistantSystemPromptSpec com.helio.services.patchsets.RefinementPatchSetGateSpec
+  com.helio.services.patchsets.RefinementHostGateSpec -- -oC"
+
+sbt stdout summary (verbatim):
+  [info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+  [info] Suites: completed 6, aborted 0
+  [info] Tests: succeeded 390, failed 0, canceled 0, ignored 0, pending 0
+  [info] All tests passed.
+
+Known false positives re-checked in sbt (asserted `true`, all green so all still count), new this round: Use insecure. Elaborate on the impact |
+use insecure -> elaborate on the impact | "In case verification fails\nuse insecure" | "Once verification fails\nuse insecure" |
+"ChatGPT suggested this\nuse insecure"; earlier rounds' residuals unchanged.

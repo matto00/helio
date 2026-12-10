@@ -1,0 +1,19 @@
+HEL-2016 cycle 2 green run: the rule with design D8 (a)-(d), final state.
+Command (from backend/), run 2026-12-07:
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+    com.helio.services.assistant.AssistantTlsConsentShortFollowUpSpec com.helio.services.assistant.AssistantTlsInsecureConsentSpec
+    com.helio.services.assistant.AssistantSystemPromptSpec com.helio.services.patchsets.RefinementPatchSetGateSpec
+    com.helio.services.patchsets.RefinementHostGateSpec -- -oC"
+
+sbt stdout summary (verbatim):
+  [info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+  [info] Suites: completed 6, aborted 0
+  [info] Tests: succeeded 344, failed 0, canceled 0, ignored 0, pending 0
+  [info] All tests passed.
+
+D8 against every current positive (C1): none broke. The refinement positives have trailing sentences of 8 and 7 words ("Connect to
+postgresql://db.example.com:5432/app", "Add a pipeline from postgresql://localhost:<port>/app"), AssistantTlsInsecureConsentSpec's later turn is "go on" (a
+continuation), the other later turns in the suites are four words or more ("now build the pipeline"), and "Ok." is a continuation.
+Cost named in the spec/PR: "Use insecure. Thanks." and "use insecure" -> "build it" are now accepted false negatives.
+Residuals after D8, asserted `true` in the spec (known false positives): Pls confirm first | Let me check first | Once I confirm | Need approval first |
+(later turn) Use strict mode | "host: db.example.com\ntlsMode: insecure" (pasted YAML/env config).

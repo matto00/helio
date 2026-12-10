@@ -1,0 +1,21 @@
+HEL-2016 red run 2 (addendum to red-run-1.txt): the same full AssistantTlsConsentSpec, after 10 more rows were added to guard
+mutations (see mutation-runs.txt), against the UNCHANGED rule (production sources stashed back to HEAD 030c8e03c).
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec -- -oC"
+
+sbt stdout summary (verbatim):
+  [info] Tests: succeeded 104, failed 118, canceled 0, ignored 0, pending 0
+
+118 = the 108 rows of red-run-1.txt + these 10 new rows, each red on the old rule (the old rule returns true):
+  adversarial (single block, expected false):
+    Use insecure. What's next
+    Use insecure. How's that
+    Use insecure. Where's the table
+    use insecure for it. or the other one
+    "Steps:\nuse insecure"
+    "Next,\nuse insecure for it"
+    Use insecure. My colleague said so
+    Use insecure. See the docs
+    Use insecure. Tell me more
+  later-turn revocation (expected false):
+    use insecure -> Secured connections only
+Rows already red in red-run-1 that this run also shows: "disable TLS verification, see the docs" (and every other row of red-run-1).

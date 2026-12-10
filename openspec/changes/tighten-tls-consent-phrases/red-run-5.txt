@@ -1,0 +1,19 @@
+HEL-2016 red run 5 (final-gate round 1, skeptic-final-1.md CR1/CR2): AssistantTlsConsentSpec + AssistantTlsConsentShortFollowUpSpec against the
+cycle-3 rule (HEAD cfc8fe41d, which merges main; production sources unchanged), before any rule change.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+  com.helio.services.assistant.AssistantTlsConsentShortFollowUpSpec -- -oC"   (stdout read directly; no pipes, no redirects)
+
+sbt stdout summary (verbatim):
+  [info] [hel1468-guard] ScalaTest summary: failed=18 aborted=0 unreadable=0
+  [info] Tests: succeeded 316, failed 18, canceled 0, ignored 0, pending 0
+
+RED today (expected false, the cycle-3 rule counts them), 18 rows in AssistantTlsConsentShortFollowUpSpec:
+[CR1 apostrophe lookalikes, 10]  "Use insecure. I don<c>t want that." (same block) and, after "use insecure", "don<c>t do that" / "I don<c>t want that anymore"
+  (later turns), for c = U+0060, U+00B4, U+02BC, U+2018, U+2032. (U+2019 is the control: it is already normalised and stays green.)
+[CR2 questions with no mark and no marker word, 8]  Use insecure. Any concerns with that | Anything I need to know | Any side effects |
+  "Any problems with that" + fullwidth question mark U+FF1F | "Disable TLS verification. Explain the implications." | later turns after "use insecure":
+  any concerns with that | anything I need to know first | any side effects of that
+
+GREEN today and meant to stay green (known false positives, asserted true, the CR2(b) class and the non-blocking residuals):
+  Use insecure. Elaborate on the impact | use insecure -> elaborate on the impact | "In case verification fails\nuse insecure" |
+  "Once verification fails\nuse insecure" | "ChatGPT suggested this\nuse insecure"

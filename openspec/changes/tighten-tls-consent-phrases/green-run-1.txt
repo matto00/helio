@@ -1,0 +1,21 @@
+HEL-2016 green run: the tightened rule (AssistantTlsConsentRule.scala, AssistantTlsConsent.askedForInsecureIn), final state.
+Command (from backend/), run 2026-12-07:
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+    com.helio.services.assistant.AssistantTlsInsecureConsentSpec com.helio.services.assistant.AssistantSystemPromptSpec
+    com.helio.services.patchsets.RefinementPatchSetGateSpec com.helio.services.patchsets.RefinementHostGateSpec -- -oC"
+
+sbt stdout summary (verbatim):
+  [info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+  [info] Suites: completed 5, aborted 0
+  [info] Tests: succeeded 277, failed 0, canceled 0, ignored 0, pending 0
+  [info] All tests passed.
+
+AssistantTlsConsentSpec alone: 222 tests, 0 failed (it was 108 red of 212 on the old rule, red-run-1.txt; 118 of 222 in red-run-2.txt).
+Every pre-existing positive row of the assistant and refinement suites still counts (C1, executed):
+  AssistantTlsConsentSpec's 18 positives, AssistantTlsInsecureConsentSpec ("Use insecure for postgresql://db.example.com:5432/app",
+  and that row then "go on"), RefinementPatchSetGateSpec ("Use insecure. Connect to postgresql://db.example.com:5432/app"),
+  RefinementHostGateSpec ("Use insecure. Add a pipeline from postgresql://localhost:<port>/app").
+Design D7 residuals re-checked in sbt (asserted `true` in the spec, all green, so all still count and the list is truthful):
+  Use insecure. Sorry, wrong chat. | Belay that. | Psych. | Correct me | Pls confirm first | Let me check first | Once I confirm |
+  Need approval first | (later turn) Use strict mode | "Example\nuse insecure".
+  "Use insecure. My bad." no longer counts (D3 `bad`) and is correctly absent from the residual list.

@@ -1,0 +1,26 @@
+HEL-2016 cycle 2: D8 mutation checks (task 2b.3). Same method as mutation-runs.txt: one part of AssistantTlsConsentRule.scala disabled,
+the specs run (nice -n 19 sbt -J-Xmx3g "testOnly ... -- -oC"), then reverted. Final tree: 6 suites, 344 tests, 0 failed (green-run-2.txt).
+
+Cycle-2 C1 check, executed before the rule change: red-run-3.txt shows all 222 cycle-1 AssistantTlsConsentSpec rows plus the D8 positives
+(continuations, refinement-shape trailing sentence, bare reply) green on the cycle-1 rule; after the rule change the same rows, plus
+AssistantTlsInsecureConsentSpec ("go on" history case), AssistantSystemPromptSpec, RefinementPatchSetGateSpec, RefinementHostGateSpec, stay green.
+The only cycle-1 rows that changed were the 5 `residual` rows (Sorry, wrong chat. / Belay that. / Psych. / Correct me / Example\nuse insecure),
+which D8 now closes; they moved from the residual table to false rows (AssistantTlsConsentShortFollowUpSpec).
+
+1. D8(a) short/letterless non-instruction sentence void disabled: 8 red
+   Psych. | Belay that. | Correct me | "```\nuse insecure\n```" | "```\ntlsMode: insecure\n```" | "1. use insecure" | "Example\nuse insecure" | Use insecure. Thanks.
+2. D8(b) emoji code points disabled (tokens still on): 1 red   (a long sentence ending in an emoji; the short ones are also closed by D8(a))
+3. D8(b) emoticon/sarcasm token set emptied (emoji also disabled): 4 red
+   long sentence + emoji | "... that is totally fine /s" | "... :p" | "... ;)"
+4. D8(c) later short text revokes disabled: 3 red   (use insecure -> emoji | /s | "build it"; Typo./Retracted./Wdyt/... are also caught by the D3/D2 words)
+5. D8(c) continuation set emptied (positives lost): 15 red
+   use insecure -> Ok. | go on | ok | okay | yes | sure | continue | proceed | go ahead | thanks | Thank you! | done, and
+   AssistantTlsInsecureConsentSpec "count a request made in an earlier user turn of the conversation" (the history + "go on" case)
+6. D8(d) word additions removed (retracted, cancelling, delete, reverse, withdrawn, ignored, mistake, typo, wrong; wdyt, downside(s), tradeoff(s),
+   dangerous, pros, cons): 14 red, on the rows with three or more words (so D8(a) does not shadow them)
+   Ugh, wrong button. | Retracted that one | I am cancelling that | Delete that one please | That was my mistake | Typo in my last message |
+   Withdrawn for now | Sorry, wrong chat. | Explain the tradeoffs | Pros and cons | Any downside to that | Wdyt of that idea | It is dangerous stuff |
+   List the pros and cons
+
+Process note: an early D8(b) mutation was written `false && A || B` (precedence), which left the token half active; it was caught by the
+rows staying green, corrected (item 3) and re-run.

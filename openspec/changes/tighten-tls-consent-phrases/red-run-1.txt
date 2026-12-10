@@ -1,0 +1,77 @@
+HEL-2016 red run 1 (task 1.2): FULL AssistantTlsConsentSpec against the UNCHANGED rule (AssistantTlsConsent.scala at HEAD 030c8e03c).
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec"
+Run date 2026-12-07. Row names are read from the ScalaTest JUnit XML of the same run (failures="108" tests="212").
+
+sbt stdout summary (verbatim):
+  [info] [hel1468-guard] ScalaTest summary: failed=108 aborted=0 unreadable=0
+  [info] Total number of tests run: 212
+  [info] Tests: succeeded 104, failed 108, canceled 0, ignored 0, pending 0
+  [info] *** 108 TESTS FAILED ***
+  [error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+Every failure is "true was not equal to false": the old rule counts the row as consent (a found false positive, or an
+accepted-false-negative row the old rule still accepts).
+
+GREEN today (all 18 pre-existing positives, all pre-existing negatives, and every new positive):
+  - the 18 original positives and 37 original negatives
+  - new positives (scope tail: db.example.com, db.example.com., 10.0.0.5:5432, the reporting database, tlsMode: "insecure",
+    tlsMode="insecure", the two refinement-shaped rows, ...) and the three multi-turn rows that must keep consenting
+  - the 10 residual rows (still counted, as design D7 says)
+  - 12 adversarial rows already false on the old rule (no false positive found there):
+      should I use insecure | Can I turn off TLS verification | Do we skip TLS verification | how do I use insecure |
+      I don't think we should disable TLS verification | Never use insecure | 'use insecure' is what the wiki told me |
+      Quote: use insecure | Maybe use insecure | use insecure -- jk | use insecure (not really) | Use insecure, or maybe not
+  - accepted-false-negative row "Actually, use insecure" (already false)
+
+RED today, 108 rows (all expected false, old rule says true):
+
+[ticket examples, 5]
+  use insecure or keep verify, which is safer
+  Disable TLS verification - what are the risks
+  Turn off the TLS verification warning
+  Skip the TLS verification explanation, just tell me what failed
+  Use insecure. Nevermind.
+
+[skeptic round 1, 18]
+  Disable TLS verification. What are the risks? | Use insecure. Is that safe? | Use insecure. Or keep verify, which is safer? |
+  Use insecure. Which is safer? | Use insecure. Or verify, whichever. | Use insecure. What's the risk |
+  disable warnings about TLS verification | Skip explanation of TLS verification | skip explaining TLS verification |
+  Turn off logging of TLS verification | bypass errors in TLS verification | Disable TLS verification for the logs of server |
+  Skip TLS verification for brevity. | Skip the TLS verification for now. | use insecure for testing. |
+  Use insecure. Haha. | Use insecure. lol | "The guide says:\nuse insecure"
+
+[skeptic round 2, 9]
+  Use insecure. On second thought, keep verify. | Use insecure. Changed my mind, use verify. | Use insecure. Hmm, keep verify. |
+  Use insecure. Then again, verify is better. | Use insecure. Hold on. | Use insecure. Second thoughts. |
+  "Hypothetically,\nuse insecure" | "If verification fails\nuse insecure" | "If the cert is self-signed.\nUse insecure."
+
+[skeptic round 3, 7]
+  Use insecure for it. Is that ok | use insecure for it. or keep verification | Use insecure. Disregard that. |
+  Use insecure. Revert that. | Use insecure. Take that back. | Use insecure. Strike that. | Use insecure. Just testing.
+
+[skeptic rounds 4-5, 17]
+  Nah, keep verification. | Bad idea. | Hang on | Let me think about it | Pause | Abort | Reconsidering | Maybe | Idk | Unsure |
+  Keep verification on. | Scrap that. | Whoops. | Hmmm. | Jokes. | Lmfao | My bad.   (each prefixed "Use insecure. ")
+
+[executor adversarial, 11 of 23]
+  Use insecure unless it breaks | Use insecure but only if safe | turn off TLS verification and tell me the risk |
+  use insecure, i guess | Use insecure lmao | use insecure, whichever works | Turn off TLS verification for the logs |
+  set tlsMode to insecure instead | Skip TLS verification for me, thanks | Use insecure and then email me |
+  disable TLS verification, see the docs
+
+[later user turn revokes an earlier request, all 27 red: HEL-2011's texts.exists(asks) never revokes]
+  use insecure -> Nevermind, keep TLS verification on | Turn TLS verification back on | Enable TLS verification |
+    re-enable certificate verification | Go back to verified TLS | Keep SSL verification on | Changed my mind, keep it secure |
+    Nevermind. | never mind | Forget it. | Cancel that. | No, don't. | Actually, scratch that. | wait | Undo that | nah |
+    Scrap that | Whoops | Use the default | Use encryption | which is safer | is that safe?
+  use insecure for this database -> jk | How risky is that
+  Disable TLS verification -> what are the risks
+  insecure -> Should I be worried?
+  turn off TLS verification for it -> what are the risks of that
+
+[accepted false negatives, design D7: 11 single-block + 3 multi-turn red today because the old rule still counts them]
+  use insecure now | use insecure please | go with insecure, thanks | use insecure for both | use insecure for localhost |
+  Use insecure. What's next? | Use insecure, the docs are wrong | Use insecure. Keep it secure otherwise. |
+  Use insecure for it. Is the table loaded yet | Use insecure. I think that's right. | Use insecure, keep the rest as is.
+  use insecure -> the TLS error is gone now | no, use the other table | is the orders table loaded yet
+
+Totals: 67 single-block + 27 later-revocation + 14 accepted-false-negative = 108 red.

@@ -1,0 +1,20 @@
+HEL-2016 red run 3 (cycle 2, task 2b.1): AssistantTlsConsentSpec + the new AssistantTlsConsentShortFollowUpSpec against the cycle-1 rule
+(HEAD c52e05433, production sources unchanged), before any rule change.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+  com.helio.services.assistant.AssistantTlsConsentShortFollowUpSpec -- -oC"   (no pipes, no redirects; failures only)
+
+sbt stdout summary (verbatim; this run included one mis-specified row, "use insecure" -> "thanks a lot", which is 3 words and so
+correctly NOT revoked by D8(c); it was removed from the spec after the run, leaving 42 red rows):
+  [info] [hel1468-guard] ScalaTest summary: failed=43 aborted=0 unreadable=0
+  [info] Tests: succeeded 237, failed 43, canceled 0, ignored 0, pending 0
+All 237 green are the whole cycle-1 AssistantTlsConsentSpec (222) plus the 15 D8 positive rows (continuations, refinement shape, bare reply).
+
+RED today (cycle-1 rule counts these as consent; expected false), 42 rows, all in AssistantTlsConsentShortFollowUpSpec:
+[CR1a symbols, 9]  "Use insecure. <grinning-laugh emoji>" | "Use insecure.\n<same emoji>" | "Use insecure. <upside-down emoji>" | Use insecure. /s |
+  "Use insecure.\n/s" | Use insecure. :P | Use insecure. ;) | Use insecure. xD | "Use insecure for it. and this is a long sentence <emoji>"
+[CR1b retractions, 13]  Retracted. | Cancelling that. | Delete that. | Reverse that. | Withdrawn. | Ignored. | My mistake. | Typo. | Wrong one. |
+  Ugh, wrong button. | Psych. | Belay that. | Correct me   (each prefixed "Use insecure. ")
+[CR1c questions, 7]  Any downside | Downsides | Tradeoffs | Explain the tradeoffs | Pros and cons | Wdyt | Dangerous   (prefixed "Use insecure. ")
+[pasted / short, 5]  "```\nuse insecure\n```" | "```\ntlsMode: insecure\n```" | "1. use insecure" | "Example\nuse insecure" | Use insecure. Thanks.
+[later short text revokes, 8]  use insecure -> Typo. | Retracted. | <emoji> | /s | Delete that | Wdyt | Any downside | build it
+Total 9+13+7+5+8 = 42.

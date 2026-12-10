@@ -1,0 +1,18 @@
+HEL-2016 red run 4 (cycle 3, evaluation-2 CR1/CR2): AssistantTlsConsentSpec + AssistantTlsConsentShortFollowUpSpec against the cycle-2 rule
+(HEAD 6f6c0f544, production sources unchanged), before any rule change.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec
+  com.helio.services.assistant.AssistantTlsConsentShortFollowUpSpec -- -oC"   (stdout read directly; no pipes, no redirects)
+
+sbt stdout summary (verbatim):
+  [info] [hel1468-guard] ScalaTest summary: failed=13 aborted=0 unreadable=0
+  [info] Tests: succeeded 296, failed 13, canceled 0, ignored 0, pending 0
+
+RED today (expected false, cycle-2 rule counts them), 13 rows:
+[CR2(a), same block, 7]  Use insecure. Just messing with you. | I was trolling you. | Gotcha, you fell for it. | Just fooling around here. |
+  Sent that by accident. | Sent that accidentally. | Meant to send that elsewhere.
+[CR1 and CR2(a), later turn after "use insecure", 6]  you fell for it <emoji> | just messing with you <emoji> | great, now build it <rocket emoji>
+  (accepted false negative) | that was totally fine :p | sent that by accident | gotcha, you fell for it
+
+GREEN today and meant to stay green (known false positives, asserted true, the CR2(b) residual class and the extra deferrals):
+  Use insecure. That was a test message. | Use insecure. Just pulling your leg. | use insecure -> that was a test message |
+  Use insecure. Ask my manager first. | Run it by me first. | After I double-check the certs. | Pending sign-off from security.

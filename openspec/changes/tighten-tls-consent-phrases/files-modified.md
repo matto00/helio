@@ -1,0 +1,10 @@
+- `backend/src/main/scala/com/helio/services/assistant/AssistantTlsConsentRule.scala` — new: the phrase rule (closed word tables, sentence-final instruction forms with a closed scope tail, block-level question/retraction/reported voids, design D8 short/symbol follow-up voids, apostrophe-lookalike normalisation, later-turn revocation predicate incl. emoji and short non-continuations); split out so the consent object stays small
+- `backend/src/main/scala/com/helio/services/assistant/AssistantTlsConsent.scala` — drops the old inline phrase rule, delegates to AssistantTlsConsentRule, and `askedForInsecureIn` now means "last consenting text, not revoked by a later one" (design D5, D8)
+- `backend/src/test/scala/com/helio/services/assistant/AssistantTlsConsentSpec.scala` — ticket, skeptic-round and adversarial false rows, scope-tail and multi-turn positives, later-turn revocation rows, accepted-false-negative and known-false-positive (residual) tables
+- `backend/src/test/scala/com/helio/services/assistant/AssistantTlsConsentShortFollowUpSpec.scala` — new: design D8 rows from evaluations 1-3 and the final gate (symbols, retractions, jokes, questions, apostrophe lookalikes, pasted/short shapes, short and emoji later texts, continuations)
+- `openspec/changes/tighten-tls-consent-phrases/red-run-1.txt` .. `red-run-5.txt` — red-first evidence on the unchanged rule for each cycle
+- `openspec/changes/tighten-tls-consent-phrases/green-run-1.txt` .. `green-run-4.txt`, `mutation-runs.txt` .. `mutation-runs-4.txt` — green runs and per-rule mutation checks
+- `openspec/changes/tighten-tls-consent-phrases/pr-table.md` — old-vs-new rule, row by row, for the PR body (residuals and accepted false negatives updated)
+- `openspec/changes/tighten-tls-consent-phrases/design.md`, `specs/assistant-sql-tls-consent/spec.md` — D7 residual list, D8(e)/(f), new scenarios and the known-residuals note
+- `openspec/changes/tighten-tls-consent-phrases/tasks.md` — checkboxes
+- `openspec/changes/tighten-tls-consent-phrases/evaluation-1.md` .. `evaluation-3.md`, `skeptic-final-1.md` — reviewer reports (evidence chain)

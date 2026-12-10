@@ -1,0 +1,10 @@
+HEL-2016 cycle 3 mutation checks (task 2c.4). Same method as before, stdout read directly (no pipes, no redirects). Final tree: green (green-run-3.txt).
+
+1. D8(e) `hasSymbol` removed from `revokes`: 3 red
+   use insecure -> you fell for it <emoji> | great, now build it <rocket emoji> | that was totally fine :p
+2. D3 cycle-3 words (messing, trolling, gotcha, fooling, accident, accidentally, elsewhere) removed: 9 red
+   Use insecure. Just messing with you. | I was trolling you. | Gotcha, you fell for it. | Just fooling around here. | Sent that by accident. |
+   Sent that accidentally. | Meant to send that elsewhere. | later turns: sent that by accident | gotcha, you fell for it
+
+C1 for cycle 3: the rule only gained revocation and void conditions; every positive of the assistant and refinement suites (including the
+history + "go on" case and the refinement trailing sentences) stays green in the six-suite run.
