@@ -1,0 +1,26 @@
+HEL-2031 red runs (task 1), recorded before any implementation code. Only the AskScope.PanelScope case class existed (a
+type stub so the specs compile); no gate, route, tool-scope, UI or service code existed.
+
+== Backend: sbt "testOnly AskPanelScopeSpec AskGranteeRlsSpec"  (nice -n 19 sbt -J-Xmx3g) ==
+probe (D1) dashboard-only viewer: Output route 404 (asserted first, passes), panel route
+  "404 Not Found was not equal to 200 OK (AskPanelScopeSpec.scala:106)"   FAILED (no route)
+admit owner/editor/viewer with 200                    FAILED  404 Not Found was not equal to 200 OK
+free-tier grantee 403 TIER_FORBIDDEN                  FAILED  404 Not Found was not equal to 403 Forbidden
+beta charged once at server-default weight w/ retry   FAILED  404 Not Found was not equal to 200 OK
+list_board_outputs lists only the asked panel's Output + other panel's Output id is an error result
+                                                      FAILED  scala.MatchError: PanelScope(...) at AskAccess.gate(AskAccess.scala:31)
+filter gated to the asked panel's own controls        FAILED  scala.MatchError: PanelScope(...)
+panel removed between hops -> hop 2 error             FAILED  scala.MatchError: PanelScope(...)
+pin only for owner / pipeline editor                  FAILED  scala.MatchError: PanelScope(...)
+AskGranteeRlsSpec "HEL-2031: panel-scoped ask under NOBYPASSRLS pool"   FAILED (first run: panel lookup; rerun after fix: MatchError)
+every refusal shape = one 404 body                    passes (vacuously: no route yet; becomes meaningful when the route exists)
+ExistenceNotLeakedRoutesSpec panel rows               pass (vacuously 404 without the route; guard, not red)
+Totals (first run): Tests succeeded 5, failed 9.
+
+== Frontend: jest (3 workers) over src/features/ask, PanelCardHeader.ask, PanelDetailModal.ask/.roles, CommandBar, dashboardMeta ==
+Test Suites: 11 failed, 11 passed, 22 total;  Tests: 11 failed, 122 passed, 133 total
+New suites that cannot load (features/ask/PanelAskContext does not exist): PanelCardHeader.ask.test.tsx, PanelDetailModal.ask.test.tsx
+Type/import failures (askPanel, scope kind "panel", AskDrawer panelId): askService.test.ts, useAsk.test.tsx, AskDrawer.test.tsx,
+  AskPanel.test.tsx, AskPanel.tiersAndErrors.test.tsx, AskAnswerCard.grantee.test.tsx
+Behaviour failures: CommandBar.test.tsx (4: kebab still carries "Ask about this dashboard", viewer kebab not empty),
+  DashboardMetaRow.narrowWidth.test.tsx (3), DashboardMetaRow.roles.test.tsx (4).

@@ -143,6 +143,11 @@ object ExistenceNotLeakedRows {
     // foreign and an absent id even with no model client configured. AskPinBuilder only decides the pin of an answer a
     // caller already got; it is listed because it calls requireAccess("pipeline") (never reachable by a stranger probe).
     Row("POST dashboard ask", HttpMethods.POST, "/api/dashboards/{id}/ask", Dashboard, Set("AskAccess.scala", "AskPinBuilder.scala"), Json("""{"question":"q"}""")),
+    // HEL-2031: the panel ask; the seeded panel is `text`, so even the owner gets the one 404 (hence no owner control).
+    Row("POST panel ask (dashboard probed)", HttpMethods.POST, s"/api/dashboards/{id}/panels/$AnyUuid/ask", Dashboard, Set("AskAccess.scala"),
+      Json("""{"question":"q"}"""), ownerControl = false),
+    Row("POST panel ask (panel probed)", HttpMethods.POST, "/api/dashboards/{dash}/panels/{id}/ask", Panel, Set("AskAccess.scala"),
+      Json("""{"question":"q"}"""), ownerControl = false),
     // HEL-1743: the seeded Output is not an insight, so even the owner gets the one 404 an unknown id gets (hence no owner control).
     Row("POST insight refresh", HttpMethods.POST, "/api/outputs/{id}/insight/refresh", OutputT, Set("InsightAccess.scala"), Json("{}"), ownerControl = false),
     Row("POST output ask", HttpMethods.POST, "/api/outputs/{id}/ask", OutputT, Set("AskAccess.scala"), Json("""{"question":"q"}""")),

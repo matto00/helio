@@ -92,11 +92,17 @@ export function usePanelDetailEditState(
 
   // F-303/HEL-716 — the E-key edit-mode shortcut is unrelated to close
   // semantics, so it's a plain document-scoped listener gated on the
-  // component's mounted lifetime (equivalent to the old dialog-scoped
-  // listener, since focus is always trapped inside the open dialog).
+  // component's mounted lifetime. HEL-2031: focus is NOT always inside this dialog now (the ask sheet stacks above it), so
+  // the shortcut fires only for an event whose nearest dialog is this modal's own.
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (modalMode !== "view" || !canEdit) return;
+      if (
+        !(e.target instanceof Element) ||
+        !e.target.closest("dialog")?.matches(".panel-detail-modal")
+      ) {
+        return;
+      }
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||

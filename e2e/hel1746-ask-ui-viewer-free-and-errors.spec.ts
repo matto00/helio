@@ -5,7 +5,6 @@ import { currentUserId, registerUser } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
 import { setUserTierForTest } from "./support/historySeed";
 import {
-  CSRF,
   QUESTION,
   VIEWPORTS,
   type Viewport,
@@ -23,7 +22,7 @@ import {
 //     `shared-test-fixtures/ask/*.json` bodies, schema-validated here and asserted equal to what the real routes write by the
 //     backend's AskSeamSpec. The pin POST, the panel placement and everything after run against the REAL backend.
 //   * HEL-1743 (render triggers) is parked: a pinned insight appears PLACED in its not-yet-rendered state. No render, no seed.
-//   * the dashboard drawer is driven by keyboard only, focus return is asserted from the meta-row button and from a kebab item,
+//   * the panel ask drawer is driven by keyboard only (HEL-2031: the panel's menu on desktop, the detail-modal button on a phone),
 //     and the drawer's rendered width is measured (540px on desktop, the viewport width on a phone: jest stubs CSS, C2).
 // Throwaway users are registered over the API (plain addresses), set to beta by exact id, and deleted by exact id in the run's
 // global teardown. Evidence screenshots go to evidencePath("HEL-1746", ...).
@@ -73,7 +72,7 @@ for (const theme of ["light", "dark"] as const) {
       await page.keyboard.type(QUESTION);
       await page.keyboard.press("Enter");
       const answer = drawer(page).getByRole("region", { name: "Answer" });
-      await expect(answer.getByRole("button", { name: /^Source: amount/ })).toHaveCount(2);
+      await expect(answer.getByRole("button", { name: /^Source: amount/ })).toHaveCount(1);
       // `pin: null` (the response a viewer gets): no pin action. The server half is AskSeamSpec's viewer case.
       await expect(drawer(page).getByRole("button", { name: /pin/i })).toHaveCount(0);
       const submit = drawer(page).getByRole("button", { name: "Ask", exact: true });
@@ -130,7 +129,7 @@ for (const theme of ["light", "dark"] as const) {
         viewerSheet
           .getByRole("region", { name: "Answer" })
           .getByRole("button", { name: /^Source: amount/ }),
-      ).toHaveCount(2);
+      ).toHaveCount(1);
       await expect(viewerSheet.getByRole("button", { name: /pin/i })).toHaveCount(0);
       // Bring the answer (and the absence of a pin under it) into frame before the capture.
       await viewerSheet.getByRole("region", { name: "Answer" }).scrollIntoViewIfNeeded();
@@ -155,19 +154,10 @@ for (const theme of ["light", "dark"] as const) {
       free.page.on("request", (r) => {
         if (/\/ask$/.test(new URL(r.url()).pathname)) freeAsks += 1;
       });
-      // The free user has no dashboard of the owner's, so open Ask on a dashboard they create.
-      const created = await free.context.request.post("/api/dashboards", {
-        data: { name: "free board" },
-        headers: CSRF,
-      });
-      expect(created.status()).toBe(201);
-      const freeBoard = (await created.json()) as { id: string };
-      await free.page.goto(`/dashboards/${freeBoard.id}`);
-      await expect(
-        free.page
-          .getByRole("button", { name: /Ask about this dashboard|Dashboard actions/ })
-          .first(),
-      ).toBeVisible({ timeout: 30_000 });
+      // The free user has no dashboard of the owner's, so open Ask on a board of their own with an Output panel
+      // (HEL-2031: the entry is the panel's, so the board needs one).
+      const freeWorld = await seedWorld(free.context.request, `${tag} free`);
+      await openDashboard(free.page, freeWorld.dashboardId);
       await openAskByKeyboard(free.page, viewport);
       await expect(drawer(free.page)).toBeVisible();
       await expect(

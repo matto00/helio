@@ -21,13 +21,15 @@ describe("useAsk", () => {
   it("goes idle -> pending -> answered, trimming the question", async () => {
     const d = deferred();
     http.post.mockReturnValue(d.promise as never);
-    const { result } = renderHook(() => useAsk({ kind: "dashboard", id: "d-1" }));
+    const { result } = renderHook(() => useAsk({ kind: "panel", id: "d-1", panelId: "pn-1" }));
     expect(result.current.state.status).toBe("idle");
     act(() => void result.current.ask("  why?  "));
     expect(result.current.state).toEqual({ status: "pending", question: "why?" });
     await act(async () => d.resolve(body("Because.")));
     await waitFor(() => expect(result.current.state.status).toBe("answered"));
-    expect(http.post).toHaveBeenCalledWith("/api/dashboards/d-1/ask", { question: "why?" });
+    expect(http.post).toHaveBeenCalledWith("/api/dashboards/d-1/panels/pn-1/ask", {
+      question: "why?",
+    });
   });
 
   it("sends nothing for an empty or over-long question", async () => {
@@ -45,7 +47,7 @@ describe("useAsk", () => {
       } as AxiosResponse),
     );
     http.post.mockResolvedValueOnce(body("Fine.") as never);
-    const { result } = renderHook(() => useAsk({ kind: "dashboard", id: "d-1" }));
+    const { result } = renderHook(() => useAsk({ kind: "panel", id: "d-1", panelId: "pn-1" }));
     await act(async () => result.current.ask("why?"));
     expect(result.current.state).toEqual({
       status: "error",
@@ -54,7 +56,10 @@ describe("useAsk", () => {
     });
     await act(async () => result.current.retry());
     expect(http.post).toHaveBeenCalledTimes(2);
-    expect(http.post.mock.calls[1]).toEqual(["/api/dashboards/d-1/ask", { question: "why?" }]);
+    expect(http.post.mock.calls[1]).toEqual([
+      "/api/dashboards/d-1/panels/pn-1/ask",
+      { question: "why?" },
+    ]);
     expect(result.current.state.status).toBe("answered");
   });
 
@@ -64,7 +69,7 @@ describe("useAsk", () => {
     http.post
       .mockReturnValueOnce(first.promise as never)
       .mockReturnValueOnce(second.promise as never);
-    const { result } = renderHook(() => useAsk({ kind: "dashboard", id: "d-1" }));
+    const { result } = renderHook(() => useAsk({ kind: "panel", id: "d-1", panelId: "pn-1" }));
     act(() => void result.current.ask("one"));
     act(() => void result.current.ask("two"));
     await act(async () => second.resolve(body("Answer two")));
@@ -77,7 +82,7 @@ describe("useAsk", () => {
     const d = deferred();
     http.post.mockReturnValue(d.promise as never);
     const { result, unmount, rerender } = renderHook(
-      ({ id }) => useAsk({ kind: "dashboard", id }),
+      ({ id }) => useAsk({ kind: "panel", id, panelId: "pn-1" }),
       {
         initialProps: { id: "d-1" },
       },

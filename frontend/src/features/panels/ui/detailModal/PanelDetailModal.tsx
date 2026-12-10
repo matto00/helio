@@ -6,6 +6,7 @@ import "./PanelDetailModal.binding.css";
 import "./PanelDetailModal.sections.css";
 import "./PanelDetailModal.appearance.css";
 import "./PanelDetailModal.mobile.css";
+import { useOpenPanelAsk } from "../../../ask/PanelAskContext";
 import { Modal } from "../../../../shared/ui/Modal";
 import { accumulatePanelUpdate } from "../../state/panelsSlice";
 import { isOutputPanel, isOutputRemoved } from "../../state/panelNarrowing";
@@ -101,6 +102,7 @@ function LivePanelDetailModal({
   // binding line. HEL-1780: view mode shows the viewer controls and provenance for everyone, read through the panel's own
   // scope; only the Output link and the binding editor are the owner's (`scope.kind === "output"`).
   const canEdit = useCanEditPanels();
+  const openPanelAsk = useOpenPanelAsk();
   const scope = usePanelReadScope(panel);
   const canUseOutputRoutes = scope.kind === "output";
   const historySource = useHistorySourceFor(scope);
@@ -222,6 +224,16 @@ function LivePanelDetailModal({
             <span className="panel-detail-modal__unsaved-badge">Unsaved changes</span>
           )}
           {modalMode === "view" && viewOutputId && <PanelProvenance panel={panel} />}
+          {/* HEL-2031: the ask opens the shell's drawer ABOVE this modal (no close), so Modal's own focus return lands here. */}
+          {modalMode === "view" && viewOutputId && openPanelAsk && (
+            <button
+              type="button"
+              className="panel-detail-modal__ask-btn"
+              onClick={() => openPanelAsk({ dashboardId: panel.dashboardId, panelId: panel.id })}
+            >
+              Ask about this panel
+            </button>
+          )}
           {modalMode === "view" && canEdit && (
             <button
               type="button"

@@ -11,7 +11,7 @@ import { InsightMarkdown } from "../../panels/insight/InsightMarkdown";
 import type { Panel } from "../../panels/types/panel";
 import type { InsightCitation } from "../../panels/insight/insightService";
 import { useAskPin } from "../hooks/useAskPin";
-import type { AskCitation, AskResponse, AskScope } from "../types/ask";
+import { askScopeKey, type AskCitation, type AskResponse, type AskScope } from "../types/ask";
 import "./ask.css";
 
 const NO_PANELS: Panel[] = [];
@@ -46,11 +46,11 @@ export function AskAnswerCard({
     (s) => s.pipelines?.items?.find((p) => p.id === response.pin?.pipelineId)?.name,
   );
   const byId = new Map(response.citations.map((c, i) => [c.id, { citation: c, ordinal: i + 1 }]));
-  const insightPanelId = `ask:${scope.kind}:${scope.id}`;
-  // HEL-1781 D2: a grantee's dashboard-scope chip reads the per-panel provenance route (the Output route is refused to a
+  const insightPanelId = `ask:${askScopeKey(scope)}`;
+  // HEL-1781 D2: a grantee's panel-scope chip reads the per-panel provenance route (the Output route is refused to a
   // dashboard-only grantee), keyed by the first loaded panel that binds the cited Output.
   const perPanel = useAppSelector(
-    (s) => scope.kind === "dashboard" && !selectIsDashboardOwner(s, scope.id),
+    (s) => scope.kind === "panel" && !selectIsDashboardOwner(s, scope.id),
   );
   const panelItems = useAppSelector((s) => (perPanel ? s.panels.items : NO_PANELS));
   const panelsSettled = useAppSelector((s) => perPanel && panelsSettledFor(s.panels, scope.id));

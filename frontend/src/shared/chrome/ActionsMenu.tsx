@@ -59,9 +59,16 @@ interface ActionsMenuProps {
    *  caps its height to the room (scrolling inside itself) when neither side holds it, so this is a preference, never
    *  a guarantee. Pass `"above"` for a trigger pinned near the bottom of a fixed-height container (HEL-719). */
   align?: "below" | "above";
+  /** Extra attributes for the trigger button (a stable per-instance hook a caller can select to return focus to). */
+  triggerAttributes?: Record<`data-${string}`, string>;
 }
 
-export function ActionsMenu({ label, items, align = "below" }: ActionsMenuProps) {
+export function ActionsMenu({
+  label,
+  items,
+  align = "below",
+  triggerAttributes,
+}: ActionsMenuProps) {
   const place = useCallback(
     (panel: HTMLElement, trigger: DOMRect) => placeActionsMenu(align, panel, trigger),
     [align],
@@ -197,6 +204,7 @@ export function ActionsMenu({ label, items, align = "below" }: ActionsMenuProps)
         aria-haspopup="menu"
         aria-label={label}
         title={label}
+        {...triggerAttributes}
       >
         <span className="actions-menu__dots" aria-hidden="true">
           <span />

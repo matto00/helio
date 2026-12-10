@@ -44,6 +44,20 @@
     padding-top: calc(var(--app-safe-top) + var(--space-4));
     align-items: center;
   }
+
+  /* HEL-2031: the view header now carries provenance, "Ask about this panel", Edit and Close beside the title. At 390px
+     a long title was squeezed to a ~60px column (nine wrapped lines). Letting the header wrap, with the title sized to its
+     content (`flex: 1 1 auto`, not the base `flex: 1` = basis 0), keeps a short title on one row with the actions and moves
+     the actions to a second, trailing row once the title cannot share the line. */
+  .ui-modal.panel-detail-modal--view .ui-modal__header {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: var(--space-2);
+  }
+
+  .ui-modal.panel-detail-modal--view .ui-modal__header-text {
+    flex: 1 1 auto;
+  }
 }
 
 /* Mobile tap targets (HEL-245). Below the mobile-shell breakpoint the panel
@@ -71,6 +85,20 @@
      given Modal.css's `align-items: flex-start` (fixed just below). */
   .panel-detail-modal__edit-btn {
     position: relative;
+  }
+
+  .panel-detail-modal__ask-btn {
+    position: relative;
+  }
+
+  .panel-detail-modal__ask-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 44px;
+    transform: translateY(-50%);
   }
 
   .panel-detail-modal__edit-btn::after {

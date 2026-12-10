@@ -270,11 +270,10 @@ export const CASES: ModalCase[] = [
     desktopOnly: true,
     open: async (page, s, theme) => {
       await gotoThemed(page, `/dashboards/${s.dashboardId}`, theme);
-      await page
-        .getByRole("button", { name: /Ask about this dashboard/ })
-        .first()
-        .click();
-      const d = page.getByRole("dialog", { name: "Ask about this dashboard" });
+      // HEL-2031: the ask opens from the Output panel's actions menu.
+      await page.getByRole("button", { name: `${PANEL_TITLE} panel actions` }).click();
+      await page.getByRole("menuitem", { name: "Ask about this panel" }).click();
+      const d = page.getByRole("dialog", { name: "Ask about this panel" });
       await expect(d).toBeVisible();
       return d;
     },

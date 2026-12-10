@@ -57,7 +57,7 @@ describe("AskPanel form (D6)", () => {
     expect(asks()).toHaveLength(0);
     fireEvent.keyDown(field(), { key: "Enter" });
     await screen.findByRole("region", { name: "Answer" });
-    expect(asks()).toEqual([["/api/dashboards/d-1/ask", { question: "Why?" }]]);
+    expect(asks()).toEqual([["/api/dashboards/d-1/panels/pn-1/ask", { question: "Why?" }]]);
   });
 
   it("an Output scope posts to the Output route", async () => {

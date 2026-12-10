@@ -1,4 +1,4 @@
-import { MessageCircleQuestion, MessagesSquare, PencilRuler, Plus, Share2 } from "lucide-react";
+import { MessagesSquare, PencilRuler, Plus, Share2 } from "lucide-react";
 import { useRef } from "react";
 
 import { useSaveState } from "../../context/SaveStateContext";
@@ -38,8 +38,6 @@ const SHARE_TRIGGER_SELECTOR = 'button[aria-label="Share dashboard"]';
 const KEBAB_TRIGGER_SELECTOR = '.dashboard-meta-row button[aria-label="Dashboard actions"]';
 
 interface DashboardMetaRowProps {
-  /** Opens the ask drawer; `restoreFocusSelector` is given when the opener was a menu item that unmounts (the kebab). */
-  onOpenAsk: (restoreFocusSelector?: string) => void;
   onOpenRefinement: () => void;
   onOpenQuickLauncher: () => void;
   setDraftAppearance: (appearance: DashboardAppearance | null) => void;
@@ -54,7 +52,6 @@ interface DashboardMetaRowProps {
  * the dashboard actions: Edit layout (with Undo/Redo/Tidy while on), Share and the one primary, Add panel.
  */
 export function DashboardMetaRow({
-  onOpenAsk,
   onOpenRefinement,
   onOpenQuickLauncher,
   setDraftAppearance,
@@ -80,7 +77,7 @@ export function DashboardMetaRow({
       : NO_PANELS,
   );
   // HEL-1773: what the caller's role on this dashboard allows. A viewer gets no editing control at all; an editor gets
-  // the edits the server permits but not the owner-only actions (share) nor the owner-only Ask entry (child 3 of the ticket).
+  // the edits the server permits but not the owner-only actions (share).
   const canEdit = useAppSelector((state) => selectCanEditDashboard(state, selectedDashboardId));
   const isOwner = useAppSelector((state) => selectIsDashboardOwner(state, selectedDashboardId));
   // HEL-1782: a viewer's facts say so ("View only"); an editor's and the owner's do not.
@@ -129,28 +126,10 @@ export function DashboardMetaRow({
     if (isOwner) {
       kebabItems.push({ label: "Share", ariaLabel: "Share dashboard", onClick: openShare });
     }
-    // HEL-1781: asking is offered to anyone who can read the dashboard; the server decides the pin.
-    if (selectedDashboard) {
-      kebabItems.push({
-        label: "Ask about this dashboard",
-        onClick: () => onOpenAsk(KEBAB_TRIGGER_SELECTOR),
-      });
-    }
     kebabItems.push({ label: "Open assistant", onClick: onOpenQuickLauncher });
   }
 
   const editLabel = isEditing ? "Done" : "Edit layout";
-  // HEL-1746: a secondary icon-only control (Add panel stays the one accent control), immediately before the assistant's.
-  const askButton = (
-    <IconButton
-      icon={<MessageCircleQuestion size={ICON_SIZE.md} />}
-      variant="secondary"
-      size="sm"
-      onClick={() => onOpenAsk()}
-      aria-label="Ask about this dashboard"
-      title="Ask about this dashboard"
-    />
-  );
   const assistantButton = (
     <IconButton
       icon={<MessagesSquare size={ICON_SIZE.md} />}
@@ -247,7 +226,6 @@ export function DashboardMetaRow({
             onPreviewChange={setDraftAppearance}
           />
         )}
-        {selectedDashboard && !shareInKebab && askButton}
         {(!shareInKebab || !selectedDashboard) && assistantButton}
         {selectedDashboard && kebabItems.length > 0 && (
           <ActionsMenu label="Dashboard actions" items={kebabItems} />

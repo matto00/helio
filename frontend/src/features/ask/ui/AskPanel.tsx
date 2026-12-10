@@ -4,7 +4,7 @@ import { useAppSelector } from "../../../hooks/reduxHooks";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { askErrorMessage, askErrorRetryable } from "../askErrorCopy";
 import { useAsk } from "../hooks/useAsk";
-import type { AskScope } from "../types/ask";
+import { askScopeKey, type AskScope } from "../types/ask";
 import { AskAnswerCard } from "./AskAnswerCard";
 import { AskQuestionForm } from "./AskQuestionForm";
 import { AskUpsell } from "./AskUpsell";
@@ -22,7 +22,7 @@ interface AskPanelProps {
 export function AskPanel({ scope, draftActive = false, fieldRef }: AskPanelProps) {
   const tier = useAppSelector((state) => state.auth?.currentUser?.tier);
   // The question belongs to the scope it was typed for, like the answer (`useAsk` reads another scope as idle): a different scope key reads as "".
-  const scopeKey = `${scope.kind}:${scope.id}`;
+  const scopeKey = askScopeKey(scope);
   const [typed, setTyped] = useState({ key: scopeKey, text: "" });
   const question = typed.key === scopeKey ? typed.text : "";
   const setQuestion = (text: string) => setTyped({ key: scopeKey, text });

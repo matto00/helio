@@ -35,7 +35,7 @@ class AskSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest with Jso
   private val dir = Paths.get("../shared-test-fixtures/ask")
 
   private var owner, viewer, editorNoPipe, free, capped: String = _
-  private var pid, board: String                  = _
+  private var pid, board, soloBoard, panelRev: String = _
   private var rev, cost: Output                   = _
   private var askApi: Route                       = _
 
@@ -47,9 +47,11 @@ class AskSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest with Jso
     cost = addOutput(pid, owner, "Cost", OutputKind.Table, regionSchema)
     seedRows(pid, Seq(regionRow("east", 10)))
     board = seedBoard(owner)
-    seedBoardPanel(board, owner, rev.id.value, "Revenue panel"); seedBoardPanel(board, owner, cost.id.value, "Cost panel")
+    panelRev = seedBoardPanel(board, owner, rev.id.value, "Revenue panel"); seedBoardPanel(board, owner, cost.id.value, "Cost panel")
     Seq(viewer, free, capped).foreach(grantBoard(board, _, "viewer"))
     grantBoard(board, editorNoPipe, "editor")
+    // HEL-2031: a board holding only the Revenue panel, so the board route (helio-mcp's path) answers the same one-Output shape.
+    soloBoard = seedBoard(owner); seedBoardPanel(soloBoard, owner, rev.id.value, "Revenue panel"); grantBoard(soloBoard, viewer, "viewer")
     val today = LocalDate.now(ZoneOffset.UTC).toString
     awaitDb(db.run(sqlu"INSERT INTO assistant_daily_usage (user_id, usage_date, message_count) VALUES (${capped}::uuid, $today::date, 100000)"))
     askApi = buildAskApi(ClaudeModelCatalog.HaikuId)
@@ -59,9 +61,12 @@ class AskSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest with Jso
 
   private val question = "How do revenue and cost compare?"
 
-  private def ask(user: String, transport: ScriptedTransport): (Int, String) = {
+  /** The web client's route: one panel of the board (HEL-2031). */
+  private def ask(user: String, transport: ScriptedTransport): (Int, String) = askAt(s"/api/dashboards/$board/panels/$panelRev/ask", user, transport)
+
+  private def askAt(path: String, user: String, transport: ScriptedTransport): (Int, String) = {
     switch.current = transport
-    val req = HttpRequest(HttpMethods.POST, s"/api/dashboards/$board/ask", entity = HttpEntity(ContentTypes.`application/json`, JsObject("question" -> JsString(question)).compactPrint))
+    val req = HttpRequest(HttpMethods.POST, path, entity = HttpEntity(ContentTypes.`application/json`, JsObject("question" -> JsString(question)).compactPrint))
     var out: (Int, String) = (0, "")
     askAuthed(req, user) ~> askApi ~> check { out = (status.intValue, responseAs[String]) }
     out
@@ -73,7 +78,7 @@ class AskSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest with Jso
   }
 
   private def citedAnswer(): ScriptedTransport = new ScriptedTransport(Vector(
-    _ => Seq(toolUse("t1", "get_output_rows", obj("outputId" -> JsString(rev.id.value))), toolUse("t2", "get_output_rows", obj("outputId" -> JsString(cost.id.value)))),
+    _ => Seq(toolUse("t1", "get_output_rows", obj("outputId" -> JsString(rev.id.value)))),
     r => Seq(text(lastResults(r).map { case (_, res, _) => val (id, v) = cite(res, "amount"); s"An amount is $v [$id]." }.mkString(" ")))
   ))
 
@@ -131,12 +136,18 @@ class AskSeamSpec extends AnyWordSpec with Matchers with HelioRouteTest with Jso
     "write a 200 with a pin for the dashboard owner, equal to the committed fixture" in {
       val fx = checkCase("ask-200-pin.json", "ask/ask-response.schema.json", 200, ask(owner, citedAnswer())).asJsObject
       fx.fields("pin") should not be JsNull
-      fx.fields("citations").asInstanceOf[JsArray].elements should have size 2
+      fx.fields("citations").asInstanceOf[JsArray].elements should have size 1
       fx.fields("pin").asJsObject.fields("request").compactPrint should not include fx.fields("answer").convertTo[String]
     }
 
     "write a 200 with an explicit null pin for a dashboard viewer, equal to the committed fixture" in {
       val fx = checkCase("ask-200-no-pin.json", "ask/ask-response.schema.json", 200, ask(viewer, citedAnswer())).asJsObject
+      fx.fields("pin") shouldBe JsNull
+    }
+
+    // HEL-2031 D7: the board route (helio-mcp's `ask_dashboard`) still answers the same fixture shape for a one-Output board.
+    "keep the board route's 200 equal to the same no-pin fixture for a one-panel board" in {
+      val fx = checkCase("ask-200-no-pin.json", "ask/ask-response.schema.json", 200, askAt(s"/api/dashboards/$soloBoard/ask", viewer, citedAnswer())).asJsObject
       fx.fields("pin") shouldBe JsNull
     }
 

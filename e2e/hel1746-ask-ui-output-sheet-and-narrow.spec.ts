@@ -5,6 +5,8 @@ import { evidencePath } from "./support/evidencePath";
 import { selectRow, showOutputs } from "./support/pipelineSpine";
 import {
   QUESTION,
+  VIEWPORTS,
+  openAskByKeyboard,
   seedWorld,
   newUser,
   assertLanePort,
@@ -24,7 +26,7 @@ import {
 // global teardown. Evidence screenshots go to evidencePath("HEL-1746", ...).
 
 for (const theme of ["light", "dark"] as const) {
-  test(`ask: at a narrow desktop width Ask moves into the kebab and focus returns to the kebab trigger (${theme})`, async ({
+  test(`ask: at a narrow desktop width the dashboard toolbar has no Ask, and the detail modal's Ask returns focus to its button (${theme})`, async ({
     page,
     request,
   }) => {
@@ -36,19 +38,57 @@ for (const theme of ["light", "dark"] as const) {
     await openDashboard(page, world.dashboardId);
     const row = page.locator(".dashboard-meta-row");
     const rowWidth = await row.evaluate((el) => Math.round(el.getBoundingClientRect().width));
-    console.log(`[HEL-1746 e2e] meta row width at 900px viewport: ${rowWidth}`);
+    console.log(`[HEL-2031 e2e] meta row width at 900px viewport: ${rowWidth}`);
     // Below the kebab tier: content width (row minus 40px padding) under 680.
     expect(rowWidth - 40).toBeLessThan(680);
+    // HEL-2031: no dashboard ask in the toolbar, as a button or as a kebab item.
     await expect(page.getByRole("button", { name: "Ask about this dashboard" })).toHaveCount(0);
     const kebab = row.getByRole("button", { name: "Dashboard actions" });
     await kebab.focus();
     await page.keyboard.press("Enter");
-    await page.getByRole("menuitem", { name: "Ask about this dashboard" }).click();
+    await expect(page.getByRole("menuitem", { name: "Ask about this dashboard" })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    // At this width the dashboard is the panel stack (no card menu), so the ask is the detail modal's button; Escape
+    // returns focus to it.
+    const opener = await openAskByKeyboard(page, VIEWPORTS[1]);
     await expect(drawer(page)).toBeVisible();
     await expect(askField(page)).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(drawer(page)).toBeHidden();
-    await expect(kebab).toBeFocused();
+    await expect(opener).toBeFocused();
+  });
+
+  test(`ask: on a phone the ask sheet stacks above the panel's detail modal and Escape returns focus to its button (${theme})`, async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+    await newUser(page, request, `stack-${theme}`, "beta");
+    const world = await seedWorld(request, `stack ${theme}`);
+    await fakeAsk(page, () => ({ status: 200, body: askFixture("ask-200-no-pin.json", world) }));
+    await openDashboard(page, world.dashboardId);
+    await expect(page.getByRole("button", { name: "Ask about this dashboard" })).toHaveCount(0);
+    const opener = await openAskByKeyboard(page, VIEWPORTS[1]);
+    await expect(drawer(page)).toBeVisible();
+    // The modal is still open beneath the sheet, and the sheet is the topmost thing at its own centre.
+    await expect(page.locator("dialog.panel-detail-modal")).toBeVisible();
+    // (Polled: the sheet's entrance animates its position.)
+    await expect
+      .poll(() =>
+        drawer(page).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return hit !== null && el.contains(hit);
+        }),
+      )
+      .toBe(true);
+    await page.screenshot({ path: evidencePath("HEL-2031", `ask-stacked-${theme}-phone.png`) });
+    await page.keyboard.press("Escape");
+    await expect(drawer(page)).toBeHidden();
+    await expect(page.locator("dialog.panel-detail-modal")).toBeVisible();
+    await expect(opener).toBeFocused();
   });
 
   test(`ask: the Output sheet asks about a saved Output, pins through the real backend, and disables Pin during a draft (${theme})`, async ({
@@ -145,7 +185,7 @@ for (const theme of ["light", "dark"] as const) {
     await askField(sheet).fill(QUESTION);
     await page.keyboard.press("Enter");
     const answer = sheet.getByRole("region", { name: "Answer" });
-    await expect(answer.getByRole("button", { name: /^Source: amount/ })).toHaveCount(2);
+    await expect(answer.getByRole("button", { name: /^Source: amount/ })).toHaveCount(1);
     await expect(answer.getByRole("button", { name: "Pin as insight" })).toBeEnabled();
     await answer.evaluate((el) => el.scrollIntoView({ block: "center" }));
     const overflowX = await sheet.evaluate((d) => d.scrollWidth - d.clientWidth);

@@ -87,11 +87,23 @@ describe("AskPanel tier and error states (D5)", () => {
     expect(await screen.findByText("Answer ready.")).toBeInTheDocument();
     expect(field()).toHaveValue("Why is revenue up?");
 
-    rerender(<AskPanel scope={{ kind: "dashboard", id: "d-2" }} />);
+    rerender(<AskPanel scope={{ kind: "panel", id: "d-2", panelId: "pn-1" }} />);
     expect(field()).toHaveValue("");
     expect(screen.queryByText("Answer ready.")).not.toBeInTheDocument();
     expect(askButton()).toBeDisabled();
     expect(asks()).toHaveLength(1);
+  });
+
+  // HEL-2031 D6: a different PANEL of the same dashboard is a different scope.
+  it("a different panel of the same dashboard clears the question and the answer", async () => {
+    http.post.mockResolvedValue({ data: answer({ pin: null }) });
+    const { rerender } = setup();
+    ask("Why is revenue up?");
+    expect(await screen.findByText("Answer ready.")).toBeInTheDocument();
+
+    rerender(<AskPanel scope={{ kind: "panel", id: "d-1", panelId: "pn-2" }} />);
+    expect(field()).toHaveValue("");
+    expect(screen.queryByText("Answer ready.")).not.toBeInTheDocument();
   });
 
   it("the question survives a failed ask in the same scope", async () => {

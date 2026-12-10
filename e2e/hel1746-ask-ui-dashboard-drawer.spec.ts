@@ -91,18 +91,20 @@ for (const theme of ["light", "dark"] as const) {
       const answer = drawer(page).getByRole("region", { name: "Answer" });
       await expect(answer).toBeVisible();
       expect(seam.requests).toEqual([
-        { path: `/api/dashboards/${world.dashboardId}/ask`, body: { question: QUESTION } },
+        {
+          path: `/api/dashboards/${world.dashboardId}/panels/${world.panelIds[0]}/ask`,
+          body: { question: QUESTION },
+        },
       ]);
       await expect(drawer(page).locator(".ask-panel > p[role=status]")).toContainText(
         "Answer ready.",
       );
       await expect(askField(page)).toHaveValue(QUESTION);
-      await expect(answer).toContainText("Based on Orders table, Total amount");
-      // The real markdown renderer: two cited markers become two chips, in citation order.
+      await expect(answer).toContainText("Based on Orders table");
+      // The real markdown renderer: the one cited marker becomes one chip (a panel ask reads one Output).
       const chips = answer.getByRole("button", { name: /^Source: amount/ });
-      await expect(chips).toHaveCount(2);
+      await expect(chips).toHaveCount(1);
       await expect(chips.nth(0)).toHaveText("1");
-      await expect(chips.nth(1)).toHaveText("2");
       expect(await answer.locator("a, img, script, iframe").count()).toBe(0);
 
       // The shared `ui-modal-btn` recipe: painted at its normal height, with a 44px hit region on a phone (no inflated min-height).
@@ -178,7 +180,7 @@ for (const theme of ["light", "dark"] as const) {
         path: evidencePath("HEL-1746", `ask-pinned-${theme}-${viewport.name}.png`),
       });
 
-      // Escape closes the drawer and returns focus to the opener (the meta-row button; the kebab trigger on a phone).
+      // Escape closes the drawer and returns focus to the opener (the panel's menu trigger; the modal's button on a phone).
       await page.keyboard.press("Escape");
       await expect(drawer(page)).toBeHidden();
       await expect(opener).toBeFocused();

@@ -252,10 +252,11 @@ test.describe("HEL-1773 dashboard grantees open a shared dashboard", () => {
 
     // Owner-only actions (Share) are not offered; editing and asking are.
     await expect(editor.page.getByRole("button", { name: "Share dashboard" })).toHaveCount(0);
-    // HEL-1781: asking is offered to a grantee; the pin is the server's decision.
-    await expect(
-      editor.page.getByRole("button", { name: "Ask about this dashboard" }),
-    ).toBeVisible();
+    // HEL-1781/HEL-2031: asking is offered to a grantee on the panel (its menu), not the toolbar; the pin is the server's decision.
+    await expect(editor.page.getByRole("button", { name: "Ask about this dashboard" })).toHaveCount(
+      0,
+    );
+    expect(await panelMenuItems(editor.page, OUTPUT_TITLE)).toContain("Ask about this panel");
     await expect(editor.page.getByRole("button", { name: "Edit layout" })).toBeVisible();
     await expect(editor.page.getByRole("button", { name: "Add panel" })).toBeVisible();
     // The row's kebab is revealed on hover.
@@ -340,14 +341,12 @@ test.describe("HEL-1773 dashboard grantees open a shared dashboard", () => {
   test("owner control: the owner is unchanged (edit controls, no Shared marker)", async () => {
     await openShared(owner);
     await owner.page.screenshot({ path: evidencePath("HEL-1773", "owner-dashboard.png") });
-    for (const name of [
-      "Edit layout",
-      "Add panel",
-      "Share dashboard",
-      "Ask about this dashboard",
-    ]) {
+    for (const name of ["Edit layout", "Add panel", "Share dashboard"]) {
       await expect(owner.page.getByRole("button", { name }), `button "${name}"`).toBeVisible();
     }
+    await expect(owner.page.getByRole("button", { name: "Ask about this dashboard" })).toHaveCount(
+      0,
+    );
     await expect(owner.page.getByRole("button", { name: "Dashboard actions" })).toBeVisible();
     await expect(owner.page.locator(".dashboard-list__shared-badge")).toHaveCount(0);
     await expect(owner.page.getByRole("button", { name: `${SHARED_NAME} actions` })).toBeVisible();
@@ -355,6 +354,7 @@ test.describe("HEL-1773 dashboard grantees open a shared dashboard", () => {
       "Rename",
       "Customize",
       "Duplicate",
+      "Ask about this panel",
       "Delete",
     ]);
   });

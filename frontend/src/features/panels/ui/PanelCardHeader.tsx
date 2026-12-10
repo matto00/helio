@@ -1,6 +1,11 @@
 import type React from "react";
 
-import { isFullscreenEligible } from "../state/panelNarrowing";
+import {
+  PANEL_ACTIONS_ATTR,
+  panelActionsTriggerSelector,
+  useOpenPanelAsk,
+} from "../../ask/PanelAskContext";
+import { getOutputId, isFullscreenEligible } from "../state/panelNarrowing";
 import { ActionsMenu, type ActionsMenuItem } from "../../../shared/chrome/ActionsMenu";
 import { useCanEditPanels } from "../../dashboards/state/dashboardAccessContext";
 import { InlineError } from "../../../shared/chrome/InlineError";
@@ -73,6 +78,22 @@ export function PanelCardHeader({
   // HEL-1773: a viewer's menu offers only what reads (view details, inspect); an editor keeps every panel edit the
   // server allows. The move handle is the layout-edit drag handle, so it is an edit affordance too.
   const canEdit = useCanEditPanels();
+  // HEL-2031: "Ask about this panel" only for a live Output panel, and only where the shell provides the opener.
+  const openPanelAsk = useOpenPanelAsk();
+  const askItems: ActionsMenuItem[] =
+    openPanelAsk && !removed && getOutputId(panel) !== null
+      ? [
+          {
+            label: "Ask about this panel",
+            onClick: () =>
+              openPanelAsk({
+                dashboardId: panel.dashboardId,
+                panelId: panel.id,
+                restoreFocusSelector: panelActionsTriggerSelector(panel.id),
+              }),
+          },
+        ]
+      : [];
   const menuItems: ActionsMenuItem[] = removed
     ? canEdit
       ? [
@@ -91,11 +112,13 @@ export function PanelCardHeader({
             disabled: isPending(panel.id),
           },
           ...(chartInspectConfig ? [{ label: "Inspect", onClick: handleOpenInspectFromMenu }] : []),
+          ...askItems,
           { label: "Delete", onClick: handleRequestDelete, danger: true },
         ]
       : [
           { label: "View details", onClick: handleDetail },
           ...(chartInspectConfig ? [{ label: "Inspect", onClick: handleOpenInspectFromMenu }] : []),
+          ...askItems,
         ];
   return (
     <div className="panel-grid-card__top">
@@ -187,7 +210,11 @@ export function PanelCardHeader({
               />
             )}
             {isEditingTitle || menuItems.length === 0 ? null : (
-              <ActionsMenu label={`${panel.title} panel actions`} items={menuItems} />
+              <ActionsMenu
+                label={`${panel.title} panel actions`}
+                items={menuItems}
+                triggerAttributes={{ [PANEL_ACTIONS_ATTR]: panel.id }}
+              />
             )}
             {canEdit && (
               <button

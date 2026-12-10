@@ -53,8 +53,8 @@ export function mapAskResponse(raw: unknown): AskResponse {
 }
 
 function askPath(scope: AskScope): string {
-  return scope.kind === "dashboard"
-    ? `/api/dashboards/${scope.id}/ask`
+  return scope.kind === "panel"
+    ? `/api/dashboards/${scope.id}/panels/${scope.panelId}/ask`
     : `/api/outputs/${scope.id}/ask`;
 }
 
@@ -63,8 +63,11 @@ async function ask(scope: AskScope, question: string): Promise<AskResponse> {
   return mapAskResponse(response.data);
 }
 
-export const askDashboard = (dashboardId: string, question: string): Promise<AskResponse> =>
-  ask({ kind: "dashboard", id: dashboardId }, question);
+export const askPanel = (
+  dashboardId: string,
+  panelId: string,
+  question: string,
+): Promise<AskResponse> => ask({ kind: "panel", id: dashboardId, panelId }, question);
 
 export const askOutput = (outputId: string, question: string): Promise<AskResponse> =>
   ask({ kind: "output", id: outputId }, question);

@@ -94,7 +94,8 @@ describe("PanelDetailModal by role", () => {
   it("an editor still enters edit mode with the E key", () => {
     renderModal("editor", <PanelDetailModal panel={textPanel} onClose={jest.fn()} />);
     expect(screen.getByRole("button", { name: "Edit panel" })).toBeInTheDocument();
-    fireEvent.keyDown(document, { key: "e" });
+    // HEL-2031: the shortcut is confined to the modal's own dialog.
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "e" });
     expect(screen.getByLabelText("Panel title")).toBeInTheDocument();
   });
 

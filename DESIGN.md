@@ -1137,17 +1137,25 @@ DESIGN.md edit".
   9 hours ago" / "last run failed 9 hours ago" / "not refreshed yet", omitted when
   no feeding pipeline is known), source(s) and the save state. Actions trail on
   the right with **one** primary: Edit layout, Share and **Add panel**, then the
-  appearance editor, **Ask** (HEL-1746: a secondary, icon-only button, "Ask about
-  this dashboard", immediately before the assistant's), the assistant and the
+  appearance editor, the assistant and the
   overflow menu. It states facts and
   carries no title and no dashboard name. Its controls follow the chrome rule
   (§5): borderless, with Add panel the single accent control. Below about 860px
   of row width the edit tools, Edit layout and Share become icon-only; below
-  about 680px Share, Ask and the assistant move into the overflow menu (Ask as the
-  item "Ask about this dashboard"; closing its drawer returns focus to the menu's
-  trigger, since the item has gone); below about
+  about 680px Share and the assistant move into the overflow menu; below about
   520px the facts collapse to the panel count. Actions never wrap or truncate.
-  **[judgment]**
+  The row carries **no ask control** (HEL-2031): asking is the panel's, see
+  "Ask about this panel" below. **[judgment]**
+- **Ask about this panel** (HEL-2031). The entry to asking is the panel, not the
+  dashboard. On an Output panel (one with a live bound Output) the panel's ⋮ menu
+  carries "Ask about this panel": for an owner or editor immediately before
+  Delete (after Inspect when present), for a viewer after the read-only items
+  ("View details", "Inspect"). A removed-Output panel and every non-Output panel
+  carry none. On a phone, where the stack has no card menu, the panel's detail
+  modal shows an "Ask about this panel" button in its view-mode header, and the
+  ask sheet stacks above the modal. Closing the drawer returns focus to what
+  opened it: the panel's ⋮ trigger (the item has unmounted) on desktop, the modal's
+  button on a phone. The public share viewer has no ask entry. **[judgment]**
 - **Edit layout.** Panels are moved and resized only while Edit layout is on
   (an `aria-pressed` toggle that reads "Done" while on; Escape also leaves it,
   unless focus is in an editable element, a menu or dialog is open, or a drag is

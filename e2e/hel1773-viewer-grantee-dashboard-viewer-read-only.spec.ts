@@ -306,7 +306,14 @@ test.describe("HEL-1773 dashboard grantees open a shared dashboard", () => {
 
     // No editing affordance of any kind.
     await expectNoEditingControls(viewer.page);
-    expect(await panelMenuItems(viewer.page, OUTPUT_TITLE)).toEqual(["View details"]);
+    // HEL-2031: asking is the panel's, offered to a viewer after the read-only items.
+    expect(await panelMenuItems(viewer.page, OUTPUT_TITLE)).toEqual([
+      "View details",
+      "Ask about this panel",
+    ]);
+    await expect(viewer.page.getByRole("button", { name: "Ask about this dashboard" })).toHaveCount(
+      0,
+    );
     await expect(
       viewer.page.getByRole("button", { name: `Move ${OUTPUT_TITLE} panel` }),
     ).toHaveCount(0);

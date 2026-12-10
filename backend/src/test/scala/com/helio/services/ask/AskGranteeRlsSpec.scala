@@ -112,6 +112,22 @@ class AskGranteeRlsSpec extends AnyWordSpec with Matchers with HelioRouteTest wi
       seen.get.head._2 should not include "PAYLOAD-ROW"
     }
 
+    "HEL-2031: serve a panel-scoped ask to a dashboard-only grantee under the NOBYPASSRLS pool, and refuse the other panel's Output" in {
+      val panel = awaitDb(db.run(sql"SELECT id FROM panels WHERE dashboard_id = $board AND output_id = ${rev.id.value}".as[String].head))
+      val seen  = new AtomicReference[Vector[(String, String, Boolean)]](Vector.empty)
+      val t     = new ScriptedTransport(Vector(
+        _ => Seq(toolUse("r", "get_output_rows", obj("outputId" -> JsString(rev.id.value))), toolUse("h", "get_output_rows", obj("outputId" -> JsString(hist.id.value)))),
+        r => { seen.set(lastResults(r)); Seq(text("Nothing to add.")) }
+      ))
+      val res = awaitDb(askService(t).ask(AskScope.PanelScope(board, panel), "How is revenue?", authUser(viewer)))
+      res.isRight shouldBe true
+      toolNames(t.requests.head) should not contain "get_history_rows"
+      val byId = seen.get.map(r => r._1 -> r).toMap
+      byId("r")._3 shouldBe false
+      byId("r")._2 should include("east")
+      byId("h")._3 shouldBe true
+    }
+
     "offer the payload tool and a pin to the owner (positive control: the same cited answer)" in {
       val (res, t) = askAs(owner, Vector(
         _ => Seq(toolUse("r", "get_output_rows", obj("outputId" -> JsString(rev.id.value)))),

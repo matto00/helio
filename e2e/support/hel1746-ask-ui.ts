@@ -32,6 +32,7 @@ export async function api<T>(
 
 interface World extends AskIds {
   dashboardId: string;
+  panelIds: string[];
   filterStepId: string;
 }
 
@@ -99,17 +100,19 @@ export async function seedWorld(request: APIRequestContext, label: string): Prom
     { name: `HEL-1746 board ${label}` },
     201,
   );
+  const panelIds: string[] = [];
   for (const [title, id] of [
     ["Orders", table.id],
     ["Total", metric.id],
   ] as const) {
-    await api(
+    const created = await api<{ id: string }>(
       request,
       "post",
       "/api/panels",
       { dashboardId: dashboard.id, title, type: "output", config: { outputId: id } },
       201,
     );
+    panelIds.push(created.id);
   }
   const detail = await api<{ roots: Array<{ id: string }> }>(
     request,
@@ -127,6 +130,8 @@ export async function seedWorld(request: APIRequestContext, label: string): Prom
     pipeline: pipeline.id,
     root: detail.roots[0].id,
     dashboardId: dashboard.id,
+    /** The dashboard's panel ids in creation order: the Orders table panel, then the Total metric panel. */
+    panelIds,
     filterStepId: filter.id,
   };
 }
@@ -157,32 +162,44 @@ export function assertLanePort(page: Page) {
   expect(origin, "the page must be on this lane's dev server").toBe(`http://localhost:${DEV_PORT}`);
 }
 
-export const drawer = (page: Page) =>
-  page.getByRole("dialog", { name: "Ask about this dashboard" });
+export const drawer = (page: Page) => page.getByRole("dialog", { name: "Ask about this panel" });
 export const askField = (scope: Page | Locator) =>
   scope.getByRole("textbox", { name: "Your question" });
 
-/** The ask opener: the meta-row button on desktop, the phone header's kebab item on a phone (keyboard only). */
+/** The title of the panel the ask is opened from (the seeded table panel). */
+export const ASK_PANEL_TITLE = "Orders";
+
+/**
+ * HEL-2031 -- the ask opener: the panel's actions menu on desktop (keyboard only: Enter on the trigger, arrow to the
+ * item), the detail-modal header button on a phone (tap the stack card, then the button). Returns the control focus must
+ * return to when the ask closes: the panel's menu trigger on desktop, the modal's button on a phone.
+ */
 export async function openAskByKeyboard(page: Page, viewport: Viewport): Promise<Locator> {
   if (viewport.name === "desktop") {
-    const button = page.getByRole("button", { name: "Ask about this dashboard" });
-    await expect(button).toBeVisible({ timeout: 15_000 });
-    await button.focus();
+    const trigger = page.getByRole("button", { name: `${ASK_PANEL_TITLE} panel actions` });
+    await expect(trigger).toBeVisible({ timeout: 15_000 });
+    await trigger.focus();
     await page.keyboard.press("Enter");
-    return button;
+    const item = page.getByRole("menuitem", { name: "Ask about this panel" });
+    await expect(item).toBeVisible();
+    // The menu opens on its first item; arrow down to Ask, as a keyboard user does.
+    for (
+      let i = 0;
+      i < 8 && !(await item.evaluate((el) => el === document.activeElement));
+      i += 1
+    ) {
+      await page.keyboard.press("ArrowDown");
+    }
+    await expect(item).toBeFocused();
+    await page.keyboard.press("Enter");
+    return trigger;
   }
-  const kebab = page.getByRole("button", { name: "Dashboard actions" });
-  await kebab.focus();
+  await page.locator(".mobile-panel-stack__item", { hasText: ASK_PANEL_TITLE }).first().click();
+  const button = page.getByRole("button", { name: "Ask about this panel" });
+  await expect(button).toBeVisible({ timeout: 15_000 });
+  await button.focus();
   await page.keyboard.press("Enter");
-  const item = page.getByRole("menuitem", { name: "Ask about this dashboard" });
-  await expect(item).toBeVisible();
-  // The menu opens on its first item; arrow down to Ask, as a keyboard user does.
-  for (let i = 0; i < 8 && !(await item.evaluate((el) => el === document.activeElement)); i += 1) {
-    await page.keyboard.press("ArrowDown");
-  }
-  await expect(item).toBeFocused();
-  await page.keyboard.press("Enter");
-  return kebab;
+  return button;
 }
 
 export async function openDashboard(page: Page, dashboardId: string) {

@@ -75,17 +75,20 @@ export interface AskSeam {
   requests: Array<{ path: string; body: unknown }>;
 }
 
-/** Fulfils `/api/dashboards/:id/ask` and `/api/outputs/:id/ask` with `respond(n)` (n is 0 for the first request) and records them. */
+/** Fulfils `/api/dashboards/:id/panels/:panelId/ask` (HEL-2031), `/api/dashboards/:id/ask` and `/api/outputs/:id/ask` with `respond(n)` (n is 0 for the first request) and records them. */
 export async function fakeAsk(
   page: Page,
   respond: (n: number) => { status: number; body: Record<string, unknown> },
 ): Promise<AskSeam> {
   const seam: AskSeam = { requests: [] };
-  await page.route(/\/api\/(dashboards|outputs)\/[^/]+\/ask$/, async (route: Route) => {
-    const request = route.request();
-    const { status, body } = respond(seam.requests.length);
-    seam.requests.push({ path: new URL(request.url()).pathname, body: request.postDataJSON() });
-    await route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
-  });
+  await page.route(
+    /\/api\/(dashboards\/[^/]+\/panels|dashboards|outputs)\/[^/]+\/ask$/,
+    async (route: Route) => {
+      const request = route.request();
+      const { status, body } = respond(seam.requests.length);
+      seam.requests.push({ path: new URL(request.url()).pathname, body: request.postDataJSON() });
+      await route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+    },
+  );
   return seam;
 }
