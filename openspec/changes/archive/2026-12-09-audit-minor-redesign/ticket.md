@@ -73,3 +73,14 @@ What changed on the branch:
 - 2026-12-09 (cycle-2 escalation): tonal canvas residual accepted. Flat sticky/pinned fills on the tonal gradient may be
   about 1-2% off in light (less in dark). Ship it as a known gap, call it out in the PR, and file a follow-up. No
   background-attachment: fixed, and no change to the gradient.
+
+## Owner ruling 2026-12-09: final gate budget exhausted
+
+The final gate's round 2 (skeptic-final-2.md) refuted HEAD b94c0c219 on the hel1306 bar-width assertion. The ratio check cannot see a plot shrink under 5%. The run had used both of its final rounds. Options offered: proceed-to-delivery, extend-final-gate, halt.
+
+The owner chose "Fix, then deliver":
+- the executor adds the right-edge assertion and proves it red;
+- the evaluator re-checks;
+- delivery proceeds with no third final round.
+
+The e2e seeding fallback the skeptic reported is filed as follow-up HEL-2049.
