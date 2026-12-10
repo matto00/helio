@@ -53,6 +53,11 @@ import {
 } from "./pullRefreshRegistry";
 import { computeMobilePanelHeight, resolveStackContentWidth } from "./mobilePanelHeights";
 import { orderPanelsForMobileStack } from "./panelGridConfig";
+import { getOutputMetaCached } from "../../state/outputMetaCache";
+import { computeStoryGroups, storyStackEntries, type StoryStackEntry } from "./story/storyGroups";
+import { useStoryRoles } from "./story/StoryLayout";
+import { StoryStackCard } from "./story/StoryStackCard";
+import { isStoryPanelsEnabled, readStoryArrangement } from "./story/storyPrefs";
 import "./PanelGrid.css";
 import "./MobilePanelStack.css";
 
@@ -138,6 +143,69 @@ interface MobilePanelStackProps {
   playEntrance?: boolean;
 }
 
+/** POC: the Output kind already in the shared meta cache (story member ordering only; never fetches). */
+function cachedOutputKind(panel: Panel): string | undefined {
+  const outputId = getOutputId(panel);
+  return outputId ? getOutputMetaCached(outputId)?.kind : undefined;
+}
+
+/** POC (story panels): the stack's panel order with each story (adjacent same-title panels in the xs layout the stack
+ *  orders by) merged into one entry. Flag off: one entry per panel, exactly the stack as before. A removed Output panel
+ *  never joins a story (it keeps its own hook-free item). */
+function useStackEntries(
+  orderedPanels: Panel[],
+  xsLayout: DashboardLayout["xs"],
+): StoryStackEntry[] {
+  const enabled = isStoryPanelsEnabled();
+  return useMemo(() => {
+    const groups = enabled
+      ? computeStoryGroups(
+          orderedPanels.filter((panel) => !isOutputRemoved(panel)),
+          xsLayout,
+          cachedOutputKind,
+        )
+      : [];
+    return storyStackEntries(orderedPanels, groups);
+  }, [enabled, orderedPanels, xsLayout]);
+}
+
+/** POC: one story in the phone stack. Each member mounts the stack's own per-panel body (its data, pull-to-refresh
+ *  registration), keeps its provenance trigger, and a tap on it opens THAT member's detail view, as a single card does.
+ *  The arrangement is the viewer's stored desktop choice, read only (no menu on the phone). */
+function MobileStoryItem({
+  entry,
+  theme,
+  className,
+  style,
+  onMemberActivate,
+}: {
+  entry: Extract<StoryStackEntry, { kind: "story" }>;
+  theme: "dark" | "light";
+  className: string;
+  style: CSSProperties | undefined;
+  onMemberActivate: (panelId: string, e: MouseEvent<HTMLElement>) => void;
+}) {
+  const { group, members } = entry;
+  const roles = useStoryRoles(members);
+  const arrangement = readStoryArrangement(members[0].dashboardId, group.normalizedTitle);
+  return (
+    <StoryStackCard
+      group={group}
+      members={members}
+      roles={roles}
+      arrangement={arrangement}
+      theme={theme}
+      className={className}
+      style={style}
+      renderBody={(panel) => <MobileStackPanelBody panel={panel} compact />}
+      renderMemberActions={(panel) =>
+        getOutputId(panel) !== null ? <PanelProvenance panel={panel} /> : null
+      }
+      onMemberActivate={onMemberActivate}
+    />
+  );
+}
+
 export function MobilePanelStack({
   panels,
   layout,
@@ -157,7 +225,8 @@ export function MobilePanelStack({
   const contentWidth = useMemo(() => resolveStackContentWidth(containerWidth), [containerWidth]);
   // HEL-1584 D4: the stack is a flow list with no inline transform of its own, so the entrance classes go straight on each
   // item (the grid's wrapper attributes are for react-grid-layout only). Reading order is the stack order.
-  const orderedIds = useMemo(() => orderedPanels.map((panel) => panel.id), [orderedPanels]);
+  const entries = useStackEntries(orderedPanels, resolvedLayout.xs);
+  const orderedIds = useMemo(() => entries.map((entry) => entry.key), [entries]);
   const { entranceOf } = useKeyedEntrance(orderedIds, { playInitial: playEntrance, later: "pop" });
 
   const heightByPanelId = useMemo(() => {
@@ -227,7 +296,21 @@ export function MobilePanelStack({
               follows={pull.follows}
             />
           ) : null}
-          {orderedPanels.map((panel) => {
+          {entries.map((entry) => {
+            if (entry.kind === "story") {
+              const storyEntrance = entranceClassProps(entranceOf(entry.key), { emphasized: true });
+              return (
+                <MobileStoryItem
+                  key={entry.key}
+                  entry={entry}
+                  theme={theme}
+                  className={`mobile-panel-stack__item${storyEntrance.className ? ` ${storyEntrance.className}` : ""}`}
+                  style={storyEntrance.style}
+                  onMemberActivate={handleItemClick}
+                />
+              );
+            }
+            const { panel } = entry;
             if (panel.type === "divider") {
               // W4.3: "no card chrome at all" — bare hairline, no header, no tap
               // target (a divider has no meaningful "details" to view).

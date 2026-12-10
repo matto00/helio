@@ -1,6 +1,11 @@
 import { act, render, screen } from "@testing-library/react";
 
-import { AppearanceStorageKey, DEFAULT_APPEARANCE, type AppearancePrefs } from "./appearancePrefs";
+import {
+  AppearanceStorageKey,
+  DEFAULT_APPEARANCE,
+  resolveAppearance,
+  type AppearancePrefs,
+} from "./appearancePrefs";
 import { ThemeProvider, useDensity, useMotion, useReducedMotion, useTheme } from "./ThemeProvider";
 import type { PreferredAppearance } from "./useAppearanceState";
 
@@ -42,7 +47,12 @@ function renderProvider(
 
 const state = () => screen.getByTestId("state").textContent;
 const cached = () => JSON.parse(window.localStorage.getItem(AppearanceStorageKey) ?? "null");
-const mono: AppearancePrefs = { typeStyle: "mono", density: "compact", motion: "subtle" };
+const mono: AppearancePrefs = {
+  typeStyle: "mono",
+  density: "compact",
+  motion: "subtle",
+  canvas: "grain",
+};
 
 describe("ThemeProvider appearance (HEL-1572)", () => {
   const originalMatchMedia = window.matchMedia;
@@ -51,6 +61,7 @@ describe("ThemeProvider appearance (HEL-1572)", () => {
     delete root.dataset.typeStyle;
     delete root.dataset.density;
     delete root.dataset.motion;
+    delete root.dataset.canvas;
   });
   afterEach(() => {
     window.matchMedia = originalMatchMedia;
@@ -62,13 +73,29 @@ describe("ThemeProvider appearance (HEL-1572)", () => {
     expect(root.dataset.typeStyle).toBe("sans");
     expect(root.dataset.density).toBe("comfortable");
     expect(root.hasAttribute("data-motion")).toBe(false);
+    expect(root.dataset.canvas).toBe("plain");
+  });
+
+  it("applies a saved canvas from the server and an unknown stored value falls back to Plain", () => {
+    const { rerenderWith } = renderProvider({
+      preferredAppearance: { ...DEFAULT_APPEARANCE, canvas: "tonal" },
+    });
+    expect(root.dataset.canvas).toBe("tonal");
+    expect(cached().canvas).toBe("tonal");
+    rerenderWith({ preferredAppearance: resolveAppearance({ canvas: "wash" }) });
+    expect(root.dataset.canvas).toBe("plain");
   });
 
   it("adopts the cached appearance on first render (what the pre-paint script applied)", () => {
     window.localStorage.setItem(AppearanceStorageKey, JSON.stringify(mono));
     renderProvider();
     expect(state()).toBe("mono|compact|subtle|subtle");
-    expect(root.dataset).toMatchObject({ typeStyle: "mono", density: "compact", motion: "subtle" });
+    expect(root.dataset).toMatchObject({
+      typeStyle: "mono",
+      density: "compact",
+      motion: "subtle",
+      canvas: "grain",
+    });
   });
 
   it("applies a server value before paint and syncs the cache; an unknown (undefined) value leaves the cache alone", () => {
@@ -76,12 +103,22 @@ describe("ThemeProvider appearance (HEL-1572)", () => {
     const { rerenderWith } = renderProvider({ preferredAppearance: undefined });
     expect(state()).toBe("mono|compact|subtle|subtle");
     rerenderWith({
-      preferredAppearance: { typeStyle: "serif", density: "comfortable", motion: null },
+      preferredAppearance: {
+        typeStyle: "serif",
+        density: "comfortable",
+        motion: null,
+        canvas: "plain",
+      },
     });
     expect(state()).toBe("serif|comfortable|null|full");
     expect(root.dataset.typeStyle).toBe("serif");
     expect(root.hasAttribute("data-motion")).toBe(false);
-    expect(cached()).toEqual({ typeStyle: "serif", density: "comfortable", motion: null });
+    expect(cached()).toEqual({
+      typeStyle: "serif",
+      density: "comfortable",
+      motion: null,
+      canvas: "plain",
+    });
   });
 
   it("setters apply immediately (no reload), write the cache and report the patch", () => {
@@ -95,7 +132,12 @@ describe("ThemeProvider appearance (HEL-1572)", () => {
     act(() => screen.getByText("off").click());
     expect(root.dataset.motion).toBe("off");
     expect(onAppearanceChange).toHaveBeenLastCalledWith({ motion: "off" });
-    expect(cached()).toEqual({ typeStyle: "serif", density: "compact", motion: "off" });
+    expect(cached()).toEqual({
+      typeStyle: "serif",
+      density: "compact",
+      motion: "off",
+      canvas: "plain",
+    });
     act(() => screen.getByText("system").click());
     expect(root.hasAttribute("data-motion")).toBe(false);
     expect(onAppearanceChange).toHaveBeenLastCalledWith({ motion: null });

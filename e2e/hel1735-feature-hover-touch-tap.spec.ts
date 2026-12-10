@@ -26,7 +26,7 @@ import {
 const touchTests = (ctx: Ctx, viewport: { width: number; height: number }) =>
   test.describe(`HEL-1735 touch ${ctx}: no sticky hover on feature controls`, () => {
     test.use({ isMobile: true, hasTouch: true, deviceScaleFactor: 2, viewport });
-    const mine = INSTANCES.filter((i) => i.ctx === ctx);
+    const mine = INSTANCES.filter((i) => i.ctx === ctx && !i.desktopOnly);
     for (const theme of THEMES) {
       test(`a real tap leaves every control at its rest paint (${ctx}, ${theme})`, async ({
         page,
@@ -41,6 +41,7 @@ const touchTests = (ctx: Ctx, viewport: { width: number; height: number }) =>
         const s = await seed(page, `t${ctx}${theme}`);
         const verdicts: string[] = [];
         for (const inst of mine) {
+          await inst.prepare?.(page, s);
           await open(page, inst.route(s), theme);
           expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(false);
           const control = inst.control(page);

@@ -72,7 +72,7 @@ export function buildSummarySentence(input: SummarySentenceInput): SentenceSegme
   } else if (segments.length > 0) {
     segments.push({ text: " Everything else is quiet." });
   } else {
-    segments.push({ text: "All quiet: nothing has changed, failed or been missed." });
+    segments.push({ text: "All quiet: nothing failed or needs you." });
   }
   return segments;
 }

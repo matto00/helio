@@ -26,8 +26,8 @@
    need none (their menu is absolute over a full-width select); `width > 226px` is the complement of the compact query. */
 @container spine-column (width > 226px) {
   .spine-row:has(> .spine-row__menu) > .spine-row__select {
-    margin-right: calc(-1 * var(--control-sm));
-    padding-right: calc(var(--space-2) + var(--control-sm));
+    margin-right: calc(-1 * (var(--control-sm) + var(--space-1) + var(--space-2)));
+    padding-right: calc(2 * var(--space-2) + var(--control-sm) + var(--space-1));
   }
 }
 
@@ -104,7 +104,7 @@
    row's own select button. */
 @media (hover: hover) {
   .spine-row--selected .spine-row__menu .popover__trigger:hover {
-    background: var(--app-accent-mid);
+    background: color-mix(in srgb, var(--app-text) 10%, transparent);
   }
 }
 
@@ -143,11 +143,11 @@
   /* The selected row's trailing track is where its menu sits: the menu is `--control-sm` wide at the row's right edge,
      the select's own padding already covers `--space-2` of it. */
   .spine-row--selected .spine-row__select {
-    grid-template-columns: auto minmax(0, 1fr) auto auto calc(var(--control-sm) - var(--space-2));
+    grid-template-columns: auto minmax(0, 1fr) auto auto var(--control-sm);
   }
 
   .spine-row--selected .spine-row__select:has(> .spine-row__markers:empty) {
-    grid-template-columns: auto minmax(0, 1fr) auto calc(var(--control-sm) - var(--space-2));
+    grid-template-columns: auto minmax(0, 1fr) auto var(--control-sm);
   }
 
   .spine-row__text {
@@ -189,10 +189,12 @@
   .spine-row__menu {
     position: absolute;
     top: 50%;
-    right: 0;
+    right: var(--space-2);
     transform: translateY(-50%);
     border-radius: var(--app-radius-sm);
     background: var(--app-bg);
+    background-image: var(--canvas-fill-layer, none);
+    background-size: var(--canvas-fill-size, auto);
   }
 
   /* The selected row's menu: centred on line two (its band is `--control-sm` tall, the select's bottom padding
@@ -236,4 +238,45 @@
 .spine-card__open:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Quiet kebab (the one trigger look for the spine's step rows and Source/Output cards): borderless, muted glyph, no
+   resting fill, revealed by the rules above; hover lifts the glyph and a soft wash, focus-visible keeps the ring. The
+   border stays in the box as transparent so the 28px square never shifts. A step row's menu also keeps a small gap
+   from the count (the select's reserved width above includes it). */
+.spine-row__menu .popover__trigger,
+.spine-card__menu .popover__trigger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--app-text-muted);
+}
+
+.spine-row__menu {
+  /* Inset from the row's right edge too, so on the shaded (selected/hovered) row the trigger never touches the wash's
+     edge; the select's reserved width above includes both gaps. */
+  margin-left: var(--space-1);
+  margin-right: var(--space-2);
+}
+
+@media (hover: hover) {
+  .spine-row__menu .popover__trigger:hover,
+  .spine-card__menu .popover__trigger:hover {
+    border-color: transparent;
+    color: var(--app-text);
+  }
+}
+
+.spine-row__menu .popover__trigger:focus-visible,
+.spine-card__menu .popover__trigger:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: -2px;
+  color: var(--app-text);
+}
+
+/* The compact row's absolutely placed menu carries no margin of its own. */
+@container spine-column (max-width: 226px) {
+  .spine-row__menu {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }

@@ -34,6 +34,8 @@ export type Ctx = "P" | "T";
 
 interface Seed {
   dashboardId: string;
+  /** The first seeded dashboard (its tab is opened before the route's own, so it renders as an inactive tab). */
+  otherDashboardId: string;
   sourceId: string;
 }
 
@@ -46,6 +48,10 @@ interface Instance {
   probeOnly?: boolean;
   route: (seed: Seed) => string;
   control: (page: Page) => Locator;
+  /** Not a touch instance: a tap on it changes state (activates the tab), so its post-tap paint is not a stuck hover. */
+  desktopOnly?: boolean;
+  /** Runs before the route is opened (e.g. to open a second dashboard tab). */
+  prepare?: (page: Page, seed: Seed) => Promise<void>;
 }
 
 export const INSTANCES: Instance[] = [
@@ -80,13 +86,19 @@ export const INSTANCES: Instance[] = [
     control: (page) => page.locator(".app-command-bar__logo").first(),
   },
   {
-    name: "T1 active dashboard tab",
+    // An INACTIVE tab washes as a whole on hover; the ACTIVE tab has no hover wash (DashboardTabBar.css), so it is not a
+    // hover instance. Opening the other dashboard first leaves its tab inactive beside the route's active one.
+    name: "T1 inactive dashboard tab",
     ctx: "T",
-    rule: "features/dashboards/tabs/ui/DashboardTabBar.css .dashboard-tab__button:hover",
+    desktopOnly: true,
+    rule: "features/dashboards/tabs/ui/DashboardTabBar.css .dashboard-tab:not(.dashboard-tab--active):hover",
     route: (s) => `/dashboards/${s.dashboardId}`,
-    // The ACTIVE tab: a restored second tab can render before the route's one (probe: 1 of 6 loads had zz-a first), and a
-    // tap on an inactive first tab activates it, which repaints it by state, not by a stuck hover.
-    control: (page) => page.locator(".dashboard-tab--active .dashboard-tab__button"),
+    prepare: async (page, s) => {
+      await page.goto(`/dashboards/${s.otherDashboardId}`);
+      await expect(page.locator(".dashboard-tab--active")).toHaveCount(1);
+    },
+    // By name, not by "the inactive one": a tap activates its tab, and the control must stay the same tab after it.
+    control: (page) => page.locator(".dashboard-tab", { hasText: /hel1735-.*-a$/ }),
   },
   {
     name: "T2 context-list selected dashboard row",
@@ -125,7 +137,7 @@ export async function seed(page: Page, label: string): Promise<Seed> {
     expect(res.status(), `${url} ${await res.text()}`).toBeLessThan(300);
     return (await res.json()) as T;
   };
-  await post("/api/dashboards", { name: `hel1735-${label}-a` });
+  const other = await post<{ id: string }>("/api/dashboards", { name: `hel1735-${label}-a` });
   const dash = await post<{ id: string }>("/api/dashboards", { name: `hel1735-${label}-b` });
   const source = await post<{ id: string }>("/api/data-sources", {
     name: `hel1735-${label}-src`,
@@ -133,7 +145,7 @@ export async function seed(page: Page, label: string): Promise<Seed> {
     columns: [{ name: "amount", type: "integer" }],
     rows: [[10], [20]],
   });
-  return { dashboardId: dash.id, sourceId: source.id };
+  return { dashboardId: dash.id, otherDashboardId: other.id, sourceId: source.id };
 }
 
 export async function open(page: Page, route: string, theme: (typeof THEMES)[number]) {

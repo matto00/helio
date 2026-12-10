@@ -83,6 +83,7 @@ export function describeElement(el: {
   index: number;
   className: string;
   ariaLabel: string | null;
+  current?: boolean;
 }) {
   // evaluation-1.md CR5 — the bracketed token is the STABLE-IDENTITY one
   // exemptions match on, never `#index` (which shifts if any element
@@ -95,7 +96,8 @@ export function describeElement(el: {
   // description text for human debugging, just not as the match key.
   const identity = el.className.split(/\s+/).filter(Boolean)[0] ?? "n/a";
   const ariaSuffix = el.ariaLabel ? ` aria="${el.ariaLabel}"` : "";
-  return `${el.tag}${el.role ? `[role=${el.role}]` : ""} "${el.text}"${ariaSuffix} [${identity}] (#${el.index})`;
+  const currentSuffix = el.current ? " [current]" : "";
+  return `${el.tag}${el.role ? `[role=${el.role}]` : ""} "${el.text}"${ariaSuffix} [${identity}]${currentSuffix} (#${el.index})`;
 }
 
 // HEL-520 task 2.6a-i: `forceFocusVisible` moved to
@@ -122,6 +124,8 @@ export interface CandidateInfo {
   index: number;
   className: string;
   ariaLabel: string | null;
+  /** aria-selected="true" or a real aria-current: the control marking where the user already is. */
+  current?: boolean;
   docId: string | null;
 }
 

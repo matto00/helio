@@ -5,6 +5,8 @@ import type { Panel } from "../../panels/types/panel";
 import type { DashboardLayout, DashboardLayoutItem } from "../types/dashboard";
 import { compactLayout, isItemInBounds } from "./breakpointLayout";
 import { areDashboardLayoutsEqual, dashboardGridCols, liveEntries } from "./dashboardLayout";
+import { compactWithStories } from "../../panels/ui/grid/story/storyTidy";
+import { isStoryPanelsEnabled } from "../../panels/ui/grid/story/storyPrefs";
 
 const breakpoints = ["lg", "md", "sm", "xs"] as const;
 
@@ -17,12 +19,17 @@ function tidyBreakpoint(
   stored: readonly DashboardLayoutItem[],
   liveIds: Set<string>,
   cols: number,
+  panels: readonly Panel[],
 ): DashboardLayoutItem[] {
   const entries = liveEntries([...stored], liveIds);
   if (entries.length === 0 || !entries.every((item) => isItemInBounds(item, cols))) {
     return [...stored];
   }
-  const tidied = new Map(compactLayout(entries, cols).map((item) => [item.panelId, item]));
+  // POC story panels: with the flag on, each story compacts as one block (`compactWithStories`) so Tidy never splits it.
+  const compacted = isStoryPanelsEnabled()
+    ? compactWithStories(entries, panels, (items) => compactLayout(items, cols))
+    : compactLayout(entries, cols);
+  const tidied = new Map(compacted.map((item) => [item.panelId, item]));
   const consumed = new Set<string>();
   return stored.map((item) => {
     const moved = tidied.get(item.panelId);
@@ -39,6 +46,6 @@ export function tidyLayout(layout: DashboardLayout, panels: readonly Panel[]): D
   const liveIds = new Set(panels.map((panel) => panel.id));
   const next = {} as DashboardLayout;
   for (const bp of breakpoints)
-    next[bp] = tidyBreakpoint(layout[bp], liveIds, dashboardGridCols[bp]);
+    next[bp] = tidyBreakpoint(layout[bp], liveIds, dashboardGridCols[bp], panels);
   return areDashboardLayoutsEqual(next, layout) ? layout : next;
 }

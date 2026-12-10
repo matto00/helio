@@ -112,6 +112,10 @@ export async function collectCandidates(
           text: (el.textContent ?? "").trim().slice(0, 40),
           className: typeof el.className === "string" ? el.className : "",
           ariaLabel: el.getAttribute("aria-label"),
+          // The control that marks where the user already is (a selected tab, the current page link).
+          current:
+            el.getAttribute("aria-selected") === "true" ||
+            (el.getAttribute("aria-current") ?? "false") !== "false",
           docId: el.getAttribute(docIdAttr),
           // Real DOM disabled state (HTMLButtonElement.disabled / aria-
           // disabled), not a CSS class guess — a disabled control's own CSS

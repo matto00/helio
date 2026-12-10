@@ -7,6 +7,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import {
+  CHART_GRID_EDGE_INSET_PX,
+  CHART_LEGEND_CLEARANCE_PX,
+  CHART_OUTER_BOUNDS_MARGIN_PX,
+} from "./compactChartMetrics";
 import { build } from "./timeAxisTestSupport";
 import { SNAPSHOT_FILE, UNCHANGED_CASES } from "./unchangedPathCases";
 
@@ -42,10 +47,46 @@ function withoutSeriesIds(option: unknown): unknown {
   };
 }
 
+/** flat-panels-redesign: a non-pie chart's grid now replaces ECharts' default margins (main set none, so ECharts used
+ *  `15%`/`10%`/`65`/`80`) with `CHART_GRID_EDGE_INSET_PX` on every side plus `CHART_LEGEND_CLEARANCE_PX` on a shown
+ *  top/bottom legend's side and a `CHART_OUTER_BOUNDS_MARGIN_PX` outer-bounds margin; a vertical legend's side keeps the default. That grid change is the ONLY accepted
+ *  difference: it is applied to main's frozen option here, and an edge main's option already set (the compact pass's
+ *  own insets, the heatmap's colour-scale bottom) keeps main's value. Every other field still has to match main's. */
+function withTightGridEdges(expected: Record<string, unknown>): void {
+  if (expected.xAxis === undefined) return; // pie: no cartesian grid
+  const legend = expected.legend as
+    | { orient?: string; right?: unknown; bottom?: unknown; show?: boolean }
+    | undefined;
+  const shown = legend?.show !== false;
+  const side =
+    legend?.bottom !== undefined
+      ? "bottom"
+      : legend?.orient === "vertical"
+        ? legend.right !== undefined
+          ? "right"
+          : "left"
+        : "top";
+  const on = (which: string) => shown && side === which;
+  expected.grid = {
+    ...(on("left") ? {} : { left: CHART_GRID_EDGE_INSET_PX }),
+    ...(on("right") ? {} : { right: CHART_GRID_EDGE_INSET_PX }),
+    top: CHART_GRID_EDGE_INSET_PX + (on("top") ? CHART_LEGEND_CLEARANCE_PX : 0),
+    bottom: CHART_GRID_EDGE_INSET_PX + (on("bottom") ? CHART_LEGEND_CLEARANCE_PX : 0),
+    outerBounds: {
+      left: CHART_OUTER_BOUNDS_MARGIN_PX,
+      right: CHART_OUTER_BOUNDS_MARGIN_PX,
+      top: CHART_OUTER_BOUNDS_MARGIN_PX,
+      bottom: CHART_OUTER_BOUNDS_MARGIN_PX,
+    },
+    ...(expected.grid as object | undefined),
+  };
+}
+
 function expectedFor(name: string, gaps: Array<[number, number]> = []): unknown {
   const expected = JSON.parse(JSON.stringify(frozen[name])) as {
     series: Array<{ data: unknown[] }>;
   };
+  withTightGridEdges(expected as unknown as Record<string, unknown>);
   for (const [s, i] of gaps) {
     expect(expected.series[s].data[i]).toBe(0);
     expected.series[s].data[i] = null;

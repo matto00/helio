@@ -11,6 +11,7 @@ import { TextField } from "../../../shared/ui/index";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { redeemInviteCodeThunk, requestBetaAccessThunk } from "../state/settingsSlice";
 import "./BetaAccessSection.css";
+import { SettingsRow } from "./SettingsLayout";
 
 export function BetaAccessSection() {
   const dispatch = useAppDispatch();
@@ -26,9 +27,11 @@ export function BetaAccessSection() {
   if (currentUser.tier !== "free") {
     return (
       <div className="beta-access-section">
-        <p className="beta-access-section__confirmation">
-          {currentUser.tier === "owner" ? "You have Owner access." : "You have Beta access."}
-        </p>
+        <SettingsRow label="Status">
+          <p className="beta-access-section__confirmation beta-access-section__status">
+            {currentUser.tier === "owner" ? "You have Owner access." : "You have Beta access."}
+          </p>
+        </SettingsRow>
       </div>
     );
   }
@@ -56,41 +59,45 @@ export function BetaAccessSection() {
 
   return (
     <div className="beta-access-section">
-      <div className="beta-access-section__request">
-        {requestStatus === "succeeded" ? (
-          <p className="beta-access-section__confirmation">
-            Request sent — the owner has been notified.
-          </p>
-        ) : (
-          <button
-            type="button"
-            className="beta-access-section__request-btn"
-            onClick={handleRequest}
-            disabled={isRequesting}
-          >
-            {isRequesting ? "Requesting…" : "Request Beta access"}
-          </button>
-        )}
-        <InlineError error={requestError} />
-      </div>
+      <SettingsRow label="Request">
+        <div className="beta-access-section__request">
+          {requestStatus === "succeeded" ? (
+            <p className="beta-access-section__confirmation">
+              Request sent — the owner has been notified.
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="beta-access-section__request-btn"
+              onClick={handleRequest}
+              disabled={isRequesting}
+            >
+              {isRequesting ? "Requesting…" : "Request Beta access"}
+            </button>
+          )}
+          <InlineError error={requestError} />
+        </div>
+      </SettingsRow>
 
-      <form className="beta-access-section__redeem" onSubmit={handleRedeem}>
-        <TextField
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          placeholder="Enter invite code"
-          aria-label="Invite code"
-          disabled={isRedeeming}
-        />
-        <button
-          type="submit"
-          className="beta-access-section__redeem-btn"
-          disabled={isRedeeming || !code.trim()}
-        >
-          {isRedeeming ? "Redeeming…" : "Redeem code"}
-        </button>
-        <InlineError error={redeemError} />
-      </form>
+      <SettingsRow label="Invite code">
+        <form className="beta-access-section__redeem" onSubmit={handleRedeem}>
+          <TextField
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="Enter invite code"
+            aria-label="Invite code"
+            disabled={isRedeeming}
+          />
+          <button
+            type="submit"
+            className="beta-access-section__redeem-btn"
+            disabled={isRedeeming || !code.trim()}
+          >
+            {isRedeeming ? "Redeeming…" : "Redeem code"}
+          </button>
+          <InlineError error={redeemError} />
+        </form>
+      </SettingsRow>
     </div>
   );
 }

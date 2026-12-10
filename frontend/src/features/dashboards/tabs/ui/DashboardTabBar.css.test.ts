@@ -55,17 +55,20 @@ describe("DashboardTabBar.css (HEL-1575)", () => {
     );
   });
 
-  it("hover washes follow the HEL-866 rung table: strong on the bar, and on the active tab strong in dark, soft in light", () => {
+  it("hover washes follow the HEL-866 rung table: strong on the bar, and on the active tab's close strong in dark, soft in light", () => {
     // The state-surface guard (e2e/state-surface-contrast-guard-*.spec.ts) is the arbiter; this pins the rungs.
     expect(css).toMatch(
-      /\.dashboard-tab__button:hover,\s*\.dashboard-tab__close:hover\s*\{[^}]*background:\s*var\(--app-surface-strong\)/,
+      /\.dashboard-tab:not\(\.dashboard-tab--active\):hover,\s*\.dashboard-tab__close:hover\s*\{[^}]*background:\s*var\(--app-surface-strong\)/,
     );
     expect(css).toMatch(
-      /\.dashboard-tab--active \.dashboard-tab__button:hover,\s*\.dashboard-tab--active \.dashboard-tab__close:hover\s*\{[^}]*background:\s*var\(--app-surface-soft\)/,
+      /\.dashboard-tab--active \.dashboard-tab__close:hover\s*\{[^}]*background:\s*var\(--app-surface-soft\)/,
     );
     expect(css).toMatch(
-      /:root\[data-theme="dark"\] \.dashboard-tab--active \.dashboard-tab__button:hover,[^{]*\{[^}]*background:\s*var\(--app-surface-strong\)/,
+      /:root\[data-theme="dark"\] \.dashboard-tab--active \.dashboard-tab__close:hover\s*\{[^}]*background:\s*var\(--app-surface-strong\)/,
     );
+    // Owner request 2026-12-08: a hover wash covers the whole inactive tab, never the name button alone (that half-
+    // shaded the tab, stopping short of the close control), and the active tab gets none.
+    expect(css).not.toMatch(/\.dashboard-tab__button:hover[^{]*\{[^}]*background/);
     expect(css).toMatch(
       /\.dashboard-tab-bar \.dashboard-tab-bar__add:hover:not\(:disabled\)\s*\{[^}]*background:\s*var\(--app-surface-strong\)/,
     );

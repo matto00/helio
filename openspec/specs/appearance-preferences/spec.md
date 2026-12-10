@@ -1,8 +1,8 @@
 # appearance-preferences Specification
 
 ## Purpose
-Lets each user choose a type style, a density and a motion level in Settings → Appearance, applies each choice
-app-wide through tokens and root attributes, and keeps the choice consistent across devices with no flash on load.
+Lets each user choose a type style, a density, a motion level and a canvas style (see canvas-style-preference) in
+Settings → Appearance, applies each choice app-wide through tokens and root attributes, and keeps the choice consistent across devices with no flash on load.
 
 ## Requirements
 
@@ -10,7 +10,7 @@ app-wide through tokens and root attributes, and keeps the choice consistent acr
 Settings SHALL show an Appearance section, introduced by the line "Make Helio yours. Changes apply instantly and
 follow you across devices.", with, in order: Accent (the existing presets, unchanged behaviour), Mode (the existing
 light/dark toggle, unchanged behaviour), Type style (Sans + mono, Mono, Serif headings; each option previews its heading face), Density (Comfortable, Compact),
-Motion (Full, Subtle, Off) with the note "Defaults to your system's reduce-motion setting", and a non-interactive Theme
+Motion (Full, Subtle, Off) with the note "Defaults to your system's reduce-motion setting", Canvas (Dots, Plain, Tonal, Grain; each option previews what it paints, and Plain is the default; see canvas-style-preference), and a non-interactive Theme
 row marked "Later". Each control SHALL be keyboard-operable with one selected option exposed to assistive technology,
 and the current effective value SHALL be shown as selected. Selecting an option SHALL apply immediately, with no
 reload, and save it to the user's preferences.

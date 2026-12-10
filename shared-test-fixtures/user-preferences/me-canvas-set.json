@@ -1,0 +1,11 @@
+{
+  "tier": "free",
+  "email": "{{USER_ID}}@helio.test",
+  "id": "{{USER_ID}}",
+  "preferences": {
+    "accentColor": "#3b82f6",
+    "canvas": "grain",
+    "zoomLevels": {}
+  },
+  "createdAt": "2026-01-01T00:00:00Z"
+}

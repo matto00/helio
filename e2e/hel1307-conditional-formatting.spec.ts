@@ -314,8 +314,10 @@ for (const theme of ["light", "dark"] as const) {
       expect(await css(pinned, "background-color")).toBe(panelSurface);
       const pinnedImage = await css(pinned, "background-image");
       expect(pinnedImage.match(/linear-gradient\(/g)?.length, pinnedImage).toBe(1);
-      // the second background layer is the (colour-only) panel surface, whose image computes to `none`
-      expect(pinnedImage).toBe(`linear-gradient(${surfaceError}, ${surfaceError}), none`);
+      // the second layer is the canvas fill layer (`--canvas-fill-layer`, HEL-2030: dots/grain texture so the opaque
+      // pinned cell leaves no hole in the canvas; unset, so `none`, on the default plain canvas) and the third is the
+      // (colour-only) panel surface, whose image also computes to `none`
+      expect(pinnedImage).toBe(`linear-gradient(${surfaceError}, ${surfaceError}), none, none`);
       // the pinned cell carries the row mark (glyph + "Build failed")
       await expect(pinned.locator(".sr-only")).toHaveText("Build failed");
 

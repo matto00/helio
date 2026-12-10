@@ -72,3 +72,14 @@
   font-size: var(--text-xs);
   color: var(--app-text-muted);
 }
+
+/* POC (story panels): a story row keeps the list row's own chrome; the story card inside it adds none of its own. Its
+   content paints the row's surface (scroll-edge covers, sticky table headers), not the flat card's page colour. */
+.public-dashboard-viewer__panel-row--story > .public-dashboard-viewer__story {
+  --panel-surface: var(--app-surface);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}

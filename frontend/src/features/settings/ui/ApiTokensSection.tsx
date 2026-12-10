@@ -10,7 +10,7 @@
 import { type FormEvent, useState } from "react";
 
 import { InlineError } from "../../../shared/chrome/InlineError";
-import { ConfirmInline, EmptyState, FormField, TextField } from "../../../shared/ui/index";
+import { ConfirmInline, EmptyState, TextField } from "../../../shared/ui/index";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { pushToast } from "../../toasts/state/toastsSlice";
 import {
@@ -21,6 +21,7 @@ import {
 import type { ApiTokenResponse } from "../types/apiToken";
 import { ApiTokensTableScroll } from "./ApiTokensTableScroll";
 import "./ApiTokensSection.css";
+import { SettingsRow } from "./SettingsLayout";
 import { Copy, Key } from "lucide-react";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 
@@ -110,7 +111,7 @@ export function ApiTokensSection({ tokens }: ApiTokensSectionProps) {
         onSubmit={(e) => void handleCreate(e)}
         noValidate
       >
-        <FormField label="Token name" htmlFor="api-token-name">
+        <SettingsRow label="Token name" htmlFor="api-token-name">
           <div className="api-tokens-section__create-row">
             <TextField
               id="api-token-name"
@@ -127,8 +128,8 @@ export function ApiTokensSection({ tokens }: ApiTokensSectionProps) {
               {createStatus === "loading" ? "Creating…" : "Create token"}
             </button>
           </div>
-        </FormField>
-        <InlineError error={createError} />
+          <InlineError error={createError} />
+        </SettingsRow>
       </form>
 
       {tokens.length === 0 ? (

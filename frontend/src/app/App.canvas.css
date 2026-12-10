@@ -1,0 +1,95 @@
+/* The work-area canvas style: the saved `canvas` appearance preference, written as `data-canvas` on <html> by
+   `ThemeProvider` (`theme/appearancePrefs.ts`) and by the pre-paint script in `app.html`. No attribute = Plain.
+
+   Every option is a translucent layer on `.app-content`, over the canvas `--app-bg` the body paints, so it works with
+   any theme and accent. `.app-content` is the scroll container and keeps the default `background-attachment`, so no
+   option scrolls with the content. The same rules paint the Settings preview swatches (`.canvas-swatch__tile`, keyed
+   by `data-canvas-preview`), so a swatch always shows exactly what the option paints. */
+
+/* dots: the neutral dot field, derived from the text colour (`--canvas-dot`). */
+:root[data-canvas="dots"] .app-content,
+.canvas-swatch__tile[data-canvas-preview="dots"] {
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* tonal: neutral, a little lifted at the top. Dark lifts toward the text tone; light warms toward the card surface. */
+:root[data-canvas="tonal"] .app-content,
+.canvas-swatch__tile[data-canvas-preview="tonal"] {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--app-text) 4.5%, transparent) 0%,
+    color-mix(in srgb, var(--app-text) 1.5%, transparent) 35%,
+    transparent 80%
+  );
+}
+
+:root[data-theme="light"][data-canvas="tonal"] .app-content,
+:root[data-theme="light"] .canvas-swatch__tile[data-canvas-preview="tonal"] {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(
+        in srgb,
+        var(--app-surface) 85%,
+        color-mix(in srgb, var(--app-warning) 12%, transparent)
+      )
+      0%,
+    color-mix(in srgb, var(--app-surface) 35%, transparent) 40%,
+    transparent 85%
+  );
+}
+
+/* grain: plain plus faint paper noise (inline SVG feTurbulence, desaturated; the rect opacity is the strength). The
+   noise is a token, `--canvas-grain`, so an opaque sticky or pinned surface that must hide what scrolls beneath it
+   (a sticky table header, an overflow-pinned actions column) can lay the same noise over its `--app-bg` fill instead
+   of showing as a flat hole in the grain. It is unset (`none` at the use site) on every other canvas. */
+:root[data-canvas="grain"],
+.canvas-swatch__tile[data-canvas-preview="grain"] {
+  --canvas-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"][data-canvas="grain"],
+:root[data-theme="light"] .canvas-swatch__tile[data-canvas-preview="grain"] {
+  --canvas-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+}
+
+:root[data-canvas="grain"] .app-content,
+.canvas-swatch__tile[data-canvas-preview="grain"] {
+  background-image: var(--canvas-grain);
+  background-size: 180px 180px;
+}
+
+/* Opaque fills over the canvas (task 3.3). A sticky table header or an overflow-pinned cell must hide what scrolls
+   beneath it, so it paints an opaque `--app-bg`/`--panel-surface`, which on a textured canvas shows as a flat hole.
+   `--canvas-fill-layer` (+ `--canvas-fill-size`) is the layer such a surface lays over its fill; unset (`none`/`auto`
+   at the use site) on Plain and Tonal.
+   - Dots and Grain are position independent (a 1px field, a noise tile), so a fill that repeats them leaves no flat hole
+     (Dots can sit slightly off the page's dot grid, since the pattern starts at the surface's own corner).
+   - Tonal is deliberately NOT covered (an owner-accepted known gap, ruling of 2026-12-09). It is a vertical gradient over the visible area, so the canvas colour behind a
+     surface depends on where that surface sits on screen, which CSS cannot know. Measured on the running app: a
+     constant tint can only trade one position for another (a fill matching the gradient's 35% value is within 2 levels
+     at a header a third of the way down and 4-5 levels off at the bottom, where the flat `--app-bg` is exact), and
+     the flat fill is 4-5 levels off near the top. An exact match needs the gradient and every such surface on
+     `background-attachment: fixed`, which takes the app's scroll container off the compositor and breaks inside the
+     panel grid's transformed cards, so it is not done here (see opaque-painters.md in the change folder). */
+:root[data-canvas="dots"] {
+  --canvas-fill-layer: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  --canvas-fill-size: 26px 26px;
+}
+
+:root[data-canvas="grain"] {
+  --canvas-fill-layer: var(--canvas-grain);
+}
+
+/* A user-chosen dashboard background (`--dashboard-background-override`, set inline on `.app-shell`) wins: no
+   texture is painted over it. Outranks every option rule above. */
+:root[data-canvas] .app-shell[style*="--dashboard-background-override"] .app-content {
+  background-image: none;
+}
+
+/* ...and then the opaque fills must not lay a texture the canvas no longer paints either. */
+:root[data-canvas] .app-shell[style*="--dashboard-background-override"] {
+  --canvas-grain: none;
+  --canvas-fill-layer: none;
+  --canvas-fill-size: auto;
+}

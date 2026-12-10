@@ -18,7 +18,6 @@ import { ActionsMenu, type ActionsMenuItem } from "../../../shared/chrome/Action
 import { useSortedRows, type SortColumn } from "../../../shared/ui/useSortedRows";
 import { SortableTable, type SortableTableColumn } from "../../../shared/ui/SortableTable";
 import { PageContentSkeleton } from "../../../shared/ui/PageContentSkeleton";
-import { PageHeader } from "../../../shared/ui/PageHeader";
 import { PageShell } from "../../../shared/ui/PageShell";
 import { DataSectionTabs } from "../../../shared/chrome/DataSectionTabs";
 import { PageStatus } from "../../../shared/ui/PageStatus";
@@ -167,8 +166,6 @@ export function ConnectorsPage() {
   return (
     <PageShell className="connectors-page">
       <DataSectionTabs />
-      <PageHeader title="Connectors" />
-
       {showConnectorsSkeleton && (
         <PageStatus status="loading" variant="skeleton">
           <PageContentSkeleton />

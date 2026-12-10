@@ -14,6 +14,17 @@ export const COMPACT_AXIS_LABEL_FONT_SIZE = 10;
  *  the plotted series a near-invisible sliver. */
 export const COMPACT_GRID_INSET_PX = 8;
 
+/** Normal-mode grid inset (px) on every side. ECharts 6's default outer bounds keep the axis labels and names on
+ *  the canvas, so this replaces ECharts' own `15%`/`10%`/`65`/`80` margins (see `buildChartOption.tightenGridEdges`). */
+export const CHART_GRID_EDGE_INSET_PX = 12;
+
+/** Extra grid inset on the side of a shown top/bottom legend: one 12px legend row (ECharts' 14px item plus its 5px
+ *  padding) and a gap before the plot. */
+export const CHART_LEGEND_CLEARANCE_PX = 28;
+
+/** Normal-mode `grid.outerBounds` margin (px): how far inside the canvas edge ECharts keeps axis labels and names. */
+export const CHART_OUTER_BOUNDS_MARGIN_PX = 4;
+
 /** The band the compact x-axis labels take under the plot: label line box plus the gap to the axis
  *  (measured at 17px with the 10px font; `containLabel` reserves it inside the canvas). */
 export const COMPACT_X_LABEL_BAND_PX = 17;

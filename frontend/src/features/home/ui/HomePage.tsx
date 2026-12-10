@@ -1,5 +1,5 @@
 import { isSharedDashboard } from "../../dashboards/state/dashboardAccess";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "./HomePage.css";
@@ -8,13 +8,19 @@ import { useNow } from "../../../hooks/useNow";
 import { getServerOffsetMs } from "../../dashboards/tabs/serverClock";
 import { reopenOnboarding } from "../../onboarding/state/onboardingSlice";
 import { useChangedDashboardIds } from "../hooks/useChangedDashboardIds";
+import { useRecentChanges } from "../hooks/useRecentChanges";
+import { useShelfContent } from "../hooks/useShelfContent";
 import { loadHomeSummary } from "../state/homeSummarySlice";
 import type { SummarySentenceInput } from "../utils/buildSummarySentence";
+import { collectKeyNumbers } from "../utils/keyNumbers";
+import { shelfOrder } from "../utils/shelfOrder";
 import type { SummaryLoadState } from "./summaryLoadState";
 import { DashboardShelf } from "./DashboardShelf";
 import { HomeOpeningLine } from "./HomeOpeningLine";
+import { KeyNumbersStrip } from "./KeyNumbersStrip";
 import { NeedsAttention } from "./NeedsAttention";
 import { PipelineRunsCard } from "./PipelineRunsCard";
+import { RecentlyChanged } from "./RecentlyChanged";
 import { UpNext } from "./UpNext";
 
 /** The Home page (`/home`, HEL-1578): the opening line, the dashboard shelf, the 24h pipeline timeline, Needs
@@ -59,6 +65,24 @@ export function HomePage() {
   const data = summary.data;
   const loadState: SummaryLoadState =
     data !== null ? "ready" : summary.status === "failed" ? "failed" : "loading";
+  // The shelf's four dashboards are read once (panel lists, then their Outputs) for the card icons, the key numbers
+  // and the recently changed feed. Lazy and never awaited by the page; a failed read leaves the plain skeleton cards.
+  const shelfDashboards = useMemo(
+    () => shelfOrder(dashboards.items, changedIds),
+    [dashboards.items, changedIds],
+  );
+  const content = useShelfContent(shelfDashboards, dashboards.status === "succeeded");
+  const keyNumbers = useMemo(
+    () => collectKeyNumbers(shelfDashboards, content.byDashboard),
+    [shelfDashboards, content.byDashboard],
+  );
+  const recent = useRecentChanges(shelfDashboards, content, now);
+  const sideEmpty =
+    loadState === "ready" &&
+    data !== null &&
+    data.attention.length === 0 &&
+    data.upNext.length === 0;
+
   const sentenceInput: SummarySentenceInput | null | "unavailable" =
     data === null
       ? summary.status === "failed"
@@ -77,7 +101,9 @@ export function HomePage() {
   return (
     <section className="home-page" aria-label="Home">
       <HomeOpeningLine now={now} input={sentenceInput} />
+      <KeyNumbersStrip numbers={keyNumbers} />
       <DashboardShelf
+        content={content.byDashboard}
         dashboards={dashboards.items}
         status={dashboards.status}
         changedIds={changedIds}
@@ -96,7 +122,8 @@ export function HomePage() {
           now={now}
           onRetry={refetch}
         />
-        <div className="home-page__side">
+        <div className={`home-page__side${sideEmpty ? " home-page__side--quiet" : ""}`}>
+          <RecentlyChanged changes={recent} now={now} />
           <NeedsAttention
             items={data?.attention ?? []}
             load={loadState}

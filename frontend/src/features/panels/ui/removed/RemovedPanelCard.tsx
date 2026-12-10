@@ -58,11 +58,10 @@ export const RemovedPanelCard = React.memo(function RemovedPanelCard({
   const style = useMemo(
     () =>
       ({
-        "--panel-surface-override": buildPanelSurface(
-          theme,
-          panel.appearance.background,
-          panel.appearance.transparency,
-        ),
+        "--panel-surface-override":
+          panel.appearance.background === "transparent"
+            ? undefined
+            : buildPanelSurface(theme, panel.appearance.background, panel.appearance.transparency),
         "--panel-text-override": resolvePanelTextColor(
           theme,
           panel.appearance.background,

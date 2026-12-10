@@ -160,11 +160,6 @@ export function DashboardAppearanceEditor({
   const dashboardId = dashboard.id;
   const appearance = { background, gridBackground };
 
-  // Live-preview swatches: show the resolved (blended) color for the current theme.
-  // Falls back to the raw hex when the result is undefined (transparent).
-  const resolvedBgPreview = resolveDashboardBackground(theme, appearance) ?? background;
-  const resolvedGridBgPreview = resolveDashboardGridBackground(theme, appearance) ?? gridBackground;
-
   const contrastRatio = getDashboardBgContrastRatio(theme, appearance);
   const showContrastWarning = contrastRatio !== null && contrastRatio < WCAG_AA_THRESHOLD;
 
@@ -235,23 +230,13 @@ export function DashboardAppearanceEditor({
                 visibility: placed ? undefined : "hidden",
               }}
             >
-              <div ref={innerRef}>
+              <div ref={innerRef} className="dashboard-appearance-editor__body">
                 <div className="dashboard-appearance-editor__header">
-                  <div>
+                  <div className="dashboard-appearance-editor__title">
                     <span className="eyebrow dashboard-appearance-editor__label">
                       Dashboard appearance
                     </span>
                     <strong>{dashboard.name}</strong>
-                  </div>
-                  <div className="dashboard-appearance-editor__swatches" aria-hidden="true">
-                    <span
-                      className="dashboard-appearance-editor__swatch"
-                      style={{ backgroundColor: resolvedBgPreview }}
-                    />
-                    <span
-                      className="dashboard-appearance-editor__swatch"
-                      style={{ backgroundColor: resolvedGridBgPreview }}
-                    />
                   </div>
                 </div>
                 <div
@@ -304,42 +289,46 @@ export function DashboardAppearanceEditor({
                     );
                   })}
                 </div>
-                <label className="dashboard-appearance-editor__field">
-                  <span>Window background</span>
-                  <input
-                    type="color"
-                    value={getColorInputValue(background, dashboardAppearanceEditorFallback)}
-                    onChange={(event) => setBackground(event.target.value)}
-                    aria-label="Dashboard background color"
-                  />
-                </label>
-                <label className="dashboard-appearance-editor__field">
-                  <span>Grid background</span>
-                  <input
-                    type="color"
-                    value={getColorInputValue(
-                      gridBackground,
-                      dashboardGridAppearanceEditorFallback,
-                    )}
-                    onChange={(event) => setGridBackground(event.target.value)}
-                    aria-label="Dashboard grid background color"
-                  />
-                </label>
+                <div className="dashboard-appearance-editor__fields">
+                  <label className="dashboard-appearance-editor__field">
+                    <span>Window background</span>
+                    <input
+                      type="color"
+                      value={getColorInputValue(background, dashboardAppearanceEditorFallback)}
+                      onChange={(event) => setBackground(event.target.value)}
+                      aria-label="Dashboard background color"
+                    />
+                  </label>
+                  <label className="dashboard-appearance-editor__field">
+                    <span>Grid background</span>
+                    <input
+                      type="color"
+                      value={getColorInputValue(
+                        gridBackground,
+                        dashboardGridAppearanceEditorFallback,
+                      )}
+                      onChange={(event) => setGridBackground(event.target.value)}
+                      aria-label="Dashboard grid background color"
+                    />
+                  </label>
+                </div>
                 {showContrastWarning && (
                   <p className="dashboard-appearance-editor__contrast-warning" role="alert">
                     Low contrast: text may be hard to read on this background.
                   </p>
                 )}
-                <button
-                  type="submit"
-                  className="dashboard-appearance-editor__save"
-                  aria-disabled={isSaving || undefined}
-                  aria-describedby={error ? ERROR_ID : undefined}
-                >
-                  {isSaving ? "Saving..." : "Save dashboard style"}
-                </button>
-                <div id={ERROR_ID} aria-live="polite">
-                  <InlineError error={error} />
+                <div className="dashboard-appearance-editor__actions">
+                  <button
+                    type="submit"
+                    className="dashboard-appearance-editor__save"
+                    aria-disabled={isSaving || undefined}
+                    aria-describedby={error ? ERROR_ID : undefined}
+                  >
+                    {isSaving ? "Saving..." : "Save dashboard style"}
+                  </button>
+                  <div id={ERROR_ID} aria-live="polite">
+                    <InlineError error={error} />
+                  </div>
                 </div>
               </div>
             </form>

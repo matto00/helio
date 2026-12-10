@@ -26,7 +26,6 @@ import { AddSourceModal } from "./AddSourceModal";
 import { SourceListTable } from "./SourceListTable";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageContentSkeleton } from "../../../shared/ui/PageContentSkeleton";
-import { PageHeader } from "../../../shared/ui/PageHeader";
 import { PageShell } from "../../../shared/ui/PageShell";
 import { DataSectionTabs } from "../../../shared/chrome/DataSectionTabs";
 import { PageStatus } from "../../../shared/ui/PageStatus";
@@ -173,8 +172,6 @@ export function SourcesPage() {
   return (
     <PageShell className="sources-page">
       <DataSectionTabs />
-      <PageHeader title="Data Sources" />
-
       <div className="sources-page__section">
         {showSourcesSkeleton && (
           <PageStatus status="loading" variant="skeleton">

@@ -58,20 +58,22 @@
    --app-surface-strong in dark and --app-surface-soft in light (1.133 / 1.150). The wash is on the tab's name
    button and on the close control (siblings, so a nested interactive is never needed). */
 @media (hover: hover) {
-  .dashboard-tab__button:hover,
+  /* An inactive tab washes as a whole (name and close together), so the hover never stops short of the close control. */
+  .dashboard-tab:not(.dashboard-tab--active):hover,
   .dashboard-tab__close:hover {
     background: var(--app-surface-strong);
   }
 
-  .dashboard-tab--active .dashboard-tab__button:hover,
   .dashboard-tab--active .dashboard-tab__close:hover {
     background: var(--app-surface-soft);
   }
 
-  :root[data-theme="dark"] .dashboard-tab--active .dashboard-tab__button:hover,
   :root[data-theme="dark"] .dashboard-tab--active .dashboard-tab__close:hover {
     background: var(--app-surface-strong);
   }
+
+  /* The active tab gets no whole-tab wash: selecting the selected tab does nothing, and a wash covering only the name
+     (the close control is a sibling) left the raised tab half-shaded, in light theme back to the bar colour. */
 }
 
 .dashboard-tab--active {

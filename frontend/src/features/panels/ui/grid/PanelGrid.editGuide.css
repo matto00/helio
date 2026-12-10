@@ -1,0 +1,66 @@
+/* Edit-mode grid guide. Paints the real react-grid-layout cells behind the panels while `.panel-grid--editing` is
+   on, whatever the canvas style (`app/App.canvas.css`). The metrics mirror `panelGridConfig.ts` / `gridMetrics()`:
+   - columns: `cols` per breakpoint {lg 12, md 10, sm 6}, chosen by an `@container` query on the grid's own width at
+     the same inclusive boundaries RGL uses (`rglBreakpoints`: lg >= 1440, md >= 1100, sm >= 768);
+   - gutter: `margin` = `--density-grid-gap` (12px Comfortable, 8px Compact; `GRID_GUTTER_PX`/`COMPACT_GRID_GUTTER_PX`);
+   - row height: `rowHeight + (12 - gutter)`, so the row step is always 64px (52 + 12);
+   - `containerPadding` is [0, 0], so cell (0, 0) starts at the grid's top-left corner.
+   RGL places column x at x * (colWidth + gutter) with colWidth = (width - gutter * (cols - 1)) / cols; the
+   percentages below are of the grid's own width, so the same formula holds at any width without measuring.
+   The guide is one dot at the centre of every gutter crossing (between four cells, so panel edges run between
+   dots), plus a ring of dots half a gutter outside the grid on every side: one pseudo-element painted in a faint neutral, masked by the intersection of a column mask (a `--guide-dot`
+   band in the middle of every column gutter) and a row mask (the same in every row gutter). Neutral tone, never the accent (DESIGN.md
+   §0.3). */
+.panel-grid.panel-grid--editing {
+  container: panel-grid-guide / inline-size;
+}
+
+.panel-grid.panel-grid--editing::before {
+  --guide-cols: 6;
+  --guide-gap: var(--density-grid-gap, 12px);
+  --guide-dot: 2px;
+  /* Column step in the grid's own width (`cqw`, since this box is wider than the grid), row step 64px. */
+  --guide-col-step: calc((100cqw + var(--guide-gap)) / var(--guide-cols));
+  --guide-row-step: 64px;
+  /* The box overhangs the grid by one gutter on every side, so the first dot (centred in that overhang) sits half a
+     gutter outside the grid edge, and each later dot is centred in a gutter crossing. */
+  --guide-dot-start: calc((var(--guide-gap) - var(--guide-dot)) / 2);
+
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--guide-gap));
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--app-text) 28%, transparent);
+  mask-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0 var(--guide-dot-start),
+      black var(--guide-dot-start) calc(var(--guide-dot-start) + var(--guide-dot)),
+      transparent calc(var(--guide-dot-start) + var(--guide-dot)) var(--guide-col-step)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 var(--guide-dot-start),
+      black var(--guide-dot-start) calc(var(--guide-dot-start) + var(--guide-dot)),
+      transparent calc(var(--guide-dot-start) + var(--guide-dot)) var(--guide-row-step)
+    );
+  mask-composite: intersect;
+}
+
+/* The dots canvas already paints a dot field; a second one on top reads as noise, so the guide steps aside. */
+:root[data-canvas="dots"] .panel-grid.panel-grid--editing::before {
+  content: none;
+}
+
+@container panel-grid-guide (min-width: 1100px) {
+  .panel-grid.panel-grid--editing::before {
+    --guide-cols: 10;
+  }
+}
+
+@container panel-grid-guide (min-width: 1440px) {
+  .panel-grid.panel-grid--editing::before {
+    --guide-cols: 12;
+  }
+}

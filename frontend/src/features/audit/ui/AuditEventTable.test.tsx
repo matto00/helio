@@ -67,3 +67,26 @@ describe("AuditEventTable — HEL-1022 default ordering and column sorting", () 
     }
   });
 });
+
+describe("AuditEventTable: a sort orders the page shown and says so", () => {
+  const a = event({ id: "a", action: "aaa.create", createdAt: "2026-01-01T00:00:00Z" });
+  const b = event({ id: "b", action: "zzz.create", createdAt: "2026-06-01T00:00:00Z" });
+  const note = () => screen.queryByText("Sorted within this page");
+
+  it("shows no note on first paint (default newest-first order)", () => {
+    render(<AuditEventTable events={[a, b]} morePages />);
+    expect(note()).toBeNull();
+  });
+
+  it("shows the note once another column is sorted and more pages exist", () => {
+    render(<AuditEventTable events={[a, b]} morePages />);
+    fireEvent.click(screen.getByRole("columnheader", { name: /Action/ }).querySelector("button")!);
+    expect(note()).toBeInTheDocument();
+  });
+
+  it("shows no note when the whole history fits on one page", () => {
+    render(<AuditEventTable events={[a, b]} />);
+    fireEvent.click(screen.getByRole("columnheader", { name: /Action/ }).querySelector("button")!);
+    expect(note()).toBeNull();
+  });
+});

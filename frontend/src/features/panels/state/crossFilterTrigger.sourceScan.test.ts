@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 
 // HEL-1191 (owner ruling, HEL-588 "Action in Inspect", 2026-09-25) — a chart click opens Inspect
-// only; ONLY `PanelInspectView`'s explicit "Filter dashboard by X = Y" action dispatches
+// only; ONLY `PanelInspectView`'s explicit "Filter by X = Y" action dispatches
 // `setCrossFilter`. This ticket changes how the filter is APPLIED, never how it is triggered, so
 // no other production module may reference the action creator or its type string.
 

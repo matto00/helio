@@ -61,6 +61,9 @@ function ThemedApp() {
   const savedMotion = useSelector(
     (state: RootState) => state.auth.currentUser?.preferences?.motion,
   );
+  const savedCanvas = useSelector(
+    (state: RootState) => state.auth.currentUser?.preferences?.canvas,
+  );
   const preferredAppearance = useMemo(() => {
     if (authStatus === "unauthenticated") return null;
     if (authStatus !== "authenticated") return undefined;
@@ -68,8 +71,9 @@ function ThemedApp() {
       typeStyle: savedTypeStyle,
       density: savedDensity,
       motion: savedMotion,
+      canvas: savedCanvas,
     });
-  }, [authStatus, savedTypeStyle, savedDensity, savedMotion]);
+  }, [authStatus, savedTypeStyle, savedDensity, savedMotion, savedCanvas]);
 
   // Optimistic Redux update first (so the saved value is already in the store), then persist.
   const handleAppearanceChange = useCallback(

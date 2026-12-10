@@ -1,0 +1,230 @@
+/* Home at a glance: key numbers, recently changed, and the shelf's icon previews. Tokens only; neutral ink for data
+ * (DESIGN.md section 0.3: the accent is never atmosphere); opaque surfaces (section 0.2). Flat, in the spirit of flat
+ * panels: hairline borders and no shadows on anything added here. */
+
+/* The key numbers' sparkline: neutral ink, stretched to its box. */
+.home-spark {
+  width: 100%;
+  height: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding: var(--space-1);
+}
+
+.home-spark__line {
+  stroke: var(--app-text-muted);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* --- key numbers strip --- */
+.home-keynums__grid {
+  display: grid;
+  /* auto-fill with a capped track: a single number keeps a tile's width instead of stretching across the page */
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 16rem));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-keynums__item {
+  min-width: 0;
+}
+
+.home-keynum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  color: var(--app-text);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color var(--app-transition);
+}
+
+a.home-keynum:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  a.home-keynum:hover {
+    border-color: var(--app-border-strong);
+  }
+}
+
+.home-keynum__label {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-keynum__value {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.home-keynum__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.home-keynum__change {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-keynum__window {
+  font-family: var(--font-sans);
+}
+
+.home-keynum__spark {
+  flex: none;
+  width: 3.5rem;
+  height: 1.25rem;
+  padding: 0;
+}
+
+/* --- recently changed --- */
+.home-recent {
+  order: 3;
+  gap: var(--space-3);
+  box-shadow: none;
+}
+
+/* Needs attention and Up next are both empty: the feed takes the top of the column. */
+.home-page__side--quiet .home-recent {
+  order: -1;
+}
+
+.home-recent__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-recent__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  color: var(--app-text);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  min-width: 0;
+}
+
+.home-recent__row:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+li + li > .home-recent__row {
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+@media (hover: hover) {
+  .home-recent__row:hover {
+    background: var(--app-surface-soft);
+  }
+
+  .home-recent__row:hover .home-recent__text {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* The feed sits on an --app-surface card, so dark needs the strong rung (DESIGN.md section 3 state-rung table), as
+     the Up next rows do (HomePage.cards.css). */
+  :root[data-theme="dark"] .home-recent__row:hover {
+    background: var(--app-surface-strong);
+  }
+}
+
+.home-recent__icon {
+  flex: none;
+  color: var(--app-text-muted);
+}
+
+.home-recent__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.home-recent__time {
+  flex: none;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+/* Card previews. Flat: a soft fill per block and the gaps between them, no border and no well. The container's
+ * radius is the shelf's medium radius (9px); every block's fill sits `--thumb-inset` (2px) inside its slot, and its
+ * radius is the container's minus that inset (7px), so a corner block is concentric with the container's curve and
+ * cannot poke past it. A neutral glyph, no data, only on blocks big enough to carry one. */
+.home-thumb--icons {
+  --thumb-inset: calc(var(--space-1) / 2);
+  background: transparent;
+  border-radius: var(--app-radius-md);
+}
+
+/* A long dashboard continues below the preview: the bottom edge fades out. */
+.home-thumb--cut {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
+.home-iblock {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.home-iblock__fill {
+  position: absolute;
+  inset: var(--thumb-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--app-radius-md) - var(--thumb-inset));
+  background: var(--app-surface-soft);
+}
+
+/* DESIGN.md section 3 state-rung table: on the dark card the soft rung is darker than the surface; strong is the step up. */
+:root[data-theme="dark"] .home-iblock__fill {
+  background: var(--app-surface-strong);
+}
+
+.home-thumb__icon {
+  flex: none;
+  color: var(--app-text-muted);
+  opacity: 0.8;
+}
+
+/* Key numbers: the dashboard each number came from. */
+.home-keynums__source {
+  margin: var(--space-1) 0 0 var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

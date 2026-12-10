@@ -23,7 +23,7 @@ export interface PanelsState {
    *  as a side effect of a DIFFERENT panel's inspect view opening/closing. */
   interactionState: Record<string, SelectionDescriptor | null>;
   /** HEL-588 design.md D2 — the single dashboard-wide active cross-filter,
-   *  set ONLY via `PanelInspectView`'s "Filter dashboard by..." footer
+   *  set ONLY via `PanelInspectView`'s "Filter by..." footer
    *  action (never by a chart click — `interactionState` above stays the
    *  click→selection descriptor; this is a SEPARATE piece of state so a
    *  chart click can never implicitly change it). View state only — never

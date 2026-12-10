@@ -193,3 +193,35 @@
     font-size: var(--text-lg);
   }
 }
+
+/* Flat-panels redesign (prototype): in view mode the header controls (refresh, fullscreen, actions menu) stay hidden
+   until the card is hovered or anything inside it has keyboard focus. Opacity only, never `visibility`/`display`, so
+   the controls stay in the tab order and Tab into a card reveals them. They stay shown while a refresh is running, an
+   actions menu is open, or a delete confirm is pending. Edit mode and touch screens (no hover) always show them; the
+   hover reveal itself is the only rule inside the hover-capable media block (HEL-1735 hover gating). */
+.panel-grid:not(.panel-grid--editing) .panel-grid-card__actions {
+  opacity: 0;
+  transition: opacity var(--app-transition);
+}
+
+.panel-grid:not(.panel-grid--editing) .panel-grid-card:focus-within .panel-grid-card__actions,
+.panel-grid:not(.panel-grid--editing)
+  .panel-grid-card__actions:has(
+    [aria-expanded="true"],
+    :disabled,
+    .panel-grid-card__delete-confirm-btn
+  ) {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .panel-grid:not(.panel-grid--editing) .panel-grid-card__actions {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .panel-grid:not(.panel-grid--editing) .panel-grid-card:hover .panel-grid-card__actions {
+    opacity: 1;
+  }
+}

@@ -15,6 +15,12 @@ export interface StorageKeyEntry {
 /** Keys that legitimately survive a sign-out. */
 export const STORAGE_KEYS_KEPT: readonly StorageKeyEntry[] = [
   {
+    key: "helio.storyPanels",
+    store: "local",
+    reason:
+      "POC story panels (delete with features/panels/ui/grid/story/): a device-level on/off override flag, no user data.",
+  },
+  {
     key: "helio-theme",
     store: "local",
     reason: "Device preference (light or dark); not user data, and the login page needs it.",
@@ -96,6 +102,13 @@ export const STORAGE_KEYS_CLEARED_BY_HOOK: readonly StorageKeyEntry[] = [
     store: "session",
     reason: "A kept unsaved pipeline draft of the signed-out user, keyed by pipeline id.",
     clearedBy: "keptDrafts",
+  },
+  {
+    key: "helio.storyArrangement.",
+    store: "local",
+    reason:
+      "POC story panels: per-composite arrangement keyed by dashboard id and normalized panel title, which belong to the signed-out user.",
+    clearedBy: "storyArrangements",
   },
   {
     key: "helio-warm",

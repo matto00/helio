@@ -13,6 +13,11 @@
 .panel-fullscreen-overlay {
   height: min(90vh, 1000px);
   overflow: hidden;
+  /* The scroll-edge covers of a table and of markdown (`PanelContent.layout.css`, `MarkdownPanel.css`) paint in
+     `--panel-surface`, which this dialog otherwise inherits from the card it is mounted in (its inline appearance
+     style), not from the dialog's own surface (`.ui-modal`: `--app-surface-strong`): they showed as bands above and
+     below a table or long text. Matches them to the surface they sit on. */
+  --panel-surface: var(--app-surface-strong);
 }
 
 /* Fills the dialog's real (flex-resolved) body box so `PanelContent`'s own

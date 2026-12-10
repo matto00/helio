@@ -18,11 +18,11 @@ describeHomeLoadMatrix("light", "summary-first");
 
 // Task 1.1b: the default sentence's line count per width (information, asserted at the three widths the fix uses).
 for (const { width, lines } of [
-  { width: 480, lines: 2 },
-  { width: 604, lines: 2 },
+  { width: 480, lines: 1 },
+  { width: 604, lines: 1 },
   { width: 605, lines: 1 },
-  { width: 375, lines: 2 },
-  { width: 430, lines: 2 },
+  { width: 375, lines: 1 },
+  { width: 430, lines: 1 },
   { width: 768, lines: 1 },
   { width: 820, lines: 1 },
   { width: 1280, lines: 1 },
@@ -35,7 +35,7 @@ for (const { width, lines } of [
     await seedHome(page, request, `lines${width}`);
     await page.goto("/home");
     const sentence = page.locator(".home-opening__sentence");
-    await expect(sentence).toHaveText("All quiet: nothing has changed, failed or been missed.");
+    await expect(sentence).toHaveText("All quiet: nothing failed or needs you.");
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const m = await page.evaluate(() => {
       const el = document.querySelector(".home-opening__sentence")!;

@@ -1,13 +1,11 @@
-// Settings → Appearance (HEL-1572, board `Settings · Appearance`): accent, mode, type style, density, motion and the
-// inert "Theme — later" row. Every control applies immediately and follows the user across devices (ThemeProvider
-// persists it); nothing here writes DOM attributes itself.
+// Settings → Appearance (HEL-1572, board `Settings · Appearance`): accent, mode, type style, density, motion, canvas and the
+// inert "Theme — later" row, laid out with the shared Settings rows (SettingsLayout.tsx). Every control applies
+// immediately (ThemeProvider persists it); nothing here writes DOM attributes itself.
 
 import type { CSSProperties, KeyboardEvent } from "react";
 import { useRef } from "react";
-import { Moon, Sun } from "lucide-react";
 
 import { AccentPicker } from "../../../shared/chrome/AccentPicker";
-import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import { SegmentedRadioGroup } from "../../../shared/ui/SegmentedRadioGroup";
 import { StatusChip } from "../../../shared/ui/StatusChip";
 import {
@@ -19,6 +17,9 @@ import {
   type TypeStyle,
 } from "../../../theme/appearancePrefs";
 import { useTheme } from "../../../theme/ThemeProvider";
+import type { Theme } from "../../../theme/theme";
+import { CanvasStylePicker } from "./CanvasStylePicker";
+import { SettingsRow, SettingsSection } from "./SettingsLayout";
 import "./AppearanceSection.css";
 
 const TYPE_STYLE_CARDS: Record<TypeStyle, { label: string; face: string }> = {
@@ -29,6 +30,8 @@ const TYPE_STYLE_CARDS: Record<TypeStyle, { label: string; face: string }> = {
 
 const DENSITY_LABELS: Record<Density, string> = { comfortable: "Comfortable", compact: "Compact" };
 const MOTION_LABELS: Record<Motion, string> = { full: "Full", subtle: "Subtle", off: "Off" };
+const THEMES: readonly Theme[] = ["light", "dark"];
+const THEME_LABELS: Record<Theme, string> = { light: "Light", dark: "Dark" };
 
 function TypeStyleCards({
   value,
@@ -92,7 +95,7 @@ export function AppearanceSection() {
     accentColor,
     setAccentColor,
     theme,
-    toggleTheme,
+    setTheme,
     typeStyle,
     setTypeStyle,
     density,
@@ -100,105 +103,89 @@ export function AppearanceSection() {
     motion,
     setMotion,
     effectiveMotion,
+    canvas,
+    setCanvas,
   } = useTheme();
 
+  // `appearance__label` stays on every label as the stable hook the HEL-1572 e2e specs and unit test select by.
   return (
-    <section className="settings-page__section appearance" aria-labelledby="appearance-heading">
-      <div className="appearance__intro">
-        <h2 id="appearance-heading" className="settings-page__section-heading">
-          Appearance
-        </h2>
-        <p className="appearance__subtitle">
-          Make Helio yours. Changes apply instantly and follow you across devices.
+    <SettingsSection
+      title="Appearance"
+      headingId="appearance-heading"
+      description="Make Helio yours. Changes apply instantly and follow you across devices."
+      className="appearance"
+    >
+      <SettingsRow label="Accent" labelClassName="appearance__label">
+        <AccentPicker accentColor={accentColor} setAccentColor={setAccentColor} />
+      </SettingsRow>
+
+      {/* The light/dark choice is required in Appearance by the frontend-theme-system spec. A segmented control like
+          Density and Motion; it sets the same `theme` the old single toggle button flipped (no "system" option: the
+          ThemeProvider has only light and dark). */}
+      <SettingsRow label="Mode" labelClassName="appearance__label">
+        <SegmentedRadioGroup
+          label="Mode"
+          value={theme}
+          onChange={setTheme}
+          options={THEMES.map((value) => ({ value, label: THEME_LABELS[value] }))}
+        />
+      </SettingsRow>
+
+      <SettingsRow label="Type style" labelClassName="appearance__label">
+        <TypeStyleCards value={typeStyle} onChange={setTypeStyle} />
+      </SettingsRow>
+
+      <SettingsRow label="Density" labelClassName="appearance__label">
+        <SegmentedRadioGroup
+          label="Density"
+          value={density}
+          onChange={setDensity}
+          options={DENSITIES.map((value) => ({ value, label: DENSITY_LABELS[value] }))}
+        />
+      </SettingsRow>
+
+      <SettingsRow label="Motion" labelClassName="appearance__label">
+        <SegmentedRadioGroup
+          label="Motion"
+          value={effectiveMotion}
+          onChange={setMotion}
+          options={MOTION_LEVELS.map((value) => ({ value, label: MOTION_LABELS[value] }))}
+        />
+        <p className="settings-row__hint">
+          Defaults to your system&apos;s reduce-motion setting.
+          {motion !== null && (
+            <>
+              {" "}
+              <button
+                type="button"
+                className="appearance__link-btn"
+                onClick={() => setMotion(null)}
+              >
+                Use system setting
+              </button>
+            </>
+          )}
         </p>
-      </div>
+      </SettingsRow>
 
-      <div className="appearance__row">
-        <span className="eyebrow appearance__label">Accent</span>
-        <div className="appearance__control">
-          <AccentPicker accentColor={accentColor} setAccentColor={setAccentColor} />
-        </div>
-      </div>
+      <SettingsRow label="Canvas" labelClassName="appearance__label">
+        <CanvasStylePicker value={canvas} onChange={setCanvas} />
+        <p className="settings-row__hint">The background behind every page.</p>
+      </SettingsRow>
 
-      {/* The light/dark toggle is required in Appearance by the frontend-theme-system spec; unchanged behaviour. */}
-      <div className="appearance__row">
-        <span className="eyebrow appearance__label">Mode</span>
-        <div className="appearance__control">
-          <button
-            type="button"
-            className="settings-page__theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {theme === "dark" ? <Sun size={ICON_SIZE.sm} /> : <Moon size={ICON_SIZE.sm} />}
-            {theme === "dark" ? "Light mode" : "Dark mode"}
-          </button>
+      <SettingsRow label="Theme" labelClassName="appearance__label">
+        <div className="appearance__theme-later" data-testid="theme-later-row">
+          <span className="appearance__theme-swatches" aria-hidden="true">
+            <span className="appearance__theme-swatch appearance__theme-swatch--dark" />
+            <span className="appearance__theme-swatch appearance__theme-swatch--light" />
+            <span className="appearance__theme-swatch appearance__theme-swatch--accent" />
+          </span>
+          <span className="appearance__theme-copy">
+            Stone (default). Themes bundle accent, type style, surfaces and texture in one pick.
+          </span>
+          <StatusChip intent="neutral">Later</StatusChip>
         </div>
-      </div>
-
-      <div className="appearance__row">
-        <span className="eyebrow appearance__label">Type style</span>
-        <div className="appearance__control">
-          <TypeStyleCards value={typeStyle} onChange={setTypeStyle} />
-        </div>
-      </div>
-
-      <div className="appearance__row">
-        <span className="eyebrow appearance__label">Density</span>
-        <div className="appearance__control">
-          <SegmentedRadioGroup
-            label="Density"
-            value={density}
-            onChange={setDensity}
-            options={DENSITIES.map((value) => ({ value, label: DENSITY_LABELS[value] }))}
-          />
-        </div>
-      </div>
-
-      <div className="appearance__row">
-        <span className="eyebrow appearance__label">Motion</span>
-        <div className="appearance__control">
-          <SegmentedRadioGroup
-            label="Motion"
-            value={effectiveMotion}
-            onChange={setMotion}
-            options={MOTION_LEVELS.map((value) => ({ value, label: MOTION_LABELS[value] }))}
-          />
-          <p className="appearance__hint">
-            Defaults to your system&apos;s reduce-motion setting.
-            {motion !== null && (
-              <>
-                {" "}
-                <button
-                  type="button"
-                  className="appearance__link-btn"
-                  onClick={() => setMotion(null)}
-                >
-                  Use system setting
-                </button>
-              </>
-            )}
-          </p>
-        </div>
-      </div>
-
-      <div className="appearance__row">
-        <span className="eyebrow appearance__label">Theme</span>
-        <div className="appearance__control">
-          <div className="appearance__theme-later" data-testid="theme-later-row">
-            <span className="appearance__theme-swatches" aria-hidden="true">
-              <span className="appearance__theme-swatch appearance__theme-swatch--dark" />
-              <span className="appearance__theme-swatch appearance__theme-swatch--light" />
-              <span className="appearance__theme-swatch appearance__theme-swatch--accent" />
-            </span>
-            <span className="appearance__theme-copy">
-              Stone (default). Themes bundle accent, type style, surfaces and texture in one pick.
-            </span>
-            <StatusChip intent="neutral">Later</StatusChip>
-          </div>
-        </div>
-      </div>
-    </section>
+      </SettingsRow>
+    </SettingsSection>
   );
 }

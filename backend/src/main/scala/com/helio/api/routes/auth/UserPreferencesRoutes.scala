@@ -15,7 +15,7 @@ import scala.concurrent.ExecutionContextExecutor
 import scala.util.{Failure, Success}
 
 /** `PATCH /api/users/me/preferences` (HEL-1574): a partial update of the caller's shell layout preferences
- *  (`contextListWidth` 200..400, `contextListCollapsed`), HEL-1572 appearance (`typeStyle`, `density`, `motion`) and, since HEL-1575, the saved `dashboardTabs`. The endpoint takes no user id: the merge is keyed only on
+ *  (`contextListWidth` 200..400, `contextListCollapsed`), HEL-1572 appearance (`typeStyle`, `density`, `motion`, and the work-area `canvas`) and, since HEL-1575, the saved `dashboardTabs`. The endpoint takes no user id: the merge is keyed only on
  *  the authenticated session user, which is the isolation boundary (`users` has no RLS). */
 final class UserPreferencesRoutes(
     repo: UserPreferenceRepository,
@@ -30,7 +30,7 @@ final class UserPreferencesRoutes(
   private val log = LoggerFactory.getLogger(getClass)
 
   private val AllowedFields =
-    Set("contextListWidth", "contextListCollapsed", "typeStyle", "density", "motion", "dashboardTabs", "assistantModel")
+    Set("contextListWidth", "contextListCollapsed", "typeStyle", "density", "motion", "dashboardTabs", "assistantModel", "canvas")
 
   private def enumField(
       fields: Map[String, JsValue],
@@ -81,6 +81,11 @@ final class UserPreferencesRoutes(
           case Some(_) =>
             Left(s"assistantModel must be null or one of: ${catalog.selectable.map(_.id).mkString(", ")}")
         }
+        // `canvas: null` clears the saved choice (back to the client default).
+        val canvas: Either[String, Option[Option[String]]] = fields.get("canvas") match {
+          case Some(JsNull) => Right(Some(None))
+          case _            => enumField(fields, "canvas", UserPreferenceRepository.CanvasStyles).map(_.map(Some(_)))
+        }
         for {
           w <- width
           c <- collapsed
@@ -89,7 +94,8 @@ final class UserPreferencesRoutes(
           m <- motion
           b <- tabs
           a <- assistantModel
-        } yield PreferencesPatch(w, c, t, d, m, b, a)
+          v <- canvas
+        } yield PreferencesPatch(w, c, t, d, m, b, a, v)
       }
     case _ => Left("Request body must be a JSON object")
   }
@@ -107,7 +113,7 @@ final class UserPreferencesRoutes(
                   case Success(p) =>
                     complete(
                       StatusCodes.OK,
-                      UserPreferences(p.accentColor, p.zoomLevels, p.contextListWidth, p.contextListCollapsed, p.typeStyle, p.density, p.motion, p.dashboardTabs, p.assistantModel)
+                      UserPreferences(p.accentColor, p.zoomLevels, p.contextListWidth, p.contextListCollapsed, p.typeStyle, p.density, p.motion, p.dashboardTabs, p.assistantModel, p.canvas)
                     )
                   case Failure(ex) =>
                     // HEL-311: log the full exception server-side; never echo it in the response body.

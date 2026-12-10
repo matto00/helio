@@ -183,7 +183,7 @@ describe("PanelCard — HEL-572 tasks.md 5.1 (ActionsMenu Inspect item)", () => 
     });
     await screen.findByText("Showing rows for quarter: Q2 / East");
     // spec.md — dismissing via Modal's own × button closes the view WITHOUT
-    // clearing the selection (only the explicit "Clear selection" control
+    // clearing the selection (only the explicit "Clear" control
     // does); reopening via the ActionsMenu below must therefore still find
     // this same selection.
     fireEvent.click(screen.getByRole("button", { name: "Close" }));

@@ -3,7 +3,7 @@
 // text/markdown/image/divider render through the app's own `PanelContent` path (the same renderers, `markdownUrls`
 // and `sanitizeImageUrl` as the signed-in app, never a copy).
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 
 import { fetchPublicDistinctValues } from "../services/publicDashboardService";
 import { isFormPanel, isOutputPanel } from "../../panels/state/panelNarrowing";
@@ -29,10 +29,12 @@ function PublicOutputPanelBody({
   panel,
   dashboardId,
   token,
+  onOutputKind,
 }: {
   panel: OutputPanel;
   dashboardId: string;
   token: string;
+  onOutputKind?: (panelId: string, kind: string) => void;
 }) {
   const controls = panel.config.controls;
   const {
@@ -62,6 +64,12 @@ function PublicOutputPanelBody({
     undefined,
     controlFilterOps.length > 0 ? { ops: controlFilterOps } : undefined,
   );
+  // POC (story panels): a story on the share view orders its members by Output kind, which only this body's own public
+  // output-meta read knows; it is reported up, never fetched again.
+  const outputKind = panelData.output?.kind;
+  useEffect(() => {
+    if (outputKind && onOutputKind) onOutputKind(panel.id, outputKind);
+  }, [outputKind, onOutputKind, panel.id]);
 
   return (
     <>
@@ -115,13 +123,23 @@ export function PublicPanelBody({
   panel,
   dashboardId,
   token,
+  onOutputKind,
 }: {
   panel: Panel;
   dashboardId: string;
   token: string;
+  /** POC (story panels): told the Output's kind once the body's public output-meta read has it. */
+  onOutputKind?: (panelId: string, kind: string) => void;
 }) {
   if (isOutputPanel(panel)) {
-    return <PublicOutputPanelBody panel={panel} dashboardId={dashboardId} token={token} />;
+    return (
+      <PublicOutputPanelBody
+        panel={panel}
+        dashboardId={dashboardId}
+        token={token}
+        onOutputKind={onOutputKind}
+      />
+    );
   }
   // A form panel is branched off BEFORE `PanelContent`: `PanelContent` routes `form` to the signed-in `FormRenderer`, which
   // owns the submit path and the authenticated form-schema route. The public page shows a disabled preview instead, so a

@@ -18,6 +18,8 @@ function extractErrorMessage(err: unknown, fallback: string): string {
 interface AuditEventsState {
   items: AuditEvent[];
   total: number;
+  /** Offset of the page `items` holds (the response envelope's echo). */
+  offset: number;
   status: "idle" | "loading" | "succeeded" | "failed";
   error: string | null;
 }
@@ -25,23 +27,25 @@ interface AuditEventsState {
 const initialState: AuditEventsState = {
   items: [],
   total: 0,
+  offset: 0,
   status: "idle",
   error: null,
 };
 
-/** v1 scope: first-page-only, no filters, no "load more" (design.md
- *  Decision 6b) — this thunk always fetches `Page.Default` (offset 0, no
- *  filters). `total` (from the response envelope) drives the "showing
- *  latest N of TOTAL" caption so truncation past the first page is visible
- *  rather than silent. */
+/** One page of `GET /api/audit-events`, no filters. The route already pages server-side (`offset`/`limit`, newest
+ *  first); the Settings table steps through it with Prev/Next. Called with no argument it fetches the server's
+ *  default page (offset 0, `Page.Default`), as v1 did (design.md Decision 6b). `total` from the response envelope
+ *  drives the "first–last of TOTAL" range. */
 export const fetchAuditEvents = createAsyncThunk<
-  { items: AuditEvent[]; total: number },
-  void,
+  { items: AuditEvent[]; total: number; offset?: number },
+  { offset: number; limit: number } | void,
   { rejectValue: string }
->("auditEvents/fetchAuditEvents", async (_, { rejectWithValue }) => {
+>("auditEvents/fetchAuditEvents", async (page, { rejectWithValue }) => {
   try {
-    const result = await fetchAuditEventsRequest();
-    return { items: result.items, total: result.total };
+    const result = page
+      ? await fetchAuditEventsRequest({}, page.offset, page.limit)
+      : await fetchAuditEventsRequest();
+    return { items: result.items, total: result.total, offset: result.offset };
   } catch (err: unknown) {
     return rejectWithValue(extractErrorMessage(err, "Failed to load audit history."));
   }
@@ -60,6 +64,7 @@ const auditEventsSlice = createSlice({
       .addCase(fetchAuditEvents.fulfilled, (state, action) => {
         state.items = action.payload.items;
         state.total = action.payload.total;
+        state.offset = action.payload.offset ?? 0;
         state.status = "succeeded";
         state.error = null;
       })

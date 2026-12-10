@@ -1,3 +1,5 @@
+@import "./panelScrollFade.css";
+
 .markdown-panel {
   overflow: auto;
   height: 100%;
@@ -12,18 +14,16 @@
      duplicated per-file rather than centralized. */
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
-  background:
-    linear-gradient(var(--panel-surface-override, var(--app-surface)) 40%, transparent),
-    linear-gradient(transparent, var(--panel-surface-override, var(--app-surface)) 60%) 0 100%,
-    linear-gradient(color-mix(in srgb, currentColor 16%, transparent), transparent),
-    linear-gradient(transparent, color-mix(in srgb, currentColor 16%, transparent)) 0 100%;
-  background-repeat: no-repeat;
-  background-size:
-    100% var(--space-6),
-    100% var(--space-6),
-    100% var(--space-2),
-    100% var(--space-2);
-  background-attachment: local, local, scroll, scroll;
+  /* Edge fade only while there is more to scroll to (`panelScrollFade.css`). */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--scroll-fade-top),
+    #000 calc(100% - var(--scroll-fade-bottom)),
+    transparent
+  );
+  animation: panel-scroll-fade linear both;
+  animation-timeline: scroll(self);
 }
 
 .markdown-panel::-webkit-scrollbar {

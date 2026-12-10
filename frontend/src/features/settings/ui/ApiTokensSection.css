@@ -1,14 +1,9 @@
-/* Matches the bordered `--app-surface` card treatment used by its sibling
-   Settings sections (`.agent-memory-list`, `.preferences-editor__section`,
-   `.beta-access-section`) -- see AgentMemoryList.css F-151. */
+/* Flat like every Settings section (no card border or raised background): the create form is a shared
+   `.settings-row` (SettingsPage.css) and the table spans the content column below it. */
 .api-tokens-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border: 1px solid var(--app-border-subtle);
-  border-radius: var(--app-radius-lg);
-  background: var(--app-surface);
+  gap: var(--space-5);
 }
 
 /* ── Shown-once reveal panel (mirrors MfaBackupCodesList.css) ── */
@@ -95,6 +90,8 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
+  width: 100%;
+  max-width: 480px;
 }
 
 .api-tokens-section__create-row .ui-input {
@@ -166,9 +163,11 @@
   border-bottom: 1px solid var(--app-border-subtle);
 }
 
+/* HEL-866 — on the page canvas (`--app-bg`) `--app-surface-raised` clears the 1.10 hover floor in both themes;
+   `--app-surface-soft` does not. */
 @media (hover: hover) {
   .api-tokens-list-table__row:hover {
-    background: var(--app-surface-soft);
+    background: var(--app-surface-raised);
   }
 }
 
@@ -191,13 +190,15 @@
   text-align: right;
 }
 
-/* Opaque fill only while overflowing. The recipe's `--app-bg` is for a table on the page canvas; this table sits in
-   the `--app-surface` card, so `--app-surface` is its real backdrop (and `--app-bg` would read as a detached band). */
+/* Opaque fill only while overflowing. The table sits on the page canvas now (flat Settings), so the recipe's own
+   `--app-bg` is its real backdrop. */
 .api-tokens-section__table-scroll--left .api-tokens-list-table__td--actions,
 .api-tokens-section__table-scroll--right .api-tokens-list-table__td--actions,
 .api-tokens-section__table-scroll--left .api-tokens-list-table__th--actions,
 .api-tokens-section__table-scroll--right .api-tokens-list-table__th--actions {
-  background: var(--app-surface);
+  background: var(--app-bg);
+  background-image: var(--canvas-fill-layer, none);
+  background-size: var(--canvas-fill-size, auto);
 }
 
 @media (hover: hover) {
@@ -207,7 +208,7 @@
   .api-tokens-section__table-scroll--right
     .api-tokens-list-table__row:hover
     .api-tokens-list-table__td--actions {
-    background: var(--app-surface-soft);
+    background: var(--app-surface-raised);
   }
 }
 

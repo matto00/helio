@@ -1,14 +1,29 @@
 /* Read-only audit history table — mirrors metric-list-table's token usage
    (theme.css `--space-*`/`--text-*`/`--app-*`, DESIGN.md ss3). */
 
+/* Bounded scroll box (both axes) with a sticky header: a page of events scrolls inside the table, not the page.
+   Positioned so the sticky header and the `.sr-only` text stay contained in this scroller. Flat like the rest of
+   Settings: a hairline frame, no raised fill. */
 .audit-event-table__scroll {
-  overflow-x: auto;
+  position: relative;
+  overflow: auto;
   min-width: 0;
+  max-height: 480px;
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
 }
 
+.audit-event-table__scroll:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+/* `separate` with no spacing, not `collapse`: a collapsed border belongs to the table, so the sticky header's bottom
+   rule would scroll away under it. */
 .audit-event-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--text-sm);
 }
 
@@ -22,6 +37,20 @@
   text-transform: uppercase;
   color: var(--app-text-muted);
   border-bottom: 1px solid var(--app-border-subtle);
+  /* Sticky header: opaque on its real backdrop, the page canvas. */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--app-bg);
+  background-image: var(--canvas-fill-layer, none);
+  background-size: var(--canvas-fill-size, auto);
+}
+
+/* The UA stylesheet gives a <button> `text-transform: none`, so the sort buttons showed mixed-case labels under an
+   uppercase eyebrow header; inherit it so this header reads like the other Settings tables. */
+.audit-event-table__th .sortable-th__btn {
+  text-transform: inherit;
+  letter-spacing: inherit;
 }
 
 .audit-event-table__td {
@@ -45,10 +74,24 @@
   }
 }
 
+.audit-event-table__row:last-child .audit-event-table__td {
+  border-bottom: none;
+}
+
+.audit-event-table__td--when {
+  white-space: nowrap;
+}
+
 .audit-event-table__token-id {
   display: block;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   color: var(--app-text-muted);
   margin-top: 2px;
+}
+
+.audit-event-table__sort-note {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
 }

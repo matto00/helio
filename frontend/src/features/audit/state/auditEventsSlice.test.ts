@@ -75,6 +75,22 @@ describe("fetchAuditEvents thunk", () => {
     expect(store.getState().auditEvents.total).toBe(1);
   });
 
+  it("fetches the requested page and records its offset", async () => {
+    fetchAuditEventsMock.mockResolvedValue({
+      items: [testEvent],
+      total: 120,
+      offset: 50,
+      limit: 50,
+    });
+    const store = buildStore();
+
+    await store.dispatch(fetchAuditEvents({ offset: 50, limit: 50 }));
+
+    expect(fetchAuditEventsMock).toHaveBeenCalledWith({}, 50, 50);
+    expect(store.getState().auditEvents.offset).toBe(50);
+    expect(store.getState().auditEvents.total).toBe(120);
+  });
+
   it("dispatches an empty result without error when the user has zero events", async () => {
     fetchAuditEventsMock.mockResolvedValue({ items: [], total: 0, offset: 0, limit: 200 });
     const store = buildStore();

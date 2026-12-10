@@ -192,11 +192,14 @@ export function ScheduledContextList({ kind }: ScheduledContextListProps) {
         emptyText={`No recent ${kind}.`}
       />
       <RowList title="Scheduled" rows={decorated} activeId={openId} emptyText={scheduledEmpty} />
-      <div className="context-list__footer">
-        <Link to={copy.base} className="context-list__link">
-          {copy.viewAll}
-        </Link>
-      </div>
+      {/* Only on a detail page: on the list page itself the link would point at where you already are. */}
+      {openId !== null && (
+        <div className="context-list__footer">
+          <Link to={copy.base} className="context-list__link">
+            {copy.viewAll}
+          </Link>
+        </div>
+      )}
     </>
   );
 }

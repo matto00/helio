@@ -210,7 +210,9 @@
 }
 
 .ui-data-grid__table tbody td.ui-data-grid__pinned-cell {
-  background: var(--panel-surface-override, var(--app-surface));
+  background: var(--panel-surface, var(--app-surface));
+  background-image: var(--canvas-fill-layer, none);
+  background-size: var(--canvas-fill-size, auto);
   /* Tier 1 (design.md Decision 5) — singly-sticky-on-the-left-axis body
      cells; a body cell can never spatially overlap the header/filter-row
      corner cells (tier 3) or the non-pinned sticky header/filter cells

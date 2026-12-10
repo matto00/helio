@@ -50,7 +50,9 @@ function List({ ids }: { ids: string[] }) {
 
 function renderList(ids: string[], motion: Motion = "full") {
   const wrap = (list: string[]) => (
-    <ThemeProvider preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion }}>
+    <ThemeProvider
+      preferredAppearance={{ typeStyle: "sans", density: "comfortable", motion, canvas: "plain" }}
+    >
       <List ids={list} />
     </ThemeProvider>
   );

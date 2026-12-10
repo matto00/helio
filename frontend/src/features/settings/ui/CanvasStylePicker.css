@@ -1,0 +1,60 @@
+/* The Canvas swatches follow the type-style cards (AppearanceSection.css): hairline border, accent border and
+   `--app-accent-dim` wash for the selected one (DESIGN.md §0.3 selection), focus ring on keyboard focus. The tile's
+   texture comes from `app/App.canvas.css`; here it only gets the canvas colour and a size. */
+.canvas-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.canvas-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-lg);
+  background: transparent;
+  color: var(--app-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .canvas-swatch:hover {
+    border-color: var(--app-border-strong);
+  }
+}
+
+.canvas-swatch--selected {
+  border-color: var(--app-accent);
+  background: var(--app-accent-dim);
+}
+
+.canvas-swatch:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+.canvas-swatch__tile {
+  display: block;
+  height: 56px;
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background-color: var(--app-bg);
+}
+
+.canvas-swatch__label {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 768px) {
+  .canvas-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

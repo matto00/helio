@@ -62,11 +62,19 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: clamp(var(--space-3), 2vw, var(--space-5));
-  border: 1px solid var(--app-border-subtle);
+  /* Flat panels: the card paints nothing unless the user picked a colour (`--panel-surface-override`, set inline only
+     then). `--panel-surface` is the colour a panel's content must paint to blend with the card: the user's override, else
+     whatever sits behind the grid (grid background, dashboard background, page). Scroll-fade gradients, sticky table
+     headers and pinned cells read it instead of repeating the chain. */
+  --panel-surface: var(
+    --panel-surface-override,
+    var(--dashboard-grid-background-override, var(--dashboard-background-override, var(--app-bg)))
+  );
+  border: 1px solid transparent;
   border-radius: var(--app-radius-lg);
-  background: var(--panel-surface-override, var(--app-surface));
+  background: var(--panel-surface-override, transparent);
   color: var(--panel-text-override, var(--app-text));
-  box-shadow: var(--app-shadow-card);
+  box-shadow: none;
   position: relative;
   transition:
     background-color var(--app-transition),
@@ -76,11 +84,12 @@
     transform var(--motion-duration-move) var(--motion-ease-overshoot);
 }
 
-@media (hover: hover) {
-  .panel-grid-card:hover {
-    border-color: var(--app-border-strong);
-    box-shadow: var(--app-shadow-soft);
-  }
+/* Edit mode shows each panel's extent: the card paints the surface (or the user's colour) with a hairline border, so
+   panels read as movable blocks over the grid guide. View mode stays flat. */
+.panel-grid.panel-grid--editing .panel-grid-card {
+  --panel-surface: var(--panel-surface-override, var(--app-surface));
+  background: var(--panel-surface);
+  border-color: var(--app-border-subtle);
 }
 
 /* HEL-1584 drag lift and settle. The lift lives on the inner card because the item carries react-grid-layout's inline
@@ -92,10 +101,16 @@
    token to 1 and the move duration to 0.01ms, so only the shadow changes (on the quick transition) there. */
 .panel-grid > .react-grid-item.react-draggable-dragging > .panel-grid-card {
   transform: scale(var(--motion-lift-scale));
+  --panel-surface: var(--panel-surface-override, var(--app-surface));
+  background: var(--panel-surface);
+  border-color: var(--app-border-subtle);
   box-shadow: var(--app-shadow-soft);
 }
 
 .panel-grid > .react-grid-item.resizing > .panel-grid-card {
+  --panel-surface: var(--panel-surface-override, var(--app-surface));
+  background: var(--panel-surface);
+  border-color: var(--app-border-subtle);
   box-shadow: var(--app-shadow-soft);
 }
 

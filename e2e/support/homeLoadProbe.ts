@@ -37,6 +37,7 @@ export async function seedHome(
   page: Page,
   request: APIRequestContext,
   label: string,
+  options: { metric?: boolean } = {},
 ): Promise<string> {
   await registerAndLogin(page, request, {
     prefix: "hel1665h",
@@ -49,8 +50,11 @@ export async function seedHome(
   const source = await post<{ id: string }>(request, "/api/data-sources", {
     name: "HEL-1665 Home Source",
     type: "static",
-    columns: [{ name: "note", type: "string", required: true }],
-    rows: [["seed"]],
+    columns: [
+      { name: "note", type: "string", required: true },
+      ...(options.metric === true ? [{ name: "amount", type: "integer" }] : []),
+    ],
+    rows: [options.metric === true ? ["seed", 100] : ["seed"]],
   });
   const pipeline = await post<{ id: string }>(request, "/api/pipelines", {
     name: "hel1665-orders-sync",
@@ -61,10 +65,12 @@ export async function seedHome(
     name: "T",
     config: {},
   });
+  let firstDashboardId = "";
   for (const [index, name] of ["Ops", "Sales", "Growth", "Support"].entries()) {
     const dashboard = await post<{ id: string }>(request, "/api/dashboards", {
       name: `HEL-1665 ${name}`,
     });
+    if (index === 0) firstDashboardId = dashboard.id;
     if (index < 2) {
       for (const title of ["A", "B", "C"]) {
         await post(request, "/api/panels", {
@@ -76,11 +82,52 @@ export async function seedHome(
       }
     }
   }
+  if (options.metric === true)
+    await seedMetricKeyNumber(request, source.id, pipeline.id, firstDashboardId);
   seedPipelineRuns(pipeline.id, userId, [
     { status: "succeeded", hoursAgo: 8 },
     { status: "succeeded", hoursAgo: 5 },
   ]);
   return userId;
+}
+
+/** HEL-2030: a metric Output with a two-point history (two real runs of the Home pipeline) bound to a panel of the
+ *  first shelf dashboard, so Home shows a key number once the shelf content has loaded. */
+async function seedMetricKeyNumber(
+  request: APIRequestContext,
+  sourceId: string,
+  pipelineId: string,
+  dashboardId: string,
+): Promise<void> {
+  const metric = await post<{ id: string }>(request, `/api/pipelines/${pipelineId}/outputs`, {
+    kind: "metric",
+    name: "HEL-2030 Rows",
+    config: { fieldMapping: {}, aggregation: { value: "amount", agg: "sum" }, format: "integer" },
+  });
+  const put = async (amount: number) => {
+    const res = await request.put(`/api/data-sources/${sourceId}/rows`, {
+      data: { rows: [["seed", amount]] },
+      headers: { [CSRF_HEADER]: "1" },
+    });
+    expect(res.status(), await res.text()).toBe(200);
+  };
+  const run = async () => {
+    const res = await request.post(`/api/pipelines/${pipelineId}/run`, {
+      data: {},
+      headers: { [CSRF_HEADER]: "1" },
+    });
+    expect(res.status(), await res.text()).toBe(200);
+  };
+  await post(request, "/api/panels", {
+    dashboardId,
+    title: "HEL-2030 Revenue",
+    type: "output",
+    config: { outputId: metric.id },
+  });
+  await put(100);
+  await run();
+  await put(125);
+  await run();
 }
 
 /** Installs the rAF recorder + layout-shift observer; call BEFORE `page.goto`. */

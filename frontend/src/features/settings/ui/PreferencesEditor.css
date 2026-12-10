@@ -1,107 +1,50 @@
+/* Settings → Preferences. Laid out with the shared `.settings-row` (SettingsPage.css); flat, no per-setting card.
+   The color controls are `ColorHexField` (ColorHexField.css). */
 .preferences-editor {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  max-width: 640px;
+  gap: var(--space-5);
 }
 
-.preferences-editor__section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--app-border-subtle);
-  border-radius: var(--app-radius-lg);
-  background: var(--app-surface);
-}
-
-.preferences-editor__section-heading {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--app-text);
-}
-
-.preferences-editor__swatch-list {
+.preferences-editor__swatch-list,
+.preferences-editor__row-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.preferences-editor__swatch-row {
-  display: grid;
-  grid-template-columns: var(--control-md) 1fr var(--control-md);
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.preferences-editor__swatch-row input[type="color"] {
-  width: var(--control-md);
-  height: var(--control-md);
-  padding: 0;
-  border: 1px solid var(--app-border-subtle);
-  border-radius: var(--app-radius-sm);
-  background: transparent;
-  cursor: pointer;
-}
-
-/* ── Panel style row/slider (mirrors AppearanceEditor.tsx's recipe) ── */
-
-.preferences-editor__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.preferences-editor__field {
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--app-text-muted);
-}
-
-.preferences-editor__field input[type="color"] {
-  width: 100%;
-  min-height: var(--control-md);
-  /* F-233: keeps the swatch boundary legible no matter which theme or fill
-     color is currently active — see `--app-swatch-ring`'s own doc comment
-     in theme.css for why this is a dedicated theme-invariant token rather
-     than one of the existing theme-derived border tokens. */
-  border: 1px solid var(--app-swatch-ring);
-  border-radius: var(--app-radius-sm);
-  background: transparent;
-  cursor: pointer;
-}
+/* ── Transparency slider + its value ── */
 
 .preferences-editor__slider {
-  display: grid;
-  gap: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--app-text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 320px;
+  min-height: var(--control-md);
 }
 
 .preferences-editor__slider input[type="range"] {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   /* F-062 — match the app-accent thumb color every other slider/checkbox in
      the app uses instead of the browser's default blue. */
   accent-color: var(--app-accent);
 }
 
-.preferences-editor__slider strong {
+.preferences-editor__slider-value {
+  min-width: 4ch;
+  text-align: right;
   font-size: var(--text-sm);
   color: var(--app-text);
 }
 
 .preferences-editor__row-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  max-width: 640px;
 }
 
 .preferences-editor__kv-row {
@@ -109,12 +52,6 @@
   grid-template-columns: 1fr 1fr var(--control-md);
   align-items: center;
   gap: var(--space-2);
-}
-
-.preferences-editor__empty-hint {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--app-text-muted);
 }
 
 /* F-152: live duplicate-key warning (see `duplicateNamingKeys()` in
@@ -152,29 +89,21 @@
     color var(--app-transition);
 }
 
+/* HEL-866 — the button now sits on the page canvas (`--app-bg`, flat Settings sections), where
+   `--app-surface-raised` clears 1.10 in both themes (1.161 dark / 1.119 light, the same backdrop the audit table
+   rows measured); `--app-surface-soft` would not (1.034 dark / 1.054 light). */
 @media (hover: hover) {
   .preferences-editor__add-btn:hover {
     border-color: var(--app-border-strong);
-    background: var(--app-surface-soft);
+    background: var(--app-surface-raised);
     color: var(--app-text);
-  }
-}
-
-/* HEL-866 evaluation-1.md cycle 2 — measured live (state-surface-contrast-
-   guard, corrected walk): this button's real backdrop is `--app-surface`
-   (the settings page body), not `--app-surface-strong`, so soft-on-surface
-   clears 1.10 in light (1.150) but not dark (1.030) — the same "on-surface
-   chrome backdrop" shape already scoped in App.css for `.cmd-btn`/etc. */
-@media (hover: hover) {
-  :root[data-theme="dark"] .preferences-editor__add-btn:hover {
-    background: var(--app-surface-strong);
   }
 }
 
 .preferences-editor__actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: var(--space-3);
 }
 

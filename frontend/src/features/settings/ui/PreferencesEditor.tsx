@@ -1,7 +1,7 @@
 // Preferences editor (HEL-525 / 420-D task 3.2): `defaultSeriesColors`
 // add/remove/edit swatches, `defaultPanelStyle` background/text-color/
-// transparency (three concrete fields per design.md Decision 2, mirroring
-// `AppearanceEditor.tsx`'s color/range-input recipe), and a `namingConventions`
+// transparency (three concrete fields per design.md Decision 2; each color is a
+// swatch + hex `ColorHexField`), and a `namingConventions`
 // string-values-only generic key/value rows editor. An explicit "Save"
 // button (design.md Decision 3, not auto-save).
 //
@@ -13,11 +13,13 @@
 // rendered as an editable row and is carried through untouched (design.md
 // Decision 2 -- the round-1/round-2 skeptic finding this guards against).
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useId, useState } from "react";
 
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { IconButton, TextField } from "../../../shared/ui/index";
 import { getColorInputValue } from "../../../theme/appearance";
+import { ColorHexField } from "./ColorHexField";
+import { SettingsRow } from "./SettingsLayout";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { savePreferences } from "../state/settingsSlice";
 import type { AgentPreferences, PutAgentPreferencesRequest } from "../types/preferences";
@@ -190,75 +192,78 @@ export function PreferencesEditor({ preferences }: PreferencesEditorProps) {
   }
 
   const isSaving = saveStatus === "loading";
+  const backgroundHexId = useId();
+  const textHexId = useId();
+  const transparencyId = useId();
 
   return (
     <form className="preferences-editor" onSubmit={(e) => void handleSubmit(e)}>
-      <section className="preferences-editor__section">
-        {/* F-149: subsection heading nested under this page's "Preferences"
-            H2 (`SettingsPage.tsx`) -- H3, not a sibling H2. */}
-        <h3 className="preferences-editor__section-heading">Default series colors</h3>
-        <ul className="preferences-editor__swatch-list">
-          {seriesColors.map((hex, index) => (
-            <li key={index} className="preferences-editor__swatch-row">
-              <input
-                type="color"
-                value={getColorInputValue(hex, DEFAULT_NEW_SWATCH)}
-                onChange={(e) => updateSeriesColor(index, e.target.value)}
-                aria-label={`Series color ${index + 1}`}
-              />
-              <TextField
-                mono
-                value={hex}
-                onChange={(e) => updateSeriesColor(index, e.target.value)}
-                aria-label={`Series color ${index + 1} hex value`}
-              />
-              <IconButton
-                icon={<X size={ICON_SIZE.lg} />}
-                variant="danger"
-                size="md"
-                aria-label={`Remove series color ${index + 1}`}
-                onClick={() => removeSeriesColor(index)}
-              />
-            </li>
-          ))}
-        </ul>
+      {/* F-149's H3 subsection headings became row labels: every Settings section is one label/control row system
+          (SettingsLayout.tsx). */}
+      <SettingsRow label="Series colors">
+        {seriesColors.length > 0 && (
+          <ul className="preferences-editor__swatch-list" aria-label="Default series colors">
+            {seriesColors.map((hex, index) => (
+              <li key={index} className="preferences-editor__swatch-row">
+                <ColorHexField
+                  value={hex}
+                  fallback={DEFAULT_NEW_SWATCH}
+                  onChange={(next) => updateSeriesColor(index, next)}
+                  colorAriaLabel={`Series color ${index + 1}`}
+                  hexAriaLabel={`Series color ${index + 1} hex value`}
+                  reportPartialHex
+                  trailing={
+                    <IconButton
+                      icon={<X size={ICON_SIZE.lg} />}
+                      variant="danger"
+                      size="md"
+                      aria-label={`Remove series color ${index + 1}`}
+                      onClick={() => removeSeriesColor(index)}
+                    />
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        )}
         <button type="button" className="preferences-editor__add-btn" onClick={addSeriesColor}>
           <Plus aria-hidden="true" size={ICON_SIZE.sm} />
           Add color
         </button>
-      </section>
+      </SettingsRow>
 
-      <section className="preferences-editor__section">
-        <h3 className="preferences-editor__section-heading">Default panel style</h3>
-        <div className="preferences-editor__row">
-          <label className="preferences-editor__field">
-            <span>Background</span>
-            <input
-              type="color"
-              value={background}
-              onChange={(e) => {
-                markEdited();
-                setBackground(e.target.value);
-              }}
-              aria-label="Default panel background color"
-            />
-          </label>
-          <label className="preferences-editor__field">
-            <span>Text</span>
-            <input
-              type="color"
-              value={color}
-              onChange={(e) => {
-                markEdited();
-                setColor(e.target.value);
-              }}
-              aria-label="Default panel text color"
-            />
-          </label>
-        </div>
-        <label className="preferences-editor__slider">
-          <span>Transparency</span>
+      <SettingsRow label="Panel background" htmlFor={backgroundHexId}>
+        <ColorHexField
+          hexId={backgroundHexId}
+          value={background}
+          fallback={DEFAULT_BACKGROUND}
+          onChange={(next) => {
+            markEdited();
+            setBackground(next);
+          }}
+          colorAriaLabel="Default panel background color"
+          hexAriaLabel="Default panel background hex value"
+        />
+      </SettingsRow>
+
+      <SettingsRow label="Panel text" htmlFor={textHexId}>
+        <ColorHexField
+          hexId={textHexId}
+          value={color}
+          fallback={DEFAULT_TEXT_COLOR}
+          onChange={(next) => {
+            markEdited();
+            setColor(next);
+          }}
+          colorAriaLabel="Default panel text color"
+          hexAriaLabel="Default panel text hex value"
+        />
+      </SettingsRow>
+
+      <SettingsRow label="Transparency" htmlFor={transparencyId}>
+        <div className="preferences-editor__slider">
           <input
+            id={transparencyId}
             type="range"
             min="0"
             max="100"
@@ -270,44 +275,45 @@ export function PreferencesEditor({ preferences }: PreferencesEditorProps) {
             }}
             aria-label="Default panel transparency"
           />
-          <strong>{transparency}%</strong>
-        </label>
-      </section>
+          <span className="preferences-editor__slider-value mono">{transparency}%</span>
+        </div>
+      </SettingsRow>
 
-      <section className="preferences-editor__section">
-        <h3 className="preferences-editor__section-heading">Naming conventions</h3>
-        <ul className="preferences-editor__row-list">
-          {namingRows.map((row) => {
-            const trimmedKey = row.key.trim();
-            const isDuplicateKey = trimmedKey !== "" && duplicateKeys.has(trimmedKey);
-            return (
-              <li key={row.id} className="preferences-editor__kv-row">
-                <TextField
-                  value={row.key}
-                  onChange={(e) => updateNamingRowKey(row.id, e.target.value)}
-                  placeholder="Key"
-                  aria-label="Naming convention key"
-                  aria-invalid={isDuplicateKey}
-                />
-                <TextField
-                  value={row.value}
-                  onChange={(e) => updateNamingRowValue(row.id, e.target.value)}
-                  placeholder="Value"
-                  aria-label="Naming convention value"
-                />
-                <IconButton
-                  icon={<X size={ICON_SIZE.lg} />}
-                  variant="danger"
-                  size="md"
-                  aria-label={`Remove naming convention ${row.key || "row"}`}
-                  onClick={() => removeNamingRow(row.id)}
-                />
-              </li>
-            );
-          })}
-        </ul>
+      <SettingsRow label="Naming conventions">
+        {namingRows.length > 0 && (
+          <ul className="preferences-editor__row-list">
+            {namingRows.map((row) => {
+              const trimmedKey = row.key.trim();
+              const isDuplicateKey = trimmedKey !== "" && duplicateKeys.has(trimmedKey);
+              return (
+                <li key={row.id} className="preferences-editor__kv-row">
+                  <TextField
+                    value={row.key}
+                    onChange={(e) => updateNamingRowKey(row.id, e.target.value)}
+                    placeholder="Key"
+                    aria-label="Naming convention key"
+                    aria-invalid={isDuplicateKey}
+                  />
+                  <TextField
+                    value={row.value}
+                    onChange={(e) => updateNamingRowValue(row.id, e.target.value)}
+                    placeholder="Value"
+                    aria-label="Naming convention value"
+                  />
+                  <IconButton
+                    icon={<X size={ICON_SIZE.lg} />}
+                    variant="danger"
+                    size="md"
+                    aria-label={`Remove naming convention ${row.key || "row"}`}
+                    onClick={() => removeNamingRow(row.id)}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        )}
         {namingRows.length === 0 && (
-          <p className="preferences-editor__empty-hint">No naming conventions set.</p>
+          <p className="settings-row__hint">No naming conventions set.</p>
         )}
         {hasDuplicateNamingKeys && (
           // F-152: live, as-you-type warning (not just a submit-time toast) --
@@ -323,28 +329,30 @@ export function PreferencesEditor({ preferences }: PreferencesEditorProps) {
           <Plus aria-hidden="true" size={ICON_SIZE.sm} />
           Add naming convention
         </button>
-      </section>
+      </SettingsRow>
 
-      <div className="preferences-editor__actions">
-        {showSavedConfirmation && (
-          <p className="preferences-editor__saved" role="status">
-            Preferences saved.
-          </p>
-        )}
+      <SettingsRow>
+        <div className="preferences-editor__actions">
+          <button
+            type="submit"
+            className="preferences-editor__save-btn"
+            disabled={isSaving || hasDuplicateNamingKeys}
+            title={
+              hasDuplicateNamingKeys
+                ? "Resolve duplicate naming-convention keys before saving."
+                : undefined
+            }
+          >
+            {isSaving ? "Saving…" : "Save preferences"}
+          </button>
+          {showSavedConfirmation && (
+            <p className="preferences-editor__saved" role="status">
+              Preferences saved.
+            </p>
+          )}
+        </div>
         <InlineError error={saveError} />
-        <button
-          type="submit"
-          className="preferences-editor__save-btn"
-          disabled={isSaving || hasDuplicateNamingKeys}
-          title={
-            hasDuplicateNamingKeys
-              ? "Resolve duplicate naming-convention keys before saving."
-              : undefined
-          }
-        >
-          {isSaving ? "Saving…" : "Save preferences"}
-        </button>
-      </div>
+      </SettingsRow>
     </form>
   );
 }

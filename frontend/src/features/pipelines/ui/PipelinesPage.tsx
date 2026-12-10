@@ -13,7 +13,6 @@ import { PipelineEmptyState } from "./PipelineEmptyState";
 import { PipelineListTable } from "./PipelineListTable";
 import { PipelineShareDialog } from "./PipelineShareDialog";
 import { PageContentSkeleton } from "../../../shared/ui/PageContentSkeleton";
-import { PageHeader } from "../../../shared/ui/PageHeader";
 import { PageShell } from "../../../shared/ui/PageShell";
 import { PageStatus } from "../../../shared/ui/PageStatus";
 import { ERROR_KIND_ICON, InlineError } from "../../../shared/chrome/InlineError";
@@ -103,8 +102,6 @@ export function PipelinesPage() {
 
   return (
     <PageShell className="pipelines-page">
-      <PageHeader title="Data Pipelines" />
-
       <div className="pipelines-page__section">
         {showPipelinesSkeleton && (
           <PageStatus status="loading" variant="skeleton">

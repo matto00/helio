@@ -1,7 +1,9 @@
 ## Purpose
 Defines the frontend dashboard chrome polish requirements: visual structure, interaction styling,
 and the foundation for future appearance customization.
+
 ## Requirements
+
 ### Requirement: Polished dashboard shell styling
 The system SHALL render the existing dashboard experience with a more polished modern visual shell.
 
@@ -11,8 +13,13 @@ The system SHALL render the existing dashboard experience with a more polished m
 - **THEN** the main dashboard content spans most of the viewport width
 
 #### Scenario: Surfaces use rounded premium styling
-- **WHEN** the frontend renders dashboard and panel surfaces
-- **THEN** those surfaces use rounded edges, subtle depth, and restrained visual treatment
+- **WHEN** the frontend renders a dashboard's panels in view mode
+- **THEN** a panel paints no card background, border or shadow of its own (unless the user chose a panel colour), so its content sits directly on the page canvas
+- **AND** popovers, menus and modals keep rounded edges and an opaque surface
+
+#### Scenario: Edit mode shows each panel's extent
+- **WHEN** the user is editing the dashboard layout
+- **THEN** every panel card paints the surface colour (or the user's panel colour) with a hairline border and rounded corners, so panels read as movable blocks
 
 ### Requirement: Flexible panel grid foundation
 The system SHALL provide a frontend panel-grid foundation that can support future freely placed and resizable dashboard panels.
@@ -44,22 +51,6 @@ when a dashboard is selected. Zoom controls SHALL NOT appear in the header.
 - **THEN** the panel-list header shows only the panel-count chip and the add-panel (+) button
 - **THEN** zoom controls are NOT in the header; they appear in the floating zoom widget
 
-### Requirement: Dot-grid overlay is visible across all theme and background combinations
-The dot-grid pattern on the app shell SHALL remain visible in both light and dark themes,
-whether or not the user has set a dashboard background color override.
-
-#### Scenario: Dot-grid is visible with a dark background override in dark mode
-- **WHEN** the user has set a dark dashboard background override and dark theme is active
-- **THEN** the dot-grid pattern is still distinguishable over the background color
-
-#### Scenario: Dot-grid is visible in light mode with no background override
-- **WHEN** no dashboard background override is set and light theme is active
-- **THEN** the dot-grid pattern is subtly visible over the default app background
-
-#### Scenario: Dot-grid is visible with a custom background override in light mode
-- **WHEN** the user has set a background color override and light theme is active
-- **THEN** the dot-grid pattern remains perceptible over the overridden background
-
 ### Requirement: Grid background alpha is tuned for legibility in both themes
 The `resolveDashboardGridBackground` function SHALL apply alpha values that make the grid
 surface subtly distinguishable from the surrounding app shell background in both themes.
@@ -67,4 +58,3 @@ surface subtly distinguishable from the surrounding app shell background in both
 #### Scenario: Grid background alpha differs between dark and light themes
 - **WHEN** `resolveDashboardGridBackground` is called with the same appearance in dark vs light theme
 - **THEN** the returned rgba alpha values differ to account for the luminance difference between themes
-

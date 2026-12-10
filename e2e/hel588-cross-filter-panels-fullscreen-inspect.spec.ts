@@ -207,7 +207,7 @@ test.describe("HEL-588 cross-filter panels (real backend, real browser)", () => 
     const quarterInspect = page.getByRole("dialog", { name: `Inspect ${quarterPanelTitle}` });
     await expect(quarterInspect).toBeVisible();
     const quarterFilterButton = quarterInspect.getByRole("button", {
-      name: /^Filter dashboard by quarter = /,
+      name: /^Filter by quarter = /,
     });
     const quarterFilterText = (await quarterFilterButton.textContent()) ?? "";
     const activeQuarter = quarterFilterText.includes("Q1") ? "Q1" : "Q2";

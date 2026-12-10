@@ -29,7 +29,9 @@ interface Box {
 
 function measure(density: Density): Box[] {
   const { container, unmount } = render(
-    <ThemeProvider preferredAppearance={{ typeStyle: "sans", density, motion: null }}>
+    <ThemeProvider
+      preferredAppearance={{ typeStyle: "sans", density, motion: null, canvas: "plain" }}
+    >
       <DesktopPanelGridSkeleton layout={layout} width={1600} />
     </ThemeProvider>,
   );

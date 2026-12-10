@@ -2,7 +2,9 @@
 
 ## Purpose
 User-selectable accent color from a curated preset palette that updates all accent CSS tokens immediately and persists to the backend (with localStorage as a fast-restore fallback).
+
 ## Requirements
+
 ### Requirement: Workspace accent color selection
 The system SHALL allow users to select an accent color from a curated set of preset swatches that
 immediately updates all accent surfaces across the application.
@@ -14,7 +16,7 @@ immediately updates all accent surfaces across the application.
 #### Scenario: User selects a preset accent color
 - **WHEN** the user clicks a color swatch in the accent color picker
 - **THEN** `--app-accent` and all derived accent tokens SHALL be updated on `:root` immediately
-- **THEN** all accent surfaces (dot-grid, nav active state, sidebar active, panel hover borders, chart bars, buttons, badges) SHALL reflect the new color
+- **THEN** all accent surfaces (nav active state, sidebar active, chart bars, buttons, badges) SHALL reflect the new color
 
 #### Scenario: Preset palette coverage
 - **WHEN** the accent color picker is displayed
@@ -56,4 +58,3 @@ accent surface requires per-component logic.
 - **WHEN** the user selects the default orange preset
 - **THEN** the runtime CSS variable overrides SHALL be removed or set to their default values
 - **THEN** the result SHALL be visually identical to a fresh load with no stored preference
-

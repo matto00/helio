@@ -5,7 +5,9 @@ import { FirstRunDropZone } from "../../onboarding/ui/FirstRunDropZone";
 import { Skeleton } from "../../../shared/ui/Skeleton";
 import { relativeShelfTime } from "../utils/relativeShelfTime";
 import { shelfOrder } from "../utils/shelfOrder";
+import type { ShelfContentState } from "../hooks/useShelfContent";
 import { LayoutThumbnail } from "./LayoutThumbnail";
+import { IconThumbnail } from "./IconThumbnail";
 
 interface DashboardShelfProps {
   dashboards: readonly Dashboard[];
@@ -15,6 +17,8 @@ interface DashboardShelfProps {
   sharedIds?: ReadonlySet<string>;
   now: number;
   onStepByStep: () => void;
+  /** The card previews' source: each shelf dashboard's panel list. Absent, pending or failed keeps the skeleton. */
+  content?: ShelfContentState["byDashboard"];
 }
 
 /** Up to four dashboard cards: the changed ones first, then the most recently updated. Zero dashboards renders the
@@ -27,6 +31,7 @@ export function DashboardShelf({
   sharedIds,
   now,
   onStepByStep,
+  content,
 }: DashboardShelfProps) {
   const settled = status === "succeeded" || status === "failed";
   const empty = status === "succeeded" && dashboards.length === 0;
@@ -85,7 +90,11 @@ export function DashboardShelf({
             return (
               <li key={dashboard.id} className="home-shelf__item">
                 <Link to={`/dashboards/${dashboard.id}`} className="home-card">
-                  <LayoutThumbnail layout={dashboard.layout} />
+                  {content !== undefined ? (
+                    <IconThumbnail layout={dashboard.layout} content={content[dashboard.id]} />
+                  ) : (
+                    <LayoutThumbnail layout={dashboard.layout} />
+                  )}
                   <span className="home-card__foot">
                     <span className="home-card__name">{dashboard.name}</span>
                     {sharedIds?.has(dashboard.id) ? (

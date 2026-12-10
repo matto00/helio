@@ -235,3 +235,49 @@ describe("PreferencesEditor — duplicate naming-convention keys", () => {
     await waitFor(() => expect(putPreferencesMock).toHaveBeenCalledTimes(1));
   });
 });
+
+// Settings consistency pass: the panel background/text colors became swatch + hex controls (`ColorHexField`), like
+// the series colors. The hex field only reports a complete `#rrggbb`, so a half-typed value is never saved, which is
+// what the picker-only control guaranteed before.
+describe("PreferencesEditor — default panel style hex fields", () => {
+  it("shows each panel color as a picker plus a hex field that track each other", () => {
+    renderWithStore(<PreferencesEditor preferences={populatedPreferences} />);
+
+    expect(screen.getByLabelText("Default panel background hex value")).toHaveValue("#111111");
+    expect(screen.getByLabelText("Default panel text hex value")).toHaveValue("#eeeeee");
+
+    fireEvent.change(screen.getByLabelText("Default panel background color"), {
+      target: { value: "#654321" },
+    });
+    expect(screen.getByLabelText("Default panel background hex value")).toHaveValue("#654321");
+
+    fireEvent.change(screen.getByLabelText("Default panel text hex value"), {
+      target: { value: "#ABCDEF" },
+    });
+    expect(screen.getByLabelText("Default panel text color")).toHaveValue("#abcdef");
+  });
+
+  it("saves a typed hex, and never a half-typed one", async () => {
+    putPreferencesMock.mockResolvedValue(populatedPreferences);
+    renderWithStore(<PreferencesEditor preferences={populatedPreferences} />);
+
+    const hex = screen.getByLabelText("Default panel background hex value");
+    fireEvent.change(hex, { target: { value: "#12" } });
+    expect(hex).toHaveValue("#12");
+    fireEvent.click(screen.getByRole("button", { name: "Save preferences" }));
+    await waitFor(() => expect(putPreferencesMock).toHaveBeenCalledTimes(1));
+    expect(putPreferencesMock.mock.calls[0][0].defaultPanelStyle).toEqual(
+      expect.objectContaining({ background: "#111111" }),
+    );
+
+    fireEvent.blur(hex);
+    expect(hex).toHaveValue("#111111");
+
+    fireEvent.change(hex, { target: { value: "#123456" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save preferences" }));
+    await waitFor(() => expect(putPreferencesMock).toHaveBeenCalledTimes(2));
+    expect(putPreferencesMock.mock.calls[1][0].defaultPanelStyle).toEqual(
+      expect.objectContaining({ background: "#123456" }),
+    );
+  });
+});

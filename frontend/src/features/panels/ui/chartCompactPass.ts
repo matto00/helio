@@ -18,7 +18,7 @@ export const COMPACT_LEGEND_CLEARANCE_VERTICAL_PX = 90;
 const COMPACT_LEGEND_ITEM_SIZE_PX = 10;
 
 /** The side of the grid a (non-pie) legend sits on, from the keys `legendPositionProps` sets. */
-function legendSide(
+export function legendSide(
   legend: Record<string, unknown> | undefined,
 ): "top" | "bottom" | "left" | "right" {
   if (legend?.bottom !== undefined) return "bottom";

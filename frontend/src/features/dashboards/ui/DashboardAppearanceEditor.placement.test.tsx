@@ -33,7 +33,7 @@ const dashboard: Dashboard = {
     createdAt: "2026-01-01T00:00:00Z",
     lastUpdated: "2026-01-01T00:00:00Z",
   },
-  appearance: { background: "#1a2035", gridBackground: "#1c2e4a" },
+  appearance: { background: "#20232f", gridBackground: "#263040" },
   layout: { lg: [], md: [], sm: [], xs: [] },
 };
 

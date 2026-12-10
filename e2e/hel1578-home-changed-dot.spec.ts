@@ -84,7 +84,9 @@ async function goHome(page: Page) {
 }
 
 const card = (page: Page, name: string) =>
-  page.getByRole("region", { name: "Home" }).getByRole("link", { name: new RegExp(`^${name}`) });
+  page
+    .getByRole("region", { name: "Home" })
+    .locator("a.home-card", { hasText: new RegExp(`^${name}`) });
 const CHANGED = /changed since your last visit/;
 
 async function editElsewhere(request: APIRequestContext, noteId: string, title: string) {
@@ -133,6 +135,13 @@ test.describe("HEL-1578 Home changed dot (real backend)", () => {
     expect(calls.filter((c) => c.startsWith("GET /api/home-summary"))).toHaveLength(1);
     expect(calls.filter((c) => /^\w+ \/api\/pipelines\/[^/]+\//.test(c))).toEqual([]);
     expect(calls.length).toBeLessThan(25);
+    // HEL-2030: besides its own summary, Home reads the shelf dashboards' panel lists and their Outputs (icon previews,
+    // key numbers, "Recently changed"); nothing else is new, and each dashboard is read once.
+    const own =
+      /^(GET \/api\/(auth\/me|home-summary|dashboards|dashboard-changes|outputs\/[^/]+(\/history)?|dashboards\/[^/]+\/panels)|POST \/api\/events)/;
+    expect(calls.filter((c) => !own.test(c))).toEqual([]);
+    const panelLists = calls.filter((c) => /^GET \/api\/dashboards\/[^/]+\/panels/.test(c));
+    expect(panelLists.length).toBeLessThanOrEqual(4);
 
     await card(page, "Dot A").click();
     await expect(page.getByRole("heading", { name: "Dot A edited elsewhere" })).toBeVisible();

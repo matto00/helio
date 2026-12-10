@@ -16,13 +16,6 @@ The system SHALL render the authenticated user's own audit events as a table, sh
 - **WHEN** the audit history view is rendered
 - **THEN** no button, link, or control on the view can modify or remove an audit event
 
-### Requirement: First-page truncation is visible, not silent
-The view SHALL show only the first page of results (v1 scope, no pagination controls) but SHALL make truncation visible whenever the total exceeds what is shown, rather than silently dropping older events with no indication.
-
-#### Scenario: More events than one page holds
-- **WHEN** a user has more audit events than the single page displayed
-- **THEN** the view shows a caption indicating how many of the total events are currently shown
-
 ### Requirement: Source is represented honestly
 The system SHALL NOT present `source=pat` events attributable to MCP calls as a distinguishable "MCP" source, since the backend does not currently record MCP calls with a distinguishing value; the UI SHALL label such events consistently with how the API represents them (e.g. as PAT-sourced) rather than inventing a distinction the data cannot support.
 
@@ -40,3 +33,18 @@ The view SHALL render a distinct empty state when the user has no audit events, 
 #### Scenario: Request failure
 - **WHEN** the audit events request fails
 - **THEN** the view shows an error state and does not crash the page
+
+### Requirement: Audit history is paged and says what a sort covers
+The view SHALL show one server page of events at a time (50, newest first) with a range caption ("1-50 of 120 events") and, when more than one page exists, Previous and Next controls and "Page N of M". A page change SHALL keep the current rows on screen, marked busy, until the next page arrives. A column sort SHALL order only the page shown, because the server pages by time; while a sort other than the default (newest first) is active and more than one page exists, the view SHALL state "Sorted within this page".
+
+#### Scenario: More events than one page holds
+- **WHEN** a user has 120 audit events
+- **THEN** the view shows the first 50 with the caption "1-50 of 120 events", "Page 1 of 3" and a Next control
+
+#### Scenario: A sort covers the page shown
+- **WHEN** the user sorts by the Action column while the history has more than one page
+- **THEN** the rows of the current page are ordered by action and the view states "Sorted within this page"
+
+#### Scenario: No note without a second page or a changed sort
+- **WHEN** the whole history fits on one page, or no sort other than the default is active
+- **THEN** no "Sorted within this page" note is shown

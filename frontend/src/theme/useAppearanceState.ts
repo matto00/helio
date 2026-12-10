@@ -8,6 +8,7 @@ import {
   readAppearanceCache,
   writeAppearanceCache,
   type AppearancePrefs,
+  type CanvasStyle,
   type Density,
   type Motion,
   type TypeStyle,
@@ -21,7 +22,12 @@ export type PreferredAppearance = AppearancePrefs | null | undefined;
 function differs(a: PreferredAppearance, b: PreferredAppearance): boolean {
   if (a === b) return false;
   if (!a || !b) return true;
-  return a.typeStyle !== b.typeStyle || a.density !== b.density || a.motion !== b.motion;
+  return (
+    a.typeStyle !== b.typeStyle ||
+    a.density !== b.density ||
+    a.motion !== b.motion ||
+    a.canvas !== b.canvas
+  );
 }
 
 export interface AppearanceState extends AppearancePrefs {
@@ -29,6 +35,7 @@ export interface AppearanceState extends AppearancePrefs {
   setDensity: (value: Density) => void;
   /** `null` clears the saved choice, so the OS reduce-motion setting decides again. */
   setMotion: (value: Motion | null) => void;
+  setCanvas: (value: CanvasStyle) => void;
 }
 
 /** The appearance preferences (HEL-1572): state, root attributes and the pre-paint cache. `ThemeProvider` is the sole
@@ -64,6 +71,7 @@ export function useAppearanceState(
         typeStyle: patch.typeStyle ?? prev.typeStyle,
         density: patch.density ?? prev.density,
         motion: patch.motion === undefined ? prev.motion : patch.motion,
+        canvas: patch.canvas ?? prev.canvas,
       }));
       onChange?.(patch);
     },
@@ -76,6 +84,7 @@ export function useAppearanceState(
       setTypeStyle: (typeStyle: TypeStyle) => update({ typeStyle }),
       setDensity: (density: Density) => update({ density }),
       setMotion: (motion: Motion | null) => update({ motion }),
+      setCanvas: (canvas: CanvasStyle) => update({ canvas }),
     }),
     [appearance, update],
   );

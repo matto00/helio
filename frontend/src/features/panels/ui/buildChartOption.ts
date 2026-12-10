@@ -13,9 +13,15 @@ import { defaultChartAppearance, resolveChartTextColor } from "../../../theme/ap
 import type { Theme } from "../../../theme/theme";
 import { applyChartTypeOptions } from "../../../utils/chartTypeOptions";
 import type { GroupedAggregate } from "../../../utils/aggregate";
-import { COMPACT_AXIS_LABEL_FONT_SIZE, COMPACT_GRID_INSET_PX } from "./compactChartMetrics";
+import {
+  CHART_GRID_EDGE_INSET_PX,
+  CHART_LEGEND_CLEARANCE_PX,
+  CHART_OUTER_BOUNDS_MARGIN_PX,
+  COMPACT_AXIS_LABEL_FONT_SIZE,
+  COMPACT_GRID_INSET_PX,
+} from "./compactChartMetrics";
 import { applyValueAxisSplitCap } from "./valueAxisLabels";
-import { applyCompactMode } from "./chartCompactPass";
+import { applyCompactMode, legendSide } from "./chartCompactPass";
 import { buildAggregateDataOption, buildDataOption } from "./chartDataOptions";
 import type { ChartOverlay } from "../history/chartOverlay";
 import { applyChartOverlay } from "./chartOverlayOption";
@@ -89,6 +95,45 @@ export interface BuildChartOptionParams {
   measuredPieLegendOverlap: boolean;
   themeTokens: ChartThemeTokens;
   theme: Theme;
+}
+
+/** Pull the plot to the canvas edges. ECharts' own grid default (`left: '15%'`, `right: '10%'`, `top: 65`,
+ *  `bottom: 80`) left a wide band beside the y-axis labels and, on a short canvas (a 5-row panel's ~190px), squeezed
+ *  the plot to a ~50px strip with its value labels stacked. ECharts 6's default `outerBoundsMode: 'auto'` (outer
+ *  bounds = the whole canvas, `outerBoundsContain: 'all'`) already shrinks the grid so axis labels and names stay on
+ *  the canvas, so a small inset is enough on every side, plus room for a top/bottom legend on its side. NOT
+ *  `containLabel: true`: that switches to `outerBoundsMode: 'same'`, where the labels must fit INSIDE the inset rect.
+ *  A side holding a vertical legend keeps the ECharts default. Runs before the type options, heatmap theme and compact
+ *  pass, which spread `grid` (the compact pass sets its own insets). */
+const CHART_OUTER_BOUNDS = {
+  left: CHART_OUTER_BOUNDS_MARGIN_PX,
+  right: CHART_OUTER_BOUNDS_MARGIN_PX,
+  top: CHART_OUTER_BOUNDS_MARGIN_PX,
+  bottom: CHART_OUTER_BOUNDS_MARGIN_PX,
+};
+
+function tightenGridEdges(built: EChartsOption): EChartsOption {
+  const side = legendSide(built.legend as Record<string, unknown> | undefined);
+  const legendShown = (built.legend as { show?: boolean } | undefined)?.show !== false;
+  const onLegendSide = (which: typeof side) => legendShown && side === which;
+  const horizontal = (which: "left" | "right") =>
+    onLegendSide(which) ? {} : { [which]: CHART_GRID_EDGE_INSET_PX };
+  const vertical = (which: "top" | "bottom") => ({
+    [which]: CHART_GRID_EDGE_INSET_PX + (onLegendSide(which) ? CHART_LEGEND_CLEARANCE_PX : 0),
+  });
+  return {
+    ...built,
+    grid: {
+      ...(built.grid as object),
+      ...horizontal("left"),
+      ...horizontal("right"),
+      ...vertical("top"),
+      ...vertical("bottom"),
+      // The labels' measured box excludes the mono font's descenders, so a label held exactly at the canvas edge
+      // lost its last pixels ("Europe"): keep the outer bounds a few px inside the canvas.
+      outerBounds: CHART_OUTER_BOUNDS,
+    },
+  };
 }
 
 // F-231 — this used to rebuild the full ECharts option object on every
@@ -234,6 +279,8 @@ export function buildChartOption({
       },
     };
   }
+
+  if (!isPie) built = tightenGridEdges(built);
 
   // HEL-248 — apply the active chart type's persisted display options (line
   // smoothing/markers/area, bar stacking/orientation/gap, pie donut/labels)

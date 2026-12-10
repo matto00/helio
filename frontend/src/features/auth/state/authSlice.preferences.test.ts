@@ -221,6 +221,25 @@ describe("shell preferences (HEL-1574)", () => {
       expect(prefs?.typeStyle).toBe("mono");
     });
 
+    it("round-trips the canvas style: applied locally, PATCHed as { canvas }, and kept beside the other keys", async () => {
+      mockedAuthService.patchShellPreferencesRequest.mockResolvedValue({
+        accentColor: null,
+        zoomLevels: {},
+        canvas: "grain",
+      });
+      const store = makeStore();
+      store.dispatch(setAuth({ user: withPrefs }));
+      store.dispatch(applyAppearancePreferences({ canvas: "grain" }));
+      await store.dispatch(saveAppearancePreferences({ canvas: "grain" }));
+      expect(mockedAuthService.patchShellPreferencesRequest).toHaveBeenLastCalledWith({
+        canvas: "grain",
+      });
+      const prefs = store.getState().auth.currentUser?.preferences;
+      expect(prefs?.canvas).toBe("grain");
+      expect(prefs?.accentColor).toBe("#f97316");
+      expect(prefs?.contextListWidth).toBe(320);
+    });
+
     it("is a no-op when signed out", () => {
       const store = makeStore();
       store.dispatch(applyAppearancePreferences({ typeStyle: "serif" }));

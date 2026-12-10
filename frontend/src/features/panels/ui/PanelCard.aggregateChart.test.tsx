@@ -227,8 +227,8 @@ describe("PanelCard aggregated chart Output (HEL-1351)", () => {
         seriesName: "sum(amount)",
       });
     });
-    const button = await screen.findByRole("button", { name: /Filter dashboard by region/ });
-    expect(button).toHaveTextContent("Filter dashboard by region = (blank)");
+    const button = await screen.findByRole("button", { name: /Filter by region/ });
+    expect(button).toHaveTextContent("Filter by region = (blank)");
     act(() => {
       button.click();
     });
