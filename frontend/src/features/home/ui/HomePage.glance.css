@@ -151,11 +151,9 @@ li + li > .home-recent__row {
     text-decoration: underline;
     text-underline-offset: 2px;
   }
-}
 
-/* The feed sits on an --app-surface card, so dark needs the strong rung (DESIGN.md section 3 state-rung table), as
-   the Up next rows do (HomePage.cards.css). */
-@media (hover: hover) {
+  /* The feed sits on an --app-surface card, so dark needs the strong rung (DESIGN.md section 3 state-rung table), as
+     the Up next rows do (HomePage.cards.css). */
   :root[data-theme="dark"] .home-recent__row:hover {
     background: var(--app-surface-strong);
   }
