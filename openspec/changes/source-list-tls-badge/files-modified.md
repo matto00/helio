@@ -1,4 +1,0 @@
-- `frontend/src/features/sources/ui/SourceListTable.tsx` — renders the badge in the name cell for `type === "sql" && config.tlsMode === "insecure"`
-- `frontend/src/features/sources/ui/SqlTlsInsecureBadge.tsx` — new; `WarningBadge` with text `⚠ TLS off` and label `SQL_TLS_WARNING`
-- `frontend/src/features/sources/ui/SourceListTable.tlsBadge.test.tsx` — new; insecure SQL row has the badge by accessible name (seam fixture sentence); verify, absent-tlsMode, dataset, csv, rest rows have none
-- `openspec/changes/source-list-tls-badge/red-run.txt`, `mutation-runs.txt`, `evidence/*.png` — red run, mutation runs and light/dark desktop/phone screenshots
