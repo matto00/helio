@@ -1,0 +1,13 @@
+HEL-2010 mutations (each CSS change reverted individually, spec run at desktop 1280; then restored and re-run green).
+
+M1 restore `margin-bottom: var(--space-3)` in SqlTlsWarning.css
+   -> RED: panel test "expected 16, measured 28" / "expected 28, measured 16" (form toggle->TLS, TLS->Row cap, per theme);
+      modal test "expected 8, measured 20" (TLS->role hint, per theme).
+M2 revert `.edit-source-settings__tls` gap to --space-2 (EditSourceSettings.css)
+   -> RED: panel test "expected 16, measured 8" (toggle->TLS, per theme and for the above/below evenness); modal test stays GREEN (as designed).
+M3 set margin-top to 0 in the `.edit-source-settings + warning` rule (SourceDetailPanel.css)
+   -> RED: panel test "expected 12, measured 0" for rest actions->paging and sql actions->panel TLS (per theme).
+M4 (extra, tried then deleted) a panel-level `.source-detail-panel > .sql-tls-warning { margin-bottom }` rule
+   -> stayed GREEN when zeroed: the 12 px below the closed-state TLS warning comes from the following block's own margin, so the rule
+      was redundant and was removed from the implementation.
+Final tree: 4 passed.

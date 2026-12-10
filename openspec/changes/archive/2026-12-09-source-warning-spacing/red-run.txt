@@ -1,0 +1,19 @@
+HEL-2010 RED run: e2e/hel2010-source-warning-spacing.spec.ts against UNCHANGED CSS (before any implementation edit).
+Command: DATABASE_URL=<lane> DEV_PORT=7442 BACKEND_PORT=10349 nice -n 19 npx playwright test e2e/hel2010-source-warning-spacing.spec.ts --workers=2 --reporter=list
+(Output filtered to the M| measurement lines, result lines and soft-assertion messages; full measurements in before-measurements.txt.)
+
+  x  1 desktop 1280px > source detail panel: warnings keep a 12px gap from the open form, form closed unchanged
+  x  2 desktop 1280px > add-source modal SQL tab: 8px above and below the TLS warning, other gaps unchanged
+  x  3 phone 390px > source detail panel: warnings keep a 12px gap from the open form, form closed unchanged
+  x  4 phone 390px > add-source modal SQL tab: 8px above and below the TLS warning, other gaps unchanged
+  4 failed
+
+Soft-assertion failures per panel test (per theme, light then dark; same set at both widths):
+    expected 12, measured 0     (rest actions->paging warning)
+    expected 12, measured 0     (sql actions->panel TLS warning)
+    expected 16, measured 8     (sql form toggle->TLS warning)
+    expected 16, measured 28    (sql form TLS warning->Row cap)
+    expected 28, measured 8     (above vs below evenness)
+Per modal test (per theme):
+    expected 8, measured 20     (modal TLS warning->role hint; once per theme, so twice per test)
+Unchanged-gap assertions (closed-form prev->warning, host->port 0 px, closed paging->next 12) did not fail.

@@ -1,0 +1,21 @@
+HEL-2010 after-measurements (implementation applied). Same spec, same method as before-measurements.txt. Vertical CSS px.
+Result: 4 passed (desktop 1280 and phone 390, light and dark; each cell below was identical in all four combinations).
+Screenshots (open settings form, both warnings; modal SQL tab): screenshots/after-<width>-<theme>-{rest-open,sql-open,modal-sql}.png
+
+                                                     before -> after
+rest OPEN actions row->paging warning                0  -> 12   (AC1)
+sql OPEN actions row->panel TLS warning              0  -> 12   (AC1; identical to the paging warning)
+rest open paging warning->next sibling               12 -> 12
+sql open panel TLS warning->next sibling             12 -> 12
+rest/sql closed prev->warning                        8  -> 8    (unchanged)
+rest/sql closed warning->next sibling                12 -> 12   (unchanged)
+SQL settings form: toggle->TLS warning               8  -> 16   (AC2)
+SQL settings form: TLS warning->Row cap field        28 -> 16   (AC2, even)
+modal SQL tab: toggle->TLS warning                   8  -> 8
+modal SQL tab: TLS warning->#sql-role-hint           20 -> 8    (even 8/8)
+modal host field->port field                         0  -> 0    (unchanged)
+modal #sql-role-hint->query field                    0  -> 0    (unchanged)
+
+CSS changes: SqlTlsWarning.css drops margin-bottom; EditSourceSettings.css .edit-source-settings__tls gap --space-2 -> --space-4;
+SourceDetailPanel.css adds margin-top --space-3 to either warning when it directly follows .edit-source-settings.
+Visual check: both themes, both widths, screenshots reviewed against the running app; warnings use the same tokens and surface as before.

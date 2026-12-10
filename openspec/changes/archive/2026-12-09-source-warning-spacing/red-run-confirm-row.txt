@@ -1,0 +1,39 @@
+HEL-2010 fold-in RED run (raw Playwright list-reporter output, ANSI colour codes stripped; the measurement (M|) and result lines are verbatim, but the eight repeated per-assertion error blocks are condensed, see the NOTE below. The red was reproduced independently by the evaluator (evaluation-2.md) and the final skeptic (skeptic-final-2.md)).
+Mutation in place: SourceDetailPanel.css adjacency rule `margin-top: var(--space-3)` changed to `margin-top: 0` (HEAD d36cdd5df plus uncommitted spec).
+Command: DATABASE_URL=<lane> DEV_PORT=7442 BACKEND_PORT=10349 nice -n 19 npx playwright test e2e/hel2010-source-warning-spacing.spec.ts --workers=2 --reporter=list -g "pending-save"
+Exit code 1.
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2010-c1280-1796882895211-33925@example.test
+M|desktop|light|rest confirm row->warning|0
+M|desktop|light|sql confirm row->warning|0
+M|desktop|dark|rest confirm row->warning|0
+M|desktop|dark|sql confirm row->warning|0
+  ✘  1 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:241:9 › HEL-2010 warning spacing, desktop 1280px › pending-save confirm row: 12px gap to either warning, nothing saved (13.8s)
+[HEL-1300 e2e] throwaway user: hel2010-c390-1796882909655-71000@example.test
+M|phone|light|rest confirm row->warning|0
+M|phone|light|sql confirm row->warning|0
+M|phone|dark|rest confirm row->warning|0
+M|phone|dark|sql confirm row->warning|0
+  ✘  2 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:241:9 › HEL-2010 warning spacing, phone 390px › pending-save confirm row: 12px gap to either warning, nothing saved (11.8s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:241:9 › HEL-2010 warning spacing, desktop 1280px › pending-save confirm row: 12px gap to either warning, nothing saved
+
+    Error: expected 12, measured 0   (x4: rest+sql, light+dark; spec.ts:276 near(...))
+    expect(received).toBeLessThanOrEqual(expected)  Expected: <= 1   Received: 12
+
+  2) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:241:9 › HEL-2010 warning spacing, phone 390px › pending-save confirm row: 12px gap to either warning, nothing saved
+
+    Error: expected 12, measured 0   (x4: rest+sql, light+dark; spec.ts:276 near(...))
+    expect(received).toBeLessThanOrEqual(expected)  Expected: <= 1   Received: 12
+
+  2 failed
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:241:9 › HEL-2010 warning spacing, desktop 1280px › pending-save confirm row: 12px gap to either warning, nothing saved
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:241:9 › HEL-2010 warning spacing, phone 390px › pending-save confirm row: 12px gap to either warning, nothing saved
+
+NOTE: the eight repeated per-assertion error blocks (code frame, trace-attachment usage lines) are collapsed to the two summary lines
+above for readability; the M| measurement lines and the result/summary lines are verbatim.
