@@ -1,0 +1,10 @@
+Cycle 3 red run (before the persistLayout fix)
+Command: npm --prefix frontend test -- --testPathPatterns=DesktopPanelGrid.layoutConflict --maxWorkers=3
+Result: Tests: 3 failed, 4 passed, 7 total
+
+ 1. "flushLayoutNow resolves failed"            Expected "failed", Received "ok"
+ 2. "updatePanelGroup rejects without writing"  updatePanelGroupRequest called once with ("group-1", {"members": []}); expected no call
+ 3. "deletePanel of a group rejects"            Expected "panels/deletePanel/rejected", Received "panels/deletePanel/fulfilled"
+
+Scenario: 409 on the layout save, rebased retry held in flight, the user drags again while it is in flight, the retry then
+resolves; the local edit is still pending, yet persistLayout answered "ok" and the membership write / group delete proceeded.

@@ -1,0 +1,19 @@
+HEL-2028 cycle 2, red run before the backend fixes (CR 6, CR 13).
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.panels.PanelGroupPatchRejectionSpec com.helio.api.routes.panels.PanelGroupSurvivalSpec"
+
+[info] - should be the members' bounding box when it covers no other item
+[info] - should fall back to the default placement when the bounding box would cover a non-member
+[info] - should stay readable, duplicate without the dead id and export/import
+[info] - should import a duplicate whose group was left with one member, losing no panel (CR 6) *** FAILED ***
+[info]   400 Bad Request was not equal to 201 Created (PanelGroupSurvivalSpec.scala:100)
+[info] - should refuse an added panel that is already in another group
+[info] - should refuse a group added as a member
+[info] - should refuse the group itself as a member
+[info] - should answer one not-found message for an unknown id and for a panel of another dashboard
+[info] - should refuse fewer than 2 and more than 8 members
+[info] - should refuse a deleted member id that is resubmitted unchanged, and accept the list without it *** FAILED ***
+[info]   200 OK was not equal to 400 Bad Request (PanelGroupPatchRejectionSpec.scala:28)
+[info] Tests: succeeded 8, failed 2, canceled 0, ignored 0, pending 0
+
+The other five PATCH-rejection tests (CR 12) pass against the unchanged code; their guards are proven by the mutations in
+mutation-run-backend.txt (recorded after the fixes).

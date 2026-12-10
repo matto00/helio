@@ -20,6 +20,18 @@ private[panels] final class PanelUpdateValidation(
   import bindingChecks._
   import PanelBindingChecks._
 
+  /** HEL-2028: the post-patch shape of a group. A patch that submits `members` gets the full shape check (2..8, distinct,
+   *  roles, no self-reference); one that does not (an arrangement-only edit) checks only the arrangement, so a group left
+   *  with fewer than two live members by a deleted panel stays editable. Membership checks run in the write transaction. */
+  private def groupShapeError(spec: ResolvedPanelPatch, patched: Option[Panel]): Option[String] = patched match {
+    case Some(g: GroupPanel) =>
+      val carriesMembers = spec.configPatch.exists(c => GroupPanelConfig.Patch.decode(c).members.isDefined)
+      if (carriesMembers) GroupPanel.validateShape(g.config, Some(g.id.value)).left.toOption
+      else if (GroupPanelConfig.Arrangements.contains(g.config.arrangement)) None
+      else Some(s"Unknown arrangement. Valid values: ${GroupPanelConfig.Arrangements.mkString(", ")}")
+    case _ => None
+  }
+
   def validate(
       existing: Panel,
       request: UpdatePanelRequest,
@@ -32,8 +44,10 @@ private[panels] final class PanelUpdateValidation(
     resolvePatch(request, existing).flatMap(spec => patchedConfigOf(existing, spec).map(spec -> _)) match {
       case Left(err) =>
         Future.successful(Left(ServiceError.BadRequest(err)))
+      case Right((spec, patchedPanel)) if groupShapeError(spec, patchedPanel).isDefined =>
+        Future.successful(Left(ServiceError.BadRequest(groupShapeError(spec, patchedPanel).get)))
       case Right((spec, patchedPanel)) =>
-        val incomingOutputId     = spec.configPatch.flatMap(outputIdFromConfigPatch)
+        val incomingOutputId    = spec.configPatch.flatMap(outputIdFromConfigPatch)
         val incomingDataSourceId = spec.configPatch.flatMap(dataSourceIdFromConfigPatch)
         rejectMissingOutput(incomingOutputId, user).flatMap {
           case Left(err) => Future.successful(Left(err))

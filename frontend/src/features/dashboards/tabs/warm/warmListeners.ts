@@ -25,6 +25,7 @@ import {
   updatePanelTitle,
 } from "../../../panels/state/panelsSlice";
 import { swapPanelOutput } from "../../../panels/state/panelThunks";
+import { updatePanelGroup } from "../../../panels/state/panelGroupThunks";
 import { deleteOutput } from "../../../pipelines/state/outputsSlice";
 import { deletePipeline } from "../../../pipelines/state/pipelinesSlice";
 import { deleteSource } from "../../../sources/state/sourcesSlice";
@@ -62,6 +63,7 @@ const PANEL_PAYLOAD_UPDATES = [
   updatePanelImage,
   updatePanelDivider,
   updatePanelForm,
+  updatePanelGroup,
   updatePanelOutputControls,
   createPanel,
   duplicatePanel,

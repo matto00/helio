@@ -41,6 +41,7 @@ class DashboardServiceLayoutPolicySpec extends AnyWordSpec with Matchers {
     override def findById(i: DashboardId, caller: Option[AuthenticatedUser]): Future[Option[Dashboard]] = Future.successful(Some(dashboard))
     // HEL-1456: a layout write keeps only items of panels on the dashboard; `a` and `b` are the live ones here.
     override def panelIdsInternal(i: DashboardId): Future[Set[PanelId]] = Future.successful(Set(PanelId("a"), PanelId("b")))
+    override def gridPanelIdsInternal(i: DashboardId): Future[Set[PanelId]] = panelIdsInternal(i)
     override def writeFields(
         i: DashboardId, o: UserId, layout: Option[LayoutCas], name: Option[String], appearance: Option[DashboardAppearance], at: Instant,
         actor: AuthenticatedUser, site: DashboardWriteSite

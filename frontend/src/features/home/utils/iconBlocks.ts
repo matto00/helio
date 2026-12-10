@@ -1,4 +1,5 @@
 import type { DashboardLayoutItem } from "../../dashboards/types/dashboard";
+import { automaticCandidates } from "../../panels/ui/grid/story/storedGroups";
 import { computeStoryGroups } from "../../panels/ui/grid/story/storyGroups";
 import type { Panel } from "../../panels/types/panel";
 
@@ -45,7 +46,7 @@ export function buildIconBlocks(
   storyEnabled: boolean,
 ): IconBlocks {
   const byId = new Map(panels.map((panel) => [panel.id, panel]));
-  const groups = storyEnabled ? computeStoryGroups(panels, items) : [];
+  const groups = storyEnabled ? computeStoryGroups(automaticCandidates(panels), items) : [];
   const merged = new Set(groups.flatMap((group) => group.memberIds));
   const raw: Omit<IconBlock, "showIcon">[] = [];
   for (const group of groups) {

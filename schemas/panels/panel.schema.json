@@ -21,7 +21,7 @@
     },
     "type": {
       "type": "string",
-      "enum": ["text", "markdown", "image", "divider", "output", "form"]
+      "enum": ["text", "markdown", "image", "divider", "output", "form", "group"]
     },
     "meta": {
       "$ref": "https://helio.local/schemas/shared/resource-meta.schema.json"
@@ -71,6 +71,31 @@
     "layoutVersion": {
       "type": "integer",
       "description": "HEL-1525: the dashboard's layout version right after this placement committed, read in the same transaction that appended the placed items. Present only on the `POST /api/panels` and `POST /api/panels/:id/duplicate` responses (a `POST /api/panels/batch` response carries one top-level `layoutVersion` instead). Omitted on every other panel response."
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "HEL-2028 (additive): warnings of a SINGLE `POST /api/panels` or `PATCH /api/panels/:id` response for a `group` panel that is stored anyway (more than one member with the `hero` role). Never on list reads or batch responses."
+    },
+    "dashboardLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout", "layoutVersion"],
+      "description": "HEL-2028 (additive): the dashboard layout a group create or members change stored, because the members left or joined the grid in the same transaction. The client adopts it, with its version, instead of projecting its own. Present only on a single `POST /api/panels` / `PATCH /api/panels/:id` response of a `group` panel that changed membership.",
+      "properties": {
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lg", "md", "sm", "xs"],
+          "properties": {
+            "lg": { "$ref": "#/$defs/DashboardLayoutEchoItems" },
+            "md": { "$ref": "#/$defs/DashboardLayoutEchoItems" },
+            "sm": { "$ref": "#/$defs/DashboardLayoutEchoItems" },
+            "xs": { "$ref": "#/$defs/DashboardLayoutEchoItems" }
+          }
+        },
+        "layoutVersion": { "type": "integer" }
+      }
     }
   },
   "additionalProperties": false,
@@ -135,9 +160,60 @@
           "$ref": "#/$defs/FormConfig"
         }
       }
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "group"
+        },
+        "config": {
+          "$ref": "#/$defs/GroupConfig"
+        }
+      }
     }
   ],
   "$defs": {
+    "DashboardLayoutEchoItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["panelId", "x", "y", "w", "h"],
+        "properties": {
+          "panelId": { "type": "string" },
+          "x": { "type": "integer", "minimum": 0 },
+          "y": { "type": "integer", "minimum": 0 },
+          "w": { "type": "integer", "minimum": 1 },
+          "h": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "GroupConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Config for the `group` panel kind (HEL-2028): 2 to 8 member panels of the same dashboard, laid out when drawn from their roles, kinds and the group's width. Nothing about member geometry is stored. A member leaves the dashboard grid (it has no layout item). A panel is in at most one group, a group is never a member, and `role` is one of the five below (absent = the default for the member's kind). More than one `hero` is stored with a warning. The stored list may name a panel that was later deleted; readers skip it. Create and PATCH validate the list; `arrangement` defaults to `auto`.",
+      "properties": {
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["panelId"],
+            "properties": {
+              "panelId": { "type": "string", "minLength": 1 },
+              "role": {
+                "type": "string",
+                "enum": ["hero", "headline", "body", "detail", "supporting"]
+              }
+            }
+          }
+        },
+        "arrangement": {
+          "type": "string",
+          "enum": ["auto", "stack", "media-left", "media-right", "overlay"]
+        }
+      }
+    },
     "PanelPlacement": {
       "type": "object",
       "additionalProperties": false,

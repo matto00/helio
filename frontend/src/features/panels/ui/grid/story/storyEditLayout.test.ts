@@ -1,5 +1,6 @@
 // POC story panels, layout edit mode: the pure mapping between the one composite item RGL edits and the members' own
 // integer items that are stored.
+import type { Panel } from "../../../types/panel";
 import { makeOutputPanel } from "../../../../../test/panelFixtures";
 import { computeStoryGroups } from "./storyGroups";
 import {
@@ -137,5 +138,26 @@ describe("story edit layout (POC)", () => {
     expect(out.find((i) => i.panelId === "a")?.y).toBe(2);
     expect(out.find((i) => i.panelId === "b")?.y).toBe(2);
     expect(out.some((i) => i.panelId.startsWith("story:"))).toBe(false);
+  });
+
+  it("tidy never forms an automatic story out of a stored group's members (CR 7)", () => {
+    const members = [
+      { id: "m1", title: "Pair", type: "markdown", config: {} },
+      { id: "m2", title: "Pair", type: "markdown", config: {} },
+      {
+        id: "g",
+        title: "Held",
+        type: "group",
+        config: { members: [{ panelId: "m1" }, { panelId: "m2" }], arrangement: "auto" },
+      },
+    ] as unknown as Panel[];
+    const entries = [
+      { panelId: "m1", x: 0, y: 0, w: 6, h: 2 },
+      { panelId: "m2", x: 6, y: 0, w: 6, h: 2 },
+    ];
+    const compact = jest.fn((items: readonly (typeof entries)[number][]) => [...items]);
+    compactWithStories(entries, members, compact);
+    // not merged: compact sees the two entries as they are, no composite block
+    expect(compact).toHaveBeenCalledWith(entries);
   });
 });

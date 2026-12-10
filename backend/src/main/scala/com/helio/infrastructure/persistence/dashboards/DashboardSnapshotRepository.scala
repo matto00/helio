@@ -5,6 +5,7 @@ import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, Dashboard
 import com.helio.domain.model._
 import com.helio.domain.panels._
 import slick.jdbc.PostgresProfile.api._
+import spray.json._
 
 import java.time.Instant
 import java.util.UUID
@@ -55,7 +56,9 @@ trait DashboardSnapshotOps { self: DashboardRepository =>
               dashboardId = newDashId,
               createdAt   = now,
               lastUpdated = now,
-              ownerId     = UUID.fromString(ownerId.value)
+              ownerId     = UUID.fromString(ownerId.value),
+              // HEL-2028: member ids point at the new copies; an id with no live source panel is dropped, never copied.
+              groupConfig = p.groupConfig.map(c => GroupConfigRemap.remap(GroupPanelConfig.decode(c.parseJson), idMap.get).toJson.compactPrint)
             ))
 
           val newPanels = newPanelRows.map(panelRowToDomain).toVector
@@ -182,6 +185,11 @@ trait DashboardSnapshotOps { self: DashboardRepository =>
         case PanelConfigCodec.DividerCreate(c)  => DividerPanel(panelId, dashId, entry.title, meta, appearance, ownerId, c)
         case PanelConfigCodec.OutputCreate(c)     => OutputPanel(panelId, dashId, entry.title, meta, appearance, ownerId, c)
         case PanelConfigCodec.FormCreate(c)       => FormPanel(panelId, dashId, entry.title, meta, appearance, ownerId, c)
+        case PanelConfigCodec.GroupCreate(c)      =>
+          // HEL-2028 D9: shape is refused (400), then members are remapped; an id the payload does not carry is dropped.
+          GroupConfigRemap.validateImportShape(c).left.foreach(err =>
+            throw new IllegalArgumentException(s"snapshot panel '${entry.snapshotId}' invalid group: $err"))
+          GroupPanel(panelId, dashId, entry.title, meta, appearance, ownerId, GroupConfigRemap.remap(c, idMap.get))
       }
     }
 

@@ -1,0 +1,24 @@
+HEL-2028 cycle 2: guard mutations (CR 12 / task 9.3). Each mutation was applied to the production file, the specs run, then
+the file reverted (git diff of PanelGroupDbio.scala is empty after).
+
+== M1: PanelGroupDbio.changeMembers: `validateMembers(...)` replaced by `DBIO.successful(())`
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.panels.PanelGroupPatchRejectionSpec com.helio.api.routes.panels.PanelGroupRouteSpec"
+[info] - should refuse an added panel that is already in another group *** FAILED ***
+[info]   200 OK was not equal to 400 Bad Request (PanelGroupPatchRejectionSpec.scala:28)
+[info] - should refuse a group added as a member *** FAILED ***
+[info]   200 OK was not equal to 400 Bad Request (PanelGroupPatchRejectionSpec.scala:28)
+[info] - should answer one not-found message for an unknown id and for a panel of another dashboard *** FAILED ***
+[info]   200 OK was not equal to 400 Bad Request (PanelGroupPatchRejectionSpec.scala:28)
+[info] - should refuse a deleted member id that is resubmitted unchanged, and accept the list without it *** FAILED ***
+[info]   200 OK was not equal to 400 Bad Request (PanelGroupPatchRejectionSpec.scala:28)
+[info] Tests: succeeded 21, failed 4, canceled 0, ignored 0, pending 0
+RESULT: CAUGHT (4 tests red).
+
+== M2: PanelGroupDbio.createGroup: the `lockRows(dashboardId.value, members.toSet)` step removed
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.panels.PanelGroupRouteSpec com.helio.api.routes.panels.PanelGroupPatchRejectionSpec"
+[info] Tests: succeeded 25, failed 0, canceled 0, ignored 0, pending 0
+RESULT: SURVIVED. The concurrent-claim case in PanelGroupRouteSpec ("results ... Created x1, BadRequest x1") stays green
+because the dashboard-row lock (`lockedLayout`, taken next in the same transaction) already serialises two group creates on
+one dashboard, and `validateMembers` runs after it. What the member-row lock adds is the D2 ordering against a concurrent
+member delete or patch (each locks its own panel row first); that interleaving cannot be driven deterministically through the
+routes, so no test pins it. Not claimed as covered. Reported to the evaluator as an open, unpinned guard.

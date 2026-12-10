@@ -1,0 +1,28 @@
+/* A stored group's bands (HEL-2028, design D6): headline strip, the hero beside or over the body, then the supporting row
+   and the detail, each full width. */
+.story-card__bands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.story-card__band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Supporting members: one even row, each sized by its own kind (wraps when the group is narrow). */
+.story-card__supporting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.story-card__supporting > .story-card__member[data-role] {
+  flex: 1 1 14rem;
+  max-width: none;
+}

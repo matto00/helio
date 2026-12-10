@@ -66,8 +66,25 @@ final case class PanelResponse(
     layoutVersion: Option[Long] = None,
     // HEL-1863: `Some("removed")` ONLY on the panel-list read of an Output panel whose bound Output's creator no longer has
     // edit standing (read time only, never persisted, no domain field; every request reader ignores it). Omitted otherwise.
-    outputAccess: Option[String] = None
+    outputAccess: Option[String] = None,
+    // HEL-2028 (additive): on a SINGLE create/update response only, never on list reads or batch responses. A group write
+    // that does not refuse (more than one hero) answers `warnings`; a group create or members change answers the layout
+    // it stored, because the members left the grid and the client must adopt that, not project its own.
+    warnings: Option[Vector[String]] = None,
+    dashboardLayout: Option[DashboardLayoutEcho] = None
 )
+
+/** The dashboard layout a group write stored: `layout` is `{lg, md, sm, xs}` of `{panelId, x, y, w, h}` items. */
+final case class DashboardLayoutEcho(layout: JsValue, layoutVersion: Long)
+
+object DashboardLayoutEcho {
+  def of(layout: DashboardLayout, version: Long): DashboardLayoutEcho = {
+    def items(v: Vector[DashboardLayoutItem]): JsValue = JsArray(v.map { i =>
+      JsObject("panelId" -> JsString(i.panelId.value), "x" -> JsNumber(i.x), "y" -> JsNumber(i.y), "w" -> JsNumber(i.w), "h" -> JsNumber(i.h))
+    })
+    DashboardLayoutEcho(JsObject("lg" -> items(layout.lg), "md" -> items(layout.md), "sm" -> items(layout.sm), "xs" -> items(layout.xs)), version)
+  }
+}
 final case class PanelsResponse(items: Vector[PanelResponse])
 
 /** Create request — `{ dashboardId, title?, type, config, appearance? }`.
@@ -248,7 +265,8 @@ trait PanelProtocol extends SprayJsonSupport with DefaultJsonProtocol with Resou
   implicit val panelAppearanceResponseFormat: RootJsonFormat[PanelAppearanceResponse] = jsonFormat4(PanelAppearanceResponse.apply)
   implicit val panelLayoutResponseFormat: RootJsonFormat[PanelLayoutResponse]         = jsonFormat4(PanelLayoutResponse.apply)
   implicit val panelLayoutsResponseFormat: RootJsonFormat[PanelLayoutsResponse]       = jsonFormat4(PanelLayoutsResponse.apply)
-  implicit val panelResponseFormat: RootJsonFormat[PanelResponse]                     = jsonFormat13(PanelResponse.apply)
+  implicit val dashboardLayoutEchoFormat: RootJsonFormat[DashboardLayoutEcho]        = jsonFormat2(DashboardLayoutEcho.apply)
+  implicit val panelResponseFormat: RootJsonFormat[PanelResponse]                     = jsonFormat15(PanelResponse.apply)
   implicit val panelsResponseFormat: RootJsonFormat[PanelsResponse]                   = jsonFormat1(PanelsResponse.apply)
 
   /** Create request — typed `config` raw `JsValue` field is resolved by

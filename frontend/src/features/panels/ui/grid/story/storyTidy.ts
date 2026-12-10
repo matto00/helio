@@ -6,13 +6,14 @@
 import type { DashboardLayoutItem } from "../../../../dashboards/types/dashboard";
 import type { Panel } from "../../../types/panel";
 import { computeStoryGroups } from "./storyGroups";
+import { automaticCandidates } from "./storedGroups";
 
 export function compactWithStories(
   entries: readonly DashboardLayoutItem[],
   panels: readonly Panel[],
   compact: (items: readonly DashboardLayoutItem[]) => DashboardLayoutItem[],
 ): DashboardLayoutItem[] {
-  const groups = computeStoryGroups(panels, entries);
+  const groups = computeStoryGroups(automaticCandidates(panels), entries);
   if (groups.length === 0) return compact(entries);
   const memberIds = new Set(groups.flatMap((g) => g.memberIds));
   const blocks = groups.map((g) => ({ panelId: g.key, ...g.box }));

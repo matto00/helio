@@ -1,0 +1,193 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=3 --testPathPatterns=storyPlan.test|storedGroups.test|layoutFlushRegistry.test|panelGroupThunks.test|panelThunks.deleteGroup|iconBlocks.test|storyEditLayout.test
+
+FAIL src/features/panels/state/layoutFlushRegistry.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/panels/state/layoutFlushRegistry.test.ts[0m:[93m1[0m:[93m48[0m - [91merror[0m[90m TS2307: [0mCannot find module './layoutFlushRegistry' or its corresponding type declarations.
+
+    [7m1[0m import { flushLayoutNow, setLayoutFlush } from "./layoutFlushRegistry";
+    [7m [0m [91m                                               ~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/panels/ui/grid/story/storedGroups.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m3[0m:[93m3[0m - [91merror[0m[90m TS2305: [0mModule '"./storedGroups"' has no exported member 'resolveStoredArrangement'.
+
+    [7m3[0m   resolveStoredArrangement,
+    [7m [0m [91m  ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m4[0m:[93m3[0m - [91merror[0m[90m TS2305: [0mModule '"./storedGroups"' has no exported member 'storedGroupStoryRoles'.
+
+    [7m4[0m   storedGroupStoryRoles,
+    [7m [0m [91m  ~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m17[0m:[93m55[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 3.
+
+    [7m17[0m     expect(storedStoryGroups(panels, [item("g", 12)], 12)[0].stored?.lgColumns).toBe(12);
+    [7m  [0m [91m                                                      ~~[0m
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m17[0m:[93m70[0m - [91merror[0m[90m TS2339: [0mProperty 'lgColumns' does not exist on type 'StoredGroupInfo'.
+
+    [7m17[0m     expect(storedStoryGroups(panels, [item("g", 12)], 12)[0].stored?.lgColumns).toBe(12);
+    [7m  [0m [91m                                                                     ~~~~~~~~~[0m
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m18[0m:[93m54[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 3.
+
+    [7m18[0m     expect(storedStoryGroups(panels, [item("g", 5)], 10)[0].stored?.lgColumns).toBe(6);
+    [7m  [0m [91m                                                     ~~[0m
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m18[0m:[93m69[0m - [91merror[0m[90m TS2339: [0mProperty 'lgColumns' does not exist on type 'StoredGroupInfo'.
+
+    [7m18[0m     expect(storedStoryGroups(panels, [item("g", 5)], 10)[0].stored?.lgColumns).toBe(6);
+    [7m  [0m [91m                                                                    ~~~~~~~~~[0m
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m19[0m:[93m54[0m - [91merror[0m[90m TS2554: [0mExpected 2 arguments, but got 3.
+
+    [7m19[0m     expect(storedStoryGroups(panels, [item("g", 3)], 6)[0].stored?.lgColumns).toBe(6);
+    [7m  [0m [91m                                                     ~[0m
+    [96msrc/features/panels/ui/grid/story/storedGroups.test.ts[0m:[93m19[0m:[93m68[0m - [91merror[0m[90m TS2339: [0mProperty 'lgColumns' does not exist on type 'StoredGroupInfo'.
+
+    [7m19[0m     expect(storedStoryGroups(panels, [item("g", 3)], 6)[0].stored?.lgColumns).toBe(6);
+    [7m  [0m [91m                                                                   ~~~~~~~~~[0m
+
+FAIL src/features/panels/ui/grid/story/storyPlan.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/panels/ui/grid/story/storyPlan.test.ts[0m:[93m4[0m:[93m3[0m - [91merror[0m[90m TS2724: [0m'"./storyPlan"' has no exported member named 'autoStoryArrangement'. Did you mean 'StoryArrangement'?
+
+    [7m4[0m   autoStoryArrangement,
+    [7m [0m [91m  ~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/panels/ui/grid/story/storyEditLayout.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/panels/ui/grid/story/storyEditLayout.test.ts[0m:[93m153[0m:[93m37[0m - [91merror[0m[90m TS1354: [0m'readonly' type modifier is only permitted on array and tuple literal types.
+
+    [7m153[0m     const compact = jest.fn((items: readonly typeof entries) => [...items]);
+    [7m   [0m [91m                                    ~~~~~~~~[0m
+    [96msrc/features/panels/ui/grid/story/storyEditLayout.test.ts[0m:[93m154[0m:[93m42[0m - [91merror[0m[90m TS2345: [0mArgument of type 'Mock<{ panelId: string; x: number; y: number; w: number; h: number; }[], [items: { panelId: string; x: number; y: number; w: number; h: number; }[]], any>' is not assignable to parameter of type '(items: readonly DashboardLayoutItem[]) => DashboardLayoutItem[]'.
+      Types of parameters 'items' and 'items' are incompatible.
+        The type 'readonly DashboardLayoutItem[]' is 'readonly' and cannot be assigned to the mutable type '{ panelId: string; x: number; y: number; w: number; h: number; }[]'.
+
+    [7m154[0m     compactWithStories(entries, members, compact);
+    [7m   [0m [91m                                         ~~~~~~~[0m
+
+FAIL src/features/panels/state/panelThunks.deleteGroup.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/panels/state/panelThunks.deleteGroup.test.ts[0m:[93m7[0m:[93m32[0m - [91merror[0m[90m TS2307: [0mCannot find module './layoutFlushRegistry' or its corresponding type declarations.
+
+    [7m7[0m import { setLayoutFlush } from "./layoutFlushRegistry";
+    [7m [0m [91m                               ~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/panels/state/panelGroupThunks.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/panels/state/panelGroupThunks.test.ts[0m:[93m6[0m:[93m32[0m - [91merror[0m[90m TS2307: [0mCannot find module './layoutFlushRegistry' or its corresponding type declarations.
+
+    [7m6[0m import { setLayoutFlush } from "./layoutFlushRegistry";
+    [7m [0m [91m                               ~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/panels/state/panelGroupThunks.test.ts[0m:[93m61[0m:[93m24[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' is not assignable to parameter of type 'UpdateGroupArgs'.
+      Property 'flushLayout' is missing in type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' but required in type 'UpdateGroupArgs'.
+
+    [7m 61[0m       updatePanelGroup({
+    [7m   [0m [91m                       ~[0m
+    [7m 62[0m         dashboardId: "d1",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 64[0m         config: { members: [{ panelId: "a" }, { panelId: "b" }] },
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 65[0m       }) as never,
+    [7m   [0m [91m~~~~~~~[0m
+
+      [96msrc/features/panels/state/panelGroupThunks.ts[0m:[93m17[0m:[93m3[0m
+        [7m17[0m   flushLayout: () => Promise<void>;
+        [7m  [0m [96m  ~~~~~~~~~~~[0m
+        'flushLayout' is declared here.
+    [96msrc/features/panels/state/panelGroupThunks.test.ts[0m:[93m80[0m:[93m24[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ dashboardId: string; panelId: string; config: { arrangement: "stack"; }; }' is not assignable to parameter of type 'UpdateGroupArgs'.
+      Property 'flushLayout' is missing in type '{ dashboardId: string; panelId: string; config: { arrangement: "stack"; }; }' but required in type 'UpdateGroupArgs'.
+
+    [7m 80[0m       updatePanelGroup({
+    [7m   [0m [91m                       ~[0m
+    [7m 81[0m         dashboardId: "d1",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m 83[0m         config: { arrangement: "stack" },
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m 84[0m       }) as never,
+    [7m   [0m [91m~~~~~~~[0m
+
+      [96msrc/features/panels/state/panelGroupThunks.ts[0m:[93m17[0m:[93m3[0m
+        [7m17[0m   flushLayout: () => Promise<void>;
+        [7m  [0m [96m  ~~~~~~~~~~~[0m
+        'flushLayout' is declared here.
+    [96msrc/features/panels/state/panelGroupThunks.test.ts[0m:[93m98[0m:[93m24[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' is not assignable to parameter of type 'UpdateGroupArgs'.
+      Property 'flushLayout' is missing in type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' but required in type 'UpdateGroupArgs'.
+
+    [7m 98[0m       updatePanelGroup({
+    [7m   [0m [91m                       ~[0m
+    [7m 99[0m         dashboardId: "d1",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m101[0m         config: { members: [{ panelId: "a" }, { panelId: "b" }] },
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m102[0m       }) as never,
+    [7m   [0m [91m~~~~~~~[0m
+
+      [96msrc/features/panels/state/panelGroupThunks.ts[0m:[93m17[0m:[93m3[0m
+        [7m17[0m   flushLayout: () => Promise<void>;
+        [7m  [0m [96m  ~~~~~~~~~~~[0m
+        'flushLayout' is declared here.
+    [96msrc/features/panels/state/panelGroupThunks.test.ts[0m:[93m113[0m:[93m24[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' is not assignable to parameter of type 'UpdateGroupArgs'.
+      Property 'flushLayout' is missing in type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' but required in type 'UpdateGroupArgs'.
+
+    [7m113[0m       updatePanelGroup({
+    [7m   [0m [91m                       ~[0m
+    [7m114[0m         dashboardId: "d1",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m116[0m         config: { members: [{ panelId: "x" }, { panelId: "y" }] },
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m117[0m       }) as never,
+    [7m   [0m [91m~~~~~~~[0m
+
+      [96msrc/features/panels/state/panelGroupThunks.ts[0m:[93m17[0m:[93m3[0m
+        [7m17[0m   flushLayout: () => Promise<void>;
+        [7m  [0m [96m  ~~~~~~~~~~~[0m
+        'flushLayout' is declared here.
+    [96msrc/features/panels/state/panelGroupThunks.test.ts[0m:[93m126[0m:[93m24[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' is not assignable to parameter of type 'UpdateGroupArgs'.
+      Property 'flushLayout' is missing in type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' but required in type 'UpdateGroupArgs'.
+
+    [7m126[0m       updatePanelGroup({
+    [7m   [0m [91m                       ~[0m
+    [7m127[0m         dashboardId: "d1",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m129[0m         config: { members: [{ panelId: "a" }, { panelId: "b" }] },
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m130[0m       }) as never,
+    [7m   [0m [91m~~~~~~~[0m
+
+      [96msrc/features/panels/state/panelGroupThunks.ts[0m:[93m17[0m:[93m3[0m
+        [7m17[0m   flushLayout: () => Promise<void>;
+        [7m  [0m [96m  ~~~~~~~~~~~[0m
+        'flushLayout' is declared here.
+    [96msrc/features/panels/state/panelGroupThunks.test.ts[0m:[93m143[0m:[93m24[0m - [91merror[0m[90m TS2345: [0mArgument of type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' is not assignable to parameter of type 'UpdateGroupArgs'.
+      Property 'flushLayout' is missing in type '{ dashboardId: string; panelId: string; config: { members: { panelId: string; }[]; }; }' but required in type 'UpdateGroupArgs'.
+
+    [7m143[0m       updatePanelGroup({
+    [7m   [0m [91m                       ~[0m
+    [7m144[0m         dashboardId: "d1",
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m...[0m 
+    [7m146[0m         config: { members: [{ panelId: "a" }, { panelId: "b" }] },
+    [7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [7m147[0m       }) as never,
+    [7m   [0m [91m~~~~~~~[0m
+
+      [96msrc/features/panels/state/panelGroupThunks.ts[0m:[93m17[0m:[93m3[0m
+        [7m17[0m   flushLayout: () => Promise<void>;
+        [7m  [0m [96m  ~~~~~~~~~~~[0m
+        'flushLayout' is declared here.
+
+Test Suites: 6 failed, 1 passed, 7 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        4.223 s
+Ran all test suites matching storyPlan.test|storedGroups.test|layoutFlushRegistry.test|panelGroupThunks.test|panelThunks.deleteGroup|iconBlocks.test|storyEditLayout.test.

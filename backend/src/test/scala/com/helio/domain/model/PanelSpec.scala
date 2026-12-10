@@ -56,14 +56,15 @@ class PanelSpec extends AnyWordSpec with Matchers {
     FormPanel(id, dashboardId, "t", meta, appearance, owner, cfg)
 
   "Panel.Registry" should {
-    "have exactly the 6 panel kinds as its key set" in {
+    "have exactly the 7 panel kinds as its key set" in {
       Panel.Registry.keySet shouldBe Set(
         TextPanel.Kind,
         MarkdownPanel.Kind,
         ImagePanel.Kind,
         DividerPanel.Kind,
         OutputPanel.Kind,
-        FormPanel.Kind
+        FormPanel.Kind,
+        GroupPanel.Kind
       )
     }
 

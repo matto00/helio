@@ -22,6 +22,8 @@ interface StoryFullscreenProps {
   byId: Map<string, Panel>;
   roles: Map<string, StoryRole>;
   arrangement: StoryArrangement;
+  /** A stored group: the same bands as its card (headline above, supporting row and detail below). */
+  rolePlacement?: boolean;
   /** Called with each member's slot element when it mounts, and with null when it unmounts. */
   onSlot: (panelId: string, element: HTMLElement | null) => void;
 }
@@ -36,6 +38,7 @@ export function StoryFullscreen({
   byId,
   roles,
   arrangement,
+  rolePlacement = false,
   onSlot,
 }: StoryFullscreenProps) {
   // One stable ref callback per member, so a re-render never detaches and re-attaches a slot.
@@ -72,6 +75,7 @@ export function StoryFullscreen({
             data-has-media={media.length > 0 ? "" : undefined}
           >
             <StoryLayout
+              rolePlacement={rolePlacement}
               sections={sections}
               media={media}
               byId={byId}

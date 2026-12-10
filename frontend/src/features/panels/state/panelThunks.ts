@@ -30,7 +30,9 @@ import type { Panel, PanelAppearance, PanelConfig, PanelKind } from "../types/pa
 // `markDashboardPanelsStale` and the `fetchPanels` thunk itself — both are
 // re-exported by the slice once it is constructed.
 import { markDashboardPanelsStale } from "./panelActions";
+import { LAYOUT_FLUSH_FAILED_MESSAGE, flushLayoutNow } from "./layoutFlushRegistry";
 import { adoptPlacedLayouts } from "./panelPlacement";
+import { fetchDashboards } from "../../dashboards/state/dashboardsThunks";
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 
 // The content-update and paged-rows thunk groups live in sibling modules (file-length split); every thunk
@@ -153,18 +155,28 @@ export const swapPanelOutput = createAsyncThunk<
 export const deletePanel = createAsyncThunk<
   string,
   { panelId: string; dashboardId: string },
-  { rejectValue: string }
->("panels/deletePanel", async ({ panelId, dashboardId }, { dispatch, rejectWithValue }) => {
-  try {
-    const startEpoch = getSessionEpoch();
-    await deletePanelRequest(panelId);
-    if (startEpoch !== getSessionEpoch()) return panelId;
-    dispatch(markDashboardPanelsStale(dashboardId));
-    return panelId;
-  } catch {
-    return rejectWithValue("Failed to delete panel.");
-  }
-});
+  { state: RootState; rejectValue: string }
+>(
+  "panels/deletePanel",
+  async ({ panelId, dashboardId }, { dispatch, getState, rejectWithValue }) => {
+    try {
+      const startEpoch = getSessionEpoch();
+      const wasGroup = getState().panels.items.some((p) => p.id === panelId && p.type === "group");
+      // HEL-2028: a group delete re-reads the layout from the server, so write a staged drag first and stop if it fails.
+      if (wasGroup && (await flushLayoutNow()) === "failed") {
+        return rejectWithValue(LAYOUT_FLUSH_FAILED_MESSAGE);
+      }
+      await deletePanelRequest(panelId);
+      if (startEpoch !== getSessionEpoch()) return panelId;
+      // HEL-2028: deleting a group returns its members to the grid server-side; re-read the layout and its version.
+      if (wasGroup) await dispatch(fetchDashboards());
+      dispatch(markDashboardPanelsStale(dashboardId));
+      return panelId;
+    } catch {
+      return rejectWithValue("Failed to delete panel.");
+    }
+  },
+);
 
 export const duplicatePanel = createAsyncThunk<
   Panel,

@@ -42,6 +42,8 @@ interface PublicPanelGridProps {
   layout: DashboardLayout;
   /** The viewer container's measured width. */
   width: number;
+  /** Members of a stored group: drawn as ordinary panels, never merged into an automatic story (HEL-2028). */
+  groupedIds?: ReadonlySet<string>;
 }
 
 export function PublicPanelGrid({
@@ -50,6 +52,7 @@ export function PublicPanelGrid({
   panels,
   layout,
   width,
+  groupedIds,
 }: PublicPanelGridProps) {
   const resolvedLayout = useMemo(() => resolveDashboardLayout(panels, layout), [layout, panels]);
   const layouts = useMemo(() => {
@@ -73,7 +76,7 @@ export function PublicPanelGrid({
   // under it re-flowed (`useStoryLayout`, the same derived, render-only layout as the signed-in grid's view mode). This
   // grid is never editable and has no `onLayoutChange`, so nothing here can be saved. A removed Output panel never joins.
   const livePanels = useMemo(() => panels.filter((panel) => !isOutputRemoved(panel)), [panels]);
-  const story = useStoryLayout(livePanels, resolvedLayout, layouts, width, false);
+  const story = useStoryLayout(livePanels, resolvedLayout, layouts, width, false, groupedIds);
 
   return (
     <Responsive

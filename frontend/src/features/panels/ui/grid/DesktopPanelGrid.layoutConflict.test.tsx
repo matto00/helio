@@ -4,8 +4,18 @@
 import { act } from "@testing-library/react";
 import { Responsive } from "react-grid-layout";
 
-import { fetchPanels as fetchPanelsRequest } from "../../services/panelService";
-import { updateDashboardLayout as updateDashboardLayoutRequest } from "../../../dashboards/services/dashboardService";
+import {
+  deletePanel as deletePanelRequest,
+  fetchPanels as fetchPanelsRequest,
+  updatePanelGroup as updatePanelGroupRequest,
+} from "../../services/panelService";
+import { flushLayoutNow } from "../../state/layoutFlushRegistry";
+import { deletePanel } from "../../state/panelThunks";
+import { updatePanelGroup } from "../../state/panelGroupThunks";
+import {
+  fetchDashboards as fetchDashboardsRequest,
+  updateDashboardLayout as updateDashboardLayoutRequest,
+} from "../../../dashboards/services/dashboardService";
 import type { DashboardLayout } from "../../../dashboards/types/dashboard";
 import { useAppSelector } from "../../../../hooks/reduxHooks";
 import { makeOutputPanel } from "../../../../test/panelFixtures";
@@ -53,6 +63,8 @@ jest.mock("../../hooks/usePanelPolling", () => ({ usePanelPolling: jest.fn() }))
 jest.mock("../../services/panelService", () => ({
   fetchPanels: jest.fn(),
   createPanel: jest.fn(),
+  deletePanel: jest.fn(),
+  updatePanelGroup: jest.fn(),
   updatePanelsBatch: jest.fn().mockResolvedValue({ panels: [] }),
 }));
 jest.mock("../../../dashboards/services/dashboardService", () => ({
@@ -220,5 +232,117 @@ describe("DesktopPanelGrid — layout save 409 (HEL-1457)", () => {
       expect(last.layout.lg?.map((i) => i.panelId).sort()).toEqual(["panel-1", "panel-2"]);
       expect(server.layout.lg.find((i) => i.panelId === "panel-2")).toEqual(blocker);
     });
+  });
+
+  // HEL-2028 (evaluation-2): a membership write adopts the server's layout, which would overwrite a local edit
+  // still pending when the awaited save settled. The flush must report "failed" then, and the write must not run.
+  describe("a layout edit made during the 409 round trip is still pending when the flush settles", () => {
+    const groupPanel = { ...panel, id: "group-1", type: "group" } as unknown as typeof panel;
+
+    async function pendingAfterRebase() {
+      const ctx = setup();
+      ctx.gate.hold = true;
+      ctx.drag(4);
+      await ctx.flush(); // request 0 conflicts; the rebased retry is in flight
+      const settled = { result: undefined as unknown };
+      const written = (run: () => Promise<unknown>) => {
+        const p = run().then(
+          (r) => (settled.result = r),
+          (e) => (settled.result = e),
+        );
+        return p;
+      };
+      return { ...ctx, settled, written };
+    }
+
+    it("flushLayoutNow resolves failed", async () => {
+      const { drag, gate, settled, written } = await pendingAfterRebase();
+      const pending = written(() => flushLayoutNow());
+      drag(8); // newer local edit while the retry is in flight
+      gate.hold = false;
+      await act(async () => gate.release?.());
+      await pending;
+      expect(settled.result).toBe("failed");
+    });
+
+    it("updatePanelGroup rejects without writing the membership or adopting the server layout", async () => {
+      const { drag, gate, dashboard, store } = await pendingAfterRebase();
+      const done = store.dispatch(
+        updatePanelGroup({
+          dashboardId: "d1",
+          panelId: "group-1",
+          config: { members: [] },
+        }) as never,
+      ) as unknown as Promise<{ type: string }>;
+      drag(8);
+      gate.hold = false;
+      await act(async () => gate.release?.());
+      const action = await done;
+      expect(action.type).toBe("panels/updatePanelGroup/rejected");
+      expect(jest.mocked(updatePanelGroupRequest)).not.toHaveBeenCalled();
+      expect(dashboard().layout.lg[0].x).toBe(8);
+      expect(dashboard().layoutVersion).toBe(1);
+    });
+
+    it("deletePanel of a group rejects without deleting it", async () => {
+      const { drag, gate, dashboard, store } = await pendingAfterRebase();
+      act(() => {
+        store.dispatch({ type: "panels/fetchPanels/fulfilled", payload: [panel, groupPanel] });
+      });
+      const done = store.dispatch(
+        deletePanel({ panelId: "group-1", dashboardId: "d1" }) as never,
+      ) as unknown as Promise<{ type: string }>;
+      drag(8);
+      gate.hold = false;
+      await act(async () => gate.release?.());
+      const action = await done;
+      expect(action.type).toBe("panels/deletePanel/rejected");
+      expect(jest.mocked(deletePanelRequest)).not.toHaveBeenCalled();
+      expect(dashboard().layout.lg[0].x).toBe(8);
+    });
+  });
+
+  // HEL-2028 (evaluation-3): once a rejected save has settled and the store is re-synced, nothing is left to save, so a
+  // group write must go through. A stale "failed" from the settled save must not refuse it.
+  describe("after a rejected save has settled with nothing left to save", () => {
+    async function afterRejectedSave(blockerCase: boolean) {
+      const ctx = setup(blockerCase ? { panelId: "panel-2", x: 2, y: 0, w: 4, h: 5 } : theirs);
+      if (!blockerCase) {
+        patchMock.mockReset();
+        patchMock.mockRejectedValue(new Error("network down"));
+        // The rejected save re-syncs the store from the server, which still holds the saved layout.
+        jest
+          .mocked(fetchDashboardsRequest)
+          .mockResolvedValue([
+            { id: "d1", name: "D", layout: everyBreakpoint(own(0)), layoutVersion: 1 },
+          ] as never);
+      }
+      ctx.drag(4);
+      await ctx.flush();
+      return ctx;
+    }
+
+    it.each([
+      ["a non-409 rejection", false],
+      ["an invalid rebase (the 409 cannot be retried)", true],
+    ])(
+      "%s: flushLayoutNow resolves ok and updatePanelGroup sends its PATCH",
+      async (_name, blockerCase) => {
+        const { store } = await afterRejectedSave(blockerCase);
+        expect(store.getState().dashboards.hasPendingLayout).toBe(false);
+        jest.mocked(updatePanelGroupRequest).mockReset();
+        jest.mocked(updatePanelGroupRequest).mockResolvedValue({ id: "group-1" } as never);
+        await expect(flushLayoutNow()).resolves.toBe("ok");
+        const action = await (store.dispatch(
+          updatePanelGroup({
+            dashboardId: "d1",
+            panelId: "group-1",
+            config: { members: [] },
+          }) as never,
+        ) as unknown as Promise<{ type: string }>);
+        expect(action.type).toBe("panels/updatePanelGroup/fulfilled");
+        expect(jest.mocked(updatePanelGroupRequest)).toHaveBeenCalledTimes(1);
+      },
+    );
   });
 });

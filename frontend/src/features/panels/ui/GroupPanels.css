@@ -1,0 +1,59 @@
+/* HEL-2028: the group editor (panel detail modal) and the "Create a group" step share one list recipe: no browser
+   bullets, token spacing, one hairline per row. */
+.group-editor__members,
+.group-step__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group-editor__member {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(8rem, 12rem) auto auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+}
+
+.group-editor__member-title,
+.group-step__title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--app-text);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-step__kind {
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+}
+
+.group-step__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  cursor: pointer;
+}
+
+.group-step__create {
+  align-self: flex-end;
+}
+
+.group-renderer {
+  margin: 0;
+  /* The detail modal's view-body adds no padding of its own; match the form sections' inset. */
+  padding: var(--space-3) var(--space-5);
+  list-style: none;
+}

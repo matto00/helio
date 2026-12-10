@@ -86,6 +86,11 @@ export const MODULE_STATE_NOT_USER_DATA_APP: readonly { id: string; reason: stri
     reason: "Constant lookup table, never mutated after load; holds no user data.",
   },
   {
+    id: "features/panels/state/layoutFlushRegistry.ts#current",
+    reason:
+      "Function pointer of the mounted desktop grid's layout flush, cleared when that grid unmounts; holds no user data.",
+  },
+  {
     id: "features/panels/state/outputFreshness.ts#resetHooks",
     reason: "Function pointers of the freshness subscribers; holds no user data.",
   },

@@ -81,6 +81,7 @@ import type { RootState } from "../../../store/store";
 import type { DashboardLayout } from "../../dashboards/types/dashboard";
 import type { Panel } from "../types/panel";
 import type { LayoutFlush } from "./usePanelUpdatesFlush";
+import type { LayoutFlushResult } from "../state/layoutFlushRegistry";
 import { selectAppliedLayout, selectLayoutRevision } from "../../layout/state/layoutHistorySlice";
 import { detectPlacementExtension, extendBaseline } from "./layoutPlacement";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
@@ -139,6 +140,8 @@ export function useLayoutSave({
   // an every-render effect declared before it would already hold the current version when it reads it.
   const prevStoreVersionRef = useRef(layoutVersion);
   const inFlightLayoutRef = useRef<DashboardLayout | null>(null);
+  // HEL-2028: the promise of the save in flight, so a flush that finds the same layout already sending can await it.
+  const inFlightPromiseRef = useRef<Promise<LayoutFlushResult>>(Promise.resolve("ok"));
   // Tracks whether we've already dispatched setLayoutPending(true) for the
   // current pending cycle, so a drag (which fires onLayoutChange every tick)
   // dispatches once on the false→true transition instead of every frame.
@@ -239,16 +242,20 @@ export function useLayoutSave({
     }
   }, [layout, dispatch, refetchPanelsIfLayoutNamesUnknown]);
 
-  const persistLayout = useCallback(() => {
+  const persistLayout = useCallback((): Promise<LayoutFlushResult> => {
     const nextLayout = latestLayoutRef.current;
     if (areDashboardLayoutsEqual(nextLayout, persistedLayoutRef.current)) {
-      return;
+      // HEL-2028: only a save still in flight is awaited. A settled one (its result may be a stale "failed", after
+      // which the store was re-synced) leaves nothing to save, so the answer is "ok".
+      return inFlightLayoutRef.current !== null
+        ? inFlightPromiseRef.current
+        : Promise.resolve("ok" as LayoutFlushResult);
     }
     if (
       inFlightLayoutRef.current !== null &&
       areDashboardLayoutsEqual(nextLayout, inFlightLayoutRef.current)
     ) {
-      return;
+      return inFlightPromiseRef.current;
     }
 
     // HEL-1071: PATCH only the breakpoints that changed, each valid (a changed-and-invalid one is
@@ -262,7 +269,7 @@ export function useLayoutSave({
     );
 
     inFlightLayoutRef.current = nextLayout;
-    void dispatch(
+    const sent = dispatch(
       updateDashboardLayout({
         dashboardId,
         layout: patch,
@@ -273,7 +280,7 @@ export function useLayoutSave({
     )
       .then((action) => {
         // A rejected save leaves the baseline alone; the store was re-synced by the thunk itself.
-        if (!updateDashboardLayout.fulfilled.match(action)) return;
+        if (!updateDashboardLayout.fulfilled.match(action)) return "failed" as LayoutFlushResult;
         const dashboard = action.payload;
         // Adopted = the reducer put the response's layout in the store, i.e. the store still equalled what was
         // sent. Decided from the store, not `latestLayoutRef`, which the layout effect may already have replaced
@@ -286,7 +293,8 @@ export function useLayoutSave({
           // Edited during the 409 round trip (header, HEL-1457): keep the old baseline AND version.
           layoutPendingDispatchedRef.current = true;
           dispatch(setLayoutPending(true));
-          return;
+          // HEL-2028: the edit is still unsaved, so a caller that adopts the server's layout next would drop it.
+          return "failed" as LayoutFlushResult;
         }
         persistedLayoutRef.current = dashboard.layout;
         persistedVersionRef.current = dashboard.layoutVersion;
@@ -298,6 +306,8 @@ export function useLayoutSave({
         const pending = !areDashboardLayoutsEqual(latestLayoutRef.current, dashboard.layout);
         layoutPendingDispatchedRef.current = pending;
         dispatch(setLayoutPending(pending));
+        // HEL-2028: "ok" means nothing is left unsaved; a pending edit made while the PATCH was in flight is not.
+        return (pending ? "failed" : "ok") as LayoutFlushResult;
       })
       .finally(() => {
         if (
@@ -307,6 +317,8 @@ export function useLayoutSave({
           inFlightLayoutRef.current = null;
         }
       });
+    inFlightPromiseRef.current = sent;
+    return sent;
   }, [dashboardId, dispatch, store, refetchPanelsIfLayoutNamesUnknown]);
 
   // Register persistLayout into the parent's flush slot while mounted; clear it
@@ -329,7 +341,12 @@ export function useLayoutSave({
   useEffect(() => {
     persistLayoutRef.current = persistLayout;
   });
-  useEffect(() => () => persistLayoutRef.current(), []);
+  useEffect(
+    () => () => {
+      void persistLayoutRef.current();
+    },
+    [],
+  );
 
   const markLayoutChanged = useCallback(
     (next: DashboardLayout) => {

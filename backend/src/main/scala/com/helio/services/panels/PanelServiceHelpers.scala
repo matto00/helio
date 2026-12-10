@@ -111,6 +111,16 @@ object PanelServiceHelpers {
       PanelConfigCodec.decodeCreateConfig(PanelType.asString(pt), request.config)
     }
 
+  /** HEL-2028: a group's membership moves panels in and out of the grid layout under the dashboard lock, which only the
+   *  single PATCH does; a batch item that names `members` for a group is refused (an arrangement-only item is allowed). */
+  private[services] def validateBatchGroupMembers(
+      pairs: Vector[(PanelBatchItem, Panel)]
+  ): Either[String, Unit] =
+    pairs.collectFirst {
+      case (item, _: GroupPanel) if item.config.exists { case JsObject(fs) => fs.contains("members"); case _ => false } =>
+        GroupPanel.BatchMembersMessage
+    }.toLeft(())
+
   /** Cross-type batch lock: every entry's request `type` (when present) must
    *  match the stored panel's `kind`. */
   private[services] def validateBatchTypeMatch(
@@ -142,6 +152,7 @@ object PanelServiceHelpers {
     case PanelConfigCodec.DividerCreate(c)  => DividerPanel(id, dashboardId, title, meta, appearance, ownerId, c)
     case PanelConfigCodec.OutputCreate(c)     => OutputPanel(id, dashboardId, title, meta, appearance, ownerId, c)
     case PanelConfigCodec.FormCreate(c)       => FormPanel(id, dashboardId, title, meta, appearance, ownerId, c)
+    case PanelConfigCodec.GroupCreate(c)      => GroupPanel(id, dashboardId, title, meta, appearance, ownerId, c)
   }
 
   private[services] def validateCreatePanelRequest(request: CreatePanelRequest): Either[String, DashboardId] =

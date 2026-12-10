@@ -8,7 +8,10 @@
 
 import type { Dispatch } from "@reduxjs/toolkit";
 
-import { setDashboardLayoutLocally } from "../../dashboards/state/dashboardsSlice";
+import {
+  dashboardLayoutAdopted,
+  setDashboardLayoutLocally,
+} from "../../dashboards/state/dashboardsSlice";
 import type { RootState } from "../../../store/store";
 import type { Panel } from "../types/panel";
 
@@ -18,6 +21,11 @@ export function adoptPlacedLayouts(
   dashboardId: string,
   created: Panel,
 ): void {
+  // HEL-2028: a group's create moved its members off the grid, so the server's whole layout replaces ours.
+  if (created.dashboardLayout) {
+    dispatch(dashboardLayoutAdopted({ dashboardId, ...created.dashboardLayout }));
+    return;
+  }
   const placed = created.layouts;
   if (!placed) return;
   const dashboard = getState().dashboards.items.find((d) => d.id === dashboardId);

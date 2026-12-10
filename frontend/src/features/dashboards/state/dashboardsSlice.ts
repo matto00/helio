@@ -226,6 +226,25 @@ const dashboardsSlice = createSlice({
         dashboard.layout = layout;
       }
     },
+    /** HEL-2028: adopts the layout AND version a group write stored (the `dashboardLayout` echo of a group create or
+     *  members PATCH). Unlike a placement extension this layout may shrink or keep its length (members leave or
+     *  return to the grid), so the version is taken as is. The caller flushed any staged layout first, so the store
+     *  and the server agreed on the version just before the write that produced this echo. */
+    dashboardLayoutAdopted(
+      state,
+      action: PayloadAction<{
+        dashboardId: string;
+        layout: DashboardLayout;
+        layoutVersion: number;
+      }>,
+    ) {
+      const { dashboardId, layout, layoutVersion } = action.payload;
+      const dashboard = state.items.find((d) => d.id === dashboardId);
+      if (dashboard) {
+        dashboard.layout = layout;
+        dashboard.layoutVersion = layoutVersion;
+      }
+    },
     /** HEL-1646: record whether the dashboard's settled panels include a pipeline-fed one. Dispatched by `PanelList`
      *  only once the panels are known for that dashboard, so the flag the skeleton reads stays current after
      *  in-session panel adds and deletes. */
@@ -370,6 +389,7 @@ const dashboardsSlice = createSlice({
 export const {
   setSelectedDashboardId,
   setDashboardLayoutLocally,
+  dashboardLayoutAdopted,
   setLayoutPending,
   dashboardUpserted,
   dashboardPipelineFedObserved,

@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+
+import { gridPanels, groupMemberIds } from "../../state/gridPanels";
 
 import type { DashboardLayout } from "../../../dashboards/types/dashboard";
 import type { Panel } from "../../types/panel";
@@ -68,7 +70,11 @@ export const PanelGrid = React.forwardRef<PanelGridHandle, PanelGridProps>(funct
   ref,
 ) {
   const { registerLayoutFlush } = usePanelUpdatesFlush({ dashboardId, forwardedRef: ref });
-  useStoredLayoutRepair({ dashboardId, layout, panels });
+  // HEL-2028 D4/D9: repair sees only grid panels; the phone stack draws a group's members as ordinary panels.
+  const gridList = useMemo(() => gridPanels(panels), [panels]);
+  const groupedIds = useMemo(() => groupMemberIds(panels), [panels]);
+  const phonePanels = useMemo(() => panels.filter((p) => p.type !== "group"), [panels]);
+  useStoredLayoutRepair({ dashboardId, layout, panels: gridList });
 
   const isPhone = width < panelGridConfig.breakpoints.sm;
 
@@ -90,7 +96,8 @@ export const PanelGrid = React.forwardRef<PanelGridHandle, PanelGridProps>(funct
     <div className="panel-grid-shell">
       {isPhone ? (
         <MobilePanelStack
-          panels={panels}
+          panels={phonePanels}
+          groupedIds={groupedIds}
           layout={layout}
           containerWidth={width}
           playEntrance={playEntrance}

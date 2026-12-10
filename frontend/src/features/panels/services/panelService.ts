@@ -6,6 +6,7 @@ import type {
   FormPanelConfig,
   FormSubmitRequest,
   FormSubmitResponse,
+  GroupPanelConfig,
   ImageFit,
   OutputControlSpec,
   Panel,
@@ -142,6 +143,16 @@ export async function uploadPanelImage(file: File): Promise<UploadPanelImageResp
  *  (MISTAKES.md "PATCH is a replace"), so a partial config here would drop
  *  the fields the caller didn't happen to touch. */
 export async function updatePanelForm(panelId: string, config: FormPanelConfig): Promise<Panel> {
+  const response = await httpClient.patch<Panel>(`/api/panels/${panelId}`, { config });
+  return response.data;
+}
+
+/** HEL-2028 — PATCH a `group` panel's config. A members change answers with the dashboard's whole stored layout
+ *  (`dashboardLayout`) because members left or returned to the grid; an arrangement-only patch sends no `members`. */
+export async function updatePanelGroup(
+  panelId: string,
+  config: { members?: GroupPanelConfig["members"]; arrangement?: GroupPanelConfig["arrangement"] },
+): Promise<Panel> {
   const response = await httpClient.patch<Panel>(`/api/panels/${panelId}`, { config });
   return response.data;
 }

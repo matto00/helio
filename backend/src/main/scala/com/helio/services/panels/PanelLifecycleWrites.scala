@@ -5,7 +5,7 @@ import com.helio.api.protocols.panels.CreatePanelRequest
 import com.helio.domain.model._
 import com.helio.domain.panels._
 import com.helio.infrastructure.persistence.dashboards.DashboardWriteAccessRevoked
-import com.helio.infrastructure.persistence.panels.PanelRepository
+import com.helio.infrastructure.persistence.panels.{GroupMembershipRejected, PanelRepository}
 import com.helio.services.dashboards.DashboardWriteRefusal
 import spray.json._
 
@@ -41,6 +41,8 @@ private[panels] final class PanelLifecycleWrites(
           case Some(placed) =>
             audit("panel.create", Some(panel.id.value), user)
             Right((panel, placed))
+        }.recover {
+          case GroupMembershipRejected(message) => Left(ServiceError.BadRequest(message))
         }
     }
 

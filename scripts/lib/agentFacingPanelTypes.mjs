@@ -16,6 +16,10 @@ export const AGENT_SURFACE_EXCLUSIONS = {
   divider:
     "purely presentational layout chrome: no content, binding or data an agent can author; " +
     "excluded from the proposal surfaces only (the MCP create_content_panel tool still creates dividers)",
+  group:
+    "HEL-2028 slice 1: a group's member panels are created before it and it takes server-validated panel ids, which a " +
+    "proposal (panels created together in one apply) cannot name yet; agent-built groups, the proposal wire and " +
+    "helio-mcp create_panel_group are slice 2",
 };
 
 /** Canonical kinds minus the explicit exclusion table, preserving canonical order. */

@@ -3,6 +3,7 @@ import type { ThunkAction, UnknownAction } from "@reduxjs/toolkit";
 import type { RootState } from "../../../store/store";
 import type { DashboardLayout } from "../../dashboards/types/dashboard";
 import { setDashboardLayoutLocally } from "../../dashboards/state/dashboardsSlice";
+import { gridPanels } from "../../panels/state/gridPanels";
 import { tidyLayout } from "../../dashboards/state/tidyLayout";
 import {
   recordLayoutTidy,
@@ -59,7 +60,7 @@ function pendingTidy(
 ): { before: DashboardLayout; after: DashboardLayout } | undefined {
   const before = state.dashboards.items.find((d) => d.id === dashboardId)?.layout;
   if (!before || state.panels.loadedDashboardId !== dashboardId) return undefined;
-  const after = tidyLayout(before, state.panels.items);
+  const after = tidyLayout(before, gridPanels(state.panels.items));
   return after === before ? undefined : { before, after };
 }
 

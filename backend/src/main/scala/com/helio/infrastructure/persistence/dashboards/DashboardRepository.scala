@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.dashboards
 
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ResourcePermissionRepository
-import com.helio.infrastructure.persistence.panels.{PanelRepository, PanelRowLocks, PanelRowMapper}
+import com.helio.infrastructure.persistence.panels.{PanelGroupDbio, PanelRepository, PanelRowLocks, PanelRowMapper}
 import com.helio.api.protocols.dashboards.DashboardProtocol
 import com.helio.api.protocols.panels.PanelProtocol
 import com.helio.domain.model._
@@ -203,6 +203,20 @@ class DashboardRepository(
     ctx.withSystemContext(
       TableQuery[PanelRepository.PanelTable].filter(_.dashboardId === dashboardId.value).map(_.id).result
     ).map(_.map(PanelId(_)).toSet)
+
+  /** The panels that take a grid item (HEL-2028 D4): [[panelIdsInternal]] minus every panel a group lists as a member.
+   *  Members are placed by their group, so layout repair, the layout write policy and auto-layout must not treat a
+   *  member without an item as missing (re-adding it would pull it back onto the grid) nor accept an item for one. A
+   *  member id that no longer exists is simply absent from both sets. */
+  def gridPanelIdsInternal(dashboardId: DashboardId): Future[Set[PanelId]] = {
+    val panels = TableQuery[PanelRepository.PanelTable]
+    ctx.withSystemContext(
+      panels.filter(_.dashboardId === dashboardId.value).map(r => (r.id, r.kind, r.groupConfig)).result
+    ).map { rows =>
+      val members = rows.collect { case (_, "group", cfg) => PanelGroupDbio.memberIdsOf(cfg) }.flatten.toSet
+      rows.map(_._1).filterNot(members.contains).map(PanelId(_)).toSet
+    }
+  }
 
   /** Layout-only compare-and-set (HEL-1233): writes `next` only while the stored layout still
    *  equals `expected`, and touches neither name, appearance nor `last_updated` (a repair is not

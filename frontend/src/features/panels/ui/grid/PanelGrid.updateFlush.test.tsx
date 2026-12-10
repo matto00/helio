@@ -182,7 +182,12 @@ describe("PanelGrid", () => {
         holder.fn = fn;
       };
       const { store } = renderWithStore(
-        <SaveStateContext.Provider value={{ registerFlush, flush: () => holder.fn?.() }}>
+        <SaveStateContext.Provider
+          value={{
+            registerFlush,
+            flush: () => holder.fn?.(),
+          }}
+        >
           <PanelGrid
             dashboardId="d1"
             layout={emptyLayout}

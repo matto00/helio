@@ -110,6 +110,20 @@ afterAll(() => window.localStorage.clear());
 describe("MobilePanelStack stories (flag on)", () => {
   beforeEach(() => window.localStorage.setItem("helio.storyPanels", "on"));
 
+  it("never merges members of a stored group into an automatic story (HEL-2028 task 6.6)", () => {
+    const { container } = renderWithStore(
+      <MobilePanelStack
+        panels={panels}
+        layout={layout}
+        containerWidth={390}
+        groupedIds={new Set(["p-out", "p-md", "p-img"])}
+      />,
+      { panels: { items: panels } },
+    );
+    expect(container.querySelectorAll(".mobile-panel-stack > *")).toHaveLength(4);
+    expect(container.querySelector("[data-story-key]")).toBeNull();
+  });
+
   it("merges the adjacent same-title panels into one card: title once, members in role order, at the first member's place", () => {
     const { container } = renderStack();
     const items = [...container.querySelectorAll(".mobile-panel-stack > *")];
@@ -169,6 +183,8 @@ describe("MobilePanelStack stories (flag on)", () => {
 });
 
 describe("MobilePanelStack stories (flag off)", () => {
+  beforeEach(() => window.localStorage.setItem("helio.storyPanels", "off"));
+
   it("renders one card per panel, exactly as before", () => {
     const { container } = renderStack();
     expect(container.querySelector("[data-story-key]")).toBeNull();

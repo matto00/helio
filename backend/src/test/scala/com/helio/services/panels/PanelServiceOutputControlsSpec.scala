@@ -90,10 +90,10 @@ class PanelServiceOutputControlsSpec extends AnyWordSpec with Matchers {
     existingPanel.foreach { p =>
       when(panelRepo.findByIdInternal(p.id)).thenReturn(Future.successful(Some(p)))
       when(panelRepo.findById(p.id, Some(user))).thenReturn(Future.successful(Some(p)))
-      when(panelRepo.applyPatch(PanelId(mEq(p.id.value)), DashboardId(mEq(p.dashboardId.value)), any(), any(), any(), any(), any())).thenAnswer { inv =>
+      when(panelRepo.applyPatchWithLayout(PanelId(mEq(p.id.value)), DashboardId(mEq(p.dashboardId.value)), any(), any(), any(), any(), any())).thenAnswer { inv =>
         // The real write applies the config patch to the stored panel through the codec; mirror that so the result is the patched panel.
         val patch = inv.getArgument[Option[JsValue]](5)
-        Future.successful(Some(patch.fold(p: Panel)(j => PanelConfigCodec.applyConfigPatch(p, j).toOption.get)))
+        Future.successful(Some((patch.fold(p: Panel)(j => PanelConfigCodec.applyConfigPatch(p, j).toOption.get), None)))
       }
     }
 

@@ -8,13 +8,13 @@ import { STORY_ARRANGEMENTS, type StoryArrangement } from "./storyPlan";
 
 const FLAG_KEY = "helio.storyPanels";
 
-/** Stories exist only behind an explicit `localStorage["helio.storyPanels"] === "on"`: off by default everywhere
- *  (the dev server included, so Playwright runs against it never merge same-title panels). Standing constraint C1. */
+/** HEL-2028 D7: automatic (same-title) grouping is ON by default on every surface; the opt-out is
+ *  `localStorage["helio.storyPanels"] === "off"`. Stored `group` panels are never affected by it. */
 export function isStoryPanelsEnabled(): boolean {
   try {
-    return window.localStorage.getItem(FLAG_KEY) === "on";
+    return window.localStorage.getItem(FLAG_KEY) !== "off";
   } catch {
-    return false;
+    return true;
   }
 }
 

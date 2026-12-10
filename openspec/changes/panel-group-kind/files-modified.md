@@ -1,0 +1,161 @@
+# Files modified (cumulative, cycles 1 and 2)
+
+Base cda3da4d7b9011456ac4f2ae9c6ac235d8b16f0f. Run artifacts (red/mutation `.txt`, evaluation reports, skeptic notes) are listed only where they are change inputs.
+
+- `backend/src/main/resources/db/migration/V157__panel_group_kind.sql` - migration: widens the panel kind check to `group`
+- `backend/src/main/scala/com/helio/api/protocols/panels/PanelProtocol.scala` - API: group panel wire shape, warnings and the echoed dashboardLayout
+- `backend/src/main/scala/com/helio/api/routes/panels/PanelRoutes.scala` - API: group panel wire shape, warnings and the echoed dashboardLayout
+- `backend/src/main/scala/com/helio/domain/model/Panel.scala` - domain: the `group` panel kind, its config validation and the import remap
+- `backend/src/main/scala/com/helio/domain/model/model.scala` - domain: the `group` panel kind, its config validation and the import remap
+- `backend/src/main/scala/com/helio/domain/panels/GroupConfigRemap.scala` - domain: the `group` panel kind, its config validation and the import remap
+- `backend/src/main/scala/com/helio/domain/panels/GroupPanel.scala` - domain: the `group` panel kind, its config validation and the import remap
+- `backend/src/main/scala/com/helio/domain/panels/PanelConfigCodec.scala` - domain: the `group` panel kind, its config validation and the import remap
+- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardRepository.scala` - persistence: membership transaction, locks, layout rewrite, group-aware reads and writes
+- `backend/src/main/scala/com/helio/infrastructure/persistence/dashboards/DashboardSnapshotRepository.scala` - persistence: membership transaction, locks, layout rewrite, group-aware reads and writes
+- `backend/src/main/scala/com/helio/infrastructure/persistence/panels/PanelGroupDbio.scala` - persistence: membership transaction, locks, layout rewrite, group-aware reads and writes
+- `backend/src/main/scala/com/helio/infrastructure/persistence/panels/PanelMutationRepository.scala` - persistence: membership transaction, locks, layout rewrite, group-aware reads and writes
+- `backend/src/main/scala/com/helio/infrastructure/persistence/panels/PanelPatchOps.scala` - persistence: membership transaction, locks, layout rewrite, group-aware reads and writes
+- `backend/src/main/scala/com/helio/infrastructure/persistence/panels/PanelRepository.scala` - persistence: membership transaction, locks, layout rewrite, group-aware reads and writes
+- `backend/src/main/scala/com/helio/infrastructure/persistence/panels/PanelRowMapper.scala` - persistence: membership transaction, locks, layout rewrite, group-aware reads and writes
+- `backend/src/main/scala/com/helio/services/dashboards/DashboardLayoutRepairWrite.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/dashboards/DashboardSnapshotImport.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/dashboards/DashboardWrites.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/AutoLayoutService.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/GroupLayout.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/LayoutPolicy.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/PanelBatchWrites.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/PanelCreateBuilder.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/PanelLifecycleWrites.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/PanelPatchApplier.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/PanelService.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/PanelServiceHelpers.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/panels/PanelUpdateValidation.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/main/scala/com/helio/services/patchsets/PatchSetPreviewPanelProjection.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/test/scala/com/helio/api/routes/panels/PanelGroupBatchSpec.scala` - API: group panel wire shape, warnings and the echoed dashboardLayout
+- `backend/src/test/scala/com/helio/api/routes/panels/PanelGroupPatchRejectionSpec.scala` - API: group panel wire shape, warnings and the echoed dashboardLayout
+- `backend/src/test/scala/com/helio/api/routes/panels/PanelGroupRouteSpec.scala` - API: group panel wire shape, warnings and the echoed dashboardLayout
+- `backend/src/test/scala/com/helio/api/routes/panels/PanelGroupSeamSpec.scala` - API: group panel wire shape, warnings and the echoed dashboardLayout
+- `backend/src/test/scala/com/helio/api/routes/panels/PanelGroupSurvivalSpec.scala` - API: group panel wire shape, warnings and the echoed dashboardLayout
+- `backend/src/test/scala/com/helio/domain/model/PanelSpec.scala` - domain: the `group` panel kind, its config validation and the import remap
+- `backend/src/test/scala/com/helio/domain/model/PanelTypeSpec.scala` - domain: the `group` panel kind, its config validation and the import remap
+- `backend/src/test/scala/com/helio/services/dashboards/DashboardServiceLayoutPolicySpec.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `backend/src/test/scala/com/helio/services/panels/PanelServiceOutputControlsSpec.scala` - services: group-aware create/update/delete/duplicate/import/layout policy
+- `e2e/hel2028-panel-group-editing.spec.ts` - e2e: panel groups in a real browser (view, edit, drag, themes, phone, editor styling)
+- `e2e/hel2028-panel-groups.spec.ts` - e2e: panel groups in a real browser (view, edit, drag, themes, phone, editor styling)
+- `e2e/support/hel2028Groups.ts` - e2e: panel groups in a real browser (view, edit, drag, themes, phone, editor styling)
+- `frontend/src/features/dashboards/state/dashboardsSlice.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/dashboards/tabs/warm/warmListeners.test.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/dashboards/tabs/warm/warmListeners.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.story.test.tsx` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.tsx` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/dashboards/ui/PublicPanelGrid.tsx` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/home/utils/iconBlocks.test.ts` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/home/utils/iconBlocks.ts` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/layout/state/layoutHistoryThunks.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/hooks/useLayoutSave.ts` - layout save resolves ok | failed and registers into the flush registry
+- `frontend/src/features/panels/hooks/usePanelUpdatesFlush.ts` - layout save resolves ok | failed and registers into the flush registry
+- `frontend/src/features/panels/services/panelService.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/gridPanels.test.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/gridPanels.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/groupEditorModel.ts` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/state/layoutFlushRegistry.test.ts` - the layout flush slot a membership write or group delete awaits (ok | failed)
+- `frontend/src/features/panels/state/layoutFlushRegistry.ts` - the layout flush slot a membership write or group delete awaits (ok | failed)
+- `frontend/src/features/panels/state/panelGroupThunks.test.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/panelGroupThunks.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/panelNarrowing.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/panelPayloads.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/panelPlacement.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/panelThunks.deleteGroup.test.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/panelThunks.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/state/panelsLifecycleCases.ts` - state: group thunks, layout adoption, grid-panel selectors
+- `frontend/src/features/panels/types/groupSeam.test.ts` - panel types and the group seam test
+- `frontend/src/features/panels/types/panel.ts` - panel types and the group seam test
+- `frontend/src/features/panels/types/panelConfigs.ts` - panel types and the group seam test
+- `frontend/src/features/panels/ui/GroupPanels.css` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/ui/GroupStep.tsx` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/ui/OutputPicker.tsx` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/ui/PanelContent.tsx` - HEL-2028 group kind
+- `frontend/src/features/panels/ui/detailModal/PanelDetailModal.tsx` - HEL-2028 group kind
+- `frontend/src/features/panels/ui/detailModal/renderSubtypeEditor.tsx` - HEL-2028 group kind
+- `frontend/src/features/panels/ui/detailModal/usePanelDetailEditState.ts` - HEL-2028 group kind
+- `frontend/src/features/panels/ui/editors/GroupEditor.test.tsx` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/ui/editors/GroupEditor.tsx` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/ui/grid/DesktopPanelGrid.tsx` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/panels/ui/grid/MobilePanelStack.tsx` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/panels/ui/grid/PanelGrid.tsx` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/panels/ui/grid/PanelGrid.updateFlush.test.tsx` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/panels/ui/grid/mobilePanelHeights.ts` - HEL-2028 group kind
+- `frontend/src/features/panels/ui/grid/story/DesktopPanelGrid.story.test.tsx` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/MobilePanelStack.story.test.tsx` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/StoryPanelCard.css` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/StoryPanelCard.stored.test.tsx` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/StoryPanelCard.tsx` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/groupEditMap.test.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/groupEditMap.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/groupRoles.test.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/groupRoles.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storedGroups.test.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storedGroups.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storyEditLayout.test.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storyGroups.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storyPlan.test.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storyPlan.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storyPrefs.test.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storyPrefs.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/storyTidy.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/story/useStoryLayout.ts` - story/group card: roles, arrangements, content-fit edit mode, stored groups
+- `frontend/src/features/panels/ui/grid/useMobileStackEntries.ts` - surfaces: stored-group members never merge into an automatic story; empty group card
+- `frontend/src/features/panels/ui/outputPickerContentKinds.tsx` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/ui/renderers/GroupRenderer.test.tsx` - group editor, create step, renderer and their styling
+- `frontend/src/features/panels/ui/renderers/GroupRenderer.tsx` - group editor, create step, renderer and their styling
+- `frontend/src/shared/session/sessionModuleStateAllowlistApp.ts` - allowlist entry for the layout flush slot (holds no user data)
+- `openspec/changes/panel-group-kind/.openspec.yaml` - change artifacts
+- `openspec/changes/panel-group-kind/design.md` - change artifacts
+- `openspec/changes/panel-group-kind/evaluation-1.md` - change artifacts
+- `openspec/changes/panel-group-kind/mutation-run-backend.txt` - change artifacts
+- `openspec/changes/panel-group-kind/mutation-run-e2e-edit-fit.txt` - change artifacts
+- `openspec/changes/panel-group-kind/mutation-run-frontend-cr7.txt` - change artifacts
+- `openspec/changes/panel-group-kind/mutation-run-frontend-roles.txt` - change artifacts
+- `openspec/changes/panel-group-kind/proposal.md` - change artifacts
+- `openspec/changes/panel-group-kind/prototype-measurements.md` - change artifacts
+- `openspec/changes/panel-group-kind/red-run-backend.txt` - change artifacts
+- `openspec/changes/panel-group-kind/red-run-cycle2-backend.txt` - change artifacts
+- `openspec/changes/panel-group-kind/red-run-cycle2-frontend.txt` - change artifacts
+- `openspec/changes/panel-group-kind/red-run-cycle2-groupeditor.txt` - change artifacts
+- `openspec/changes/panel-group-kind/red-run-frontend.txt` - change artifacts
+- `openspec/changes/panel-group-kind/skeptic-design-1.md` - change artifacts
+- `openspec/changes/panel-group-kind/skeptic-design-2.md` - change artifacts
+- `openspec/changes/panel-group-kind/skeptic-design-3.md` - change artifacts
+- `openspec/changes/panel-group-kind/skeptic-design-4.md` - change artifacts
+- `openspec/changes/panel-group-kind/skeptic-design-5.md` - change artifacts
+- `openspec/changes/panel-group-kind/specs/panel-group-rendering/spec.md` - change artifacts
+- `openspec/changes/panel-group-kind/specs/panel-group-type/spec.md` - change artifacts
+- `openspec/changes/panel-group-kind/specs/schema-drift-panel-kind-coverage/spec.md` - change artifacts
+- `openspec/changes/panel-group-kind/specs/stored-layout-repair/spec.md` - change artifacts
+- `openspec/changes/panel-group-kind/tasks.md` - change artifacts
+- `openspec/changes/panel-group-kind/ticket.md` - change artifacts
+- `schemas/panels/create-panel-request.schema.json` - contract: group panel schemas and seam fixtures
+- `schemas/panels/create-panels-batch-request.schema.json` - contract: group panel schemas and seam fixtures
+- `schemas/panels/panel.schema.json` - contract: group panel schemas and seam fixtures
+- `schemas/panels/update-panels-batch-request.schema.json` - contract: group panel schemas and seam fixtures
+- `scripts/check-schema-drift.selftest.mjs` - schema-drift guard: group kind and its selftest
+- `scripts/lib/agentFacingPanelTypes.mjs` - schema-drift guard: group kind and its selftest
+- `shared-test-fixtures/panel-group/arrangement-patch-200.json` - contract: group panel schemas and seam fixtures
+- `shared-test-fixtures/panel-group/create-201.json` - contract: group panel schemas and seam fixtures
+- `shared-test-fixtures/panel-group/members-patch-200.json` - contract: group panel schemas and seam fixtures
+- `frontend/src/features/panels/ui/grid/DesktopPanelGrid.layoutConflict.test.tsx` - cycle 3: a pending edit after a 409 rebase makes the flush fail; membership write and group delete stop
+- `openspec/changes/panel-group-kind/red-run-cycle3.txt` - cycle 3 red run before the persistLayout fix
+- `openspec/changes/panel-group-kind/evaluation-2.md` - cycle 2 evaluation report (input to cycle 3)
+- `frontend/src/features/panels/ui/grid/story/StoryBands.css` - final gate: bands and supporting row of a stored group (split out of StoryPanelCard.css)
+- `frontend/src/features/panels/ui/grid/story/StoryPanelCard.roles.test.tsx` - final gate: stored group places members by role
+- `e2e/hel2028-panel-group-roles.spec.ts` - final gate: headline above hero, supporting row, detail last in the running app
+- `openspec/changes/panel-group-kind/red-run-final1.txt` - final gate round 1 red run
+- `openspec/changes/panel-group-kind/skeptic-final-1.md` - final gate skeptic report
+- `frontend/src/features/panels/ui/grid/story/storyPlan.ts` - final gate: placement by role; `supporting` row and `pairs` options replace `order`
+- `frontend/src/features/panels/ui/grid/story/storedGroups.ts` - final gate: supporting sized by kind; `storedGroupSupporting`
+- `frontend/src/features/panels/ui/grid/story/StoryLayout.tsx` - final gate: role bands for stored groups
+- `frontend/src/features/panels/ui/grid/story/StoryFullscreen.tsx` - final gate: same bands in the fullscreen view
+- `frontend/src/features/panels/ui/grid/story/StoryPanelCard.tsx` - final gate: role placement, focusable text slot, "Move <title> group" handle
+- `openspec/changes/panel-group-kind/design.md` - final gate: D5 16:10 choice, D6 placement by role, slice-2 inheritance (markdown slot, MCP read)
+- `openspec/changes/panel-group-kind/evaluation-3.md` - cycle 3 evaluation report (input to cycle 3b)
+- `openspec/changes/panel-group-kind/red-run-cycle3b.txt` - cycle 3b red run: a settled failed save no longer makes flushLayoutNow answer failed

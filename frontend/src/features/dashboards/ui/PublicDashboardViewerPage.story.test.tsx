@@ -3,6 +3,7 @@
 // viewer fetches with the flag off (the public panel list, and each member's public output-meta and rows, once), never
 // reads an authenticated route, and writes no story preference. With the flag off the viewer is unchanged.
 
+import type { Panel } from "../../panels/types/panel";
 import { act, screen, waitFor, within } from "@testing-library/react";
 
 import { httpClient } from "../../../services/httpClient";
@@ -232,6 +233,24 @@ describe.each([
     await settled();
     expect(setItem.mock.calls.filter(([key]) => key.startsWith("helio.story"))).toEqual([]);
     setItem.mockRestore();
+  });
+
+  it("never merges the members of a stored group into an automatic story (HEL-2028 task 6.6)", async () => {
+    window.localStorage.setItem("helio.storyPanels", "on");
+    mockContainerWidth = width;
+    const storedGroup = {
+      ...makeOutputPanel({ id: "g", dashboardId: "dash-1", title: "Held" }),
+      type: "group",
+      config: {
+        members: [{ panelId: "t" }, { panelId: "m" }, { panelId: "md" }, { panelId: "img" }],
+        arrangement: "auto",
+      },
+    } as unknown as Panel;
+    fetchPanelsMock.mockResolvedValue(publicPanelsResult([storedGroup, ...panels], layout));
+    const { container } = renderViewer();
+    await settled();
+    expect(container.querySelector("[data-story-key]")).toBeNull();
+    expect(screen.getAllByText("Launch")).toHaveLength(4);
   });
 
   it("with the flag off draws every panel on its own", async () => {

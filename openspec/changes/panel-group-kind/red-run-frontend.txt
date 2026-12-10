@@ -1,0 +1,12 @@
+RED RUN 2 (task 0.2), before any implementation file existed.
+Command (frontend/): nice -n 19 npx jest --maxWorkers=3 \
+  src/features/panels/ui/grid/story/groupEditMap.test.ts \
+  src/features/panels/ui/grid/story/groupRoles.test.ts \
+  src/features/panels/state/gridPanels.test.ts
+Result:
+  Test Suites: 3 failed, 3 total   Tests: 0 total
+  Each suite: "Test suite failed to run ... TS2307: Cannot find module './groupEditMap'"
+  (and './groupRoles', './gridPanels'): the modules under test do not exist yet.
+Covered: role defaults (image hero, markdown body, metric headline, table/collection detail, first chart hero),
+gridPanels excluding members and tolerating dangling ids, toEditLayout cumulative push-down with gaps kept,
+editToStored untouched coordinates / round trip / group drag vs resize / the named stored-collision rejection.

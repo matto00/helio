@@ -59,7 +59,7 @@ function seedCreateConfig(
   outputId: string | undefined,
   configOverride: PanelConfig | undefined,
 ): PanelConfig {
-  if (type === "form" && configOverride !== undefined) {
+  if ((type === "form" || type === "group") && configOverride !== undefined) {
     return configOverride;
   }
   const base = emptyConfigForKind(type);

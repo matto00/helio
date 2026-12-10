@@ -35,7 +35,8 @@ object PanelConfigCodec {
     case d:  DividerPanel    => d.config.toJson
     case op: OutputPanel     => op.config.toJson
     case f:  FormPanel       => f.config.toJson
-    case other               => curatedDecodeError("Unknown panel kind for encode")
+    case g:  GroupPanel      => g.config.toJson
+    case other              => curatedDecodeError("Unknown panel kind for encode")
   }
 
 
@@ -49,6 +50,7 @@ object PanelConfigCodec {
   final case class DividerCreate(config: DividerPanelConfig)   extends CreateConfig
   final case class OutputCreate(config: OutputPanelConfig)         extends CreateConfig
   final case class FormCreate(config: FormPanelConfig)             extends CreateConfig
+  final case class GroupCreate(config: GroupPanelConfig)           extends CreateConfig
 
   /** Decode a create-side typed config from `(kind, config?)`. `decode(None)`
    *  yields the subtype's `Empty` config (codec read-path tolerance rule). */
@@ -62,6 +64,7 @@ object PanelConfigCodec {
       case DividerPanel.Kind  => safe(DividerCreate(DividerPanelConfig.decodeCreate(payload)))
       case OutputPanel.Kind     => safe(OutputCreate(OutputPanelConfig.decodeCreate(payload)))
       case FormPanel.Kind      => safe(FormCreate(FormPanelConfig.decodeCreate(payload)))
+      case GroupPanel.Kind     => safe(GroupCreate(GroupPanelConfig.decodeCreate(payload)))
       case unknown            =>
         Left(s"Unknown panel type: '$unknown'. Valid values: ${Panel.Registry.keySet.toSeq.sorted.mkString(", ")}")
     }
@@ -91,6 +94,7 @@ object PanelConfigCodec {
       case d:  DividerPanel    => d.applyPatch(DividerPanelConfig.Patch.decode(json))
       case op: OutputPanel     => applyOutputPatch(op, json)
       case f:  FormPanel       => f.applyPatch(FormPanelConfig.Patch.decode(json))
+      case g:  GroupPanel      => g.applyPatch(GroupPanelConfig.Patch.decode(json))
       case other               => curatedDecodeError("Unknown panel kind for patch")
     }
   }

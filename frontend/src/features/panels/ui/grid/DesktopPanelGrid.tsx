@@ -37,6 +37,7 @@ import { resolveDashboardLayout } from "../../../dashboards/state/dashboardLayou
 import { useTheme } from "../../../../theme/ThemeProvider";
 import type { DashboardLayout } from "../../../dashboards/types/dashboard";
 import type { Panel } from "../../types/panel";
+import { gridPanels } from "../../state/gridPanels";
 import { useAppDispatch, useAppSelector } from "../../../../hooks/reduxHooks";
 import {
   selectIsEditingLayout,
@@ -142,7 +143,12 @@ export function DesktopPanelGrid({
     () => (zoomLevel === 1 ? undefined : createScaledStrategy(zoomLevel)),
     [zoomLevel],
   );
-  const resolvedLayout = useMemo(() => resolveDashboardLayout(panels, layout), [layout, panels]);
+  // HEL-2028 D4: a stored group's members are not grid items, so layout resolution, save and repair see `gridList`.
+  const gridList = useMemo(() => gridPanels(panels), [panels]);
+  const resolvedLayout = useMemo(
+    () => resolveDashboardLayout(gridList, layout),
+    [layout, gridList],
+  );
   const layouts = useMemo(() => {
     const byId = new Map(panels.map((panel) => [panel.id, panel]));
     return createLayouts(resolvedLayout, (panelId, h) => panelMinRows(byId.get(panelId), h));
@@ -181,7 +187,7 @@ export function DesktopPanelGrid({
     dashboardId,
     layout,
     layoutVersion,
-    panels,
+    panels: gridList,
     panelsLoaded: panelsStatus === "succeeded",
     registerLayoutFlush,
   });
@@ -189,7 +195,7 @@ export function DesktopPanelGrid({
     dashboardId,
     layout,
     resolvedLayout,
-    panels,
+    panels: gridList,
     width,
     latestLayoutRef,
     markLayoutChanged,
@@ -258,6 +264,8 @@ export function DesktopPanelGrid({
           </div>
         ))}
         {panels.map((panel) => {
+          // A stored group with a live member is drawn by its story card above; one left with none is an ordinary card
+          // (its renderer says it is empty), so it never vanishes from the grid.
           if (story.memberIds.has(panel.id)) return null;
           const isEditingTitle = title.editingTitleId === panel.id;
           const isConfirmingDelete = detail.confirmDeletePanelId === panel.id;

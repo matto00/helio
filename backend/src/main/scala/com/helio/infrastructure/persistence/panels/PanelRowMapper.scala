@@ -45,6 +45,8 @@ object PanelRowMapper extends PanelProtocol {
         DividerPanel(id, dashboardId, row.title, meta, appearance, ownerId, dividerConfig(row))
       case FormPanel.Kind =>
         FormPanel(id, dashboardId, row.title, meta, appearance, ownerId, formConfig(row))
+      case GroupPanel.Kind =>
+        GroupPanel(id, dashboardId, row.title, meta, appearance, ownerId, groupConfig(row))
       case _ =>
         OutputPanel(id, dashboardId, row.title, meta, appearance, ownerId, outputConfig(row))
     }
@@ -91,6 +93,7 @@ object PanelRowMapper extends PanelProtocol {
           outputControls = if (op.config.controls.isEmpty) None else Some(JsArray(op.config.controls.map(_.toJson)).compactPrint)
         )
       case f: FormPanel       => base.copy(formConfig = Some(f.config.toJson.compactPrint))
+      case g: GroupPanel      => base.copy(groupConfig = Some(g.config.toJson.compactPrint))
       case _                  => base
     }
   }
@@ -159,6 +162,19 @@ object PanelRowMapper extends PanelProtocol {
           case e: DeserializationException =>
             log.warn(s"panel ${row.id}: form_config failed to decode (${e.getMessage}); falling back to Empty")
             FormPanelConfig.Empty
+        }
+    }
+
+  // Tolerant read (same discipline as `formConfig`): an undecodable stored config must not 500 a dashboard read.
+  private def groupConfig(row: PanelRepository.PanelRow): GroupPanelConfig =
+    row.groupConfig match {
+      case None       => GroupPanelConfig.Empty
+      case Some(json) =>
+        try GroupPanelConfig.decode(json.parseJson)
+        catch {
+          case e: DeserializationException =>
+            log.warn(s"panel ${row.id}: group_config failed to decode (${e.getMessage}); falling back to Empty")
+            GroupPanelConfig.Empty
         }
     }
 

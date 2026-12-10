@@ -30,7 +30,7 @@ private[dashboards] final class DashboardLayoutRepairWrite(
       case Left(msg)            => Future.successful(Left(ServiceError.BadRequest(msg)))
       case Right(None)          => Future.successful(Right(existing))
       case Right(Some(patch)) =>
-        dashboardRepo.panelIdsInternal(dashboardId).flatMap { panelIds =>
+        dashboardRepo.gridPanelIdsInternal(dashboardId).flatMap { panelIds =>
           DashboardLayoutRepair.plan(existing.layout, patch, panelIds) match {
             case Left(msg)                      => Future.successful(Left(ServiceError.BadRequest(msg)))
             case Right(toWrite) if toWrite.isEmpty => Future.successful(Right(existing))

@@ -209,6 +209,8 @@ describe("DesktopPanelGrid story panels (POC)", () => {
       const block = lg.find((item) => item.i === "story:a") as RglItem;
       expect(block).toMatchObject({ x: 0, y: 0, w: 12, h: 5 });
       expect(block.static).toBeFalsy();
+      // CR 3: an automatic group is movable but never resizable in edit mode.
+      expect((block as RglItem & { isResizable?: boolean }).isResizable).toBe(false);
       expect(document.querySelectorAll(".story-card[data-editing]")).toHaveLength(1);
       expect(
         document.querySelector('.story-card [aria-label="Move Rate cut ahead story"]'),
@@ -298,8 +300,8 @@ describe("DesktopPanelGrid story panels (POC)", () => {
     });
   });
 
-  it("flag unset (the default): real items fed, and an edit-mode drag writes exactly what RGL reported", () => {
-    window.localStorage.removeItem("helio.storyPanels");
+  it("opted out (flag off): real items fed, and an edit-mode drag writes exactly what RGL reported", () => {
+    window.localStorage.setItem("helio.storyPanels", "off");
     const ctx = setup();
     act(() => void ctx.store.dispatch(setEditingLayoutDashboardId("d1")));
     expect(

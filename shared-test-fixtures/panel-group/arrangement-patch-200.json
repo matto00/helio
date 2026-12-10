@@ -1,0 +1,22 @@
+{
+  "appearance": {
+    "background": "transparent",
+    "color": "inherit",
+    "transparency": 0.0
+  },
+  "config": {
+    "arrangement": "media-left",
+    "members": [
+      {
+        "panelId": "m1",
+        "role": "hero"
+      },
+      {
+        "panelId": "m3",
+        "role": "body"
+      }
+    ]
+  },
+  "title": "Story",
+  "type": "group"
+}

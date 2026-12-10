@@ -6,6 +6,7 @@ import {
   updateDashboardLayout,
 } from "../../dashboards/state/dashboardsSlice";
 import { markDashboardPanelsStale } from "./panelActions";
+import { updatePanelGroup } from "./panelGroupThunks";
 import {
   createPanel,
   deletePanel,
@@ -107,6 +108,9 @@ export function addPanelLifecycleCases(builder: ActionReducerMapBuilder<PanelsSt
       replacePanelFromServer(state, action.payload);
     })
     .addCase(updatePanelForm.fulfilled, (state, action) => {
+      replacePanelFromServer(state, action.payload);
+    })
+    .addCase(updatePanelGroup.fulfilled, (state, action) => {
       replacePanelFromServer(state, action.payload);
     })
     .addCase(updatePanelOutputControls.fulfilled, (state, action) => {

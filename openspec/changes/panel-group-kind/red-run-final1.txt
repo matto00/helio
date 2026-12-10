@@ -1,0 +1,13 @@
+Final-gate round 1 red run (before the role-placement fix)
+Command: npm --prefix frontend test -- --testPathPatterns="story/(StoryPanelCard.roles|storedGroups|storyPlan)" --maxWorkers=3
+Result: Test Suites: 3 failed, 3 total; Tests: 4 failed, 4 passed
+
+ 1. StoryPanelCard.roles: config order detail, supporting, supporting, headline draws headline, supporting row, detail
+      drawn order was [detail, supA, supB, head]
+ 2. StoryPanelCard.roles: supporting members share one row (.story-card__supporting), each sized by its kind (data-role text)
+ 3. StoryPanelCard.roles: image + markdown + headline draws the headline above the hero and the body
+ 4. storedGroups: a stored role wins over the default (supporting markdown expected "text", got "other")
+ 5. storyPlan.test.ts does not compile: StoryPlanOptions has no `supporting` / `pairs` (new plan seam)
+
+Cause: StoryPanelCard passes { order: readingOrderIds } so config order replaces role order; StoryLayout has no supporting row;
+storyRoleOfGroupRole("supporting") is "other" (a fixed 320 px slot).

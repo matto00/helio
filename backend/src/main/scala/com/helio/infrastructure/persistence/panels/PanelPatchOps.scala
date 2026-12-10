@@ -29,7 +29,21 @@ trait PanelPatchOps { self: PanelRepository =>
       appearance: Option[PanelAppearance],
       configPatch: Option[JsValue],
       now: Instant
-  ): Future[Option[Panel]] = {
+  ): Future[Option[Panel]] =
+    applyPatchWithLayout(panelId, dashboardId, actor, title, appearance, configPatch, now).map(_.map(_._1))
+
+  /** [[applyPatch]] plus, when the patch changed a group's members (HEL-2028), the layout that write stored. The group
+   *  membership change runs FIRST, under the group lock sequence, so the title and config writes never take the group row
+   *  lock ahead of the member rows. A membership the checks refuse fails with [[GroupMembershipRejected]]. */
+  def applyPatchWithLayout(
+      panelId: PanelId,
+      dashboardId: DashboardId,
+      actor: AuthenticatedUser,
+      title: Option[String],
+      appearance: Option[PanelAppearance],
+      configPatch: Option[JsValue],
+      now: Instant
+  ): Future[Option[(Panel, Option[GroupLayoutResult])]] = {
     val byId = table.filter(_.id === panelId.value)
     val titleWrite = title.fold[DBIO[Any]](DBIO.successful(()))(t => byId.map(r => (r.title, r.lastUpdated)).update((t, now)))
     val appearanceWrite =
@@ -43,14 +57,31 @@ trait PanelPatchOps { self: PanelRepository =>
         }
       case _ => DBIO.successful(())
     }
+    // The members a patch submits, when the stored panel is a group and the patch carries `members` at all.
+    def membershipChange(row: Option[PanelRow]): Option[(Vector[String], Vector[String])] = (configPatch, row) match {
+      case (Some(patch), Some(existing)) =>
+        PanelConfigCodec.applyConfigPatch(rowToDomain(existing), patch).toOption.flatMap {
+          case g: GroupPanel if GroupPanelConfig.Patch.decode(patch).members.isDefined =>
+            val before = PanelGroupDbio.memberIdsOf(existing.groupConfig)
+            // Always validated, even when the id set is unchanged: a deleted member id resubmitted as is gets the not-found 400.
+            Some((before, g.memberIds))
+          case _ => None
+        }
+      case _ => None
+    }
     val action = for {
       _       <- guard.require(DashboardWriteSite.PanelPatch, dashboardId.value, actor)
+      pre     <- byId.result.headOption
+      stored  <- membershipChange(pre) match {
+        case Some((before, after)) => PanelGroupDbio.changeMembers(dashboardId, panelId.value, before, after).map(Option(_))
+        case None                  => DBIO.successful(Option.empty[GroupLayoutResult])
+      }
       _       <- titleWrite
       _       <- appearanceWrite
       current <- byId.result.headOption
       _       <- configWrite(current)
       result  <- byId.result.headOption
-    } yield result
-    ctx.withSystemContext(action.transactionally).map(_.map(rowToDomain))
+    } yield result.map(r => (r, stored))
+    ctx.withSystemContext(action.transactionally).map(_.map { case (r, stored) => (rowToDomain(r), stored) })
   }
 }

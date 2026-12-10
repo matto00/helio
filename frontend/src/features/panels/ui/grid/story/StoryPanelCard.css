@@ -70,7 +70,7 @@
 
 /* Text: capped at a readable measure, left-aligned with the title; unbounded text scrolls inside its own slot. */
 .story-card__member[data-role="text"] {
-  max-width: 72ch;
+  max-width: 68ch;
 }
 
 .story-card__member .markdown-panel,
@@ -367,15 +367,20 @@
   flex: 1 1 auto;
 }
 
-/* Layout edit mode: the story is one block at its members' stored box in WHOLE rows, which can be shorter than the
-   content (the view later sizes it to the content exactly). The block keeps the edit surface and hairline every edit-mode
-   card gets (`.panel-grid--editing .panel-grid-card`), and its content scrolls inside it rather than spilling. */
+/* Layout edit mode: the story is one block drawn content-fit in whole rows (HEL-2028 D5: stored h is a minimum, the
+   display height is max(stored h, content rows)), so its content is measured at its natural height and never clipped.
+   The block keeps the edit surface and hairline every edit-mode card gets (`.panel-grid--editing .panel-grid-card`). */
 .story-card[data-editing] .story-card__content {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
+  flex: 0 0 auto;
 }
 
 .story-card__edit-hint {
   color: var(--app-text-muted);
+}
+
+.story-card__error {
+  margin: 0;
+  padding: var(--space-2) 0;
+  color: var(--app-error);
+  font-size: var(--text-sm);
 }
