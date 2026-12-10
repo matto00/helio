@@ -13,6 +13,8 @@ export interface UseRefinementOptions {
    *  target. The server owns history/the working patch set entirely — this hook never re-sends
    *  either. */
   conversationId?: string;
+  /** HEL-2032: change it to re-send the SAME message (the dialog's banner retry): the effect below depends on it. */
+  attempt?: number;
 }
 
 export interface RefinementState {
@@ -26,6 +28,8 @@ export interface RefinementState {
    *  failure outside the four defined categories, or a connection-level failure that never reached
    *  the server. */
   errorKind: AuthoringErrorKind | null;
+  /** True when the failure is transient, so re-sending the same message can succeed (HEL-2032). */
+  errorRetryable: boolean;
 }
 
 const INITIAL_STATE: RefinementState = {
@@ -33,6 +37,7 @@ const INITIAL_STATE: RefinementState = {
   result: null,
   error: null,
   errorKind: null,
+  errorRetryable: false,
 };
 
 /** Buffered (no SSE) request/response state for `POST /api/refinements` (HEL-411) — mirrors
@@ -46,6 +51,7 @@ export function useRefinement({
   message,
   active,
   conversationId,
+  attempt = 0,
 }: UseRefinementOptions): RefinementState {
   const [state, setState] = useState<RefinementState>(INITIAL_STATE);
 
@@ -59,14 +65,19 @@ export function useRefinement({
 
     postRefinement({ target, message, conversationId })
       .then((result) => {
-        if (!unmounted) setState({ loading: false, result, error: null, errorKind: null });
+        if (!unmounted) setState({ ...INITIAL_STATE, result });
       })
       .catch((err) => {
         if (unmounted) return;
         if (err instanceof RefinementRequestError) {
-          setState({ loading: false, result: null, error: err.message, errorKind: err.kind });
+          setState({
+            ...INITIAL_STATE,
+            error: err.message,
+            errorKind: err.kind,
+            errorRetryable: err.retryable,
+          });
         } else {
-          setState({ loading: false, result: null, error: "Connection failed", errorKind: null });
+          setState({ ...INITIAL_STATE, error: "Connection failed", errorRetryable: true });
         }
       });
 
@@ -74,7 +85,7 @@ export function useRefinement({
       unmounted = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, target.kind, target.id, message, conversationId]);
+  }, [active, target.kind, target.id, message, conversationId, attempt]);
 
   return state;
 }

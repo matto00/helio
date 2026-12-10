@@ -16,12 +16,12 @@ interface QuickLauncherOverlayProps {
 /** Command-bar quick-launcher (design.md D5-D7) — a DESIGN.md-canonical `Modal` (size `lg`)
  *  rendering the SAME `ActiveConversationPanel` `/chat` renders, reading the identical
  *  `state.assistantConversations` Redux slice (no second fetch/copy). Registers with the shared
- *  `useOverlay()` single-active-overlay primitive, mirroring `AuthoringChatDrawer`/
- *  `RefinementChatDrawer`'s exact wiring, so opening the quick-launcher closes any other open
+ *  `useOverlay()` single-active-overlay primitive, mirroring `AuthoringChatDrawer`'s
+ *  wiring, so opening the quick-launcher closes any other open
  *  overlay (and vice versa) and Escape closes it via `OverlayProvider`'s global handler. Deliberately
  *  does NOT attempt to render `SidebarBody.tsx`'s route-gated conversation list — a "Browse all
  *  conversations →" link reaches the full list at `/chat` instead (design.md D5). Mounted
- *  unconditionally in `App.tsx` (unlike the dashboard-scoped `RefinementChatDrawer`): the
+ *  unconditionally in `App.tsx` (unlike the dashboard-scoped `RefinementDialog`): the
  *  quick-launcher has no per-route dependency, matching its trigger's own unconditional visibility. */
 export function QuickLauncherOverlay({ open, onClose }: QuickLauncherOverlayProps) {
   const dispatch = useAppDispatch();

@@ -37,11 +37,7 @@ const panels = ["a", "b"].map((id) => makeTextPanel({ id, dashboardId: "d1" }));
 function setup(accessRole: "owner" | "editor" | "viewer") {
   metaMock.mockReturnValue({ ...facts, panelCount: 2 });
   const ctx = renderWithStore(
-    <DashboardMetaRow
-      onOpenRefinement={jest.fn()}
-      onOpenQuickLauncher={jest.fn()}
-      setDraftAppearance={jest.fn()}
-    />,
+    <DashboardMetaRow onOpenRefinement={jest.fn()} setDraftAppearance={jest.fn()} />,
     {
       auth: { status: "authenticated", currentUser: { id: "me" } as never },
       dashboards: {
@@ -100,8 +96,8 @@ describe("DashboardMetaRow by role", () => {
       expect(present(name)).toBe(false);
     }
     expect(present("Ask about this dashboard")).toBe(false);
-    // The assistant entry is not a dashboard action, so it stays.
-    expect(present("Open assistant")).toBe(true);
+    // HEL-2032: the conversation button is gone from the dashboard toolbar for every role.
+    expect(present("Open assistant")).toBe(false);
   });
 
   it("a non-owner's facts hook is given no panels, yet the panel count still shows", () => {
@@ -120,9 +116,10 @@ describe("DashboardMetaRow by role", () => {
         unmount();
         return labels;
       };
-      expect(items("viewer")).toEqual(["Open assistant"]);
-      expect(items("editor")).toEqual(["Refine with AI", "Open assistant"]);
-      expect(items("owner")).toEqual(["Refine with AI", "Share", "Open assistant"]);
+      // A viewer's menu had only "Open assistant": with it gone the kebab is not rendered (HEL-2032).
+      expect(screen.queryByRole("button", { name: "Dashboard actions" })).not.toBeInTheDocument();
+      expect(items("editor")).toEqual(["Refine with AI"]);
+      expect(items("owner")).toEqual(["Refine with AI", "Share"]);
     } finally {
       jest.mocked(useMetaRowTier).mockReturnValue(0);
     }

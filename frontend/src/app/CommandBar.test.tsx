@@ -220,6 +220,24 @@ describe("CommandBar — HEL-2031 no dashboard ask", () => {
   });
 });
 
+// HEL-2032: the conversation button is not on the phone dashboard view; every other route keeps it.
+describe("CommandBar — HEL-2032 assistant button", () => {
+  it("is absent on the dashboard view", () => {
+    renderCommandBar("/dashboards");
+    expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
+  });
+
+  it("is absent on a dashboard route with an id", () => {
+    renderCommandBar("/dashboards/d1");
+    expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
+  });
+
+  it.each(["/pipelines", "/sources", "/"])("is still offered on %s", (path) => {
+    renderCommandBar(path);
+    expect(screen.getByRole("button", { name: "Open assistant" })).toBeInTheDocument();
+  });
+});
+
 // HEL-1773 D5: the dashboard kebab (phone shell) follows the caller's role on the open dashboard.
 describe("CommandBar — dashboard kebab by role (HEL-1773)", () => {
   function storeWithRole(accessRole: "owner" | "editor" | "viewer") {

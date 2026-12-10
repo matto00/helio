@@ -46,7 +46,8 @@ test.describe("HEL-666 single assistant entry point live verification", () => {
     // HEL-909: /registry and /metrics were retired outright (nav collapse) --
     // dropped from this route list rather than asserting the launcher is
     // visible on routes that no longer exist.
-    const routes = ["/dashboards", "/sources", "/pipelines", "/chat"];
+    // HEL-2032: "/dashboards" is not in the list: the dashboard view has no assistant button.
+    const routes = ["/sources", "/pipelines", "/chat"];
     for (const route of routes) {
       await page.goto(route);
       // The single quick-launcher trigger (HEL-665, unconditional) is present on every route --
@@ -61,7 +62,7 @@ test.describe("HEL-666 single assistant entry point live verification", () => {
 
     // Note (tasks.md 3.3, design-gate round 1 non-blocking observation): "Refine with AI" is a
     // SECOND, DIFFERENT AI-related icon that legitimately remains visible on "/home" with a dashboard
-    // selected -- RefinementChatDrawer's own, separate, explicitly-out-of-scope HEL-343 entry
+    // selected -- RefinementDialog's own, separate, explicitly-out-of-scope HEL-343 entry
     // point (design.md D4), not a violation of AC1's "exactly one way to reach the [new top-level]
     // assistant". Verified live here as a regression guard on that boundary, not touched by this
     // ticket's diff.

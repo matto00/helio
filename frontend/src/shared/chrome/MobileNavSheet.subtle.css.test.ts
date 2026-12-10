@@ -20,12 +20,5 @@ describe("Subtle opacity-only entrances (HEL-1573)", () => {
     );
     expect(keyframes(css, "mobile-nav-sheet-fade-in")).not.toMatch(/transform/);
   });
-
-  it("the refinement chat drawer swaps to the backdrop's opacity keyframe, which carries no transform", () => {
-    const css = strip("../../features/dashboards/ui/RefinementChatDrawer.css");
-    expect(css).toMatch(
-      /:root\[data-motion="subtle"\] \.refinement-drawer\s*\{\s*animation-name:\s*refinement-drawer-backdrop-in;/,
-    );
-    expect(keyframes(css, "refinement-drawer-backdrop-in")).not.toMatch(/transform/);
-  });
+  // HEL-2032: the refine surface is the shared BottomSheet now, whose Subtle fade (`fadeSheet`) is covered by BottomSheet's own tests.
 });

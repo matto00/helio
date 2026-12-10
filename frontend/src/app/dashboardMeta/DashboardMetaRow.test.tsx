@@ -22,14 +22,9 @@ const tierMock = jest.mocked(useMetaRowTier);
 function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
   const selected = opts.selected ?? true;
   const onOpenRefinement = jest.fn();
-  const onOpenQuickLauncher = jest.fn();
   const ctx = renderWithStore(
     <>
-      <DashboardMetaRow
-        onOpenRefinement={onOpenRefinement}
-        onOpenQuickLauncher={onOpenQuickLauncher}
-        setDraftAppearance={jest.fn()}
-      />
+      <DashboardMetaRow onOpenRefinement={onOpenRefinement} setDraftAppearance={jest.fn()} />
       <ShareProbe />
     </>,
     {
@@ -46,7 +41,7 @@ function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
     // The desktop (movable) grid is on screen; the stack below `sm` is covered by its own test.
     if (opts.stack !== true) ctx.store.dispatch(setDesktopGridDashboardId("d1"));
   });
-  return { ...ctx, onOpenRefinement, onOpenQuickLauncher };
+  return { ...ctx, onOpenRefinement };
 }
 
 const group = () => screen.getByRole("group", { name: "Dashboard actions" });
@@ -163,10 +158,9 @@ describe("DashboardMetaRow actions (HEL-1576)", () => {
     expect(screen.getByTestId("share-target")).toHaveTextContent("Quarterly Revenue");
   });
 
-  it("the assistant button and the kebab's Refine with AI call their handlers", () => {
-    const { onOpenQuickLauncher, onOpenRefinement } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Open assistant" }));
-    expect(onOpenQuickLauncher).toHaveBeenCalledTimes(1);
+  it("carries no conversation button (HEL-2032), and the kebab's Refine with AI calls its handler", () => {
+    const { onOpenRefinement } = setup();
+    expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Dashboard actions" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Refine with AI" }));
     expect(onOpenRefinement).toHaveBeenCalledTimes(1);
@@ -179,11 +173,11 @@ describe("DashboardMetaRow actions (HEL-1576)", () => {
     expect(screen.getByRole("button", { name: "Add panel" })).toBeInTheDocument();
   });
 
-  it("no dashboard selected: no facts, no dashboard actions, the assistant button stays", () => {
+  it("no dashboard selected: no facts, no dashboard actions, and no assistant button either (HEL-2032)", () => {
     setup({ selected: false });
     expect(screen.queryByRole("group", { name: "Dashboard actions" })).not.toBeInTheDocument();
     expect(screen.queryByText(/panels?$/)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Open assistant" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
     expect(screen.getByRole("banner")).toBeInTheDocument();
   });
 });

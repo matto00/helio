@@ -108,9 +108,13 @@ test.describe("HEL-813 mobile touch-target floor guard", () => {
           // button (DESIGN.md Control-metrics / HEL-772/777), and the
           // bottom nav's Me tab, which replaced the phone header's avatar
           // trigger (HEL-1583) and keeps a real 44px tab box.
+          // HEL-2032: the dashboard view's bar has no assistant button; it is on every other route (Home here).
+          await expect(page.getByRole("button", { name: "Open assistant" })).toHaveCount(0);
+          await page.goto("/home");
           const assistantBtn = page.getByRole("button", { name: "Open assistant" });
           await bisectHitExtent(page, assistantBtn, "x", 0.25);
           await bisectHitExtent(page, assistantBtn, "y", 0.25);
+          await page.goto("/dashboards");
 
           await expect(page.locator(".user-menu__trigger")).toHaveCount(0);
           const meTab = page.getByRole("navigation", { name: "Primary" }).getByRole("button", {

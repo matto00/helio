@@ -107,8 +107,8 @@ export function isTypingTarget(target: EventTarget | null): boolean {
  * HEL-510 design.md Decision 4 — is any modal surface currently open? Keys off the
  * accessibility contract every modal surface must satisfy, which is more durable than "is it a
  * `<dialog>`": `shared/ui/Modal.tsx` renders a native `<dialog>` (caught by `dialog[open]`), but
- * `shared/chrome/MobileNavSheet.tsx` and `features/dashboards/ui/RefinementChatDrawer.tsx` are
- * portalled `<div>`s (not native dialogs) that instead set `aria-modal="true"`. A future
+ * `shared/chrome/MobileNavSheet.tsx` is a portalled `<div>` (not a native dialog) that instead
+ * sets `aria-modal="true"`; the Refine with AI and panel ask surfaces are `BottomSheet`s, native `dialog[open]`. A future
  * portalled modal surface that forgets `aria-modal` is an a11y bug in its own right, independent
  * of this guard. Note (design.md Risks): `dialog[open]` would also match a non-modal `<dialog>`
  * shown via `show()` rather than `showModal()` — none exist in the tree today.

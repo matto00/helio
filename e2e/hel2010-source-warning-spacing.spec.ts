@@ -242,6 +242,10 @@ for (const viewport of WIDTHS) {
       page,
       request,
     }) => {
+      // Two themes x two sources of goto + edit + confirm + measure + screenshot: 14-24 s locally and 21 s on an
+      // unloaded CI shard, so a slower runner crosses the 30 s default (HEL-2032: 31 s on a shard whose unrelated
+      // tests ran 1.4-1.6x slower than on main, while the same test took 18 s on the previous head). Triples the budget.
+      test.slow();
       await registerAndLogin(page, request, { ...AUTH, label: `c${viewport.width}` });
       const rest = await createRestSource(request);
       const sqlId = await createSqlSource(request);

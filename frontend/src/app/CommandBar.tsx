@@ -225,11 +225,12 @@ export function CommandBar({
           />
         )}
         {/* Quick-launcher trigger (design.md D7) -- same IconButton variant="secondary" size="sm"
-            recipe as "Refine with AI" above, genuinely unconditional (unlike "Refine with AI",
-            which is gated to the dashboard view). F-082: suppressed on /chat itself -- that route
-            already IS the assistant surface this button opens. HEL-745: the theme toggle that used
+            recipe as "Refine with AI" above. F-082: suppressed on /chat itself -- that route
+            already IS the assistant surface this button opens. HEL-2032: also suppressed on the
+            dashboard view (the phone's conversation path is Home, then this button there; ⌘J and
+            ⌘K still open the launcher). HEL-745: the theme toggle that used
             to render alongside this button now lives in Settings' Appearance section. */}
-        {!location.pathname.startsWith("/chat") && (
+        {!location.pathname.startsWith("/chat") && !onDashboardView && (
           <IconButton
             icon={<MessagesSquare size={ICON_SIZE.md} />}
             variant="secondary"

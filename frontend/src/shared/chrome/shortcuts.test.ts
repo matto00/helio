@@ -159,7 +159,7 @@ describe("isOverlayOpen", () => {
     expect(isOverlayOpen()).toBe(true);
   });
 
-  it("is true for a portalled div with aria-modal=true (MobileNavSheet/RefinementChatDrawer shape)", () => {
+  it("is true for a portalled div with aria-modal=true (the MobileNavSheet shape)", () => {
     const div = document.createElement("div");
     div.setAttribute("aria-modal", "true");
     document.body.appendChild(div);

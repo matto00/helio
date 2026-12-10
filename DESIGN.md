@@ -198,9 +198,9 @@ idioms (dashed drop-target outlines), or semantic tinting, not a default hairlin
 blur(1–2px)` to separate the modal from the page behind it — this blurs
   the page, not the modal, so it doesn't touch the opacity invariant.
   `Modal.css`, `PanelCreationModal.css`, and `PanelDetailModal.css` all do
-  this consistently. `RefinementChatDrawer` and `MobileNavSheet`'s backdrops
-  intentionally stay flat (no blur) — they're lighter-weight, higher-frequency
-  overlays (drawer/sheet, not a native dialog), and matching them is not
+  this consistently. `MobileNavSheet`'s backdrop
+  intentionally stays flat (no blur) — it's a lighter-weight, higher-frequency
+  overlay (a sheet, not a native dialog), and matching it is not
   required for consistency. Surface backgrounds (modal/popover/menu bodies)
   remain fully prohibited from translucency.
 
@@ -481,7 +481,7 @@ elevationTokenGuard.css.test.ts` pins each declaration by exact file,
     §10 scale.)
   - **[judgment, HEL-441 D7]** Modals/popovers/auth card animate in once (a fade
     plus a 4–10px rise). A backdrop fade paired with its panel's rise
-    (`MobileNavSheet`, `RefinementChatDrawer`) counts as ONE entrance
+    (`MobileNavSheet`) counts as ONE entrance
     expressed in two elements, not two — do not "fix" that by removing the
     backdrop fade.
   - **[judgment, HEL-441 D1]** Exit motion is deliberately component-scoped
@@ -1499,7 +1499,7 @@ In `theme.css`:
   `0.01ms cubic-bezier(0.3, 0.9, 0.4, 1)`. Near-zero, never `0s`, so
   `transitionend` / `animationend` still fire for primitives that wait on them;
 - every component-level reduced-motion rule (`Skeleton`, `toast`,
-  `RefinementChatDrawer`, `StreamingText`, `MobileNavSheet`, `BottomNav`) has
+  `StreamingText`, `MobileNavSheet`, `BottomNav`) has
   the same two-selector shape, and `utils/prefersReducedMotion.ts` /
   `useReducedMotion` follow the same precedence. **[mechanical]**
   `theme/reducedMotionScopeGuard.css.test.ts` fails for any unscoped
@@ -1750,7 +1750,7 @@ carried-forward rules in §3 are authoritative.
   duration; a loop role used by two or more surfaces needs a token —
   do not build a full duration scale ahead of that need. Modals/popovers/
   auth card animate in once (fade + 4–10px rise); a backdrop fade paired
-  with its panel's rise (`MobileNavSheet`, `RefinementChatDrawer`) counts
+  with its panel's rise (`MobileNavSheet`) counts
   as ONE entrance expressed in two elements, not two entrances — do not
   "fix" that by removing the backdrop fade **[judgment, HEL-441 D7]**.
   Exit motion is deliberately component-scoped rather than tokenized:

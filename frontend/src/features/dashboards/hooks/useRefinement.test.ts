@@ -22,8 +22,48 @@ describe("useRefinement", () => {
       useRefinement({ target: { kind: "dashboard", id: "dash-1" }, message: "hi", active: false }),
     );
 
-    expect(result.current).toEqual({ loading: false, result: null, error: null, errorKind: null });
+    expect(result.current).toEqual({
+      loading: false,
+      result: null,
+      error: null,
+      errorKind: null,
+      errorRetryable: false,
+    });
     expect(mockedPostRefinement).not.toHaveBeenCalled();
+  });
+
+  it("re-sends the same message when `attempt` changes (HEL-2032 retry)", async () => {
+    mockedPostRefinement.mockRejectedValueOnce(new Error("boom"));
+    mockedPostRefinement.mockResolvedValueOnce({
+      patchSet: { edits: [] },
+      conversationId: "conv-1",
+    });
+    const { result, rerender } = renderHook(
+      ({ attempt }) =>
+        useRefinement({
+          target: { kind: "dashboard", id: "dash-1" },
+          message: "hi",
+          active: true,
+          attempt,
+        }),
+      { initialProps: { attempt: 0 } },
+    );
+    await waitFor(() => expect(result.current.error).toBe("Connection failed"));
+    expect(result.current.errorRetryable).toBe(true);
+    rerender({ attempt: 1 });
+    await waitFor(() => expect(result.current.result).not.toBeNull());
+    expect(mockedPostRefinement).toHaveBeenCalledTimes(2);
+  });
+
+  it("reports a non-retryable failure from the error's own flag", async () => {
+    mockedPostRefinement.mockRejectedValueOnce(
+      new RefinementRequestError("Chat access is limited.", null, false),
+    );
+    const { result } = renderHook(() =>
+      useRefinement({ target: { kind: "dashboard", id: "dash-1" }, message: "hi", active: true }),
+    );
+    await waitFor(() => expect(result.current.error).toBe("Chat access is limited."));
+    expect(result.current.errorRetryable).toBe(false);
   });
 
   it("calls postRefinement with {target, message, conversationId} when active=true", async () => {

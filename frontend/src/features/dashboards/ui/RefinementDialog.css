@@ -1,0 +1,36 @@
+/* HEL-2032: "Refine with AI" in the ask's presentation (the shared BottomSheet at size md). The form, the panel grid and the
+   field reuse the ask classes (`ask.css`); only the refinement-specific pieces live here. Tokens only (DESIGN.md); no width
+   is set here: the dialog's width comes from BottomSheet's `size`. */
+.refinement-dialog__description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--app-text-muted);
+  line-height: 1.5;
+}
+
+/* A column flex, so `MessageTurn`'s own `align-self` (user/assistant) takes effect. */
+.refinement-dialog__thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.refinement-dialog__review {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.refinement-dialog__error {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.refinement-dialog__error > .ui-modal-btn {
+  justify-self: start;
+}
+
+.refinement-dialog__hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}

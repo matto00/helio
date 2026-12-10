@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
@@ -147,8 +147,11 @@ describe("authenticated shell: dashboard meta row replaces the command bar (HEL-
   it("renders the meta row, not the command bar, on the rail-shell dashboard view", async () => {
     mockPhoneWidth(false);
     renderShell("/dashboards");
-    expect(await screen.findByRole("button", { name: "Open assistant" })).toBeInTheDocument();
-    expect(document.querySelector(".app-command-bar--dashboard-meta")).not.toBeNull();
+    await waitFor(() =>
+      expect(document.querySelector(".app-command-bar--dashboard-meta")).not.toBeNull(),
+    );
+    // HEL-2032: no conversation button on the dashboard view's toolbar.
+    expect(screen.queryByRole("button", { name: "Open assistant" })).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
     // Exactly one command-bar-slot header: the swap never mounts both.
     expect(document.querySelectorAll("header.app-command-bar")).toHaveLength(1);

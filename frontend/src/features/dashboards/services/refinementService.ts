@@ -19,12 +19,23 @@ export const REFINEMENTS_ENDPOINT = "/api/refinements";
  *  connection-level failure that never reached the server. */
 export class RefinementRequestError extends Error {
   readonly kind: AuthoringErrorKind | null;
+  /** HEL-2032: whether re-sending the same message can succeed. Only a transient failure (a connection failure, a 5xx, a
+   *  model failure) is retryable; an invalid proposal, an exhausted budget and a tier or limit refusal (403/429) fail
+   *  the same way again. */
+  readonly retryable: boolean;
 
-  constructor(message: string, kind: AuthoringErrorKind | null) {
+  constructor(message: string, kind: AuthoringErrorKind | null, retryable = true) {
     super(message);
     this.name = "RefinementRequestError";
     this.kind = kind;
+    this.retryable = retryable;
   }
+}
+
+function isRetryable(status: number | undefined, kind: AuthoringErrorKind | null): boolean {
+  if (kind === "InvalidProposal" || kind === "BudgetExceeded") return false;
+  if (kind === "ModelFailure") return true;
+  return status === undefined || status >= 500;
 }
 
 export async function postRefinement(request: RefinementRequest): Promise<RefinementResult> {
@@ -37,7 +48,12 @@ export async function postRefinement(request: RefinementRequest): Promise<Refine
         | { message?: string; kind?: AuthoringErrorKind }
         | undefined;
       if (typeof data?.message === "string") {
-        throw new RefinementRequestError(data.message, data.kind ?? null);
+        const kind = data.kind ?? null;
+        throw new RefinementRequestError(
+          data.message,
+          kind,
+          isRetryable(err.response?.status, kind),
+        );
       }
     }
     throw new RefinementRequestError("Connection failed", null);

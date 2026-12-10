@@ -6,4 +6,4 @@ the review UI (`ui/PatchSetReview`, `PatchSetReviewPage`).
 
 **Belongs here:** reviewing/applying/undoing a proposed patch set.
 **Does not belong here:** the chat flow that generates a patch set, which
-lives in `dashboards` (`RefinementChatDrawer`) and `assistant`.
+lives in `dashboards` (`RefinementDialog`) and `assistant`.

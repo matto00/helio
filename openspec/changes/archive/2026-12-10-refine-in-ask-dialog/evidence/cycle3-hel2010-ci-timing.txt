@@ -1,0 +1,29 @@
+HEL-2032 cycle 3: why hel2010 :241 times out in CI (PR #1419, head cc52583d6). Source: playwright-json-shard-N artifacts
+of main run 48611642899 (5e4b57e25), branch run 48621129907 (b17d5ea70) and branch run 48629252046 (cc52583d6), downloaded with
+gh run download into .concertino/scratch/HEL-2032/artifacts/. No new CI runs were made.
+
+:241 in shard 1 (both projects land in shard 1 in every run; a retry-less run each):
+  main 48611642899 (5e4b57e25)     desktop+phone 21s + 21s
+  branch 48621129907 (b17d5ea70)   37s total (about 18s each); same implementation, before the mount-body-only-while-open change
+  branch 48629252046 (cc52583d6)   31s (timedOut) + 30s; the third attempt of that run 31.3s (timedOut) + 29.9s (passed)
+  Other hel2010 tests, shard 1: main 17/12s -> cc52583d6 26/18s (:143 and :294). The whole file went 97s -> 144s.
+
+Same tests, same shard, summed duration ratio branch/main (tests present in both runs):
+  run 48629252046: shard1 1.37, shard2 0.87, shard3 1.29, shard4 0.97, shard5 0.74, shard6 0.93, shard7 1.00, shard8 0.98
+  run 48621129907: shard1 1.09, shard3 1.29, shard5 0.71, shard6 0.70, ... (shard 1 was NOT slow here)
+  Shard 1 slowdown hits unrelated tests alike (maximal.ts 265s -> 403s, hel1444 canvas widths 100 -> 140s, hel773 nav sheet 48 -> 71s);
+  tests that moved into shard 1 from other shards run 1.59x slower there than on main, in the other 5 shards 0.78-0.96x.
+  A diff that slowed page loads globally would slow every shard, including dashboard-heavy ones (shards 2,4-8: 0.74-1.00).
+  The slowdown follows the shard, not the code.
+
+Neighbours at the time of :241 (2 workers): main hel773 nav sheet (10s) / hel908 tail attach (12s); branch hel1791 counter (11s) /
+hel773 nav sheet (14s, was 10s): the same specs, 1.4x slower. Locally a concurrent pair of the test takes 23-24s versus 17s alone.
+
+Reach of the diff: nothing touches /sources/:id or the source settings components (see cycle2-hel2010-probe.txt). The new hel2032 spec
+runs in shard 5, not shard 1. Local, lane DB, 2 workers: :241 passed 14 of 14 at 14.6-24.0s; after the fix 12 passed (hel2010 x6 + hel2032 x6),
+:241 15.5s and 20.0s.
+
+Conclusion: the diff does not cause the slowdown (probes: per-shard ratios, same-test comparison, previous head 18s). The test is a
+long 2-theme x 2-source loop that sits at 21s on main and at 30-31s on a slow shard, so its 30s default budget has little margin.
+Fix: test.slow() on :241 (triples its timeout), with a comment.
+Not done: no throwaway CI commit, no new PR. Local A/B at 5e4b57e25 was not run (a worktree there lacks the gitignored concertino scripts).

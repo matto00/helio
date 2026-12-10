@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import { BottomSheet } from "../../../shared/motion/BottomSheet";
+import { useRestoreFocusAfterClose } from "../../../shared/chrome/useRestoreFocusAfterClose";
 import { AskPanel } from "./AskPanel";
 
 interface AskDrawerProps {
@@ -31,26 +32,7 @@ export function AskDrawer({
     return () => window.clearTimeout(timer);
   }, [open]);
 
-  // After the drawer has closed (the dialog is shut and `Modal` has tried to restore focus), a menu-item opener has gone: focus is on
-  // `body`, so the passed selector's match (the menu's trigger) takes it. Checked here, not in `onClosed`, which runs while the dialog
-  // is still open.
-  const wasOpen = useRef(false);
-  useEffect(() => {
-    if (open) {
-      wasOpen.current = true;
-      return;
-    }
-    if (!wasOpen.current) return;
-    wasOpen.current = false;
-    if (restoreFocusSelector === undefined) return;
-    const timer = window.setTimeout(() => {
-      const active = document.activeElement;
-      if (active === null || active === document.body || !active.isConnected) {
-        document.querySelector<HTMLElement>(restoreFocusSelector)?.focus();
-      }
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [open, restoreFocusSelector]);
+  useRestoreFocusAfterClose(open, restoreFocusSelector);
 
   return (
     <BottomSheet

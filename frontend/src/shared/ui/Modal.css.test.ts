@@ -103,7 +103,7 @@ describe("Modal.css — mobile ≥44px tap targets (HEL-319)", () => {
 });
 
 // Regression guard for HEL-746: at 390×844, live-verified via Playwright that
-// tapping "Open assistant" (QuickLauncherOverlay) or "Review proposal"
+// tapping "Open assistant" (QuickLauncherOverlay, on a non-dashboard route) or "Review proposal"
 // (the pipeline/dashboard/patch-set review Modals) with content taller than
 // the dialog's `max-height: 90vh` rendered a blank area with just a
 // horizontal line. Root cause: `.ui-modal` never declares an explicit

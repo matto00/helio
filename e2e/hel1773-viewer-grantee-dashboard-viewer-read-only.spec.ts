@@ -255,6 +255,8 @@ test.describe("HEL-1773 dashboard grantees open a shared dashboard", () => {
     // HEL-1781: Ask is offered to every reader of the dashboard (the pin is the server's call), so it is no longer here.
     // The kebab holds only edit/owner items for these roles (Refine with AI, Share), so a viewer has none at this width.
     await expect(page.getByRole("button", { name: "Dashboard actions" })).toHaveCount(0);
+    // HEL-2032: the dashboard view's toolbar has no conversation button (it was the viewer's only kebab item at narrow widths).
+    await expect(page.getByRole("button", { name: "Open assistant" })).toHaveCount(0);
   }
 
   test("viewer grantee: signing in lands on their own dashboard, not a newer shared one", async () => {
