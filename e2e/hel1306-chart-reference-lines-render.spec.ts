@@ -193,7 +193,29 @@ for (const { theme, width } of CASES) {
                 coordinateSystem: { getRect(): { x: number; width: number } };
               }
             ).coordinateSystem.getRect();
-            return { plotWidth: r.width, plotRight: r.x + r.width };
+            // The widest rendered value-axis label (zrender text elements whose text is one of the axis's ticks).
+            const ticks = new Set(
+              (
+                m.getComponent("yAxis") as unknown as {
+                  axis: { scale: { getTicks(): Array<{ value: number }> } };
+                }
+              ).axis.scale
+                .getTicks()
+                .map((t) => String(t.value)),
+            );
+            const labels = (
+              chart.getZr().storage.getDisplayList(true) as Array<{
+                style?: { text?: unknown };
+                getBoundingRect(): { width: number };
+              }>
+            ).filter((e) => e.style?.text !== undefined && ticks.has(String(e.style.text)));
+            return {
+              plotWidth: r.width,
+              plotLeft: r.x,
+              plotRight: r.x + r.width,
+              labelWidth: Math.max(0, ...labels.map((e) => e.getBoundingRect().width)),
+              labelCount: labels.length,
+            };
           })(),
           legendData: JSON.stringify(opt.legend?.[0]?.data ?? []),
         };
@@ -214,26 +236,55 @@ for (const { theme, width } of CASES) {
                 coordinateSystem: { getRect(): { x: number; width: number } };
               }
             ).coordinateSystem.getRect();
-            return { plotWidth: r.width, plotRight: r.x + r.width };
+            // The widest rendered value-axis label (zrender text elements whose text is one of the axis's ticks).
+            const ticks = new Set(
+              (
+                m.getComponent("yAxis") as unknown as {
+                  axis: { scale: { getTicks(): Array<{ value: number }> } };
+                }
+              ).axis.scale
+                .getTicks()
+                .map((t) => String(t.value)),
+            );
+            const labels = (
+              chart.getZr().storage.getDisplayList(true) as Array<{
+                style?: { text?: unknown };
+                getBoundingRect(): { width: number };
+              }>
+            ).filter((e) => e.style?.text !== undefined && ticks.has(String(e.style.text)));
+            return {
+              plotWidth: r.width,
+              plotLeft: r.x,
+              plotRight: r.x + r.width,
+              labelWidth: Math.max(0, ...labels.map((e) => e.getBoundingRect().width)),
+              labelCount: labels.length,
+            };
           })(),
         };
       });
       console.log(`[HEL-1306 e2e] ${label} plain bar ${JSON.stringify(plain)}`);
       expect(plain!.extent[1]).toBeLessThan(95);
-      // The marks must not change the bar width (an empty bar carrier halves it). The grid sits at the canvas edge and
-      // ECharts' outer bounds shrink it just enough to keep the value-axis labels on the canvas, so the plot's LEFT edge
-      // follows the widest label (the marked axis runs to "100", the plain one's to "40": about one digit, ~7px) and the
-      // bar widths may differ by that much. Three assertions, each catching a different break:
-      // - the plot's RIGHT edge is the same on both charts (0.5px): only the label side differs, so a marks-induced
-      //   change to the right/top/bottom margin shows here. A bar is a fixed fraction of plotWidth / categories, so
-      //   no bar-width assertion can see a pure plot-width change.
-      // - the bar-width ratio equals the plot-width ratio: the bars themselves are not changed by the marks (a carrier
-      //   bar, a different gap) beyond the plot width.
-      // - the ratio stays above 0.95: the coarse guard against the carrier's 50% halving and any large shrink.
+      // The marks must not change the plot or the bars (an empty bar carrier halves the bar). The grid sits at the
+      // canvas edge and ECharts' outer bounds shrink it just enough to keep the value-axis labels on the canvas, so the
+      // plot's LEFT edge follows the widest label (the marked axis runs to "100", the plain one's to "40": about one
+      // digit, ~7px) and the bar widths may differ by that much. Four assertions, each catching a different break:
+      // - right-edge pin: the plot's right edge is the same on both charts (0.5px), so a right-margin change or a
+      //   right-side mark (a label or legend taking room there) fails.
+      // - left-edge-vs-label pin: the left edges differ by exactly the difference of the widest rendered value-axis
+      //   label widths (1px), so a left margin change beyond the label width fails.
+      // - ratio equality: the bar-width ratio equals the plot-width ratio (0.005), so a change to the bar's share of
+      //   its band (a carrier bar, a different gap) fails.
+      // - 0.95 floor: the bar-width ratio stays above 0.95, so any shrink over 5% fails.
+      expect(info!.labelCount, "marked chart value-axis labels found").toBeGreaterThan(0);
+      expect(plain!.labelCount, "plain chart value-axis labels found").toBeGreaterThan(0);
       expect(
         Math.abs(info!.plotRight - plain!.plotRight),
         `plot right edge ${info!.plotRight} vs ${plain!.plotRight}`,
       ).toBeLessThan(0.5);
+      expect(
+        Math.abs(info!.plotLeft - plain!.plotLeft - (info!.labelWidth - plain!.labelWidth)),
+        `plot left edge ${info!.plotLeft} vs ${plain!.plotLeft} must differ by the label widths ${info!.labelWidth} vs ${plain!.labelWidth}`,
+      ).toBeLessThan(1);
       const barRatio = info!.barWidth! / plain!.barWidth!;
       const plotRatio = info!.plotWidth / plain!.plotWidth;
       expect(
