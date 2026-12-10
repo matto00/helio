@@ -360,8 +360,10 @@
   color: var(--app-text-muted);
 }
 
-.pipeline-spine--phone .spine-lane__steps::before {
-  left: calc(var(--space-3) + 12px);
+/* HEL-2034: phone rows pad --space-3, so the badge line sits further right; the branch indent follows it because both
+   read --spine-line-x (PipelineSpine.layout.css). */
+.pipeline-spine--phone .spine-lane__steps {
+  --spine-line-x: calc(var(--space-3) + 12px);
 }
 
 .spine-row--phone .spine-row__select {

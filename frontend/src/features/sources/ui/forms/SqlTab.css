@@ -1,3 +1,11 @@
+/* HEL-2034 (HEL-2050): the SQL tab stacks its fields with the same gap as every other add-source form
+   (`.add-source-modal__form`); it used to be a block div, so host, port and the rest touched. */
+.sql-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 /* Groups "Infer schema" (existing) with the new TestConnectionAffordance
    (HEL-480) so both sit together on the left of the actions row, opposite
    "Create source". */

@@ -1,0 +1,24 @@
+HEL-2034 GREEN RUN (task 5.1) after the fixes, same lane servers (7466 / 10373), lane DB helio_hel2034.
+Command: DATABASE_URL=<lane DB> DEV_PORT=7466 BACKEND_PORT=10373 HEL2034_SHOT=after \
+  npx playwright test e2e/hel2034-steps-lane-clearance.spec.ts e2e/hel2034-button-groups.spec.ts \
+  e2e/hel2034-panel-header-box.spec.ts e2e/hel2034-add-source-spacing.spec.ts \
+  e2e/hel2010-source-warning-spacing.spec.ts e2e/hel1080-dataset-row-grid-live.spec.ts --workers=2 --reporter=json --trace=off
+Exit code: 0. stats: expected 21, unexpected 0, flaky 0, skipped 0 (desktop and phone projects counted per spec).
+  hel2034-steps-lane-clearance (desktop + phone), hel2034-button-groups (2), hel2034-panel-header-box (1),
+  hel2034-add-source-spacing (3 tests x 2 viewports), hel2010-source-warning-spacing (3 tests x 2 viewports: TLS 8/8, 12 px
+  confirm-row and 16/16 assertions all pass), hel1080-dataset-row-grid-live (4).
+
+MUTATION CHECKS (task 5.1): each fix reverted by an appended override block (since removed), the specs re-run, every
+assertion group went red for the reverted rule:
+  .spine-lane--sub margin back to --space-5            -> steps: depth 1/2 label and rows to ancestor line -1 px (desktop), -5 px (phone)
+  toolbar button height --control-sm, gap --space-3    -> groups: Add row/Refresh/Prev/Next height 28 vs 32; toolbar gap 12 vs 8
+  .source-detail-panel__rows margin-top 0              -> groups: Schema section to Rows section gap 0 vs 12
+  fullscreen button radius --app-radius-sm             -> header: fullscreen radius should equal refresh radius (view and edit)
+  .add-source-modal__stack gap 0                       -> modal: name/type/form gaps 0 vs 16 for Manual, Text/Markdown, PDF, Image; chips to hint 0
+  .add-source-modal__actions--between flex-end         -> groups: SQL first button left 489 vs 391
+  .add-source-modal__field > .add-source-modal__hint margin 8 -> modal: toggle/warning to role note 16 vs 8 (also fails hel2010's 8 px)
+  .sql-tab display block                               -> modal: host/port/database/username/password and role note to Query 0 vs 16
+  .field-declaration-table__actions margin-bottom 12   -> modal: action cell centre off by 6 px
+Not mutation-checked: the `display: table-cell` assertion of the action cell (its red run showed "flex"; markup change, no CSS rule to revert).
+Other gates: jest features/sources + features/pipelines/ui + features/panels/ui 495 suites / 4891 tests pass; npm run lint 0;
+npm run format:check clean; npm run typecheck 0; npm --prefix frontend run build 0.

@@ -327,7 +327,7 @@ for (const viewport of WIDTHS) {
         near(above, 8);
         near(below, 8);
 
-        // Non-TLS pairs in the same tab keep their measured stack gap (0 px; pre-existing, unchanged by this ticket).
+        // Non-TLS pairs in the same tab stack at the form's field gap, `--space-4` (HEL-2034 / HEL-2050: it was 0 px).
         const fieldPair = await page.evaluate(() => {
           const top = document.querySelector("#sql-host")?.closest(".add-source-modal__field");
           const bottom = document.querySelector("#sql-port")?.closest(".add-source-modal__field");
@@ -335,7 +335,7 @@ for (const viewport of WIDTHS) {
           return bottom.getBoundingClientRect().top - top.getBoundingClientRect().bottom;
         });
         console.log(`M|${tag}|modal host field->port field|${fieldPair}`);
-        near(fieldPair, 0);
+        near(fieldPair, 16);
         const hintToQuery = await page.evaluate(() => {
           const hint = document.querySelector("#sql-role-hint");
           const query = document.querySelector("#sql-query")?.closest(".add-source-modal__field");

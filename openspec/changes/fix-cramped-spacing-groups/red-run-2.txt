@@ -1,0 +1,11 @@
+HEL-2034 cycle 3 red run (skeptic round 2, change request 1), on HEAD 50f58e8bf with only the new 390 px case added.
+Command: npx playwright test e2e/hel2034-button-groups.spec.ts -g "SQL form" --workers=1 (lane DB, ports 7466/10373)
+
+Result: 1 failed (desktop 1280 assertions pass; both 390 px themes fail)
+
+  Error: light 390 Create to fields' right: expected 350, measured 167   (Received diff 183, tolerance 1)
+  Error: dark 390 Create to fields' right: expected 350, measured 167    (Received diff 183, tolerance 1)
+
+Cause: at 390 px .sql-tab .add-source-modal__actions wraps (SqlTab.css, max-width 430px) and
+.add-source-modal__actions--between { justify-content: space-between } leaves the lone wrapped Create button at the
+LEFT edge (40-167; the fields span 40-350).

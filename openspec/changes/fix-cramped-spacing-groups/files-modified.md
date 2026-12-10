@@ -1,0 +1,18 @@
+- `e2e/support/hel2034-spacing.ts` — shared seeding (branch pipeline, dashboard, dataset) and in-page measurement helpers
+- `e2e/hel2034-steps-lane-clearance.spec.ts` — steps-list lane/label/row clearance from every ancestor line, depth 1 and 2, desktop and phone
+- `e2e/hel2034-button-groups.spec.ts` — Save schema + Rows toolbar heights/gaps/section gap (desktop, phone); SQL action row heights and edges
+- `e2e/hel2034-panel-header-box.spec.ts` — refresh / fullscreen / menu / handle computed box equality
+- `e2e/hel2034-add-source-spacing.spec.ts` — add-source modal rhythm for all seven types, dataset hint and action cell, SQL tab
+- `e2e/hel2010-source-warning-spacing.spec.ts` — only host -> port assertion (0 -> 16) and its comment (HEL-2050 folded in)
+- `frontend/src/features/pipelines/ui/spine/PipelineSpine.layout.css` — one custom property for the lane line x/width; branch-lane indent derived from it
+- `frontend/src/features/pipelines/ui/mobile/PipelineMobile.layout.css` — phone sets the same custom property instead of overriding `left`
+- `frontend/src/features/panels/ui/grid/PanelGrid.layout.css` — fullscreen button gets the pill radius like its siblings
+- `frontend/src/features/sources/ui/DatasetRowGrid.css` — toolbar and draft/conflict buttons at --control-md, one --space-2 gap, wrap at phone width
+- `frontend/src/features/sources/ui/SourceDetailPanel.css` — Rows section takes the sections' --space-3 top margin
+- `frontend/src/features/sources/ui/AddSourceModal.tsx` — fragments of the dataset/text/PDF/image variants become a `.add-source-modal__stack`
+- `frontend/src/features/sources/ui/AddSourceModal.css` — stack rule, hint-in-field margin reset, `--between` action row rule
+- `frontend/src/features/sources/ui/forms/SqlTab.tsx` — role note moved inside the TLS field group
+- `frontend/src/features/sources/ui/forms/SqlTab.css` — `.sql-tab` flex column with the form's field gap
+- `frontend/src/theme/tokenAuditSweep.css.test.ts` — baseline line numbers for `AddSourceModal.css` moved (148 to 161, 262 to 280); no new raw literal
+- `frontend/src/features/sources/ui/FieldDeclarationTable.tsx` — action buttons in an inner div so the `td` stays a table cell
+- `openspec/changes/fix-cramped-spacing-groups/` — design.md (measured-before table, D4 outcome, D6 audit table), spec.md (768 px scenario), tasks.md, red-run-1.txt, green-run-1.txt

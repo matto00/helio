@@ -182,34 +182,38 @@ export function FieldDeclarationTable({
                     <span className="add-source-modal__optional">not applicable</span>
                   )}
                 </td>
-                <td className="field-declaration-table__actions">
-                  <button
-                    type="button"
-                    className="add-source-modal__action-link"
-                    aria-label={`Move field ${index + 1} up`}
-                    onClick={() => moveRow(index, -1)}
-                    disabled={index === 0}
-                  >
-                    <ArrowUp size={ICON_SIZE.sm} />
-                  </button>
-                  <button
-                    type="button"
-                    className="add-source-modal__action-link"
-                    aria-label={`Move field ${index + 1} down`}
-                    onClick={() => moveRow(index, 1)}
-                    disabled={index === rows.length - 1}
-                  >
-                    <ArrowDown size={ICON_SIZE.sm} />
-                  </button>
-                  <button
-                    type="button"
-                    className="add-source-modal__action-link"
-                    aria-label={`Remove field ${index + 1}`}
-                    data-field-remove-for={row.id}
-                    onClick={() => removeRow(index)}
-                  >
-                    <X size={ICON_SIZE.sm} />
-                  </button>
+                {/* HEL-2034: the flex row lives on an inner div; a `td` with `display: flex` stops being a table cell,
+                    so it lost the row's vertical centring and its height. */}
+                <td>
+                  <div className="field-declaration-table__actions">
+                    <button
+                      type="button"
+                      className="add-source-modal__action-link"
+                      aria-label={`Move field ${index + 1} up`}
+                      onClick={() => moveRow(index, -1)}
+                      disabled={index === 0}
+                    >
+                      <ArrowUp size={ICON_SIZE.sm} />
+                    </button>
+                    <button
+                      type="button"
+                      className="add-source-modal__action-link"
+                      aria-label={`Move field ${index + 1} down`}
+                      onClick={() => moveRow(index, 1)}
+                      disabled={index === rows.length - 1}
+                    >
+                      <ArrowDown size={ICON_SIZE.sm} />
+                    </button>
+                    <button
+                      type="button"
+                      className="add-source-modal__action-link"
+                      aria-label={`Remove field ${index + 1}`}
+                      data-field-remove-for={row.id}
+                      onClick={() => removeRow(index)}
+                    >
+                      <X size={ICON_SIZE.sm} />
+                    </button>
+                  </div>
                 </td>
               </tr>
             );

@@ -141,6 +141,10 @@
 
 /* ── Lanes ── */
 .spine-lane__steps {
+  /* HEL-2034: the lane line's x and width are defined once; a branch lane's indent (below) is derived from them so the
+     line and the indent cannot drift apart. */
+  --spine-line-x: calc(var(--space-2) + 12px);
+  --spine-line-w: 1px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -156,8 +160,8 @@
   position: absolute;
   top: var(--space-3);
   bottom: var(--space-3);
-  left: calc(var(--space-2) + 12px);
-  width: 1px;
+  left: var(--spine-line-x);
+  width: var(--spine-line-w);
   background: var(--app-border-subtle);
 }
 
@@ -166,9 +170,12 @@
   list-style: none;
 }
 
-/* A branch renders as an indented sub-spine under the row it branches from, with its own line. */
+/* A branch renders as an indented sub-spine under the row it branches from, with its own line. HEL-2034: it starts a
+   --space-2 clearance to the right of the parent lane's line (that line spans the whole parent list, branch lanes
+   included), so its label and its shaded rows never touch the line, at every depth. */
 .spine-lane--sub {
-  margin: var(--space-1) 0 var(--space-1) var(--space-5);
+  margin: var(--space-1) 0 var(--space-1)
+    calc(var(--spine-line-x) + var(--spine-line-w) + var(--space-2));
 }
 
 .spine-lane__drop-indicator {
