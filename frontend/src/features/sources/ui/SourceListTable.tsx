@@ -11,6 +11,7 @@ import { labelForKind } from "../utils/labelForKind";
 import type { DataSource, SourceReferenceSummary } from "../types/dataSource";
 import { summarizeSourceUsage } from "../utils/sourceReferences";
 import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBadge";
+import { SqlTlsInsecureBadge } from "./SqlTlsInsecureBadge";
 import "./SourceListTable.css";
 
 interface Props {
@@ -159,6 +160,9 @@ export function SourceListTable({
                   </Link>
                   {source.type === "rest_api" && source.pagingWarning ? (
                     <PagingStoppedEarlyBadge message={source.pagingWarning.message} />
+                  ) : null}
+                  {source.type === "sql" && source.config.tlsMode === "insecure" ? (
+                    <SqlTlsInsecureBadge />
                   ) : null}
                 </td>
                 <td>
