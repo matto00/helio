@@ -9,9 +9,10 @@ import org.apache.pekko.stream.{Materializer, SystemMaterializer}
 import org.apache.pekko.stream.scaladsl.Sink
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.PanelIdSegment
-import com.helio.api.protocols.panels.{FieldValidationError, FieldValidationErrorResponse, FormSchemaResponse, FormSubmitRequest, FormSubmitResponse}
+import com.helio.api.protocols.panels.{DashboardLayoutEcho, PanelResponse, FieldValidationError, FieldValidationErrorResponse, FormSchemaResponse, FormSubmitRequest, FormSubmitResponse}
 import com.helio.api.protocols.sources.DatasetFieldResponse
 import com.helio.domain.model._
+import com.helio.domain.panels.GroupPanel
 import com.helio.services.FormSubmitError
 import com.helio.services.panels.{FormSubmitResult, PanelService, PlacedLayouts}
 import spray.json._
@@ -62,6 +63,15 @@ final class PanelRoutes(
     ).copy(layoutVersion = placed.layoutVersion)
   }
 
+  /** HEL-2028: a group write's response carries the hero warning and, when members left or joined the grid, the layout stored. */
+  private def groupAdditions(response: PanelResponse, panel: Panel, layout: Option[(DashboardLayout, Long)]): PanelResponse = {
+    val warnings = panel match {
+      case g: GroupPanel => Some(GroupPanel.warnings(g.config)).filter(_.nonEmpty)
+      case _             => None
+    }
+    response.copy(warnings = warnings, dashboardLayout = layout.map { case (l, v) => DashboardLayoutEcho.of(l, v) })
+  }
+
   val routes: Route =
     pathPrefix("panels") {
       concat(
@@ -95,7 +105,11 @@ final class PanelRoutes(
           post {
             entity(as[CreatePanelRequest]) { request =>
               ServiceResponse.run(panelService.create(request, user)) { case (created, placed) =>
-                StatusCodes.Created -> placedResponse(created, placed)
+                StatusCodes.Created -> groupAdditions(
+                  placedResponse(created, placed),
+                  created,
+                  placed.dashboardLayout.zip(placed.layoutVersion).headOption
+                )
               }
             }
           }
@@ -107,7 +121,9 @@ final class PanelRoutes(
             },
             patch {
               entity(as[UpdatePanelRequest]) { request =>
-                ServiceResponse.run(panelService.update(panelId, request, user))(p => PanelResponse.fromDomain(p))
+                ServiceResponse.run(panelService.updateWithLayout(panelId, request, user)) { case (p, stored) =>
+                  groupAdditions(PanelResponse.fromDomain(p), p, stored.map(s => (s.layout, s.layoutVersion)))
+                }
               }
             }
           )

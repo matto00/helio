@@ -97,7 +97,8 @@ object Panel {
     ImagePanel.Kind      -> ImagePanel.companion,
     DividerPanel.Kind    -> DividerPanel.companion,
     OutputPanel.Kind     -> OutputPanel.companion,
-    FormPanel.Kind       -> FormPanel.companion
+    FormPanel.Kind       -> FormPanel.companion,
+    GroupPanel.Kind      -> GroupPanel.companion
   )
 
   /** Look up a kind's companion, or `Left` with a descriptive error. */
@@ -122,6 +123,7 @@ object PanelKind {
   val Divider: String    = DividerPanel.Kind
   val Output: String     = OutputPanel.Kind
   val Form: String       = FormPanel.Kind
+  val Group: String      = GroupPanel.Kind
 
   val Default: String = Output
 

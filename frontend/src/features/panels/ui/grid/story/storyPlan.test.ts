@@ -1,6 +1,7 @@
 import type { Panel } from "../../../types/panel";
 import {
   applicableStoryArrangements,
+  autoStoryArrangement,
   effectiveStoryArrangement,
   planStory,
   storyRole,
@@ -102,13 +103,32 @@ describe("planStory", () => {
     ]);
   });
 
-  it("SEAM (HEL-2028): an explicit order replaces the role order; unlisted members follow in reading order", () => {
-    const members = [m("note", "text"), m("t", "table"), m("k", "metric"), m("x", "other")];
-    expect(planStory(members, { order: ["t", "note", "k"] }).sections).toEqual([
-      { kind: "member", id: "t", role: "table" },
+  it("HEL-2028: supporting members form one row between the body and the detail, in config order; no pairing", () => {
+    const members = [
+      m("detail", "table"),
+      m("supA", "text"),
+      m("supB", "chart"),
+      m("head", "metric"),
+      m("hero", "chart"),
+    ];
+    expect(
+      planStory(members, { supporting: new Set(["supA", "supB"]), pairs: false }).sections,
+    ).toEqual([
+      { kind: "metrics", ids: ["head"] },
+      { kind: "member", id: "hero", role: "chart" },
+      { kind: "supporting", ids: ["supA", "supB"] },
+      { kind: "member", id: "detail", role: "table" },
+    ]);
+  });
+
+  it("HEL-2028: a supporting image is a supporting member, not the media slot", () => {
+    const plan = planStory([m("img", "media"), m("note", "text")], {
+      supporting: new Set(["img"]),
+    });
+    expect(plan.media).toEqual([]);
+    expect(plan.sections).toEqual([
       { kind: "member", id: "note", role: "text" },
-      { kind: "metrics", ids: ["k"] },
-      { kind: "member", id: "x", role: "other" },
+      { kind: "supporting", ids: ["img"] },
     ]);
   });
 
@@ -126,5 +146,17 @@ describe("arrangements", () => {
   it("falls back to stack when the stored choice does not apply", () => {
     expect(effectiveStoryArrangement("overlay", ["stack"])).toBe("stack");
     expect(effectiveStoryArrangement("media-left", ["stack", "media-left"])).toBe("media-left");
+  });
+});
+
+describe("autoStoryArrangement (the stored auto arrangement; spec: Stored group default)", () => {
+  it("draws the text beside the image from 8 lg-equivalent columns up, under it below", () => {
+    expect(autoStoryArrangement(true, 12)).toBe("media-left");
+    expect(autoStoryArrangement(true, 8)).toBe("media-left");
+    expect(autoStoryArrangement(true, 7)).toBe("stack");
+    expect(autoStoryArrangement(true, 4)).toBe("stack");
+  });
+  it("is a stack when there is no image to put beside", () => {
+    expect(autoStoryArrangement(false, 12)).toBe("stack");
   });
 });

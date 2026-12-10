@@ -53,11 +53,11 @@ import {
 } from "./pullRefreshRegistry";
 import { computeMobilePanelHeight, resolveStackContentWidth } from "./mobilePanelHeights";
 import { orderPanelsForMobileStack } from "./panelGridConfig";
-import { getOutputMetaCached } from "../../state/outputMetaCache";
-import { computeStoryGroups, storyStackEntries, type StoryStackEntry } from "./story/storyGroups";
+import type { StoryStackEntry } from "./story/storyGroups";
+import { NO_GROUPED, useStackEntries } from "./useMobileStackEntries";
 import { useStoryRoles } from "./story/StoryLayout";
 import { StoryStackCard } from "./story/StoryStackCard";
-import { isStoryPanelsEnabled, readStoryArrangement } from "./story/storyPrefs";
+import { readStoryArrangement } from "./story/storyPrefs";
 import "./PanelGrid.css";
 import "./MobilePanelStack.css";
 
@@ -141,32 +141,8 @@ interface MobilePanelStackProps {
   containerWidth: number;
   /** HEL-1584 D4: stagger the panels in on this mount (a cold network load). Panels added later pop in once either way. */
   playEntrance?: boolean;
-}
-
-/** POC: the Output kind already in the shared meta cache (story member ordering only; never fetches). */
-function cachedOutputKind(panel: Panel): string | undefined {
-  const outputId = getOutputId(panel);
-  return outputId ? getOutputMetaCached(outputId)?.kind : undefined;
-}
-
-/** POC (story panels): the stack's panel order with each story (adjacent same-title panels in the xs layout the stack
- *  orders by) merged into one entry. Flag off: one entry per panel, exactly the stack as before. A removed Output panel
- *  never joins a story (it keeps its own hook-free item). */
-function useStackEntries(
-  orderedPanels: Panel[],
-  xsLayout: DashboardLayout["xs"],
-): StoryStackEntry[] {
-  const enabled = isStoryPanelsEnabled();
-  return useMemo(() => {
-    const groups = enabled
-      ? computeStoryGroups(
-          orderedPanels.filter((panel) => !isOutputRemoved(panel)),
-          xsLayout,
-          cachedOutputKind,
-        )
-      : [];
-    return storyStackEntries(orderedPanels, groups);
-  }, [enabled, orderedPanels, xsLayout]);
+  /** HEL-2028: members of a stored group. They are drawn as ordinary cards here but never merge into an automatic story. */
+  groupedIds?: ReadonlySet<string>;
 }
 
 /** POC: one story in the phone stack. Each member mounts the stack's own per-panel body (its data, pull-to-refresh
@@ -211,6 +187,7 @@ export function MobilePanelStack({
   layout,
   containerWidth,
   playEntrance = false,
+  groupedIds = NO_GROUPED,
 }: MobilePanelStackProps) {
   const { theme } = useTheme();
   const [detailPanelId, setDetailPanelId] = useState<string | null>(null);
@@ -225,7 +202,7 @@ export function MobilePanelStack({
   const contentWidth = useMemo(() => resolveStackContentWidth(containerWidth), [containerWidth]);
   // HEL-1584 D4: the stack is a flow list with no inline transform of its own, so the entrance classes go straight on each
   // item (the grid's wrapper attributes are for react-grid-layout only). Reading order is the stack order.
-  const entries = useStackEntries(orderedPanels, resolvedLayout.xs);
+  const entries = useStackEntries(orderedPanels, resolvedLayout.xs, groupedIds);
   const orderedIds = useMemo(() => entries.map((entry) => entry.key), [entries]);
   const { entranceOf } = useKeyedEntrance(orderedIds, { playInitial: playEntrance, later: "pop" });
 

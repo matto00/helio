@@ -228,12 +228,19 @@ class PanelRepository(
     // trigger (V127) ignores a `last_updated`-only update. Create already bumps it; layout repair deliberately does not.
     // HEL-1889: the grant re-check runs first, before the DELETE: it takes no lock, so the lock order is unchanged.
     val deleted = sql"DELETE FROM panels WHERE id = ${id.value} RETURNING dashboard_id".as[String].headOption
+    val bump: Option[String] => DBIO[Boolean] = {
+      case Some(deletedFrom) =>
+        val now = Timestamp.from(Instant.now())
+        sqlu"UPDATE dashboards SET last_updated = $now WHERE id = $deletedFrom".map(_ => true)
+      case None => DBIO.successful(false)
+    }
+    // HEL-2028: a group's live members return to the grid in the same transaction, under the group lock sequence.
+    val groupRow = table.filter(r => r.id === id.value && r.kind === GroupPanel.Kind).map(_.groupConfig).result.headOption
     ctx.withSystemContext(
-      guard.require(DashboardWriteSite.PanelDelete, dashboardId.value, actor).andThen(deleted).flatMap {
-        case Some(deletedFrom) =>
-          val now = Timestamp.from(Instant.now())
-          sqlu"UPDATE dashboards SET last_updated = $now WHERE id = $deletedFrom".map(_ => true)
-        case None => DBIO.successful(false)
+      guard.require(DashboardWriteSite.PanelDelete, dashboardId.value, actor).andThen(groupRow).flatMap {
+        case Some(config) =>
+          PanelGroupDbio.deleteGroup(dashboardId, id.value, PanelGroupDbio.memberIdsOf(config), deleted).flatMap(_ => bump(Some(dashboardId.value))).transactionally
+        case None => deleted.flatMap(bump)
       }
     )
   }
@@ -272,32 +279,10 @@ object PanelRepository {
    *  config-patch branch write back this exact set so the two paths cannot
    *  silently diverge when a new config column is added (HEL-296).
    *
-   *  HEL-904 task 2.10: shrunk to the surviving literal-content/media
-   *  columns only — `type_id`/`field_mapping`/`aggregation`/`metric_*`/
-   *  `chart_options`/`collection_options`/`timeline_options`/
-   *  `column_widths`/`table_density`/`column_order`/`chart_annotation` were
-   *  dropped from `panels` (V94), and none of them were ever populated by
-   *  `PanelRowMapper.domainToRow` post-collapse anyway (always written as
-   *  `None`).
-   *
-   *  HEL-909 follow-up (found live via e2e evidence): `output_id` (V94 §4,
-   *  `OutputPanel`'s own config column) was added to `PanelRow` after this
-   *  tuple was last shrunk and was never folded into it — every `replace()`/
-   *  batch config-patch write silently kept the ORIGINAL `output_id` no
-   *  matter what `OutputPanelConfig.Patch` decoded, so "Swap output"
-   *  returned 200 with the new id in the response body while the row (and
-   *  every subsequent read) kept the old one. Added here so this is the
-   *  single source of truth it already claims to be. */
-  // HEL-1083: `form_config` (FormPanel's sole config column, `panels.form_config`
-  // JSONB) folded in here too, same discipline as `output_id`'s HEL-909
-  // follow-up — a config column present on `PanelRow` but absent from THIS
-  // tuple makes `replace()`/batch config-patch writes silently keep the OLD
-  // value while returning the new one in the response body (C4).
-  // HEL-1189: `output_controls` (OutputPanel's second config column, V112 JSONB, nullable) folded
-  // in here too, same discipline as `output_id`'s HEL-909 follow-up and `form_config`'s HEL-1083
-  // entry above -- a config column present on `PanelRow` but absent from THIS tuple makes
-  // `replace()`/batch config-patch writes silently keep the OLD value while returning the new one
-  // in the response body (C4).
+   *  A config column present on `PanelRow` but absent from THIS tuple makes `replace()`/batch config-patch writes
+   *  silently keep the OLD value while returning the new one in the response body (found live with `output_id`,
+   *  HEL-909; the same discipline folded in `form_config` HEL-1083, `output_controls` HEL-1189 and, HEL-2028,
+   *  `group_config`). */
   def configColumnsOf(r: PanelTable): (
       Rep[Option[String]],
       Rep[Option[String]],
@@ -307,15 +292,17 @@ object PanelRepository {
       Rep[Option[String]],
       Rep[Option[String]],
       Rep[Option[String]],
+      Rep[Option[String]],
       Rep[Option[String]]
   ) =
-    (r.content, r.imageUrl, r.imageFit, r.dividerWeight, r.dividerOrientation, r.dividerColor, r.outputId, r.formConfig, r.outputControls)
+    (r.content, r.imageUrl, r.imageFit, r.dividerWeight, r.dividerOrientation, r.dividerColor, r.outputId, r.formConfig, r.outputControls, r.groupConfig)
 
   def configColumnValuesOf(row: PanelRow): (
       Option[String],
       Option[String],
       Option[String],
       Option[Int],
+      Option[String],
       Option[String],
       Option[String],
       Option[String],
@@ -331,7 +318,8 @@ object PanelRepository {
       row.dividerColor,
       row.outputId,
       row.formConfig,
-      row.outputControls
+      row.outputControls,
+      row.groupConfig
     )
 
   case class PanelRow(
@@ -365,7 +353,9 @@ object PanelRepository {
       // nullable) — the author-configured control list (date-range/dropdown/numeric-range/text),
       // set only for `kind = 'output'` rows that carry at least one control; `None` (including
       // every pre-existing panel) decodes to an empty list.
-      outputControls: Option[String] = None
+      outputControls: Option[String] = None,
+      // HEL-2028: `GroupPanel`'s config column (V157 `panels.group_config` JSONB, nullable), `kind = 'group'` only.
+      groupConfig: Option[String] = None
   )
 
   class PanelTable(tag: Tag) extends Table[PanelRow](tag, "panels") {
@@ -388,10 +378,11 @@ object PanelRepository {
     def kind                = column[String]("kind")
     def formConfig          = column[Option[String]]("form_config")
     def outputControls      = column[Option[String]]("output_controls")
+    def groupConfig         = column[Option[String]]("group_config")
 
     def * =
       (id :: dashboardId :: title :: createdBy :: createdAt :: lastUpdated :: appearance ::
         ownerId :: content :: imageUrl :: imageFit :: dividerOrientation :: dividerWeight ::
-        dividerColor :: imageCaption :: outputId :: kind :: formConfig :: outputControls :: HNil).mapTo[PanelRow]
+        dividerColor :: imageCaption :: outputId :: kind :: formConfig :: outputControls :: groupConfig :: HNil).mapTo[PanelRow]
   }
 }

@@ -3,7 +3,7 @@ package com.helio.services.dashboards
 import com.helio.services.ServiceError
 import com.helio.api.protocols.dashboards.{DashboardSnapshotPayload, DashboardSnapshotPanelEntry}
 import com.helio.domain.model._
-import com.helio.domain.panels.PanelConfigCodec
+import com.helio.domain.panels.{GroupConfigRemap, GroupPanel, PanelConfigCodec}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.services.dashboards.DashboardServiceValidation._
@@ -27,7 +27,7 @@ private[dashboards] final class DashboardSnapshotImport(
       payload: DashboardSnapshotPayload,
       user: AuthenticatedUser
   ): Future[Either[ServiceError, (Dashboard, Vector[Panel])]] =
-    validateSnapshotPayload(payload) match {
+    validateSnapshotPayload(payload).flatMap(_ => validateGroupEntries(payload)) match {
       case Left(error) =>
         Future.successful(Left(ServiceError.BadRequest(error)))
       case Right(_) =>
@@ -47,6 +47,19 @@ private[dashboards] final class DashboardSnapshotImport(
             }
         }
     }
+
+  /** HEL-2028 D9: one panel listed by two groups, or a group listed as a member, is a 400 (the server never stores
+   *  either). A member id the payload does not carry is NOT refused here: the repository drops it (design D3 tolerance). */
+  private def validateGroupEntries(payload: DashboardSnapshotPayload): Either[String, Unit] = {
+    val groups = payload.panels.filter(_.`type` == GroupPanel.Kind).flatMap { e =>
+      PanelConfigCodec.decodeCreateConfig(e.`type`, Some(e.config)).toOption.collect { case PanelConfigCodec.GroupCreate(c) => c }
+    }
+    val listed   = groups.flatMap(_.members.map(_.panelId))
+    val groupIds = payload.panels.filter(_.`type` == GroupPanel.Kind).map(_.snapshotId).toSet
+    if (listed.distinct.size != listed.size) Left(GroupPanel.AlreadyGroupedMessage)
+    else if (listed.exists(groupIds.contains)) Left(GroupPanel.NestedMessage)
+    else Right(())
+  }
 
   /** HEL-910 task 2.1/2.2 (design.md Decision 5). Two checks per entry, both BEFORE any repo
    *  write so `DashboardSnapshotRepository.importSnapshot`'s own construction/id-minting logic
@@ -83,7 +96,12 @@ private[dashboards] final class DashboardSnapshotImport(
             ownerId      = user.id,
             createConfig = createConfig
           )
-          panel.validateConfig match {
+          // A group is checked with the import shape: fewer than two members is accepted (design D3, no lost panel).
+          val shape = panel match {
+            case g: GroupPanel => GroupConfigRemap.validateImportShape(g.config)
+            case other         => other.validateConfig
+          }
+          shape match {
             case Left(msg) => Future.successful(Left(ServiceError.BadRequest(s"panel '${entry.snapshotId}': $msg")))
             case Right(_) =>
               PanelServiceHelpers.outputIdFromCreateConfig(createConfig) match {

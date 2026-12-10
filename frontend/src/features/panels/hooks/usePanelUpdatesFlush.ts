@@ -33,6 +33,7 @@ import {
   resetPanelSaveState,
   updatePanelsBatch,
 } from "../state/panelsSlice";
+import { setLayoutFlush, type LayoutFlushResult } from "../state/layoutFlushRegistry";
 import { useSaveState } from "../../../context/SaveStateContext";
 import type { PanelUpdateFields } from "../types/panel";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
@@ -52,7 +53,7 @@ export interface PanelUpdatesFlushHandle {
  *  auto-save tick can persist a pending layout change alongside panel updates.
  *  `null` whenever the desktop grid is unmounted (e.g. below the `sm`
  *  boundary), which keeps layout writes structurally desktop-only. */
-export type LayoutFlush = (() => void) | null;
+export type LayoutFlush = (() => Promise<LayoutFlushResult>) | null;
 
 export interface UsePanelUpdatesFlushResult {
   /** Register/unregister the desktop layout-flush callback. Pass `null` on
@@ -162,6 +163,9 @@ export function usePanelUpdatesFlush({
     registerFlush(flushAndReset);
     return () => registerFlush(null);
   }, [registerFlush, flushAndReset]);
+
+  // HEL-2028: the promise a group membership write or group delete awaits so a staged drag is persisted first.
+  useEffect(() => setLayoutFlush(() => layoutFlushRef.current?.() ?? Promise.resolve("ok")), []);
 
   // Expose an imperative handle for callers with a ref.
   useImperativeHandle(forwardedRef, () => ({ flushAndReset }), [flushAndReset]);

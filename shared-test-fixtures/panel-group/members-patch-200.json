@@ -1,0 +1,91 @@
+{
+  "config": {
+    "arrangement": "auto",
+    "members": [
+      {
+        "panelId": "m1",
+        "role": "hero"
+      },
+      {
+        "panelId": "m3",
+        "role": "body"
+      }
+    ]
+  },
+  "appearance": {
+    "background": "transparent",
+    "color": "inherit",
+    "transparency": 0.0
+  },
+  "dashboardLayout": {
+    "layout": {
+      "lg": [
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "panelId": "m2",
+          "y": 10,
+          "h": 5,
+          "w": 4
+        }
+      ],
+      "md": [
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "panelId": "m2",
+          "y": 10,
+          "h": 5,
+          "w": 4
+        }
+      ],
+      "sm": [
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 3
+        },
+        {
+          "x": 0,
+          "panelId": "m2",
+          "y": 10,
+          "h": 5,
+          "w": 3
+        }
+      ],
+      "xs": [
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "panelId": "m2",
+          "y": 10,
+          "h": 5,
+          "w": 2
+        }
+      ]
+    },
+    "layoutVersion": 0
+  },
+  "title": "Story",
+  "type": "group"
+}

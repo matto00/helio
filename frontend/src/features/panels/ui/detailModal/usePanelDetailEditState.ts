@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   isDividerPanel,
   isFormPanel,
+  isGroupPanel,
   isImagePanel,
   isMarkdownPanel,
   isOutputPanel,
@@ -52,6 +53,7 @@ export function usePanelDetailEditState(
   const imageEditorRef = useRef<PanelEditorHandle | null>(null);
   const dividerEditorRef = useRef<PanelEditorHandle | null>(null);
   const formEditorRef = useRef<PanelEditorHandle | null>(null);
+  const groupEditorRef = useRef<PanelEditorHandle | null>(null);
   const controlsEditorRef = useRef<PanelEditorHandle | null>(null);
 
   function activeEditorRef(): RefObject<PanelEditorHandle | null> | null {
@@ -60,6 +62,7 @@ export function usePanelDetailEditState(
     if (isImagePanel(panel)) return imageEditorRef;
     if (isDividerPanel(panel)) return dividerEditorRef;
     if (isFormPanel(panel)) return formEditorRef;
+    if (isGroupPanel(panel)) return groupEditorRef;
     if (isOutputPanel(panel)) return controlsEditorRef;
     return null;
   }
@@ -137,6 +140,7 @@ export function usePanelDetailEditState(
     imageEditorRef,
     dividerEditorRef,
     formEditorRef,
+    groupEditorRef,
     controlsEditorRef,
     activeEditorRef,
     isSaving,

@@ -12,6 +12,7 @@ import type { TableColumnFilters } from "../../pipelines/ui/outputEditor/outputC
 import {
   isDividerPanel,
   isFormPanel,
+  isGroupPanel,
   isImagePanel,
   isMarkdownPanel,
   isOutputPanel,
@@ -21,6 +22,7 @@ import type { CrossFilterMode } from "../hooks/useCrossFilterServerOps";
 import { OutputPanelContent } from "./OutputPanelContent";
 import { DividerRenderer } from "./renderers/DividerRenderer";
 import { FormRenderer } from "./renderers/FormRenderer";
+import { GroupRenderer } from "./renderers/GroupRenderer";
 import { ImageRenderer } from "./renderers/ImageRenderer";
 import { MarkdownRenderer } from "./renderers/MarkdownRenderer";
 import { MetricRenderer } from "./renderers/MetricRenderer";
@@ -257,6 +259,7 @@ function PanelContentBody({
   if (isMarkdownPanel(panel)) return <MarkdownRenderer content={panel.config.content} />;
   if (isImagePanel(panel)) return <ImageRenderer panel={panel} />;
   if (isDividerPanel(panel)) return <DividerRenderer panel={panel} />;
+  if (isGroupPanel(panel)) return <GroupRenderer panel={panel} />;
   if (isFormPanel(panel)) {
     // HEL-1085 design.md D1: dispatches to `FormRenderer`, which renders the
     // "Form not configured" placeholder itself for an empty field list. The

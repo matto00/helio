@@ -24,10 +24,19 @@ trait PanelMutationOps { self: PanelRepository =>
    *  `panels_insert` WITH CHECK policy stays a live defence. Returns `None` (nothing written) when the
    *  dashboard row is not visible to the caller. */
   def insertPlaced(panel: Panel, sizes: PlacementSizes): Future[Option[PlacedLayouts]] = {
-    val action = PanelLayoutPlacement
-      .insertAndAppend(panel.dashboardId, table += domainToRow(panel), _ => Vector(panel.id -> sizes))
-      .map(placed => Option(placed.head))
-      .transactionally
+    val action = (panel match {
+      // HEL-2028: a group's members leave the grid in the same transaction, after the member and dashboard locks.
+      case g: GroupPanel =>
+        PanelGroupDbio.createGroup(g.dashboardId, g.id, g.memberIds, sizes, table += domainToRow(panel)).map { stored =>
+          def item(items: Vector[DashboardLayoutItem]) = items.find(_.panelId == g.id).get
+          val l = stored.layout
+          Option(PlacedLayouts(item(l.lg), item(l.md), item(l.sm), item(l.xs), Some(stored.layoutVersion), Some(l)))
+        }
+      case _ =>
+        PanelLayoutPlacement
+          .insertAndAppend(panel.dashboardId, table += domainToRow(panel), _ => Vector(panel.id -> sizes))
+          .map(placed => Option(placed.head))
+    }).transactionally
     ctx.withUserContext(panel.ownerId.value)(action).recover { case _: PlacementTargetMissing => None }
   }
 
@@ -132,6 +141,12 @@ trait PanelMutationOps { self: PanelRepository =>
             val patched = PanelConfigCodec.applyConfigPatch(existingPanel, configJson) match {
               case Right(p)  => p
               case Left(err) => throw new IllegalArgumentException(s"panel '${item.id}' config patch: $err")
+            }
+            // HEL-2028: membership writes need the group lock sequence and a layout rewrite, so only the single PATCH route does them.
+            (existingPanel, patched) match {
+              case (e: GroupPanel, p: GroupPanel) if e.memberIds.toSet != p.memberIds.toSet =>
+                throw new IllegalArgumentException(s"panel '${item.id}': a group's members can only be changed with PATCH /api/panels/:id")
+              case _ => ()
             }
             val patchedRow = domainToRow(patched)
             updates += table.filter(_.id === item.id)

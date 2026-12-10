@@ -26,6 +26,7 @@ object PanelType {
   case object Divider  extends PanelType
   case object Output   extends PanelType
   case object Form     extends PanelType
+  case object Group    extends PanelType
 
   // HEL-904: was `Output` from the 5-value collapse commit — a genuine bug
   // (not a design decision), since `OutputPanelConfig` REQUIRES a non-empty
@@ -45,7 +46,8 @@ object PanelType {
     case "divider"  => Right(Divider)
     case "output"   => Right(Output)
     case "form"     => Right(Form)
-    case other      => Left("Unknown panel type. Valid values: text, markdown, image, divider, output, form")
+    case "group"    => Right(Group)
+    case other      => Left("Unknown panel type. Valid values: text, markdown, image, divider, output, form, group")
   }
 
   def asString(t: PanelType): String = t match {
@@ -55,6 +57,7 @@ object PanelType {
     case Divider  => "divider"
     case Output   => "output"
     case Form     => "form"
+    case Group    => "group"
   }
 }
 

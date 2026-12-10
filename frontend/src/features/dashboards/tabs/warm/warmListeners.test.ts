@@ -16,6 +16,7 @@ import {
   updatePanelTitle,
 } from "../../../panels/state/panelsSlice";
 import { swapPanelOutput } from "../../../panels/state/panelThunks";
+import { updatePanelGroup } from "../../../panels/state/panelGroupThunks";
 import { applyPatchSet, undoPatchSet } from "../../../patchSets/state/patchSetsSlice";
 import {
   applyProposal,
@@ -84,6 +85,7 @@ const OWN_WRITE_CASES: Array<[string, unknown, string[]]> = [
   ["updatePanelImage", updatePanelImage.fulfilled(panel("p", "A"), "r", {} as never), ["A"]],
   ["updatePanelDivider", updatePanelDivider.fulfilled(panel("p", "A"), "r", {} as never), ["A"]],
   ["updatePanelForm", updatePanelForm.fulfilled(panel("p", "A"), "r", {} as never), ["A"]],
+  ["updatePanelGroup", updatePanelGroup.fulfilled(panel("p", "A"), "r", {} as never), ["A"]],
   [
     "updatePanelOutputControls",
     updatePanelOutputControls.fulfilled(panel("p", "A"), "r", {} as never),
@@ -226,6 +228,7 @@ describe("own-write table (HEL-1575 task 4.0)", () => {
     uploadPanelImage:
       "excluded: stores an upload, not a dashboard edit (the panel PATCH that uses it is covered)",
     updatePanelForm: "covered: panels/updatePanelForm",
+    updatePanelGroup: "covered: panels/updatePanelGroup",
     updatePanelOutputControls: "covered: panels/updatePanelOutputControls",
     submitFormPanel: "excluded: appends a dataset row (data, not dashboard content)",
     updatePanelDivider: "covered: panels/updatePanelDivider",

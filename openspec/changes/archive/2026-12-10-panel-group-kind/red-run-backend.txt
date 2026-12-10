@@ -1,0 +1,14 @@
+RED RUN 1 (task 0.1), before any implementation file existed.
+Command (backend/, lane DB env exported):
+  nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.panels.PanelGroupRouteSpec"
+Result (tail of the run output):
+  [info] Total number of tests run: 18
+  [info] Suites: completed 1, aborted 0
+  [info] Tests: succeeded 0, failed 18, canceled 0, ignored 0, pending 0
+  [info] *** 18 TESTS FAILED ***
+  [error] Failed tests: com.helio.api.routes.panels.PanelGroupRouteSpec
+Representative failures: "key not found: id" on every create that should return the group (today the route
+answers 400 "Unknown panel type: 'group'"), and "400 Bad Request was not equal to 201 Created" in the layout PATCH case.
+Every 400-case test asserts the curated message, so today's generic 400 does not satisfy it.
+Mutations to record against the green run (task 9.1): drop the lock-order read (concurrent case must go red),
+drop the members-removed-from-layout step, drop the hero warning.

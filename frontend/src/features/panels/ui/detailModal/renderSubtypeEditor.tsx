@@ -3,6 +3,7 @@ import type { RefObject } from "react";
 import {
   isDividerPanel,
   isFormPanel,
+  isGroupPanel,
   isImagePanel,
   isMarkdownPanel,
   isTextPanel,
@@ -10,6 +11,7 @@ import {
 import type { Panel } from "../../types/panel";
 import { DividerEditor } from "../editors/DividerEditor";
 import { FormEditor } from "../editors/FormEditor";
+import { GroupEditor } from "../editors/GroupEditor";
 import { ImageEditor } from "../editors/ImageEditor";
 import { MarkdownEditor } from "../editors/MarkdownEditor";
 import { TextContentEditor } from "../editors/TextContentEditor";
@@ -22,6 +24,7 @@ export function renderSubtypeEditor({
   imageEditorRef,
   dividerEditorRef,
   formEditorRef,
+  groupEditorRef,
   handleSubtypeDirtyChange,
 }: {
   panel: Panel;
@@ -30,6 +33,7 @@ export function renderSubtypeEditor({
   imageEditorRef: RefObject<PanelEditorHandle | null>;
   dividerEditorRef: RefObject<PanelEditorHandle | null>;
   formEditorRef: RefObject<PanelEditorHandle | null>;
+  groupEditorRef: RefObject<PanelEditorHandle | null>;
   handleSubtypeDirtyChange: (d: boolean) => void;
 }) {
   if (isMarkdownPanel(panel)) {
@@ -67,6 +71,11 @@ export function renderSubtypeEditor({
   if (isFormPanel(panel)) {
     return (
       <FormEditor ref={formEditorRef} panel={panel} onDirtyChange={handleSubtypeDirtyChange} />
+    );
+  }
+  if (isGroupPanel(panel)) {
+    return (
+      <GroupEditor ref={groupEditorRef} panel={panel} onDirtyChange={handleSubtypeDirtyChange} />
     );
   }
   // Output-kind panels: no subtype editor — see OutputPanelSection instead;

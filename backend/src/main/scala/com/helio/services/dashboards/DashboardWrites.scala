@@ -50,7 +50,7 @@ private[dashboards] final class DashboardWrites(
       // HEL-1456 D5: every layout this write can store, the supplied breakpoints AND the stored ones it
       // writes back, is first restricted to the dashboard's live panels, so no update of any kind stores an
       // item for a panel that is not on the dashboard.
-      dashboardRepo.panelIdsInternal(dashboardId).flatMap { panelIds =>
+      dashboardRepo.gridPanelIdsInternal(dashboardId).flatMap { panelIds =>
         // HEL-1071: resolve (and, under `Validate`, validate) the layout BEFORE any write, including the
         // rename, so a rejected layout saves nothing.
         val (liveLayout, layoutResolved) = LayoutPolicy.resolveOnLive(read.layout, fields.layoutPatch, panelIds, layoutPolicy)

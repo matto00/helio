@@ -1,13 +1,6 @@
-import { type KeyboardEvent, type ReactElement, useEffect, useMemo, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  AlignLeft,
-  ClipboardList,
-  FileText,
-  Image as ImageIcon,
-  Minus,
-  Search,
-} from "lucide-react";
+import { Search } from "lucide-react";
 
 import "./OutputPicker.css";
 import { Modal } from "../../../shared/ui/Modal";
@@ -18,6 +11,8 @@ import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { createPanel, swapPanelOutput } from "../state/panelThunks";
 import { useOutputPickerData, type OutputPickerEntry } from "../hooks/useOutputPickerData";
 import { DatasetStep } from "./DatasetStep";
+import { GroupStep } from "./GroupStep";
+import { CONTENT_PANEL_KINDS } from "./outputPickerContentKinds";
 import type { Panel, PanelKind } from "../types/panel";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 
@@ -26,17 +21,6 @@ import { ICON_SIZE } from "../../../shared/ui/iconSize";
  *  value the search input publishes, per DESIGN.md §8 / the ADDED
  *  `output-picker` "Picker is keyboard-operable" requirement. */
 const OPTION_ID_PREFIX = "output-picker-option-";
-
-const CONTENT_PANEL_KINDS: { kind: PanelKind; label: string; icon: ReactElement }[] = [
-  { kind: "text", label: "Text", icon: <FileText size={ICON_SIZE.md} /> },
-  { kind: "markdown", label: "Markdown", icon: <AlignLeft size={ICON_SIZE.md} /> },
-  { kind: "image", label: "Image", icon: <ImageIcon size={ICON_SIZE.md} /> },
-  { kind: "divider", label: "Divider", icon: <Minus size={ICON_SIZE.md} /> },
-  // HEL-1084 design.md D6 — unlike the other four, activating Form doesn't
-  // create a panel directly: it switches the modal into the dataset step
-  // (see `datasetStepOpen` below).
-  { kind: "form", label: "Form", icon: <ClipboardList size={ICON_SIZE.md} /> },
-];
 
 // Flattened, keyboard-navigable item — either an Output entry or one of the
 // four content-panel row buttons. `OutputPicker`'s arrow-key nav walks this
@@ -82,6 +66,7 @@ export function OutputPicker({
   // HEL-1084 design.md D6 — activating the Form entry doesn't create a panel;
   // it switches the modal into this second step instead.
   const [datasetStepOpen, setDatasetStepOpen] = useState(false);
+  const [groupStepOpen, setGroupStepOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef(new Map<number, HTMLButtonElement>());
 
@@ -156,6 +141,10 @@ export function OutputPicker({
       setDatasetStepOpen(true);
       return;
     }
+    if (kind === "group") {
+      setGroupStepOpen(true);
+      return;
+    }
     if (isSubmitting) return;
     setSubmitError(null);
     setIsSubmitting(true);
@@ -224,6 +213,17 @@ export function OutputPicker({
     });
     return map;
   }, [flatItems]);
+
+  if (groupStepOpen) {
+    return (
+      <GroupStep
+        dashboardId={dashboardId}
+        panels={currentDashboardPanels}
+        onBack={() => setGroupStepOpen(false)}
+        onClose={onClose}
+      />
+    );
+  }
 
   if (datasetStepOpen) {
     return (

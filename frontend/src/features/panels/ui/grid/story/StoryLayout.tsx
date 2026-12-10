@@ -10,6 +10,7 @@ import { getOutputId } from "../../../state/panelNarrowing";
 import type { ImagePanel as ImagePanelModel, Panel } from "../../../types/panel";
 import { ImagePanel } from "../../ImagePanel";
 import { normalizeStoryTitle } from "./storyGroups";
+import "./StoryBands.css";
 import { storyRole, type StoryArrangement, type StoryRole, type StorySection } from "./storyPlan";
 
 /** Each member's role. An Output panel's role needs its Output kind: read from the shared meta cache, and fetched
@@ -65,6 +66,8 @@ function sectionKey(section: StorySection): string {
       return `pair:${section.chart}`;
     case "member":
       return section.id;
+    case "supporting":
+      return `supporting:${section.ids[0]}`;
   }
 }
 
@@ -99,7 +102,25 @@ function StorySectionView({
       );
     case "member":
       return member(section.id);
+    case "supporting":
+      return <div className="story-card__supporting">{section.ids.map(member)}</div>;
   }
+}
+
+/** A stored group's sections by band (design D6): the headline strip above everything, the main band (hero beside or
+ *  over the body), then the supporting row and the detail, each full width. The plan's order is kept inside a band. */
+function splitBands(sections: StorySection[]): {
+  top: StorySection[];
+  main: StorySection[];
+  bottom: StorySection[];
+} {
+  const isBottom = (s: StorySection) =>
+    s.kind === "supporting" || (s.kind === "member" && s.role === "table");
+  return {
+    top: sections.filter((s) => s.kind === "metrics"),
+    main: sections.filter((s) => s.kind !== "metrics" && !isBottom(s)),
+    bottom: sections.filter(isBottom),
+  };
 }
 
 function StoryMedia({
@@ -153,7 +174,10 @@ export function StoryLayout({
   mediaTitleId,
   renderMember,
   onMediaActivate,
+  rolePlacement = false,
 }: {
+  /** A stored group: members are placed in bands by role (headline above the hero, supporting row and detail below). */
+  rolePlacement?: boolean;
   sections: StorySection[];
   media: ImagePanelModel[];
   byId: Map<string, Panel>;
@@ -166,7 +190,20 @@ export function StoryLayout({
   /** A click on an image member (the phone stack opens that member's detail view). */
   onMediaActivate?: (panel: Panel, event: React.MouseEvent<HTMLElement>) => void;
 }) {
-  return (
+  const bands = rolePlacement
+    ? splitBands(sections)
+    : { top: [] as StorySection[], main: sections, bottom: [] as StorySection[] };
+  const view = (list: StorySection[]) =>
+    list.map((section) => (
+      <StorySectionView
+        key={sectionKey(section)}
+        section={section}
+        byId={byId}
+        roles={roles}
+        renderMember={renderMember}
+      />
+    ));
+  const layout = (
     <div className="story-card__layout">
       {media.length > 0 ? (
         <div className="story-card__media">
@@ -182,18 +219,16 @@ export function StoryLayout({
           ))}
         </div>
       ) : null}
-      {sections.length > 0 ? (
-        <div className="story-card__body">
-          {sections.map((section) => (
-            <StorySectionView
-              key={sectionKey(section)}
-              section={section}
-              byId={byId}
-              roles={roles}
-              renderMember={renderMember}
-            />
-          ))}
-        </div>
+      {bands.main.length > 0 ? <div className="story-card__body">{view(bands.main)}</div> : null}
+    </div>
+  );
+  if (!rolePlacement) return layout;
+  return (
+    <div className="story-card__bands">
+      {bands.top.length > 0 ? <div className="story-card__band">{view(bands.top)}</div> : null}
+      {media.length > 0 || bands.main.length > 0 ? layout : null}
+      {bands.bottom.length > 0 ? (
+        <div className="story-card__band">{view(bands.bottom)}</div>
       ) : null}
     </div>
   );

@@ -22,6 +22,26 @@ describe("buildIconBlocks", () => {
     expect(buildIconBlocks(items, panels, false).blocks).toHaveLength(3);
   });
 
+  it("never merges the members of a stored group into an automatic story (CR 7)", () => {
+    const panels = [
+      panel("a", "Pair", "image"),
+      panel("b", "Pair"),
+      {
+        id: "g",
+        title: "Stored",
+        type: "group",
+        config: { members: [{ panelId: "a" }, { panelId: "b" }], arrangement: "auto" },
+      } as unknown as Panel,
+    ];
+    const items = [item("g", 0, 0, 12, 4)];
+    const out = buildIconBlocks(
+      [item("a", 0, 0, 6, 2), item("b", 6, 0, 6, 2), ...items],
+      panels,
+      true,
+    );
+    expect(out.blocks.some((b) => b.key.startsWith("story:"))).toBe(false);
+  });
+
   it("gives an icon only to blocks a quarter of the width and two rows tall", () => {
     const panels = [panel("a", "A"), panel("b", "B"), panel("c", "C")];
     const items = [item("a", 0, 0, 12, 1), item("b", 0, 1, 2, 3), item("c", 2, 1, 4, 2)];

@@ -5,6 +5,7 @@
 import type { DashboardLayoutItem } from "../../../../dashboards/types/dashboard";
 import type { Panel } from "../../../types/panel";
 import { STORY_ROLE_RANK, storyRole } from "./storyPlan";
+import type { StoredGroupInfo } from "./storedGroups";
 
 /** Titles that never merge: empty, or a server/client default. Takes a `normalizeStoryTitle` result. */
 function isDefaultTitle(normalized: string): boolean {
@@ -34,8 +35,10 @@ export interface StoryGroup {
   memberIds: string[];
   /** Members in layout reading order (y, then x). */
   readingOrderIds: string[];
-  /** Bounding box of the members' layout items. */
+  /** Bounding box of the members' layout items (a stored group: its own layout item). */
   box: StoryBox;
+  /** Set only for a stored `group` panel (HEL-2028); automatic same-title groups leave it unset. */
+  stored?: StoredGroupInfo;
 }
 
 /** Trim, case-fold and collapse internal whitespace. */

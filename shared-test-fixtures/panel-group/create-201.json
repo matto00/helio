@@ -1,0 +1,127 @@
+{
+  "warnings": [
+    "More than one member has the hero role; the group draws the first as the main visual"
+  ],
+  "layouts": {
+    "lg": {
+      "h": 10,
+      "w": 4,
+      "x": 0,
+      "y": 0
+    },
+    "md": {
+      "h": 10,
+      "w": 4,
+      "x": 0,
+      "y": 0
+    },
+    "sm": {
+      "h": 10,
+      "w": 3,
+      "x": 0,
+      "y": 0
+    },
+    "xs": {
+      "h": 10,
+      "w": 2,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "appearance": {
+    "background": "transparent",
+    "color": "inherit",
+    "transparency": 0.0
+  },
+  "dashboardLayout": {
+    "layout": {
+      "lg": [
+        {
+          "x": 0,
+          "panelId": "m3",
+          "y": 10,
+          "h": 5,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 4
+        }
+      ],
+      "md": [
+        {
+          "x": 0,
+          "panelId": "m3",
+          "y": 10,
+          "h": 5,
+          "w": 4
+        },
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 4
+        }
+      ],
+      "sm": [
+        {
+          "x": 0,
+          "panelId": "m3",
+          "y": 10,
+          "h": 5,
+          "w": 3
+        },
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 3
+        }
+      ],
+      "xs": [
+        {
+          "x": 0,
+          "panelId": "m3",
+          "y": 10,
+          "h": 5,
+          "w": 2
+        },
+        {
+          "x": 0,
+          "panelId": "g1",
+          "y": 0,
+          "h": 10,
+          "w": 2
+        }
+      ]
+    },
+    "layoutVersion": 0
+  },
+  "layoutVersion": 0,
+  "config": {
+    "arrangement": "auto",
+    "members": [
+      {
+        "panelId": "m1",
+        "role": "hero"
+      },
+      {
+        "panelId": "m2",
+        "role": "hero"
+      }
+    ]
+  },
+  "layout": {
+    "h": 10,
+    "w": 4,
+    "x": 0,
+    "y": 0
+  },
+  "title": "Story",
+  "type": "group"
+}

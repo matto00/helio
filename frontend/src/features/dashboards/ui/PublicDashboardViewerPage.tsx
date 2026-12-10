@@ -32,13 +32,17 @@ import { PublicRemovedPanel } from "./PublicRemovedPanel";
 import { resolveDashboardLayout } from "../state/dashboardLayout";
 import { PublicPanelGrid } from "./PublicPanelGrid";
 import { PublicStoryListItem } from "./PublicStoryCard";
+import { groupMemberIds } from "../../panels/state/gridPanels";
 import { computeStoryGroups, storyStackEntries } from "../../panels/ui/grid/story/storyGroups";
 import { isStoryPanelsEnabled } from "../../panels/ui/grid/story/storyPrefs";
 
 import "./PublicDashboardViewerPage.css";
 import { Link2 } from "lucide-react";
 
-type ViewState = "loading" | "denied" | { panels: Panel[]; layout: DashboardLayout };
+type ViewState =
+  | "loading"
+  | "denied"
+  | { panels: Panel[]; layout: DashboardLayout; groupedIds: ReadonlySet<string> };
 
 export function PublicDashboardViewerPage() {
   const { dashboardId } = useParams<{ dashboardId: string }>();
@@ -56,7 +60,14 @@ export function PublicDashboardViewerPage() {
     let cancelled = false;
     fetchPublicDashboardPanels(dashboardId, token)
       .then(({ panels, layout }) => {
-        if (!cancelled) setState({ panels, layout });
+        // HEL-2028 D9: a viewer draws a group's members as ordinary panels (no group card), so the group itself is dropped.
+        if (!cancelled) {
+          setState({
+            panels: panels.filter((p) => p.type !== "group"),
+            layout,
+            groupedIds: groupMemberIds(panels),
+          });
+        }
       })
       .catch(() => {
         // Deliberately ignores the error's status/body -- expired, revoked, nonexistent, and
@@ -91,6 +102,7 @@ export function PublicDashboardViewerPage() {
       token={token as string}
       panels={state.panels}
       layout={state.layout}
+      groupedIds={state.groupedIds}
     />
   );
 }
@@ -103,11 +115,14 @@ function PublicDashboardContent({
   token,
   panels,
   layout,
+  groupedIds,
 }: {
   dashboardId: string;
   token: string;
   panels: Panel[];
   layout: DashboardLayout;
+  /** Members of a stored group: drawn as ordinary panels, but never merged into an automatic story (HEL-2028). */
+  groupedIds: ReadonlySet<string>;
 }) {
   // `measureBeforeMount`: the hook starts at a 1280px default and measures only after the first commit, so without it a
   // phone would first mount every panel body inside the grid (firing every rows/meta/form-schema read), then mount them
@@ -123,12 +138,12 @@ function PublicDashboardContent({
     const ordered = orderPanelsForMobileStack(panels, xs);
     const groups = storiesEnabled
       ? computeStoryGroups(
-          ordered.filter((panel) => !isOutputRemoved(panel)),
+          ordered.filter((panel) => !groupedIds.has(panel.id) && !isOutputRemoved(panel)),
           xs,
         )
       : [];
     return storyStackEntries(ordered, groups);
-  }, [panels, layout, storiesEnabled]);
+  }, [panels, layout, storiesEnabled, groupedIds]);
   return (
     <div
       ref={containerRef}
@@ -147,6 +162,7 @@ function PublicDashboardContent({
           panels={panels}
           layout={layout}
           width={width}
+          groupedIds={groupedIds}
         />
       ) : (
         <ul className="public-dashboard-viewer__panel-list" aria-label="Dashboard panels">

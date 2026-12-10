@@ -1,0 +1,11 @@
+Cycle 3b red run (before the stale in-flight promise fix)
+Command: npm --prefix frontend test -- --testPathPatterns=DesktopPanelGrid.layoutConflict --maxWorkers=3
+Result: Tests: 2 failed, 7 passed, 9 total
+
+ 1. "a non-409 rejection: flushLayoutNow resolves ok and updatePanelGroup sends its PATCH"
+      flushLayoutNow(): Expected "ok", Received "failed"
+ 2. "an invalid rebase (the 409 cannot be retried): flushLayoutNow resolves ok and updatePanelGroup sends its PATCH"
+      flushLayoutNow(): Expected "ok", Received "failed"
+
+Cause: persistLayout returns inFlightPromiseRef.current when the layout equals the baseline, and that ref still holds the
+settled "failed" promise of the rejected save.

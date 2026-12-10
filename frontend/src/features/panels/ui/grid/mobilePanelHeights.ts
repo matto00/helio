@@ -84,11 +84,13 @@ export function computeMobilePanelHeight(
       // internal scroller until output-kind-aware sizing lands. `h`/`w` are
       // unused for this kind today (see doc comment above).
       return { height: null, scrollsInternally: true };
+    // A group (HEL-2028) never scrolls: it grows to its content, and the phone draws its members as ordinary panels.
     case "markdown":
     case "text":
     case "image":
     case "divider":
     case "form":
+    case "group":
       return { height: null, scrollsInternally: false };
   }
 }

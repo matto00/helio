@@ -11,7 +11,7 @@ import com.helio.domain.engine.DatasetRowValidator
 import com.helio.domain.model._
 import com.helio.domain.panels._
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
-import com.helio.infrastructure.persistence.panels.PanelRepository
+import com.helio.infrastructure.persistence.panels.{GroupLayoutResult, GroupMembershipRejected, PanelRepository}
 import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository}
 import com.helio.infrastructure.persistence.sources.{DataSourceRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.storage.FileSystem
@@ -219,6 +219,9 @@ final class PanelService(
       case Some(panel) =>
         authorizeEditorOnDashboard(panel.dashboardId, user).flatMap {
           case Left(err) => Future.successful(Left(err))
+          // HEL-2028 slice 1: a group's deep copy (members and all) is slice 2.
+          case Right(_) if panel.isInstanceOf[GroupPanel] =>
+            Future.successful(Left(ServiceError.BadRequest(GroupPanel.DuplicateNotSupported)))
           case Right(_) =>
             lifecycleWrites.duplicatePlaced(panel, panelId, user)
         }
@@ -319,6 +322,14 @@ final class PanelService(
       request: UpdatePanelRequest,
       user: AuthenticatedUser
   ): Future[Either[ServiceError, Panel]] =
+    updateWithLayout(panelId, request, user).map(_.map(_._1))
+
+  /** [[update]] plus the layout a group membership change stored (HEL-2028), `None` for every other write. */
+  def updateWithLayout(
+      panelId: PanelId,
+      request: UpdatePanelRequest,
+      user: AuthenticatedUser
+  ): Future[Either[ServiceError, (Panel, Option[GroupLayoutResult])]] =
     panelRepo.findById(panelId, Some(user)).flatMap {
       case None =>
         Future.successful(Left(ServiceError.NotFound("Panel not found")))
@@ -331,13 +342,14 @@ final class PanelService(
               case Right(spec) =>
                 patchApplier.apply(panelId, existing.dashboardId, user, spec)
                   .map {
-                    case Some(panel) =>
+                    case Some((panel, layout)) =>
                       audit("panel.update", Some(panel.id.value), user)
-                      Right(panel)
+                      Right((panel, layout))
                     case None        => Left(ServiceError.NotFound("Panel not found"))
                   }
                   .recover {
                     case DashboardWriteAccessRevoked(access) => Left(DashboardWriteRefusal(access, "Panel not found"))
+                    case GroupMembershipRejected(message)    => Left(ServiceError.BadRequest(message))
                     case ex: IllegalArgumentException        => Left(ServiceError.BadRequest(ex.getMessage))
                   }
             }

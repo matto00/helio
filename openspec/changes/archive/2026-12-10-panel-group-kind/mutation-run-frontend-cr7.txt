@@ -1,0 +1,839 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=3 --testPathPatterns=PublicDashboardViewerPage.story|MobilePanelStack.story
+
+FAIL src/features/panels/ui/grid/story/MobilePanelStack.story.test.tsx
+  ● Console
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |       .catch(() => {
+      71 |         if (!cancelled) {
+    > 72 |           setOutput(null);
+         |           ^
+      73 |           setIsLoading(false);
+      74 |         }
+      75 |       });
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:72:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to MobileStoryItem inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      24 |     let cancelled = false;
+      25 |     void Promise.allSettled(missing.map(fetchOutputMeta)).then(() => {
+    > 26 |       if (!cancelled) bump();
+         |                       ^
+      27 |     });
+      28 |     return () => {
+      29 |       cancelled = true;
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchReducerAction (node_modules/react-dom/cjs/react-dom-client.development.js:9503:13)
+      at src/features/panels/ui/grid/story/StoryLayout.tsx:26:23
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |       .catch(() => {
+      71 |         if (!cancelled) {
+    > 72 |           setOutput(null);
+         |           ^
+      73 |           setIsLoading(false);
+      74 |         }
+      75 |       });
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:72:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to MobileStoryItem inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      24 |     let cancelled = false;
+      25 |     void Promise.allSettled(missing.map(fetchOutputMeta)).then(() => {
+    > 26 |       if (!cancelled) bump();
+         |                       ^
+      27 |     });
+      28 |     return () => {
+      29 |       cancelled = true;
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchReducerAction (node_modules/react-dom/cjs/react-dom-client.development.js:9503:13)
+      at src/features/panels/ui/grid/story/StoryLayout.tsx:26:23
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |       .catch(() => {
+      71 |         if (!cancelled) {
+    > 72 |           setOutput(null);
+         |           ^
+      73 |           setIsLoading(false);
+      74 |         }
+      75 |       });
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:72:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to MobileStoryItem inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      24 |     let cancelled = false;
+      25 |     void Promise.allSettled(missing.map(fetchOutputMeta)).then(() => {
+    > 26 |       if (!cancelled) bump();
+         |                       ^
+      27 |     });
+      28 |     return () => {
+      29 |       cancelled = true;
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchReducerAction (node_modules/react-dom/cjs/react-dom-client.development.js:9503:13)
+      at src/features/panels/ui/grid/story/StoryLayout.tsx:26:23
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |       .catch(() => {
+      71 |         if (!cancelled) {
+    > 72 |           setOutput(null);
+         |           ^
+      73 |           setIsLoading(false);
+      74 |         }
+      75 |       });
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:72:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to MobileStoryItem inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      24 |     let cancelled = false;
+      25 |     void Promise.allSettled(missing.map(fetchOutputMeta)).then(() => {
+    > 26 |       if (!cancelled) bump();
+         |                       ^
+      27 |     });
+      28 |     return () => {
+      29 |       cancelled = true;
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchReducerAction (node_modules/react-dom/cjs/react-dom-client.development.js:9503:13)
+      at src/features/panels/ui/grid/story/StoryLayout.tsx:26:23
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |       .catch(() => {
+      71 |         if (!cancelled) {
+    > 72 |           setOutput(null);
+         |           ^
+      73 |           setIsLoading(false);
+      74 |         }
+      75 |       });
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:72:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to MobileStoryItem inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      24 |     let cancelled = false;
+      25 |     void Promise.allSettled(missing.map(fetchOutputMeta)).then(() => {
+    > 26 |       if (!cancelled) bump();
+         |                       ^
+      27 |     });
+      28 |     return () => {
+      29 |       cancelled = true;
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchReducerAction (node_modules/react-dom/cjs/react-dom-client.development.js:9503:13)
+      at src/features/panels/ui/grid/story/StoryLayout.tsx:26:23
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |       .catch(() => {
+      71 |         if (!cancelled) {
+    > 72 |           setOutput(null);
+         |           ^
+      73 |           setIsLoading(false);
+      74 |         }
+      75 |       });
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:72:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to MobileStoryItem inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      24 |     let cancelled = false;
+      25 |     void Promise.allSettled(missing.map(fetchOutputMeta)).then(() => {
+    > 26 |       if (!cancelled) bump();
+         |                       ^
+      27 |     });
+      28 |     return () => {
+      29 |       cancelled = true;
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchReducerAction (node_modules/react-dom/cjs/react-dom-client.development.js:9503:13)
+      at src/features/panels/ui/grid/story/StoryLayout.tsx:26:23
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |       .catch(() => {
+      71 |         if (!cancelled) {
+    > 72 |           setOutput(null);
+         |           ^
+      73 |           setIsLoading(false);
+      74 |         }
+      75 |       });
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:72:11
+
+    console.error
+      An update to PanelCardBody inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      71 |         if (!cancelled) {
+      72 |           setOutput(null);
+    > 73 |           setIsLoading(false);
+         |           ^
+      74 |         }
+      75 |       });
+      76 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/panels/hooks/useOutputMeta.ts:73:11
+
+  ● MobilePanelStack stories (flag on) › never merges members of a stored group into an automatic story (HEL-2028 task 6.6)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 4
+    Received length: 2
+    Received object: [<article aria-labelledby="_r_0_" class="panel-grid-card story-card story-card--stack mobile-panel-stack__item" data-arrangement="stack" data-has-media="" data-story-key="story:p-out" role="region" style="--panel-surface-override: rgba(81, 79, 78, 0.15000000000000002); --panel-text-override: #fdfcfa; --panel-tone-success: #b7e7d0; --panel-tone-warning: #f9d896; --panel-tone-error: #fbd5ce; --panel-tone-muted: #c9c5c0; --panel-secondary-text-mix: 67%;"><div class="story-card__content"><div class="panel-grid-card__top story-card__top"><div class="panel-grid-card__title-area"><h3 class="panel-grid-card__title" id="_r_0_" title="Launch">Launch</h3></div></div><div class="story-card__layout"><div class="story-card__media"><figure class="story-card__figure" data-story-media="p-img"><div class="image-panel-frame"><div class="image-panel"><img alt="" class="image-panel__img" src="/api/uploads/image/x" style="object-fit: cover;" /></div></div></figure></div><div class="story-card__body"><section class="story-card__member" data-panel-type="markdown" data-role="text" data-story-member="p-md"><div class="crossfade"><div class="crossfade__layer"><div aria-label="Loading data" class="suspense-fallback suspense-fallback--panel"><div class="panel-body-skeleton"><span … /></div></div></div></div></section><section class="story-card__member" data-panel-type="output" data-role="other" data-story-member="p-out"><div class="story-card__member-head"><span /><span class="provenance-trigger"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Data provenance" class="ui-icon-btn ui-icon-btn--ghost ui-icon-btn--xs provenance-trigger__btn" title="Data provenance" type="button"><span aria-hidden="true" class="ui-icon-btn__icon"><svg … /></span></button></span></div><div class="crossfade"><div class="crossfade__layer"><div class="panel-content panel-content--state"><span class="panel-content__state-label">No data available</span></div></div></div><div class="sr-only" role="status" /></section></div></div></div></article>, <article class="panel-grid-card mobile-panel-stack__item mobile-panel-stack__item--markdown" style="--panel-surface-override: rgba(81, 79, 78, 0.15000000000000002); --panel-text-override: #fdfcfa; --panel-tone-success: #b7e7d0; --panel-tone-warning: #f9d896; --panel-tone-error: #fbd5ce; --panel-tone-muted: #c9c5c0; --panel-secondary-text-mix: 67%;"><div class="mobile-panel-stack__header mobile-panel-stack__header--with-actions"><h3 class="panel-grid-card__title">Notes</h3></div><div class="crossfade"><div class="crossfade__layer"><div aria-label="Loading data" class="suspense-fallback suspense-fallback--panel"><div class="panel-body-skeleton"><span aria-hidden="true" class="ui-skeleton ui-skeleton--block panel-body-skeleton__block" /></div></div></div></div></article>]
+
+      121 |       { panels: { items: panels } },
+      122 |     );
+    > 123 |     expect(container.querySelectorAll(".mobile-panel-stack > *")).toHaveLength(4);
+          |                                                                   ^
+      124 |     expect(container.querySelector("[data-story-key]")).toBeNull();
+      125 |   });
+      126 |
+
+      at Object.<anonymous> (src/features/panels/ui/grid/story/MobilePanelStack.story.test.tsx:123:67)
+
+FAIL src/features/dashboards/ui/PublicDashboardViewerPage.story.test.tsx
+  ● PublicDashboardViewerPage stories, stacked list › never merges the members of a stored group into an automatic story (HEL-2028 task 6.6)
+
+    expect(received).toBeNull()
+
+    Received: <article aria-labelledby="_r_6_" class="panel-grid-card story-card story-card--stack public-dashboard-viewer__story" data-arrangement="stack" data-has-media="" data-story-key="story:t" role="region"><div class="story-card__content"><div class="panel-grid-card__top story-card__top"><div class="panel-grid-card__title-area"><h2 class="panel-grid-card__title" id="_r_6_" title="Launch">Launch</h2></div></div><div class="story-card__layout"><div class="story-card__media"><figure class="story-card__figure" data-story-media="img"><div class="image-panel-frame"><div class="image-panel"><img alt="" class="image-panel__img" src="/api/uploads/image/abc" style="object-fit: cover;" /></div><p class="image-panel__caption" title="A caption">A caption</p></div></figure></div><div class="story-card__body"><div class="story-card__metrics"><section class="story-card__member" data-panel-type="output" data-role="metric" data-story-member="m"><div class="story-card__member-head"><span /><span class="provenance-trigger"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Data provenance" class="ui-icon-btn ui-icon-btn--ghost ui-icon-btn--xs provenance-trigger__btn" title="Data provenance" type="button"><span aria-hidden="true" class="ui-icon-btn__icon"><svg … /></span></button></span></div><div class="story-card__member-slot"><div class="story-card__member-host"><div class="crossfade"><div aria-hidden="true" class="crossfade__layer crossfade__skeleton crossfade__skeleton--leaving" inert=""><div … /></div><div class="crossfade__layer crossfade__content--entering"><div … /></div></div></div></div></section></div><section class="story-card__member" data-panel-type="markdown" data-role="text" data-story-member="md"><div class="story-card__member-head"><span /></div><div class="story-card__member-slot"><div class="story-card__member-host"><div class="crossfade"><div class="crossfade__layer"><div class="markdown-panel"><div … /></div></div></div></div></div></section><section class="story-card__member" data-panel-type="output" data-role="table" data-story-member="t"><div class="story-card__member-head"><span /><span class="provenance-trigger"><button aria-expanded="false" aria-haspopup="dialog" aria-label="Data provenance" class="ui-icon-btn ui-icon-btn--ghost ui-icon-btn--xs provenance-trigger__btn" title="Data provenance" type="button"><span aria-hidden="true" class="ui-icon-btn__icon"><svg aria-hidden="true" class="lucide lucide-info" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><circle … /><path … /><path … /></svg></span></button></span></div><div class="story-card__member-slot"><div class="story-card__member-host"><div class="crossfade"><div aria-hidden="true" class="crossfade__layer crossfade__skeleton crossfade__skeleton--leaving" inert=""><div aria-label="Loading data" class="panel-content panel-content--state"><div … /></div></div><div class="crossfade__layer crossfade__content--entering"><div class="panel-content panel-content--table"><div … /></div></div></div></div></div></section></div></div></div></article>
+
+      250 |     const { container } = renderViewer();
+      251 |     await settled();
+    > 252 |     expect(container.querySelector("[data-story-key]")).toBeNull();
+          |                                                         ^
+      253 |     expect(screen.getAllByText("Launch")).toHaveLength(4);
+      254 |   });
+      255 |
+
+      at Object.<anonymous> (src/features/dashboards/ui/PublicDashboardViewerPage.story.test.tsx:252:57)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 17 passed, 19 total
+Snapshots:   0 total
+Time:        4.568 s, estimated 5 s
+Ran all test suites matching PublicDashboardViewerPage.story|MobilePanelStack.story.

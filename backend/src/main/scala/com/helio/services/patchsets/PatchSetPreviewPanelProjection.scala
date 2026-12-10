@@ -72,6 +72,9 @@ private[patchsets] object PatchSetPreviewPanelProjection {
       case p: ImagePanel      => p.copy(title = t(p.title), appearance = a(p.appearance))
       case p: DividerPanel    => p.copy(title = t(p.title), appearance = a(p.appearance))
       case p: OutputPanel     => p.copy(title = t(p.title), appearance = a(p.appearance))
+      // HEL-2028: the form arm was missing (a MatchError on a form panel), and a group would have hit the same.
+      case p: FormPanel       => p.copy(title = t(p.title), appearance = a(p.appearance))
+      case p: GroupPanel      => p.copy(title = t(p.title), appearance = a(p.appearance))
     }
   }
 }

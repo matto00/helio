@@ -1,4 +1,4 @@
-export type PanelKind = "output" | "text" | "markdown" | "image" | "divider" | "form";
+export type PanelKind = "output" | "text" | "markdown" | "image" | "divider" | "form" | "group";
 
 export type ImageFit = "contain" | "cover" | "fill";
 
@@ -128,10 +128,27 @@ export interface FormPanelConfig {
   submit: FormSubmitSpec;
 }
 
+// HEL-2028: a `group` panel holds 2 to 8 member panels and lays them out by role. Mirrors backend
+// `domain/panels/GroupPanel.scala` and `schemas/panels/panel.schema.json`'s `GroupConfig`; no member geometry is stored.
+export type GroupRole = "hero" | "headline" | "body" | "detail" | "supporting";
+export type GroupArrangement = "auto" | "stack" | "media-left" | "media-right" | "overlay";
+
+export interface GroupMember {
+  panelId: string;
+  /** Absent = the default for the member's kind (`defaultGroupRoles`). */
+  role?: GroupRole;
+}
+
+export interface GroupPanelConfig {
+  members: GroupMember[];
+  arrangement: GroupArrangement;
+}
+
 export type PanelConfig =
   | OutputPanelConfig
   | TextPanelConfig
   | MarkdownPanelConfig
   | ImagePanelConfig
   | DividerPanelConfig
-  | FormPanelConfig;
+  | FormPanelConfig
+  | GroupPanelConfig;

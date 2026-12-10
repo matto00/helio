@@ -1,41 +1,34 @@
 import { clearStoryArrangements, isStoryPanelsEnabled } from "./storyPrefs";
 
-describe("isStoryPanelsEnabled (standing constraint C1)", () => {
+// HEL-2028 D7: automatic grouping is on by default on every surface; only an explicit "off" opts out.
+describe("isStoryPanelsEnabled", () => {
   afterEach(() => window.localStorage.removeItem("helio.storyPanels"));
 
-  it("is off when the flag is unset", () => {
-    expect(isStoryPanelsEnabled()).toBe(false);
-  });
-
-  it("is off for an explicit off and for any other value", () => {
-    window.localStorage.setItem("helio.storyPanels", "off");
-    expect(isStoryPanelsEnabled()).toBe(false);
-    window.localStorage.setItem("helio.storyPanels", "true");
-    expect(isStoryPanelsEnabled()).toBe(false);
-  });
-
-  it("is on only for an explicit on", () => {
-    window.localStorage.setItem("helio.storyPanels", "on");
+  it("is on when the flag is unset", () => {
     expect(isStoryPanelsEnabled()).toBe(true);
   });
 
-  it("is off when storage is unavailable", () => {
+  it("is off only for an explicit off", () => {
+    window.localStorage.setItem("helio.storyPanels", "off");
+    expect(isStoryPanelsEnabled()).toBe(false);
+  });
+
+  it("is on for an explicit on and for any other value", () => {
+    window.localStorage.setItem("helio.storyPanels", "on");
+    expect(isStoryPanelsEnabled()).toBe(true);
+    window.localStorage.setItem("helio.storyPanels", "true");
+    expect(isStoryPanelsEnabled()).toBe(true);
+  });
+
+  it("is on when storage is unavailable", () => {
     const spy = jest.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("denied");
     });
     try {
-      expect(isStoryPanelsEnabled()).toBe(false);
+      expect(isStoryPanelsEnabled()).toBe(true);
     } finally {
       spy.mockRestore();
     }
-  });
-
-  it("is off even where the dev-server default would apply", () => {
-    jest.isolateModules(() => {
-      jest.doMock("../../../../../config/env", () => ({ IS_DEV: true }));
-      const mod = require("./storyPrefs") as typeof import("./storyPrefs");
-      expect(mod.isStoryPanelsEnabled()).toBe(false);
-    });
   });
 });
 

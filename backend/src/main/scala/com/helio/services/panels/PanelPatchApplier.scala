@@ -1,7 +1,7 @@
 package com.helio.services.panels
 
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.panels.PanelRepository
+import com.helio.infrastructure.persistence.panels.{GroupLayoutResult, PanelRepository}
 
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
@@ -27,13 +27,13 @@ private[services] final class PanelPatchApplier(panelRepo: PanelRepository)(impl
       dashboardId: DashboardId,
       actor: AuthenticatedUser,
       spec: ResolvedPanelPatch
-  ): Future[Option[Panel]] =
+  ): Future[Option[(Panel, Option[GroupLayoutResult])]] =
     // Privileged internal read: ACL was already checked by PanelService.update
     // via authorizeEditorOnDashboard before delegating here.
     panelRepo.findByIdInternal(panelId).flatMap {
       case None => Future.successful(None)
       case Some(existing) =>
-        if (!spec.hasAnyField) Future.successful(Some(existing))
-        else panelRepo.applyPatch(panelId, dashboardId, actor, spec.trimmedTitle, spec.appearance, spec.configPatch, Instant.now())
+        if (!spec.hasAnyField) Future.successful(Some((existing, None)))
+        else panelRepo.applyPatchWithLayout(panelId, dashboardId, actor, spec.trimmedTitle, spec.appearance, spec.configPatch, Instant.now())
     }
 }

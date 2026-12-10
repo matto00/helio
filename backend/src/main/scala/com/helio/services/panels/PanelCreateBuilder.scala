@@ -145,6 +145,11 @@ private[panels] final class PanelCreateBuilder(
               val labeled = itemLabel(idx).fold(msg)(label => s"$label: $msg")
               Future.successful(Left(ServiceError.BadRequest(labeled)))
             case Left(err)    => Future.successful(Left(err))
+            // HEL-2028: a group's member checks and layout rewrite live in the single-create transaction only.
+            case Right(_: GroupPanel) =>
+              Future.successful(Left(ServiceError.BadRequest(
+                itemLabel(idx).fold("")(l => s"$l: ") + "A group cannot be created in a batch; create it with POST /api/panels"
+              )))
             case Right(built) => loop(remaining.tail, acc :+ built)
           }
       }

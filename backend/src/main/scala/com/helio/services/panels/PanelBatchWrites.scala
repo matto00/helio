@@ -42,6 +42,7 @@ private[panels] final class PanelBatchWrites(
     // write). This is the path the live edit UI uses.
     val batchValidation = for {
       _ <- validateBatchTypeMatch(items.zip(panels))
+      _ <- validateBatchGroupMembers(items.zip(panels))
       _ <- validateBatchChartTypes(items)
     } yield ()
     batchValidation match {

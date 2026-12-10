@@ -137,5 +137,7 @@ final case class PlacedLayouts(
     md: DashboardLayoutItem,
     sm: DashboardLayoutItem,
     xs: DashboardLayoutItem,
-    layoutVersion: Option[Long] = None
+    layoutVersion: Option[Long] = None,
+    // HEL-2028: set only by a group create, whose write also rewrote every other item (members left the grid).
+    dashboardLayout: Option[DashboardLayout] = None
 )

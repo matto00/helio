@@ -1,0 +1,38 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2028-1796901423965-40987@example.test
+  ✘  1 [dev] › e2e/hel2028-panel-groups.spec.ts:377:5 › edit mode: an automatic group and a group created while editing are content-fit and not clipped (5.9s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2028-panel-groups.spec.ts:377:5 › edit mode: an automatic group and a group created while editing are content-fit and not clipped 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m12[39m
+
+      56 |     });
+      57 |   expect(overflow.card).toBeLessThanOrEqual(1);
+    > 58 |   expect(overflow.content).toBeLessThanOrEqual(1);
+         |                            ^
+      59 | }
+      60 |
+      61 | test("news overview pair is one card with no group scrollbar at lg, md and sm", async ({
+        at noScrollbar (/home/matt/Development/helio/.claude/worktrees/feature/panel-group-kind/HEL-2028/e2e/hel2028-panel-groups.spec.ts:58:28)
+        at /home/matt/Development/helio/.claude/worktrees/feature/panel-group-kind/HEL-2028/e2e/hel2028-panel-groups.spec.ts:416:5
+
+    Error Context: test-results/hel2028-panel-groups-edit--5e902-content-fit-and-not-clipped-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2028-panel-groups-edit--5e902-content-fit-and-not-clipped-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2028-panel-groups-edit--5e902-content-fit-and-not-clipped-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2028-panel-groups.spec.ts:377:5 › edit mode: an automatic group and a group created while editing are content-fit and not clipped 

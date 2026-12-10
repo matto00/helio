@@ -1,0 +1,966 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=3 --testPathPatterns=storedGroups.test|StoryPanelCard.stored
+
+FAIL src/features/panels/ui/grid/story/storedGroups.test.ts
+  ● resolveStoredArrangement (task 6.1: no stored auto is mapped to stack) › auto draws the text beside the image at 8+ lg columns and under it below
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "media-left"
+    Received: "stack"
+
+      23 | describe("resolveStoredArrangement (task 6.1: no stored auto is mapped to stack)", () => {
+      24 |   it("auto draws the text beside the image at 8+ lg columns and under it below", () => {
+    > 25 |     expect(resolveStoredArrangement("auto", true, 12)).toBe("media-left");
+         |                                                        ^
+      26 |     expect(resolveStoredArrangement("auto", true, 6)).toBe("stack");
+      27 |     expect(resolveStoredArrangement("auto", false, 12)).toBe("stack");
+      28 |   });
+
+      at Object.<anonymous> (src/features/panels/ui/grid/story/storedGroups.test.ts:25:56)
+
+  ● storedGroupStoryRoles (the ticket's role defaults reach the card) › uses the kind default when the stored role is absent
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "media"
+    Received: "text"
+
+      40 |   it("uses the kind default when the stored role is absent", () => {
+      41 |     const roles = storedGroupStoryRoles(members, new Map(), kind);
+    > 42 |     expect(roles.get("img")).toBe("media"); // hero image
+         |                              ^
+      43 |     expect(roles.get("txt")).toBe("text"); // body
+      44 |     expect(roles.get("tbl")).toBe("table"); // detail
+      45 |     expect(roles.get("kpi")).toBe("metric"); // headline
+
+      at Object.<anonymous> (src/features/panels/ui/grid/story/storedGroups.test.ts:42:30)
+
+FAIL src/features/panels/ui/grid/story/StoryPanelCard.stored.test.tsx
+  ● Console
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+    console.error
+      A suspended resource finished loading inside a test, but the event was not wrapped in act(...).
+      
+      When testing, code that resolves suspended data should be wrapped into act(...):
+      
+      act(() => {
+        /* finish loading suspended data */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at pingSuspendedRoot (node_modules/react-dom/cjs/react-dom-client.development.js:20302:17)
+
+  ● a stored group's card › auto draws the text beside the image at 12 lg columns and under it at 6
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "media-left"
+    Received: "stack"
+
+      82 |     renderCard("owner", 12).unmount();
+      83 |     renderCard("owner", 12);
+    > 84 |     expect(arrangementOf()).toBe("media-left");
+         |                             ^
+      85 |   });
+      86 |
+      87 |   it("auto stacks when the group is narrow", () => {
+
+      at Object.<anonymous> (src/features/panels/ui/grid/story/StoryPanelCard.stored.test.tsx:84:29)
+
+  ● a stored group's card › an owner choosing an arrangement PATCHes the group config
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Held story arrangement"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Held story":
+      [36m<article[39m
+        [33maria-labelledby[39m=[32m"_r_4_"[39m
+        [33mclass[39m=[32m"panel-grid-card story-card"[39m
+        [33mdata-arrangement[39m=[32m"stack"[39m
+        [33mdata-story-key[39m=[32m"g"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mstyle[39m=[32m"--panel-surface-override: rgba(81, 79, 78, 0.15000000000000002); --panel-text-override: #fdfcfa; --panel-tone-success: #b7e7d0; --panel-tone-warning: #f9d896; --panel-tone-error: #fbd5ce; --panel-tone-muted: #c9c5c0; --panel-secondary-text-mix: 67%;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Held story":
+      [36m<h3[39m
+        [33mclass[39m=[32m"panel-grid-card__title"[39m
+        [33mid[39m=[32m"_r_4_"[39m
+        [33mtitle[39m=[32m"Held story"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Fullscreen Held story":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Fullscreen Held story"[39m
+        [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--secondary ui-icon-btn--xs panel-grid-card__fullscreen-btn"[39m
+        [33mtitle[39m=[32m"Fullscreen"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      presentation:
+
+      Name "":
+      [36m<img[39m
+        [33malt[39m=[32m""[39m
+        [33mclass[39m=[32m"image-panel__img"[39m
+        [33msrc[39m=[32m"https://example.test/hero.png"[39m
+        [33mstyle[39m=[32m"object-fit: contain;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<article[39m
+          [33maria-labelledby[39m=[32m"_r_4_"[39m
+          [33mclass[39m=[32m"panel-grid-card story-card"[39m
+          [33mdata-arrangement[39m=[32m"stack"[39m
+          [33mdata-story-key[39m=[32m"g"[39m
+          [33mrole[39m=[32m"region"[39m
+          [33mstyle[39m=[32m"--panel-surface-override: rgba(81, 79, 78, 0.15000000000000002); --panel-text-override: #fdfcfa; --panel-tone-success: #b7e7d0; --panel-tone-warning: #f9d896; --panel-tone-error: #fbd5ce; --panel-tone-muted: #c9c5c0; --panel-secondary-text-mix: 67%;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"story-card__content"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"panel-grid-card__top story-card__top"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"panel-grid-card__title-area"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"panel-grid-card__title"[39m
+                  [33mid[39m=[32m"_r_4_"[39m
+                  [33mtitle[39m=[32m"Held story"[39m
+                [36m>[39m
+                  [0mHeld story[0m
+                [36m</h3>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"panel-grid-card__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Fullscreen Held story"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--secondary ui-icon-btn--xs panel-grid-card__fullscreen-btn"[39m
+                  [33mtitle[39m=[32m"Fullscreen"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-maximize-2"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M15 3h6v6"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m21 3-7 7"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m3 21 7-7"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M9 21H3v-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"story-card__layout"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"story-card__body"[39m
+              [36m>[39m
+                [36m<section[39m
+                  [33mclass[39m=[32m"story-card__member"[39m
+                  [33mdata-role[39m=[32m"text"[39m
+                  [33mdata-story-member[39m=[32m"i"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"crossfade"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"crossfade__layer"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"image-panel-frame"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"image-panel"[39m
+                        [36m>[39m
+                          [36m<img[39m
+                            [33malt[39m=[32m""[39m
+                            [33mclass[39m=[32m"image-panel__img"[39m
+                            [33msrc[39m=[32m"https://example.test/hero.png"[39m
+                            [33mstyle[39m=[32m"object-fit: contain;"[39m
+                          [36m/>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<dialog[39m
+                    [33maria-label[39m=[32m"Pic fullscreen"[39m
+                    [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-modal__inner"[39m
+                    [36m>[39m
+                      [36m<header[39m
+                        [33mclass[39m=[32m"ui-modal__header"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"ui-modal__header-text"[39m
+                        [36m>[39m
+                          [36m<h2[39m
+                            [33maria-live[39m=[32m"polite"[39m
+                            [33mclass[39m=[32m"ui-modal__title"[39m
+                            [33mtabindex[39m=[32m"-1"[39m
+                          [36m>[39m
+                            [0mPic[0m
+                          [36m</h2>[39m
+                          [36m<p[39m
+                            [33mclass[39m=[32m"ui-modal__description"[39m
+                          [36m>[39m
+                            [36m<span[39m
+                              [33mclass[39m=[32m"eyebrow"[39m
+                            [36m>[39m
+                              [0mimage[0m
+                            [36m</span>[39m
+                          [36m</p>[39m
+                        [36m</div>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Close"[39m
+                          [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                          [33mtitle[39m=[32m"Close"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"lucide lucide-x"[39m
+                              [33mfill[39m=[32m"none"[39m
+                              [33mheight[39m=[32m"16"[39m
+                              [33mstroke[39m=[32m"currentColor"[39m
+                              [33mstroke-linecap[39m=[32m"round"[39m
+                              [33mstroke-linejoin[39m=[32m"round"[39m
+                              [33mstroke-width[39m=[32m"2"[39m
+                              [33mviewBox[39m=[32m"0 0 24 24"[39m
+                              [33mwidth[39m=[32m"16"[39m
+                              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                            [36m>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"M18 6 6 18"[39m
+                              [36m/>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"m6 6 12 12"[39m
+                              [36m/>[39m
+                            [36m</svg>[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</header>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-modal__body"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</dialog>[39m
+                [36m</section>[39m
+                [36m<section[39m
+                  [33mclass[39m=[32m"story-card__member"[39m
+                  [33mdata-role[39m=[32m"text"[39m
+                  [33mdata-story-member[39m=[32m"w"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"crossfade"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"crossfade__layer"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"markdown-panel"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mdata-testid[39m=[32m"markdown-content"[39m
+                        [36m>[39m
+                          [0mSome words.[0m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<dialog[39m
+                    [33maria-label[39m=[32m"Words fullscreen"[39m
+                    [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-modal__inner"[39m
+                    [36m>[39m
+                      [36m<header[39m
+                        [33mclass[39m=[32m"ui-modal__header"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"ui-modal__header-text"[39m
+                        [36m>[39m
+                          [36m<h2[39m
+                            [33maria-live[39m=[32m"polite"[39m
+                            [33mclass[39m=[32m"ui-modal__title"[39m
+                            [33mtabindex[39m=[32m"-1"[39m
+                          [36m>[39m
+                            [0mWords[0m
+                          [36m</h2>[39m
+                          [36m<p[39m
+                            [33mclass[39m=[32m"ui-modal__description"[39m
+                          [36m>[39m
+                            [36m<span[39m
+                              [33mclass[39m=[32m"eyebrow"[39m
+                            [36m>[39m
+                              [0mmarkdown[0m
+                            [36m</span>[39m
+                          [36m</p>[39m
+                        [36m</div>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Close"[39m
+                          [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                          [33mtitle[39m=[32m"Close"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"lucide lucide-x"[39m
+                              [33mfill[39m=[32m"none"[39m
+                              [33mheight[39m=[32m"16"[39m
+                              [33mstroke[39m=[32m"currentColor"[39m
+                              [33mstroke-linecap[39m=[32m"round"[39m
+                              [33mstroke-linejoin[39m=[32m"round"[39m
+                              [33mstroke-width[39m=[32m"2"[39m
+                              [33mviewBox[39m=[32m"0 0 24 24"[39m
+                              [33mwidth[39m=[32m"16"[39m
+                              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                            [36m>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"M18 6 6 18"[39m
+                              [36m/>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"m6 6 12 12"[39m
+                              [36m/>[39m
+                            [36m</svg>[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</header>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-modal__body"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</dialog>[39m
+                [36m</section>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"panel-grid-card__footer"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"panel-grid-card__type-badge"[39m
+              [36m>[39m
+                [0mGroup[0m
+                [0m · [0m
+                [0m2[0m
+                [0m panels[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mUpdated [0m
+                [0m12/31/2023[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<dialog[39m
+            [33maria-label[39m=[32m"Held story fullscreen"[39m
+            [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay story-fullscreen"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__inner"[39m
+            [36m>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"ui-modal__header"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-modal__header-text"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33maria-live[39m=[32m"polite"[39m
+                    [33mclass[39m=[32m"ui-modal__title"[39m
+                    [33mtabindex[39m=[32m"-1"[39m
+                  [36m>[39m
+                    [0mHeld story[0m
+                  [36m</h2>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"ui-modal__description"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"eyebrow"[39m
+                    [36m>[39m
+                      [0mStory · [0m
+                      [0m2[0m
+                      [0m panels[0m
+                    [36m</span>[39m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Close"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                  [33mtitle[39m=[32m"Close"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-x"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"16"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"16"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M18 6 6 18"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 6 12 12"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</header>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__body"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</dialog>[39m
+        [36m</article>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+       98 |     request.mockResolvedValue({ ...stored } as never);
+       99 |     renderCard("owner");
+    > 100 |     fireEvent.click(screen.getByRole("button", { name: "Held story arrangement" }));
+          |                            ^
+      101 |     fireEvent.click(await screen.findByRole("menuitem", { name: "Overlay" }));
+      102 |     await waitFor(() => expect(request).toHaveBeenCalledWith("g", { arrangement: "overlay" }));
+      103 |   });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/panels/ui/grid/story/StoryPanelCard.stored.test.tsx:100:28)
+
+  ● a stored group's card › a refused write shows the server's message and keeps drawing the previous arrangement
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Held story arrangement"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Held story":
+      [36m<article[39m
+        [33maria-labelledby[39m=[32m"_r_5_"[39m
+        [33mclass[39m=[32m"panel-grid-card story-card"[39m
+        [33mdata-arrangement[39m=[32m"stack"[39m
+        [33mdata-story-key[39m=[32m"g"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mstyle[39m=[32m"--panel-surface-override: rgba(81, 79, 78, 0.15000000000000002); --panel-text-override: #fdfcfa; --panel-tone-success: #b7e7d0; --panel-tone-warning: #f9d896; --panel-tone-error: #fbd5ce; --panel-tone-muted: #c9c5c0; --panel-secondary-text-mix: 67%;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Held story":
+      [36m<h3[39m
+        [33mclass[39m=[32m"panel-grid-card__title"[39m
+        [33mid[39m=[32m"_r_5_"[39m
+        [33mtitle[39m=[32m"Held story"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Fullscreen Held story":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Fullscreen Held story"[39m
+        [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--secondary ui-icon-btn--xs panel-grid-card__fullscreen-btn"[39m
+        [33mtitle[39m=[32m"Fullscreen"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      presentation:
+
+      Name "":
+      [36m<img[39m
+        [33malt[39m=[32m""[39m
+        [33mclass[39m=[32m"image-panel__img"[39m
+        [33msrc[39m=[32m"https://example.test/hero.png"[39m
+        [33mstyle[39m=[32m"object-fit: contain;"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<article[39m
+          [33maria-labelledby[39m=[32m"_r_5_"[39m
+          [33mclass[39m=[32m"panel-grid-card story-card"[39m
+          [33mdata-arrangement[39m=[32m"stack"[39m
+          [33mdata-story-key[39m=[32m"g"[39m
+          [33mrole[39m=[32m"region"[39m
+          [33mstyle[39m=[32m"--panel-surface-override: rgba(81, 79, 78, 0.15000000000000002); --panel-text-override: #fdfcfa; --panel-tone-success: #b7e7d0; --panel-tone-warning: #f9d896; --panel-tone-error: #fbd5ce; --panel-tone-muted: #c9c5c0; --panel-secondary-text-mix: 67%;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"story-card__content"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"panel-grid-card__top story-card__top"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"panel-grid-card__title-area"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"panel-grid-card__title"[39m
+                  [33mid[39m=[32m"_r_5_"[39m
+                  [33mtitle[39m=[32m"Held story"[39m
+                [36m>[39m
+                  [0mHeld story[0m
+                [36m</h3>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"panel-grid-card__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Fullscreen Held story"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--secondary ui-icon-btn--xs panel-grid-card__fullscreen-btn"[39m
+                  [33mtitle[39m=[32m"Fullscreen"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-maximize-2"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M15 3h6v6"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m21 3-7 7"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m3 21 7-7"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M9 21H3v-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"story-card__layout"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"story-card__body"[39m
+              [36m>[39m
+                [36m<section[39m
+                  [33mclass[39m=[32m"story-card__member"[39m
+                  [33mdata-role[39m=[32m"text"[39m
+                  [33mdata-story-member[39m=[32m"i"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"crossfade"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"crossfade__layer"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"image-panel-frame"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"image-panel"[39m
+                        [36m>[39m
+                          [36m<img[39m
+                            [33malt[39m=[32m""[39m
+                            [33mclass[39m=[32m"image-panel__img"[39m
+                            [33msrc[39m=[32m"https://example.test/hero.png"[39m
+                            [33mstyle[39m=[32m"object-fit: contain;"[39m
+                          [36m/>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<dialog[39m
+                    [33maria-label[39m=[32m"Pic fullscreen"[39m
+                    [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-modal__inner"[39m
+                    [36m>[39m
+                      [36m<header[39m
+                        [33mclass[39m=[32m"ui-modal__header"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"ui-modal__header-text"[39m
+                        [36m>[39m
+                          [36m<h2[39m
+                            [33maria-live[39m=[32m"polite"[39m
+                            [33mclass[39m=[32m"ui-modal__title"[39m
+                            [33mtabindex[39m=[32m"-1"[39m
+                          [36m>[39m
+                            [0mPic[0m
+                          [36m</h2>[39m
+                          [36m<p[39m
+                            [33mclass[39m=[32m"ui-modal__description"[39m
+                          [36m>[39m
+                            [36m<span[39m
+                              [33mclass[39m=[32m"eyebrow"[39m
+                            [36m>[39m
+                              [0mimage[0m
+                            [36m</span>[39m
+                          [36m</p>[39m
+                        [36m</div>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Close"[39m
+                          [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                          [33mtitle[39m=[32m"Close"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"lucide lucide-x"[39m
+                              [33mfill[39m=[32m"none"[39m
+                              [33mheight[39m=[32m"16"[39m
+                              [33mstroke[39m=[32m"currentColor"[39m
+                              [33mstroke-linecap[39m=[32m"round"[39m
+                              [33mstroke-linejoin[39m=[32m"round"[39m
+                              [33mstroke-width[39m=[32m"2"[39m
+                              [33mviewBox[39m=[32m"0 0 24 24"[39m
+                              [33mwidth[39m=[32m"16"[39m
+                              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                            [36m>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"M18 6 6 18"[39m
+                              [36m/>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"m6 6 12 12"[39m
+                              [36m/>[39m
+                            [36m</svg>[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</header>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-modal__body"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</dialog>[39m
+                [36m</section>[39m
+                [36m<section[39m
+                  [33mclass[39m=[32m"story-card__member"[39m
+                  [33mdata-role[39m=[32m"text"[39m
+                  [33mdata-story-member[39m=[32m"w"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"crossfade"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"crossfade__layer"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"markdown-panel"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mdata-testid[39m=[32m"markdown-content"[39m
+                        [36m>[39m
+                          [0mSome words.[0m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<dialog[39m
+                    [33maria-label[39m=[32m"Words fullscreen"[39m
+                    [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ui-modal__inner"[39m
+                    [36m>[39m
+                      [36m<header[39m
+                        [33mclass[39m=[32m"ui-modal__header"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"ui-modal__header-text"[39m
+                        [36m>[39m
+                          [36m<h2[39m
+                            [33maria-live[39m=[32m"polite"[39m
+                            [33mclass[39m=[32m"ui-modal__title"[39m
+                            [33mtabindex[39m=[32m"-1"[39m
+                          [36m>[39m
+                            [0mWords[0m
+                          [36m</h2>[39m
+                          [36m<p[39m
+                            [33mclass[39m=[32m"ui-modal__description"[39m
+                          [36m>[39m
+                            [36m<span[39m
+                              [33mclass[39m=[32m"eyebrow"[39m
+                            [36m>[39m
+                              [0mmarkdown[0m
+                            [36m</span>[39m
+                          [36m</p>[39m
+                        [36m</div>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Close"[39m
+                          [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                          [33mtitle[39m=[32m"Close"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"lucide lucide-x"[39m
+                              [33mfill[39m=[32m"none"[39m
+                              [33mheight[39m=[32m"16"[39m
+                              [33mstroke[39m=[32m"currentColor"[39m
+                              [33mstroke-linecap[39m=[32m"round"[39m
+                              [33mstroke-linejoin[39m=[32m"round"[39m
+                              [33mstroke-width[39m=[32m"2"[39m
+                              [33mviewBox[39m=[32m"0 0 24 24"[39m
+                              [33mwidth[39m=[32m"16"[39m
+                              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                            [36m>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"M18 6 6 18"[39m
+                              [36m/>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"m6 6 12 12"[39m
+                              [36m/>[39m
+                            [36m</svg>[39m
+                          [36m</span>[39m
+                        [36m</button>[39m
+                      [36m</header>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-modal__body"[39m
+                      [36m/>[39m
+                    [36m</div>[39m
+                  [36m</dialog>[39m
+                [36m</section>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"panel-grid-card__footer"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"panel-grid-card__type-badge"[39m
+              [36m>[39m
+                [0mGroup[0m
+                [0m · [0m
+                [0m2[0m
+                [0m panels[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [0mUpdated [0m
+                [0m12/31/2023[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<dialog[39m
+            [33maria-label[39m=[32m"Held story fullscreen"[39m
+            [33mclass[39m=[32m"ui-modal ui-modal--full panel-fullscreen-overlay story-fullscreen"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__inner"[39m
+            [36m>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"ui-modal__header"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-modal__header-text"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33maria-live[39m=[32m"polite"[39m
+                    [33mclass[39m=[32m"ui-modal__title"[39m
+                    [33mtabindex[39m=[32m"-1"[39m
+                  [36m>[39m
+                    [0mHeld story[0m
+                  [36m</h2>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"ui-modal__description"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"eyebrow"[39m
+                    [36m>[39m
+                      [0mStory · [0m
+                      [0m2[0m
+                      [0m panels[0m
+                    [36m</span>[39m
+                  [36m</p>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Close"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                  [33mtitle[39m=[32m"Close"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-x"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"16"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"16"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M18 6 6 18"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 6 12 12"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</header>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__body"[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</dialog>[39m
+        [36m</article>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      107 |     renderCard("owner");
+      108 |     const before = arrangementOf();
+    > 109 |     fireEvent.click(screen.getByRole("button", { name: "Held story arrangement" }));
+          |                            ^
+      110 |     fireEvent.click(await screen.findByRole("menuitem", { name: "Overlay" }));
+      111 |     expect(await screen.findByRole("alert")).toHaveTextContent("Group not found");
+      112 |     expect(arrangementOf()).toBe(before);
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/panels/ui/grid/story/StoryPanelCard.stored.test.tsx:109:28)
+
+Test Suites: 2 failed, 2 total
+Tests:       5 failed, 5 passed, 10 total
+Snapshots:   0 total
+Time:        4.403 s
+Ran all test suites matching storedGroups.test|StoryPanelCard.stored.

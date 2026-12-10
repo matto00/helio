@@ -126,6 +126,7 @@ function LivePanelDetailModal({
     imageEditorRef,
     dividerEditorRef,
     formEditorRef,
+    groupEditorRef,
     controlsEditorRef,
     activeEditorRef,
     isSaving,
@@ -359,6 +360,7 @@ function LivePanelDetailModal({
                   imageEditorRef,
                   dividerEditorRef,
                   formEditorRef,
+                  groupEditorRef,
                   handleSubtypeDirtyChange,
                 })
               )}

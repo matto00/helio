@@ -18,7 +18,17 @@ import { gridUnitsForHeight, type StoryGroup } from "./storyGroups";
 import { StoryFullscreen } from "./StoryFullscreen";
 import { metricLabel, StoryLayout, storyMemberName, useStoryRoles } from "./StoryLayout";
 import { StoryMemberBody } from "./StoryMemberBody";
-import { effectiveStoryArrangement, planStory } from "./storyPlan";
+import { effectiveStoryArrangement, planStory, type StoryArrangement } from "./storyPlan";
+import {
+  resolveStoredArrangement,
+  storedGroupStoryRoles,
+  storedGroupSupporting,
+} from "./storedGroups";
+import { getOutputMetaCached } from "../../../state/outputMetaCache";
+import { getOutputId } from "../../../state/panelNarrowing";
+import { updatePanelGroup } from "../../../state/panelGroupThunks";
+import { useAppDispatch } from "../../../../../hooks/reduxHooks";
+import { useCanEditPanels } from "../../../../dashboards/state/dashboardAccessContext";
 import { STORY_ARRANGEMENT_LABELS, useStoryArrangement } from "./storyPrefs";
 import "./StoryPanelCard.css";
 
@@ -38,8 +48,6 @@ interface StoryPanelCardProps {
   /** Opens a member's own detail editor (edit mode). */
   onEditMember?: (panelId: string) => void;
 }
-
-const noHeight = () => {};
 
 /** Measures the content wrapper (whose height never depends on the card's height) plus the card's padding and border,
  *  and reports it as exact grid units on every content size change. */
@@ -86,25 +94,66 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
   const titleId = useId();
   const cardRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  // Edit mode sizes the block in whole rows from the stored layout; only the view reports exact content heights.
-  useReportHeight(
-    cardRef,
-    contentRef,
-    group.key,
-    rowHeight,
-    marginY,
-    editing ? noHeight : onHeight,
-  );
-  const [storedArrangement, setArrangement] = useStoryArrangement(
+  // Every group reports its content height in view AND edit mode: edit mode draws it content-fit (D5), never clipped.
+  useReportHeight(cardRef, contentRef, group.key, rowHeight, marginY, onHeight);
+  const [localArrangement, setLocalArrangement] = useStoryArrangement(
     dashboardId,
     group.normalizedTitle,
   );
-  const roles = useStoryRoles(members);
+  const dispatch = useAppDispatch();
+  const canEditPanels = useCanEditPanels();
+  const stored = group.stored;
+  const kindRoles = useStoryRoles(members);
+  // A stored group's roles are the stored role, else the ticket's default for the member's kind. Placement is by role
+  // (design D6); the config order only breaks ties inside a role. `kindRoles` is read for its re-render once an Output
+  // kind has loaded.
+  const outputKindOf = useCallback(
+    (id: string) => {
+      const outputId = getOutputId(members.find((m) => m.id === id) as Panel);
+      return outputId ? getOutputMetaCached(outputId)?.kind : undefined;
+    },
+    [members],
+  );
+  const roles = useMemo(
+    () => (stored ? storedGroupStoryRoles(members, stored.roles, outputKindOf) : kindRoles),
+    // `kindRoles` is listed so the roles recompute once an Output kind has loaded.
+    [stored, members, outputKindOf, kindRoles],
+  );
   const byId = new Map(members.map((m) => [m.id, m]));
   const plan = planStory(
     group.readingOrderIds.map((id) => ({ id, role: roles.get(id) ?? "other" })),
+    stored
+      ? {
+          supporting: storedGroupSupporting(members, stored.roles, outputKindOf),
+          pairs: false,
+        }
+      : {},
   );
+  const storedArrangement: StoryArrangement = stored
+    ? resolveStoredArrangement(stored.arrangement, plan.media.length > 0, stored.lgColumns)
+    : localArrangement;
   const arrangement = effectiveStoryArrangement(storedArrangement, plan.arrangements);
+  const [arrangementError, setArrangementError] = useState<string | null>(null);
+  const setArrangement = useCallback(
+    (next: StoryArrangement) => {
+      if (!stored) return setLocalArrangement(next);
+      // A stored group keeps its arrangement on the server (members are untouched: no layout flush needed). A refused
+      // write leaves the stored arrangement, so the card keeps drawing the previous one and says why.
+      setArrangementError(null);
+      void dispatch(
+        updatePanelGroup({
+          dashboardId,
+          panelId: stored.panel.id,
+          config: { arrangement: next },
+        }),
+      ).then((result) => {
+        if (updatePanelGroup.rejected.match(result)) {
+          setArrangementError(result.payload ?? "Failed to change the arrangement.");
+        }
+      });
+    },
+    [stored, setLocalArrangement, dispatch, dashboardId],
+  );
   const media = plan.media
     .map((id) => byId.get(id))
     .filter((m): m is ImagePanelModel => m?.type === "image");
@@ -159,10 +208,20 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
   );
   // Edit mode: each member's own editor (title, appearance, delete). Grouping is by title, so renaming one there is how
   // a member leaves the story.
-  const editItems: ActionsMenuItem[] = members.map((m) => ({
-    label: `Edit ${storyMemberName(m, roles.get(m.id) ?? "other")}…`,
-    onClick: () => onEditMember?.(m.id),
-  }));
+  const editItems: ActionsMenuItem[] = [
+    ...(stored
+      ? [
+          {
+            label: "Edit group…",
+            onClick: () => onEditMember?.(stored.panel.id),
+          } as ActionsMenuItem,
+        ]
+      : []),
+    ...members.map((m) => ({
+      label: `Edit ${storyMemberName(m, roles.get(m.id) ?? "other")}…`,
+      onClick: () => onEditMember?.(m.id),
+    })),
+  ];
 
   return (
     <article
@@ -191,13 +250,13 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
             {editing ? (
               <>
                 {onEditMember ? (
-                  <ActionsMenu label={`${group.title} story panels`} items={editItems} />
+                  <ActionsMenu label={`${group.title} group actions`} items={editItems} />
                 ) : null}
                 <button
                   type="button"
                   className="panel-grid-card__handle"
-                  aria-label={`Move ${group.title} story`}
-                  title={`Move ${group.title} story`}
+                  aria-label={`Move ${group.title} ${stored ? "group" : "story"}`}
+                  title={`Move ${group.title} ${stored ? "group" : "story"}`}
                 >
                   <GripVertical aria-hidden="true" size={ICON_SIZE.sm} />
                 </button>
@@ -214,14 +273,20 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
                   title="Fullscreen"
                   onClick={openFull}
                 />
-                {menuItems.length > 1 ? (
+                {menuItems.length > 1 && (!stored || canEditPanels) ? (
                   <ActionsMenu label={`${group.title} arrangement`} items={menuItems} />
                 ) : null}
               </>
             )}
           </div>
         </div>
+        {arrangementError ? (
+          <p role="alert" className="story-card__error">
+            {arrangementError}
+          </p>
+        ) : null}
         <StoryLayout
+          rolePlacement={stored !== undefined}
           sections={plan.sections}
           media={media}
           byId={byId}
@@ -232,7 +297,16 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
           renderMember={(panel, role) => {
             const label = role === "metric" ? metricLabel(panel, group.title) : null;
             return (
-              <section className="story-card__member" data-story-member={panel.id} data-role={role}>
+              <section
+                className="story-card__member"
+                data-story-member={panel.id}
+                data-role={role}
+                // A stored group's text slot can scroll inside itself (a long markdown member): focusable, so the
+                // keyboard can scroll it.
+                {...(stored && role === "text"
+                  ? { tabIndex: 0, "aria-label": storyMemberName(panel, role) }
+                  : {})}
+              >
                 {label ? <p className="eyebrow story-card__metric-label">{label}</p> : null}
                 <StoryMemberBody
                   panel={panel}
@@ -244,10 +318,14 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
           }}
         />
         <div className="panel-grid-card__footer">
-          <span className="panel-grid-card__type-badge">Story · {members.length} panels</span>
+          <span className="panel-grid-card__type-badge">
+            {stored ? "Group" : "Story"} · {members.length} panels
+          </span>
           {editing ? (
             <span className="story-card__edit-hint">
-              Rename a panel to take it out of the story
+              {stored
+                ? "Edit group to add or remove panels"
+                : "Rename a panel to take it out of the story"}
             </span>
           ) : (
             <span>Updated {new Date(newest).toLocaleDateString()}</span>
@@ -264,6 +342,7 @@ export const StoryPanelCard = React.memo(function StoryPanelCard({
         byId={byId}
         roles={roles}
         arrangement={arrangement}
+        rolePlacement={stored !== undefined}
         onSlot={onSlot}
       />
     </article>

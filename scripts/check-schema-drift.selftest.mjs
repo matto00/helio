@@ -16,6 +16,7 @@ import {
   validateExclusions,
   validateWireExpressibility,
 } from "./lib/agentFacingPanelTypes.mjs";
+import { compareSets } from "./check-schema-drift/parse.mjs";
 import {
   PANEL_KIND_ENUM_EXEMPTIONS,
   findPanelKindConstGroups,
@@ -41,16 +42,30 @@ function includesText(errors, text) {
   return errors.some((e) => e.includes(text));
 }
 
-const canonical = ["output", "text", "markdown", "image", "divider", "form"];
+const canonical = ["output", "text", "markdown", "image", "divider", "form", "group"];
 const bindings = { output: "outputId", form: "dataSourceId" };
 
 check("derivation keeps every canonical kind not in the exclusion table (form included)", () => {
   const derived = deriveAgentFacingPanelTypes(canonical, { divider: "presentational chrome" });
   assert(
-    JSON.stringify(derived) === JSON.stringify(["output", "text", "markdown", "image", "form"]),
+    JSON.stringify(derived) ===
+      JSON.stringify(["output", "text", "markdown", "image", "form", "group"]),
     `got ${JSON.stringify(derived)}`,
   );
 });
+
+check(
+  "a panel schema that lost the group kind fails the kind-set comparison with `missing: group` (HEL-2028)",
+  () => {
+    const withoutGroup = canonical.filter((kind) => kind !== "group");
+    const report = compareSets(withoutGroup, canonical, "panel.schema.json type");
+    assert(report !== null && report.includes("missing: group"), `got ${report}`);
+    assert(
+      compareSets(canonical, canonical, "panel.schema.json type") === null,
+      "a complete set is clean",
+    );
+  },
+);
 
 check("the real exclusion table gives divider a stated reason and is itself valid", () => {
   assert(

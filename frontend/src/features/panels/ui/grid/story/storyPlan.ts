@@ -52,6 +52,12 @@ export function applicableStoryArrangements(hasMedia: boolean): StoryArrangement
 }
 
 /** The stored choice when it still applies, else `stack`. */
+/** HEL-2028: what a stored group's `auto` arrangement draws. With an image and at least 8 lg-equivalent columns (a
+ *  group about two thirds of the width or wider) the text sits beside the image; narrower, or with no image, it stacks. */
+export function autoStoryArrangement(hasMedia: boolean, lgColumns: number): StoryArrangement {
+  return hasMedia && lgColumns >= 8 ? "media-left" : "stack";
+}
+
 export function effectiveStoryArrangement(
   stored: StoryArrangement,
   applicable: readonly StoryArrangement[],
@@ -64,7 +70,9 @@ export type StorySection =
   | { kind: "metrics"; ids: string[] }
   /** A chart and a table side by side when wide (chart first), stacked otherwise. */
   | { kind: "pair"; chart: string; table: string }
-  | { kind: "member"; id: string; role: StoryRole };
+  | { kind: "member"; id: string; role: StoryRole }
+  /** HEL-2028: a stored group's supporting members, one even row (config order), each sized by its own kind. */
+  | { kind: "supporting"; ids: string[] };
 
 export interface StoryPlan {
   /** Image members, in reading order. */
@@ -74,62 +82,68 @@ export interface StoryPlan {
   arrangements: StoryArrangement[];
 }
 
-/** Optional per-group plan input. */
+/** Optional per-group plan input (stored groups, HEL-2028). */
 export interface StoryPlanOptions {
-  /**
-   * SEAM for HEL-2028 (explicit panel groups), unused by the POC: a group config's member order. When given, it
-   * replaces the fixed role order for everything below the media slot (members it does not list follow, in reading
-   * order); the metric strip sits where its first metric falls and a chart+table pair where its chart falls.
-   */
-  order?: readonly string[];
+  /** Members that sit in the supporting row, whatever their kind (an image included), between the body and the detail. */
+  supporting?: ReadonlySet<string>;
+  /** False for a stored group: its detail stays a full-width block of its own, never side by side with a chart. */
+  pairs?: boolean;
 }
 
+/** Rank of the supporting row: after text (2), before the detail table (3). */
+const SUPPORTING_RANK = 2.5;
+
 /**
- * Plans a composite from its members (given in layout reading order) and their roles. Fixed role order unless
- * `options.order` says otherwise: images go to the media slot, then the metric strip (all metrics), then the first
- * chart paired with the first table, then text, then tables, then anything else (ties keep reading order).
+ * Plans a composite from its members (given in config / layout reading order) and their roles. Placement is always by
+ * role, never by input order, which only breaks ties inside a role: images go to the media slot, then the metric strip
+ * (all metrics), then the first chart paired with the first table (unless `pairs` is false), then text, the supporting
+ * row, tables, then anything else.
  */
 export function planStory(
   members: ReadonlyArray<{ id: string; role: StoryRole }>,
   options: StoryPlanOptions = {},
 ): StoryPlan {
-  const media = members.filter((m) => m.role === "media").map((m) => m.id);
-  const metrics = members.filter((m) => m.role === "metric").map((m) => m.id);
-  const chart = members.find((m) => m.role === "chart");
-  const table = members.find((m) => m.role === "table");
-  const paired = chart && table ? new Set([chart.id, table.id]) : new Set<string>();
-  const { order } = options;
-  const rankOf = (id: string, role: StoryRole, index: number) => {
-    if (!order) return STORY_ROLE_RANK[role];
-    const at = order.indexOf(id);
-    return at >= 0 ? at : order.length + index;
-  };
+  const supporting = options.supporting ?? new Set<string>();
+  const placed = members.filter((m) => !supporting.has(m.id));
+  const media = placed.filter((m) => m.role === "media").map((m) => m.id);
+  const metrics = placed.filter((m) => m.role === "metric").map((m) => m.id);
+  const chart = placed.find((m) => m.role === "chart");
+  const table = placed.find((m) => m.role === "table");
+  const paired =
+    options.pairs !== false && chart && table ? new Set([chart.id, table.id]) : new Set<string>();
 
   const ranked: Array<{ rank: number; index: number; section: StorySection }> = [];
-  members.forEach((m, index) => {
+  placed.forEach((m, index) => {
     if (m.role === "media") return;
     if (m.role === "metric") {
-      // The strip takes the slot of its first metric (under the fixed order: ahead of everything, rank -1).
+      // The strip takes the slot of its first metric: ahead of everything (rank -1).
       if (m.id !== metrics[0]) return;
-      const rank = order ? Math.min(...metrics.map((id) => rankOf(id, "metric", index))) : -1;
-      ranked.push({ rank, index, section: { kind: "metrics", ids: metrics } });
+      ranked.push({ rank: -1, index, section: { kind: "metrics", ids: metrics } });
       return;
     }
     if (paired.has(m.id)) {
       if (m.id !== chart?.id) return;
       ranked.push({
-        rank: rankOf(chart.id, "chart", index),
+        rank: STORY_ROLE_RANK.chart,
         index,
         section: { kind: "pair", chart: chart.id, table: (table as { id: string }).id },
       });
       return;
     }
     ranked.push({
-      rank: rankOf(m.id, m.role, index),
+      rank: STORY_ROLE_RANK[m.role],
       index,
       section: { kind: "member", id: m.id, role: m.role },
     });
   });
+  const supportingIds = members.filter((m) => supporting.has(m.id)).map((m) => m.id);
+  if (supportingIds.length > 0) {
+    ranked.push({
+      rank: SUPPORTING_RANK,
+      index: members.length,
+      section: { kind: "supporting", ids: supportingIds },
+    });
+  }
   ranked.sort((a, b) => a.rank - b.rank || a.index - b.index);
 
   return {

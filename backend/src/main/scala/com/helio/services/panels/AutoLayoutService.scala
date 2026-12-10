@@ -91,11 +91,11 @@ final class AutoLayoutService(
       // privileged and unpaged, the read `DashboardWrites.applyUpdate` uses) before packing, so a ghost item
       // in the stored row is neither kept nor written back.
       for {
-        livePanelIds <- dashboardRepo.panelIdsInternal(dashboardId)
+        livePanelIds <- dashboardRepo.gridPanelIdsInternal(dashboardId)
         // MaxLimit-capped (Page.MaxLimit = 500): the pagination ceiling every dashboard-scoped panel
         // listing uses; panels beyond it would be treated as "unknown" if referenced (pre-existing limit).
         paged  <- panelRepo.findAllByDashboardId(dashboardId, Some(user), Page(offset = 0, limit = Page.MaxLimit))
-        packed  = pack(LayoutPolicy.onlyPanels(read.layout, livePanelIds), read, paged.items.map(p => p.id -> p.kind).toMap, request, targets)
+        packed  = pack(LayoutPolicy.onlyPanels(read.layout, livePanelIds), read, paged.items.filter(p => livePanelIds.contains(p.id)).map(p => p.id -> p.kind).toMap, request, targets)
         result <- packed match {
           case Left(err) => Future.successful(Attempt.Finished(Left(err)))
           case Right(updated) =>
