@@ -29,9 +29,13 @@ export function atLeast(actual: number, min: number, what: string): void {
     .toBeGreaterThanOrEqual(min);
 }
 
-/** Evidence screenshot, `<HEL2034_SHOT or "after">-<name>.png` under the gitignored e2e-evidence/HEL-2034. */
+/**
+ * Evidence screenshot, `<HEL2034_SHOT>-<name>.png` under the gitignored e2e-evidence/HEL-2034. Opt-in: a no-op unless
+ * HEL2034_SHOT is set (CI never sets it), so the measurements run without paying for full-page screenshots.
+ */
 export async function shot(page: Page, name: string): Promise<void> {
-  const prefix = process.env.HEL2034_SHOT ?? "after";
+  const prefix = process.env.HEL2034_SHOT;
+  if (!prefix) return;
   await page.screenshot({ path: evidencePath("HEL-2034", `${prefix}-${name}.png`) });
 }
 
