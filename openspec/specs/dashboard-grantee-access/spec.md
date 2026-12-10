@@ -254,14 +254,16 @@ refusal message, without a client-side guess.
 
 ### Requirement: Grantees can ask about a shared dashboard
 
-A grantee's shell SHALL offer "Ask about this dashboard" on a dashboard shared with them, for both `viewer` and
-`editor` roles; Ask is not an owner-only action. Pinning an answer SHALL remain governed by the server's `pin` field.
+A grantee's shell SHALL offer "Ask about this panel" on each Output panel of a dashboard shared with them (the panel's
+⋮ menu item on the desktop grid and the panel detail modal's header button, which also serves the phone stack), for
+both `viewer` and `editor` roles; Ask is not an owner-only action. The dashboard toolbar SHALL NOT offer "Ask about
+this dashboard". Pinning an answer SHALL remain governed by the server's `pin` field.
 
 #### Scenario: Viewer sees the Ask entry
 
 - **WHEN** a viewer grantee opens a shared dashboard
-- **THEN** the "Ask about this dashboard" entry is offered, while share, delete, duplicate and editing controls remain
-  absent
+- **THEN** each Output panel offers "Ask about this panel", no "Ask about this dashboard" entry is present, and share,
+  delete, duplicate and editing controls remain absent
 
 ### Requirement: A dashboard's panel status is readable by its grantees without Output or pipeline routes
 

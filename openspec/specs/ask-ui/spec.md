@@ -6,17 +6,36 @@ Ask a question of a dashboard or an Output from the web app, read a cited answer
 ## Requirements
 
 ### Requirement: Ask surfaces
-The web app SHALL offer an ask surface for the open dashboard, reached from the dashboard meta row and the command bar,
-and one for an Output with a saved server row, inside the Output sheet. Each SHALL hold a labelled question field (1..2000 characters
-after trimming, with submission disabled outside that range) and a submit control. It SHALL post `{question}` to
-`POST /api/dashboards/:id/ask` or `POST /api/outputs/:id/ask` respectively, and nothing else. The ask surface SHALL NOT
-offer a model choice, and SHALL NOT appear on a public or share-token view, in Output-sheet create mode, or for a pipeline-draft Output whose id
-is a client id.
+The web app SHALL offer an ask surface for one dashboard panel, reached from the "Ask about this panel" item of the
+panel's ⋮ menu (desktop grid) and from an "Ask about this panel" button in the panel detail modal's header (the phone
+stack, which has no ⋮ menu, opens that modal on tap), and one for an Output with a saved server row, inside the Output
+sheet. The panel entry SHALL appear only
+on an Output panel bound to a live Output, for the dashboard's owner and its named editor and viewer grantees; markdown,
+image, form and other non-Output panels, and a panel whose Output was removed, SHALL NOT offer it. The dashboard meta
+row and the command bar SHALL NOT offer "Ask about this dashboard". Each surface SHALL hold a labelled question field
+(1..2000 characters after trimming, with submission disabled outside that range) and a submit control. It SHALL post
+`{question}` to `POST /api/dashboards/:id/panels/:panelId/ask` or `POST /api/outputs/:id/ask` respectively, and nothing
+else. The ask surface SHALL NOT offer a model choice, and SHALL NOT appear on a public or share-token view, in
+Output-sheet create mode, or for a pipeline-draft Output whose id is a client id.
 
 #### Scenario: Ask from the dashboard
-- **WHEN** a signed-in beta user opens Ask on a dashboard they can read, types a question and submits
-- **THEN** exactly one `POST /api/dashboards/:id/ask` with body `{question}` is sent, and a pending state is announced
-  until it settles
+- **WHEN** a signed-in beta user opens "Ask about this panel" from an Output panel's ⋮ menu, types a question and submits
+- **THEN** exactly one `POST /api/dashboards/:id/panels/:panelId/ask` with body `{question}` is sent, and a pending
+  state is announced until it settles
+
+#### Scenario: No dashboard-level entry
+- **WHEN** a user opens a dashboard on desktop or at 390 px
+- **THEN** no control or menu item labelled "Ask about this dashboard" is present
+
+#### Scenario: Ask from a panel at phone width
+- **WHEN** a signed-in beta user at 390 px taps an Output panel in the stack and activates "Ask about this panel" in the
+  detail modal, then submits a question
+- **THEN** the ask sheet opens above the detail modal and exactly one `POST /api/dashboards/:id/panels/:panelId/ask` is
+  sent
+
+#### Scenario: Non-Output panel
+- **WHEN** a user opens the ⋮ menu, or the detail modal, of a markdown, image or form panel
+- **THEN** it has no "Ask about this panel" entry
 
 #### Scenario: Ask from the Output sheet
 - **WHEN** the user opens the sheet of a saved Output and asks from its ask section
@@ -40,7 +59,7 @@ name. The card SHALL never show a model, token count or cost.
 ### Requirement: Pin as insight
 The answer card SHALL show a "Pin as insight" action if and only if the response's `pin` is non-null. Activating it
 SHALL POST `pin.request` unchanged to `/api/pipelines/:pin.pipelineId/outputs`, never adding answer text. On success
-from the dashboard surface, when the signed-in user owns the dashboard, the new Output SHALL be placed on that
+from the panel ask surface, when the signed-in user owns the dashboard, the new Output SHALL be placed on that
 dashboard as a panel. A successful pin SHALL be announced, the action SHALL not be repeatable for the same answer, and
 after a successful create the client SHALL start one render of the new Output with trigger `pin`
 (`POST /api/outputs/:id/insight/refresh` with `{"trigger":"pin"}`); a failed render request SHALL NOT fail or revert the
@@ -57,7 +76,7 @@ pipeline draft exists, the pin action SHALL be disabled with a visible reason.
 - **THEN** the pin action is disabled and states that the draft must be saved or discarded first
 
 #### Scenario: Editor pins
-- **WHEN** a dashboard owner who can edit the cited pipeline pins an answer
+- **WHEN** a dashboard owner who can edit the cited pipeline pins an answer from a panel ask
 - **THEN** one insight Output is created from the server-built body, a panel bound to it is placed on the dashboard, and
   the panel shows the not-yet-rendered state until the pin render's first attempt is recorded
 
@@ -83,35 +102,35 @@ announced to assistive technology, and the question SHALL be kept.
 - **THEN** the card shows the not-grounded message and the question stays in the field
 
 ### Requirement: Keyboard and focus
-Every ask control SHALL be reachable and operable by keyboard. Opening the dashboard ask drawer SHALL move focus to
-the question field, and closing it SHALL return focus to the control that opened it, or to the overflow-menu trigger
-when the opener was a menu item. When an answer or error arrives,
+Every ask control SHALL be reachable and operable by keyboard. Opening the panel ask drawer SHALL move focus to the
+question field, and closing it SHALL return focus to that panel's ⋮ menu trigger when opened from the menu, or to the
+detail modal's "Ask about this panel" button (with the detail modal still open) when opened from there. When an answer or error arrives,
 focus SHALL stay where it was, and the result SHALL be announced through a live region. Every control SHALL meet the
 44 px touch-target floor on phone.
 
 #### Scenario: Drawer focus return
-- **WHEN** a keyboard user opens Ask from the dashboard meta row and then closes it with Escape
-- **THEN** focus returns to the Ask control
+- **WHEN** a keyboard user opens "Ask about this panel" from a panel's ⋮ menu and then closes the drawer with Escape
+- **THEN** focus returns to that panel's ⋮ menu trigger
 
 ### Requirement: Ask on a shared dashboard
 
-The dashboard ask surface SHALL be offered on a dashboard the caller holds a named `viewer` or `editor` grant on, from
-the same entries as on an owned dashboard (the dashboard meta row's Ask control or its kebab item, and the command
-bar's kebab item). On a dashboard the caller does not own, the ask flow (opening the surface, asking, reading the answer
-and opening a citation's provenance) SHALL NOT send any request to `/api/outputs/*` or `/api/pipelines/*`, except the
-pin action's own requests when the server returned a non-null `pin` (the caller can edit the cited pipeline). A citation
-chip there SHALL open provenance through `GET /api/dashboards/:id/panels/:panelId/provenance` for a panel on that
-dashboard bound to the cited Output; when no loaded panel of that dashboard binds the cited Output, the chip SHALL render
-as its plain ordinal with no provenance action. Cited Outputs SHALL be listed by name only, never as a link. The pin
-action SHALL follow the response's `pin` unchanged (none when `pin` is `null`). A free-tier grantee SHALL see the
-existing upsell in place of the question field, and no ask request SHALL be sent.
+The panel ask surface SHALL be offered on a dashboard the caller holds a named `viewer` or `editor` grant on, from the
+same panel entries as on an owned dashboard (the ⋮ menu item and the detail modal button). On a dashboard the caller does not own, the ask flow (opening the
+surface, asking, reading the answer and opening a citation's provenance) SHALL NOT send any request to `/api/outputs/*`
+or `/api/pipelines/*`, except the pin action's own requests when the server returned a non-null `pin` (the caller can
+edit the cited pipeline). A citation chip there SHALL open provenance through
+`GET /api/dashboards/:id/panels/:panelId/provenance` for a panel on that dashboard bound to the cited Output; when no
+loaded panel of that dashboard binds the cited Output, the chip SHALL render as its plain ordinal with no provenance
+action. Cited Outputs SHALL be listed by name only, never as a link. The pin action SHALL follow the response's `pin`
+unchanged (none when `pin` is `null`). A free-tier grantee SHALL see the existing upsell in place of the question field,
+and no ask request SHALL be sent.
 
 #### Scenario: Viewer grantee asks a shared dashboard
 
-- **WHEN** a beta-tier user holding only a viewer grant on a dashboard (no pipeline grant) opens Ask on it and submits
-  a question
-- **THEN** exactly one `POST /api/dashboards/:id/ask` is sent, the answer card renders, no pin action is rendered, and
-  no request to `/api/outputs/*` or `/api/pipelines/*` is sent
+- **WHEN** a beta-tier user holding only a viewer grant on a dashboard (no pipeline grant) opens "Ask about this panel"
+  on one of its Output panels and submits a question
+- **THEN** exactly one `POST /api/dashboards/:id/panels/:panelId/ask` is sent, the answer card renders, no pin action is
+  rendered, and no request to `/api/outputs/*` or `/api/pipelines/*` is sent
 
 #### Scenario: Grantee opens a citation's provenance
 
@@ -121,29 +140,29 @@ existing upsell in place of the question field, and no ask request SHALL be sent
 
 #### Scenario: Editor grantee without a pipeline grant
 
-- **WHEN** a beta-tier user holding an editor grant on the dashboard and no grant on the cited pipeline asks
+- **WHEN** a beta-tier user holding an editor grant on the dashboard and no grant on the cited pipeline asks a panel
 - **THEN** the answer card renders with no pin action
 
 #### Scenario: Free-tier grantee
 
-- **WHEN** a free-tier user holding a viewer grant opens Ask on the shared dashboard
+- **WHEN** a free-tier user holding a viewer grant opens "Ask about this panel" on the shared dashboard
 - **THEN** the upsell is shown in place of the question field and no ask request is sent
 
 #### Scenario: Owner unchanged
 
-- **WHEN** the dashboard's owner asks and opens a citation chip
+- **WHEN** the dashboard's owner asks a panel and opens a citation chip
 - **THEN** the chip's provenance loads from `/api/outputs/:id/provenance` as before, and the pin action is shown when
   `pin` is non-null
 
 ### Requirement: Question resets with the answer on a scope change
-When an ask surface's scope changes (a different dashboard in the drawer, or a different Output on the sheet), the
-typed question SHALL be cleared together with the answer, pending state and error. Within one scope the question SHALL
-still be kept in every state.
+When an ask surface's scope changes (a different panel in the drawer, or a different Output on the sheet), the typed
+question SHALL be cleared together with the answer, pending state and error. Within one scope the question SHALL still
+be kept in every state.
 
 #### Scenario: Dashboard switch with the drawer mounted
-- **WHEN** a user types a question in the ask drawer for dashboard A, and the selected dashboard changes to B
+- **WHEN** a user types a question in the ask drawer for panel A, closes it, and opens "Ask about this panel" on panel B
 - **THEN** the question field is empty and no answer or error from A is shown
 
 #### Scenario: Same scope keeps the question
-- **WHEN** an ask for the current dashboard returns an error
+- **WHEN** an ask for the current panel returns an error
 - **THEN** the question stays in the field
