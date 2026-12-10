@@ -31,6 +31,10 @@ describe("RefinementDialog presentation (HEL-2032)", () => {
   it("does not show the dialog when open=false", () => {
     renderDialog({ startOpen: false });
     expect(screen.queryByRole("dialog", { name: "Refine with AI" })).not.toBeInTheDocument();
+    // The dialog is mounted on every dashboard while closed: its form must not be in the DOM then (hel1756 reads the first
+    // `form` of the page for the appearance popover, and a hidden form is a stray tab-order/AT target).
+    expect(document.querySelector("form")).toBeNull();
+    expect(document.querySelector(".refinement-dialog__description")).toBeNull();
   });
 
   it("names the field by its visible label (no aria-label override)", () => {

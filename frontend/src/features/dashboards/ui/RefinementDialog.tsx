@@ -99,90 +99,94 @@ export function RefinementDialog({
       onClosed={handleClosed}
       className="refinement-dialog"
     >
-      <div className="ask-panel">
-        <p className="refinement-dialog__description">
-          Describe a change to this dashboard. We&rsquo;ll draft a reviewable patch set — nothing
-          changes until you accept it.
-        </p>
-        <form className="ask-form" onSubmit={handleSubmit}>
-          <FormField
-            label="Describe a change"
-            htmlFor={fieldId}
-            hintId={hintId}
-            hint="Enter to send, Shift+Enter for a new line."
-          >
-            <Textarea
-              id={fieldId}
-              ref={fieldRef}
-              className="ask-form__field"
-              rows={4}
-              value={message}
-              onChange={(event) => conversation.setMessage(event.target.value)}
-              placeholder={
-                isFollowUp
-                  ? "e.g. Make that a bar chart, group by month"
-                  : "e.g. Add a table of top customers by revenue"
-              }
-              aria-describedby={hintId}
-              disabled={pending}
-              submitOnEnter
-            />
-          </FormField>
-          <div className="ask-form__actions">
-            <button
-              type="submit"
-              className="ui-modal-btn ui-modal-btn--primary"
-              disabled={pending || message.trim().length === 0}
+      {/* Mounted only while open: `Modal` renders its children inside the closed `<dialog>`, and this dialog is mounted on every
+          dashboard, so a closed one would leave a hidden form in the page. The thread and the rest of the state live in the hook. */}
+      {open && (
+        <div className="ask-panel">
+          <p className="refinement-dialog__description">
+            Describe a change to this dashboard. We&rsquo;ll draft a reviewable patch set — nothing
+            changes until you accept it.
+          </p>
+          <form className="ask-form" onSubmit={handleSubmit}>
+            <FormField
+              label="Describe a change"
+              htmlFor={fieldId}
+              hintId={hintId}
+              hint="Enter to send, Shift+Enter for a new line."
             >
-              {pending ? (
-                <>
-                  <Spinner /> Composing your patch set…
-                </>
-              ) : isFollowUp ? (
-                "Send"
-              ) : (
-                "Propose changes"
-              )}
-            </button>
-          </div>
-        </form>
-        <p className="sr-only" role="status">
-          {announcement}
-        </p>
-        {isFollowUp && (
-          <div className="refinement-dialog__thread" aria-label="Conversation">
-            {thread.map((turn, index) => (
-              <MessageTurn key={index} role={turn.role} text={turn.text} />
-            ))}
-          </div>
-        )}
-        {latestPatchSet !== null && !pending && (
-          <div className="refinement-dialog__review">
-            <button type="button" className="ui-modal-btn" onClick={handleReviewAndApply}>
-              Review &amp; apply
-            </button>
-          </div>
-        )}
-        {phase === "error" && (
-          <div className="refinement-dialog__error">
-            <InlineError
-              variant="banner"
-              error={errorCopyFor(errorKind, error ?? "")}
-              onRetry={conversation.errorRetryable ? conversation.retry : undefined}
-            />
-            {errorKind === "InvalidProposal" && (
-              <p className="refinement-dialog__hint">
-                Try refining your message with more specific detail.
-              </p>
-            )}
-            {errorKind === "BudgetExceeded" && (
-              <button type="button" className="ui-modal-btn" onClick={conversation.startNew}>
-                Start a new conversation
+              <Textarea
+                id={fieldId}
+                ref={fieldRef}
+                className="ask-form__field"
+                rows={4}
+                value={message}
+                onChange={(event) => conversation.setMessage(event.target.value)}
+                placeholder={
+                  isFollowUp
+                    ? "e.g. Make that a bar chart, group by month"
+                    : "e.g. Add a table of top customers by revenue"
+                }
+                aria-describedby={hintId}
+                disabled={pending}
+                submitOnEnter
+              />
+            </FormField>
+            <div className="ask-form__actions">
+              <button
+                type="submit"
+                className="ui-modal-btn ui-modal-btn--primary"
+                disabled={pending || message.trim().length === 0}
+              >
+                {pending ? (
+                  <>
+                    <Spinner /> Composing your patch set…
+                  </>
+                ) : isFollowUp ? (
+                  "Send"
+                ) : (
+                  "Propose changes"
+                )}
               </button>
-            )}
-          </div>
-        )}
-      </div>
+            </div>
+          </form>
+          <p className="sr-only" role="status">
+            {announcement}
+          </p>
+          {isFollowUp && (
+            <div className="refinement-dialog__thread" aria-label="Conversation">
+              {thread.map((turn, index) => (
+                <MessageTurn key={index} role={turn.role} text={turn.text} />
+              ))}
+            </div>
+          )}
+          {latestPatchSet !== null && !pending && (
+            <div className="refinement-dialog__review">
+              <button type="button" className="ui-modal-btn" onClick={handleReviewAndApply}>
+                Review &amp; apply
+              </button>
+            </div>
+          )}
+          {phase === "error" && (
+            <div className="refinement-dialog__error">
+              <InlineError
+                variant="banner"
+                error={errorCopyFor(errorKind, error ?? "")}
+                onRetry={conversation.errorRetryable ? conversation.retry : undefined}
+              />
+              {errorKind === "InvalidProposal" && (
+                <p className="refinement-dialog__hint">
+                  Try refining your message with more specific detail.
+                </p>
+              )}
+              {errorKind === "BudgetExceeded" && (
+                <button type="button" className="ui-modal-btn" onClick={conversation.startNew}>
+                  Start a new conversation
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </BottomSheet>
   );
 }

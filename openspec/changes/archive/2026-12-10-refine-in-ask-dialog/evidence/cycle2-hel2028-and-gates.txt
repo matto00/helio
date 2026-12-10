@@ -1,0 +1,21 @@
+HEL-2032 cycle 2, failure 2: hel2028-panel-groups.spec.ts:15 "news overview pair is one card with no group scrollbar at lg, md and sm".
+CI error: TypeError reading 'width' of null at (await page.locator(".react-grid-layout").first().boundingBox())!.width (spec line 34).
+
+Findings:
+- This branch does not touch the grid, the panel menus, or anything the spec reads. The only DOM change on dashboards this cycle is the removal of the
+  hidden refinement form (failure 1), which cannot affect .react-grid-layout.
+- On this branch (lane DB, 2 workers) the spec passed in the full run (5/5 tests of hel2028-panel-groups.spec.ts), and with
+  `--repeat-each=6` on :15 it passed 5 of 6 and failed 1 of 6: an intermittent failure, i.e. timing: boundingBox() returns null when the
+  grid is not yet visible at the instant it is read (the spec waits only for the card count, then reads the grid box once, with no wait for visibility).
+- Comparison against a detached main worktree was NOT possible without improvising: `git worktree add --detach ... origin/main` produced a tree
+  without the gitignored rendered scripts/concertino/ (start-servers.sh etc.), and copying them (they sit beside env files) is forbidden by the lane
+  constraints. The scratch worktree was removed again (`git worktree remove`). So "main also flakes" is not proven here; "not caused by this
+  branch" rests on the code argument above plus the intermittency. No change made to HEL-2028's spec (not this ticket's file). Candidate follow-up:
+  wait for the grid to be visible (expect(locator).toBeVisible) before reading its box.
+
+Results this cycle (lane DB, DATABASE_URL exported in the same command, 2 Playwright workers, own ports 7464/10371):
+  playwright e2e/hel1756-popover-viewport-fit-appearance-editor.spec.ts e2e/hel2028-panel-groups.spec.ts e2e/hel2032-refine-in-ask-dialog.spec.ts: 20 passed (1.6m)
+  hel2028 :15 --repeat-each=6: 5 passed, 1 failed (the intermittent failure above)
+  jest RefinementDialog AskDrawer: 26 passed; lint clean; tsc clean; format:check clean
+  full frontend jest runs in the commit hook (see the commit)
+  servers stopped with stop-servers.sh (STOPPED ports=7464,10371); scratch worktree removed.

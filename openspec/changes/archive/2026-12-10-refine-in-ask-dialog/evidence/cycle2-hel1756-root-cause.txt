@@ -1,0 +1,16 @@
+HEL-2032 cycle 2, failure 1: hel1756 "appearance editor: a keyboard open puts focus in the form and Tab keeps it open" (light and dark).
+
+Root cause (probe-confirmed): shared/ui/Modal.tsx renders `children` inside the <dialog> unconditionally (line `<div className="ui-modal__body">{children}</div>`),
+open or not. RefinementDialog is mounted on every dashboard while closed (so its thread survives close/reopen), so every dashboard page carried a
+hidden refinement <form class="ask-form"> in the DOM. The spec's focusInForm reads document.querySelector("form"), which then returned that form
+(first in document order), not the portalled appearance-editor form.
+
+Probe (red, jest, RefinementDialog.test.tsx "does not show the dialog when open=false", before the fix):
+  Received: <form class="ask-form"><div class="ui-form-field"><label ... for="_r_3_">Describe a change</label><textarea ... /> ... Propose changes ...</form>
+  Tests: 1 failed, 12 passed, 13 total
+
+Fix (product side): RefinementDialog renders its body only while `open` is true. Conversation state lives in useRefinementConversation (in the
+component, above the BottomSheet), so the thread, the sessionStorage id and the draft survive close and reopen (the existing
+"thread survives close and reopen" test still passes). A hidden form on every dashboard was also a real defect (stray tab-order/AT target).
+BottomSheet keeps `open` true until its exit animation ends, so the exit is unaffected.
+After the fix: jest RefinementDialog + AskDrawer: 26 passed; Playwright hel1756 appearance-editor spec in full: all passed incl. both theme variants of :170.
