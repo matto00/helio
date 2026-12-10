@@ -1,6 +1,15 @@
 /** HEL-1746 -- the ask wire (HEL-1745 / HEL-1761), as the client holds it. The shapes declare NO model, token or cost field. */
 
-export type AskScope = { kind: "dashboard"; id: string } | { kind: "output"; id: string };
+/** HEL-2031: a panel ask (`id` is the DASHBOARD's id, the panel's Output is read through that panel) or an Output ask. The
+ *  board ask has no web entry (helio-mcp's `ask_dashboard` still calls the board route). */
+export type AskScope =
+  | { kind: "panel"; id: string; panelId: string }
+  | { kind: "output"; id: string };
+
+/** The key a scope's local state (question, answer) belongs to: a different panel is a different scope. */
+export function askScopeKey(scope: AskScope): string {
+  return scope.kind === "panel" ? `panel:${scope.id}:${scope.panelId}` : `output:${scope.id}`;
+}
 
 export interface AskCitation {
   id: string;

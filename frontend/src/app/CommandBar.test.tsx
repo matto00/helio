@@ -42,7 +42,7 @@ function makeStore() {
   });
 }
 
-function renderCommandBar(initialPath: string, store = makeStore(), onOpenAsk = jest.fn()) {
+function renderCommandBar(initialPath: string, store = makeStore()) {
   return {
     store,
     ...render(
@@ -52,7 +52,6 @@ function renderCommandBar(initialPath: string, store = makeStore(), onOpenAsk = 
             <CommandBar
               isMobileNavSheetOpen={false}
               onOpenMobileNavSheet={jest.fn()}
-              onOpenAsk={onOpenAsk}
               onOpenRefinement={jest.fn()}
               onOpenQuickLauncher={jest.fn()}
               setDraftAppearance={jest.fn()}
@@ -180,8 +179,8 @@ describe("CommandBar — HEL-1579 pipeline detail breadcrumb", () => {
   });
 });
 
-// HEL-1746 D3: the dashboard kebab (phone and non-rail shells) carries "Ask about this dashboard"; no top-level control.
-describe("CommandBar — HEL-1746 ask opener", () => {
+// HEL-2031: the dashboard kebab (phone and non-rail shells) no longer carries an ask; the entry is the panel's.
+describe("CommandBar — HEL-2031 no dashboard ask", () => {
   function storeWithDashboard() {
     const store = makeStore();
     store.dispatch(
@@ -206,18 +205,13 @@ describe("CommandBar — HEL-1746 ask opener", () => {
     return store;
   }
 
-  it("offers Ask as an item of the dashboard kebab, restoring focus to the bar's kebab trigger", () => {
-    const onOpenAsk = jest.fn();
-    renderCommandBar("/dashboards", storeWithDashboard(), onOpenAsk);
+  it("offers no Ask item in the dashboard kebab (HEL-2031: the ask lives in each panel's menu)", () => {
+    renderCommandBar("/dashboards", storeWithDashboard());
     expect(
       screen.queryByRole("button", { name: "Ask about this dashboard" }),
     ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Dashboard actions" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: "Ask about this dashboard" }));
-    const selector = onOpenAsk.mock.calls[0][0] as string;
-    expect(document.querySelector(selector)).toBe(
-      screen.getByRole("button", { name: "Dashboard actions" }),
-    );
+    expect(screen.queryByRole("menuitem", { name: "Ask about this dashboard" })).toBeNull();
   });
 
   it("adds nothing on a non-dashboard page", () => {
@@ -267,23 +261,15 @@ describe("CommandBar — dashboard kebab by role (HEL-1773)", () => {
     return items;
   }
 
-  it("owner: add panel, refine and ask", () => {
-    expect(kebabItems("owner")).toEqual([
-      "Add panel",
-      "Refine with AI",
-      "Ask about this dashboard",
-    ]);
+  it("owner: add panel and refine", () => {
+    expect(kebabItems("owner")).toEqual(["Add panel", "Refine with AI"]);
   });
 
-  it("editor: add panel, refine and ask (HEL-1781)", () => {
-    expect(kebabItems("editor")).toEqual([
-      "Add panel",
-      "Refine with AI",
-      "Ask about this dashboard",
-    ]);
+  it("editor: add panel and refine", () => {
+    expect(kebabItems("editor")).toEqual(["Add panel", "Refine with AI"]);
   });
 
-  it("viewer: the kebab holds only ask (HEL-1781)", () => {
-    expect(kebabItems("viewer")).toEqual(["Ask about this dashboard"]);
+  it("viewer: the kebab now has no items, so it is not rendered (HEL-2031)", () => {
+    expect(kebabItems("viewer")).toBeNull();
   });
 });

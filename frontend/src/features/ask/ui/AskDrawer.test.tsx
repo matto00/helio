@@ -35,6 +35,7 @@ function Host({ restoreFocusSelector }: { restoreFocusSelector?: string }) {
         open={open}
         onClose={() => setOpen(false)}
         dashboardId="d-1"
+        panelId="pn-1"
         restoreFocusSelector={restoreFocusSelector}
       />
     </>
@@ -57,13 +58,13 @@ function setup(restoreFocusSelector?: string) {
 }
 
 describe("AskDrawer", () => {
-  it("is a dialog titled for the dashboard, asked of the Modal at size md, with no model picker", () => {
+  it("is a dialog titled for the panel, asked of the Modal at size md, with no model picker", () => {
     setup();
     fireEvent.click(screen.getByRole("button", { name: "Opener" }));
     const dialog = document.querySelector("dialog") as HTMLDialogElement;
     expect(dialog).toHaveClass("ui-modal--md", "bottom-sheet");
     expect(dialog).not.toHaveClass("ui-modal--full");
-    expect(screen.getByRole("heading", { name: "Ask about this dashboard" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Ask about this panel" })).toBeInTheDocument();
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
   });
 

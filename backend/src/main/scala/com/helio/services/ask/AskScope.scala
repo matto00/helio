@@ -8,6 +8,9 @@ sealed trait AskScope { def id: String }
 object AskScope {
   final case class DashboardScope(id: String) extends AskScope
   final case class OutputScope(id: String)    extends AskScope
+
+  /** HEL-2031: one Output through ONE panel of a dashboard; `id` is the dashboard's. */
+  final case class PanelScope(id: String, panelId: String) extends AskScope
 }
 
 /** One Output in scope and the panels (in panel order) that bind it; no panels on the Output path. */

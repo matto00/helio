@@ -1,6 +1,6 @@
 import { httpClient } from "../../../services/httpClient";
 import type { AskPin } from "../types/ask";
-import { askDashboard, askOutput, mapAskResponse, pinInsight } from "./askService";
+import { askOutput, askPanel, mapAskResponse, pinInsight } from "./askService";
 
 jest.mock("../../../services/httpClient", () => ({
   httpClient: { get: jest.fn(), post: jest.fn() },
@@ -22,11 +22,11 @@ const BODY = {
 beforeEach(() => jest.resetAllMocks());
 
 describe("askService", () => {
-  it("askDashboard POSTs exactly {question} to the dashboard route", async () => {
+  it("askPanel POSTs exactly {question} to the panel route", async () => {
     http.post.mockResolvedValue({ data: BODY });
-    await askDashboard("d-1", "How is revenue?");
+    await askPanel("d-1", "pn-1", "How is revenue?");
     expect(http.post).toHaveBeenCalledTimes(1);
-    expect(http.post).toHaveBeenCalledWith("/api/dashboards/d-1/ask", {
+    expect(http.post).toHaveBeenCalledWith("/api/dashboards/d-1/panels/pn-1/ask", {
       question: "How is revenue?",
     });
   });
@@ -39,7 +39,7 @@ describe("askService", () => {
 
   it("maps through an allow-list: no model, token or cost value reaches the result", async () => {
     http.post.mockResolvedValue({ data: BODY });
-    const result = await askDashboard("d-1", "q");
+    const result = await askPanel("d-1", "pn-1", "q");
     const text = JSON.stringify(result);
     expect(text).not.toContain("model-secret-xyz");
     expect(text).not.toContain("987654");

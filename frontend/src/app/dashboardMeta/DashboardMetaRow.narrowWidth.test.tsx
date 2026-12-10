@@ -27,13 +27,11 @@ const tierMock = jest.mocked(useMetaRowTier);
 
 function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
   const selected = opts.selected ?? true;
-  const onOpenAsk = jest.fn();
   const onOpenRefinement = jest.fn();
   const onOpenQuickLauncher = jest.fn();
   const ctx = renderWithStore(
     <>
       <DashboardMetaRow
-        onOpenAsk={onOpenAsk}
         onOpenRefinement={onOpenRefinement}
         onOpenQuickLauncher={onOpenQuickLauncher}
         setDraftAppearance={jest.fn()}
@@ -54,7 +52,7 @@ function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
     // The desktop (movable) grid is on screen; the stack below `sm` is covered by its own test.
     if (opts.stack !== true) ctx.store.dispatch(setDesktopGridDashboardId("d1"));
   });
-  return { ...ctx, onOpenAsk, onOpenRefinement, onOpenQuickLauncher };
+  return { ...ctx, onOpenRefinement, onOpenQuickLauncher };
 }
 
 beforeEach(() => {
@@ -124,22 +122,16 @@ describe("DashboardMetaRow narrow-width ladder (HEL-1576 D3)", () => {
   });
 });
 
-describe("DashboardMetaRow Ask (HEL-1746 D3)", () => {
-  it.each([0, 1] as const)(
-    "tier %i: a secondary icon-only Ask button sits immediately before the assistant button",
-    (tier) => {
-      tierMock.mockReturnValue(tier);
-      const { onOpenAsk } = setup();
-      const ask = screen.getByRole("button", { name: "Ask about this dashboard" });
-      expect(ask).toHaveTextContent("");
-      expect(ask).toHaveAttribute("title", "Ask about this dashboard");
-      expect(ask.className).not.toMatch(/primary/);
-      expect(ask.nextElementSibling).toBe(screen.getByRole("button", { name: "Open assistant" }));
-      fireEvent.click(ask);
-      // Always-mounted opener: Modal's own focus return suffices, so no restore selector is given.
-      expect(onOpenAsk).toHaveBeenCalledWith();
-    },
-  );
+// HEL-2031: the dashboard-level ask moved into each panel's menu; the meta row carries no ask control at any tier.
+describe("DashboardMetaRow has no Ask about this dashboard (HEL-2031)", () => {
+  it.each([0, 1] as const)("tier %i: no Ask button, assistant button kept", (tier) => {
+    tierMock.mockReturnValue(tier);
+    setup();
+    expect(
+      screen.queryByRole("button", { name: "Ask about this dashboard" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Open assistant" })).toBeInTheDocument();
+  });
 
   it("Add panel stays the one accent control", () => {
     setup();
@@ -149,20 +141,11 @@ describe("DashboardMetaRow Ask (HEL-1746 D3)", () => {
     expect(accent.map((b) => b.textContent)).toEqual([expect.stringContaining("Add panel")]);
   });
 
-  it("tier 2: Ask moves into the kebab with the assistant, and opens with the kebab trigger as the focus-restore target", () => {
+  it("tier 2: the kebab has no Ask item", () => {
     tierMock.mockReturnValue(2);
-    const { onOpenAsk } = setup();
-    expect(
-      screen.queryByRole("button", { name: "Ask about this dashboard" }),
-    ).not.toBeInTheDocument();
+    setup();
     fireEvent.click(screen.getByRole("button", { name: "Dashboard actions" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: "Ask about this dashboard" }));
-    expect(onOpenAsk).toHaveBeenCalledTimes(1);
-    const selector = onOpenAsk.mock.calls[0][0] as string;
-    expect(selector).toBe('.dashboard-meta-row button[aria-label="Dashboard actions"]');
-    expect(document.querySelector(selector)).toBe(
-      screen.getByRole("button", { name: "Dashboard actions" }),
-    );
+    expect(screen.queryByRole("menuitem", { name: "Ask about this dashboard" })).toBeNull();
   });
 
   it("renders no Ask control when no dashboard is selected", () => {

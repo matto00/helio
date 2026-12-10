@@ -113,15 +113,16 @@ let viewer: Actor;
 let editor: Actor;
 let free: Actor;
 
-const drawer = (page: Page) => page.getByRole("dialog", { name: "Ask about this dashboard" });
+const drawer = (page: Page) => page.getByRole("dialog", { name: "Ask about this panel" });
 
-/** Opens the drawer: the meta-row button on desktop, the header kebab item on a phone. */
+/** Opens the drawer (HEL-2031): the Revenue panel's actions menu on desktop, the detail modal's button on a phone. */
 async function openAsk(page: Page, viewport: Viewport) {
   if (viewport.name === "desktop") {
-    await page.getByRole("button", { name: "Ask about this dashboard" }).click();
+    await page.getByRole("button", { name: "Revenue panel panel actions" }).click();
+    await page.getByRole("menuitem", { name: "Ask about this panel" }).click();
   } else {
-    await page.getByRole("button", { name: "Dashboard actions" }).click();
-    await page.getByRole("menuitem", { name: "Ask about this dashboard" }).click();
+    await page.locator(".mobile-panel-stack__item", { hasText: "Revenue panel" }).first().click();
+    await page.getByRole("button", { name: "Ask about this panel" }).click();
   }
   await expect(drawer(page)).toBeVisible();
 }
@@ -248,11 +249,14 @@ test.describe("HEL-1781 ask about a shared dashboard", () => {
       const answer = drawer(actor.page).getByRole("region", { name: "Answer" });
       await expect(answer).toBeVisible();
       expect(seam.requests).toEqual([
-        { path: `/api/dashboards/${dashboardId}/ask`, body: { question: QUESTION } },
+        {
+          path: `/api/dashboards/${dashboardId}/panels/${panelIds[0]}/ask`,
+          body: { question: QUESTION },
+        },
       ]);
       await expect(answer.getByRole("button", { name: /pin/i })).toHaveCount(0);
       const chips = answer.getByRole("button", { name: /^Source: amount/ });
-      await expect(chips).toHaveCount(2);
+      await expect(chips).toHaveCount(1);
       await chips.nth(0).click();
       await expect(actor.page.locator(".provenance-popover")).toBeVisible();
       await expect.poll(() => watch.peek().provenance.length).toBeGreaterThan(0);

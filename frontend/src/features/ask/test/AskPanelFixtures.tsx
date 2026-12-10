@@ -45,7 +45,8 @@ export function failure(status: number, data: unknown): AxiosError {
   return new AxiosError("fail", undefined, undefined, undefined, { status, data } as AxiosResponse);
 }
 
-export const DASHBOARD: AskScope = { kind: "dashboard", id: "d-1" };
+/** HEL-2031: the board kind is replaced by the panel kind; `id` stays the dashboard id. */
+export const DASHBOARD: AskScope = { kind: "panel", id: "d-1", panelId: "pn-1" };
 export const OUTPUT: AskScope = { kind: "output", id: "o-1" };
 
 export function setup(

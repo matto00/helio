@@ -99,7 +99,9 @@ final class AskToolExecutor(
       case Right(filter) =>
         val read = scope match {
           case AskScope.DashboardScope(dashboardId) => reads.dashboardRows(dashboardId, user, scoped.panels, limit, filter)
-          case AskScope.OutputScope(_)              => reads.outputRows(output.id.value, user, limit, filter)
+          // HEL-2031: a panel ask reads through its ONE panel (a dashboard-only grantee has no pipeline grant for outputRows).
+          case AskScope.PanelScope(dashboardId, _) => reads.dashboardRows(dashboardId, user, scoped.panels, limit, filter)
+          case AskScope.OutputScope(_)             => reads.outputRows(output.id.value, user, limit, filter)
         }
         read.flatMap {
           case Left(msg) => Future.successful(Left(msg))

@@ -38,7 +38,6 @@ function setup(accessRole: "owner" | "editor" | "viewer") {
   metaMock.mockReturnValue({ ...facts, panelCount: 2 });
   const ctx = renderWithStore(
     <DashboardMetaRow
-      onOpenAsk={jest.fn()}
       onOpenRefinement={jest.fn()}
       onOpenQuickLauncher={jest.fn()}
       setDraftAppearance={jest.fn()}
@@ -72,24 +71,24 @@ describe("DashboardMetaRow by role", () => {
       "Share dashboard",
       "Add panel",
       "Customize dashboard appearance",
-      "Ask about this dashboard",
       "Dashboard actions",
     ]) {
       expect(present(name)).toBe(true);
     }
+    expect(present("Ask about this dashboard")).toBe(false);
     expect(metaMock).toHaveBeenLastCalledWith("d1", expect.arrayContaining([expect.anything()]));
   });
 
-  it("an editor edits and asks (HEL-1781) but does not share", () => {
+  it("an editor edits but does not share, and the row has no ask (HEL-2031)", () => {
     setup("editor");
     expect(present("Edit layout")).toBe(true);
     expect(present("Add panel")).toBe(true);
     expect(present("Customize dashboard appearance")).toBe(true);
     expect(present("Share dashboard")).toBe(false);
-    expect(present("Ask about this dashboard")).toBe(true);
+    expect(present("Ask about this dashboard")).toBe(false);
   });
 
-  it("a viewer can ask (HEL-1781) but has no editing or owner control, and no dashboard actions menu", () => {
+  it("a viewer has no editing, owner or ask control, and no dashboard actions menu", () => {
     setup("viewer");
     for (const name of [
       "Edit layout",
@@ -100,7 +99,7 @@ describe("DashboardMetaRow by role", () => {
     ]) {
       expect(present(name)).toBe(false);
     }
-    expect(present("Ask about this dashboard")).toBe(true);
+    expect(present("Ask about this dashboard")).toBe(false);
     // The assistant entry is not a dashboard action, so it stays.
     expect(present("Open assistant")).toBe(true);
   });
@@ -111,7 +110,7 @@ describe("DashboardMetaRow by role", () => {
     expect(screen.getByText("2 panels")).toBeInTheDocument();
   });
 
-  it("the narrow kebab carries Ask for a viewer and an editor but Share only for an owner (HEL-1781)", () => {
+  it("the narrow kebab carries no Ask, and Share only for an owner (HEL-2031)", () => {
     jest.mocked(useMetaRowTier).mockReturnValue(2);
     try {
       const items = (role: "owner" | "editor" | "viewer") => {
@@ -121,18 +120,9 @@ describe("DashboardMetaRow by role", () => {
         unmount();
         return labels;
       };
-      expect(items("viewer")).toEqual(["Ask about this dashboard", "Open assistant"]);
-      expect(items("editor")).toEqual([
-        "Refine with AI",
-        "Ask about this dashboard",
-        "Open assistant",
-      ]);
-      expect(items("owner")).toEqual([
-        "Refine with AI",
-        "Share",
-        "Ask about this dashboard",
-        "Open assistant",
-      ]);
+      expect(items("viewer")).toEqual(["Open assistant"]);
+      expect(items("editor")).toEqual(["Refine with AI", "Open assistant"]);
+      expect(items("owner")).toEqual(["Refine with AI", "Share", "Open assistant"]);
     } finally {
       jest.mocked(useMetaRowTier).mockReturnValue(0);
     }

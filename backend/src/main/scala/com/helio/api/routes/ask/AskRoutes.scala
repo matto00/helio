@@ -1,6 +1,6 @@
 package com.helio.api.routes.ask
 
-import com.helio.api.protocols.IdParsing.{DashboardIdSegment, OutputIdSegment}
+import com.helio.api.protocols.IdParsing.{DashboardIdSegment, OutputIdSegment, PanelIdSegment}
 import com.helio.api.protocols.ask.{AskQuestionRequest, AskTruncatedResponse, AskUngroundedResponse}
 import com.helio.api.routes.{ServiceResponse, TierErrorCompletion}
 import com.helio.api.{ErrorResponse, JsonProtocols}
@@ -13,7 +13,8 @@ import org.apache.pekko.http.scaladsl.server.{Directives, Route}
 
 import scala.concurrent.ExecutionContext
 
-/** `POST /api/dashboards/:id/ask` and `POST /api/outputs/:id/ask` (HEL-1745), authenticated tree only.
+/** `POST /api/dashboards/:id/ask`, `POST /api/dashboards/:id/panels/:panelId/ask` (HEL-2031) and `POST /api/outputs/:id/ask`
+ *  (HEL-1745), authenticated tree only.
  *
  *  Order, so a stranger learns nothing and is never charged: access (404 for any caller the explicit-SQL gate does not
  *  admit, a public grant or share token included, even with no model client); no client configured -> 503; body validation (question 1..2000
@@ -75,6 +76,9 @@ final class AskRoutes(
   val routes: Route =
     concat(
       path("dashboards" / DashboardIdSegment / "ask") { id => askRoute(AskScope.DashboardScope(id.value)) },
+      path("dashboards" / DashboardIdSegment / "panels" / PanelIdSegment / "ask") { (id, panelId) =>
+        askRoute(AskScope.PanelScope(id.value, panelId.value))
+      },
       path("outputs" / OutputIdSegment / "ask") { id => askRoute(AskScope.OutputScope(id.value)) }
     )
 }

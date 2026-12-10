@@ -31,13 +31,11 @@ const tierMock = jest.mocked(useMetaRowTier);
 
 function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
   const selected = opts.selected ?? true;
-  const onOpenAsk = jest.fn();
   const onOpenRefinement = jest.fn();
   const onOpenQuickLauncher = jest.fn();
   const ctx = renderWithStore(
     <>
       <DashboardMetaRow
-        onOpenAsk={onOpenAsk}
         onOpenRefinement={onOpenRefinement}
         onOpenQuickLauncher={onOpenQuickLauncher}
         setDraftAppearance={jest.fn()}
@@ -58,7 +56,7 @@ function setup(opts: { selected?: boolean; stack?: boolean } = {}) {
     // The desktop (movable) grid is on screen; the stack below `sm` is covered by its own test.
     if (opts.stack !== true) ctx.store.dispatch(setDesktopGridDashboardId("d1"));
   });
-  return { ...ctx, onOpenAsk, onOpenRefinement, onOpenQuickLauncher };
+  return { ...ctx, onOpenRefinement, onOpenQuickLauncher };
 }
 
 beforeEach(() => {

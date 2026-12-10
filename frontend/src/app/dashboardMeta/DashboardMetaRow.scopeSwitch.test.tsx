@@ -75,7 +75,6 @@ it("shows the owned dashboard's facts after switching from a shared dashboard bo
   scopeOutputToPanel("O", "DY", "pY");
   const ctx = renderWithStore(
     <DashboardMetaRow
-      onOpenAsk={jest.fn()}
       onOpenRefinement={jest.fn()}
       onOpenQuickLauncher={jest.fn()}
       setDraftAppearance={jest.fn()}

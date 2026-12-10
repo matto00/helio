@@ -76,7 +76,7 @@ function setup(
   const panels = (props.boundOutputs ?? ["o-1"]).map((outputId, i) =>
     makeOutputPanel({ id: `pn-${i + 1}`, dashboardId: "d-1", config: { outputId } }),
   );
-  const ctx = renderWithStore(<AskPanel scope={{ kind: "dashboard", id: "d-1" }} />, {
+  const ctx = renderWithStore(<AskPanel scope={{ kind: "panel", id: "d-1", panelId: "pn-1" }} />, {
     auth: { status: "authenticated", currentUser: user(props.tier ?? "beta") },
     dashboards: {
       items: [
