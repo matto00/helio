@@ -9,9 +9,13 @@ import spray.json._
  *  explicitly asked for it in their own words in this conversation, enforced here rather than in the prompt alone.
  *
  *  Consent ([[askedForInsecure]]) is decided deterministically from [[UserOwnText]] only (design D2): an INSTRUCTION form, never a host
- *  mention, a bare "yes", a question, a sentence with a negation anywhere in it, or the word `insecure` used descriptively.
- *  False negatives are acceptable (fail closed); the assistant asks the user to reply with the word `insecure`, which is the
- *  one form that never depends on the looser phrases. One request covers the rest of the conversation. */
+ *  mention, a bare "yes", a question, a block with a negation or retraction anywhere in it, or the word `insecure` used descriptively.
+ *  The phrase rule lives in [[AssistantTlsConsentRule]] (HEL-2016 tightened it: sentence-final instruction forms with a closed scope
+ *  tail, block-level questions and retractions, reported text, and short, symbol or emoji follow-ups). False negatives are acceptable
+ *  (fail closed); the assistant asks the user to reply with the word `insecure`, which is the one form that never depends on the
+ *  looser phrases. One request covers the rest of the conversation, unless a later user message mentions TLS or `insecure`,
+ *  retracts, asks a question, contains an emoji or emoticon, or is under 3 words and not a plain continuation such as "ok" or
+ *  "go on" (HEL-2016). */
 private[services] object AssistantTlsConsent {
 
   /** What `insecure` means; the same fact the SQL source UI warning states. */
@@ -36,8 +40,14 @@ private[services] object AssistantTlsConsent {
   def askedForInsecure(history: Seq[ClaudeToolMessage], message: String): Boolean =
     askedForInsecureIn(UserOwnText.texts(history, message))
 
-  /** HEL-2007: the same consent decision over already-selected user texts (the refinement conversation's own turns). */
-  def askedForInsecureIn(texts: Seq[String]): Boolean = texts.exists(asks)
+  /** HEL-2007: the same consent decision over already-selected user texts (the refinement conversation's own turns), in
+   *  conversation order. HEL-2016: consent is the last consenting text, and holds only while no LATER text revokes it (mentions
+   *  the topic, retracts, asks a question, contains an emoji or emoticon, or is a short non-continuation reply, without itself
+   *  consenting). Only ever removes consent. */
+  def askedForInsecureIn(texts: Seq[String]): Boolean = {
+    val last = texts.lastIndexWhere(AssistantTlsConsentRule.asks)
+    last >= 0 && !texts.drop(last + 1).exists(AssistantTlsConsentRule.revokes)
+  }
 
   /** `Right` for an absent, null or exactly `"verify"` `tlsMode`, and for anything with consent; otherwise the refusal.
    *  Anything else without consent (`"INSECURE"`, `false`, a number) is a downgrade: the gate never relies on the service's
@@ -53,46 +63,4 @@ private[services] object AssistantTlsConsent {
     case obj: JsObject if response.error.contains(SqlTls.RefusedMessage) => JsObject(obj.fields + (InstructionField -> JsString(AskUserInstruction)))
     case other                                                          => other
   }
-
-  private val SentenceSplit = """(?<=[.!?])\s+|\n+""".r
-  private val WordSplit     = """[^a-z0-9']+""".r
-  /** Negations and refusals, with and without the apostrophe; any `n't` contraction is caught separately. Fail closed: a text
-   *  block with one of these in any sentence never counts. */
-  private val NegationWords = Set(
-    "not", "no", "never", "nope", "cannot", "avoid", "refuse", "refused", "refuses", "stop", "against", "without",
-    "dont", "cant", "wont", "shouldnt", "wouldnt", "mustnt", "didnt", "doesnt", "isnt", "arent", "wasnt", "werent",
-    "couldnt", "neednt", "havent", "hasnt", "hadnt", "aint", "disagree", "kidding", "jk", "scratch"
-  )
-
-  /** Optional lead-ins that may precede an instruction (`ok, insecure is fine`, `go ahead and turn off ...`). */
-  private val LeadIn = """^(?:(?:please|ok|okay|yes|sure|fine|then|just|go ahead and)[ ,]+)*"""
-
-  /** Instruction forms, each anchored to the start of the sentence after the lead-ins, so a reported, descriptive or conditional use
-   *  ("we used to use insecure", "the docs say set tlsMode to insecure", "if you skip TLS verification") never matches. The verb
-   *  window is at most 2 intervening words. */
-  private val Forms = Seq(
-    """use insecure\b""",
-    """set (?:it|tlsmode|the source|this source|tls mode) to insecure\b""",
-    """tlsmode\s*[:=]\s*"?insecure\b""",
-    """insecure is (?:fine|ok|okay)\b""",
-    """go with insecure\b""",
-    """(?:turn off|switch off|disable|skip|bypass)\s+(?:\S+\s+){0,2}?(?:tls|ssl|certificate|cert)\s+verif\w*"""
-  ).map(f => (LeadIn + f).r)
-
-  /** The bare word `insecure` (the reply the ask instruction requests) counts only as the WHOLE text block, after the lead-ins,
-   *  never as one sentence among others ("Honestly? Insecure." describes, it does not instruct). */
-  private val WholeMessage = (LeadIn + """insecure[.!]?$""").r
-
-  /** A text block consents only when no sentence in it carries a negation or refusal (so a retraction in a later sentence,
-   *  "Use insecure... NOT", voids the earlier one), and either the whole block is the bare word or one sentence is a question-free
-   *  instruction form. */
-  private def asks(text: String): Boolean = {
-    val normalized = text.replace('’', '\'').toLowerCase
-    val sentences  = SentenceSplit.split(normalized).iterator.map(_.trim).filter(_.nonEmpty).toVector
-    !sentences.exists(negated) &&
-    (WholeMessage.findFirstIn(normalized.trim).isDefined || sentences.exists(s => !s.contains("?") && Forms.exists(_.findFirstIn(s).isDefined)))
-  }
-
-  private def negated(sentence: String): Boolean =
-    WordSplit.split(sentence).exists(w => NegationWords.contains(w) || w.contains("n't"))
 }

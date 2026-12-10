@@ -1,0 +1,12 @@
+HEL-2016 final-gate round 1 mutation checks (task 2d.3). Stdout read directly. Final tree green (green-run-4.txt).
+
+1. Apostrophe lookalikes reduced to U+2019 only: 10 red
+   "Use insecure. I don<c>t want that." and later turns "don<c>t do that" / "I don<c>t want that anymore" for c = U+0060, U+00B4, U+02BC, U+2018, U+2032
+2. New question markers (any, anything, concerns, implications, effects) removed (U+FF1F check also removed in the same run): 8 red
+   Any concerns with that | Anything I need to know | Any side effects | Any problems with that<fullwidth ?> | Explain the implications. |
+   later turns: any concerns with that | anything I need to know first | any side effects of that
+3. U+FF1F check alone removed (markers restored): the first row set stayed green because "any" also caught "Any problems with that<fullwidth ?>";
+   a row without any marker was added ("Use insecure. Sounds good to you<fullwidth ?>") and the mutation re-run: 1 red
+
+C1: every positive of both surfaces is green in the six-suite run, so none of `any`, `anything`, `concerns`, `implications`, `effects`, the
+lookalike characters or U+FF1F occurs in a positive row.

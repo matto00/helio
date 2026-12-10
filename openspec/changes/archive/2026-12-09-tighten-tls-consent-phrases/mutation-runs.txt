@@ -1,0 +1,52 @@
+HEL-2016 mutation checks (task 3.3). Each mutation reverted ONE rule in AssistantTlsConsentRule.scala, the full AssistantTlsConsentSpec was
+run (nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantTlsConsentSpec -- -oC"), and the mutation was reverted before
+the next. Final tree: all green (green-run-1.txt). "N red" lists the rows that went red (expected-false rows now counted, or positives lost).
+
+1. D1(a) closed middle -> free window (?:\S+\s+){0,2}?: 5 red
+   disable warnings about TLS verification | Skip explanation of TLS verification | skip explaining TLS verification |
+   Turn off logging of TLS verification | bypass errors in TLS verification
+2. D1(b) tail anchor -> ".*": 13 red
+   Turn off the TLS verification warning | Disable TLS verification for the logs of server | Skip TLS verification for brevity. |
+   Skip the TLS verification for now. | use insecure, i guess | Turn off TLS verification for the logs | Skip TLS verification for me, thanks |
+   Use insecure and then email me | use insecure now | use insecure please | go with insecure, thanks | use insecure for both | use insecure for localhost
+3. D1 host-token grammar -> \S*\.\S*: 2 red   (Skip TLS verification for brevity. | Skip the TLS verification for now.)
+4. D1 scope preposition exclusion -> none: 1 red   (Disable TLS verification for the logs of server)
+5. D2 block scope -> `?` per sentence only, markers/openers dropped from the block: 7 red
+   Disable TLS verification. What are the risks? | Use insecure. Is that safe? | Use insecure. Which is safer? | Use insecure. What's the risk |
+   Use insecure for it. Is that ok | Use insecure. What's next? | Use insecure for it. Is the table loaded yet
+6. D2 contraction stripping removed: first run 0 red (the old rows were also caught by `?` or another marker), so 3 rows were added
+   (What's next / How's that / Where's the table, no `?`): then 3 red
+7. D3 original words (nevermind ... oops) removed: 8 red
+   Use insecure. Nevermind. | Use insecure. Haha. | Use insecure. lol | later turn: Nevermind. | Forget it. | Cancel that. | wait | Undo that
+8. D3 round-2 words (verify, secure, mind, second, thought(s), hold, hmm...) removed: 4 red
+   Changed my mind, use verify. | Then again, verify is better. | Hold on. | Second thoughts.
+9. D3 round-3 words (disregard, revert, strike, back, testing, sarcastic) removed: 5 red
+   Disregard that. | Revert that. | Take that back. | Strike that. | Just testing.
+10. D3 round-4 words (nah, bad, hang, pause, abort, maybe, unsure, idk, think, keep, reconsidering) removed: 14 red
+   Nah, keep verification. | Bad idea. | Hang on | Let me think about it | Pause | Abort | Reconsidering | Maybe | Idk | Unsure |
+   Keep verification on. | My bad. | later turn: nah | accepted FN "Use insecure. I think that's right."
+11. D3 round-5 words (scrap, whoops, jokes, lmfao) removed: 6 red
+   Scrap that. | Whoops. | Jokes. | Lmfao | later turn: Scrap that | Whoops
+12. D3 `hm+` pattern removed: 1 red   (Use insecure. Hmmm.)
+13. D2 auxiliary / `or` sentence opener removed: first run 4 red (Is that ok | or the other one | Is the table loaded yet | later turn:
+    is the orders table loaded yet); "or" row added after the first pass, included above.
+14. D4 colon line end removed: first run 0 red (the pasted rows also carry `guide`/`says`), so "Steps:\nuse insecure" was added: then 1 red
+15. D4 comma line end removed: first run 0 red (Hypothetically, also a reported word), so "Next,\nuse insecure for it" was added: then 1 red
+16. D4 reported words (said, docs, tell, ...) removed: first run 0 red, so 3 rows were added (said so / See the docs / Tell me more): then 3 red
+17. D4 hypothetical words (if, hypothetically, imagine, suppose) removed: 2 red
+   If verification fails\nuse insecure | If the cert is self-signed.\nUse insecure.
+18. D1 optional closing quote on the tlsMode form removed: 2 red (POSITIVES lost)
+   tlsMode: "insecure" | tlsMode="insecure"
+19. D5 topic-mention predicate removed: 3 red
+   use insecure -> Use the default | Use encryption | (accepted FN) the TLS error is gone now
+    Note: "secure" as a topic prefix is shadowed, for the word `secure`, by the D3 retraction word `secure`; the prefix is only
+    distinguishable on inflections, so a row was added (use insecure -> "Secured connections only") and `secure` removed
+    from TopicPrefixes alone: 1 red
+20. D5 later-retraction predicate removed: 13 red
+   later turn: Nevermind. | never mind | Forget it. | Cancel that. | No, don't. | Actually, scratch that. | wait | Undo that | nah | Scrap that |
+   Whoops | (use insecure for this database) jk | (accepted FN) no, use the other table
+21. D5 later-question predicate removed: 7 red
+   Disable TLS verification -> what are the risks | use insecure -> which is safer | is that safe? | (use insecure for this database)
+   How risky is that | insecure -> Should I be worried? | turn off TLS verification for it -> what are the risks of that |
+   (accepted FN) is the orders table loaded yet
+22. D5 as a whole (asks over any text, HEL-2011 `texts.exists`): all 27 later-revocation rows red on the old rule (red-run-1.txt)
