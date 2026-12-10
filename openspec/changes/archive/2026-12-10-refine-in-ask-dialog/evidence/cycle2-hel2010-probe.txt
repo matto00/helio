@@ -1,0 +1,24 @@
+HEL-2032 probe: hel2010 :241 CI failure (PR #1419, head cc52583d6). No code changed, nothing committed.
+
+CI failure (run 48629252046, c2r-e2e1.log): both desktop 1280 and phone 390 ended "Test timeout of 30000ms exceeded"
+(31.0s and 30.9s). The reported error is only the finally-block cleanup (request.delete: target closed) after the
+timeout; there is no assertion failure (no gap/visibility mismatch). The test is a long loop: 2 themes x 2 sources,
+each with goto + edit + confirm + gap measurement + screenshot, so it has a thin time margin.
+
+Local runs on the branch (lane DB helio_hel2032, 2 workers, DATABASE_URL exported):
+  Full spec: 6 passed (1.6m)
+    :241 desktop 20.0s, :241 phone 14.6s (budget 30s)
+    :143 desktop 20.1s, phone 17.2s; :294 desktop 12.4s, phone 8.7s
+  :241 --repeat-each=4: 8 passed (1.4m) (2 workers)
+    desktop 17.1, 17.5, 23.6, 24.0 ; phone 17.3, 17.4, 23.1, 23.5 seconds (budget 30s)
+  Pairs running concurrently take about 23-24s vs about 17s for a pair that starts alone: load-sensitive.
+
+Diff reach (git diff 5e4b57e25 HEAD, frontend/src): nothing touches the /sources/:id page or its source-settings
+components. CommandBar change only hides the assistant button when onDashboardView (/dashboards paths); /sources/:id
+is not one. RefinementDialog is mounted only when selectedDashboardId !== null and, since cc52583d6, renders its body
+only while open. The shared useRestoreFocusAfterClose hook is used by AskDrawer/RefinementDialog only.
+
+Verdict: timing only. The test has no failure mode in our diff; it passes 14 of 14 test runs locally with a 14-24s
+duration (50-80% of budget), and the CI runner (about 1.3-1.8x slower under 2-worker load, the same file ran 31s) crosses
+30s. Same-run hel2028:15 passed on rerun, and main CI passed it at fdca1a076 and 5e4b57e25.
+Follow-up candidate (not done): give :241 a test.slow() / longer timeout or trim the loop.
