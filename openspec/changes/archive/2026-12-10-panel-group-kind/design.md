@@ -196,3 +196,31 @@ Executor simplifications, deliberate (each pinned by `PanelGroupBatchSpec`):
 - `appendBack` keeps the one default size for every kind (a per-kind size is not needed by any slice-1 surface).
 - Agent surfaces (proposal wire, helio-mcp write enums) exclude `group` (`AGENT_SURFACE_EXCLUSIONS`); helio-mcp read
   tools pass panel JSON through with no closed kind list, so a group in a listing is returned as stored.
+
+## Delivery addendum: CI deadline
+
+PR #1418's CI shards `backend (1)` and `backend (0)` were stopped by `scripts/ci-sbt.sh`'s 720 s in-step deadline with every
+test green. This PR's edits to core models invalidate the cached sbt compile, so each PR leg compiles for about a minute
+before its tests start. Owner ruling (escalation `raise-ci-deadline-in-pr`): raise the deadline in this PR, measured.
+
+Measurements (run 48572123238 attempts 1-3 for the PR; `gh api .../jobs` step durations for main):
+
+- `backend (1)`, ci-sbt start to kill: main-compile of the PR 28 + 184 Scala sources = 58-59 s (main's own legs: 18 s), test
+  compile starts at +81-82 s, tests run ~639 s; the test summary (2686 ok, 9 canceled) printed at +720.5 s, i.e. the deadline
+  fired as the last specs finished. A second attempt was killed at +720 s before its summary. Step durations 724 and 728 s.
+- `backend (0)`: stopped at 725 s on attempt 1, then 605 s on attempt 2 with the same code (+120 s of runner variance).
+- `backend (2)` 653 s and `backend (3)` 465 s completed.
+- Main's last 12 runs (48 `backend (n)` legs, step "Compile and test"): 316-622 s, median 476 s, mean 476 s (main run
+  48531359403 `backend (1)`: 548 s, 18 s compile + 506 s tests). The coordinator's "400-640 s" is right at the top end; the
+  low end is 316 s.
+
+Chosen numbers (all in `.github/workflows/ci.yml`, "backend" job, comments rewritten with them):
+
+| Bound | Was | Now | Why |
+| -- | -- | -- | -- |
+| `ci-sbt.sh --deadline` | 720 s | 840 s | 119 s over the slowest completed PR leg (721 s), 218 s over main's worst (622 s); no fifth shard needed |
+| "Compile and test" `timeout-minutes` | 13 (780 s) | 15 (900 s) | deadline 840 + ~33 (25 capture + 5 grace + 3) = ~873 s < 900 s |
+| backend job `timeout-minutes` | 16 (960 s) | 18 (1080 s) | 106 pre + 900 + 31 post = 1037 s, 43 s to spare (the margin 960 s left over 917 s); under 3x the 476 s median leg |
+
+`scripts/ci-sbt.sh` has no default deadline and its selftests use their own 6/30 s values, so nothing there is pinned to
+720. No other doc cites 720 s.
