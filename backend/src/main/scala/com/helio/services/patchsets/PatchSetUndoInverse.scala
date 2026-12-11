@@ -95,7 +95,7 @@ private[services] object PatchSetUndoInverse {
       items.map(i => DashboardLayoutItemPayload(i.panelId, i.x, i.y, i.w, i.h))
     UpdateDashboardRequest(
       name       = Some(response.name),
-      appearance = Some(DashboardAppearancePayload(Some(response.appearance.background), Some(response.appearance.gridBackground))),
+      appearance = Some(DashboardAppearancePayload(Some(response.appearance.background), Some(response.appearance.gridBackground), response.appearance.canvas)),
       layout = Some(DashboardLayoutPatchPayload(
         lg = Some(layoutItems(response.layout.lg)),
         md = Some(layoutItems(response.layout.md)),

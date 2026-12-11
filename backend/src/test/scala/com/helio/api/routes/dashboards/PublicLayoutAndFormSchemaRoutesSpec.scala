@@ -56,7 +56,7 @@ class PublicLayoutAndFormSchemaRoutesSpec
       Get(s"/api/dashboards/$dash/panels?token=$tok") ~> routes ~> check {
         status shouldBe StatusCodes.OK
         val body = responseAs[JsObject]
-        body.fields.keySet shouldBe Set("items", "total", "offset", "limit", "layout")
+        body.fields.keySet shouldBe Set("items", "total", "offset", "limit", "layout", "dashboardBackground")
         val layout = body.fields("layout").asJsObject
         layout.fields.keySet shouldBe Set("lg", "md", "sm", "xs")
         val lg = layout.fields("lg").convertTo[Vector[JsObject]]

@@ -37,6 +37,9 @@ describe.each(["dark", "light"] as const)(
         );
       }
     });
+    it("surface-soft (the gradient dashboard header tint, HEL-2029)", () => {
+      expect(mirror.surfaceSoft).toBe(decl(b, "--app-surface-soft"));
+    });
     it("secondary text mix default", () => {
       expect(`${mirror.secondaryMixDefault}%`).toBe(decl(b, "--panel-secondary-text-mix"));
     });

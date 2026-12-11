@@ -109,7 +109,8 @@ trait DashboardSnapshotOps { self: DashboardRepository =>
             name       = sourceDash.name,
             appearance = DashboardAppearancePayload(
               background     = Some(sourceDash.appearance.background),
-              gridBackground = Some(sourceDash.appearance.gridBackground)
+              gridBackground = Some(sourceDash.appearance.gridBackground),
+              canvas         = sourceDash.appearance.canvas.map(DashboardCanvas.encode)
             ),
             layout = snapshotLayout
           )
@@ -154,7 +155,9 @@ trait DashboardSnapshotOps { self: DashboardRepository =>
       meta       = ResourceMeta(ownerId.value, now, now),
       appearance = DashboardAppearance(
         background     = payload.dashboard.appearance.background.getOrElse(DashboardAppearance.Default.background),
-        gridBackground = payload.dashboard.appearance.gridBackground.getOrElse(DashboardAppearance.Default.gridBackground)
+        gridBackground = payload.dashboard.appearance.gridBackground.getOrElse(DashboardAppearance.Default.gridBackground),
+        // Validated by `DashboardServiceValidation.validateSnapshotPayload` before any write; decoded here, never re-parsed raw.
+        canvas = payload.dashboard.appearance.canvas.flatMap(DashboardCanvas.decodeLenient)
       ),
       layout  = newLayout,
       ownerId = ownerId

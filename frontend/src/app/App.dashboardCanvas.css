@@ -1,0 +1,211 @@
+/* HEL-2029: every rule for a dashboard's own background (flat colour, gradient, texture). One file, so the pinned-fill tokens
+   (`--canvas-pinned-bg`, `--canvas-header-bg`; HEL-2046 builds on them) live in one place.
+
+   The attributes and custom properties come from `useDashboardCanvasStyle` (the shell, the share view):
+   - `data-dashboard-canvas="color|gradient|texture"` on the host: a dashboard background wins over the user's canvas style;
+   - `data-dashboard-texture="grain|paper"`, `data-dashboard-scrim`, `data-dashboard-adapted` (see design.md D4);
+   - `--dashboard-canvas-image` (the gradient), `--dashboard-panel-backdrop` (the flat backdrop), and the adapted text
+     colours `--dashboard-text-muted`, `--dashboard-tone-success|warning|error`, `--dashboard-secondary-text-mix`.
+
+   Card scope. Every card rule has TWO branches, because the phone stack renders outside `.panel-grid`:
+   desktop grid and share grid `.panel-grid:not(.panel-grid--editing) .panel-grid-card` (view mode only: an edit-mode card
+   paints an opaque `--app-surface`, where the theme tokens already pass), and the phone stack `.mobile-panel-stack
+   .panel-grid-card` (no edit mode). A `.panel-grid-card` nested in another one (a group member) never gets a second layer. */
+
+/* The tokens `useDashboardCanvasStyle` writes inline, with the values a host without a canvas means: the theme's own. An
+   inline value (a dashboard with a canvas) overrides these; the declarations also let `check-tokens` see them defined. */
+.app-shell,
+.public-dashboard-canvas {
+  --dashboard-canvas-image: none;
+  --dashboard-panel-backdrop: var(--app-bg);
+  --dashboard-text-muted: var(--app-text-muted);
+  --dashboard-tone-success: var(--app-success);
+  --dashboard-tone-warning: var(--app-warning);
+  --dashboard-tone-error: var(--app-error);
+  --dashboard-pinned-fill: var(--app-surface);
+  --dashboard-secondary-text-mix: var(--panel-secondary-text-mix);
+}
+
+/* ── Paint: the work area (app) ────────────────────────────────────────────────────────────────────────────────── */
+
+/* The texture tiles, per host. The opacities are the maxima `TEXTURE_MAX_OPACITY` (dashboardCanvas.ts) models, the light
+   theme's: grain 0.1, paper 0.12; the dark theme paints both at 0.07 (a subtle texture, not brushed metal). A tile is position
+   independent, so a fill that repeats it leaves no hole. The paper tile's frequencies are whole numbers of periods across its
+   240 px (3 across, 120 down), so it repeats with no seam (e2e/hel2029-backgrounds-seam.spec.ts). The editor's texture
+   swatches (`.dashboard-texture-swatch__tile`) read the same tiles. */
+.app-shell[data-dashboard-texture="grain"],
+.public-dashboard-canvas[data-dashboard-texture="grain"],
+.dashboard-texture-swatch__tile[data-texture="grain"] {
+  --dashboard-texture-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] .app-shell[data-dashboard-texture="grain"],
+:root[data-theme="light"] .public-dashboard-canvas[data-dashboard-texture="grain"],
+:root[data-theme="light"] .dashboard-texture-swatch__tile[data-texture="grain"] {
+  --dashboard-texture-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+}
+
+.app-shell[data-dashboard-texture="paper"],
+.public-dashboard-canvas[data-dashboard-texture="paper"],
+.dashboard-texture-swatch__tile[data-texture="paper"] {
+  --dashboard-texture-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0125 0.5' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] .app-shell[data-dashboard-texture="paper"],
+:root[data-theme="light"] .public-dashboard-canvas[data-dashboard-texture="paper"],
+:root[data-theme="light"] .dashboard-texture-swatch__tile[data-texture="paper"] {
+  --dashboard-texture-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0125 0.5' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.12'/%3E%3C/svg%3E");
+}
+
+/* The gradient and the texture paint on `.app-content`, the scroll container (default attachment, the choice HEL-2030 made
+   for tonal; `background-attachment: fixed` is rejected for the reasons recorded there). Both selectors repeat the user-canvas
+   specificity of App.canvas.css so a saved dashboard background outranks the per-user canvas style. */
+.app-shell[data-dashboard-canvas="gradient"] .app-content,
+:root[data-canvas] .app-shell[data-dashboard-canvas="gradient"] .app-content {
+  background-image: var(--dashboard-canvas-image);
+}
+
+.app-shell[data-dashboard-canvas="texture"] .app-content,
+:root[data-canvas] .app-shell[data-dashboard-canvas="texture"] .app-content {
+  background-image: var(--dashboard-texture-tile);
+  background-size: 240px 240px;
+}
+
+:root[data-canvas] .app-shell[data-dashboard-texture="grain"] .app-content {
+  background-size: 180px 180px;
+}
+
+.app-shell[data-dashboard-texture="grain"] .app-content {
+  background-size: 180px 180px;
+}
+
+/* A textured dashboard canvas: an opaque sticky or pinned fill lays the texture tile (position independent). */
+.app-shell[data-dashboard-canvas="texture"],
+:root[data-canvas] .app-shell[data-dashboard-canvas="texture"],
+.public-dashboard-canvas[data-dashboard-canvas="texture"] {
+  --canvas-fill-layer: var(--dashboard-texture-tile);
+  --canvas-fill-size: 240px 240px;
+}
+
+.app-shell[data-dashboard-texture="grain"],
+:root[data-canvas] .app-shell[data-dashboard-texture="grain"],
+.public-dashboard-canvas[data-dashboard-texture="grain"] {
+  --canvas-fill-size: 180px 180px;
+}
+
+/* ── Paint: the share view (outside the app shell) ─────────────────────────────────────────────────────────────── */
+
+/* The share viewer is not inside `.app-shell`. Its canvas is a fixed pseudo-element, so the background spans the whole
+   viewport (not the centred 1200px box) and does not scroll with the document, as the app's canvas spans the visible area
+   of its scroll container. It is outside every transformed grid, so the HEL-2030 objection to a fixed attachment does not
+   apply. The default kind paints plain `--app-bg` (an anonymous viewer has no canvas preference). */
+.public-dashboard-canvas {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.public-dashboard-canvas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--dashboard-background-override, transparent);
+}
+
+.public-dashboard-canvas[data-dashboard-canvas="gradient"]::before {
+  background-image: var(--dashboard-canvas-image);
+}
+
+.public-dashboard-canvas[data-dashboard-canvas="texture"]::before {
+  background-image: var(--dashboard-texture-tile);
+  background-size: 240px 240px;
+}
+
+.public-dashboard-canvas[data-dashboard-texture="grain"]::before {
+  background-size: 180px 180px;
+}
+
+/* A flat dashboard with a grid colour: the share grid's wrapper paints it, as `.panel-list` does in the app. */
+.public-dashboard-canvas .public-dashboard-viewer--grid {
+  background: var(--dashboard-grid-background-override, transparent);
+}
+
+/* ── Readability: adapted subordinate text colours (design.md D4 carrier) ─────────────────────────────────────── */
+
+/* The hook always emits the adapted colours (equal to the theme token when it already passes) on the host. One rule
+   re-binds the tokens every panel consumer ALREADY reads, on view-mode cards with no colour of their own (PanelCard writes
+   `--panel-surface-override` inline for a user colour, which keeps today's own resolution). The chart reads the same
+   tokens off its container (`resolveChartTheme(host)`). `--app-success|warning|error` are NOT re-bound, so the table
+   tone washes derived from them are unchanged. */
+[data-dashboard-adapted]
+  .panel-grid:not(.panel-grid--editing)
+  .panel-grid-card:not([style*="--panel-surface-override"]),
+[data-dashboard-adapted]
+  .mobile-panel-stack
+  .panel-grid-card:not([style*="--panel-surface-override"]) {
+  --app-text-muted: var(--dashboard-text-muted);
+  --panel-tone-muted: var(--dashboard-text-muted);
+  --panel-tone-success: var(--dashboard-tone-success);
+  --panel-tone-warning: var(--dashboard-tone-warning);
+  --panel-tone-error: var(--dashboard-tone-error);
+  --panel-secondary-text-mix: var(--dashboard-secondary-text-mix);
+}
+
+/* ── Readability: the scrim (strong backgrounds only) ──────────────────────────────────────────────────────────── */
+
+/* A strong background (D4: stop contrast >= 1.25:1, or body text under 4.5:1 at some sample) gets a translucent scrim
+   behind each top-level panel's content, on the card's own background (never a pseudo-element), as the BOTTOM layer: a user
+   panel colour layers over it. The scrim and the user colour are both `background-image` layers, since `background-color`
+   holds one value. The text outside panels (meta row, empty state, chips) is not scrimmed. */
+[data-dashboard-scrim]
+  .panel-grid:not(.panel-grid--editing)
+  .panel-grid-card:not(.panel-grid-card .panel-grid-card),
+[data-dashboard-scrim] .mobile-panel-stack .panel-grid-card:not(.panel-grid-card .panel-grid-card) {
+  background-color: transparent;
+  background-image:
+    linear-gradient(
+      var(--panel-surface-override, transparent),
+      var(--panel-surface-override, transparent)
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--app-bg) 82%, transparent),
+      color-mix(in srgb, var(--app-bg) 82%, transparent)
+    );
+}
+
+/* A scrimmed FLAT colour: `--panel-surface` is the exact scrim composite over the backdrop the card sits on, so the
+   existing opaque pinned fills (`var(--panel-surface, ...)`) paint it with no new token. A user-coloured panel keeps its
+   own colour. (A gradient pins transparent below; the backdrop is a flat colour only for the flat kinds.) */
+[data-dashboard-scrim]:not([data-dashboard-canvas="gradient"])
+  .panel-grid:not(.panel-grid--editing)
+  .panel-grid-card:not(.panel-grid-card .panel-grid-card),
+[data-dashboard-scrim]:not([data-dashboard-canvas="gradient"])
+  .mobile-panel-stack
+  .panel-grid-card:not(.panel-grid-card .panel-grid-card) {
+  --panel-surface: var(
+    --panel-surface-override,
+    color-mix(in srgb, var(--app-bg) 82%, var(--dashboard-panel-backdrop))
+  );
+}
+
+/* ── Pinned and sticky fills (design.md D5) ────────────────────────────────────────────────────────────────────── */
+
+/* On a gradient canvas an opaque pinned cell cannot know the colour behind it. THE D5 FALLBACK (design.md D5): the running-app
+   measurement showed `backdrop-filter` on a table cell does not blur what scrolls beneath it, with the table's scroll-fade
+   mask or (owner ruling 2026-12-11, mask removed) without it: rows stayed legible under the pinned column and the header, so the pinned fill is the opaque MEAN of the
+   gradient as painted (`--dashboard-pinned-fill`, scrim included) and the sticky header and filter row paint an opaque tint
+   of `--app-surface-soft` over it (`--canvas-header-bg`). The fill differs from
+   the local gradient colour by at most half the gradient's own range (the recorded band). Consumers: the pinned body cells in
+   `TableRenderer.css` and `DataGrid.frame.css`, the header cells in `DataGrid.frame.css`, the filter row in
+   `DataGrid.chrome.css`. A user-coloured panel opts out and keeps its pinned cells on the panel colour. */
+[data-dashboard-canvas="gradient"]
+  .panel-grid:not(.panel-grid--editing)
+  .panel-grid-card:not([style*="--panel-surface-override"]),
+[data-dashboard-canvas="gradient"]
+  .mobile-panel-stack
+  .panel-grid-card:not([style*="--panel-surface-override"]) {
+  --canvas-pinned-bg: var(--dashboard-pinned-fill);
+  --canvas-header-bg: color-mix(in srgb, var(--app-surface-soft) 55%, var(--dashboard-pinned-fill));
+}

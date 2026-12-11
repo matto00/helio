@@ -28,7 +28,8 @@ import { setPanelCreationModalOpen } from "../features/panels/state/panelsSlice"
 import { setAddSourceModalOpen } from "../features/sources/state/sourcesSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/reduxHooks";
 import { isDashboardViewPath, pickerIdForPathname } from "../shared/chrome/sections";
-import { resolveDashboardBackground } from "../theme/appearance";
+import { DashboardAdaptedContext } from "../theme/dashboardAdaptedContext";
+import { useDashboardCanvasStyle } from "../features/dashboards/hooks/useDashboardCanvasStyle";
 import type { DashboardAppearance } from "../features/dashboards/types/dashboard";
 import { DashboardAppearancePreviewContext } from "../features/dashboards/hooks/dashboardAppearancePreviewContext";
 import { useTheme } from "../theme/ThemeProvider";
@@ -113,116 +114,112 @@ export function AppShell() {
     .filter(Boolean)
     .join(" ");
 
-  const dashboardBackgroundStyle =
-    onDashboardView &&
-    effectiveDashboardAppearance !== undefined &&
-    effectiveDashboardAppearance.background !== "transparent"
-      ? ({
-          "--dashboard-background-override": resolveDashboardBackground(
-            theme,
-            effectiveDashboardAppearance,
-          ),
-        } as CSSProperties)
-      : undefined;
+  // HEL-2029: the one place a dashboard's appearance (colour, gradient, texture) becomes shell custom properties and
+  // data attributes (`useDashboardCanvasStyle`); the rules that read them are in `App.dashboardCanvas.css`.
+  const dashboardCanvas = useDashboardCanvasStyle(
+    theme,
+    onDashboardView ? effectiveDashboardAppearance : undefined,
+  );
   const shellStyle = {
-    ...dashboardBackgroundStyle,
+    ...dashboardCanvas.style,
     "--context-list-width": `${contextListLayout.width}px`,
   } as CSSProperties;
 
   return (
-    <ShareDialogProvider>
-      <PanelAskProvider openPanelAsk={openPanelAsk}>
-        <SaveStateContext.Provider value={saveStateContextValue}>
-          {/* HEL-1575: mounted around the whole shell (it was only around the palette cluster) so the tab bar's
+    <DashboardAdaptedContext.Provider value={dashboardCanvas.adaptedKey}>
+      <ShareDialogProvider>
+        <PanelAskProvider openPanelAsk={openPanelAsk}>
+          <SaveStateContext.Provider value={saveStateContextValue}>
+            {/* HEL-1575: mounted around the whole shell (it was only around the palette cluster) so the tab bar's
           "+" and "Search, jump, or ask" box can open the palette. */}
-          <CommandPaletteProvider>
-            {/* F-089: first focusable element on every load, targeting the real
+            <CommandPaletteProvider>
+              {/* F-089: first focusable element on every load, targeting the real
           <main> landmark below (F-088) so keyboard/screen-reader users can
           bypass the 11 chrome tab-stops that otherwise precede page content. */}
-            <a href="#app-main-content" className="app-skip-link">
-              Skip to content
-            </a>
-            <div className={shellClassName} style={shellStyle}>
-              {showRail && (
-                <AppRail
-                  sectionHasList={listSection !== null}
-                  listCollapsed={contextListLayout.collapsed}
-                  onExpandList={() => contextListLayout.setCollapsed(false)}
-                />
-              )}
-              {showList && listSection !== null && (
-                <ContextList
-                  layout={contextListLayout}
-                  heading={listSection.heading}
-                  noun={listSection.noun}
-                >
-                  <ContextListBody pickerId={pickerIdForPathname(location.pathname)} />
-                </ContextList>
-              )}
-              {showTabBar && <DashboardTabBar />}
-              {usesDashboardMetaRow(location.pathname, isPhoneShell) ? (
-                <DashboardMetaRow
-                  onOpenRefinement={() => setIsRefinementOpen(true)}
-                  setDraftAppearance={setDraftAppearance}
-                />
-              ) : (
-                <CommandBar
-                  isMobileNavSheetOpen={isMobileNavSheetOpen}
-                  // HEL-773 design.md D2 — the trigger now toggles: tapping it again
-                  // while the sheet is open closes it, preserving the behavior
-                  // today's full-viewport backdrop already provided.
-                  onOpenMobileNavSheet={() => setIsMobileNavSheetOpen((wasOpen) => !wasOpen)}
-                  onOpenRefinement={() => setIsRefinementOpen(true)}
-                  onOpenQuickLauncher={() => setIsQuickLauncherOpen(true)}
-                  setDraftAppearance={setDraftAppearance}
-                />
-              )}
+              <a href="#app-main-content" className="app-skip-link">
+                Skip to content
+              </a>
+              <div className={shellClassName} style={shellStyle} {...dashboardCanvas.attributes}>
+                {showRail && (
+                  <AppRail
+                    sectionHasList={listSection !== null}
+                    listCollapsed={contextListLayout.collapsed}
+                    onExpandList={() => contextListLayout.setCollapsed(false)}
+                  />
+                )}
+                {showList && listSection !== null && (
+                  <ContextList
+                    layout={contextListLayout}
+                    heading={listSection.heading}
+                    noun={listSection.noun}
+                  >
+                    <ContextListBody pickerId={pickerIdForPathname(location.pathname)} />
+                  </ContextList>
+                )}
+                {showTabBar && <DashboardTabBar />}
+                {usesDashboardMetaRow(location.pathname, isPhoneShell) ? (
+                  <DashboardMetaRow
+                    onOpenRefinement={() => setIsRefinementOpen(true)}
+                    setDraftAppearance={setDraftAppearance}
+                  />
+                ) : (
+                  <CommandBar
+                    isMobileNavSheetOpen={isMobileNavSheetOpen}
+                    // HEL-773 design.md D2 — the trigger now toggles: tapping it again
+                    // while the sheet is open closes it, preserving the behavior
+                    // today's full-viewport backdrop already provided.
+                    onOpenMobileNavSheet={() => setIsMobileNavSheetOpen((wasOpen) => !wasOpen)}
+                    onOpenRefinement={() => setIsRefinementOpen(true)}
+                    onOpenQuickLauncher={() => setIsQuickLauncherOpen(true)}
+                    setDraftAppearance={setDraftAppearance}
+                  />
+                )}
 
-              {/* -- BODY (content; the rail and context list are grid siblings above) -- */}
-              <div className="app-body">
-                {/* F-088: the routed page content is the real <main> landmark now —
+                {/* -- BODY (content; the rail and context list are grid siblings above) -- */}
+                <div className="app-body">
+                  {/* F-088: the routed page content is the real <main> landmark now —
               <header>/<aside> are chrome, siblings of it, not its ancestors. */}
-                <main className="app-content" id="app-main-content">
-                  {/* F-019: a real (visually-hidden) per-route <h1> — most pages
+                  <main className="app-content" id="app-main-content">
+                    {/* F-019: a real (visually-hidden) per-route <h1> — most pages
                 render no heading at all today. Paired with the document.title
                 effect above so both the visible tab and an accessibility tree
                 agree on "where am I", off the same label. */}
-                  <h1 className="app-content__sr-heading">
-                    {onDashboardView
-                      ? selectedDashboardName === "No dashboard selected"
-                        ? pickerSelection.heading
-                        : `${pickerSelection.heading}: ${selectedDashboardName}`
-                      : pickerSelection.activeItemName !== null
-                        ? `${pickerSelection.heading}: ${pickerSelection.activeItemName}`
-                        : pickerSelection.heading}
-                  </h1>
-                  <ErrorBoundary resetKey={`${location.pathname}:${selectedDashboardId ?? ""}`}>
-                    {/* The dashboard content is the active tab's panel (`display: contents`: no layout box). The
+                    <h1 className="app-content__sr-heading">
+                      {onDashboardView
+                        ? selectedDashboardName === "No dashboard selected"
+                          ? pickerSelection.heading
+                          : `${pickerSelection.heading}: ${selectedDashboardName}`
+                        : pickerSelection.activeItemName !== null
+                          ? `${pickerSelection.heading}: ${pickerSelection.activeItemName}`
+                          : pickerSelection.heading}
+                    </h1>
+                    <ErrorBoundary resetKey={`${location.pathname}:${selectedDashboardId ?? ""}`}>
+                      {/* The dashboard content is the active tab's panel (`display: contents`: no layout box). The
                   wrapper is always rendered so toggling the tab bar never remounts the page. */}
-                    <div
-                      className="app-tabpanel"
-                      {...(showTabBar && activeTabId !== null
-                        ? {
-                            role: "tabpanel",
-                            id: DASHBOARD_TABPANEL_ID,
-                            "aria-labelledby": dashboardTabDomId(activeTabId),
-                          }
-                        : {})}
-                    >
-                      <DashboardAppearancePreviewContext.Provider value={draftAppearance}>
-                        <Outlet />
-                      </DashboardAppearancePreviewContext.Provider>
-                    </div>
-                  </ErrorBoundary>
-                </main>
-              </div>
+                      <div
+                        className="app-tabpanel"
+                        {...(showTabBar && activeTabId !== null
+                          ? {
+                              role: "tabpanel",
+                              id: DASHBOARD_TABPANEL_ID,
+                              "aria-labelledby": dashboardTabDomId(activeTabId),
+                            }
+                          : {})}
+                      >
+                        <DashboardAppearancePreviewContext.Provider value={draftAppearance}>
+                          <Outlet />
+                        </DashboardAppearancePreviewContext.Provider>
+                      </div>
+                    </ErrorBoundary>
+                  </main>
+                </div>
 
-              <MobileShell
-                isMobileNavSheetOpen={isMobileNavSheetOpen}
-                onClose={() => setIsMobileNavSheetOpen(false)}
-              />
-            </div>
-            {/* F-045: mounted at the shell level (like RefinementDialog/
+                <MobileShell
+                  isMobileNavSheetOpen={isMobileNavSheetOpen}
+                  onClose={() => setIsMobileNavSheetOpen(false)}
+                />
+              </div>
+              {/* F-045: mounted at the shell level (like RefinementDialog/
           QuickLauncherOverlay below) so the sidebar's pipelines "+" works from
           any route, not just the pipelines list — previously it only set
           `createModalOpen` in Redux with nothing mounted to read it outside
@@ -230,87 +227,88 @@ export function AppShell() {
           the user next visited `/pipelines` from. Skipped only on the exact
           list route, which already mounts its own instance (unchanged, not
           our file) — mounting both there would double the dialog. */}
-            {location.pathname !== "/pipelines" && pipelines.createModalOpen && (
-              <CreatePipelineModal onClose={() => dispatch(setCreatePipelineModalOpen(false))} />
-            )}
-            {/* HEL-516 design.md D1/D3 — mounted at the shell exactly like `CreatePipelineModal`
+              {location.pathname !== "/pipelines" && pipelines.createModalOpen && (
+                <CreatePipelineModal onClose={() => dispatch(setCreatePipelineModalOpen(false))} />
+              )}
+              {/* HEL-516 design.md D1/D3 — mounted at the shell exactly like `CreatePipelineModal`
           above, skipped ONLY on the exact route `/sources` (which mounts its own instance —
           `/sources/:id` is a sibling route, NOT a child, so it DOES get this mount). Without
           this, "Add source" from the palette would silently no-op on every other route. */}
-            {location.pathname !== "/sources" && addSourceModalOpen && (
-              <AddSourceModal onClose={() => dispatch(setAddSourceModalOpen(false))} />
-            )}
-            {/* HEL-516 design.md D1/D3/D3b — mounted at the shell, skipped ONLY on the exact route
+              {location.pathname !== "/sources" && addSourceModalOpen && (
+                <AddSourceModal onClose={() => dispatch(setAddSourceModalOpen(false))} />
+              )}
+              {/* HEL-516 design.md D1/D3/D3b — mounted at the shell, skipped ONLY on the exact route
           `/` (which mounts its own instance via `PanelList`). Gated on `selectedDashboardId`
           because `OutputPicker`'s `dashboardId` prop is required (mirrors
           `RefinementDialog`'s gate just below), and additionally withheld until
           `currentDashboardPanelsReady` so `currentDashboardPanels` is never stale/wrong (D3b) —
           never pass `[]`. */}
-            {!onDashboardView &&
-              panels.panelCreationModalOpen &&
-              selectedDashboardId !== null &&
-              currentDashboardPanelsReady && (
-                <OutputPicker
-                  dashboardId={selectedDashboardId}
-                  currentDashboardPanels={panels.items}
-                  onClose={() => dispatch(setPanelCreationModalOpen(false))}
-                />
-              )}
-            {/* HEL-411 design.md D6 — gated on selectedDashboardId !== null: RefinementDialog's
+              {!onDashboardView &&
+                panels.panelCreationModalOpen &&
+                selectedDashboardId !== null &&
+                currentDashboardPanelsReady && (
+                  <OutputPicker
+                    dashboardId={selectedDashboardId}
+                    currentDashboardPanels={panels.items}
+                    onClose={() => dispatch(setPanelCreationModalOpen(false))}
+                  />
+                )}
+              {/* HEL-411 design.md D6 — gated on selectedDashboardId !== null: RefinementDialog's
           dashboardId prop is required (the dialog always targets the currently-open dashboard,
           never a user-typed id), so it's simply not mounted when nothing is selected. HEL-2032: the
           ask's presentation (the shared BottomSheet), kept mounted while closed so the thread survives. */}
-            {selectedDashboardId !== null && (
-              <RefinementDialog
-                open={isRefinementOpen}
-                onClose={() => setIsRefinementOpen(false)}
-                dashboardId={selectedDashboardId}
-              />
-            )}
-            {/* HEL-2031 -- "Ask about this panel", mounted beside the refinement dialog; only for the selected dashboard. */}
-            {selectedDashboardId !== null &&
-              ask.dashboardId === selectedDashboardId &&
-              ask.panelId !== null && (
-                <AskDrawer
-                  open={ask.open}
-                  onClose={closeAsk}
-                  dashboardId={ask.dashboardId}
-                  panelId={ask.panelId}
-                  restoreFocusSelector={ask.restoreFocusSelector}
+              {selectedDashboardId !== null && (
+                <RefinementDialog
+                  open={isRefinementOpen}
+                  onClose={() => setIsRefinementOpen(false)}
+                  dashboardId={selectedDashboardId}
                 />
               )}
-            {/* HEL-665 design.md D7 — unconditional (unlike RefinementDialog above): the
+              {/* HEL-2031 -- "Ask about this panel", mounted beside the refinement dialog; only for the selected dashboard. */}
+              {selectedDashboardId !== null &&
+                ask.dashboardId === selectedDashboardId &&
+                ask.panelId !== null && (
+                  <AskDrawer
+                    open={ask.open}
+                    onClose={closeAsk}
+                    dashboardId={ask.dashboardId}
+                    panelId={ask.panelId}
+                    restoreFocusSelector={ask.restoreFocusSelector}
+                  />
+                )}
+              {/* HEL-665 design.md D7 — unconditional (unlike RefinementDialog above): the
           quick-launcher has no per-route/per-dashboard dependency, matching its trigger button's
           own unconditional visibility. */}
-            <QuickLauncherOverlay
-              open={isQuickLauncherOpen}
-              onClose={() => setIsQuickLauncherOpen(false)}
-            />
-            {/* HEL-496 — command palette shell + registry. Provider is scoped to this cluster (nothing
+              <QuickLauncherOverlay
+                open={isQuickLauncherOpen}
+                onClose={() => setIsQuickLauncherOpen(false)}
+              />
+              {/* HEL-496 — command palette shell + registry. Provider is scoped to this cluster (nothing
           else in AppShell consumes the registry directly); GlobalCommandShortcuts owns Cmd/Ctrl+K
           (palette) and Cmd/Ctrl+J (quick-launcher, moved off K per the
           `palette-takes-k-launcher-moves` resolution), BuiltInCommandActions seeds navigation/
           theme/"Open assistant" actions. */}
-            {/* HEL-519 design.md D2 — records arrivals at `/sources/:id`/`/pipelines/:id`.
+              {/* HEL-519 design.md D2 — records arrivals at `/sources/:id`/`/pipelines/:id`.
           Unconditional, matching `QuickLauncherOverlay`'s own always-mounted precedent above;
           it observes the route itself, not any palette/picker interaction, so it fires
           identically for a pasted URL, a bookmark, or browser back/forward. */}
-            <RecentVisitsRouteObserver />
-            <HelpOverlayHost>
-              <GlobalCommandShortcuts onOpenQuickLauncher={() => setIsQuickLauncherOpen(true)} />
-              <BuiltInCommandActions onOpenQuickLauncher={() => setIsQuickLauncherOpen(true)} />
-              <CreateCommandActions />
-              <CommandPalette />
-            </HelpOverlayHost>
-            {/* HEL-590 (evaluation-1.md CR4) — mounted at shell level, a sibling of AppRail/MobileShell
+              <RecentVisitsRouteObserver />
+              <HelpOverlayHost>
+                <GlobalCommandShortcuts onOpenQuickLauncher={() => setIsQuickLauncherOpen(true)} />
+                <BuiltInCommandActions onOpenQuickLauncher={() => setIsQuickLauncherOpen(true)} />
+                <CreateCommandActions />
+                <CommandPalette />
+              </HelpOverlayHost>
+              {/* HEL-590 (evaluation-1.md CR4) — mounted at shell level, a sibling of AppRail/MobileShell
           above, not nested inside the context list (which is not rendered at phone widths
           or while collapsed, and would hide this dialog's entire subtree, including the native <dialog>'s
           own top-layer promotion, along with it). */}
-            <ShareDialogHost />
-          </CommandPaletteProvider>
-        </SaveStateContext.Provider>
-      </PanelAskProvider>
-    </ShareDialogProvider>
+              <ShareDialogHost />
+            </CommandPaletteProvider>
+          </SaveStateContext.Provider>
+        </PanelAskProvider>
+      </ShareDialogProvider>
+    </DashboardAdaptedContext.Provider>
   );
 }
 

@@ -81,7 +81,7 @@ export const panelTextEditorFallback = "#f2efe9";
 //
 // gridBackground (both entries) is a deliberately hand-tuned value, not
 // derived from any single theme.css token — no sync obligation for it.
-const themeAppearancePalette: Record<
+export const themeAppearancePalette: Record<
   Theme,
   {
     appBackground: string;

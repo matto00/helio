@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { DashboardAdaptedContext } from "../../../theme/dashboardAdaptedContext";
 // F-022 — `/core` entry point + our own selectively-registered `echarts`
 // instance (`echartsCore.ts`), instead of the default `echarts-for-react`
 // export, which hard-imports the full, non-tree-shakeable `echarts` package
@@ -88,6 +89,17 @@ export function ChartPanel({
   noAnimation = false,
 }: ChartPanelProps = {}) {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  // HEL-2029: the container as state, so the option is rebuilt reading the dashboard's adapted tokens off it. Tracked only
+  // on a dashboard canvas that re-binds them (a stable callback ref, so no extra render and no ref churn elsewhere).
+  const adapted = useContext(DashboardAdaptedContext) !== "";
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
+  const hostRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      wrapperRef.current = el;
+      if (adapted) setHost(el);
+    },
+    [adapted],
+  );
   const measuredHeight = useMeasuredChartHeight(wrapperRef);
   const measuredCompact = measuredHeight > 0 && measuredHeight <= CHART_COMPACT_HEIGHT_PX;
   const effectiveCompact = compact || measuredCompact;
@@ -107,6 +119,7 @@ export function ChartPanel({
     effectiveCompact,
     valueAxisSplitCap: valueAxisSplitCap(measuredHeight),
     measuredPieLegendOverlap,
+    host,
   });
 
   const { onEvents: chartOnEvents } = useChartClickHandler({
@@ -156,7 +169,7 @@ export function ChartPanel({
   }, [memory, signature]);
 
   return (
-    <div ref={wrapperRef} style={{ height: "100%", width: "100%" }}>
+    <div ref={hostRef} style={{ height: "100%", width: "100%" }}>
       <ReactECharts
         onChartReady={onChartReady}
         echarts={echarts}

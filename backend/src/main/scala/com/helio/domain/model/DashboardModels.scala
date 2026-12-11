@@ -7,7 +7,9 @@ import spray.json._
 // moved verbatim from `model.scala` (same package: no import-site change).
 
 final case class ResourceMeta(createdBy: String, createdAt: Instant, lastUpdated: Instant)
-final case class DashboardAppearance(background: String, gridBackground: String)
+/** HEL-2029: `canvas` is appended and defaulted so every positional construction compiles; when present it is painted
+ *  instead of the two flat colours. */
+final case class DashboardAppearance(background: String, gridBackground: String, canvas: Option[DashboardCanvas] = None)
 
 final case class DashboardLayoutItem(panelId: PanelId, x: Int, y: Int, w: Int, h: Int)
 final case class DashboardLayout(

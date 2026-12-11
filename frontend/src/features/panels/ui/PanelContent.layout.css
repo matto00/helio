@@ -100,9 +100,15 @@
   animation-timeline: scroll(self);
 }
 
-/* A table keeps its sticky header and filter row crisp: it fades only at the bottom edge. */
+/* A table has no scroll fade (HEL-2029, owner ruling 2026-12-11): a `mask-image` makes an ANCESTOR of the DataGrid's own
+   scroller a Backdrop Root, and a `backdrop-filter` on a sticky or pinned table cell inside it does not blur what scrolls
+   beneath it, so on a gradient dashboard canvas the rows stayed legible under the header and the pinned column. In the
+   layouts the app chooses this scroller does not scroll (the DataGrid scrolls inside it), so the fade was inactive there;
+   it does scroll on the user-override path (filters expanded in a short panel, `dataGridConstants.ts`), where the table now
+   also has no fade and the thin scrollbar is the cue. */
 .panel-content--table {
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--scroll-fade-bottom)), transparent);
+  mask-image: none;
+  animation: none;
 }
 
 .panel-content--text {

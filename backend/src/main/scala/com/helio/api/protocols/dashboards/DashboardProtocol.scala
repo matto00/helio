@@ -8,7 +8,13 @@ import com.helio.domain.panels._
 import spray.json._
 
 
-final case class DashboardAppearancePayload(background: Option[String], gridBackground: Option[String])
+/** HEL-2029: `canvas` is carried raw (`Option[JsValue]`, `null` reads as absent) so `DashboardServiceValidation` can decode it
+ *  with a field-naming `Either` instead of the entity unmarshaller failing first with a generic message. */
+final case class DashboardAppearancePayload(
+    background: Option[String],
+    gridBackground: Option[String],
+    canvas: Option[JsValue] = None
+)
 final case class DashboardLayoutItemPayload(panelId: String, x: Int, y: Int, w: Int, h: Int)
 final case class DashboardLayoutPayload(
     lg: Vector[DashboardLayoutItemPayload],
@@ -24,7 +30,10 @@ final case class DashboardLayoutPatchPayload(
     sm: Option[Vector[DashboardLayoutItemPayload]] = None,
     xs: Option[Vector[DashboardLayoutItemPayload]] = None
 )
-final case class DashboardAppearanceResponse(background: String, gridBackground: String)
+/** `canvas` is OMITTED (never `null`) when absent, re-serialised from the parsed domain type (HEL-2029). */
+final case class DashboardAppearanceResponse(background: String, gridBackground: String, canvas: Option[JsValue] = None)
+/** HEL-2029 D6: exactly the three background fields of a dashboard, built field by field for the share view. */
+final case class PublicDashboardBackground(color: String, gridColor: String, canvas: Option[JsValue] = None)
 final case class DashboardLayoutItemResponse(panelId: String, x: Int, y: Int, w: Int, h: Int)
 final case class DashboardLayoutResponse(
     lg: Vector[DashboardLayoutItemResponse],
@@ -40,7 +49,8 @@ final case class PublicPanelListResponse(
     total: Int,
     offset: Int,
     limit: Int,
-    layout: DashboardLayoutResponse
+    layout: DashboardLayoutResponse,
+    dashboardBackground: PublicDashboardBackground
 )
 
 final case class DashboardResponse(
@@ -159,7 +169,17 @@ object DashboardAppearanceResponse {
   def fromDomain(appearance: DashboardAppearance): DashboardAppearanceResponse =
     DashboardAppearanceResponse(
       background     = appearance.background,
-      gridBackground = appearance.gridBackground
+      gridBackground = appearance.gridBackground,
+      canvas         = appearance.canvas.map(DashboardCanvas.encode)
+    )
+}
+
+object PublicDashboardBackground {
+  def fromDomain(appearance: DashboardAppearance): PublicDashboardBackground =
+    PublicDashboardBackground(
+      color     = appearance.background,
+      gridColor = appearance.gridBackground,
+      canvas    = appearance.canvas.map(DashboardCanvas.encode)
     )
 }
 
@@ -249,18 +269,37 @@ object DashboardSnapshotPayload {
  *  available at trait-resolution time. */
 trait DashboardProtocol extends SprayJsonSupport with DefaultJsonProtocol with PanelProtocol {
   // Domain helpers used by dashboard JSON blobs
-  implicit val dashboardAppearanceFormat: RootJsonFormat[DashboardAppearance] = jsonFormat2(DashboardAppearance.apply)
+  // HEL-2029: hand-written so a stored `canvas` that no longer parses reads as absent (never fails a read) and an absent
+  // canvas is omitted from the stored JSON (so pre-deploy fingerprints and journaled snapshots still match).
+  implicit val dashboardAppearanceFormat: RootJsonFormat[DashboardAppearance] = new RootJsonFormat[DashboardAppearance] {
+    def write(a: DashboardAppearance): JsValue =
+      JsObject(
+        Map[String, JsValue]("background" -> JsString(a.background), "gridBackground" -> JsString(a.gridBackground)) ++
+          a.canvas.map(c => "canvas" -> DashboardCanvas.encode(c))
+      )
+    def read(value: JsValue): DashboardAppearance =
+      value.asJsObject.getFields("background", "gridBackground") match {
+        case Seq(JsString(background), JsString(gridBackground)) =>
+          DashboardAppearance(
+            background,
+            gridBackground,
+            value.asJsObject.fields.get("canvas").flatMap(DashboardCanvas.decodeLenient)
+          )
+        case _ => deserializationError("Expected a dashboard appearance with background and gridBackground")
+      }
+  }
   implicit val dashboardLayoutItemFormat: RootJsonFormat[DashboardLayoutItem] = jsonFormat5(DashboardLayoutItem.apply)
   implicit val dashboardLayoutFormat: RootJsonFormat[DashboardLayout]         = jsonFormat4(DashboardLayout.apply)
 
-  implicit val dashboardAppearancePayloadFormat: RootJsonFormat[DashboardAppearancePayload]   = jsonFormat2(DashboardAppearancePayload.apply)
+  implicit val dashboardAppearancePayloadFormat: RootJsonFormat[DashboardAppearancePayload]   = jsonFormat3(DashboardAppearancePayload.apply)
   implicit val dashboardLayoutItemPayloadFormat: RootJsonFormat[DashboardLayoutItemPayload]   = jsonFormat5(DashboardLayoutItemPayload.apply)
   implicit val dashboardLayoutPayloadFormat: RootJsonFormat[DashboardLayoutPayload]           = jsonFormat4(DashboardLayoutPayload.apply)
   implicit val dashboardLayoutPatchPayloadFormat: RootJsonFormat[DashboardLayoutPatchPayload] = jsonFormat4(DashboardLayoutPatchPayload.apply)
-  implicit val dashboardAppearanceResponseFormat: RootJsonFormat[DashboardAppearanceResponse] = jsonFormat2(DashboardAppearanceResponse.apply)
+  implicit val dashboardAppearanceResponseFormat: RootJsonFormat[DashboardAppearanceResponse] = jsonFormat3(DashboardAppearanceResponse.apply)
   implicit val dashboardLayoutItemResponseFormat: RootJsonFormat[DashboardLayoutItemResponse] = jsonFormat5(DashboardLayoutItemResponse.apply)
   implicit val dashboardLayoutResponseFormat: RootJsonFormat[DashboardLayoutResponse]         = jsonFormat4(DashboardLayoutResponse.apply)
-  implicit val publicPanelListResponseFormat: RootJsonFormat[PublicPanelListResponse]        = jsonFormat5(PublicPanelListResponse.apply)
+  implicit val publicDashboardBackgroundFormat: RootJsonFormat[PublicDashboardBackground]     = jsonFormat3(PublicDashboardBackground.apply)
+  implicit val publicPanelListResponseFormat: RootJsonFormat[PublicPanelListResponse]         = jsonFormat6(PublicPanelListResponse.apply)
   implicit val dashboardResponseFormat: RootJsonFormat[DashboardResponse]                     = jsonFormat10(DashboardResponse.apply)
   implicit val layoutConflictResponseFormat: RootJsonFormat[LayoutConflictResponse]           = jsonFormat2(LayoutConflictResponse.apply)
   implicit val dashboardsResponseFormat: RootJsonFormat[DashboardsResponse]                   = jsonFormat1(DashboardsResponse.apply)

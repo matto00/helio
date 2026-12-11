@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import type { EChartsOption } from "echarts";
+import { DashboardAdaptedContext } from "../../../theme/dashboardAdaptedContext";
 
 import type { ChartTypeOptionsMap, PanelAppearance } from "../types/panel";
 import { resolveChartTheme } from "../../../utils/chartAppearance";
@@ -23,6 +24,8 @@ export interface UseChartOptionParams {
   effectiveCompact: boolean;
   valueAxisSplitCap?: number;
   measuredPieLegendOverlap: boolean;
+  /** HEL-2029: the chart's container; the muted and tone tokens are read off it (see `resolveChartTheme`). */
+  host?: Element | null;
 }
 
 /** Owns the HEL-566 theme-sync state (`useTheme()` + the `themeSyncTick` rAF
@@ -43,7 +46,10 @@ export function useChartOption({
   effectiveCompact,
   valueAxisSplitCap,
   measuredPieLegendOverlap,
+  host,
 }: UseChartOptionParams): EChartsOption {
+  // HEL-2029: the dashboard canvas's adapted text colours; a change rebuilds the option (it reads computed styles).
+  const adaptedKey = useContext(DashboardAdaptedContext);
   // `theme`/`accentColor` are read only to force the memo below to recompute
   // when the user flips light/dark or changes accent — `resolveChartTheme()`
   // re-reads the live computed CSS custom properties itself and isn't
@@ -97,7 +103,8 @@ export function useChartOption({
     void effectiveMotion;
     void themeSyncTick;
 
-    const themeTokens = resolveChartTheme();
+    void adaptedKey;
+    const themeTokens = resolveChartTheme(host);
 
     return buildChartOption({
       appearance,
@@ -133,6 +140,8 @@ export function useChartOption({
     typeStyle,
     effectiveMotion,
     themeSyncTick,
+    adaptedKey,
+    host,
   ]);
 
   return option;

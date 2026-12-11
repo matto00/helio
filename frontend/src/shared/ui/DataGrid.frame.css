@@ -173,7 +173,9 @@
      overrides this to tier 3 via an inline `z-index` (DataGrid.tsx), which
      wins over this rule regardless of selector specificity. */
   z-index: 2;
-  background: var(--app-surface-soft);
+  /* HEL-2029: on a gradient dashboard canvas an opaque tint of `--app-surface-soft` over the gradient's mean (unset
+     elsewhere: today's opaque fill). */
+  background: var(--canvas-header-bg, var(--app-surface-soft));
   color: var(--app-text-muted);
   font-weight: var(--weight-semibold);
   text-align: left;
@@ -210,7 +212,9 @@
 }
 
 .ui-data-grid__table tbody td.ui-data-grid__pinned-cell {
-  background: var(--panel-surface, var(--app-surface));
+  /* HEL-2029: on a gradient dashboard canvas `--canvas-pinned-bg` is the opaque mean of the gradient (set only by
+     `App.dashboardCanvas.css`, on the view-mode card); unset everywhere else. */
+  background: var(--canvas-pinned-bg, var(--panel-surface, var(--app-surface)));
   background-image: var(--canvas-fill-layer, none);
   background-size: var(--canvas-fill-size, auto);
   /* Tier 1 (design.md Decision 5) — singly-sticky-on-the-left-axis body
