@@ -25,9 +25,12 @@
     color var(--app-transition);
 }
 
+/* The button sits on the page canvas, where `--app-surface-soft` measured ~1.05 against the 1.10 state-contrast floor
+   (HEL-866); the Secondary hover on the canvas is the `--app-surface-raised` rung (DESIGN.md section 5, as
+   `.connectors-page__row-actions .connectors-page__btn--secondary`). */
 @media (hover: hover) {
   .folder-create-control__btn:hover {
-    background: var(--app-surface-soft);
+    background: var(--app-surface-raised);
     color: var(--app-text);
   }
 }

@@ -1,0 +1,16 @@
+PR #1424 CI failure (e2e shard 5, HEL-866 state-surface contrast guard), reproduced locally BEFORE the fix.
+Running app on port 7467, lane DB helio_hel2035 exported in the same command as start-servers.sh, 2 workers, HEAD f3d6114bd.
+
+Command:
+  DEV_PORT=7467 BACKEND_PORT=10374 nice -n 19 npx playwright test e2e/state-surface-contrast-guard-routes-light.spec.ts e2e/state-surface-contrast-guard-routes-dense.spec.ts --workers=2 -g "sources|pipelines|connectors"
+Result: exit 1, 6 failed (every route, both themes), each with one state:
+  [dark]  /sources     :: button "New folder" [folder-create-control__btn] (hover) - ratio=1.0574354379465583
+  [light] /sources     :: button "New folder" [folder-create-control__btn] (hover) - ratio=1.0538655293965835
+  [dark]  /pipelines   :: button "New folder" [folder-create-control__btn] (hover) - ratio=1.0574354379465583
+  [light] /pipelines   :: button "New folder" [folder-create-control__btn] (hover) - ratio=1.0538655293965835
+  [dark]  /connectors  :: button "New folder" [folder-create-control__btn] (hover) - ratio=1.0574354379465583
+  [light] /connectors  :: button "New folder" [folder-create-control__btn] (hover) - ratio=1.0538655293965835
+Threshold 1.1. The same failure CI reported (e2e5.log from line 2250).
+
+Cause: .folder-create-control__btn:hover uses background var(--app-surface-soft), which sits ~1.05 from the page canvas.
+ConnectorsPage.css (HEL-1805) documents it: a secondary hover on the canvas takes the --app-surface-raised rung.
