@@ -301,16 +301,17 @@ through Vite's proxy (`frontend/vite.config.ts`). Two behaviours matter when liv
 
 ## Frontend CI jest timing capture (HEL-1601)
 
-The CI `frontend` job records per-test timing and 1 Hz runner load around its `npm test` step, to locate an
+Each leg of the CI `frontend-jest` job (HEL-2076: jest runs as 3 shards, `HELIO_JEST_SHARD=<i>/3`) records per-test timing and 1 Hz runner load around its `npm test` step, to locate an
 intermittent ~1 s main-thread stall (the HEL-1596 flake) after the fact. The capture changes no test, worker count,
 retry, timeout or `CI=true` value: the jest configs only gain a reporter when `HELIO_JEST_TIMING_DIR` is set, and only
-the workflow sets it. It is uploaded as the artifact `jest-timing-<run attempt>` on every run, passing or failing,
-with `retention-days: 14`. The same table is appended to the job's step summary.
+the workflow sets it. It is uploaded as one artifact per leg, `jest-timing-shard-<1|2|3>-<run attempt>`, on every run, passing or failing,
+with `retention-days: 14`. The same table is appended to each leg's step summary. A stall is in the one leg whose
+shard held that test; download all three to compare.
 
 Read it:
 
 ```bash
-gh run download <run-id> -n jest-timing-1 -D /tmp/jest-timing   # add -R matto00/helio outside the checkout
+gh run download <run-id> -n jest-timing-shard-1-1 -D /tmp/jest-timing   # one leg; add -R matto00/helio outside the checkout
 node scripts/jest-timing-report.cjs /tmp/jest-timing --top 20    # --markdown for the step-summary form
 ```
 
@@ -329,7 +330,7 @@ Files in the artifact (all newline-delimited JSON, timestamps are epoch millisec
   `steal`, `idle`), `procsRunning`, `load1`, `memAvailableMb` and `swapUsedMb`.
 - `sampler.log`: the sampler's own stderr.
 
-The sampler (`scripts/ci-load-sampler.cjs`) stops itself after 1080 s (18 min, under the job's 20 min timeout), so for
+The sampler (`scripts/ci-load-sampler.cjs`) stops itself after 540 s (9 min, under the leg's 10 min timeout), so for
 a hung run the load data ends there. To try it locally (this keeps the local caps in force):
 `HELIO_JEST_TIMING_DIR=/tmp/jest-timing npm --prefix frontend test -- --testPathPatterns=<file>`; opting in swaps an
 agent session's `agent` reporter for `default`.

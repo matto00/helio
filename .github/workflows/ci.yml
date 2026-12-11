@@ -20,7 +20,10 @@ concurrency:
 jobs:
   frontend:
     runs-on: ubuntu-latest
-    # HEL-1287 D11: measured 5-7.7 min (runs 37382209230, 37387080368: 373-455 s); ~2.5x.
+    # HEL-1287 D11: measured 5-7.7 min (runs 37382209230, 37387080368: 373-455 s); ~2.5x. HEL-2076: it grew to 864-1176 s
+    # and was cancelled at 20 min twice with `npm test` inside it; `npm test` now runs in `frontend-jest`, projected
+    # ~681 s here (the slowest 1176 s minus 491 s of jest). Limit kept: post-change PR CI times are in
+    # openspec/changes/shard-frontend-jest-ci/measurements.md.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -182,16 +185,52 @@ jobs:
       - run: npm run selftest:e2e-apt-deps
       # HEL-1825: dependabot-auto-merge.yml's real if:/env:/run: text against a stub gh, plus its mutations (CI-only; no `.husky/**` change).
       - run: npm run check:dependabot-auto-merge:selftest
-      # HEL-1601: per-test timing + 1 Hz runner load around `npm test`, to locate the ~1 s main-thread stall seen on a
-      # failing run (HEL-1596). Capture is opt-in via HELIO_JEST_TIMING_DIR (no test, worker, retry or timeout change);
-      # the sampler is stopped by its recorded PID and also stops itself after 1080 s (< the job's timeout-minutes).
+      # HEL-2076: `npm test` runs in the sharded `frontend-jest` job; these prove its partition (every jest suite in
+      # exactly one shard, listed through the wrapper's own commands). CI-only, no `.husky/**` change.
+      - run: npm run check:jest-shards:selftest
+      - run: npm run check:jest-shards
+      # HEL-1562: the frontend now has two HTML entries (the static landing page `index.html` and the app shell
+      # `app.html`), and nothing else ever ran `vite build`. CI-only, not .husky: the same reasoning as HEL-913 above,
+      # and it needs a full production build.
+      - run: npm run check:landing-build:selftest
+      - run: npm --prefix frontend run build
+      - run: npm run check:landing-build
+
+  # HEL-2076: root + frontend jest as 3 parallel shards (`npm test` -> scripts/run-jest-suites.cjs reads HELIO_JEST_SHARD).
+  # Unsharded `npm test` was 336-491 s of a 864-1176 s `frontend` job that hit its 20 min limit twice (runs 48723777012,
+  # 48741413898). Projected ~225 s per leg (491 / 3 + ~60 s setup); 10 min is ~2.5x. `check:jest-shards` (in `frontend`)
+  # proves every suite runs in exactly one shard. Jest's shard split is by file count, not duration.
+  frontend-jest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+            helio-mcp/package-lock.json
+      - run: npm ci
+      - run: npm --prefix frontend ci
+      - run: npm --prefix helio-mcp ci
+      # HEL-1601: per-test timing + 1 Hz runner load around `npm test`, per leg. Capture is opt-in via
+      # HELIO_JEST_TIMING_DIR (no test, worker, retry or timeout change); the sampler is stopped by its recorded PID and
+      # also stops itself after 540 s (< the job's timeout-minutes).
       - name: Start runner load sampler
         run: |
           mkdir -p "$RUNNER_TEMP/jest-timing"
-          nohup node scripts/ci-load-sampler.cjs "$RUNNER_TEMP/jest-timing/load.ndjson" 1080 > "$RUNNER_TEMP/jest-timing/sampler.log" 2>&1 &
+          nohup node scripts/ci-load-sampler.cjs "$RUNNER_TEMP/jest-timing/load.ndjson" 540 > "$RUNNER_TEMP/jest-timing/sampler.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/jest-timing-sampler.pid"
       - run: npm test
         env:
+          HELIO_JEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
           HELIO_JEST_TIMING_DIR: ${{ runner.temp }}/jest-timing
       - name: Stop runner load sampler
         if: always()
@@ -208,16 +247,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: jest-timing-${{ github.run_attempt }}
+          name: jest-timing-shard-${{ matrix.shard }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/jest-timing
           if-no-files-found: warn
           retention-days: 14
-      # HEL-1562: the frontend now has two HTML entries (the static landing page `index.html` and the app shell
-      # `app.html`), and nothing else ever ran `vite build`. CI-only, not .husky: the same reasoning as HEL-913 above,
-      # and it needs a full production build.
-      - run: npm run check:landing-build:selftest
-      - run: npm --prefix frontend run build
-      - run: npm run check:landing-build
 
   backend:
     runs-on: ubuntu-latest
@@ -944,7 +977,7 @@ jobs:
   # status at all and would block every affected PR permanently.
   ci-complete:
     if: always()
-    needs: [frontend, backend, security, e2e, e2e-prod-build, docker-image]
+    needs: [frontend, frontend-jest, backend, security, e2e, e2e-prod-build, docker-image]
     runs-on: ubuntu-latest
     # HEL-1287 D11: 2-4 s of execution for the results step; HEL-1462 adds checkout + root `npm ci` + the needs guard
     # (estimated well under a minute from the npm cache), so 6 min leaves headroom.

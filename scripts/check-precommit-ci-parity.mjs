@@ -20,7 +20,7 @@
 // package.json `scripts` map -- never a hand-maintained name-to-path table,
 // which is exactly the kind of side list that silently goes stale. Each
 // resolved command string may itself invoke other npm scripts by name and/or
-// `node <path>` directly (e.g. `test` = `jest && npm --prefix frontend test`)
+// `node <path>` directly (e.g. `test` = `node scripts/run-jest-suites.cjs`)
 // -- every `node <path>` reference in that command string counts as one of
 // the script's underlying paths, so CI covering the script indirectly (by
 // path, not by npm-script name) still counts as coverage.
