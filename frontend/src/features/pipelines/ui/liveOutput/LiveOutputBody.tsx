@@ -15,7 +15,7 @@ import {
 import type { LiveOutputSource } from "../../state/liveOutput/liveOutputSource";
 import type { Output } from "../../types/output";
 import type { SavedRowsState } from "../../hooks/useSavedOutputRows";
-import { LiveOutputRender } from "./LiveOutputRender";
+import { LiveOutputRender, drawsChart } from "./LiveOutputRender";
 
 export interface LiveOutputBodyProps {
   output: Output;
@@ -78,6 +78,12 @@ function LiveOutputBodyImpl({
         ? saved.truncated
         : true;
 
+  // The chart card grows with the Output pane (HEL-2033); only a chart that is actually drawn, never the fallback.
+  const chartCard = useMemo(
+    () => records !== null && drawsChart(output.kind, output.config, output.schema, records),
+    [output.kind, output.config, output.schema, records],
+  );
+
   if (source.kind === "loading" || (source.kind === "saved" && saved?.status === "loading")) {
     return <p className="live-output__hint">Loading the Output&hellip;</p>;
   }
@@ -90,7 +96,7 @@ function LiveOutputBodyImpl({
   const fromSample = source.kind === "frame" && sampleTruncated;
   return (
     <>
-      <div className="live-output__card">
+      <div className={`live-output__card${chartCard ? " live-output__card--chart" : ""}`}>
         <LiveOutputRender
           kind={output.kind}
           config={output.config}

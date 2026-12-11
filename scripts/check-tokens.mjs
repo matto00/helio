@@ -108,6 +108,14 @@ export const ALLOWLIST = {
   "--indicator-y": "shared/motion/useIndicatorSlide.ts (container style.setProperty)",
   "--indicator-w": "shared/motion/useIndicatorSlide.ts (container style.setProperty)",
   "--indicator-h": "shared/motion/useIndicatorSlide.ts (container style.setProperty)",
+  "--pipeline-spine-size":
+    "features/pipelines/ui/spine/PaneSizeStore.ts (body style.setProperty, only once the user sized the steps list)",
+  "--pipeline-live-output-size":
+    "features/pipelines/ui/spine/PaneSizeStore.ts (body style.setProperty, only once the user sized the Output column)",
+  "--pipeline-disclosure-output-size":
+    "features/pipelines/ui/spine/PaneSizeStore.ts (body style.setProperty, only once the user sized the Output section)",
+  "--pipeline-editor-size":
+    "features/pipelines/ui/spine/PaneSizeStore.ts (body style.setProperty, only once the user sized the step editor)",
   "--pipeline-mobile-actions-h":
     "features/pipelines/ui/mobile/MobilePipelineActions.tsx (page element style.setProperty from a ResizeObserver)",
 };

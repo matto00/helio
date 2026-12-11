@@ -8,6 +8,7 @@
 import { GitBranch } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
+import { useAppSelector } from "../../../../hooks/reduxHooks";
 import { EmptyState } from "../../../../shared/ui/EmptyState";
 import { PageStatus } from "../../../../shared/ui/PageStatus";
 import { useDisplayedOutputNodeIds } from "../../hooks/useDisplayedOutputNodeIds";
@@ -26,10 +27,17 @@ import { PipelineDraftNotices } from "../PipelineDraftNotices";
 import { PipelineRiverSkeleton } from "../PipelineRiverSkeleton";
 import { StepCardFocused } from "../StepCardFocused";
 import { VIEWER_COPY, copyFor } from "../viewerCopy";
-import { LiveOutputColumn } from "../liveOutput/LiveOutputColumn";
 import { useThreeColumnLayout } from "../liveOutput/useThreeColumnLayout";
 import { PipelineSpine } from "./PipelineSpine";
 import { PipelineSpineHeader } from "./PipelineSpineHeader";
+import { SpineOutputSlot } from "./SpineOutputSlot";
+import {
+  EDITOR_PANE_ID,
+  EditorSplitHandle,
+  SPINE_PANE_ID,
+  SpineStepsHandle,
+} from "./SpinePaneHandles";
+import { usePaneSizeController } from "./usePaneSizeController";
 import { useSpineStepActions } from "./useSpineStepActions";
 import { SpineStatusStrip } from "./SpineStatusStrip";
 import { StepPreviewTable } from "./StepPreviewTable";
@@ -93,6 +101,9 @@ export function PipelineSpineLayout({ page }: { page: PipelinePageState }) {
   const presentation = usePipelineDraftPresentation(page, selectedStepId, outputNodeStepIds);
   const bodyRef = useRef<HTMLDivElement>(null);
   const threeColumns = useThreeColumnLayout(bodyRef);
+  // HEL-2033: the pane sizes live in an external store the handles subscribe to; this component never re-renders for one.
+  const userId = useAppSelector((state) => state.auth.currentUser?.id ?? null);
+  const paneSizes = usePaneSizeController(bodyRef, threeColumns ? "column" : "disclosure", userId);
   // The narrow-desktop Output section is collapsed until opened, per page session.
   const [outputOpen, setOutputOpen] = useState(false);
   // Stable, so the memoised Output view is not re-rendered by a new function identity on every edit.
@@ -239,7 +250,7 @@ export function PipelineSpineLayout({ page }: { page: PipelinePageState }) {
           ref={bodyRef}
           data-live-layout={threeColumns ? "column" : "disclosure"}
         >
-          <aside className="spine-body__spine" aria-label="Steps and outputs">
+          <aside id={SPINE_PANE_ID} className="spine-body__spine" aria-label="Steps and outputs">
             {stepsLoading ? (
               <PipelineRiverSkeleton ariaLabel="Loading steps" />
             ) : stepsFailed ? (
@@ -281,6 +292,7 @@ export function PipelineSpineLayout({ page }: { page: PipelinePageState }) {
               />
             )}
           </aside>
+          <SpineStepsHandle store={paneSizes} />
 
           <section
             className="spine-body__main"
@@ -288,7 +300,7 @@ export function PipelineSpineLayout({ page }: { page: PipelinePageState }) {
           >
             {selectedStep ? (
               <>
-                <div className="spine-body__editor">
+                <div id={EDITOR_PANE_ID} className="spine-body__editor">
                   <StepCardFocused
                     key={stepRenderKey(selectedStep)}
                     step={selectedStep}
@@ -316,6 +328,7 @@ export function PipelineSpineLayout({ page }: { page: PipelinePageState }) {
                     readOnly={!page.canEdit}
                   />
                 </div>
+                <EditorSplitHandle store={paneSizes} />
                 <StepPreviewTable
                   key={selectedStep.id}
                   pipelineId={pipelineId}
@@ -354,18 +367,17 @@ export function PipelineSpineLayout({ page }: { page: PipelinePageState }) {
             )}
           </section>
 
-          <div className="spine-body__live-output">
-            <LiveOutputColumn
-              page={page}
-              presentation={presentation}
-              selectedStepId={selectedStepId}
-              pick={outputPick}
-              onPick={setOutputPick}
-              layout={threeColumns ? "column" : "disclosure"}
-              expanded={outputOpen}
-              onToggle={toggleOutput}
-            />
-          </div>
+          <SpineOutputSlot
+            store={paneSizes}
+            threeColumns={threeColumns}
+            open={outputOpen}
+            page={page}
+            presentation={presentation}
+            selectedStepId={selectedStepId}
+            pick={outputPick}
+            onPick={setOutputPick}
+            onToggle={toggleOutput}
+          />
         </div>
         {actions.dialogs}
       </div>

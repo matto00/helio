@@ -1,0 +1,17 @@
+RED run against unchanged code (HEAD fdca1a076).
+Command: cd frontend && nice -n 19 npx jest --maxWorkers=3 src/shared/ui/PaneSeparator src/features/pipelines/ui/spine/paneSize src/features/pipelines/ui/spine/PipelineSpineLayout.paneRenders
+exit=1
+
+FAIL src/features/pipelines/ui/spine/paneSizesStore.test.ts
+  Test suite failed to run: TS2307: Cannot find module './paneSizesStore' or its corresponding type declarations.
+FAIL src/shared/ui/PaneSeparator.test.tsx
+  Test suite failed to run: TS2307: Cannot find module './PaneSeparator' or its corresponding type declarations.
+FAIL src/features/pipelines/ui/spine/paneSizeRanges.test.ts
+  Test suite failed to run: TS2307: Cannot find module './paneSizeRanges' or its corresponding type declarations.
+FAIL src/features/pipelines/ui/spine/PipelineSpineLayout.paneRenders.test.tsx
+  PipelineSpineLayout pane handles render cost (HEL-2033)
+  > a drag of Resize steps list re-renders neither the list, the editor nor the preview
+    TestingLibraryElementError: Unable to find an accessible element with the role "separator" and name "Resize steps list"
+    (the layout's roles listed: banner, navigation, link, button, complementary "Steps and outputs",
+     region "Step editor and preview", status; no separator)
+  (the sibling cases fail the same way: no separator exists on the unchanged page)

@@ -44,6 +44,20 @@ export interface LiveOutputRenderProps {
   columns?: readonly string[];
 }
 
+/** Whether `LiveOutputRender` draws a chart for this Output (the renderer's own condition: the chart kind with a valid
+ *  chart config), so the card can size itself for a chart and not for the fallback state of an invalid one (HEL-2033). */
+export function drawsChart(
+  kind: string,
+  config: Record<string, unknown>,
+  schema: OutputSchemaField[] | null | undefined,
+  records: Records,
+): boolean {
+  return (
+    kind === "chart" &&
+    chartRenderInputs({ config, schema, appearance: defaultPanelAppearance, records }) !== null
+  );
+}
+
 export function LiveOutputRender({
   kind,
   config,

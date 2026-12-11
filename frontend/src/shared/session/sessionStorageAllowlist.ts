@@ -62,6 +62,12 @@ export const STORAGE_KEYS_KEPT: readonly StorageKeyEntry[] = [
       "User-keyed by design (suffix is the user id); holds a delivered-once flag, no user content.",
   },
   {
+    key: "helio.pipelinePaneSizes.",
+    store: "local",
+    reason:
+      "User-keyed by design (suffix is the user id); holds the pipeline page's pane sizes in px, a layout preference with no user content (HEL-2033).",
+  },
+  {
     key: "helio-onboarding-dismissed-",
     store: "local",
     reason:

@@ -1,0 +1,16 @@
+CYCLE 3 RED run (final-gate skeptic REFUTE round 1: CR1, CR2), against HEAD f04d747b3 plus the new specs only.
+
+JEST: cd frontend && nice -n 19 npx jest --maxWorkers=3 src/shared/ui/PaneSeparator src/features/pipelines/ui/spine/PaneSizeStore
+Tests: 2 failed, 14 passed
+  FAIL PaneSizeStore commit > re-bases a neighbour's stored size to its applied size ...   [CR1]
+       Expected stored outputWidth 383 / Received 636 (a steps-list commit left the Output's stale stored size)
+  FAIL PaneSeparator > never moves the handle against its arrow when the pane sits above its maximum   [CR2]
+       Expected onCommit calls 0 / Received 1 (ArrowRight on a pane at 290 with max 285 committed 285: the handle moved up)
+
+PLAYWRIGHT: DATABASE_URL=...helio_hel2033... DEV_PORT=7465 npx playwright test e2e/hel2033-...-handles.spec.ts e2e/hel2033-...-fit-and-chart.spec.ts --workers=2 --retries=0
+2 failed, 17 passed
+  FAIL handles > after a window shrink, moving the steps list left and back neither locks it nor grows the Output   [CR1]
+       Output width expected 382.73 / Received 442.73 (the Output grew 60px into the room the user freed; the steps list
+       could then not return)
+  FAIL fit-and-chart > 1024x800 with the Output open and nothing stored: the editor default sits inside its range ...  [CR2]
+       aria-valuenow expected <= 285 / Received 290 (CSS floor max(45%, 290px) above the range maximum)
