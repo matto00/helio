@@ -5,9 +5,15 @@ import { LIVE_GRID } from "./support/panelGridReady";
 
 // HEL-2064 -- the panel-groups specs measure `.react-grid-layout`. During the dashboard Crossfade the outgoing skeleton
 // grid is mounted too (until its opacity transitionend) and precedes the live grid in the DOM, so a bare `.first()`
-// matched the skeleton in CI. This test HOLDS the skeleton's fade (a 60s transition on the leaving layer) so the race
-// is deterministic: the bare locator must resolve inside `.crossfade__skeleton`, and LIVE_GRID must resolve to the
-// live grid (the one holding the story card), with a real box.
+// matched the skeleton in CI. This test HOLDS the skeleton's fade so the race is deterministic: the bare locator must
+// resolve inside `.crossfade__skeleton`, and LIVE_GRID must resolve to the live grid (the one holding the story card),
+// with a real box.
+//
+// Ordering is what makes the hold deterministic (an init-script style at document-start is unreliable: the document
+// element may not exist yet, and with no painted skeleton the fade never starts and the layer unmounts at once):
+//   1. the panel list response is gated, so the dashboard stays in its loading state and the skeleton paints;
+//   2. only after the skeleton grid is visible is the hold style added (a 60s transition on the leaving layer);
+//   3. only then is the response released, so the fade starts under the hold style and cannot finish.
 test("LIVE_GRID is the live grid, not the crossfade skeleton grid, while the skeleton is held", async ({
   page,
   request,
@@ -19,20 +25,23 @@ test("LIVE_GRID is the live grid, not the crossfade skeleton grid, while the ske
   await makePanel(request, dashboardId, "Pair", "image");
   await makePanel(request, dashboardId, "Pair", "markdown");
   try {
-    await page.addInitScript(() => {
-      const style = document.createElement("style");
-      style.textContent = ".crossfade__skeleton--leaving { transition-duration: 60s !important; }";
-      document.documentElement.appendChild(style);
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
     });
-    // Delay the panel list so the skeleton paints first; without a painted skeleton the fade never starts and the layer
-    // unmounts at once (no race window).
     await page.route(`**/api/dashboards/${dashboardId}/panels*`, async (route) => {
-      await new Promise((resolve) => setTimeout(resolve, 1_500));
+      await gate;
       await route.continue();
     });
     await page.goto(`/dashboards/${dashboardId}`);
+    // Precondition: the skeleton is mounted and painted while loading, so the race window can open.
+    await expect(page.locator(".crossfade__skeleton .react-grid-layout")).toHaveCount(1);
+    await page.addStyleTag({
+      content: ".crossfade__skeleton--leaving { transition-duration: 60s !important; }",
+    });
+    release();
     await expect(card(page)).toHaveCount(1, { timeout: 20_000 });
-    // Precondition: the skeleton is still mounted, so the race window is open (otherwise this test proves nothing).
+    // The live grid is up while the held skeleton is still mounted.
     await expect(page.locator(".crossfade__skeleton .react-grid-layout")).toHaveCount(1);
     const bare = page.locator(".react-grid-layout").first();
     expect(

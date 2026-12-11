@@ -1,13 +1,14 @@
-HEL-2064 red run (folded into HEL-2034). Command:
-  npx playwright test e2e/hel2064-live-grid-locator.spec.ts --workers=1   (lane DB, ports 7466/10373)
+HEL-2064 red run (folded into HEL-2034), re-recorded in cycle 5 after the guard's setup was fixed. Command:
+  npx playwright test e2e/hel2064-live-grid-locator.spec.ts --repeat-each=3 --workers=2 --reporter=list
+(lane DB, ports 7466/10373), with LIVE_GRID temporarily set back to the old bare ".react-grid-layout".
 
-The spec holds the dashboard Crossfade's skeleton: a 60s transition on `.crossfade__skeleton--leaving`, and the panel
-list delayed 1.5s so the skeleton paints first (with no painted skeleton the fade never starts and the layer unmounts
-at once; a first attempt without the delay found 0 skeletons, so it proved nothing).
+Result: 3 failed, 0 passed. Every run met the precondition (the skeleton grid was mounted and painted, the live grid was
+up beside it, and the bare `.first()` resolved INSIDE `.crossfade__skeleton`) and failed at the LIVE_GRID assertion:
 
-With LIVE_GRID still the old bare ".react-grid-layout" locator:
-  - precondition passed: `.crossfade__skeleton .react-grid-layout` count = 1 (the race window is open)
-  - the bare `.first()` resolved INSIDE `.crossfade__skeleton` (the bug)
-  - FAILED: "LIVE_GRID is not inside the skeleton" - Expected: true, Received: false   (spec line 46)
+  Error: LIVE_GRID is not inside the skeleton - Expected: true, Received: false   (spec line 55)
 
-1 failed.
+Cause of the earlier flakiness (cycle 4's guard failed its precondition 5/5 at 2 workers), found by probing with a
+MutationObserver: the skeleton mounted at ~1.7s, started leaving at ~3.4s (the delayed response) and unmounted only
+~0.29s later, the normal fade, so the 60s hold never applied. The hold style was appended to document.documentElement
+from an init script at document-start, where the element may not exist yet. Fix: gate the panel-list response, wait for
+the painted skeleton grid, add the hold style with page.addStyleTag, and only then release the response.
