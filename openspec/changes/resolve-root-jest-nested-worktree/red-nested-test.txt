@@ -1,0 +1,20 @@
+RED: scripts/run-jest-suites.nested.test.js against the UNCHANGED scripts/run-jest-suites.cjs.
+Run directly with root jest from the main checkout (CON-289: not via test-gate-in-isolation.sh), TMPDIR outside any repo:
+
+$ TMPDIR=<scratchpad>/HEL-2086 nice -n 19 node /home/matt/Development/helio/node_modules/jest/bin/jest.js --maxWorkers=3 scripts/run-jest-suites.nested
+
+FAIL scripts/run-jest-suites.nested.test.js
+  run-jest-suites.cjs in a nested checkout with no node_modules of its own
+    x runs the ancestor's jest with no arguments and stops on its status (22 ms)
+    x passes exactly --shard=2/3 to that jest (20 ms)
+    v exits non-zero naming jest, running nothing, when jest resolves nowhere (21 ms)
+
+  * case 1: expect(r.stderr).not.toMatch(/ENOENT/)
+    Received: "failed to run <tmp>/with/wt/node_modules/.bin/jest: spawnSync <tmp>/with/wt/node_modules/.bin/jest ENOENT"
+  * case 2: expect(r.status).toBe(5)  Expected: 5  Received: 1
+
+Tests: 2 failed, 1 passed, 3 total
+exit 1
+
+(Case 3 passes on today's code by design: with no jest anywhere the old wrapper also exits non-zero with a message
+containing "jest"; it is a regression guard for the fix, not a red case.)

@@ -1,0 +1,4 @@
+- `scripts/run-jest-suites.cjs` — resolve root jest via `require.resolve("jest/bin/jest", {paths:[ROOT]})`, run with `process.execPath`; injectable `resolveJest`; unresolvable jest returns 1 with one message naming jest
+- `scripts/run-jest-suites.test.js` — expected root command is `node <resolved jest>` via fake resolver; new throwing-resolver case
+- `scripts/run-jest-suites.nested.test.js` — new: runs the real wrapper as a child in a nested tmp fixture (no root node_modules, separate cwd, no NODE_PATH)
+- `openspec/changes/resolve-root-jest-nested-worktree/` — change artifacts and red/green/mutation/check evidence `.txt` files

@@ -1,0 +1,16 @@
+RED: `TMPDIR=<outside any repo> nice -n 19 sh .husky/pre-commit` in the worktree, unchanged wrapper.
+
+Every hook step before the last passed (repo-integrity, lint, typecheck, e2e-types, helio-mcp-types, format:check,
+schemas, spec-structure, openspec + selftest, ... , check:e2e-shard:selftest "28 e2e-shard selftest cases passed").
+The hook DID reach its final step `npm test` (no earlier unrelated failure), which failed with the ENOENT.
+Full transcript was 942 lines; the tail, verbatim:
+
+ok - weights without --list is unchanged: results stay on the file the report names, same header, nothing on stderr
+ok - parseWeightsArgs reads --list <file> in any position and leaves it out when absent
+28 e2e-shard selftest cases passed
+
+> helio@0.7.4 test
+> node scripts/run-jest-suites.cjs
+
+failed to run /home/matt/Development/helio/.claude/worktrees/bug/npm-test-nested-worktree-jest/HEL-2086/node_modules/.bin/jest: spawnSync /home/matt/Development/helio/.claude/worktrees/bug/npm-test-nested-worktree-jest/HEL-2086/node_modules/.bin/jest ENOENT
+hook exit 1

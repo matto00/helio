@@ -1,0 +1,11 @@
+GREEN: the real, unbypassed pre-commit hook ran as part of `git commit` for "HEL-2086 Resolve root jest from the repo
+root so npm test works in nested worktrees" (commit 0b0e97f5a) in this worktree, which has no root node_modules.
+TMPDIR was outside any repo. `git commit` exit 0, no -n. Hook output (1,139 lines) key lines:
+
+> helio@0.7.4 check:e2e-shard:selftest   ->  "28 e2e-shard selftest cases passed"   (every earlier hook step passed)
+> helio@0.7.4 test                        ->  node scripts/run-jest-suites.cjs
+Test Suites: 130 passed, 130 total    (root jest, resolved from the ancestor checkout)
+Tests:       1339 passed, 1339 total
+Test Suites: 1171 passed, 1171 total  (frontend)
+Tests:       11949 passed, 11949 total
+commit exit 0

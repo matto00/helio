@@ -12,8 +12,13 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const ROOT_JEST = path.join(ROOT, "node_modules", ".bin", "jest");
 const VAR = "HELIO_JEST_SHARD";
+
+// HEL-2086: resolve jest like Node does, starting at the repo root (never cwd), so a nested worktree with no
+// node_modules of its own finds its ancestor checkout's jest. Run through process.execPath: no .bin shim needed.
+function defaultResolveJest() {
+  return require.resolve("jest/bin/jest", { paths: [ROOT] });
+}
 
 /** null when unset/empty; {index, count} for a valid `<i>/<n>`; throws (naming the variable) otherwise. */
 function parseShardEnv(value) {
@@ -28,11 +33,11 @@ function parseShardEnv(value) {
 }
 
 /** The two commands `npm test` runs, in order: [{cmd, args}, {cmd, args}]. */
-function buildJestCommands(env, extraArgs) {
+function buildJestCommands(env, extraArgs, resolveJest = defaultResolveJest) {
   const shard = parseShardEnv(env[VAR]);
   if (!shard) {
     return [
-      { cmd: ROOT_JEST, args: [] },
+      { cmd: process.execPath, args: [resolveJest()] },
       { cmd: "npm", args: ["--prefix", "frontend", "test", ...extraArgs] },
     ];
   }
@@ -43,7 +48,7 @@ function buildJestCommands(env, extraArgs) {
   }
   const arg = `--shard=${shard.index}/${shard.count}`;
   return [
-    { cmd: ROOT_JEST, args: [arg] },
+    { cmd: process.execPath, args: [resolveJest(), arg] },
     { cmd: "npm", args: ["--prefix", "frontend", "test", "--", arg] },
   ];
 }
@@ -54,13 +59,23 @@ function runSuites({
   extraArgs = [],
   spawn = spawnSync,
   log = console.error,
+  resolveJest = defaultResolveJest,
 } = {}) {
+  let resolveFailed = false;
+  const guardedResolve = () => {
+    try {
+      return resolveJest();
+    } catch (err) {
+      resolveFailed = true;
+      throw new Error(`cannot find jest from ${ROOT} upward: ${err.message}`);
+    }
+  };
   let commands;
   try {
-    commands = buildJestCommands(env, extraArgs);
+    commands = buildJestCommands(env, extraArgs, guardedResolve);
   } catch (err) {
     log(err.message);
-    return 2;
+    return resolveFailed ? 1 : 2;
   }
   for (const { cmd, args } of commands) {
     const result = spawn(cmd, args, { cwd: ROOT, env, stdio: "inherit" });
