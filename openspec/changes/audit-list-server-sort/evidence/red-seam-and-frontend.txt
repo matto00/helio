@@ -1,0 +1,21 @@
+HEL-2047 task 1.5 / 1.6 red runs (before implementation code)
+
+== Backend seam spec (AuditEventSortSeamSpec): does not compile, AuditEventSort / AuditEventLabels do not exist ==
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *AuditEventSortSeamSpec"
+[error] .../AuditEventSortSeamSpec.scala:25:7: not found: value AuditEventSort
+[error] .../AuditEventSortSeamSpec.scala:26:7: not found: value AuditEventSort
+[error] .../AuditEventSortSeamSpec.scala:35:7: not found: value AuditEventSort
+[error] .../AuditEventSortSeamSpec.scala:40:9: not found: value AuditEventSort
+[error] .../AuditEventSortSeamSpec.scala:45:19: not found: value AuditEventSort
+[error] .../AuditEventSortSeamSpec.scala:50:19: not found: value AuditEventSort
+[error] .../AuditEventSortSeamSpec.scala:59:7: not found: value AuditEventLabels
+
+== Frontend (ts-jest type-checks, so each suite fails to compile against the not-yet-written API) ==
+Command: cd frontend && nice -n 19 npx jest --maxWorkers=3 src/features/audit src/shared/session/signOutReset.slices.test.ts
+FAIL src/features/audit/state/auditEventsSlice.test.ts       TS2307: Cannot find module '../types/auditSort'
+FAIL src/shared/session/signOutReset.slices.test.ts          (pending seed: fetchAuditEvents arg shape not yet accepted)
+FAIL src/features/audit/ui/AuditHistorySection.test.tsx      TS2307: Cannot find module '../types/auditSort'
+FAIL src/features/audit/ui/AuditEventTable.test.tsx          TS2307: Cannot find module '../types/auditSort'
+FAIL src/features/audit/auditSort.contract.test.ts           TS2307: Cannot find module './types/auditSort'
+FAIL src/features/audit/services/auditEventService.test.ts   (fetchAuditEvents takes no sort argument)
+Test Suites: 6 failed, 6 total

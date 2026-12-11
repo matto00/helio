@@ -89,9 +89,3 @@
   color: var(--app-text-muted);
   margin-top: 2px;
 }
-
-.audit-event-table__sort-note {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--app-text-muted);
-}

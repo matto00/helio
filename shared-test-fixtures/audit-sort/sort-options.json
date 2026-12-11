@@ -1,0 +1,5 @@
+{
+  "sorts": ["createdAt", "action", "resource", "actor", "source"],
+  "directions": ["asc", "desc"],
+  "default": { "sort": "createdAt", "direction": "desc" }
+}

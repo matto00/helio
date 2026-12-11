@@ -55,6 +55,9 @@ const SKIP = new Set([
   "PanelAppearancePatch", // HEL-362: UpdatePanelRequest/PanelBatchItem.appearance is a raw
   // JsValue (mirroring `config`), decoded by PanelAppearance.Patch —
   // no matching case class to diff against.
+  "AuditEventsListQuery", // HEL-2047: query parameters read from raw `parameterMultiMap` (a repeated `sort` must be
+  // seen and refused), not a JSON body, so no case class exists; AuditEventSortSeamSpec asserts the allow-list ==
+  // shared-test-fixtures/audit-sort/sort-options.json == this schema's enums, replacing the case-class diff.
   "UpdateShellPreferencesRequest", // HEL-1574: PATCH /api/users/me/preferences is validated from raw JSON
   // (an explicit unknown-key check; spray-json would ignore unknown fields), so no case class exists.
   "MoveDashboardFolderRequest", // HEL-1574: PUT /api/dashboards/:id/folder reads raw JSON because the

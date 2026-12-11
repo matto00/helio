@@ -1,0 +1,6 @@
+HEL-2047 skeptic-final-1 CR1 red run (before the fix): GET /api/audit-events?limit=-1 reaches Postgres and is a 500.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *AuditEventSortRoutesSpec"
+  ERROR: LIMIT must not be negative   (org.postgresql.util.PSQLException, "Error during processing of request")
+  [info] - should reject a negative limit with a 400, alone and with a valid sort and direction *** FAILED ***
+  [info] - should answer limit=0 with an empty page and the true total (not an error)        (passes today: limit=0 is sane)
+  Tests: succeeded 15, failed 1

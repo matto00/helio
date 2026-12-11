@@ -89,10 +89,18 @@ class AuditEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
    *  filter would still fail closed), the explicit filter is defense in
    *  depth mirroring `findByActor`'s existing shape. `filters` compose as
    *  AND, on top of (never instead of) that owner scope — there is no
-   *  `actorUserId` filter parameter. Sort is `created_at DESC, id DESC`: a
-   *  deterministic tiebreak so `offset`/`limit` paging never skips or
-   *  duplicates a row when multiple events share a timestamp. */
-  def findPaged(callerUserId: UserId, filters: AuditEventFilters, page: Page): Future[PagedResult[AuditEvent]] = {
+   *  `actorUserId` filter parameter. The order is the caller-selected `sort`
+   *  (HEL-2047, default `created_at DESC`) followed by the fixed tiebreak
+   *  `created_at DESC, id DESC` ([[AuditEventOrdering]]): a total order, so
+   *  `offset`/`limit` paging never skips or duplicates a row when multiple
+   *  events share a sort value or a timestamp. Sorting only appends ORDER BY
+   *  terms; the owner scope above is unchanged under every sort. */
+  def findPaged(
+      callerUserId: UserId,
+      filters: AuditEventFilters,
+      page: Page,
+      sort: AuditEventSort = AuditEventSort.Default
+  ): Future[PagedResult[AuditEvent]] = {
     val callerUuid = UUID.fromString(callerUserId.value)
     val baseQuery = table
       .filter(_.actorUserId === callerUuid)
@@ -105,7 +113,7 @@ class AuditEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
 
     val countAction = baseQuery.length.result
     val sliceAction = baseQuery
-      .sortBy(t => (t.createdAt.desc, t.id.desc))
+      .sortBy(AuditEventOrdering(sort))
       .drop(page.offset)
       .take(page.limit)
       .result

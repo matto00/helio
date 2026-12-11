@@ -7,7 +7,7 @@
 // (newest first) and Prev/Next step through the rest. The pager only appears
 // when there is more than one page.
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { RotateCcwClock } from "lucide-react";
 
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
@@ -15,23 +15,44 @@ import { EmptyState } from "../../../shared/ui/index";
 import { PageStatus } from "../../../shared/ui/PageStatus";
 import { fetchAuditEvents } from "../state/auditEventsSlice";
 import { AuditEventTable } from "./AuditEventTable";
+import type { AuditSort, AuditSortKey } from "../types/auditSort";
 import "./AuditHistorySection.css";
 
 const AUDIT_PAGE_SIZE = 50;
 
 export function AuditHistorySection() {
   const dispatch = useAppDispatch();
-  const { items, total, offset, status, error } = useAppSelector((state) => state.auditEvents);
+  const { items, total, offset, sort, requested, status, error } = useAppSelector(
+    (state) => state.auditEvents,
+  );
 
+  // The header follows the REQUESTED sort from the moment of a click, while the old rows stay on screen (busy) until the
+  // sorted page arrives (design.md D7 (iii)).
+  const shownSort = requested?.sort ?? sort;
+
+  // The sort lives in Redux and survives leaving Settings: a mount asks for page 1 under it, so the header arrow and
+  // the rows agree on return (D7 (i)). Read once, at mount.
+  const mountSort = useRef(shownSort);
   useEffect(() => {
-    void dispatch(fetchAuditEvents({ offset: 0, limit: AUDIT_PAGE_SIZE }));
+    void dispatch(fetchAuditEvents({ offset: 0, limit: AUDIT_PAGE_SIZE, sort: mountSort.current }));
   }, [dispatch]);
 
   const loading = status === "idle" || status === "loading";
   const hasPage = items.length > 0;
 
+  function request(nextOffset: number, nextSort: AuditSort) {
+    void dispatch(fetchAuditEvents({ offset: nextOffset, limit: AUDIT_PAGE_SIZE, sort: nextSort }));
+  }
+
   function goTo(nextOffset: number) {
-    void dispatch(fetchAuditEvents({ offset: nextOffset, limit: AUDIT_PAGE_SIZE }));
+    request(nextOffset, shownSort);
+  }
+
+  // A new column starts ascending, the same column flips (the `useSortedRows` toggle rule); the server sorts across all
+  // pages, so the first page is re-fetched.
+  function onSort(key: AuditSortKey) {
+    const direction = shownSort.key === key && shownSort.direction === "asc" ? "desc" : "asc";
+    request(0, { key, direction });
   }
 
   // First load: nothing to keep on screen yet. A page change keeps the current
@@ -46,7 +67,7 @@ export function AuditHistorySection() {
         status="failed"
         size="section"
         message={error ?? "Failed to load audit history."}
-        onRetry={() => goTo(offset)}
+        onRetry={() => (requested ? request(requested.offset, requested.sort) : goTo(offset))}
       />
     );
   }
@@ -71,7 +92,7 @@ export function AuditHistorySection() {
 
   return (
     <div className="audit-history-section" aria-busy={loading}>
-      <AuditEventTable events={items} morePages={total > items.length} />
+      <AuditEventTable events={items} sortState={shownSort} onSort={onSort} />
       <div className="audit-history-section__footer">
         <p className="audit-history-section__range" aria-live="polite">
           {first}–{last} of {total} {total === 1 ? "event" : "events"}

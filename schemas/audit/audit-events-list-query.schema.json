@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/audit/audit-events-list-query.schema.json",
+  "title": "AuditEventsListQuery",
+  "description": "Query parameters of GET /api/audit-events (HEL-488, sort added by HEL-2047). Owner-scoped: the caller's own events only, whatever the sort. `sort` and `direction` are exact, case-sensitive allow-lists; any other value, an empty value or a repeated parameter is a 400 naming the parameter, never ignored. Absent `sort` means createdAt and absent `direction` means desc. Action orders by the human-readable action label, actor by the actor label then token id, resource by type then id, source by the stored value; text compares in byte order and absent values sort last in both directions. Every sort ends in created_at desc, id desc. Behaviour notes: `offset` below 0 is a 400; `limit` below 0 is a 400, above the server maximum it is clamped, and its absence means the default page size; `source`, `from` and `to` are validated by the route (400 on a bad value); unrecognised query parameters are ignored by the route (only `sort` and `direction` are strict), so this schema does not set additionalProperties.",
+  "type": "object",
+  "properties": {
+    "offset": { "type": "integer", "minimum": 0 },
+    "limit": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "A negative limit is a 400; above the server maximum it is clamped; 0 returns an empty page with the true total."
+    },
+    "resourceType": { "type": "string" },
+    "resourceId": { "type": "string" },
+    "action": { "type": "string" },
+    "source": { "type": "string", "enum": ["ui", "pat", "mcp", "system"] },
+    "from": { "type": "string", "format": "date-time" },
+    "to": { "type": "string", "format": "date-time" },
+    "sort": {
+      "type": "string",
+      "enum": ["createdAt", "action", "resource", "actor", "source"],
+      "default": "createdAt"
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["asc", "desc"],
+      "default": "desc"
+    }
+  }
+}

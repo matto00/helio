@@ -1,0 +1,13 @@
+HEL-2047 skeptic-final-1 fixes.
+
+CR1: AuditEventRoutes.listRoute rejects limit < 0 with 400 ErrorResponse("limit must not be negative") before any DB call.
+  limit=0 was already sane: 200 with an empty page and the true total (test "answer limit=0 ...").
+  Schema: limit has minimum 0; description says negative is 400, above max clamped.
+  cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *Audit*"  ->  Tests: succeeded 102, failed 0 (red run: red-negative-limit.txt)
+
+Token fixture: AuditSortFixtures.tieRows now alternates two distinct actor_token_id values within each source (tokens((i / 4) % 2)).
+  (An earlier variant, tokens((i / 2) % 2), left one token per source and the mutation below SURVIVED; fixed as above.)
+Mutation: AuditEventOrdering actor sort uses term(t.actorTokenId, Asc, NullsLast) instead of dir
+  cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *AuditEventSortRoutesSpec"
+  - should order every pair exactly as the independent oracle says *** FAILED ***   (Tests: succeeded 15, failed 1)
+  Mutation reverted.

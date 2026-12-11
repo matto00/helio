@@ -1,0 +1,25 @@
+HEL-2047 task 1.2-1.4 red run (before any implementation code; sort/direction params are ignored by the route)
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *AuditEventSortRoutesSpec *AuditEventSortRlsSpec"
+Result: Tests: succeeded 5, failed 11 (*** 11 TESTS FAILED ***)
+
+[info] GET /api/audit-events sort parameters
+[info] - should accept every sort and direction in the shared fixture                      (passes: unknown params ignored today)
+[info] - should keep today's newest-first order when neither parameter is sent             (passes: regression guard)
+[info] - should reject `sort=metadata` ... *** FAILED ***      200 OK was not equal to 400 Bad Request
+[info] - should reject `sort=` ... *** FAILED ***              200 OK was not equal to 400 Bad Request
+[info] - should reject `sort=Action` ... *** FAILED ***        200 OK was not equal to 400 Bad Request
+[info] - should reject `sort=action&sort=source` ... *** FAILED ***   200 OK was not equal to 400 Bad Request
+[info] - should reject `direction=descending` ... *** FAILED ***      200 OK was not equal to 400 Bad Request
+[info] - should reject `direction=` ... *** FAILED ***                200 OK was not equal to 400 Bad Request
+[info] - should reject `direction=ASC` ... *** FAILED ***             200 OK was not equal to 400 Bad Request
+[info] - should reject `direction=asc&direction=desc` ... *** FAILED ***   200 OK was not equal to 400 Bad Request
+[info] - should order action by the label the user reads across all pages ... *** FAILED ***
+[info]   Set(<newest 2 auth.login rows>) was not equal to Set(<the 2 oldest dashboard.create rows>)
+[info] - should order actor with system first and source with pat before system (D2) *** FAILED ***
+[info]   Vector("pat", "system") was not equal to List("system", "pat")
+[info] - should order every pair exactly as the independent oracle says *** FAILED ***
+[info]   createdAt asc: <ids in newest-first order> was not equal to <oldest-first order>
+[info] - should page every sort/direction pair without a repeat or a gap   (passes: default order is stable; the sort-correctness
+[info]                                                                      assertion is the oracle test above; D3's mutation is recorded in the green phase)
+RLS spec (AuditEventSortRlsSpec): both tests pass today (guard tests: sort is ignored, scope unchanged); their mutation
+(remove explicit predicate / tiebreak) is recorded in the green phase.

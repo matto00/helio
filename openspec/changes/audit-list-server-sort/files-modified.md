@@ -1,0 +1,30 @@
+- `DESIGN.md` — HEL-1022 sorting section only: server sort for a server-paged table; stale "never overflows" example fixed
+- `backend/src/main/scala/com/helio/api/routes/audit/AuditEventRoutes.scala` — strict `parameterMultiMap` parsing of `sort`/`direction`, 400 before any DB call; negative `limit` is a 400
+- `backend/src/main/scala/com/helio/infrastructure/persistence/audit/AuditEventLabels.scala` — server copy of the action/actor label maps (pinned to the fixture)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/audit/AuditEventOrdering.scala` — ORDER BY builder (labels, COLLATE "C", NULLS LAST, id tiebreak)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/audit/AuditEventRepository.scala` — `findPaged` takes the sort
+- `backend/src/main/scala/com/helio/infrastructure/persistence/audit/AuditEventSort.scala` — sort/direction ADT, allow-list, strict `fromQuery`
+- `backend/src/test/scala/com/helio/api/routes/audit/AuditEventSortRlsSpec.scala` — tenancy under every sort on the non-BYPASSRLS harness
+- `backend/src/test/scala/com/helio/api/routes/audit/AuditEventSortRoutesSpec.scala` — route, oracle and paging-stability specs
+- `backend/src/test/scala/com/helio/api/routes/audit/AuditSortFixtures.scala` — fixture loading and direct privileged inserts for tie data
+- `backend/src/test/scala/com/helio/api/routes/audit/AuditSortOracle.scala` — independent expected-order oracle
+- `backend/src/test/scala/com/helio/infrastructure/persistence/audit/AuditEventSortSeamSpec.scala` — allow-list == fixture == schema enums; labels == fixture
+- `e2e/hel2047-audit-server-sort.spec.ts` — live server-sort spec, both themes at 1280 and 390 px
+- `frontend/src/features/audit/auditSort.contract.test.ts` — client constants and label maps pinned to the fixtures
+- `frontend/src/features/audit/services/auditEventService.test.ts` — service sends sort/direction
+- `frontend/src/features/audit/services/auditEventService.ts` — sends sort/direction
+- `frontend/src/features/audit/state/auditEventsSlice.test.ts` — slice sort state and latest-request guard tests
+- `frontend/src/features/audit/state/auditEventsSlice.ts` — sort state, latest-request guard, requested page for Retry
+- `frontend/src/features/audit/types/auditSort.ts` — sort constants and types
+- `frontend/src/features/audit/ui/AuditEventTable.css` — retired sort-note rule removed
+- `frontend/src/features/audit/ui/AuditEventTable.test.tsx` — controlled-table tests
+- `frontend/src/features/audit/ui/AuditEventTable.tsx` — controlled table, no client sort, note removed (also drops a stray NUL byte the old file carried)
+- `frontend/src/features/audit/ui/AuditHistorySection.test.tsx` — header click, paging, D7 (i)-(iii) tests
+- `frontend/src/features/audit/ui/AuditHistorySection.tsx` — header click re-fetches page 1; paging/retry/mount keep the sort
+- `frontend/src/features/audit/ui/actionLabels.ts` — `ACTION_LABELS` exported for the fixture test
+- `frontend/src/features/settings/ui/SettingsPage.tsx` — description now "newest first by default"
+- `frontend/src/shared/session/signOutReset.slices.test.ts` — audit seed via a pending action
+- `schemas/audit/audit-events-list-query.schema.json` — query-parameter schema
+- `scripts/check-schema-drift/case-classes.mjs` — SKIP entry naming the seam test as the replacement check
+- `shared-test-fixtures/audit-sort/labels.json` — action/actor label seam fixture
+- `shared-test-fixtures/audit-sort/sort-options.json` — sorts, directions, default seam fixture

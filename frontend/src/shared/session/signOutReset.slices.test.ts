@@ -50,8 +50,16 @@ const SEEDS: Record<string, () => unknown> = {
       { models: [], serverDefault: "m", defaultModel: "model-of-A" } as never,
       ID,
     ),
+  // HEL-2047: only the latest PENDING request's response is applied, so user A's state is seeded by a pending request
+  // (its requested offset and sort and its request id), never by a bare `fulfilled`, which the guard drops. Its request id
+  // is its own: the session-epoch middleware remembers each pending id's epoch, so sharing `ID` would make the next seed's
+  // `fulfilled(ID)` look like a response from before the sign-out and be dropped.
   auditEvents: () =>
-    fetchAuditEvents.fulfilled({ items: [{ id: "audit-A" }] as never, total: 1 }, ID),
+    fetchAuditEvents.pending("req-audit-A", {
+      offset: 50,
+      limit: 50,
+      sort: { key: "action", direction: "asc" },
+    }),
   connectors: () => fetchConnectors.fulfilled([{ id: "conn-A" }] as never, ID),
   dashboards: () => fetchDashboards.fulfilled([{ id: "dash-A", name: "A's board" }] as never, ID),
   layoutHistory: () => pushLayoutSnapshot({ dashboardId: "dash-A", layout: {} as never }),
