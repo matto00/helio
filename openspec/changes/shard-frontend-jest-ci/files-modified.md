@@ -1,0 +1,10 @@
+- `scripts/run-jest-suites.cjs` — new `npm test` wrapper: unsharded argv identical to before, `HELIO_JEST_SHARD=i/n` adds `--shard` to both suites
+- `scripts/run-jest-suites.test.js` — root jest unit tests for the wrapper (argv forms, validation, exit mapping)
+- `scripts/check-jest-shards.mjs` — exact-once shard partition check (ci.yml matrix/template + wrapper-built --listTests)
+- `scripts/check-jest-shards.selftest.mjs` — failable selftest: dropped/duplicated/extra/empty, denominator, matrix, missing --shard
+- `package.json` — `test` points at the wrapper; `check:jest-shards` and its selftest scripts
+- `.github/workflows/ci.yml` — new `frontend-jest` 3-leg job; jest/sampler steps leave `frontend`; two new checks; `ci-complete.needs`
+- `CONTRIBUTING.md` — jest-timing capture is per leg now (artifact names, sampler bound)
+- `CLAUDE.md` — line 22 names the wrapper
+- `scripts/check-precommit-ci-parity.mjs` — example comment names the wrapper
+- `openspec/changes/shard-frontend-jest-ci/**` — planning artifacts, red-run.txt, measurements.md
