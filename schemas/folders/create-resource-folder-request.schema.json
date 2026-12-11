@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/folders/create-resource-folder-request.schema.json",
+  "title": "CreateResourceFolderRequest",
+  "description": "POST /api/{source,pipeline,connector}-folders body (HEL-2035). The name is trimmed, 1..80 characters, unique per user and kind case-insensitively (409 on a duplicate).",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    }
+  },
+  "required": ["name"],
+  "additionalProperties": false
+}

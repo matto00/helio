@@ -1,0 +1,9 @@
+After the fix: .folder-create-control__btn:hover uses var(--app-surface-raised) (the Secondary hover rung on the canvas) instead of
+var(--app-surface-soft). Running app on port 7467, lane DB helio_hel2035, 2 workers.
+
+1) HEL-866 guard, the three routes, both themes:
+   DEV_PORT=7467 BACKEND_PORT=10374 nice -n 19 npx playwright test e2e/state-surface-contrast-guard-routes-light.spec.ts e2e/state-surface-contrast-guard-routes-dense.spec.ts -g "sources|pipelines|connectors"
+   exit 0, 6 passed. "elements probed ... fail=0" on /sources (30 probed, pass=9), /pipelines (34, pass=10), /connectors (22, pass=5), each in light and dark.
+2) Neighbouring guard specs + both hel2035 specs + hel2034-button-groups:
+   nice -n 19 npx playwright test e2e/state-surface-contrast-guard-narrow-1100-768.spec.ts e2e/state-surface-contrast-guard-narrow-390.spec.ts e2e/hel2035-resource-folders.spec.ts e2e/hel2035-resource-folders-layout.spec.ts e2e/hel2034-button-groups.spec.ts --workers=2
+   exit 0, 42 passed (3.8m).

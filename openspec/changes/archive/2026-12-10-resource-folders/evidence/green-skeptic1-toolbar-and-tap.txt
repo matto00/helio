@@ -1,0 +1,15 @@
+Skeptic round 1: the same checks after the fix. Running app, port 7467, lane DB, 2 workers.
+
+jest (frontend/): FolderCreateControl|PipelineListTable|ConnectorsPage -> 7 suites, 46 tests passed, exit 0; tsc --noEmit exit 0.
+
+e2e/hel2035-resource-folders-layout.spec.ts: 8 passed (the 4 gap tests, drop-on-a-row, and the three below).
+  M|1280|/pipelines|primary=28/12px|new-folder=28/12px
+  M|1280|/sources|primary=28/12px|new-folder=28/12px
+  M|1280|/connectors|primary=32/14px|new-folder=32/14px      (was 28/12px)
+  M|390|/pipelines|primary=28/12px|new-folder=28/12px        (was 44/12px)
+  M|390|/sources|primary=28/12px|new-folder=28/12px
+  M|390|/connectors|primary=32/14px|new-folder=32/14px
+  M|390|move-to-expander|{"position":"relative","height":"44px","content":"\"\""}   (was static / auto / none)
+  M|1280|move-to-expander|{"position":"static","height":"auto","content":"none"}    (desktop keeps the compact button)
+e2e/hel2035-resource-folders.spec.ts: 12 passed (both themes at 1280 and 390, screenshots regenerated).
+Viewed: connectors-dark-390.png, pipelines-light-390.png (New folder and the primary button are the same height).

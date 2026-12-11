@@ -8,6 +8,8 @@ import { StatusChip } from "../../../shared/ui/StatusChip";
 import { useSortedRows, type SortColumn } from "../../../shared/ui/useSortedRows";
 import { SortableTable, type SortableTableColumn } from "../../../shared/ui/SortableTable";
 import type { PipelineSummary, PipelineRoot } from "../types/pipelineStep";
+import { FolderedTableBodies, type FolderedRowContext } from "../../folders/ui/FolderedTableBodies";
+import type { ResourceFoldersController } from "../../folders/ui/useResourceFolders";
 import { TruncatedRowCountBadge } from "./TruncatedRowCountBadge";
 import "./PipelineListTable.css";
 
@@ -24,6 +26,8 @@ interface Props {
   /** A full-width row inserted directly below the row with this id (the delete confirm or its refusal). The row's
    *  own Delete stays where it is, so a double-click can never land on the confirm. */
   rowExtra?: { id: string; content: ReactNode };
+  /** HEL-2035: the caller's pipeline folders. Absent (or with no folder yet) the table is the plain single list. */
+  folderState?: ResourceFoldersController;
 }
 
 // F-137: the third (and last) of three independently-drifted status-pill
@@ -110,9 +114,12 @@ export function PipelineListTable({
   onShare,
   onRequestDelete,
   rowExtra,
+  folderState,
 }: Props) {
   const canShare = currentUserId != null && onShare != null;
-  const showActions = canShare || onRequestDelete != null;
+  const canMove = folderState !== undefined && folderState.folders.length > 0;
+  const showActions = canShare || onRequestDelete != null || canMove;
+  const columnCount = showActions ? 7 : 6;
   const navigate = useNavigate();
   const now = useNow(60_000);
 
@@ -168,12 +175,20 @@ export function PipelineListTable({
         right: "pipeline-list-table__scroll--right",
       }}
     >
-      <tbody>
-        {sortedPipelines.map((pipeline) => {
+      <FolderedTableBodies
+        folderState={folderState}
+        rows={sortedPipelines}
+        colSpan={columnCount}
+        itemNoun="pipelines"
+        renderRow={(pipeline, folderRow: FolderedRowContext) => {
           const isOwner = pipeline.ownerId != null && pipeline.ownerId === currentUserId;
           return (
             <Fragment key={pipeline.id}>
-              <tr className="pipeline-list-table__row" onClick={handleRowClick(pipeline.id)}>
+              <tr
+                className="pipeline-list-table__row"
+                onClick={handleRowClick(pipeline.id)}
+                {...folderRow.dragProps}
+              >
                 <td className="pipeline-list-table__td">
                   <Link to={`/pipelines/${pipeline.id}`} className="pipeline-list-table__link">
                     {pipeline.name}
@@ -222,6 +237,16 @@ export function PipelineListTable({
                 </td>
                 {showActions && (
                   <td className="pipeline-list-table__td pipeline-list-table__td--actions">
+                    {folderRow.canMove && (
+                      <button
+                        type="button"
+                        className="pipeline-list-table__share-btn"
+                        onClick={folderRow.startMove}
+                        aria-label={`Move ${pipeline.name}`}
+                      >
+                        Move to
+                      </button>
+                    )}
                     {canShare && isOwner && (
                       <button
                         type="button"
@@ -250,15 +275,15 @@ export function PipelineListTable({
               </tr>
               {rowExtra?.id === pipeline.id && (
                 <tr className="pipeline-list-table__extra-row">
-                  <td className="pipeline-list-table__extra-cell" colSpan={showActions ? 7 : 6}>
+                  <td className="pipeline-list-table__extra-cell" colSpan={columnCount}>
                     {rowExtra.content}
                   </td>
                 </tr>
               )}
             </Fragment>
           );
-        })}
-      </tbody>
+        }}
+      />
     </SortableTable>
   );
 }

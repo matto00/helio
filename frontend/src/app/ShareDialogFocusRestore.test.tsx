@@ -16,6 +16,7 @@ import { MemoryRouter } from "react-router-dom";
 import { assistantConversationsReducer } from "../features/assistant/state/assistantConversationsSlice";
 import { authReducer } from "../features/auth/state/authSlice";
 import { dashboardFoldersReducer } from "../features/dashboards/state/dashboardFoldersSlice";
+import { resourceFoldersReducer } from "../features/folders/state/resourceFoldersSlice";
 import { dashboardsReducer } from "../features/dashboards/state/dashboardsSlice";
 import {
   dashboardTabsReducer,
@@ -105,6 +106,7 @@ function renderApp() {
       assistantConversations: assistantConversationsReducer,
       auth: authReducer,
       dashboardFolders: dashboardFoldersReducer,
+      resourceFolders: resourceFoldersReducer,
       dashboards: dashboardsReducer,
       dashboardTabs: dashboardTabsReducer,
       layoutHistory: layoutHistoryReducer,

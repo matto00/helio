@@ -11,6 +11,7 @@ import com.helio.api.routes.assistant._
 import com.helio.api.routes.audit._
 import com.helio.api.routes.auth._
 import com.helio.api.routes.dashboards._
+import com.helio.api.routes.folders.ResourceFolderRoutes
 import com.helio.api.routes.home.HomeSummaryRoutes
 import com.helio.api.routes.hooks._
 import com.helio.api.routes.panels._
@@ -214,6 +215,8 @@ private[api] final class ApiRoutesTree(
                   new DashboardContentsRoutes(dashboardContentsService, authenticatedUser).routes,
                   new AutoLayoutRoutes(autoLayoutService, authenticatedUser).routes,
                   new DashboardFolderRoutes(dashboardFolderService, authenticatedUser).routes,
+                  // HEL-2035: source/pipeline/connector folders; exact-path move routes, so mount order vs the resource routes is irrelevant.
+                  new ResourceFolderRoutes(resourceFolderService, authenticatedUser).routes,
                   new DashboardChangesRoutes(dashboardChangesService, authenticatedUser).routes,
                   new DashboardPanelStatusRoutes(dashboardPanelStatusService, aclDirective, authenticatedUser).routes,
                   new DashboardRoutes(dashboardService, authenticatedUser).routes,

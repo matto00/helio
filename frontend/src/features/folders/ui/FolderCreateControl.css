@@ -1,0 +1,67 @@
+/* HEL-2035: the "New folder" opener beside a list's primary create button. */
+.folder-create-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.folder-create-control__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  height: var(--control-sm);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    color var(--app-transition);
+}
+
+/* The button sits on the page canvas, where `--app-surface-soft` measured ~1.05 against the 1.10 state-contrast floor
+   (HEL-866); the Secondary hover on the canvas is the `--app-surface-raised` rung (DESIGN.md section 5, as
+   `.connectors-page__row-actions .connectors-page__btn--secondary`). */
+@media (hover: hover) {
+  .folder-create-control__btn:hover {
+    background: var(--app-surface-raised);
+    color: var(--app-text);
+  }
+}
+
+.folder-create-control__btn:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+/* The Connectors toolbar's primary button is a --control-md / --text-sm button; "New folder" matches its neighbour
+   (DESIGN.md section 3: buttons in one group share one control height). Pipelines and Sources use the small size. */
+.folder-create-control__btn--md {
+  height: var(--control-md);
+  font-size: var(--text-sm);
+}
+
+/* Touch gate, not a width gate — see `shared/ui/tapTarget.css`: the painted box keeps its control height and an
+   invisible 44 px strip over it carries the hit area. */
+@media (max-width: 768px), (pointer: coarse) {
+  .folder-create-control__btn {
+    position: relative;
+  }
+
+  .folder-create-control__btn::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}

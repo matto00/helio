@@ -119,6 +119,7 @@ describe("clearAuth resets every per-user slice", () => {
   test("the seed table covers every slice that is neither self-resetting nor reset today", () => {
     const resetToday = new Set([
       "dashboardFolders",
+      "resourceFolders",
       "homeSummary",
       "dashboardTabs",
       "onboarding",

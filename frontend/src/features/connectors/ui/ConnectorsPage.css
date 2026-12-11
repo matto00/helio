@@ -21,7 +21,10 @@
    identical toolbar, which now sits in the same place. */
 .connectors-page__toolbar {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: var(--space-2);
   margin-top: var(--space-1);
 }
 

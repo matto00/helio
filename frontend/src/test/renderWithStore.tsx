@@ -11,6 +11,7 @@ import { auditEventsReducer } from "../features/audit/state/auditEventsSlice";
 import { authReducer } from "../features/auth/state/authSlice";
 import { connectorsReducer } from "../features/connectors/state/connectorsSlice";
 import { dashboardFoldersReducer } from "../features/dashboards/state/dashboardFoldersSlice";
+import { resourceFoldersReducer } from "../features/folders/state/resourceFoldersSlice";
 import { dashboardsReducer } from "../features/dashboards/state/dashboardsSlice";
 import {
   dashboardTabsReducer,
@@ -238,6 +239,7 @@ export function renderWithStore(
     auth: authReducer,
     connectors: connectorsReducer,
     dashboardFolders: dashboardFoldersReducer,
+    resourceFolders: resourceFoldersReducer,
     dashboards: dashboardsReducer,
     dashboardTabs: dashboardTabsReducer,
     layoutHistory: layoutHistoryReducer,

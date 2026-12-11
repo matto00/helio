@@ -14,9 +14,11 @@ import { useDashboardListState } from "./useDashboardListState";
 import { useDashboardListFilter, useDashboardListFolders } from "./useDashboardListView";
 import { DashboardListRow } from "./DashboardListRow";
 import { DashboardFolderGroup } from "./DashboardFolderGroup";
+import { FolderCreateForm } from "../../../shared/folders/FolderCreateForm";
+import { UnfiledGroup } from "../../../shared/folders/FolderGroup";
+import { useFolderDrag } from "../../../shared/folders/useFolderDrag";
 import {
   DashboardCreateForm,
-  DashboardFolderCreateForm,
   DashboardListFilter,
   DashboardListHeader,
 } from "./DashboardListSections";
@@ -82,21 +84,18 @@ export function DashboardList() {
   });
   let rowIndex = 0;
 
-  const {
-    folderOf,
-    revealedFolderIds,
-    setRevealedFolderIds,
-    folderGroups,
-    unfiledItems,
-    unfiledTotal,
-  } = useDashboardListFolders({
-    items,
-    folders,
-    assignments,
-    selectedDashboardId,
-    visibleItems,
-    normalizedQuery,
-  });
+  const { folderOf, revealedFolderIds, endReveal, folderGroups, unfiledItems, unfiledTotal } =
+    useDashboardListFolders({
+      items,
+      folders,
+      assignments,
+      selectedDashboardId,
+      visibleItems,
+      normalizedQuery,
+    });
+
+  // HEL-2035: drag a row onto a folder (or Unfiled) to move it; "Move to…" stays the keyboard and phone path.
+  const drag = useFolderDrag((dashboardId, folderId) => void handleMove(dashboardId, folderId));
 
   function renderRow(dashboard: Dashboard) {
     const matchesQuery = dashboard.name.toLowerCase().includes(normalizedQuery);
@@ -194,6 +193,9 @@ export function DashboardList() {
         handleMove={handleMove}
         setMovingId={setMovingId}
         actionError={actionError}
+        dragProps={
+          role === "owner" && folders.length > 0 ? drag.itemProps(dashboard.id) : undefined
+        }
       />
     );
   }
@@ -210,11 +212,12 @@ export function DashboardList() {
       />
       <DashboardListFilter filterQuery={filterQuery} setFilterQuery={setFilterQuery} />
       {isFolderCreateMode ? (
-        <DashboardFolderCreateForm
-          handleCreateFolder={handleCreateFolder}
-          folderName={folderName}
-          setFolderName={setFolderName}
-          folderCreateError={folderCreateError}
+        <FolderCreateForm
+          inputId="dashboard-folder-name"
+          onSubmit={handleCreateFolder}
+          name={folderName}
+          setName={setFolderName}
+          error={folderCreateError}
         />
       ) : null}
       {foldersError !== null ? <InlineError error={foldersError} /> : null}
@@ -284,25 +287,21 @@ export function DashboardList() {
                     folder={folder}
                     count={total}
                     expanded={!folder.collapsed || revealedFolderIds.has(folder.id)}
-                    onToggle={() =>
-                      setRevealedFolderIds((ids) => {
-                        const next = new Set(ids);
-                        next.delete(folder.id);
-                        return next;
-                      })
-                    }
+                    onToggle={() => endReveal(folder.id)}
+                    dropProps={drag.targetProps(folder.id)}
+                    isDropTarget={drag.isOver(folder.id)}
                   >
                     <ul className="dashboard-list__items">{dashboards.map(renderRow)}</ul>
                   </DashboardFolderGroup>
                 ))}
-                {unfiledItems.length > 0 && (
-                  <section className="dashboard-list__folder" aria-label="Unfiled">
-                    <h3 className="dashboard-list__folder-static-title">
-                      <span className="dashboard-list__folder-name">Unfiled</span>
-                      <span className="dashboard-list__folder-count">{unfiledTotal}</span>
-                    </h3>
+                {(unfiledItems.length > 0 || drag.dragging) && (
+                  <UnfiledGroup
+                    count={unfiledTotal}
+                    dropProps={drag.targetProps(null)}
+                    isDropTarget={drag.isOver(null)}
+                  >
                     <ul className="dashboard-list__items">{unfiledItems.map(renderRow)}</ul>
-                  </section>
+                  </UnfiledGroup>
                 )}
               </>
             )}

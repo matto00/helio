@@ -1,0 +1,6 @@
+Mutation: ResourceFolderService.canSee(Source) made to always return true.
+Result of `sbt testOnly com.helio.api.routes.folders.ResourceFolderRoutesSpec`:
+  - should return the same 404 for an item the caller cannot see as for an unknown id *** FAILED ***
+  Tests: succeeded 34, failed 1
+Reverted; unmutated run: ResourceFolderRoutesSpec + ResourceFolderRlsSpec + RlsPolicyGuardSpec all pass (191 tests, 0 failed).
+Note: implementation was written before the specs (specs then proven by mutation), not red-first.

@@ -43,6 +43,8 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | `pipeline_runs`                | `triggered_by_user_id` | SET NULL  |
 | `pipelines`                    | `owner_id`             | NO ACTION |
 | `product_events`               | `user_id`              | CASCADE   |
+| `resource_folder_assignments`  | `owner_id`             | CASCADE   |
+| `resource_folders`             | `owner_id`             | CASCADE   |
 | `resource_permissions`         | `grantee_id`           | CASCADE   |
 | `share_tokens`                 | `user_id`              | CASCADE   |
 | `user_dashboard_zoom`          | `user_id`              | CASCADE   |

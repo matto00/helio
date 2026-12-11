@@ -1,4 +1,4 @@
-import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
+import type { Dispatch, HTMLAttributes, KeyboardEvent, SetStateAction } from "react";
 
 import {
   isBackgroundTabClick,
@@ -8,7 +8,7 @@ import {
 import { setSelectedDashboardId } from "../state/dashboardsSlice";
 import type { Dashboard } from "../types/dashboard";
 import type { DashboardFolder } from "../types/dashboardFolder";
-import { DashboardMovePicker } from "./DashboardMovePicker";
+import { MovePicker } from "../../../shared/folders/MovePicker";
 import { ActionsMenu, type ActionsMenuItem } from "../../../shared/chrome/ActionsMenu";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import type { StaggeredItemProps } from "../../../shared/motion/useStaggeredEntrance";
@@ -43,6 +43,8 @@ interface DashboardListRowProps {
   handleMove: (dashboardId: string, folderId: string | null) => Promise<void>;
   setMovingId: Dispatch<SetStateAction<string | null>>;
   actionError: { dashboardId: string; message: string } | null;
+  /** Drag-to-move wiring (`useFolderDrag().itemProps`); set only on rows the caller may move. */
+  dragProps?: HTMLAttributes<HTMLElement>;
 }
 
 export function DashboardListRow({
@@ -72,9 +74,11 @@ export function DashboardListRow({
   handleMove,
   setMovingId,
   actionError,
+  dragProps,
 }: DashboardListRowProps) {
   return (
     <li
+      {...dragProps}
       className={`${itemClassName} dashboard-list__item--row ${entrance.className}`}
       style={entrance.style}
       data-motion-key={dashboard.id}
@@ -169,7 +173,7 @@ export function DashboardListRow({
         </div>
       ) : null}
       {movingId === dashboard.id ? (
-        <DashboardMovePicker
+        <MovePicker
           folders={folders}
           currentFolderId={folderOf(dashboard.id)}
           onPick={(folderId) => void handleMove(dashboard.id, folderId)}

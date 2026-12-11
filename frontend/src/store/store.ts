@@ -6,6 +6,7 @@ import { auditEventsReducer } from "../features/audit/state/auditEventsSlice";
 import { authReducer, clearAuth } from "../features/auth/state/authSlice";
 import { connectorsReducer } from "../features/connectors/state/connectorsSlice";
 import { dashboardFoldersReducer } from "../features/dashboards/state/dashboardFoldersSlice";
+import { resourceFoldersReducer } from "../features/folders/state/resourceFoldersSlice";
 import { dashboardsReducer } from "../features/dashboards/state/dashboardsSlice";
 import { homeSummaryReducer } from "../features/home/state/homeSummarySlice";
 import { dashboardTabsReducer } from "../features/dashboards/tabs/dashboardTabsSlice";
@@ -71,6 +72,7 @@ const sliceReducers = {
   auth: authReducer,
   connectors: connectorsReducer,
   dashboardFolders: dashboardFoldersReducer,
+  resourceFolders: resourceFoldersReducer,
   dashboards: dashboardsReducer,
   homeSummary: homeSummaryReducer,
   dashboardTabs: dashboardTabsReducer,

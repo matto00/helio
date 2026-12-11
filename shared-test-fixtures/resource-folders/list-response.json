@@ -1,0 +1,16 @@
+{
+  "assignments": [
+    {
+      "folderId": "{{FOLDER_1}}",
+      "itemId": "{{ITEM_1}}"
+    }
+  ],
+  "folders": [
+    {
+      "collapsed": true,
+      "createdAt": "2026-01-01T00:00:00Z",
+      "id": "{{FOLDER_1}}",
+      "name": "Finance"
+    }
+  ]
+}

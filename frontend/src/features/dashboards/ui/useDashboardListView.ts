@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import { useFolderReveal } from "../../../shared/folders/useFolderReveal";
 import { useLayoutSlide } from "../../../shared/motion/useLayoutSlide";
 import { useStaggeredEntrance } from "../../../shared/motion/useStaggeredEntrance";
 import type { RootState } from "../../../store/store";
@@ -54,19 +53,13 @@ export function useDashboardListFolders({
     const folderId = assignments[dashboardId];
     return folderId !== undefined && folderIds.has(folderId) ? folderId : null;
   };
-  // Navigating into a folder saved as collapsed reveals it once. After that the disclosure always flips what is shown
-  // (and what it saves), so the folder holding the open dashboard can still be closed. React's "adjust state while
-  // rendering" pattern: the reveal is keyed on (open dashboard, its folder), so it fires on navigation and when the
-  // folder list first arrives, never on a later re-render.
+  // Navigating into a folder saved as collapsed reveals it once (see `useFolderReveal`).
   const activeFolderId = selectedDashboardId === null ? null : folderOf(selectedDashboardId);
-  const revealKey = `${selectedDashboardId ?? ""}:${activeFolderId ?? ""}`;
-  const [seenRevealKey, setSeenRevealKey] = useState(revealKey);
-  const [revealedFolderIds, setRevealedFolderIds] = useState<ReadonlySet<string>>(new Set());
-  if (seenRevealKey !== revealKey) {
-    setSeenRevealKey(revealKey);
-    const folder = folders.find((f) => f.id === activeFolderId);
-    if (folder?.collapsed) setRevealedFolderIds((ids) => new Set(ids).add(folder.id));
-  }
+  const { revealedFolderIds, endReveal } = useFolderReveal({
+    folders,
+    activeItemId: selectedDashboardId,
+    activeFolderId,
+  });
   const folderGroups = folders
     .map((folder) => ({
       folder,
@@ -81,7 +74,7 @@ export function useDashboardListFolders({
   return {
     folderOf,
     revealedFolderIds,
-    setRevealedFolderIds,
+    endReveal,
     folderGroups,
     unfiledItems,
     unfiledTotal,

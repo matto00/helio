@@ -77,11 +77,13 @@
 /* DESIGN.md §3 touch floor: a full-width 44px hit strip over the compact painted button, gated on the input device
    (see `shared/ui/tapTarget.css`). It spans the button's own width only, so it never reaches a neighbouring control. */
 @media (max-width: 768px), (pointer: coarse) {
-  .pipeline-list-table__delete-btn {
+  .pipeline-list-table__delete-btn,
+  .pipeline-list-table__share-btn {
     position: relative;
   }
 
-  .pipeline-list-table__delete-btn::after {
+  .pipeline-list-table__delete-btn::after,
+  .pipeline-list-table__share-btn::after {
     content: "";
     position: absolute;
     z-index: 1;
@@ -111,7 +113,9 @@
   max-width: calc(100cqw - 2 * var(--space-3));
 }
 
-/* Share and Delete sit side by side in the actions cell: a --space-2 gap, as `.connectors-page__row-actions`. */
+/* Move to, Share and Delete sit side by side in the actions cell: a --space-2 gap, as `.connectors-page__row-actions`.
+   Move to reuses the Share button's class, so Move to + Share is the same sibling pair (HEL-2035). */
+.pipeline-list-table__share-btn + .pipeline-list-table__share-btn,
 .pipeline-list-table__share-btn + .pipeline-list-table__delete-btn {
   margin-left: var(--space-2);
 }

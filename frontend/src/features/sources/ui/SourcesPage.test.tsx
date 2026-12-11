@@ -25,6 +25,9 @@ jest.mock("../services/connectorService", () => ({
   ),
 }));
 
+jest.mock("../../folders/services/resourceFolderService", () =>
+  require("../../../app/test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../services/dataSourceService", () => ({
   fetchSources: jest.fn().mockResolvedValue([]),
   fetchSourceReferences: jest.fn().mockResolvedValue([]),

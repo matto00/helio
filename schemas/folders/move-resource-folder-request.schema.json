@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/folders/move-resource-folder-request.schema.json",
+  "title": "MoveResourceFolderRequest",
+  "description": "PUT /api/{data-sources,pipelines,connectors}/:id/folder body (HEL-2035): file the item in the caller's folder of that kind, or unfile it with null. The key is required.",
+  "type": "object",
+  "properties": {
+    "folderId": {
+      "type": ["string", "null"]
+    }
+  },
+  "required": ["folderId"],
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+Cycle 2, change request 4 and cheap item (a). Running app, port 7467, lane DB helio_hel2035, 2 Playwright workers.
+Command: DEV_PORT=7467 BACKEND_PORT=10374 nice -n 19 npx playwright test e2e/hel2035-resource-folders-layout.spec.ts --workers=2
+
+BEFORE the sources fix (first run): sources at 390 px, both themes, Move to and Delete wrapped under each other:
+  M|light|390|sources|move-delete=-42     (FAIL: Delete is on a second line)
+  M|dark|390|sources|move-delete=-42      (FAIL)
+  Cause: the actions cell had no nowrap, and Move to reused the Delete button's class (danger hover, no spacing rule).
+  Fix: .source-list-table__move-btn (same look, neutral hover), margin-left var(--space-2) on Move + Delete, nowrap on the cell.
+  Pipelines needed only the sibling rule .pipeline-list-table__share-btn + .pipeline-list-table__share-btn.
+
+AFTER (gap in px between adjacent buttons; --space-2 = 8 px):
+  M|light|1280|pipelines|move-share=8|share-delete=8
+  M|light|390|pipelines|move-share=8|share-delete=8
+  M|dark|1280|pipelines|move-share=8|share-delete=8
+  M|dark|390|pipelines|move-share=8|share-delete=8
+  M|light|1280|sources|move-delete=8
+  M|light|390|sources|move-delete=8
+  M|dark|1280|sources|move-delete=8
+  M|dark|390|sources|move-delete=8
+  5 passed (17.0s): the 4 gap tests plus
+  "a row dragged onto another row of a folder is filed in that folder" (drop on a row of the folder body, not its header).
+
+Screenshots (gitignored): e2e-evidence/HEL-2035/gap-{pipelines,sources}-{light,dark}-{1280,390}.png

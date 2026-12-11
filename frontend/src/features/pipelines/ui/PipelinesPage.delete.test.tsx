@@ -8,6 +8,9 @@ import { expectTapExpander, findMediaBlock } from "../../../shared/ui/tapTargetT
 import { PipelinesPage } from "./PipelinesPage";
 import { PipelineSpineHeader } from "./spine/PipelineSpineHeader";
 
+jest.mock("../../folders/services/resourceFolderService", () =>
+  require("../../../app/test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../services/pipelineService", () => ({
   getPipelines: jest.fn(),
   createPipeline: jest.fn(),

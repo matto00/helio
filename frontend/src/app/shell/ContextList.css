@@ -147,6 +147,12 @@
   text-decoration: none;
 }
 
+/* HEL-2035: a foldered row is the link plus its actions menu; the link takes the room the menu leaves. */
+.dashboard-list__item-row > .context-list__row {
+  flex: 1;
+  min-width: 0;
+}
+
 /* The open item is a selection: an accent wash, with a stronger step on hover so hovering it still shows something. */
 .context-list__row[aria-current="page"] {
   background: var(--app-accent-dim);

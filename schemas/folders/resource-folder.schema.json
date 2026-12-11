@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/folders/resource-folder.schema.json",
+  "title": "ResourceFolderResponse",
+  "description": "A per-user folder of data sources, pipelines or connectors (HEL-2035); the kind is carried by the route, not the body.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "collapsed": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["id", "name", "collapsed", "createdAt"],
+  "additionalProperties": false
+}

@@ -34,6 +34,9 @@ jest.mock("../features/sources/services/connectorService", () =>
   require("./test/AppMockFactories").connectorServiceMock(),
 );
 
+jest.mock("../features/folders/services/resourceFolderService", () =>
+  require("./test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../features/dashboards/services/dashboardFolderService", () =>
   require("./test/AppMockFactories").dashboardFolderServiceMock(),
 );

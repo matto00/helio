@@ -7,6 +7,7 @@ import { assistantConversationsReducer } from "../features/assistant/state/assis
 import { authReducer } from "../features/auth/state/authSlice";
 import { connectorsReducer } from "../features/connectors/state/connectorsSlice";
 import { dashboardFoldersReducer } from "../features/dashboards/state/dashboardFoldersSlice";
+import { resourceFoldersReducer } from "../features/folders/state/resourceFoldersSlice";
 import { dashboardsReducer } from "../features/dashboards/state/dashboardsSlice";
 import {
   dashboardTabsReducer,
@@ -37,6 +38,9 @@ jest.mock("../features/connectors/services/connectorEntityService", () => ({
   ),
 }));
 
+jest.mock("../features/folders/services/resourceFolderService", () =>
+  require("./test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../features/dashboards/services/dashboardFolderService", () => ({
   fetchDashboardFolders: jest.fn().mockResolvedValue({ folders: [], assignments: [] }),
 }));
@@ -95,6 +99,7 @@ function renderShell(
       auth: authReducer,
       connectors: connectorsReducer,
       dashboardFolders: dashboardFoldersReducer,
+      resourceFolders: resourceFoldersReducer,
       dashboards: dashboardsReducer,
       dashboardTabs: dashboardTabsReducer,
       layoutHistory: layoutHistoryReducer,
@@ -284,11 +289,13 @@ describe("authenticated shell: icon rail and context list (HEL-1574)", () => {
       expect(patchMock).not.toHaveBeenCalled();
     });
 
-    it("shows the compact Recent / Scheduled lists on Pipelines, not a copy of the table", async () => {
+    it("shows the foldered pipelines list on Pipelines, not a copy of the table", async () => {
       renderShell("/pipelines");
       const list = await screen.findByRole("complementary", { name: "Data Pipelines list" });
-      expect(within(list).getByRole("region", { name: "Recent" })).toBeInTheDocument();
-      expect(within(list).getByRole("region", { name: "Scheduled" })).toBeInTheDocument();
+      expect(within(list).getByRole("region", { name: "pipelines" })).toBeInTheDocument();
+      expect(within(list).getByRole("textbox", { name: "Filter pipelines by name" })).toBeVisible();
+      expect(within(list).queryByRole("region", { name: "Recent" })).toBeNull();
+      expect(within(list).queryByRole("region", { name: "Scheduled" })).toBeNull();
       expect(within(list).queryByRole("link", { name: "View all pipelines" })).toBeNull();
     });
 

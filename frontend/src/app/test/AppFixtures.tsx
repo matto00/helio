@@ -8,6 +8,7 @@ import { assistantModelsReducer } from "../../features/assistant/state/assistant
 import { connectorsReducer } from "../../features/connectors/state/connectorsSlice";
 import { authReducer } from "../../features/auth/state/authSlice";
 import { dashboardFoldersReducer } from "../../features/dashboards/state/dashboardFoldersSlice";
+import { resourceFoldersReducer } from "../../features/folders/state/resourceFoldersSlice";
 import { dashboardsReducer } from "../../features/dashboards/state/dashboardsSlice";
 import {
   dashboardTabsReducer,
@@ -110,6 +111,7 @@ export function renderApp(options: RenderAppOptions = {}) {
       auth: authReducer,
       connectors: connectorsReducer,
       dashboardFolders: dashboardFoldersReducer,
+      resourceFolders: resourceFoldersReducer,
       dashboards: dashboardsReducer,
       datasetRows: datasetRowsReducer,
       dashboardTabs: dashboardTabsReducer,

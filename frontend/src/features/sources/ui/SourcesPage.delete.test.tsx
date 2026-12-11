@@ -13,6 +13,9 @@ import { SourcesPage } from "./SourcesPage";
 import { SourceDetailPanel } from "./SourceDetailPanel";
 import type { DataSource } from "../types/dataSource";
 
+jest.mock("../../folders/services/resourceFolderService", () =>
+  require("../../../app/test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../services/dataSourceService", () => ({
   fetchSources: jest.fn(),
   fetchSourceReferences: jest.fn(),

@@ -60,7 +60,7 @@ export function registerRouteCells(routeKeys: readonly RouteKey[]) {
         } else if (routeKey === "/dashboards") {
           await seeded(sidebar, DASH_NAME);
         } else if (routeKey === "/sources") {
-          // HEL-1574: the sources / pipelines context lists are compact Recent + Scheduled groups, not a
+          // HEL-1574: the sources / pipelines context lists are compact foldered name lists (HEL-2035), not a
           // copy of the table, so the seeded names are read from `<main>` only.
           await seeded(page.locator("main"), SOURCE_NAME);
         } else if (routeKey === "/pipelines") {

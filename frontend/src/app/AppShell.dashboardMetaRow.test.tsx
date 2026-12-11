@@ -7,6 +7,7 @@ import { assistantConversationsReducer } from "../features/assistant/state/assis
 import { authReducer } from "../features/auth/state/authSlice";
 import { connectorsReducer } from "../features/connectors/state/connectorsSlice";
 import { dashboardFoldersReducer } from "../features/dashboards/state/dashboardFoldersSlice";
+import { resourceFoldersReducer } from "../features/folders/state/resourceFoldersSlice";
 import { dashboardsReducer } from "../features/dashboards/state/dashboardsSlice";
 import {
   dashboardTabsReducer,
@@ -26,6 +27,9 @@ import { OverlayProvider } from "../shared/chrome/OverlayProvider";
 import { ThemeProvider } from "../theme/ThemeProvider";
 import { App } from "./App";
 
+jest.mock("../features/folders/services/resourceFolderService", () =>
+  require("./test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../features/dashboards/services/dashboardFolderService", () => ({
   fetchDashboardFolders: jest.fn().mockResolvedValue({ folders: [], assignments: [] }),
 }));
@@ -76,6 +80,7 @@ function renderShell(
       auth: authReducer,
       connectors: connectorsReducer,
       dashboardFolders: dashboardFoldersReducer,
+      resourceFolders: resourceFoldersReducer,
       dashboards: dashboardsReducer,
       dashboardTabs: dashboardTabsReducer,
       layoutHistory: layoutHistoryReducer,

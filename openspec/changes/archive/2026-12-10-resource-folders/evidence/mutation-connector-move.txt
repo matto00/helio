@@ -1,0 +1,3 @@
+Mutation: ConnectorRow without the Move to menu item.
+ConnectorsPage.folders.test.tsx: 1 failed, 4 passed (the Move to keyboard test is red). Restored: 5 passed.
+Note: the connectors tests were written after the implementation, so this mutation is the red proof for them.

@@ -1,0 +1,18 @@
+/* HEL-2035: folder groups inside the overview tables (header row, move picker row, drop state). */
+.folder-table__header-row {
+  background: var(--app-surface-soft);
+}
+
+.folder-table__header-cell {
+  padding: var(--space-1) var(--space-3);
+}
+
+/* The whole folder body is the drop target, as the side list's group is: the header and the rows take the wash. */
+.folder-table__body--drop,
+.folder-table__body--drop .folder-table__header-row {
+  background: var(--app-accent-dim);
+}
+
+.folder-table__extra-cell {
+  padding: 0 var(--space-3) var(--space-2);
+}
