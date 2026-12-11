@@ -58,3 +58,25 @@ Lane worktrees sit at `<main>/.claude/worktrees/<type>/<desc>/<ticket>`; the mai
   unchanged" (arguments unchanged), only an ADDED requirement.
 - Red evidence (`npm test` and `.husky/pre-commit` in this worktree before any root install) is committed as `.txt`
   under the change dir before implementation. Never `npm ci` at the worktree root.
+
+## Gate-Chain Implications Checklist
+
+`scripts/run-jest-suites.cjs` is the hook's `npm test`, so this change touches the commit-gate chain.
+
+- **What does it execute?** Root jest as `process.execPath <jest/bin/jest.js>`, the path resolved by
+  `require.resolve("jest/bin/jest", {paths: [ROOT]})` from the repo root upward, then `npm --prefix frontend test`.
+  It runs no git command. Before this change the first command was `<ROOT>/node_modules/.bin/jest`, a link to the
+  same file whenever it exists.
+- **What environment does it inherit, and from where?** The hook's own `process.env` (from git/husky, including any
+  GIT_DIR/GIT_INDEX_FILE git sets), passed unchanged to both children with `cwd` forced to `ROOT` (from
+  `__dirname`), exactly as HEL-2076 shipped. The new nested test gives its child process an env without NODE_PATH and
+  HELIO_JEST_SHARD.
+- **Does it write anything outside its own sandbox?** The wrapper writes nothing. Jest keeps its HEL-1442 cache in
+  `<ROOT>/.jest-cache/` (unchanged). The new nested test makes `mkdtemp` fixtures under `os.tmpdir()`, refuses to run
+  when that dir sits below a directory with `node_modules/jest`, and removes them in `afterAll`.
+- **Does it behave differently from a linked worktree than from a main checkout?** Yes, and that difference is the
+  fix. In a nested linked worktree with no root `node_modules`, jest now resolves from the nearest ancestor checkout's
+  `node_modules` (where it used to fail with ENOENT), so the jest version can be the ancestor's rather than the
+  worktree lockfile's, as it was before HEL-2076. In a main checkout and in CI it resolves `ROOT/node_modules/jest`.
+- **What happens on its first run?** It keeps no state of its own. A cold jest/ts-jest cache makes the first run
+  slower. If jest resolves nowhere, it prints one message naming jest and exits 1 before running either suite.
