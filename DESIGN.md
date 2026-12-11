@@ -1084,6 +1084,38 @@ DESIGN.md edit".
   hairline and focus takes the shared focus ring. A button in the list header
   collapses it, and an "Expand list" button at the rail foot restores it.
   **[mechanical]** **[judgment]**
+- **Pipeline detail panes (HEL-2033).** The desktop pipeline page's panes are
+  resizable by `PaneSeparator` (`shared/ui`), the same window-splitter contract
+  as the context list (`role="separator"`, `aria-orientation`, a pane-named
+  `aria-label`, `aria-controls`, `aria-valuenow/min/max` in px; arrows along the
+  bar's axis step 16px, Shift 64px; Home/End jump to the limits) with two
+  differences: a **double-click resets** the pane to its default and forgets its
+  stored size, and there is **no collapse**. The hit area is 8px; the hairline is
+  transparent at rest (the panes' own borders stay the only lines) and takes
+  `--app-border-strong` on hover and while dragging. Panes: steps list (min 180,
+  max `min(480, body - output - 320)`), Output column in the three-column layout
+  (min 280, max `min(720, body - spine - 320)`), the opened Output section of the
+  narrow-desktop layout (min 120, max `body height - centre column minimum - 2`,
+  where the centre column minimum is the editor minimum 96 + the preview minimum
+  133 + the gap + the column's padding, 273px at the default spacing, so the
+  open section can never squeeze the preview), and the step editor against the
+  preview (min 96, max `column - preview minimum - gap`; the preview keeps its
+  title row plus 96px; while the editor is unsized, the narrow-desktop default
+  height `max(45%, 290px)` keeps its first input row in view, and the handle then
+  reports the painted size with `aria-valuemax` widened to it; neighbour ranges
+  always use the painted size, a growing drag or key leaves it there, and the
+  first shrinking pixel or key lands inside the range, so a drag paints what it
+  commits and no stored size is outside the range). The centre column never goes below 320px. A
+  drag paints a CSS custom property once per frame and commits once on release
+  (a key that cannot change the size stores nothing); sizes persist per user in
+  local storage (`helio.pipelinePaneSizes.<userId>`), a window resize clamps the
+  applied size without rewriting the stored one (the next user resize of any
+  pane re-bases the other panes' stored sizes to their applied sizes, so a
+  resize never spends a neighbour's stale stored size), and a
+  stored vertical size is a fixed height (a double-click returns to content
+  sizing). In the three-column layout a chart Output's card is 3:2 between 220
+  and 480px tall, so a wider Output draws a taller chart; other cards keep 220px.
+  The phone layout has no handles. **[mechanical]** **[judgment]**
 - **Per-section content (owner rulings 2026-10-13).** Dashboards: a filter plus
   the user's own **folders** (collapsible, with mono counts, create, rename,
   delete, "Move to…") and an "Unfiled" group; folders are per-user and persisted

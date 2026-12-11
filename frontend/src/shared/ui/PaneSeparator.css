@@ -1,0 +1,57 @@
+/* HEL-2033: the pane resize handle (DESIGN.md, "Pipeline detail panes"). An 8px hit area drawing a 1px hairline that is
+   transparent at rest (the panes' own borders stay the only lines) and takes the strong border colour on hover and while
+   dragging, and the shared focus ring when keyboard-focused. The consumer positions it (`className`). */
+.pane-separator {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+  /* A double-click (reset) must not leave a text selection: the next press would start a native drag of it and the
+     browser would cancel the pointer. */
+  user-select: none;
+}
+
+.pane-separator--vertical {
+  width: var(--space-2);
+  cursor: col-resize;
+}
+
+.pane-separator--horizontal {
+  height: var(--space-2);
+  cursor: row-resize;
+}
+
+.pane-separator::after {
+  content: "";
+  position: absolute;
+  background: transparent;
+  transition: background-color var(--motion-duration-quick) var(--motion-ease-standard);
+}
+
+.pane-separator--vertical::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.pane-separator--horizontal::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.pane-separator[data-dragging="true"]::after {
+  background: var(--app-border-strong);
+}
+
+@media (hover: hover) {
+  .pane-separator:hover::after {
+    background: var(--app-border-strong);
+  }
+}
+
+.pane-separator:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: -2px;
+}

@@ -1,0 +1,26 @@
+CYCLE 2 RED run (evaluator non-blocking notes 1, 2, 3, 5), against HEAD 5fd89d0ba plus the new specs only.
+(PREVIEW_* constants were moved into paneSizeRanges.ts before this run so the e2e reads real numbers; no behaviour change.)
+
+JEST: cd frontend && nice -n 19 npx jest --maxWorkers=3 src/shared/ui/PaneSeparator src/features/pipelines/ui/spine/paneSizeRanges src/features/pipelines/ui/spine/SpinePaneHandle
+Tests: 4 failed, 11 passed; 3 suites failed
+
+  FAIL PaneSeparator > stores nothing for a key that cannot change the size (already at a limit)   [note 3]
+       Expected number of calls: 0 / Received number of calls: 2   (ArrowRight and End at max each committed)
+  FAIL PaneSeparator > treats a lost pointer capture mid-drag as a cancel                           [note 2]
+       Expected last preview 240 (the start size) / Received 300 (the painted size stayed)
+  FAIL paneSizeRanges suite failed to run                                                            [note 1]
+       TS2305 no exported member 'centreColumnMin'; TS2554 disclosureOutputRange expects 1 argument, got 2
+  FAIL SpinePaneHandle > repaints from the stored sizes when it unmounts mid-drag                    [note 2]
+       Expected --pipeline-spine-size "" / Received "180px" (the painted size stays on the page)
+  FAIL SpinePaneHandle > lets a later refresh run after an unmount mid-drag (the clamp is not frozen) [note 2]
+       Expected "" / Received "999px" (refresh() returns early: the store is stuck "previewing")
+
+PLAYWRIGHT: DATABASE_URL=...helio_hel2033... DEV_PORT=7465 nice -n 19 npx playwright test e2e/hel2033-pipeline-resizable-panes --workers=2 --reporter=list --retries=0
+2 failed, 17 passed
+
+  FAIL fit-and-chart > the Output section at its maximum still leaves the preview its minimum (editor at its maximum)   [note 1]
+       Expected preview height >= 132 / Received 98  (900x800, Output End, editor End: the Output max is bodyHeight - 240,
+       which leaves the centre column 206px; the editor max (206 - 133 - 12 = 61) is below its 96px minimum, so min wins
+       and the preview gets 98, under its 133px minimum. 96 + 133 + 12 + 32 padding = 273 needed, 240 reserved.)
+  FAIL handles > tab order: the steps handle follows the steps list, the Output handle precedes the Output              [note 5]
+       Both handles are the LAST children of .spine-body, so they are reached by Tab after all Output controls.

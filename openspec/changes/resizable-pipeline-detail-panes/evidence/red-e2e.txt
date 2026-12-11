@@ -1,0 +1,34 @@
+RED run against unchanged code (HEAD fdca1a076), servers on DEV_PORT 7465 / BACKEND_PORT 10372, lane DB helio_hel2033.
+Command: DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2033?user=$USER DEV_PORT=7465 nice -n 19 npx playwright test e2e/hel2033-pipeline-resizable-panes --workers=2 --reporter=list --retries=0
+
+Result: 11 failed, 3 passed (6.9m). Every failure is a missing `role="separator"` (no pane handles exist yet); the
+timeouts are Playwright waiting for `getByRole("separator", { name })`.
+
+PASSED on main (guards, kept):
+  ✓ the outer containers never scroll with 30+ steps and a tall step config at 1280x800
+  ✓ the outer containers never scroll with 30+ steps and a tall step config at 900x800
+  ✓ 390x844 keeps the stacked phone layout with no pane separators
+
+D7 FINDING: the outer-scroll probe is GREEN on main. The premise "the whole page scrolls instead of the pane" was only
+partially true for this geometry: with 31 steps and a 14-condition filter config selected, the probe enumerated
+  div.pipeline-detail-page            scrollHeight 752 == clientHeight 752
+  main#app-main-content.app-content   scrollHeight 752 == clientHeight 752
+  div.app-body                        scrollHeight 752 == clientHeight 752
+  html                                scrollHeight 800 == clientHeight 800
+at both 1280x800 and 900x800, and the steps pane and the editor each scroll inside themselves. The probe is kept as a
+guard. CORRECTION (cycle 2): the mutation named here in cycle 1, removing `min-height: 0` on `.spine-body`, does NOT
+turn it red (re-run, still green). The mutation that does is removing `min-height: 0` and `overflow-y: auto` from
+`.spine-body__spine` (page scrollHeight 2281 vs 752 at 1280x800); see tasks.md 3.1 (M4).
+
+FAILED (red):
+  ✘ three labelled, focusable separators with aria values at 1280x800
+  ✘ the narrow-desktop layout has the steps and editor handles and a horizontal Output bar once opened
+  ✘ keyboard: steps list ArrowRight +16, Output ArrowLeft +16
+  ✘ a drag stops at the maximum and leaves the centre column 320px
+  ✘ double-click resets a pane and a reload shows the default
+  ✘ narrowing the window clamps the applied Output width, widening restores the stored one
+  ✘ a press and release on the editor handle without movement changes nothing
+  ✘ the chart is wider and taller mid-drag; a table card keeps its height
+  ✘ a stored Output width leaves no third track in the narrow-desktop layout
+  ✘ a chosen editor height holds across steps, resets on double-click, spacing unchanged
+  ✘ records the Output's growth headroom at 1280x800 with the list open

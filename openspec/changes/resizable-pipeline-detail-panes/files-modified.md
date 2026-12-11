@@ -1,0 +1,31 @@
+- `frontend/src/shared/ui/PaneSeparator.tsx` — new shared WAI-ARIA window splitter (keyboard, rAF-coalesced pointer drag, dblclick reset, cancel)
+- `frontend/src/shared/ui/PaneSeparator.css` — handle hit area, transparent idle hairline, hover/drag colour, focus ring
+- `frontend/src/shared/ui/paneSeparatorMath.ts` — clampSize (min wins) and the 16/64px key steps
+- `frontend/src/shared/ui/PaneSeparator.test.tsx` — jest: keyboard, pointer, coalescing, cancel, reset, limits
+- `frontend/src/features/pipelines/ui/spine/paneSizeRanges.ts` — pure min/max math per pane (D2)
+- `frontend/src/features/pipelines/ui/spine/paneSizeRanges.test.ts` — jest for the range math
+- `frontend/src/features/pipelines/ui/spine/paneSizesStore.ts` — per-user local-storage read/write with validation (D4)
+- `frontend/src/features/pipelines/ui/spine/paneSizesStore.test.ts` — jest: per-user key, malformed, non-finite, unavailable
+- `frontend/src/features/pipelines/ui/spine/PaneSizeStore.ts` — external store: stored/applied sizes, ranges, imperative CSS vars, ResizeObserver re-clamp
+- `frontend/src/features/pipelines/ui/spine/usePaneSizeController.ts` — hook owning the store for one `.spine-body`
+- `frontend/src/features/pipelines/ui/spine/SpinePaneHandle.tsx` — one handle subscribed to one pane's snapshot
+- `frontend/src/features/pipelines/ui/spine/SpinePaneHandles.tsx` — the four handles and their placement
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineLayout.tsx` — wires the controller and handles; Output scroll moved to an inner wrapper; pane ids
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineLayout.css` — size custom properties with today's CSS as fallback, handle placement, editor split, disclosure scroller, chart card aspect
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineLayout.paneRenders.test.tsx` — jest render-count proof (no list/editor/preview re-render per move or on commit)
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputBody.tsx` — `live-output__card--chart` modifier
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputRender.tsx` — exported `drawsChart` (the renderer's own chart condition)
+- `frontend/src/shared/session/sessionStorageAllowlist.ts` — `helio.pipelinePaneSizes.` registered as a kept, user-keyed storage key
+- `scripts/check-tokens.mjs` — allowlist entries for the four runtime-set pane-size custom properties (data only; the pre-commit `check:tokens` rejected them as undefined)
+- `DESIGN.md` — "Pipeline detail panes" entry next to the context-list one
+- `e2e/support/hel2033-resizable-panes.ts` — seed (31 steps, tall filter, chart + table Outputs) and geometry helpers
+- `e2e/hel2033-pipeline-resizable-panes-handles.spec.ts` — handles, keyboard, drag limits, reset, persistence, window clamp, phone
+- `e2e/hel2033-pipeline-resizable-panes-fit-and-chart.spec.ts` — outer scroll probe, live chart growth, no third track, fixed editor height, headroom, title row
+- `e2e/hel2033-pipeline-resizable-panes-screenshots.spec.ts` — screenshots (both themes, three widths) and measured drag frame cost
+- `openspec/changes/resizable-pipeline-detail-panes/tasks.md` — checkboxes, mutation results, measurements
+- `openspec/changes/resizable-pipeline-detail-panes/evidence/` — red jest/e2e output (.txt) and screenshots
+- `frontend/src/features/pipelines/ui/spine/SpineOutputSlot.tsx` — Output slot with its handles (cycle 2, tab order)
+- `frontend/src/features/pipelines/ui/spine/SpinePaneHandle.test.tsx` — unmount-mid-drag tests (cycle 2)
+- `openspec/changes/resizable-pipeline-detail-panes/evidence/red-cycle2.txt` — cycle 2 red output
+- `frontend/src/features/pipelines/ui/spine/PaneSizeStore.rebase.test.ts` — neighbour re-base on commit (cycle 3)
+- `openspec/changes/resizable-pipeline-detail-panes/evidence/red-cycle3.txt` — cycle 3 red output

@@ -29,13 +29,50 @@
      grid is a direct child of), not the viewport. It stays 180px until the page is wide enough to give the spine
      240px and still leave the centre column about 320px, then grows with the page to a 340px cap (about 330px at
      1280x800). The row compaction for the narrow track is keyed to the column itself (`spine-column`, below). */
-  grid-template-columns:
+  /* HEL-2033: the spine track is one property so the grid and the steps-list handle (which sits on its trailing edge) read
+     the same expression. `--pipeline-spine-size` is set inline by the pane-size store only once the user has sized the
+     steps list; without it this is exactly the clamp above. */
+  --pipeline-spine-track: var(
+    --pipeline-spine-size,
     clamp(180px, max(34cqi, min(240px, 100cqi - 320px)), 340px)
+  );
+  grid-template-columns:
+    var(--pipeline-spine-track)
     minmax(0, 1fr)
     var(--pipeline-live-output-width);
   grid-template-areas: "spine main live-output";
   min-height: 0;
   border-top: 1px solid var(--app-border-subtle);
+  /* The anchor of the steps-list and column-Output resize handles. */
+  position: relative;
+}
+
+/* HEL-2033: the resize handles' placement. Each is an 8px hit area centred on the boundary it moves. */
+.spine-pane-handle--spine {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pipeline-spine-track) - var(--space-1));
+}
+
+.spine-pane-handle--output {
+  top: 0;
+  bottom: 0;
+  right: calc(var(--pipeline-live-output-width) - var(--space-1));
+}
+
+/* The editor/preview handle takes no space: a zero-height flex item whose negative margin cancels one of the column's
+   two gaps, so the editor-to-preview spacing stays exactly one `--space-3` (an idle handle draws nothing). */
+.spine-body__editor-split {
+  position: relative;
+  flex: none;
+  height: 0;
+  margin-block: calc(var(--space-3) / -2);
+}
+
+.spine-pane-handle--editor {
+  left: 0;
+  right: 0;
+  top: calc(var(--space-1) * -1);
 }
 
 .spine-body__spine {
@@ -63,9 +100,11 @@
 
 /* A tall op editor (aggregate, join) scrolls inside itself: it is capped at 45% of the column (raised to a 290px floor in the
    narrow-desktop disclosure layout below). That cap does not guarantee the table any rows; on short windows the preview gives way. */
+/* HEL-2033 (design.md D10): once the user sizes the editor, `--pipeline-editor-size` is a FIXED height (the preview takes
+   the rest); without it the editor is content-sized up to the cap, as before. */
 .spine-body__editor {
-  flex: 0 1 auto;
-  max-height: 45%;
+  flex: 0 1 var(--pipeline-editor-size, auto);
+  max-height: var(--pipeline-editor-size, 45%);
   min-height: 0;
   overflow-y: auto;
 }
@@ -77,20 +116,39 @@
   overflow: hidden;
 }
 
+/* HEL-2033: the Output's scroll moved to this inner wrapper so the disclosure layout's resize handle (a child of the
+   outer element) never scrolls away with the content. */
+.spine-body__live-output-scroll {
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
 /* HEL-1632 (design.md D7): three columns once the page is wide enough (`THREE_COLUMN_MIN_WIDTH`, measured on the body).
-   The live track is 340-380px, own scroll, with the spine narrowed so the centre column keeps about 320px or more. */
+   The live track is 340-380px, own scroll, with the spine narrowed so the centre column keeps about 320px or more.
+   HEL-2033: `--pipeline-live-output-size` (set only once the user sized the Output) and `--pipeline-spine-size` are read
+   in this rule only, so a stored Output width can never create a third track in the disclosure layout. */
 .spine-body[data-live-layout="column"] {
-  --pipeline-live-output-width: clamp(340px, 28cqi, 380px);
-  grid-template-columns:
-    clamp(220px, 28cqi, 340px)
-    minmax(0, 1fr)
-    var(--pipeline-live-output-width);
+  --pipeline-live-output-width: var(--pipeline-live-output-size, clamp(340px, 28cqi, 380px));
+  --pipeline-spine-track: var(--pipeline-spine-size, clamp(220px, 28cqi, 340px));
 }
 
 .spine-body[data-live-layout="column"] .spine-body__live-output {
-  overflow-y: auto;
-  padding: var(--space-4);
   border-left: 1px solid var(--app-border-subtle);
+}
+
+.spine-body[data-live-layout="column"] .spine-body__live-output-scroll {
+  padding: var(--space-4);
+}
+
+/* The chart card grows with the pane (3:2, 220 to 480px tall) so a wider Output draws a bigger chart, not a wider, flatter
+   one; every other card keeps its 220px. At the default width the 220px floor applies, so nothing changes for a user who
+   never resizes. */
+.spine-body[data-live-layout="column"] .live-output__card--chart {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  min-height: 220px;
+  max-height: 480px;
 }
 
 /* Narrower: the track is gone and the Output is a collapsed "Output" row under the centre column; opened, it is capped
@@ -103,12 +161,33 @@
 }
 
 .spine-body[data-live-layout="disclosure"] .spine-body__live-output {
-  /* The open section is small so the step editor keeps its full height (below): the preview table, which scrolls, gives
-     way instead. 30vh / 200px leaves a 700px-tall window about 100px of preview under a 267px filter editor. */
-  max-height: min(30vh, 200px);
-  overflow-y: auto;
-  padding: var(--space-1) var(--space-4) var(--space-3);
+  /* HEL-2033: the section's resize handle (a child of this element) hangs on its top edge, so this element no longer
+     clips or scrolls; the scroller below does. */
+  position: relative;
+  overflow: visible;
   border-top: 1px solid var(--app-border-subtle);
+}
+
+.spine-body[data-live-layout="disclosure"] .spine-body__live-output-scroll {
+  /* The open section is small so the step editor keeps its full height (below): the preview table, which scrolls, gives
+     way instead. 30vh / 200px leaves a 700px-tall window about 100px of preview under a 267px filter editor.
+     HEL-2033: once the user sizes it, `--pipeline-disclosure-output-size` is a FIXED height (only while open). */
+  height: auto;
+  max-height: min(30vh, 200px);
+  padding: var(--space-1) var(--space-4) var(--space-3);
+}
+
+.spine-body[data-live-layout="disclosure"]
+  .spine-body__live-output--open
+  .spine-body__live-output-scroll {
+  height: var(--pipeline-disclosure-output-size, auto);
+  max-height: var(--pipeline-disclosure-output-size, min(30vh, 200px));
+}
+
+.spine-pane-handle--disclosure {
+  left: 0;
+  right: 0;
+  top: calc(var(--space-1) * -1);
 }
 
 /* Narrow desktop: the editor shows its first input row in full (no inner scroll) rather than shrinking to 45% of the
@@ -118,7 +197,7 @@
 .spine-body[data-live-layout="disclosure"] .spine-body__editor {
   flex-shrink: 1;
   min-height: 0;
-  max-height: max(45%, 290px);
+  max-height: var(--pipeline-editor-size, max(45%, 290px));
 }
 
 /* The title row: top border + header top padding + the title's line box (`1lh`: the preview and its title share the font and
