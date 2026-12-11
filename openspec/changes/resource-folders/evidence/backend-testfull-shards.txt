@@ -1,0 +1,24 @@
+Full backend suite, cycle 2, after adding resource_folders / resource_folder_assignments to docs/user-reference-inventory.md.
+Command per shard (lane DB helio_hel2035 exported in the same command):
+  HELIO_TEST_SHARD_COUNT=12 HELIO_TEST_SHARD_INDEX=<n> nice -n 19 sbt -J-Xmx3g testFull
+Two shards per Bash call, run to completion inside the 600 s tool timeout.
+
+shard  succeeded  failed  canceled  exit
+0      724        0       0         0
+1      896        0       0         0
+2      974        0       6         0
+3      863        0       1         0
+4      1171       0       3         0
+5      1080       0       2         0
+6      1133       0       0         0
+7      855        0       0         0
+8      1023       0       3         0
+9      1190       0       0         0
+10     1233       0       0         0
+11     1725       0       1         0   (V119OwnerFkMigrationSpec, the cycle-1 failure, passes)
+
+Total: 12871 succeeded, 0 failed, 16 canceled (pre-existing assumption-based cancels), 12 of 12 shards exit 0.
+Each shard printed "All tests passed."
+
+Process note: shards 0 and 1 were first run with output redirected to /dev/null (a slip against the no-redirect rule) and
+were then re-run without a redirect; the totals above come from the re-run.

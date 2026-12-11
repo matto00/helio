@@ -1,0 +1,3 @@
+Mutation: DashboardList passed dropProps={undefined} to the folder group.
+DashboardList.drag.test.tsx: Tests: 2 failed, 1 passed, 3 total (move-to-folder and failed-move cases red).
+Reverted: all 3 pass (55 tests across the 8 DashboardList suites).

@@ -4,6 +4,9 @@ import { getPipelines } from "../services/pipelineService";
 import { renderWithStore } from "../../../test/renderWithStore";
 import { PipelinesPage } from "./PipelinesPage";
 
+jest.mock("../../folders/services/resourceFolderService", () =>
+  require("../../../app/test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../services/pipelineService", () => ({
   getPipelines: jest.fn(),
   createPipeline: jest.fn(),

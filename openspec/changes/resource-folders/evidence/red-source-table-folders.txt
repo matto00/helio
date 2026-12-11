@@ -1,0 +1,3 @@
+Red run before implementation: SourceListTable.folders.test.tsx
+src/features/sources/ui/SourceListTable.folders.test.tsx:41:7 - error TS2322: Type '{ sources; references; referencesLoaded; onRequestDelete; folderState }' is not assignable to type 'IntrinsicAttributes & Props'.
+Tests: 0 total (suite failed to compile; the folderState prop does not exist yet)

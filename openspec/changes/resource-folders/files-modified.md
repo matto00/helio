@@ -1,0 +1,122 @@
+- `backend/src/main/resources/db/migration/V158__resource_folders.sql` — resource_folders and resource_folder_assignments, FORCE RLS
+- `backend/src/main/scala/com/helio/domain/model/ResourceFolder.scala`, `.../infrastructure/persistence/folders/ResourceFolderRepository.scala`, `.../services/folders/ResourceFolderService.scala`, `.../api/routes/folders/ResourceFolderRoutes.scala`, `.../api/protocols/folders/ResourceFolderProtocol.scala` — FolderKind ADT, persistence, service and routes for source, pipeline and connector folders
+- `backend/src/main/scala/com/helio/api/{ApiRoutesCoreWiring,ApiRoutesTree,JsonProtocols}.scala` — wiring
+- `backend/src/test/scala/**` (ResourceFolderRoutesSpec, ResourceFolderSeamSpec, ResourceFolderRlsSpec, RlsPolicyGuardSpec, ExistenceNotLeakedRows) — route, seam, RLS and existence-leak coverage
+- `schemas/folders/*.schema.json`, `shared-test-fixtures/resource-folders/*.json`, `scripts/check-schema-drift/case-classes.mjs`, `CLAUDE.md` — contract, seam fixtures, drift skip, endpoint line
+- `frontend/src/shared/folders/*` — kind-agnostic folder UI (header, group, move picker, create form, reveal, drag hook) extracted from the dashboards list
+- `frontend/src/features/folders/**` — resourceFoldersSlice, service, types, useResourceFolders, FolderedTableBodies, FolderCreateControl
+- `frontend/src/features/{pipelines,sources,connectors}/ui/**` — folders on the three overview tables; ConnectorRow extracted from ConnectorsPage
+- `frontend/src/features/dashboards/ui/**` — move onto the shared components, plus drag to move
+- `frontend/src/app/shell/ResourceContextList.tsx` (+ tests, ContextListBody, ContextList.css) — foldered sources and pipelines side lists replace ScheduledContextList (deleted)
+- `frontend/src/store/store.ts`, `frontend/src/test/renderWithStore.tsx`, `frontend/src/app/test/*`, `frontend/src/app/*.test.tsx`, `frontend/src/shared/session/signOutReset.slices.test.ts` — store registration, sign-out reset and test fixtures
+- `e2e/hel2035-resource-folders.spec.ts` — new live spec (pipelines, sources, connectors, drag, side list, grantee, both themes at 1280 and 390)
+- `e2e/hel1574-shell-rail-rail-and-list.spec.ts`, `e2e/support/state-surface-contrast-guard/routes.ts` — updated for the foldered lists
+- `docs/user-reference-inventory.md` — the two new owner_id CASCADE rows (cycle 2; turned the full backend suite green)
+- `e2e/hel2035-resource-folders-layout.spec.ts` — action-button gap and drop-on-a-row checks, both themes at 1280 and 390 (cycle 2)
+- `frontend/src/features/folders/ui/{useResourceFolders.ts,FolderedTableBodies.tsx,FolderedTableBodies.css}`, `frontend/src/shared/folders/FolderGroup.tsx`, `frontend/src/app/shell/ResourceContextList.tsx` — a failed collapse shows its message beside the folder; the whole folder body is the drop target (cycle 2)
+- `frontend/src/features/{pipelines,sources}/ui/*ListTable.{css,tsx}` — space-2 gap between Move to / Share / Delete; sources Move to gets its own neutral button class (cycle 2)
+- `frontend/src/features/folders/ui/FolderCreateControl.{tsx,css}` (+ `.css.test.ts`), `frontend/src/features/connectors/ui/ConnectorsPage.tsx`, `frontend/src/features/pipelines/ui/PipelineListTable.css` (+ `.css.test.ts`) — skeptic round 1: New folder uses the tap expander instead of min-height 44 px and a `md` size on Connectors; the pipelines Move to / Share button gets the touch-gated expander
+- `openspec/changes/resource-folders/**` — change artifacts, tasks and red/mutation evidence; cycle 2 corrected the grantee scenario and design D8, added a MODIFIED app-shell-rail "Delete lives on the overview rows" and a keyboard-move scenario
+
+## Explicit file list (every path this branch touches outside the change dir)
+
+- `CLAUDE.md`
+- `backend/src/main/resources/db/migration/V158__resource_folders.sql`
+- `backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala`
+- `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala`
+- `backend/src/main/scala/com/helio/api/JsonProtocols.scala`
+- `backend/src/main/scala/com/helio/api/protocols/folders/ResourceFolderProtocol.scala`
+- `backend/src/main/scala/com/helio/api/routes/folders/ResourceFolderRoutes.scala`
+- `backend/src/main/scala/com/helio/domain/model/ResourceFolder.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/folders/ResourceFolderRepository.scala`
+- `backend/src/main/scala/com/helio/services/folders/ResourceFolderService.scala`
+- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRows.scala`
+- `backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderSeamSpec.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/ResourceFolderRlsSpec.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsPolicyGuardSpec.scala`
+- `docs/user-reference-inventory.md`
+- `e2e/hel1574-shell-rail-rail-and-list.spec.ts`
+- `e2e/hel2035-resource-folders-layout.spec.ts`
+- `e2e/hel2035-resource-folders.spec.ts`
+- `e2e/support/state-surface-contrast-guard/routes.ts`
+- `frontend/src/app/App.navigation.test.tsx`
+- `frontend/src/app/App.phoneSheet.test.tsx`
+- `frontend/src/app/App.shellCreate.test.tsx`
+- `frontend/src/app/App.strictMode.test.tsx`
+- `frontend/src/app/App.test.tsx`
+- `frontend/src/app/AppShell.dashboardMetaRow.test.tsx`
+- `frontend/src/app/AppShell.rail.test.tsx`
+- `frontend/src/app/ShareDialogFocusRestore.test.tsx`
+- `frontend/src/app/shell/ContextList.css`
+- `frontend/src/app/shell/ContextListBody.tsx`
+- `frontend/src/app/shell/ResourceContextList.test.tsx`
+- `frontend/src/app/shell/ResourceContextList.tsx`
+- `frontend/src/app/shell/ScheduledContextList.test.tsx`
+- `frontend/src/app/shell/ScheduledContextList.tsx`
+- `frontend/src/app/test/AppFixtures.tsx`
+- `frontend/src/app/test/AppMockFactories.tsx`
+- `frontend/src/features/connectors/ui/ConnectorRow.tsx`
+- `frontend/src/features/connectors/ui/ConnectorsPage.css`
+- `frontend/src/features/connectors/ui/ConnectorsPage.folders.test.tsx`
+- `frontend/src/features/connectors/ui/ConnectorsPage.test.tsx`
+- `frontend/src/features/connectors/ui/ConnectorsPage.tsx`
+- `frontend/src/features/dashboards/ui/DashboardFolderGroup.tsx`
+- `frontend/src/features/dashboards/ui/DashboardList.drag.test.tsx`
+- `frontend/src/features/dashboards/ui/DashboardList.folders.css`
+- `frontend/src/features/dashboards/ui/DashboardList.tsx`
+- `frontend/src/features/dashboards/ui/DashboardListRow.tsx`
+- `frontend/src/features/dashboards/ui/DashboardListSections.tsx`
+- `frontend/src/features/dashboards/ui/useDashboardListView.ts`
+- `frontend/src/features/folders/services/resourceFolderService.test.ts`
+- `frontend/src/features/folders/services/resourceFolderService.ts`
+- `frontend/src/features/folders/state/resourceFoldersSlice.test.ts`
+- `frontend/src/features/folders/state/resourceFoldersSlice.ts`
+- `frontend/src/features/folders/types/resourceFolder.ts`
+- `frontend/src/features/folders/ui/FolderCreateControl.css`
+- `frontend/src/features/folders/ui/FolderCreateControl.css.test.ts`
+- `frontend/src/features/folders/ui/FolderCreateControl.tsx`
+- `frontend/src/features/folders/ui/FolderedTableBodies.css`
+- `frontend/src/features/folders/ui/FolderedTableBodies.tsx`
+- `frontend/src/features/folders/ui/useResourceFolders.ts`
+- `frontend/src/features/pipelines/ui/PipelineListTable.css`
+- `frontend/src/features/pipelines/ui/PipelineListTable.css.test.ts`
+- `frontend/src/features/pipelines/ui/PipelineListTable.folders.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelineListTable.tsx`
+- `frontend/src/features/pipelines/ui/PipelinesPage.css`
+- `frontend/src/features/pipelines/ui/PipelinesPage.delete.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelinesPage.folders.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelinesPage.test.tsx`
+- `frontend/src/features/pipelines/ui/PipelinesPage.tsx`
+- `frontend/src/features/sources/ui/SourceListTable.css`
+- `frontend/src/features/sources/ui/SourceListTable.folders.test.tsx`
+- `frontend/src/features/sources/ui/SourceListTable.tsx`
+- `frontend/src/features/sources/ui/SourcesPage.css`
+- `frontend/src/features/sources/ui/SourcesPage.delete.test.tsx`
+- `frontend/src/features/sources/ui/SourcesPage.test.tsx`
+- `frontend/src/features/sources/ui/SourcesPage.tsx`
+- `frontend/src/shared/README.md`
+- `frontend/src/shared/folders/FolderCreateForm.tsx`
+- `frontend/src/shared/folders/FolderGroup.tsx`
+- `frontend/src/shared/folders/FolderHeader.tsx`
+- `frontend/src/shared/folders/MovePicker.tsx`
+- `frontend/src/shared/folders/useFolderDrag.test.tsx`
+- `frontend/src/shared/folders/useFolderDrag.ts`
+- `frontend/src/shared/folders/useFolderReveal.ts`
+- `frontend/src/shared/session/signOutReset.slices.test.ts`
+- `frontend/src/store/store.ts`
+- `frontend/src/test/renderWithStore.tsx`
+- `schemas/folders/create-resource-folder-request.schema.json`
+- `schemas/folders/move-resource-folder-request.schema.json`
+- `schemas/folders/resource-folder-assignment.schema.json`
+- `schemas/folders/resource-folder-list-response.schema.json`
+- `schemas/folders/resource-folder.schema.json`
+- `schemas/folders/update-resource-folder-request.schema.json`
+- `scripts/check-schema-drift/case-classes.mjs`
+- `shared-test-fixtures/resource-folders/create-request.json`
+- `shared-test-fixtures/resource-folders/create-response.json`
+- `shared-test-fixtures/resource-folders/list-response.json`
+- `shared-test-fixtures/resource-folders/move-request.json`
+- `shared-test-fixtures/resource-folders/unfile-request.json`
+- `shared-test-fixtures/resource-folders/update-request.json`
+- `shared-test-fixtures/resource-folders/update-response.json`

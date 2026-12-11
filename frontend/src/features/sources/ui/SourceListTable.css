@@ -113,8 +113,10 @@
     inset -12px 0 12px -12px color-mix(in srgb, var(--app-text) 35%, transparent);
 }
 
-/* ── Row Delete (HEL-1574) ── an error-toned text button; the confirm is the page's. */
-.source-list-table__delete-btn {
+/* ── Row Delete (HEL-1574) ── an error-toned text button; the confirm is the page's. Move to (HEL-2035) is the same
+   button without the danger hover, a --space-2 apart from its neighbour. */
+.source-list-table__delete-btn,
+.source-list-table__move-btn {
   padding: var(--space-1) var(--space-2);
   border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-md);
@@ -139,19 +141,31 @@
   }
 }
 
-.source-list-table__delete-btn:focus-visible {
+.source-list-table__delete-btn:focus-visible,
+.source-list-table__move-btn:focus-visible {
   outline: var(--app-focus-ring);
   outline-offset: 2px;
+}
+
+.source-list-table__move-btn + .source-list-table__delete-btn {
+  margin-left: var(--space-2);
+}
+
+/* The two buttons stay on one line (the table scrolls sideways on a phone) instead of wrapping under each other. */
+.source-list-table__td--actions {
+  white-space: nowrap;
 }
 
 /* DESIGN.md §3 touch floor: a full-width 44px hit strip over the compact painted button, gated on the input device
    (see `shared/ui/tapTarget.css`). It spans the button's own width only, so it never reaches a neighbouring control. */
 @media (max-width: 768px), (pointer: coarse) {
-  .source-list-table__delete-btn {
+  .source-list-table__delete-btn,
+  .source-list-table__move-btn {
     position: relative;
   }
 
-  .source-list-table__delete-btn::after {
+  .source-list-table__delete-btn::after,
+  .source-list-table__move-btn::after {
     content: "";
     position: absolute;
     z-index: 1;

@@ -1,7 +1,7 @@
 import type { PickerId } from "../../shared/chrome/sections";
 import { DashboardList } from "../../features/dashboards/ui/DashboardList";
 import { AssistantContextList } from "./AssistantContextList";
-import { ScheduledContextList } from "./ScheduledContextList";
+import { ResourceContextList } from "./ResourceContextList";
 
 /** What each section's context list is called and shows (HEL-1574, owner rulings 2026-10-13). Connectors, Settings
  *  and the review routes (`other`) have no list: the rail alone is their chrome. */
@@ -30,9 +30,9 @@ export function ContextListBody({ pickerId }: { pickerId: PickerId }) {
     case "dashboards":
       return <DashboardList />;
     case "sources":
-      return <ScheduledContextList kind="sources" />;
+      return <ResourceContextList kind="sources" />;
     case "pipelines":
-      return <ScheduledContextList kind="pipelines" />;
+      return <ResourceContextList kind="pipelines" />;
     case "chat":
       return <AssistantContextList />;
     case "other":

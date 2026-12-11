@@ -91,44 +91,6 @@ export function DashboardListFilter({
   );
 }
 
-export function DashboardFolderCreateForm({
-  handleCreateFolder,
-  folderName,
-  setFolderName,
-  folderCreateError,
-}: {
-  handleCreateFolder: (event: FormEvent<HTMLFormElement>) => Promise<void>;
-  folderName: string;
-  setFolderName: Dispatch<SetStateAction<string>>;
-  folderCreateError: string | null;
-}) {
-  return (
-    <form className="dashboard-list__create" onSubmit={handleCreateFolder}>
-      <label className="dashboard-list__create-label" htmlFor="dashboard-folder-name">
-        Folder name
-      </label>
-      <TextField
-        id="dashboard-folder-name"
-        className="dashboard-list__create-input"
-        type="text"
-        value={folderName}
-        onChange={(event) => setFolderName(event.target.value)}
-        placeholder="Daily"
-        aria-label="Folder name"
-        autoFocus
-      />
-      <button
-        type="submit"
-        className="dashboard-list__create-submit"
-        disabled={folderName.trim().length === 0}
-      >
-        Create folder
-      </button>
-      <InlineError error={folderCreateError} variant="banner" />
-    </form>
-  );
-}
-
 export function DashboardCreateForm({
   handleCreateDashboard,
   name,

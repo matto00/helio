@@ -11,6 +11,8 @@ import { labelForKind } from "../utils/labelForKind";
 import type { DataSource, SourceReferenceSummary } from "../types/dataSource";
 import { summarizeSourceUsage } from "../utils/sourceReferences";
 import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBadge";
+import { FolderedTableBodies, type FolderedRowContext } from "../../folders/ui/FolderedTableBodies";
+import type { ResourceFoldersController } from "../../folders/ui/useResourceFolders";
 import { SqlTlsInsecureBadge } from "./SqlTlsInsecureBadge";
 import "./SourceListTable.css";
 
@@ -27,6 +29,8 @@ interface Props {
   /** A full-width row inserted directly below the row with this id (the delete confirm, the 409 notice or a
    *  refusal). The row's own Delete stays where it is, so a double-click can never land on the confirm. */
   rowExtra?: { id: string; content: ReactNode };
+  /** HEL-2035: the caller's source folders. Absent (or with no folder yet) the table is the plain single list. */
+  folderState?: ResourceFoldersController;
 }
 
 /**
@@ -77,7 +81,10 @@ export function SourceListTable({
   referencesLoaded,
   onRequestDelete,
   rowExtra,
+  folderState,
 }: Props) {
+  const showActions = onRequestDelete != null || (folderState?.folders.length ?? 0) > 0;
+  const columnCount = showActions ? 6 : 5;
   const navigate = useNavigate();
   const now = useNow(60_000);
 
@@ -135,7 +142,7 @@ export function SourceListTable({
       sortState={sortState}
       onSort={toggleSort}
       trailingHeaderCells={
-        onRequestDelete != null && (
+        showActions && (
           <th className="eyebrow">
             <span className="sr-only">Actions</span>
           </th>
@@ -147,13 +154,21 @@ export function SourceListTable({
         right: "source-list-table__scroll--right",
       }}
     >
-      <tbody>
-        {sortedSources.map((source) => {
+      <FolderedTableBodies
+        folderState={folderState}
+        rows={sortedSources}
+        colSpan={columnCount}
+        itemNoun="sources"
+        renderRow={(source, folderRow: FolderedRowContext) => {
           const location = locationFor(source);
           const usage = summarizeSourceUsage(references[source.id], referencesLoaded);
           return (
             <Fragment key={source.id}>
-              <tr className="source-list-table__row" onClick={handleRowClick(source.id)}>
+              <tr
+                className="source-list-table__row"
+                onClick={handleRowClick(source.id)}
+                {...folderRow.dragProps}
+              >
                 <td>
                   <Link className="source-list-table__name" to={`/sources/${source.id}`}>
                     {source.name}
@@ -190,36 +205,45 @@ export function SourceListTable({
                 <td className="source-list-table__muted">
                   {formatRelativeTime(source.updatedAt, now)}
                 </td>
-                {onRequestDelete != null && (
+                {showActions && (
                   <td className="source-list-table__td--actions">
-                    <button
-                      type="button"
-                      className="source-list-table__delete-btn"
-                      onClick={(event) => {
-                        noteDeleteActivation(event.detail, event.currentTarget);
-                        onRequestDelete(source);
-                      }}
-                      aria-label={`Delete ${source.name}`}
-                    >
-                      Delete
-                    </button>
+                    {folderRow.canMove && (
+                      <button
+                        type="button"
+                        className="source-list-table__move-btn"
+                        onClick={folderRow.startMove}
+                        aria-label={`Move ${source.name}`}
+                      >
+                        Move to
+                      </button>
+                    )}
+                    {onRequestDelete != null && (
+                      <button
+                        type="button"
+                        className="source-list-table__delete-btn"
+                        onClick={(event) => {
+                          noteDeleteActivation(event.detail, event.currentTarget);
+                          onRequestDelete(source);
+                        }}
+                        aria-label={`Delete ${source.name}`}
+                      >
+                        Delete
+                      </button>
+                    )}
                   </td>
                 )}
               </tr>
               {rowExtra?.id === source.id && (
                 <tr className="source-list-table__extra-row">
-                  <td
-                    className="source-list-table__extra-cell"
-                    colSpan={onRequestDelete != null ? 6 : 5}
-                  >
+                  <td className="source-list-table__extra-cell" colSpan={columnCount}>
                     {rowExtra.content}
                   </td>
                 </tr>
               )}
             </Fragment>
           );
-        })}
-      </tbody>
+        }}
+      />
     </SortableTable>
   );
 }

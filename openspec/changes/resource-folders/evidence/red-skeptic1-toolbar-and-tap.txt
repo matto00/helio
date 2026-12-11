@@ -1,0 +1,26 @@
+Skeptic round 1 (final gate). Red runs BEFORE the fix, full spec files.
+
+1) jest static CSS guards (frontend/, lane DB exported):
+   nice -n 19 npx jest --maxWorkers=3 --testPathPatterns="FolderCreateControl.css|PipelineListTable.css"   -> exit 1
+   Tests: 4 failed, 1 passed, 5 total
+   FAIL FolderCreateControl.css > never inflates the painted button with min-height: 44px
+        Expected pattern: not /min-height:\s*44px/   (the touch block has `min-height: 44px`)
+   FAIL FolderCreateControl.css > reaches the 44 px touch floor through the gated ::after expander
+        Expected /position:\s*relative\s*;/, received "min-height: 44px;"
+   FAIL FolderCreateControl.css > has a medium variant at the page buttons' height and type size (Connectors)
+        Selector containing ".folder-create-control__btn--md" not found
+   FAIL PipelineListTable.css > gives the Move to / Share button a 44 px tap expander
+        Selector containing ".pipeline-list-table__share-btn" not found (in the touch media block)
+   (PASS: keeps the Delete button's tap expander)
+
+2) e2e in the running app, port 7467, lane DB, 2 workers (e2e/hel2035-resource-folders-layout.spec.ts):
+   DEV_PORT=7467 BACKEND_PORT=10374 nice -n 19 npx playwright test e2e/hel2035-resource-folders-layout.spec.ts -g "New folder matches"
+   M|390|/pipelines|primary=28/12px|new-folder=44/12px        FAIL (height diff 16, tolerance 1)
+   M|1280|/pipelines|primary=28/12px|new-folder=28/12px
+   M|1280|/sources|primary=28/12px|new-folder=28/12px
+   M|1280|/connectors|primary=32/14px|new-folder=28/12px     FAIL (height diff 4, font 12px vs 14px)
+   2 failed
+   -g "tap expander":
+   M|390|move-to-expander|{"position":"static","height":"auto","content":"none"}    FAIL (expected relative / 44px)
+   (An earlier red attempt of the toolbar test failed on setup only: a page with no rows renders no toolbar; the test now seeds a
+   source, a pipeline and a connector first.)

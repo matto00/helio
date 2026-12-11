@@ -22,6 +22,8 @@ import {
 } from "../../../shared/chrome/rowDeleteFocus";
 import type { DataSource } from "../types/dataSource";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { FolderCreateControl } from "../../folders/ui/FolderCreateControl";
+import { useResourceFolders } from "../../folders/ui/useResourceFolders";
 import { AddSourceModal } from "./AddSourceModal";
 import { SourceListTable } from "./SourceListTable";
 import { EmptyState } from "../../../shared/ui/EmptyState";
@@ -33,6 +35,7 @@ import { ERROR_KIND_ICON, InlineError } from "../../../shared/chrome/InlineError
 
 export function SourcesPage() {
   const dispatch = useAppDispatch();
+  const folderState = useResourceFolders("source");
   const {
     items: sources,
     status: sourcesStatus,
@@ -211,6 +214,7 @@ export function SourcesPage() {
             (sources.length > 0 ? (
               <>
                 <SourceListTable
+                  folderState={folderState}
                   rowExtra={rowExtra}
                   onRequestDelete={(source) => {
                     setDeleteConflict(null);
@@ -231,6 +235,7 @@ export function SourcesPage() {
                   >
                     Add source
                   </button>
+                  <FolderCreateControl folderState={folderState} idPrefix="sources-page" />
                 </div>
               </>
             ) : (

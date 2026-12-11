@@ -1,0 +1,3 @@
+Red run before implementation: PipelineListTable.folders.test.tsx
+src/features/pipelines/ui/PipelineListTable.folders.test.tsx:51:9 - error TS2322: Type '{ pipelines; currentUserId; onShare; onRequestDelete; folderState }' is not assignable to type 'IntrinsicAttributes & Props'.
+Tests: 0 total (suite failed to compile; folderState prop does not exist yet)

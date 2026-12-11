@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/folders/resource-folder-list-response.schema.json",
+  "title": "ResourceFolderListResponse",
+  "description": "GET /api/{source,pipeline,connector}-folders (HEL-2035): the caller's folders of that kind (creation order) and their filings, only for items the caller can currently see.",
+  "type": "object",
+  "properties": {
+    "folders": {
+      "type": "array",
+      "items": {
+        "$ref": "resource-folder.schema.json"
+      }
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "$ref": "resource-folder-assignment.schema.json"
+      }
+    }
+  },
+  "required": ["folders", "assignments"],
+  "additionalProperties": false
+}

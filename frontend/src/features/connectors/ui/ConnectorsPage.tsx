@@ -6,26 +6,26 @@
 // credential/dependents/actions — doesn't fit a sortable/filterable grid any
 // better than a plain table would).
 
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link2 } from "lucide-react";
 
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { useIsNarrowerThan } from "../../../hooks/useIsNarrowerThan";
 import { useToast } from "../../toasts/hooks/useToast";
-import { ConfirmInline, EmptyState, StatusChip } from "../../../shared/ui/index";
-import { InlineError } from "../../../shared/chrome/InlineError";
-import { ActionsMenu, type ActionsMenuItem } from "../../../shared/chrome/ActionsMenu";
+import { EmptyState } from "../../../shared/ui/index";
 import { useSortedRows, type SortColumn } from "../../../shared/ui/useSortedRows";
 import { SortableTable, type SortableTableColumn } from "../../../shared/ui/SortableTable";
 import { PageContentSkeleton } from "../../../shared/ui/PageContentSkeleton";
 import { PageShell } from "../../../shared/ui/PageShell";
 import { DataSectionTabs } from "../../../shared/chrome/DataSectionTabs";
 import { PageStatus } from "../../../shared/ui/PageStatus";
-import { formatRelativeTime } from "../../../utils/formatRelativeTime";
-import { TestConnectionAffordance } from "../../sources/ui/TestConnectionAffordance";
+import { FolderCreateControl } from "../../folders/ui/FolderCreateControl";
+import { FolderedTableBodies } from "../../folders/ui/FolderedTableBodies";
+import { useResourceFolders } from "../../folders/ui/useResourceFolders";
 import { testConnection } from "../../sources/services/dataSourceService";
 import { clearDeleteConflict, deleteConnector, fetchConnectors } from "../state/connectorsSlice";
 import type { Connector } from "../types/connector";
+import { ConnectorRow, authTypeLabel } from "./ConnectorRow";
 import { CreateConnectorModal } from "./CreateConnectorModal";
 import { EditConnectorModal } from "./EditConnectorModal";
 import "./ConnectorsPage.css";
@@ -40,29 +40,6 @@ import "./ConnectorsPage.css";
 // 1100px is comfortably above that, so the standalone button never actually
 // competes for space up there.
 const TEST_CONNECTION_MENU_BREAKPOINT_PX = 1100;
-
-// HEL-955 design.md D10 / skeptic-final-1.md CR3: the owner-visible completion signal --
-// design.md's own Risks section states the up-to-24-hour residual-risk acceptance holds "only
-// because of D10's owner-visible completion signal", so it must actually be rendered, not merely
-// stored/typed. Distinguishes an out-of-band anonymous completion from a named principal (the
-// completing session's own user id) -- the whole point of the signal.
-function completionLabel(connector: Connector): string | null {
-  if (!connector.completedAt) return null;
-  const when = new Date(connector.completedAt).toLocaleString();
-  const by = connector.completedBy === "anonymous" ? "anonymously" : `by ${connector.completedBy}`;
-  return `Completed ${by} · ${when}`;
-}
-
-function authTypeLabel(connector: Connector): string {
-  switch (connector.config.authType) {
-    case "bearer":
-      return "Bearer token";
-    case "api_key":
-      return "API key";
-    default:
-      return "No auth";
-  }
-}
 
 type SortKey = "name" | "kind" | "baseUrl" | "credential" | "dependents" | "updatedAt";
 
@@ -93,6 +70,7 @@ export function ConnectorsPage() {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
   const { items, status, error, deleteConflict } = useAppSelector((state) => state.connectors);
+  const folderState = useResourceFolders("connector");
 
   // HEL-1022: defaults to most-recently-updated first, matching the
   // backend's own default ordering (`ConnectorRepository.findAll`) for
@@ -216,140 +194,30 @@ export function ConnectorsPage() {
               // Delete). See `SortableTable.scrollAriaLabel`'s own doc.
               scrollAriaLabel="Connectors table"
             >
-              <tbody>
-                {sortedItems.map((connector) => {
-                  const isConfirmingDelete = confirmDeleteId === connector.id;
-                  const conflict = deleteConflict[connector.id];
-                  const isImplicit = connector.config.implicit === true;
-                  const completion = completionLabel(connector);
-                  return (
-                    <Fragment key={connector.id}>
-                      <tr className="connectors-page__row">
-                        <td className="connectors-page__td">
-                          <div className="connectors-page__name-cell">
-                            {connector.name}
-                            {connector.pending && (
-                              <StatusChip intent="warning" dashed>
-                                Pending completion
-                              </StatusChip>
-                            )}
-                            {isImplicit && (
-                              <StatusChip intent="neutral" dashed>
-                                Auto-created
-                              </StatusChip>
-                            )}
-                          </div>
-                          {completion && (
-                            <div
-                              className="connectors-page__completion-signal"
-                              data-testid={`completion-signal-${connector.id}`}
-                            >
-                              {completion}
-                            </div>
-                          )}
-                        </td>
-                        <td className="connectors-page__td">{connector.kind}</td>
-                        <td className="connectors-page__td connectors-page__td--mono">
-                          {connector.baseUrl}
-                        </td>
-                        <td className="connectors-page__td">{authTypeLabel(connector)}</td>
-                        <td className="connectors-page__td">
-                          {connector.dependentCount} source
-                          {connector.dependentCount === 1 ? "" : "s"}
-                        </td>
-                        <td className="connectors-page__td">
-                          {formatRelativeTime(connector.updatedAt)}
-                        </td>
-                        <td className="connectors-page__td connectors-page__td--actions">
-                          {isConfirmingDelete ? (
-                            // HEL-1022: the menu that triggered this has already closed (see
-                            // `ActionsMenu.handleItemClick`, which calls `close()` before
-                            // `item.onClick()`) -- the inline confirm has nowhere else to live
-                            // once it does, so it swaps into this same cell exactly as it did
-                            // before Edit/Delete moved into a menu. Chosen over a modal confirm
-                            // because it's the LEAST behavior change: the row stays the visible
-                            // anchor for "what am I confirming", matching `DashboardList`'s own
-                            // ActionsMenu-triggered-inline-confirm precedent.
-                            <ConfirmInline
-                              confirmAriaLabel={`Confirm delete ${connector.name}`}
-                              onConfirm={() => void handleDelete(connector)}
-                              onCancel={() => setConfirmDeleteId(null)}
-                            />
-                          ) : (
-                            <div className="connectors-page__row-actions">
-                              {/* HEL-1022: standalone below `TEST_CONNECTION_MENU_BREAKPOINT_PX`
-                                  ONLY at/above it -- exactly one of this button / the menu item
-                                  below is ever mounted for the current width. */}
-                              {!isNarrow && (
-                                <TestConnectionAffordance
-                                  type="rest_api"
-                                  buildConfig={() => ({ connectorId: connector.id })}
-                                  buttonClassName="connectors-page__btn connectors-page__btn--secondary"
-                                />
-                              )}
-                              <ActionsMenu
-                                label={`${connector.name} actions`}
-                                items={[
-                                  ...(isNarrow
-                                    ? ([
-                                        {
-                                          label: "Test connection",
-                                          onClick: () =>
-                                            void handleTestConnectionFromMenu(connector),
-                                        },
-                                      ] satisfies ActionsMenuItem[])
-                                    : []),
-                                  {
-                                    label: "Edit",
-                                    onClick: () => setEditingConnector(connector),
-                                  },
-                                  {
-                                    label: "Delete",
-                                    danger: true,
-                                    // HEL-824 skeptic-final-1.md change request 4:
-                                    // `ConnectorEntityService.delete` returns 409
-                                    // unconditionally whenever `dependentCount > 0` -- there
-                                    // is no force-delete path. Offering a confirm that can
-                                    // never succeed is a false affordance, so Delete is
-                                    // disabled up front instead of promising an "anyway"
-                                    // override that doesn't exist. `ActionsMenuItem` has no
-                                    // `title` slot for the explanatory tooltip the old plain
-                                    // `<button disabled title=...>` carried -- the disabled
-                                    // state itself still communicates "unavailable"; the
-                                    // longer explanation is a acceptable loss for the
-                                    // popover's compactness, not a silent regression.
-                                    disabled: connector.dependentCount > 0,
-                                    onClick: () => {
-                                      dispatch(clearDeleteConflict(connector.id));
-                                      setConfirmDeleteId(connector.id);
-                                    },
-                                  },
-                                ]}
-                              />
-                            </div>
-                          )}
-                        </td>
-                      </tr>
-                      {conflict && (
-                        <tr className="connectors-page__row connectors-page__conflict-row">
-                          {/* HEL-824 skeptic-final-1.md change request 2: a full-width row
-                            beneath the connector's own row, outside the nowrap `--actions`
-                            cell -- a `white-space: nowrap` ancestor forced this message onto
-                            one unbreakable line that ran off-screen at every breakpoint
-                            tested, at up to 734px overflow. This cell explicitly allows
-                            wrapping (`--td--conflict`) and can never drive table width. */}
-                          <td
-                            className="connectors-page__td connectors-page__td--conflict"
-                            colSpan={7}
-                          >
-                            <InlineError error={conflict} variant="banner" />
-                          </td>
-                        </tr>
-                      )}
-                    </Fragment>
-                  );
-                })}
-              </tbody>
+              <FolderedTableBodies
+                folderState={folderState}
+                rows={sortedItems}
+                colSpan={7}
+                itemNoun="connectors"
+                renderRow={(connector, folderRow) => (
+                  <ConnectorRow
+                    key={connector.id}
+                    connector={connector}
+                    isNarrow={isNarrow}
+                    isConfirmingDelete={confirmDeleteId === connector.id}
+                    conflict={deleteConflict[connector.id]}
+                    folderRow={folderRow}
+                    onEdit={() => setEditingConnector(connector)}
+                    onTestFromMenu={() => void handleTestConnectionFromMenu(connector)}
+                    onAskDelete={() => {
+                      dispatch(clearDeleteConflict(connector.id));
+                      setConfirmDeleteId(connector.id);
+                    }}
+                    onConfirmDelete={() => void handleDelete(connector)}
+                    onCancelDelete={() => setConfirmDeleteId(null)}
+                  />
+                )}
+              />
             </SortableTable>
 
             {/* Below the list, matching Pipelines/Sources/Metrics. */}
@@ -361,6 +229,7 @@ export function ConnectorsPage() {
               >
                 Add connector
               </button>
+              <FolderCreateControl folderState={folderState} idPrefix="connectors-page" size="md" />
             </div>
           </>
         ))}

@@ -8,6 +8,8 @@ import {
   setCreatePipelineModalOpen,
 } from "../state/pipelinesSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { FolderCreateControl } from "../../folders/ui/FolderCreateControl";
+import { useResourceFolders } from "../../folders/ui/useResourceFolders";
 import { CreatePipelineModal } from "./CreatePipelineModal";
 import { PipelineEmptyState } from "./PipelineEmptyState";
 import { PipelineListTable } from "./PipelineListTable";
@@ -32,6 +34,7 @@ export function PipelinesPage() {
   );
   const currentUser = useAppSelector((state) => state.auth.currentUser);
   const createPipelineAction = useCreatePipelineAction();
+  const folderState = useResourceFolders("pipeline");
 
   // Computed outside the `status === "failed"`-narrowed JSX branch below.
   const isRetryingPipelines = status === "loading";
@@ -151,6 +154,7 @@ export function PipelinesPage() {
                   setDeletingPipeline(p);
                 }}
                 rowExtra={rowExtra}
+                folderState={folderState}
                 pipelines={items}
                 currentUserId={currentUser?.id}
                 onShare={(p) => setSharingPipeline(p)}
@@ -167,6 +171,7 @@ export function PipelinesPage() {
                 >
                   New pipeline
                 </button>
+                <FolderCreateControl folderState={folderState} idPrefix="pipelines-page" />
               </div>
             </>
           )

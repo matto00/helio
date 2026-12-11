@@ -6,12 +6,16 @@ import { configureStore } from "@reduxjs/toolkit";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Provider } from "react-redux";
 
+import { resourceFoldersReducer } from "../../folders/state/resourceFoldersSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
 import * as connectorEntityService from "../services/connectorEntityService";
 import { connectorsReducer } from "../state/connectorsSlice";
 import type { Connector } from "../types/connector";
 import { ConnectorsPage } from "./ConnectorsPage";
 
+jest.mock("../../folders/services/resourceFolderService", () =>
+  require("../../../app/test/AppMockFactories").resourceFolderServiceMock(),
+);
 jest.mock("../services/connectorEntityService", () => ({
   fetchConnectors: jest.fn(),
   createConnector: jest.fn(),
@@ -55,7 +59,11 @@ const implicitConnector: Connector = {
 
 function buildStore(items: Connector[] = []) {
   return configureStore({
-    reducer: { connectors: connectorsReducer, toasts: toastsReducer },
+    reducer: {
+      connectors: connectorsReducer,
+      toasts: toastsReducer,
+      resourceFolders: resourceFoldersReducer,
+    },
     preloadedState: {
       connectors: { items, status: "idle" as const, error: null, deleteConflict: {} },
     },

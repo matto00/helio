@@ -1,0 +1,22 @@
+Cycle 2, change request 3: a failed folder collapse shows no message. Red run BEFORE the fix, full spec files.
+
+Command (frontend/, lane DB exported):
+  nice -n 19 npx jest --maxWorkers=3 --testPathPatterns="PipelineListTable.folders|ResourceContextList.test" -t "collapse fails"
+
+Result: exit 1
+  FAIL src/app/shell/ResourceContextList.test.tsx
+    ResourceContextList (HEL-2035) > puts a folder back and says so beside it when saving its collapse fails
+    Unable to find an element with the text: Failed to save folder state.
+    (the folder section is back to aria-expanded="true" with the Alpha row, so the rollback works; no message in the DOM)
+      > 203 | expect(await within(after).findByText("Failed to save folder state.")).toBeInTheDocument();
+  FAIL src/features/pipelines/ui/PipelineListTable.folders.test.tsx
+    PipelineListTable folders (HEL-2035) > puts a folder back and says so beside it when saving its collapse fails
+    Unable to find an element with the text: Failed to save folder state.
+      > 129 | expect(await within(after).findByText("Failed to save folder state.")).toBeInTheDocument();
+  Test Suites: 2 failed, 2 total
+  Tests:       2 failed, 18 skipped, 20 total
+
+Without -t (full files): Tests: 2 failed, 18 passed, 20 total.
+
+Cause (probe-confirmed by the DOM above): useResourceFolders.setCollapsed stores actionError with itemId = the folder id, and the
+only renderers match actionError.itemId against ITEM ids (FolderedTableBodies.tsx item rows, ResourceContextList.tsx rows).

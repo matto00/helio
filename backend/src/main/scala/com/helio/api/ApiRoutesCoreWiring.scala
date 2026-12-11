@@ -12,6 +12,8 @@ import com.helio.services.home.HomeSummaryService
 import com.helio.services.sharing.ShareTokenValidatorImpl
 import com.helio.infrastructure.persistence.sharing.ShareTokenRepository
 import com.helio.services.dashboards.{DashboardChangesService, DashboardFolderService, DashboardService}
+import com.helio.services.folders.ResourceFolderService
+import com.helio.infrastructure.persistence.folders.ResourceFolderRepository
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewGate}
 import com.helio.services.pipelines.{AutoRunTriggerService, PipelineRunGuardConfig}
 import com.helio.services.ratelimit.{InMemoryRateLimiter, RateLimitConfig}
@@ -234,6 +236,7 @@ private[api] final class ApiRoutesCoreWiring(
   private[api] val productEventService = new ProductEventService(new ProductEventRepository(dbContext), SystemClock)
   private[api] val authService       = new AuthService(userRepo, userTierConfig, mfaServiceOpt, auditService, oauthStateStore, Some(productEventService), Option(userPreferenceRepo), Some(loginThrottle))
   private[api] val dashboardFolderService = new DashboardFolderService(new DashboardFolderRepository(dbContext), accessChecker)
+  private[api] val resourceFolderService = new ResourceFolderService(new ResourceFolderRepository(dbContext), accessChecker)
   private[api] val dashboardChangesService = new DashboardChangesService(new DashboardChangesRepository(dbContext))
   // HEL-1578: Home reuses the change-signal service for `dashboardIds` (never a second query).
   private[api] val homeSummaryService = new HomeSummaryService(new HomeSummaryRepository(dbContext), dashboardChangesService, SystemClock)

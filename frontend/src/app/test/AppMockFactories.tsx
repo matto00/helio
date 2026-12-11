@@ -55,6 +55,16 @@ export function dashboardFolderServiceMock() {
   };
 }
 
+export function resourceFolderServiceMock() {
+  return {
+    fetchResourceFolders: jest.fn().mockResolvedValue({ folders: [], assignments: [] }),
+    createResourceFolder: jest.fn(),
+    updateResourceFolder: jest.fn(),
+    deleteResourceFolder: jest.fn(),
+    moveResourceToFolder: jest.fn(),
+  };
+}
+
 export function pipelineScheduleListServiceMock() {
   return {
     fetchPipelineScheduleList: jest.fn().mockResolvedValue({ items: [], sources: [] }),

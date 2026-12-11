@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/folders/resource-folder-assignment.schema.json",
+  "title": "ResourceFolderAssignmentResponse",
+  "description": "The caller's filing of one data source, pipeline or connector (by id) into one of their folders of that kind (HEL-2035).",
+  "type": "object",
+  "properties": {
+    "itemId": {
+      "type": "string"
+    },
+    "folderId": {
+      "type": "string"
+    }
+  },
+  "required": ["itemId", "folderId"],
+  "additionalProperties": false
+}

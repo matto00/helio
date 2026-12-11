@@ -9,6 +9,7 @@ import com.helio.api.protocols.ask._
 import com.helio.api.protocols.audit._
 import com.helio.api.protocols.auth._
 import com.helio.api.protocols.dashboards._
+import com.helio.api.protocols.folders._
 import com.helio.api.protocols.firstrun._
 import com.helio.api.protocols.home._
 import com.helio.api.protocols.hooks._
@@ -100,6 +101,7 @@ trait JsonProtocols
     with FormSubmitProtocol
     with DashboardProtocol
     with DashboardFolderProtocol
+    with ResourceFolderProtocol
     with DashboardChangesProtocol
     with DashboardPanelStatusProtocol
     with DashboardProposalProtocol

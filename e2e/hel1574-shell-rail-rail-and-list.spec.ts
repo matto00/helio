@@ -213,7 +213,7 @@ test.describe("HEL-1574 shell rail and context list", () => {
     await expect(page.getByRole("button", { name: "Daily 1" })).toBeVisible();
   });
 
-  test("the Pipelines list is a compact Recent and Scheduled list, not a copy of the table", async ({
+  test("the Pipelines list is a foldered list of names, not a copy of the table", async ({
     page,
     request,
   }) => {
@@ -221,8 +221,10 @@ test.describe("HEL-1574 shell rail and context list", () => {
     await registerAndLogin(page, request, { ...AUTH, label: "pipelines", waitForShell: true });
     await page.goto("/pipelines");
     const list = page.getByRole("complementary", { name: "Data Pipelines list" });
-    await expect(list.getByRole("region", { name: "Recent" })).toBeVisible();
-    await expect(list.getByRole("region", { name: "Scheduled" })).toBeVisible();
+    // HEL-2035: the Recent and Scheduled groups gave way to the user's own folders; a new user has none.
+    await expect(list.getByRole("button", { name: "New folder" })).toBeVisible();
+    await expect(list.getByRole("region", { name: "Recent" })).toHaveCount(0);
+    await expect(list.getByRole("region", { name: "Scheduled" })).toHaveCount(0);
     // "View all" is for detail pages only: on the list page itself it would point at the page you are on.
     await expect(list.getByRole("link", { name: "View all pipelines" })).toHaveCount(0);
   });

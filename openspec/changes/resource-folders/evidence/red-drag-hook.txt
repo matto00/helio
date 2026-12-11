@@ -1,0 +1,4 @@
+RED (before src/shared/folders/useFolderDrag.ts existed):
+FAIL src/shared/folders/useFolderDrag.test.tsx
+  Test suite failed to run: src/shared/folders/useFolderDrag.test.tsx:3:31 - error TS2307: Cannot find module './useFolderDrag'
+Test Suites: 1 failed, 1 total

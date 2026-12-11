@@ -1,0 +1,3 @@
+Red run before implementation: app/shell/ResourceContextList.test.tsx
+src/app/shell/ResourceContextList.test.tsx:7:37 - error TS2307: Cannot find module './ResourceContextList' or its corresponding type declarations.
+Tests: 0 total (suite failed to compile; the component does not exist yet)

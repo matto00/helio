@@ -180,6 +180,12 @@
   cursor: default;
 }
 
+/* HEL-2035: a group a dragged row is over accepts the drop. */
+.dashboard-list__folder--drop {
+  border-radius: var(--app-radius-sm);
+  background: var(--app-accent-dim);
+}
+
 .dashboard-list__move-option:focus-visible {
   outline: var(--app-focus-ring);
   outline-offset: 2px;
