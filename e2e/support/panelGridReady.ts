@@ -11,6 +11,13 @@ import { expect, type Page } from "@playwright/test";
 export const LIVE_GRID_ITEMS = ".crossfade__layer:not(.crossfade__skeleton) .react-grid-item";
 
 /**
+ * HEL-2064 - the real grid itself (not its items): a bare `.react-grid-layout` `.first()` matches the outgoing skeleton
+ * grid while `.crossfade__skeleton` is still mounted (it precedes the live layer in the DOM and stays until its fade's
+ * transitionend), so a box read there measures the stub grid or is null.
+ */
+export const LIVE_GRID = ".crossfade__layer:not(.crossfade__skeleton) .react-grid-layout";
+
+/**
  * Waits until the real panel grid shows `count` items and the loading skeleton has unmounted.
  *
  * Order matters: (1) the live-layer items reach `count` - a positive anchor only the real grid can satisfy;

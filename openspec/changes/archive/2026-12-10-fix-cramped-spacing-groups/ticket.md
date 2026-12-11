@@ -49,6 +49,13 @@ and button groups. Apply DESIGN.md's spacing scale:
 - [ ] Checked in the running app in both themes, at desktop and phone widths, against DESIGN.md.
 - [ ] `e2e/hel2010-source-warning-spacing.spec.ts`: only its SQL-tab 0 px assertions change, to the new gap.
 
+## Folded-in scope: HEL-2064 (owner ruling 2026-12-11, fix-spec-here on the CI blocker)
+
+- [x] `e2e/hel2028-panel-groups.spec.ts` measures the live grid (the one containing `article.story-card`), never the
+      outgoing crossfade skeleton grid, at :34 and every other `.react-grid-layout` `.first()` in the hel2028 specs.
+- [x] The spec passes on 10 repeated runs with 2 workers.
+- [x] Test-only: no product code changes for this scope.
+
 ## Listed on the PR, not fixed (owner triage 2026-12-10: standalone)
 
 - HEL-2054 (ConfirmInline row wraps labels at 390 px)

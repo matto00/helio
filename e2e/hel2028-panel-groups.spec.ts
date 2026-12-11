@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { CSRF, AUTH, card, makeDashboard, makePanel, noScrollbar } from "./support/hel2028Groups";
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { waitForPanelGrid } from "./support/panelGridReady";
+import { LIVE_GRID, waitForPanelGrid } from "./support/panelGridReady";
 
 // HEL-2028 slice 1 -- stored `group` panels and default-on automatic grouping, in a real browser:
 //  1. the news-overview pair (adjacent image + text with one title) is ONE card: one title, one footer, image above
@@ -31,7 +31,7 @@ test("news overview pair is one card with no group scrollbar at lg, md and sm", 
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(`/dashboards/${dashboardId}`);
       await expect(card(page)).toHaveCount(1, { timeout: 20_000 });
-      const gridWidth = (await page.locator(".react-grid-layout").first().boundingBox())!.width;
+      const gridWidth = (await page.locator(LIVE_GRID).first().boundingBox())!.width;
       const expectBp =
         name === "lg"
           ? gridWidth >= 1440
@@ -90,7 +90,7 @@ test("a stored group renders as one card; edit mode does not clip; a member's se
     // The stored `auto` arrangement: a group two thirds of the width or wider puts the text beside the image.
     await page.screenshot({ path: evidencePath("HEL-2028", "stored-group-view.png") });
     // The stored `auto` arrangement: under two thirds of the width the text sits under the image...
-    const grid = (await page.locator(".react-grid-layout").first().boundingBox())!;
+    const grid = (await page.locator(LIVE_GRID).first().boundingBox())!;
     const narrow = (await card(page).boundingBox())!;
     expect(narrow.width / grid.width, "narrow group").toBeLessThan(0.66);
     const fig0 = (await card(page).locator("figure.story-card__figure").boundingBox())!;

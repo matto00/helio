@@ -1,0 +1,10 @@
+HEL-2064 green run (lane DB, ports 7466/10373), with LIVE_GRID = ".crossfade__layer:not(.crossfade__skeleton) .react-grid-layout"
+in e2e/support/panelGridReady.ts, used at both `.react-grid-layout` `.first()` sites of e2e/hel2028-panel-groups.spec.ts
+(:34 and :93; no others in the hel2028 specs).
+
+1. npx playwright test e2e/hel2064-live-grid-locator.spec.ts --workers=1
+   1 passed (6.4s): with the skeleton held, the bare locator is inside .crossfade__skeleton and LIVE_GRID is the grid
+   holding article.story-card, with a non-null box.
+
+2. npx playwright test e2e/hel2028-panel-groups.spec.ts --repeat-each=10 --workers=2 --reporter=list
+   50 passed (6.9m), 0 failed (5 tests x 10 repeats).

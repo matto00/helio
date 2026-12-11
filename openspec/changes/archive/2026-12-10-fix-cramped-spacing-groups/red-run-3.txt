@@ -1,0 +1,13 @@
+HEL-2064 red run (folded into HEL-2034). Command:
+  npx playwright test e2e/hel2064-live-grid-locator.spec.ts --workers=1   (lane DB, ports 7466/10373)
+
+The spec holds the dashboard Crossfade's skeleton: a 60s transition on `.crossfade__skeleton--leaving`, and the panel
+list delayed 1.5s so the skeleton paints first (with no painted skeleton the fade never starts and the layer unmounts
+at once; a first attempt without the delay found 0 skeletons, so it proved nothing).
+
+With LIVE_GRID still the old bare ".react-grid-layout" locator:
+  - precondition passed: `.crossfade__skeleton .react-grid-layout` count = 1 (the race window is open)
+  - the bare `.first()` resolved INSIDE `.crossfade__skeleton` (the bug)
+  - FAILED: "LIVE_GRID is not inside the skeleton" - Expected: true, Received: false   (spec line 46)
+
+1 failed.
