@@ -79,7 +79,7 @@
    so it does not misdescribe the scheme to the next reader. */
 .ui-data-grid__filter-row th {
   position: sticky;
-  background: var(--app-surface-soft);
+  background: var(--canvas-header-bg, var(--app-surface-soft));
   border-bottom: 1px solid var(--app-border-subtle);
   padding: var(--space-1) var(--space-2);
 }

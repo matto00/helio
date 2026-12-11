@@ -1,3 +1,5 @@
+import type { GradientDirection } from "../features/dashboards/types/dashboard";
+
 export type Theme = "dark" | "light";
 
 export const ThemeStorageKey = "helio-theme";
@@ -59,6 +61,27 @@ export const DASHBOARD_APPEARANCE_PRESETS: DashboardAppearancePreset[] = [
   { label: "Mist", background: "#e3e7ec", gridBackground: "#f0f2f6" },
   { label: "Sage", background: "#e3e7e0", gridBackground: "#eef1ec" },
   { label: "Blush", background: "#ede5e7", gridBackground: "#f7eff1" },
+];
+
+export interface DashboardGradientPreset {
+  label: string;
+  stops: string[];
+  direction: GradientDirection;
+}
+
+// HEL-2029: soft gradient presets (2 to 3 hex stops; the first stop is the centre of a radial one). Raw picker hexes, tinted
+// over the theme base by the same 0.55 blend as a flat colour (`dashboardCanvas.ts`). The four pastels read bare in the light
+// theme and the four dark ones bare in the dark theme; the other theme's rendering of each is scrimmed or adapted by the
+// readability guard (design.md D4), so any preset works in either theme. `dashboardCanvas.test.ts` pins the split.
+export const DASHBOARD_GRADIENT_PRESETS: DashboardGradientPreset[] = [
+  { label: "Dawn", stops: ["#fde8d8", "#f7d9e6"], direction: "to-bottom-right" },
+  { label: "Lagoon", stops: ["#d9ecf7", "#d6f1e8"], direction: "to-bottom" },
+  { label: "Lilac", stops: ["#e8e0f5", "#f5e0ec"], direction: "to-right" },
+  { label: "Meadow", stops: ["#e0efd9", "#f3f0d2"], direction: "to-top-right" },
+  { label: "Dusk", stops: ["#232a45", "#3a2a4a"], direction: "to-bottom" },
+  { label: "Deep sea", stops: ["#0f2a33", "#173b3a", "#1c2b45"], direction: "radial" },
+  { label: "Ember glow", stops: ["#34211a", "#4a2a2a"], direction: "to-bottom-right" },
+  { label: "Slate", stops: ["#1f2530", "#303a4a"], direction: "to-bottom" },
 ];
 
 export function isTheme(value: string | null): value is Theme {

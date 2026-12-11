@@ -1,0 +1,8 @@
+{
+  "canvas": {
+    "kind": "texture",
+    "texture": "paper"
+  },
+  "color": "transparent",
+  "gridColor": "transparent"
+}

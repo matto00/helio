@@ -1,4 +1,12 @@
-import { type FormEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 
 import { updateDashboardAppearance } from "../state/dashboardsSlice";
@@ -6,17 +14,16 @@ import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { usePortalPopover, type PortalPopoverPos } from "../../../hooks/usePortalPopover";
 import { fitPanelVertically, readBottomInset, VIEWPORT_MARGIN } from "../../../shared/ui/panelFit";
 import { useTheme } from "../../../theme/ThemeProvider";
+import { defaultDashboardAppearance, getDashboardBgContrastRatio } from "../../../theme/appearance";
+import { DASHBOARD_GRADIENT_PRESETS } from "../../../theme/theme";
+import { DashboardColorFields } from "./DashboardColorFields";
+import { deriveEditorKind, type EditorKind } from "../../../theme/dashboardCanvas";
+import type { CanvasTexture, Dashboard, DashboardAppearance } from "../types/dashboard";
 import {
-  dashboardAppearanceEditorFallback,
-  dashboardGridAppearanceEditorFallback,
-  defaultDashboardAppearance,
-  getDashboardBgContrastRatio,
-  getColorInputValue,
-  resolveDashboardBackground,
-  resolveDashboardGridBackground,
-} from "../../../theme/appearance";
-import { DASHBOARD_APPEARANCE_PRESETS, type DashboardAppearancePreset } from "../../../theme/theme";
-import type { Dashboard, DashboardAppearance } from "../types/dashboard";
+  DashboardBackgroundKindPicker,
+  DashboardTextureChooser,
+} from "./DashboardBackgroundKindPicker";
+import { DashboardGradientEditor, type GradientDraft } from "./DashboardGradientEditor";
 import "../../../shared/chrome/Popover.css";
 import "./DashboardAppearanceEditor.css";
 import { InlineError } from "../../../shared/chrome/InlineError";
@@ -61,16 +68,9 @@ function placeAppearanceEditor(panel: HTMLElement, trigger: DOMRect): PortalPopo
     : { top: fit.top, right, maxHeight };
 }
 
-// F-098 — a synthetic "preset" that clears both fields back to the actual
-// default a brand-new dashboard starts in ("transparent"), so there's a
-// supported path back to no override. Deliberately local rather than added
-// to `DASHBOARD_APPEARANCE_PRESETS` (theme.ts) — it isn't a color choice
-// like the other 12, and this way it always renders first regardless of
-// that list's own ordering.
-const DEFAULT_APPEARANCE_PRESET: DashboardAppearancePreset = {
-  label: "Default",
-  background: defaultDashboardAppearance.background,
-  gridBackground: defaultDashboardAppearance.gridBackground,
+const DEFAULT_GRADIENT: GradientDraft = {
+  stops: [...DASHBOARD_GRADIENT_PRESETS[0].stops],
+  direction: DASHBOARD_GRADIENT_PRESETS[0].direction,
 };
 
 export function DashboardAppearanceEditor({
@@ -91,6 +91,11 @@ export function DashboardAppearanceEditor({
   const [gridBackground, setGridBackground] = useState<string>(
     defaultDashboardAppearance.gridBackground,
   );
+  // HEL-2029 D7: the kind is explicit draft state (a Color pick with both colours transparent must stay Color); it is
+  // derived from the saved appearance on open. A gradient or texture draft survives switching kinds back and forth.
+  const [kind, setKind] = useState<EditorKind>("default");
+  const [gradient, setGradient] = useState<GradientDraft>(DEFAULT_GRADIENT);
+  const [texture, setTexture] = useState<CanvasTexture>("grain");
   const [isSaving, setIsSaving] = useState(false);
   // Same-tick guard: `isSaving` is a stale closure value for a second submit in the same tick.
   const savingRef = useRef(false);
@@ -103,6 +108,14 @@ export function DashboardAppearanceEditor({
     setGridBackground(
       dashboard?.appearance.gridBackground ?? defaultDashboardAppearance.gridBackground,
     );
+    const saved = dashboard?.appearance;
+    setKind(saved ? deriveEditorKind(saved) : "default");
+    setGradient(
+      saved?.canvas?.kind === "gradient"
+        ? { stops: [...saved.canvas.stops], direction: saved.canvas.direction }
+        : DEFAULT_GRADIENT,
+    );
+    setTexture(saved?.canvas?.kind === "texture" ? saved.canvas.texture : "grain");
     setError(null);
   }, [dashboard]);
 
@@ -126,10 +139,31 @@ export function DashboardAppearanceEditor({
   // that wants to reflect it before Save — e.g. the app shell background, the panel grid
   // background. Reports `null` once the popover closes so the preview reverts to the dashboard's
   // actually-saved appearance.
+  // The draft as it would be saved: only the Color kind carries colours, only a canvas kind carries a canvas (omitted,
+  // never null, otherwise: the replace semantics of PATCH clear it).
+  const draftAppearance = useMemo<DashboardAppearance>(() => {
+    if (kind === "gradient") {
+      return {
+        background: "transparent",
+        gridBackground: "transparent",
+        canvas: { kind: "gradient", stops: gradient.stops, direction: gradient.direction },
+      };
+    }
+    if (kind === "texture") {
+      return {
+        background: "transparent",
+        gridBackground: "transparent",
+        canvas: { kind: "texture", texture },
+      };
+    }
+    if (kind === "color") return { background, gridBackground };
+    return { background: "transparent", gridBackground: "transparent" };
+  }, [kind, gradient, texture, background, gridBackground]);
+
   useEffect(() => {
     if (!onPreviewChange) return;
-    onPreviewChange(isOpen ? { background, gridBackground } : null);
-  }, [onPreviewChange, isOpen, background, gridBackground]);
+    onPreviewChange(isOpen ? draftAppearance : null);
+  }, [onPreviewChange, isOpen, draftAppearance]);
 
   // Re-fit when the content's height changes after open (the contrast warning appearing, a save error): the placement
   // caps the panel to its measured height, so it is measured again. Observes the uncapped inner wrapper (HEL-1756).
@@ -148,6 +182,7 @@ export function DashboardAppearanceEditor({
     if (!isOpen || !placed) return;
     const panel = panelRef.current;
     const target =
+      panel?.querySelector<HTMLElement>(".appearance-preset--selected") ??
       panel?.querySelector<HTMLElement>('button[aria-pressed="true"]') ??
       panel?.querySelector<HTMLElement>("button, input");
     target?.focus();
@@ -158,22 +193,18 @@ export function DashboardAppearanceEditor({
   }
 
   const dashboardId = dashboard.id;
-  const appearance = { background, gridBackground };
+  const appearance = draftAppearance;
 
-  const contrastRatio = getDashboardBgContrastRatio(theme, appearance);
+  // The low-contrast note is about a flat colour; a gradient or texture is guarded by the scrim instead.
+  const contrastRatio = kind === "color" ? getDashboardBgContrastRatio(theme, appearance) : null;
   const showContrastWarning = contrastRatio !== null && contrastRatio < WCAG_AA_THRESHOLD;
 
-  // Default first, then the 12 color presets (F-098).
-  const presetsWithDefault = [DEFAULT_APPEARANCE_PRESET, ...DASHBOARD_APPEARANCE_PRESETS];
-
-  const selectedPresetLabel =
-    presetsWithDefault.find(
-      (p) => p.background === background && p.gridBackground === gridBackground,
-    )?.label ?? null;
-
-  function applyPreset(preset: DashboardAppearancePreset) {
-    setBackground(preset.background);
-    setGridBackground(preset.gridBackground);
+  function changeKind(next: EditorKind) {
+    if (next === "default") {
+      setBackground("transparent");
+      setGridBackground("transparent");
+    }
+    setKind(next);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -239,79 +270,21 @@ export function DashboardAppearanceEditor({
                     <strong>{dashboard.name}</strong>
                   </div>
                 </div>
-                <div
-                  className="dashboard-appearance-editor__presets"
-                  role="group"
-                  aria-label="Dashboard appearance presets"
-                >
-                  {presetsWithDefault.map((preset) => {
-                    const isSelected = selectedPresetLabel === preset.label;
-                    const isDefault = preset === DEFAULT_APPEARANCE_PRESET;
-                    // F-200: resolve each preset through the theme (the same functions the header
-                    // preview swatches already use above) before painting the button swatch, so it
-                    // agrees with the header preview and with what the dashboard actually renders
-                    // after applying the preset, instead of showing the raw picker hex.
-                    const resolvedPresetBg =
-                      resolveDashboardBackground(theme, {
-                        background: preset.background,
-                        gridBackground: preset.gridBackground,
-                      }) ?? preset.background;
-                    const resolvedPresetGridBg =
-                      resolveDashboardGridBackground(theme, {
-                        background: preset.background,
-                        gridBackground: preset.gridBackground,
-                      }) ?? preset.gridBackground;
-                    return (
-                      <button
-                        key={preset.label}
-                        type="button"
-                        className={`appearance-preset${isSelected ? " appearance-preset--selected" : ""}`}
-                        aria-label={preset.label}
-                        aria-pressed={isSelected}
-                        onClick={() => applyPreset(preset)}
-                      >
-                        <span
-                          className="appearance-preset__swatch"
-                          aria-hidden="true"
-                          // The Default swatch is left unfilled (no gradient) so its
-                          // ring border alone reads as "no color", instead of showing
-                          // a gradient of the literal (invisible) "transparent" value.
-                          style={
-                            isDefault
-                              ? undefined
-                              : {
-                                  background: `linear-gradient(to right, ${resolvedPresetBg} 50%, ${resolvedPresetGridBg} 50%)`,
-                                }
-                          }
-                        />
-                        <span className="appearance-preset__label">{preset.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="dashboard-appearance-editor__fields">
-                  <label className="dashboard-appearance-editor__field">
-                    <span>Window background</span>
-                    <input
-                      type="color"
-                      value={getColorInputValue(background, dashboardAppearanceEditorFallback)}
-                      onChange={(event) => setBackground(event.target.value)}
-                      aria-label="Dashboard background color"
-                    />
-                  </label>
-                  <label className="dashboard-appearance-editor__field">
-                    <span>Grid background</span>
-                    <input
-                      type="color"
-                      value={getColorInputValue(
-                        gridBackground,
-                        dashboardGridAppearanceEditorFallback,
-                      )}
-                      onChange={(event) => setGridBackground(event.target.value)}
-                      aria-label="Dashboard grid background color"
-                    />
-                  </label>
-                </div>
+                <DashboardBackgroundKindPicker kind={kind} onChange={changeKind} />
+                {kind === "gradient" ? (
+                  <DashboardGradientEditor draft={gradient} onChange={setGradient} />
+                ) : null}
+                {kind === "texture" ? (
+                  <DashboardTextureChooser texture={texture} onChange={setTexture} />
+                ) : null}
+                {kind === "color" ? (
+                  <DashboardColorFields
+                    background={background}
+                    gridBackground={gridBackground}
+                    onBackgroundChange={setBackground}
+                    onGridBackgroundChange={setGridBackground}
+                  />
+                ) : null}
                 {showContrastWarning && (
                   <p className="dashboard-appearance-editor__contrast-warning" role="alert">
                     Low contrast: text may be hard to read on this background.

@@ -140,7 +140,16 @@ for (const theme of ["light", "dark"] as const) {
           return route.fulfill({ status: 500, body: "{}" });
         });
 
-        // Pick the preset after "Default" with Tab + Space, then Tab on to Save.
+        // HEL-2029: the colour presets now sit behind the Color kind of the kind picker (a radiogroup the editor opens on,
+        // checked "Default"). ArrowRight selects Color and moves focus to it; Tab then reaches the "Default" preset and
+        // Tab again the preset after it; pick that one with Space, then Tab on to Save.
+        await page.keyboard.press("ArrowRight");
+        await expect(form.getByRole("radio", { name: "Color" })).toHaveAttribute(
+          "aria-checked",
+          "true",
+        );
+        await page.keyboard.press("Tab");
+        expect((await focusProbe(page)).label).toBe("Default");
         await page.keyboard.press("Tab");
         await page.keyboard.press("Space");
         const picked = await focusProbe(page);

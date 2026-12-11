@@ -1,4 +1,5 @@
-/* Scroll fade for internally scrolling panel bodies (markdown, text, table, form, collection).
+/* Scroll fade for internally scrolling panel bodies (markdown, text, form, collection; NOT a table, whose scroller holds
+   sticky and pinned cells and has no mask: see `PanelContent.layout.css`).
    The content fades out at an edge only while more of it lies past that edge: a scroll-driven animation
    (`animation-timeline: scroll(self)`) moves two edge lengths, and a mask fades the content over them.
    - Content that fits has an inactive scroll timeline, so the animation has no effect, both lengths stay at

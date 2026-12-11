@@ -57,7 +57,14 @@ explains what changed.
    view-mode panels only: edit mode still paints the opaque surface with a
    hairline border, and popovers, modals and menus stay opaque. Anything inside
    a panel that must hide content scrolling beneath it paints `--panel-surface`
-   (the colour behind the card), not `--app-surface`. No other surface is
+   (the colour behind the card), not `--app-surface`.
+   **Carve-out (dashboard backgrounds, HEL-2029):** choosing a dashboard
+   background (flat colour, gradient or texture) is that opt-in. On a canvas the
+   readability guard calls strong (stop contrast of 1.25:1 or more, or body text
+   under 4.5:1 at any sampled point) each top-level view-mode panel paints one
+   translucent scrim layer (`--app-bg` at 82%) so its text keeps the 4.5:1
+   floor; on a gradient canvas pinned and sticky panel cells paint an opaque
+   mean of the gradient (`--canvas-pinned-bg` / `--canvas-header-bg`, see §3). Verified from rendered pixels, not CSS source. No other surface is
    exempt.
 3. **Accent discipline.** The user-selected accent goes on the **primary
    action, selection, active indicators and focus** — and nowhere else:
@@ -191,8 +198,14 @@ idioms (dashed drop-target outlines), or semantic tinting, not a default hairlin
   `transparency: 0`; the dashboard grid override resolves opaque.
   **[mechanical]** Do not add translucent surfaces or `backdrop-filter`
   glass effects to structural chrome, **except** the phone bottom tab bar
-  (`BottomNav`, see the carve-out below) and the page-behind-overlay scrim
-  carve-out immediately following. **Carve-out:** the page-behind-overlay
+  (`BottomNav`, see the carve-out below), the page-behind-overlay scrim
+  carve-out immediately following, and the dashboard-background exceptions
+  (HEL-2029): the panel scrim (strong dashboard canvases only; panel content
+  boxes only; one layer), verified by the rendered-pixel checks in
+  `e2e/hel2029-*.spec.ts`. (The pinned-cell `backdrop-filter` of the original
+  amendment was measured not to blur inside the table scroller, with or without
+  the scroller's scroll-fade mask (which the table no longer has), and is not used:
+  gradient pinned cells paint an opaque mean fill, below.) **Carve-out:** the page-behind-overlay
   scrim (`--app-overlay`, whether painted via a native `<dialog>`'s
   `::backdrop` or a portalled backdrop element) may use `backdrop-filter:
 blur(1–2px)` to separate the modal from the page behind it — this blurs
@@ -278,6 +291,23 @@ var(--app-radius-pill)` and uses `-3px`, which keeps the ring inside the
   An opaque sticky or pinned fill that must hide scrolling content (a sticky table
   header, an overflow-pinned actions column) lays `--canvas-grain` over its
   `--app-bg` so it is not a flat hole in the grain.
+- A dashboard's own background (HEL-2029, `theme/dashboardCanvas.ts`,
+  `app/App.dashboardCanvas.css`) is one of four kinds: default, flat colour,
+  gradient (two or three stops, five directions) or texture (grain, paper).
+  A saved background wins over the user's canvas style. Every kind is guarded:
+  the resolver samples the backdrop (11 points along a gradient) and a canvas is
+  **strong** when its stops differ by 1.25:1 or more or body text is under 4.5:1
+  at a sample; a strong canvas gets the panel scrim, and the muted text, the
+  `success`/`warning`/`error` tones and the secondary-text mix are adapted so each
+  keeps 4.5:1 on the backdrop as painted (re-bound on view-mode cards as
+  `--app-text-muted`, `--panel-tone-*`, `--panel-secondary-text-mix`; charts read
+  them from their container). On a gradient canvas pinned cells and sticky
+  headers use `--canvas-pinned-bg` (the opaque mean of the gradient as painted,
+  `--dashboard-pinned-fill`) and `--canvas-header-bg` (an opaque tint over it),
+  defined beside `--canvas-fill-layer` in `App.dashboardCanvas.css`; a pinned
+  cell differs from the local gradient colour by at most half the gradient's
+  own range; on a scrimmed flat colour `--panel-surface` is
+  the scrim composite; on a texture a fill lays `--canvas-fill-layer`.
 - The **edit-mode grid guide** (`PanelGrid.editGuide.css`): while a dashboard's
   layout is being edited, one neutral dot per gutter crossing plus an outer ring
   show the grid; it is hidden on the dots canvas (which already paints dots). Edit
@@ -450,7 +480,14 @@ separates (Appendix A.4 for the worked example).
   dragged or resized). Borders do the separating; shadows stay soft.
 - **Panel scroll hint (flat panels).** A scrolling panel body shows its overflow
   with a scroll-driven mask (`features/panels/ui/panelScrollFade.css`), only while
-  the content overflows; it replaces the painted `--panel-surface` cover gradients,
+  the content overflows (a table panel has none: HEL-2029 owner ruling; the mask
+  made an ancestor of the DataGrid's scroller a Backdrop Root, which stops a
+  pinned-cell `backdrop-filter` blurring scrolled rows; and in the layouts the
+  app chooses the fade was inactive, because `.panel-content--table` does not
+  scroll there. It does scroll on the user-override path (filters expanded in a
+  short panel), where the table now has no fade either and its thin scrollbar is
+  the cue. Its sticky header and pinned column are opaque fills over a gradient
+  canvas, see §3); it replaces the painted `--panel-surface` cover gradients,
   which showed as bands wherever that colour did not match the canvas.
   **Two families of `box-shadow` declarations exist that neither elevation
   token applies to** (HEL-442 D0): zero-blur "spread ring" focus/selection

@@ -5,6 +5,7 @@ import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, Dashboard
 import com.helio.domain.model._
 import com.helio.domain.panels.PanelConfigCodec
 import com.helio.services.panels.{LayoutBreakpointScaling, LayoutPolicy, LayoutReflow, LayoutValidator}
+import spray.json.{JsNull, JsValue}
 
 /** Static validators and normalizers extracted from [[DashboardService]]
  *  to keep that file within the 300-line budget. Methods retain their
@@ -18,6 +19,7 @@ object DashboardServiceValidation {
     for {
       _ <- validateVersion(payload.version)
       _ <- validateName(payload.dashboard.name)
+      _ <- decodeCanvas(payload.dashboard.appearance.canvas)
       _ <- validatePanelEntries(payload.panels)
       _ <- validateLayoutReferences(payload)
     } yield ()
@@ -121,22 +123,33 @@ object DashboardServiceValidation {
       request.name.map(_.trim) match {
         case Some("") => Left("name must not be blank")
         case nameOpt =>
-          validateDashboardLayoutPayload(request.layout).map { layout =>
-            (
-              nameOpt,
-              request.appearance.map(normalizeAppearance),
-              layout
-            )
+          validateDashboardLayoutPayload(request.layout).flatMap { layout =>
+            request.appearance.map(normalizeAppearance) match {
+              case Some(Left(error))      => Left(error)
+              case Some(Right(appearance)) => Right((nameOpt, Some(appearance), layout))
+              case None                   => Right((nameOpt, None, layout))
+            }
           }
       }
     }
   }
 
-  private[services] def normalizeAppearance(p: DashboardAppearancePayload): DashboardAppearance =
-    DashboardAppearance(
-      background     = RequestValidation.normalizeDashboardBackground(p.background),
-      gridBackground = RequestValidation.normalizeDashboardGridBackground(p.gridBackground)
-    )
+  /** HEL-2029: the canvas is decoded strictly (a `400` naming the field, nothing clamped); a `null` or absent canvas is
+   *  none, which under replace semantics clears a stored one. */
+  private[services] def normalizeAppearance(p: DashboardAppearancePayload): Either[String, DashboardAppearance] =
+    decodeCanvas(p.canvas).map { canvas =>
+      DashboardAppearance(
+        background     = RequestValidation.normalizeDashboardBackground(p.background),
+        gridBackground = RequestValidation.normalizeDashboardGridBackground(p.gridBackground),
+        canvas         = canvas
+      )
+    }
+
+  private[services] def decodeCanvas(raw: Option[JsValue]): Either[String, Option[DashboardCanvas]] =
+    raw match {
+      case None | Some(JsNull) => Right(None)
+      case Some(js)            => DashboardCanvas.decode(js).map(Some(_))
+    }
 
   /** Trims panelIds only: geometry is NOT normalized here (HEL-1071 owner ruling: reject, never
    *  clamp) — [[LayoutPolicy]] validates it against the stored layout. An empty object is a `400`. */

@@ -189,6 +189,11 @@ export function useReducedMotion(): boolean {
   return useMotion() === "off";
 }
 
+/** The theme context, or null outside a provider (a host that only reads the theme to paint, such as the share view). */
+export function useThemeOrNull(): ThemeContextValue | null {
+  return useContext(ThemeContext);
+}
+
 export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext);
 

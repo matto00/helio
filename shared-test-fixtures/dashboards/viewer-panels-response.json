@@ -29,5 +29,6 @@
   "total": 2,
   "offset": 0,
   "limit": 500,
-  "layout": { "lg": [], "md": [], "sm": [], "xs": [] }
+  "layout": { "lg": [], "md": [], "sm": [], "xs": [] },
+  "dashboardBackground": { "color": "transparent", "gridColor": "transparent" }
 }
