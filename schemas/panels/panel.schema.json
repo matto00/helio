@@ -46,6 +46,11 @@
       "enum": ["removed"],
       "description": "HEL-1863, read time only: present (as `removed`) on an `output` panel of the panel-list read (`GET /api/dashboards/:id/panels`) whose bound Output's creator no longer has edit standing (dashboard owner or `editor` grantee, AND the Output's pipeline owner or `editor` grantee), so the Output is withheld. Omitted on every other panel and every other route. Never persisted: ignored on create, update and batch update."
     },
+    "outputKind": {
+      "type": "string",
+      "enum": ["table", "metric", "chart", "collection", "timeline", "markdown", "insight"],
+      "description": "HEL-2048, read time only: present on a LIVE `output` panel of the panel-list read (`GET /api/dashboards/:id/panels`) whose Output is resolvable, with that Output's kind, so a compact preview can hint at the content without reading every Output. Omitted on every other panel type, on a `removed` Output panel, on an Output panel with no bound Output, and on every other route. Exposed to every caller the route admits (owner, grantees, public and share-token viewers; the same kind the public `output-meta` route already gives them). Never persisted: ignored on create, update and batch update."
+    },
     "layout": {
       "type": ["object", "null"],
       "description": "Decision-15 server-owned default grid placement (HEL-909) — present on the create responses (`POST /api/panels` for every panel kind, each item of `POST /api/panels/batch`, `POST /api/panels/:id/duplicate`) as the lg item; absent/null everywhere else (layout otherwise lives on the dashboard's own `layout` field).",

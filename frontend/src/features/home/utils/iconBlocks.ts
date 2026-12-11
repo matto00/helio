@@ -2,6 +2,8 @@ import type { DashboardLayoutItem } from "../../dashboards/types/dashboard";
 import { automaticCandidates } from "../../panels/ui/grid/story/storedGroups";
 import { computeStoryGroups } from "../../panels/ui/grid/story/storyGroups";
 import type { Panel } from "../../panels/types/panel";
+import type { OutputKind } from "../../pipelines/types/output";
+import { knownOutputKind } from "./outputKindGlyphs";
 
 // The blocks of the `icons` card preview: the dashboard's layout with story
 // groups merged as the dashboard merges them (`computeStoryGroups`, imported, never edited), cut to about one screen,
@@ -24,6 +26,9 @@ export interface IconBlock {
   h: number;
   /** The panel type whose icon the block would carry (a story takes its lead member's). */
   type: string;
+  /** HEL-2048: the kind of the Output an `output` block shows (a story takes its lead member's), from the panel list;
+   *  absent for other panel types and when the server did not say (removed, unresolved, or a kind this build lacks). */
+  outputKind?: OutputKind;
   showIcon: boolean;
 }
 
@@ -38,6 +43,10 @@ export interface IconBlocks {
 
 const MIN_COLUMNS = 12;
 
+function kindOf(panel: Panel | undefined): OutputKind | undefined {
+  return panel?.type === "output" ? knownOutputKind(panel.outputKind) : undefined;
+}
+
 /** `storyEnabled` mirrors the dashboard's own story switch. The story box is the group's bounding box: the dashboard
  *  sizes a story from measured content, which a preview does not have. */
 export function buildIconBlocks(
@@ -51,7 +60,12 @@ export function buildIconBlocks(
   const raw: Omit<IconBlock, "showIcon">[] = [];
   for (const group of groups) {
     const lead = byId.get(group.memberIds[0]);
-    raw.push({ key: group.key, ...group.box, type: lead?.type ?? "markdown" });
+    raw.push({
+      key: group.key,
+      ...group.box,
+      type: lead?.type ?? "markdown",
+      outputKind: kindOf(lead),
+    });
   }
   for (const item of items) {
     if (merged.has(item.panelId)) continue;
@@ -62,6 +76,7 @@ export function buildIconBlocks(
       w: item.w,
       h: item.h,
       type: byId.get(item.panelId)?.type ?? "markdown",
+      outputKind: kindOf(byId.get(item.panelId)),
     });
   }
   const columns = Math.max(MIN_COLUMNS, ...raw.map((b) => b.x + b.w));

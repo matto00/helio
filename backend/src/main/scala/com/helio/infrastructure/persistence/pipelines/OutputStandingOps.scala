@@ -48,6 +48,25 @@ private[pipelines] trait OutputStandingOps { self: OutputRepository =>
         .map(_.toSet)
   }
 
+  /** HEL-2048: the same statement as `liveOutputIds` (same predicate, same pool, same system context, still ONE statement for
+   *  the request) with the Output's stored `kind` text selected too: Output id -> raw kind, for the ids that are live. Liveness
+   *  is the map's KEYS alone; the kind is returned undecoded (the caller decodes it, and an undecodable kind must never make a
+   *  live Output look removed). Safe for the reasons `liveOutputIds` is: it reads only a verdict plus a display hint per id the
+   *  caller's route already resolved for a dashboard the caller was admitted to, and no row content. */
+  def liveOutputKinds(dashboardId: DashboardId, outputIds: Iterable[String]): Future[Map[String, String]] = {
+    val ids = outputIds.toVector.distinct
+    if (ids.isEmpty) Future.successful(Map.empty)
+    else
+      ctx
+        .withSystemContext(
+          sql"""SELECT o.id, o.kind FROM outputs o
+                JOIN pipelines pl ON pl.id = o.pipeline_id
+                JOIN dashboards d ON d.id = ${dashboardId.value}
+                WHERE o.id = ANY($ids) AND #${OutputStanding.Predicate}""".as[(String, String)]
+        )
+        .map(_.toMap)
+  }
+
   /** HEL-2002: of `dashboardIds`, those with at least one output panel whose bound Output is live on that dashboard under the
    *  same predicate (`OutputStanding.Predicate`): one statement for the whole page, on the privileged pool, so the dashboard
    *  list's `hasPipelineFedPanels` agrees with the panel list's `outputAccess` (a removed panel never counts). System context

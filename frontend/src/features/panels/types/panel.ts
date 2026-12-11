@@ -20,6 +20,7 @@
 import type { DeniedPipelineResponse } from "../../sources/types/dataSource";
 import type { ResourceMeta } from "../../../types/models";
 import type { DashboardLayout } from "../../dashboards/types/dashboard";
+import type { OutputKind } from "../../pipelines/types/output";
 import type { PanelAppearance } from "./panelChart";
 import type {
   DividerPanelConfig,
@@ -131,6 +132,9 @@ interface PanelBase {
 export interface OutputPanel extends PanelBase {
   type: "output";
   config: OutputPanelConfig;
+  /** HEL-2048, read time only: the bound Output's kind, on a live Output panel of the panel-list read. Absent on a
+   *  removed panel, an unbound one and every other route; never sent on writes. */
+  outputKind?: OutputKind;
 }
 
 export interface TextPanel extends PanelBase {

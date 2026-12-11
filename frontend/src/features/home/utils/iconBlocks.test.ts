@@ -60,6 +60,30 @@ describe("buildIconBlocks", () => {
     expect(out.blocks.filter((b) => b.showIcon)).toHaveLength(4);
   });
 
+  it("carries an Output panel's kind on its block, and a story takes its lead member's kind", () => {
+    const out = (id: string, title: string, outputKind?: string) =>
+      ({ id, title, type: "output", config: {}, outputKind }) as unknown as Panel;
+    const panels = [
+      out("a", "Solo", "metric"),
+      out("b", "Pair", "table"),
+      out("c", "Pair", "chart"),
+      out("d", "None"),
+    ];
+    const items = [
+      item("a", 0, 0, 12, 2),
+      item("b", 0, 2, 6, 2),
+      item("c", 6, 2, 6, 2),
+      item("d", 0, 4, 12, 2),
+    ];
+    const plain = buildIconBlocks(items, panels, false).blocks;
+    expect(plain.find((b) => b.key === "a")).toMatchObject({ outputKind: "metric" });
+    expect(plain.find((b) => b.key === "d")?.outputKind).toBeUndefined();
+    const story = buildIconBlocks(items, panels, true).blocks.find((b) =>
+      b.key.startsWith("story:"),
+    );
+    expect(story).toMatchObject({ outputKind: "table" });
+  });
+
   it("cuts a tall dashboard at about one screen and flags the fade", () => {
     const panels = [panel("a", "A"), panel("b", "B")];
     const items = [item("a", 0, 0, 12, 10), item("b", 0, 10, 12, 20)];

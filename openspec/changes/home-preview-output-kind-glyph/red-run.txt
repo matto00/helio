@@ -1,0 +1,25 @@
+HEL-2048 RED run on the base tree (dd7ea5b03 + tests only; no implementation code)
+
+Backend (nice -n 19 sbt -J-Xmx3g "testOnly ..."):
+  PanelListOutputKindSpec  4 of 5 FAILED (stranger-404 test passes on base by design):
+    - kinds on owner read:         NoSuchElementException: key not found: outputKind
+    - literal key sets per audience: owner A: Set(appearance, config, dashboardId, dataAsOf, id, meta, ownerId, title, type)
+                                     was not equal to the same set + outputKind
+    - removed panel / live kept:   key not found: outputKind (live ownPanel)
+    - write ignores outputKind:    key not found: outputKind
+  SharedDashboardPanelsSeamSpec  FAILED: real output item shape lacks "outputKind":"string" that the fixture now has
+  OutputKindDriftSpec            FAILED: "panels/panel.schema.json: no List(properties, outputKind)"
+  Totals of that run: 22 run, 16 succeeded, 6 failed.
+
+GUARD (green on base, by construction): PanelListStatementCountSpec
+  [HEL-2048 count] 12 output panels: app=0 priv=34 ; standing statement exactly once; test passed with the pins 0 / 34.
+
+Frontend (jest, 3 workers): IconThumbnail.test.tsx 4 of 4 FAILED (no [data-glyph] on any icon);
+  iconBlocks.test.ts suite failed to compile: TS2339 Property 'outputKind' does not exist on type 'IconBlock'.
+
+e2e (playwright, 2 workers, own ports 7480/10387, lane DB helio_hel2048):
+  hel2048-home-output-kind-glyph.spec.ts: seeding passed; the 1280 light and dark cases failed with
+  "locator('.home-thumb--icons [data-glyph]').first() ... element(s) not found" (30s).
+
+Not red on base (compile-red only): the resolver-level bogus-kind spec references OutputStandingOps.liveOutputKinds, which
+does not exist on base, so it is added with task 2.1 and proven by the 4.1 mutation instead.
