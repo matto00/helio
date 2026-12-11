@@ -21,12 +21,16 @@ Projection: `frontend` without jest ~= 681 s (11.4 min of 20, 43% headroom); eac
 
 Frontend jest 1164 files: 388 / 388 / 388 (measured by the design-gate skeptic).
 
-## Post-change PR CI times (to be added at Delivery)
+## Post-change PR CI times (PR #1427, run 48759798797 attempt 1)
 
 | Job / leg | duration | timeout | ratio |
 | -- | --: | --: | --: |
-| frontend | | 1200 s | |
-| frontend-jest 1/3 | | 600 s | |
-| frontend-jest 2/3 | | 600 s | |
-| frontend-jest 3/3 | | 600 s | |
-| `check:jest-shards` step | | | |
+| frontend | 696 s | 1200 s | 0.58 |
+| frontend-jest 1/3 (`npm test` 140 s) | 166 s | 600 s | 0.28 |
+| frontend-jest 2/3 (`npm test` 133 s) | 174 s | 600 s | 0.29 |
+| frontend-jest 3/3 (`npm test` 186 s) | 213 s | 600 s | 0.36 |
+| `check:jest-shards` step | 7 s | | |
+
+Against the slowest pre-change `frontend` time (1176 s): the slowest job is now 696 s (42% headroom against 20 min).
+In this run `check:no-credential-leak:selftest` took 431 s, at the top of its pre-change range, so `frontend` was
+measured under slow-runner conditions. The jest legs differ by up to 1.3x (file-count split, not duration).
