@@ -4,9 +4,12 @@
 // An unmapped action falls back to rendering the raw string verbatim
 // (fail-open, never a blank row) so a future instrumented action never
 // silently disappears from the UI — this map needs manual upkeep as new
-// actions ship, but staleness degrades gracefully.
+// actions ship, but staleness degrades gracefully. HEL-2047: the server orders
+// the Action column by these same labels (`AuditEventLabels`); both copies are
+// pinned to `shared-test-fixtures/audit-sort/labels.json`, so add a label in
+// all three places.
 
-const ACTION_LABELS: Record<string, string> = {
+export const ACTION_LABELS: Record<string, string> = {
   "dashboard.create": "Created dashboard",
   "dashboard.duplicate": "Duplicated dashboard",
   "dashboard.update": "Updated dashboard",

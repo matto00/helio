@@ -694,7 +694,14 @@ primitives in `shared/ui/`:
   `{ key, getValue }`; `defaultSort` seeds the initial `{ key, direction }`
   and should match the page's backend-driven default order. Sorting itself
   never re-fetches or adds a query param — it re-orders what's already on
-  screen. `columns` (and `defaultSort`) should be a stable reference (a
+  screen. **A table that shows one server page of a paged list does not use
+  it** (HEL-2047): sorting only the rows on screen would mislead, so such a
+  table is a CONTROLLED `SortableTable` whose `sortState` is the sort the
+  server was asked for, a header click re-fetches page 1 with `sort` and
+  `direction` query parameters (validated against an allow-list, `400`
+  otherwise), Previous/Next keep the sort, and rows render in the order the
+  server returned — no client re-sort and no "sorted within this page" note.
+  `AuditEventTable` is the first instance. `columns` (and `defaultSort`) should be a stable reference (a
   module-level `const`, or `useMemo` when it depends on props) — the hook
   memoizes on `[rows, columns, sortState]` by identity, and an inline array
   literal re-sorts on every render for nothing.
@@ -712,8 +719,8 @@ primitives in `shared/ui/`:
   passed as `children` (the `<tbody>`). `scrollClassNames` (a caller's own
   `{container, left, right}` class names — this component never invents or
   renames a class) opts a table INTO the scroll wrapper; omit it for a table
-  that never overflows (`AuditEventTable`) so no wrapper `<div>` is rendered
-  at all. `scrollAriaLabel`, when given, makes the wrapper a keyboard-
+  that never overflows so no wrapper `<div>` is rendered at all (`AuditEventTable`
+  does scroll, in a bounded box under a sticky header, since HEL-2030). `scrollAriaLabel`, when given, makes the wrapper a keyboard-
   focusable `role="region"` — but only while the table is actually
   overflowing (`useScrollEdges`' `overflowing`), never as an unconditional
   tab stop on a box with nothing to scroll to.

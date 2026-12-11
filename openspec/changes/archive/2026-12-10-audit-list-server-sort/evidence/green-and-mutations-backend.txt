@@ -1,0 +1,15 @@
+HEL-2047 backend green run and mutations (after implementation)
+
+Green: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *AuditEventSortRoutesSpec *AuditEventSortRlsSpec *AuditEventSortSeamSpec *AuditEventRoutesSpec *AuditEventRepositorySpec"
+  Total number of tests run: 44   Suites: completed 5, aborted 0   Tests: succeeded 44, failed 0   All tests passed.
+
+Mutation 1 (D3): AuditEventOrdering ends `new Ordered(primary)` (the `created_at DESC, id DESC` tiebreak removed)
+  cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *AuditEventSortRoutesSpec"
+  - should order every pair exactly as the independent oracle says *** FAILED ***
+  - should page every sort/direction pair without a repeat or a gap (limit=3 pages == one limit=100 request) *** FAILED ***
+  Tests: succeeded 12, failed 2   (mutation reverted)
+
+Mutation 2 (D4): AuditEventRepository.findPaged without `.filter(_.actorUserId === callerUuid)` (explicit predicate removed)
+  cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *AuditEventSortRlsSpec"
+  Tests: succeeded 2, failed 0 -- RLS alone still returns only the caller's rows under every sort (the fail-closed backstop
+  the design requires); the explicit predicate is defence in depth. (mutation reverted)

@@ -1,0 +1,20 @@
+HEL-2047 task 4.2/4.3: e2e/hel2047-audit-server-sort.spec.ts on the lane's dev servers (DEV_PORT 7479, BACKEND_PORT 10386,
+lane DB helio_hel2047; servers started with scripts/concertino/start-servers.sh and stopped with stop-servers.sh).
+Light and dark at 1280 and 390 px; screenshots in the gitignored e2e-evidence/HEL-2047/ (sorted-{light,dark}-{1280,390}.png).
+
+RED (main's behaviour: the service sends no sort/direction params, so the server sorts nothing):
+  npx playwright test e2e/hel2047-audit-server-sort.spec.ts --workers=2 --max-failures=2
+    Error: expect(received).toBe(expected)   Expected: "createdAt"   Received: null
+    > 73 |       expect(params(requests[0]).get("sort")).toBe("createdAt");
+    2 failed (light 1280px, light 390px), 2 did not run
+
+GREEN (the real client):
+  npx playwright test e2e/hel2047-audit-server-sort.spec.ts --workers=2
+    4 passed (27.1s)
+    [HEL-1301 e2e] deleted 4 recorded throwaway user(s)   (exact recorded ids, registry teardown, DATABASE_URL = lane DB)
+
+What it proves: a user with 53+ audit events (register, login, 51 dashboard creates) loads Settings, which requests
+sort=createdAt&direction=desc; clicking Action twice sends sort=action&direction=asc then desc, both with offset=0; page 1
+under Action desc leads with "Signed in" then "Registered account" (the user's OLDEST events, absent from a page-local sort of
+the newest 50); Next sends offset=50 with sort=action&direction=desc; "Page N of 2" is shown and "Sorted within this page"
+never appears. Visual check of the screenshots: header arrow, aria-sort and row order agree in both themes at both widths.

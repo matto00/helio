@@ -136,7 +136,7 @@ export function SettingsPage() {
         <SettingsSection
           title="Audit history"
           headingId="settings-audit-history-heading"
-          description="Changes made by you and your tokens, newest first."
+          description="Changes made by you and your tokens, newest first by default."
         >
           <AuditHistorySection />
         </SettingsSection>

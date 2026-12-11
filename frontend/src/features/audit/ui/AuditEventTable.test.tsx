@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 
 import { AuditEventTable } from "./AuditEventTable";
 import type { AuditEvent } from "../types/auditEvent";
+import type { AuditSort } from "../types/auditSort";
 
 function event(overrides: Partial<AuditEvent>): AuditEvent {
   return {
@@ -25,68 +26,63 @@ function rowOrder() {
     .map((row) => row.textContent);
 }
 
-describe("AuditEventTable — HEL-1022 default ordering and column sorting", () => {
-  const older = event({ id: "e-old", action: "aaa.create", createdAt: "2026-01-01T00:00:00Z" });
-  const newer = event({ id: "e-new", action: "zzz.create", createdAt: "2026-06-01T00:00:00Z" });
+const NEWEST: AuditSort = { key: "createdAt", direction: "desc" };
 
-  it("defaults to most-recent-first", () => {
-    render(<AuditEventTable events={[older, newer]} />);
+// HEL-2047: the table is controlled. The server sorts; the table shows rows in the order it is given.
+describe("AuditEventTable (controlled, server-sorted)", () => {
+  const first = event({ id: "e-first", action: "zzz.create", createdAt: "2026-01-01T00:00:00Z" });
+  const second = event({ id: "e-second", action: "aaa.create", createdAt: "2026-06-01T00:00:00Z" });
+
+  it("renders rows in exactly the order given, with no client-side re-sort", () => {
+    render(<AuditEventTable events={[first, second]} sortState={NEWEST} onSort={jest.fn()} />);
+    expect(rowOrder()[0]).toContain("zzz.create");
+    expect(rowOrder()[1]).toContain("aaa.create");
+  });
+
+  it("clicking a header calls onSort with its key and does not reorder the rows itself", () => {
+    const onSort = jest.fn();
+    render(<AuditEventTable events={[first, second]} sortState={NEWEST} onSort={onSort} />);
+    fireEvent.click(screen.getByRole("button", { name: /Action/ }));
+    expect(onSort).toHaveBeenCalledWith("action");
     expect(rowOrder()[0]).toContain("zzz.create");
   });
 
-  it("clicking the Action header sorts ascending, toggling to descending on a second click", () => {
-    render(<AuditEventTable events={[newer, older]} />);
-    fireEvent.click(screen.getByRole("button", { name: /Action/ }));
-    expect(rowOrder()[0]).toContain("aaa.create");
-
-    fireEvent.click(screen.getByRole("button", { name: /Action/ }));
-    expect(rowOrder()[0]).toContain("zzz.create");
-  });
-
-  it("marks the active sort header's aria-sort and leaves others none", () => {
-    render(<AuditEventTable events={[newer, older]} />);
-    fireEvent.click(screen.getByRole("button", { name: /Action/ }));
+  it("marks only the controlled sort column's aria-sort", () => {
+    render(
+      <AuditEventTable
+        events={[first, second]}
+        sortState={{ key: "action", direction: "asc" }}
+        onSort={jest.fn()}
+      />,
+    );
     expect(screen.getByRole("columnheader", { name: /Action/ })).toHaveAttribute(
       "aria-sort",
       "ascending",
     );
-    expect(screen.getByRole("columnheader", { name: /When/ })).toHaveAttribute("aria-sort", "none");
-  });
-
-  it("HEL-1022 follow-up: the default sort (When desc) is visible on first paint, and every other header is none", () => {
-    render(<AuditEventTable events={[older, newer]} />);
-    expect(screen.getByRole("columnheader", { name: /When/ })).toHaveAttribute(
-      "aria-sort",
-      "descending",
-    );
-    for (const name of ["Action", "Resource", "Actor", "Source"]) {
+    for (const name of ["Resource", "Actor", "Source", "When"]) {
       expect(screen.getByRole("columnheader", { name: new RegExp(name) })).toHaveAttribute(
         "aria-sort",
         "none",
       );
     }
   });
-});
 
-describe("AuditEventTable: a sort orders the page shown and says so", () => {
-  const a = event({ id: "a", action: "aaa.create", createdAt: "2026-01-01T00:00:00Z" });
-  const b = event({ id: "b", action: "zzz.create", createdAt: "2026-06-01T00:00:00Z" });
-  const note = () => screen.queryByText("Sorted within this page");
-
-  it("shows no note on first paint (default newest-first order)", () => {
-    render(<AuditEventTable events={[a, b]} morePages />);
-    expect(note()).toBeNull();
+  it("shows the default sort (When desc) as descending on first paint", () => {
+    render(<AuditEventTable events={[first, second]} sortState={NEWEST} onSort={jest.fn()} />);
+    expect(screen.getByRole("columnheader", { name: /When/ })).toHaveAttribute(
+      "aria-sort",
+      "descending",
+    );
   });
 
-  it("shows the note once another column is sorted and more pages exist", () => {
-    render(<AuditEventTable events={[a, b]} morePages />);
-    fireEvent.click(screen.getByRole("columnheader", { name: /Action/ }).querySelector("button")!);
-    expect(note()).toBeInTheDocument();
-  });
-
-  it("shows no note when the whole history fits on one page", () => {
-    render(<AuditEventTable events={[a, b]} />);
-    fireEvent.click(screen.getByRole("columnheader", { name: /Action/ }).querySelector("button")!);
-    expect(note()).toBeNull();
+  it("never shows the retired page-local sort note", () => {
+    render(
+      <AuditEventTable
+        events={[first, second]}
+        sortState={{ key: "action", direction: "asc" }}
+        onSort={jest.fn()}
+      />,
+    );
+    expect(screen.queryByText("Sorted within this page")).toBeNull();
   });
 });
