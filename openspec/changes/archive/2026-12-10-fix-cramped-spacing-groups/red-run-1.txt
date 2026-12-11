@@ -1,0 +1,47 @@
+HEL-2034 RED RUN 1 (task 2.2): the four new e2e specs against UNCHANGED main code (5e4b57e25), commit before any fix.
+Command: DATABASE_URL=<lane DB helio_hel2034> DEV_PORT=7466 BACKEND_PORT=10373 HEL2034_SHOT=before \
+  npx playwright test e2e/hel2034-steps-lane-clearance.spec.ts e2e/hel2034-button-groups.spec.ts \
+  e2e/hel2034-panel-header-box.spec.ts e2e/hel2034-add-source-spacing.spec.ts --workers=2 --reporter=json --trace=off
+Exit code: 1. Full JSON report kept in .concertino/scratch/HEL-2034/red.json; the failing soft-assertion messages, verbatim and
+de-duplicated per area (light and dark identical unless stated; "desktop" = 1280 px, "phone" = 390 px):
+
+== e2e/hel2034-steps-lane-clearance.spec.ts (desktop + phone: FAILED) ==
+desktop {light,dark} depth 1 label to ancestor line: expected >= 8, measured -1
+desktop {light,dark} depth 1 first row to ancestor line: expected >= 8, measured -1
+desktop {light,dark} depth 2 label to ancestor line: expected >= 8, measured -1
+desktop {light,dark} depth 2 first row to ancestor line: expected >= 8, measured -1
+desktop {light,dark} depth 2 first row to line at 361: expected >= 8, measured -1
+desktop light depth 2 selected row to ancestor line: expected >= 8, measured -1
+phone   {light,dark} depth 1 label to ancestor line: expected >= 8, measured -5
+phone   {light,dark} depth 1 first row to ancestor line: expected >= 8, measured -5
+phone   {light,dark} depth 2 label / first row / selected row to ancestor line: expected >= 8, measured -5
+
+== e2e/hel2034-button-groups.spec.ts (both tests FAILED) ==
+dataset schema Save and the Rows toolbar:
+  {light,dark} Add row height: expected 32, measured 28   (same for Refresh, Prev, Next)
+  {light,dark} toolbar gap: expected 8, measured 12       (Add row -> Refresh = 12; Prev -> Page label -> Next = 8, 8)
+SQL form:
+  {light,dark} first button to fields' left: expected 391, measured 489   (Infer schema starts at 489: the row is right-aligned)
+  (button heights 32 / 32 / 32 and the right edge 889 already match: not failing)
+
+== e2e/hel2034-panel-header-box.spec.ts (FAILED, 1280 px only) ==
+{light,dark} 1280 view: fullscreen radius should equal refresh radius   (6px vs 9999px)
+{light,dark} 1280 edit: fullscreen radius should equal refresh radius
+(size 24x24, border widths and border colours already equal; at 768 px the phone card renders 0 header controls, the check passes on an empty set)
+
+== e2e/hel2034-add-source-spacing.spec.ts (all 3 tests FAILED in both viewports) ==
+rhythm, Manual / Text/Markdown / PDF / Image, every viewport/theme:
+  Source name field to Source type field: expected 16, measured 0
+  Source type field to the form below: expected 16, measured 0
+  Ingestion method field to the Source type field (Text/PDF/Image): expected 16, measured 0
+  (REST API, CSV File and SQL Database: 16 / 16 / 8, passing; Source name label to its input: 8 everywhere)
+dataset:
+  chips to hint: expected 16, measured 0
+  action cell stays a table cell: expected "table-cell", received "flex"
+  action cell centre: expected 510, measured 504.5 (desktop) / expected 490.5, measured 479 (phone)
+SQL tab (desktop and phone, both themes):
+  #sql-host to #sql-port, #sql-port to #sql-database, #sql-database to #sql-username, #sql-username to #sql-password: expected 16, measured 0
+  role note to Query field (verify on) and (verify off): expected 16, measured 0
+  (toggle -> warning 8 and warning -> role note 8 pass: HEL-2010's values, unchanged)
+Note: the 'rhythm' test also hit its 180 s test timeout on the first red run (phone, dark); the timeout is raised in the next commit
+and the assertion set is unchanged.

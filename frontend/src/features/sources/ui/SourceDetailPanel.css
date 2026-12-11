@@ -150,8 +150,11 @@
   color: var(--app-text-muted);
 }
 
+/* HEL-2034: the Rows section takes the same --space-3 as its siblings; without it the Schema section's Save button sat
+   directly on the Rows section's top rule (0 px). */
 .source-detail-panel__schema,
 .source-detail-panel__preview,
+.source-detail-panel__rows,
 .source-detail-panel__schema-edit {
   margin-top: var(--space-3);
 }

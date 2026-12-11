@@ -7,11 +7,15 @@
 .dataset-row-grid__toolbar {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  /* HEL-2034: one gap for every button pair in the toolbar, equal to the pager's inner gap. */
+  gap: var(--space-2);
+  /* HEL-2034: at phone width the pager drops to its own line instead of squeezing "Add row" and "Page 1" onto two lines. */
+  flex-wrap: wrap;
 }
 
+/* HEL-2034: the toolbar buttons are panel content, so they take --control-md like "Save schema" in the Schema section above. */
 .dataset-row-grid__toolbar button {
-  height: var(--control-sm);
+  height: var(--control-md);
   padding: 0 var(--space-3);
   border-radius: var(--app-radius-sm);
   border: 1px solid var(--app-border-subtle);
@@ -19,6 +23,7 @@
   color: var(--app-text);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -41,6 +46,7 @@
   margin-left: auto;
   color: var(--app-text-muted);
   font-size: var(--text-sm);
+  white-space: nowrap;
 }
 
 .dataset-row-grid__cell {
@@ -75,7 +81,8 @@
    DESIGN.md §5 calls out by name as a defect ("A new button style is a defect, not a variant."). */
 .dataset-row-grid__btn--secondary,
 .dataset-row-grid__btn--danger {
-  height: var(--control-sm);
+  /* HEL-2034 sibling audit: the draft-row and conflict buttons are in the same panel as the toolbar, at its --control-md. */
+  height: var(--control-md);
   padding: 0 var(--space-3);
   border-radius: var(--app-radius-sm);
   font-size: var(--text-sm);

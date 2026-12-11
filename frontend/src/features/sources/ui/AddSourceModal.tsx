@@ -152,7 +152,7 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
       footer={footer}
     >
       {step === "configure" && sourceType === "dataset" ? (
-        <>
+        <div className="add-source-modal__stack">
           <div className="add-source-modal__field">
             <label className="add-source-modal__label" htmlFor="source-name-static">
               Source name
@@ -175,9 +175,9 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
             error={error}
             onCancel={onClose}
           />
-        </>
+        </div>
       ) : step === "configure" && sourceType === "text" ? (
-        <>
+        <div className="add-source-modal__stack">
           <div className="add-source-modal__field">
             <label className="add-source-modal__label" htmlFor="source-name-text">
               Source name
@@ -199,9 +199,9 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
             error={error}
             onCancel={onClose}
           />
-        </>
+        </div>
       ) : step === "configure" && sourceType === "pdf" ? (
-        <>
+        <div className="add-source-modal__stack">
           <div className="add-source-modal__field">
             <label className="add-source-modal__label" htmlFor="source-name-pdf">
               Source name
@@ -223,9 +223,9 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
             error={error}
             onCancel={onClose}
           />
-        </>
+        </div>
       ) : step === "configure" && sourceType === "image" ? (
-        <>
+        <div className="add-source-modal__stack">
           <div className="add-source-modal__field">
             <label className="add-source-modal__label" htmlFor="source-name-image">
               Source name
@@ -247,7 +247,7 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
             error={error}
             onCancel={onClose}
           />
-        </>
+        </div>
       ) : step === "configure" ? (
         <form
           id="add-source-configure-form"

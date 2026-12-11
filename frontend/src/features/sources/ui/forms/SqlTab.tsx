@@ -193,13 +193,14 @@ export function SqlTab({ onSave, isSaving, name }: SqlTabProps) {
           onChange={setVerifyTls}
         />
         {verifyTls ? null : <SqlTlsWarning />}
+        {/* HEL-2034: the role note belongs to the connection-security group, so it sits one group gap below the toggle
+            or the warning; its aria-describedby relation to Username and Password is unchanged. */}
+        <p className="add-source-modal__hint" id="sql-role-hint">
+          Connect with a dedicated read-only database role: SELECT grants only, not a superuser, and
+          no file-writing or server-program privileges. See docs/sql-source-roles.md in the Helio
+          repository for the exact grants.
+        </p>
       </div>
-
-      <p className="add-source-modal__hint" id="sql-role-hint">
-        Connect with a dedicated read-only database role: SELECT grants only, not a superuser, and
-        no file-writing or server-program privileges. See docs/sql-source-roles.md in the Helio
-        repository for the exact grants.
-      </p>
 
       <div className="add-source-modal__field">
         <label className="add-source-modal__label" htmlFor="sql-query">

@@ -158,7 +158,8 @@
  * overridden here, scoped to this one button via its own class rather than
  * broadening `.panel-grid-card__actions .ui-icon-btn--xs` and silently
  * reshaping that unrelated button too. */
-.panel-grid-card__refresh-btn {
+.panel-grid-card__refresh-btn,
+.panel-grid-card__fullscreen-btn {
   border-radius: var(--app-radius-pill);
 }
 

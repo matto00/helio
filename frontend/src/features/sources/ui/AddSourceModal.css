@@ -7,6 +7,14 @@
   gap: var(--space-4);
 }
 
+/* HEL-2034: the dataset, text, PDF and image variants render the name field, the type toggle and their own form as
+   siblings in the modal body; this wrapper gives them the same field gap the single-form variants already have. */
+.add-source-modal__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .add-source-modal__field {
   display: flex;
   flex-direction: column;
@@ -129,6 +137,11 @@
   color: var(--app-text-muted);
 }
 
+/* HEL-2034: a helper note placed inside a field group takes the group's own gap, not an extra top margin. */
+.add-source-modal__field > .add-source-modal__hint {
+  margin: 0;
+}
+
 .add-source-modal__fields-table {
   width: 100%;
   border-collapse: collapse;
@@ -203,6 +216,17 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
+}
+
+/* HEL-2034: an action row with a left group and a right button (the SQL form) reaches both edges of the fields. */
+.add-source-modal__actions--between {
+  justify-content: flex-start;
+}
+
+/* Only the last child is pushed right (not space-between), so when the row wraps on a phone the lone wrapped primary
+   button stays at the trailing edge like every other footer instead of dropping to the leading edge. */
+.add-source-modal__actions--between > :last-child {
+  margin-left: auto;
 }
 
 .add-source-modal__btn {

@@ -190,8 +190,8 @@ const SPACING_BASELINE: BaselineEntry[] = [
   { file: "features/pipelines/ui/PipelineDetailPage.base.css", line: 240 },
   { file: "features/pipelines/ui/PipelineDetailPage.stepConfigs.css", line: 138 },
   { file: "features/pipelines/ui/RunHistoryModal.css", line: 170 },
-  { file: "features/sources/ui/AddSourceModal.css", line: 148 },
-  { file: "features/sources/ui/AddSourceModal.css", line: 262 },
+  { file: "features/sources/ui/AddSourceModal.css", line: 161 },
+  { file: "features/sources/ui/AddSourceModal.css", line: 286 },
 ];
 
 const COLOR_PATTERN = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
