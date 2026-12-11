@@ -23,7 +23,7 @@ jobs:
     # HEL-1287 D11: measured 5-7.7 min (runs 37382209230, 37387080368: 373-455 s); ~2.5x. HEL-2076: it grew to 864-1176 s
     # and was cancelled at 20 min twice with `npm test` inside it; `npm test` now runs in `frontend-jest`, projected
     # ~681 s here (the slowest 1176 s minus 491 s of jest). Limit kept: post-change PR CI times are in
-    # openspec/changes/shard-frontend-jest-ci/measurements.md.
+    # openspec/changes/archive/2026-12-11-shard-frontend-jest-ci/measurements.md.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
