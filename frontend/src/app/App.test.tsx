@@ -374,6 +374,8 @@ describe("App", () => {
       name: "Customize dashboard appearance",
     });
     fireEvent.click(customizeDashboardButton);
+    // HEL-2029: the colour inputs belong to the Color kind; a default dashboard opens on Default.
+    fireEvent.click(await screen.findByRole("radio", { name: "Color" }));
 
     await waitFor(() =>
       expect(screen.getByLabelText("Dashboard background color")).toBeInTheDocument(),

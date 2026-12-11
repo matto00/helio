@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useContainerWidth } from "react-grid-layout";
 import { useLocation } from "react-router-dom";
@@ -34,7 +33,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { StatusMessage } from "../../../shared/chrome/StatusMessage";
 import { PhoneDashboardRefreshProvider } from "./grid/pullRefreshRegistry";
 import { Crossfade } from "../../../shared/ui/Crossfade";
-import { resolveDashboardGridBackground } from "../../../theme/appearance";
+import { useDashboardCanvasStyle } from "../../dashboards/hooks/useDashboardCanvasStyle";
 import { useTheme } from "../../../theme/ThemeProvider";
 import { useDashboardAppearancePreview } from "../../dashboards/hooks/dashboardAppearancePreviewContext";
 
@@ -189,27 +188,15 @@ export function PanelList() {
   }, [handleZoomChange]);
 
   const effectiveDashboardAppearance = previewAppearance ?? selectedDashboard?.appearance;
+  // HEL-2029: the grid colour is painted only when no canvas wins (the hook leaves it empty with one).
+  const dashboardCanvas = useDashboardCanvasStyle(theme, effectiveDashboardAppearance);
 
   // HEL-1681: the provider is DOM-less and wraps the section at every width, so the zoom container never remounts
   // across 768px; it shares one refresh registry between the refreshed line's button and the phone stack's panels.
   return (
     <DashboardAccessProvider role={accessRole}>
       <PhoneDashboardRefreshProvider>
-        <section
-          className="panel-list"
-          aria-label="panels"
-          style={
-            effectiveDashboardAppearance?.gridBackground &&
-            effectiveDashboardAppearance.gridBackground !== "transparent"
-              ? ({
-                  "--dashboard-grid-background-override": resolveDashboardGridBackground(
-                    theme,
-                    effectiveDashboardAppearance,
-                  ),
-                } as CSSProperties)
-              : undefined
-          }
-        >
+        <section className="panel-list" aria-label="panels" style={dashboardCanvas.gridStyle}>
           {isPhoneShell ? (
             <>
               {selectedDashboardId ? <DashboardRefreshLine /> : null}

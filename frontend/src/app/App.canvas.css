@@ -81,14 +81,15 @@
   --canvas-fill-layer: var(--canvas-grain);
 }
 
-/* A user-chosen dashboard background (`--dashboard-background-override`, set inline on `.app-shell`) wins: no
-   texture is painted over it. Outranks every option rule above. */
-:root[data-canvas] .app-shell[style*="--dashboard-background-override"] .app-content {
+/* A user-chosen dashboard background (`data-dashboard-canvas` on `.app-shell`, written by `useDashboardCanvasStyle`:
+   `color` for a window colour, `gradient`, `texture`; absent for the default kind) wins: no per-user texture is painted
+   over it. Outranks every option rule above. The dashboard canvas's own image is painted by `App.dashboardCanvas.css`. */
+:root[data-canvas] .app-shell[data-dashboard-canvas] .app-content {
   background-image: none;
 }
 
 /* ...and then the opaque fills must not lay a texture the canvas no longer paints either. */
-:root[data-canvas] .app-shell[style*="--dashboard-background-override"] {
+:root[data-canvas] .app-shell[data-dashboard-canvas] {
   --canvas-grain: none;
   --canvas-fill-layer: none;
   --canvas-fill-size: auto;

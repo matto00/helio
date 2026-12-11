@@ -142,7 +142,7 @@
   background:
     linear-gradient(var(--app-success-surface), var(--app-success-surface)),
     var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--panel-surface, var(--app-surface));
+    var(--canvas-pinned-bg, var(--panel-surface, var(--app-surface)));
 }
 
 .ui-data-grid__table tbody tr td.ui-data-grid__cell--tone-success {
@@ -154,7 +154,7 @@
   background:
     linear-gradient(var(--app-success-surface), var(--app-success-surface)),
     var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--panel-surface, var(--app-surface));
+    var(--canvas-pinned-bg, var(--panel-surface, var(--app-surface)));
 }
 
 .ui-data-grid__tone-mark--success {
@@ -169,7 +169,7 @@
   background:
     linear-gradient(var(--app-warning-surface), var(--app-warning-surface)),
     var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--panel-surface, var(--app-surface));
+    var(--canvas-pinned-bg, var(--panel-surface, var(--app-surface)));
 }
 
 .ui-data-grid__table tbody tr td.ui-data-grid__cell--tone-warning {
@@ -181,7 +181,7 @@
   background:
     linear-gradient(var(--app-warning-surface), var(--app-warning-surface)),
     var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--panel-surface, var(--app-surface));
+    var(--canvas-pinned-bg, var(--panel-surface, var(--app-surface)));
 }
 
 .ui-data-grid__tone-mark--warning {
@@ -196,7 +196,7 @@
   background:
     linear-gradient(var(--app-error-surface), var(--app-error-surface)),
     var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--panel-surface, var(--app-surface));
+    var(--canvas-pinned-bg, var(--panel-surface, var(--app-surface)));
 }
 
 .ui-data-grid__table tbody tr td.ui-data-grid__cell--tone-error {
@@ -208,7 +208,7 @@
   background:
     linear-gradient(var(--app-error-surface), var(--app-error-surface)),
     var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--panel-surface, var(--app-surface));
+    var(--canvas-pinned-bg, var(--panel-surface, var(--app-surface)));
 }
 
 .ui-data-grid__tone-mark--error {

@@ -4,9 +4,35 @@
 import type { Panel } from "../../panels/types/panel";
 import type { ResourceMeta } from "../../../types/models";
 
+export const GRADIENT_DIRECTIONS = [
+  "to-bottom",
+  "to-right",
+  "to-bottom-right",
+  "to-top-right",
+  "radial",
+] as const;
+export type GradientDirection = (typeof GRADIENT_DIRECTIONS)[number];
+
+export const CANVAS_TEXTURES = ["grain", "paper"] as const;
+export type CanvasTexture = (typeof CANVAS_TEXTURES)[number];
+
+/** HEL-2029: the optional canvas of a dashboard appearance, painted instead of the flat colours when present. A gradient
+ *  has 2 or 3 `#rrggbb` stops (the first is the centre of a radial one). Absent (never `null`) means none. */
+export type DashboardCanvas =
+  | { kind: "gradient"; stops: string[]; direction: GradientDirection }
+  | { kind: "texture"; texture: CanvasTexture };
+
 export interface DashboardAppearance {
   background: string;
   gridBackground: string;
+  canvas?: DashboardCanvas;
+}
+
+/** HEL-2029 D6: the share view's only appearance projection (`GET /api/dashboards/:id/panels`). */
+export interface DashboardBackground {
+  color: string;
+  gridColor: string;
+  canvas?: DashboardCanvas;
 }
 
 export interface DashboardLayoutItem {

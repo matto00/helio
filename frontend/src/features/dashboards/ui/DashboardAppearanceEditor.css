@@ -157,3 +157,94 @@
   font-size: var(--text-xs);
   line-height: 1.4;
 }
+
+/* The popover is an `--app-surface-strong` interior, where DESIGN.md section 3 (HEL-866) gives a selected state
+   `--app-surface-soft`; the shared indicator's `--app-surface-raised` is invisible on it (1.00:1 light, 1.04:1 dark). */
+.dashboard-appearance-editor__kinds .ui-segmented__indicator {
+  background: var(--app-surface-soft);
+}
+
+/* The four kinds fill the popover's width (the shared control's default padding would overflow it). */
+.dashboard-appearance-editor__kinds .ui-segmented {
+  display: flex;
+  width: 100%;
+}
+
+.dashboard-appearance-editor__kinds .ui-segmented__option {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 var(--space-2);
+}
+
+/* HEL-2029: the kind picker is the shared SegmentedRadioGroup. The texture chooser is a radiogroup of tile swatches that
+   follows the Canvas swatches of Settings (CanvasStylePicker.css): hairline border, accent border and wash when selected.
+   The tile's texture comes from `app/App.dashboardCanvas.css` (keyed by `data-texture`); here it only gets the canvas
+   colour, a size and the repeat size of the tile. */
+.dashboard-texture-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.dashboard-texture-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-lg);
+  background: transparent;
+  color: var(--app-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard-texture-swatch--selected {
+  border-color: var(--app-accent);
+  background: var(--app-accent-dim);
+}
+
+.dashboard-texture-swatch:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+.dashboard-texture-swatch__tile {
+  display: block;
+  height: 56px;
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background-color: var(--app-bg);
+  background-image: var(--dashboard-texture-tile);
+  background-size: 240px 240px;
+}
+
+.dashboard-texture-swatch__tile[data-texture="grain"] {
+  background-size: 180px 180px;
+}
+
+.dashboard-texture-swatch__label {
+  font-size: var(--text-sm);
+}
+
+.dashboard-appearance-editor__stop-button {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.dashboard-appearance-editor__stop-button:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+.dashboard-appearance-editor__gradient {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

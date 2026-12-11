@@ -3,7 +3,7 @@ package com.helio.api.routes.dashboards
 import com.helio.api._
 import com.helio.domain.model._
 import com.helio.domain.panels.OutputPanel
-import com.helio.api.protocols.dashboards.{DashboardLayoutItemResponse, DashboardLayoutResponse, PublicPanelListResponse}
+import com.helio.api.protocols.dashboards.{DashboardLayoutItemResponse, DashboardLayoutResponse, PublicDashboardBackground, PublicPanelListResponse}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository, PipelineRepository}
@@ -142,8 +142,8 @@ final class PublicPanelListResolver(
               (responses, paged)
             }
             .flatMap { case (responses, paged) =>
-              storedLayoutFor(dashboardId, paged.items.map(_.id.value).toSet).map { layout =>
-                PublicPanelListResponse(responses, paged.total, paged.offset, paged.limit, layout)
+              storedLayoutFor(dashboardId, paged.items.map(_.id.value).toSet).map { case (layout, background) =>
+                PublicPanelListResponse(responses, paged.total, paged.offset, paged.limit, layout, background)
               }
             }
         }
@@ -154,22 +154,32 @@ final class PublicPanelListResolver(
    *  Called only inside the route's `authorizeResourceWithSharing` block, which has already admitted the caller for exactly
    *  this dashboard id; only `layout` is read out of the row. A row that cannot be read (deleted mid-request, repo not wired)
    *  degrades to empty breakpoints, never a failed page. */
-  private def storedLayoutFor(dashboardId: String, panelIds: Set[String]): Future[DashboardLayoutResponse] = {
+  private def storedLayoutFor(
+      dashboardId: String,
+      panelIds: Set[String]
+  ): Future[(DashboardLayoutResponse, PublicDashboardBackground)] = {
     def project(items: Vector[DashboardLayoutItem]): Vector[DashboardLayoutItemResponse] =
       items.filter(i => panelIds.contains(i.panelId.value)).map(DashboardLayoutItemResponse.fromDomain)
-    val empty = DashboardLayoutResponse(Vector.empty, Vector.empty, Vector.empty, Vector.empty)
+    val empty = (
+      DashboardLayoutResponse(Vector.empty, Vector.empty, Vector.empty, Vector.empty),
+      PublicDashboardBackground.fromDomain(DashboardAppearance.Default)
+    )
     dashboardRepoOpt match {
       case None => Future.successful(empty)
       case Some(repo) =>
         // Privileged (RLS-bypassing) read, correct here: the caller was already admitted for this dashboard id by
-        // `authorizeResourceWithSharing` (a share token has no user for RLS to key on), and only `layout` is projected below.
+        // `authorizeResourceWithSharing` (a share token has no user for RLS to key on). Only `layout` and the three
+        // background fields (HEL-2029, built field by field) are projected below; no other appearance or owner field.
         repo.findByIdInternal(DashboardId(dashboardId)).map {
           case Some(dashboard) =>
-            DashboardLayoutResponse(
-              project(dashboard.layout.lg),
-              project(dashboard.layout.md),
-              project(dashboard.layout.sm),
-              project(dashboard.layout.xs)
+            (
+              DashboardLayoutResponse(
+                project(dashboard.layout.lg),
+                project(dashboard.layout.md),
+                project(dashboard.layout.sm),
+                project(dashboard.layout.xs)
+              ),
+              PublicDashboardBackground.fromDomain(dashboard.appearance)
             )
           case None => empty
         }

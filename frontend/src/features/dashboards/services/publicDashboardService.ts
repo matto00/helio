@@ -6,7 +6,8 @@
 
 import { httpClient } from "../../../services/httpClient";
 import type { Panel } from "../../panels/types/panel";
-import type { DashboardLayout } from "../types/dashboard";
+import type { DashboardBackground, DashboardLayout } from "../types/dashboard";
+import { parseDashboardBackground } from "./publicDashboardBackground";
 import type { DatasetFieldType } from "../../sources/types/dataSource";
 import type { PagedResult } from "../../../types/models";
 import { shareTokenHeaders } from "./shareTokenHeaders";
@@ -27,20 +28,22 @@ import type {
 export interface PublicDashboardPanels {
   panels: Panel[];
   layout: DashboardLayout;
+  /** HEL-2029: the dashboard's background; the default when an older server sends none. */
+  background?: DashboardBackground;
 }
 
 export async function fetchPublicDashboardPanels(
   dashboardId: string,
   token: string,
 ): Promise<PublicDashboardPanels> {
-  const response = await httpClient.get<PagedResult<Panel> & { layout?: DashboardLayout }>(
-    `/api/dashboards/${dashboardId}/panels`,
-    shareTokenHeaders(token),
-  );
+  const response = await httpClient.get<
+    PagedResult<Panel> & { layout?: DashboardLayout; dashboardBackground?: unknown }
+  >(`/api/dashboards/${dashboardId}/panels`, shareTokenHeaders(token));
   // A missing `layout` (an older server) degrades to empty breakpoints: every panel is then auto-placed.
   return {
     panels: response.data.items,
     layout: response.data.layout ?? { lg: [], md: [], sm: [], xs: [] },
+    background: parseDashboardBackground(response.data.dashboardBackground),
   };
 }
 

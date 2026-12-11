@@ -32,6 +32,10 @@ async function openEditor(page: Page, theme: "light" | "dark") {
   await trigger.click();
   const form = page.locator("form.popover__panel");
   await expect(form).toBeVisible();
+  // HEL-2029: the editor opens on its kind picker; the colour presets, colour fields and the contrast warning this file
+  // exercises belong to the Color kind, which is also its tallest body, so the fit assertions stay the strictest.
+  await form.getByRole("radio", { name: "Color" }).click();
+  await expect(form.getByRole("radio", { name: "Color" })).toHaveAttribute("aria-checked", "true");
   return form;
 }
 

@@ -45,6 +45,8 @@ const EXCLUDED: Record<string, string> = {
   "features/auth/ui/auth.css": "the sign-in screen has no canvas",
   "features/settings/ui/CanvasStylePicker.css":
     "the swatch tile paints the option itself over its base",
+  "features/dashboards/ui/DashboardAppearanceEditor.css":
+    "the texture swatch tile paints the option itself (base plus the dashboard texture tile), as the Canvas swatch does",
   // Edit-mode / drag / resize cards paint `--app-surface` (a card), not the canvas.
   "features/panels/ui/grid/PanelGrid.layout.css":
     "a card surface or the panel's own colour, not the canvas",
@@ -70,7 +72,7 @@ describe("canvas fill layers (task 3.3)", () => {
 
   it("clears the layer under a user-chosen dashboard background", () => {
     expect(canvasCss).toMatch(
-      /\.app-shell\[style\*="--dashboard-background-override"\]\s*\{[^}]*--canvas-fill-layer:\s*none/,
+      /\.app-shell\[data-dashboard-canvas\]\s*\{[^}]*--canvas-fill-layer:\s*none/,
     );
   });
 
@@ -98,7 +100,7 @@ describe("canvas fill layers (task 3.3)", () => {
   it("each tone-coloured pinned cell rule layers the fill layer between the wash and the panel surface", () => {
     const css = readFileSync(join(SRC, "features/panels/ui/renderers/TableRenderer.css"), "utf8");
     const pinned = css.match(
-      /linear-gradient\(var\(--app-(\w+)-surface\), var\(--app-\1-surface\)\),\s*var\(--canvas-fill-layer, none\) 0 0 \/ var\(--canvas-fill-size, auto\),\s*var\(--panel-surface, var\(--app-surface\)\)/g,
+      /linear-gradient\(var\(--app-(\w+)-surface\), var\(--app-\1-surface\)\),\s*var\(--canvas-fill-layer, none\) 0 0 \/ var\(--canvas-fill-size, auto\),\s*var\(--canvas-pinned-bg, var\(--panel-surface, var\(--app-surface\)\)\)/g,
     );
     // success, warning and error, each as a row rule and a cell rule.
     expect(pinned).toHaveLength(6);

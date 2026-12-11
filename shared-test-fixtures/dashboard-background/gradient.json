@@ -1,0 +1,9 @@
+{
+  "canvas": {
+    "direction": "to-bottom-right",
+    "kind": "gradient",
+    "stops": ["#9ca3af", "#a1a1aa"]
+  },
+  "color": "transparent",
+  "gridColor": "transparent"
+}

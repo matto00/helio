@@ -12,7 +12,44 @@
     "gridBackground": {
       "type": "string",
       "minLength": 1
+    },
+    "canvas": {
+      "$ref": "#/$defs/canvas",
+      "description": "HEL-2029: OMITTED (never null) when absent. When present it is painted instead of the two flat colours; an appearance written without it clears it."
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "canvas": {
+      "description": "HEL-2029: the optional canvas of a dashboard appearance, painted instead of the flat colours when present. A soft gradient (2 to 3 hex stops and a direction) or a subtle texture. Nothing is clamped: an unknown kind, direction, texture or key, or a stop count outside 2..3, is a 400 naming the field. Hex stops are stored lowercase. The public panel list's dashboardBackground references this definition.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "stops", "direction"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "gradient" },
+            "stops": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            },
+            "direction": {
+              "enum": ["to-bottom", "to-right", "to-bottom-right", "to-top-right", "radial"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "texture"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "texture" },
+            "texture": { "enum": ["grain", "paper"] }
+          }
+        }
+      ]
+    }
+  }
 }

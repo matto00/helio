@@ -88,10 +88,23 @@ function parseableOr(value: string, fallback: string): string {
  *  copy of the palette. Call at render time — the caller is responsible for
  *  re-invoking (and thus re-reading) on theme change; see `ChartPanel`'s
  *  `useTheme` dependency. */
-export function resolveChartTheme(): ChartThemeTokens {
+export function resolveChartTheme(host?: Element | null): ChartThemeTokens {
   if (typeof document === "undefined") return FALLBACK_CHART_THEME;
-  const styles = getComputedStyle(document.documentElement);
+  // HEL-2029 D4 carrier: with a host (the chart's container) the muted and tone tokens are read off the HOST, where a
+  // dashboard canvas re-binds `--app-text-muted` and `--panel-tone-*` to values adapted for its backdrop; the tones fall
+  // back to the root `--app-*` (which are never re-bound). No host reads the root exactly as before.
+  const styles = getComputedStyle(host ?? document.documentElement);
   const read = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback;
+  const rootStyles = getComputedStyle(document.documentElement);
+  const rootRead = (name: string, fallback: string) =>
+    rootStyles.getPropertyValue(name).trim() || fallback;
+  const tone = (name: "success" | "warning" | "error") =>
+    host
+      ? parseableOr(
+          read(`--panel-tone-${name}`, rootRead(`--app-${name}`, FALLBACK_CHART_THEME[name])),
+          FALLBACK_CHART_THEME[name],
+        )
+      : parseableOr(read(`--app-${name}`, FALLBACK_CHART_THEME[name]), FALLBACK_CHART_THEME[name]);
   return {
     surfaceStrong: read("--app-surface-strong", FALLBACK_CHART_THEME.surfaceStrong),
     borderSubtle: read("--app-border-subtle", FALLBACK_CHART_THEME.borderSubtle),
@@ -109,15 +122,9 @@ export function resolveChartTheme(): ChartThemeTokens {
       read("--app-accent", FALLBACK_CHART_THEME.accent),
       FALLBACK_CHART_THEME.accent,
     ),
-    success: parseableOr(
-      read("--app-success", FALLBACK_CHART_THEME.success),
-      FALLBACK_CHART_THEME.success,
-    ),
-    warning: parseableOr(
-      read("--app-warning", FALLBACK_CHART_THEME.warning),
-      FALLBACK_CHART_THEME.warning,
-    ),
-    error: parseableOr(read("--app-error", FALLBACK_CHART_THEME.error), FALLBACK_CHART_THEME.error),
+    success: tone("success"),
+    warning: tone("warning"),
+    error: tone("error"),
   };
 }
 
