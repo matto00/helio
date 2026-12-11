@@ -9,6 +9,8 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository, PipelineRepository}
 import com.helio.services.panels.OutputControlsValidator
 
+import org.slf4j.LoggerFactory
+
 import scala.concurrent.{ExecutionContext, Future}
 
 /** HEL-1291: the public panel-list assembly (dataAsOf, orphaned control ids, owner-view rule).
@@ -30,6 +32,8 @@ final class PublicPanelListResolver(
   // per `output-panel-placement`'s Requirement 3 ("reported as orphaned wherever the panel's
   // controls are read") using the SAME decision `OutputControlsValidator.reject` (write-time)
   // makes — never a second, independently-maintained copy.
+  private val log = LoggerFactory.getLogger(getClass)
+
   private val outputControlsValidator = new OutputControlsValidator(outputRepo, nodeSnapshotRepoOpt.orNull)
 
   /** `None` for any panel kind other than `OutputPanel`, or when the pipeline repo is unavailable
@@ -93,10 +97,24 @@ final class PublicPanelListResolver(
         // HEL-1863: one standing query for the page's Output panels; a panel whose Output is not live is marked `removed`
         // and gets no `dataAsOf` and no orphan computation (nothing about that Output is read).
         val boundIds = paged.items.collect { case op: OutputPanel => op.outputId.map(_.value) }.flatten
-        outputRepo.liveOutputIds(DashboardId(dashboardId), boundIds).flatMap { live =>
+        // HEL-2048: the SAME single statement also returns each live Output's stored kind. Liveness is the keys alone (C2);
+        // the kind is decoded here, and one this build cannot decode (a rolling deploy) only drops the hint.
+        outputRepo.liveOutputKinds(DashboardId(dashboardId), boundIds).flatMap { liveKinds =>
           def isRemoved(panel: Panel): Boolean = panel match {
-            case op: OutputPanel => op.outputId.exists(id => !live.contains(id.value))
+            case op: OutputPanel => op.outputId.exists(id => !liveKinds.contains(id.value))
             case _               => false
+          }
+          def outputKindOf(panel: Panel): Option[String] = panel match {
+            case op: OutputPanel if !isRemoved(panel) =>
+              op.outputId.flatMap(id => liveKinds.get(id.value)).flatMap { raw =>
+                OutputKind.fromString(raw) match {
+                  case Right(kind) => Some(OutputKind.asString(kind))
+                  case Left(_) =>
+                    log.warn("Panel list: Output of panel {} has a kind this build does not know ('{}'); serving the panel without outputKind", panel.id.value, raw)
+                    None
+                }
+              }
+            case _ => None
           }
           Future.sequence(paged.items.map(panel =>
             if (isRemoved(panel)) Future.successful((panel, Option.empty[String], Set.empty[String]))
@@ -117,7 +135,8 @@ final class PublicPanelListResolver(
                   dataAsOf,
                   orphanedControlIds = if (isRemoved(panel)) None else Some(orphanedIds),
                   includeOwnerId = ownerView,
-                  outputAccess = if (isRemoved(panel)) Some("removed") else None
+                  outputAccess = if (isRemoved(panel)) Some("removed") else None,
+                  outputKind = outputKindOf(panel)
                 )
               }
               (responses, paged)

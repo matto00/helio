@@ -86,7 +86,9 @@ class OutputKindDriftSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
         "outputs/create-output-request.schema.json"                           -> Seq("properties", "kind"),
         "pipelines/create-pipeline-transactional-output-request.schema.json"  -> Seq("properties", "kind"),
         "pipelines/draft-save-request.schema.json"                            -> Seq("$defs", "DraftOutput", "properties", "kind"),
-        "pipelines/draft-save-response.schema.json"                           -> Seq("$defs", "SavedOutput", "properties", "kind")
+        "pipelines/draft-save-response.schema.json"                           -> Seq("$defs", "SavedOutput", "properties", "kind"),
+        // HEL-2048: the panel list's read-time hint on a live Output panel
+        "panels/panel.schema.json"                                            -> Seq("properties", "outputKind")
       )
       sites.foreach { case (file, path) => withClue(file)(schemaKindEnum(file, path: _*) shouldBe canonical) }
     }

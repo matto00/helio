@@ -13,10 +13,12 @@ import { isStoryPanelsEnabled } from "../../panels/ui/grid/story/storyPrefs";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import type { ShelfDashboardContent } from "../hooks/useShelfContent";
 import { buildIconBlocks } from "../utils/iconBlocks";
+import { OUTPUT_KIND_GLYPHS } from "../utils/outputKindGlyphs";
 import { LayoutThumbnail, thumbnailItems } from "./LayoutThumbnail";
 
-// The panel types' own icons (OutputPicker's content-kind list). Output panels: the panel list does not say which kind
-// of Output, so one chart glyph stands for them.
+// The panel types' own icons (OutputPicker's content-kind list). An Output panel with a known kind (the panel list's
+// `outputKind`) draws that kind's glyph instead (OUTPUT_KIND_GLYPHS); the chart glyph here stands for one with no kind
+// (removed, unbound, or a kind this build does not know).
 const TYPE_ICONS: Record<string, LucideIcon> = {
   text: FileText,
   markdown: AlignLeft,
@@ -50,7 +52,14 @@ export function IconThumbnail({
       aria-hidden="true"
     >
       {blocks.map((block) => {
-        const Icon = block.showIcon ? TYPE_ICONS[block.type] : undefined;
+        // An Output block with a known kind draws that kind's glyph; one without keeps the type glyph (the chart).
+        const kind = block.type === "output" ? block.outputKind : undefined;
+        const glyph = kind ?? block.type;
+        const Icon = block.showIcon
+          ? kind === undefined
+            ? TYPE_ICONS[block.type]
+            : OUTPUT_KIND_GLYPHS[kind]
+          : undefined;
         return (
           <span
             key={block.key}
@@ -64,7 +73,7 @@ export function IconThumbnail({
           >
             <span className="home-iblock__fill">
               {Icon === undefined ? null : (
-                <Icon className="home-thumb__icon" size={ICON_SIZE.md} />
+                <Icon className="home-thumb__icon" size={ICON_SIZE.md} data-glyph={glyph} />
               )}
             </span>
           </span>
