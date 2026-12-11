@@ -25,7 +25,11 @@ import { PageSuspenseFallback } from "../../../shared/ui/SuspenseFallback";
 import { fetchPublicDashboardPanels } from "../services/publicDashboardService";
 import { orderPanelsForMobileStack, panelGridConfig } from "../../panels/ui/grid/panelGridConfig";
 import type { Panel } from "../../panels/types/panel";
-import type { DashboardLayout } from "../types/dashboard";
+import type { DashboardBackground, DashboardLayout } from "../types/dashboard";
+import { DEFAULT_DASHBOARD_BACKGROUND } from "../services/publicDashboardBackground";
+import { DashboardAdaptedContext } from "../../../theme/dashboardAdaptedContext";
+import { useThemeOrNull } from "../../../theme/ThemeProvider";
+import { backgroundToAppearance, useDashboardCanvasStyle } from "../hooks/useDashboardCanvasStyle";
 import { isOutputRemoved } from "../../panels/state/panelNarrowing";
 import { PublicPanelBody, PublicPanelTitleRow } from "./PublicPanelBody";
 import { PublicRemovedPanel } from "./PublicRemovedPanel";
@@ -42,7 +46,12 @@ import { Link2 } from "lucide-react";
 type ViewState =
   | "loading"
   | "denied"
-  | { panels: Panel[]; layout: DashboardLayout; groupedIds: ReadonlySet<string> };
+  | {
+      panels: Panel[];
+      layout: DashboardLayout;
+      background: DashboardBackground;
+      groupedIds: ReadonlySet<string>;
+    };
 
 export function PublicDashboardViewerPage() {
   const { dashboardId } = useParams<{ dashboardId: string }>();
@@ -59,12 +68,13 @@ export function PublicDashboardViewerPage() {
     if (!hasToken || dashboardId === undefined || token === null) return;
     let cancelled = false;
     fetchPublicDashboardPanels(dashboardId, token)
-      .then(({ panels, layout }) => {
+      .then(({ panels, layout, background }) => {
         // HEL-2028 D9: a viewer draws a group's members as ordinary panels (no group card), so the group itself is dropped.
         if (!cancelled) {
           setState({
             panels: panels.filter((p) => p.type !== "group"),
             layout,
+            background: background ?? DEFAULT_DASHBOARD_BACKGROUND,
             groupedIds: groupMemberIds(panels),
           });
         }
@@ -103,6 +113,7 @@ export function PublicDashboardViewerPage() {
       panels={state.panels}
       layout={state.layout}
       groupedIds={state.groupedIds}
+      background={state.background}
     />
   );
 }
@@ -116,11 +127,13 @@ function PublicDashboardContent({
   panels,
   layout,
   groupedIds,
+  background,
 }: {
   dashboardId: string;
   token: string;
   panels: Panel[];
   layout: DashboardLayout;
+  background: DashboardBackground;
   /** Members of a stored group: drawn as ordinary panels, but never merged into an automatic story (HEL-2028). */
   groupedIds: ReadonlySet<string>;
 }) {
@@ -144,61 +157,71 @@ function PublicDashboardContent({
       : [];
     return storyStackEntries(ordered, groups);
   }, [panels, layout, storiesEnabled, groupedIds]);
+  // HEL-2029: the dashboard's background (default: the plain theme base) on a wrapper outside the measured viewer, so the
+  // canvas spans the viewport; its adapted text colours reach the cards through `App.dashboardCanvas.css`.
+  const theme = useThemeOrNull()?.theme ?? "dark";
+  const appearance = useMemo(() => backgroundToAppearance(background), [background]);
+  const canvas = useDashboardCanvasStyle(theme, appearance);
   return (
-    <div
-      ref={containerRef}
-      className={`public-dashboard-viewer${showGrid ? " public-dashboard-viewer--grid" : ""}`}
-    >
-      {!mounted ? null : panels.length === 0 ? (
-        <EmptyState
-          icon={<Link2 />}
-          title="Nothing to show yet"
-          description="This dashboard doesn't have any panels."
-        />
-      ) : showGrid ? (
-        <PublicPanelGrid
-          dashboardId={dashboardId}
-          token={token}
-          panels={panels}
-          layout={layout}
-          width={width}
-          groupedIds={groupedIds}
-        />
-      ) : (
-        <ul className="public-dashboard-viewer__panel-list" aria-label="Dashboard panels">
-          {stackEntries.map((entry) => {
-            if (entry.kind === "story") {
-              return (
-                <PublicStoryListItem
-                  key={entry.key}
-                  group={entry.group}
-                  members={entry.members}
-                  dashboardId={dashboardId}
-                  token={token}
-                />
-              );
-            }
-            const { panel } = entry;
-            return (
-              <li key={panel.id} className="public-dashboard-viewer__panel-row">
-                {isOutputRemoved(panel) ? (
-                  <PublicRemovedPanel panel={panel} headingLevel="span" />
-                ) : (
-                  <>
-                    <PublicPanelTitleRow
-                      panel={panel}
+    <DashboardAdaptedContext.Provider value={canvas.adaptedKey}>
+      <div className="public-dashboard-canvas" style={canvas.style} {...canvas.attributes}>
+        <div
+          ref={containerRef}
+          className={`public-dashboard-viewer${showGrid ? " public-dashboard-viewer--grid" : ""}`}
+          style={canvas.gridStyle}
+        >
+          {!mounted ? null : panels.length === 0 ? (
+            <EmptyState
+              icon={<Link2 />}
+              title="Nothing to show yet"
+              description="This dashboard doesn't have any panels."
+            />
+          ) : showGrid ? (
+            <PublicPanelGrid
+              dashboardId={dashboardId}
+              token={token}
+              panels={panels}
+              layout={layout}
+              width={width}
+              groupedIds={groupedIds}
+            />
+          ) : (
+            <ul className="public-dashboard-viewer__panel-list" aria-label="Dashboard panels">
+              {stackEntries.map((entry) => {
+                if (entry.kind === "story") {
+                  return (
+                    <PublicStoryListItem
+                      key={entry.key}
+                      group={entry.group}
+                      members={entry.members}
                       dashboardId={dashboardId}
                       token={token}
-                      headingLevel="span"
                     />
-                    <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
-                  </>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+                  );
+                }
+                const { panel } = entry;
+                return (
+                  <li key={panel.id} className="public-dashboard-viewer__panel-row">
+                    {isOutputRemoved(panel) ? (
+                      <PublicRemovedPanel panel={panel} headingLevel="span" />
+                    ) : (
+                      <>
+                        <PublicPanelTitleRow
+                          panel={panel}
+                          dashboardId={dashboardId}
+                          token={token}
+                          headingLevel="span"
+                        />
+                        <PublicPanelBody panel={panel} dashboardId={dashboardId} token={token} />
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </DashboardAdaptedContext.Provider>
   );
 }

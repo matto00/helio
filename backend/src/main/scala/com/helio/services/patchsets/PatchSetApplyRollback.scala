@@ -349,12 +349,12 @@ private[services] object PatchSetApplyRollback {
       appearance  = Some(panelAppearancePayloadFromDomain(prior.appearance))
     )
 
-  private def fullDashboardInverse(prior: Dashboard): UpdateDashboardRequest = {
+  private[services] def fullDashboardInverse(prior: Dashboard): UpdateDashboardRequest = {
     def layoutItems(items: Vector[DashboardLayoutItem]): Vector[DashboardLayoutItemPayload] =
       items.map(i => DashboardLayoutItemPayload(i.panelId.value, i.x, i.y, i.w, i.h))
     UpdateDashboardRequest(
       name       = Some(prior.name),
-      appearance = Some(DashboardAppearancePayload(Some(prior.appearance.background), Some(prior.appearance.gridBackground))),
+      appearance = Some(DashboardAppearancePayload(Some(prior.appearance.background), Some(prior.appearance.gridBackground), prior.appearance.canvas.map(DashboardCanvas.encode))),
       layout = Some(DashboardLayoutPatchPayload(
         lg = Some(layoutItems(prior.layout.lg)),
         md = Some(layoutItems(prior.layout.md)),

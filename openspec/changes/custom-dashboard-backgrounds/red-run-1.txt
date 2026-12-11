@@ -1,0 +1,30 @@
+HEL-2029 red run (C12), before any implementation code. Output trimmed to the result lines (logback WARN noise removed).
+
+== backend: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.ApiRoutesDashboardCanvasSpec" ==
+[info] - should the export of a dashboard with no canvas omits the key        (passes: nothing writes canvas yet)
+[info] - should the public panel list carries exactly dashboardBackground {color, gridColor, canvas?} for owner and public callers *** FAILED ***
+[info]   java.util.NoSuchElementException: key not found: dashboardBackground
+[info] Total number of tests run: 9
+[info] Tests: succeeded 3, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.ApiRoutesDashboardCanvasSpec
+
+== frontend: npm test -- --testPathPatterns="dashboardCanvas.test|chartAppearance.host|DashboardAppearanceEditor.kinds" --maxWorkers=3 ==
+(the three suites fail to compile: the feature does not exist yet; a compile-level red, recorded as such)
+FAIL src/theme/dashboardCanvas.test.ts
+  TS2307: Cannot find module './dashboardCanvas' or its corresponding type declarations.
+  TS2305: Module '"./theme"' has no exported member 'DASHBOARD_GRADIENT_PRESETS'.
+  TS2353: 'canvas' does not exist in type 'DashboardAppearance'.
+  (CONTRACT_RATIO / themeAppearancePalette not exported from panelReadableTones.ts / appearance.ts)
+FAIL src/features/dashboards/ui/DashboardAppearanceEditor.kinds.test.tsx
+  TS2305: Module '"../../../theme/theme"' has no exported member 'DASHBOARD_GRADIENT_PRESETS'.
+  TS2353: 'canvas' does not exist in type 'DashboardAppearance'.
+FAIL src/utils/chartAppearance.host.test.ts
+  resolveChartTheme takes no host argument.
+Test Suites: 3 failed, 3 total
+Tests:       0 total
+
+== e2e ==
+The e2e specs (e2e/hel2029-*.spec.ts) are written after the implementation because their selectors are the editor's
+own; their red evidence is the mutation table in mutations.md (each guard removed, spec red, restored, green).
