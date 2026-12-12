@@ -1,0 +1,16 @@
+Green run on unmutated code (git diff backend/src/main is empty).
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.patchsets.RefinementPatchSetGateSpec com.helio.services.patchsets.RefinementHostGateSpec com.helio.services.patchsets.RefinementWiredHostGateSpec"
+(run with DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2090?user=$USER DB_USER=$USER; stdout is 110 KB of logs, summary lines below)
+
+[info] RefinementWiredHostGateSpec:
+[info] - should refuse an inline sql root whose host was not typed with a 422 body that omits its database, user and password
+[info]   + sql host refusal: 422 {"kind":"InvalidProposal","message":"edits[0].roots[0]: refine-fixture.test:37023 is not a host of the user's saved sources or connectors, and the user has not typed it in this conversation, so it was not contacted. An inline source root must use a saved source by sourceId, or be removed. To use this host, its URL must be included in the message that asks for it."}
+[info] - should refuse an inline sql root with tlsMode insecure and no consent with a 422 body that omits its values and host
+[info] RefinementPatchSetGateSpec:
+[info] - should name no database, user or password in a sql host refusal
+[info] - should name no database, user, password, host or port in a sql tlsMode refusal
+[info] RefinementHostGateSpec:
+[info] an inline sql root
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 26, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.

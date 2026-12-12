@@ -1,0 +1,13 @@
+M4: RefinementPatchSetGate.refusal, InlineFetchRoots.Sql(c) TLS branch:
+  Some(s"${tlsMessage(located)} ${c.user}")
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.patchsets.RefinementPatchSetGateSpec com.helio.services.patchsets.RefinementHostGateSpec com.helio.services.patchsets.RefinementWiredHostGateSpec"
+Exit code: 1
+Evidence: sbt stdout summary lines (full stdout is 84 KB of logs):
+
+[info] - should open no connection with tlsMode insecure unless the user asked, even for an admitted host (control: consent) *** FAILED ***
+[info] - should name no database, user, password, host or port in a sql tlsMode refusal *** FAILED ***
+[info] - should refuse an inline sql root with tlsMode insecure and no consent with a 422 body that omits its values and host *** FAILED ***
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 23, failed 3, canceled 0, ignored 0, pending 0
+
+Predicted red set (design D4): TLS-refusal case at unit, service and wired layers; all else green. Observed: identical.

@@ -50,7 +50,17 @@ class RefinementHostGateSpec
 
   private def sqlRoot(tlsMode: Option[String] = None): String = {
     val tls = tlsMode.map(m => s""","tlsMode":"$m"""").getOrElse("")
-    s"""{"type":"sql","name":"S","clientId":"r0","sqlConfig":{"dialect":"postgresql","host":"${fx.sqlHost}","port":${fx.sqlPort},"database":"app","user":"ro","password":"","query":"SELECT 1"$tls}}"""
+    s"""{"type":"sql","name":"S","clientId":"r0","sqlConfig":{"dialect":"postgresql","host":"${fx.sqlHost}","port":${fx.sqlPort},"database":"$SqlDatabase","user":"$SqlUser","password":"$SqlPassword","query":"SELECT 1"$tls}}"""
+  }
+
+  // HEL-2090: distinctive values, so an absence check cannot pass or fail by accident ("ro" is inside "root"/"from").
+  private val SqlDatabase = "hel2090dbqxv"
+  private val SqlUser     = "hel2090userkzw"
+  private val SqlPassword = "hel2090pwjrn"
+
+  private def assertNoSqlValues(message: String): Unit = {
+    val lower = message.toLowerCase
+    Seq(SqlDatabase, SqlUser, SqlPassword).foreach(v => lower should not include v.toLowerCase)
   }
 
   private def pipelineCreate(root: String): String =
@@ -175,6 +185,7 @@ class RefinementHostGateSpec
       val message = refused(ask(serviceFor(transportOf(create, create)), user, dash.id.value, "Add a pipeline from my database"))
       fx.sqlAccepts shouldBe 0
       message should include(s"${fx.sqlHost}:${fx.sqlPort}")
+      assertNoSqlValues(message)
 
       ask(serviceFor(transportOf(create)), user, dash.id.value, s"Add a pipeline from ${fx.sqlUrl}")
       fx.sqlAccepts should be >= 1
@@ -188,6 +199,9 @@ class RefinementHostGateSpec
       fx.sqlAccepts shouldBe 0
       message should include("tlsMode")
       message should not include "Do not retry"
+      assertNoSqlValues(message)
+      message should not include fx.sqlHost
+      message should not include fx.sqlPort.toString
 
       ask(serviceFor(transportOf(create)), user, dash.id.value, s"Use insecure. Add a pipeline from ${fx.sqlUrl}")
       fx.sqlAccepts should be >= 1
