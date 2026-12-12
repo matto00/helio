@@ -39,7 +39,6 @@ import type { Step } from "../types/step";
 import { installPhoneShell } from "./pipelineDetailPageTestUtils";
 
 jest.mock("../services/pipelineService", () => ({
-  fetchPipelines: jest.fn(),
   fetchRunHistory: jest.fn(),
   getPipelineById: jest.fn(),
   getPipelineSteps: jest.fn(),

@@ -8,6 +8,7 @@ import { StatusChip } from "../../../shared/ui/StatusChip";
 import { useSortedRows, type SortColumn } from "../../../shared/ui/useSortedRows";
 import { SortableTable, type SortableTableColumn } from "../../../shared/ui/SortableTable";
 import type { PipelineSummary, PipelineRoot } from "../types/pipelineStep";
+import { isSharedPipeline } from "../state/pipelineListAccess";
 import { FolderedTableBodies, type FolderedRowContext } from "../../folders/ui/FolderedTableBodies";
 import type { ResourceFoldersController } from "../../folders/ui/useResourceFolders";
 import { TruncatedRowCountBadge } from "./TruncatedRowCountBadge";
@@ -20,8 +21,8 @@ interface Props {
   /** Called when the owner clicks Share on a row. */
   onShare?: (pipeline: PipelineSummary) => void;
   /** Called when Delete is chosen on a row (HEL-1574: Delete lives on the overview rows, an owner ruling of
-   *  2026-10-14; the page owns the confirm). Shown on every row, like the retired sidebar rows: the server
-   *  enforces ownership. */
+   *  2026-10-14; the page owns the confirm). Shown on the caller's own rows only (HEL-2077: a pipeline shared with
+   *  them has no Delete); the server enforces ownership regardless. */
   onRequestDelete?: (pipeline: PipelineSummary) => void;
   /** A full-width row inserted directly below the row with this id (the delete confirm or its refusal). The row's
    *  own Delete stays where it is, so a double-click can never land on the confirm. */
@@ -181,7 +182,10 @@ export function PipelineListTable({
         colSpan={columnCount}
         itemNoun="pipelines"
         renderRow={(pipeline, folderRow: FolderedRowContext) => {
-          const isOwner = pipeline.ownerId != null && pipeline.ownerId === currentUserId;
+          // HEL-2077: derived, fail-closed (an item with no role and no matching owner is shared); the one decision for
+          // the "Shared" marker and for the owner-only actions below.
+          const isShared = isSharedPipeline(pipeline, currentUserId);
+          const isOwner = !isShared;
           return (
             <Fragment key={pipeline.id}>
               <tr
@@ -192,7 +196,13 @@ export function PipelineListTable({
                 <td className="pipeline-list-table__td">
                   <Link to={`/pipelines/${pipeline.id}`} className="pipeline-list-table__link">
                     {pipeline.name}
+                    {isShared && <span className="sr-only"> (Shared)</span>}
                   </Link>
+                  {isShared && (
+                    <span className="pipeline-list-table__shared-badge" aria-hidden="true">
+                      Shared
+                    </span>
+                  )}
                 </td>
                 <td className="pipeline-list-table__td">
                   <SourcesCell roots={pipeline.roots} />
@@ -257,7 +267,7 @@ export function PipelineListTable({
                         Share
                       </button>
                     )}
-                    {onRequestDelete != null && (
+                    {onRequestDelete != null && isOwner && (
                       <button
                         type="button"
                         className="pipeline-list-table__delete-btn"

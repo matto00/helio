@@ -64,7 +64,6 @@ jest.mock("../../sources/services/dataSourceService", () => ({
 }));
 
 jest.mock("../services/pipelineService", () => ({
-  fetchPipelines: jest.fn(),
   runPipeline: jest.fn(),
   fetchRunHistory: jest.fn(),
   getPipelineById: jest.fn(),

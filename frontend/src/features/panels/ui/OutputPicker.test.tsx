@@ -77,6 +77,7 @@ describe("OutputPicker", () => {
     getPipelinesMock.mockResolvedValue([
       {
         id: "pipe-1",
+        accessRole: "owner",
         name: "Revenue Pipeline",
         roots: [{ id: "root-1", dataSourceId: "src-1", dataSourceName: "Source" }],
         lastRunStatus: null,
@@ -117,6 +118,40 @@ describe("OutputPicker", () => {
     expect(
       screen.getByRole("option", { name: /Signups \(Signups Pipeline\)/ }),
     ).toBeInTheDocument();
+  });
+
+  // HEL-2077: the picker reads the pipelines the user OWNS; a pipeline shared with them is in the loaded list but its name
+  // is never resolved here (the owned-only selector), so its group keeps the placeholder.
+  it("resolves the name of an owned pipeline, not of a pipeline shared with the user", async () => {
+    listAllOutputsMock.mockResolvedValue([
+      makeOutput({ id: "output-1", pipelineId: "pipe-1", name: "Throughput" }),
+      makeOutput({ id: "output-9", pipelineId: "pipe-shared", name: "Theirs" }),
+    ]);
+    renderWithStore(
+      <OutputPicker dashboardId="dashboard-1" currentDashboardPanels={[]} onClose={jest.fn()} />,
+      {
+        dashboards: baseDashboardsState,
+        panels: { items: [] },
+        pipelines: {
+          ...pipelinesState,
+          items: [
+            ...pipelinesState.items,
+            {
+              id: "pipe-shared",
+              accessRole: "viewer" as const,
+              ownerId: "other",
+              name: "Shared Pipeline",
+              roots: [],
+              lastRunStatus: null,
+              lastRunAt: null,
+              lastRunRowCount: null,
+            },
+          ],
+        },
+      },
+    );
+    await waitFor(() => expect(screen.getByText("Revenue Pipeline")).toBeInTheDocument());
+    expect(screen.queryByText("Shared Pipeline")).not.toBeInTheDocument();
   });
 
   it("marks an Output already placed on the current dashboard", async () => {

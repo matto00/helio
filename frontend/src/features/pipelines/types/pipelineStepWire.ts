@@ -145,6 +145,10 @@ export interface PipelineSummary {
   // need updating just to satisfy the type.
   createdAt?: string;
   updatedAt?: string;
+  /** HEL-2077: present ONLY on the items of `GET /api/pipelines`: the caller's role on that pipeline (`owner` for their
+   *  own and on every item of an owner-only list; `editor`/`viewer` on one shared with them). Read it through
+   *  `pipelineListRole`, never directly. */
+  accessRole?: PipelineCallerRole;
   /** HEL-1629: present ONLY on `GET /api/pipelines/:id` (never the list): the `pipeline` fingerprint
    *  `POST /api/pipelines/:id/draft/save` compares in its own transaction. */
   fingerprint?: string;

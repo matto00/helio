@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 import { useAppSelector } from "../../hooks/reduxHooks";
+import { selectOwnedPipelines } from "../pipelines/state/pipelineListAccess";
 import { recentHistoryStore } from "./model/recentHistoryStore";
 
 const SOURCE_DETAIL_PATH = /^\/sources\/([^/]+)$/;
@@ -37,7 +38,8 @@ const PIPELINE_DETAIL_PATH = /^\/pipelines\/([^/]+)$/;
 export function RecentVisitsRouteObserver() {
   const location = useLocation();
   const sources = useAppSelector((state) => state.sources.items);
-  const pipelines = useAppSelector((state) => state.pipelines.items);
+  // HEL-2077: owned pipelines only, as before the shared list existed.
+  const pipelines = useAppSelector(selectOwnedPipelines);
 
   useEffect(() => {
     const sourceMatch = SOURCE_DETAIL_PATH.exec(location.pathname);

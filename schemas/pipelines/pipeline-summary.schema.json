@@ -34,6 +34,11 @@
     "tag": { "type": ["string", "null"] },
     "createdAt": { "type": "string" },
     "updatedAt": { "type": "string" },
+    "accessRole": {
+      "type": "string",
+      "enum": ["owner", "editor", "viewer"],
+      "description": "Present ONLY on the items of GET /api/pipelines (HEL-2077): the caller's role on that pipeline. `owner` whenever the caller owns it, and on every item of the default (owner-only) list; `editor` or `viewer` on a pipeline shared with the caller by a named grant (`?include=shared`). Absent on every other route."
+    },
     "fingerprint": {
       "type": "string",
       "pattern": "^v1:[0-9a-f]{64}$",

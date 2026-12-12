@@ -17,7 +17,6 @@ export function dataSourceServiceMock() {
 
 export function pipelineServiceMock() {
   return {
-    fetchPipelines: jest.fn(),
     runPipeline: jest.fn(),
     fetchRunHistory: jest.fn(),
     getPipelineById: jest.fn(),

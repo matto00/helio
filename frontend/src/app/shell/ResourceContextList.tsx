@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { useFolderCreateForm } from "../../features/folders/ui/FolderCreateControl";
 import { useResourceFolders } from "../../features/folders/ui/useResourceFolders";
+import { isSharedPipeline } from "../../features/pipelines/state/pipelineListAccess";
 import { fetchScheduledItems } from "../../features/pipelines/state/scheduledItemsSlice";
 import {
   fetchPipelines,
@@ -33,6 +34,8 @@ interface Row {
   name: string;
   meta: string | null;
   to: string;
+  /** HEL-2077: shared with the user (a pipeline on a named grant). */
+  shared: boolean;
 }
 
 const COPY = {
@@ -67,6 +70,8 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
   const collection = useAppSelector((state) =>
     kind === "pipelines" ? state.pipelines : state.sources,
   );
+  const pipelineItems = useAppSelector((state) => state.pipelines.items);
+  const currentUserId = useAppSelector((state) => state.auth?.currentUser?.id ?? null);
   const [query, setQuery] = useState("");
   const [movingId, setMovingId] = useState<string | null>(null);
   const drag = useFolderDrag((itemId, folderId) => void move(itemId, folderId));
@@ -104,11 +109,18 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
       );
     }
   }
+  // HEL-2077: a pipeline shared with the user is marked like a shared dashboard (sources are never shared).
+  const sharedIds = new Set(
+    kind === "pipelines"
+      ? pipelineItems.filter((p) => isSharedPipeline(p, currentUserId)).map((p) => p.id)
+      : [],
+  );
   const rows: Row[] = collection.items.map((item) => ({
     id: item.id,
     name: item.name,
     meta: meta.get(item.id) ?? null,
     to: `${copy.base}/${item.id}`,
+    shared: sharedIds.has(item.id),
   }));
 
   const normalized = query.toLowerCase().trim();
@@ -130,7 +142,17 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
             className="context-list__row"
             aria-current={row.id === openId ? "page" : undefined}
           >
-            <span className="context-list__row-name">{row.name}</span>
+            <span className="context-list__row-title">
+              <span className="context-list__row-name">{row.name}</span>
+              {row.shared && (
+                <>
+                  <span className="dashboard-list__shared-badge" aria-hidden="true">
+                    Shared
+                  </span>
+                  <span className="sr-only"> (Shared)</span>
+                </>
+              )}
+            </span>
             {row.meta !== null && <span className="context-list__row-meta">{row.meta}</span>}
           </Link>
           {hasFolders && (

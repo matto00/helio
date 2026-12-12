@@ -1,6 +1,7 @@
 import { selectOwnedDashboards } from "../../dashboards/state/dashboardAccess";
 import { useEffect } from "react";
 
+import { selectOwnedPipelines } from "../../pipelines/state/pipelineListAccess";
 import { fetchPipelines } from "../../pipelines/state/pipelinesSlice";
 import { fetchSources } from "../../sources/state/sourcesSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
@@ -42,6 +43,8 @@ export function useOnboardingHost(): OnboardingHostResult {
   const ownedDashboardCount = useAppSelector((state) => selectOwnedDashboards(state).length);
   const sources = useAppSelector((state) => state.sources);
   const pipelines = useAppSelector((state) => state.pipelines);
+  // HEL-2077: the "make a pipeline" step counts the pipelines the user OWNS (one shared with them is not one made).
+  const ownedPipelineCount = useAppSelector((state) => selectOwnedPipelines(state).length);
   const panels = useAppSelector((state) => state.panels);
 
   // D7 — hydrate the per-user dismissal once per signed-in user id. Skipped
@@ -113,13 +116,23 @@ export function useOnboardingHost(): OnboardingHostResult {
     });
     const steps = {
       source: deriveCollectionStepStatus(sources.status, sources.items.length),
-      pipeline: deriveCollectionStepStatus(pipelines.status, pipelines.items.length),
+      pipeline: deriveCollectionStepStatus(pipelines.status, ownedPipelineCount),
       placement: derivePlacementStepStatus(dashboardStatus, panelStatus),
     };
     if (allOnboardingStepsComplete(steps)) {
       dispatch(recordOnboardingComplete());
     }
-  }, [visible, dismissed, sources, pipelines, dashboards, ownedDashboardCount, panels, dispatch]);
+  }, [
+    visible,
+    dismissed,
+    sources,
+    pipelines,
+    ownedPipelineCount,
+    dashboards,
+    ownedDashboardCount,
+    panels,
+    dispatch,
+  ]);
 
   return { visible };
 }

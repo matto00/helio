@@ -98,6 +98,15 @@ final class PipelineService(
   def listSummaries(user: AuthenticatedUser, tag: Option[String] = None): Future[Vector[PipelineSummaryResponse]] =
     pipelineRepo.listSummaries(user, tag).map(_.map(toSummaryResponse))
 
+  /** HEL-2077: the list `GET /api/pipelines` serves. Owner-only unless `includeShared`, in which case the caller's named
+   *  viewer/editor grants are listed too. Every item carries the caller's `accessRole` (`owner` in the default mode); the
+   *  server callers of [[listSummaries]] are untouched. */
+  def listForCaller(user: AuthenticatedUser, tag: Option[String], includeShared: Boolean): Future[Vector[PipelineSummaryResponse]] =
+    if (includeShared)
+      pipelineRepo.listVisibleSummaries(user, tag).map(_.map { case (s, role) => toSummaryResponse(s).copy(accessRole = Some(role)) })
+    else
+      listSummaries(user, tag).map(_.map(_.copy(accessRole = Some(PipelineRepository.ListRoleOwner))))
+
   /** Sharing-aware read. Owner, editor, and viewer grantees can read. */
   def findSummaryById(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, PipelineSummaryResponse]] =
     pipelineRepo.findSummaryByIdShared(pipelineId, Some(user)).map {

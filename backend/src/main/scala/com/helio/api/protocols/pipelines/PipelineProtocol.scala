@@ -119,7 +119,8 @@ final case class RemovePipelineRootResponse(removedStepCount: Int, removedOutput
  *  never-run pipeline; it is the field the list view's default recency sort actually needs.
  *
  *  HEL-1629: `fingerprint` (the `pipeline` patch-set fingerprint the draft save compares, `v1:` + sha256) is present ONLY on
- *  `GET /api/pipelines/:id`; with `?definition=true` the same response also carries `definition`
+ *  `GET /api/pipelines/:id`; HEL-2077: `accessRole` (`owner`, `editor` or `viewer`) is set on every item of `GET /api/pipelines` and
+ *  nowhere else; with `?definition=true` the same response also carries `definition`
  *  (`{steps, outputs}`) read from the SAME snapshot, which is what a draft is based on. The list never carries either. */
 final case class PipelineSummaryResponse(
     id: String,
@@ -135,7 +136,8 @@ final case class PipelineSummaryResponse(
     createdAt: String = "",
     updatedAt: String = "",
     fingerprint: Option[String] = None,
-    definition: Option[JsValue] = None
+    definition: Option[JsValue] = None,
+    accessRole: Option[String] = None
 )
 
 /** `PipelineProtocol extends PipelineStepProtocol with PipelineAnalyzeProtocol`
@@ -200,7 +202,7 @@ trait PipelineProtocol
     jsonFormat3(PipelineRootSummaryResponse.apply)
   implicit val removePipelineRootResponseFormat: RootJsonFormat[RemovePipelineRootResponse] =
     jsonFormat2(RemovePipelineRootResponse.apply)
-  implicit val pipelineSummaryResponseFormat: RootJsonFormat[PipelineSummaryResponse] = jsonFormat14(PipelineSummaryResponse.apply)
+  implicit val pipelineSummaryResponseFormat: RootJsonFormat[PipelineSummaryResponse] = jsonFormat15(PipelineSummaryResponse.apply)
 
   implicit val assertionFailureDetailFormat: RootJsonFormat[AssertionFailureDetail] =
     jsonFormat4(AssertionFailureDetail.apply)

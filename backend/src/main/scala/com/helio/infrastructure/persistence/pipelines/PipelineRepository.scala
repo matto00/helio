@@ -174,9 +174,56 @@ class PipelineRepository(
         .toVector
     }
   }
+
+  /** HEL-2077: the caller's pipelines plus every pipeline on which they hold a NAMED `viewer`/`editor` grant, each with the
+    * caller's list role (`owner` whenever they own it). A sibling of `listSummaries`, which stays owner-only for its
+    * server callers.
+    *
+    * Two reads, each on its own pool. Step 1 is the access decision and runs in the caller's user context, so
+    * `pipelines_select` applies on the app pool: ONE left join on the caller's own grant row (never a union, so a
+    * pipeline is listed once even when its owner holds a grant row on it), kept where `owner_id = caller OR grant`.
+    * That explicit predicate is the only guard on a BYPASSRLS pool and a second guard beside the policy elsewhere.
+    * Step 2 loads the summaries (roots and their source names, which a grantee's own context cannot read through
+    * `data_sources_owner`) on the system pool for EXACTLY the ids step 1 returned, as `findSummaryByIdShared` does for one
+    * id. It can never widen the set. */
+  def listVisibleSummaries(user: AuthenticatedUser, tag: Option[String] = None): Future[Vector[(PipelineSummary, String)]] = {
+    val uid = UUID.fromString(user.id.value)
+    val tagged = tag match {
+      case Some(t) => pipelinesTable.filter(_.tag === t)
+      case None    => pipelinesTable
+    }
+    val candidates = tagged
+      .joinLeft(permTable.filter(g => g.resourceType === "pipeline" && g.granteeId === uid && g.role.inSet(GrantRoles)))
+      .on((p, g) => p.id === g.resourceId)
+      .filter { case (p, g) => p.ownerId === uid || g.map(_.role).isDefined }
+      .map { case (p, g) => (p.id, p.ownerId, g.map(_.role)) }
+    for {
+      visible <- ctx.withUserContext(user.id.value)(candidates.result)
+      roleById = visible.map { case (id, ownerId, role) => id -> listRole(ownerId == uid, role) }.toMap
+      summaries <-
+        if (roleById.isEmpty) Future.successful(Vector.empty[(PipelineSummary, String)])
+        else ctx.withSystemContext(
+          for {
+            rows  <- summaryQuery(pipelinesTable.filter(p => p.id.inSet(roleById.keySet))).result
+            roots <- rootsByPipelineId(roleById.keySet)
+          } yield rows
+            .sortBy { case (p, _, _, _, _) => p.updatedAt }(Ordering[Instant].reverse)
+            .map { case (p, srcId, srcName, truncated, stepCounts) =>
+              (rowToSummary(p, srcId, srcName, roots.getOrElse(p.id, Vector.empty), truncated, stepCounts), roleById(p.id))
+            }
+            .toVector
+        )
+    } yield summaries
+  }
 }
 
 object PipelineRepository {
+
+  /** HEL-2077: the roles a pipeline LIST item carries. A named grant is `viewer` or `editor` (V16 allows nothing else). */
+  val ListRoleOwner: String = "owner"
+  private val GrantRoles: Set[String] = Set("editor", "viewer")
+  private def listRole(isOwner: Boolean, grantRole: Option[String]): String =
+    if (isOwner) ListRoleOwner else grantRole.getOrElse("viewer")
 
   implicit val instantColumnType: BaseColumnType[Instant] =
     MappedColumnType.base[Instant, Timestamp](

@@ -131,19 +131,53 @@ describe("PipelineListTable folders (HEL-2035)", () => {
     expect(within(after).getByRole("button", { expanded: true })).toBeInTheDocument();
   });
 
-  // A guard, not a user scenario: the real list (`PipelineRepository.listSummaries`) returns only the caller's own
-  // pipelines, so a row owned by someone else never reaches the table today. The table must not depend on that.
-  it("shows Move to on every row it is given, whoever owns it, beside the unchanged Share and Delete", async () => {
+  // HEL-2077: the list now carries pipelines shared with the caller (here "Charlie", owned by someone else). A shared
+  // row is marked, offers Move to, and has neither Share nor Delete (both owner-only).
+  it("shows Move to on every row, Share and Delete on the caller's own rows only, and marks the shared one", async () => {
     const { onShare, onRequestDelete } = renderHarness([]);
     await screen.findByRole("rowgroup", { name: "Folder Finance" });
     for (const name of ["Alpha", "Bravo", "Charlie", "Delta"]) {
       expect(screen.getByRole("button", { name: `Move ${name}` })).toBeInTheDocument();
     }
     expect(screen.queryByRole("button", { name: "Share Charlie" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Delete Charlie" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Share Alpha" }));
     expect(onShare).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole("button", { name: "Delete Charlie" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete Alpha" }));
     expect(onRequestDelete).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("link", { name: "Charlie (Shared)" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Alpha" })).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Shared", { selector: ".pipeline-list-table__shared-badge" }),
+    ).toHaveLength(1);
+  });
+
+  it("trusts the server's accessRole over the owner id, and treats a row with neither as shared", async () => {
+    service.fetchResourceFolders.mockResolvedValue({ folders: [finance], assignments: [] });
+    function RoleHarness() {
+      const folderState = useResourceFolders("pipeline");
+      return (
+        <PipelineListTable
+          pipelines={[
+            { ...pipeline("p-1", "Edited", "other"), accessRole: "editor" },
+            { ...pipeline("p-2", "Mine", "other"), accessRole: "owner" },
+            { ...pipeline("p-3", "Bare", "me"), ownerId: undefined },
+          ]}
+          currentUserId="me"
+          onShare={jest.fn()}
+          onRequestDelete={jest.fn()}
+          folderState={folderState}
+        />
+      );
+    }
+    renderWithStore(<RoleHarness />);
+    await screen.findByRole("rowgroup", { name: "Folder Finance" });
+    expect(screen.getByRole("link", { name: "Edited (Shared)" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Bare (Shared)" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Mine" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Delete Mine" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Delete Edited" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Delete Bare" })).not.toBeInTheDocument();
   });
 
   it("moves a row to a folder, and to Unfiled, from the keyboard-operable picker", async () => {

@@ -30,6 +30,7 @@ const deletePipelineMock = jest.mocked(deletePipeline);
 const pipelines = [
   {
     id: "p-1",
+    accessRole: "owner" as const,
     name: "Sales Pipeline",
     roots: [{ id: "r-1", dataSourceId: "ds-1", dataSourceName: "Sales API" }],
     lastRunStatus: null,
@@ -38,6 +39,7 @@ const pipelines = [
   },
   {
     id: "p-2",
+    accessRole: "owner" as const,
     name: "Inventory Sync",
     roots: [{ id: "r-2", dataSourceId: "ds-2", dataSourceName: "ERP DB" }],
     lastRunStatus: null,

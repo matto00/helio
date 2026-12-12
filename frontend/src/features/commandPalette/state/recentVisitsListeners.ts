@@ -8,6 +8,7 @@
  */
 import type { RootState } from "../../../store/store";
 import type { AppStartListening } from "../../../store/listenerMiddleware";
+import { selectOwnedPipelines } from "../../pipelines/state/pipelineListAccess";
 import { dashboardSeenStore, type DashboardSeenStore } from "../model/dashboardSeenStore";
 import { recentHistoryStore, type RecentHistoryStore } from "../model/recentHistoryStore";
 
@@ -121,7 +122,7 @@ export function addRecentVisitsListeners(
     startListening,
     "pipelines",
     "pipeline",
-    (state) => state.pipelines.items.map((item) => item.id),
+    (state) => selectOwnedPipelines(state).map((item) => item.id),
     store,
   );
 }

@@ -6,6 +6,7 @@ import { Database, LayoutDashboard, Workflow } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { useAppSelector } from "../../hooks/reduxHooks";
+import { selectOwnedPipelines } from "../pipelines/state/pipelineListAccess";
 import { useResourceNavigator, type ResourceRef } from "../../shared/chrome/resourceNavigation";
 import { RECENT_SECTION } from "./model/builtInActions";
 import { recentHistoryStore, type RecentEntry } from "./model/recentHistoryStore";
@@ -70,7 +71,8 @@ export function useRecentPaletteActions(): CommandAction[] {
   const dashboards = useAppSelector((state) => state.dashboards.items);
   const currentUserId = useAppSelector((state) => state.auth?.currentUser?.id ?? null);
   const sources = useAppSelector((state) => state.sources.items);
-  const pipelines = useAppSelector((state) => state.pipelines.items);
+  // HEL-2077: owned pipelines only, as before the shared list existed.
+  const pipelines = useAppSelector(selectOwnedPipelines);
 
   return useMemo(() => {
     const actions: CommandAction[] = [];

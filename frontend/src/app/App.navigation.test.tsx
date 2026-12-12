@@ -285,6 +285,7 @@ describe("App", () => {
     getPipelinesMock.mockResolvedValue([
       {
         id: "pipe-1",
+        accessRole: "owner",
         name: "Revenue ETL",
         roots: [{ id: "root-1", dataSourceId: "src-1", dataSourceName: "Profit" }],
         lastRunStatus: "succeeded",
