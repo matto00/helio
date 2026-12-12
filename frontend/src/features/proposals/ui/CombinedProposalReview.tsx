@@ -135,6 +135,11 @@ export function CombinedProposalReview({
           <p className="eyebrow combined-proposal-review__section-label">
             Dashboard — {dashboard.dashboardName}
           </p>
+          {dashboard.appearance && (
+            <p className="combined-proposal-review__background-note">
+              Includes a custom background
+            </p>
+          )}
           {dashboard.panels.length === 0 ? (
             <p className="combined-proposal-review__empty">No panels proposed.</p>
           ) : (

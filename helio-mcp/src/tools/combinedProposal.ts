@@ -30,6 +30,7 @@ import { HelioApiError } from "../httpClient.js";
 import type { CombinedProposal, PipelineProposalSource, ProposalPanel } from "../types.js";
 import { applyCombinedProposalHandler } from "./combinedProposalHandlers.js";
 import { INSIGHT_CREATE_READS_DOC, OUTPUT_CONFIG_SHORT_POINTER_DOC } from "./outputs.js";
+import { APPEARANCE_DOC, proposalAppearanceSchema } from "./dashboardCanvasSchema.js";
 import { pipelineProposalInputSchema } from "./pipelineProposal.js";
 import { CONTROLS_COMBINED_COPY, CONTROLS_POINTER_DOC, panelSchema } from "./proposal.js";
 
@@ -101,6 +102,7 @@ export function registerCombinedProposalTools(server: McpServer, api: HelioApi):
         dashboard: z.object({
           dashboardName: z.string().min(1),
           panels: z.array(panelSchema),
+          appearance: proposalAppearanceSchema.optional().describe(APPEARANCE_DOC),
         }),
       },
     },
@@ -116,6 +118,7 @@ export function registerCombinedProposalTools(server: McpServer, api: HelioApi):
           dashboard: {
             dashboardName: dashboard.dashboardName,
             panels: dashboard.panels as ProposalPanel[],
+            ...(dashboard.appearance ? { appearance: dashboard.appearance } : {}),
           },
         } as CombinedProposal),
       ),

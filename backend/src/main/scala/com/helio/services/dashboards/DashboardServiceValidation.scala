@@ -145,6 +145,15 @@ object DashboardServiceValidation {
       )
     }
 
+  /** HEL-2084: a proposal's appearance is checked exactly as a PATCH appearance is (canvas decoded strictly, a `400` naming
+   *  the field), plus the proposal contract's rule that BOTH colours are present (PATCH alone defaults a missing one). */
+  private[services] def checkProposalAppearance(p: DashboardAppearancePayload): Either[String, DashboardAppearance] =
+    for {
+      _          <- Either.cond(p.background.isDefined, (), "appearance.background is required")
+      _          <- Either.cond(p.gridBackground.isDefined, (), "appearance.gridBackground is required")
+      appearance <- normalizeAppearance(p)
+    } yield appearance
+
   private[services] def decodeCanvas(raw: Option[JsValue]): Either[String, Option[DashboardCanvas]] =
     raw match {
       case None | Some(JsNull) => Right(None)

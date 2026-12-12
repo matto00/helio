@@ -336,6 +336,16 @@ abstract class ApplyProposalSpecBase
       sql"""SELECT count(*) FROM dataset_rows WHERE data_source_id = $dataSourceId""".as[Int].head
     ))
 
+  /** HEL-2084: an `image_uploads` row owned by `owner` (ACL-free seed); returns its canonical lowercase id. */
+  protected def seedImageUpload(owner: String): String = {
+    val id = UUID.randomUUID().toString
+    await(ctx.withSystemContext(
+      sqlu"""INSERT INTO image_uploads (id, owner_id, storage_key, mime_type, filename, size_bytes)
+             VALUES ($id, $owner::uuid, ${"k-" + id}, 'image/png', 'a.png', 1)"""
+    ))
+    id
+  }
+
   /** HEL-1148: ACL-free total panel count, to prove a rejected proposal created nothing. */
   protected def totalPanelCount(): Int =
     await(ctx.withSystemContext(sql"""SELECT count(*) FROM panels""".as[Int].head))

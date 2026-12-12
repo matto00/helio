@@ -16,6 +16,10 @@
       "items": {
         "$ref": "#/$defs/ProposalPanel"
       }
+    },
+    "appearance": {
+      "$ref": "dashboard-appearance.schema.json",
+      "description": "HEL-2084: the new dashboard's background, the exact shape and validation of PATCH /api/dashboards/:id appearance (both `background` and `gridBackground` are required; an optional `canvas` is a gradient, texture or uploaded image). An image canvas must name an upload the caller owns (the caller is the dashboard's owner); a foreign or missing upload, a malformed canvas or a missing colour is a 400 at validate and at apply and creates nothing. Omit it for a plain dashboard."
     }
   },
   "additionalProperties": false,

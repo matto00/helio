@@ -1,4 +1,4 @@
-import type { Dashboard } from "./dashboard";
+import type { Dashboard, DashboardAppearance } from "./dashboard";
 import type { Panel } from "../../panels/types/panel";
 
 /** Per-panel grid placement in a proposal (optional). */
@@ -56,6 +56,8 @@ export interface ProposalControl {
 export interface DashboardProposal {
   dashboardName: string;
   panels: ProposalPanel[];
+  /** HEL-2084: the new dashboard's background (both colours, optional canvas); absent for a plain dashboard. */
+  appearance?: DashboardAppearance;
 }
 
 /** Response from POST /api/dashboards/apply-proposal. */

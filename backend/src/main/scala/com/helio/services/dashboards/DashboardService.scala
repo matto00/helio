@@ -4,7 +4,7 @@ import com.helio.services.auth.AccessChecker
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.api.http.RequestValidation
-import com.helio.api.protocols.dashboards.{DashboardLayoutPatchPayload, DashboardSnapshotPayload, UpdateDashboardRequest}
+import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutPatchPayload, DashboardSnapshotPayload, UpdateDashboardRequest}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
@@ -244,6 +244,15 @@ final class DashboardService(
   }
 
 
+
+  /** HEL-2084 D1: the one appearance check a write that has not happened yet can run (a dashboard proposal at validate):
+   *  the PATCH path's decode ([[DashboardServiceValidation.checkProposalAppearance]]) then the same upload-ownership guard
+   *  `update` applies, against `owner` (the user the dashboard will be created for). A refusal is the PATCH route's `400`. */
+  def checkAppearance(appearance: DashboardAppearancePayload, owner: UserId): Future[Either[ServiceError, Unit]] =
+    checkProposalAppearance(appearance) match {
+      case Left(message) => Future.successful(Left(ServiceError.BadRequest(message)))
+      case Right(a)      => canvasGuard.check(a.canvas, owner).map(_.left.map(ServiceError.BadRequest(_)))
+    }
 
   /** Owner-only stored-layout repair (HEL-1233; see [[DashboardLayoutRepair]]). Ownership is
    *  decided here from the stored row, never from the request: no access -> 404, visible but not

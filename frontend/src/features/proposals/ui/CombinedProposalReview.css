@@ -9,6 +9,12 @@
   color: var(--app-text-muted);
 }
 
+.combined-proposal-review__background-note {
+  margin: 0 0 var(--space-3);
+  color: var(--app-text-muted);
+  font-size: var(--text-sm);
+}
+
 .combined-proposal-review__empty {
   margin: 0;
   padding: var(--space-4);

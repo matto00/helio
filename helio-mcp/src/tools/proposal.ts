@@ -32,6 +32,7 @@ import type { HelioApi } from "../helioApi.js";
 import { HelioApiError } from "../httpClient.js";
 import type { ProposalPanel } from "../types.js";
 import { proposalControlSchema } from "./controlSchemas.js";
+import { APPEARANCE_DOC, proposalAppearanceSchema } from "./dashboardCanvasSchema.js";
 import { proposeDashboardHandler } from "./proposalHandlers.js";
 import { CHART_TYPES } from "./chartTypes.js";
 
@@ -184,10 +185,13 @@ export function registerProposalTools(server: McpServer, api: HelioApi): void {
       inputSchema: {
         dashboardName: z.string().min(1),
         panels: z.array(panelSchema),
+        appearance: proposalAppearanceSchema.optional().describe(APPEARANCE_DOC),
       },
     },
-    ({ dashboardName, panels }) =>
-      guarded(() => proposeDashboardHandler(api, dashboardName, panels as ProposalPanel[])),
+    ({ dashboardName, panels, appearance }) =>
+      guarded(() =>
+        proposeDashboardHandler(api, dashboardName, panels as ProposalPanel[], appearance),
+      ),
   );
 
   server.registerTool(
@@ -208,9 +212,16 @@ export function registerProposalTools(server: McpServer, api: HelioApi): void {
       inputSchema: {
         dashboardName: z.string().min(1),
         panels: z.array(panelSchema),
+        appearance: proposalAppearanceSchema.optional().describe(APPEARANCE_DOC),
       },
     },
-    ({ dashboardName, panels }) =>
-      guarded(() => api.applyProposal({ dashboardName, panels: panels as ProposalPanel[] })),
+    ({ dashboardName, panels, appearance }) =>
+      guarded(() =>
+        api.applyProposal({
+          dashboardName,
+          panels: panels as ProposalPanel[],
+          ...(appearance ? { appearance } : {}),
+        }),
+      ),
   );
 }

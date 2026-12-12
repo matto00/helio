@@ -19,7 +19,12 @@ describe("timingReporters", () => {
       label: "root",
       repoRoot: path.resolve("/repo"),
     });
-    expect(JSON.stringify(cfg)).not.toContain("agent");
+    // Only the default reporter and the timing reporter: no 'agent' reporter name. Checked per reporter, not over the
+    // serialized config, which embeds the checkout's absolute path (a path with "agent" in it, like this branch's, is fine).
+    expect(cfg.reporters.map((r) => (Array.isArray(r) ? r[0] : r))).toEqual([
+      "default",
+      REPORTER_PATH,
+    ]);
   });
 
   it("resolves the repo root one level up for the frontend label", () => {
