@@ -1,0 +1,4 @@
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementPatchSetGateSpec.scala` — distinctive SQL fixture values, unit absence checks for host and TLS refusals
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementHostGateSpec.scala` — same values in sqlRoot, final 422 message absence checks (TLS case also host:port)
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementWiredHostGateSpec.scala` — refine() takes patch set and message; two wired SQL refusal cases with full-body absence checks
+- `openspec/changes/assert-sql-refusal-value-free/` — tasks ticked, mutation M1-M4 red evidence, green-run.txt

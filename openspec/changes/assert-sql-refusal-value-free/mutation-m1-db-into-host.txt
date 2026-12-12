@@ -1,0 +1,16 @@
+M1: RefinementPatchSetGate.refusal, InlineFetchRoots.Sql(c) host branch:
+  ...sqlDecision(c, approved).left.toOption.map(hostMessage(located, _)).map(m => s"$m ${c.database}")
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.patchsets.RefinementPatchSetGateSpec com.helio.services.patchsets.RefinementHostGateSpec com.helio.services.patchsets.RefinementWiredHostGateSpec"
+Exit code: 1
+Evidence is the sbt test-reports XML (stdout was truncated by the tool): per suite tests/failures and the failing testcase names.
+
+RefinementWiredHostGateSpec: tests=3 failures=1
+  FAILED: POST /api/refinements through the wired ApiRoutes should refuse an inline sql root whose host was not typed with a 422 body that omits its database, user and password
+RefinementHostGateSpec: tests=8 failures=1
+  FAILED: an inline sql root should open no connection to a host the user never typed (control: typed host)
+RefinementPatchSetGateSpec: tests=15 failures=1
+  FAILED: RefinementPatchSetGate.check should name no database, user or password in a sql host refusal
+
+Failure message (unit), first part: "edits[0].roots[0]: db.example.com:5432 is not a host of the user's saved sources or connectors, ... " (message now ends with the database value) should not include "hel2090dbqxv"
+
+Predicted red set (design D4): host-refusal case at unit, service and wired layers; all else green. Observed: identical, 3 failures, all other 23 tests passed.
