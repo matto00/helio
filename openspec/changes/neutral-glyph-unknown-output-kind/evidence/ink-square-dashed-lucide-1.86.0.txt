@@ -1,0 +1,6 @@
+HEL-2082 task 3.1: ink band of SquareDashed, lucide-react 1.86.0 (installed by npm ci in this worktree).
+Method: analytic, from the installed icon's path data (printed in red-jest.txt run): every segment lies on the
+centreline box x 3..21, y 3..21 (corner arcs M5 3a2 2 0 0 0-2 2 etc, dashes M9 3h1, M3 9v1, M21 14v1 ...).
+Grown by 1 unit per side for the 2-unit stroke: ink x 2..22, y 2..22 => narrow on both axes, same as ChartColumn.
+Not added to WIDE_X_GLYPHS / WIDE_Y_GLYPHS. (A headless-Chromium getBBox re-measure was attempted but the script's
+regex did not match the module layout; the path data is exact so the analytic result stands.)

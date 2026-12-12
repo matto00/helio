@@ -1,0 +1,6 @@
+GREEN after TYPE_ICONS.output = SquareDashed: IconThumbnail.test.tsx 6 passed, 0 failed.
+MUTATION: the unchanged source (TYPE_ICONS.output = ChartColumn) is exactly the reverted-entry mutation; see red-jest.txt (1 failed, 5 passed).
+Playwright (lane DB helio_hel2082, 2 workers): hel2082-home-neutral-glyph 4/4, hel2048-home-output-kind-glyph 4/4, hel2080-home-glyph-fit 4/4 passed.
+Gates: npm run lint exit 0, format:check clean, frontend typecheck exit 0.
+Note: removed case in e2e is emulated by rewriting the panel list (no outputKind, outputAccess "removed"), since deleting an Output deletes its panels
+and a truly removed panel needs a second user's Output on the board; unknown kind is rewritten to "not-a-kind".

@@ -1,0 +1,6 @@
+RED (unchanged source, lucide-react 1.86.0): npm test -- --testPathPatterns=IconThumbnail.test
+FAIL src/features/home/ui/IconThumbnail.test.tsx
+  x IconThumbnail Output kind glyphs > draws the neutral glyph, not a chart, for an Output panel with no known kind (HEL-2082)
+    Expected: SquareDashed markup (<path d="M5 3a2 2 0 0 0-2 2">...)
+    Received: ChartColumn markup (<path d="M3 3v16a2 2 0 0 0 2 2h16">...)
+Tests: 1 failed, 5 passed, 6 total

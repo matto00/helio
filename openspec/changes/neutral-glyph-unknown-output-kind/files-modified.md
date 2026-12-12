@@ -1,0 +1,5 @@
+- `frontend/src/features/home/ui/IconThumbnail.tsx` — `TYPE_ICONS.output` is now `SquareDashed` (neutral glyph for Output blocks with no known kind); comments and unused import updated
+- `frontend/src/features/home/utils/outputKindGlyphs.ts` — doc comment updated
+- `frontend/src/features/home/ui/IconThumbnail.test.tsx` — neutral-glyph test (removed, unknown kind, live chart, distinctness) and `SquareDashed` in the NARROW classification list
+- `e2e/hel2082-home-neutral-glyph.spec.ts` — new fast spec: removed / unknown-kind / live chart at 390 and 1280 px, both themes
+- `openspec/changes/neutral-glyph-unknown-output-kind/evidence/` — red jest run and ink measurement

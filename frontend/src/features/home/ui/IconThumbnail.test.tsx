@@ -11,6 +11,7 @@ import {
   Minus,
   ScrollText,
   Sparkles,
+  SquareDashed,
   Table,
   type LucideIcon,
 } from "lucide-react";
@@ -63,14 +64,33 @@ describe("IconThumbnail Output kind glyphs", () => {
     expect(seen.size).toBe(OUTPUT_KINDS.length);
   });
 
-  it("falls back to the chart glyph for an Output panel with no known kind (removed or unresolved)", () => {
+  it("draws the neutral glyph, not a chart, for an Output panel with no known kind (HEL-2082)", () => {
+    const markupOf = (Icon: LucideIcon): string => {
+      const { container, unmount } = render(<Icon />);
+      const markup = container.querySelector("svg")?.innerHTML ?? "";
+      unmount();
+      return markup;
+    };
+    const neutral = markupOf(SquareDashed);
     const { container } = render(
       <IconThumbnail
-        layout={layoutOf(["a", "b"])}
-        content={contentOf([outputPanel("a"), outputPanel("b", "not-a-kind")])}
+        layout={layoutOf(["a", "b", "c"])}
+        content={contentOf([
+          outputPanel("a"),
+          outputPanel("b", "not-a-kind"),
+          outputPanel("c", "chart"),
+        ])}
       />,
     );
-    expect(glyphs(container)).toEqual(["output", "output"]);
+    expect(glyphs(container)).toEqual(["output", "output", "chart"]);
+    const svgs = Array.from(container.querySelectorAll("svg"));
+    expect(svgs[0].innerHTML).toEqual(neutral);
+    expect(svgs[1].innerHTML).toEqual(neutral);
+    expect(svgs[2].innerHTML).toEqual(markupOf(ChartColumn));
+    const others = [...Object.values(OUTPUT_KIND_GLYPHS), ...Object.values(TYPE_ICONS)]
+      .filter((Icon) => Icon !== TYPE_ICONS.output)
+      .map(markupOf);
+    expect(others).not.toContain(neutral);
   });
 
   it("keeps the panel-type glyph on non-Output panels", () => {
@@ -87,7 +107,17 @@ describe("IconThumbnail per-axis wide-ink glyph classes (HEL-2080)", () => {
   // 1..23 of the 24-unit grid is wide on that axis, 2..22 or less is narrow.
   const WIDE_X = [ScrollText, Sparkles];
   const WIDE_Y = [Sparkles, FileText, ClipboardList];
-  const NARROW = [Table, Hash, ChartColumn, LayoutGrid, ChartGantt, ImageIcon, AlignLeft, Minus];
+  const NARROW = [
+    Table,
+    Hash,
+    ChartColumn,
+    LayoutGrid,
+    ChartGantt,
+    ImageIcon,
+    AlignLeft,
+    Minus,
+    SquareDashed,
+  ];
 
   it("classifies every glyph the preview can draw, and the sets are exactly the wide axes", () => {
     const drawn = new Set<LucideIcon>([
