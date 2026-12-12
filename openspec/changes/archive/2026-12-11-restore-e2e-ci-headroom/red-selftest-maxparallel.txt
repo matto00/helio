@@ -1,0 +1,17 @@
+Mutation 2: matrix.shard = [1..12], DEFAULT_E2E_LEGS = 12, max-parallel: 8.
+Command: npm run check:e2e-shard:selftest   (exit non-zero; uncaught AssertionError)
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: ci.yml e2e max-parallel is 8 but DEFAULT_E2E_LEGS is 12
+
+8 !== 12
+
+    at scripts/e2e-shard-selftest/report-cases.mjs:83:10
+    at test (scripts/e2e-shard-selftest/harness.mjs:11:3)
+    at scripts/e2e-shard-selftest/report-cases.mjs:75:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+}
