@@ -62,6 +62,8 @@ class DashboardBackgroundSeamSpec extends AnyWordSpec with Matchers with HelioRo
     "flat" -> """{"background":"#20232f","gridBackground":"#263040"}""",
     "gradient" -> """{"background":"transparent","gridBackground":"transparent","canvas":{"kind":"gradient","stops":["#9ca3af","#a1a1aa"],"direction":"to-bottom-right"}}""",
     "texture" -> """{"background":"transparent","gridBackground":"transparent","canvas":{"kind":"texture","texture":"paper"}}""",
+    // HEL-2083: the image kind carries exactly kind, uploadId and fit to every caller; the id is a fixed canonical UUID.
+    "image" -> """{"background":"transparent","gridBackground":"transparent","canvas":{"kind":"image","uploadId":"3f2b8c1e-5a47-4d1e-9c0a-7b6e2d1f4a90","fit":"cover"}}""",
     "none" -> """{"background":"transparent","gridBackground":"transparent"}"""
   )
 
@@ -167,6 +169,16 @@ class DashboardBackgroundSeamSpec extends AnyWordSpec with Matchers with HelioRo
               val bg   = background(body)
               bg shouldBe expected
               bg.asJsObject.fields.keySet should (be(Set("color", "gridColor")) or be(Set("color", "gridColor", "canvas")))
+              // HEL-2083 D3: the canvas's own key set is the per-kind allow-list, nothing else.
+              bg.asJsObject.fields.get("canvas").foreach { c =>
+                val keys = c.asJsObject.fields.keySet
+                c.asJsObject.fields("kind") match {
+                  case JsString("image")    => keys shouldBe Set("kind", "uploadId", "fit")
+                  case JsString("gradient") => keys shouldBe Set("kind", "stops", "direction")
+                  case JsString("texture")  => keys shouldBe Set("kind", "texture")
+                  case other                => fail(s"unexpected kind $other")
+                }
+              }
               JsonSchemaValidation.validationErrors(JsonSchemaValidation.compile("dashboards/public-panel-list-response.schema.json"), body) shouldBe empty
               seen = Some(bg)
             }

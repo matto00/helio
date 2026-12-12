@@ -9,7 +9,7 @@ import type { DashboardAppearance, DashboardBackground } from "../types/dashboar
 // share view). Every rule that reads them lives in `app/App.dashboardCanvas.css`.
 
 export interface DashboardCanvasHostProps {
-  "data-dashboard-canvas"?: "color" | "gradient" | "texture";
+  "data-dashboard-canvas"?: "color" | "gradient" | "texture" | "image";
   "data-dashboard-texture"?: "grain" | "paper";
   "data-dashboard-scrim"?: "";
   "data-dashboard-adapted"?: "";
@@ -52,6 +52,7 @@ export function useDashboardCanvasStyle(
       style["--dashboard-background-override"] = paint.backgroundOverride;
     }
     if (paint.image !== undefined) style["--dashboard-canvas-image"] = paint.image;
+    if (paint.imageFit !== undefined) style["--dashboard-canvas-size"] = paint.imageFit;
     if (paint.pinnedFill !== undefined) style["--dashboard-pinned-fill"] = paint.pinnedFill;
     if (paint.texture !== undefined) attributes["data-dashboard-texture"] = paint.texture;
     if (paint.backdrop !== undefined) style["--dashboard-panel-backdrop"] = paint.backdrop;

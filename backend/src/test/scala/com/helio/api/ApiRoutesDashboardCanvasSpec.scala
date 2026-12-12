@@ -88,7 +88,7 @@ class ApiRoutesDashboardCanvasSpec
         "stops"     -> """{"kind":"gradient","stops":["#111111"],"direction":"to-bottom"}""",
         "stops"     -> """{"kind":"gradient","stops":["#111111","red"],"direction":"to-bottom"}""",
         "direction" -> """{"kind":"gradient","stops":["#111111","#222222"],"direction":"sideways"}""",
-        "kind"      -> """{"kind":"image","stops":["#111111","#222222"]}""",
+        "kind"      -> """{"kind":"marble","stops":["#111111","#222222"]}""",
         "texture"   -> """{"kind":"texture","texture":"marble"}""",
         "direction" -> """{"kind":"texture","texture":"grain","direction":"radial"}""",
         "texture"   -> """{"kind":"gradient","stops":["#111111","#222222"],"direction":"radial","texture":"grain"}""",

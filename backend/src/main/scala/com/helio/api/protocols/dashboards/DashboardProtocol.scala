@@ -179,8 +179,19 @@ object PublicDashboardBackground {
     PublicDashboardBackground(
       color     = appearance.background,
       gridColor = appearance.gridBackground,
-      canvas    = appearance.canvas.map(DashboardCanvas.encode)
+      canvas    = appearance.canvas.map(publicCanvas)
     )
+
+  /** HEL-2083 D3: the share view's allow-list encoder. Each kind's fields are written by name, so a field added to a kind
+   *  later never reaches an anonymous caller by default (it never delegates to `DashboardCanvas.encode`). */
+  private[dashboards] def publicCanvas(canvas: DashboardCanvas): JsObject = canvas match {
+    case DashboardCanvas.Gradient(stops, direction) =>
+      JsObject("kind" -> JsString("gradient"), "stops" -> JsArray(stops.map(JsString(_))), "direction" -> JsString(direction))
+    case DashboardCanvas.Texture(texture) =>
+      JsObject("kind" -> JsString("texture"), "texture" -> JsString(texture))
+    case DashboardCanvas.Image(uploadId, fit) =>
+      JsObject("kind" -> JsString("image"), "uploadId" -> JsString(uploadId), "fit" -> JsString(fit))
+  }
 }
 
 object DashboardLayoutItemPayload {

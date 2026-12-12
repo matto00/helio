@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/dashboards/public-panel-list-response.schema.json",
   "title": "PublicPanelListResponse",
-  "description": "Response body of GET /api/dashboards/:id/panels (HEL-1587): the paged panel list plus the dashboard's stored layout, each breakpoint filtered to the panels in THIS response (stale ids and panels outside the page are dropped). Layout items carry exactly panelId/x/y/w/h: no layout version, dashboard name or owner id. HEL-2029 adds `dashboardBackground`, the one appearance projection (exactly color, gridColor and an optional canvas, built field by field); no other appearance field. Served behind the same authorizeResourceWithSharing gate as the list.",
+  "description": "Response body of GET /api/dashboards/:id/panels (HEL-1587): the paged panel list plus the dashboard's stored layout, each breakpoint filtered to the panels in THIS response (stale ids and panels outside the page are dropped). Layout items carry exactly panelId/x/y/w/h: no layout version, dashboard name or owner id. HEL-2029 adds `dashboardBackground`, the one appearance projection (exactly color, gridColor and an optional canvas, built field by field; an image canvas carries exactly kind, uploadId and fit, and the share view loads it through the public GET /api/uploads/image/:id); no other appearance field. Served behind the same authorizeResourceWithSharing gate as the list.",
   "type": "object",
   "required": ["items", "total", "offset", "limit", "layout", "dashboardBackground"],
   "properties": {

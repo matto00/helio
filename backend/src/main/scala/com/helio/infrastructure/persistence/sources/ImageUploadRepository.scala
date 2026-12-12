@@ -8,6 +8,7 @@ import java.sql.Timestamp
 import java.time.Instant
 import java.util.UUID
 import scala.concurrent.{ExecutionContext, Future}
+import scala.util.Try
 
 /** Persistence for standalone panel-literal image upload metadata (HEL-246).
  *
@@ -37,6 +38,16 @@ class ImageUploadRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
    *  read, so bypassing the owner policy via the privileged pool is correct. */
   def findById(id: ImageUploadId): Future[Option[ImageUpload]] =
     ctx.withSystemContext(uploads.filter(_.id === id.value).result.headOption).map(_.map(rowToDomain))
+
+  /** HEL-2083 D2: does upload `id` exist AND belong to `ownerId`? Runs in `ownerId`'s user context (so RLS scopes it, the
+   *  HEL-1784 form-append precedent) and ALSO filters on `owner_id` explicitly, because RLS does not run in dev or CI.
+   *  The caller passes the DASHBOARD OWNER, never the requester. */
+  def existsOwnedBy(id: String, ownerId: UserId): Future[Boolean] =
+    Try(UUID.fromString(ownerId.value)).toOption match {
+      case None       => Future.successful(false)
+      case Some(uuid) =>
+        ctx.withUserContext(ownerId.value)(uploads.filter(u => u.id === id && u.ownerId === uuid).exists.result)
+    }
 
   private def toRow(upload: ImageUpload): ImageUploadRow =
     ImageUploadRow(

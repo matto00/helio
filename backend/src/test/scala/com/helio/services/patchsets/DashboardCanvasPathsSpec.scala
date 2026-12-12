@@ -16,6 +16,7 @@ class DashboardCanvasPathsSpec extends AnyWordSpec with Matchers with JsonProtoc
 
   private val gradient = DashboardCanvas.Gradient(Vector("#112233", "#445566", "#778899"), "radial")
   private val texture  = DashboardCanvas.Texture("paper")
+  private val image    = DashboardCanvas.Image("3f2b8c1e-5a47-4d1e-9c0a-7b6e2d1f4a90", "contain")
 
   private def dashboard(appearance: DashboardAppearance): Dashboard = {
     val now = Instant.parse("2026-12-10T00:00:00Z")
@@ -23,7 +24,12 @@ class DashboardCanvasPathsSpec extends AnyWordSpec with Matchers with JsonProtoc
   }
 
   private val cases: Seq[(String, Option[DashboardCanvas])] =
-    Seq("gradient" -> Some(gradient), "texture" -> Some(texture), "none" -> None)
+    Seq(
+      "gradient" -> Some(gradient),
+      "texture"  -> Some(texture),
+      "image"    -> Some(image),
+      "none"     -> None
+    )
 
   cases.foreach { case (name, canvas) =>
     val appearance = DashboardAppearance("#20232f", "transparent", canvas)

@@ -21,7 +21,7 @@
   "additionalProperties": false,
   "$defs": {
     "canvas": {
-      "description": "HEL-2029: the optional canvas of a dashboard appearance, painted instead of the flat colours when present. A soft gradient (2 to 3 hex stops and a direction) or a subtle texture. Nothing is clamped: an unknown kind, direction, texture or key, or a stop count outside 2..3, is a 400 naming the field. Hex stops are stored lowercase. The public panel list's dashboardBackground references this definition.",
+      "description": "HEL-2029: the optional canvas of a dashboard appearance, painted instead of the flat colours when present. A soft gradient (2 to 3 hex stops and a direction), a subtle texture or (HEL-2083) an uploaded image in cover or contain mode. Nothing is clamped: an unknown kind, direction, texture or key, or a stop count outside 2..3, is a 400 naming the field. Hex stops are stored lowercase. The public panel list's dashboardBackground references this definition.",
       "oneOf": [
         {
           "type": "object",
@@ -47,6 +47,21 @@
           "properties": {
             "kind": { "const": "texture" },
             "texture": { "enum": ["grain", "paper"] }
+          }
+        },
+        {
+          "type": "object",
+          "description": "HEL-2083: an uploaded image, referenced by the bare canonical lowercase UUID of an image upload owned by the DASHBOARD OWNER (checked server-side on every write), never a URL. The share view's dashboardBackground carries exactly these three keys.",
+          "required": ["kind", "uploadId", "fit"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "image" },
+            "uploadId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "fit": { "enum": ["cover", "contain"] }
           }
         }
       ]

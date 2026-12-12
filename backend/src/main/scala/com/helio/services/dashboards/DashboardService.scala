@@ -49,9 +49,10 @@ final class DashboardService(
 
   // The concerns split out of this file (HEL-1234); each is built once from this class's own
   // constructor params. Every ACL / `Forbidden` / 404 preamble stays below in this file.
-  private val writes         = new DashboardWrites(dashboardRepo)
+  private val canvasGuard    = new DashboardCanvasUploadGuard(dashboardRepo.imageUploads)
+  private val writes         = new DashboardWrites(dashboardRepo, canvasGuard)
   private val layoutRepair   = new DashboardLayoutRepairWrite(dashboardRepo, audit)
-  private val snapshotImport = new DashboardSnapshotImport(dashboardRepo, outputRepo, audit)
+  private val snapshotImport = new DashboardSnapshotImport(dashboardRepo, outputRepo, audit, canvasGuard)
 
   import DashboardService._
 
@@ -184,20 +185,25 @@ final class DashboardService(
         Future.successful(Left(ServiceError.NotFound("Dashboard not found")))
       case Some(d) if d.ownerId != user.id =>
         Future.successful(Left(ServiceError.Forbidden()))
-      case Some(_) =>
-        dashboardRepo.duplicate(dashboardId, user.id).map {
-          case None        => Left(ServiceError.NotFound("Dashboard not found"))
-          case Some(value @ (newDashboard, _)) =>
-            // HEL-477 design.md Decision 7: exactly one dashboard.duplicate
-            // row — the copied panels do NOT each additionally emit
-            // panel.create.
-            audit(
-              "dashboard.duplicate",
-              Some(newDashboard.id.value),
-              user,
-              JsObject("sourceDashboardId" -> JsString(dashboardId.value))
-            )
-            Right(value)
+      case Some(source) =>
+        // HEL-2083 D2: the copy keeps the source's canvas, so it is checked against the owner it is stored under.
+        canvasGuard.check(source.appearance.canvas, source.ownerId).flatMap {
+          case Left(message) => Future.successful(Left(ServiceError.BadRequest(message)))
+          case Right(_) =>
+            dashboardRepo.duplicate(dashboardId, user.id).map {
+              case None        => Left(ServiceError.NotFound("Dashboard not found"))
+              case Some(value @ (newDashboard, _)) =>
+                // HEL-477 design.md Decision 7: exactly one dashboard.duplicate
+                // row — the copied panels do NOT each additionally emit
+                // panel.create.
+                audit(
+                  "dashboard.duplicate",
+                  Some(newDashboard.id.value),
+                  user,
+                  JsObject("sourceDashboardId" -> JsString(dashboardId.value))
+                )
+                Right(value)
+            }
         }
     }
 

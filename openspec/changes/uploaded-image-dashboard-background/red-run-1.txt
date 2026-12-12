@@ -1,0 +1,23 @@
+HEL-2083 red run 1 (against main a2eb694ea, before any implementation code)
+
+== Backend: nice -n 19 sbt -J-Xmx3g "Test/compile" ==
+The new specs do not compile because DashboardCanvas.Image does not exist (a compile failure is the red; the behavioural
+route specs share the test module and therefore cannot run until it compiles. Deviation: no separate behavioural red was
+captured for ApiRoutesDashboardImageCanvasSpec / DashboardBackgroundSeamSpec; their expectations (fixed 400, image key set)
+cannot hold on main, where decode rejects kind "image" with `canvas.kind must be "gradient" or "texture"`).
+
+[error] .../test/scala/com/helio/domain/model/DashboardCanvasImageSpec.scala:17:70: value Image is not a member of object com.helio.domain.model.DashboardCanvas
+[error] .../test/scala/com/helio/domain/model/DashboardCanvasImageSpec.scala:18:89: value Image is not a member of object com.helio.domain.model.DashboardCanvas
+[error] .../test/scala/com/helio/domain/model/DashboardCanvasImageSpec.scala:22:60: value Image is not a member of object com.helio.domain.model.DashboardCanvas
+[error] .../test/scala/com/helio/domain/model/DashboardCanvasImageSpec.scala:24:70: value Image is not a member of object com.helio.domain.model.DashboardCanvas
+[error] .../test/scala/com/helio/domain/model/DashboardCanvasImageSpec.scala:48:76: value Image is not a member of object com.helio.domain.model.DashboardCanvas
+[error] .../test/scala/com/helio/services/patchsets/DashboardImageCanvasRestoreSpec.scala:62:61: value Image is not a member of object com.helio.domain.model.DashboardCanvas
+
+== Frontend: npm test -- --testPathPatterns="dashboardCanvasImage|publicDashboardBackground.contract" ==
+FAIL src/theme/dashboardCanvasImage.test.ts  (suite failed to run)
+  TS2322: Type '"image"' is not assignable to type '"gradient" | "texture"'.
+  TS2339: Property 'imageFit' does not exist on type 'DashboardCanvasPaint'.
+FAIL src/features/dashboards/services/publicDashboardBackground.contract.test.ts
+  dashboardBackground fixtures > image parses to itself
+  ENOENT: no such file or directory, open '.../shared-test-fixtures/dashboard-background/image.json'
+Tests: 1 failed, 7 passed (the pre-existing parser already drops a bad image canvas, so that guard test passes on main).

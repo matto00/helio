@@ -2,8 +2,12 @@ package com.helio.domain.model
 
 import spray.json._
 
+import java.util.UUID
+import scala.util.Try
+
 /** HEL-2029: the optional `canvas` of a dashboard appearance, painted instead of the flat colours when present.
- *  A sealed trait of two kinds: a soft gradient (2..3 hex stops and a direction) and a subtle texture. The wire and
+ *  A sealed trait of three kinds: a soft gradient (2..3 hex stops and a direction), a subtle texture and (HEL-2083) an
+ *  uploaded image (`uploadId`, a canonical lowercase UUID, and `fit` cover or contain). The wire and
  *  stored shape is one JSON object with a `kind` discriminator; [[DashboardCanvas.decode]] is strict and names the
  *  offending field (nothing is clamped or coerced), [[DashboardCanvas.decodeLenient]] reads a stored value that no
  *  longer parses as absent. Hex stops are stored lowercase. */
@@ -12,7 +16,10 @@ sealed trait DashboardCanvas
 object DashboardCanvas {
   final case class Gradient(stops: Vector[String], direction: String) extends DashboardCanvas
   final case class Texture(texture: String)                           extends DashboardCanvas
+  /** HEL-2083: an uploaded image, referenced by the bare canonical lowercase UUID of its `image_uploads` row (never a URL). */
+  final case class Image(uploadId: String, fit: String)               extends DashboardCanvas
 
+  val Fits: Vector[String]       = Vector("cover", "contain")
   val Directions: Vector[String] = Vector("to-bottom", "to-right", "to-bottom-right", "to-top-right", "radial")
   val Textures: Vector[String]   = Vector("grain", "paper")
   val MinStops: Int              = 2
@@ -22,13 +29,15 @@ object DashboardCanvas {
 
   private val GradientKeys = Set("kind", "stops", "direction")
   private val TextureKeys  = Set("kind", "texture")
+  private val ImageKeys    = Set("kind", "uploadId", "fit")
 
   def decode(js: JsValue): Either[String, DashboardCanvas] = js match {
     case JsObject(fields) =>
       fields.get("kind") match {
         case Some(JsString("gradient")) => decodeGradient(fields)
         case Some(JsString("texture"))  => decodeTexture(fields)
-        case _                          => Left("canvas.kind must be \"gradient\" or \"texture\"")
+        case Some(JsString("image"))    => decodeImage(fields)
+        case _                          => Left("canvas.kind must be \"gradient\", \"texture\" or \"image\"")
       }
     case _ => Left("canvas must be an object")
   }
@@ -41,7 +50,28 @@ object DashboardCanvas {
       JsObject("kind" -> JsString("gradient"), "stops" -> JsArray(stops.map(JsString(_))), "direction" -> JsString(direction))
     case Texture(texture) =>
       JsObject("kind" -> JsString("texture"), "texture" -> JsString(texture))
+    case Image(uploadId, fit) =>
+      JsObject("kind" -> JsString("image"), "uploadId" -> JsString(uploadId), "fit" -> JsString(fit))
   }
+
+  private def decodeImage(fields: Map[String, JsValue]): Either[String, DashboardCanvas] =
+    unknownKey(fields, ImageKeys, "image") match {
+      case Some(error) => Left(error)
+      case None =>
+        for {
+          uploadId <- fields.get("uploadId") match {
+            case Some(JsString(s)) if isCanonicalUuid(s) => Right(s)
+            case _ => Left("canvas.uploadId must be the canonical lowercase UUID of an upload, not a URL")
+          }
+          fit <- fields.get("fit") match {
+            case Some(JsString(f)) if Fits.contains(f) => Right(f)
+            case _                                      => Left(s"canvas.fit must be one of ${Fits.mkString(", ")}")
+          }
+        } yield Image(uploadId, fit)
+    }
+
+  private def isCanonicalUuid(s: String): Boolean =
+    Try(UUID.fromString(s)).toOption.exists(_.toString == s)
 
   private def unknownKey(fields: Map[String, JsValue], allowed: Set[String], kindName: String): Option[String] =
     fields.keys.toVector.sorted.collectFirst { case key if !allowed.contains(key) =>
