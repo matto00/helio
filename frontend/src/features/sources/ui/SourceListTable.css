@@ -14,6 +14,21 @@
      and actually clip; with `auto`, a long REST URL widens the column until
      it dominates the table instead of ellipsising. */
   table-layout: fixed;
+  /* HEL-2078: the columns together need about this much room: the percentage widths below leave 32% of the table for
+     the Location and actions columns, 16% each, and the actions column's two buttons (kept on one line) need about
+     135px, so under 840px they overflow their column. In a fixed layout a narrower table does not grow, so the scroll
+     wrapper scrolled while the table itself stayed as wide as the wrapper, and a pinned folder header
+     (`.folder-table__pin`), which can only move within its cell, had nowhere to go. A table at least this wide scrolls
+     as one box. Only under 640px (a phone-sized scroller, 342px at 390px) and only on a table that has folders
+     (`--foldered`, the only table with a pinned header): every other table, and every width from 640px up, is laid out
+     exactly as before this change (a table with no folders must not change row heights: HEL-1605's page-scroll
+     geometry depends on them). */
+}
+
+@media (max-width: 640px) {
+  .source-list-table--foldered {
+    min-width: 840px;
+  }
 }
 
 .source-list-table th {
@@ -97,6 +112,10 @@
 .source-list-table__scroll {
   overflow-x: auto;
   min-width: 0;
+  /* HEL-2078: with the table's `min-width` above, a table's intrinsic width would otherwise leak through this
+     scroller and make the page itself scroll sideways; its own containing block stops that (as in
+     ConnectorsPage.css). */
+  position: relative;
 }
 
 .source-list-table__scroll--left {
@@ -187,6 +206,14 @@
    buttons stay on screen however far the table is scrolled. */
 .source-list-table__scroll {
   container-type: inline-size;
+  /* HEL-2078: a folder header's inset matches this table's own cells (`.source-list-table td`), as it did before the
+     header was pinned (`.folder-table__pin`). */
+  --folder-pin-pad-y: var(--density-row-pad-y);
+  --folder-pin-pad-x: var(--space-2);
+  /* The same for the pinned picker and message rows under a row or a header: their cells took this table's row padding
+     above and below (the default has none above). */
+  --folder-pin-extra-pad-top: var(--density-row-pad-y);
+  --folder-pin-extra-pad-bottom: var(--density-row-pad-y);
 }
 
 .source-list-table__extra-cell > * {

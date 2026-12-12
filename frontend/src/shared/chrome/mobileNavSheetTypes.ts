@@ -11,6 +11,29 @@ export interface MobileNavSheetItem {
   subtitle?: string;
 }
 
+/** One of the caller's folders as the phone sheet shows it (HEL-2078). */
+export interface MobileNavSheetFolder {
+  id: string;
+  name: string;
+  /** The saved state; what is shown can differ for the folder holding the active item (see `activeFolderId`). */
+  collapsed: boolean;
+  /** Ids of the sheet's items filed in this folder. */
+  itemIds: string[];
+}
+
+/** The folders the phone sheet groups its items by: the caller's own folders of the section's kind in creation order,
+ *  then the unfiled items. Built by `usePickerFolders`; absent (or with no folder) the sheet lists items flat. */
+export interface MobileNavSheetFolderModel {
+  folders: MobileNavSheetFolder[];
+  unfiledItemIds: string[];
+  /** The folder holding the active item, shown expanded on every open even if it is saved collapsed. */
+  activeFolderId: string | null;
+  /** The disclosure was used: `collapsed` is the new saved state to save. */
+  onToggle: (folderId: string, collapsed: boolean) => void;
+  /** A failed save's message, shown inline in the sheet. */
+  error: string | null;
+}
+
 export interface MobileNavSheetProps {
   open: boolean;
   onClose: () => void;
@@ -35,4 +58,7 @@ export interface MobileNavSheetProps {
   /** HEL-1782: an optional row after the list (the dashboards sheet's "Build your own dashboard"). Choosing it runs the
    *  action and closes the sheet, like choosing an item. */
   footerAction?: { label: string; run: () => void } | null;
+  /** HEL-2078: the caller's folders for this section. With at least one folder the items are grouped by folder (a
+   *  disclosure per folder, then Unfiled); otherwise the flat list, as before. */
+  folders?: MobileNavSheetFolderModel;
 }

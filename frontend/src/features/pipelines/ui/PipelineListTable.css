@@ -27,6 +27,10 @@
 .pipeline-list-table__scroll {
   overflow-x: auto;
   min-width: 0;
+  /* HEL-2078: the table's intrinsic width would otherwise leak through this scroller and make the page itself scroll
+     sideways (main scrolled 393px at 390px, taking a pinned folder header off-screen); its own containing block stops
+     that (as in ConnectorsPage.css and SourceListTable.css). */
+  position: relative;
 }
 
 .pipeline-list-table__scroll--left {
