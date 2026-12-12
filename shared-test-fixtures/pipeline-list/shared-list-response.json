@@ -1,0 +1,47 @@
+[
+  {
+    "roots": [
+      {
+        "dataSourceId": "{{SOURCE:src-Shared as editor}}",
+        "dataSourceName": "src-Shared as editor",
+        "id": "{{ROOT_EDITOR}}"
+      }
+    ],
+    "id": "{{PIPELINE_EDITOR}}",
+    "accessRole": "editor",
+    "name": "Shared as editor",
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "ownerId": "{{USER_OWNER}}"
+  },
+  {
+    "roots": [
+      {
+        "dataSourceId": "{{SOURCE:src-Shared as viewer}}",
+        "dataSourceName": "src-Shared as viewer",
+        "id": "{{ROOT_VIEWER}}"
+      }
+    ],
+    "id": "{{PIPELINE_VIEWER}}",
+    "accessRole": "viewer",
+    "name": "Shared as viewer",
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "ownerId": "{{USER_OWNER}}"
+  },
+  {
+    "roots": [
+      {
+        "dataSourceId": "{{SOURCE:src-Mine}}",
+        "dataSourceName": "src-Mine",
+        "id": "{{ROOT_OWN}}"
+      }
+    ],
+    "id": "{{PIPELINE_OWN}}",
+    "accessRole": "owner",
+    "name": "Mine",
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "ownerId": "{{USER_GRANTEE}}"
+  }
+]

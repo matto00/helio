@@ -1,0 +1,16 @@
+HEL-2077 task 1.1 red run on main code (no implementation), 2026-12-11.
+Command (cwd backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.pipelines.PipelineSharedListRlsRoutesSpec com.helio.api.routes.pipelines.PipelineSharedListBypassRlsSpec com.helio.api.routes.pipelines.PipelineSharedListSeamSpec"
+
+The specs compile; every failure is an assertion, not a compile error.
+
+PipelineSharedListBypassRlsSpec (BYPASSRLS superuser pool):
+- list owned and named-grant pipelines only ... FAILED
+  Map("bypass B owned" -> None) was not equal to Map("bypass B owned" -> Some("owner"), "bypass A to B viewer" -> Some("viewer"), "bypass A to B editor" -> Some("editor")) (PipelineSharedListBypassRlsSpec.scala:58)
+- stop listing a pipeline for a grantee once the grant is revoked ... FAILED
+  Set("bypass B owned") did not contain element "bypass revoked later" (PipelineSharedListBypassRlsSpec.scala:72)
+- keep the default list owner-only ... FAILED
+  Set() was not equal to Set("owner") (PipelineSharedListBypassRlsSpec.scala:82)
+
+Totals: tests run 13, succeeded 4, failed 9. All three suites failed:
+PipelineSharedListBypassRlsSpec, PipelineSharedListSeamSpec, PipelineSharedListRlsRoutesSpec.
+The list route on main ignores include=shared and writes no accessRole.

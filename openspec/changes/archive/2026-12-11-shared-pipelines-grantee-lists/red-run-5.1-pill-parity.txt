@@ -1,0 +1,15 @@
+HEL-2077 task 5.1, route A: pill parity test, red run.
+Mutation (reverted afterwards): frontend/src/features/pipelines/ui/PipelineListTable.css
+  .pipeline-list-table__shared-badge { font-size: var(--text-micro) } -> var(--text-sm)
+Command: npm --prefix frontend test -- --testPathPatterns=DashboardChipRow.css
+
+FAIL src/features/dashboards/ui/DashboardChipRow.css.test.ts
+  the Shared badge declarations (HEL-1782) > gives the pipeline list's Shared pill the same visual declarations as the dashboard badges
+    - Expected  - 1
+    + Received  + 1
+    -   "font-size: var(--text-micro)",
+    +   "font-size: var(--text-sm)",
+Tests: 1 failed, 7 passed, 8 total
+
+Layout declarations (display, vertical-align, margin, flex-shrink) are exempt from the comparison.
+Without the mutation the file is green: 8 passed, 8 total.

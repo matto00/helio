@@ -369,7 +369,7 @@ describe("PanelList <-> OnboardingChecklist integration (HEL-554)", () => {
           status: "succeeded",
         },
         sources: { status: "succeeded", items: [{ id: "s1" } as never] },
-        pipelines: { status: "succeeded", items: [{ id: "p1" } as never] },
+        pipelines: { status: "succeeded", items: [{ id: "p1", accessRole: "owner" } as never] },
         onboarding: { active: true, dismissed: false },
       });
 

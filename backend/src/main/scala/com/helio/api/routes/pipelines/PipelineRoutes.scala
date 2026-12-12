@@ -4,7 +4,7 @@ import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
-import com.helio.api.{CreatePipelineRequest, JsonProtocols, UpdatePipelineRequest}
+import com.helio.api.{CreatePipelineRequest, ErrorResponse, JsonProtocols, UpdatePipelineRequest}
 import com.helio.api.protocols.IdParsing.PipelineIdSegment
 import com.helio.api.protocols.pipelines.{CreatePipelineRootRequest, PipelineProposal, ValidateExpressionRequest}
 import com.helio.domain.model.{AuthenticatedUser, PipelineRootId, PipelineStepId}
@@ -28,8 +28,12 @@ class PipelineRoutes(
         pathEndOrSingleSlash {
           concat(
             get {
-              parameter("tag".optional) { tag =>
-                onSuccess(pipelineService.listSummaries(user, tag))(summaries => complete(StatusCodes.OK, summaries))
+              parameters("tag".optional, "include".optional) { (tag, include) =>
+                // HEL-2077: `include=shared` opts in to the named-grant pipelines; absent is the owner-only list.
+                if (include.exists(_ != "shared"))
+                  complete(StatusCodes.BadRequest, ErrorResponse("include must be 'shared'"))
+                else
+                  onSuccess(pipelineService.listForCaller(user, tag, includeShared = include.isDefined))(summaries => complete(StatusCodes.OK, summaries))
               }
             },
             post {

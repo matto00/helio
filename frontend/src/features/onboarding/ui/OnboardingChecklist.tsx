@@ -9,6 +9,7 @@ import type { CreateActionResult } from "../../dashboards/hooks/useCreateDashboa
 import { useCreatePanelAction } from "../../panels/hooks/useCreatePanelAction";
 import { fetchPanels } from "../../panels/state/panelsSlice";
 import { useCreatePipelineAction } from "../../pipelines/hooks/useCreatePipelineAction";
+import { selectOwnedPipelines } from "../../pipelines/state/pipelineListAccess";
 import { fetchPipelines } from "../../pipelines/state/pipelinesSlice";
 import { fetchSources } from "../../sources/state/sourcesSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
@@ -67,6 +68,8 @@ export function OnboardingChecklist({
   const navigate = useNavigate();
   const sources = useAppSelector((state) => state.sources);
   const pipelines = useAppSelector((state) => state.pipelines);
+  // HEL-2077: owned pipelines only (a shared one is not a step done).
+  const ownedPipelineCount = useAppSelector((state) => selectOwnedPipelines(state).length);
   const dashboards = useAppSelector((state) => state.dashboards);
   // HEL-1773: owned dashboards only (a shared one is not a step done).
   const ownedDashboardCount = useAppSelector((state) => selectOwnedDashboards(state).length);
@@ -95,7 +98,7 @@ export function OnboardingChecklist({
   const pipelineActionDisabled = sources.items.length === 0;
   const steps: OnboardingStepStatuses = {
     source: deriveCollectionStepStatus(sources.status, sources.items.length),
-    pipeline: deriveCollectionStepStatus(pipelines.status, pipelines.items.length),
+    pipeline: deriveCollectionStepStatus(pipelines.status, ownedPipelineCount),
     placement: derivePlacementStepStatus(dashboardStatus, panelStatus),
   };
   const emphasized = firstIncompleteStep(steps);

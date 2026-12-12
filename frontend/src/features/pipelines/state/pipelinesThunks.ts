@@ -46,7 +46,7 @@ type PipelineSummaryWire = Omit<
   lastRunRowCount?: PipelineSummary["lastRunRowCount"];
 };
 
-function normalizePipelineSummary(wire: PipelineSummaryWire): PipelineSummary {
+export function normalizePipelineSummary(wire: PipelineSummaryWire): PipelineSummary {
   return {
     ...wire,
     lastRunAt: wire.lastRunAt ?? null,

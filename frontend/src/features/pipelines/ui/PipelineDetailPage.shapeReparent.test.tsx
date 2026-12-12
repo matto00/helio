@@ -61,7 +61,6 @@ jest.mock("../../../services/httpClient", () => ({
 jest.mock("../services/pipelineService", () => ({
   // The one REAL function: the seam under test (wire JSON -> `reparentedStepIds`).
   createPipelineStep: jest.requireActual("../services/pipelineService").createPipelineStep,
-  fetchPipelines: jest.fn(),
   runPipeline: jest.fn(),
   fetchRunHistory: jest.fn(),
   getPipelineById: jest.fn(),

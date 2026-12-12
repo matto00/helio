@@ -8,6 +8,7 @@ import { useBuildOwnDashboardAction } from "../../features/dashboards/hooks/useB
 import { useCreateDashboardAction } from "../../features/dashboards/hooks/useCreateDashboardAction";
 import { setSelectedDashboardId } from "../../features/dashboards/state/dashboardsSlice";
 import { useCreatePipelineAction } from "../../features/pipelines/hooks/useCreatePipelineAction";
+import { isSharedPipeline } from "../../features/pipelines/state/pipelineListAccess";
 import { useAddSourceAction } from "../../features/sources/hooks/useAddSourceAction";
 import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import { pickerIdForPathname, sectionLabel } from "./sections";
@@ -142,6 +143,8 @@ export function usePickerSelection(pathname: string): PickerSelection {
         id: pipeline.id,
         name: pipeline.name,
         isActive: pipeline.id === pipelineRouteId,
+        // HEL-2077: a pipeline shared with the user is marked on the phone sheet like a shared dashboard.
+        subtitle: isSharedPipeline(pipeline, currentUserId) ? "Shared" : undefined,
       }));
       return {
         items,

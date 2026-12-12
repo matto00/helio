@@ -1,6 +1,5 @@
 import { invalidateAll, invalidatePipeline } from "../../panels/state/outputFreshness";
 import type {
-  Pipeline,
   PipelineStep,
   PipelineStepConfig,
   PipelineRoot,
@@ -34,13 +33,12 @@ export {
 } from "./pipelineServiceAccess";
 
 export async function getPipelines(): Promise<PipelineSummary[]> {
-  const response = await httpClient.get<PipelineSummary[]>("/api/pipelines");
+  // HEL-2077: the shared-inclusive list. Every item carries `accessRole`; readers that must see only the caller's own
+  // pipelines go through `selectOwnedPipelines`.
+  const response = await httpClient.get<PipelineSummary[]>("/api/pipelines", {
+    params: { include: "shared" },
+  });
   return response.data;
-}
-
-export async function fetchPipelines(): Promise<Pipeline[]> {
-  const summaries = await getPipelines();
-  return summaries.map((s) => ({ id: s.id, name: s.name }));
 }
 
 export interface CreatePipelinePayload {

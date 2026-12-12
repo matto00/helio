@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { listAllOutputs } from "../../pipelines/services/outputService";
+import { selectOwnedPipelines } from "../../pipelines/state/pipelineListAccess";
 import { fetchPipelines } from "../../pipelines/state/pipelinesSlice";
 import type { Output } from "../../pipelines/types/output";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
@@ -48,7 +49,8 @@ export function useOutputPickerData(currentDashboardPanels: Panel[]): UseOutputP
   const [outputs, setOutputs] = useState<Output[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const dispatch = useAppDispatch();
-  const pipelines = useAppSelector((state) => state.pipelines.items);
+  // HEL-2077: owned pipelines only; a shared one's Outputs are not the caller's to place.
+  const pipelines = useAppSelector(selectOwnedPipelines);
 
   // The dashboard route never loads `state.pipelines` on its own — without
   // this, `pipelineNameById` below is always empty and every group heading

@@ -1,89 +1,28 @@
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-import { currentUserId, registerAndLogin, registerUser } from "./support/auth";
+import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import {
+  file,
+  newFolder,
+  post,
+  moveViaPicker,
+  saved,
+  seedFolder,
+  seedPipeline,
+  seedSource,
+} from "./support/resourceFolders";
 
 // HEL-2035 -- per-user folders for pipelines, sources and connectors, in the real app. jsdom has no layout, no drag and
-// no reload, so the grouped tables, the drag gesture, the persistence across a reload, a grantee's own (empty) view and
-// the side-list move are observed here, at 1280 and 390 px, in both themes.
+// no reload, so the grouped tables, the drag gesture, the persistence across a reload and the side-list move are
+// observed here, at 1280 and 390 px, in both themes. A grantee's view of shared pipelines is `hel2077-shared-pipeline-lists`.
 test.describe.configure({ mode: "parallel" });
 
-const CSRF = { "X-Helio-Requested-With": "1" } as const;
 const AUTH = { prefix: "hel2035", displayName: "HEL-2035" } as const;
 const WIDTHS = [
   { name: "desktop", width: 1280, height: 900 },
   { name: "phone", width: 390, height: 844 },
 ] as const;
-
-async function post<T>(request: APIRequestContext, path: string, data: object): Promise<T> {
-  const res = await request.post(path, { data, headers: CSRF });
-  expect(res.status(), await res.text()).toBeLessThan(300);
-  return (await res.json()) as T;
-}
-
-async function seedSource(request: APIRequestContext, name: string): Promise<string> {
-  const body = { name, type: "static", columns: [{ name: "a", type: "integer" }], rows: [[1]] };
-  return (await post<{ id: string }>(request, "/api/data-sources", body)).id;
-}
-
-async function seedPipeline(
-  request: APIRequestContext,
-  name: string,
-  sourceId: string,
-): Promise<string> {
-  return (await post<{ id: string }>(request, "/api/pipelines", { name, roots: [{ sourceId }] }))
-    .id;
-}
-
-async function seedFolder(
-  request: APIRequestContext,
-  kind: "source" | "pipeline" | "connector",
-  name: string,
-): Promise<string> {
-  return (await post<{ id: string }>(request, `/api/${kind}-folders`, { name })).id;
-}
-
-async function file(
-  request: APIRequestContext,
-  segment: "data-sources" | "pipelines" | "connectors",
-  id: string,
-  folderId: string | null,
-) {
-  const res = await request.put(`/api/${segment}/${id}/folder`, {
-    data: { folderId },
-    headers: CSRF,
-  });
-  expect(res.status()).toBe(204);
-}
-
-/** Runs `action` and waits for the save it triggers. The lists update optimistically, so the page alone does not show
- *  whether a save finished, and a reload straight after would cancel it. */
-async function saved(page: Page, method: string, urlPart: string, action: () => Promise<unknown>) {
-  const response = page.waitForResponse(
-    (r) => r.request().method() === method && r.url().includes(urlPart),
-  );
-  await action();
-  expect((await response).status()).toBeLessThan(300);
-}
-
-async function newFolder(page: Page, name: string) {
-  const main = page.locator("main");
-  await main.getByRole("button", { name: "New folder" }).click();
-  await main.getByRole("textbox", { name: "Folder name" }).fill(name);
-  await main.getByRole("button", { name: "Create folder" }).click();
-  await expect(main.getByRole("rowgroup", { name: `Folder ${name}` })).toBeVisible();
-}
-
-async function moveViaPicker(page: Page, item: string, folder: string) {
-  const main = page.locator("main");
-  await main.getByRole("button", { name: `Move ${item}`, exact: true }).click();
-  await saved(page, "PUT", "/folder", () =>
-    main
-      .getByRole("group", { name: `Move ${item} to folder` })
-      .getByRole("button", { name: folder, exact: true })
-      .click(),
-  );
-}
 
 for (const viewport of WIDTHS) {
   test.describe(`${viewport.name} ${viewport.width}px`, () => {
@@ -238,11 +177,7 @@ test("pipelines: a row dragged onto a folder is filed, and the move survives a r
   expect(folder).toBeTruthy();
 });
 
-test("pipelines: one move from the side list, and a grantee sees the shared pipeline unfiled", async ({
-  page,
-  request,
-  browser,
-}) => {
+test("pipelines: one move from the side list", async ({ page, request }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await registerAndLogin(page, request, { ...AUTH, label: "side", isolate: true });
   const source = await seedSource(page.request, "Side source");
@@ -278,38 +213,6 @@ test("pipelines: one move from the side list, and a grantee sees the shared pipe
       .getByRole("rowgroup", { name: "Folder Ops" })
       .getByRole("link", { name: "Other pipe" }),
   ).toBeVisible();
-
-  // A grantee never sees the owner's folders: the shared pipeline is unfiled for them.
-  const other = await browser.newContext({
-    baseURL: `http://localhost:${process.env.DEV_PORT}`,
-    viewport: { width: 1280, height: 900 },
-  });
-  const granteePage = await other.newPage();
-  // Registering sets the session cookie on the shared context, so the page is signed in without a UI login.
-  await registerUser(other.request, { ...AUTH, label: "grantee" });
-  const granteeId = await currentUserId(other.request);
-  await post(page.request, `/api/pipelines/${pipelineId}/permissions`, {
-    granteeId,
-    role: "viewer",
-  });
-  // The overview lists only the caller's own pipelines (a grantee reaches a shared one by its link), so the
-  // grantee's view of the folders is read from the API: none of the owner's folders or filings show.
-  await granteePage.goto("/pipelines");
-  await expect(granteePage.getByRole("rowgroup", { name: /^Folder / })).toHaveCount(0);
-  const folders = await other.request.get("/api/pipeline-folders");
-  expect(await folders.json()).toEqual({ folders: [], assignments: [] });
-  // The grantee can file the shared pipe in a folder of their own; the owner's filing is untouched.
-  const mine = await seedFolder(other.request, "pipeline", "Mine");
-  await file(other.request, "pipelines", pipelineId, mine);
-  const granteeView = (await (await other.request.get("/api/pipeline-folders")).json()) as {
-    assignments: { itemId: string; folderId: string }[];
-  };
-  expect(granteeView.assignments).toEqual([{ itemId: pipelineId, folderId: mine }]);
-  const ownerView = (await (await page.request.get("/api/pipeline-folders")).json()) as {
-    assignments: { itemId: string; folderId: string }[];
-  };
-  expect(ownerView.assignments).toContainEqual({ itemId: pipelineId, folderId });
-  await other.close();
 });
 
 for (const theme of ["light", "dark"] as const) {
