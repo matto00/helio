@@ -122,6 +122,18 @@
   text-overflow: ellipsis;
 }
 
+/* HEL-866 state-surface contrast: the id is a tab stop, so it needs its own hover state. `--app-surface-raised` is the
+   one wash that clears the 1.1 guard on this table's resting backdrop (`--app-bg`) in both themes (the row's own hover
+   uses the same token, so the muted id text stepping up to `--app-text` is what reads as the id's own hover). Outline
+   and literal box-shadow are reserved by the focus-ring and elevation token guards. */
+@media (hover: hover) {
+  .audit-event-table__id:hover {
+    background: var(--app-surface-raised);
+    color: var(--app-text);
+    border-radius: var(--app-radius-sm);
+  }
+}
+
 .audit-event-table__id:focus {
   white-space: normal;
   overflow: visible;

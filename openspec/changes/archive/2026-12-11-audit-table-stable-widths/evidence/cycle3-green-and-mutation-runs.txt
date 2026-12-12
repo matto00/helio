@@ -1,0 +1,14 @@
+HEL-2075 cycle 3 (HEL-866 guard): fix = .audit-event-table__id:hover { background: --app-surface-raised; color: --app-text;
+border-radius: --app-radius-sm } inside @media (hover: hover). No isExempt change, tabIndex kept.
+(Two earlier attempts were rejected by the pre-commit token guards, which reserve `outline` for the focus ring
+(focusRingTokenGuard) and forbid a literal box-shadow (elevationTokenGuard); hence background + text colour.)
+
+GREEN on the final CSS (lane servers 7507/10414, lane DB, 2 workers):
+  state-surface-contrast-guard-routes-dense.spec.ts + focus-presence-guard.spec.ts: 20 passed (/settings dark and light included)
+  hel2075 + hel2047, light and dark: 6 passed each
+  jest *TokenGuard* + features/audit: 11 suites, 68 tests passed
+  Earlier on a variant with identical layout rules: narrow-390, narrow-1100-768, overlays-chrome, focus-presence: 36 passed
+MUTATIONS (layout rules are unchanged by the hover fix), each red then reverted:
+  table-layout: fixed -> auto: 2 failed (widths moved; id not ellipsised)
+  white-space: nowrap -> normal on the id: 1 failed (line count 3; id not ellipsised)
+(The hover rule's own red is red-run-hel866-id-hover.txt: removing it is the pre-fix state.)

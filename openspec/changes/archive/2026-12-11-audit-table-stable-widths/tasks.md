@@ -24,3 +24,4 @@
 - [x] 3.2 Run the e2e guard green on the new CSS, then mutate (revert `table-layout: fixed`; drop `white-space: nowrap` on the id) and show each mutation turns it red; save the runs as .txt evidence
 - [x] 3.3 Capture light and dark screenshots at desktop and 390 px of the final table, including a focused truncated id; save under .concertino/runs/HEL-2075/evidence/
 - [x] 3.4 Run frontend lint, typecheck, format:check, the audit jest files and hel2047-audit-server-sort.spec.ts; verify all pass and no touched file exceeds ~400 lines
+- [x] 3.5 Give the focusable id span a hover state (`--app-surface-raised` wash plus a `--app-border-strong` hairline) so the HEL-866 state-surface contrast guard passes on /settings in both themes, with no exemption; red run in evidence/red-run-hel866-id-hover.txt, green in evidence/cycle3-green-and-mutation-runs.txt
