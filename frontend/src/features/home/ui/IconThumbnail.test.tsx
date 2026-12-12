@@ -83,8 +83,8 @@ describe("IconThumbnail Output kind glyphs", () => {
 });
 
 describe("IconThumbnail per-axis wide-ink glyph classes (HEL-2080)", () => {
-  // Ink (stroke included) per axis in lucide-react 1.86.0 (evidence/ink-bands-lucide-1.86.0.txt): 1..23 of the 24-unit
-  // grid is wide on that axis, 2..22 or less is narrow.
+  // Ink (stroke included) per axis in lucide-react 1.86.0 (openspec/changes/archive/2026-12-11-fit-home-preview-glyphs/evidence/ink-bands-lucide-1.86.0.txt):
+  // 1..23 of the 24-unit grid is wide on that axis, 2..22 or less is narrow.
   const WIDE_X = [ScrollText, Sparkles];
   const WIDE_Y = [Sparkles, FileText, ClipboardList];
   const NARROW = [Table, Hash, ChartColumn, LayoutGrid, ChartGantt, ImageIcon, AlignLeft, Minus];

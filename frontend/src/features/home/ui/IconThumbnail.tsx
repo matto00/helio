@@ -35,7 +35,7 @@ export const TYPE_ICONS: Record<string, LucideIcon> = {
  *  1.86.0 (design.md D5). Sizing metadata only: it never picks which glyph a panel gets. Hard-coded rather than derived
  *  from the icon paths (arcs need real bbox math); `IconThumbnail.test.tsx` makes a glyph added without a decision here
  *  fail, but it cannot see lucide moving a glyph's ink: on a lucide bump re-run the measurement recorded in
- *  openspec/changes/fit-home-preview-glyphs/evidence/ink-bands-lucide-1.86.0.txt (its method is in that file's header). */
+ *  openspec/changes/archive/2026-12-11-fit-home-preview-glyphs/evidence/ink-bands-lucide-1.86.0.txt (its method is in that file's header). */
 export const WIDE_X_GLYPHS: ReadonlySet<LucideIcon> = new Set([ScrollText, Sparkles]);
 export const WIDE_Y_GLYPHS: ReadonlySet<LucideIcon> = new Set([Sparkles, FileText, ClipboardList]);
 

@@ -1,7 +1,0 @@
-- `frontend/src/features/home/ui/IconThumbnail.tsx` — per-axis WIDE_X_GLYPHS / WIDE_Y_GLYPHS sets and `home-thumb__icon--wide-x`/`--wide-y` classes (sizing metadata only); TYPE_ICONS exported for the pin test
-- `frontend/src/features/home/ui/HomePage.glance.css` — `.home-iblock__fill` named size container and three `@container` hide rules (9.5 px either axis; 11 px width for wide-x; 11 px height for wide-y)
-- `frontend/src/features/home/ui/IconThumbnail.test.tsx` — pins the per-axis classification of every drawn glyph and the modifier classes
-- `frontend/src/features/home/ui/HomePage.css.test.ts` — CSS-text pin of the container and the three thresholds
-- `e2e/hel2080-home-glyph-fit.spec.ts` — Playwright guard: five blocks incl. a 3-row insight Output; stroke-inclusive ink inside block, 16 px, 390 and 1280, both themes
-- `openspec/changes/fit-home-preview-glyphs/evidence/` — red-before-fix.txt, red-playwright-run.txt, green-after-fix.txt (single-class cycle), ink-bands-lucide-1.86.0.txt, per-axis-red-then-green.txt
-- `openspec/changes/fit-home-preview-glyphs/{design.md,specs/home-page/spec.md,tasks.md}` — D5 per-axis refinement (planner edits) and ticked tasks
