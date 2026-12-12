@@ -13,7 +13,8 @@ import scala.util.{Success, Try}
 /** HEL-1864 D6: MySQL TLS verification against a fake server speaking just the greeting and the first client packets. */
 class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySupport {
 
-  private val resolvePublic: String => Try[Array[InetAddress]] = _ => Success(Array(InetAddress.getByName("93.184.216.34")))
+  // HEL-2088: the connect is pinned to the address the resolver returns, so "localhost" is mapped to the local fake's own address.
+  private val resolveLocal: String => Try[Array[InetAddress]] = _ => Success(Array(InetAddress.getByName("127.0.0.1")))
   private val admitAll: (String, InetAddress) => Boolean       = (_, _) => false
 
   private lazy val dir        = newTempDir("helio-tls-my-")
@@ -24,7 +25,7 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
     SqlSourceConfig("mysql", "localhost", port, "appdb", "someuser", "somepassword", "SELECT 1", tlsMode = mode)
 
   private def connect(c: SqlSourceConfig, trust: Option[SqlTls.TestTrust] = None) =
-    SqlConnectorDriver.connect(c, resolvePublic, admitAll, testTrustStore = trust)
+    SqlConnectorDriver.connect(c, resolveLocal, admitAll, testTrustStore = trust)
 
   private def withServer[T](server: FakeMysqlTlsServer)(body: FakeMysqlTlsServer => T): T =
     try body(server)
@@ -39,7 +40,7 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
     }
 
     "surface the exact curated message through execute" in withServer(new FakeMysqlTlsServer(Some(localhost.serverContext), offerSsl = true)) { fake =>
-      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Verify), 10, resolvePublic, admitAll)(ExecutionContext.global), 30.seconds)
+      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Verify), 10, resolveLocal, admitAll)(ExecutionContext.global), 30.seconds)
       res shouldBe Left(SqlTls.RefusedMessage)
     }
   }
@@ -85,7 +86,7 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
     }
 
     "keep today's generic message when the TLS handshake breaks" in withServer(new FakeMysqlTlsServer(Some(localhost.serverContext), offerSsl = true, breakTls = true)) { fake =>
-      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Insecure), 10, resolvePublic, admitAll)(ExecutionContext.global), 30.seconds)
+      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Insecure), 10, resolveLocal, admitAll)(ExecutionContext.global), 30.seconds)
       res shouldBe Left("SQL execution failed")
     }
   }

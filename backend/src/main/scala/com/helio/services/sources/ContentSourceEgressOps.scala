@@ -109,7 +109,7 @@ private[sources] trait ContentSourceEgressOps { self: ContentSourceSupport.type 
         EgressCheck.Unresolvable(s"Could not resolve host '$host': no addresses returned")
       case Success(addresses) if addresses.exists(a => isBlocked(host, a)) =>
         EgressCheck.Disallowed(s"$noun '$host' resolves to a disallowed address")
-      case Success(addresses) => EgressCheck.Allowed(addresses.head)
+      case Success(addresses) => EgressCheck.Allowed(addresses.head)(addresses.toVector)
     }
 
   /** Host-level SSRF entry point for a caller with no URL to speak of — a bare JDBC host

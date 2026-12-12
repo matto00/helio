@@ -1,0 +1,27 @@
+HEL-2088 task 1.1: RED run against main's code (no implementation change yet; only test files + AcceptRecordingListener.start(bind, port) helper added)
+
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamSpec com.helio.domain.connectors.SqlHostSeamBlockedClassesSpec"
+(hand-transcribed from the tool result tail: the earlier postgresql lines scrolled out of the captured tail; the count below is sbt's own)
+
+[info] mysql through the injected resolver
+[info] - should reach the loopback address the fake resolver returned for a .invalid host, and not the same-port 127.0.0.1 listener (a) *** FAILED ***
+[info]   false was not equal to true (SqlHostSeamSpec.scala:45)        <- wanted.awaitAccepted(1): the driver looked the .invalid name up itself
+[info] - should call a rebinding resolver once per connect and never reach the internal listener (c) *** FAILED ***
+[info]   false was not equal to true (SqlHostSeamSpec.scala:61)
+[info] - should still connect to an IPv4 literal host (e)                (guard, green on main)
+[info] - should refuse an unresolvable fake name without any connection  (guard, green on main)
+[info] postgresql through the injected resolver
+[info] - should still connect to a bracketed IPv6 literal host (e)       (guard, green on main)
+[info] mysql failover through the injected resolver
+[info] - should try the next validated address, in the resolver's order, when the first refuses the connection (g) *** FAILED ***
+[info]   false was not equal to true (SqlHostSeamSpec.scala:114)
+[info] [hel1468-guard] ScalaTest summary: failed=5 aborted=0 unreadable=0
+[info] Total number of tests run: 34
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 29, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
+
+Failing (5): (a) x2 dialects, (c) x2 dialects, (g) mysql failover.
+Green on main (guards, labelled as such): all 24 SqlHostSeamBlockedClassesSpec cases (the gate already refuses blocked classes before any connect), the (e) literal cases, the unresolvable case.
+Unit-level specs (d) (factory/socket refusal without a target) and (f) (cancel side connection) use the new factory/guard API and are written with the implementation; their red is shown by the mutation runs.
+(An import-only edit to SqlHostSeamSpec followed this run, to satisfy the inline-FQN check; assertions unchanged.)

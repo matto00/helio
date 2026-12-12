@@ -15,9 +15,9 @@ import scala.jdk.CollectionConverters._
  *    order, and any stray connection was established before its `connect()` returned, so it precedes
  *    the sentinel in the list; the accepted list must be exactly `[sentinelPort]`. Waiting on a bare
  *    count would exit on the stray, which is why the sentinel is identified by port. */
-final class AcceptRecordingListener private () {
+final class AcceptRecordingListener private (bind: InetAddress, requestedPort: Int) {
 
-  private val server   = new ServerSocket(0, 50, InetAddress.getLoopbackAddress)
+  private val server   = new ServerSocket(requestedPort, 50, bind)
   private val accepted = new ConcurrentLinkedQueue[Int]()
 
   private val acceptor = new Thread(() =>
@@ -43,7 +43,7 @@ final class AcceptRecordingListener private () {
    *  the caller asserts the list is exactly `List(sentinelPort)` (a sentinel never accepted is absent from the
    *  list, so that assertion fails). */
   def acceptedThroughSentinel(): (List[Int], Int) = {
-    val sentinel = new Socket(InetAddress.getLoopbackAddress, port)
+    val sentinel = new Socket(bind, port)
     try {
       val sentinelPort = sentinel.getLocalPort
       AcceptRecordingListener.awaitCondition(AcceptRecordingListener.AcceptStateWaitDeadline)(accepted.contains(sentinelPort))
@@ -59,7 +59,14 @@ object AcceptRecordingListener {
   /** Give-up bound for the accept state waits (C6: a named deadline, never a fixed sleep). */
   val AcceptStateWaitDeadline: FiniteDuration = 5.seconds
 
-  def start(): AcceptRecordingListener = new AcceptRecordingListener()
+  def start(): AcceptRecordingListener = new AcceptRecordingListener(InetAddress.getLoopbackAddress, 0)
+
+  /** HEL-2088: a listener bound to exactly `bind` (e.g. `127.0.0.2`) on `port` (0 = any free port), so a spec can tell which
+   *  of two same-port loopback addresses a connection reached. Loopback addresses only: no spec opens a non-loopback connection. */
+  def start(bind: InetAddress, port: Int): AcceptRecordingListener = {
+    require(bind.isLoopbackAddress, s"test listeners bind loopback only, got ${bind.getHostAddress}")
+    new AcceptRecordingListener(bind, port)
+  }
 
   private def awaitCondition(deadline: FiniteDuration)(cond: => Boolean): Boolean = {
     val end = System.nanoTime() + deadline.toNanos

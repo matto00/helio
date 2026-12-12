@@ -62,6 +62,13 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
     SqlTls.TestTrust(store.toString, password)
   }
 
+  // HEL-2088: the connect is pinned to the address the resolver returns, so "localhost" maps to the embedded server's own address.
+  private val localhostResolver: String => Try[Array[InetAddress]] = _ => Success(Array(InetAddress.getByName("127.0.0.1")))
+
+  /** The pinned target for a raw `DriverManager` connect (the guard's `withPredicate` alone no longer names a destination). */
+  private def localTarget(port: Int, predicate: InetAddress => Boolean) =
+    ConnectTarget(Vector(InetAddress.getByName("127.0.0.1")), port, predicate, "localhost")
+
   private def sessionUsesTls(conn: Connection): Boolean = {
     val rs = conn.createStatement().executeQuery("SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()")
     rs.next() && rs.getBoolean(1)
@@ -74,7 +81,7 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       val cfg   = config(tlsPostgres.get.getPort)
       val props = SqlConnectorDriver.connectionProperties(cfg)
       props.setProperty("sslmode", "require")
-      val conn = EgressConnectGuard.withPredicate(_ => false)(DriverManager.getConnection(SqlConnectorDriver.buildJdbcUrl(cfg), props))
+      val conn = EgressConnectGuard.withTarget(localTarget(cfg.port, _ => false))(DriverManager.getConnection(SqlConnectorDriver.buildJdbcUrl(cfg), props))
       try sessionUsesTls(conn) shouldBe true
       finally conn.close()
     }
@@ -83,7 +90,7 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       assume(tlsPostgres.isDefined, "openssl unavailable: cannot mint a certificate for the TLS proof")
       val conn = SqlConnectorDriver.connect(
         config(tlsPostgres.get.getPort, SqlTlsMode.Insecure),
-        _ => Success(Array(InetAddress.getByName("93.184.216.34"))),
+        localhostResolver,
         (_, _) => false
       )
       try sessionUsesTls(conn) shouldBe true
@@ -94,7 +101,7 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       assume(tlsPostgres.isDefined, "openssl unavailable: cannot mint a certificate for the TLS proof")
       intercept[SqlTlsRefusedException](SqlConnectorDriver.connect(
         config(tlsPostgres.get.getPort, SqlTlsMode.Verify),
-        _ => Success(Array(InetAddress.getByName("93.184.216.34"))),
+        localhostResolver,
         (_, _) => false
       ))
     }
@@ -103,7 +110,7 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       assume(tlsPostgres.isDefined, "openssl unavailable: cannot mint a certificate for the TLS proof")
       val conn = SqlConnectorDriver.connect(
         config(tlsPostgres.get.getPort, SqlTlsMode.Verify),
-        _ => Success(Array(InetAddress.getByName("93.184.216.34"))),
+        localhostResolver,
         (_, _) => false,
         testTrustStore = Some(trustOfServerCert())
       )
@@ -116,7 +123,7 @@ class SqlConnectorTlsSpec extends AnyWordSpec with Matchers with BeforeAndAfterA
       val cfg   = config(tlsPostgres.get.getPort)
       val props = SqlConnectorDriver.connectionProperties(cfg)
       props.setProperty("sslmode", "require")
-      val ex = intercept[SQLException](EgressConnectGuard.withPredicate(_ => true)(DriverManager.getConnection(SqlConnectorDriver.buildJdbcUrl(cfg), props)))
+      val ex = intercept[SQLException](EgressConnectGuard.withTarget(localTarget(cfg.port, _ => true))(DriverManager.getConnection(SqlConnectorDriver.buildJdbcUrl(cfg), props)))
       Iterator.iterate[Throwable](ex)(_.getCause).takeWhile(_ != null).exists(_.isInstanceOf[SqlEgressRefusedException]) shouldBe true
     }
   }

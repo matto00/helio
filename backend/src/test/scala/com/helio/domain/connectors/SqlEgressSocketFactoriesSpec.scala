@@ -7,8 +7,11 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 import java.io.{File, IOException}
-import java.net.{InetAddress, InetSocketAddress, SocketException}
+import com.mysql.cj.conf.DefaultPropertySet
+
+import java.net.{InetAddress, InetSocketAddress, Socket, SocketException}
 import java.nio.file.{Files, Paths}
+import java.util.Properties
 import scala.jdk.CollectionConverters._
 
 class SqlEgressSocketFactoriesSpec extends AnyWordSpec with Matchers {
@@ -74,13 +77,65 @@ class SqlEgressSocketFactoriesSpec extends AnyWordSpec with Matchers {
 
   "the driver factories" should {
 
-    "hand pgjdbc a validating socket from createSocket()" in {
-      new PgEgressSocketFactory().createSocket() shouldBe an[EgressValidatingSocket]
+    // HEL-2088 (d): the PG factory connects the socket itself to the pinned address (so pgjdbc never looks the host up) and refuses without a target.
+    def pinnedTo(listener: AcceptRecordingListener, address: String, predicate: InetAddress => Boolean = _ => false) =
+      ConnectTarget(Vector(InetAddress.getByName(address)), listener.port, predicate, "db.seam-d.invalid")
+
+    "hand pgjdbc a socket ALREADY connected to the pinned address from createSocket()" in {
+      val listener = AcceptRecordingListener.start(InetAddress.getByName("127.0.0.2"), 0)
+      try {
+        val socket = EgressConnectGuard.withTarget(pinnedTo(listener, "127.0.0.2"))(new PgEgressSocketFactory(new Properties()).createSocket())
+        socket shouldBe an[EgressValidatingSocket]
+        socket.isConnected shouldBe true
+        socket.getInetAddress shouldBe InetAddress.getByName("127.0.0.2")
+        socket.close()
+        listener.awaitAccepted(1) shouldBe true
+      } finally listener.close()
     }
 
-    "refuse the host/port overloads for a blocked address" in {
-      EgressConnectGuard.withPredicate(blockedByPolicy) {
-        intercept[EgressConnectRefusedException](new PgEgressSocketFactory().createSocket(InetAddress.getLoopbackAddress, 5432))
+    "refuse createSocket() when no target was captured (fail closed), even when the predicate admits everything" in {
+      EgressConnectGuard.withPredicate(_ => false) {
+        intercept[EgressConnectRefusedException](new PgEgressSocketFactory(new Properties()).createSocket())
+      }
+    }
+
+    "refuse createSocket() when the pinned address is blocked by the predicate, opening no connection" in {
+      val listener = AcceptRecordingListener.start()
+      try {
+        val target = pinnedTo(listener, "127.0.0.1", blockedByPolicy)
+        EgressConnectGuard.withTarget(target)(intercept[EgressConnectRefusedException](new PgEgressSocketFactory(new Properties()).createSocket()))
+        val (accepted, sentinel) = listener.acceptedThroughSentinel()
+        accepted shouldBe List(sentinel)
+      } finally listener.close()
+    }
+
+    "refuse the overloads for an address outside the pinned set, a wrong port, or a host name" in {
+      val listener = AcceptRecordingListener.start()
+      try {
+        val factory = EgressConnectGuard.withTarget(pinnedTo(listener, "127.0.0.1"))(new PgEgressSocketFactory(new Properties()))
+        intercept[EgressConnectRefusedException](factory.createSocket(InetAddress.getByName("127.0.0.9"), listener.port))
+        intercept[EgressConnectRefusedException](factory.createSocket(InetAddress.getByName("127.0.0.1"), listener.port + 1))
+        intercept[EgressConnectRefusedException](factory.createSocket("localhost", listener.port))
+        intercept[EgressConnectRefusedException](factory.createSocket("localhost", listener.port, InetAddress.getLoopbackAddress, 0))
+        val (accepted, sentinel) = listener.acceptedThroughSentinel()
+        accepted shouldBe List(sentinel)
+        // the pinned address on the pinned port is the one overload that connects
+        factory.createSocket(InetAddress.getByName("127.0.0.1"), listener.port).close()
+        listener.awaitAccepted(2) shouldBe true
+      } finally listener.close()
+    }
+
+    "have the MySQL factory refuse to connect with no target anywhere (fail closed)" in {
+      val pset = new DefaultPropertySet()
+      EgressConnectGuard.withPredicate(_ => false) {
+        intercept[EgressConnectRefusedException](new MysqlEgressSocketFactory().connect[Socket]("db.seam-d.invalid", 3306, pset, 0))
+      }
+    }
+
+    "have the MySQL factory refuse a port other than the pinned one" in {
+      val target = ConnectTarget(Vector(InetAddress.getByName("127.0.0.1")), 3306, _ => false, "db.seam-d.invalid")
+      EgressConnectGuard.withTarget(target) {
+        intercept[EgressConnectRefusedException](new MysqlEgressSocketFactory().connect[Socket]("db.seam-d.invalid", 3307, new DefaultPropertySet(), 0))
       }
     }
 

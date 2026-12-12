@@ -17,7 +17,8 @@ trait SqlPoolSpecSupport { self: Matchers =>
 
   protected def await[T](f: Future[T]): T = Await.result(f, 20.seconds)
 
-  protected val publicAddr: InetAddress                                = InetAddress.getByAddress(Array(93.toByte, 184.toByte, 216.toByte, 34.toByte))
+  // HEL-2088: every real connect is pinned to the address the resolver returns, so the fake address is loopback (never a public one).
+  protected val publicAddr: InetAddress                                = InetAddress.getByAddress(Array(127.toByte, 0.toByte, 0.toByte, 1.toByte))
   protected val resolvePublic: String => Try[Array[InetAddress]]       = _ => Success(Array(publicAddr))
   protected val admitAll: (String, InetAddress) => Boolean             = (_, _) => false
   protected val PidQuery                                               = "SELECT pg_backend_pid() AS v"
