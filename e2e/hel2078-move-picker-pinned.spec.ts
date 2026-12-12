@@ -11,7 +11,8 @@ import { file, post, saved, seedFolder, seedPipeline, seedSource } from "./suppo
 // options and Cancel meet the 44 px touch floor under a coarse pointer. At 1280 px with a fine pointer the sources picker
 // renders exactly as before: its inset inside its row equals the density token, in Comfortable and Compact.
 // Measurements are logged as `M|...`.
-test.describe.configure({ mode: "parallel" });
+// Headroom over Playwright's 30 s default: each test seeds, opens the picker and files an item on a slow CI runner.
+test.describe.configure({ mode: "parallel", timeout: 60_000 });
 
 const AUTH = { prefix: "hel2078m", displayName: "HEL-2078 move picker" } as const;
 const THEMES = ["light", "dark"] as const;

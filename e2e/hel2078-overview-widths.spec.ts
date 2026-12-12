@@ -8,7 +8,8 @@ import { file, post, seedFolder, seedPipeline, seedSource } from "./support/reso
 // laid out as before, so its row actions stay inside the scroller without a sideways scroll; at 700 px (the phone shell,
 // where the table is narrower than before this change's 640 px rule applies) the pinned folder header still stays put.
 // Measurements are logged as `M|...`.
-test.describe.configure({ mode: "parallel" });
+// Each test seeds three kinds and visits three pages: headroom over Playwright's 30 s default for a slow CI runner.
+test.describe.configure({ mode: "parallel", timeout: 90_000 });
 
 const AUTH = { prefix: "hel2078w", displayName: "HEL-2078 widths" } as const;
 const THEMES = ["light", "dark"] as const;

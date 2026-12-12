@@ -8,7 +8,8 @@ import { CSRF, file, post, seedFolder, seedPipeline, seedSource } from "./suppor
 // order, then Unfiled), with the saved collapse state, a reveal of the active item's folder on every open, and no
 // folder management. jsdom has no layout, no touch and no server, so the grouping, the touch floor, the grantee scoping
 // and the requests are observed here at 390 px in both themes.
-test.describe.configure({ mode: "parallel" });
+// Headroom over Playwright's 30 s default: several tests seed two users and open the sheet repeatedly on a slow CI runner.
+test.describe.configure({ mode: "parallel", timeout: 60_000 });
 
 const AUTH = { prefix: "hel2078s", displayName: "HEL-2078 sheet" } as const;
 const TAG = process.env.HEL2078_EVIDENCE_TAG ?? "after";

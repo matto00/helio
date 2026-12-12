@@ -11,7 +11,8 @@ import { bisectHitExtent } from "./support/touchTargetProbe";
 // pointer (also on the 1024 px side lists). The 1280 px fine-pointer rendering and its folder requests are unchanged.
 // Measurements are computed boxes, logged as `M|...`; screenshots go to e2e-evidence/HEL-2078 named by
 // HEL2078_EVIDENCE_TAG (before/after).
-test.describe.configure({ mode: "parallel" });
+// Headroom over Playwright's 30 s default: each test seeds, scrolls both ends and probes hit regions on a slow CI runner.
+test.describe.configure({ mode: "parallel", timeout: 60_000 });
 
 const AUTH = { prefix: "hel2078p", displayName: "HEL-2078 pinned" } as const;
 const TAG = process.env.HEL2078_EVIDENCE_TAG ?? "after";

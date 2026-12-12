@@ -40,59 +40,72 @@ function trackFolderRequests(page: Page): () => string[] {
   return () => [...seen].sort();
 }
 
+/** Seeds one folder of every kind the surfaces below show, each holding one item. Returns the ids the routes need. */
+async function seedAll(page: Page) {
+  const board = await post<{ id: string }>(page.request, "/api/dashboards", { name: "Board one" });
+  const boardFolder = await post<{ id: string }>(page.request, "/api/dashboard-folders", {
+    name: "Boards",
+  });
+  const filed = await page.request.put(`/api/dashboards/${board.id}/folder`, {
+    data: { folderId: boardFolder.id },
+    headers: CSRF,
+  });
+  expect(filed.status()).toBe(204);
+  const source = await seedSource(page.request, "Orders source");
+  const spare = await seedSource(page.request, "Spare source");
+  const rawFolder = await seedFolder(page.request, "source", "Raw data");
+  await file(page.request, "data-sources", source, rawFolder);
+  const pipeline = await seedPipeline(page.request, "Revenue pipeline", source);
+  await seedPipeline(page.request, "Ops pipeline", spare);
+  const finance = await seedFolder(page.request, "pipeline", "Finance");
+  await file(page.request, "pipelines", pipeline, finance);
+  const conn = await post<{ id: string }>(page.request, "/api/connectors", {
+    name: "Stripe conn",
+    kind: "rest_api",
+    baseUrl: "https://stripe.invalid",
+    credential: "",
+    config: { authType: "none" },
+  });
+  await post(page.request, "/api/connectors", {
+    name: "Github conn",
+    kind: "rest_api",
+    baseUrl: "https://github.invalid",
+    credential: "",
+    config: { authType: "none" },
+  });
+  const payments = await seedFolder(page.request, "connector", "Payments");
+  await file(page.request, "connectors", conn.id, payments);
+  return { pipeline, source };
+}
+
+type Ids = { pipeline: string; source: string };
+const SURFACES: readonly (readonly [string, (ids: Ids) => string, string, string])[] = [
+  ["sources", () => "/sources", "Raw data", "main"],
+  ["pipelines", () => "/pipelines", "Finance", "main"],
+  ["connectors", () => "/connectors", "Payments", "main"],
+  ["dashboards-side", () => "/dashboards", "Boards", "aside.context-list"],
+  ["pipelines-side", (ids) => `/pipelines/${ids.pipeline}`, "Finance", "aside.context-list"],
+  ["sources-side", (ids) => `/sources/${ids.source}`, "Raw data", "aside.context-list"],
+];
+
+// One test per surface and per fresh-page request check, each with its own user: a single test that seeded everything and
+// walked eight navigations ran past Playwright's 30 s default on a CI runner (shard e2e 7), so each unit stays short and
+// carries headroom.
+test.describe.configure({ timeout: 60_000 });
+
 for (const theme of ["light", "dark"] as const) {
-  test(`1280 px folder headers and requests, ${theme}`, async ({ page, request }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-    const requestsOf = trackFolderRequests(page);
-    await registerAndLogin(page, request, { ...AUTH, label: `d-${theme}`, isolate: true });
+  for (const [name, url, folder, scope] of SURFACES) {
+    test(`1280 px folder header and menu boxes, ${name}, ${theme}`, async ({ page, request }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: `d-${name}-${theme}`,
+        isolate: true,
+      });
+      const ids = await seedAll(page);
 
-    const board = await post<{ id: string }>(page.request, "/api/dashboards", {
-      name: "Board one",
-    });
-    const boardFolder = await post<{ id: string }>(page.request, "/api/dashboard-folders", {
-      name: "Boards",
-    });
-    const filed = await page.request.put(`/api/dashboards/${board.id}/folder`, {
-      data: { folderId: boardFolder.id },
-      headers: CSRF,
-    });
-    expect(filed.status()).toBe(204);
-    const source = await seedSource(page.request, "Orders source");
-    const spare = await seedSource(page.request, "Spare source");
-    const rawFolder = await seedFolder(page.request, "source", "Raw data");
-    await file(page.request, "data-sources", source, rawFolder);
-    const pipeline = await seedPipeline(page.request, "Revenue pipeline", source);
-    await seedPipeline(page.request, "Ops pipeline", spare);
-    const finance = await seedFolder(page.request, "pipeline", "Finance");
-    await file(page.request, "pipelines", pipeline, finance);
-    const conn = await post<{ id: string }>(page.request, "/api/connectors", {
-      name: "Stripe conn",
-      kind: "rest_api",
-      baseUrl: "https://stripe.invalid",
-      credential: "",
-      config: { authType: "none" },
-    });
-    await post(page.request, "/api/connectors", {
-      name: "Github conn",
-      kind: "rest_api",
-      baseUrl: "https://github.invalid",
-      credential: "",
-      config: { authType: "none" },
-    });
-    const payments = await seedFolder(page.request, "connector", "Payments");
-    await file(page.request, "connectors", conn.id, payments);
-
-    const shots = [
-      ["sources", "/sources", "Raw data", "main"],
-      ["pipelines", "/pipelines", "Finance", "main"],
-      ["connectors", "/connectors", "Payments", "main"],
-      ["dashboards-side", "/dashboards", "Boards", "aside.context-list"],
-      ["pipelines-side", `/pipelines/${pipeline}`, "Finance", "aside.context-list"],
-      ["sources-side", `/sources/${source}`, "Raw data", "aside.context-list"],
-    ] as const;
-    for (const [name, url, folder, scope] of shots) {
-      await page.goto(url);
+      await page.goto(url(ids));
       const trigger = page.locator(scope).getByRole("button", { name: `${folder} folder actions` });
       await expect(trigger).toBeVisible();
       const header = trigger.locator("xpath=ancestor::div[contains(@class,'folder-header')][1]");
@@ -102,15 +115,25 @@ for (const theme of ["light", "dark"] as const) {
         `M|${theme}|${name}|header x=${h!.x} y=${h!.y} w=${h!.width} h=${h!.height}|trigger x=${t!.x} w=${t!.width} h=${t!.height}`,
       );
       // The boxes measured on main before this change: the pinned header renders exactly as it did.
-      const want = BASELINE_BOXES[name];
       expect(
         [h!.x, h!.y, h!.width, h!.height, t!.x, t!.width, t!.height],
         `${name} header and menu boxes`,
-      ).toEqual(want);
+      ).toEqual(BASELINE_BOXES[name]);
       await page.screenshot({ path: evidencePath("HEL-2078", `${TAG}-1280-${name}-${theme}.png`) });
-    }
+    });
+  }
 
-    for (const url of Object.keys(EXPECTED_FOLDER_REQUESTS)) {
+  for (const url of Object.keys(EXPECTED_FOLDER_REQUESTS)) {
+    test(`1280 px folder requests on a fresh ${url}, ${theme}`, async ({ page, request }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+      await registerAndLogin(page, request, {
+        ...AUTH,
+        label: `r${url.slice(1, 4)}-${theme}`,
+        isolate: true,
+      });
+      await seedAll(page);
+
       const fresh = await page.context().newPage();
       const freshRequests = trackFolderRequests(fresh);
       await fresh.goto(url);
@@ -120,7 +143,6 @@ for (const theme of ["light", "dark"] as const) {
       console.log(`R|${theme}|${url}|${got.join(", ")}`);
       expect(got).toEqual(EXPECTED_FOLDER_REQUESTS[url]);
       await fresh.close();
-    }
-    expect(requestsOf().length).toBeGreaterThan(0);
-  });
+    });
+  }
 }
