@@ -1,0 +1,22 @@
+Mutation 1: ci.yml e2e matrix.shard = [1..12] and max-parallel: 12; DEFAULT_E2E_LEGS still 8.
+Command: npm run check:e2e-shard:selftest   (exit non-zero; uncaught AssertionError)
+
+(all earlier selftest cases print "ok - ...", the run stops at the leg-count guard)
+ok - parseWeightsArgs reads --list <file> in any position and leaves it out when absent
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: ci.yml e2e matrix has 12 legs but DEFAULT_E2E_LEGS is 8
+
+12 !== 8
+
+    at scripts/e2e-shard-selftest/report-cases.mjs:78:10
+    at test (scripts/e2e-shard-selftest/harness.mjs:11:3)
+    at scripts/e2e-shard-selftest/report-cases.mjs:75:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 12,
+  expected: 8,
+  operator: 'strictEqual',
+}
