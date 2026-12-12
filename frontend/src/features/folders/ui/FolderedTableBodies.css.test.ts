@@ -92,7 +92,7 @@ describe("FolderedTableBodies.css pinning (HEL-2078)", () => {
   ])(
     "%s makes the scroll wrapper an inline-size container so 100cqi is its visible width",
     (file, selector) => {
-      const escaped = selector.replace(/\./g, "\\.");
+      const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const rules = [...read(file).matchAll(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, "g"))].map(
         (m) => m[1],
       );
