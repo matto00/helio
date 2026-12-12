@@ -206,6 +206,7 @@ li + li > .home-recent__row {
   justify-content: center;
   border-radius: calc(var(--app-radius-md) - var(--thumb-inset));
   background: var(--app-surface-soft);
+  container: home-iblock / size; /* HEL-2080: the glyph size queries below read this box */
 }
 
 /* DESIGN.md section 3 state-rung table: on the dark card the soft rung is darker than the surface; strong is the step up. */
@@ -217,6 +218,30 @@ li + li > .home-recent__row {
   flex: none;
   color: var(--app-text-muted);
   opacity: 0.8;
+}
+
+/* HEL-2080: a glyph is drawn only where its block's fill leaves room for the glyph's own ink (it is never scaled: icons
+   keep the one fixed scale, ICON_SIZE.md = 16px). The fill is a named size container, so its box (set by inset against
+   its positioned parent, never by its content) is what the queries read. Thresholds = ink + a small margin, with the
+   fill being the slot minus 2 x --thumb-inset (2px): narrow ink (2..22 of 24 units = 13.33px) needs a 13.5px slot, a
+   9.5px fill; ink 1..23 (14.67px) on an axis needs a 15px slot, an 11px fill on that axis only: --wide-x checks the
+   width, --wide-y the height (the ink bands per glyph are in IconThumbnail.tsx). */
+@container home-iblock (width < 9.5px) or (height < 9.5px) {
+  .home-thumb__icon {
+    display: none;
+  }
+}
+
+@container home-iblock (width < 11px) {
+  .home-thumb__icon--wide-x {
+    display: none;
+  }
+}
+
+@container home-iblock (height < 11px) {
+  .home-thumb__icon--wide-y {
+    display: none;
+  }
 }
 
 /* Key numbers: the dashboard each number came from. */

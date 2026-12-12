@@ -1,0 +1,13 @@
+$ npx playwright test e2e/hel2080-home-glyph-fit.spec.ts --workers=2 --reporter=list   (old CSS/TSX, exit 1)
+
+Running 4 tests using 2 workers
+  x  [dev] > hel2080-home-glyph-fit.spec.ts:39:7 > Home preview glyphs stay inside their blocks (390x844 light) (5.7s)
+  x  [dev] > hel2080-home-glyph-fit.spec.ts:39:7 > Home preview glyphs stay inside their blocks (390x844 dark) (5.7s)
+  ok [dev] > hel2080-home-glyph-fit.spec.ts:39:7 > Home preview glyphs stay inside their blocks (1280x900 light) (5.5s)
+  ok [dev] > hel2080-home-glyph-fit.spec.ts:39:7 > Home preview glyphs stay inside their blocks (1280x900 dark) (5.6s)
+
+  Error: 2-row left block (fill 70.50 x 5.31): ink top
+    Expected: >= 192.99
+    Received:    190.98958333333334
+
+  2 failed, 2 passed

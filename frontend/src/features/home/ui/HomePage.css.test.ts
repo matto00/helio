@@ -121,4 +121,21 @@ describe("HomePage.css — load stability (HEL-1665)", () => {
       /position:\s*absolute\s*;/,
     );
   });
+
+  it("hides a preview glyph under 9.5px (11px on an axis where the glyph's ink is wide) of block fill, never scaling it (HEL-2080)", () => {
+    expect(findRuleBody(css, ".home-iblock__fill")).toMatch(
+      /container:\s*home-iblock\s*\/\s*size\s*;/,
+    );
+    const narrow =
+      /@container home-iblock \(width < 9\.5px\) or \(height < 9\.5px\)\s*\{([^}]*\{[^}]*\})/.exec(
+        css,
+      );
+    expect(narrow?.[1]).toMatch(/\.home-thumb__icon\s*\{\s*display:\s*none;/);
+    // Per axis (design.md D5): ink 1..23 horizontally is checked against the width, vertically against the height.
+    const wideX = /@container home-iblock \(width < 11px\)\s*\{([^}]*\{[^}]*\})/.exec(css);
+    expect(wideX?.[1]).toMatch(/\.home-thumb__icon--wide-x\s*\{\s*display:\s*none;/);
+    const wideY = /@container home-iblock \(height < 11px\)\s*\{([^}]*\{[^}]*\})/.exec(css);
+    expect(wideY?.[1]).toMatch(/\.home-thumb__icon--wide-y\s*\{\s*display:\s*none;/);
+    expect(findRuleBody(css, ".home-thumb__icon")).not.toMatch(/width|height|transform|scale/);
+  });
 });
