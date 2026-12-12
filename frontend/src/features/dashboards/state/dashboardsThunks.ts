@@ -92,6 +92,9 @@ export const createDashboard = createAsyncThunk<
   }
 });
 
+/** The thunk's own message when the server gave none; a server message (HEL-2083: the image-ownership `400`) replaces it. */
+export const APPEARANCE_UPDATE_FALLBACK = "Failed to update dashboard appearance.";
+
 export const updateDashboardAppearance = createAsyncThunk<
   Dashboard,
   { dashboardId: string; appearance: DashboardAppearance },
@@ -101,8 +104,8 @@ export const updateDashboardAppearance = createAsyncThunk<
   async ({ dashboardId, appearance }, { rejectWithValue }) => {
     try {
       return await updateDashboardAppearanceRequest(dashboardId, appearance);
-    } catch {
-      return rejectWithValue("Failed to update dashboard appearance.");
+    } catch (error) {
+      return rejectWithValue(extractErrorMessage(error, APPEARANCE_UPDATE_FALLBACK));
     }
   },
 );

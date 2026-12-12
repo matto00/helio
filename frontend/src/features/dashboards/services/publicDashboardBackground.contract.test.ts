@@ -16,7 +16,23 @@ function fixture(name: string): unknown {
 }
 
 describe("dashboardBackground fixtures", () => {
-  it.each(["flat", "gradient", "texture", "none"])("%s parses to itself", (name) => {
+  it("drops an image canvas whose id is not a canonical UUID or whose fit is unknown (HEL-2083)", () => {
+    const base = { color: "transparent", gridColor: "transparent" };
+    for (const canvas of [
+      { kind: "image", uploadId: 'x") ; background: red; ("', fit: "cover" },
+      {
+        kind: "image",
+        uploadId: "/api/uploads/image/3f2b8c1e-5a47-4d1e-9c0a-7b6e2d1f4a90",
+        fit: "cover",
+      },
+      { kind: "image", uploadId: "3f2b8c1e-5a47-4d1e-9c0a-7b6e2d1f4a90", fit: "stretch" },
+      { kind: "image", uploadId: "3f2b8c1e-5a47-4d1e-9c0a-7b6e2d1f4a90" },
+    ]) {
+      expect(parseDashboardBackground({ ...base, canvas })).toEqual(base);
+    }
+  });
+
+  it.each(["flat", "gradient", "texture", "image", "none"])("%s parses to itself", (name) => {
     const raw = fixture(name) as { color: string; gridColor: string; canvas?: unknown };
     const parsed = parseDashboardBackground(raw);
     expect(parsed).toEqual(raw);

@@ -24,6 +24,8 @@ import {
   DashboardTextureChooser,
 } from "./DashboardBackgroundKindPicker";
 import { DashboardGradientEditor, type GradientDraft } from "./DashboardGradientEditor";
+import { DashboardImageBackgroundEditor, type ImageDraft } from "./DashboardImageBackgroundEditor";
+import { APPEARANCE_UPDATE_FALLBACK } from "../state/dashboardsThunks";
 import "../../../shared/chrome/Popover.css";
 import "./DashboardAppearanceEditor.css";
 import { InlineError } from "../../../shared/chrome/InlineError";
@@ -68,6 +70,8 @@ function placeAppearanceEditor(panel: HTMLElement, trigger: DOMRect): PortalPopo
     : { top: fit.top, right, maxHeight };
 }
 
+const EMPTY_IMAGE: ImageDraft = { uploadId: null, fit: "cover" };
+
 const DEFAULT_GRADIENT: GradientDraft = {
   stops: [...DASHBOARD_GRADIENT_PRESETS[0].stops],
   direction: DASHBOARD_GRADIENT_PRESETS[0].direction,
@@ -96,6 +100,7 @@ export function DashboardAppearanceEditor({
   const [kind, setKind] = useState<EditorKind>("default");
   const [gradient, setGradient] = useState<GradientDraft>(DEFAULT_GRADIENT);
   const [texture, setTexture] = useState<CanvasTexture>("grain");
+  const [image, setImage] = useState<ImageDraft>(EMPTY_IMAGE);
   const [isSaving, setIsSaving] = useState(false);
   // Same-tick guard: `isSaving` is a stale closure value for a second submit in the same tick.
   const savingRef = useRef(false);
@@ -116,6 +121,11 @@ export function DashboardAppearanceEditor({
         : DEFAULT_GRADIENT,
     );
     setTexture(saved?.canvas?.kind === "texture" ? saved.canvas.texture : "grain");
+    setImage(
+      saved?.canvas?.kind === "image"
+        ? { uploadId: saved.canvas.uploadId, fit: saved.canvas.fit }
+        : EMPTY_IMAGE,
+    );
     setError(null);
   }, [dashboard]);
 
@@ -156,9 +166,16 @@ export function DashboardAppearanceEditor({
         canvas: { kind: "texture", texture },
       };
     }
+    if (kind === "image" && image.uploadId !== null) {
+      return {
+        background: "transparent",
+        gridBackground: "transparent",
+        canvas: { kind: "image", uploadId: image.uploadId, fit: image.fit },
+      };
+    }
     if (kind === "color") return { background, gridBackground };
     return { background: "transparent", gridBackground: "transparent" };
-  }, [kind, gradient, texture, background, gridBackground]);
+  }, [kind, gradient, texture, image, background, gridBackground]);
 
   useEffect(() => {
     if (!onPreviewChange) return;
@@ -199,6 +216,11 @@ export function DashboardAppearanceEditor({
   const contrastRatio = kind === "color" ? getDashboardBgContrastRatio(theme, appearance) : null;
   const showContrastWarning = contrastRatio !== null && contrastRatio < WCAG_AA_THRESHOLD;
 
+  // HEL-2083 D6: only the owner can attach an upload (the server enforces it); an editor grantee keeps a stored image.
+  const isOwner = dashboard.accessRole !== "editor" && dashboard.accessRole !== "viewer";
+  const hasStoredImage = dashboard.appearance.canvas?.kind === "image";
+  const imageIncomplete = kind === "image" && image.uploadId === null;
+
   function changeKind(next: EditorKind) {
     if (next === "default") {
       setBackground("transparent");
@@ -212,6 +234,10 @@ export function DashboardAppearanceEditor({
     // Save is `aria-disabled` (not `disabled`) while saving so keyboard focus stays on it (HEL-1759); that makes this
     // guard, not the browser, what stops a second submit (the button, or Enter in a colour input).
     if (savingRef.current) return;
+    if (imageIncomplete) {
+      setError("Upload an image first.");
+      return;
+    }
     savingRef.current = true;
     setIsSaving(true);
     setError(null);
@@ -224,8 +250,13 @@ export function DashboardAppearanceEditor({
         }),
       ).unwrap();
       close();
-    } catch {
-      setError("Failed to save dashboard appearance.");
+    } catch (rejected) {
+      // A server message (the image-ownership 400, HEL-2083) is shown as is; the thunk's own fallback keeps the old copy.
+      setError(
+        typeof rejected === "string" && rejected !== APPEARANCE_UPDATE_FALLBACK
+          ? rejected
+          : "Failed to save dashboard appearance.",
+      );
     } finally {
       savingRef.current = false;
       setIsSaving(false);
@@ -270,7 +301,18 @@ export function DashboardAppearanceEditor({
                     <strong>{dashboard.name}</strong>
                   </div>
                 </div>
-                <DashboardBackgroundKindPicker kind={kind} onChange={changeKind} />
+                <DashboardBackgroundKindPicker
+                  kind={kind}
+                  onChange={changeKind}
+                  showImage={isOwner || hasStoredImage}
+                />
+                {kind === "image" ? (
+                  <DashboardImageBackgroundEditor
+                    draft={image}
+                    onChange={setImage}
+                    canUpload={isOwner}
+                  />
+                ) : null}
                 {kind === "gradient" ? (
                   <DashboardGradientEditor draft={gradient} onChange={setGradient} />
                 ) : null}

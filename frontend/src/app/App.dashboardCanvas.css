@@ -17,6 +17,7 @@
 .app-shell,
 .public-dashboard-canvas {
   --dashboard-canvas-image: none;
+  --dashboard-canvas-size: cover;
   --dashboard-panel-backdrop: var(--app-bg);
   --dashboard-text-muted: var(--app-text-muted);
   --dashboard-tone-success: var(--app-success);
@@ -63,6 +64,17 @@
 .app-shell[data-dashboard-canvas="gradient"] .app-content,
 :root[data-canvas] .app-shell[data-dashboard-canvas="gradient"] .app-content {
   background-image: var(--dashboard-canvas-image);
+}
+
+/* HEL-2083: an uploaded image, `cover` or `contain` (`--dashboard-canvas-size`), centred, never tiled. The `contain` letterbox
+   is the theme `--app-bg` the body paints beneath (the host paints no colour of its own), never the user's own canvas style
+   (the `:root[data-canvas]` copy outranks it, as for the gradient; e2e samples the letterbox pixel). */
+.app-shell[data-dashboard-canvas="image"] .app-content,
+:root[data-canvas] .app-shell[data-dashboard-canvas="image"] .app-content {
+  background-image: var(--dashboard-canvas-image);
+  background-size: var(--dashboard-canvas-size);
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .app-shell[data-dashboard-canvas="texture"] .app-content,
@@ -116,6 +128,13 @@
 
 .public-dashboard-canvas[data-dashboard-canvas="gradient"]::before {
   background-image: var(--dashboard-canvas-image);
+}
+
+.public-dashboard-canvas[data-dashboard-canvas="image"]::before {
+  background-image: var(--dashboard-canvas-image);
+  background-size: var(--dashboard-canvas-size);
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .public-dashboard-canvas[data-dashboard-canvas="texture"]::before {
@@ -205,7 +224,53 @@
   .panel-grid-card:not([style*="--panel-surface-override"]),
 [data-dashboard-canvas="gradient"]
   .mobile-panel-stack
+  .panel-grid-card:not([style*="--panel-surface-override"]),
+[data-dashboard-canvas="image"]
+  .panel-grid:not(.panel-grid--editing)
+  .panel-grid-card:not([style*="--panel-surface-override"]),
+[data-dashboard-canvas="image"]
+  .mobile-panel-stack
   .panel-grid-card:not([style*="--panel-surface-override"]) {
   --canvas-pinned-bg: var(--dashboard-pinned-fill);
   --canvas-header-bg: color-mix(in srgb, var(--app-surface-soft) 55%, var(--dashboard-pinned-fill));
+}
+
+/* ── Text outside panels on an image (design.md D5) ────────────────────────────────────────────────────────────── */
+
+/* The text that sits directly on the canvas (the empty state in both hosts; the phone refresh line and dashboard chip row
+   in the app) keeps the theme text tokens, which only pass over the plain theme base. A translucent scrim is not enough
+   (`#645e56` over the 82% composite over black is 3.77:1), so on an IMAGE canvas only each gets an opaque `--app-bg` plate,
+   inside its own padding, at the panel radius. The meta row, tabs and the zoom pill paint their own opaque surface. */
+[data-dashboard-canvas="image"] .ui-empty-state:not(.panel-grid-card .ui-empty-state),
+[data-dashboard-canvas="image"] .dashboard-refresh-line,
+[data-dashboard-canvas="image"] .dashboard-chip-row {
+  background: var(--app-bg);
+  background-image: var(--canvas-fill-layer, none);
+  border-radius: var(--app-radius-sm);
+  padding: var(--space-3);
+}
+
+/* The phone's refresh line is a fixed-height slot (`DashboardMetaRow.css`, so the line resolving never moves the cards):
+   its plate pads sideways only, or the 12px of vertical padding would outgrow the slot and push the cards down. */
+[data-dashboard-canvas="image"] .dashboard-refresh-line {
+  padding: 0 var(--space-3);
+}
+
+/* The two tinted rows of `.panel-list` (skeptic final 1): the cross-filter indicator (an accent wash at 8-10%) and the
+   panel-list error state (an error wash at 10-14%, with its Retry button) paint a translucent tint straight over the
+   canvas, with theme text. Over an unbounded image that measured 1.00:1 to 3.11:1. Keep the tint (the selection and error
+   cues) but lay it over an opaque `--app-bg`, where the theme text and error colours pass as on the plain base. Scoped to
+   the panel list's own children: the sidebar lists also render `StatusMessage`, outside the canvas. */
+[data-dashboard-canvas="image"] .cross-filter-indicator {
+  background:
+    linear-gradient(var(--app-accent-dim), var(--app-accent-dim)),
+    var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
+    var(--app-bg);
+}
+
+[data-dashboard-canvas="image"] .panel-list > .status-message--error {
+  background:
+    linear-gradient(var(--app-error-surface), var(--app-error-surface)),
+    var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
+    var(--app-bg);
 }

@@ -1,4 +1,5 @@
 import type {
+  CanvasImageFit,
   CanvasTexture,
   DashboardAppearance,
   GradientDirection,
@@ -19,6 +20,7 @@ import {
   adaptReadableTones,
   blendFloat,
 } from "./panelReadableTones";
+import { resolveImagePaint } from "./dashboardCanvasImage";
 import type { Theme } from "./theme";
 
 // HEL-2029 -- the pure resolver for a dashboard's background. `resolveDashboardCanvas(theme, appearance)` turns the stored
@@ -42,7 +44,7 @@ const SAMPLE_COUNT = 11;
  *  toward black and white (D4). `App.dashboardCanvas.css` paints the same numbers (a CSS test pins them). */
 export const TEXTURE_MAX_OPACITY: Record<CanvasTexture, number> = { grain: 0.1, paper: 0.12 };
 
-export type DashboardCanvasKind = "default" | "color" | "gradient" | "texture";
+export type DashboardCanvasKind = "default" | "color" | "gradient" | "texture" | "image";
 
 export interface AdaptedTextColors {
   textMuted: string;
@@ -61,7 +63,10 @@ export interface DashboardCanvasPaint {
   scrim: boolean;
   /** True whenever the panel backdrop is not the plain theme base, so the adapted colours are emitted. */
   adaptive: boolean;
+  /** The gradient CSS or (HEL-2083) the image's `url("...")`, as `--dashboard-canvas-image`. */
   image?: string;
+  /** HEL-2083: the image's `cover | contain`, as `--dashboard-canvas-size`. */
+  imageFit?: CanvasImageFit;
   texture?: CanvasTexture;
   backgroundOverride?: string;
   gridOverride?: string;
@@ -75,7 +80,7 @@ export interface DashboardCanvasPaint {
   adapted: AdaptedTextColors;
 }
 
-export type EditorKind = "default" | "color" | "gradient" | "texture";
+export type EditorKind = "default" | "color" | "gradient" | "texture" | "image";
 
 /** The editor's kind is derived, never stored twice: a canvas wins; else any flat colour (a grid-only one included). */
 export function deriveEditorKind(appearance: DashboardAppearance): EditorKind {
@@ -198,6 +203,15 @@ export function resolveDashboardCanvas(
   theme: Theme,
   appearance: DashboardAppearance,
 ): DashboardCanvasPaint {
+  if (appearance.canvas?.kind === "image") {
+    // HEL-2083: always strong; a canvas that fails the guards resolves as no canvas at all (the flat colours remain).
+    const imagePaint = resolveImagePaint(theme, appearance.canvas, SCRIM_ALPHA);
+    if (imagePaint !== null) return imagePaint;
+    return resolveDashboardCanvas(theme, {
+      background: appearance.background,
+      gridBackground: appearance.gridBackground,
+    });
+  }
   const palette = themeAppearancePalette[theme];
   const mirror = PANEL_TONE_TOKEN_MIRROR[theme];
   const canvas = appearance.canvas;

@@ -4,7 +4,7 @@ import { SegmentedRadioGroup, type SegmentedOption } from "../../../shared/ui/Se
 import { CANVAS_TEXTURES, type CanvasTexture } from "../types/dashboard";
 import type { EditorKind } from "../../../theme/dashboardCanvas";
 
-// HEL-2029 D7: the kind picker of the dashboard appearance editor (Default / Color / Gradient / Texture) and the texture
+// HEL-2029 D7: the kind picker of the dashboard appearance editor (Default / Color / Gradient / Texture / Image) and the texture
 // chooser. Presentational: the editor owns the draft.
 
 const KINDS: readonly SegmentedOption<EditorKind>[] = [
@@ -12,6 +12,7 @@ const KINDS: readonly SegmentedOption<EditorKind>[] = [
   { value: "color", label: "Color" },
   { value: "gradient", label: "Gradient" },
   { value: "texture", label: "Texture" },
+  { value: "image", label: "Image" },
 ];
 
 const TEXTURE_LABELS: Record<CanvasTexture, string> = { grain: "Grain", paper: "Paper" };
@@ -19,15 +20,19 @@ const TEXTURE_LABELS: Record<CanvasTexture, string> = { grain: "Grain", paper: "
 export function DashboardBackgroundKindPicker({
   kind,
   onChange,
+  showImage = true,
 }: {
   kind: EditorKind;
   onChange: (kind: EditorKind) => void;
+  /** HEL-2083 D6: false for an editor grantee on a dashboard with no image (they could only get a `400`). */
+  showImage?: boolean;
 }) {
+  const options = showImage ? KINDS : KINDS.filter((option) => option.value !== "image");
   return (
     <div className="dashboard-appearance-editor__kinds">
       <SegmentedRadioGroup
         label="Dashboard background kind"
-        options={KINDS}
+        options={options}
         value={kind}
         onChange={onChange}
       />

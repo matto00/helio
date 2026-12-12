@@ -16,7 +16,8 @@ import scala.concurrent.{ExecutionContext, Future}
  *  (HEL-1234). Every ACL / `Forbidden` / 404 preamble and every audit call stays in
  *  `DashboardService`. */
 private[dashboards] final class DashboardWrites(
-    dashboardRepo: DashboardRepository
+    dashboardRepo: DashboardRepository,
+    canvasGuard: DashboardCanvasUploadGuard
 )(implicit ec: ExecutionContext) {
 
   def insertNew(name: String, tag: Option[String], user: AuthenticatedUser): Future[Dashboard] = {
@@ -40,6 +41,20 @@ private[dashboards] final class DashboardWrites(
    *  layout save never rewrites a concurrent rename or appearance change; a supplied layout is a compare-and-set
    *  against the layout version it was resolved from, see [[LayoutCasRetry]]. */
   def applyUpdate(
+      dashboardId: DashboardId,
+      existing: Dashboard,
+      fields: Fields,
+      layoutPolicy: LayoutWritePolicy,
+      user: AuthenticatedUser
+  ): Future[Either[ServiceError, Dashboard]] =
+    // HEL-2083 D2: strictly after the caller's access decision (made by `DashboardService.update` before it gets here),
+    // against the STORED owner, before anything is written.
+    canvasGuard.check(fields.appearance.flatMap(_.canvas), existing.ownerId).flatMap {
+      case Left(message) => Future.successful(Left(ServiceError.BadRequest(message)))
+      case Right(_)      => write(dashboardId, existing, fields, layoutPolicy, user)
+    }
+
+  private def write(
       dashboardId: DashboardId,
       existing: Dashboard,
       fields: Fields,

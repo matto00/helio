@@ -20,7 +20,8 @@ import scala.concurrent.{ExecutionContext, Future}
 private[dashboards] final class DashboardSnapshotImport(
     dashboardRepo: DashboardRepository,
     outputRepo:    OutputRepository,
-    audit:         (String, Option[String], AuthenticatedUser, JsValue) => Unit
+    audit:         (String, Option[String], AuthenticatedUser, JsValue) => Unit,
+    canvasGuard:   DashboardCanvasUploadGuard
 )(implicit ec: ExecutionContext) {
 
   def importSnapshot(
@@ -31,7 +32,12 @@ private[dashboards] final class DashboardSnapshotImport(
       case Left(error) =>
         Future.successful(Left(ServiceError.BadRequest(error)))
       case Right(_) =>
-        validateImportPanels(payload, user).flatMap {
+        // HEL-2083 D2: the importer becomes the owner, so the image must be the importer's own upload.
+        val canvas = payload.dashboard.appearance.canvas.flatMap(DashboardCanvas.decodeLenient)
+        canvasGuard.check(canvas, user.id).flatMap {
+          case Left(message) => Future.successful[Either[ServiceError, Unit]](Left(ServiceError.BadRequest(message)))
+          case Right(_)      => validateImportPanels(payload, user)
+        }.flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(_) =>
             dashboardRepo.importSnapshot(repairImportedLayoutGeometry(payload), user.id).map { case value @ (dashboard, panels) =>

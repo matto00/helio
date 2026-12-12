@@ -3,6 +3,7 @@ package com.helio.infrastructure.persistence.dashboards
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ResourcePermissionRepository
 import com.helio.infrastructure.persistence.panels.{PanelGroupDbio, PanelRepository, PanelRowLocks, PanelRowMapper}
+import com.helio.infrastructure.persistence.sources.ImageUploadRepository
 import com.helio.api.protocols.dashboards.DashboardProtocol
 import com.helio.api.protocols.panels.PanelProtocol
 import com.helio.domain.model._
@@ -24,6 +25,9 @@ class DashboardRepository(
   import DashboardRepository._
 
   protected val table = TableQuery[DashboardTable]
+
+  /** HEL-2083: the upload lookup behind `DashboardCanvasUploadGuard`, on this repository's own context. */
+  lazy val imageUploads: ImageUploadRepository = new ImageUploadRepository(ctx)
 
   protected val permTable = TableQuery[ResourcePermissionRepository.ResourcePermissionTable]
 

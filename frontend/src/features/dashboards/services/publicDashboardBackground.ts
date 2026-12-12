@@ -10,6 +10,7 @@ import {
   type DashboardCanvas,
   type GradientDirection,
 } from "../types/dashboard";
+import { isImageFit, isUploadId } from "../../../theme/dashboardCanvasImage";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -41,6 +42,12 @@ export function parseDashboardCanvas(raw: unknown): DashboardCanvas | undefined 
       };
     }
     return undefined;
+  }
+  if (raw.kind === "image") {
+    // A second guard behind the resolver's: only a canonical UUID and a known fit survive parsing (HEL-2083 D4).
+    return isUploadId(raw.uploadId) && isImageFit(raw.fit)
+      ? { kind: "image", uploadId: raw.uploadId, fit: raw.fit }
+      : undefined;
   }
   if (raw.kind === "texture" && CANVAS_TEXTURES.includes(raw.texture as CanvasTexture)) {
     return { kind: "texture", texture: raw.texture as CanvasTexture };

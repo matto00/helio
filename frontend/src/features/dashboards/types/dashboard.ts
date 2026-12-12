@@ -18,9 +18,14 @@ export type CanvasTexture = (typeof CANVAS_TEXTURES)[number];
 
 /** HEL-2029: the optional canvas of a dashboard appearance, painted instead of the flat colours when present. A gradient
  *  has 2 or 3 `#rrggbb` stops (the first is the centre of a radial one). Absent (never `null`) means none. */
+export const CANVAS_IMAGE_FITS = ["cover", "contain"] as const;
+export type CanvasImageFit = (typeof CANVAS_IMAGE_FITS)[number];
+
+/** HEL-2083: an uploaded image, by the bare canonical lowercase UUID of its upload (never a URL). */
 export type DashboardCanvas =
   | { kind: "gradient"; stops: string[]; direction: GradientDirection }
-  | { kind: "texture"; texture: CanvasTexture };
+  | { kind: "texture"; texture: CanvasTexture }
+  | { kind: "image"; uploadId: string; fit: CanvasImageFit };
 
 export interface DashboardAppearance {
   background: string;
