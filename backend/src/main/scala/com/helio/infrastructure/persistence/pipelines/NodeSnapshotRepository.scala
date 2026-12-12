@@ -86,7 +86,8 @@ object NodeSnapshotRepository {
  *  exist yet (lands in the V94 migration, task 2.4) — this repository is
  *  compiling scaffolding only until then. No caller wires it in yet. */
 class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit private[pipelines] val ec: ExecutionContext)
-    extends NodeSnapshotOverwriteOps {
+    extends NodeSnapshotOverwriteOps
+    with NodeSnapshotCardinalityOps {
 
   import NodeSnapshotFilterSql.{filterWhereFragment, orderByFragment}
 

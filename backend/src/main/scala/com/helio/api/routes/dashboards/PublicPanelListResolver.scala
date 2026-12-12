@@ -6,7 +6,7 @@ import com.helio.domain.panels.OutputPanel
 import com.helio.api.protocols.dashboards.{DashboardLayoutItemResponse, DashboardLayoutResponse, PublicDashboardBackground, PublicPanelListResponse}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
-import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository, PipelineRepository}
+import com.helio.infrastructure.persistence.pipelines.{CardinalityKey, NodeSnapshotRepository, OutputRepository, PipelineRepository}
 import com.helio.services.panels.OutputControlsValidator
 
 import org.slf4j.LoggerFactory
@@ -52,11 +52,15 @@ final class PublicPanelListResolver(
 
   /** HEL-1189 design.md D5 — the ids of `panel`'s controls currently orphaned (bound column
    *  absent from the Output's CURRENT declared schema, or present but no longer eligible for its
-   *  kind), over the Outputs already read by [[readBatches]] (no Output read here; only `isOrphaned`'s own dropdown
-   *  cardinality read remains, one per dropdown on a column present in the schema), with the same degrade-
+   *  kind), over the Outputs already read by [[readBatches]] and the dropdown distinct-value counts already read by
+   *  [[readCardinalityCounts]] (no read here), with the same degrade-
    *  gracefully convention as `resolveDataAsOf`. `Set.empty` for any non-`OutputPanel` kind, a panel with no controls,
    *  or an unresolvable Output — never a failed page. */
-  private def resolveOrphanedControlIds(panel: Panel, outputs: Map[String, Output]): Future[Set[String]] =
+  private def resolveOrphanedControlIds(
+      panel: Panel,
+      outputs: Map[String, Output],
+      counts: Map[CardinalityKey, Int]
+  ): Future[Set[String]] =
     panel match {
       case op: OutputPanel if op.config.controls.nonEmpty =>
         op.outputId.flatMap(id => outputs.get(id.value)) match {
@@ -64,12 +68,23 @@ final class PublicPanelListResolver(
           case Some(output) =>
             Future
               .traverse(op.config.controls) { control =>
-                outputControlsValidator.isOrphaned(output, control).map(orphaned => if (orphaned) Some(control.id) else None)
+                outputControlsValidator.isOrphanedWith(output, control, counts).map(orphaned => if (orphaned) Some(control.id) else None)
               }
               .map(_.flatten.toSet)
         }
       case _ => Future.successful(Set.empty[String])
     }
+
+  /** HEL-2091: every dropdown cardinality read of the page in ONE statement (privileged pool, system context: the pool and
+   *  context of the per-control read it replaces, none when no key is needed). The keys come only from `livePanels`' Outputs
+   *  that resolved in [[readBatches]] (so a removed panel and an unresolved Output contribute none), and only a count
+   *  leaves this read, as the boolean orphan membership every caller gets identically. */
+  private def readCardinalityCounts(livePanels: Vector[OutputPanel], outputs: Map[String, Output]): Future[Map[CardinalityKey, Int]] =
+    outputControlsValidator.cardinalityCounts(
+      livePanels.flatMap { op =>
+        op.outputId.flatMap(id => outputs.get(id.value)).toVector.flatMap(o => outputControlsValidator.cardinalityKeysFor(o, op.config.controls))
+      }
+    )
 
   /** HEL-2081: the Outputs and pipelines the page's LIVE Output panels need, in a fixed number of statements (one
    *  `findByIdsInternal` each, privileged pool, skipped when its id set is empty) however many panels there are. Only ids of
@@ -136,10 +151,12 @@ final class PublicPanelListResolver(
           }
           val livePanels = paged.items.collect { case op: OutputPanel if !isRemoved(op) => op }
           readBatches(livePanels).flatMap { case (outputs, pipelines) =>
-            Future.sequence(paged.items.map(panel =>
-              if (isRemoved(panel)) Future.successful((panel, Option.empty[String], Set.empty[String]))
-              else resolveOrphanedControlIds(panel, outputs).map(orphanedIds => (panel, resolveDataAsOf(panel, outputs, pipelines), orphanedIds))
-            ))
+            readCardinalityCounts(livePanels, outputs).flatMap { counts =>
+              Future.sequence(paged.items.map(panel =>
+                if (isRemoved(panel)) Future.successful((panel, Option.empty[String], Set.empty[String]))
+                else resolveOrphanedControlIds(panel, outputs, counts).map(orphanedIds => (panel, resolveDataAsOf(panel, outputs, pipelines), orphanedIds))
+              ))
+            }
           }
             .map { rows =>
               val responses = rows.map { case (panel, dataAsOf, orphanedIds) =>

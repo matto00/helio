@@ -1,0 +1,29 @@
+HEL-2091 evidence 1.1 / 1.2: baseline goldens on the UNCHANGED resolver (HEAD ebfdefda9 plus test files only)
+
+1.1 What the HEL-2081 goldens (backend/src/test/resources/hel2081-panel-list-golden/, untouched) already cover for dropdowns:
+  PanelListGoldenWorld seeds ONE Output schema (region, team, amount; no snapshot rows beyond 2 for PipeA/PipeB) and two
+  dropdowns: team-ctl (present, 2 distinct values: eligible, orphaned=false) and ghost-ctl (absent column: orphaned=true, no read).
+  NOT covered: a column over the 50 cap, a present non-Structured column, a NULL-only column, the 50-distinct boundary, a
+  step node, a no-rows node, the same key twice (same Output / two panels). Those are the HEL-2091 goldens.
+  (The node_step_id IS NULL AND root_id IS NULL case cannot be stored: CHECK outputs_root_id_matches_node_step_id, V98;
+  the repository spec covers it.)
+
+1.2 New seed: PanelListCardinalityWorld + PanelListCardinalityGoldenSpec, goldens in
+  backend/src/test/resources/hel2091-dropdown-cardinality-golden/ (15 files), generated on the unchanged resolver:
+  first run: 5 passed, final "golden files existed" test FAILED by design (goldens written):
+    c1-grants-{owner,creator-editor,viewer,share,anonymous}, c2-public-{anonymous,share},
+    c3-revoked-{owner,revoked-creator,viewer,share,anonymous}, c4-stranger-stranger,
+    c5-public-stranger-{stranger,anonymous}
+  The orphan flags the golden spec asserts (true = orphaned), proven on the UNCHANGED code:
+    CPnRoot : team-ctl=false many-ctl=true(51 distinct) body-ctl=true(string-body) nulls-ctl=false team-dup-ctl=false fifty-ctl=false(50 distinct)
+    CPnRoot2: team2-ctl=false     CPnStep: s-team-ctl=false s-many-ctl=true
+    CPnEmpty: e-team-ctl=false(no rows) e-ghost-ctl=true     CPnB: b-team-ctl=false (removed panel in the revoked world)
+
+Second run (goldens exist), command:
+  cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2091?user=$USER DB_USER=$USER nice -n 19 sbt -J-Xmx3g \
+    "testOnly com.helio.api.routes.dashboards.PanelListCardinalityGoldenSpec com.helio.api.routes.dashboards.PanelListGoldenSpec"
+  PanelListGoldenSpec (HEL-2081, unedited): 8 tests passed
+  PanelListCardinalityGoldenSpec: 6 tests passed incl. "all have existed before this run"
+  [info] Tests: succeeded 14, failed 0, canceled 0, ignored 0, pending 0
+  [info] All tests passed.
+  EXIT=0

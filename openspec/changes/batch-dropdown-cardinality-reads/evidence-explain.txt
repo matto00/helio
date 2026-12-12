@@ -1,0 +1,53 @@
+HEL-2091 EXPLAIN (design D8, task 3.3), re-recorded in cycle 2 (evaluation-1 CR1/CR2) on the UNION ALL statement.
+Lane-private DB helio_hel2091 (psql, superuser, no RLS).
+
+CYCLE 1 SUPERSEDED: the first statement folded the three node cases into one CASE predicate. That stopped the planner using the
+partial node indexes, so a key read every row of its PIPELINE through idx_node_snapshots_pipeline_id and filtered the node out
+afterwards. My cycle-1 padding gave each key pipeline only two nodes and hid it (the evaluator reproduced 110,000 rows read and
+"Rows Removed by Filter: 100000" for one key of an 11-node pipeline). The statement was replaced; the cycle-1 plan is no longer
+claimed and its "parity" paragraph is withdrawn.
+
+Table: node_snapshots exactly as V94 + V98 define it (columns, CHECK, idx_node_snapshots_keyed_unique,
+idx_node_snapshots_root_unique(pipeline_id, root_id, row_index), idx_node_snapshots_pipeline_id), then
+  300,000 padding rows (3000 pipelines 'hel2091-pad-1'..'-3000' x 100 rows)
+  + a MULTI-NODE key pipeline 'hel2091-key-1': a root node + 6 step nodes ('hel2091-step-1'..'-6'), 2000 rows each (14,000 rows)
+  + 'hel2091-key-2': one root node of 2000 rows (70 distinct `team`)
+  = 316,000 rows, 64 MB; ANALYZEd. (Setup: scratch/HEL-2091/explain2-setup.sql.)
+
+1. The emitted text (StatementLog, PanelListStatementCountSpec prints "[HEL-2091 batch sql]", pool = priv, 8-dropdown seed; `?` only,
+   five parameters: four text[] arrays and the LIMIT 51):
+
+   SELECT k.ord, c.n FROM unnest(?::text[], ?::text[], ?::text[], ?::text[]) WITH ORDINALITY AS k(pid, step, root, col, ord) CROSS JOIN
+   LATERAL ( SELECT count(*)::int AS n FROM ( SELECT 1 FROM ( SELECT s.data FROM node_snapshots s WHERE k.step IS NOT NULL AND
+   s.pipeline_id = k.pid AND s.node_step_id = k.step UNION ALL SELECT s.data FROM node_snapshots s WHERE k.step IS NULL AND k.root IS
+   NOT NULL AND s.pipeline_id = k.pid AND s.node_step_id IS NULL AND s.root_id = k.root UNION ALL SELECT s.data FROM node_snapshots s
+   WHERE k.step IS NULL AND k.root IS NULL AND s.pipeline_id = k.pid AND s.node_step_id IS NULL ) u WHERE (u.data ->> k.col) IS NOT
+   NULL GROUP BY (u.data ->> k.col) LIMIT ? ) t ) c
+
+2. Bound values substituted in placeholder order (8 keys: root of key-1, root of key-2, step-1..step-6 of key-1):
+   $1 {key-1,key-2,key-1 x6}, $2 {NULL,NULL,step-1..step-6}, $3 {key-1,key-2,NULL x6}, $4 {team x8}, $5 = 51.
+   The substituted statement EXPLAINed: scratch/HEL-2091/explain2.sql.
+
+3. Plan, EXPLAIN (ANALYZE, BUFFERS): Nested Loop, Execution Time 6.721 ms, Buffers shared hit=350 for all 8 keys.
+     Append of three branches per key, each behind a One-Time Filter on the key's nullness:
+       step branch  (One-Time Filter: k.step IS NOT NULL): Index Scan using idx_node_snapshots_keyed_unique
+                    Index Cond: ((pipeline_id = k.pid) AND (node_step_id = k.step))   Index Searches: 6   rows=2000 per search
+       root branch  (One-Time Filter: k.step IS NULL AND k.root IS NOT NULL): Index Scan using idx_node_snapshots_root_unique
+                    Index Cond: ((pipeline_id = k.pid) AND (root_id = k.root))        Index Searches: 2   rows=2000 per search
+       neither branch (One-Time Filter: k.step IS NULL AND k.root IS NULL): Bitmap Heap Scan ... "(never executed)", Index Searches: 0
+     The only Filter lines are `(data ->> k.col) IS NOT NULL`; there is NO "Rows Removed by Filter" line (zero rows removed by
+     the node predicate: the node predicate is an Index Cond). No "Seq Scan on node_snapshots" anywhere. Every step key reads exactly
+     its 2000 rows of a pipeline holding 14,000, using the keyed partial index; the root key uses the root partial index.
+
+4. Parity with the per-key read being replaced (EXPLAIN (ANALYZE, BUFFERS) of the old statement on the same table):
+     root key key-1 : Bitmap Index Scan on idx_node_snapshots_root_unique  Index Cond: (pipeline_id = ... AND root_id = ...)
+                      Buffers shared hit=160, Execution Time 0.733 ms
+     step key step-3: Bitmap Index Scan on idx_node_snapshots_keyed_unique Index Cond: (pipeline_id = ... AND node_step_id = ...)
+                      Buffers shared hit=41, Execution Time 0.560 ms
+   The batch reads each key through the same partial index with the same Index Cond (index scan rather than bitmap scan: a
+   planner choice under the lateral nesting), so the work per key is the work of the old read, not the pipeline's: 8 keys, 350
+   buffers, 6.7 ms in one statement against about 0.5-0.7 ms per statement for the old reads. The group still needs every value of the node
+   (no index on data ->> column), as before.
+
+5. Cleanup: DELETE 300000 (exact ids 'hel2091-pad-1'..'-3000'), DELETE 16000 (exact ids 'hel2091-key-1', 'hel2091-key-2', which hold
+   the step nodes' rows too); rows_left 0; DROP TABLE node_snapshots (a table this task created in the empty lane DB).

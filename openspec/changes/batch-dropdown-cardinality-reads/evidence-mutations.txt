@@ -1,0 +1,50 @@
+HEL-2091 mutations (design D7). Each mutation was applied to the finished implementation, the named specs run, and the mutation
+reverted (git diff afterwards shows none of them left). Command shape for each:
+  cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2091?user=$USER DB_USER=$USER nice -n 19 sbt -J-Xmx3g "testOnly <specs>"
+
+M1 (D7.1) restore the per-control read in the resolver: PublicPanelListResolver.resolveOrphanedControlIds calls
+   outputControlsValidator.isOrphaned(output, control) instead of isOrphanedWith(output, control, counts).
+   Specs: PanelListStatementCountSpec, PanelListCardinalityKeysSpec  -> exit 1, 3 tests failed:
+     [HEL-2048 count] 12 output panels: app=0 priv=13   (8 + 1 batch + 4 per-control)
+     [HEL-2048 count] 24 output panels: app=0 priv=13 / 24 panels, 8 dropdowns: priv=17
+     - should cost the batch total plus exactly one batched read, equal for 12 and 24 panels *** FAILED ***   13 was not equal to 9
+     - should cost the same for 4 and for 8 dropdowns (HEL-2091: a per-control read cannot come back) *** FAILED ***   13 was not equal to 9
+     - should ask for exactly the keys ... never for a removed panel *** FAILED ***   Vector("team", "team", "team") was not equal to Vector()
+   (the recording repository saw 3 per-control reads: the keys spec flags a per-control read independently of the count)
+
+M2 (D7.2) drop the root predicate of the batch SQL. Cycle 2 (UNION ALL statement): the root branch loses "AND s.root_id = k.root"
+   (it reads "... AND s.node_step_id IS NULL" only). Reverted afterwards (grep shows the predicate on line 49 again).
+   Spec: NodeSnapshotCardinalityBatchSpec -> exit 1, Tests: succeeded 3, failed 1: "should return, for every key, exactly what
+   distinctValueCountCapped returns, in ONE statement *** FAILED ***" (the batch's map differs from the per-key map: root A and root
+   B of one pipeline are no longer isolated). The cycle-1 form of this mutation (the CASE statement, root clause dropped) failed the
+   same test with 4 where the per-key read returns 3 (root A) and 4 where it returns 1 (root B).
+   Dedup: NOT mutated. `keys.distinct` is an optimisation: dropping it leaves every returned Map identical (the result is keyed by
+   the key), so no behavioural spec can see it from outside; the statement text is constant and the spec pins "one statement" for
+   five identical keys, which holds with or without it. Stated honestly rather than pinned with a text search.
+
+M3a (D7.3) wrong cap: OutputFilterCapability.CardinalityCapPlusOne = MaxDropdownCardinality (50) instead of +1.
+   Specs: PanelListCardinalityGoldenSpec, PanelListGoldenSpec, PanelListCardinalityKeysSpec -> exit 1, 5 failed:
+     PanelListCardinalityKeysSpec: 50 was not equal to 51 (the cap the batch is asked with)
+     PanelListCardinalityGoldenSpec: golden c1-grants-owner, c2-public-anonymous, c3-revoked-owner, c5-public-stranger-anonymous
+     differ ("orphaned":false where the 51-distinct `many`/`s-many` column was orphaned)
+   The HEL-2081 goldens stay green under this mutation (they have no over-cap column), which is why the new goldens exist.
+
+M3b (D7.3) inverted eligibility: OutputFilterCapability.eqInVerdict uses !cardinalityEligible(count).
+   Specs: PanelListCardinalityGoldenSpec, PanelListGoldenSpec -> exit 1, 8 failed (4 of the new goldens, 4 of the HEL-2081 goldens,
+   because team-ctl flips to orphaned).
+
+M4 (D7.4) a removed panel's key enters the batch while the Outputs and pipelines batches are unchanged: the cardinality keys are
+   built from EVERY Output panel of the page, with the removed panel's Output read by an extra findByIdsInternal.
+   Specs: PanelListCardinalityKeysSpec, PanelListGoldenSpec, PanelListCardinalityGoldenSpec -> exit 1, 2 failed:
+     PanelListCardinalityKeysSpec: "ask for exactly the keys of the live present-column dropdowns ..." FAILED: the recorded key set
+       held THREE pipelines' `team` keys (the removed panel's among them) instead of the two live ones. This asserts the ACTUAL keys
+       passed to NodeSnapshotRepository.distinctValueCountsCapped by a recording subclass (standing constraint C1), never SQL text.
+     PanelListGoldenSpec (HEL-2081 text guard) also fired: "removed id ...021 appears in a statement" because the mutation reads
+       the removed Output by an extra statement; that guard cannot see a key inside the bound batch, the keys spec can.
+   Structural guarantee (the argument behind M4): keys derive only from the Outputs in readBatches' returned map, which holds only
+   Outputs of panels the standing statement kept live (HEL-2081), so a removed panel contributes no key by construction.
+
+D7.5 (non-mutation, green on the finished code): the recording subclass's key set equals exactly the live present-column dropdowns'
+   keys (two panels' `team`; `ghost` absent and `body` non-Structured need no count; the repeated `team` dropdown repeats its key
+   and the repository de-duplicates), one batch call, cap 51, zero per-control calls; and a dashboard whose dropdowns need no count
+   makes no batch call at all. PanelListCardinalityKeysSpec: 2 tests passed.

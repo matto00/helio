@@ -1,0 +1,41 @@
+HEL-2091 evidence 3.1 / 3.4: green runs on the finished implementation, measured counts, pool and context.
+
+Command shape: cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2091?user=$USER DB_USER=$USER nice -n 19 sbt -J-Xmx3g "testOnly <specs>"
+
+Run A (exit 0): PanelListStatementCountSpec, PanelListCardinalityGoldenSpec, PanelListGoldenSpec (HEL-2081, unedited)
+  [HEL-2048 count] 12 output panels: app=0 priv=8      [HEL-2048 count] 24 output panels: app=0 priv=8
+  present-column dropdowns, 12 panels / 4: app=0 priv=9; 24 panels / 4: app=0 priv=9; 24 panels / 4: priv=9; 24 panels / 8: priv=9
+  Tests: succeeded 18, failed 0
+
+Run B (exit 0): PanelList* (golden x2, count, keys, output-kind, undecodable-kind), PanelOutputAccessSeamSpec,
+  ShareTokenPublicAccessSpec, PanelOutputStandingRoutesSpec (HEL-1863), PublicDashboardRoutesSpec,
+  NodeSnapshotCardinalityBatchSpec, CsvBlankCellsNullSnapshotSpec
+  Suites: completed 12, aborted 0   Tests: succeeded 62, failed 0   All tests passed.
+
+Run C (exit 0): OutputFilterCapabilitySpec, OutputRepositoryRequiredSpec, ProposalControlsSpec, PatchSetApplyServiceJournalAndOutputSpec,
+  DashboardGranteePanelRoutesSpec, PublicRouteOwnerIdLeakSpec, PublicRouteOwnerIdLeakApiSpec, ShareTokenHeaderRoutesSpec,
+  SharedDashboardOutputRoutesRlsSpec, PublicDashboardRoutesRowsSpec, OutputRoutesCapabilitiesSpec, OutputRoutesSortFilterSpec,
+  every spec in com.helio.api.routes.panels
+  Suites: completed 33, aborted 0   Tests: succeeded 351, failed 0   All tests passed.
+  (these cover the write-time path, `OutputControlsValidator.reject`, which keeps its per-control read, and the /rows, /distinct-values
+  and filter-capabilities callers of `eqInEligibleColumn`, whose behaviour is unchanged.)
+
+Measured statement counts (privileged pool; app pool 0 throughout), seed = each dropdown on its own Output and pipeline, present column:
+  | seed                          | base ebfdefda9 | head |
+  | 12 panels, 4 dropdowns        | 12             | 9    |
+  | 24 panels, 4 dropdowns        | 12             | 9    |
+  | 24 panels, 8 dropdowns        | 16             | 9    |
+  | 12 / 24 panels, no dropdown needing a read (empty schema) | 8 | 8 |
+  base values: evidence-red-1-count.txt (run on the unchanged resolver). 4 and 8 are pinned equal (PrivDropdown4Statements = PrivDropdown8Statements = 9).
+
+Pool and context: the batch read is `ctx.withSystemContext(...)` in NodeSnapshotCardinalityOps, exactly as `distinctValueCountCapped` is,
+so it runs on the PRIVILEGED pool in system context: PanelListStatementCountSpec pins priv 8 -> 9 and app 0 -> 0 (the one added
+statement is on the same pool the per-control reads were on; none moved to the app pool). Callers see only the boolean orphan flag.
+HEL-2081 goldens (owner, creator-editor, viewer grantee, share token, anonymous, stranger; private, public, revoked worlds) pass
+unedited under the NOBYPASSRLS harness; the new goldens (15 files) were captured on the unchanged resolver (evidence-1-baseline-goldens.txt)
+and pass on the new code unchanged.
+
+SQL shape (design D1): four bound text[] arrays unnest-ed WITH ORDINALITY, CROSS JOIN LATERAL the per-key subquery; a bound array rather
+than a VALUES list because the text is then constant however many keys (and NULL step/root ids are NULL array elements, no CAST needed).
+The three node cases and no-rows / nulls-only / over-cap / hostile column name are proved equal to distinctValueCountCapped by
+NodeSnapshotCardinalityBatchSpec; the (neither step nor root) node cannot be stored (CHECK V98) so only that spec covers it.

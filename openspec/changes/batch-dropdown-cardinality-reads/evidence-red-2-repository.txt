@@ -1,0 +1,16 @@
+HEL-2091 RED 1.4: NodeSnapshotCardinalityBatchSpec against the red stub (distinctValueCountsCapped = Future.failed(NotImplementedError)).
+Command: cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2091?user=$USER DB_USER=$USER nice -n 19 sbt -J-Xmx3g "testOnly com.helio.infrastructure.persistence.pipelines.NodeSnapshotCardinalityBatchSpec"
+Exit: 1
+
+[info] - should return, for every key, exactly what distinctValueCountCapped returns, in ONE statement *** FAILED ***
+[info]   Cause: scala.NotImplementedError: HEL-2091 red stub
+[info] - should deduplicate repeated keys and still use one statement *** FAILED ***
+[info]   Cause: scala.NotImplementedError: HEL-2091 red stub
+[info] - should honour the cap it is given *** FAILED ***
+[info]   Cause: scala.NotImplementedError: HEL-2091 red stub
+[info] - should run no statement and return an empty map for no keys *** FAILED ***
+[info]   Cause: scala.NotImplementedError: HEL-2091 red stub
+[info] Tests: succeeded 0, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+
+The stub (NodeSnapshotCardinalityOps.scala) is the only main-code change in this commit; it contains no query.
