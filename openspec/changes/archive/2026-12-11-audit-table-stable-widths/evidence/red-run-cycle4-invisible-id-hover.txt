@@ -1,0 +1,10 @@
+HEL-2075 cycle 4 red run: the widths test (1280 px) extended to hover a resource id and read its and its row's computed
+backgrounds while hovered; it asserts the id's wash contrasts >= 1.10 with the HOVERED row, or a drawn border changes.
+Run on the current rule (.audit-event-table__id:hover { background: --app-surface-raised; color: --app-text }). 1 failed in each theme.
+
+  light: rest idBg rgba(0,0,0,0) rowBg rgba(0,0,0,0); hovered idBg rgb(255,255,255) rowBg rgb(255,255,255), ratio 1, border none
+  dark:  rest idBg rgba(0,0,0,0) rowBg rgba(0,0,0,0); hovered idBg rgb(35,32,25)    rowBg rgb(35,32,25),    ratio 1, border none
+  Error: hovering the id changes it visibly (wash >= 1.10 against its hovered row, or a border change)
+
+(A first draft of the assertion counted a zero-width border's currentColor shift as a channel and passed falsely; the
+committed assertion counts only a drawn border.)

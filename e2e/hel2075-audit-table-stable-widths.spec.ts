@@ -131,6 +131,53 @@ test("audit table column widths are identical across every sort key and directio
 
   expect.soft(await spilledWhenCells(section), "no When timestamp spills into Source").toEqual([]);
 
+  // The id is a tab stop, so hovering it must visibly change it. Hovering it also hovers its row (which washes
+  // `--app-surface-raised`), so measure against the HOVERED row, not the resting backdrop: the id's own background
+  // must contrast >= 1.10 with its hovered row, or a non-background channel (border) must change.
+  const hoverId = section.locator("td:nth-child(2) span").nth(1);
+  const readId = () =>
+    hoverId.evaluate((el) => {
+      const lum = (rgb: string) => {
+        const m = rgb.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0];
+        const [r, g, b] = m
+          .slice(0, 3)
+          .map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const own = getComputedStyle(el);
+      const row = getComputedStyle(el.closest("tr") as Element);
+      const a = lum(own.backgroundColor);
+      const b = lum(row.backgroundColor);
+      const transparent = own.backgroundColor === "rgba(0, 0, 0, 0)";
+      return {
+        idBg: own.backgroundColor,
+        rowBg: row.backgroundColor,
+        ratio: transparent ? 1 : (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
+        // A zero-width border still reports a colour (currentColor), so only a drawn border counts as a channel.
+        border:
+          own.borderBottomWidth === "0px"
+            ? "none"
+            : `${own.borderBottomColor} ${own.borderBottomWidth}`,
+        height: el.getBoundingClientRect().height,
+      };
+    });
+  await page.mouse.move(0, 0);
+  const idRest = await readId();
+  await hoverId.hover();
+  await page.waitForTimeout(300); // longer than the 0.16s --app-transition
+  const idHover = await readId();
+  console.log(
+    `HEL-2075 id hover: rest ${JSON.stringify(idRest)} hovered ${JSON.stringify(idHover)}`,
+  );
+  expect
+    .soft(
+      idHover.ratio >= 1.1 || idHover.border !== idRest.border,
+      "hovering the id changes it visibly (wash >= 1.10 against its hovered row, or a border change)",
+    )
+    .toBe(true);
+  expect.soft(idHover.height, "the hover does not shift the layout").toBe(idRest.height);
+  await page.mouse.move(0, 0);
+
   const differing: string[] = [];
   for (const key of SORT_KEYS) {
     const header = section.getByRole("columnheader", { name: HEADER_NAMES[key] });
