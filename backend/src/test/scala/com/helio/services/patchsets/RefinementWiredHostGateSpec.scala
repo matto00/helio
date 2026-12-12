@@ -77,9 +77,24 @@ class RefinementWiredHostGateSpec extends AnyWordSpec with Matchers with HelioRo
   private def create: String =
     s"""{"summary":"Add","edits":[{"target":{"kind":"pipeline"},"op":"create","patch":{"name":"P","roots":[{"type":"rest_api","name":"R","clientId":"r0","restConfig":{"url":"${fx.restUrl()}","method":"GET"}}]}}]}"""
 
-  private def refine(userId: String, board: String): (Int, String) = {
-    switch.current = new Canned(Vector(create))
-    val body = s"""{"target":{"kind":"dashboard","id":"$board"},"message":"Add a pipeline that pulls my orders data"}"""
+  // HEL-2090: distinctive values, the same constants the unit and service specs use.
+  private val SqlDatabase = "hel2090dbqxv"
+  private val SqlUser     = "hel2090userkzw"
+  private val SqlPassword = "hel2090pwjrn"
+
+  private def sqlCreate(tlsMode: Option[String]): String = {
+    val tls = tlsMode.map(m => s""","tlsMode":"$m"""").getOrElse("")
+    s"""{"summary":"Add","edits":[{"target":{"kind":"pipeline"},"op":"create","patch":{"name":"P","roots":[{"type":"sql","name":"S","clientId":"s0","sqlConfig":{"dialect":"postgresql","host":"${fx.sqlHost}","port":${fx.sqlPort},"database":"$SqlDatabase","user":"$SqlUser","password":"$SqlPassword","query":"SELECT 1"$tls}}]}}]}"""
+  }
+
+  private def assertNoSqlValues(body: String): Unit = {
+    val lower = body.toLowerCase
+    Seq(SqlDatabase, SqlUser, SqlPassword).foreach(v => lower should not include v.toLowerCase)
+  }
+
+  private def refine(userId: String, board: String, patchSet: String = create, message: String = "Add a pipeline that pulls my orders data"): (Int, String) = {
+    switch.current = new Canned(Vector(patchSet))
+    val body = s"""{"target":{"kind":"dashboard","id":"$board"},"message":"$message"}"""
     val req  = HttpRequest(HttpMethods.POST, "/api/refinements", entity = HttpEntity(ContentTypes.`application/json`, body))
     val token = s"refine-token-$userId"
     askApiTokens = askApiTokens + (token -> userId)
@@ -109,6 +124,32 @@ class RefinementWiredHostGateSpec extends AnyWordSpec with Matchers with HelioRo
       info(s"saver: $okStatus $okBody")
       okStatus shouldBe 200
       fx.httpRequests should be >= 1
+    }
+
+    // The zero-accept assertions below have no admitted control in this spec; they rely on RefinementHostGateSpec's sql cases,
+    // whose typed-host and consent controls show at least one accept against the same fixture.
+    "refuse an inline sql root whose host was not typed with a 422 body that omits its database, user and password" in {
+      val user = seedUser("owner")
+      fx.reset()
+      val (st, body) = refine(user, seedBoard(user), sqlCreate(None))
+      info(s"sql host refusal: $st $body")
+      st shouldBe 422
+      fx.sqlAccepts shouldBe 0
+      body should include(s"${fx.sqlHost}:${fx.sqlPort}")
+      assertNoSqlValues(body)
+    }
+
+    "refuse an inline sql root with tlsMode insecure and no consent with a 422 body that omits its values and host" in {
+      val user = seedUser("owner")
+      fx.reset()
+      val (st, body) = refine(user, seedBoard(user), sqlCreate(Some("insecure")), s"Add a pipeline from ${fx.sqlUrl}")
+      info(s"sql tls refusal: $st $body")
+      st shouldBe 422
+      fx.sqlAccepts shouldBe 0
+      body should include("tlsMode")
+      assertNoSqlValues(body)
+      body should not include fx.sqlHost
+      body should not include fx.sqlPort.toString
     }
   }
 }

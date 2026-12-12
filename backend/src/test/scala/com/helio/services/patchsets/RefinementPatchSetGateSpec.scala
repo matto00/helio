@@ -23,9 +23,19 @@ class RefinementPatchSetGateSpec extends AnyWordSpec with Matchers with PatchSet
   private def rest(url: String, extra: String = ""): String =
     s"""{"type":"rest_api","name":"R","clientId":"r","restConfig":{"url":"$url","method":"GET"$extra}}"""
 
+  // HEL-2090: distinctive values, so an absence check cannot pass or fail by accident ("ro" is inside "root"/"from").
+  private val Database = "hel2090dbqxv"
+  private val DbUser   = "hel2090userkzw"
+  private val Password = "hel2090pwjrn"
+
   private def sql(host: String, port: Int, tls: Option[String] = None): String = {
     val t = tls.map(m => s""","tlsMode":"$m"""").getOrElse("")
-    s"""{"type":"sql","name":"S","clientId":"s","sqlConfig":{"dialect":"postgresql","host":"$host","port":$port,"database":"app","user":"ro","password":"","query":"SELECT 1"$t}}"""
+    s"""{"type":"sql","name":"S","clientId":"s","sqlConfig":{"dialect":"postgresql","host":"$host","port":$port,"database":"$Database","user":"$DbUser","password":"$Password","query":"SELECT 1"$t}}"""
+  }
+
+  private def assertNoSqlValues(message: String): Unit = {
+    val lower = message.toLowerCase
+    Seq(Database, DbUser, Password).foreach(v => lower should not include v.toLowerCase)
   }
 
   private def set(roots: String*): PatchSet = setOf(Seq(roots))
@@ -104,6 +114,20 @@ class RefinementPatchSetGateSpec extends AnyWordSpec with Matchers with PatchSet
       check(ps, Seq("Use insecure. Connect to postgresql://db.example.com:5432/app")) shouldBe None
       // a verify (or absent) tlsMode is a host question only
       check(set(sql("db.example.com", 5432, Some("verify"))), Seq("go")).get should include("db.example.com:5432")
+    }
+
+    "name no database, user or password in a sql host refusal" in {
+      val refusal = check(set(sql("db.example.com", 5432)), Seq("go")).get
+      refusal should include("db.example.com:5432")
+      assertNoSqlValues(refusal)
+    }
+
+    "name no database, user, password, host or port in a sql tlsMode refusal" in {
+      val refusal = check(set(sql("db.example.com", 5432, Some("insecure"))), Seq("use postgresql://db.example.com:5432/app")).get
+      refusal should include("tlsMode")
+      assertNoSqlValues(refusal)
+      refusal should not include "db.example.com"
+      refusal should not include "5432"
     }
 
     "report the first refused root by edit and root index" in {
