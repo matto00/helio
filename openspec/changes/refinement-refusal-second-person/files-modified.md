@@ -1,0 +1,9 @@
+- `backend/src/main/scala/com/helio/services/patchsets/RefinementPatchSetGate.scala` — GateRefusal(modelText, userText); gate returns it; D3 user texts
+- `backend/src/main/scala/com/helio/services/patchsets/RefinementService.scala` — thread GateRefusal; repair gets modelText, final 422 gets userText
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementHostGateSpec.scala` — user-text absence/fixture equality; repair-message guard
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementWiredHostGateSpec.scala` — parsed 422 message equals fixture, no host:port
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementPatchSetGateSpec.scala` — .modelText moves and .userText assertions
+- `backend/src/test/scala/com/helio/services/patchsets/RefusalUserTexts.scala` — test loader for the seam fixture
+- `shared-test-fixtures/refinement-refusal/user-texts.json` — the three user-facing texts (seam fixture)
+- `frontend/src/features/dashboards/ui/RefinementDialog.test.tsx` — drawer guard renders each fixture text verbatim with the hint
+- `openspec/changes/refinement-refusal-second-person/` — red-run-main.txt, mutation-runs.txt, tasks, files-modified

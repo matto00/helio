@@ -135,7 +135,8 @@ class RefinementWiredHostGateSpec extends AnyWordSpec with Matchers with HelioRo
       info(s"sql host refusal: $st $body")
       st shouldBe 422
       fx.sqlAccepts shouldBe 0
-      body should include(s"${fx.sqlHost}:${fx.sqlPort}")
+      RefusalUserTexts.messageOf(body) shouldBe RefusalUserTexts.sqlHost
+      body should not include s"${fx.sqlHost}:${fx.sqlPort}"
       assertNoSqlValues(body)
     }
 
@@ -146,7 +147,7 @@ class RefinementWiredHostGateSpec extends AnyWordSpec with Matchers with HelioRo
       info(s"sql tls refusal: $st $body")
       st shouldBe 422
       fx.sqlAccepts shouldBe 0
-      body should include("tlsMode")
+      RefusalUserTexts.messageOf(body) shouldBe RefusalUserTexts.sqlTls
       assertNoSqlValues(body)
       body should not include fx.sqlHost
       body should not include fx.sqlPort.toString

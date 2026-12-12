@@ -85,6 +85,15 @@ class RefinementHostGateSpec
 
   private def lines(transport: FakeClaudeTransport): String = transport.sendRequests.map(_.toString).mkString("\n")
 
+  /** ONLY the last message of the second request: the repair user message, which is the model-text guarantee. */
+  private def assertRepairMessageIsModelText(transport: FakeClaudeTransport, hostPort: String, userText: String): Unit = {
+    transport.sendRequests should have size 2
+    val repair = transport.sendRequests(1).messages.last.content
+    repair should include(hostPort)
+    repair should include("edits[0].roots[0]:")
+    repair should not include userText
+  }
+
   "an inline rest_api root" should {
 
     "make no request to a host the user never typed, and refuse with a value-free message (control: typed host)" in {
@@ -96,7 +105,9 @@ class RefinementHostGateSpec
 
       fx.httpRequests shouldBe 0
       transport.sendInvocations.get() shouldBe 2
-      message should include(s"${fx.name}:${fx.httpPort}")
+      message shouldBe RefusalUserTexts.restHost
+      message should not include s"${fx.name}:${fx.httpPort}"
+      message should not include "edits["
       message should not include "SECRET"
       message should not include "/secret/path"
       message should not include "test_connection"
@@ -166,6 +177,14 @@ class RefinementHostGateSpec
       fx.httpRequests shouldBe 0
     }
 
+    "send the model a repair message that names the refused host and path, and never the user text" in {
+      val user = newUser(); val dash = createDashboardFor(user)
+      val create    = pipelineCreate(restRoot(fx.restUrl()))
+      val transport = transportOf(create, create)
+      refused(ask(serviceFor(transport), user, dash.id.value, "Add a pipeline that pulls my orders data"))
+      assertRepairMessageIsModelText(transport, s"${fx.name}:${fx.httpPort}", RefusalUserTexts.restHost)
+    }
+
     "accept a repaired patch set that drops the refused root" in {
       val user = newUser(); val dash = createDashboardFor(user); val panel = createPanelFor(dash.id, user)
       val transport = transportOf(pipelineCreate(restRoot(fx.restUrl())), panelUpdateJson(panel.id.value, "Fixed"))
@@ -182,10 +201,13 @@ class RefinementHostGateSpec
       val user = newUser(); val dash = createDashboardFor(user)
       val create = pipelineCreate(sqlRoot())
       fx.reset()
-      val message = refused(ask(serviceFor(transportOf(create, create)), user, dash.id.value, "Add a pipeline from my database"))
+      val transport = transportOf(create, create)
+      val message = refused(ask(serviceFor(transport), user, dash.id.value, "Add a pipeline from my database"))
       fx.sqlAccepts shouldBe 0
-      message should include(s"${fx.sqlHost}:${fx.sqlPort}")
+      message shouldBe RefusalUserTexts.sqlHost
+      message should not include s"${fx.sqlHost}:${fx.sqlPort}"
       assertNoSqlValues(message)
+      assertRepairMessageIsModelText(transport, s"${fx.sqlHost}:${fx.sqlPort}", RefusalUserTexts.sqlHost)
 
       ask(serviceFor(transportOf(create)), user, dash.id.value, s"Add a pipeline from ${fx.sqlUrl}")
       fx.sqlAccepts should be >= 1
@@ -197,7 +219,7 @@ class RefinementHostGateSpec
       fx.reset()
       val message = refused(ask(serviceFor(transportOf(create, create)), user, dash.id.value, s"Add a pipeline from ${fx.sqlUrl}"))
       fx.sqlAccepts shouldBe 0
-      message should include("tlsMode")
+      message shouldBe RefusalUserTexts.sqlTls
       message should not include "Do not retry"
       assertNoSqlValues(message)
       message should not include fx.sqlHost

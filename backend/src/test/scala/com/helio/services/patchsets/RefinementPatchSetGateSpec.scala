@@ -38,6 +38,19 @@ class RefinementPatchSetGateSpec extends AnyWordSpec with Matchers with PatchSet
     Seq(Database, DbUser, Password).foreach(v => lower should not include v.toLowerCase)
   }
 
+  /** A user text is the fixture entry (the real pin), second person, and names no host, port, edit path or secret. */
+  private def assertUserText(text: String, fixture: String, host: String, port: String): Unit = {
+    text shouldBe fixture
+    text should not include host
+    text should not include port
+    text should not include "edits["
+    text should not include "the user"
+    text should not include "secret"
+    text should not include "T0P"
+    text should include("you")
+    assertNoSqlValues(text)
+  }
+
   private def set(roots: String*): PatchSet = setOf(Seq(roots))
 
   private def setOf(editRoots: Seq[Seq[String]]): PatchSet =
@@ -45,7 +58,7 @@ class RefinementPatchSetGateSpec extends AnyWordSpec with Matchers with PatchSet
       s"""{"summary":"s","edits":[${editRoots.map(rs => s"""{"target":{"kind":"pipeline"},"op":"create","patch":{"name":"P","roots":[${rs.mkString(",")}]}}""").mkString(",")}]}""".parseJson
     )
 
-  private def check(ps: PatchSet, texts: Seq[String], lookup: SavedHostLookup = SavedHostLookup.Empty): Option[String] =
+  private def check(ps: PatchSet, texts: Seq[String], lookup: SavedHostLookup = SavedHostLookup.Empty): Option[GateRefusal] =
     Await.result(RefinementPatchSetGate.check(ps, user, texts, lookup), 5.seconds)
 
   private class CountingLookup(result: => Future[SavedHosts]) extends SavedHostLookup {
@@ -86,10 +99,23 @@ class RefinementPatchSetGateSpec extends AnyWordSpec with Matchers with PatchSet
     "admit a typed host and refuse an untyped one, naming only host:port" in {
       val ps = set(rest("https://api.example.com/secret/path?token=T0P"))
       check(ps, Seq("pull https://api.example.com/other")) shouldBe None
-      val refusal = check(ps, Seq("pull my data")).get
+      val gate    = check(ps, Seq("pull my data")).get
+      val refusal = gate.modelText
       refusal should startWith("edits[0].roots[0]: api.example.com:443 is not a host")
       refusal should not include "T0P"
       refusal should not include "secret"
+      assertUserText(gate.userText, RefusalUserTexts.restHost, "api.example.com", "443")
+    }
+
+    "give every refusal a second-person user text equal to its fixture entry, with no host, port, path or value" in {
+      assertUserText(check(set(rest("https://api.example.com/secret/path?token=T0P")), Seq("go")).get.userText, RefusalUserTexts.restHost, "api.example.com", "443")
+      assertUserText(check(set(sql("db.example.com", 5432)), Seq("go")).get.userText, RefusalUserTexts.sqlHost, "db.example.com", "5432")
+      assertUserText(check(set(sql("db.example.com", 5432, Some("insecure"))), Seq("use postgresql://db.example.com:5432/app")).get.userText, RefusalUserTexts.sqlTls, "db.example.com", "5432")
+      // an unowned connector (no host) and a Host-header override use the REST text too
+      val unowned = s"""{"type":"rest_api","name":"R","clientId":"r","restConfig":{"connectorId":"${UUID.randomUUID()}","method":"GET"}}"""
+      check(set(unowned), Seq("go")).get.userText shouldBe RefusalUserTexts.restHost
+      val override_ = rest("https://api.example.com/x", ""","headers":{"Host":"internal.example.com"}""")
+      check(set(override_), Seq("pull https://api.example.com/x")).get.userText shouldBe RefusalUserTexts.restHost
     }
 
     "admit a saved host and a saved connector, and refuse a connector the user does not own" in {
@@ -97,54 +123,57 @@ class RefinementPatchSetGateSpec extends AnyWordSpec with Matchers with PatchSet
       val saved = SavedHostLookup.fixed(SavedHosts(Set(owned), Set(HostKey("api.example.com", 443))))
       check(set(rest("https://api.example.com/x")), Seq("go"), saved) shouldBe None
       check(set(s"""{"type":"rest_api","name":"R","clientId":"r","restConfig":{"connectorId":"$owned","method":"GET"}}"""), Seq("go"), saved) shouldBe None
-      check(set(s"""{"type":"rest_api","name":"R","clientId":"r","restConfig":{"connectorId":"${UUID.randomUUID()}","method":"GET"}}"""), Seq("go"), saved).get should include(
+      check(set(s"""{"type":"rest_api","name":"R","clientId":"r","restConfig":{"connectorId":"${UUID.randomUUID()}","method":"GET"}}"""), Seq("go"), saved).get.modelText should include(
         "an unrecognised host"
       )
     }
 
     "refuse a Host header override even on an admitted host" in {
       val root = rest("https://api.example.com/x", ""","headers":{"Host":"internal.example.com"}""")
-      check(set(root), Seq("pull https://api.example.com/x")).get should include("api.example.com:443")
+      check(set(root), Seq("pull https://api.example.com/x")).get.modelText should include("api.example.com:443")
     }
 
     "refuse tlsMode insecure first, ahead of the host, and only when the user did not ask" in {
       val ps = set(sql("db.example.com", 5432, Some("insecure")))
       val typed = "use postgresql://db.example.com:5432/app"
-      check(ps, Seq(typed)).get should (include("tlsMode") and not include "db.example.com")
+      check(ps, Seq(typed)).get.modelText should (include("tlsMode") and not include "db.example.com")
       check(ps, Seq("Use insecure. Connect to postgresql://db.example.com:5432/app")) shouldBe None
       // a verify (or absent) tlsMode is a host question only
-      check(set(sql("db.example.com", 5432, Some("verify"))), Seq("go")).get should include("db.example.com:5432")
+      check(set(sql("db.example.com", 5432, Some("verify"))), Seq("go")).get.modelText should include("db.example.com:5432")
     }
 
     "name no database, user or password in a sql host refusal" in {
-      val refusal = check(set(sql("db.example.com", 5432)), Seq("go")).get
-      refusal should include("db.example.com:5432")
-      assertNoSqlValues(refusal)
+      val gate = check(set(sql("db.example.com", 5432)), Seq("go")).get
+      gate.modelText should include("db.example.com:5432")
+      assertNoSqlValues(gate.modelText)
+      assertNoSqlValues(gate.userText)
     }
 
     "name no database, user, password, host or port in a sql tlsMode refusal" in {
-      val refusal = check(set(sql("db.example.com", 5432, Some("insecure"))), Seq("use postgresql://db.example.com:5432/app")).get
-      refusal should include("tlsMode")
-      assertNoSqlValues(refusal)
-      refusal should not include "db.example.com"
-      refusal should not include "5432"
+      val gate = check(set(sql("db.example.com", 5432, Some("insecure"))), Seq("use postgresql://db.example.com:5432/app")).get
+      gate.modelText should include("tlsMode")
+      Seq(gate.modelText, gate.userText).foreach { t =>
+        assertNoSqlValues(t)
+        t should not include "db.example.com"
+        t should not include "5432"
+      }
     }
 
     "report the first refused root by edit and root index" in {
       val ps = setOf(Seq(Seq(rest("https://ok.example.com/x")), Seq(rest("https://ok.example.com/y"), rest("https://bad.example.com/z"))))
-      check(ps, Seq("pull https://ok.example.com/x")).get should startWith("edits[1].roots[1]: bad.example.com:443")
+      check(ps, Seq("pull https://ok.example.com/x")).get.modelText should startWith("edits[1].roots[1]: bad.example.com:443")
     }
 
     "fail closed to typed hosts when the saved-host lookup fails" in {
       val failing = new CountingLookup(Future.failed(new IllegalStateException("boom db-password-xyz")))
-      check(set(rest("https://api.example.com/x")), Seq("go"), failing).get should include("api.example.com:443")
+      check(set(rest("https://api.example.com/x")), Seq("go"), failing).get.modelText should include("api.example.com:443")
       check(set(rest("https://api.example.com/x")), Seq("pull https://api.example.com/x"), failing) shouldBe None
       failing.loads.get() shouldBe 2
     }
 
     "not let a lookup that throws synchronously escape" in {
       val throwing = new SavedHostLookup { def load(u: AuthenticatedUser): Future[SavedHosts] = throw new IllegalStateException("x") }
-      check(set(rest("https://api.example.com/x")), Seq("go"), throwing).get should include("api.example.com:443")
+      check(set(rest("https://api.example.com/x")), Seq("go"), throwing).get.modelText should include("api.example.com:443")
     }
   }
 
