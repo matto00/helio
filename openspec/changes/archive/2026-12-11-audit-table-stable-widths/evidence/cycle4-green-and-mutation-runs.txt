@@ -1,0 +1,16 @@
+HEL-2075 cycle 4 final CSS: .audit-event-table__id { border-bottom: 1px solid transparent } and
+.audit-event-table__id:hover { border-bottom-color: --app-border-strong; color: --app-text } (inside @media (hover: hover)).
+The invisible --app-surface-raised wash and the radius are gone. No exemption; tabIndex kept.
+
+Hover probe (hel2075 widths test, 1280 px): rest border "rgba(0,0,0,0) 1px"; hovered
+  light: border rgba(33,29,25,0.2) 1px   dark: border rgba(242,239,233,0.18) 1px; id height 14 at rest and hovered (no shift).
+Red on the previous wash rule: red-run-cycle4-invisible-id-hover.txt.
+
+GREEN on the FINAL CSS (lane servers 7507/10414, lane DB, 2 workers):
+  hel2075 + hel2047, light and dark: 6 passed each
+  state-surface-contrast-guard routes-dense, routes-light, narrow-390, narrow-1100-768, overlays-chrome + focus-presence-guard: 52 passed
+    (/settings dark and light: pass=8, fail=5 are the five pre-existing accent-swatch exemptions; the id probe is advisory/pass)
+  jest *TokenGuard* + features/audit: 11 suites, 68 tests passed
+MUTATIONS on the final CSS, each red then reverted:
+  table-layout: fixed -> auto: 2 failed (widths moved; id not ellipsised)
+  white-space: nowrap -> normal on the id: 1 failed (line count 3; id not ellipsised)

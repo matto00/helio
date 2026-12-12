@@ -1,0 +1,8 @@
+HEL-2075 cycle 3 red run: e2e/state-surface-contrast-guard-routes-dense.spec.ts (the /settings cells, both themes) on head 0342e4fc7,
+lane servers 7507/10414, lane DB helio_hel2075, 2 workers. Result: 2 failed (/settings dark and light), 6 passed.
+
+  [dark]  /settings :: span "36d3a8b8-7298-4f9c-815a-1d9de113d278" [audit-event-table__id] (#36) (hover) - ratio=n/a
+          (no background/border/outline/box-shadow change detected at all - D4a absence)
+  [light] /settings :: span "ca6036f5-c35b-4027-9d2e-9305d60c0eba" [audit-event-table__id] (#36) (hover) - ratio=n/a
+
+Same defect as CI run 48927929563 job e2e (6): the focusable id span is an interactive element with no hover state.

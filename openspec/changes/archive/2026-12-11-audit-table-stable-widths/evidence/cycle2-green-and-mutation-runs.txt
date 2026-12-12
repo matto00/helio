@@ -1,0 +1,14 @@
+HEL-2075 cycle 2 (final CSS: Action 19 / Resource 32 / Actor 17 / Source 10 / When 22 %, overflow-wrap: anywhere on cells).
+
+GREEN, light and dark: 2 passed each.
+  1280 px widths, all 11 sort states identical: [165.296875, 278.390625, 147.890625, 87, 191.421875]
+  truncated 36-character resource ids at 1280 px: 0 (was 49 on the 27/27 split, see red-run-cr1-uuid-truncated.txt)
+  no When timestamp spills into Source: asserted at 1280 px and at 390 px (the 832 px minimum table, which is also
+  what 768 px shows)
+  390 px: id line count 1; scroll box {sw 832, cw 340}; id before focus {sw 660, cw 242}; focused {sw 242, cw 242}
+
+MUTATION 1: table-layout: fixed -> auto: 2 failed (widths: action ascending col 1 278.39 vs default 684;
+  resource descending col 1 252.8 vs 684; the "id is ellipsised before focus" check also fails).
+MUTATION 2: white-space: nowrap -> normal on .audit-event-table__id: 1 failed (390 px test): line count 3,
+  id before focus {sw 242, cw 242}; widths test passed.
+Both reverted.

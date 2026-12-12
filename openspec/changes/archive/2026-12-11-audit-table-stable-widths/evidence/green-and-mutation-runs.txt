@@ -1,0 +1,20 @@
+HEL-2075 green run and mutation runs of e2e/hel2075-audit-table-stable-widths.spec.ts (lane servers 7507/10414, lane DB).
+
+GREEN (new CSS), light and dark: 2 passed each.
+  widths at 1280 px, every sort key and direction, all identical: [165.296875, 234.890625, 147.890625, 87, 234.921875]
+  390 px: long id line count 1; scroll box {sw: 832, cw: 340}; id element before focus {sw: 660, cw: 201} (ellipsis);
+  id element focused {sw: 201, cw: 201} (shown in full), title = the full 110-character id, reached by Tab.
+
+MUTATION 1: table-layout: fixed -> auto. 1 failed (widths test), e.g.
+  action ascending col 0: 163.421875 vs default 93
+  action ascending col 1: 240 vs default 684
+  resource descending col 2: 240 vs default 85
+  createdAt ascending col 1: 240 vs default 684
+  (the 390 px test still passed, as expected)
+
+MUTATION 2: white-space: nowrap -> normal on .audit-event-table__id. 1 failed (390 px test):
+  long id line count at 390 px: 4 (expected 1)
+  id element before focus {sw: 201, cw: 201} (not ellipsised; "the id is ellipsised before focus" failed)
+  (the widths test still passed)
+
+Both mutations reverted; final CSS has table-layout: fixed and white-space: nowrap.

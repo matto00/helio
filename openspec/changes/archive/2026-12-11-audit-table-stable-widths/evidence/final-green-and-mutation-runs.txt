@@ -1,0 +1,14 @@
+HEL-2075 final-gate round 1 fix. Final CSS: widths Action 17 / Resource 32 / Actor 14 / Source 10 / When 27 %,
+table width max(100%, 54rem) (Settings content is 870 px, so desktop still fits without scrolling).
+
+GREEN, light and dark, hel2075 + hel2047: 6 passed each.
+  1280 px widths, all 11 sort states identical: [147.89, 278.39, 121.80, 87, 234.92]
+  390 px (864 px table in a 340 px scroll box): When cells spilling under sans 0, serif 0, mono 0
+  (widest timestamp "12/31/2026, 12:58:58 PM" injected); smallest 36-char id slack 36 px (guard threshold 32).
+  Red run on the previous CSS: red-run-cr-mono-when-spill.txt (mono: 50 cells, 196 > 183).
+
+MUTATION 1 table-layout: fixed -> auto: 2 failed (action ascending col 1: 278.39 vs default 684; id not ellipsised).
+MUTATION 2 white-space: nowrap -> normal on .audit-event-table__id: 1 failed (line count 3; id not ellipsised).
+Both reverted.
+
+Trade-off noted: "Created dashboard" in the 17% Action column now wraps onto two lines at desktop (height only; widths unchanged).

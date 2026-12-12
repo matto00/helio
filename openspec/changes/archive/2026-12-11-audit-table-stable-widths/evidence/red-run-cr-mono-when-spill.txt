@@ -1,0 +1,11 @@
+HEL-2075 final-gate CR2 red run: test 2 (390 px, light) extended to flip the type style through sans, serif and mono
+with the widest timestamp ("12/31/2026, 12:58:58 PM") injected into every When cell, asserting no When cell's
+scrollWidth exceeds its clientWidth. Run against the CURRENT CSS (22% When, 52rem minimum). 1 failed.
+
+  When cells spilling under sans at 390 px: 0
+  When cells spilling under serif at 390 px: 0
+  When cells spilling under mono at 390 px: 50   "12/31/2026, 12:58:58 PM" scrollWidth 196 > clientWidth 183
+  Error: no When timestamp spills under the mono type style
+
+The UUID headroom assertion (smallest 36-character id slack, text width vs clientWidth at 390 px) measured 26 px on this
+CSS; the threshold in the final spec is 32 px, which this CSS fails.
