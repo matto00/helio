@@ -1,0 +1,21 @@
+HEL-2080 task 4.1: ink band of every glyph the Home preview can draw, lucide-react 1.86.0 (frontend/node_modules).
+Method: each icon's `__iconData` nodes rendered as an SVG (viewBox 0 0 24 24) in headless Chromium; the union of every
+shape's getBBox (centreline geometry) grown by 1 unit per side for the 2-unit stroke. Units of lucide's 24-unit grid;
+x 2..22 = narrow (13.33 px at 16 px), 1..23 = wide (14.67 px). Classes: wide-x / wide-y = ink reaches 1..23 on that axis.
+
+glyph (used for)                       ink x     ink y     class
+table (table Output)                   2..22     2..22     narrow
+hash (metric Output)                   3..21     2..22     narrow
+chart-column (chart Output, output)    2..22     2..22     narrow
+layout-grid (collection Output)        2..22     2..22     narrow
+chart-gantt (timeline Output)          2..22     2..22     narrow
+scroll-text (markdown Output)          1..23     2..22     wide-x
+sparkles (insight Output)              1..23     1..23     wide-x wide-y
+image (image panel)                    2..22     2..22     narrow
+text-align-start = align-left (markdown panel)  2..22  4..20  narrow
+minus (divider panel)                  4..20     11..13    narrow
+file-text (text panel)                 3..21     1..23     wide-y
+clipboard-list (form panel)            3..21     1..23     wide-y
+
+Confirms design.md D5 (ScrollText wide-x only; FileText and ClipboardList wide-y only; Sparkles both).
+Script: .concertino/scratch/HEL-2080/ink-bands.mjs (main checkout scratch, not committed).

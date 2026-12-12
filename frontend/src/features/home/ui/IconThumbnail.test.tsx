@@ -1,10 +1,26 @@
 import { render } from "@testing-library/react";
+import {
+  AlignLeft,
+  ChartColumn,
+  ChartGantt,
+  ClipboardList,
+  FileText,
+  Hash,
+  Image as ImageIcon,
+  LayoutGrid,
+  Minus,
+  ScrollText,
+  Sparkles,
+  Table,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { DashboardLayout } from "../../dashboards/types/dashboard";
 import type { Panel } from "../../panels/types/panel";
 import { OUTPUT_KINDS } from "../../pipelines/types/output";
 import type { ShelfDashboardContent } from "../hooks/useShelfContent";
-import { IconThumbnail } from "./IconThumbnail";
+import { OUTPUT_KIND_GLYPHS } from "../utils/outputKindGlyphs";
+import { IconThumbnail, TYPE_ICONS, WIDE_X_GLYPHS, WIDE_Y_GLYPHS } from "./IconThumbnail";
 
 const item = (panelId: string, x: number, y: number) => ({ panelId, x, y, w: 6, h: 3 });
 const layoutOf = (ids: string[]): DashboardLayout => ({
@@ -63,5 +79,48 @@ describe("IconThumbnail Output kind glyphs", () => {
       <IconThumbnail layout={layoutOf(["t"])} content={contentOf([text])} />,
     );
     expect(glyphs(container)).toEqual(["text"]);
+  });
+});
+
+describe("IconThumbnail per-axis wide-ink glyph classes (HEL-2080)", () => {
+  // Ink (stroke included) per axis in lucide-react 1.86.0 (evidence/ink-bands-lucide-1.86.0.txt): 1..23 of the 24-unit
+  // grid is wide on that axis, 2..22 or less is narrow.
+  const WIDE_X = [ScrollText, Sparkles];
+  const WIDE_Y = [Sparkles, FileText, ClipboardList];
+  const NARROW = [Table, Hash, ChartColumn, LayoutGrid, ChartGantt, ImageIcon, AlignLeft, Minus];
+
+  it("classifies every glyph the preview can draw, and the sets are exactly the wide axes", () => {
+    const drawn = new Set<LucideIcon>([
+      ...Object.values(TYPE_ICONS),
+      ...Object.values(OUTPUT_KIND_GLYPHS),
+    ]);
+    for (const icon of drawn) {
+      expect(WIDE_X.includes(icon) || WIDE_Y.includes(icon) || NARROW.includes(icon)).toBe(true);
+    }
+    expect([...WIDE_X_GLYPHS].sort()).toEqual([...WIDE_X].sort());
+    expect([...WIDE_Y_GLYPHS].sort()).toEqual([...WIDE_Y].sort());
+  });
+
+  it("tags each glyph with the modifier class of its wide axes only", () => {
+    const panelOf = (type: string) =>
+      ({ id: "a", title: "T", type, config: {} }) as unknown as Panel;
+    const cases: [Panel, boolean, boolean][] = [
+      [outputPanel("a", "markdown"), true, false],
+      [outputPanel("a", "insight"), true, true],
+      [outputPanel("a", "metric"), false, false],
+      [outputPanel("a", "table"), false, false],
+      [panelOf("text"), false, true],
+      [panelOf("form"), false, true],
+      [panelOf("markdown"), false, false],
+    ];
+    for (const [panel, wideX, wideY] of cases) {
+      const { container, unmount } = render(
+        <IconThumbnail layout={layoutOf(["a"])} content={contentOf([panel])} />,
+      );
+      const classes = container.querySelector("svg")?.classList;
+      expect(classes?.contains("home-thumb__icon--wide-x")).toBe(wideX);
+      expect(classes?.contains("home-thumb__icon--wide-y")).toBe(wideY);
+      unmount();
+    }
   });
 });

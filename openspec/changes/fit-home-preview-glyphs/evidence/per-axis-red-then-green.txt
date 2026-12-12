@@ -1,0 +1,22 @@
+HEL-2080 task 4.3 (design.md D5): updated e2e/hel2080-home-glyph-fit.spec.ts, five blocks (2-row markdown Output; 3-row metric,
+markdown and insight Outputs; 8-row table), running app on :7512, lane DB helio_hel2080, 2 workers.
+
+RED on the old code. Method: `git checkout 9d832e1b7 -- IconThumbnail.tsx HomePage.glance.css` (main's versions, no fix at all),
+Vite served them, ran the updated spec, then restored the fixed files from a copy.
+  x 390x844 light, x 390x844 dark   "2-row left block (fill 70.50 x 5.31): ink top"  Expected >= 192.99, Received 190.98958333333334
+  ok 1280x900 light, ok 1280x900 dark
+  2 failed, 2 passed
+
+GREEN with the per-axis fix (--wide-x / --wide-y, three @container rules):
+  ok 390x844 light, ok 390x844 dark, ok 1280x900 light, ok 1280x900 dark   (4 passed)
+
+390 px outcomes, light and dark identical (fill w x h), before -> after:
+  2-row  markdown Output  70.50 x 5.31   glyph spilling +2.01 px -> no glyph
+  3-row  metric Output    70.50 x 9.97   glyph (inside)          -> glyph kept
+  3-row  markdown Output  70.50 x 9.97   glyph (inside)          -> glyph kept (wide-x only, 70.5 px wide)
+  3-row  insight Output   70.50 x 9.97   glyph (wide-y, ink 14.67 px tall in a 13.97 px slot) -> no glyph
+  8-row  table Output     145.00 x 33.25 glyph                   -> glyph kept
+On the old code the 3-row insight (Sparkles) block also spills, by 0.35 px top and bottom (evaluator, cycle 1).
+1280 px comparison, new five-block seed, old code vs fixed code, light and dark:
+  measure-1280-{light,dark}.json: cmp identical; preview-1280-{light,dark}.png: cmp byte-identical.
+  Every block keeps its glyph (2-row fill 12.00 px, 3-row 20.00 px, 8-row 60.00 px).

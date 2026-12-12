@@ -1,0 +1,17 @@
+NOTE: the single-class cycle, SUPERSEDED by design.md D5 (per-axis ink class): the 3-row markdown block now keeps its
+glyph. See per-axis-red-then-green.txt for the shipped behaviour.
+
+HEL-2080 after the fix (running app, dev server :7512, lane DB helio_hel2080), e2e/hel2080-home-glyph-fit.spec.ts:
+
+  ok 390x844 light, ok 390x844 dark, ok 1280x900 light, ok 1280x900 dark   (4 passed)
+
+390 px, light and dark (identical), fills unchanged from red-before-fix.txt:
+  2-row left   70.50 x 5.31   no glyph drawn (was +2.01 px spill per side)
+  3-row right  70.50 x 9.97   metric glyph drawn, 16 px, ink 0.32 px inside
+  3-row left   70.50 x 9.97   no glyph drawn (wide-ink ScrollText, fill < 11 px; the spec's scenario)
+  9-row left   145.00 x 37.91 table glyph drawn, 16 px
+
+1280 px comparison, before vs after, light and dark:
+  measure-1280-{light,dark}.json   cmp: identical to the pre-fix measurements
+  preview-1280-{light,dark}.png    cmp: byte-identical screenshots of the preview
+  (all four blocks keep their glyph; 2-row fill 12.00 px >= 11 px)
