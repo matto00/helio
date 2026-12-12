@@ -39,47 +39,65 @@ final class PublicPanelListResolver(
   /** `None` for any panel kind other than `OutputPanel`, or when the pipeline repo is unavailable
    *  (mirrors this codebase's existing `Option[Repository]`-degrades-gracefully convention), or
    *  when the Output/pipeline can no longer be resolved. */
-  private def resolveDataAsOf(panel: Panel): Future[Option[String]] =
+  private def resolveDataAsOf(panel: Panel, outputs: Map[String, Output], pipelines: Map[String, Pipeline]): Option[String] =
     (panel, pipelineRepoOpt) match {
-      case (op: OutputPanel, Some(pipelineRepo)) =>
-        op.outputId match {
-          case Some(outputId) =>
-            outputRepo.findByIdInternal(outputId).flatMap {
-              case Some(output) =>
-                pipelineRepo.findByIdInternal(output.node.pipelineId).map(_.flatMap(_.lastRunAt).map(_.toString))
-              case None => Future.successful(None)
-            }
-          case None => Future.successful(None)
-        }
-      case _ => Future.successful(None)
+      case (op: OutputPanel, Some(_)) =>
+        op.outputId
+          .flatMap(id => outputs.get(id.value))
+          .flatMap(output => pipelines.get(output.node.pipelineId.value))
+          .flatMap(_.lastRunAt)
+          .map(_.toString)
+      case _ => None
     }
 
   /** HEL-1189 design.md D5 — the ids of `panel`'s controls currently orphaned (bound column
    *  absent from the Output's CURRENT declared schema, or present but no longer eligible for its
-   *  kind), mirroring `resolveDataAsOf`'s own per-panel async-resolve pattern and degrade-
-   *  gracefully convention. `Set.empty` for any non-`OutputPanel` kind, a panel with no controls,
+   *  kind), over the Outputs already read by [[readBatches]] (no Output read here; only `isOrphaned`'s own dropdown
+   *  cardinality read remains, one per dropdown on a column present in the schema), with the same degrade-
+   *  gracefully convention as `resolveDataAsOf`. `Set.empty` for any non-`OutputPanel` kind, a panel with no controls,
    *  or an unresolvable Output — never a failed page. */
-  private def resolveOrphanedControlIds(panel: Panel): Future[Set[String]] =
+  private def resolveOrphanedControlIds(panel: Panel, outputs: Map[String, Output]): Future[Set[String]] =
     panel match {
       case op: OutputPanel if op.config.controls.nonEmpty =>
-        op.outputId match {
-          case Some(outputId) =>
-            outputRepo.findByIdInternal(outputId).flatMap {
-              case None => Future.successful(Set.empty[String])
-              case Some(output) =>
-                Future
-                  .traverse(op.config.controls) { control =>
-                    outputControlsValidator.isOrphaned(output, control).map(orphaned => if (orphaned) Some(control.id) else None)
-                  }
-                  .map(_.flatten.toSet)
-            }
+        op.outputId.flatMap(id => outputs.get(id.value)) match {
           case None => Future.successful(Set.empty[String])
+          case Some(output) =>
+            Future
+              .traverse(op.config.controls) { control =>
+                outputControlsValidator.isOrphaned(output, control).map(orphaned => if (orphaned) Some(control.id) else None)
+              }
+              .map(_.flatten.toSet)
         }
       case _ => Future.successful(Set.empty[String])
     }
 
-  /** The panel-list route's `resultF` body: `findAllByDashboardId -> per-panel resolve ->
-   *  PanelResponse.fromDomain`, incl. the `ownerView` rule. Moved verbatim from the route's
+  /** HEL-2081: the Outputs and pipelines the page's LIVE Output panels need, in a fixed number of statements (one
+   *  `findByIdsInternal` each, privileged pool, skipped when its id set is empty) however many panels there are. Only ids of
+   *  panels the standing statement kept live are read, so a removed panel's Output and pipeline are never touched. The
+   *  Output batch covers every live bound panel when a pipeline repo is wired (for `dataAsOf`), otherwise only the panels
+   *  with controls (the per-panel read set it replaces). An id that no longer resolves is absent from its map.
+   *
+   *  Both reads are system-context (privileged, RLS-bypassing), which is safe here: the caller was already admitted for
+   *  this dashboard id by `authorizeResourceWithSharing` (a share-token or anonymous caller has no user for RLS to key
+   *  on), and the ids are only this dashboard's panels' Outputs that the standing statement kept live, plus those Outputs'
+   *  pipelines. The same rows and columns the per-panel `findByIdInternal` reads returned, in fewer statements. */
+  private def readBatches(livePanels: Vector[OutputPanel]): Future[(Map[String, Output], Map[String, Pipeline])] = {
+    val outputIds = (if (pipelineRepoOpt.isDefined) livePanels else livePanels.filter(_.config.controls.nonEmpty))
+      .flatMap(_.outputId.map(_.value))
+      .distinct
+    outputRepo.findByIdsInternal(outputIds).flatMap { outputs =>
+      val byId = outputs.map(o => o.id.value -> o).toMap
+      pipelineRepoOpt match {
+        case Some(pipelineRepo) =>
+          val pipelineIds = outputs.map(_.node.pipelineId).distinct
+          pipelineRepo.findByIdsInternal(pipelineIds).map(pipelines => (byId, pipelines))
+        case None => Future.successful((byId, Map.empty[String, Pipeline]))
+      }
+    }
+  }
+
+  /** The panel-list route's `resultF` body: `findAllByDashboardId -> liveness ->
+   *  batched Output/pipeline reads -> per-panel assembly -> PanelResponse.fromDomain`, incl. the `ownerView` rule. Moved verbatim from the route's
    *  authorized block (HEL-1291); `access` is that block's resolved `ResourceAccess`. */
   def panelList(dashboardId: String, page: Page, access: ResourceAccess): Future[PublicPanelListResponse] =
     // HEL-590 evaluation-2.md CR-A: `access` here is the directive's resolved `ResourceAccess`
@@ -90,8 +108,8 @@ final class PublicPanelListResolver(
     // (and fail to re-derive) it from `userOpt` alone.
     panelRepo.findAllByDashboardId(DashboardId(dashboardId), userOpt, page, accessAlreadyGranted = true)
       .flatMap { paged =>
-        // HEL-1189 design.md D5: `orphanedControlIds` resolved alongside `dataAsOf` per
-        // panel, same async-resolve-then-merge shape — this is the app's one true
+        // HEL-1189 design.md D5: `orphanedControlIds` resolved alongside `dataAsOf`
+        // from the batched Output/pipeline maps (HEL-2081), then merged per panel — this is the app's one true
         // panel-READ path, so it's where Requirement 3's "reported as orphaned wherever
         // the panel's controls are read" is actually enforced.
         // HEL-1863: one standing query for the page's Output panels; a panel whose Output is not live is marked `removed`
@@ -116,14 +134,13 @@ final class PublicPanelListResolver(
               }
             case _ => None
           }
-          Future.sequence(paged.items.map(panel =>
-            if (isRemoved(panel)) Future.successful((panel, Option.empty[String], Set.empty[String]))
-            else
-              for {
-                dataAsOf    <- resolveDataAsOf(panel)
-                orphanedIds <- resolveOrphanedControlIds(panel)
-              } yield (panel, dataAsOf, orphanedIds)
-          ))
+          val livePanels = paged.items.collect { case op: OutputPanel if !isRemoved(op) => op }
+          readBatches(livePanels).flatMap { case (outputs, pipelines) =>
+            Future.sequence(paged.items.map(panel =>
+              if (isRemoved(panel)) Future.successful((panel, Option.empty[String], Set.empty[String]))
+              else resolveOrphanedControlIds(panel, outputs).map(orphanedIds => (panel, resolveDataAsOf(panel, outputs, pipelines), orphanedIds))
+            ))
+          }
             .map { rows =>
               val responses = rows.map { case (panel, dataAsOf, orphanedIds) =>
                 // HEL-1197/HEL-1216: `ownerId` and `meta.createdBy` (the creator's id) go only

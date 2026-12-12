@@ -1,0 +1,13 @@
+HEL-2081 D7 mutation 2: drop the liveness filter from the batch id set (a removed panel's Output is read).
+Mutation (PublicPanelListResolver): `paged.items.collect { case op: OutputPanel if !isRemoved(op) => op }` became
+`paged.items.collect { case op: OutputPanel => op }`.
+Specs: PanelListGoldenSpec + PanelListStatementCountSpec -> exactly ONE red, the id-set assertion:
+
+[HEL-2048 count] 12 output panels: app=0 priv=8      (count unchanged, still green)
+[HEL-2048 count] 24 output panels: app=0 priv=8      (count unchanged, still green)
+ - should read nothing about a removed panel's Output or pipeline, and does read the live ones (batch id-set) *** FAILED ***
+   removed id 00000000-0000-0000-0000-000000000021 appears in a statement: true was not equal to false (PanelListGoldenSpec.scala:106)
+Tests: succeeded 9, failed 1
+
+As the design predicted, counts and the golden bodies do NOT catch this (the body of a removed panel is built without the
+batch result); only the id-set assertion does. Mutation reverted afterwards.

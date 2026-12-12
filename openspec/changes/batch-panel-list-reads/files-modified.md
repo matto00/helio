@@ -1,0 +1,38 @@
+- `backend/src/main/scala/com/helio/api/routes/dashboards/PublicPanelListResolver.scala` — Output and pipeline reads batched into one `findByIdsInternal` each; per-panel resolvers pure over the maps
+- `backend/src/test/scala/com/helio/api/routes/dashboards/PanelListStatementCountSpec.scala` — 24-panel seed, equal-count requirement, pins lowered to 8, dropdown-residual case pinned at 12
+- `backend/src/test/scala/com/helio/api/routes/dashboards/PanelListGoldenSpec.scala` — access-matrix golden spec on the NOBYPASSRLS harness, batch id-set assertion
+- `backend/src/test/scala/com/helio/testsupport/PanelListGoldenWorld.scala` — deterministic seed and golden comparator
+- `backend/src/test/resources/hel2081-panel-list-golden/w1-grants-anonymous.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w1-grants-creator-editor.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w1-grants-owner.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w1-grants-share.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w1-grants-viewer.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w2-public-anonymous.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w2-public-share.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w3-revoked-anonymous.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w3-revoked-owner.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w3-revoked-revoked-creator.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w3-revoked-share.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w3-revoked-viewer.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w4-stranger-stranger.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w5-public-stranger-anonymous.golden` — golden body captured from the unchanged resolver
+- `backend/src/test/resources/hel2081-panel-list-golden/w5-public-stranger-stranger.golden` — golden body captured from the unchanged resolver
+- `openspec/changes/batch-panel-list-reads/.openspec.yaml` — change metadata
+- `openspec/changes/batch-panel-list-reads/design.md` — design, measured numbers
+- `openspec/changes/batch-panel-list-reads/evaluation-1.md` — evaluator report
+- `openspec/changes/batch-panel-list-reads/evidence-1-1-statement-attribution.md` — base statement attribution
+- `openspec/changes/batch-panel-list-reads/evidence-1-3-golden-green-base.txt` — golden run on base
+- `openspec/changes/batch-panel-list-reads/evidence-1-4-count-red-base.txt` — 24-panel red run on base
+- `openspec/changes/batch-panel-list-reads/evidence-3-2-mutation-1.txt` — mutation 1 red run
+- `openspec/changes/batch-panel-list-reads/evidence-3-2-mutation-2.txt` — mutation 2 red run
+- `openspec/changes/batch-panel-list-reads/evidence-3-2-mutation-3a.txt` — mutation 3a red run
+- `openspec/changes/batch-panel-list-reads/evidence-3-2-mutation-3b.txt` — mutation 3b red run
+- `openspec/changes/batch-panel-list-reads/evidence-3-2-mutation-4.txt` — mutation 4 red run
+- `openspec/changes/batch-panel-list-reads/evidence-3-3-explain.txt` — EXPLAIN on padded tables
+- `openspec/changes/batch-panel-list-reads/evidence-3-4-pool-and-residual.md` — pools and dropdown residual
+- `openspec/changes/batch-panel-list-reads/files-modified.md` — this handoff
+- `openspec/changes/batch-panel-list-reads/proposal.md` — proposal
+- `openspec/changes/batch-panel-list-reads/skeptic-design-1.md` — design skeptic round 1
+- `openspec/changes/batch-panel-list-reads/skeptic-design-2.md` — design skeptic round 2
+- `openspec/changes/batch-panel-list-reads/tasks.md` — task list
+- `openspec/changes/batch-panel-list-reads/ticket.md` — ticket

@@ -1,0 +1,11 @@
+HEL-2081 D7 mutation 3a: look the pipeline map up with the wrong key.
+Mutation (PublicPanelListResolver.resolveDataAsOf): `pipelines.get(output.node.pipelineId.value)` became `pipelines.get(output.id.value)`
+(every dataAsOf becomes None). Spec: PanelListGoldenSpec -> RED, 4 of 8 tests:
+
+ - should serve every caller its golden body *** FAILED ***        golden w1-grants-owner: body differs (dataAsOf missing)
+ - should serve an anonymous visitor and a share-token holder their golden bodies *** FAILED ***   golden w2-public-anonymous
+ - should serve every caller its golden body, with B's Outputs removed for all of them *** FAILED ***
+     golden w3-revoked-owner: "...,[]id":"00000000-0000-0..." was not equal to "...,[dataAsOf":"2026-01-02T03:04:05Z","]id":"00000000-0000-0..."
+ - should answer a signed-in non-grantee 404 on a public dashboard, and serve an anonymous visitor the golden body *** FAILED ***
+     golden w5-public-stranger-anonymous: same dataAsOf difference
+Tests: succeeded 4, failed 4. Mutation reverted afterwards.

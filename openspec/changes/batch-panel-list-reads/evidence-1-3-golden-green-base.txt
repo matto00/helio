@@ -1,0 +1,26 @@
+HEL-2081 task 1.2/1.3/1.5: PanelListGoldenSpec on the UNCHANGED resolver (base a599a03f3).
+Goldens in backend/src/test/resources/hel2081-panel-list-golden/ (15 files) were written by the first green-shape run of
+this spec against the unchanged resolver (a missing golden is written and fails the last test); the next run compared
+every body byte for byte against them, twice (deterministic seed).
+
+Run: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.PanelListGoldenSpec"
+Final report: tests=8 errors=0 failures=0
+
+Harness: TwoUserRlsApiFixture over embedded Postgres; the app pool runs as helio_app_test, asserted by the spec's first test
+as rolbypassrls=false, rolsuper=false (and helio_privileged rolbypassrls=true).
+
+Goldens (status + exact body): w1-grants-{owner,creator-editor,viewer,share,anonymous(404)};
+w2-public-{anonymous,share}; w3-revoked-{owner,revoked-creator(404),viewer,share,anonymous(404)};
+w4-stranger-stranger(404); w5-public-stranger-{stranger(404),anonymous}.
+
+Non-vacuity asserted by the spec: non-null dataAsOf on live panels (two pipelines, different last_run_at), a live Output with a
+pipeline that never ran (no dataAsOf), config.controls with one orphaned and one non-orphaned dropdown, outputKind per kind, the
+dashboardBackground canvas, three panels outputAccess "removed" in the revoked-creator world (no dataAsOf, no outputKind).
+
+Batch id-set assertion (task 1.5): with B's grant revoked, no statement text on either pool contains a removed Output's id
+or its pipeline's id, and the live Outputs and pipelines are read. Green on base (it is a guard; mutation 2 turns it red).
+
+Deviation from design D6: no unbound Output panel (`output_id` NULL) can be seeded: the V94 constraint
+`panels_output_kind_requires_output_id` forbids kind='output' with a NULL output_id (the INSERT fails), so the resolver's
+`outputId = None` branches are unreachable from stored data. Kept in code unchanged.
+Observed access results (from the goldens): signed-in non-grantee on a PUBLIC dashboard is 404 (w5), anonymous is 200.
