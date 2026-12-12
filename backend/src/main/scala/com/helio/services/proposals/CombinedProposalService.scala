@@ -54,35 +54,43 @@ final class CombinedProposalService(
         validateDashboardStructure(combined.dashboard) match {
           case Left(err) => Future.successful(Left(err))
           case Right(_) =>
-            // HEL-1638: in apply's order -- pipeline, then the sentinel count (`resolveSentinelOutputId`, statically knowable),
-            // then the dashboard's layout check -- so propose reports the message apply would.
-            def staticChecks: Either[ServiceError, Unit] =
-              resolveSentinelOutputId(
-                combined.dashboard.panels,
-                combined.pipeline.outputs.map(o => ProposalOutputSummary("placeholder", o.name, o.kind, None))
-              ).flatMap(_ => ProposalLayoutSupport.validate(combined.dashboard.panels).left.map(ServiceError.BadRequest(_)))
-            (pipelineProposalService.validate(combined.pipeline, user).map(_.flatMap(_ => staticChecks))
-            ).flatMap {
+            // HEL-2084: the dashboard's background is checked first, as apply checks it before the pipeline phase writes anything.
+            dashboardProposalService.validateAppearance(combined.dashboard.appearance, user).flatMap {
+              case Left(err) => Future.successful(Left(err))
+              case Right(_)  => validatePipelineAndPanels(combined, user)
+            }
+        }
+    }
+
+  private def validatePipelineAndPanels(combined: CombinedProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] = {
+    // HEL-1638: in apply's order -- pipeline, then the sentinel count (`resolveSentinelOutputId`, statically knowable),
+    // then the dashboard's layout check -- so propose reports the message apply would.
+    def staticChecks: Either[ServiceError, Unit] =
+      resolveSentinelOutputId(
+        combined.dashboard.panels,
+        combined.pipeline.outputs.map(o => ProposalOutputSummary("placeholder", o.name, o.kind, None))
+      ).flatMap(_ => ProposalLayoutSupport.validate(combined.dashboard.panels).left.map(ServiceError.BadRequest(_)))
+    (pipelineProposalService.validate(combined.pipeline, user).map(_.flatMap(_ => staticChecks))
+    ).flatMap {
+      case Left(err) => Future.successful(Left(err))
+      case Right(_) =>
+        dashboardProposalService.validateSourceBindings(combined.dashboard.panels, user).flatMap {
+          case Left(err) => Future.successful(Left(err))
+          case Right(_) =>
+            // HEL-1638 (parity corpus): apply's binding check first (its message), for the panels bound to a real Output.
+            dashboardProposalService.validateBindingsExcluding(combined.dashboard.panels, panelReferencesSentinel, user).flatMap {
               case Left(err) => Future.successful(Left(err))
               case Right(_) =>
-                dashboardProposalService.validateSourceBindings(combined.dashboard.panels, user).flatMap {
+                dashboardProposalService.validateControlsExcludingSentinel(combined.dashboard.panels, OutputRefSentinel, user).flatMap {
                   case Left(err) => Future.successful(Left(err))
-                  case Right(_) =>
-                    // HEL-1638 (parity corpus): apply's binding check first (its message), for the panels bound to a real Output.
-                    dashboardProposalService.validateBindingsExcluding(combined.dashboard.panels, panelReferencesSentinel, user).flatMap {
-                      case Left(err) => Future.successful(Left(err))
-                      case Right(_) =>
-                        dashboardProposalService.validateControlsExcludingSentinel(combined.dashboard.panels, OutputRefSentinel, user).flatMap {
-                          case Left(err) => Future.successful(Left(err))
-                          // HEL-1638 D3: non-sentinel panels are built as apply builds them (Real); sentinel-bound panels get the
-                          // same build minus the Output existence/controls checks, which exist only after the pipeline is applied.
-                          case Right(_)  => dashboardProposalService.dryRunPanels(combined.dashboard.panels, user, panelReferencesSentinel)
-                        }
-                    }
+                  // HEL-1638 D3: non-sentinel panels are built as apply builds them (Real); sentinel-bound panels get the
+                  // same build minus the Output existence/controls checks, which exist only after the pipeline is applied.
+                  case Right(_)  => dashboardProposalService.dryRunPanels(combined.dashboard.panels, user, panelReferencesSentinel)
                 }
             }
         }
     }
+  }
 
   private def validateDashboardStructure(dashboard: DashboardProposal): Either[ServiceError, Unit] =
     if (dashboard.dashboardName.trim.isEmpty)
@@ -109,12 +117,17 @@ final class CombinedProposalService(
         validateDashboardStructure(combined.dashboard) match {
           case Left(err) => Future.successful(Left(err))
           case Right(_) =>
-            dashboardProposalService.validateSourceBindings(combined.dashboard.panels, user).flatMap {
+            // HEL-2084: the background (decode + upload ownership) is refused here too, before the pipeline phase.
+            dashboardProposalService.validateAppearance(combined.dashboard.appearance, user).flatMap {
               case Left(err) => Future.successful(Left(err))
               case Right(_) =>
-                pipelineProposalService.apply(combined.pipeline, user).flatMap {
+                dashboardProposalService.validateSourceBindings(combined.dashboard.panels, user).flatMap {
                   case Left(err) => Future.successful(Left(err))
-                  case Right(pipelineResp) => applyDashboardPhase(combined, pipelineResp, user)
+                  case Right(_) =>
+                    pipelineProposalService.apply(combined.pipeline, user).flatMap {
+                      case Left(err) => Future.successful(Left(err))
+                      case Right(pipelineResp) => applyDashboardPhase(combined, pipelineResp, user)
+                    }
                 }
             }
         }

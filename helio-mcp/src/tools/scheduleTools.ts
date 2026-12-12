@@ -13,6 +13,8 @@
 
 import type { HelioApi } from "../helioApi.js";
 import type {
+  DashboardAppearance,
+  DashboardCanvas,
   DashboardResponse,
   PipelineScheduleResponse,
   PutPipelineScheduleRequest,
@@ -75,7 +77,15 @@ export const UPDATE_DASHBOARD_DESCRIPTION =
   "whole appearance: a missing key would silently reset to `transparent`, so `appearance` " +
   "requires BOTH `background` and `gridBackground`; to change only one, read the current values " +
   "first with get_dashboard (its `appearance`) and send both. A blank string means the default " +
-  "`transparent`. Appearance is the same stored field the web UI edits, so a UI change is visible " +
+  "`transparent`. `appearance.canvas` is the optional background canvas, one of a gradient " +
+  '`{kind:"gradient", stops:[2-3 "#rrggbb"], direction}`, a texture `{kind:"texture", texture:' +
+  '"grain"|"paper"}` or an image `{kind:"image", uploadId, fit:"cover"|"contain"}` (an upload ' +
+  "you own; a foreign or missing one is refused with a 400 and nothing changes). Set: pass a " +
+  "`canvas` object. Clear: pass `canvas: null`. Keep: omit `canvas`, and this tool first reads " +
+  "the stored canvas from the dashboards list and resends it with your colours (if the dashboard " +
+  "cannot be read it fails and changes nothing). That read-then-write is not atomic: if the " +
+  "dashboard's canvas is changed by someone else in between, the last writer wins. Appearance is " +
+  "the same stored field the web UI edits, so a UI change is visible " +
   "through get_dashboard and vice versa. This tool does not accept `layout`; layout has its own " +
   "dedicated tools (update_dashboard_layout, auto_layout_dashboard). The dashboard's id is " +
   "unchanged by a rename, so any saved link built from the id keeps resolving. Returns the " +
@@ -116,34 +126,58 @@ export function deletePipelineScheduleHandler(
   return api.deletePipelineSchedule(pipelineId);
 }
 
-export function updateDashboardHandler(
+export type UpdateDashboardAppearanceInput = {
+  background: string;
+  gridBackground: string;
+  /** An object sets the canvas, `null` clears it, absent keeps the stored one. */
+  canvas?: DashboardCanvas | null;
+};
+
+const KEEP_READ_PAGE = 200;
+
+/** The stored canvas of one dashboard, read from the dashboards LIST (the record the owner's list carries), paged until the
+ *  id is found. Never `/export` or a per-id read. Not found fails closed: a PATCH would REPLACE and so silently clear it. */
+async function readStoredCanvas(
   api: HelioApi,
-  input: {
-    dashboardId: string;
-    name?: string;
-    appearance?: { background: string; gridBackground: string };
-  },
+  dashboardId: string,
+): Promise<DashboardCanvas | undefined> {
+  for (let offset = 0; ; offset += KEEP_READ_PAGE) {
+    const page = await api.listDashboards(KEEP_READ_PAGE, offset);
+    const record = page.items.find((d) => d.id === dashboardId);
+    if (record) return record.appearance.canvas;
+    if (page.items.length === 0 || offset + KEEP_READ_PAGE >= page.total) break;
+  }
+  throw new Error(
+    `update_dashboard: could not read dashboard ${dashboardId} to keep its background canvas, so nothing was changed. ` +
+      "Pass appearance.canvas explicitly (an object to set, null to clear) or check the id.",
+  );
+}
+
+export async function updateDashboardHandler(
+  api: HelioApi,
+  input: { dashboardId: string; name?: string; appearance?: UpdateDashboardAppearanceInput },
 ): Promise<DashboardResponse> {
   const { dashboardId, name, appearance } = input;
   if (name === undefined && appearance === undefined) {
-    return Promise.reject(
-      new Error("update_dashboard needs at least one of `name` or `appearance`."),
-    );
+    throw new Error("update_dashboard needs at least one of `name` or `appearance`.");
   }
+  let sent: DashboardAppearance | undefined;
   if (appearance !== undefined) {
     for (const key of ["background", "gridBackground"] as const) {
       if (typeof appearance[key] !== "string") {
-        return Promise.reject(
-          new Error(
-            `update_dashboard: appearance requires both background and gridBackground (missing ${key}); ` +
-              "the backend replaces the whole appearance.",
-          ),
+        throw new Error(
+          `update_dashboard: appearance requires both background and gridBackground (missing ${key}); ` +
+            "the backend replaces the whole appearance.",
         );
       }
     }
+    const { background, gridBackground, canvas } = appearance;
+    const kept =
+      canvas === undefined ? await readStoredCanvas(api, dashboardId) : (canvas ?? undefined);
+    sent = { background, gridBackground, ...(kept ? { canvas: kept } : {}) };
   }
   return api.updateDashboard(dashboardId, {
     ...(name !== undefined ? { name } : {}),
-    ...(appearance !== undefined ? { appearance } : {}),
+    ...(sent !== undefined ? { appearance: sent } : {}),
   });
 }

@@ -5,7 +5,7 @@
  * these mirror.
  */
 
-import type { ResourceMeta } from "./dashboards.js";
+import type { DashboardAppearance, ResourceMeta } from "./dashboards.js";
 
 /** `PATCH /api/panels/:id` request body — mirrors the backend's
  *  `UpdatePanelRequest` (`PanelProtocol.scala`). `title`/`type`/`config`/
@@ -152,4 +152,6 @@ export interface ProposalPanel {
 export interface DashboardProposal {
   dashboardName: string;
   panels: ProposalPanel[];
+  /** HEL-2084: the new dashboard's background; both colours required, canvas optional. Absent for a plain dashboard. */
+  appearance?: DashboardAppearance;
 }

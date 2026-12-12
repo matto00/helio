@@ -11,6 +11,7 @@ import {
 import { pathSegment } from "../pathSegment.js";
 import type {
   AskDashboardResponse,
+  DashboardAppearance,
   DashboardResponse,
   DashboardSnapshot,
   Paged,
@@ -96,7 +97,7 @@ export class HelioApiDashboards extends HelioApiBase {
    *  `layout` has its own dedicated tools (`update_dashboard_layout`, `auto_layout_dashboard`). */
   updateDashboard(
     dashboardId: string,
-    input: { name?: string; appearance?: { background: string; gridBackground: string } },
+    input: { name?: string; appearance?: DashboardAppearance },
   ): Promise<DashboardResponse> {
     const body: Record<string, unknown> = {};
     if (input.name !== undefined) body.name = input.name;

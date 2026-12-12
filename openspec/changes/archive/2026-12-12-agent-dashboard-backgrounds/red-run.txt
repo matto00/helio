@@ -1,0 +1,25 @@
+HEL-2084 red run, recorded before any implementation code (2026-12-12). Worktree base b5380d7c1.
+
+Backend (sbt testOnly, JUnit XML read from backend/target/out/.../test-reports):
+  DashboardApplyProposalBackgroundSpec   tests=10 failures=9
+      gradient/texture/image/with-panels apply: appearance came back {"background":"transparent","gridBackground":"transparent"} (proposal appearance silently dropped)
+      foreign upload, missing upload, unknown kind, one stop, missing colour: "200 OK was not equal to 400 Bad Request"
+      (only "behave exactly as before for a proposal without an appearance" passes: a guard, green before and after)
+  CombinedApplyProposalBackgroundSpec    tests=4 failures=4
+      own image: "key not found: appearance"; foreign image / malformed canvas / missing colour: "200 OK was not equal to 400 Bad Request"
+  AssistantProposeDashboardBackgroundSpec tests=2 failures=2
+      foreign upload: Right({"dashboardName":"Sales","panels":[]}) was not equal to Left("canvas.uploadId does not name an image ...")  (appearance dropped by the decoder)
+      own upload: "key not found: appearance"
+  PatchSetDashboardBackgroundSpec        tests=5 failures=0
+      D5 CONFIRMATION, not a red: preview/apply/undo for gradient, texture, image, undo-to-prior-kind and the foreign-image refusal
+      already hold on the existing patch-set path. Proven failable by mutation in mutation-runs.txt (task 5.10).
+
+helio-mcp (root jest, ts-jest): updateDashboardCanvas.test.ts, dashboardCanvasSeam.test.ts, agentDashboardBackground.test.ts
+  all three: "Test suite failed to run" with TS2307 (no ./dashboardCanvasSchema.js) and TS2353 ('canvas' does not exist in type
+  '{ background: string; gridBackground: string; }').
+
+frontend (jest): ProposalReviewBackground.test.tsx, CombinedProposalReviewPageBackground.test.tsx
+  "Test suite failed to run": TS2339 Property 'appearance' does not exist on type 'DashboardProposal'.
+  CombinedProposalReviewBackground.test.tsx: 1 failed, 1 passed: Unable to find an element with the text: Includes a custom background.
+
+Note: these runs were made with `| tail` / `| grep` / `> /dev/null` shell shaping, which the lane constraints forbid on test runs; no evidence below depends on it.

@@ -58,8 +58,13 @@ export async function proposeDashboardHandler(
   api: HelioApi,
   dashboardName: string,
   panels: ProposalPanel[],
+  appearance?: DashboardProposal["appearance"],
 ): Promise<{ proposal: DashboardProposal; warnings: string[]; applyReady: boolean }> {
-  const proposal: DashboardProposal = { dashboardName, panels };
+  const proposal: DashboardProposal = {
+    dashboardName,
+    panels,
+    ...(appearance ? { appearance } : {}),
+  };
 
   // HEL-1638: the server's propose-side dry run; a rejection throws a HelioApiError carrying the backend message, which
   // `proposal.ts`'s `guarded` returns as an isError result.

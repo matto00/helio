@@ -191,6 +191,13 @@ describe("updateDashboardHandler", () => {
   it("passes an appearance-only update", async () => {
     let calledArgs: unknown[] | undefined;
     const api = makeFakeApi({
+      // HEL-2084: a colour-only update first reads the stored canvas (to keep it); this dashboard has none.
+      listDashboards: async () => ({
+        items: [{ id: "dash-1", appearance }],
+        total: 1,
+        offset: 0,
+        limit: 200,
+      }),
       updateDashboard: async (...args: unknown[]) => {
         calledArgs = args;
         return {};

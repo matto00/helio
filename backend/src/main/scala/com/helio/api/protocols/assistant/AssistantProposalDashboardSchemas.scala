@@ -136,7 +136,9 @@ private[assistant] object AssistantProposalDashboardSchemas {
     "type" -> JsString("object"),
     "properties" -> JsObject(
       "dashboardName" -> JsObject("type" -> JsString("string")),
-      "panels"        -> JsObject("type" -> JsString("array"), "items" -> ProposalPanelSchema)
+      "panels"        -> JsObject("type" -> JsString("array"), "items" -> ProposalPanelSchema),
+      // HEL-2084: written out in full in AssistantProposalAppearanceSchema (no `$ref` in a Claude tool schema).
+      "appearance"    -> AssistantProposalAppearanceSchema.AppearanceSchema
     ),
     "required" -> JsArray(Vector(JsString("dashboardName"), JsString("panels"))),
     "examples" -> JsArray(Vector(DashboardProposalExample, DashboardProposalFormExample))

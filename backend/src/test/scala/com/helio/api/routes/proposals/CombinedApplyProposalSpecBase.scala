@@ -205,6 +205,16 @@ abstract class CombinedApplyProposalSpecBase
   protected def apply(body: String) =
     Post("/api/proposals/apply", json(body)).addHeader(sessionCookie).addHeader(csrfHeader)
 
+  /** HEL-2084: an `image_uploads` row owned by `owner` (ACL-free seed); returns its canonical lowercase id. */
+  protected def seedImageUpload(owner: String): String = {
+    val id = UUID.randomUUID().toString
+    await(ctx.withSystemContext(
+      sqlu"""INSERT INTO image_uploads (id, owner_id, storage_key, mime_type, filename, size_bytes)
+             VALUES ($id, $owner::uuid, ${"k-" + id}, 'image/png', 'a.png', 1)"""
+    ))
+    id
+  }
+
   protected def dataSourceCount(): Int  = countRows("data_sources")
   protected def pipelineCount(): Int    = countRows("pipelines")
   protected def pipelineStepCount(): Int = countRows("pipeline_steps")

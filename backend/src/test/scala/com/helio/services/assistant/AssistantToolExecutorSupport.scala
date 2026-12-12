@@ -2,6 +2,7 @@ package com.helio.services.assistant
 
 import com.helio.services.assistant.AssistantToolExecutor
 import com.helio.services.ratelimit.SourceFetchBudget
+import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.PanelCapabilityService
 import com.helio.services.patchsets.PatchSetPreviewService
 import com.helio.services.pipelines.PipelineProposalService
@@ -63,7 +64,9 @@ trait AssistantToolExecutorSupport { this: AnyWordSpec with Matchers =>
       // HEL-1862: the typed hosts of the turn and the saved hosts the gate may admit; a lookup override drives failure cases.
       typedHosts: Set[HostKey] = ExampleHosts,
       savedHosts: SavedHosts = SavedHosts.Empty,
-      savedLookup: Option[AuthenticatedUser => Future[SavedHosts]] = None
+      savedLookup: Option[AuthenticatedUser => Future[SavedHosts]] = None,
+      // HEL-2084: a real DashboardService (over mocked repositories) so a proposal's `appearance` reaches the shared check.
+      dashboardService: DashboardService = null
   ): AssistantToolExecutor = {
     val hostLookup: SavedHostLookup = savedLookup match {
       case Some(f) => new SavedHostLookup { def load(u: AuthenticatedUser): Future[SavedHosts] = f(u) }
@@ -83,7 +86,7 @@ trait AssistantToolExecutorSupport { this: AnyWordSpec with Matchers =>
     // test in this file asserts on panel-capability row counts.
     val panelCapabilityService   = new PanelCapabilityService(outputRepo, null)
     // HEL-1295: DashboardProposalService requires a non-null repository.
-    val dashboardProposalService = new DashboardProposalService(null, null, workspaceOutputRepo)
+    val dashboardProposalService = new DashboardProposalService(dashboardService, null, workspaceOutputRepo)
     // HEL-756 tasks.md 2.4/2.5/2.7 — the default is a REAL instance whose own collaborators are all
     // null, safe because `PipelineProposalService.validate`'s `validateSourceReference` never
     // touches `dataSourceRepo` for an inline (sourceId = None) source. A test that needs `validate`

@@ -35,11 +35,28 @@ export interface DashboardLayout {
   xs: DashboardLayoutItem[];
 }
 
+/** HEL-2029/2083: a dashboard's optional background canvas, mirroring
+ *  `schemas/dashboards/dashboard-appearance.schema.json#/$defs/canvas`. Omitted on the wire when absent. */
+export type DashboardCanvas =
+  | {
+      kind: "gradient";
+      stops: string[];
+      direction: "to-bottom" | "to-right" | "to-bottom-right" | "to-top-right" | "radial";
+    }
+  | { kind: "texture"; texture: "grain" | "paper" }
+  | { kind: "image"; uploadId: string; fit: "cover" | "contain" };
+
+export interface DashboardAppearance {
+  background: string;
+  gridBackground: string;
+  canvas?: DashboardCanvas;
+}
+
 export interface DashboardResponse {
   id: string;
   name: string;
   meta: ResourceMeta;
-  appearance: { background: string; gridBackground: string };
+  appearance: DashboardAppearance;
   layout: DashboardLayout;
   /** HEL-1457/HEL-1524: server-maintained layout compare-and-set version. Echo it as
    *  `expectedLayoutVersion` on a layout write to refuse a stale one. */

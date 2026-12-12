@@ -3,7 +3,7 @@ package com.helio.services.proposals
 import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.{FormPlacementRule, ItemSize, OutputControlsValidator, PanelCreateBuilder, PanelCreateDryRun, PanelService}
 import com.helio.services.ServiceError
-import com.helio.api.protocols.dashboards.{DashboardLayoutItemPayload, DashboardLayoutPatchPayload, UpdateDashboardRequest}
+import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutItemPayload, DashboardLayoutPatchPayload, UpdateDashboardRequest}
 import com.helio.api.protocols.proposals.{DashboardProposal, ProposalPanel}
 import com.helio.domain.model.{AuthenticatedUser, Dashboard, DashboardId, DashboardLayoutItem, Panel}
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
@@ -63,11 +63,24 @@ final class DashboardProposalService(
     validateStructure(proposal) match {
       case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
       case Right(_) =>
-        validateBindingsAndControls(proposal.panels, user).flatMap {
+        validateAppearance(proposal.appearance, user).flatMap {
           case Left(err) => Future.successful(Left(err))
-          case Right(_)  => dryRunPanels(proposal.panels, user, _ => false)
+          case Right(_) =>
+            validateBindingsAndControls(proposal.panels, user).flatMap {
+              case Left(err) => Future.successful(Left(err))
+              case Right(_)  => dryRunPanels(proposal.panels, user, _ => false)
+            }
         }
     }
+
+  /** HEL-2084: the proposal's background is checked by the PATCH route's own check ([[DashboardService.checkAppearance]]),
+   *  against the caller, who will own the dashboard. No appearance, no check (and no collaborator touched). Also the
+   *  entry point the combined-proposal path runs before its pipeline phase writes anything. */
+  private[services] def validateAppearance(
+      appearance: Option[DashboardAppearancePayload],
+      user: AuthenticatedUser
+  ): Future[Either[ServiceError, Unit]] =
+    appearance.fold[Future[Either[ServiceError, Unit]]](Future.successful(Right(())))(dashboardService.checkAppearance(_, user.id))
 
   private val panelDryRun = new PanelCreateDryRun(outputRepo, dataSourceRepo, controlsValidator)
 
@@ -168,7 +181,7 @@ final class DashboardProposalService(
             // HEL-904: the chart-panel appearance follow-up (`applyAppearance`)
             // was removed here — `ChartPanel` no longer exists, so
             // `created.kind == ChartPanel.Kind` could never fire again.
-            applyLayout(dashboard, proposal.panels, created, user).flatMap {
+            applyLayout(dashboard, proposal.panels, proposal.appearance, created, user).flatMap {
               case Left(err) => dashboardService.deleteInternal(dashboard.id, user).map(_ => Left(err))
               case right     => Future.successful(right)
             }
@@ -203,19 +216,24 @@ final class DashboardProposalService(
   private def applyLayout(
       dashboard: Dashboard,
       proposalPanels: Vector[ProposalPanel],
+      appearance: Option[DashboardAppearancePayload],
       created: Vector[(Panel, ItemSize)],
       user: AuthenticatedUser
   ): Future[Either[ServiceError, (Dashboard, Vector[Panel])]] = {
     val createdPanels = created.map(_._1)
     val layout        = ProposalLayoutSupport.buildLayout(proposalPanels, createdPanels.map(_.id), created.map(_._2), createdPanels.map(FormPlacementRule.minRowsFor))
-    if (layout.lg.isEmpty) Future.successful(Right((dashboard, createdPanels)))
-    else {
-      def payloads(items: Vector[DashboardLayoutItem]) = Some(items.map(i => DashboardLayoutItemPayload(i.panelId.value, i.x, i.y, i.w, i.h)))
-      val patch = DashboardLayoutPatchPayload(payloads(layout.lg), payloads(layout.md), payloads(layout.sm), payloads(layout.xs))
+    // HEL-2084: the proposal's background is written in the SAME update as the layout (or alone when there is no layout),
+    // so a refusal at write rolls the dashboard back exactly like a layout failure.
+    val patch =
+      Option.when(layout.lg.nonEmpty) {
+        def payloads(items: Vector[DashboardLayoutItem]) = Some(items.map(i => DashboardLayoutItemPayload(i.panelId.value, i.x, i.y, i.w, i.h)))
+        DashboardLayoutPatchPayload(payloads(layout.lg), payloads(layout.md), payloads(layout.sm), payloads(layout.xs))
+      }
+    if (patch.isEmpty && appearance.isEmpty) Future.successful(Right((dashboard, createdPanels)))
+    else
       dashboardService
-        .update(dashboard.id, UpdateDashboardRequest(None, None, Some(patch)), user)
+        .update(dashboard.id, UpdateDashboardRequest(None, appearance, patch), user)
         .map(_.map(updated => (updated, createdPanels)))
-    }
   }
 
 }

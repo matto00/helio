@@ -9,6 +9,7 @@ import { STEP_TYPES_PREFIX } from "./stepTypeDocs.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { HelioApi } from "../helioApi.js";
+import { updateDashboardAppearanceSchema } from "./dashboardCanvasSchema.js";
 import {
   DELETE_PIPELINE_SCHEDULE_DESCRIPTION,
   deletePipelineScheduleHandler,
@@ -164,9 +165,7 @@ export function registerWriteEditTools(server: McpServer, api: HelioApi): void {
       inputSchema: {
         dashboardId: z.string().min(1),
         name: z.string().min(1).optional(),
-        appearance: z
-          .strictObject({ background: z.string(), gridBackground: z.string() })
-          .optional(),
+        appearance: updateDashboardAppearanceSchema.optional(),
       },
     },
     ({ dashboardId, name, appearance }) =>

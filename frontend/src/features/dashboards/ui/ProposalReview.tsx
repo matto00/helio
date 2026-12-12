@@ -81,7 +81,13 @@ export function ProposalReview({
       <button
         type="button"
         className="ui-modal-btn ui-modal-btn--primary"
-        onClick={() => onAccept({ dashboardName: name.trim(), panels })}
+        onClick={() =>
+          onAccept({
+            dashboardName: name.trim(),
+            panels,
+            ...(proposal.appearance ? { appearance: proposal.appearance } : {}),
+          })
+        }
         disabled={!canAccept}
       >
         {applying ? "Creating…" : "Accept & create"}
@@ -109,6 +115,10 @@ export function ProposalReview({
             placeholder="Dashboard name"
           />
         </label>
+
+        {proposal.appearance && (
+          <p className="proposal-review__background-note">Includes a custom background</p>
+        )}
 
         <section aria-label="Proposed panels">
           <p className="eyebrow proposal-review__section-label">

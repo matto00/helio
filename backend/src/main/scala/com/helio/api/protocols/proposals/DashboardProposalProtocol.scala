@@ -1,5 +1,6 @@
 package com.helio.api.protocols.proposals
 
+import com.helio.api.protocols.dashboards.DashboardAppearancePayload
 import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import spray.json._
@@ -60,7 +61,13 @@ final case class ProposalPanel(
     dataSourceId: Option[String] = None
 )
 
-final case class DashboardProposal(dashboardName: String, panels: Vector[ProposalPanel])
+/** HEL-2084: `appearance` is the PATCH route's payload type (canvas carried raw), so validate and apply reuse the PATCH
+ *  route's canvas decoder and upload-ownership check; absent for a plain dashboard. */
+final case class DashboardProposal(
+    dashboardName: String,
+    panels: Vector[ProposalPanel],
+    appearance: Option[DashboardAppearancePayload] = None
+)
 
 // HEL-363: body of `PUT /api/dashboards/:id/contents`. Reuses `ProposalPanel`
 // verbatim (design.md D2) — the target dashboard's id comes from the URL
@@ -159,9 +166,61 @@ trait DashboardProposalProtocol extends SprayJsonSupport with DefaultJsonProtoco
     }
   }
 
-  implicit val dashboardProposalFormat: RootJsonFormat[DashboardProposal] = jsonFormat2(
-    DashboardProposal.apply
-  )
+  // HEL-2084: a private (non-implicit) appearance codec, so mixing this trait into `JsonProtocols` next to
+  // `DashboardProtocol`'s own implicit for the same payload type stays unambiguous. A `null` field reads as absent, like PATCH.
+  private object ProposalAppearanceFormat extends RootJsonFormat[DashboardAppearancePayload] {
+    def write(a: DashboardAppearancePayload): JsValue =
+      JsObject(
+        List(
+          a.background.map("background" -> JsString(_)),
+          a.gridBackground.map("gridBackground" -> JsString(_)),
+          a.canvas.map("canvas" -> _)
+        ).flatten.toMap
+      )
+
+    def read(json: JsValue): DashboardAppearancePayload = json match {
+      case JsObject(fields) =>
+        def colour(key: String): Option[String] = fields.get(key) match {
+          case None | Some(JsNull) => None
+          case Some(JsString(s))   => Some(s)
+          case Some(other)         => curatedDecodeError(s"an appearance colour must be a string, got ${jsonKindName(other)}")
+        }
+        DashboardAppearancePayload(colour("background"), colour("gridBackground"), fields.get("canvas").filter(_ != JsNull))
+      case other => curatedDecodeError(s"appearance must be an object, got ${jsonKindName(other)}")
+    }
+  }
+
+  implicit val dashboardProposalFormat: RootJsonFormat[DashboardProposal] = new RootJsonFormat[DashboardProposal] {
+    def write(p: DashboardProposal): JsValue =
+      JsObject(
+        Map("dashboardName" -> JsString(p.dashboardName), "panels" -> JsArray(p.panels.map(proposalPanelFormat.write))) ++
+          p.appearance.map(a => "appearance" -> ProposalAppearanceFormat.write(a))
+      )
+
+    def read(json: JsValue): DashboardProposal = {
+      val fields = json.asJsObject.fields
+      // HEL-2084: spray's `ProductFormats.fromField` semantics, kept for the hand-written reader so a proposal without
+      // `appearance` fails exactly as `jsonFormat2` did (BodyDecodeErrors builds the client 400 from the
+      // NoSuchElementException cause and the field path): a nested DeserializationException is rethrown with the key
+      // prepended; a missing member carries its own literal message (the decode-guard forbids interpolation).
+      def inField[T](key: String)(read: JsValue => T): T =
+        try read(fields(key))
+        catch {
+          case e: DeserializationException => throw new DeserializationException(e.msg, e.cause, key :: e.fieldNames)
+        }
+      def missing(key: String, message: String): Nothing =
+        throw new DeserializationException(message, new NoSuchElementException(key), List(key))
+      if (!fields.contains("dashboardName")) missing("dashboardName", "Object is missing required member 'dashboardName'")
+      if (!fields.contains("panels")) missing("panels", "Object is missing required member 'panels'")
+      DashboardProposal(
+        dashboardName = inField("dashboardName")(_.convertTo[String]),
+        panels        = inField("panels")(_.convertTo[Vector[ProposalPanel]]),
+        appearance =
+          if (fields.get("appearance").forall(_ == JsNull)) None
+          else Some(inField("appearance")(ProposalAppearanceFormat.read))
+      )
+    }
+  }
 
   implicit val replaceDashboardContentsRequestFormat: RootJsonFormat[ReplaceDashboardContentsRequest] =
     jsonFormat1(ReplaceDashboardContentsRequest.apply)
