@@ -42,7 +42,10 @@ describe("OnboardingChecklist", () => {
         status: "succeeded" as const,
       },
       sources: { status: "succeeded" as const, items: [{ id: "s1" } as never] },
-      pipelines: { status: "succeeded" as const, items: [{ id: "p1" } as never] },
+      pipelines: {
+        status: "succeeded" as const,
+        items: [{ id: "p1", accessRole: "owner" } as never],
+      },
       panels: {
         status: "succeeded" as const,
         loadedDashboardId: "dash-1",
@@ -205,5 +208,36 @@ describe("OnboardingChecklist and shared dashboards (HEL-1773)", () => {
     );
     expect(screen.getByRole("button", { name: "New dashboard" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Add panel" })).not.toBeInTheDocument();
+  });
+});
+
+// HEL-2077: the "make a pipeline" step counts the pipelines the user OWNS; one shared with them does not complete it.
+describe("OnboardingChecklist and shared pipelines (HEL-2077)", () => {
+  const withPipelines = (items: unknown[]) => ({
+    auth: { status: "authenticated" as const, currentUser: { id: "me" } as never },
+    ...withSource,
+    pipelines: { status: "succeeded" as const, items: items as never },
+  });
+
+  it("a list with only a shared pipeline still offers New pipeline", () => {
+    renderWithStore(
+      <OnboardingChecklist
+        createDashboardAction={noopCreateDashboardAction()}
+        emphasisVariant="primary"
+      />,
+      withPipelines([{ id: "p9", name: "Theirs", accessRole: "viewer", ownerId: "other" }]),
+    );
+    expect(screen.getByRole("button", { name: "New pipeline" })).toBeInTheDocument();
+  });
+
+  it("an owned pipeline completes the step", () => {
+    renderWithStore(
+      <OnboardingChecklist
+        createDashboardAction={noopCreateDashboardAction()}
+        emphasisVariant="primary"
+      />,
+      withPipelines([{ id: "p1", name: "Mine", accessRole: "owner", ownerId: "me" }]),
+    );
+    expect(screen.queryByRole("button", { name: "New pipeline" })).not.toBeInTheDocument();
   });
 });

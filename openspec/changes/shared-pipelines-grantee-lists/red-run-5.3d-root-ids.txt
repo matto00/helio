@@ -1,0 +1,17 @@
+HEL-2077 task 5.3d: root-id seam assertion, red run.
+Mutation in CLIENT PRODUCTION code (reverted afterwards), frontend/src/features/pipelines/state/pipelinesThunks.ts,
+normalizePipelineSummary: added `roots: wire.roots.map((r) => ({ ...r, id: wire.id })),`
+Command: npm --prefix frontend test -- --testPathPatterns=pipelineService.sharedList
+
+FAIL src/features/pipelines/services/pipelineService.sharedList.test.ts
+  pipeline list seam (HEL-2077) > keeps each root's own id, never the pipeline's
+    - Expected  - 3
+    + Received  + 3
+    -   "{{ROOT_EDITOR}}",   +   "{{PIPELINE_EDITOR}}",
+    -   "{{ROOT_VIEWER}}",   +   "{{PIPELINE_VIEWER}}",
+    -   "{{ROOT_OWN}}",      +   "{{PIPELINE_OWN}}",
+Tests: 1 failed, 2 passed, 3 total
+
+Without the mutation: 3 passed, 3 total. Neither the test nor the fixture was edited to produce the red.
+Seam fixture regenerated from the real route (HEL2077_WRITE_FIXTURE=1); a second sbt run of PipelineSharedListSeamSpec
+without the flag: 1 succeeded, 0 failed.

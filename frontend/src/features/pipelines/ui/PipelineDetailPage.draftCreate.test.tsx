@@ -44,7 +44,6 @@ import {
 } from "../test/PipelineDetailPageDraftCreateHelpers";
 
 jest.mock("../services/pipelineService", () => ({
-  fetchPipelines: jest.fn(),
   runPipeline: jest.fn(),
   fetchRunHistory: jest.fn(),
   getPipelineById: jest.fn(),

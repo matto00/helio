@@ -23,6 +23,7 @@ const service = jest.mocked(folderService);
 const pipelines = [
   {
     id: "p-1",
+    accessRole: "owner" as const,
     name: "Sales Pipeline",
     roots: [{ id: "r", dataSourceId: "ds-1", dataSourceName: "Sales API" }],
     lastRunStatus: null,

@@ -119,3 +119,20 @@
 .pipeline-list-table__share-btn + .pipeline-list-table__delete-btn {
   margin-left: var(--space-2);
 }
+
+/* HEL-2077: a pipeline shared with the user. The same pill as the dashboards list (`.dashboard-list__shared-badge`), the
+   phone chip (`.dashboard-chip__shared`) and Home (`.home-card__shared`): keep equal. */
+.pipeline-list-table__shared-badge {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 2px var(--space-2);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-accent-dim);
+  color: var(--app-accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}

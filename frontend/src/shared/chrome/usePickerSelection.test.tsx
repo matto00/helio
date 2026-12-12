@@ -38,3 +38,45 @@ describe("usePickerSelection — chat create-action parity (HEL-789's surviving 
     expect(store.getState().assistantConversations.startingNewConversation).toBe(true);
   });
 });
+
+// HEL-2077: the pipelines picker (phone sheet and desktop breadcrumb) lists every pipeline the list carries, shared ones
+// included, and subtitles a shared one "Shared".
+function PipelineProbe() {
+  const selection = usePickerSelection("/pipelines/vw");
+  return (
+    <div>
+      <span data-testid="active-name">{selection.activeItemName ?? "none"}</span>
+      <ul>
+        {selection.items.map((item) => (
+          <li key={item.id}>{`${item.name}|${item.subtitle ?? ""}`}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+describe("usePickerSelection — shared pipelines (HEL-2077)", () => {
+  const item = (id: string, name: string, accessRole: "owner" | "viewer", ownerId: string) => ({
+    id,
+    name,
+    accessRole,
+    ownerId,
+    roots: [],
+    lastRunStatus: null,
+    lastRunAt: null,
+    lastRunRowCount: null,
+  });
+
+  it("names a shared pipeline in the breadcrumb and subtitles it Shared, leaving an owned one unmarked", () => {
+    renderWithStore(<PipelineProbe />, {
+      auth: { status: "authenticated", currentUser: { id: "me" } },
+      pipelines: {
+        status: "succeeded",
+        items: [item("own", "Mine", "owner", "me"), item("vw", "Theirs", "viewer", "other")],
+      },
+    } as never);
+    expect(screen.getByTestId("active-name")).toHaveTextContent("Theirs");
+    expect(screen.getByText("Theirs|Shared")).toBeInTheDocument();
+    expect(screen.getByText("Mine|")).toBeInTheDocument();
+  });
+});

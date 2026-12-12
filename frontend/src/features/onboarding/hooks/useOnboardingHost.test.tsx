@@ -358,7 +358,7 @@ describe("useOnboardingHost", () => {
           selectedDashboardId: "dash-1",
         },
         sources: { status: "succeeded", items: [{ id: "s1" } as never] },
-        pipelines: { status: "succeeded", items: [{ id: "p1" } as never] },
+        pipelines: { status: "succeeded", items: [{ id: "p1", accessRole: "owner" } as never] },
         panels: {
           status: "succeeded",
           loadedDashboardId: "dash-1",
@@ -381,7 +381,7 @@ describe("useOnboardingHost", () => {
           selectedDashboardId: "dash-1",
         },
         sources: { status: "succeeded", items: [{ id: "s1" } as never] },
-        pipelines: { status: "succeeded", items: [{ id: "p1" } as never] },
+        pipelines: { status: "succeeded", items: [{ id: "p1", accessRole: "owner" } as never] },
         panels: {
           status: "succeeded",
           loadedDashboardId: "dash-1",

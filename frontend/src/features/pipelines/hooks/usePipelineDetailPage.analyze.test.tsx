@@ -40,7 +40,6 @@ import type { Output } from "../types/output";
 import type { PipelineStep, PipelineSummary } from "../types/pipelineStep";
 
 jest.mock("../services/pipelineService", () => ({
-  fetchPipelines: jest.fn(),
   fetchRunHistory: jest.fn(),
   getPipelineById: jest.fn(),
   getPipelineSteps: jest.fn(),

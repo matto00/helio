@@ -7,6 +7,7 @@ import { useAppSelector } from "../../hooks/reduxHooks";
 import type { ResourceKind, ResourceRef } from "../../shared/chrome/resourceNavigation";
 import { useResourceNavigator } from "../../shared/chrome/resourceNavigation";
 import { useCommandQuery } from "./hooks";
+import { selectOwnedPipelines } from "../pipelines/state/pipelineListAccess";
 import { SEARCH_SECTION } from "./model/builtInActions";
 import { searchResourceItems, type SearchableItem } from "./model/resourceSearch";
 import type { CommandAction } from "./model/types";
@@ -133,7 +134,8 @@ export function useResourceSearchActions(): ResourceSearchResult {
   const dashboards = useAppSelector((state) => state.dashboards.items);
   const currentUserId = useAppSelector((state) => state.auth?.currentUser?.id ?? null);
   const sources = useAppSelector((state) => state.sources.items);
-  const pipelines = useAppSelector((state) => state.pipelines.items);
+  // HEL-2077: owned pipelines only, as before the shared list existed.
+  const pipelines = useAppSelector(selectOwnedPipelines);
   const outputs = useAppSelector((state) => state.outputs.allItems);
 
   return useMemo(() => {

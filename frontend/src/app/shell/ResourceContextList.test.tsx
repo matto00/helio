@@ -19,6 +19,7 @@ const pipelines = ["Alpha", "Bravo", "Charlie"].map((name, i) => ({
   id: `p-${i + 1}`,
   name,
   ownerId: "u",
+  accessRole: "owner" as const,
   roots: [],
   lastRunStatus: null,
   lastRunAt: null,
@@ -230,5 +231,58 @@ describe("ResourceContextList (HEL-2035)", () => {
     fireEvent.submit(screen.getByLabelText("Folder name").closest("form") as HTMLFormElement);
     expect(await screen.findByRole("region", { name: "Folder New one" })).toBeInTheDocument();
     expect(folders.createResourceFolder).toHaveBeenCalledWith("pipeline", "New one");
+  });
+});
+
+// HEL-2077: a pipeline shared with the user is a row like any other, marked "Shared", with Move to and drag kept.
+describe("ResourceContextList and shared pipelines (HEL-2077)", () => {
+  beforeEach(() => {
+    jest.resetAllMocks();
+    schedules.mockResolvedValue({ items: [], sources: [] });
+  });
+
+  const sharedPipeline = {
+    ...pipelines[0],
+    id: "p-shared",
+    name: "Theirs",
+    ownerId: "other",
+    accessRole: "viewer" as const,
+  };
+
+  function renderShared() {
+    folders.fetchResourceFolders.mockResolvedValue({ folders: [finance], assignments: [] });
+    return renderWithStore(
+      <Routes>
+        <Route path="/pipelines" element={<ResourceContextList kind="pipelines" />} />
+      </Routes>,
+      { pipelines: { status: "succeeded", items: [pipelines[0], sharedPipeline] } } as never,
+      "/pipelines",
+    );
+  }
+
+  it("marks the shared row with Shared in its name and visibly, and leaves an owned row unmarked", async () => {
+    renderShared();
+    await screen.findByRole("region", { name: "Folder Finance" });
+    expect(screen.getByRole("link", { name: "Theirs (Shared)" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Alpha" })).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Shared", { selector: ".dashboard-list__shared-badge" }),
+    ).toHaveLength(1);
+  });
+
+  it("files the shared pipeline into the user's own folder from its row menu", async () => {
+    folders.moveResourceToFolder.mockResolvedValue();
+    renderShared();
+    await screen.findByRole("region", { name: "Folder Finance" });
+    fireEvent.click(screen.getByRole("button", { name: "Theirs actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Move to…" }));
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Move Theirs to folder" })).getByRole("button", {
+        name: "Finance",
+      }),
+    );
+    await waitFor(() =>
+      expect(folders.moveResourceToFolder).toHaveBeenCalledWith("pipeline", "p-shared", "f-1"),
+    );
   });
 });

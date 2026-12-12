@@ -59,18 +59,31 @@ describe("the Shared badge declarations (HEL-1782)", () => {
     const at = text.indexOf(`${selector} {`);
     if (at === -1) throw new Error(`rule ${selector} not found in ${file}`);
     const inner = text.slice(text.indexOf("{", at) + 1, text.indexOf("}", at));
-    return inner
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .split(";")
-      .map((d) => d.trim().replace(/\s+/g, " "))
-      .filter((d) => d.length > 0 && !d.startsWith("flex-shrink") && !d.startsWith("margin"))
-      .sort();
+    return (
+      inner
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .split(";")
+        .map((d) => d.trim().replace(/\s+/g, " "))
+        // Layout is per host (a flex child, an inline pill after a table-cell name); the visual declarations are compared.
+        .filter((d) => d.length > 0 && !LAYOUT_ONLY.some((prefix) => d.startsWith(prefix)))
+        .sort()
+    );
   };
+  const LAYOUT_ONLY = ["flex-shrink", "margin", "display", "vertical-align"];
 
   it("gives the chip the same type, padding, radius and colours as the sidebar and Home badges", () => {
     const chip = body("DashboardChipRow.css", ".dashboard-chip__shared");
     expect(chip).toEqual(body("DashboardList.css", ".dashboard-list__shared-badge"));
     expect(chip).toEqual(body("../../home/ui/HomePage.css", ".home-card__shared"));
+  });
+
+  // HEL-2077: the pipelines table's "Shared" pill is the same pill, so it cannot drift from the dashboard badges.
+  it("gives the pipeline list's Shared pill the same visual declarations as the dashboard badges", () => {
+    const pill = body(
+      "../../pipelines/ui/PipelineListTable.css",
+      ".pipeline-list-table__shared-badge",
+    );
+    expect(pill).toEqual(body("DashboardList.css", ".dashboard-list__shared-badge"));
   });
 
   it("inverts the badge on the active chip so it stays legible on the ink background", () => {

@@ -27,7 +27,6 @@ jest.mock("../../sources/services/dataSourceService", () => ({
   fetchSources: jest.fn(() => Promise.reject(new Error("fetchSources stubbed"))),
 }));
 jest.mock("../services/pipelineService", () => ({
-  fetchPipelines: jest.fn(() => Promise.reject(new Error("stubbed"))),
   fetchRunHistory: jest.fn(() => Promise.reject(new Error("stubbed"))),
   getPipelineById: jest.fn(() => Promise.reject(new Error("stubbed"))),
   getPipelineSteps: jest.fn(() => Promise.reject(new Error("stubbed"))),

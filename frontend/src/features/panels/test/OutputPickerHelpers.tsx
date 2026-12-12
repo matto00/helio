@@ -25,6 +25,7 @@ export const pipelinesState = {
   items: [
     {
       id: "pipe-1",
+      accessRole: "owner" as const,
       name: "Revenue Pipeline",
       roots: [{ id: "root-1", dataSourceId: "src-1", dataSourceName: "Source" }],
       lastRunStatus: null,
@@ -33,6 +34,7 @@ export const pipelinesState = {
     },
     {
       id: "pipe-2",
+      accessRole: "owner" as const,
       name: "Signups Pipeline",
       roots: [{ id: "root-1", dataSourceId: "src-2", dataSourceName: "Source 2" }],
       lastRunStatus: null,
