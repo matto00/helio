@@ -19,12 +19,14 @@
      135px, so under 840px they overflow their column. In a fixed layout a narrower table does not grow, so the scroll
      wrapper scrolled while the table itself stayed as wide as the wrapper, and a pinned folder header
      (`.folder-table__pin`), which can only move within its cell, had nowhere to go. A table at least this wide scrolls
-     as one box. Only under 640px (a phone-sized scroller, 342px at 390px): from there up the table is laid out exactly
-     as before this change (768px, 1100px and 1280px alike). */
+     as one box. Only under 640px (a phone-sized scroller, 342px at 390px) and only on a table that has folders
+     (`--foldered`, the only table with a pinned header): every other table, and every width from 640px up, is laid out
+     exactly as before this change (a table with no folders must not change row heights: HEL-1605's page-scroll
+     geometry depends on them). */
 }
 
 @media (max-width: 640px) {
-  .source-list-table {
+  .source-list-table--foldered {
     min-width: 840px;
   }
 }

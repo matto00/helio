@@ -33,9 +33,10 @@ describe("FolderedTableBodies.css pinning (HEL-2078)", () => {
   it("makes the fixed-layout sources table scroll as one box, so a pinned header has room to move within its cell", () => {
     const sources = read("../../sources/ui/SourceListTable.css");
     expect(findRuleBody(sources, ".source-list-table")).toMatch(/table-layout:\s*fixed\s*;/);
-    // Phone-sized scrollers only: wider ones lay the table out exactly as before (HEL-2078 review).
+    // Phone-sized scrollers and a table with folders only: every other table is laid out exactly as before (HEL-2078
+    // review; a table with no folders must keep its row heights, which HEL-1605's page-scroll geometry depends on).
     expect(sources).toMatch(
-      /@media\s*\(max-width:\s*640px\)\s*\{\s*\.source-list-table\s*\{\s*min-width:\s*840px\s*;\s*\}\s*\}/,
+      /@media\s*\(max-width:\s*640px\)\s*\{\s*\.source-list-table--foldered\s*\{\s*min-width:\s*840px\s*;\s*\}\s*\}/,
     );
     expect(findRuleBody(sources, ".source-list-table")).not.toMatch(/min-width/);
   });

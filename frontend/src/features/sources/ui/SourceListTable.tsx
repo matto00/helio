@@ -137,7 +137,11 @@ export function SourceListTable({
 
   return (
     <SortableTable
-      tableClassName="source-list-table"
+      tableClassName={
+        (folderState?.folders.length ?? 0) > 0
+          ? "source-list-table source-list-table--foldered"
+          : "source-list-table"
+      }
       columns={HEADER_COLUMNS}
       sortState={sortState}
       onSort={toggleSort}
