@@ -1,0 +1,25 @@
+HEL-2089 mutation runs (each applied to the finished implementation, run, then restored; sbt output filtered to FAILED/Tests lines).
+
+(a) RefinementService.runRepair second-failure branch answers UnprocessableEntity(refusal2.modelText) instead of userText.
+    RefinementHostGateSpec + RefinementWiredHostGateSpec: Tests succeeded 7, failed 5.
+    Failed: Wired sql host 422 body, Wired sql tls 422 body, Host rest "make no request...", Host sql host, Host sql tls.
+    RED.
+
+(b) RefinementService.runAttempt sends refusal.userText (not modelText) into the repair prompt.
+    Host + Wired specs: succeeded 10, failed 2.
+    Failed: "send the model a repair message that names the refused host and path, and never the user text" (the new guard),
+    and the SQL host test's assertRepairMessageIsModelText. The old :165 assertion stayed green, as design D5 predicted.
+    RED.
+
+(c) RefinementPatchSetGate SQL host branch uses RestHostUserText instead of SqlHostUserText (swap).
+    Host + Wired + Gate specs: succeeded 25, failed 3.
+    Failed: Wired sql host 422 body, Gate "give every refusal a second-person user text equal to its fixture entry", Host sql host.
+    RED.
+
+(d) RefinementDialog.errorCopyFor default branch returns the fixed string "Something went wrong." instead of rawMessage
+    (errorCopyFor has no InvalidProposal branch; the default branch is what renders it).
+    jest --testPathPatterns=RefinementDialog.test: 7 failed, 9 passed, 16 total (the three HEL-2089 guard cases among the failures,
+    plus pre-existing tests that read the raw server message).
+    RED.
+
+All four mutations restored; final green run recorded in the delivery report.

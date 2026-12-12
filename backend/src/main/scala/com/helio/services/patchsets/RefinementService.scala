@@ -129,9 +129,9 @@ final class RefinementService(
     }
 
 
-  private def parseAndValidate(text: String, user: AuthenticatedUser, userTexts: Seq[String]): Future[Either[String, PatchSet]] =
+  private def parseAndValidate(text: String, user: AuthenticatedUser, userTexts: Seq[String]): Future[Either[GateRefusal, PatchSet]] =
     RefinementParsing.parsePatchSet(text) match {
-      case Left(err) => Future.successful(Left(err))
+      case Left(err) => Future.successful(Left(GateRefusal(err, err)))
       case Right(parsed) =>
         // HEL-1458: the preview that validates the patch set also issues its fingerprints; the stamped set is what is
         // returned and stored, so a later apply (including MCP's) refuses targets that changed since.
@@ -143,7 +143,7 @@ final class RefinementService(
             patchSetPreviewService.preview(patchSet, user).map {
               // HEL-1522: the stored copy carries a server-minted proposalId, so re-opening it yields the same id.
               case Right(preview) => Right(PatchSetFingerprintStamping.stamp(patchSet, preview).copy(proposalId = Some(UUID.randomUUID().toString)))
-              case Left(err)      => Left(err.message)
+              case Left(err)      => Left(GateRefusal(err.message, err.message))
             }
         }
     }
@@ -165,7 +165,7 @@ final class RefinementService(
       case Right(resp) =>
         parseAndValidate(resp.text, user, userTexts).flatMap {
           case Right(patchSet) => Future.successful(Right(AttemptOutcome(patchSet, resp.text, resp.usage)))
-          case Left(errText)   => runRepair(messages, resp.text, errText, resp.usage, user, userTexts)
+          case Left(refusal)   => runRepair(messages, resp.text, refusal.modelText, resp.usage, user, userTexts)
         }
     }
 
@@ -186,7 +186,7 @@ final class RefinementService(
         val tokens = TokenUsage(tokensSoFar.inputTokens + resp.usage.inputTokens, tokensSoFar.outputTokens + resp.usage.outputTokens)
         parseAndValidate(resp.text, user, userTexts).map {
           case Right(patchSet) => Right(AttemptOutcome(patchSet, resp.text, tokens))
-          case Left(errText2)  => Left(AuthoringError.kinded(AuthoringErrorKind.InvalidProposal, ServiceError.UnprocessableEntity(errText2), tokens))
+          case Left(refusal2)  => Left(AuthoringError.kinded(AuthoringErrorKind.InvalidProposal, ServiceError.UnprocessableEntity(refusal2.userText), tokens))
         }
     }
   }

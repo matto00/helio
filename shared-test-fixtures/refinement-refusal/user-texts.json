@@ -1,0 +1,5 @@
+{
+  "restHost": "This change adds a source at a web address that isn't one of your saved sources or connectors, and you haven't typed it in this conversation, so it wasn't contacted. To use it, include its full URL in your message, or ask to use one of your saved sources instead.",
+  "sqlHost": "This change adds a database source at an address that isn't one of your saved sources or connectors, and you haven't typed it in this conversation, so it wasn't contacted. To use it, include its connection URL in your message, or ask to use one of your saved sources instead.",
+  "sqlTls": "This change adds a database source with TLS verification turned off, which you haven't asked for, so nothing was contacted. To turn verification off, say so in your message, for example with the word insecure."
+}

@@ -1,4 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 import {
   PATCH_SET,
@@ -175,6 +177,39 @@ describe("RefinementDialog states", () => {
       expect(banner).toHaveTextContent(message);
       expect(within(banner).queryByRole("button", { name: /retry/i })).not.toBeInTheDocument();
       expect(screen.queryByTestId("review-route")).not.toBeInTheDocument();
+    },
+  );
+
+  // HEL-2089 GUARD (not a red): the drawer shows the server's second-person refusal verbatim, with the hint. It pins the client
+  // half of the seam only; the server half is the backend specs' equality with this same fixture file.
+  describe.each(["restHost", "sqlHost", "sqlTls"])(
+    "InvalidProposal refusal text %s (HEL-2089)",
+    (key) => {
+      const text = (
+        JSON.parse(
+          readFileSync(
+            resolve(
+              __dirname,
+              "../../../../../shared-test-fixtures/refinement-refusal/user-texts.json",
+            ),
+            "utf8",
+          ),
+        ) as Record<string, string>
+      )[key];
+
+      it("renders verbatim with the Try refining hint", async () => {
+        mockedHttpClient.post.mockRejectedValueOnce(
+          apiError(422, { message: text, kind: "InvalidProposal" }),
+        );
+        renderDialog();
+        type("Add a pipeline from my data");
+        fireEvent.click(screen.getByRole("button", { name: "Propose changes" }));
+        const banner = await screen.findByRole("alert");
+        expect(banner).toHaveTextContent(text);
+        expect(
+          screen.getByText("Try refining your message with more specific detail."),
+        ).toBeVisible();
+      });
     },
   );
 

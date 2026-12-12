@@ -1,0 +1,20 @@
+HEL-2089 step 1 red run, on UNCHANGED main code (only the fixture, RefusalUserTexts helper and the two spec files differ).
+Command: DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2089?user=$USER nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.patchsets.RefinementHostGateSpec com.helio.services.patchsets.RefinementWiredHostGateSpec"
+(Output was read through `tail -150`, so the two Wired failure messages were cut off; the totals below cover both files.)
+
+Assertion-level failures seen (RefinementHostGateSpec):
+- "make no request to a host the user never typed ..." FAILED, RefinementHostGateSpec.scala:108
+  message was "edits[0].roots[0]: refine-fixture.test:35135 is not a host of the user's saved sources or connectors, and the user has not typed it ..."
+  not equal to the fixture restHost text.
+- "open no connection to a host the user never typed (control: typed host)" FAILED, :207
+  message was "edits[0].roots[0]: refine-fixture.test:43015 is not a host of ..." not equal to the fixture sqlHost text.
+- "open no connection with tlsMode insecure unless the user asked ..." FAILED, :222
+  message was "edits[0].roots[0]: tlsMode other than "verify" is refused because the user has not asked ..." not equal to the fixture sqlTls text.
+
+Totals: Tests run: 12, succeeded 7, failed 5, over 2 suites (RefinementHostGateSpec: 3 failed above; RefinementWiredHostGateSpec: 2 failed, the SQL host and SQL TLS 422 body cases).
+Failed classes: RefinementHostGateSpec, RefinementWiredHostGateSpec.
+
+Passing on main by construction (GUARDS, not reds): the two new repair-message tests ("send the model a repair message ...", and the
+SQL host repair assertion inside the SQL host test would also pass if reached). They pin the model text and go red only under mutation (b).
+The drawer jest test (task 1.4) is likewise a GUARD (errorCopyFor already renders an InvalidProposal message verbatim); it is not a red.
+RefinementPatchSetGateSpec .modelText/.userText assertions cannot compile on main (check returns Option[String]); they land with step 2.1 and are not claimed as a behavioural red.
