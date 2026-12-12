@@ -36,7 +36,7 @@ quiet sentence when nothing was. No language model SHALL be called.
 ### Requirement: Dashboard shelf
 
 The shelf SHALL show up to four cards: dashboards showing the changed dot first, then by last update, newest first.
-Each card SHALL link to the dashboard and show an icon preview of the saved layout (soft blocks, one per story, with the panel-type icon on large blocks, and on an Output panel's large block the glyph of that Output's kind (one distinct glyph per kind, from the panel list's `outputKind`; the chart glyph when the kind is not known); the plain layout thumbnail of panel boxes while the dashboard's panel list has not loaded), the name, a relative update time and, when changed, a dot with ", changed since your last visit" in its accessible name.
+Each card SHALL link to the dashboard and show an icon preview of the saved layout (soft blocks, one per story, with the panel-type icon on large blocks, and on an Output panel's large block the glyph of that Output's kind (one distinct glyph per kind, from the panel list's `outputKind`; a neutral glyph, distinct from every Output kind glyph and every panel-type glyph, when the kind is not known: a removed or unbound Output panel, which carries no `outputKind`, or a kind value this build does not know); the plain layout thumbnail of panel boxes while the dashboard's panel list has not loaded), the name, a relative update time and, when changed, a dot with ", changed since your last visit" in its accessible name.
 The dot SHALL use the same colour token and rule as HEL-1575's changed tab marker (owner ruling `data-or-edit`: new data
 or someone else's edit since your last view, never your own saves) and SHALL clear once the user opens that dashboard.
 "Last view" SHALL be a per-dashboard view stamp recorded in server time only for the dashboard the dashboard view
@@ -87,6 +87,13 @@ An "All N →" link SHALL open `/dashboards`.
 - **WHEN** a shelf dashboard's panel list has loaded with a large `table` Output panel and a large `metric` Output panel
 - **THEN** the two blocks carry different glyphs, the table glyph and the metric glyph, legible in light and dark
   themes, and Home makes no request beyond those it made before this change
+
+#### Scenario: Output blocks with no known kind show the neutral glyph
+- **WHEN** a shelf dashboard's panel list has loaded with a large removed Output panel (no `outputKind`), a large Output
+  panel whose `outputKind` is a value this build does not know, and a large live `chart` Output panel
+- **THEN** the removed and unknown-kind blocks carry the neutral glyph, which is not the chart glyph nor any other
+  Output kind glyph, the live block carries the chart glyph, and the neutral glyph is legible in light and dark themes
+  at 390 px and 1280 px
 
 ### Requirement: Pipeline run timeline
 
