@@ -76,6 +76,8 @@
   position: relative;
   overflow-x: auto;
   min-width: 0;
+  /* HEL-2078: `100cqi` in `.folder-table__pin` is this wrapper's visible width, so a folder header stays on screen. */
+  container-type: inline-size;
 }
 
 .connectors-page__scroll--left {

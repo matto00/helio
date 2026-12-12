@@ -123,6 +123,28 @@
   font-weight: var(--weight-regular);
 }
 
+/* HEL-2078: touch floor (DESIGN.md §3). The disclosure is a full-width labelled row, so like the sheet's rows it takes
+   a real 44px rather than an expander that could overlap the rows beneath it; the actions menu beside it already has
+   its 44px expander (ActionsMenu.css). The rename input and the delete confirm's two buttons, shown in the header
+   while a folder is renamed or deleted, reach 44px too. Touch gate, not a width gate: see `shared/ui/tapTarget.css`. */
+@media (max-width: 768px), (pointer: coarse) {
+  .dashboard-list__folder-toggle,
+  .dashboard-list__folder-static-title {
+    min-height: 44px;
+  }
+
+  .dashboard-list__folder-header .dashboard-list__rename-input {
+    min-height: 44px;
+  }
+
+  .dashboard-list__folder-confirm .dashboard-list__delete-confirm-btn,
+  .dashboard-list__folder-confirm .dashboard-list__delete-cancel-btn {
+    height: 44px;
+    padding: 0 var(--space-3);
+    font-size: var(--text-xs);
+  }
+}
+
 .dashboard-list__folder-name {
   flex: 1;
   min-width: 0;

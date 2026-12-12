@@ -1,0 +1,102 @@
+import fs from "fs";
+import path from "path";
+
+import { findRuleBody } from "../../../shared/ui/tapTargetTestUtils";
+
+// HEL-2078: the folder header of an overview table is pinned to the scroll container's visible width, so its disclosure,
+// name, count and actions menu never need a sideways scroll at 390 px. jsdom has no layout, so these guard the
+// stylesheet source; the measured positions at both scroll ends are in e2e/hel2078-folder-header-pinned.spec.ts.
+const read = (...parts: string[]) =>
+  fs.readFileSync(path.join(__dirname, ...parts), "utf-8").replace(/\/\*[\s\S]*?\*\//g, "");
+
+const css = read("FolderedTableBodies.css");
+
+describe("FolderedTableBodies.css pinning (HEL-2078)", () => {
+  it("pins the header content to the scroller's left edge at its visible width", () => {
+    const body = findRuleBody(css, ".folder-table__pin");
+    expect(body).toMatch(/position:\s*sticky\s*;/);
+    expect(body).toMatch(/left:\s*0\s*;/);
+    expect(body).toMatch(/width:\s*100cqi\s*;/);
+    expect(body).toMatch(/box-sizing:\s*border-box\s*;/);
+  });
+
+  it("moves the header cell's padding onto the pinned wrapper so it does not drift", () => {
+    // Two classes deep, so it also beats a table's own `td` rule (the sources table sets one).
+    expect(findRuleBody(css, ".folder-table__header-row > .folder-table__header-cell")).toMatch(
+      /padding:\s*0\s*;/,
+    );
+    expect(findRuleBody(css, ".folder-table__pin")).toMatch(
+      /padding:\s*var\(--folder-pin-pad-y,\s*var\(--space-1\)\)\s+var\(--folder-pin-pad-x,\s*var\(--space-3\)\)\s*;/,
+    );
+  });
+
+  it("makes the fixed-layout sources table scroll as one box, so a pinned header has room to move within its cell", () => {
+    const sources = read("../../sources/ui/SourceListTable.css");
+    expect(findRuleBody(sources, ".source-list-table")).toMatch(/table-layout:\s*fixed\s*;/);
+    // Phone-sized scrollers only: wider ones lay the table out exactly as before (HEL-2078 review).
+    expect(sources).toMatch(
+      /@media\s*\(max-width:\s*640px\)\s*\{\s*\.source-list-table\s*\{\s*min-width:\s*840px\s*;\s*\}\s*\}/,
+    );
+    expect(findRuleBody(sources, ".source-list-table")).not.toMatch(/min-width/);
+  });
+
+  it.each([
+    ["../../sources/ui/SourceListTable.css", ".source-list-table__scroll"],
+    ["../../pipelines/ui/PipelineListTable.css", ".pipeline-list-table__scroll"],
+  ])(
+    "gives %s's scroller its own containing block so a wide table cannot make the page scroll",
+    (file, selector) => {
+      expect(findRuleBody(read(file), selector)).toMatch(/position:\s*relative\s*;/);
+    },
+  );
+
+  it("keeps the sources table's own cell inset on the pinned header, so 1280 px renders as before", () => {
+    const sources = read("../../sources/ui/SourceListTable.css");
+    expect(sources).toMatch(/--folder-pin-pad-y:\s*var\(--density-row-pad-y\)\s*;/);
+    expect(sources).toMatch(/--folder-pin-pad-x:\s*var\(--space-2\)\s*;/);
+  });
+
+  it("insets the pinned picker and message rows with the default or the table's own extra padding variables", () => {
+    expect(findRuleBody(css, ".folder-table__pin--extra")).toMatch(
+      /padding:\s*var\(--folder-pin-extra-pad-top,\s*0\)\s+var\(--folder-pin-pad-x,\s*var\(--space-3\)\)\s+var\(--folder-pin-extra-pad-bottom,\s*var\(--space-2\)\)\s*;/,
+    );
+  });
+
+  it("gives the sources scroller the row padding its cells gave the picker and message rows before they were pinned", () => {
+    // Durable guard for the sources 1280 px render: dropping these makes the picker's inset differ from the density
+    // token (also measured by e2e/hel2078-move-picker-pinned.spec.ts in both densities).
+    const sources = read("../../sources/ui/SourceListTable.css");
+    expect(sources).toMatch(/--folder-pin-extra-pad-top:\s*var\(--density-row-pad-y\)\s*;/);
+    expect(sources).toMatch(/--folder-pin-extra-pad-bottom:\s*var\(--density-row-pad-y\)\s*;/);
+  });
+
+  it("lifts the pinned table picker's options and Cancel to a 44 x 44 box under the shared touch gate, and nowhere else", () => {
+    expect(css).toMatch(/@media\s*\(max-width:\s*768px\),\s*\(pointer:\s*coarse\)\s*\{/);
+    const gate = css.slice(css.indexOf("@media (max-width: 768px), (pointer: coarse)"));
+    expect(gate).toContain(".folder-table__pin .dashboard-list__move .dashboard-list__move-option");
+    expect(gate).toContain(
+      ".folder-table__pin .dashboard-list__move .dashboard-list__delete-cancel-btn",
+    );
+    expect(gate).toMatch(/min-width:\s*44px\s*;/);
+    expect(gate).toMatch(/min-height:\s*44px\s*;/);
+  });
+
+  it("does not reach the side-list or dashboards-list pickers (HEL-2097)", () => {
+    expect(css).not.toMatch(/(^|\n)\.dashboard-list__move/);
+  });
+
+  it.each([
+    ["../../sources/ui/SourceListTable.css", ".source-list-table__scroll"],
+    ["../../pipelines/ui/PipelineListTable.css", ".pipeline-list-table__scroll"],
+    ["../../connectors/ui/ConnectorsPage.css", ".connectors-page__scroll"],
+  ])(
+    "%s makes the scroll wrapper an inline-size container so 100cqi is its visible width",
+    (file, selector) => {
+      const escaped = selector.replace(/\./g, "\\.");
+      const rules = [...read(file).matchAll(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, "g"))].map(
+        (m) => m[1],
+      );
+      expect(rules.some((body) => /container-type:\s*inline-size\s*;/.test(body))).toBe(true);
+    },
+  );
+});

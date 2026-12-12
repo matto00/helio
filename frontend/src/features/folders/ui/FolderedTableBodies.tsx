@@ -62,24 +62,28 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
         })}
         {movingId === item.id && (
           <tr className="folder-table__extra-row">
-            <td className="folder-table__extra-cell" colSpan={colSpan}>
-              <MovePicker
-                folders={folders}
-                currentFolderId={folderOf(item.id)}
-                label={`Move ${item.name} to folder`}
-                onPick={(folderId) => {
-                  setMovingId(null);
-                  void move(item.id, folderId);
-                }}
-                onCancel={() => setMovingId(null)}
-              />
+            <td className="folder-table__header-cell" colSpan={colSpan}>
+              <div className="folder-table__pin folder-table__pin--extra">
+                <MovePicker
+                  folders={folders}
+                  currentFolderId={folderOf(item.id)}
+                  label={`Move ${item.name} to folder`}
+                  onPick={(folderId) => {
+                    setMovingId(null);
+                    void move(item.id, folderId);
+                  }}
+                  onCancel={() => setMovingId(null)}
+                />
+              </div>
             </td>
           </tr>
         )}
         {actionError?.itemId === item.id && (
           <tr className="folder-table__extra-row">
-            <td className="folder-table__extra-cell" colSpan={colSpan}>
-              <InlineError error={actionError.message} />
+            <td className="folder-table__header-cell" colSpan={colSpan}>
+              <div className="folder-table__pin folder-table__pin--extra">
+                <InlineError error={actionError.message} />
+              </div>
             </td>
           </tr>
         )}
@@ -103,21 +107,25 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
           >
             <tr className="folder-table__header-row">
               <td className="folder-table__header-cell" colSpan={colSpan}>
-                <FolderHeader
-                  name={folder.name}
-                  count={inFolder.length}
-                  expanded={!folder.collapsed}
-                  itemNoun={itemNoun}
-                  onToggle={(collapsed) => setCollapsed(folder.id, collapsed)}
-                  onRename={(name) => folderState!.renameFolder(folder.id, name)}
-                  onDelete={() => folderState!.deleteFolder(folder.id)}
-                />
+                <div className="folder-table__pin">
+                  <FolderHeader
+                    name={folder.name}
+                    count={inFolder.length}
+                    expanded={!folder.collapsed}
+                    itemNoun={itemNoun}
+                    onToggle={(collapsed) => setCollapsed(folder.id, collapsed)}
+                    onRename={(name) => folderState!.renameFolder(folder.id, name)}
+                    onDelete={() => folderState!.deleteFolder(folder.id)}
+                  />
+                </div>
               </td>
             </tr>
             {actionError?.itemId === folder.id && (
               <tr className="folder-table__extra-row">
-                <td className="folder-table__extra-cell" colSpan={colSpan}>
-                  <InlineError error={actionError.message} />
+                <td className="folder-table__header-cell" colSpan={colSpan}>
+                  <div className="folder-table__pin folder-table__pin--extra">
+                    <InlineError error={actionError.message} />
+                  </div>
                 </td>
               </tr>
             )}
@@ -133,10 +141,12 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
         >
           <tr className="folder-table__header-row">
             <td className="folder-table__header-cell" colSpan={colSpan}>
-              <h3 className="dashboard-list__folder-static-title">
-                <span className="dashboard-list__folder-name">Unfiled</span>
-                <span className="dashboard-list__folder-count">{unfiled.length}</span>
-              </h3>
+              <div className="folder-table__pin">
+                <h3 className="dashboard-list__folder-static-title">
+                  <span className="dashboard-list__folder-name">Unfiled</span>
+                  <span className="dashboard-list__folder-count">{unfiled.length}</span>
+                </h3>
+              </div>
             </td>
           </tr>
           {unfiled.map(renderItem)}
