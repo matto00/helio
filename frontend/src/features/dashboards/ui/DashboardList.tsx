@@ -201,7 +201,7 @@ export function DashboardList() {
   }
 
   return (
-    <section className="dashboard-list" aria-label="dashboards" ref={listRef}>
+    <section className="dashboard-list" aria-label="dashboards" ref={listRef} data-move-scope="">
       <DashboardListHeader
         isFolderCreateMode={isFolderCreateMode}
         setIsFolderCreateMode={setIsFolderCreateMode}

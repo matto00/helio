@@ -1,0 +1,26 @@
+HEL-2079 mutations (design D6), one at a time against the finished implementation; each reverted afterwards.
+
+(a) drop the post-pick resolution (MovePicker.pick no longer calls focusAfterPick)
+    jest MovePicker.test.tsx: 5 failed -- pick to visible folder, pick into collapsed folder, both failed-move tests,
+    scope isolation.
+(b) drop the scope: findOpener searches document instead of the scope
+    jest src/shared/folders: 2 failed -- moveFocus "findOpener matches the item id inside the scope only", MovePicker
+    "looks up the opener inside its own scope when two scopes show the same item".
+(c) drop the Escape handler
+    jest MovePicker.test.tsx: 1 failed -- "Escape cancels, focuses the opener, and does not bubble".
+(d) drop the collapsed-folder fallback (resolveAfterMove returns only the opener)
+    jest MovePicker.test.tsx: 2 failed -- "after a pick into a collapsed folder, focuses that folder's header toggle",
+    "a failed move into a collapsed folder ends on the opener in the original place".
+(e) drop the settle re-resolution (focusAfterPick gets no promise)
+    jest MovePicker.test.tsx: 2 failed -- both failed-move tests (expanded and collapsed destination).
+(f) drop DashboardFolderGroup's moveFolderId forwarding
+    e2e hel2079-move-focus-lists.spec.ts -g collapsed: dashboards list FAILED (toBeFocused), sources list passed.
+
+Cycle 2 additions
+(a, e2e) MovePicker.pick does not call focusAfterPick, run against
+    e2e/hel2079-move-focus-tables.spec.ts -g "a pick leaves focus", 1280 and 390 px, all three tables:
+    6 of 6 FAILED at the post-pick toBeFocused (the open-focus assertion before it is unaffected by this mutation),
+    so the closest("table") scope path has real red evidence after a pick.
+(g) drop the frames-exhausted list-root branch of focusAfterPick
+    jest src/shared/folders: 1 failed -- "after a pick, falls back to the list root (never body) when no opener or
+    header can be found".

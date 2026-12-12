@@ -251,6 +251,7 @@ export function PipelineListTable({
                       <button
                         type="button"
                         className="pipeline-list-table__share-btn"
+                        data-move-opener={pipeline.id}
                         onClick={folderRow.startMove}
                         aria-label={`Move ${pipeline.name}`}
                       >

@@ -158,6 +158,7 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
           {hasFolders && (
             <ActionsMenu
               label={`${row.name} actions`}
+              triggerAttributes={{ "data-move-opener": row.id }}
               items={[
                 {
                   label: "Move to…",
@@ -174,10 +175,11 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
           <MovePicker
             folders={folders}
             currentFolderId={folderOf(row.id)}
+            itemId={row.id}
             label={`Move ${row.name} to folder`}
             onPick={(folderId) => {
               setMovingId(null);
-              void move(row.id, folderId);
+              return move(row.id, folderId);
             }}
             onCancel={() => setMovingId(null)}
           />
@@ -191,7 +193,7 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
     (collectionStatus === "idle" || collectionStatus === "loading") && rows.length === 0;
 
   return (
-    <section className="dashboard-list" aria-label={copy.noun}>
+    <section className="dashboard-list" aria-label={copy.noun} data-move-scope="">
       <header className="dashboard-list__header">
         <span />
         <div className="dashboard-list__header-actions">
@@ -281,6 +283,7 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
                   <FolderGroup
                     key={folder.id}
                     name={folder.name}
+                    moveFolderId={folder.id}
                     count={total}
                     expanded={isExpanded(folder)}
                     itemNoun={copy.noun}
