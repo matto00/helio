@@ -3,16 +3,52 @@
   background: var(--app-surface-soft);
 }
 
-.folder-table__header-cell {
-  padding: var(--space-1) var(--space-3);
+/* HEL-2078: the cell spans every column, so on a narrow screen it is as wide as the table and scrolls sideways with
+   it, which put a folder's actions menu off screen. The cell's padding moves onto `.folder-table__pin`, which sticks to
+   the scroller's left edge and is exactly the scroller's visible width (`100cqi` of the table's scroll wrapper, an
+   inline-size container), so the disclosure, name, count and actions menu are in view at any scroll position and do not
+   shift when the table is scrolled. Padding on the pin rather than the cell keeps the inset from drifting. The cell
+   reset is two classes deep so it beats a table's own `td` rule (the sources table sets one); a table whose cells are
+   padded differently from the default sets `--folder-pin-pad-x` and `--folder-pin-pad-y` on its scroll wrapper, so the
+   header keeps the look it had. */
+.folder-table__header-row > .folder-table__header-cell,
+.folder-table__extra-row > .folder-table__header-cell {
+  padding: 0;
+}
+
+.folder-table__pin {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  width: 100cqi;
+  padding: var(--folder-pin-pad-y, var(--space-1)) var(--folder-pin-pad-x, var(--space-3));
+}
+
+/* The rows under a header or an item that are as wide as the table and so would scroll sideways with it are pinned the
+   same way, in the extra row's inset: a folder-level message (a failed collapse), an item's "Move to" picker and an
+   item's failed-move message. A table whose cells are padded differently sets `--folder-pin-extra-pad-top` and
+   `--folder-pin-extra-pad-bottom` (the sources table: its own row padding, which its `td` rule gave these rows before
+   they were pinned; pipelines and connectors keep the defaults). */
+.folder-table__pin--extra {
+  padding: var(--folder-pin-extra-pad-top, 0) var(--folder-pin-pad-x, var(--space-3))
+    var(--folder-pin-extra-pad-bottom, var(--space-2));
+}
+
+/* HEL-2078: the pinned table picker meets the DESIGN.md section 3 touch floor under a coarse pointer or the phone
+   shell: each option and Cancel is a 44 x 44 painted box (a short name such as "Q1" clears it too). Painted boxes, not an
+   `::after` expander, because a wrapping row of chips would need the expander tiling gap; the folder-confirm buttons in
+   `DashboardList.folders.css` set the same precedent. Scoped to the table picker: the side-list and dashboards-list
+   pickers are not touched (HEL-2097). */
+@media (max-width: 768px), (pointer: coarse) {
+  .folder-table__pin .dashboard-list__move .dashboard-list__move-option,
+  .folder-table__pin .dashboard-list__move .dashboard-list__delete-cancel-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* The whole folder body is the drop target, as the side list's group is: the header and the rows take the wash. */
 .folder-table__body--drop,
 .folder-table__body--drop .folder-table__header-row {
   background: var(--app-accent-dim);
-}
-
-.folder-table__extra-cell {
-  padding: 0 var(--space-3) var(--space-2);
 }

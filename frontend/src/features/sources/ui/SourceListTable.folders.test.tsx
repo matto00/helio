@@ -92,6 +92,19 @@ describe("SourceListTable folders (HEL-2035)", () => {
     ).toBeInTheDocument();
   });
 
+  it("marks the table foldered only while the user has folders (the phone min-width must not touch other tables)", async () => {
+    renderHarness([]);
+    await screen.findByRole("rowgroup", { name: "Folder Finance" });
+    expect(screen.getByRole("table")).toHaveClass("source-list-table--foldered");
+  });
+
+  it("leaves the table unmarked with no folders, so its row geometry is unchanged", async () => {
+    renderHarness([], []);
+    await screen.findByRole("link", { name: "Alpha" });
+    expect(screen.getByRole("table")).toHaveClass("source-list-table");
+    expect(screen.getByRole("table")).not.toHaveClass("source-list-table--foldered");
+  });
+
   it("keeps Delete on every row and adds Move to beside it", async () => {
     const { onRequestDelete } = renderHarness([]);
     await screen.findByRole("rowgroup", { name: "Folder Finance" });

@@ -6,6 +6,8 @@ import { BottomNav } from "../shared/chrome/BottomNav";
 import { MobileNavSheet } from "../shared/chrome/MobileNavSheet";
 import { PICKER_EMPTY_STATE } from "../shared/chrome/pickerEmptyState";
 import { pickerIdForPathname } from "../shared/chrome/sections";
+import { usePickerCollectionLoad } from "../shared/chrome/usePickerCollectionLoad";
+import { usePickerFolders } from "../shared/chrome/usePickerFolders";
 import { usePickerSelection } from "../shared/chrome/usePickerSelection";
 import { useShareDialog } from "../features/dashboards/state/shareDialogContext";
 
@@ -25,6 +27,12 @@ export function MobileShell({ isMobileNavSheetOpen, onClose }: MobileShellProps)
   // (design.md D8 — three call sites, all inert) — used only to key into the
   // shared empty-state copy table (HEL-773 design.md D11).
   const pickerId = pickerIdForPathname(location.pathname);
+  // HEL-2078: the caller's own folders of this section's kind, requested at phone width only (MobileShell is mounted
+  // at every width), so the sheet groups its items like the desktop side list.
+  const folders = usePickerFolders(pickerId, pickerSelection.items);
+  // HEL-2078 (covers HEL-2095): on a cold deep link to /pipelines/:id nothing else loads the pipelines list at phone
+  // width, so the sheet would offer "Build your first pipeline" to a user who has pipelines.
+  usePickerCollectionLoad(pickerId);
   const shareDialog = useShareDialog();
   // HEL-1773: only the owner may share a dashboard, so the sheet's "Share" is offered on owned rows only.
   const dashboards = useAppSelector((state) => state.dashboards.items);
@@ -50,6 +58,7 @@ export function MobileShell({ isMobileNavSheetOpen, onClose }: MobileShellProps)
         // `null` (dashboards' `item.id`/`item.name` come directly from the dashboard itself, per
         // `usePickerSelection.ts`).
         footerAction={pickerSelection.footerAction}
+        folders={folders}
         secondaryAction={
           pickerId === "dashboards"
             ? (item) => {

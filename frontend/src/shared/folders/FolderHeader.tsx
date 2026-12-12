@@ -131,7 +131,7 @@ export function FolderHeader({
         )}
       </div>
       {confirmingDelete && (
-        <div className="dashboard-list__delete-confirm-row">
+        <div className="dashboard-list__delete-confirm-row dashboard-list__folder-confirm">
           <p className="dashboard-list__folder-warning" role="alert">
             Its {itemNoun} are kept and move to Unfiled.
           </p>

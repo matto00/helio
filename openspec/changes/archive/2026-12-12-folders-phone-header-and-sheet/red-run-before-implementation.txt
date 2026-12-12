@@ -1,0 +1,55 @@
+HEL-2078 red run, recorded BEFORE any implementation code (main at b0c27d808 plus the new spec/test files only).
+Lane DB helio_hel2078, dev server on 7510, backend on 10417, Playwright 2 workers, jest 3 workers.
+
+== Playwright (e2e/hel2078-folder-header-pinned, hel2078-phone-sheet-folders, hel2078-desktop-unchanged) ==
+Result: 25 failed, 6 passed (the 6 are guards that must stay green: the two 1280 px desktop runs, the sources rename input
+(its 326 px input fits at 390 px even unpinned), "requests only its own kind of folders", "no folders keeps a flat list").
+
+Measured premise (390 px, scroller 24..366, M| lines from the run):
+  sources     scroll-start trigger x=330 w=28 toggle x=32;   scroll-end trigger x=251 toggle x=-47 (header slides off-screen)
+  pipelines   scroll-start trigger x=730 (scroller ends 366; needs 364 px of sideways scroll), sw=746 cw=342
+  connectors  scroll-start trigger x=864 (scroller ends 366), sw=880 cw=342
+  1024 px coarse pointer side lists and 390 px toggle: bisected hit height 26.5 (< 43.75)
+
+FAIL sources overview at 390 px (light, dark) > the folder header stays reachable and pinned at both scroll ends
+     toggle x at scroll end: Expected >= 23.5, Received -47
+FAIL sources overview at 390 px (light, dark) > folder header controls meet the 44 px touch floor
+     bisected y-axis hit extent must clear the floor (>= 43.75), Received 26.5
+FAIL pipelines overview at 390 px (light, dark) > the folder header stays reachable and pinned at both scroll ends
+     trigger inside the scroller at scroll start: Expected <= 366.5, Received 758
+FAIL pipelines overview at 390 px (light, dark) > the rename input stays pinned at the far scroll end
+     Expected <= 366.5, Received 758
+FAIL pipelines overview at 390 px (light, dark) > folder header controls meet the 44 px touch floor
+     HitRegionNotReadyError (control off-screen / not hit-testable at 390 px)
+FAIL connectors overview at 390 px (light, dark) > the folder header stays reachable and pinned at both scroll ends
+     trigger inside the scroller at scroll start: Expected <= 366.5, Received 892
+FAIL connectors overview at 390 px (light, dark) > the rename input stays pinned at the far scroll end
+     Expected <= 366.5, Received 892
+FAIL connectors overview at 390 px (light, dark) > folder header controls meet the 44 px touch floor
+     HitRegionNotReadyError
+FAIL side lists at 1024 px with a coarse pointer (light, dark) > dashboards and pipelines side-list folder controls reach 44 px
+     bisected y-axis hit extent Expected >= 43.75, Received 26.5
+FAIL hel2078-phone-sheet-folders > dashboards sheet groups by folder (light, dark)
+     getByRole('dialog').getByRole('region', { name: 'Folder Boards' }): element(s) not found
+FAIL hel2078-phone-sheet-folders > sources sheet groups by folder (light, dark)
+     region 'Folder Raw data' not found
+FAIL hel2078-phone-sheet-folders > pipelines sheet groups by folder and reveals the active folder (light, dark)
+     region 'Folder Finance' disclosure not found
+FAIL hel2078-phone-sheet-folders > a grantee's sheet shows only their own folders, with the Shared subtitle
+     region 'Folder Shared work' not found
+
+Baseline of the unchanged parts (hel2078-desktop-unchanged, PASS both themes; the same run records the 1280 px boxes and
+the folder requests "GET /api/dashboard-folders" on /dashboards and "GET /api/pipeline-folders" on /pipelines).
+
+== Jest (new files only) ==
+Test Suites: 5 failed, 5 total; Tests: 5 failed, 3 passed, 8 total
+FAIL src/features/folders/ui/FolderedTableBodies.css.test.ts
+  pins the header content to the scroller's left edge at its visible width: Selector containing ".folder-table__pin" not found
+  moves the header cell's padding onto the pinned wrapper so it does not drift: padding is still on .folder-table__header-cell
+  ConnectorsPage.css makes the scroll wrapper an inline-size container: false
+  (SourceListTable.css and PipelineListTable.css already carry container-type: those two cases pass)
+FAIL src/features/dashboards/ui/DashboardList.folders.touch.css.test.ts
+  lifts the folder disclosure row to 44px under the shared touch gate; gives the static Unfiled title the same floor
+FAIL src/shared/chrome/MobileNavSheetFolders.css.test.ts: ENOENT MobileNavSheetFolders.css
+FAIL src/shared/chrome/usePickerFolders.test.tsx: Cannot find module './usePickerFolders'
+FAIL src/shared/chrome/MobileNavSheet.folders.test.tsx: MobileNavSheetFolderModel / the `folders` prop do not exist

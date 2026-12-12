@@ -1,0 +1,27 @@
+HEL-2078 fold-ins (tasks 4.2 and 4.3): red run BEFORE implementation
+Run on commit 5c73ae5eaa787d50c24c03bd699cc6bac379d6ac (post-merge of origin/main, pre-fix), lane DB helio_hel2078,
+Playwright 2 workers, JSON reporter (evidence: runs/HEL-2078/evidence/fold-ins-red.json).
+Specs: e2e/hel2078-move-picker-pinned.spec.ts, e2e/hel2078-deeplink-pipelines-list.spec.ts
+Stats: expected 3, unexpected 7, flaky 0.
+
+FAILED (red)
+- sources Move to picker at 390 px, light and dark: "Raw left edge inside the scroller and viewport", Expected >= 23.5, Received -458
+- pipelines Move to picker at 390 px, light and dark: same assertion, Received -360
+- connectors Move to picker at 390 px, light and dark: same assertion, Received -494
+  (the picker's first option sits 360-494 px to the left of the visible scroller at the scroll position the row's
+   actions were reached from, i.e. entirely off screen)
+- at 390 px > the pipelines sheet lists owned and shared pipelines after a cold deep link:
+  getByRole('dialog').getByRole('button', { name: /Revenue pipeline/ }) not found
+  probe: P|390|GET /api/pipelines requests=0
+  probe: P|390|sheet text=Data Pipelines / Build your first pipeline / Pipelines transform raw source data into typed rows
+         you can chart. / New pipeline
+
+PASSED (guards, not red)
+- at 1280 px > the side list lists owned and shared pipelines after a cold deep link
+  probe: P|1280|GET /api/pipelines requests=1
+  probe: P|1280|side list text=Data Pipelines / Filter pipelines / Shared pipe / SHARED / (Shared) / Ops pipeline /
+         Revenue pipeline / View all pipelines
+  The desktop half of HEL-2095 does NOT reproduce: the side list loads the list itself (one request) on a cold deep link.
+- sources Move to picker at 1280 px, comfortable: M|top=8.5 bottom=8.5 left=8 height=56, expected y=8 x=8
+- sources Move to picker at 1280 px, compact:     M|top=4.5 bottom=4.5 left=8 height=56, expected y=4 x=8
+  (the 0.5 px is the collapsed row border; the inset equals the density token in both densities)

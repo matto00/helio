@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { Plus, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 
 import "./MobileNavSheet.css";
 import { InlineError } from "./InlineError";
+import { MobileNavSheetFolderList } from "./MobileNavSheetFolderList";
+import { MobileNavSheetFooterRow, MobileNavSheetRow } from "./MobileNavSheetRow";
 import { useOverlay } from "./OverlayProvider";
 import {
   DRAG_DISMISS_THRESHOLD_PX,
@@ -13,7 +15,6 @@ import {
 import type { MobileNavSheetProps } from "./mobileNavSheetTypes";
 import { useMobileNavSheetCreateSession } from "./useMobileNavSheetCreateSession";
 import { EmptyState } from "../ui/EmptyState";
-import { ICON_SIZE } from "../ui/iconSize";
 
 export type { MobileNavSheetItem } from "./mobileNavSheetTypes";
 
@@ -40,6 +41,7 @@ export function MobileNavSheet({
   emptyCreateAction,
   secondaryAction,
   footerAction,
+  folders,
 }: MobileNavSheetProps) {
   const overlay = useOverlay();
   const [dragY, setDragY] = useState(0);
@@ -252,68 +254,29 @@ export function MobileNavSheet({
                 }
               />
             </div>
+          ) : folders !== undefined && folders.folders.length > 0 ? (
+            // HEL-2078: the caller has folders of this section's kind, so the items are grouped by them.
+            <MobileNavSheetFolderList
+              items={items}
+              model={folders}
+              onSelect={onSelect}
+              onClose={onClose}
+              secondaryAction={secondaryAction}
+              footerAction={footerAction}
+            />
           ) : (
             <ul className="mobile-nav-sheet__list">
-              {items.map((item) => {
-                const secondary = secondaryAction?.(item) ?? null;
-                return (
-                  <li key={item.id} className="mobile-nav-sheet__item-row">
-                    <button
-                      type="button"
-                      className={
-                        item.isActive
-                          ? "mobile-nav-sheet__item mobile-nav-sheet__item--active"
-                          : "mobile-nav-sheet__item"
-                      }
-                      aria-pressed={item.isActive}
-                      onClick={() => {
-                        onSelect(item);
-                        onClose();
-                      }}
-                    >
-                      <span className="mobile-nav-sheet__item-text">
-                        <span className="mobile-nav-sheet__item-name">{item.name}</span>
-                        {item.subtitle !== undefined && (
-                          <span className="mobile-nav-sheet__item-subtitle">{item.subtitle}</span>
-                        )}
-                      </span>
-                      {item.isActive && (
-                        <span className="mobile-nav-sheet__active-dot" aria-label="Current" />
-                      )}
-                    </button>
-                    {/* HEL-590 (evaluation-1.md CR4) — the phone entry point for dashboard
-                        actions the desktop sidebar's ActionsMenu already exposes (today, only
-                        Share). A distinct button, never inside the selection button above, so
-                        tapping it doesn't also select the dashboard/close the sheet. */}
-                    {secondary !== null && (
-                      <button
-                        type="button"
-                        className="mobile-nav-sheet__item-secondary tap-expand-44"
-                        aria-label={`${secondary.label} ${item.name}`}
-                        onClick={secondary.onClick}
-                      >
-                        {secondary.label}
-                      </button>
-                    )}
-                  </li>
-                );
-              })}
+              {items.map((item) => (
+                <MobileNavSheetRow
+                  key={item.id}
+                  item={item}
+                  secondaryAction={secondaryAction}
+                  onSelect={onSelect}
+                  onClose={onClose}
+                />
+              ))}
               {footerAction != null && (
-                <li className="mobile-nav-sheet__item-row mobile-nav-sheet__footer-row">
-                  <button
-                    type="button"
-                    className="mobile-nav-sheet__item"
-                    onClick={() => {
-                      footerAction.run();
-                      onClose();
-                    }}
-                  >
-                    <Plus size={ICON_SIZE.sm} aria-hidden="true" />
-                    <span className="mobile-nav-sheet__item-text">
-                      <span className="mobile-nav-sheet__item-name">{footerAction.label}</span>
-                    </span>
-                  </button>
-                </li>
+                <MobileNavSheetFooterRow footerAction={footerAction} onClose={onClose} />
               )}
             </ul>
           )}
