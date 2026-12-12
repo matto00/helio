@@ -12,8 +12,8 @@ import type { LucideIcon } from "lucide-react";
 import { OUTPUT_KINDS, type OutputKind } from "../../pipelines/types/output";
 
 /** The glyph an Output panel's large block carries in the Home icon preview, one per Output kind. Keyed by the union, so
- *  a new kind is a compile error here until it gets a glyph. None repeats a panel-type glyph except `ChartColumn`, which
- *  already stood for "an Output". */
+ *  a new kind is a compile error here until it gets a glyph. None repeats a panel-type glyph, and none is the neutral
+ *  `SquareDashed` an Output with no known kind draws (`TYPE_ICONS.output`). */
 export const OUTPUT_KIND_GLYPHS: Record<OutputKind, LucideIcon> = {
   table: Table,
   metric: Hash,

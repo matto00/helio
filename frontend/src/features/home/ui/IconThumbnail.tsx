@@ -1,12 +1,12 @@
 import {
   AlignLeft,
-  ChartColumn,
   ClipboardList,
   FileText,
   Image as ImageIcon,
   Minus,
   ScrollText,
   Sparkles,
+  SquareDashed,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,15 +19,15 @@ import { OUTPUT_KIND_GLYPHS } from "../utils/outputKindGlyphs";
 import { LayoutThumbnail, thumbnailItems } from "./LayoutThumbnail";
 
 // The panel types' own icons (OutputPicker's content-kind list). An Output panel with a known kind (the panel list's
-// `outputKind`) draws that kind's glyph instead (OUTPUT_KIND_GLYPHS); the chart glyph here stands for one with no kind
-// (removed, unbound, or a kind this build does not know).
+// `outputKind`) draws that kind's glyph instead (OUTPUT_KIND_GLYPHS); the neutral dashed square here stands for one with
+// no kind (removed, unbound, or a kind this build does not know), so it never looks like a live chart (HEL-2082).
 export const TYPE_ICONS: Record<string, LucideIcon> = {
   text: FileText,
   markdown: AlignLeft,
   image: ImageIcon,
   divider: Minus,
   form: ClipboardList,
-  output: ChartColumn,
+  output: SquareDashed,
 };
 
 /** HEL-2080: glyphs whose ink (stroke included) spans 1..23 of lucide's 24-unit grid on one axis (the rest span 2..22 or less),
@@ -69,7 +69,7 @@ export function IconThumbnail({
       aria-hidden="true"
     >
       {blocks.map((block) => {
-        // An Output block with a known kind draws that kind's glyph; one without keeps the type glyph (the chart).
+        // An Output block with a known kind draws that kind's glyph; one without keeps the type glyph (the neutral square).
         const kind = block.type === "output" ? block.outputKind : undefined;
         const glyph = kind ?? block.type;
         const Icon = block.showIcon
