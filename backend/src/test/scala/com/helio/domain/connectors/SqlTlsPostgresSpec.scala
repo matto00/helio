@@ -16,7 +16,8 @@ import scala.util.{Success, Try}
  *  sets a global `javax.net.ssl.*` property: trust reaches the driver only through the private[connectors] `testTrustStore` seam. */
 class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll with TempDirectorySupport {
 
-  private val resolvePublic: String => Try[Array[InetAddress]] = _ => Success(Array(InetAddress.getByName("93.184.216.34")))
+  // HEL-2088: the connect is pinned to the address the resolver returns, so "localhost" is mapped to the local fake's own address.
+  private val resolveLocal: String => Try[Array[InetAddress]] = _ => Success(Array(InetAddress.getByName("127.0.0.1")))
   private val admitAll: (String, InetAddress) => Boolean       = (_, _) => false
 
   private lazy val dir      = newTempDir("helio-tls-pg-")
@@ -27,7 +28,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     SqlSourceConfig("postgresql", "localhost", port, "postgres", "someuser", "somepassword", query, tlsMode = mode)
 
   private def connect(c: SqlSourceConfig, trust: Option[SqlTls.TestTrust] = None) =
-    SqlConnectorDriver.connect(c, resolvePublic, admitAll, testTrustStore = trust)
+    SqlConnectorDriver.connect(c, resolveLocal, admitAll, testTrustStore = trust)
 
   private def withServer[T](server: FakePgTlsServer)(body: FakePgTlsServer => T): T =
     try body(server)
@@ -41,7 +42,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     }
 
     "surface the exact curated message through execute" in withServer(new FakePgTlsServer(Some(selfSignedLocalhost.serverContext))) { fake =>
-      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Verify), 10, resolvePublic, admitAll)(ExecutionContext.global), 30.seconds)
+      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Verify), 10, resolveLocal, admitAll)(ExecutionContext.global), 30.seconds)
       res shouldBe Left(SqlTls.RefusedMessage)
     }
   }
@@ -84,7 +85,7 @@ class SqlTlsPostgresSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "keep today's generic message when the TLS handshake breaks" in withServer(new FakePgTlsServer(Some(selfSignedLocalhost.serverContext), breakTls = true)) { fake =>
       val ex = intercept[Exception](connect(cfg(fake.port, SqlTlsMode.Insecure)))
       ex should not be a[SqlTlsRefusedException]
-      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Insecure), 10, resolvePublic, admitAll)(ExecutionContext.global), 30.seconds)
+      val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Insecure), 10, resolveLocal, admitAll)(ExecutionContext.global), 30.seconds)
       res shouldBe Left("SQL execution failed")
     }
 

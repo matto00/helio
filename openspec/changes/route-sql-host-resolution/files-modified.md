@@ -1,0 +1,18 @@
+- `backend/src/main/scala/com/helio/services/sources/EgressCheck.scala` — `Allowed` carries every validated address in a second parameter list (`Allowed(_)` matches unchanged)
+- `backend/src/main/scala/com/helio/services/sources/ContentSourceEgressOps.scala` — the gate's single resolution surfaces the full validated list
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` — `connect` resolves once through the injected seam and pins the driver connect (`ConnectTarget`); doc updated
+- `backend/src/main/scala/com/helio/domain/connectors/SqlEgressSocketFactories.scala` — `ConnectTarget`, `EgressConnectGuard.withTarget`, pre-connected `PgEgressSocketFactory(Properties)`, pinned `MysqlEgressSocketFactory.connect` with the PropertySet-keyed cancel registry
+- `backend/src/test/scala/com/helio/domain/connectors/SqlHostSeamSpec.scala` — new: (a) reach via fake resolver, (c) rebinding, (e) literals, (g) MySQL failover
+- `backend/src/test/scala/com/helio/domain/connectors/SqlHostSeamBlockedClassesSpec.scala` — new: (b) every blocked class, both dialects, production predicate
+- `backend/src/test/scala/com/helio/domain/connectors/SqlHostSeamCancelSpec.scala` — new: (f) PG real query-timeout cancel; MySQL unit-level cancel-session proof
+- `backend/src/test/scala/com/helio/domain/connectors/SqlEgressSocketFactoriesSpec.scala` — (d) cases replace the two no-arg `PgEgressSocketFactory` constructions
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorRebindingSpec.scala` — D7: rebinding re-expressed with loopback addresses; hook-strict cases use a loopback resolver
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsPostgresSpec.scala` — D7: resolver maps the host to the local fake (127.0.0.1) instead of a public literal
+- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsMysqlSpec.scala` — D7: same
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorTlsSpec.scala` — D7: loopback resolver; raw `DriverManager` connects use `withTarget`
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorEgressGuardSpec.scala` — end-to-end case maps `localhost` through the fake resolver
+- `backend/src/test/scala/com/helio/domain/connectors/SqlPoolSpecSupport.scala` — fake address is loopback, not a public literal (a mysql read really dials it)
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectionPoolSpec.scala` — mysql "never pooled" case is refused by the gate instead of dialing
+- `backend/src/test/scala/com/helio/services/patchsets/RefinementEgressFixture.scala` — stale comment corrected; SQL root uses the fixture's fake name
+- `backend/src/test/scala/com/helio/testsupport/AcceptRecordingListener.scala` — `start(bind, port)` for same-port loopback pairs
+- `openspec/changes/route-sql-host-resolution/**` — planning artifacts, evidence (red run, mutations), tasks

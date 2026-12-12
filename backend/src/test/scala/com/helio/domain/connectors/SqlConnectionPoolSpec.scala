@@ -3,7 +3,7 @@ package com.helio.domain.connectors
 import com.helio.domain.model.DataSourceId
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.SqlTestTls
+import com.helio.testsupport.{AcceptRecordingListener, SqlTestTls}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
@@ -100,11 +100,19 @@ class SqlConnectionPoolSpec extends AnyWordSpec with Matchers with SqlPoolSpecSu
     "never pool a mysql-dialect source" in {
       val server = new FakePgJdbc.Server()
       val reg    = registryFor(server)
-      val res    = read(source(dialect = "mysql"), reg)
-      res.isLeft shouldBe true
-      server.openCount shouldBe 0
-      reg.poolCount shouldBe 0
-      reg.closeAll()
+      // HEL-2088: the resolver maps the host to loopback and the read is ADMITTED, so the unpooled mysql path really dials
+      // the pinned address: a listener we own (never a real port) sees exactly that one connect, while the pool opener and the
+      // pool stay untouched. A mysql source routed into SqlPooledAccess would hit the opener instead, and this goes red.
+      val listener = AcceptRecordingListener.start()
+      try {
+        val src = source(dialect = "mysql")
+        val res = read(src.copy(config = src.config.copy(port = listener.port)), reg)
+        res.isLeft shouldBe true
+        listener.awaitAccepted(1) shouldBe true
+        listener.acceptedPorts should have size 1
+        server.openCount shouldBe 0
+        reg.poolCount shouldBe 0
+      } finally { listener.close(); reg.closeAll() }
     }
   }
 

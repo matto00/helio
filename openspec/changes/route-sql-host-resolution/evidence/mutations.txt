@@ -1,0 +1,26 @@
+HEL-2088 task 3.2: mutation results (each applied to main code, run, recorded, reverted; final diff re-grepped for leftovers)
+Spec set per run: SqlHostSeamSpec, SqlHostSeamBlockedClassesSpec, SqlEgressSocketFactoriesSpec, SqlHostSeamCancelSpec (+ SqlConnectorRebindingSpec for M5-M7).
+Baseline (no mutation): 53 tests, 0 failed.
+
+M1  connect resolves via ContentSourceSupport.defaultResolveHost instead of the injected resolver
+    -> RED: 30 failed. Includes (a) both dialects, (c) both dialects, (g), the PG cancel spec, and ALL 24 blocked-class cases (b)
+       ("be refused with the disallowed-address message under the production predicate, asking only the fake resolver").
+M2  PgEgressSocketFactory.createSocket() returns an unconnected validating socket (pgjdbc would then do its own lookup)
+    -> RED: 5 failed: (a) pg, (c) pg, "hand pgjdbc a socket ALREADY connected to the pinned address", "refuse createSocket() when the
+       pinned address is blocked by the predicate", PG cancel spec.  DNS-free: the .invalid host cannot resolve.
+M3  MysqlEgressSocketFactory.connect loops over InetAddress.getAllByName(hostname) instead of the pinned addresses
+    -> RED: 5 failed: (a) mysql, (c) mysql, (g) failover, cancel-unit "connect only to the pinned address ...", cancel-unit "apply the original predicate".
+M4  MySQL socket substitutes validated.head for the loop's address
+    -> RED: 1 failed: (g) "try the next validated address, in the resolver's order, when the first refuses the connection".
+M5  pinned address skips the predicate (PG connectedTo and the MySQL loop build their socket with Some(_ => false))
+    -> RED: 4 failed. The test that catches it: SqlConnectorRebindingSpec "refuse loopback for postgresql when only the hook is strict"
+       and "... for mysql ..." (a `connectIsBlocked` stricter than the gate, through SqlConnectorDriver.connect), plus the unit
+       "refuse createSocket() when the pinned address is blocked by the predicate" and the MySQL cancel-unit "apply the original connect's predicate".
+M6  a missing target proceeds (PG createSocket() with no captured target returns a plain validating socket)
+    -> RED: 1 failed: "refuse createSocket() when no target was captured (fail closed), even when the predicate admits everything".
+M8  (cycle 2, CR2) mysql routed into SqlPooledAccess: SqlConnectorDriver.executePooledRaw's `if (source.config.dialect != "postgresql") executeRaw(` replaced by `if (false) executeRaw(`
+    -> RED: SqlConnectionPoolSpec "never pool a mysql-dialect source" FAILED ("false was not equal to true", SqlConnectionPoolSpec.scala:111,
+       the listener never saw the unpooled mysql connect because the read went to the pool opener). 8 passed, 1 failed. Reverted; spec green again (9/9).
+M7  PG factory ignores its constructor-captured target (reads the thread-local lazily, so the cancel stream on a timer thread has none)
+    -> RED: 2 failed: PG cancel spec ("be cancelled by pgjdbc's side connection ...": the cancel never connects, pg_sleep runs on) and
+       "refuse the overloads for an address outside the pinned set ..." (factory built inside withTarget, used outside).

@@ -82,8 +82,8 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
 
   /** Driver Properties (never URL text) attaching the connect-time hook. `loginTimeout=0` pins
    *  pgjdbc to connect on the calling thread: a non-zero value moves the connect onto a driver
-   *  thread where the [[EgressConnectGuard]] thread-local is unset and the production denylist
-   *  would apply instead of an injected one. */
+   *  thread where the [[EgressConnectGuard]] thread-locals are unset, so the factory would have no
+   *  pinned target and (HEL-2088) refuse every connect, fail closed. */
   private[connectors] def connectionProperties(
       config: SqlSourceConfig,
       caps: SqlReadCaps = SqlReadCaps.default,
@@ -131,16 +131,31 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       case EgressCheck.Disallowed(msg)                       => Left(s"Egress refused: $msg")
     }
 
+  /** HEL-2088: the connect-time form of [[checkConfigEgress]] (an unresolvable host is a refusal): the same single resolution through
+   *  the injected `resolveHost`, returning EVERY address it validated, in the resolver's order, so `connect` can pin the driver's
+   *  TCP connect to them. */
+  private def resolveConfigEgress(
+      config: SqlSourceConfig,
+      resolveHost: String => Try[Array[InetAddress]],
+      isBlocked: (String, InetAddress) => Boolean
+  ): Either[String, Vector[InetAddress]] =
+    ContentSourceSupport.checkEgressHost(config.host, resolveHost, isBlocked) match {
+      case allowed: EgressCheck.Allowed => Right(allowed.validated)
+      case EgressCheck.Unresolvable(msg) => Left(s"Egress refused: $msg")
+      case EgressCheck.Invalid(msg)      => Left(s"Egress refused: $msg")
+      case EgressCheck.Disallowed(msg)   => Left(s"Egress refused: $msg")
+    }
+
   /** Opens a JDBC connection for the given config. Throws [[SqlConfigRefusedException]] for a
    *  config [[validateConfigShape]] refuses, [[SqlEgressRefusedException]] if `checkConfigEgress`
    *  refuses the host (HEL-952 design.md Decision 2 — every SQL operation reaches this one
    *  chokepoint) or the driver's own connect-time hook refuses the address it is about to connect
    *  to, or a driver exception on any other connection failure.
    *
-   *  HEL-998: `checkConfigEgress` resolves the host once for a clear refusal message; the driver
-   *  then resolves it again. That second lookup is authoritative: the driver's socket factory
-   *  validates the `InetAddress` it actually connects to, so a DNS rebind between the two lookups
-   *  cannot reach an internal address. `connectIsBlocked` defaults to the same `isBlocked` seam
+   *  HEL-2088: the host is resolved ONCE, through the injected `resolveHost`; the driver's socket factory is pinned to the addresses
+   *  that resolution returned (see [[EgressConnectGuard]], `PgEgressSocketFactory`, `MysqlEgressSocketFactory`), so no driver-side
+   *  lookup decides the destination and a DNS rebind after the check cannot reach an internal address (HEL-998 still re-validates
+   *  each pinned address at connect). `connectIsBlocked` defaults to the same `isBlocked` seam
    *  (keyed by `config.host`) so production uses the real denylist and tests that admit a known
    *  host through the guard admit it at connect too; pass it explicitly to make only the
    *  connect-time hook stricter or looser than the guard. */
@@ -154,11 +169,12 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       testTrustStore: Option[SqlTls.TestTrust] = None
   ): Connection = {
     validateConfigShape(config).left.foreach(msg => throw SqlConfigRefusedException(msg))
-    checkConfigEgress(config, resolveHost, isBlocked, failOnUnresolvable = true) match {
+    resolveConfigEgress(config, resolveHost, isBlocked) match {
       case Left(msg) => throw SqlEgressRefusedException(msg)
-      case Right(()) =>
+      case Right(validated) =>
         val predicate = connectIsBlocked.getOrElse((addr: InetAddress) => isBlocked(config.host, addr))
-        try EgressConnectGuard.withPredicate(predicate)(DriverManager.getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore)))
+        val target    = ConnectTarget(validated, config.port, predicate, config.host)
+        try EgressConnectGuard.withTarget(target)(DriverManager.getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore)))
         catch {
           case e: Exception =>
             refusalInCauseChain(e).foreach(r => throw r)

@@ -49,9 +49,9 @@ final class RefinementEgressFixture(val name: String = "refine-fixture.test") {
   val resolveHost: String => Try[Array[InetAddress]] =
     h => if (h == name) Success(Array(loopback)) else ContentSourceSupport.defaultResolveHost(h)
 
-  /** The SQL drivers resolve the host themselves (not through [[resolveHost]]), so a SQL root can only reach the fixture as
-   *  `localhost`, the one loopback name the real resolver knows: the same admission the existing SQL specs use. */
-  val sqlHost: String = "localhost"
+  /** HEL-2088: the SQL drivers connect to the address [[resolveHost]] returned (no driver-side lookup), so a SQL root reaches the
+   *  fixture under the same fake name as the REST root; no real DNS decides either destination. */
+  val sqlHost: String = name
 
   val isBlocked: (String, InetAddress) => Boolean =
     (h, addr) => if (h == name || h == sqlHost) false else ContentSourceSupport.isBlockedAddress(addr)

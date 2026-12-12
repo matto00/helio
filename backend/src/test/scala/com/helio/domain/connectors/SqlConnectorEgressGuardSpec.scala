@@ -148,16 +148,16 @@ class SqlConnectorEgressGuardSpec extends AnyWordSpec with Matchers with BeforeA
     }
 
     "actually connect end-to-end and return rows when isBlocked admits the known test host" in {
-      // Uses the REAL hostname "localhost" (real, unmodified DNS, no injected resolver): the JDBC
-      // driver resolves it itself, and since HEL-998 its connect-time socket factory validates
-      // that address through the same `isBlocked` seam. Only `isBlocked` is overridden, admitting
-      // this one known-safe hostname past the denylist — the pattern `ContentSourceSupportSpec`'s
-      // `admitLocalhost` and `DataSourceRoutesSpec` already use.
+      // HEL-2088: "localhost" is mapped to the embedded server's address by the injected resolver (no DNS decides the
+      // destination), and the connect is pinned to it; its connect-time socket factory validates that address through the
+      // same `isBlocked` seam. Only `isBlocked` is overridden, admitting this one known-safe hostname past the denylist —
+      // the pattern `ContentSourceSupportSpec`'s `admitLocalhost` and `DataSourceRoutesSpec` already use.
       val cfg = loopbackConfig(host = "localhost")
       val result = await(
         SqlConnectorDriver.execute(
           cfg,
           maxRows   = 10,
+          resolveHost = resolverFor("localhost", "127.0.0.1"),
           isBlocked = (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
         )
       )
