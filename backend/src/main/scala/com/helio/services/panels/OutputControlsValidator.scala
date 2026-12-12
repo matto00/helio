@@ -2,7 +2,7 @@ package com.helio.services.panels
 
 import com.helio.domain.model._
 import com.helio.domain.panels.OutputControlSpec
-import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository}
+import com.helio.infrastructure.persistence.pipelines.{CardinalityKey, NodeSnapshotRepository, OutputRepository}
 import com.helio.services.ServiceError
 import com.helio.services.pipelines.{OutputControlEligibility, OutputFilterCapability}
 
@@ -68,7 +68,34 @@ final class OutputControlsValidator(
    *  decision `reject`'s write-time check makes) rather than a second, independently-maintained
    *  copy — "orphaned" is just "not (write-time) eligible right now," evaluated read-only. */
   def isOrphaned(output: Output, control: OutputControlSpec): Future[Boolean] =
-    controlEligible(output, control).map(_.isLeft)
+    controlEligible(output, control, perControlCount).map(_.isLeft)
+
+  /** HEL-2091 — the batched form of [[isOrphaned]] for the panel-list read: the SAME `controlEligible` decision, with the
+   *  `dropdown` distinct-value count taken from `counts` (read once for the whole request by [[cardinalityCounts]]) instead
+   *  of one `distinctValueCountCapped` read per control. A needed count absent from `counts` fails (never classifies). */
+  def isOrphanedWith(output: Output, control: OutputControlSpec, counts: Map[CardinalityKey, Int]): Future[Boolean] =
+    controlEligible(output, control, key =>
+      counts.get(key).fold(Future.failed[Int](new IllegalStateException(s"no cardinality count for ${key.column}")))(Future.successful)
+    ).map(_.isLeft)
+
+  /** The keys [[isOrphanedWith]] will look up for `controls` on `output`: exactly the dropdown controls on a column that
+   *  needs a count (`OutputFilterCapability.cardinalityKey`), none when the snapshot repository is unwired (that dropdown
+   *  is treated eligible without a read, as in `controlEligible`). */
+  def cardinalityKeysFor(output: Output, controls: Vector[OutputControlSpec]): Vector[CardinalityKey] =
+    if (nodeSnapshotRepo == null) Vector.empty
+    else
+      controls.filter(_.kind == "dropdown").flatMap(c => OutputFilterCapability.cardinalityKey(output, c.column))
+
+  /** ONE statement for every key (none when `keys` is empty or the repository is unwired): the privileged-pool,
+   *  system-context read the per-control reads ran on. */
+  def cardinalityCounts(keys: Vector[CardinalityKey]): Future[Map[CardinalityKey, Int]] =
+    if (keys.isEmpty || nodeSnapshotRepo == null) Future.successful(Map.empty)
+    else nodeSnapshotRepo.distinctValueCountsCapped(keys, OutputFilterCapability.CardinalityCapPlusOne)
+
+  private val perControlCount: CardinalityKey => Future[Int] = key =>
+    nodeSnapshotRepo.distinctValueCountCapped(
+      key.pipelineId, key.nodeStepId, key.explicitRootId, key.column, OutputFilterCapability.CardinalityCapPlusOne
+    )
 
   private def validateAgainstOutput(
       output: Output,
@@ -78,7 +105,7 @@ final class OutputControlsValidator(
       remaining.headOption match {
         case None => Future.successful(Right(()))
         case Some(c) =>
-          controlEligible(output, c).flatMap {
+          controlEligible(output, c, perControlCount).flatMap {
             case Left(err) => Future.successful(Left(err))
             case Right(_)  => loop(remaining.tail)
           }
@@ -93,7 +120,11 @@ final class OutputControlsValidator(
    *  below still special-cases WHICH operators are worth resolving per kind, purely as a cost
    *  optimization (`Eq`/`In}` are the only cardinality-gated, DB-touching ones, and only `dropdown`
    *  needs them) — the ELIGIBILITY DECISION itself is `kindsFor`'s alone. */
-  private def controlEligible(output: Output, c: OutputControlSpec): Future[Either[ServiceError, Unit]] = {
+  private def controlEligible(
+      output: Output,
+      c: OutputControlSpec,
+      count: CardinalityKey => Future[Int]
+  ): Future[Either[ServiceError, Unit]] = {
     def reject: Left[ServiceError, Unit] =
       Left(ServiceError.BadRequest(s"control not eligible: column '${c.column}', kind '${c.kind}'"))
 
@@ -107,7 +138,7 @@ final class OutputControlsValidator(
       case Some(_) if c.kind == "dropdown" && nodeSnapshotRepo == null =>
         Future.successful(Right(()))
       case Some(fieldType) =>
-        resolveOperators(output, fieldType, c.column, c.kind).map { operators =>
+        resolveOperators(output, fieldType, c.column, c.kind, count).map { operators =>
           if (OutputControlEligibility.kindsFor(c.column, operators, fieldType).contains(c.kind)) Right(())
           else reject
         }
@@ -126,14 +157,23 @@ final class OutputControlsValidator(
       output: Output,
       fieldType: DataFieldType,
       column: String,
-      kind: String
+      kind: String,
+      count: CardinalityKey => Future[Int]
   ): Future[Set[OutputFilterCapability.Operator]] = {
     val staticOps = OutputFilterCapability.staticOperatorsFor(fieldType)
     if (kind != "dropdown") Future.successful(staticOps)
     else
-      OutputFilterCapability.eqInEligibleColumn(output, nodeSnapshotRepo, column).map {
-        case Right(_) => staticOps ++ Set(OutputFilterCapability.Operator.Eq, OutputFilterCapability.Operator.In)
-        case Left(_)  => staticOps
+      // The same rule `eqInEligibleColumn` applies (`cardinalityKey` says which column needs a count, `eqInVerdict` reads it),
+      // with the count source a parameter: one DB read per control on the write path, a once-read map on the panel-list path.
+      OutputFilterCapability.cardinalityKey(output, column) match {
+        case None => Future.successful(staticOps)
+        case Some(key) =>
+          count(key).map(c =>
+            OutputFilterCapability.eqInVerdict(column, c) match {
+              case Right(_) => staticOps ++ Set(OutputFilterCapability.Operator.Eq, OutputFilterCapability.Operator.In)
+              case Left(_)  => staticOps
+            }
+          )
       }
   }
 }

@@ -32,6 +32,14 @@ makes one `node_snapshots` cardinality read per such control; that is not batche
 this change. The ticket's AC (Outputs and pipelines in a fixed number of statements) is met; the residual is raised as a follow-up
 triage item in the report.
 
+> **Correction (2026-12-12, HEL-2091).** The paragraph above says the residual "was not measured at scale in this change". That is
+> not accurate for the statement count: the residual WAS measured, 12 statements at 12 panels and 12 at 24 panels with 4
+> present-column dropdowns (the pin added in HEL-2081's follow-up cycle, quoted two paragraphs up). The pre-HEL-2081 figure for
+> the same 4-dropdown seed is 38 (12 panels) and 62 (24 panels): the table below's base counts 34 and 58 plus the 4 per-dropdown reads,
+> derived by arithmetic here, not re-measured. HEL-2091 batched that read: the same seed now costs 9 statements (8 plus one batched
+> `node_snapshots` read) for 4 dropdowns and for 8 dropdowns (before HEL-2091: 12 and 16). See
+> `openspec/changes/batch-dropdown-cardinality-reads/` (archived under its own dated directory once merged). The original text above is left as written.
+
 ## Base and head counts
 
 | seed      | base (a599a03f3) | head |

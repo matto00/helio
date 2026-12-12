@@ -1,0 +1,21 @@
+HEL-2091 RED 1.3: PanelListStatementCountSpec on the UNCHANGED resolver, with the new pins (9) and the 4/8 dropdown seed.
+Command: cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2091?user=$USER DB_USER=$USER nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.PanelListStatementCountSpec"
+Exit: 1
+
+[HEL-2048 count] 12 output panels: app=0 priv=8
+[info] - should run the standing statement exactly once and the pinned statement total on each pool
+[HEL-2048 count] 24 output panels: app=0 priv=8
+[info] - should run the standing statement exactly once and cost exactly what twelve panels cost
+[HEL-2048 count] 12 output panels: app=0 priv=12     (4 dropdowns, present column: 8 + 4 per-control reads)
+[HEL-2048 count] 24 output panels: app=0 priv=12
+[info] - should cost the batch total plus exactly one batched read, equal for 12 and 24 panels *** FAILED ***
+[info]   12 was not equal to 9 (PanelListStatementCountSpec.scala:158)
+[HEL-2048 count] 24 output panels: app=0 priv=12     (4 dropdowns, 24 panels)
+[HEL-2048 count] 24 output panels: app=0 priv=16     (8 dropdowns, 24 panels: 8 + 8)
+[info] - should cost the same for 4 and for 8 dropdowns (HEL-2091: a per-control read cannot come back) *** FAILED ***
+[info]   12 was not equal to 9 (PanelListStatementCountSpec.scala:168)
+[info] Tests: succeeded 2, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+
+Measured BEFORE (base ebfdefda9): 4 dropdowns = 12 statements, 8 dropdowns = 16 statements (they differ: one read per dropdown).
+Each dropdown sits on its own pipeline and Output, so the 8 keys are distinct (no dedup can make 8 look like 4).

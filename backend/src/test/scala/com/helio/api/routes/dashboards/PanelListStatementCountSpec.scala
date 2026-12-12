@@ -32,9 +32,12 @@ import scala.concurrent.ExecutionContext
  *  24-panel seed (still exactly 4 panels with controls) was base priv=58 -> head priv=8, and the spec requires the two
  *  to be equal, so a per-panel read cannot come back without turning this red. The 8 are admission (2), panel count and
  *  page (2), the standing statement, the Outputs batch, the pipelines batch, the dashboard row.
- *  Residual: a dropdown on a column PRESENT in the Output schema still costs one cardinality read each (not batched, a
- *  Non-goal). With the 4 dropdowns of the seeds on a present column the count is 8 + 4 = 12 at both 12 and 24 panels
- *  (measured; the empty-schema seeds above orphan every dropdown with no read).
+ *  HEL-2091 batched the last per-panel read: the dropdown cardinality reads. A dropdown on a column PRESENT in the Output
+ *  schema used to cost one read each: base (ebfdefda9) 8 + 4 = 12 for 4 dropdowns (at 12 and at 24 panels) and 8 + 8 = 16 for 8
+ *  dropdowns; head 8 + 1 = 9 for 4 and for 8, the one being the single batched `node_snapshots` read (privileged pool, same
+ *  pool and context as the per-control read; the app pool stays 0). The seeds put each dropdown on its OWN Output and pipeline,
+ *  so the 8 keys are distinct and cannot dedup to 4; 4 and 8 are pinned equal. No dropdown needing a count means no read: the
+ *  8-statement seeds above (empty schema: every dropdown orphaned by the schema check) are unchanged.
  *  Failability is proven by mutation, recorded in the change's evidence. */
 class PanelListStatementCountSpec
     extends AnyWordSpec
@@ -62,15 +65,18 @@ class PanelListStatementCountSpec
   private val AppStatements    = 0
   private val Priv12Statements = 8
   private val Priv24Statements = 8
-  /** With the dropdowns' column present in the schema: measured 8 + 4 (one cardinality read per dropdown) at both sizes. */
-  private val PrivDropdown12Statements = 12
-  private val PrivDropdown24Statements = 12
+  /** With the dropdowns' column present in the schema: the 8 plus ONE batched cardinality read, whatever the dropdown count. */
+  private val PrivDropdown12Statements = 9
+  private val PrivDropdown24Statements = 9
+  /** HEL-2091: 4 and 8 distinct dropdowns on a 24-panel dashboard, pinned equal. */
+  private val PrivDropdown4Statements = 9
+  private val PrivDropdown8Statements = 9
 
   private val Kinds = Vector("table", "metric", "chart", "collection", "timeline", "markdown", "insight")
 
   /** `presentColumn`: the Outputs declare the `team` column the dropdowns bind (so each dropdown costs its cardinality read);
    *  false leaves the schema empty, so every dropdown is orphaned by the schema check with no read. */
-  private def seedDashboardWithOutputPanels(n: Int, presentColumn: Boolean): String = {
+  private def seedDashboardWithOutputPanels(n: Int, presentColumn: Boolean, dropdowns: Int): String = {
     val dashId = UUID.randomUUID().toString
     awaitDb(db.run(DBIO.seq(
       sqlu"""INSERT INTO dashboards (id, name, created_by, created_at, last_updated, appearance, layout, owner_id)
@@ -84,8 +90,9 @@ class PanelListStatementCountSpec
       val (_, oid) = seedPipelineWithOutput(ownerId, Kinds(i % Kinds.size))
       if (presentColumn) awaitDb(db.run(sqlu"""UPDATE outputs SET schema = '[{"name":"team","type":"string"}]'::jsonb WHERE id = $oid"""))
       val panelId  = UUID.randomUUID().toString
-      // exactly 4 panels carry a dropdown whatever n is (n = 12 -> every 3rd, n = 24 -> every 6th)
-      val controls = if (i % (n / 4) == 0) """[{"id":"c1","kind":"dropdown","column":"team","label":"Team"}]""" else "[]"
+      // exactly `dropdowns` panels carry a dropdown (n = 12, 4 -> every 3rd; n = 24, 4 -> every 6th, 8 -> every 3rd). Each panel
+      // has its OWN pipeline and Output, so every dropdown is a DISTINCT (pipeline, node, column) key: 8 never dedups to 4.
+      val controls = if (i % (n / dropdowns) == 0) """[{"id":"c1","kind":"dropdown","column":"team","label":"Team"}]""" else "[]"
       awaitDb(db.run(
         sqlu"""INSERT INTO panels (id, dashboard_id, title, created_by, created_at, last_updated, appearance, kind, output_id, output_controls, owner_id)
                  VALUES ($panelId, $dashId, ${s"P$i"}, $ownerId, now(), now(),
@@ -105,8 +112,8 @@ class PanelListStatementCountSpec
   }
 
   /** Reads the list of `n` Output panels once as warm-up and once measured; returns (app, priv, observed). */
-  private def measure(n: Int, presentColumn: Boolean = false): (Int, Int, Vector[Observed]) = {
-    val dashId = seedDashboardWithOutputPanels(n, presentColumn)
+  private def measure(n: Int, presentColumn: Boolean = false, dropdowns: Int = 4): (Int, Int, Vector[Observed]) = {
+    val dashId = seedDashboardWithOutputPanels(n, presentColumn, dropdowns)
     val route = new PublicDashboardRoutes(
       panelRepo, aclDirective, userOpt = None, outputRepo, Some(pipelineRepo), Some(snapshotRepo), None, Some(historyService),
       None, Some(dashboardRepo)
@@ -146,7 +153,7 @@ class PanelListStatementCountSpec
   }
 
   "the residual dropdown cardinality reads (dropdowns on a column PRESENT in the Output schema)" should {
-    "cost the batch total plus exactly one read per dropdown, equal for 12 and 24 panels" in {
+    "cost the batch total plus exactly one batched read, equal for 12 and 24 panels" in {
       val (app12, priv12, _) = measure(12, presentColumn = true)
       val (app24, priv24, _) = measure(24, presentColumn = true)
       app12 shouldBe AppStatements
@@ -154,6 +161,22 @@ class PanelListStatementCountSpec
       priv12 shouldBe PrivDropdown12Statements
       priv24 shouldBe PrivDropdown24Statements
       priv24 shouldBe priv12
+    }
+
+    "cost the same for 4 and for 8 dropdowns (HEL-2091: a per-control read cannot come back)" in {
+      val (app4, priv4, _) = measure(24, presentColumn = true, dropdowns = 4)
+      val (app8, priv8, obs8) = measure(24, presentColumn = true, dropdowns = 8)
+      app4 shouldBe AppStatements
+      app8 shouldBe AppStatements
+      priv4 shouldBe PrivDropdown4Statements
+      priv8 shouldBe PrivDropdown8Statements
+      priv8 shouldBe priv4
+      // exactly one statement reads node_snapshots, whatever the dropdown count
+      val reads = obs8.filter(o => normalised(o).contains("from node_snapshots"))
+      reads should have size 1
+      // the exact emitted text (`?` placeholders only), for the EXPLAIN evidence
+      // scalastyle:off println
+      println(s"[HEL-2091 batch sql] ${reads.head.pool} ${reads.head.sql.replaceAll("\\s+", " ")}")
     }
   }
 }

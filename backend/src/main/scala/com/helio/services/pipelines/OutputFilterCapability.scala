@@ -1,7 +1,7 @@
 package com.helio.services.pipelines
 
 import com.helio.domain.model.{DataFieldType, FieldTypeCategory, Output}
-import com.helio.infrastructure.persistence.pipelines.NodeSnapshotRepository
+import com.helio.infrastructure.persistence.pipelines.{CardinalityKey, NodeSnapshotRepository}
 import com.helio.services.ServiceError
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -144,21 +144,33 @@ object OutputFilterCapability {
   def eqInEligibleColumn(output: Output, nodeSnapshotRepo: NodeSnapshotRepository, column: String)(implicit
       ec: ExecutionContext
   ): Future[Either[ServiceError, Unit]] =
+    cardinalityKey(output, column) match {
+      case Some(key) =>
+        nodeSnapshotRepo
+          .distinctValueCountCapped(key.pipelineId, key.nodeStepId, key.explicitRootId, key.column, CardinalityCapPlusOne)
+          .map(eqInVerdict(column, _))
+      case None => Future.successful(notEqInEligible(column))
+    }
+
+  /** The `capPlusOne` every `eq`/`in` cardinality read passes: one past [[MaxDropdownCardinality]], so a count of it means "over". */
+  val CardinalityCapPlusOne: Int = MaxDropdownCardinality + 1
+
+  /** HEL-2091 — the node and column whose distinct-value count decides `eq`/`in` for `column`, or `None` when no count is
+   *  needed because the column is absent from the schema or is not a Structured type (then it is never `eq`/`in`-eligible).
+   *  The ONE place that says which columns need a count: [[eqInEligibleColumn]] reads it per column, and the batched
+   *  panel-list read builds its key set from it, so the two can never disagree about which column needs a read. */
+  def cardinalityKey(output: Output, column: String): Option[CardinalityKey] =
     output.schema.find(_.name == column).flatMap(f => DataFieldType.fromString(f.`type`)) match {
       case Some(fieldType) if DataFieldType.category(fieldType) == FieldTypeCategory.Structured =>
-        nodeSnapshotRepo
-          .distinctValueCountCapped(
-            output.node.pipelineId.value,
-            output.node.stepId.map(_.value),
-            output.node.rootId.map(_.value),
-            column,
-            MaxDropdownCardinality + 1
-          )
-          .map { distinctCount =>
-            if (cardinalityEligible(distinctCount)) Right(())
-            else Left(ServiceError.BadRequest(s"column not eq/in-eligible: '$column'"))
-          }
-      case _ =>
-        Future.successful(Left(ServiceError.BadRequest(s"column not eq/in-eligible: '$column'")))
+        Some(CardinalityKey(output.node.pipelineId.value, output.node.stepId.map(_.value), output.node.rootId.map(_.value), column))
+      case _ => None
     }
+
+  /** HEL-2091 — the verdict from a distinct-value `count` (capped at [[CardinalityCapPlusOne]]), shared by the per-column
+   *  and the batched read. */
+  def eqInVerdict(column: String, count: Int): Either[ServiceError, Unit] =
+    if (cardinalityEligible(count)) Right(()) else notEqInEligible(column)
+
+  def notEqInEligible(column: String): Either[ServiceError, Unit] =
+    Left(ServiceError.BadRequest(s"column not eq/in-eligible: '$column'"))
 }
