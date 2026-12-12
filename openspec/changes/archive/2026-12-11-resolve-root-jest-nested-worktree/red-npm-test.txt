@@ -1,0 +1,13 @@
+RED: unchanged scripts/run-jest-suites.cjs, worktree .../HEL-2086 (nested, no root node_modules)
+
+$ ls node_modules
+ls: cannot access 'node_modules': No such file or directory
+ls exit 2
+
+$ nice -n 19 npm test
+
+> helio@0.7.4 test
+> node scripts/run-jest-suites.cjs
+
+failed to run /home/matt/Development/helio/.claude/worktrees/bug/npm-test-nested-worktree-jest/HEL-2086/node_modules/.bin/jest: spawnSync /home/matt/Development/helio/.claude/worktrees/bug/npm-test-nested-worktree-jest/HEL-2086/node_modules/.bin/jest ENOENT
+npm test exit 1

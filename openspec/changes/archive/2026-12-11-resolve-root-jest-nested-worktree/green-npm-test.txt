@@ -1,0 +1,17 @@
+GREEN: `TMPDIR=<outside any repo> nice -n 19 npm test` in the worktree after the wrapper fix.
+Worktree root still has no node_modules (jest resolved from the ancestor main checkout). Tail of the 481-line output:
+
+PASS scripts/run-jest-suites.nested.test.js   (first line of output: root suite ran, no ENOENT)
+...
+Test Suites: 130 passed, 130 total      <- root jest suite
+Tests:       1339 passed, 1339 total
+...
+Test Suites: 1171 passed, 1171 total    <- frontend suite (npm --prefix frontend test)
+Tests:       11949 passed, 11949 total
+Snapshots:   20 passed, 20 total
+Time:        264.231 s
+Ran all test suites.
+npm test exit 0
+
+(The one "failed to run .../node: ENOENT" line in the output is the pre-existing run-jest-suites.test.js case
+"maps a spawn error to 1" logging via console.error from a fake spawn result; it is expected and the suite passes.)

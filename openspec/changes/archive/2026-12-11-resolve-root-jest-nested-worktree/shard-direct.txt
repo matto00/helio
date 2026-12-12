@@ -1,0 +1,19 @@
+Wrapper run directly (CON-289: not test-gate-in-isolation.sh), worktree has no root node_modules.
+
+$ HELIO_JEST_SHARD=4/3 node scripts/run-jest-suites.cjs
+HELIO_JEST_SHARD must be "<i>/<n>" with 1 <= i <= n, got "4/3"
+shard 4/3 exit 2
+
+$ node -e 'buildJestCommands({HELIO_JEST_SHARD:"1/3"}, [])'
+[ { cmd: <node execPath>, args: ["/home/matt/Development/helio/node_modules/jest/bin/jest.js", "--shard=1/3"] },
+  { cmd: "npm", args: ["--prefix","frontend","test","--","--shard=1/3"] } ]
+$ node -e 'buildJestCommands({}, [])'
+[ { cmd: <node execPath>, args: ["/home/matt/Development/helio/node_modules/jest/bin/jest.js"] },
+  { cmd: "npm", args: ["--prefix","frontend","test"] } ]
+
+$ HELIO_JEST_SHARD=1/3 nice -n 19 node scripts/run-jest-suites.cjs
+root:     Test Suites: 44 passed, 44 total   Tests: 451 passed, 451 total
+frontend: (jest --config jest.config.cjs --passWithNoTests --shard=1/3)
+          Test Suites: 391 passed, 391 total   Tests: 3942 passed, 3942 total
+shard 1/3 exit 0
+(44 and 391 match check:jest-shards' per-shard counts below.)

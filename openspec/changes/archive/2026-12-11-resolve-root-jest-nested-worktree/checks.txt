@@ -1,0 +1,12 @@
+Task 4.5, all exit 0 (run in the nested worktree after the fix):
+
+npm run check:jest-shards            exit 0
+  root: 130 suites, per shard 44 / 43 / 43
+  frontend: 1171 suites, per shard 391 / 390 / 390
+  check:jest-shards: every jest suite runs in exactly one shard
+npm run check:jest-shards:selftest   exit 0   (19 ok lines, "check-jest-shards selftest passed")
+npm run check:precommit-ci-parity    exit 0   ("OK — every hook script is covered by ci-complete.")
+npm run check:precommit-ci-parity:selftest   exit 0   (14 passed, 0 failed)
+npm run check:ci-complete-needs      exit 0   ("OK -- every job is in ci-complete.needs.")
+npm run check:ci-complete-needs:selftest     exit 0   ("all passed")
+.github/workflows/ci.yml: untouched.

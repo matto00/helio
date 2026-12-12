@@ -1,9 +1,10 @@
 // HEL-2076: the `npm test` wrapper's argv forms, shard-variable validation and exit-status mapping.
-const path = require("node:path");
 const { parseShardEnv, buildJestCommands, runSuites } = require("./run-jest-suites.cjs");
 
-const ROOT = path.resolve(__dirname, "..");
-const ROOT_JEST = path.join(ROOT, "node_modules", ".bin", "jest");
+// HEL-2086: the root command is `node <resolved jest>`; a fake resolver pins the path.
+const JEST_BIN = "/fake/node_modules/jest/bin/jest.js";
+const resolveJest = () => JEST_BIN;
+const ROOT_CMD = process.execPath;
 
 describe("parseShardEnv", () => {
   it("treats unset and empty as unsharded", () => {
@@ -38,19 +39,19 @@ describe("parseShardEnv", () => {
 
 describe("buildJestCommands", () => {
   it("unsharded: jest with no args, then npm --prefix frontend test with the extras and no --", () => {
-    expect(buildJestCommands({}, [])).toEqual([
-      { cmd: ROOT_JEST, args: [] },
+    expect(buildJestCommands({}, [], resolveJest)).toEqual([
+      { cmd: ROOT_CMD, args: [JEST_BIN] },
       { cmd: "npm", args: ["--prefix", "frontend", "test"] },
     ]);
-    expect(buildJestCommands({ HELIO_JEST_SHARD: "" }, ["--foo"])).toEqual([
-      { cmd: ROOT_JEST, args: [] },
+    expect(buildJestCommands({ HELIO_JEST_SHARD: "" }, ["--foo"], resolveJest)).toEqual([
+      { cmd: ROOT_CMD, args: [JEST_BIN] },
       { cmd: "npm", args: ["--prefix", "frontend", "test", "--foo"] },
     ]);
   });
 
   it("sharded: --shard=i/n on both, after -- for the frontend npm test", () => {
-    expect(buildJestCommands({ HELIO_JEST_SHARD: "2/3" }, [])).toEqual([
-      { cmd: ROOT_JEST, args: ["--shard=2/3"] },
+    expect(buildJestCommands({ HELIO_JEST_SHARD: "2/3" }, [], resolveJest)).toEqual([
+      { cmd: ROOT_CMD, args: [JEST_BIN, "--shard=2/3"] },
       { cmd: "npm", args: ["--prefix", "frontend", "test", "--", "--shard=2/3"] },
     ]);
   });
@@ -103,6 +104,24 @@ describe("runSuites", () => {
   it("maps a spawn error to 1", () => {
     const { spawn } = fake([{ status: null, error: new Error("ENOENT") }]);
     expect(runSuites({ env: {}, extraArgs: [], spawn })).toBe(1);
+  });
+
+  it("spawns nothing and returns 1 with one message naming jest when jest cannot be resolved", () => {
+    const { calls, spawn } = fake([]);
+    const messages = [];
+    const code = runSuites({
+      env: {},
+      extraArgs: [],
+      spawn,
+      log: (m) => messages.push(m),
+      resolveJest: () => {
+        throw new Error("Cannot find module 'jest/bin/jest'");
+      },
+    });
+    expect(code).toBe(1);
+    expect(calls).toHaveLength(0);
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toMatch(/jest/);
   });
 
   it("spawns nothing and returns non-zero for a malformed shard or sharded extras", () => {

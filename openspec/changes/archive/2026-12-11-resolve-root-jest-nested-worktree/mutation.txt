@@ -1,0 +1,10 @@
+MUTATION (task 4.3): defaultResolveJest() temporarily returned path.join(ROOT, "node_modules", ".bin", "jest")
+instead of require.resolve("jest/bin/jest", { paths: [ROOT] }). Nested test run directly with root jest:
+
+FAIL scripts/run-jest-suites.nested.test.js
+    x runs the ancestor's jest with no arguments and stops on its status   Expected: 5  Received: 1
+    x passes exactly --shard=2/3 to that jest                              Expected: 5  Received: 1
+    v exits non-zero naming jest, running nothing, when jest resolves nowhere
+Tests: 2 failed, 1 passed, 3 total   exit 1
+
+Mutation reverted; unmutated run: 3 passed, exit 0 (see green-npm-test.txt for the full suite).
