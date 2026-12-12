@@ -1,0 +1,34 @@
+NOTE: the single-class cycle. Its statements about hiding the 3-row markdown block ("11 px threshold in both dimensions")
+are SUPERSEDED by design.md D5 (per-axis ink class); see per-axis-red-then-green.txt for the shipped behaviour. The old-code
+spill numbers below stand. The 3-row insight (Sparkles) block also spilled on the old code, by 0.35 px top and bottom
+(evaluator's measurement; the seed of this first cycle had no insight block).
+
+HEL-2080 red evidence, recorded in the running app (dev server :7512, lane DB helio_hel2080) on the UNCHANGED code.
+Source: e2e/hel2080-home-glyph-fit.spec.ts measurements (stroke-inclusive ink box = union of shape getBBox mapped through
+the SVG screen CTM, grown by half the rendered stroke width) vs the block's slot (.home-iblock box).
+Spill column: positive = ink extends past the slot, in px, per side (top/bottom); left/right are far inside (wide blocks).
+
+390 x 844, light and dark (identical numbers), 14-row preview, thumb ~149 x 65, row ~4.66 px, no classic scrollbar
+  block              glyph     fill (w x h)    vertical spill per side
+  2-row left         markdown  70.50 x 5.31    +2.01 px top, +2.01 px bottom  (SPILLS; design.md predicted 2-2.7 px)
+  3-row right        metric    70.50 x 9.97    -0.32 px (inside, 0.32 px clearance)
+  3-row left         markdown  70.50 x 9.97    -0.32 px (inside; the ScrollText glyph is 13.33 px tall in lucide-react 1.86.0)
+  9-row left (large) table     145.00 x 37.91  -14.29 px (inside)
+  Geometry matches design.md: 2-row fill 5.3, 3-row fill 9.97.
+
+1280 x 900, light and dark (identical numbers)
+  2-row left         markdown  124.00 x 12.00  -1.33 px (inside)
+  3-row right        metric    124.00 x 20.00  -5.33 px
+  3-row left         markdown  124.00 x 20.00  -5.33 px
+  9-row left (large) table     252.00 x 68.00  -29.33 px
+  Every block keeps its glyph; nothing spills. 2-row fill 12.0 matches design.md.
+
+Playwright run on the old code (2 workers):
+  2 failed (390x844 light, 390x844 dark): "2-row left block (fill 70.50 x 5.31): ink top"
+     Expected: >= 192.99   Received: 190.98958333333334
+  2 passed (1280x900 light, 1280x900 dark)
+Screenshots (gitignored e2e-evidence/HEL-2080/preview-*.png) show the 2-row block's glyph overprinting the gap and the
+neighbouring 3-row block.
+Note: the installed lucide-react is 1.86.0 (package.json ^1.86.0), design.md measured 1.75.0. ScrollText's geometry is
+x 2..22 (wide) but y 3..21 (narrow), so vertically it fits a 3-row block today; the spec still hides it there
+(11 px threshold in both dimensions, specs/home-page/spec.md), unchanged by this finding.
