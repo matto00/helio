@@ -1,0 +1,13 @@
+HEL-2081 task 1.4: the count spec on the UNCHANGED resolver (base a599a03f3), red as the design requires.
+Run: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.PanelListStatementCountSpec"
+(test report: tests=2 errors=0 failures=1)
+
+12 panels (4 with a dropdown control): app=0 priv=34   -> PASS against Priv12Statements = 34
+24 panels (still 4 with a dropdown):    app=0 priv=58   -> FAIL:
+
+  "the panel-list read of a dashboard with twenty-four Output panels (still four with controls) should run the standing
+   statement exactly once and cost exactly what twelve panels cost"
+  org.scalatest.exceptions.TestFailedException: 58 was not equal to 34
+
+The count grows with the number of panels: 58 - 34 = 24 = 12 extra panels x (1 outputs row + 1 pipelines row).
+(Priv24Statements is a placeholder equal to Priv12Statements until the resolver is batched; task 2.3 pins the measured value.)

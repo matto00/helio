@@ -1,0 +1,27 @@
+HEL-2081 task 3.3: EXPLAIN (ANALYZE, BUFFERS) of the two batch statements, on padded tables, lane DB helio_hel2081 only.
+
+Setup: lane DB migrated by the lane's own backend start (start-servers.sh, stopped afterwards), then padded with 20,000 pipelines
+(+ 20,000 pipeline_roots, 1 data source, 1 user) and 20,000 outputs, ANALYZEd (outputs 20000 rows, pipelines 20000 rows).
+SQL shape is the text the StatementLog records for the batch reads (Slick inlines `inSet` as `"id" in ('...', ...)`; the standing
+statement is the only one using `= any(?)`), with 50 ids per statement. `id` is a text column, so the literals need no cast.
+Padding rows were deleted by exact id range afterwards (outputs, pipelines, roots, data source, user) and the counts re-read: all 0.
+
+=== Statement 1: outputs batch (select "id", "pipeline_id", "node_step_id", "owner_id", "name", "kind", "config", "schema", "position", "tag",
+    "created_at", "updated_at", "root_id" from "outputs" where "id" in (50 ids))
+Index Scan using outputs_pkey on outputs  (cost=0.29..188.96 rows=50 width=236) (actual time=0.047..0.792 rows=50.00 loops=1)
+  Index Cond: (id = ANY ('{...50 ids...}'::text[]))
+  Index Searches: 50
+  Buffers: shared hit=150
+Planning Time: 0.262 ms
+Execution Time: 0.806 ms
+
+=== Statement 2: pipelines batch (select "id", "name", "last_run_status", "last_run_at", "created_at", "updated_at", "last_run_row_count",
+    "owner_id", "tag" from "pipelines" where "id" in (50 ids))
+Index Scan using pipelines_pkey on pipelines  (cost=0.29..186.96 rows=50 width=136) (actual time=0.048..0.581 rows=50.00 loops=1)
+  Index Cond: (id = ANY ('{...50 ids...}'::text[]))
+  Index Searches: 50
+  Buffers: shared hit=150
+Planning Time: 0.132 ms
+Execution Time: 0.591 ms
+
+Both are primary-key index scans on a 20,000-row table; no sequential scan. The id list is bounded by the panel-list page limit.

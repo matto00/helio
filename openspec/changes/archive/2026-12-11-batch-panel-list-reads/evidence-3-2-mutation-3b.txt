@@ -1,0 +1,9 @@
+HEL-2081 D7 mutation 3b: report no orphaned controls.
+Mutation (PublicPanelListResolver.resolveOrphanedControlIds): `.map(_.flatten.toSet)` became `.map(_ => Set.empty[String])`.
+Spec: PanelListGoldenSpec -> RED, 4 of 8 tests (the same four tests as 3a, different cause):
+
+ - should serve every caller its golden body *** FAILED ***      golden w1-grants-owner: ... "orphaned":[false}] vs the stored "orphaned":[true]
+ - should serve an anonymous visitor and a share-token holder their golden bodies *** FAILED ***   golden w2-public-anonymous
+ - ... B's Outputs removed for all of them *** FAILED ***        golden w3-revoked-owner: "orphaned":[fals]e vs "orphaned":[tru]e
+ - ... golden body *** FAILED ***                                  golden w5-public-stranger-anonymous: same
+Tests: succeeded 4, failed 4. Mutation reverted afterwards.

@@ -1,0 +1,7 @@
+HEL-2081 D7 mutation 4: flip one byte in a golden file (proves the comparator compares).
+Mutation: w2-public-anonymous.golden `"dataAsOf":"2026-01-02T03:04:05Z"` -> `"dataAsOf":"2026-01-02T03:04:06Z"` (the real resolver).
+Spec: PanelListGoldenSpec -> RED, exactly one test:
+
+ - should serve an anonymous visitor and a share-token holder their golden bodies *** FAILED ***
+   golden w2-public-anonymous: "...:"2026-01-02T03:04:0[5]Z","id":"00000000-00..." was not equal to "...:"2026-01-02T03:04:0[6]Z","id":"00000000-00..."
+Tests: succeeded 7, failed 1. Golden restored afterwards (git diff on the golden dir is empty).

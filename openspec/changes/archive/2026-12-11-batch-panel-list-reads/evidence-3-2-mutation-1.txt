@@ -1,0 +1,17 @@
+HEL-2081 D7 mutation 1: reintroduce a per-panel Output read in the resolver.
+Mutation (PublicPanelListResolver.readBatches): replace
+  outputRepo.findByIdsInternal(outputIds)
+with
+  Future.traverse(outputIds)(id => outputRepo.findByIdInternal(OutputId(id))).map(_.flatten)
+Spec: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.dashboards.PanelListStatementCountSpec"  -> RED
+
+[HEL-2048 count] 12 output panels: app=0 priv=19
+ - should run the standing statement exactly once and the pinned statement total on each pool *** FAILED ***
+   19 was not equal to 8 (PanelListStatementCountSpec.scala:125)
+[HEL-2048 count] 24 output panels: app=0 priv=31
+ - should run the standing statement exactly once and cost exactly what twelve panels cost *** FAILED ***
+   31 was not equal to 8 (PanelListStatementCountSpec.scala:134)
+Tests: succeeded 0, failed 2
+
+(Both seeds fail, and they differ from each other: 19 vs 31, so the equality in the 24-panel test would also catch it.)
+Mutation reverted afterwards; the real resolver is green (8 / 8).
