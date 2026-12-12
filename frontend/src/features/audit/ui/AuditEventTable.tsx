@@ -30,17 +30,27 @@ function formatTimestamp(iso: string): string {
   return date.toLocaleString();
 }
 
-function resourceLabel(event: AuditEvent): string {
-  if (event.resourceId) return `${event.resourceType} (${event.resourceId})`;
-  return event.resourceType;
+// An id on its own line, one line high: ellipsised when wider than its column, the full value kept as the text
+// content (screen readers), `title` (pointer) and a tab stop that un-clips it on focus (keyboard). Widths come from
+// the stylesheet alone (HEL-2075), never from this text.
+function IdText({ id, className }: { id: string; className: string }) {
+  return (
+    <span className={className} title={id} tabIndex={0}>
+      {id}
+    </span>
+  );
+}
+
+function th(modifier: string): string {
+  return `audit-event-table__th audit-event-table__th--${modifier}`;
 }
 
 const HEADER_COLUMNS: readonly SortableTableColumn<AuditSortKey>[] = [
-  { key: "action", header: "Action", className: "audit-event-table__th" },
-  { key: "resource", header: "Resource", className: "audit-event-table__th" },
-  { key: "actor", header: "Actor", className: "audit-event-table__th" },
-  { key: "source", header: "Source", className: "audit-event-table__th" },
-  { key: "createdAt", header: "When", className: "audit-event-table__th" },
+  { key: "action", header: "Action", className: th("action") },
+  { key: "resource", header: "Resource", className: th("resource") },
+  { key: "actor", header: "Actor", className: th("actor") },
+  { key: "source", header: "Source", className: th("source") },
+  { key: "createdAt", header: "When", className: th("when") },
 ];
 
 export function AuditEventTable({ events, sortState, onSort }: AuditEventTableProps) {
@@ -66,11 +76,16 @@ export function AuditEventTable({ events, sortState, onSort }: AuditEventTablePr
           {events.map((event) => (
             <tr key={event.id} className="audit-event-table__row">
               <td className="audit-event-table__td">{actionLabel(event.action)}</td>
-              <td className="audit-event-table__td">{resourceLabel(event)}</td>
+              <td className="audit-event-table__td">
+                {event.resourceType}
+                {event.resourceId && (
+                  <IdText id={event.resourceId} className="audit-event-table__id" />
+                )}
+              </td>
               <td className="audit-event-table__td">
                 {actorLabel(event.source)}
                 {event.actorTokenId && (
-                  <span className="audit-event-table__token-id">{event.actorTokenId}</span>
+                  <IdText id={event.actorTokenId} className="audit-event-table__id" />
                 )}
               </td>
               <td className="audit-event-table__td">{event.source}</td>

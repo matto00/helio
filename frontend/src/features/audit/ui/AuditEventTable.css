@@ -20,8 +20,12 @@
 
 /* `separate` with no spacing, not `collapse`: a collapsed border belongs to the table, so the sticky header's bottom
    rule would scroll away under it. */
+/* HEL-2075: `fixed` takes column widths from the header row only, never from the page's text, so a re-sort cannot move
+   a column edge. `max(100%, 54rem)` rather than `min-width` (undefined on tables in some engines): below 54rem the
+   scroll box above scrolls horizontally instead of squeezing the columns. Percentages sum to 100. */
 .audit-event-table {
-  width: 100%;
+  table-layout: fixed;
+  width: max(100%, 54rem);
   border-collapse: separate;
   border-spacing: 0;
   font-size: var(--text-sm);
@@ -46,6 +50,26 @@
   background-size: var(--canvas-fill-size, auto);
 }
 
+.audit-event-table__th--action {
+  width: 17%;
+}
+
+.audit-event-table__th--resource {
+  width: 32%;
+}
+
+.audit-event-table__th--actor {
+  width: 14%;
+}
+
+.audit-event-table__th--source {
+  width: 10%;
+}
+
+.audit-event-table__th--when {
+  width: 27%;
+}
+
 /* The UA stylesheet gives a <button> `text-transform: none`, so the sort buttons showed mixed-case labels under an
    uppercase eyebrow header; inherit it so this header reads like the other Settings tables. */
 .audit-event-table__th .sortable-th__btn {
@@ -57,6 +81,9 @@
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--app-border-subtle);
   color: var(--app-text);
+  /* An unbroken long resource type breaks inside its own cell instead of overflowing into the next column. The id
+     span stays `nowrap` (its own rule below): a wrap opportunity there is not wanted. */
+  overflow-wrap: anywhere;
 }
 
 @media (hover: hover) {
@@ -82,10 +109,26 @@
   white-space: nowrap;
 }
 
-.audit-event-table__token-id {
+/* A resource id or actor token id: its own line, never wraps, ellipsised when wider than its column. On focus (the
+   tab stop that makes the full value keyboard-reachable) it un-clips and wraps inside its own cell. */
+.audit-event-table__id {
   display: block;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   color: var(--app-text-muted);
   margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audit-event-table__id:focus {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.audit-event-table__id:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
 }

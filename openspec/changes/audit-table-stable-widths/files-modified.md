@@ -1,0 +1,7 @@
+- `frontend/src/features/audit/ui/AuditEventTable.tsx` — per-column width modifier classes; resource id and token id as own focusable titled spans
+- `frontend/src/features/audit/ui/AuditEventTable.css` — table-layout: fixed, widths 17/32/14/10/27%, max(100%, 54rem), cell overflow-wrap: anywhere, nowrap/ellipsis id with focus reveal
+- `frontend/src/features/audit/ui/AuditEventTable.test.tsx` — markup structure tests (id span, title, tabindex, width classes)
+- `e2e/hel2075-audit-table-stable-widths.spec.ts` — layout guard (widths across all sorts; no truncated 36-char id at 1280; When fits under sans/serif/mono with the widest timestamp; UUID headroom; 390 px id line, ellipsis, Tab reach, focus reveal)
+- `DESIGN.md` — truncated-value / stable-width pattern note in the list-table section
+- `openspec/changes/audit-table-stable-widths/evidence/*.txt` — red runs (old CSS, 27/27 split, 22% When), green and mutation runs
+- `openspec/changes/audit-table-stable-widths/tasks.md` — tasks ticked

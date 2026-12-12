@@ -838,6 +838,13 @@ onto this pattern rather than writing a bespoke comparator — four
 independent hand-rolled sorts is exactly the drift this trio exists to
 prevent.
 
+A list table whose column widths must not move when its rows change (the
+Settings audit table, HEL-2075) sets `table-layout: fixed`, percentage widths
+on header-cell modifier classes and `width: max(100%, <N>rem)` so a narrow
+viewport scrolls instead of squeezing. A value that can outgrow its column
+(an id) is truncated with an ellipsis and keeps its full text in the DOM, a
+`title`, and a tab stop that un-clips it on `:focus`.
+
 ### DataGrid cell density
 
 `DataGrid` (`frontend/src/shared/ui/DataGrid.tsx`) exposes a `density` prop —

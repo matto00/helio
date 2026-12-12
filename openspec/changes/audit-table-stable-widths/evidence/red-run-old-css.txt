@@ -1,0 +1,26 @@
+HEL-2075 red run: e2e/hel2075-audit-table-stable-widths.spec.ts against the UNCHANGED CSS (main 3dda7b08b),
+lane servers on 7507/10414, lane DB helio_hel2075, light theme, exit 1, 2 failed.
+
+Test 1: audit table column widths are identical across every sort key and direction (1280 px) - FAILED
+Header widths (px), Action / Resource / Actor / Source / When:
+  default (createdAt desc): [113.375, 404.359375, 94.828125, 86.40625, 171.03125]
+  action asc:               [143.6875, 359, 109.890625, 86.40625, 171.015625]
+  action desc:              [139.34375, 352.21875, 120, 86.40625, 172.03125]
+  resource asc:             [113.375, 404.359375, 94.828125, 86.40625, 171.03125]
+  resource desc:            [154.640625, 320.46875, 136.453125, 86.40625, 172.03125]
+  actor asc:                [139.34375, 352.21875, 120, 86.40625, 172.03125]
+  actor desc:               [113.375, 404.359375, 94.828125, 86.40625, 171.03125]
+  source asc:               [139.34375, 352.21875, 120, 86.40625, 172.03125]
+  source desc:              [113.375, 404.359375, 94.828125, 86.40625, 171.03125]
+  createdAt asc:            [154.640625, 320.46875, 136.453125, 86.40625, 172.03125]
+  createdAt desc:           [113.375, 404.359375, 94.828125, 86.40625, 171.03125]
+Assertion failure: 23 column widths moved by more than 0.5 px, e.g.
+  action ascending col 0: 143.6875 vs default 113.375
+  action ascending col 1: 359 vs default 404.359375
+  resource descending col 1: 320.46875 vs default 404.359375
+  createdAt ascending col 0: 154.640625 vs default 113.375
+
+Test 2: a long resource id never wraps at 390 px and stays reachable - FAILED (soft assertions)
+  long id line count at 390 px: 12            (expected 1: the 110-character hyphenated id wraps at its hyphens)
+  scroll box at 390 px: {"sw":560,"cw":340}   (the table already scrolls horizontally, so that assertion passed)
+  the id has its own element: received 0, expected 1

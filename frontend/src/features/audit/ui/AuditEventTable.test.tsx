@@ -75,6 +75,44 @@ describe("AuditEventTable (controlled, server-sorted)", () => {
     );
   });
 
+  // HEL-2075: layout itself is proved in e2e/hel2075 (jsdom has no layout); this pins the markup it relies on.
+  it("renders the resource id and the token id as their own focusable, titled elements with the full text", () => {
+    const resourceId = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d";
+    const tokenId = "5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f7a8b9";
+    render(
+      <AuditEventTable
+        events={[event({ resourceId, actorTokenId: tokenId, source: "pat" })]}
+        sortState={NEWEST}
+        onSort={jest.fn()}
+      />,
+    );
+    for (const id of [resourceId, tokenId]) {
+      const el = screen.getByText(id);
+      expect(el.tagName).toBe("SPAN");
+      expect(el).toHaveClass("audit-event-table__id");
+      expect(el).toHaveAttribute("title", id);
+      expect(el).toHaveAttribute("tabindex", "0");
+    }
+  });
+
+  it("renders no id element, and no tab stop, for an event without a resource id", () => {
+    render(
+      <AuditEventTable
+        events={[event({ resourceId: null })]}
+        sortState={NEWEST}
+        onSort={jest.fn()}
+      />,
+    );
+    expect(document.querySelector(".audit-event-table__id")).toBeNull();
+  });
+
+  it("gives every header a width modifier class", () => {
+    render(<AuditEventTable events={[first]} sortState={NEWEST} onSort={jest.fn()} />);
+    for (const key of ["action", "resource", "actor", "source", "when"]) {
+      expect(document.querySelector(`.audit-event-table__th--${key}`)).not.toBeNull();
+    }
+  });
+
   it("never shows the retired page-local sort note", () => {
     render(
       <AuditEventTable

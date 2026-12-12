@@ -1,0 +1,8 @@
+HEL-2075 cycle 2, CR1 red run: the widths test (1280 px, light) extended with "no 36-character resource id is truncated",
+run against the current 27% Resource / 27% When split. 1 failed.
+
+  HEL-2075 truncated 36-character ids at 1280 px: 49
+  Error: no 36-character id is truncated at 1280 px
+    "6ce19faf-45f4-40b0-b53b-791ab2463cf7 216 > 211"   (scrollWidth 216 > clientWidth 211)
+    "165bed60-899f-40b0-a38f-a808b71f4e18 216 > 211"
+    ... 49 of the 50 rows on page 1 (the 50th row is the 110-character id).
