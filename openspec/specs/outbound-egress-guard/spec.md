@@ -120,9 +120,9 @@ configured hostname exactly as before. Because no hook can be assumed for other 
 #### Scenario: A query-timeout cancel connects only to the validated address
 - **WHEN** a query on a SQL source connection times out and the driver opens a side connection to cancel it
 - **THEN** that side connection is made only to an address the policy validated for the original connection
-- **NOTE (proof level)** for `postgresql` this is proven by a real query timeout; for `mysql` it is proven at UNIT level
-  only (`SqlHostSeamCancelSpec`: `MysqlEgressSocketFactory.connect` called on a fresh thread with the original connection's
-  `PropertySet`), not by a real query timeout against a fake server
+- **NOTE (proof level)** for both dialects this is proven by a real query timeout: `postgresql` against an embedded
+  server, `mysql` against a test-only fake MySQL server that stalls the query and receives Connector/J's
+  `KILL QUERY` side connection on the validated address only (HEL-2101)
 - **AND** it is never made to an address from a lookup the driver performed itself
 
 #### Scenario: A multi-address host still fails over

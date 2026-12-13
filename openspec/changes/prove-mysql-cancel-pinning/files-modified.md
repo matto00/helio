@@ -1,4 +1,0 @@
-- `backend/src/test/scala/com/helio/testsupport/FakeMysqlServer.scala` — new test-only multi-session fake MySQL server (greeting, KILL QUERY, stall, address recording)
-- `backend/src/test/scala/com/helio/domain/connectors/SqlHostSeamMysqlCancelSpec.scala` — new end-to-end spec: real Connector/J query timeout, cancel connection reaches only the resolver-approved address
-- `backend/src/test/scala/com/helio/domain/connectors/SqlHostSeamCancelSpec.scala` — header comment points at the end-to-end spec
-- `openspec/changes/prove-mysql-cancel-pinning/evidence-*.txt` — probe, green, and four red mutation runs with exact diffs
