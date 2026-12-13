@@ -1,0 +1,3 @@
+- `e2e/hel1260-orphan-owner-repair.spec.ts` — UI-create test: `:169` bare count replaced by `waitForPanelGrid(page, 1)`; `settledGridItemBox` reads `LIVE_GRID_ITEMS`
+- `e2e/support/panelGridReady.ts` — JSDoc caveat on `LIVE_GRID_ITEMS` and `LIVE_GRID` (exactly one `.crossfade__layer` around the grid)
+- `openspec/changes/e2e-crossfade-race-sweep/` — decisions.md, sweep.md, probe-red.txt, probe-green.txt, repeat-each-hel1260.txt, unchanged-hel1028.txt, tasks.md

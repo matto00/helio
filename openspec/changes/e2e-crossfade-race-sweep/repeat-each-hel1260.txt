@@ -1,0 +1,9 @@
+DATABASE_URL=<lane DB helio_hel2068> DEV_PORT=7500 BACKEND_PORT=10407
+npx playwright test e2e/hel1260-orphan-owner-repair.spec.ts --repeat-each=10 --workers=2 --reporter=dot
+(after the HEL-2068 change; 4 tests x 10)
+
+userCleanup: removed 0 of 40 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 40 recorded throwaway user(s)
+
+  40 passed (2.9m)
+exit 0 (tail of output; "40 passed", no failures)

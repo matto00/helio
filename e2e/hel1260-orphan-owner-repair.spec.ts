@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { registerAndLogin } from "./support/auth";
-import { waitForPanelGrid } from "./support/panelGridReady";
+import { LIVE_GRID_ITEMS, waitForPanelGrid } from "./support/panelGridReady";
 
 // HEL-1260 — the owner of a dashboard holding a panel with NO stored layout item (an orphan, which
 // the API itself can no longer produce, so it is made by clearing the stored layout) triggers exactly
@@ -34,7 +34,8 @@ const sameBox = (a: Box, b: Box) =>
  * unchanged across two reads one animation frame apart.
  */
 async function settledGridItemBox(page: Page): Promise<Box> {
-  const item = page.locator(".react-grid-item").first();
+  // HEL-2068: the live layer's item, never the fading skeleton's stub (it re-mounts after a create).
+  const item = page.locator(LIVE_GRID_ITEMS).first();
   let previous: Box | null = null;
   await expect
     .poll(
@@ -166,7 +167,9 @@ for (const theme of ["light", "dark"] as const) {
         .getByRole("button", { name: "Add panel" })
         .click();
       await page.getByRole("option", { name: "Add Text panel" }).click();
-      await expect(page.locator(".react-grid-item")).toHaveCount(1, { timeout: 15_000 });
+      // HEL-2068: the create re-mounts the skeleton with one stub, which a bare count of 1 matches; wait for the live
+      // grid and the skeleton's unmount.
+      await waitForPanelGrid(page, 1);
 
       const layout = await storedLayout(request, dashboardId);
       for (const bp of BREAKPOINTS) expect(layout[bp], `${theme} ${bp}`).toHaveLength(1);

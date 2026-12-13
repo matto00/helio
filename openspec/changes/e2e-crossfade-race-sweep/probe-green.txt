@@ -1,0 +1,8 @@
+HEL-2068 probe run (GREEN, taken WITH the skeleton hold in place), after the hel1260 change. Exit code 0.
+`npx playwright test e2e/hel2068-probe.spec.ts --grep GREEN --workers=2` (probe spec throwaway, deleted).
+
+[green gated] waitForPanelGrid: TIMED_OUT          (post-create GET gated: no live item, the wait cannot pass on the 1-stub skeleton)
+[green held] live box={"x":328,"y":121,"width":515,"height":308}   (LIVE_GRID_ITEMS .first(): closest(".crossfade__skeleton") === null asserted, non-null box polled)
+[green held] waitForPanelGrid: TIMED_OUT; Loading panels=1         (live item up, skeleton still mounted under the hold: wait does not resolve)
+  ✓  1 PROBE site (b) GREEN (9.8s)
+  1 passed (10.3s)
