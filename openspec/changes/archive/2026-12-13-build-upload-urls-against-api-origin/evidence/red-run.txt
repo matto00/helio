@@ -1,0 +1,32 @@
+RED RUN against UNFIXED code (HEL-2104, task 1.4)
+cd frontend && nice -n 19 npx jest --maxWorkers=3 \
+  src/services/uploadImageUrl.test.ts \
+  src/features/panels/ui/uploadApiOrigin.test.tsx \
+  src/features/dashboards/ui/PublicDashboardViewerPage.uploadOrigin.test.tsx
+
+FAIL src/services/uploadImageUrl.test.ts
+  Test suite failed to run
+  TS2307: Cannot find module './uploadImageUrl' or its corresponding type declarations.   (missing module)
+
+FAIL src/features/panels/ui/uploadApiOrigin.test.tsx
+  - ImagePanel renders a root-relative upload path from the API origin
+      Expected src="https://api.example.test/api/uploads/image/<id>"
+      Received src="/api/uploads/image/<id>"                                   (root-relative src)
+  - ImagePanel renders a helio upload ref from the API origin
+      Received: no <img> (null) -> placeholder                                  (helio: treated as non-http)
+  - resolveMarkdownUrl resolves a helio ref
+      Expected "https://api.example.test/api/uploads/image/<id>"
+      Received "/api/uploads/image/<id>"
+  - resolveMarkdownUrl resolves a literal uploads path
+      Expected "https://api.example.test/api/uploads/image/<id>"
+      Received "/api/uploads/image/<id>"
+  - a rendered MarkdownPanel shows the API-origin URL for both forms
+      Received "![a](/api/uploads/image/<id>)  ![b](/api/uploads/image/<id>)"
+
+FAIL src/features/dashboards/ui/PublicDashboardViewerPage.uploadOrigin.test.tsx
+  - public share viewer: image panel + markdown upload ref from the API origin
+      markdown-content Received "![logo](/api/uploads/image/<id>)", expected API-origin URL
+
+Test Suites: 3 failed, 3 total
+Tests:       6 failed, 6 total
+Exit: non-zero

@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config/env";
+import { uploadImageUrl } from "../services/uploadImageUrl";
 import {
   CANVAS_IMAGE_FITS,
   type CanvasImageFit,
@@ -24,12 +24,6 @@ export function isUploadId(value: unknown): value is string {
 
 export function isImageFit(value: unknown): value is CanvasImageFit {
   return CANVAS_IMAGE_FITS.includes(value as CanvasImageFit);
-}
-
-/** The ONE builder of an upload's URL. In prod the SPA is on Firebase Hosting and the backend is a cross-site origin
- *  reached only through `API_BASE_URL`, so a root-relative URL would paint nothing there while dev (Vite proxy) works. */
-export function uploadImageUrl(uploadId: string): string {
-  return `${API_BASE_URL}/api/uploads/image/${uploadId}`;
 }
 
 function rgbOf(hex: string): RgbColor {

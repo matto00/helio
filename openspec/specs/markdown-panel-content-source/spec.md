@@ -7,20 +7,32 @@ Defines the `helio://uploads/image/<id>` reference scheme that resolves uploaded
 
 ### Requirement: helio uploads URL scheme resolves to the uploads route
 
-Markdown rendering SHALL resolve URLs of the form `helio://uploads/image/<id>` to
-`/api/uploads/image/<id>` via a custom react-markdown `urlTransform`, for both image and link URLs. The
-`<id>` SHALL be validated as a single safe path segment before substitution. All other URLs SHALL pass
-through react-markdown's default URL sanitization (`defaultUrlTransform`), so unknown protocols remain
-stripped. Resolution SHALL target the uploads route only — never filesystem paths — keeping it
-storage-backend agnostic (`HELIO_UPLOADS_BACKEND` local/gcs).
+Markdown rendering SHALL resolve URLs of the form `helio://uploads/image/<id>` to the uploads route
+`/api/uploads/image/<id>` on the API origin the client uses for every other API call (the
+configured API base URL), via a custom react-markdown `urlTransform`, for both image and link URLs.
+A literal root-relative uploads-route URL (`/api/uploads/image/<id>`) SHALL resolve to the same API
+origin. When no API base URL is configured (same-origin development) both resolve to the
+root-relative path. The `<id>` SHALL be validated as a single safe path segment before
+substitution. All other URLs SHALL pass through react-markdown's default URL sanitization
+(`defaultUrlTransform`), so unknown protocols remain stripped. Resolution SHALL target the uploads
+route only — never filesystem paths — keeping it storage-backend agnostic (`HELIO_UPLOADS_BACKEND`
+local/gcs).
 
 #### Scenario: helio image ref resolves to the uploads endpoint
-- **WHEN** markdown content contains `![chart](helio://uploads/image/123e4567-e89b-12d3-a456-426614174000)`
-- **THEN** the rendered `<img>` has `src="/api/uploads/image/123e4567-e89b-12d3-a456-426614174000"`
+- **WHEN** the API base URL is `https://api.example.test` and markdown content contains
+  `![chart](helio://uploads/image/123e4567-e89b-12d3-a456-426614174000)`
+- **THEN** the rendered `<img>` has
+  `src="https://api.example.test/api/uploads/image/123e4567-e89b-12d3-a456-426614174000"`
 
 #### Scenario: Plain uploads-route URL still renders
-- **WHEN** markdown content contains `![chart](/api/uploads/image/<id>)`
-- **THEN** the rendered `<img>` uses that relative URL unchanged
+- **WHEN** the API base URL is `https://api.example.test` and markdown content contains
+  `![chart](/api/uploads/image/<id>)`
+- **THEN** the rendered `<img>` has `src="https://api.example.test/api/uploads/image/<id>"`
+
+#### Scenario: Same-origin development keeps root-relative URLs
+- **WHEN** no API base URL is configured and markdown content contains
+  `![chart](helio://uploads/image/<id>)`
+- **THEN** the rendered `<img>` has `src="/api/uploads/image/<id>"`
 
 #### Scenario: Non-uploads helio URL is not rewritten
 - **WHEN** markdown content contains a URL like `helio://something/else`
