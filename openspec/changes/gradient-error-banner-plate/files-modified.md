@@ -1,6 +1,0 @@
-- `frontend/src/app/App.dashboardCanvas.css` — the panel-list error banner plate now applies on every custom canvas, wash over plain `--app-bg`, no fill layer
-- `DESIGN.md` — dashboard-background carve-out names the banner plate on every custom background
-- `e2e/hel2103-gradient-error-banner.spec.ts` — rendered-pixel contrast spec for the banner across presets, textures, colours, image, default; both themes, 1280 and 390 px
-- `e2e/support/hel2103-banner.ts` — matrix, band sampling, probe helpers, shared `TINT_ALLOWANCE`
-- `e2e/hel2083-image-tinted-rows.spec.ts` — imports the shared `TINT_ALLOWANCE` instead of a local copy
-- `openspec/changes/gradient-error-banner-plate/` — tasks ticked, `red-run.txt` (red evidence), `measurements.md`, this file
