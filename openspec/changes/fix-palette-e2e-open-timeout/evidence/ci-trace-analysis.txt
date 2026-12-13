@@ -1,0 +1,18 @@
+HEL-2118 CI attempt-1 trace reading (artifacts playwright-report-shard-10 selected by created_at = attempt-1 job; read
+from .concertino/scratch/HEL-2118/ci/, analyze.cjs). Times in s on the OWNER page trace (trace 2), from its first action.
+
+run          job(attempt1)  artifact read (report/json/runner)       revoke#2 ends -> goto "/" (start, dur)    presses at :153           test total
+49122536804  151106880074   16681300451 / 16680238454 / 16680722498   26.4 -> 27.47, 2.49 (ends ~29.96)        0 (goto not finished)     30.94 s
+49126554625  151119536361   16681499422 / 16682187345 / 16682222920   26.8 -> 27.70, goto UNFINISHED            0                         31.11 s
+49136364511  151150939027   16686790894 / 16686721264 / 16686656567   25.6 -> 26.75, 2.01 (ends 28.76)         2 (28.84 cnt 0; 28.98 +0.43, cnt 0.19 s)   30.51 s
+49141381126  151166880800   16689002614 / 16688419041 / 16688329160   24.9 -> 25.98, 2.18 (ends 28.16)         2 (28.32 cnt 0; 28.53 +0.56, cnt 0.02) 30.61 s
+
+Every failure: the owner's goto("/") starts with 2.3-4 s of the 30 s left; 0-2 Ctrl+K presses are dispatched before the
+test clock ends; no 4+ presses with real time left; no 429 in these traces' network logs for the owner/grantee API calls;
+the grantee's identical openPalette (same helper, same page state) opened the palette on press 2 in all four runs
+(grantee presses at 13.9/12.8/12.8/12.6 s; first press count 0, second opens it).
+Elapsed before :152 is 26-28 s on the failing attempts; the passing rerun of the same test took 21.2 / 21.9 / 24.7 / 20.6 s
+(whole test), i.e. the failing attempts ran ~1.3-1.45x slower; the file's four evidence: tests ran 1.24-1.58x slower
+(sum of durations, attempt 1 / rerun: 1.46, 1.58, 1.24, 1.47).
+Rule from design Decision 1: H0 (few/no presses, earlier steps inflated in proportion to the slowdown) -> ACCEPTED.
+Palette-defect rule (several presses with real time left, each counting 0) -> NOT met.

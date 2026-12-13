@@ -75,11 +75,12 @@ async function revoke(owner: Page, pipelineId: string, granteeId: string) {
 
 test("a viewer and an editor grantee find and revisit shared pipelines; a revoke drops them from Recent and search", async ({
   page,
-  request,
   browser,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await registerAndLogin(page, request, { ...AUTH, label: "owner", isolate: true });
+  // The owner only seeds and revokes over `page.request` here, so it registers on the page's own context (the session
+  // cookie lands there) instead of a UI login plus a shell load the test never uses (HEL-2118: ~7 s of a 30 s budget).
+  await registerUser(page.request, { ...AUTH, label: "owner" });
   const source = await seedSource(page.request, "Palette source");
   const viewerPipe = await seedPipeline(page.request, "Palette viewer pipe", source);
   const editorPipe = await seedPipeline(page.request, "Palette editor pipe", source);
@@ -147,8 +148,21 @@ test("a viewer and an editor grantee find and revisit shared pipelines; a revoke
   await expect(dialog.getByRole("option", { name: /Palette editor pipe/ })).toHaveCount(0);
   await expect.poll(() => storedPipelineIds(gp)).toEqual([]);
   await grantee.context.close();
+});
 
-  // The owner's own pipeline row carries no marker.
+// HEL-2118 -- split from the grantee test above: that test is already ~21 s on a CI runner, so on a slow leg its owner
+// tail ran out the 30 s budget (the clock stopped inside `openPalette`, never a palette defect). Each test now has its
+// own budget and registers only the users it needs.
+test("the owner's own pipeline row in the palette carries no Shared marker", async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // A UI login (it sets the signed-in hint the app's `/` needs to open the shell, which a bare API register does not).
+  await registerAndLogin(page, request, { ...AUTH, label: "ownerrow", isolate: true });
+  const source = await seedSource(page.request, "Palette source");
+  await seedPipeline(page.request, "Palette private pipe", source);
+
   await page.goto("/");
   await openPalette(page);
   const od = page.locator(".command-palette[open]");
