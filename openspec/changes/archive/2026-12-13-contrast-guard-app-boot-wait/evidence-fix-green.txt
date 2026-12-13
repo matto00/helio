@@ -1,0 +1,31 @@
+HEL-2111 evidence-fix-green. Lane servers 7543/10450, lane DB helio_hel2111.
+
+Condition: host load = 2 busy loops (nice -n 19, timeout 590, started and killed by exact PID), Playwright --workers=2,
+e2e/state-surface-contrast-guard-narrow-390.spec.ts (8 cells) with the new boot wait at routes/narrow/newCell goto sites.
+  21 sequential runs = 168 cell executions: expected 168, unexpected 0, flaky 0.
+  NON-DISCRIMINATING: the base never went red under this condition (6 runs / 48 cells, evidence-base-red.txt), so these
+  greens are a non-regression check only. The discriminating proof is the forced-slow-boot test
+  (evidence-guard-red.txt): red on the old pattern at the 5000 ms expect, green with the helper, red with mutation (a).
+
+Every guard spec file once, --workers=2, no extra load (pass counts from the Playwright JSON stats):
+  state-surface-contrast-guard-routes-dense      8 passed, 0 unexpected, 0 flaky
+  state-surface-contrast-guard-routes-light      8 passed, 0 unexpected, 0 flaky
+  state-surface-contrast-guard-overlays-chrome   4 passed, 0 unexpected, 0 flaky
+  state-surface-contrast-guard-hovered-ancestor  1 passed, 0 unexpected, 0 flaky
+  state-surface-contrast-guard-narrow-1100-768  12 passed, 0 unexpected, 0 flaky
+  state-surface-contrast-guard-narrow-390        8 passed in each of the 21 runs above
+  hel2111-contrast-guard-boot-wait               1 passed, 0 unexpected, 0 flaky (plus 3/3 with --repeat-each=3)
+After merging origin/main (58a38e251, HEL-2103), test timeout 45 s: forced-slow spec --repeat-each=3: 3 passed (29.5 s);
+narrow-390 once at --workers=2: expected 8, unexpected 0, flaky 0.
+
+Final-gate round 1 (overlays and chrome cells switched to gotoAndAwaitAppBoot, lines 45 and 130 now):
+  overlays-chrome spec at --workers=2: 4 passed (49.9 s); forced-slow spec once: 1 passed (9.6 s). origin/main unmoved.
+Exhaustive grep (`grep -n 'toHaveAttribute("data-theme"' -B2` over e2e/state-surface-contrast-guard*.spec.ts,
+e2e/support/state-surface-contrast-guard*.ts, e2e/support/state-surface-contrast-guard/*.ts); every hit follows
+gotoAndAwaitAppBoot:
+  overlays-chrome.spec.ts:45  await gotoAndAwaitAppBoot(page, "/dashboards");  :46 toHaveAttribute("data-theme", theme)
+  overlays-chrome.spec.ts:130 await gotoAndAwaitAppBoot(page, "/dashboards");  :131 toHaveAttribute("data-theme", theme)
+  support/state-surface-contrast-guard-narrow.ts:98 gotoAndAwaitAppBoot(page, route);  :99 toHaveAttribute(...)
+  support/state-surface-contrast-guard/routes.ts:41 gotoAndAwaitAppBoot(page, route);  :42 toHaveAttribute(...)
+  (cell.ts newCell uses assertTypeStyleActive, not data-theme, after its gotoAndAwaitAppBoot.)
+Format (prettier) and eslint --max-warnings 0 on the five changed/new e2e files: clean.

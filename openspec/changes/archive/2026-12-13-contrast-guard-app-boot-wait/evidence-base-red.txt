@@ -1,0 +1,14 @@
+HEL-2111 evidence-base-red (task 1.4): the base guard did NOT go red under the conditions tried. NON-REPRODUCTION.
+
+Old (unmodified) guard code, spec e2e/state-surface-contrast-guard-narrow-390.spec.ts (8 cells), lane servers:
+  - host load: 2 busy loops (nice -n 19, timeout 600), --workers=2: 6 runs = 48 cells, 0 failures
+    (run durations 47-59 s).
+  - CDP CPU throttle inside newCell (probe-only, reverted), --workers=2: rate 6 (95 s), 10 (162 s), 14 (289 s),
+    1 run each = 24 cells, 0 failures.
+Total 72 cell executions, 0 `html[data-theme]` timeouts. The timeline (probe.txt) explains why: the old 5 s window starts
+at goto() resolve, after `load`, and only covers React's first commit, which finished within 0.8 s even at 10x throttle.
+HEL-2099's actual late stage therefore remains UNIDENTIFIED. Evaluator finding (HEL-2099 cycle2.json): data-theme was
+null from the first poll at about load+40 ms while app.html's pre-paint attributes were present, i.e. the first React
+commit had not happened yet; a post-commit Vite dep-optimisation reload was tested cold and not observed.
+The three local failures of HEL-2099 were not reproducible under the capped load; the discriminating proof is the
+forced-slow-boot test (evidence-guard-red.txt), which starts the app 7 s after `load`.

@@ -1,4 +1,5 @@
 import { type APIRequestContext, expect, type Locator, type Page } from "@playwright/test";
+import { gotoAndAwaitAppBoot } from "../appBootWait";
 import { isolateLivePage } from "../isolateLivePage";
 import { currentUserId, registerUser } from "../auth";
 import { seedPipelineRuns } from "../homeSeed";
@@ -137,7 +138,7 @@ export async function newCell(
   await seedTypeStyle(request, typeStyleUnderTest());
   await page.context().addCookies((await request.storageState()).cookies);
   await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-  await page.goto("/dashboards");
+  await gotoAndAwaitAppBoot(page, "/dashboards");
   await assertTypeStyleActive(page, typeStyleUnderTest());
   await expect(page.getByRole("button", { name: DASH_NAME, exact: true })).toBeVisible();
   return { client, pipelineId: pipeline.id as string };

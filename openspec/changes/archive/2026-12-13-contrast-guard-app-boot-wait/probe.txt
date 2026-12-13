@@ -1,0 +1,34 @@
+HEL-2111 probe (tasks 1.1 and 1.2). Dev servers on lane ports 7543/10450, lane DB helio_hel2111, Playwright --workers=1/2.
+
+1.1 Boot ordering (read-only recorder: in-page document-start/DOMContentLoaded/load/first non-empty #root/first
+html[data-theme]; test-side framenavigated, page load and auth/me request/response marks). Logged-in user, theme dark,
+routes /dashboards /home /sources /pipelines /connectors /settings. Times in ms from the start of goto.
+
+Unthrottled (one pass over six routes), every route has the same order:
+  load ~0.9-1.6 s -> first #root content ~load+10..20 ms -> html[data-theme] ~load+20..40 ms ->
+  goto() resolves ~load+30..45 ms -> GET /api/auth/me request seen ~goto+2..5 ms -> data-theme assertion done ~+10 ms.
+  e.g. /dashboards: load 1600, root 1618, theme 1639, goto resolved 1637, auth/me request 1641.
+Findings:
+  * data-theme is set in the same commit as the auth/me request, and BEFORE it is observed test-side (theme 1639 <
+    request 1641). "auth/me request issued" therefore implies "theme set" on every route (design D2 holds).
+  * auth/me is issued AFTER the load event in a normal boot (load 1600 vs request 1641), i.e. at about the same moment
+    goto() resolves. So mutation (b) (wait registered after goto) is a RACE, not a deterministic miss: it cannot be
+    killed by a normal-speed test. Per design D3 it is dropped (reason recorded in evidence-guard-red.txt).
+  * The second main-frame framenavigated (about +10..40 ms after load) is react-router's same-document navigation,
+    not a reload: exactly one pageload event per goto, data-theme stays set, auth/me fires once.
+  * The 5 s default window of the old assertion starts when goto() resolves, i.e. it covers only what is still
+    outstanding after load: React's first commit (+effects). Unthrottled that is 20-40 ms.
+
+CDP throttle (HEL1651_CPU_THROTTLE, probe spec, one pass over six routes each): theme-after-goto gap stays small.
+  throttle 4:  theme set load+90..160 ms; throttle 6: load+110..250 ms; throttle 10: load+180..800 ms (whole boot,
+  navigation start to theme, 2.7-5.6 s, but most of it INSIDE goto).
+
+1.2 Reproduction of the cited timeout (old guard code, narrow-390 spec file = 8 cells, the smallest file reaching the
+cited lines in cell.ts and narrow.ts):
+  (i) CDP throttle via maybeThrottleCpu inside newCell (probe-only edit, reverted):
+      rate 6: 1 run (8 cells) green; rate 10: 1 run (8 cells) green; rate 14: 1 run (8 cells) green. 0 failures / 24 cells.
+  (ii) host load, 2 busy loops (nice -n 19, timeout 600, exact-PID stop) + --workers=2:
+      6 runs of narrow-390 (1 list-reporter run + 5 json runs), 48 cells, 0 failures.
+  Not reproduced. Per the driver fallback, no further load escalation; the fix is proven by reasoning (the old
+  default 5 s window starts at goto() resolve and covers only the post-load React commit) plus the forced-slow-boot
+  test (spec hel2111-contrast-guard-boot-wait, boot started 7 s after load).
