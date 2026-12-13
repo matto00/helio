@@ -1,3 +1,0 @@
-- `e2e/hel2094-shared-pipelines-palette-recents.spec.ts` — split the owner-row check into its own test; the grantee test's owner registers over `page.request` (no UI login/shell load)
-- `openspec/changes/fix-palette-e2e-open-timeout/root-cause.md` — H0 verdict, probe, fix rationale, siblings
-- `openspec/changes/fix-palette-e2e-open-timeout/evidence/*.txt` — CI trace analysis, red probe (unfixed), green/mutation runs
