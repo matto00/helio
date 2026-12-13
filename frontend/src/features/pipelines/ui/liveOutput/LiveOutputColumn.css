@@ -24,16 +24,27 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-1) 0;
+  /* HEL-2110: the side padding is cancelled by the equal negative margin, so the label sits where it always did and the
+     hover fill below has room around it (the disclosure section's own `--space-4` side padding absorbs the overhang). */
+  padding: var(--space-1) var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
   border: 0;
+  border-radius: var(--app-radius-sm);
   background: none;
   cursor: pointer;
+}
+
+/* HEL-2110: the disclosure toggle had no hover at all (the guard found it at 1000px). It sits on the page canvas
+   (`--app-bg`), whose correct hover rung is `--app-surface-raised` in both themes (DESIGN.md state-rung table). */
+@media (hover: hover) {
+  .live-output__toggle:hover {
+    background: var(--app-surface-raised);
+  }
 }
 
 .live-output__toggle:focus-visible {
   outline: var(--app-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--app-radius-sm);
 }
 
 .live-output__marker {

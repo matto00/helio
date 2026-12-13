@@ -1,0 +1,16 @@
+HEL-2110 tasks 3.1 and 3.2: unmutated branch (toggle fix + guard code, HEL-2099 hunk present), lane DB, lane ports.
+
+3.1  npx playwright test e2e/state-surface-contrast-guard-narrow-1000.spec.ts --workers=2 --reporter=list
+  v  1 pipeline-detail @1000px ... (light) (22.2s)
+  v  2 pipeline-detail @1000px ... (dark) (22.4s)
+  2 passed (23.0s)
+
+3.2  npx playwright test e2e/state-surface-contrast-guard-narrow-1100-768.spec.ts e2e/state-surface-contrast-guard-narrow-390.spec.ts --workers=2 --reporter=list
+  /home @1100, /connectors @1100, pipeline-detail @768, /dashboards @768, /home @768, /connectors @768,
+  pipeline-detail @390, /dashboards @390, /home @390, /connectors @390, each in both themes: all passed
+  20 passed (1.7m)
+
+3.5  On the merged head de260a764 (origin/main merged into the branch, clean, no conflicts), same command as 3.1:
+  v  1 pipeline-detail @1000px ... (dark) (27.7s)
+  v  2 pipeline-detail @1000px ... (light) (27.7s)
+  2 passed (28.4s)
