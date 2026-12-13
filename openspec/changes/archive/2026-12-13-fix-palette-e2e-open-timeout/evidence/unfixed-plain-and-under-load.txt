@@ -1,0 +1,23 @@
+HEL-2118 unfixed spec (e2e/hel2094-shared-pipelines-palette-recents.spec.ts:76), lane DB helio_hel2118, dev 7550 / backend 10457.
+Command: npx playwright test e2e/hel2094-shared-pipelines-palette-recents.spec.ts -g "a viewer and an editor" --repeat-each=10 --workers=2 --reporter=list
+(durations shown; "a viewer and an editor grantee ... Recent and search" title elided)
+
+== A. PLAIN (no load): regression guard, not proof ==
+ 1-10 passed, durations 13.6-13.9 s each            -> 10 passed (1.2m)
+
+== B. UNDER LOAD (probe): 9 niced busy-loop processes (node load.cjs 9; nice -n 19 node -e "for(;;){}"), PIDs stopped by exact PID afterwards ==
+ PIDs: 401765 401766 401767 401768 401769 401780 401785 401792 401798
+  1 ok 27.4s   2 ok 28.8s   3 ok 29.3s   4 ok 28.4s
+  5 FAIL 30.3s  6 FAIL 30.3s  7 FAIL 30.3s  8 FAIL 30.2s  9 FAIL 30.3s  10 FAIL 30.3s
+ -> 6 failed, 4 passed (2.6m); every failure is "Test timeout of 30000ms exceeded" (stops at openPalette :30, :127 click,
+    :157 toBeVisible, :70 revoke delete: the clock stops wherever the 30 s budget runs out, as in CI)
+ Passing tests under this load took 27.4-29.3 s: no headroom.
+
+== C. Calibration (why 9 loops) ==
+ no load                14.2-16.4 s (CI-pass reruns: 20.5-24.7 s, so CI is ~1.5x this machine)
+ 6 loops                19.5-20.0 s all pass (~1.3x local, ~ the CI passing level)
+ 9 loops                28.9-30.4 s, 2 of 4 time out at :132 openPalette (~1.9x local ~ 1.3-1.45x over CI passing, the CI-failing level)
+ 12 loops               30 s timeouts mid-test (too heavy; rejected)
+ Trace of a 9-loop failure (owner trace, s from owner page start): revoke#2 ends 25.9, goto "/" 26.6-29.1, blur 29.17,
+ Ctrl+K press 1 at 29.18 (count 0), press 2 at 29.31, press 3 at 29.59, timeout -> same signature as CI (2.5-3 s left at
+ :152, 0-3 presses, goto "/" itself taking 2.5-3 s).

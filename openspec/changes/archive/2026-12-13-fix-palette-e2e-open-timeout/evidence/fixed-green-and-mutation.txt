@@ -1,0 +1,25 @@
+HEL-2118 fix: split the :76 test at the grantee/owner seam; the grantee test registers its owner over page.request (no UI
+login / shell load it never used). Lane DB helio_hel2118, dev 7550 / backend 10457, Playwright --workers=2, nice -n 19.
+
+== 1. Fixed, UNDER THE PROBE LOAD (9 niced busy loops, PIDs 475677..475710, stopped by exact PID), --repeat-each=10 ==
+ command: playwright test e2e/hel2094-shared-pipelines-palette-recents.spec.ts -g "a viewer and an editor|owner's own pipeline row" --repeat-each=10 --workers=2
+ grantee test (:76):  20.2 20.2 20.0 19.6 19.5 21.6 19.8 22.3 19.6 19.5 s   max 22.3  p90 21.6   (budget 30 s)
+ owner-row test (:156): 16.1 14.0 15.2 14.9 14.7 15.7 14.9 17.6 14.1 15.1 s   max 17.6  p90 15.7   (budget 30 s)
+ -> 20 passed (3.1m)
+ Same load, UNFIXED single test: 27.4-30.4 s, 6/10 then 10/10 time out (unfixed-plain-and-under-load.txt; mutation run below).
+ Intermediate attempt (split only, owner still registerAndLogin+isolate in the grantee test): grantee test 25.4-30.2 s,
+ 5/10 timeouts under the same load -> the split alone did NOT remove the overrun (the owner tail is ~3 s); the ~7 s UI
+ login/shell load was the measured saving. (A bare API register for the owner-row test instead fails: `/` shows the
+ landing page without the UI login's signed-in hint; kept registerAndLogin there.)
+
+== 2. Fixed, PLAIN, whole spec file --repeat-each=10 --workers=2 ==
+ -> 60 passed (4.5m)
+
+== 3. Mutation: fix reverted (git checkout HEAD -- spec), same load (9 loops, PIDs 501759..501793), :76 x10 ==
+ 10 failed: 30.4 31.3 30.4 30.9 30.5 30.6 30.0 30.1 30.1 30.2 s (all "Test timeout of 30000ms exceeded")
+ Fix then restored.
+
+== 4. Sibling openPalette specs (unchanged), under the same 9-loop load, --workers=2 ==
+ hel516-palette-quick-create, hel1634-logout-user-switch, hel519-recent-navigation, hel503-palette-global-resource-search:
+ 25 passed (3.2m); individual durations printed >=11 s were at most 16.2 s (hel516 "Add panel opens in place"), none near 30 s.
+ They share the openPalette helper shape (blur + Ctrl+K poll) but not the cause: none chains a 20 s+ sequence in one test.
