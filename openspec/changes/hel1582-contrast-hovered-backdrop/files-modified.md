@@ -1,5 +1,0 @@
-- `e2e/hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts` — measurement moved out; adds the D5 hovered-ancestor case (both themes), asserts hovered and verdict `fail`; failing verdicts now include unresolved / not-hovered
-- `e2e/support/hel1582Phone/stateContrast.ts` — new: readState/measureControl/StateResult; backdrop read in-state via the shared `readBackdrop`, unresolved and not-hovered verdicts
-- `e2e/support/hel1582Phone/seed.ts` — `openPipeline` uses `gotoAndAwaitAppBoot` (HEL-2111)
-- `openspec/changes/hel1582-contrast-hovered-backdrop/` — probe-before.txt, red-run.txt, green-run.txt, mutation-run.txt, boot-wait-runs.txt, ratios-before.json, ratios-after.json, tasks.md ticked
-- Findings (D8): none; no app CSS changed (0 of 72 ratios/verdicts changed under the corrected read).
