@@ -1,0 +1,20 @@
+Cycle 2, cleanup fact (test 6) mutation: FakeMysqlServer.close() no longer closes the server socket. RED (1 of 6 facts), then reverted.
+(Dropping the session-socket close, the evaluator's example, is NOT red: the client closes both of its sessions before close(), so the session threads end on EOF by themselves.
+The server-socket close is what ends the accept thread and frees the port, so that is the mutation recorded.)
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec"
+
+Mutation diff (backend/src/test/scala/com/helio/testsupport/FakeMysqlServer.scala):
+   override def close(): Unit = {
+-    server.close()
+     latches.values().forEach(_.countDown()) // releases a session stalled at close time at once
+
+Output:
+[info] SqlHostSeamMysqlCancelSpec:
+[info] - should fire as Connector/J's timeout, long before the fake's stall cap
+[info] - should open exactly two connections, the original and the cancel one, both on the resolver-approved address
+[info] - should send KILL QUERY for the original connection's id on the cancel connection, which arrived on the approved address
+[info] - should reach nothing on the same port of 127.0.0.1
+[info] - should resolve only the configured name, exactly once (the cancel session does no lookup of its own)
+[info] - should leave no fake accept or session thread alive after close, and its port bindable again *** FAILED ***
+[info]   List("fake-mysql-accept") was not equal to List() (SqlHostSeamMysqlCancelSpec.scala:114)
+[info] Tests: succeeded 5, failed 1, canceled 0, ignored 0, pending 0

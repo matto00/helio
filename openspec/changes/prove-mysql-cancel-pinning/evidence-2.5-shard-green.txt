@@ -1,0 +1,11 @@
+Task 2.5 (cycle 2): connectors shard, production code byte-identical to main (git diff main --stat -- backend/src/main is empty).
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeam* com.helio.domain.connectors.SqlTlsMysqlSpec com.helio.domain.connectors.SqlEgressSocketFactoriesSpec"
+[info] - should leave no fake accept or session thread alive after close, and its port bindable again
+[info] Suites: completed 6, aborted 0
+[info] Tests: succeeded 67, failed 0, canceled 0, ignored 0, pending 0
+
+Cleanup is now an observed fact (test 6 of SqlHostSeamMysqlCancelSpec): after runScenario's finally closes the decoy and the fake, the spec reads
+Thread.getAllStackTraces and asserts no live thread named fake-mysql-accept or fake-mysql-session-<n>, and that a new ServerSocket binds exactly
+127.0.0.2:<the fake's port> and closes. FakeMysqlServer.close() counts down every stall latch first, so a session stalled at close time is released at once.
+Red mutation for this fact: evidence-2.6-red-close-leaks-listener.txt.
+npm run check:scala-quality: clean (soft warnings only, none from the new files).

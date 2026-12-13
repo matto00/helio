@@ -1,0 +1,29 @@
+Task 2.2 mutation: the cancel session (no thread-local target) does its own InetAddress.getAllByName lookup. RED (3 of 5 facts fail), then reverted.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec"
+
+Mutation diff (backend/src/main/scala/com/helio/domain/connectors/SqlEgressSocketFactories.scala):
+@@ -151,7 +151,9 @@ final class MysqlEgressSocketFactory extends StandardSocketFactory {
+   override def connect[T <: Closeable](hostname: String, portNumber: Int, pset: PropertySet, loginTimeout: Int): T = {
+     this.loginTimeoutCountdown = loginTimeout
+     if (pset == null) throw new SocketException("Unable to create socket")
+-    val target = MysqlEgressSocketFactory.targetFor(pset)
++    val target =
++      if (EgressConnectGuard.currentTarget.isEmpty) ConnectTarget(InetAddress.getAllByName(hostname).toVector, portNumber, _ => false, hostname)
++      else MysqlEgressSocketFactory.targetFor(pset)
+     if (portNumber != target.port) EgressConnectGuard.refuse("Egress refused: connect to a port that is not the validated destination's is not permitted")
+
+Output:
+[info] SqlHostSeamMysqlCancelSpec:
+[info] - should fire as Connector/J's timeout, long before the fake's stall cap *** FAILED ***
+[info]   "MySQLT[ransactionRollback]Exception" was not equal to "MySQLT[imeout]Exception" (SqlHostSeamMysqlCancelSpec.scala:73)
+[info] - should open exactly two connections, the original and the cancel one, both on the resolver-approved address *** FAILED ***
+[info]   List(1) was not equal to List(1, 2) (SqlHostSeamMysqlCancelSpec.scala:78)
+[info] - should send KILL QUERY for the original connection's id on the cancel connection, which arrived on the approved address *** FAILED ***
+[info]   List() was not equal to List((2, /127.0.0.2, 1)) (SqlHostSeamMysqlCancelSpec.scala:83)
+[info] - should reach nothing on the same port of 127.0.0.1
+[info] - should resolve only the configured name, exactly once (the cancel session does no lookup of its own)
+[info] Tests: succeeded 2, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+
+Reading: the .invalid lookup fails, the cancel connection never reaches the fake, the stall runs to its 15 s cap (ERR 1205, which Connector/J maps to
+MySQLTransactionRollbackException), so the timeout, session-count and KILL facts go red.
