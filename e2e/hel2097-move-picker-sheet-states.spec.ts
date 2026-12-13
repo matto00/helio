@@ -2,7 +2,14 @@ import { expect, test, type Locator } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { atRest, AUTH, moveSheet, openTablePicker, seedTable } from "./support/hel2097MovePicker";
+import {
+  atRest,
+  AUTH,
+  moveSheet,
+  openTablePicker,
+  seedTable,
+  settled,
+} from "./support/hel2097MovePicker";
 import {
   compositeOver,
   CONTRAST_THRESHOLD,
@@ -69,10 +76,11 @@ for (const theme of ["light", "dark"] as const) {
     );
 
     await page.mouse.move(5, 5);
+    // Cancel's base rule transitions its colours (`--app-transition`): read the settled value, not a mid-transition frame.
+    await settled(cancel, false);
     const cancelRest = await computed(cancel);
     await cancel.hover();
-    // Cancel's base rule transitions its colours (`--app-transition`): read the settled value, not the first frame.
-    await page.waitForTimeout(400);
+    await settled(cancel, true);
     const cancelHover = await computed(cancel);
     const cancelRatio = ratio(cancelHover.bg, cancelHover.sheetBg);
     console.log(
@@ -88,6 +96,7 @@ for (const theme of ["light", "dark"] as const) {
 
     // At rest Cancel is told apart from the disabled option: live (full opacity, full text) and set apart from the list.
     await page.mouse.move(5, 5);
+    await settled(cancel, false);
     const disabledRest = await computed(disabled);
     const cancelAtRest = await computed(cancel);
     console.log(

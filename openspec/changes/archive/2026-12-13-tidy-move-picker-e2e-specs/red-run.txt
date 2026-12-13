@@ -1,0 +1,27 @@
+HEL-2114 task 1.2: D4 mutation red run (before any fix; mutation not committed).
+
+Mutation: in e2e/hel2097-move-picker-sheet-states.spec.ts, after `const cancelAtRest = await computed(cancel);` (line 92) add
+    expect(cancelAtRest.bg, "at-rest Cancel background").toBe(cancelRest.bg);
+against the UNCHANGED reads (cancelRest read right after page.mouse.move(5, 5); cancelAtRest read after the second
+move, both mid hover-out transition, Cancel's colours transition over --app-transition 0.16 s).
+
+Command (lane DB helio_hel2114, dev 7546, backend 10453, 2 workers, nice -n 19):
+  npx playwright test e2e/hel2097-move-picker-sheet-states.spec.ts --workers=2 --reporter=list
+
+Result: 2 tests, both FAILED (red), light and dark:
+
+  1) the sheet's hover states and Cancel are visible, light
+     Error: at-rest Cancel background
+     Expected: "rgba(0, 0, 0, 0)"
+     Received: "rgba(239, 236, 230, 0.686)"     (mid-transition colour, alpha 0.686)
+       > 93 | expect(cancelAtRest.bg, "at-rest Cancel background").toBe(cancelRest.bg);
+
+  2) the sheet's hover states and Cancel are visible, dark
+     Error: at-rest Cancel background
+     Expected: "rgba(0, 0, 0, 0)"
+     Received: "rgba(38, 35, 32, 0.463)"        (mid-transition colour, alpha 0.463)
+       > 93 | expect(cancelAtRest.bg, "at-rest Cancel background").toBe(cancelRest.bg);
+
+Reading: the read taken right after the hover-out is a mid-transition value (partial alpha), so the premise holds:
+the unchanged read samples Cancel before its transition settles. The mutation was reverted (git checkout) before this
+file was committed.

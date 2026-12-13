@@ -113,6 +113,20 @@ export async function atRest(sheet: Locator) {
   );
 }
 
+/**
+ * Waits until `locator` has really entered (or left) the hover state, then until its transitions have finished, so a
+ * computed colour is read settled, not mid-transition. The `:hover` poll comes first: before the state flips there are
+ * no animations to await.
+ */
+export async function settled(locator: Locator, hovered: boolean) {
+  await expect
+    .poll(() => locator.evaluate((el) => el.matches(":hover")), { message: "hover state" })
+    .toBe(hovered);
+  await locator.evaluate((el) =>
+    Promise.all(el.getAnimations().map((a) => a.finished.catch(() => undefined))),
+  );
+}
+
 /** A real CDP touch drag down the sheet's header, as a phone user swipes it away. */
 export async function swipeDown(page: Page, header: Locator) {
   const box = (await header.boundingBox())!;
