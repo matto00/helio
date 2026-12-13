@@ -176,6 +176,7 @@ export function ResourceContextList({ kind }: { kind: ContextKind }) {
             folders={folders}
             currentFolderId={folderOf(row.id)}
             itemId={row.id}
+            itemName={row.name}
             label={`Move ${row.name} to folder`}
             onPick={(folderId) => {
               setMovingId(null);

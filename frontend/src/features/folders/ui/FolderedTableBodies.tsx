@@ -68,6 +68,7 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
                   folders={folders}
                   currentFolderId={folderOf(item.id)}
                   itemId={item.id}
+                  itemName={item.name}
                   label={`Move ${item.name} to folder`}
                   onPick={(folderId) => {
                     setMovingId(null);

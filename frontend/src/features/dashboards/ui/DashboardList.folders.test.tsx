@@ -202,7 +202,7 @@ describe("DashboardList folders", () => {
     await screen.findByRole("region", { name: "Folder Daily" });
     fireEvent.click(screen.getByRole("button", { name: "Markets actions" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Move to…" }));
-    const picker = screen.getByRole("group", { name: "Move to" });
+    const picker = screen.getByRole("group", { name: "Move Markets to folder" });
     expect(within(picker).getByRole("button", { name: "Daily" })).toBeDisabled();
     fireEvent.click(within(picker).getByRole("button", { name: "Work" }));
     await waitFor(() =>
@@ -217,7 +217,7 @@ describe("DashboardList folders", () => {
     fireEvent.click(screen.getByRole("button", { name: "Markets actions" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Move to…" }));
     fireEvent.click(
-      within(screen.getByRole("group", { name: "Move to" })).getByRole("button", {
+      within(screen.getByRole("group", { name: "Move Markets to folder" })).getByRole("button", {
         name: "Unfiled",
       }),
     );
@@ -237,7 +237,9 @@ describe("DashboardList folders", () => {
     fireEvent.click(screen.getByRole("button", { name: "Markets actions" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Move to…" }));
     fireEvent.click(
-      within(screen.getByRole("group", { name: "Move to" })).getByRole("button", { name: "Work" }),
+      within(screen.getByRole("group", { name: "Move Markets to folder" })).getByRole("button", {
+        name: "Work",
+      }),
     );
     expect(await screen.findByText("Failed to move dashboard.")).toBeInTheDocument();
     expect(

@@ -1,0 +1,31 @@
+HEL-2097 red run, unchanged application code (HEAD 66f1049f2), lane DB helio_hel2097, dev 7529 / backend 10436.
+Command: npx playwright test <files> --workers=2 --reporter=list ; jest: npx jest --maxWorkers=3 MovePicker.sheet.test.tsx
+
+jest src/shared/folders/MovePicker.sheet.test.tsx
+  FAIL: Test suite failed to run: TS2322 Property 'itemName' does not exist on type 'IntrinsicAttributes & MovePickerProps'
+
+e2e/hel2097-move-picker-sheet.spec.ts (390 px, isMobile, touch)
+  FAIL x6  {sources,pipelines,connectors}: the picker is a sheet that names the item, {light,dark}  (no dialog named "Move <item> to")
+  FAIL x3  {sources,pipelines,connectors}: a pick files the item and focus lands on its opener in the new folder (sheet never opens)
+  FAIL     sources: a pick into a collapsed folder focuses that folder's header toggle
+  FAIL     pipelines: a failed move returns focus to the opener and shows the error
+  FAIL x2  connectors: every close path returns focus to the opener, motion full / off
+  PASS     the list surfaces that carry a picker are not rendered at 390 px  (D0 confirmed in the running app)
+
+e2e/hel2097-move-picker-hit-areas.spec.ts (1024 px, hasTouch, pointer: coarse)
+  FAIL x3  {sources,pipelines,connectors} table picker: hit extent >= 44 px on both axes, painted box compact
+           Painted boxes today: Raw 44x44, Finance 63x44, Q1 44x44, Archive 62x44, Unfiled 57x44, Cancel 52x44 (HEL-2078 D11);
+           the extent bisection is 44 (green) but the "painted box compact (< 40 px)" assertion is red.
+
+e2e/hel2097-move-picker-desktop.spec.ts (1280 px, light + dark)
+  PASS x5  sources/pipelines/connectors tables and sources/pipelines side lists: no dialog, box relative to row equals BASELINE
+           BASELINE (dx, dy, w, h relative to the row): sources-table [8,9,912,56], pipelines-table [12,1,904,56],
+           connectors-table [12,1,1152,56], dashboards-list [0,36,223,84], sources-list [0,38,223,84], pipelines-list [0,38,223,84]
+  FAIL     dashboards list picker: group is named "Move to", not "Move Spare board to folder" (D4)
+
+e2e/hel2078-deeplink-pipelines-list.spec.ts, new toHaveLength(1) assertions
+  PASS     GET /api/pipelines requests = 1 at 390 px and at 1280 px (value at HEAD measured: 1; no double fetch to fix)
+
+e2e/hel2078-overview-widths.spec.ts, new no-folder geometry check (375, 390)
+  PASS     base geometry at HEAD: sources table = wrapper (327, 342); pipelines table 700 px; connectors table 880 px
+           (red proof of this check is a mutation, recorded in the green phase)

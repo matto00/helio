@@ -51,11 +51,9 @@ function rowOpener(scope: Locator, kind: ListKind) {
   return scope.getByRole("button", { name: `${MOVING[kind]} actions` });
 }
 
-/** The dashboards picker is the generic "Move to" group (naming it is HEL-2097); the side lists name the item. */
+/** Every list picker names its item (the dashboards list since HEL-2097). */
 function pickerGroup(list: Locator, kind: ListKind) {
-  return list.getByRole("group", {
-    name: kind === "dashboards" ? "Move to" : `Move ${MOVING[kind]} to folder`,
-  });
+  return list.getByRole("group", { name: `Move ${MOVING[kind]} to folder` });
 }
 
 async function start(

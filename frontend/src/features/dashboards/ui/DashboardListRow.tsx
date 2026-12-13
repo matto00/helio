@@ -181,6 +181,8 @@ export function DashboardListRow({
           folders={folders}
           currentFolderId={folderOf(dashboard.id)}
           itemId={dashboard.id}
+          itemName={dashboard.name}
+          label={`Move ${dashboard.name} to folder`}
           onPick={(folderId) => handleMove(dashboard.id, folderId)}
           onCancel={() => setMovingId(null)}
         />

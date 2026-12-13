@@ -54,6 +54,8 @@ test.describe("at 390 px", () => {
     // Give a late list load time to land before reading what the sheet shows.
     await fresh.waitForLoadState("networkidle");
     console.log(`P|390|GET /api/pipelines requests=${listRequests.length}`);
+    // HEL-2097: exactly one list request, no double fetch.
+    expect(listRequests).toHaveLength(1);
     console.log(`P|390|sheet text=${(await dialog.innerText()).replace(/\n+/g, " / ")}`);
     for (const name of [...OWN, SHARED]) {
       await expect(dialog.getByRole("button", { name: new RegExp(name) })).toBeVisible();
@@ -106,6 +108,8 @@ test.describe("at 1280 px", () => {
     await expect(list.getByRole("link").first()).toBeVisible();
     await fresh.waitForLoadState("networkidle");
     console.log(`P|1280|GET /api/pipelines requests=${listRequests.length}`);
+    // HEL-2097: exactly one list request, no double fetch.
+    expect(listRequests).toHaveLength(1);
     console.log(`P|1280|side list text=${(await list.innerText()).replace(/\n+/g, " / ")}`);
     for (const name of OWN) {
       await expect(list.getByRole("link", { name: new RegExp(name) })).toBeVisible();

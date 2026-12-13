@@ -54,6 +54,19 @@ describe("BottomSheet size contract (CSS source)", () => {
     }
   });
 
+  // HEL-2097: the opt-in content-height modifier. The phone height is asserted in a real browser by
+  // `e2e/hel2097-move-picker-sheet.spec.ts`; this reads the source because jest stubs CSS.
+  it("`fit` is a three-class, default-off rule that only drops the height, leaving the max-height alone", () => {
+    const block = rules(mediaBlock(sheetCss, "max-width: 768px"));
+    const fit = block.find((r) => r.selector === ".ui-modal.bottom-sheet.bottom-sheet--fit");
+    expect(fit).toBeDefined();
+    expect(fit?.body).toMatch(/height:\s*auto\s*;/);
+    expect(fit?.body).not.toMatch(/max-height/);
+    expect(fit?.body).not.toMatch(/!important/);
+    const base = block.find((r) => r.selector === ".ui-modal.bottom-sheet");
+    expect(base?.body).toMatch(/max-height:\s*calc\(100dvh - var\(--space-4\)\)/);
+  });
+
   it("no BottomSheet rule applies `!important` to the width (specificity, not force, does the work)", () => {
     expect(sheetCss).not.toMatch(/width:[^;]*!important/);
   });
