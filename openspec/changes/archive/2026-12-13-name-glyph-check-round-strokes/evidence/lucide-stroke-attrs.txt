@@ -1,0 +1,12 @@
+Installed lucide-react: 1.89.0 (npm ci in the worktree)
+Probe: temporary jest test rendering every glyph IconThumbnail can draw (TYPE_ICONS + OUTPUT_KIND_GLYPHS, 13 glyphs) in jsdom
+and printing the root and each child's stroke-linecap / stroke-linejoin / vector-effect / style. The probe file was deleted.
+
+Result for ALL 13 glyphs (FileText, TextAlignStart, Image, Minus, ClipboardList, SquareDashed, Table, Hash, ChartColumn,
+LayoutGrid, ChartGantt, ScrollText, Sparkles):
+  <svg> root: stroke-linecap="round" stroke-linejoin="round"; no vector-effect; no style
+  every child (path/rect/circle/line): stroke-linecap, stroke-linejoin, vector-effect, style all absent (null)
+So the effective cap and join of every shape is "round" via the root. Nothing for D3's stop-and-escalate rule.
+
+Guard runtime before the change (npm --prefix frontend test -- --testPathPatterns=IconThumbnail.inkBands):
+  Tests: 7 passed; Time: 6.237 s (whole jest invocation incl. startup)

@@ -1,0 +1,5 @@
+Guard runtime (npm --prefix frontend test -- --testPathPatterns=IconThumbnail.inkBands, whole jest invocation, warm cache):
+  before: Tests: 7 passed, Time: 6.237 s (first run after npm ci, cold transform cache)
+  after:  Tests: 14 passed, Time: 2.867 s (7 existing + 7 new; warm cache)
+The two numbers differ mainly by jest's transform cache; the added work is one attribute walk per glyph (13 glyphs), negligible.
+Full frontend suite after the change: 1199 suites / 12224 tests passed, 280 s.
