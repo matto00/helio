@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { gotoAndAwaitAppBoot } from "./appBootWait";
 import {
   assertConnectorControlsCovered,
   assertPartitioned,
@@ -94,7 +95,7 @@ export function registerNarrowCells(widths: readonly NarrowWidth[]) {
           const route = routeKey === "pipeline-detail" ? `/pipelines/${pipelineId}` : routeKey;
           const viewName = `${routeKey === "pipeline-detail" ? "/pipelines/:id" : routeKey}@${width}`;
 
-          await page.goto(route);
+          await gotoAndAwaitAppBoot(page, route);
           await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
           await expect(page).toHaveURL(
             new RegExp(`${route.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),

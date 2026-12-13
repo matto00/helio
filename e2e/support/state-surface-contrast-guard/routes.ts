@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+import { gotoAndAwaitAppBoot } from "../appBootWait";
 import { waitForSettingsAuditTable } from "../settingsReady";
 import {
   CHROME_EXCLUDE,
@@ -37,7 +38,7 @@ export function registerRouteCells(routeKeys: readonly RouteKey[]) {
         const route = routeKey === "pipeline-detail" ? `/pipelines/${pipelineId}` : routeKey;
         const viewName = routeKey === "pipeline-detail" ? "/pipelines/:id" : routeKey;
 
-        await page.goto(route);
+        await gotoAndAwaitAppBoot(page, route);
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         // `location.href` re-checked before every reading, per CON-165.
         await expect(page).toHaveURL(

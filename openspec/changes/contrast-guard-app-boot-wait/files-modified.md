@@ -1,0 +1,7 @@
+- `e2e/support/appBootWait.ts` — new `gotoAndAwaitAppBoot`: request wait on the app's first-commit `GET /api/auth/me`, registered before goto, 30 s bound, messaged
+- `e2e/hel2111-contrast-guard-boot-wait.spec.ts` — new forced-slow-boot spec (entry imported 7 s after load)
+- `e2e/support/state-surface-contrast-guard/routes.ts` — route goto uses the boot wait
+- `e2e/support/state-surface-contrast-guard-narrow.ts` — route goto uses the boot wait
+- `e2e/support/state-surface-contrast-guard/cell.ts` — newCell's cold `/dashboards` goto uses the boot wait
+- `e2e/state-surface-contrast-guard-overlays-chrome.spec.ts` — overlays and chrome cells' `/dashboards` goto use the boot wait (final-gate CR1)
+- `openspec/changes/contrast-guard-app-boot-wait/` — probe.txt, evidence-base-red.txt, evidence-guard-red.txt, evidence-fix-green.txt, tasks

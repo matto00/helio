@@ -1,0 +1,35 @@
+HEL-2111 evidence-guard-red.
+
+== 1. OLD pattern (plain goto, then the default-window data-theme assertion), forced-slow boot (entry imported 7 s after load)
+Command: npx playwright test e2e/hel2111-contrast-guard-boot-wait.spec.ts --workers=1  (dev project, lane ports 7543/10450)
+Result: 1 failed. The failure is the 5000 ms default-window expect itself (C1), not goto or the 30 s test timeout:
+
+  Error: expect(locator).toHaveAttribute(expected) failed
+  Locator: locator('html')
+  Expected string: "dark"
+  Received string: ""
+  Timeout: 5000ms
+  Call log:
+    - Expect "toHaveAttribute" with timeout 5000ms
+    - waiting for locator('html')
+      9 x locator resolved to <html lang="en">...</html>
+        - unexpected value "null"
+  > 33 |   await page.goto("/dashboards");
+  > 34 |   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  1 failed (5.6s)
+
+== 2. Helper (e2e/support/appBootWait.ts gotoAndAwaitAppBoot) green on the same forced-slow boot
+Command: npx playwright test e2e/hel2111-contrast-guard-boot-wait.spec.ts --workers=1 --repeat-each=3
+  3 passed (29.0s)  (each ~9 s: the boot wait absorbs the 7 s delay, data-theme then holds on its default window)
+
+== 3. Mutation (a): the helper's `await booted` removed (registered, never awaited) -> RED, again the 5000 ms expect:
+  Expected string: "dark" / Received string: "" / Timeout: 5000ms
+  > 35 |   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  1 failed (5.5s)
+Restored; green again (evidence-fix-green.txt).
+
+== 4. Mutation (b): wait registered AFTER goto -- DROPPED, not killable deterministically. Reason (probe.txt, 1.1): on a
+normal boot `GET /api/auth/me` is issued AFTER the load event (load 1600 ms, request 1641 ms; goto() resolves at 1637),
+i.e. at about the moment goto resolves, so late registration is a race that sometimes still sees the request, and in the
+forced-slow case the request is far after load so (b) survives there too. No normal-speed test can fail it
+reliably. Registration order is held by the comment and code order in appBootWait.ts and by review.

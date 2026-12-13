@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { gotoAndAwaitAppBoot } from "./support/appBootWait";
 import {
   CHROME_EXCLUDE,
   type Counts,
@@ -41,7 +42,7 @@ test.describe("HEL-866 state-surface contrast guard", () => {
       // `helio.recentVisits`). Replay EXACTLY that sequence (never `/sources/<id>`, which the
       // unsplit walk never visits) so the palette population is the same SET, gating each step on
       // a readiness signal instead of a bare `goto` chain.
-      await page.goto("/dashboards");
+      await gotoAndAwaitAppBoot(page, "/dashboards");
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expect(page.getByRole("button", { name: DASH_NAME, exact: true })).toBeVisible();
       await page.goto("/sources");
@@ -126,7 +127,7 @@ test.describe("HEL-866 state-surface contrast guard", () => {
       const { client } = await newCell(page, request, theme);
       const results: ElementResult[] = [];
       const counts: Counts = { resolved: 0, unresolved: 0, pass: 0, fail: 0, advisory: 0 };
-      await page.goto("/dashboards");
+      await gotoAndAwaitAppBoot(page, "/dashboards");
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expect(page.locator(".app-command-bar")).toBeVisible();
       await page.waitForTimeout(200);
