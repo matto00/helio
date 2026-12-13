@@ -8,6 +8,7 @@ const ITEM_SEGMENT: Record<ResourceKind, string> = {
   connector: "connectors",
 };
 
+// eslint-disable-next-line no-restricted-syntax -- HEL-2117: passed to httpClient (axios applies the baseURL)
 const foldersPath = (kind: ResourceKind) => `/api/${kind}-folders`;
 
 export async function fetchResourceFolders(kind: ResourceKind): Promise<ResourceFolderList> {

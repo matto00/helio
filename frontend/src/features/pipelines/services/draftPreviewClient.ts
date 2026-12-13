@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../../../config/env";
+import { apiUrl } from "../../../services/apiUrl";
 import { CSRF_HEADER, CSRF_HEADER_VALUE } from "../../../services/csrfHeader";
 import type {
   DraftPreviewColumnType,
@@ -157,7 +157,7 @@ export function postDraftPreview(
   request: DraftPreviewRequest,
   signal: AbortSignal,
 ): Promise<Response> {
-  return fetch(`${API_BASE_URL}/api/pipelines/${encodeURIComponent(pipelineId)}/draft-preview`, {
+  return fetch(apiUrl(`/api/pipelines/${encodeURIComponent(pipelineId)}/draft-preview`), {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json", [CSRF_HEADER]: CSRF_HEADER_VALUE },

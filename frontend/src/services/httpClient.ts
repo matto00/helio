@@ -1,5 +1,5 @@
 import axios, { isAxiosError } from "axios";
-import { API_BASE_URL } from "../config/env";
+import { apiOrigin } from "../config/apiOrigin";
 import { CSRF_HEADER, CSRF_HEADER_VALUE } from "./csrfHeader";
 
 // HEL-287 CodeQL #8: session identity moved from a bearer token in
@@ -10,7 +10,7 @@ import { CSRF_HEADER, CSRF_HEADER_VALUE } from "./csrfHeader";
 // state-changing requests once the cookie can be sent cross-site (design.md
 // D4); harmless to send on GET.
 export const httpClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: apiOrigin(),
   withCredentials: true,
   headers: {
     [CSRF_HEADER]: CSRF_HEADER_VALUE,
@@ -41,11 +41,13 @@ export function setupAuthInterceptor(
         // HEL-1857: also skip `/api/auth/google/start`. An older backend answers a signed-out start with 401 (the path
         // is unmatched and falls through to `authenticate`); the caller falls back to the legacy redirect, which a
         // sign-out plus an SPA navigation to /login here would race.
+        /* eslint-disable no-restricted-syntax -- HEL-2117: substring checks on the request path, not a URL fetched */
         if (
           !url.includes("/api/auth/me") &&
           !url.includes("/api/auth/mfa") &&
           !url.includes("/api/auth/google/start")
         ) {
+          /* eslint-enable no-restricted-syntax */
           dispatch({ type: "auth/clearAuth" });
           navigate("/login");
         }

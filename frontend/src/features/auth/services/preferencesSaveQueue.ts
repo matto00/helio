@@ -3,7 +3,7 @@
 // At most one request is in flight; everything queued meanwhile is merged (latest value per key, an explicit `null`
 // kept) into ONE trailing request, sent as soon as the in-flight one settles. A failed request is never retried.
 
-import { API_BASE_URL } from "../../../config/env";
+import { apiUrl } from "../../../services/apiUrl";
 import { CSRF_HEADER, CSRF_HEADER_VALUE } from "../../../services/csrfHeader";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
 import type { PreferencesPatch } from "../types/user";
@@ -32,7 +32,7 @@ let pendingKeepalive = false;
 async function transmit(patch: QueuedPreferencesPatch, keepalive: boolean): Promise<boolean> {
   try {
     if (keepalive) {
-      const response = await fetch(`${API_BASE_URL}/api/users/me/preferences`, {
+      const response = await fetch(apiUrl("/api/users/me/preferences"), {
         method: "PATCH",
         keepalive: true,
         credentials: "include",

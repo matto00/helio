@@ -1,10 +1,11 @@
-import { API_BASE_URL } from "../config/env";
+import { apiUrl } from "./apiUrl";
 
 // HEL-2104: the ONE builder of an upload image URL. In prod the SPA (Firebase Hosting) and the API (Cloud Run) are
 // different origins with no `/api` rewrite, so a root-relative `/api/uploads/image/<id>` asks the SPA host and gets the
 // HTML shell. Every client-built upload URL goes through here and targets `API_BASE_URL` (empty in dev/e2e, where the
 // Vite proxy serves `/api` same-origin and the URL stays root-relative).
 
+// eslint-disable-next-line no-restricted-syntax -- HEL-2117: prefix matched against stored URLs and joined by apiUrl()
 const UPLOADS_PATH_PREFIX = "/api/uploads/image/";
 const HELIO_IMAGE_PREFIX = "helio://uploads/image/";
 
@@ -17,7 +18,7 @@ function isSafeId(id: string): boolean {
 
 /** `<API origin>/api/uploads/image/<id>` (root-relative when no API base is configured). */
 export function uploadImageUrl(uploadId: string): string {
-  return `${API_BASE_URL}${UPLOADS_PATH_PREFIX}${uploadId}`;
+  return apiUrl(`${UPLOADS_PATH_PREFIX}${uploadId}`);
 }
 
 /**

@@ -1,0 +1,19 @@
+Task 4.2: e2e against the lane stack (dev 7549, backend 10456, DB helio_hel2117, ANTHROPIC_API_KEY empty, API_BASE_URL empty so URLs stay root-relative).
+
+Servers: scripts/concertino/start-servers.sh <worktree> 7549 10456 HEL-2117 -> READY backend, READY frontend; stopped with stop-servers.sh afterwards.
+
+Command (DATABASE_URL, DB_USER, DEV_PORT, BACKEND_PORT exported in the same shell command):
+  npx playwright test --workers=2 --reporter=list \
+    e2e/hel1643-run-events-reconnect.spec.ts            (run-events SSE reconnect, the fixed route)
+    e2e/hel908-full-flow.spec.ts                        (pipeline run, run status)
+    e2e/hel1786-shared-dashboard-freshness-role-refresh.spec.ts   (run-finish refresh / freshness)
+    e2e/hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts (run status chip in the pipeline editor)
+    e2e/hel1631-draft-mode-burst-discard-save.spec.ts   (pipeline editor save/run)
+    e2e/hel912-lanes-rejoin.spec.ts                     (pipeline run)
+    e2e/hel2083-image-background.spec.ts, e2e/hel2083-image-plates.spec.ts   (image canvas / uploads)
+    e2e/hel1587-public-viewer-layout.spec.ts            (public viewer incl. image)
+    e2e/hel2103-gradient-error-banner.spec.ts           (image background uploads)
+Result: exit code 0, "45 passed (6.9m)", 0 failed, 0 flaky.
+Test-count line from the run: "✓ 45 [dev] › e2e/hel2103-gradient-error-banner.spec.ts:37:11 ... (36.6s)" then "45 passed (6.9m)".
+Note: e2e runs with an empty API_BASE_URL, so this shows dev/e2e behaviour is unchanged (acceptance criterion 5); the cross-origin
+behaviour is proven by the jest tests with a mocked origin, and the owner checks the live run-status chip after release.

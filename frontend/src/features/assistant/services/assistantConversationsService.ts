@@ -12,6 +12,7 @@ import type {
 // this codebase, `AssistantConversationRoutes` completes with
 // `records.map(summaryOf)` directly.
 
+// eslint-disable-next-line no-restricted-syntax -- HEL-2117: passed to httpClient (axios applies the baseURL)
 const BASE_PATH = "/api/assistant-conversations";
 
 export interface CreateConversationRequest {

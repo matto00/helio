@@ -1,0 +1,10 @@
+Mutation 3.5(b): in config/apiOrigin.ts, apiOrigin() returns `API_BASE_URL ?? ""` (the stripTrailingSlashes call removed).
+
+jest pipelineRunFanout.origin + pipelineRunFanout.trailingSlash + apiOrigin* -> Tests: 1 failed, 11 passed, 12 total
+FAIL src/features/panels/services/pipelineRunFanout.trailingSlash.test.ts
+    Expected value: "https://api.example.test/api/pipelines/pipe-slash/run-events"
+    Received array: ["https://api.example.test//api/pipelines/pipe-slash/runs/latest", "https://api.example.test//api/pipelines/pipe-slash/run-events"]
+
+(The direct stripTrailingSlashes unit tests stay green by design: they test the pure function, the fanout test is the one that proves apiOrigin() applies it. The file-level mock never strips.)
+
+Reverted afterwards with `git checkout -- frontend/src/config/apiOrigin.ts` (git diff empty).

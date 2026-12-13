@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { API_BASE_URL } from "../../../config/env";
+import { apiUrl } from "../../../services/apiUrl";
 import { startGoogleSignIn } from "../services/authService";
 import { navigateTo } from "../utils/navigateTo";
 import { rememberReturnTo } from "../utils/postLoginReturnTo";
 
 /** The legacy top-level kickoff: today's flow, and what a failed start falls back to. */
-const LEGACY_KICKOFF = `${API_BASE_URL}/api/auth/google`;
+const LEGACY_KICKOFF = apiUrl("/api/auth/google");
 
 /**
  * HEL-1857: the Google button's behavior, shared by `LoginPage` and `RegisterPage`.

@@ -1,0 +1,13 @@
+Mutation 3.5(a): re-add the bare fetch(`/api/pipelines/${pipelineId}/run-events`) in pipelineRunFanout.ts (no apiUrl).
+
+npm --prefix frontend run lint -> exit=1
+  frontend/src/features/panels/services/pipelineRunFanout.ts
+    272:28  error  A root-relative /api URL hits the SPA host in prod. Build it with apiUrl() (services/apiUrl.ts) or pass it to httpClient (HEL-2117)  no-restricted-syntax
+  1 problem (1 error, 0 warnings)
+
+jest pipelineRunFanout.origin + pipelineRunFanout.trailingSlash -> Tests: 2 failed, 2 total
+  trailingSlash: Expected "https://api.example.test/api/pipelines/pipe-slash/run-events"
+                 Received ["https://api.example.test/api/pipelines/pipe-slash/runs/latest", "/api/pipelines/pipe-slash/run-events"]
+  origin:        the run-events entry is "/api/pipelines/pipe-origin/run-events" instead of the https://api.example.test one.
+
+Reverted afterwards with `git checkout -- frontend/src/features/panels/services/pipelineRunFanout.ts` (git diff empty).

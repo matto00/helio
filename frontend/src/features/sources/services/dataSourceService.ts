@@ -74,6 +74,7 @@ export async function deleteSource(sourceId: string): Promise<void> {
 }
 
 export async function refreshSource(sourceId: string, kind: DataSourceKind): Promise<DataSource> {
+  // eslint-disable-next-line no-restricted-syntax -- HEL-2117: passed to httpClient (axios applies the baseURL)
   const base = kind === "rest_api" || kind === "sql" ? "/api/sources" : "/api/data-sources";
   const response = await httpClient.post<DataSource>(`${base}/${sourceId}/refresh`);
   return response.data;
@@ -92,9 +93,11 @@ export async function fetchCsvPreview(
   sourceId: string,
   limit?: number,
 ): Promise<CsvPreviewResponse> {
+  /* eslint-disable no-restricted-syntax -- HEL-2117: passed to httpClient (axios applies the baseURL) */
   const url = limit
     ? `/api/data-sources/${sourceId}/preview?limit=${limit}`
     : `/api/data-sources/${sourceId}/preview`;
+  /* eslint-enable no-restricted-syntax */
   const response = await httpClient.get<CsvPreviewResponse>(url);
   return response.data;
 }

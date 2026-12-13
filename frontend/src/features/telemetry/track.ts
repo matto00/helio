@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../../config/env";
+import { apiUrl } from "../../services/apiUrl";
 import { markFirstDashboardDelivered } from "./firstDashboardFlag";
 
 /** The one typed client event union; mirrors the server's allow-list (`ProductEventRegistry`).
@@ -91,7 +91,7 @@ function persist(): void {
 }
 
 async function send(batch: QueuedEvent[]): Promise<"sent" | "drop" | "retry"> {
-  const response = await fetch(`${API_BASE_URL}/api/events`, {
+  const response = await fetch(apiUrl("/api/events"), {
     method: "POST",
     credentials: "include",
     keepalive: true,

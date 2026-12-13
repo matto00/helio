@@ -28,9 +28,11 @@ export interface RunResult {
 }
 
 export async function runPipeline(pipelineId: string, dryRun?: boolean): Promise<RunResult> {
+  /* eslint-disable no-restricted-syntax -- HEL-2117: passed to httpClient (axios applies the baseURL) */
   const url = dryRun
     ? `/api/pipelines/${pipelineId}/run?dry=true`
     : `/api/pipelines/${pipelineId}/run`;
+  /* eslint-enable no-restricted-syntax */
   const response = await httpClient.post<RunResult>(url);
   invalidatePipeline(pipelineId);
   return response.data;

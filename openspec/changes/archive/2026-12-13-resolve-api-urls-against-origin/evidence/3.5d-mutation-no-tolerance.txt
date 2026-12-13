@@ -1,0 +1,9 @@
+Mutation 3.5(d) (skeptic round 5 non-blocking note): in config/apiOrigin.ts remove `?? ""`, i.e. `stripTrailingSlashes(API_BASE_URL)`.
+
+jest apiOrigin + ConnectMcpPage + commandRegistry -> Test Suites: 2 failed, 3 passed, 5 total; Tests: 1 failed, 17 passed
+FAIL src/features/mcpConnect/ui/ConnectMcpPage.test.tsx
+    TypeError: Cannot read properties of undefined (reading 'replace')   (httpClient.ts load -> apiOrigin() with a config/env mock lacking API_BASE_URL)
+FAIL src/config/apiOrigin.tolerance.test.ts
+    TypeError: Cannot read properties of undefined (reading 'replace')
+
+Reverted afterwards with `git checkout -- frontend/src/config/apiOrigin.ts` (git diff empty).
