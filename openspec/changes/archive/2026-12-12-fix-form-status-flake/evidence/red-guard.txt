@@ -1,0 +1,12 @@
+HEL-2109 task 2.1 RED: per-principal rate guard (attachContextApiCounter per context, asserted in afterAll) added to the UNMODIFIED
+test layout of e2e/hel1819-form-live-region-gap.spec.ts. Lane stack: backend :10448, dev :7541, DB helio_hel2109.
+Command: nice -n 19 npx playwright test e2e/hel1819-form-live-region-gap.spec.ts --workers=2 --repeat-each=3 --reporter=list
+No CPU load. Result: 3 failed, 9 passed (58.4s): red rate 3/3 repeats; all 3 failures are the afterAll guard (attributed to the last test of each repeat);
+the 4 functional tests of each repeat passed, because no 429 reached the submit on this fast local machine (the limit is not hit locally, only over target).
+
+Guard failure of each repeat (principal, charged /api requests in the worst 60 s window, limit 120, target <= 90):
+  repeat0: (message cut from this capture; same guard, same principal "owner")
+  repeat1: owner: 118 /api requests, max 60s window 118 (limit 120, target <= 90), 0 x 429; top: 28 GET /api/data-sources/:id/schema; 11 GET /api/pipelines/:id/runs/latest; 10 GET /api/pipelines/:id; 7 POST /api/panels; 7 GET /api/auth/me; 7 GET /api/dashboard-folders; 7 GET /api/dashboards; 7 GET /api/dashboard-changes
+  repeat2: owner: 119 /api requests, max 60s window 119 (limit 120, target <= 90), 0 x 429; top: 28 GET /api/data-sources/:id/schema; 11 GET /api/pipelines/:id/runs/latest; 11 GET /api/pipelines/:id; 7 POST /api/panels; 7 GET /api/auth/me; 7 GET /api/dashboard-folders; 7 GET /api/dashboards; 7 GET /api/dashboard-changes
+The measurer principal is not listed (under target in all three). The owner sits 1-2 requests under the 120 limit locally; CI is slower
+so the window opens earlier relative to the work and the limit is crossed (CI traces: 125-132 charged entries, submit refused).

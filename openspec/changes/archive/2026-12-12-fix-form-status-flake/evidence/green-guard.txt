@@ -1,0 +1,16 @@
+HEL-2109 tasks 3.x/4.x GREEN. Lane stack backend :10448, dev :7541, DB helio_hel2109. Playwright --workers=2.
+Layout: one fresh principal per page-driving test (e2e/support/formStackFixture.ts), guard per principal (max 60s window <= 90, zero 429s)
+asserted in afterEach after cleanup; real submit asserted 2xx via waitForResponse registered before the click; route-fulfilled 400 marked uncharged.
+
+Run A (no load): npx playwright test e2e/hel1819-form-live-region-gap.spec.ts --workers=2 --repeat-each=3  -> 12 passed (1.0m), 3/3 repeats (12/12 tests).
+Run B (load: 3 x `nice -n 19 node -e 'for(;;){}'`, pids 1473519 1473520 1473521, killed by exact PID afterwards, verified gone): --repeat-each=5 -> 20 passed (1.8m), 5/5.
+Per-principal worst 60 s window over both runs (limit 120, target 90), 0 x 429 everywhere:
+  gap-light-owner 64-66, gap-dark-owner 64-66, live-region-owner 35, heights-owner (seeding only) 20, heights-viewer (editor grantee, drives page) 38-41.
+(Red layout for comparison, evidence/red-guard.txt: shared owner 118-119 in one window, 3/3 red.)
+Cleanup mutation (3.2): deleting the sources before the pipeline made the live-region test fail with
+  "cleanup DELETE /api/data-sources/<id>: ... This source is still referenced by pipeline(s) ..." (409); reverted.
+D3 supplementary induced burn (no natural local run 429ed the submit; red layout, 125 extra GET /api/auth/me by the owner before the submit, reverted):
+  status region stayed "" (Expected /\S/, Received ""), owner 161 requests, 41 x 429 -> the AC1 symptom reproduced locally. The alert region text
+  was shown as "Rate limit exceeded" in all four CI DOM snapshots (probe-ci.txt); the local trace did not carry a post-failure DOM snapshot.
+Gates: eslint --max-warnings 0 (exit 0), prettier --check (exit 0), tsc --noEmit -p e2e/tsconfig.json (exit 0).
+File sizes: e2e/hel1819-form-live-region-gap.spec.ts 244 lines, e2e/support/formStackFixture.ts 200 lines.
