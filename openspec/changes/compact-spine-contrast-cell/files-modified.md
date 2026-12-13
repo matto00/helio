@@ -1,6 +1,0 @@
-- `e2e/support/state-surface-contrast-guard-narrow.ts` — `compactSpine` flag, the 1000 px pipeline-detail entry, the compact assertions, header comment
-- `e2e/support/state-surface-contrast-guard-compact-spine.ts` — new helpers: seed a second step, assert the compact layout, find the unselected row's menu trigger
-- `e2e/state-surface-contrast-guard-narrow-1000.spec.ts` — new part file for the 1000 px compact-spine cell (both themes)
-- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.css` — visible hover for the Output disclosure toggle (design D6)
-- `openspec/changes/compact-spine-contrast-cell/measurements.md` — compact interval, chosen width, toggle rung, cost
-- `openspec/changes/compact-spine-contrast-cell/{toggle-red-run,toggle-mutation-run,red-run,layout-mutation-run,green-run}.txt` — red/green evidence
