@@ -77,6 +77,53 @@ function sectionOf(page: Page): Locator {
   return page.locator("section").filter({ has: page.getByRole("heading", { name: SECTION_NAME }) });
 }
 
+// HEL-2100 — the id's hover underline is its bottom border, so the id box must be only as wide as its text, and an id
+// wider than its cell must still be capped at the cell (keeping its ellipsis). Widths are logged raw (fractional span
+// width against an integer clientWidth can differ by up to ~0.5 px; the tolerance is 1 px).
+async function assertIdUnderlineWidth(section: Locator, label: string) {
+  const m = await section.evaluate((root, longId) => {
+    const spans = Array.from(
+      root.querySelectorAll<HTMLElement>("td:nth-child(2) .audit-event-table__id"),
+    );
+    const textWidth = (el: HTMLElement) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect().width;
+    };
+    const uuids = spans
+      .filter((s) => s.textContent?.length === 36)
+      .map((s) => ({ box: s.getBoundingClientRect().width, text: textWidth(s) }));
+    const long = spans.find((s) => s.textContent === longId);
+    let cell: { box: number; content: number; sw: number; cw: number } | null = null;
+    if (long) {
+      const td = long.closest("td") as HTMLElement;
+      const cs = getComputedStyle(td);
+      cell = {
+        box: long.getBoundingClientRect().width,
+        content: td.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+        sw: long.scrollWidth,
+        cw: long.clientWidth,
+      };
+    }
+    return { uuids, cell };
+  }, LONG_ID);
+  console.log(`HEL-2100 ${label} id widths: ${JSON.stringify(m)}`);
+  expect(m.uuids.length, "the page has 36-character ids to measure").toBeGreaterThan(0);
+  const over = m.uuids
+    .filter((u) => Math.abs(u.box - u.text) > 1)
+    .map((u) => `box ${u.box} vs text ${u.text}`);
+  expect.soft(over, "the id's hover underline is no wider than its text").toEqual([]);
+  expect.soft(m.cell, "the long id is on the page").not.toBeNull();
+  if (m.cell) {
+    expect
+      .soft(
+        m.cell.sw > m.cell.cw && Math.abs(m.cell.box - m.cell.content) <= 1,
+        `a long id is capped at its cell and keeps its ellipsis: ${JSON.stringify(m.cell)}`,
+      )
+      .toBe(true);
+  }
+}
+
 async function headerWidths(section: Locator): Promise<number[]> {
   return section
     .locator("thead th")
@@ -130,6 +177,8 @@ test("audit table column widths are identical across every sort key and directio
   expect.soft(truncatedUuids, "no 36-character id is truncated at 1280 px").toEqual([]);
 
   expect.soft(await spilledWhenCells(section), "no When timestamp spills into Source").toEqual([]);
+
+  await assertIdUnderlineWidth(section, "1280 px");
 
   // The id is a tab stop, so hovering it must visibly change it. Hovering it also hovers its row (which washes
   // `--app-surface-raised`), so measure against the HOVERED row, not the resting backdrop: the id's own background
@@ -237,6 +286,8 @@ test("a long resource id never wraps at 390 px and stays reachable", async ({ pa
 
   expect.soft(await spilledWhenCells(section), "no When timestamp spills into Source").toEqual([]);
 
+  await assertIdUnderlineWidth(section, "390 px");
+
   // The id element: clipped (ellipsis) before focus, shown in full once keyboard focus reaches it.
   const idEl = section.locator("td span").filter({ hasText: LONG_ID });
   expect.soft(await idEl.count(), "the id has its own element").toBe(1);
@@ -287,6 +338,7 @@ test("a long resource id never wraps at 390 px and stays reachable", async ({ pa
     expect.soft(spilled, `no When timestamp spills under the ${style} type style`).toEqual([]);
   }
   // An ordinary 36-character UUID has real headroom in the Resource column (not exactly full) at the minimum width.
+  // HEL-2100: the id span now sizes to its text, so the column's room is its cell's content width, not the span's.
   const uuidSlack = await section.locator("td:nth-child(2) span").evaluateAll((spans) =>
     spans
       .filter((s) => s.textContent?.length === 36)
@@ -294,7 +346,10 @@ test("a long resource id never wraps at 390 px and stays reachable", async ({ pa
         // scrollWidth never drops below clientWidth, so measure the text itself.
         const range = document.createRange();
         range.selectNodeContents(s);
-        return s.clientWidth - range.getBoundingClientRect().width;
+        const td = s.closest("td") as HTMLElement;
+        const cs = getComputedStyle(td);
+        const content = td.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        return content - range.getBoundingClientRect().width;
       }),
   );
   console.log(`HEL-2075 smallest 36-character id slack at 390 px: ${Math.min(...uuidSlack)}`);

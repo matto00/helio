@@ -1,0 +1,5 @@
+- `frontend/src/features/audit/ui/AuditEventTable.css` — id span `width: fit-content; max-width: 100%` so the hover underline is only as wide as the text
+- `e2e/hel2075-audit-table-stable-widths.spec.ts` — underline-width helper at 1280 and 390 px; headroom probe re-based onto the cell's content width
+- `DESIGN.md` — truncated-value note describes the hover underline
+- `openspec/changes/archive/2026-12-11-audit-table-stable-widths/tasks.md` — note under task 3.5 that its wash was dropped and 3.6 replaced it
+- `openspec/changes/audit-id-hover-underline-width/` — tasks ticked, evidence/ (before, red run, green and mutation, after)

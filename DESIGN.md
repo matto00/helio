@@ -858,7 +858,13 @@ Settings audit table, HEL-2075) sets `table-layout: fixed`, percentage widths
 on header-cell modifier classes and `width: max(100%, <N>rem)` so a narrow
 viewport scrolls instead of squeezing. A value that can outgrow its column
 (an id) is truncated with an ellipsis and keeps its full text in the DOM, a
-`title`, and a tab stop that un-clips it on `:focus`.
+`title`, and a tab stop that un-clips it on `:focus`. Its hover state is a
+transparent bottom border reserved at rest (so nothing shifts) that turns
+`--app-border-strong` while the text steps up to `--app-text`, because the hovered row already washes the background
+and a wash on the id would be invisible. The border is the underline, so the
+value is `width: fit-content; max-width: 100%` (HEL-2100): the underline is
+only as wide as the visible text, and an id wider than its cell is still capped
+at the cell and keeps its ellipsis.
 
 ### DataGrid cell density
 

@@ -1,0 +1,14 @@
+HEL-2100 before-measurement (current CSS, running app on DEV_PORT 7532, lane DB helio_hel2100)
+Source: the HEL-2100 helper in e2e/hel2075-audit-table-stable-widths.spec.ts (id span getBoundingClientRect().width
+vs a Range over its text; raw numbers logged).
+
+1280 px (light and dark identical): span box 254.390625 px, text 216 px  => overshoot 38.39 px (ticket claim ~38: confirmed)
+  long id: box 254.390625, cell content 254, scrollWidth 660 > clientWidth 254 (ellipsis, capped at cell)
+390 px (light and dark identical): span box 252.46875 px, text 216 px   => overshoot 36.47 px
+  long id: box 252.46875, cell content 252, scrollWidth 660 > clientWidth 252
+Re-based 390 px headroom probe on current CSS: smallest 36-character id slack 36 (>= 32 passes), dark run logged 36.
+Every one of the 48 UUID spans on page 1 overshoots at both viewports. Theme does not change the geometry.
+Screenshots: none were saved to the scratch directory before the fix. The spec's evidencePath pngs went to the worktree's
+gitignored e2e-evidence/HEL-2075/ and are not retained. The retained visual evidence (after the fix) is the evaluator's
+screenshots in /home/matt/Development/helio/.concertino/scratch/HEL-2100/eval-*.png. The numbers above come from the
+spec helper's console log (a Range over the text vs the span's getBoundingClientRect), not from the screenshots.

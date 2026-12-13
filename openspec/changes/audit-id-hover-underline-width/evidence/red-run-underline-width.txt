@@ -1,0 +1,17 @@
+NOTE: this file is a hand-written summary; the entry counts and error text below are paraphrased from the run output, not a verbatim capture.
+RED RUN on the current CSS (no CSS edit yet): npx playwright test e2e/hel2075-audit-table-stable-widths.spec.ts --workers=2
+Light run, then dark run (HEL2075_THEME=dark). Result both themes: 2 failed (full spec file, both tests).
+
+1) [dev] hel2075-audit-table-stable-widths.spec.ts:153 audit table column widths are identical across every sort key and direction
+   Error: the id's hover underline is no wider than its text
+   Received: 47 entries of "box 254.390625 vs text 216" (at 1280 px)
+   (sort-loop column widths unchanged; every other assertion in that test passed)
+2) [dev] hel2075-audit-table-stable-widths.spec.ts:256 a long resource id never wraps at 390 px and stays reachable
+   Error: the id's hover underline is no wider than its text
+   Received: 47+ entries of "box 252.46875 vs text 216" (at 390 px)
+   Re-based headroom probe on current CSS: "HEL-2075 smallest 36-character id slack at 390 px: 36" (>= 32, passed; dark run logged 36).
+
+Logged raw numbers, 1280 px: {"box":254.390625,"text":216} per UUID; long id cell {"box":254.390625,"content":254,"sw":660,"cw":254}
+Logged raw numbers, 390 px:  {"box":252.46875,"text":216} per UUID; long id cell {"box":252.46875,"content":252,"sw":660,"cw":252}
+The long-id "capped at its cell" assertion passes on current CSS (a block box is already the cell width); it exists to catch the mutation in task 2.2.
+Note: the dark run's output was filtered through grep by mistake (a pipe, against the lane constraint); the light run's output was read in full.

@@ -1,0 +1,15 @@
+HEL-2100 after-measurement (width: fit-content; max-width: 100%), running app on DEV_PORT 7532, lane DB helio_hel2100.
+Light and dark both: full e2e/hel2075-audit-table-stable-widths.spec.ts green (2 passed each, 18.4 s / 18.5 s).
+
+1280 px (light, dark): every UUID span box 216 px == text 216 px (before: 254.39, overshoot 38.39 px -> 0)
+  long id: box 254.390625 (cell content 254), scrollWidth 660 > clientWidth 254: capped at the cell, ellipsis kept
+  hover: border rgba(0,0,0,0) -> rgba(33,29,25,0.2) light / rgba(242,239,233,0.18) dark; height 14 -> 14 (no shift)
+390 px (light, dark): every UUID span box 216 px == text 216 px (before: 252.47, overshoot 36.47 px -> 0)
+  long id before focus {"sw":660,"cw":252} (ellipsis); focused {"sw":252,"cw":252} (full value, wrapped in its cell), title = full id
+  re-based headroom probe: smallest 36-character id slack 36 (>= 32), identical to before the fix
+  When cells spilling at 390 px under sans/serif/mono: 0
+HEL-866 state-surface contrast guard (routes-dense incl. /settings, overlays-chrome): 12 passed. AuditEventTable jest: 8 passed.
+Screenshots: none were saved to the scratch directory by the executor. The spec's evidencePath pngs went to the worktree's
+gitignored e2e-evidence/HEL-2075/ and are not retained. The retained visual evidence is the evaluator's screenshots in
+/home/matt/Development/helio/.concertino/scratch/HEL-2100/eval-*.png (UUID hover, long id unfocused and focused, both
+viewports and themes). The numbers above come from the spec helper's console log.

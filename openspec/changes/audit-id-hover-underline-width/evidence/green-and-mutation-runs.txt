@@ -1,0 +1,11 @@
+GREEN (CSS: width: fit-content; max-width: 100%), light theme, full spec file: 2 passed (18.4s)
+  1280 px: every UUID span box 216 == text 216 (was 254.39); long id {"box":254.390625,"content":254,"sw":660,"cw":254}
+  390 px:  every UUID span box 216 == text 216 (was 252.47); long id {"box":252.46875,"content":252,"sw":660,"cw":252}
+  re-based headroom probe: "HEL-2075 smallest 36-character id slack at 390 px: 36" (same value as on the old CSS; threshold >= 32)
+  focused long id at 390 px: {"sw":252,"cw":252} (shown in full, wrapped inside its cell); id before focus {"sw":660,"cw":252} (ellipsis)
+
+MUTATION: remove `max-width: 100%` (keep `width: fit-content`), same spec file: 2 failed.
+  1) :155 (1280 px)  Error: a long id is capped at its cell and keeps its ellipsis: {"box":660,"content":254,"sw":660,"cw":660}
+  2) :258 (390 px)   Error: a long id is capped at its cell and keeps its ellipsis: {"box":660,"content":252,"sw":660,"cw":660}
+     plus the pre-existing "the id is ellipsised before focus" (Expected > 660, Received 660).
+  The NEW assertion's own message fails at both viewports. Mutation restored afterwards.
