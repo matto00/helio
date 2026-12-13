@@ -1,0 +1,14 @@
+Task 1.3 red run: the guard rule does not exist yet in eslint.config.cjs.
+Command: node scripts/check-api-url-guard.mjs        -> exit=1
+
+check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - fetch of a string literal: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - fetch of a template literal: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - EventSource: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - window.open: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - JSX img src: expected a no-restricted-syntax report in frontend/src/features/x/Probe.tsx, got none
+  - bare const: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - API_BASE_URL import: expected a no-restricted-imports report in services/foo.ts, got none
+
+Command: node scripts/check-api-url-guard.selftest.mjs -> exit=1 (case (a), the real config, is red for the same reasons;
+cases (b)-(d) only become meaningful once the rule lands, task 3.4).

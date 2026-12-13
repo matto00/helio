@@ -52,11 +52,13 @@ export function mapAskResponse(raw: unknown): AskResponse {
   };
 }
 
+/* eslint-disable no-restricted-syntax -- HEL-2117: the path is passed to httpClient (axios applies the baseURL) */
 function askPath(scope: AskScope): string {
   return scope.kind === "panel"
     ? `/api/dashboards/${scope.id}/panels/${scope.panelId}/ask`
     : `/api/outputs/${scope.id}/ask`;
 }
+/* eslint-enable no-restricted-syntax */
 
 async function ask(scope: AskScope, question: string): Promise<AskResponse> {
   const response = await httpClient.post<unknown>(askPath(scope), { question });

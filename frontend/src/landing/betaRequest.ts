@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config/env";
+import { apiUrl } from "../services/apiUrl";
 import { CSRF_HEADER, CSRF_HEADER_VALUE } from "../services/csrfHeader";
 
 export type BetaOutcome =
@@ -16,7 +16,7 @@ export type BetaOutcome =
 export async function requestBeta(fetchImpl: typeof fetch = fetch): Promise<BetaOutcome> {
   let response: Response;
   try {
-    response = await fetchImpl(`${API_BASE_URL}/api/beta-access/request`, {
+    response = await fetchImpl(apiUrl("/api/beta-access/request"), {
       method: "POST",
       credentials: "include",
       headers: { [CSRF_HEADER]: CSRF_HEADER_VALUE },

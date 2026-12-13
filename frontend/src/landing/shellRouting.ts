@@ -7,6 +7,7 @@
  * Returns the shell to serve, or `null` when the request is not a page navigation (a built file,
  * the API, or a Vite internal) and must be served as-is.
  */
+// eslint-disable-next-line no-restricted-syntax -- HEL-2117: path prefixes matched against the current location, not a URL fetched
 const PASS_THROUGH_PREFIXES = ["/api/", "/health", "/@", "/src/", "/node_modules/"];
 
 /** The static legal pages (HEL-1855), each served at its clean path. `firebase.json` rewrites the same two paths. */

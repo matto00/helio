@@ -1,0 +1,13 @@
+Mutation 3.5(c): delete the no-restricted-syntax guard block from eslint.config.cjs.
+
+node scripts/check-api-url-guard.mjs -> exit=1
+check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - fetch of a string literal: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - fetch of a template literal: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - EventSource: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - window.open: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - JSX img src: expected a no-restricted-syntax report in frontend/src/features/x/Probe.tsx, got none
+  - bare const: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+
+Reverted afterwards with `git checkout -- eslint.config.cjs` (git diff empty). Selftest cases (b)-(d) additionally prove the
+removed-block, later-override and removed-imports variants red against the real config (selftest exit 0 on the real tree).

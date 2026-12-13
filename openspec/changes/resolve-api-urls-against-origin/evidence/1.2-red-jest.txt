@@ -1,0 +1,19 @@
+Task 1.2 red run (before any implementation). Command, from the worktree root:
+  nice -n 19 npm --prefix frontend test -- --maxWorkers=3 --testPathPatterns='origin.test|trailingSlash|apiOrigin'
+Exit code: 1   (Test Suites: 5 failed, 5 passed, 10 total; the 5 passed are pre-existing *origin* specs matched by the pattern)
+
+FAIL src/features/panels/services/pipelineRunFanout.origin.test.ts
+  Expected "https://api.example.test/api/pipelines/pipe-origin/runs/latest" and ".../run-events"
+  Received "/api/pipelines/pipe-origin/runs/latest" and "/api/pipelines/pipe-origin/run-events"
+FAIL src/features/panels/services/pipelineRunFanout.trailingSlash.test.ts
+  Expected value: "https://api.example.test/api/pipelines/pipe-slash/run-events"
+  Received array: ["/api/pipelines/pipe-slash/runs/latest", "/api/pipelines/pipe-slash/run-events"]
+FAIL src/features/pipelines/hooks/usePipelineRunEvents.origin.test.ts
+  Expected: "https://api.example.test/api/pipelines/pipe-hook-origin/run-events"
+  Received: "/api/pipelines/pipe-hook-origin/run-events"
+FAIL src/config/apiOrigin.tolerance.test.ts
+  TS2307: Cannot find module './apiOrigin' or its corresponding type declarations.
+FAIL src/config/apiOrigin.test.ts
+  TS2307: Cannot find module './apiOrigin' or its corresponding type declarations.
+
+Tests: 3 failed, 13 passed (the two apiOrigin suites fail to compile: the module does not exist yet).

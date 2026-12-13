@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
+import { apiUrl } from "../../../services/apiUrl";
 import { computeRetryDelayMs } from "../../panels/services/pipelineRunFanout";
 import { fetchRunRecord } from "../services/pipelineRunRecordService";
 import { readRunStatusEvents } from "./runEventsSseReader";
@@ -191,7 +192,7 @@ export function usePipelineRunEvents({
 
       let response: Response;
       try {
-        response = await fetch(`/api/pipelines/${pipelineId}/run-events`, {
+        response = await fetch(apiUrl(`/api/pipelines/${pipelineId}/run-events`), {
           credentials: "include",
           signal: conn.signal,
         });

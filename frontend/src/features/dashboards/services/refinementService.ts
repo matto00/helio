@@ -9,6 +9,7 @@ import type { RefinementRequest, RefinementResult } from "../types/refinement";
  *  `authoringService.ts`'s `AUTHORING_DASHBOARD_ENDPOINT`), so the fetch itself lives here
  *  (mirrors `patchSetService.ts`'s plain `httpClient.post` shape) rather than being pushed into the
  *  hook. This module holds only the endpoint path, the fetch, and the wire types — no UI state. */
+// eslint-disable-next-line no-restricted-syntax -- HEL-2117: passed to httpClient (axios applies the baseURL)
 export const REFINEMENTS_ENDPOINT = "/api/refinements";
 
 /** Normalized failure `postRefinement` throws — mirrors the shape `useDashboardAuthoringStream`

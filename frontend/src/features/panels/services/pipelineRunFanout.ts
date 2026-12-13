@@ -16,6 +16,7 @@
 // record — before opening the live SSE stream, so a missed terminal outcome is still observed on
 // the very next (re)connect.
 
+import { apiUrl } from "../../../services/apiUrl";
 import { declareSessionResetCoverage } from "../../../shared/session/sessionReset";
 import { invalidatePipeline, onFreshnessReset } from "../state/outputFreshness";
 
@@ -200,7 +201,7 @@ async function reconcile(
 ): Promise<void> {
   let response: Response;
   try {
-    response = await fetch(`/api/pipelines/${pipelineId}/runs/latest`, {
+    response = await fetch(apiUrl(`/api/pipelines/${pipelineId}/runs/latest`), {
       credentials: "include",
       signal,
     });
@@ -268,7 +269,7 @@ async function connect(pipelineId: string, entry: FanoutEntry): Promise<void> {
 
   let response: Response;
   try {
-    response = await fetch(`/api/pipelines/${pipelineId}/run-events`, {
+    response = await fetch(apiUrl(`/api/pipelines/${pipelineId}/run-events`), {
       credentials: "include",
       signal: controller.signal,
     });

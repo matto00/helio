@@ -117,6 +117,67 @@ module.exports = [
       "react/react-in-jsx-scope": "off",
     },
   },
+  // HEL-2117: in prod the SPA (Firebase Hosting) and the API (Cloud Run) are different origins with no `/api` rewrite, so
+  // a browser URL starting `/api/` asks the SPA host and gets the HTML shell. Browser code builds such a URL with
+  // `apiUrl("/api/...")` (services/apiUrl.ts) or passes the path to `httpClient.<verb>(...)` (axios applies the
+  // baseURL). A string or template literal starting `/api` is reported anywhere else; a line that is not a browser URL
+  // (a path-matching prefix, a Workbox pattern) takes a reasoned `eslint-disable-next-line`. Known gap: a path
+  // assembled from pieces ("/ap" + "i/x") is not caught.
+  // HAZARD: a LATER block setting `no-restricted-syntax` (or `no-restricted-imports`) for overlapping files REPLACES
+  // these selectors silently. scripts/check-api-url-guard.mjs (run by the pre-commit hook and CI) lints probe snippets
+  // against this real config and goes red if that happens; do not remove it.
+  {
+    files: ["frontend/src/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "frontend/src/test/**",
+      "frontend/src/**/test/**",
+      "frontend/src/**/__tests__/**",
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "Literal[value=/^\\/api(\\/|$)/]:not(:matches(CallExpression[callee.name='apiUrl'], CallExpression[callee.object.name='httpClient']) > Literal)",
+          message:
+            "A root-relative /api URL hits the SPA host in prod. Build it with apiUrl() (services/apiUrl.ts) or pass it to httpClient (HEL-2117).",
+        },
+        {
+          selector:
+            "TemplateLiteral[quasis.0.value.raw=/^\\/api(\\/|$)/]:not(:matches(CallExpression[callee.name='apiUrl'], CallExpression[callee.object.name='httpClient']) > TemplateLiteral)",
+          message:
+            "A root-relative /api URL hits the SPA host in prod. Build it with apiUrl() (services/apiUrl.ts) or pass it to httpClient (HEL-2117).",
+        },
+      ],
+    },
+  },
+  // HEL-2117: only config/apiOrigin.ts may read the raw API_BASE_URL (every other module gets the origin from it).
+  {
+    files: ["frontend/src/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "frontend/src/test/**",
+      "frontend/src/**/test/**",
+      "frontend/src/**/__tests__/**",
+      "frontend/src/config/apiOrigin.ts",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["**/config/env", "./env"],
+              importNames: ["API_BASE_URL"],
+              message:
+                "Do not read API_BASE_URL directly: use apiUrl() (services/apiUrl.ts) or apiOrigin() (config/apiOrigin.ts) so a trailing slash is stripped (HEL-2117).",
+            },
+          ],
+        },
+      ],
+    },
+  },
   {
     // Jest mocks/setup legitimately use require(); production TS and Playwright
     // specs keep the rule.
