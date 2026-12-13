@@ -1,0 +1,14 @@
+HEL-2110 task 2.6: the cell's viewport forced to 1100 px (a measured NON-compact desktop width) by an uncommitted edit of
+`page.setViewportSize({ width: 1100, height })` in e2e/support/state-surface-contrast-guard-narrow.ts, since restored.
+Command (lane DB, lane ports):
+  npx playwright test e2e/state-surface-contrast-guard-narrow-1000.spec.ts --workers=2 --reporter=list
+
+  x  1 pipeline-detail @1000px ... (dark) (5.9s)
+  x  2 pipeline-detail @1000px ... (light) (5.8s)
+
+    Error: compact spine at 1000px: expected .spine-row__select display "grid" but got "flex"; .spine-body__spine content-box inline size 238px (compact needs <= 226px), data-live-layout "disclosure"
+    (both themes)
+
+  2 failed
+
+D3(a) fails loudly, naming the content-box inline size and data-live-layout, before any contrast probing (about 6 s).

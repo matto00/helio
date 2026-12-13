@@ -1,0 +1,15 @@
+HEL-2110 task 2.4: the toggle fix in place EXCEPT its hover rule (uncommitted mutation: the `@media (hover: hover)`
+rule's `.live-output__toggle:hover` background set to `none`). Command (lane DB, lane ports):
+  npx playwright test e2e/state-surface-contrast-guard-narrow-1000.spec.ts --workers=2 --reporter=list
+
+  x  1 pipeline-detail @1000px ... (light) (22.2s)
+  x  2 pipeline-detail @1000px ... (dark) (22.4s)
+
+    Error: HEL-866 guard: 1 state(s) failed the 1.1 contrast threshold:
+      [dark] /pipelines/:id@1000 :: button "Output" [live-output__toggle] (#23) (hover) — ratio=n/a (no background/border/outline/box-shadow change detected at all — D4a absence, not an unmeasurable backdrop)
+    Error: HEL-866 guard: 1 state(s) failed the 1.1 contrast threshold:
+      [light] /pipelines/:id@1000 :: button "Output" [live-output__toggle] (#23) (hover) — ratio=n/a (no background/border/outline/box-shadow change detected at all — D4a absence, not an unmeasurable backdrop)
+
+  2 failed
+
+Only the Output toggle fails, in both themes; nothing else.
