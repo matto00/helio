@@ -15,15 +15,19 @@ record(
 );
 let thrown = "";
 try {
-  db.psql("SELECT 1;", "selftest", {
-    url: SENTINEL_URL,
-    env: {
-      ...process.env,
-      PGUSER: SENTINEL_USER,
-      PGPASSWORD: SENTINEL_PASSWORD,
-      PGCONNECT_TIMEOUT: "3",
+  db.psql("SELECT 1;", {
+    label: "selftest",
+    unanchored: "selftest",
+    connection: {
+      url: SENTINEL_URL,
+      env: {
+        ...process.env,
+        PGUSER: SENTINEL_USER,
+        PGPASSWORD: SENTINEL_PASSWORD,
+        PGCONNECT_TIMEOUT: "3",
+      },
+      secrets: [SENTINEL_URL, SENTINEL_USER, SENTINEL_PASSWORD],
     },
-    secrets: [SENTINEL_URL, SENTINEL_USER, SENTINEL_PASSWORD],
   });
 } catch (e) {
   thrown = String(e && e.message);

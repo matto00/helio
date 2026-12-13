@@ -1,0 +1,27 @@
+Task 3.3: every caller of e2e/support/db.cjs / userCleanupRun.cjs (git grep -n "db.cjs\|userCleanupRun.cjs" and every psql( call),
+and the form each call now takes. No caller is left on the old positional form psql(sql, label, connection).
+
+Anchored (test-scoped), anchorUserId from the backend:
+  e2e/support/homeSeed.ts               { label, anchorUserId: userId }   (seed's userId argument)
+  e2e/support/historySeed.ts (x3)       { label, anchorUserId: userId }   (backdateHistory/historyRowCount/setUserTierForTest userId)
+  e2e/support/insightSeed.ts            { label, anchorUserId: userId }   (SeedInsightRender.userId)
+  e2e/hel1631-draft-mode-burst-discard-save.spec.ts   currentUserId(request) (GET /api/auth/me); the email subquery stays in SQL after the guard
+  e2e/hel1899-rest-form-pagination.spec.ts            currentUserId(request) -> storedConfig(id, userId)
+  e2e/hel1907-edit-source-settings.spec.ts            currentUserId(request) -> storedConfig(id, userId)
+  e2e/hel2010-source-warning-spacing.spec.ts          currentUserId(request) -> createRestSource(request, userId)
+  e2e/hel2075-audit-table-stable-widths.spec.ts       userId already from currentUserId(request)
+  e2e/hel2096-shared-pipeline-schedule-sidelist.spec.ts  currentUserId(owner)
+  helio-mcp/scripts/movePanelsSeam.ts, layoutPreconditionSeam.ts  proof call psql("SELECT 1;", {anchorUserId: record.id}) while the
+      user exists (id from the backend's register response)
+
+Declared unanchored (not test-scoped):
+  e2e/support/userCleanupRun.cjs        unanchored: "run-teardown" (buildUserDeleteSql's exact id+email check refuses a foreign DB);
+      also used by e2e/support/userCleanup.ts, helio-mcp seams (deleteUsersAndFolders) and scripts/landing-captures/run.mjs
+  helio-mcp/scripts/*Seam.ts post-delete count   unanchored: "post-delete-verify" (on the connection the proof call just established)
+  e2e/support/userCleanup-selftest/scrub.mjs     unanchored: "selftest"
+  scripts/prune-orphan-conversation-folders.mjs  unanchored: "prune-script" with its own explicit connection
+  e2e/support/dbGuard.selftest.mjs               unanchored: "selftest" (admin steps) and anchored cases
+  e2e/support/dbGuardProbe.mjs                   anchored (new form) / positional (old form, red run only)
+
+Usage headers naming DATABASE_URL (and DB_USER): helio-mcp/scripts/movePanelsSeam.ts, layoutPreconditionSeam.ts,
+scripts/landing-captures/run.mjs.

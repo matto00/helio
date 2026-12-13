@@ -1,0 +1,16 @@
+RED run (task 1.1), before any implementation edit.
+Command: node e2e/support/dbGuardProbe.mjs <scratch copy of main's (fda8dbe48) db.cjs> old
+  with DATABASE_URL / E2E_DATABASE_URL unset, DB_USER set, backend under test on helio_hel2049 (port 10388).
+  The scratch db.cjs sits beside a fixture backend/.env (authored here, no credentials) naming ONLY helio_hel2049_other,
+  so the worktree's real backend/.env was never reachable.
+
+backend registered a user; present in helio_hel2049: 1, present in helio_hel2049_other: 0
+helper form: old; rows helio_hel2049=0 helio_hel2049_other=0
+case 1-url-unset: WROTE into helio_hel2049_other; rows helio_hel2049=0 helio_hel2049_other=1
+case 2-url-other-db: WROTE into helio_hel2049_other; rows helio_hel2049=0 helio_hel2049_other=2
+case 3-url-lane-db: WROTE into helio_hel2049; rows helio_hel2049=1 helio_hel2049_other=2
+probe user deleted by exact id from helio_hel2049
+
+Reading: with the URL unset the old helper silently connected to the database its backend/.env named (not the backend's),
+and with a stale URL pointing at another database it wrote there too. Both writes landed in a database the backend
+under test does not use.

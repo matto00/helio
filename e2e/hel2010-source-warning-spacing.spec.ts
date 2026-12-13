@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
-import { registerAndLogin } from "./support/auth";
+import { currentUserId, registerAndLogin } from "./support/auth";
 import { psql } from "./support/db.cjs";
 import { evidencePath } from "./support/evidencePath";
 
@@ -17,8 +17,10 @@ const WIDTHS = [
 const THEMES = ["light", "dark"] as const;
 const TOLERANCE = 1;
 
+/** `userId` is the backend-registered user (`currentUserId`), the anchor db.cjs checks against the connected database. */
 async function createRestSource(
   request: APIRequestContext,
+  userId: string,
 ): Promise<{ id: string; connectorId: string }> {
   const conn = await request.post("/api/connectors", {
     data: {
@@ -45,7 +47,7 @@ async function createRestSource(
   expect(id).toMatch(/^[0-9a-f-]{36}$/);
   psql(
     `UPDATE data_sources SET paging_warning = '{"reason":"next_path_missing","rowsRead":10,"path":"$.next"}'::jsonb, paging_observed_at = now() WHERE id = '${id}'`,
-    "hel2010 paging warning",
+    { label: "hel2010 paging warning", anchorUserId: userId },
   );
   return { id, connectorId };
 }
@@ -145,7 +147,7 @@ for (const viewport of WIDTHS) {
       request,
     }) => {
       await registerAndLogin(page, request, { ...AUTH, label: `p${viewport.width}` });
-      const rest = await createRestSource(request);
+      const rest = await createRestSource(request, await currentUserId(request));
       const sqlId = await createSqlSource(request);
       try {
         for (const theme of THEMES) {
@@ -247,7 +249,7 @@ for (const viewport of WIDTHS) {
       // tests ran 1.4-1.6x slower than on main, while the same test took 18 s on the previous head). Triples the budget.
       test.slow();
       await registerAndLogin(page, request, { ...AUTH, label: `c${viewport.width}` });
-      const rest = await createRestSource(request);
+      const rest = await createRestSource(request, await currentUserId(request));
       const sqlId = await createSqlSource(request);
       let patches = 0;
       await page.route("**/api/data-sources/*", (route) => {

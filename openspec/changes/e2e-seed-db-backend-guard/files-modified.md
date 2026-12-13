@@ -1,0 +1,13 @@
+- `e2e/support/db.cjs` — connection from process env only (E2E_DATABASE_URL / DATABASE_URL, DB_USER, DB_PASSWORD), fixed no-URL refusal before psql, anchored/unanchored psql options with the same-session user guard, URL parts scrubbed, readBackendEnv narrowed to readUploadsEnv
+- `e2e/support/userCleanupRun.cjs` — teardown psql declared unanchored; uploads keys via readUploadsEnv
+- `e2e/support/homeSeed.ts`, `e2e/support/historySeed.ts`, `e2e/support/insightSeed.ts` — anchored to the seed's backend-registered userId
+- `e2e/hel1631-draft-mode-burst-discard-save.spec.ts`, `e2e/hel1899-rest-form-pagination.spec.ts`, `e2e/hel1907-edit-source-settings.spec.ts`, `e2e/hel2010-source-warning-spacing.spec.ts`, `e2e/hel2075-audit-table-stable-widths.spec.ts`, `e2e/hel2096-shared-pipeline-schedule-sidelist.spec.ts` — direct psql calls anchored to currentUserId (from the backend)
+- `e2e/support/userCleanup-selftest/scrub.mjs` — psql call moved to the options form (unanchored: selftest)
+- `e2e/support/dbGuard.selftest.mjs` — new selftest (unset URL, ignored backend/.env, override, anchor guard, no disclosure, DB-backed refusal)
+- `e2e/support/dbGuardProbe.mjs` — live red/green probe (db.cjs path is a parameter)
+- `package.json` — `check:e2e-db-guard:selftest` script
+- `helio-mcp/scripts/movePanelsSeam.ts`, `helio-mcp/scripts/layoutPreconditionSeam.ts` — typed psql options, prove-then-unanchored post-delete check, usage headers
+- `scripts/landing-captures/run.mjs` — usage header names DATABASE_URL / DB_USER
+- `scripts/prune-orphan-conversation-folders.mjs` — explicit-connection options form (unanchored: prune-script)
+- `e2e/README.md` — "How the e2e helpers pick their database" section; HEL-1301 paragraph fixed
+- `openspec/changes/e2e-seed-db-backend-guard/*.txt` — red/green probe, selftest + mutation, caller-inventory evidence

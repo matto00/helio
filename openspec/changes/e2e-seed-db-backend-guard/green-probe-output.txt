@@ -1,0 +1,14 @@
+GREEN run (task 4.2), after the implementation.
+Command: node e2e/support/dbGuardProbe.mjs e2e/support/db.cjs new
+  with DATABASE_URL / E2E_DATABASE_URL unset (env -u), DB_USER set, backend under test on helio_hel2049 (port 10388),
+  second throwaway database helio_hel2049_other. The worktree's db.cjs has no backend/.env database fallback any more.
+
+backend registered a user; present in helio_hel2049: 1, present in helio_hel2049_other: 0
+helper form: new; rows helio_hel2049=0 helio_hel2049_other=0
+case 1-url-unset: REFUSED (e2e db: no database URL: export DATABASE_URL (the value the backend under test was started with) and DB_USER, or E2E_DATABASE_URL); rows helio_hel2049=0 helio_hel2049_other=0
+case 2-url-other-db: REFUSED (probe: e2e db: the backend under test's user is not in this database; the helpers are connected to a different database from the backend (check DATABASE_URL / E); rows helio_hel2049=0 helio_hel2049_other=0
+case 3-url-lane-db: WROTE into helio_hel2049; rows helio_hel2049=1 helio_hel2049_other=0
+probe user deleted by exact id from helio_hel2049
+
+(The refusal text in case 2 is cut at 160 characters by the probe's own print; db.cjs's message is the full fixed sentence.)
+Compare red-probe-output.txt: there the unset-URL and other-database cases both WROTE into helio_hel2049_other.

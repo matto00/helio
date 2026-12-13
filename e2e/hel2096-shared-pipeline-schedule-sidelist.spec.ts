@@ -49,7 +49,8 @@ async function sharedScheduledPipeline(
   expect(pipeline).toMatch(SAFE_ID);
   const changed = psql(
     `UPDATE pipeline_schedules SET next_run_at = now() + interval '3 hours' WHERE pipeline_id = '${pipeline}' RETURNING id;`,
-    "hel2096 next_run_at",
+    // The owner's id comes from the backend (`GET /api/auth/me`), the anchor db.cjs checks against the connected database.
+    { label: "hel2096 next_run_at", anchorUserId: await currentUserId(owner) },
   );
   expect(changed).toHaveLength(1);
   await post(owner, `/api/pipelines/${pipeline}/permissions`, { granteeId, role: "viewer" });

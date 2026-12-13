@@ -20,7 +20,8 @@ import { waitForSettingsAuditTable } from "./support/settingsReady";
 // The API only records server-generated 36-character UUIDs, so the direct insert is how "an id longer than its column"
 // is produced. `audit_events` is append-only for every role (V91 trigger, HEL-471): the inserted rows are NEVER
 // deleted; like every spec's audit rows they are orphaned when the run's registry teardown deletes the user. The
-// insert needs the lane DATABASE_URL exported (db.cjs falls back to the shared dev DB otherwise).
+// insert needs the backend's DATABASE_URL exported (db.cjs reads only the environment and refuses a database that lacks
+// the registered user).
 // HEL2075_THEME=dark runs the same checks in the dark theme (evidence runs); the default is light.
 
 const THEME = process.env.HEL2075_THEME === "dark" ? "dark" : "light";
@@ -58,7 +59,7 @@ async function seed(request: Parameters<typeof currentUserId>[0]) {
          FROM generate_series(1, 12) AS n;
      INSERT INTO audit_events (actor_user_id, source, action, resource_type, resource_id, created_at)
        VALUES ('${userId}', 'ui', 'dashboard.update', 'dashboard', '${LONG_ID}', now() + interval '1 second');`,
-    "hel2075 seed",
+    { label: "hel2075 seed", anchorUserId: userId },
   );
 }
 

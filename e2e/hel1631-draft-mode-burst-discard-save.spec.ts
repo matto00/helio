@@ -5,7 +5,7 @@ import {
   MAX_WINDOW_TARGET,
   type ApiRequestCounter,
 } from "./support/apiRequestCounter";
-import { registerAndLogin } from "./support/auth";
+import { currentUserId, registerAndLogin } from "./support/auth";
 import { psql } from "./support/db.cjs";
 import { evidencePath } from "./support/evidencePath";
 import { startBreakdown } from "./support/hel1691Breakdown";
@@ -144,10 +144,14 @@ test.describe("HEL-1631 draft mode (live)", () => {
   }) => {
     const creds = await registerAndLogin(page, request, { ...AUTH, label: "save" });
     const { pipelineId, stepIds } = await seed(page, creds.email, { disableSort: true });
+    // The anchor is the id the BACKEND reports for this session; the email subquery below only runs after the guard
+    // has proved this connection is the backend's database.
+    const userId = await currentUserId(request);
     const journalRows = () =>
       Number(
         psql(
           `select count(*) from patch_set_applications where owner_id = (select id from users where email = '${creds.email}')`,
+          { label: "hel1631 journal rows", anchorUserId: userId },
         )[0],
       );
     const definition = async () => {

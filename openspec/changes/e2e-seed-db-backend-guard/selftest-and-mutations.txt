@@ -1,0 +1,30 @@
+Task 4.1: node e2e/support/dbGuard.selftest.mjs (npm run check:e2e-db-guard:selftest)
+
+== GREEN, DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2049 exported (lane DB) -> 19 passed, 0 failed
+   (all 15 spy-based cases plus the 4 database-backed cases: foreign user refuses with the fixed message, the refused
+   call's SQL never ran (row count unchanged), the refusal carries no URL/user/password, a user the DB has writes)
+== GREEN, nothing exported -> 15 passed, 0 failed ("skip - database-backed cases (DATABASE_URL is not exported)")
+   Not wired into CI: it is a local/lane check like the other support selftests; CI's e2e job exercises the same
+   helper through the specs on the job-level DATABASE_URL.
+
+A red finding the selftest produced during development (fixed in db.cjs before this run): the scrub list held only the
+URL, DB_USER and DB_PASSWORD, so a psql error naming the host or a URL-embedded user/password separately was not
+scrubbed; dbConnection() now also scrubs the URL's own user, password and host.
+
+== MUTATION A: restore the backend/.env fallback. Scratch copy of db.cjs at
+   .concertino/scratch/HEL-2049/mutA/e2e/support/db.cjs beside a fixture backend/.env (names only helio_hel2049_other);
+   HEL2049_DB_PATH points the selftest at it; nothing exported; every case that could reach the fallback uses the exec spy,
+   so no psql was spawned and the worktree's real backend/.env was never reachable.
+  FAIL - URL unset: the call throws
+  FAIL - URL unset: psql is never spawned: 1 spawn(s)
+  FAIL - URL unset: the message tells the reader what to export
+  FAIL - URL unset: an unanchored call refuses too
+  FAIL - backend/.env names a database but the helper refuses and spawns nothing: 1 spawn(s): env-file url
+  10 passed, 5 failed   exit=1
+
+== MUTATION B: drop the anchor guard (input = sql). Scratch copy mutB, lane DB exported.
+  FAIL - anchored: the guard runs in the same psql input, before the caller's SQL
+  FAIL - a user the database does not have: the call refuses
+  FAIL - the refused call's SQL never ran (row count unchanged)
+  FAIL - a user the database has: the call runs and writes   (the unguarded foreign-user write had already landed)
+  15 passed, 4 failed   exit=1
