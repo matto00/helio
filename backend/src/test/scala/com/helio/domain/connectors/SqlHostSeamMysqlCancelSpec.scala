@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.model.SqlSourceConfig
+import com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec.Outcome
 import com.helio.testsupport.{AcceptRecordingListener, FakeMysqlServer, SqlTestTls}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -23,18 +24,6 @@ class SqlHostSeamMysqlCancelSpec extends AnyWordSpec with Matchers {
   private val validated = InetAddress.getByName("127.0.0.2")
   private val decoyAddr = InetAddress.getByName("127.0.0.1")
   private val host      = "db.cancel-e2e.invalid"
-
-  private final case class Outcome(
-      timeout: Try[Unit],
-      seconds: Double,
-      sessions: List[FakeMysqlServer.Session],
-      kills: List[FakeMysqlServer.Kill],
-      decoyAccepted: (List[Int], Int),
-      resolverAsked: List[String],
-      // Observed AFTER the fake and the decoy were closed.
-      liveFakeThreads: List[String] = Nil,
-      rebind: Try[Unit] = Success(())
-  )
 
   private val FakeThreadName = """fake-mysql-(accept|session-\d+)""".r
 
@@ -115,4 +104,21 @@ class SqlHostSeamMysqlCancelSpec extends AnyWordSpec with Matchers {
       outcome.rebind shouldBe Success(())
     }
   }
+}
+
+object SqlHostSeamMysqlCancelSpec {
+
+  /** Everything the one scenario observed, snapshotted so the fake can be closed before any assertion runs (a companion member, not nested in
+   *  the spec class, so a case-class type test has no outer reference to check). */
+  final case class Outcome(
+      timeout: Try[Unit],
+      seconds: Double,
+      sessions: List[FakeMysqlServer.Session],
+      kills: List[FakeMysqlServer.Kill],
+      decoyAccepted: (List[Int], Int),
+      resolverAsked: List[String],
+      // Observed AFTER the fake and the decoy were closed.
+      liveFakeThreads: List[String] = Nil,
+      rebind: Try[Unit] = Success(())
+  )
 }

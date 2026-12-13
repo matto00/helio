@@ -1,0 +1,18 @@
+Cycle 3: the "outer reference in this type test cannot be checked at run time" warning (SqlHostSeamMysqlCancelSpec.scala:27, `Outcome` nested in the spec class) fixed by moving
+`Outcome` into the companion object `SqlHostSeamMysqlCancelSpec` (behaviour-preserving; imported at the top of the file).
+
+Command: cd backend && nice -n 19 sbt -J-Xmx3g Test/compile   -> [success]; no warning line for SqlHostSeamMysqlCancelSpec.scala (the file was recompiled).
+
+GREEN: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec com.helio.domain.connectors.SqlHostSeamCancelSpec"
+[info] SqlHostSeamCancelSpec: 4 tests passing
+[info] SqlHostSeamMysqlCancelSpec: 6 tests passing
+[info] Tests: succeeded 10, failed 0, canceled 0, ignored 0, pending 0
+
+RED (mutation 2.2 re-run, own lookup; same diff as evidence-2.2-red-own-lookup.txt), then reverted (git diff main -- backend/src/main is empty):
+[info] - should fire as Connector/J's timeout, long before the fake's stall cap *** FAILED ***
+[info]   "MySQLT[ransactionRollback]Exception" was not equal to "MySQLT[imeout]Exception" (SqlHostSeamMysqlCancelSpec.scala:80)
+[info] - should open exactly two connections ... *** FAILED ***
+[info]   List(1) was not equal to List(1, 2) (SqlHostSeamMysqlCancelSpec.scala:85)
+[info] - should send KILL QUERY ... *** FAILED ***
+[info]   List() was not equal to List((2, /127.0.0.2, 1)) (SqlHostSeamMysqlCancelSpec.scala:90)
+[info] Tests: succeeded 3, failed 3, canceled 0, ignored 0, pending 0
