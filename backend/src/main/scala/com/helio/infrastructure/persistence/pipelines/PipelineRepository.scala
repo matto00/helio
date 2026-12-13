@@ -186,20 +186,9 @@ class PipelineRepository(
     * Step 2 loads the summaries (roots and their source names, which a grantee's own context cannot read through
     * `data_sources_owner`) on the system pool for EXACTLY the ids step 1 returned, as `findSummaryByIdShared` does for one
     * id. It can never widen the set. */
-  def listVisibleSummaries(user: AuthenticatedUser, tag: Option[String] = None): Future[Vector[(PipelineSummary, String)]] = {
-    val uid = UUID.fromString(user.id.value)
-    val tagged = tag match {
-      case Some(t) => pipelinesTable.filter(_.tag === t)
-      case None    => pipelinesTable
-    }
-    val candidates = tagged
-      .joinLeft(permTable.filter(g => g.resourceType === "pipeline" && g.granteeId === uid && g.role.inSet(GrantRoles)))
-      .on((p, g) => p.id === g.resourceId)
-      .filter { case (p, g) => p.ownerId === uid || g.map(_.role).isDefined }
-      .map { case (p, g) => (p.id, p.ownerId, g.map(_.role)) }
+  def listVisibleSummaries(user: AuthenticatedUser, tag: Option[String] = None): Future[Vector[(PipelineSummary, String)]] =
     for {
-      visible <- ctx.withUserContext(user.id.value)(candidates.result)
-      roleById = visible.map { case (id, ownerId, role) => id -> listRole(ownerId == uid, role) }.toMap
+      roleById <- visibleRoles(user, tag)
       summaries <-
         if (roleById.isEmpty) Future.successful(Vector.empty[(PipelineSummary, String)])
         else ctx.withSystemContext(
@@ -214,6 +203,24 @@ class PipelineRepository(
             .toVector
         )
     } yield summaries
+
+  /** HEL-2077 step 1, extracted for HEL-2096 (behaviour-preserving): the access decision. Pipeline id -> the caller's list
+    * role (`owner`, `editor` or `viewer`) for every pipeline the caller owns or holds a NAMED grant on, in ONE statement
+    * on the caller's user context (the app pool, so `pipelines_select` applies). The explicit
+    * `owner_id = caller OR grant present` predicate is the only guard on a BYPASSRLS pool. */
+  def visibleRoles(user: AuthenticatedUser, tag: Option[String] = None): Future[Map[String, String]] = {
+    val uid = UUID.fromString(user.id.value)
+    val tagged = tag match {
+      case Some(t) => pipelinesTable.filter(_.tag === t)
+      case None    => pipelinesTable
+    }
+    val candidates = tagged
+      .joinLeft(permTable.filter(g => g.resourceType === "pipeline" && g.granteeId === uid && g.role.inSet(GrantRoles)))
+      .on((p, g) => p.id === g.resourceId)
+      .filter { case (p, g) => p.ownerId === uid || g.map(_.role).isDefined }
+      .map { case (p, g) => (p.id, p.ownerId, g.map(_.role)) }
+    ctx.withUserContext(user.id.value)(candidates.result)
+      .map(_.map { case (id, ownerId, role) => id -> listRole(ownerId == uid, role) }.toMap)
   }
 }
 

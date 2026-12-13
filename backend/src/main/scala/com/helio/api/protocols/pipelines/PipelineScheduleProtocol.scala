@@ -36,7 +36,8 @@ final case class ScheduledPipelineItemResponse(
     expression: String,
     timezone: String,
     nextRunAt: Option[String],
-    lastRunAt: Option[String]
+    lastRunAt: Option[String],
+    accessRole: Option[String] = None
 )
 final case class ScheduledSourceItemResponse(
     sourceId: String,
@@ -55,7 +56,7 @@ object PipelineScheduleListResponse {
   def fromDomain(list: PipelineScheduleList): PipelineScheduleListResponse =
     PipelineScheduleListResponse(
       list.items.map(i =>
-        ScheduledPipelineItemResponse(i.pipelineId, i.pipelineName, i.kind, i.expression, i.timezone, i.nextRunAt.map(_.toString), i.lastRunAt.map(_.toString))
+        ScheduledPipelineItemResponse(i.pipelineId, i.pipelineName, i.kind, i.expression, i.timezone, i.nextRunAt.map(_.toString), i.lastRunAt.map(_.toString), i.accessRole)
       ),
       list.sources.map(s => ScheduledSourceItemResponse(s.sourceId, s.sourceName, s.nextRunAt.map(_.toString), s.pipelineId, s.pipelineName))
     )
@@ -80,7 +81,7 @@ object PipelineScheduleResponse {
 trait PipelineScheduleProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val pipelineScheduleResponseFormat: RootJsonFormat[PipelineScheduleResponse]     = jsonFormat10(PipelineScheduleResponse.apply)
   implicit val putPipelineScheduleRequestFormat: RootJsonFormat[PutPipelineScheduleRequest] = jsonFormat4(PutPipelineScheduleRequest.apply)
-  implicit val scheduledPipelineItemResponseFormat: RootJsonFormat[ScheduledPipelineItemResponse] = jsonFormat7(ScheduledPipelineItemResponse.apply)
+  implicit val scheduledPipelineItemResponseFormat: RootJsonFormat[ScheduledPipelineItemResponse] = jsonFormat8(ScheduledPipelineItemResponse.apply)
   implicit val scheduledSourceItemResponseFormat: RootJsonFormat[ScheduledSourceItemResponse]     = jsonFormat5(ScheduledSourceItemResponse.apply)
   implicit val pipelineScheduleListResponseFormat: RootJsonFormat[PipelineScheduleListResponse]   = jsonFormat2(PipelineScheduleListResponse.apply)
 }

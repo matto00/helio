@@ -1,0 +1,22 @@
+HEL-2096 red run (before any implementation), main 038ca557d + tests only.
+
+== sbt testOnly PipelineScheduleListRoutesSpec PipelineScheduleSharedListRlsRoutesSpec ==
+Tests: succeeded 10, failed 7. (RLS harness precondition test "run the app pool as NOSUPERUSER NOBYPASSRLS" passes.)
+PipelineScheduleSharedListRlsRoutesSpec:
+  - give an owner, a viewer, an editor, a revoked grantee and a stranger each their own answer *** FAILED *** (key not found: accessRole)
+  - never carry the owner's sources to a grantee *** FAILED *** (Map() was not equal to Map("A shared" -> "viewer"))
+  - list a pipeline once, as owner ... *** FAILED *** (key not found: accessRole)
+  (public-only grant and default-mode cases pass: they assert absence / unchanged behaviour)
+PipelineScheduleListRoutesSpec: the include=shared cases fail (4 of 6 new cases; the stranger/disabled/default cases that assert absence pass trivially, include=all 400 fails: 200 today).
+
+== sbt testOnly PipelineScheduleSharedListBypassRlsSpec PipelineScheduleSharedListStatementCountSpec PipelineScheduleSharedListSeamSpec ==
+Tests: succeeded 1, failed 4.
+  Seam: FAILED, body has no accessRole/shared items; also the schema requires lastRunAt but spray omits None (pre-existing schema drift: "$.items[0].lastRunAt: is missing but it is required").
+  Bypass: "list owned and named-grant schedules only" FAILED (Set() was not equal to Set("bypass A to B viewer")); "stop listing ... once revoked" FAILED (Set() did not contain "bypass revoked later"); default-mode case passes.
+  Statement count: FAILED 0 was not equal to 1 (shared-mode returns 0 items).
+  info: HEL-2096 statements (app, privileged, items): grantee default 1=(3,0,0), 50=(3,0,0); grantee shared 1=(3,0,0), 50=(3,0,0); owner with no grants default=(3,0,0), shared=(3,0,0)
+  => BASELINE on main: default mode = 3 app-pool statements, 0 privileged, for any N (include=shared is ignored today).
+
+== jest ==
+pipelineScheduleListService.test.ts: suite fails to run (TS2339 Property 'accessRole' does not exist on type 'ScheduledPipelineItem'; fixture also not yet written).
+ResourceContextList.test.tsx: the new "shared row next run, no schedule write" test PASSES on unchanged code (15 passed): per design D5 the row needs no new branch since meta is keyed by pipelineId; its value is the no-write assertion. The client red is the service test.

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/pipelines/pipeline-schedule-list-response.schema.json",
   "title": "PipelineScheduleListResponse",
-  "description": "GET /api/pipeline-schedules (HEL-1574): the caller's enabled schedules (nextRunAt ascending, nulls last, then name) and, in the same response, each source feeding them once with the soonest next run and that pipeline.",
+  "description": "GET /api/pipeline-schedules (HEL-1574): the caller's enabled schedules (nextRunAt ascending, nulls last, then name) and, in the same response, each source feeding them once with the soonest next run and that pipeline. HEL-2096: with include=shared (any other include value is 400) items also lists the enabled schedule of every pipeline the caller holds a named editor or viewer grant on, each item carrying accessRole; sources stays owner-scoped (sources are never shared). A null nextRunAt/lastRunAt is omitted on the wire (spray-json omits None); clients normalize it to null.",
   "type": "object",
   "properties": {
     "items": {
@@ -47,17 +47,14 @@
         "lastRunAt": {
           "type": ["string", "null"],
           "format": "date-time"
+        },
+        "accessRole": {
+          "type": "string",
+          "enum": ["owner", "editor", "viewer"],
+          "description": "HEL-2096: the caller's role on the pipeline. Present on every item only when the request sent include=shared; absent in the default mode."
         }
       },
-      "required": [
-        "pipelineId",
-        "pipelineName",
-        "kind",
-        "expression",
-        "timezone",
-        "nextRunAt",
-        "lastRunAt"
-      ],
+      "required": ["pipelineId", "pipelineName", "kind", "expression", "timezone"],
       "additionalProperties": false
     },
     "source": {

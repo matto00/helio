@@ -3,6 +3,8 @@ package com.helio.testsupport
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 
+import java.sql.Timestamp
+import java.time.Instant
 import java.util.UUID
 import scala.concurrent.{Await, Future}
 import scala.concurrent.duration.DurationInt
@@ -31,6 +33,15 @@ object SharedPipelineSeeds {
   /** The id of the (single) root `pipeline` seeded for `pipelineId`. */
   def rootOf(db: JdbcBackend.Database, pipelineId: String): String =
     await(db.run(sql"SELECT id FROM pipeline_roots WHERE pipeline_id = $pipelineId".as[String].head))
+
+  /** HEL-2096: one schedule on `pipelineId` (interval, UTC) with the given `next_run_at` (ISO instant) and enabled flag. */
+  def schedule(db: JdbcBackend.Database, pipelineId: String, nextRun: Option[String], enabled: Boolean = true): Unit = {
+    val ts = nextRun.map(s => Timestamp.from(Instant.parse(s)))
+    await(db.run(
+      sqlu"""INSERT INTO pipeline_schedules (id, pipeline_id, kind, expression, enabled, timezone, next_run_at)
+             VALUES (${UUID.randomUUID().toString}, $pipelineId, 'interval', '3600', $enabled, 'UTC', $ts)"""
+    ))
+  }
 
   def grant(db: JdbcBackend.Database, pipelineId: String, grantee: Option[String], role: String): Unit =
     await(db.run(

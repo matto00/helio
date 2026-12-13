@@ -42,6 +42,8 @@ export interface ScheduledPipelineItem {
   timezone: string;
   nextRunAt: string | null;
   lastRunAt: string | null;
+  /** HEL-2096: the caller's role on the pipeline; present when the list was read with `include=shared`. */
+  accessRole?: "owner" | "editor" | "viewer";
 }
 
 /** A source feeding a scheduled pipeline, with the soonest run among those pipelines. */

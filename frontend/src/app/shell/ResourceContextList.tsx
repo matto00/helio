@@ -57,7 +57,8 @@ const COPY = {
 
 /** The Pipelines and Sources context lists (HEL-2035): every item the user can see, filtered by name and grouped by the
  *  user's folders of that kind, then Unfiled. A scheduled pipeline shows its next run, and a source the soonest run among
- *  the scheduled pipelines it feeds (both from one `GET /api/pipeline-schedules`). Each row has a "Move to…" menu and can
+ *  the scheduled pipelines it feeds (both from one `GET /api/pipeline-schedules?include=shared`; a pipeline shared with
+ *  the user shows its next run the same way, read-only: nothing here writes a schedule, HEL-2096). Each row has a "Move to…" menu and can
  *  be dragged onto a folder; collapse state is the same server value the overview page shows. */
 export function ResourceContextList({ kind }: { kind: ContextKind }) {
   const dispatch = useAppDispatch();

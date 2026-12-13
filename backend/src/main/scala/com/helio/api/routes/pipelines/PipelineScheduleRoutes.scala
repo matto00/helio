@@ -1,9 +1,10 @@
 package com.helio.api.routes.pipelines
 
 import com.helio.api.routes.ServiceResponse
+import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
-import com.helio.api.{JsonProtocols, PipelineScheduleResponse, PutPipelineScheduleRequest}
+import com.helio.api.{ErrorResponse, JsonProtocols, PipelineScheduleResponse, PutPipelineScheduleRequest}
 import com.helio.api.protocols.pipelines.PipelineScheduleListResponse
 import com.helio.api.protocols.IdParsing.PipelineIdSegment
 import com.helio.domain.model.AuthenticatedUser
@@ -27,7 +28,14 @@ class PipelineScheduleRoutes(
   private def listRoute: Route =
     path("pipeline-schedules") {
       get {
-        onSuccess(pipelineScheduleService.listEnabled(user))(list => complete(PipelineScheduleListResponse.fromDomain(list)))
+        parameters("include".optional) { include =>
+          // HEL-2096: `include=shared` also lists the schedules of pipelines shared with the caller; absent is unchanged.
+          if (include.exists(_ != "shared"))
+            complete(StatusCodes.BadRequest, ErrorResponse("include must be 'shared'"))
+          else
+            onSuccess(pipelineScheduleService.listEnabled(user, includeShared = include.isDefined))(list =>
+              complete(PipelineScheduleListResponse.fromDomain(list)))
+        }
       }
     }
 

@@ -1,6 +1,6 @@
 package com.helio.api.routes.pipelines
 
-import com.helio.testsupport.TwoUserRlsApiFixture
+import com.helio.testsupport.{SharedPipelineSeeds => Seeds, TwoUserRlsApiFixture}
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, StatusCodes}
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
@@ -42,7 +42,86 @@ class PipelineScheduleListRoutesSpec extends TwoUserRlsApiFixture {
   }
 
   private def reset(): Unit =
-    await(privilegedDb.run(sqlu"TRUNCATE pipelines, data_sources CASCADE"))
+    await(privilegedDb.run(sqlu"TRUNCATE pipelines, data_sources, resource_permissions CASCADE"))
+
+  private def getShared(user: String, query: String = "?include=shared"): JsObject =
+    req(HttpMethods.GET, s"/api/pipeline-schedules$query", user) ~> routes ~> check {
+      status shouldBe StatusCodes.OK
+      responseAs[String].parseJson.asJsObject
+    }
+
+  private def itemsOf(r: JsObject): Vector[JsObject] = r.fields("items").convertTo[Vector[JsObject]]
+  private def namesOf(r: JsObject): Vector[String]   = itemsOf(r).map(_.fields("pipelineName").convertTo[String])
+
+  "GET /api/pipeline-schedules?include=shared (HEL-2096)" should {
+
+    "give a viewer and an editor grantee the shared schedule with accessRole, and never the owner's sources" in {
+      reset()
+      val viewerP = Seeds.pipeline(privilegedDb, userA, "A to B viewer")
+      val editorP = Seeds.pipeline(privilegedDb, userA, "A to B editor")
+      Seeds.schedule(privilegedDb, viewerP, Some("2030-01-01T09:00:00Z"))
+      Seeds.schedule(privilegedDb, editorP, Some("2030-01-01T10:00:00Z"))
+      Seeds.grant(privilegedDb, viewerP, Some(userB), "viewer")
+      Seeds.grant(privilegedDb, editorP, Some(userB), "editor")
+      val r = getShared(userB)
+      itemsOf(r).map(i => i.fields("pipelineName").convertTo[String] -> i.fields("accessRole").convertTo[String]) shouldBe
+        Vector("A to B viewer" -> "viewer", "A to B editor" -> "editor")
+      itemsOf(r).head.fields("pipelineId") shouldBe JsString(viewerP)
+      r.fields("sources") shouldBe JsArray()
+    }
+
+    "mark the caller's own items owner and merge owned and shared items by nextRunAt" in {
+      reset()
+      val own1    = Seeds.pipeline(privilegedDb, userB, "own late")
+      val own2    = Seeds.pipeline(privilegedDb, userB, "own early")
+      val shared1 = Seeds.pipeline(privilegedDb, userA, "shared middle")
+      val shared2 = Seeds.pipeline(privilegedDb, userA, "shared none")
+      Seeds.schedule(privilegedDb, own1, Some("2030-01-01T12:00:00Z"))
+      Seeds.schedule(privilegedDb, own2, Some("2030-01-01T08:00:00Z"))
+      Seeds.schedule(privilegedDb, shared1, Some("2030-01-01T10:00:00Z"))
+      Seeds.schedule(privilegedDb, shared2, None)
+      Seeds.grant(privilegedDb, shared1, Some(userB), "viewer")
+      Seeds.grant(privilegedDb, shared2, Some(userB), "editor")
+      val items = itemsOf(getShared(userB))
+      items.map(_.fields("pipelineName").convertTo[String]) shouldBe Vector("own early", "shared middle", "own late", "shared none")
+      items.map(_.fields("accessRole").convertTo[String]) shouldBe Vector("owner", "viewer", "owner", "editor")
+    }
+
+    "skip a shared pipeline whose schedule is disabled" in {
+      reset()
+      val p = Seeds.pipeline(privilegedDb, userA, "A disabled")
+      Seeds.schedule(privilegedDb, p, Some("2030-01-01T09:00:00Z"), enabled = false)
+      Seeds.grant(privilegedDb, p, Some(userB), "viewer")
+      namesOf(getShared(userB)) shouldBe empty
+    }
+
+    "leave the default mode unchanged: no shared item and no accessRole" in {
+      reset()
+      val shared = Seeds.pipeline(privilegedDb, userA, "A shared")
+      val own    = Seeds.pipeline(privilegedDb, userB, "B own")
+      Seeds.schedule(privilegedDb, shared, Some("2030-01-01T09:00:00Z"))
+      Seeds.schedule(privilegedDb, own, Some("2030-01-01T10:00:00Z"))
+      Seeds.grant(privilegedDb, shared, Some(userB), "viewer")
+      val r = getShared(userB, "")
+      namesOf(r) shouldBe Vector("B own")
+      itemsOf(r).foreach(_.fields should not contain key("accessRole"))
+    }
+
+    "show a stranger nothing of another user's schedule" in {
+      reset()
+      val p = Seeds.pipeline(privilegedDb, userA, "A only")
+      Seeds.schedule(privilegedDb, p, Some("2030-01-01T09:00:00Z"))
+      Seeds.grant(privilegedDb, p, Some(userC), "viewer")
+      namesOf(getShared(userB)) shouldBe empty
+      namesOf(getShared(userC)) shouldBe Vector("A only")
+    }
+
+    "answer 400 for an include value other than shared" in {
+      req(HttpMethods.GET, "/api/pipeline-schedules?include=all", userB) ~> routes ~> check {
+        status shouldBe StatusCodes.BadRequest
+      }
+    }
+  }
 
   "GET /api/pipeline-schedules" should {
 
