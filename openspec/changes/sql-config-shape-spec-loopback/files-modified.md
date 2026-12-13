@@ -1,0 +1,3 @@
+- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorConfigShapeSpec.scala` — recording loopback resolver, branch-pinned refusals, `.invalid` default host
+- `openspec/changes/sql-config-shape-spec-loopback/mutations.md` — mutation ledger, original vs new spec
+- `openspec/changes/sql-config-shape-spec-loopback/red-original-spec-mutations.txt` — red evidence on the original spec
