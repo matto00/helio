@@ -7,13 +7,23 @@ import { expect, type Page } from "@playwright/test";
 // after the real grid appears, so for that moment the DOM holds BOTH sets of items. A bare `.react-grid-item` count or
 // box read in that window can see the stubs, which collapse to zero size as the layer unmounts.
 
-/** The real grid's items: the live crossfade layer only, never the fading skeleton layer. */
+/**
+ * The real grid's items: the live crossfade layer only, never the fading skeleton layer.
+ *
+ * Assumes the grid on `/dashboards/:id` has exactly ONE `.crossfade__layer` ancestor (the `PanelList` Crossfade). A
+ * second, non-skeleton layer around the grid (e.g. the route wrapped in `RouteSuspense`) would make the descendant
+ * combinator match the skeleton's items too; step 2 of `waitForPanelGrid` is then the backstop. Crossfades inside grid
+ * items (`PanelContent`) are descendants and do not matter.
+ */
 export const LIVE_GRID_ITEMS = ".crossfade__layer:not(.crossfade__skeleton) .react-grid-item";
 
 /**
  * HEL-2064 - the real grid itself (not its items): a bare `.react-grid-layout` `.first()` matches the outgoing skeleton
  * grid while `.crossfade__skeleton` is still mounted (it precedes the live layer in the DOM and stays until its fade's
  * transitionend), so a box read there measures the stub grid or is null.
+ *
+ * Same assumption as `LIVE_GRID_ITEMS`: exactly ONE `.crossfade__layer` around the grid on `/dashboards/:id`; a second
+ * non-skeleton ancestor layer (e.g. `RouteSuspense`) would match the skeleton grid as well.
  */
 export const LIVE_GRID = ".crossfade__layer:not(.crossfade__skeleton) .react-grid-layout";
 

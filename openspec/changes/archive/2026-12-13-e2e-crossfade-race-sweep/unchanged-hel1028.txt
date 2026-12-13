@@ -1,0 +1,9 @@
+Examined but unchanged spec, run once with 2 workers on the final tree.
+DATABASE_URL=<lane DB helio_hel2068> DEV_PORT=7500 BACKEND_PORT=10407
+npx playwright test e2e/hel1028-layout-undo-redo-visual-revert.spec.ts --workers=2 --reporter=dot
+
+userCleanup: removed 0 of 13 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 13 recorded throwaway user(s)
+
+  13 passed (53.9s)
+Also: npm run lint (eslint --max-warnings=0) clean, npm run format:check clean, npm --prefix frontend run typecheck clean.

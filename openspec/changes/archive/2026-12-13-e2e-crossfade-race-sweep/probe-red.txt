@@ -1,0 +1,33 @@
+HEL-2068 probe run (RED), lane DB helio_hel2068, dev 7500 / backend 10407, `npx playwright test e2e/hel2068-probe.spec.ts --workers=2`
+Probe spec is throwaway (deleted before commit). Exit code 1 (the RED test fails by design; the other three are decision probes).
+
+Running 4 tests using 1 worker
+[dbg navigation before-release] {"cls":"crossfade__layer crossfade__skeleton","anim":0}
+[dbg navigation after-500ms] {"cls":"crossfade__layer crossfade__skeleton crossfade__skeleton--leaving","anim":1}
+[orphan navigation] bare first inside skeleton=true skeletonItems=1
+[orphan navigation] waitForPanelGrid under hold: TIMED_OUT
+[orphan navigation] Loading panels count: 1
+[dbg reload before-release] {"cls":null,"anim":-1}      <- warm reload: no skeleton mounted at all
+[orphan reload] bare first inside skeleton=false skeletonItems=0
+[orphan reload] waitForPanelGrid under hold: RESOLVED   (and .crossfade__skeleton count 0, bare first not in skeleton: asserted)
+[orphan reload] Loading panels count: 0
+  ok 1 PROBE orphan sites (nav + reload)
+[site b gated] bare count==1 and that element is inside skeleton=true
+[site b released+held] bare count=2 first inside skeleton=true
+  FAIL 2 PROBE site (b) RED: bare locators resolve outside the skeleton (expected to FAIL)
+[green gated] waitForPanelGrid: TIMED_OUT
+[green held] live box={"x":328,"y":121,"width":515,"height":308}
+[green held] waitForPanelGrid: TIMED_OUT; Loading panels=1
+  ok 3 PROBE site (b) GREEN (LIVE_GRID_ITEMS outside skeleton + non-null box; waitForPanelGrid will not resolve on the held skeleton)
+[hel1028 gated] bare count==2 satisfied; first inside skeleton=true
+[hel1028 held] Loading panels -> 0: TIMED_OUT; skeleton items=2; bare first in skeleton=true
+  ok 4 PROBE hel1028: openDashboard's own waits under the hold
+
+  1) PROBE site (b) RED
+    Error: the :169 bare count is satisfied by something OUTSIDE the skeleton
+    Expected: false   Received: true      (expect.soft at probe line 137: the bare count==1 element IS the skeleton stub)
+    Error: the :37 bare .first() resolves OUTSIDE the skeleton
+    Expected: false   Received: true      (expect.soft at probe line 143: after release under hold, bare count=2, first is the stub)
+
+  1 failed
+  3 passed
