@@ -6,18 +6,30 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 import java.net.InetAddress
+import java.util.concurrent.ConcurrentLinkedQueue
 import scala.concurrent.duration.DurationInt
 import scala.concurrent.{Await, ExecutionContext}
+import scala.jdk.CollectionConverters._
 import scala.util.{Success, Try}
 
 class SqlConnectorConfigShapeSpec extends AnyWordSpec with Matchers {
 
   private implicit val ec: ExecutionContext = ExecutionContext.global
 
-  private def cfg(dialect: String = "postgresql", database: String = "app", host: String = "db.example.com", port: Int = 5432) =
+  // `.invalid` (RFC 6761) never resolves to a public address, so a regression that did resolve could not reach the internet.
+  private def cfg(dialect: String = "postgresql", database: String = "app", host: String = "db.example.invalid", port: Int = 5432) =
     SqlSourceConfig(dialect, host, port, database, "u", "p", "SELECT 1")
 
-  private val publicResolver: String => Try[Array[InetAddress]] = _ => Success(Array(InetAddress.getByName("93.184.216.34")))
+  /** A "must not be asked" resolver: records every host it is asked about (thread-safe: `execute` and `testConnection` call
+   *  it on the ExecutionContext) and answers only loopback, so even a regression that dials can only reach this machine. */
+  private final class RecordingResolver {
+    private val calls = new ConcurrentLinkedQueue[String]()
+    val resolve: String => Try[Array[InetAddress]] = host => {
+      calls.add(host)
+      Success(Array(InetAddress.getLoopbackAddress))
+    }
+    def asked: List[String] = calls.asScala.toList
+  }
 
   "SqlConnectorDriver.validateConfigShape" should {
     Seq("postgresql", "mysql").foreach(d => s"accept dialect $d" in { SqlConnectorDriver.validateConfigShape(cfg(dialect = d)) shouldBe Right(()) })
@@ -52,30 +64,52 @@ class SqlConnectorConfigShapeSpec extends AnyWordSpec with Matchers {
   }
 
   "SqlConnectorDriver.connect" should {
-    "refuse an unknown dialect with a typed refusal and open no connection" in {
+    "refuse an unknown dialect with a typed refusal, before resolving the host and opening no connection" in {
       val listener = AcceptRecordingListener.start()
+      val resolver = new RecordingResolver
       try {
-        val ex = intercept[SqlConfigRefusedException](
-          SqlConnectorDriver.connect(cfg(dialect = "oracle", host = "localhost", port = listener.port), publicResolver, (_, _) => false)
-        )
-        ex.getMessage should include("postgresql, mysql")
+        // Captured, not intercepted: an inline intercept would end the test before the listener and resolver assertions
+        // whenever a regression dials (a dial fails with a communications or TLS exception, never a SqlConfigRefusedException).
+        val outcome = Try(SqlConnectorDriver.connect(cfg(dialect = "oracle", host = "localhost", port = listener.port), resolver.resolve, (_, _) => false))
+        outcome.foreach(_.close()) // a connection must never be returned; close it so a regression leaks nothing
         // HEL-1341 D4: sentinel-identified barrier -- nothing but the sentinel was ever accepted.
         val (accepted, sentinelPort) = listener.acceptedThroughSentinel()
         accepted shouldBe List(sentinelPort)
+        // The shape check runs before resolution: the resolver was never asked.
+        resolver.asked shouldBe Nil
+        val failure = outcome.failed.get
+        failure shouldBe a[SqlConfigRefusedException]
+        failure.getMessage should include("postgresql, mysql")
       } finally listener.close()
     }
 
-    "surface the dialect refusal verbatim from execute and testConnection" in {
-      val bad = cfg(dialect = "oracle")
-      val Left(msg1) = Await.result(SqlConnectorDriver.execute(bad, 10, publicResolver), 5.seconds)
+    "surface the dialect refusal verbatim from execute and testConnection, never resolving the host" in {
+      val bad       = cfg(dialect = "oracle")
+      val resolver1 = new RecordingResolver
+      val Left(msg1) = Await.result(SqlConnectorDriver.execute(bad, 10, resolver1.resolve), 5.seconds)
       msg1 should include("Unsupported SQL dialect 'oracle'")
-      val Left(msg2) = Await.result(SqlConnectorDriver.testConnection(bad, ConnectorResolveContext.Internal, publicResolver), 5.seconds)
+      resolver1.asked shouldBe Nil
+      val resolver2 = new RecordingResolver
+      val Left(msg2) = Await.result(SqlConnectorDriver.testConnection(bad, ConnectorResolveContext.Internal, resolver2.resolve), 5.seconds)
       msg2 should include("postgresql, mysql")
+      resolver2.asked shouldBe Nil
     }
 
-    "refuse hosts that could carry URL syntax" in {
-      Seq("a?b", "a/b", "a#b", "u@h", "a b", "h:5432", "h\n").foreach { h =>
-        SqlConnectorDriver.checkConfigEgress(cfg(host = h), publicResolver).isLeft shouldBe true
+    // Hosts the charset pattern refuses, and hosts it lets through that the URI constructor or round-trip then refuses.
+    val charsetRefused = Seq("a?b", "a/b", "a#b", "u@h", "a b")
+    val uriRefused     = Seq("h:5432", "h\n")
+
+    "refuse hosts that could carry URL syntax before resolving them, naming the branch" in {
+      (charsetRefused ++ uriRefused).foreach { h =>
+        val resolver = new RecordingResolver
+        val result   = SqlConnectorDriver.checkConfigEgress(cfg(host = h), resolver.resolve)
+        withClue(s"host '${h.replace("\n", "\\n")}': ") {
+          resolver.asked shouldBe Nil
+          val Left(msg) = result
+          msg should startWith("Egress refused: Invalid host:")
+          if (charsetRefused.contains(h)) msg should include("contains a disallowed character")
+          else msg should not include "contains a disallowed character"
+        }
       }
     }
   }

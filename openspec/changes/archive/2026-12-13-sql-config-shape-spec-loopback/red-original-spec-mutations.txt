@@ -1,0 +1,34 @@
+HEL-2102 red evidence: the ORIGINAL SqlConnectorConfigShapeSpec (27 tests) under temporary production mutations.
+Command each time (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlConnectorConfigShapeSpec"
+(testOnly executed 27 tests every run; no zero-test caching problem.) Every mutation was reverted; git diff --stat was empty afterwards.
+
+baseline (no mutation): Tests: succeeded 27, failed 0.
+
+(a) validateConfigShape dialect check removed (if (false)):
+    RED 7: the seven "refuse dialect ..." cases (scala.MatchError: Right(())).
+    GREEN: "connect refuse unknown dialect" (buildJdbcUrl still throws the same SqlConfigRefusedException), execute/testConnection, buildJdbcUrl.
+(b) databasePattern -> (?s).*:
+    RED 11: every "refuse database ..." case. Accept cases green.
+(c) validateConfigShape call removed from connect:
+    ALL 27 GREEN  <-- THE GAP. The connect/oracle case does not notice the shape check is gone (buildJdbcUrl throws the same message; publicResolver was asked and answered).
+(d) buildJdbcUrl `case other` returns a URL:
+    RED 1: "buildJdbcUrl throw a typed refusal for an unsupported dialect". Everything else green (shape check still guards connect).
+(e) host charset pattern -> (?s)^.*$:
+    ALL 27 GREEN  <-- gap: the URI round-trip backstop alone refuses every URL-syntax host, so the case cannot tell which branch refused.
+(f) URI round-trip bypassed (straight to checkResolvedHost):
+    RED 1: "refuse hosts that could carry URL syntax" (false was not equal to true, spec line 78: h:5432 / h\n resolve through publicResolver).
+(g) (e)+(f):
+    RED 1: same case, same line 78.
+(h) (c)+(d returns real MySQL URL):
+    NOT RUN: would dial 93.184.216.34 under the original spec (publicResolver + permissive isBlocked).
+(i1) supportedDialects drops mysql:
+    RED 9: accept dialect mysql, 6 refuse-dialect cases (message lacks "mysql"), connect case, execute/testConnection case. GREEN: refuse dialect 'mysql ' (refused either way).
+(i2) supportedDialects drops postgresql:
+    RED 13: accept dialect postgresql, 7 refuse-dialect cases, the three accept-database cases (cfg default dialect is postgresql), connect case, execute/testConnection case.
+(j1) databasePattern [A-Za-z0-9]+ : RED 1: accept database 'my-db_1.x$'.
+(j2) databasePattern [A-Z0-9_.$-]+ : RED 4: accept dialect postgresql/mysql, accept database 'app', 'my-db_1.x$'. 'A1' green.
+(j4) databasePattern [A-Za-z_.$-]+ (no digits): RED 2: accept database 'my-db_1.x$', 'A1'.
+(k) dialect check uses config.dialect.trim: RED 1: refuse dialect 'mysql '.
+
+Gaps proven on the original spec: (c) and (e) stay fully GREEN. Evidence the connect/oracle case and the URL-syntax branch pin are not red on their own mutation.
+Note: the (b) run was piped through grep (a deviation from the no-pipe constraint); all other runs were read from stdout.
