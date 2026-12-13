@@ -1,0 +1,24 @@
+HEL-2108 red run M3: drop the optimistic-move rollback (full spec, 6 tests, Playwright 2 workers, lane DB helio_hel2108)
+
+Mutation (uncommitted, reverted afterwards), frontend/src/features/folders/state/resourceFoldersSlice.ts,
+moveResourceToFolder catch block:
+@@ -197 +197 @@
+-      dispatch(assignmentSet({ kind, itemId, folderId: previous }));
++      void previous;
+
+Result: 6 failed. The item stays in Folder Finance after the failed save, so the item's row is no longer found in
+Folder Raw; the first assertion that notices is (a), on the Raw-scoped item row (the later explicit (c) check
+"still in Raw, not in Finance" would fail on the same cause).
+
+  x sources move error at 1280 px   (10.5s)
+  x sources move error at 390 px    (11.1s)
+  x pipelines move error at 1280 px (10.5s)
+  x pipelines move error at 390 px  (11.1s)
+  x connectors move error at 1280 px (10.9s)
+  x connectors move error at 390 px  (11.4s)
+
+  each: expect(locator).toHaveClass(/folder-table__extra-row/) failed
+        Received: <element(s) not found>
+        > 200 | await expect(errorRow).toHaveClass(/folder-table__extra-row/);
+
+  6 failed

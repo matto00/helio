@@ -1,0 +1,21 @@
+HEL-2108 green run on the merged head a7e899029 (origin/main incl. HEL-2114 merged in): full spec, unmutated product code, Playwright 2 workers, lane DB helio_hel2108. Raw output, ANSI-free.
+
+Running 6 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2108-err-sources-390-1797183332906-93904@example.test
+[HEL-1300 e2e] throwaway user: hel2108-err-sources-1280-1797183332907-75995@example.test
+  ✓  2 [dev] › e2e/hel2108-folder-move-error.spec.ts:156:11 › sources move error at 1280 px › a failed move shows the error under the item, keeps it in place, and recovers (8.3s)
+[HEL-1300 e2e] throwaway user: hel2108-err-pipelines-1280-1797183340528-31346@example.test
+  ✓  1 [dev] › e2e/hel2108-folder-move-error.spec.ts:156:11 › sources move error at 390 px › a failed move shows the error under the item, keeps it in place, and recovers (10.6s)
+[HEL-1300 e2e] throwaway user: hel2108-err-pipelines-390-1797183342833-38842@example.test
+  ✓  3 [dev] › e2e/hel2108-folder-move-error.spec.ts:156:11 › pipelines move error at 1280 px › a failed move shows the error under the item, keeps it in place, and recovers (6.2s)
+[HEL-1300 e2e] throwaway user: hel2108-err-connectors-1280-1797183346742-5236@example.test
+  ✓  4 [dev] › e2e/hel2108-folder-move-error.spec.ts:156:11 › pipelines move error at 390 px › a failed move shows the error under the item, keeps it in place, and recovers (8.2s)
+[HEL-1300 e2e] throwaway user: hel2108-err-connectors-390-1797183351058-6163@example.test
+  ✓  5 [dev] › e2e/hel2108-folder-move-error.spec.ts:156:11 › connectors move error at 1280 px › a failed move shows the error under the item, keeps it in place, and recovers (7.2s)
+  ✓  6 [dev] › e2e/hel2108-folder-move-error.spec.ts:156:11 › connectors move error at 390 px › a failed move shows the error under the item, keeps it in place, and recovers (8.9s)
+userCleanup: removed 0 of 6 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 6 recorded throwaway user(s)
+
+  6 passed (28.3s)
+exit=0
