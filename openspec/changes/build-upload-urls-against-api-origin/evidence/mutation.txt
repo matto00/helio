@@ -1,0 +1,14 @@
+Task 2.4 mutation: uploadImageUrl() temporarily returned the root-relative path (API_BASE_URL.slice(0, 0)).
+Result: Tests: 9 failed, 12 passed, 21 total, across all 3 new files (helper x3, ImagePanel x2, resolveMarkdownUrl x2,
+MarkdownPanel x1, share viewer x1). Restored; the same files pass with the real helper.
+
+Task 2.5: frontend/src/pwaConfig.ts: navigateFallbackDenylist /^\/api\// only affects same-origin navigations; the only
+runtime caching entries are fonts.googleapis.com / fonts.gstatic.com. A cross-origin image GET is not routed by the worker.
+frontend/app.html and frontend/index.html contain no Content-Security-Policy (grep for content-security|CSP returned nothing).
+
+Task 2.6 greps (non-test frontend/src): the only builder of /api/uploads/image/ is services/uploadImageUrl.ts (the other hits
+are comments, the POST upload call in panelService.ts and an ImageEditor comment). `grep -rn "export function uploadImageUrl" src`
+-> exactly one hit: src/services/uploadImageUrl.ts:19.
+
+Task 3.2: frontend lint (eslint src --max-warnings=0) clean, typecheck clean, prettier --check clean,
+full jest: Test Suites: 1198 passed, 1198 total; Tests: 12200 passed, 12200 total.

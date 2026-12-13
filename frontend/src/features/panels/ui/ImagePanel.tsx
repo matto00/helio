@@ -3,6 +3,7 @@ import { useState, type CSSProperties } from "react";
 import "./ImagePanel.css";
 import { Image } from "lucide-react";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
+import { resolveUploadImageUrl } from "../../../services/uploadImageUrl";
 
 interface ImagePanelProps {
   imageUrl: string | null;
@@ -17,7 +18,12 @@ interface ImagePanelProps {
 // lets both an absolute `http(s)://` URL and a root-relative upload path
 // parse through the same call; the protocol allow-list check below still
 // runs against the resolved URL.
-function sanitizeImageUrl(url: string): string | null {
+//
+// HEL-2104: an upload path or `helio://uploads/image/<id>` ref is first resolved against the API origin (the SPA
+// and the API are different origins in prod), so it takes the absolute-URL branch there; with no API base
+// configured it stays root-relative and takes the same-origin branch.
+function sanitizeImageUrl(rawUrl: string): string | null {
+  const url = resolveUploadImageUrl(rawUrl);
   try {
     const parsed = new URL(url, window.location.origin);
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {

@@ -128,7 +128,8 @@ export interface UploadPanelImageResponse {
 /** Upload a file to the standalone panel-literal image store (HEL-246),
  *  mirroring `dataSourceService.createCsvSource`'s multipart shape. The
  *  returned `url` is a root-relative `/api/uploads/image/<id>` path — set it
- *  directly as the Image panel's `imageUrl`, exactly like a typed URL. */
+ *  directly as the Image panel's `imageUrl`; `ImagePanel` resolves it against the API origin at render
+ *  (HEL-2104), so the stored value stays portable across environments. */
 export async function uploadPanelImage(file: File): Promise<UploadPanelImageResponse> {
   const formData = new FormData();
   formData.append("file", file);

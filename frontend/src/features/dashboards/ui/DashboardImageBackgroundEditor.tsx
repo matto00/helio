@@ -3,7 +3,7 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { SegmentedRadioGroup, type SegmentedOption } from "../../../shared/ui/SegmentedRadioGroup";
 import { uploadPanelImage } from "../../panels/services/panelService";
-import { uploadImageUrl } from "../../../theme/dashboardCanvasImage";
+import { uploadImageUrl } from "../../../services/uploadImageUrl";
 import type { CanvasImageFit } from "../types/dashboard";
 
 // HEL-2083 D6: the image controls of the dashboard appearance editor: upload, a preview, Cover / Contain. Presentational:
