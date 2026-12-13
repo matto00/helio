@@ -24,6 +24,11 @@ jest.mock("../../panels/services/panelService", () => ({
   fetchPanels: jest.fn().mockResolvedValue([]),
 }));
 jest.mock("../../dashboards/services/dashboardService", () => ({ fetchDashboards: jest.fn() }));
+// HEL-2094: every palette open re-reads the pipeline list (stands in for GET /api/pipelines?include=shared).
+jest.mock("../../pipelines/services/pipelineService", () => ({
+  ...jest.requireActual("../../pipelines/services/pipelineService"),
+  getPipelines: jest.fn(() => Promise.resolve([])),
+}));
 
 beforeEach(() => {
   HTMLDialogElement.prototype.showModal = jest.fn(function (this: HTMLDialogElement) {

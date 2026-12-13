@@ -7,7 +7,7 @@ import { useAppSelector } from "../../hooks/reduxHooks";
 import type { ResourceKind, ResourceRef } from "../../shared/chrome/resourceNavigation";
 import { useResourceNavigator } from "../../shared/chrome/resourceNavigation";
 import { useCommandQuery } from "./hooks";
-import { selectOwnedPipelines } from "../pipelines/state/pipelineListAccess";
+import { selectPalettePipelines, selectPalettePipelinesIndexing } from "./state/palettePipelines";
 import { SEARCH_SECTION } from "./model/builtInActions";
 import { searchResourceItems, type SearchableItem } from "./model/resourceSearch";
 import type { CommandAction } from "./model/types";
@@ -134,12 +134,14 @@ export function useResourceSearchActions(): ResourceSearchResult {
   const dashboards = useAppSelector((state) => state.dashboards.items);
   const currentUserId = useAppSelector((state) => state.auth?.currentUser?.id ?? null);
   const sources = useAppSelector((state) => state.sources.items);
-  // HEL-2077: owned pipelines only, as before the shared list existed.
-  const pipelines = useAppSelector(selectOwnedPipelines);
+  // HEL-2094: owned pipelines, plus shared ones only from the current open's fresh read (`selectPalettePipelines`).
+  const { owned: ownedPipelines, shared: sharedPipelines } = useAppSelector(selectPalettePipelines);
+  const pipelinesIndexing = useAppSelector(selectPalettePipelinesIndexing);
   const outputs = useAppSelector((state) => state.outputs.allItems);
 
   return useMemo(() => {
-    const pipelineNameById = new Map(pipelines.map((p) => [p.id, p.name]));
+    // Outputs are the caller's own, so their subtitle names owned pipelines only.
+    const pipelineNameById = new Map(ownedPipelines.map((p) => [p.id, p.name]));
     const items: SearchableItem[] = [
       // HEL-1773: a dashboard shared with the user is marked "Shared" in its result row.
       ...dashboards.map((d) => ({
@@ -149,7 +151,13 @@ export function useResourceSearchActions(): ResourceSearchResult {
         subtitle: isSharedDashboard(d, currentUserId) ? "Shared" : undefined,
       })),
       ...sources.map((s) => ({ kind: "source" as const, id: s.id, title: s.name })),
-      ...pipelines.map((p) => ({ kind: "pipeline" as const, id: p.id, title: p.name })),
+      ...ownedPipelines.map((p) => ({ kind: "pipeline" as const, id: p.id, title: p.name })),
+      ...sharedPipelines.map((p) => ({
+        kind: "pipeline" as const,
+        id: p.id,
+        title: p.name,
+        subtitle: "Shared",
+      })),
       ...outputs.map((o) => ({
         kind: "output" as const,
         id: o.id,
@@ -187,9 +195,10 @@ export function useResourceSearchActions(): ResourceSearchResult {
       }
     }
 
-    const isIndexing = SEARCH_KINDS.some(
-      (kind) => statuses[kind] === "idle" || statuses[kind] === "loading",
-    );
+    // D6: pipelines also count as still indexing while this open's list read is pending.
+    const isIndexing =
+      pipelinesIndexing ||
+      SEARCH_KINDS.some((kind) => statuses[kind] === "idle" || statuses[kind] === "loading");
 
     return {
       actions,
@@ -202,7 +211,9 @@ export function useResourceSearchActions(): ResourceSearchResult {
     dashboards,
     currentUserId,
     sources,
-    pipelines,
+    ownedPipelines,
+    sharedPipelines,
+    pipelinesIndexing,
     outputs,
     statuses,
     navigateToResource,

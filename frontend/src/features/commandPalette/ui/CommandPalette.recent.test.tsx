@@ -49,6 +49,7 @@ import { pipelinesReducer } from "../../pipelines/state/pipelinesSlice";
 import { sourcesReducer } from "../../sources/state/sourcesSlice";
 import { recentHistoryStore } from "../model/recentHistoryStore";
 import { CommandPalette } from "./CommandPalette";
+import { getPipelines } from "../../pipelines/services/pipelineService";
 
 import { Registrant, getDialog, makeAction, renderPalette } from "../test/CommandPaletteFixtures";
 
@@ -254,7 +255,28 @@ describe("CommandPalette — Recent section (HEL-519)", () => {
 
     expect(screen.getByRole("option", { name: "My Dashboard" })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "My Source" })).toBeInTheDocument();
-    expect(screen.getByRole("option", { name: "My Pipeline" })).toBeInTheDocument();
+    // HEL-2094 D3: a pipeline row renders only from the live list, never from the stored title; this palette's list
+    // read rejects (the file's service mock), so the stored entry shows no row.
+    expect(screen.queryByRole("option", { name: /My Pipeline/ })).not.toBeInTheDocument();
+  });
+
+  it("renders a recent pipeline row once the open's read lists it, and marks a shared one (HEL-2094)", async () => {
+    recentHistoryStore.recordVisit("pipeline", "p1", "Stored p1");
+    recentHistoryStore.recordVisit("pipeline", "p2", "Stored p2");
+    jest.mocked(getPipelines).mockResolvedValue([
+      { id: "p1", name: "Live Owned", roots: [], accessRole: "owner", ownerId: "u1" },
+      { id: "p2", name: "Live Shared", roots: [], accessRole: "viewer", ownerId: "other" },
+    ] as never);
+
+    renderPalette([makeAction("nav.a", "Go to Dashboards")], "/");
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    await screen.findByLabelText("Search commands");
+
+    expect(await screen.findByRole("option", { name: "Live Shared Shared" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Live Owned" })).toBeInTheDocument();
+    jest
+      .mocked(getPipelines)
+      .mockImplementation(() => Promise.reject(new Error("getPipelines: unmocked request")));
   });
 });
 

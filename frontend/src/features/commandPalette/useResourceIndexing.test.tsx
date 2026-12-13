@@ -1,4 +1,4 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore, type Middleware } from "@reduxjs/toolkit";
 import { act, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 
@@ -135,12 +135,13 @@ describe("useResourceIndexing — HEL-503 design.md D2 (tasks 2.2/2.3), retry-lo
     expect(mockedGet).not.toHaveBeenCalled();
   });
 
-  it("opening once dispatches each of the four kinds' fetch exactly once", () => {
+  // HEL-2094: the first open of a cold session also sends the palette's own pipeline list read, so 4 kinds + 1.
+  it("opening once dispatches each of the four kinds' fetch exactly once, plus the palette's pipeline read", () => {
     mockSuccessResponses();
     const store = buildStore();
     renderHarness(store);
     act(() => screen.getByText("open").click());
-    expect(mockedGet).toHaveBeenCalledTimes(4);
+    expect(mockedGet).toHaveBeenCalledTimes(5);
   });
 
   // WHAT THIS PROVES: after a `failed` kind genuinely settles (a real rejected promise commits
@@ -163,45 +164,76 @@ describe("useResourceIndexing — HEL-503 design.md D2 (tasks 2.2/2.3), retry-lo
 
     await clickAndSettle("open");
     const countRightAfterOpen = mockedGet.mock.calls.length;
-    expect(countRightAfterOpen).toBe(4);
+    expect(countRightAfterOpen).toBe(5);
 
     // Let every one of the four thunks actually settle to `failed`, then let several MORE
     // render cycles pass with `isOpen` still `true` and nothing re-clicked.
     await flushMicrotasks(8);
 
-    // A bounded implementation: the four rejected thunks committed their `.rejected` actions
-    // (statuses are genuinely `failed` now), but no NEW dispatch fired on top of the original 4
+    // A bounded implementation: the rejected thunks committed their `.rejected` actions
+    // (statuses are genuinely `failed` now), but no NEW dispatch fired on top of the original 5
     // just because those settlements caused re-renders.
-    expect(mockedGet).toHaveBeenCalledTimes(4);
+    expect(mockedGet).toHaveBeenCalledTimes(5);
   });
 
-  it("re-opening with every kind already succeeded dispatches nothing further", async () => {
+  // HEL-2094: a re-open of a fully loaded session sends exactly one request, the palette's pipeline list read.
+  it("re-opening with every kind already succeeded dispatches only the palette's pipeline read", async () => {
     mockSuccessResponses();
     const store = buildStore();
     renderHarness(store);
 
     await clickAndSettle("open");
     await flushMicrotasks();
-    expect(mockedGet).toHaveBeenCalledTimes(4);
+    expect(mockedGet).toHaveBeenCalledTimes(5);
 
     await clickAndSettle("close");
     await clickAndSettle("open");
     await flushMicrotasks();
-    expect(mockedGet).toHaveBeenCalledTimes(4);
+    expect(mockedGet).toHaveBeenCalledTimes(6);
+    expect(mockedGet.mock.calls.at(-1)?.[0]).toBe("/api/pipelines");
   });
 
-  it("re-opening with every kind failed re-dispatches all four, exactly once per open", async () => {
+  it("re-opening with every kind failed re-dispatches all four plus the pipeline read, exactly once per open", async () => {
     mockRejectingWithCap(50);
     const store = buildStore();
     renderHarness(store);
 
     await clickAndSettle("open");
     await flushMicrotasks();
-    expect(mockedGet).toHaveBeenCalledTimes(4);
+    expect(mockedGet).toHaveBeenCalledTimes(5);
 
     await clickAndSettle("close");
     await clickAndSettle("open");
     await flushMicrotasks();
-    expect(mockedGet).toHaveBeenCalledTimes(8);
+    expect(mockedGet).toHaveBeenCalledTimes(10);
+  });
+
+  it("each open edge dispatches exactly one refreshPipelineList; status-only changes dispatch none (4.3)", async () => {
+    mockSuccessResponses();
+    const dispatched: string[] = [];
+    const recordRefreshPending: Middleware = () => (next) => (action) => {
+      const type = (action as { type?: string }).type;
+      if (type === "pipelines/refreshPipelineList/pending") dispatched.push(type);
+      return next(action);
+    };
+    const store = configureStore({
+      reducer: {
+        dashboards: dashboardsReducer,
+        sources: sourcesReducer,
+        pipelines: pipelinesReducer,
+        outputs: outputsReducer,
+      },
+      middleware: (getDefault) => getDefault().concat(recordRefreshPending),
+    });
+    renderHarness(store);
+
+    await clickAndSettle("open");
+    await flushMicrotasks();
+    expect(dispatched).toHaveLength(1);
+
+    await clickAndSettle("close");
+    await clickAndSettle("open");
+    await flushMicrotasks();
+    expect(dispatched).toHaveLength(2);
   });
 });

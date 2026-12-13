@@ -8,7 +8,7 @@
  */
 import type { RootState } from "../../../store/store";
 import type { AppStartListening } from "../../../store/listenerMiddleware";
-import { selectOwnedPipelines } from "../../pipelines/state/pipelineListAccess";
+import { refreshPipelineList } from "../../pipelines/state/pipelinesSlice";
 import { dashboardSeenStore, type DashboardSeenStore } from "../model/dashboardSeenStore";
 import { recentHistoryStore, type RecentHistoryStore } from "../model/recentHistoryStore";
 
@@ -122,7 +122,19 @@ export function addRecentVisitsListeners(
     startListening,
     "pipelines",
     "pipeline",
-    (state) => selectOwnedPipelines(state).map((item) => item.id),
+    // HEL-2094 D4: the full live list (owned and shared), as the shared-inclusive read returned it.
+    (state) => state.pipelines.items.map((item) => item.id),
     store,
   );
+  // HEL-2094 D4: every palette open re-reads the list; the CURRENT read landing prunes against the RECONCILED
+  // `items` (never the raw payload), so a revoked pipeline's stored entry is deleted, not just hidden, and one
+  // created while the read was pending is not. A failed or superseded read never prunes (HEL-519 D4).
+  startListening({
+    matcher: refreshPipelineList.fulfilled.match,
+    effect: (action, listenerApi) => {
+      const state = listenerApi.getState();
+      if (state.pipelines.paletteReadId !== action.meta.requestId) return;
+      store.pruneMissing("pipeline", new Set(state.pipelines.items.map((item) => item.id)));
+    },
+  });
 }

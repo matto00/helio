@@ -15,6 +15,20 @@ export interface PipelinesState {
   errorKind: RequestErrorKind | null;
   createStatus: "idle" | "loading" | "succeeded" | "failed";
   createError: string | null;
+  // HEL-2094: bookkeeping for the command palette's per-open list read (`refreshPipelineList`), which never touches
+  // `status`/`error`. `paletteReadId` is the request id of the CURRENT read; `paletteReadFresh` is true only once that
+  // read has landed (shared pipelines are shown only then); `createdDuringRead`/`deletedDuringRead` carry the ids a
+  // create/delete reducer applied while it was pending, so the landing payload never undoes them. `listReadSeq` orders
+  // the starts of `fetchPipelines` and the palette read, so a `fetchPipelines` issued BEFORE the palette read (and
+  // landing after it) clears freshness while one issued after does not.
+  paletteReadId: string | null;
+  paletteReadFresh: boolean;
+  paletteReadPending: boolean;
+  createdDuringRead: string[];
+  deletedDuringRead: string[];
+  listReadSeq: number;
+  paletteReadSeq: number;
+  fetchReadSeq: number;
   runId: string | null;
   runStatus: RunStatus | null;
   runError: string | null;
@@ -83,6 +97,14 @@ export const initialState: PipelinesState = {
   errorKind: null,
   createStatus: "idle",
   createError: null,
+  paletteReadId: null,
+  paletteReadFresh: false,
+  paletteReadPending: false,
+  createdDuringRead: [],
+  deletedDuringRead: [],
+  listReadSeq: 0,
+  paletteReadSeq: 0,
+  fetchReadSeq: 0,
   runId: null,
   runStatus: null,
   runError: null,

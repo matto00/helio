@@ -1,0 +1,27 @@
+HEL-2094 task 4.8 -- mutation checks (each mutation applied alone to the finished implementation, the named test files run, mutation reverted).
+
+M1 reconcile removed (pipelinesPaletteReadReducers.ts: state.items = payload, ignoring createdDuringRead/deletedDuringRead)
+  RED: pipelinesSlice.paletteRead.test.ts "drops a pipeline deleted while the read was pending, though the payload lists it"
+  RED: pipelinesSlice.paletteRead.test.ts "keeps a pipeline created while the read was pending, though the payload lacks it"
+  RED: sharedPipelineReaders.test.tsx "prune listener (4.6) > never prunes a pipeline created while the refresh was pending"
+  Tests: 3 failed, 21 passed, 24 total
+
+M2 freshness gate removed (palettePipelines.ts: `else if (fresh)` -> `else if (fresh || !fresh)`)
+  RED: palettePipelines.test.ts "has no shared pipelines until the open's read is fresh"
+  RED: sharedPipelineReaders.test.tsx "recents (4.5) > renders a stored shared entry only when the open's read lists it"
+  RED: sharedPipelineReaders.test.tsx "search > shows no shared row after the read fails"
+  RED: sharedPipelineReaders.test.tsx "search > shows no shared row before the open's read lands, and reports indexing meanwhile"
+  Tests: 4 failed, 30 passed, 34 total
+
+M3 live-list rule removed (useRecentPaletteActions.ts: pipeline title = entry.title ?? live name)
+  RED: sharedPipelineReaders.test.tsx "recents (4.5) > never renders a stored entry the read does not list (a pre-revoke visit), and uses the live name"
+  RED: sharedPipelineReaders.test.tsx "recents (4.5) > renders a stored shared entry only when the open's read lists it, marked Shared"
+  RED: CommandPalette.recent.test.tsx "renders all three kinds on / with NO slice loaded"
+  RED: CommandPalette.recent.test.tsx "renders a recent pipeline row once the open's read lists it, and marks a shared one"
+  Tests: 4 failed, 26 passed, 30 total
+
+M4 prune list = the raw read payload instead of the reconciled items (recentVisitsListeners.ts)
+  RED: sharedPipelineReaders.test.tsx "prune listener (4.6) > never prunes a pipeline created while the refresh was pending"
+  Tests: 1 failed, 15 passed, 16 total
+
+All four reverted; the suites below were green on the restored code.

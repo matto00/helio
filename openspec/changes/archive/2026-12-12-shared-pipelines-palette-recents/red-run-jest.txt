@@ -1,0 +1,24 @@
+HEL-2094 task 1.1 -- RED run of the group-4 jest tests against main's code (no implementation yet).
+Command (frontend/): nice -n 19 npm test -- --maxWorkers=3 --testPathPatterns="pipelinesSlice.paletteRead|palettePipelines.test|sharedPipelineReaders|CommandPalette.recent|RecentVisitsRouteObserver|useResourceIndexing|pipelinesSlice.exports" --silent
+(filtered here to the FAIL/error lines of the real output)
+
+FAIL src/features/commandPalette/sharedPipelineReaders.test.tsx
+  Test suite failed to run: TS2305: Module '"../pipelines/state/pipelinesSlice"' has no exported member 'refreshPipelineList'.
+FAIL src/features/pipelines/state/pipelinesSlice.paletteRead.test.ts
+  Test suite failed to run: TS2305: no exported member 'refreshPipelineList'; TS2339: Property 'paletteReadFresh' / 'paletteReadPending' does not exist on type 'PipelinesState'.
+FAIL src/features/commandPalette/state/palettePipelines.test.ts
+  Test suite failed to run: TS2307: Cannot find module './palettePipelines'.
+FAIL src/features/commandPalette/useResourceIndexing.test.tsx
+  (first run) TS7006 on the test's own middleware typing (fixed in the test afterwards; the file's assertions assert 5 GETs on first open and a refreshPipelineList dispatch per open edge, which main does not do).
+FAIL src/features/pipelines/state/pipelinesSlice.exports.test.ts
+  exports exactly the runtime names ... : Expected includes "refreshPipelineList", Received does not.
+FAIL src/features/commandPalette/RecentVisitsRouteObserver.test.tsx
+  records a visit on arrival at /pipelines/:id when the live list holds it: Expected title "Listed", Received entry with no title (main reads selectOwnedPipelines; viewer item is not owned).
+  does not record /pipelines/:id while the live list does not hold the id: Expected [], Received [{kind:"pipeline", id:"xyz"}].
+  records the visit once the list loads the id: Expected [] before the list loads, Received [{kind:"pipeline", id:"xyz"}].
+FAIL src/features/commandPalette/ui/CommandPalette.recent.test.tsx
+  renders all three kinds on / with NO slice loaded: (D3 reversal) pipeline row must NOT render from the stored title; main renders it.
+  renders a recent pipeline row once the open's read lists it, and marks a shared one (HEL-2094): no "Live Shared Shared" option on main.
+
+Test Suites: 5 failed, 5 total (first run; sharedPipelineReaders/useResourceIndexing/palettePipelines/paletteRead fail to compile or fail on assertions)
+Tests:       5 failed, 9 passed, 14 total
