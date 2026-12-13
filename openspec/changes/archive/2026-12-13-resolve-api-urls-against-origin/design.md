@@ -101,3 +101,13 @@ Disable count: 10 directives (`grep -rn "eslint-disable.*HEL-2117" frontend/src`
 ## Migration Plan
 
 None. Ships with the next frontend release; rollback is a revert. Owner checks after release: open a pipeline, trigger a run, and confirm the run-status chip updates live (network tab: `run-events` request goes to the API origin and returns `text/event-stream`).
+
+## Gate-Chain Implications Checklist
+
+This change adds `scripts/check-api-url-guard.mjs` and `scripts/check-api-url-guard.selftest.mjs` to `.husky/pre-commit` (and CI), so the checklist applies.
+
+- **What does it execute?** Plain `node` (no network, no server). The check builds an ESLint instance from the real root `eslint.config.cjs` and lints about a dozen in-memory snippets (`eslint.lintText`) with `filePath` set to paths under `frontend/src/`, asserting which snippets report `no-restricted-syntax` or `no-restricted-imports`. The selftest spawns the check as a child `node` process against the real config and against three fixture configs that wrap it.
+- **What environment does it inherit, and from where?** The hook's environment from git, including `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE` when run from a linked worktree, plus the user's shell variables. The scripts read none of them: paths come from `import.meta.url` (the repo root), and ESLint runs with an explicit `cwd`. No git command is run, so a poisoned `GIT_DIR` has nothing to act on. The isolation test confirms it under a hook-shaped environment.
+- **Does it write anything outside its own sandbox?** No. The check writes nothing. The selftest writes only throwaway fixture configs under `os.tmpdir()` (`mkdtempSync`, removed in a `finally`), never inside the repo, and reads the real config by absolute path.
+- **Does it behave differently from a linked worktree than from a main checkout?** No. The repo root is derived from the script's own location, so the real `eslint.config.cjs` and `node_modules` resolve the same way in both; it was run from this linked worktree during delivery, and from the isolation fixture. The only dependency is that root `npm ci` has been run, as for the existing `check:eslint-ts-rules`.
+- **What happens on its first run?** On a tree where the guard exists it prints `check-api-url-guard: OK` (selftest: `check-api-url-guard selftest: OK`), exit 0. On a tree where the rule is missing or overridden it exits 1 listing each failing probe snippet (the red evidence in `evidence/1.3-red-guard.txt` and `evidence/3.5c-mutation-no-guard-block.txt`). It creates no state, so the first run is the same as every later one. Isolation-test transcripts: `scripts/concertino/test-gate-in-isolation.sh HEL-2117 <script>` printed `PASS` for both scripts.
