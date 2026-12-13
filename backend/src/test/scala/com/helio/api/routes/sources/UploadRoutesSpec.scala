@@ -12,7 +12,7 @@ import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.server.Route
 import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
-import com.helio.domain.model.{AuthenticatedUser, UserId}
+import com.helio.domain.model.{AuthenticatedUser, ImageUploadId, UserId}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.infrastructure.persistence.DbContext
@@ -247,6 +247,53 @@ class UploadRoutesSpec
       cleanDb()
       Get("/api/uploads/image/does-not-exist") ~> unauthenticatedRoutes() ~> check {
         status shouldBe StatusCodes.NotFound
+      }
+    }
+
+    // HEL-2105: caching contract.
+    def cacheControls: Seq[String] =
+      response.headers.filter(_.is("cache-control")).map(_.value())
+
+    "send exactly one Cache-Control header, private/30-day/immutable, on a 200" in {
+      cleanDb()
+      var uploadId = ""
+      Post("/api/uploads/image", imageUpload(imageBytes(0x43), "photo.png")) ~> routes() ~> check {
+        uploadId = responseAs[ImageUploadResponse].id
+      }
+      Get(s"/api/uploads/image/$uploadId") ~> unauthenticatedRoutes() ~> check {
+        status shouldBe StatusCodes.OK
+        cacheControls should have size 1
+        cacheControls.head shouldBe "private, max-age=2592000, immutable"
+      }
+    }
+
+    "send no Cache-Control on a 404 for an unknown well-formed id" in {
+      cleanDb()
+      Get("/api/uploads/image/00000000-0000-0000-0000-000000000099") ~> unauthenticatedRoutes() ~> check {
+        status shouldBe StatusCodes.NotFound
+        cacheControls shouldBe empty
+      }
+    }
+
+    "send no Cache-Control on a 404 for a non-UUID id" in {
+      cleanDb()
+      Get("/api/uploads/image/not-a-uuid") ~> unauthenticatedRoutes() ~> check {
+        status shouldBe StatusCodes.NotFound
+        cacheControls shouldBe empty
+      }
+    }
+
+    "send no Cache-Control on a 500 when the stored object cannot be read" in {
+      cleanDb()
+      var uploadId = ""
+      Post("/api/uploads/image", imageUpload(imageBytes(0x44), "photo.png")) ~> routes() ~> check {
+        uploadId = responseAs[ImageUploadResponse].id
+      }
+      val stored = await(imageUploadRepo.findById(ImageUploadId(uploadId))).get
+      await(fileSystem.delete(stored.storageKey))
+      Get(s"/api/uploads/image/$uploadId") ~> unauthenticatedRoutes() ~> check {
+        status shouldBe StatusCodes.InternalServerError
+        cacheControls shouldBe empty
       }
     }
   }

@@ -1,0 +1,21 @@
+Green (after PublicUploadRoutes change): UploadRoutesSpec Tests: succeeded 16, failed 0.
+
+Mutations (each reverted; each run of the full UploadRoutesSpec):
+(a) respondWithHeader(Cache-Control) around `get` : succeeded 13, failed 3
+    - 200 test: two Cache-Control values (size != 1)
+    - 404 unknown UUID: List("private, max-age=2592000, immutable") was not empty
+    - 404 not-a-uuid: same
+    (500 pin stays green, as design D4 predicts)
+(b) private -> public : succeeded 15, failed 1
+    - "public, max-age=2592000, immutable" was not equal to "private, max-age=2592000, immutable"
+(c) drop immutable : succeeded 15, failed 1
+    - "private, max-age=2592000" was not equal to "private, max-age=2592000, immutable"
+(d) mapResponseHeaders adding Cache-Control around the whole ApiRoutesTree.routes (outside handleExceptions) : succeeded 12, failed 4
+    - 200 (duplicate), both 404 pins, and the 500 pin: List("private, max-age=2592000, immutable") was not empty
+Note: the (b) edit was applied while the preceding edit mismatched, so the first (c) attempt ran with public + no immutable;
+(c) was then rerun cleanly with private kept and only immutable dropped (the result above).
+
+Live check (lane servers, ports 7537/10444, lane DB helio_hel2105), live-check.txt:
+GET existing   -> 200, Cache-Control: private, max-age=2592000, immutable
+GET unknown id -> 404, no Cache-Control
+GET not-a-uuid -> 404, no Cache-Control

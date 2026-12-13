@@ -1,0 +1,22 @@
+=== GET existing
+HTTP/1.1 200 OK
+Cache-Control: private, max-age=2592000, immutable
+Server: pekko-http/1.1.0
+Date: Sun, 13 Dec 2026 12:14:36 GMT
+Content-Type: image/png
+Content-Length: 22
+
+=== GET unknown uuid
+HTTP/1.1 404 Not Found
+Server: pekko-http/1.1.0
+Date: Sun, 13 Dec 2026 12:14:36 GMT
+Content-Type: application/json
+Content-Length: 23
+
+=== GET not-a-uuid
+HTTP/1.1 404 Not Found
+Server: pekko-http/1.1.0
+Date: Sun, 13 Dec 2026 12:14:36 GMT
+Content-Type: application/json
+Content-Length: 23
+
