@@ -1,0 +1,27 @@
+Task 2.3a mutation: the cancel session's target is 127.0.0.1 at the pinned port. RED (4 of 5 facts fail, including the 127.0.0.1 decoy), then reverted.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec"
+
+Mutation diff:
+@@ -187,6 +187,6 @@ object MysqlEgressSocketFactory {
+   private[connectors] def targetFor(pset: PropertySet): ConnectTarget =
+     EgressConnectGuard.currentTarget match {
+       case Some(t) => pins.put(pset, t); t
+-      case None    => Option(pins.get(pset)).getOrElse(EgressConnectGuard.refuse(EgressConnectGuard.NoTargetMessage))
++      case None    => Option(pins.get(pset)).map(_.copy(validated = Vector(InetAddress.getByName("127.0.0.1")))).getOrElse(EgressConnectGuard.refuse(EgressConnectGuard.NoTargetMessage))
+     }
+ }
+
+Output:
+[info] SqlHostSeamMysqlCancelSpec:
+[info] - should fire as Connector/J's timeout, long before the fake's stall cap *** FAILED ***
+[info]   "MySQLT[ransactionRollback]Exception" was not equal to "MySQLT[imeout]Exception" (SqlHostSeamMysqlCancelSpec.scala:73)
+[info] - should open exactly two connections, the original and the cancel one, both on the resolver-approved address *** FAILED ***
+[info]   List(1) was not equal to List(1, 2) (SqlHostSeamMysqlCancelSpec.scala:78)
+[info] - should send KILL QUERY for the original connection's id on the cancel connection, which arrived on the approved address *** FAILED ***
+[info]   List() was not equal to List((2, /127.0.0.2, 1)) (SqlHostSeamMysqlCancelSpec.scala:83)
+[info] - should reach nothing on the same port of 127.0.0.1 *** FAILED ***
+[info]   List(52178, 46864) was not equal to List(46864) (SqlHostSeamMysqlCancelSpec.scala:88)
+[info] - should resolve only the configured name, exactly once (the cancel session does no lookup of its own)
+[info] Tests: succeeded 1, failed 4, canceled 0, ignored 0, pending 0
+
+Reading: the decoy accepted the cancel connection (port 52178) before the sentinel (46864); the sentinel assertion is therefore a proven, failable guard.

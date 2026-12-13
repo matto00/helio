@@ -1,0 +1,9 @@
+Task 2.1 green run (final five-fact form of the spec), production code identical to main.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec"
+[info] SqlHostSeamMysqlCancelSpec:
+[info] - should fire as Connector/J's timeout, long before the fake's stall cap
+[info] - should open exactly two connections, the original and the cancel one, both on the resolver-approved address
+[info] - should send KILL QUERY for the original connection's id on the cancel connection, which arrived on the approved address
+[info] - should reach nothing on the same port of 127.0.0.1
+[info] - should resolve only the configured name, exactly once (the cancel session does no lookup of its own)
+[info] Tests: succeeded 5, failed 0, canceled 0, ignored 0, pending 0

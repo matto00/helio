@@ -20,7 +20,8 @@ import scala.util.{Success, Try}
  *  pgjdbc's cancel stream reuses the connection's factory instance on a timer thread (no thread-local there), so it can only succeed if
  *  that factory captured the pinned target; a cancel that looked the `.invalid` name up would fail and the sleep would run to the end.
  *
- *  MySQL: UNIT-LEVEL proof (labelled as such, D5's fallback): Connector/J's `CancelQueryTaskImpl` builds a new `NativeSession` over the
+ *  MySQL: the END-TO-END proof (a real query timeout against a fake MySQL server) is `SqlHostSeamMysqlCancelSpec` (HEL-2101). The cases below are
+ *  its UNIT-LEVEL companions (fail-closed and predicate cases): Connector/J's `CancelQueryTaskImpl` builds a new `NativeSession` over the
  *  SAME `PropertySet` instance (verified in the 8.3.0 sources) and a new factory on a new thread, so the spec calls
  *  `MysqlEgressSocketFactory.connect` on a fresh thread with the original `PropertySet`, with no thread-local set. */
 class SqlHostSeamCancelSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {

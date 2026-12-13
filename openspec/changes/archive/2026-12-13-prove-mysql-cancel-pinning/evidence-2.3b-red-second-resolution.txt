@@ -1,0 +1,25 @@
+Task 2.3b mutation (covers the resolver-count fact, which the cancel-path mutations cannot reach): SqlConnectorDriver.connect resolves the host a second time. RED (1 of 5 facts), then reverted.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec"
+
+Mutation diff (backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala):
+@@ -169,6 +169,7 @@
+       testTrustStore: Option[SqlTls.TestTrust] = None
+   ): Connection = {
+     validateConfigShape(config).left.foreach(msg => throw SqlConfigRefusedException(msg))
++    resolveHost(config.host)
+     resolveConfigEgress(config, resolveHost, isBlocked) match {
+       case Left(msg) => throw SqlEgressRefusedException(msg)
+
+Output:
+[info] SqlHostSeamMysqlCancelSpec:
+[info] - should fire as Connector/J's timeout, long before the fake's stall cap
+[info] - should open exactly two connections, the original and the cancel one, both on the resolver-approved address
+[info] - should send KILL QUERY for the original connection's id on the cancel connection, which arrived on the approved address
+[info] - should reach nothing on the same port of 127.0.0.1
+[info] - should resolve only the configured name, exactly once (the cancel session does no lookup of its own) *** FAILED ***
+[info]   List("db.cancel-e2e.invalid", "db.cancel-e2e.invalid") was not equal to List("db.cancel-e2e.invalid") (SqlHostSeamMysqlCancelSpec.scala:92)
+[info] Tests: succeeded 4, failed 1, canceled 0, ignored 0, pending 0
+
+Coverage map for constraint C1 (each assertion red under at least one recorded mutation):
+  fact 1 (timeout class and < 8 s): 2.2, 2.3, 2.3a    fact 2 (two sessions on 127.0.0.2): 2.2, 2.3, 2.3a    fact 3 (KILL QUERY target and address): 2.2, 2.3, 2.3a
+  fact 4 (127.0.0.1 decoy empty): 2.3a                fact 5 (resolver asked once): 2.3b
