@@ -1,0 +1,33 @@
+HEL-2108 red run M2: attach the error row to the wrong item (full spec, 6 tests, Playwright 2 workers, lane DB helio_hel2108)
+
+Mutation (uncommitted, reverted afterwards), frontend/src/features/folders/ui/FolderedTableBodies.tsx, renderItem.
+The design's one-liner `rows[rows.indexOf(item) - 1]?.id === actionError?.itemId` would crash on a null actionError
+(undefined === undefined), so the null guard is added; the mapping is the same: the row renders under the item AFTER
+the failing one in `rows`.
+@@ -83 +83 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
+-        {actionError?.itemId === item.id && (
++        {actionError !== null && rows[rows.indexOf(item) - 1]?.id === actionError.itemId && (
+
+Result: 6 failed (output piped through head by the lane tool, so the last failure bodies were cut; the six x lines
+are the run's own list).
+
+  x sources move error at 1280 px   (10.0s)
+  x sources move error at 390 px    (10.6s)
+  x pipelines move error at 1280 px (9.7s)
+  x pipelines move error at 390 px  (10.1s)
+  x connectors move error at 1280 px (10.2s)
+  x connectors move error at 390 px  (10.6s)
+
+  Sources (error row lands under another group's item, so the moved item has no following error row):
+    expect(locator).toHaveClass(/folder-table__extra-row/) failed
+    Locator: ...getByRole('rowgroup', { name: 'Folder Raw' }) ... filter({ hasText: 'Alpha move src' }).locator('xpath=following-sibling::tr[1]')
+    Received: <element(s) not found>
+    > 200 | await expect(errorRow).toHaveClass(/folder-table__extra-row/);   (a) right item
+
+  Pipelines (the shifted attachment leaves no row under any visible item):
+    expect(locator).toHaveCount(1) failed
+    Locator: locator('main').getByText('HEL-2108 injected move failure', { exact: true })
+    Expected: 1   Received: 0
+    > 195 | await expect(message).toHaveCount(1);
+
+  6 failed

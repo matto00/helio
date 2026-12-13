@@ -1,0 +1,30 @@
+HEL-2108 red run M1: hide the item error row (full spec, 6 tests, Playwright 2 workers, lane DB helio_hel2108)
+
+Mutation (uncommitted, reverted afterwards), frontend/src/features/folders/ui/FolderedTableBodies.tsx:
+@@ -84 +84 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
+-          <tr className="folder-table__extra-row">
++          <tr className="folder-table__extra-row" hidden>
+
+Result: 6 failed (every kind at 1280 and 390). The tool output was truncated in the middle by the harness; the
+per-test lines and one full failure are shown, the others have the identical assertion.
+
+  x sources move error at 1280 px   (10.2s)
+  x sources move error at 390 px    (10.8s)
+  x pipelines move error at 1280 px (9.8s)
+  x pipelines move error at 390 px  (10.6s)
+  x connectors move error at 1280 px (16.3s)
+  x connectors move error at 390 px  (15.3s)
+
+  1) sources move error at 1280 px
+    Error: sources 1280 scrollLeft 0
+    expect(locator).toBeVisible() failed
+    Locator:  locator('main').getByText('HEL-2108 injected move failure', { exact: true })
+    Expected: visible
+    Received: hidden
+    9 x locator resolved to <p class="inline-error">HEL-2108 injected move failure</p>
+      - unexpected value "hidden"
+      at expectReadable (e2e/hel2108-folder-move-error.spec.ts:133)  -> readable check (b)
+
+  (connectors 1280 and 390 fail identically: Received: hidden at the same line)
+
+  6 failed
