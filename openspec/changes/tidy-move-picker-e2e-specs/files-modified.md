@@ -1,0 +1,6 @@
+- `e2e/hel2078-move-picker-pinned.spec.ts` — removed the 390 px describes and dead helpers/imports; seeds via Helper's `seedTable`; header rewritten
+- `e2e/hel2097-move-picker-sheet.spec.ts` — sideways scroll with `scrollLeft > 0` assertion before the picker opens; scroller-edge and 43.5 px width checks in the button loop
+- `e2e/hel2097-move-picker-sheet-states.spec.ts` — Cancel colours read via `settled`; fixed 400 ms wait removed
+- `e2e/support/hel2097MovePicker.ts` — new `settled(locator, hovered)` helper
+- `openspec/changes/tidy-move-picker-e2e-specs/red-run.txt` — committed D4 mutation red run
+- `openspec/changes/tidy-move-picker-e2e-specs/evidence.md` — runtimes, mutation results, gates

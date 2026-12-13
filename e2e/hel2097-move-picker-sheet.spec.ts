@@ -52,6 +52,19 @@ for (const theme of ["light", "dark"] as const) {
       request,
     }) => {
       await start(page, request, kind, moving, `sheet-${kind}-${theme}`, theme);
+      // A phone user reaches the row's actions by scrolling the table sideways to its end; the seeded foldered tables
+      // overflow at 390 px, so the read-back asserts the precondition instead of assuming it (HEL-2078).
+      const scrolledTo = await tableOpener(page, kind, moving).evaluate((el) => {
+        let node: HTMLElement | null = el.parentElement;
+        while (node && getComputedStyle(node).overflowX !== "auto") node = node.parentElement;
+        if (!node) throw new Error("no overflow-x: auto ancestor");
+        node.scrollLeft = node.scrollWidth;
+        return node.scrollLeft;
+      });
+      expect(
+        scrolledTo,
+        "the table was scrolled sideways before opening the picker",
+      ).toBeGreaterThan(0);
       await openTablePicker(page, kind, moving);
       const sheet = moveSheet(page, moving);
       await atRest(sheet);
@@ -68,6 +81,13 @@ for (const theme of ["light", "dark"] as const) {
         probe.remove();
         const g = dlg.querySelector<HTMLElement>("[role=group]")!;
         const gcs = getComputedStyle(g);
+        // The group's scroller: its nearest computed `overflow-x: auto` ancestor (`.ui-modal__body` in the sheet).
+        let scrollerEl: HTMLElement | null = g.parentElement;
+        while (scrollerEl && getComputedStyle(scrollerEl).overflowX !== "auto") {
+          scrollerEl = scrollerEl.parentElement;
+        }
+        if (!scrollerEl) throw new Error("no overflow-x: auto ancestor");
+        const sr = scrollerEl.getBoundingClientRect();
         const buttons = [...g.querySelectorAll("button")].map((b) => {
           const br = b.getBoundingClientRect();
           return {
@@ -86,6 +106,7 @@ for (const theme of ["light", "dark"] as const) {
           token,
           gap: [gcs.rowGap, gcs.columnGap],
           group: g.getBoundingClientRect().width,
+          scroller: { left: sr.left, right: sr.right },
           buttons,
         };
       });
@@ -107,8 +128,15 @@ for (const theme of ["light", "dark"] as const) {
       for (const b of m.buttons) {
         expect(b.h, `${b.name} height`).toBeGreaterThanOrEqual(43.5);
         expect(b.w, `${b.name} full width`).toBeGreaterThanOrEqual(m.group - 1);
+        expect(b.w, `${b.name} width`).toBeGreaterThanOrEqual(43.5);
         expect(b.left, `${b.name} inside`).toBeGreaterThanOrEqual(0);
         expect(b.right, `${b.name} inside`).toBeLessThanOrEqual(390.5);
+        expect(b.left, `${b.name} left edge inside the scroller`).toBeGreaterThanOrEqual(
+          m.scroller.left - 0.5,
+        );
+        expect(b.right, `${b.name} right edge inside the scroller`).toBeLessThanOrEqual(
+          m.scroller.right + 0.5,
+        );
         // D5a: no compact hit expander inside the sheet.
         expect(["none", "normal"], `${b.name} ::after`).toContain(b.after);
       }
