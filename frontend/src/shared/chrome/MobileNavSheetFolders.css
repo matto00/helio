@@ -43,6 +43,9 @@
 }
 
 .mobile-nav-sheet__folder-title {
+  /* HEL-2107: the toggle's 1px transparent border insets its chevron by 1px; the title takes the same box so its text
+     starts at the chevron's left edge. */
+  border: 1px solid transparent;
   margin: 0;
   font-weight: var(--weight-regular);
 }

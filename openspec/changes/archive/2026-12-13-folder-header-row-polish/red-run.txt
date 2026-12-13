@@ -1,0 +1,29 @@
+HEL-2107 red run: e2e/hel2107-folder-header-heights.spec.ts on UNCHANGED main CSS (138367ac5), 2 workers,
+dev server on 7539, lane DB helio_hel2107. Output filtered to measurement, result and error lines.
+
+M|1280|comfortable|{light,dark}|sources|header=45|item=42
+M|1280|comfortable|{light,dark}|pipelines|header=36.5|item=41.5
+M|1280|comfortable|{light,dark}|connectors|header=36.5|item=48.5
+M|1280|compact|{light,dark}|sources|header=37|item=34
+M|1280|compact|{light,dark}|pipelines|header=36.5|item=33.5
+M|1280|compact|{light,dark}|connectors|header=36.5|item=40.5
+M|390|comfortable|{light,dark}|sources|header=61|item=42
+M|390|comfortable|{light,dark}|pipelines|header=52.5|item=52.5
+M|390|comfortable|{light,dark}|connectors|header=52.5|item=49
+M|390|compact|{light,dark}|sources|header=53|item=34
+M|390|compact|{light,dark}|pipelines|header=52.5|item=44.5
+M|390|compact|{light,dark}|connectors|header=52.5|item=41
+M|unfiled|{light,dark}|row left toggle=13 title=13|chevron=26|text=25|height toggle=44 title=44
+
+  x 1280 px, comfortable, light   Error: folder header heights sources=45 pipelines=36.5 connectors=36.5  Expected <= 1, Received 8.5
+  x 1280 px, comfortable, dark    (same)
+  ok 1280 px, compact, light      (expected green on main: Compact headers already within 1 px)
+  ok 1280 px, compact, dark
+  x 390 px, comfortable, light    Error: folder header heights sources=61 pipelines=52.5 connectors=52.5  Expected <= 1, Received 8.5
+  x 390 px, comfortable, dark     (same)
+  ok 390 px, compact, light       (expected green on main)
+  ok 390 px, compact, dark
+  x phone sheet Unfiled alignment, light   Error: Unfiled text starts at the chevron's left edge  Expected <= 0.5, Received 1
+  x phone sheet Unfiled alignment, dark    (same)
+
+6 failed, 4 passed
