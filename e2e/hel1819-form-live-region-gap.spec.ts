@@ -1,16 +1,8 @@
-import {
-  expect,
-  test,
-  type APIRequestContext,
-  type Browser,
-  type BrowserContext,
-  type Locator,
-  type Page,
-} from "@playwright/test";
+import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { writeFileSync } from "node:fs";
 
-import { currentUserId, registerUser } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
+import { FormStack } from "./support/formStackFixture";
 import { LIVE_STACK_ITEMS } from "./support/panelGridReady";
 
 // HEL-1819 -- the multi-field form's always-mounted alert and status regions each took a flex gap slot while empty, so
@@ -18,123 +10,40 @@ import { LIVE_STACK_ITEMS } from "./support/panelGridReady";
 // boxes (jsdom has no layout); no geometry assertion hardcodes a px value: the row gap is read from computed style.
 // This change alters no other kind's height: the per-kind table is recorded (HEL1819_LABEL=before|after) and compared.
 // Kept out of hel1791's spec because HEL-1826 is editing that file.
+// HEL-2109: every test seeds and drives its own fresh principal (see support/formStackFixture.ts), so no session user
+// accumulates another test's page loads against the backend's per-user rate limit.
 
-const CSRF = { "X-Helio-Requested-With": "1" };
-const DEV_PORT = process.env.DEV_PORT ?? "5173";
-const BASE_URL = `http://localhost:${DEV_PORT}`;
-const RUN = Date.now();
 const WIDTHS = [390, 768, 1100] as const;
 const THEMES = ["light", "dark"] as const;
-const FORM_TITLE = `HEL1819 multi-field form ${RUN}`;
 const LABEL = process.env.HEL1819_LABEL ?? "run";
 
-interface Actor {
-  context: BrowserContext;
-}
+let stack: FormStack | undefined;
 
-async function newActor(browser: Browser, label: string): Promise<Actor> {
-  const context = await browser.newContext({ baseURL: BASE_URL });
-  await registerUser(context.request, { prefix: "hel1819", label, displayName: "HEL1819" });
-  return { context };
+async function startStack(
+  browser: Browser,
+  label: string,
+  options?: { separateViewer?: boolean },
+): Promise<FormStack> {
+  stack = await FormStack.create(browser, label, options);
+  return stack;
 }
-
-async function postJson<T>(request: APIRequestContext, url: string, data: unknown): Promise<T> {
-  const res = await request.post(url, { data, headers: CSRF });
-  expect(res.status(), `${url}: ${await res.text()}`).toBeLessThan(300);
-  return (await res.json()) as T;
-}
-
-let owner: Actor;
-let measurer: Actor;
-let dashboardId: string;
-const sourceIds: string[] = [];
 
 test.describe("HEL-1819 multi-field form empty live regions", () => {
   test.setTimeout(90_000);
 
-  test.beforeAll(async ({ browser }) => {
-    owner = await newActor(browser, "owner");
-    measurer = await newActor(browser, "measurer");
-    const api = owner.context.request;
-    const counterSource = await postJson<{ id: string }>(api, "/api/data-sources", {
-      name: `HEL1819 counts ${RUN}`,
-      type: "static",
-      columns: [
-        { name: "occurred_at", type: "timestamp" },
-        { name: "delta", type: "integer", required: true },
-        { name: "value", type: "integer" },
-      ],
-      rows: [],
-    });
-    const noteSource = await postJson<{ id: string }>(api, "/api/data-sources", {
-      name: `HEL1819 notes ${RUN}`,
-      type: "static",
-      columns: [
-        { name: "note", type: "string", required: true },
-        { name: "qty", type: "integer" },
-      ],
-      rows: [],
-    });
-    const chartSource = await postJson<{ id: string }>(api, "/api/data-sources", {
-      name: `HEL1819 chart ${RUN}`,
-      type: "static",
-      columns: [
-        { name: "region", type: "string", required: true },
-        { name: "revenue", type: "integer", required: true },
-      ],
-      rows: [
-        ["East", 100],
-        ["West", 150],
-      ],
-    });
-    sourceIds.push(counterSource.id, noteSource.id, chartSource.id);
-    const pipeline = await postJson<{ id: string }>(api, "/api/pipelines", {
-      name: `HEL1819 pipeline ${RUN}`,
-      roots: [{ sourceId: chartSource.id }],
-    });
-    const output = await postJson<{ id: string }>(api, `/api/pipelines/${pipeline.id}/outputs`, {
-      kind: "chart",
-      name: `HEL1819 output ${RUN}`,
-      config: { chartType: "bar", fieldMapping: { xAxis: "region", yAxis: "revenue" } },
-    });
-    await postJson(api, `/api/pipelines/${pipeline.id}/run`, {});
-    dashboardId = (
-      await postJson<{ id: string }>(api, "/api/dashboards", { name: `HEL1819 ${RUN}` })
-    ).id;
-    const panel = (title: string, type: string, config: unknown) =>
-      postJson(api, "/api/panels", { dashboardId, title, type, config });
-    await panel("Output panel", "output", { outputId: output.id });
-    await panel("Text panel", "text", { content: "Ticker text" });
-    await panel("Markdown panel", "markdown", { content: "# Heading\nBody text body text" });
-    await panel("Image panel", "image", { imageUrl: "/favicon.svg", imageFit: "cover" });
-    await panel("Divider panel", "divider", { orientation: "horizontal" });
-    await panel(FORM_TITLE, "form", {
-      dataSourceId: noteSource.id,
-      fields: [
-        { sourceField: "note", control: "text", label: "Note" },
-        { sourceField: "qty", control: "number", label: "Quantity" },
-      ],
-      submit: { writeMode: "append" },
-    });
-    await panel("Compact counter", "form", {
-      dataSourceId: counterSource.id,
-      fields: [{ sourceField: "delta", control: "counter", label: "Widgets", step: 5 }],
-      submit: { writeMode: "append", resetOnSuccess: false },
-    });
-    await postJson(api, `/api/dashboards/${dashboardId}/permissions`, {
-      granteeId: await currentUserId(measurer.context.request),
-      role: "editor",
-    });
+  // Asserts the principals' budgets, so it also runs (and reports) after a failed test body.
+  test.afterEach(async () => {
+    const current = stack;
+    stack = undefined;
+    await current?.dispose();
   });
 
-  test.afterAll(async () => {
-    const api = owner.context.request;
-    await api.delete(`/api/dashboards/${dashboardId}`, { headers: CSRF });
-    for (const id of sourceIds) await api.delete(`/api/data-sources/${id}`, { headers: CSRF });
-    await Promise.all([owner, measurer].map((a) => a.context.close()));
-  });
-
-  async function openStack(page: Page, width: number, theme: string): Promise<void> {
+  async function openStack(
+    page: Page,
+    dashboardId: string,
+    width: number,
+    theme: string,
+  ): Promise<void> {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
     await page.goto(`/dashboards/${dashboardId}`);
@@ -151,12 +60,15 @@ test.describe("HEL-1819 multi-field form empty live regions", () => {
   }
 
   for (const theme of THEMES) {
-    test(`empty alert/status regions leave one gap between the last field and Submit, ${theme}`, async () => {
+    test(`empty alert/status regions leave one gap between the last field and Submit, ${theme}`, async ({
+      browser,
+    }) => {
+      const { owner, dashboardId } = await startStack(browser, `gap-${theme}`);
       const page = await owner.context.newPage();
       try {
         for (const width of WIDTHS) {
           const at = `${theme} ${width}px`;
-          await openStack(page, width, theme);
+          await openStack(page, dashboardId, width, theme);
           const card = formCard(page);
           await expect(card, `${at}: form card`).toBeVisible();
           await expect(
@@ -198,10 +110,14 @@ test.describe("HEL-1819 multi-field form empty live regions", () => {
   }
 
   // A message must still render in the SAME always-mounted region, in flow between the last field and Submit.
-  test("a status message and an alert message render in flow in the same live regions", async () => {
+  test("a status message and an alert message render in flow in the same live regions", async ({
+    browser,
+  }) => {
+    // This principal owns the dashboard and form it submits to (the original owner-submit semantics).
+    const { owner, dashboardId } = await startStack(browser, "live-region");
     const page = await owner.context.newPage();
     try {
-      await openStack(page, 390, "light");
+      await openStack(page, dashboardId, 390, "light");
       const card = formCard(page);
       await expect(card).toBeVisible();
 
@@ -252,10 +168,22 @@ test.describe("HEL-1819 multi-field form empty live regions", () => {
 
       const status = await region(".form-panel-view__status", "status");
       await card.getByRole("textbox", { name: "Note" }).fill("hello");
+      // Registered before the click so a refused submit (e.g. a 429) names itself instead of an empty status region.
+      const submitted = page.waitForResponse(
+        (res) =>
+          res.request().method() === "POST" && /\/api\/panels\/[^/]+\/submit$/.test(res.url()),
+      );
       await card.getByRole("button", { name: "Submit" }).click();
+      const response = await submitted;
+      expect(
+        response.status(),
+        `the real submit is accepted (got ${response.status()}: ${await response.text()})`,
+      ).toBeLessThan(300);
       await status.verify(/\S/, "status message");
 
       await page.route(/\/api\/panels\/[^/]+\/submit$/, async (route) => {
+        // Answered here, so the backend never sees it and the rate limiter never charges it.
+        owner.counted.markFulfilled(route.request());
         await route.fulfill({
           status: 400,
           contentType: "application/json",
@@ -272,12 +200,18 @@ test.describe("HEL-1819 multi-field form empty live regions", () => {
   });
 
   // Declared last (fullyParallel is false, so file order holds).
-  test("per-kind stack heights at 390/768/1100 (recorded; other kinds must not change)", async () => {
+  test("per-kind stack heights at 390/768/1100 (recorded; other kinds must not change)", async ({
+    browser,
+  }) => {
+    // The measurer is an editor grantee on a dashboard a seeding-only owner owns, as it always was.
+    const { viewer: measurer, dashboardId } = await startStack(browser, "heights", {
+      separateViewer: true,
+    });
     const page = await measurer.context.newPage();
     const table: Record<string, Record<string, number>> = {};
     try {
       for (const width of WIDTHS) {
-        await openStack(page, width, "light");
+        await openStack(page, dashboardId, width, "light");
         await page.waitForTimeout(1500);
         table[String(width)] = await page.evaluate(() => {
           const out: Record<string, number> = {};

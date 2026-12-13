@@ -1,0 +1,5 @@
+HEL-2109 post-merge run. Merge commit 9b51ce80d = ordinary `git merge origin/main` (no conflicts, nothing resolved by hand).
+After `npm ci` in frontend/ and root, fresh lane stack (backend :10448, dev :7541, DB helio_hel2109), servers stopped afterwards.
+Command: npx playwright test e2e/hel1819-form-live-region-gap.spec.ts --workers=2 --repeat-each=2
+Result: 8 passed (38.6s), 2/2 repeats (8/8 tests), no load.
+Per-principal worst 60 s window (limit 120, target 90), 0 x 429: gap-light-owner 64-66, gap-dark-owner 64-66, live-region-owner 35, heights-owner 20, heights-viewer 38-42.

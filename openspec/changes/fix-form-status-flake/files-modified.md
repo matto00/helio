@@ -1,0 +1,3 @@
+- `e2e/hel1819-form-live-region-gap.spec.ts` — one fresh guarded principal per test, submit asserted 2xx before status text, route-fulfilled submit marked uncharged
+- `e2e/support/formStackFixture.ts` — new: per-test principal(s), seeding that returns everything created, ordered asserted cleanup, per-principal rate guard
+- `openspec/changes/fix-form-status-flake/` — probe/red/green evidence, pr-notes.md, tasks
