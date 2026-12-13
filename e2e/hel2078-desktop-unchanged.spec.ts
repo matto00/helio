@@ -21,11 +21,13 @@ const EXPECTED_FOLDER_REQUESTS: Record<string, string[]> = {
 };
 
 /** [header x, y, width, height, menu x, width, height] at 1280 x 900 with a fine pointer, measured on main (b0c27d808)
- *  before this change, the same in both themes. */
+ *  before this change, the same in both themes. HEL-2107: the pipelines and connectors headers' y is 107, not 103: their
+ *  folder header row now has the sources row's vertical padding (`--density-row-pad-y`, 8 px), so the 28 px controls sit
+ *  4 px lower inside a 4 px taller row; every x, width and height is unchanged. */
 const BASELINE_BOXES: Record<string, number[]> = {
   sources: [336, 107, 912, 28, 1220, 28, 28],
-  pipelines: [340, 103, 904, 28, 1216, 28, 28],
-  connectors: [92, 103, 1152, 28, 1216, 28, 28],
+  pipelines: [340, 107, 904, 28, 1216, 28, 28],
+  connectors: [92, 107, 1152, 28, 1216, 28, 28],
   "dashboards-side": [68, 147, 223, 28, 263, 28, 28],
   "pipelines-side": [68, 147, 223, 28, 263, 28, 28],
   "sources-side": [68, 147, 223, 28, 263, 28, 28],

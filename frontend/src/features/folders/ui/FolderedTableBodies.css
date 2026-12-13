@@ -9,8 +9,8 @@
    inline-size container), so the disclosure, name, count and actions menu are in view at any scroll position and do not
    shift when the table is scrolled. Padding on the pin rather than the cell keeps the inset from drifting. The cell
    reset is two classes deep so it beats a table's own `td` rule (the sources table sets one); a table whose cells are
-   padded differently from the default sets `--folder-pin-pad-x` and `--folder-pin-pad-y` on its scroll wrapper, so the
-   header keeps the look it had. */
+   padded differently from the default sets `--folder-pin-pad-x` on its scroll wrapper, so the header keeps the look it
+   had. The vertical padding is the density token on every table (HEL-2107), so the header is one height on all three. */
 .folder-table__header-row > .folder-table__header-cell,
 .folder-table__extra-row > .folder-table__header-cell {
   padding: 0;
@@ -21,7 +21,7 @@
   left: 0;
   box-sizing: border-box;
   width: 100cqi;
-  padding: var(--folder-pin-pad-y, var(--space-1)) var(--folder-pin-pad-x, var(--space-3));
+  padding: var(--density-row-pad-y) var(--folder-pin-pad-x, var(--space-3));
 }
 
 /* The rows under a header or an item that are as wide as the table and so would scroll sideways with it are pinned the

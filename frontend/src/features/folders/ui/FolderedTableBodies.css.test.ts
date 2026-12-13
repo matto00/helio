@@ -26,7 +26,7 @@ describe("FolderedTableBodies.css pinning (HEL-2078)", () => {
       /padding:\s*0\s*;/,
     );
     expect(findRuleBody(css, ".folder-table__pin")).toMatch(
-      /padding:\s*var\(--folder-pin-pad-y,\s*var\(--space-1\)\)\s+var\(--folder-pin-pad-x,\s*var\(--space-3\)\)\s*;/,
+      /padding:\s*var\(--density-row-pad-y\)\s+var\(--folder-pin-pad-x,\s*var\(--space-3\)\)\s*;/,
     );
   });
 
@@ -53,7 +53,8 @@ describe("FolderedTableBodies.css pinning (HEL-2078)", () => {
 
   it("keeps the sources table's own cell inset on the pinned header, so 1280 px renders as before", () => {
     const sources = read("../../sources/ui/SourceListTable.css");
-    expect(sources).toMatch(/--folder-pin-pad-y:\s*var\(--density-row-pad-y\)\s*;/);
+    // HEL-2107: the vertical padding is the shared default (density), so every table's header has one height.
+    expect(sources).not.toMatch(/--folder-pin-pad-y:/);
     expect(sources).toMatch(/--folder-pin-pad-x:\s*var\(--space-2\)\s*;/);
   });
 

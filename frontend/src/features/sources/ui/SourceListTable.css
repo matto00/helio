@@ -210,8 +210,8 @@
 .source-list-table__scroll {
   container-type: inline-size;
   /* HEL-2078: a folder header's inset matches this table's own cells (`.source-list-table td`), as it did before the
-     header was pinned (`.folder-table__pin`). */
-  --folder-pin-pad-y: var(--density-row-pad-y);
+     header was pinned (`.folder-table__pin`). Its vertical padding is the shared default, `--density-row-pad-y`
+     (HEL-2107), so it is not set here. */
   --folder-pin-pad-x: var(--space-2);
   /* The same for the pinned picker and message rows under a row or a header: their cells took this table's row padding
      above and below (the default has none above). */
