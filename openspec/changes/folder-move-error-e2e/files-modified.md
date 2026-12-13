@@ -1,6 +1,0 @@
-- `e2e/hel2108-folder-move-error.spec.ts` — new Playwright spec: failed folder move error row on sources, pipelines, connectors at 1280 and 390 px
-- `openspec/changes/folder-move-error-e2e/evidence/red-m1-hidden.txt` — red run, error row hidden
-- `openspec/changes/folder-move-error-e2e/evidence/red-m2-wrong-item.txt` — red run, row attached to the wrong item
-- `openspec/changes/folder-move-error-e2e/evidence/red-m3-no-rollback.txt` — red run, rollback dropped
-- `openspec/changes/folder-move-error-e2e/evidence/green.txt` — green run on unmutated product code
-- `openspec/changes/folder-move-error-e2e/tasks.md` — checkboxes ticked
