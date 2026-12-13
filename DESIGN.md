@@ -72,8 +72,10 @@ explains what changed.
    line and dashboard chip row) gets an opaque `--app-bg` plate at the control
    radius, on image canvases only; the two tinted rows of the panel list (the
    cross-filter indicator and the panel-list error state) keep their accent and
-   error washes but lay them over an opaque `--app-bg`. These plates are part of
-   this carve-out. No other surface is exempt.
+   error washes but lay them over an opaque `--app-bg` on image canvases, and
+   the panel-list error banner (HEL-2103) does so on every custom background
+   (window colour, gradient, texture or image), with no canvas layer between the
+   wash and the plate. These plates are part of this carve-out. No other surface is exempt.
 3. **Accent discipline.** The user-selected accent goes on the **primary
    action, selection, active indicators and focus** — and nowhere else:
    solid primary buttons (with `--app-accent-ink` text), the active
