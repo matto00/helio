@@ -170,10 +170,13 @@
    sweep never touched it). On `--app-bg`, `--app-surface-raised` clears
    1.10 in BOTH themes (1.161 dark / 1.119 light) — used here rather than
    `--app-surface-soft` (which only measures 1.034/1.054 on this backdrop),
-   matching the sibling row/table fixes on the same `--app-bg` family. */
+   matching the sibling row/table fixes on the same `--app-bg` family.
+   HEL-2099: that measured the button against the RESTING row. The pointer that hovers the button also hovers its row,
+   which repaints to --app-surface-raised (`.pipeline-list-table__row:hover` above), so the real backdrop is raised
+   and the same rung is invisible (1.00). --app-surface-soft clears 1.10 on a hovered raised row (DESIGN.md A.2). */
 @media (hover: hover) {
   .pipeline-list-table__share-btn:hover {
-    background: var(--app-surface-raised);
+    background: var(--app-surface-soft);
     border-color: var(--app-border-strong);
     color: var(--app-text);
   }

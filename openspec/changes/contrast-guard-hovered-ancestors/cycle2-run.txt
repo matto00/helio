@@ -1,0 +1,5 @@
+HEL-2099 cycle 2: after merging origin/main (clean merge) and removing the redundant ConnectorsPage.css overrides.
+Command: the five state-surface-contrast-guard-*.spec.ts plus the fixture spec (e2e/state-surface-contrast-guard), HEL_GUARD_LOG_RATIOS=1, --workers=2, --reporter=dot,json (json to a scratch file), lane DB, servers 7531/10438.
+Result: 39 passed, 2 failed. Both failures were `expect(html).toHaveAttribute("data-theme", ...)` waits (state-surface-contrast-guard-narrow.ts:98; corrected in cycle 3, was misattributed to routes.ts:41) on /home @1100px dark and light, the same unrelated theme-attribute wait seen once in cycle 1; no guard ratio failure anywhere.
+Re-run of exactly those two (--last-failed): 2 passed. So all 41 tests pass.
+Hover ratios with the base soft hover only (no row-actions override): popover__trigger, Test connection (/connectors at 1440, 1100, 768, 390) and Share (/pipelines): dark 1.1221252069833216, light 1.1790493202689154, unchanged.

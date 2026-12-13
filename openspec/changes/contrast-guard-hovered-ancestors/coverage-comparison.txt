@@ -1,0 +1,15 @@
+HEL-2099 tasks 1.2 / 4.1 / 4.2 / 4.3: the six guard spec files (the five state-surface-contrast-guard-*.spec.ts plus
+hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts), HEL_GUARD_LOG_RATIOS=1, --workers=2, servers on 7531/10438 with the lane DB.
+
+BASELINE (unmodified guard): 42 passed. Every cell: unresolved=0.
+AFTER the guard fix, BEFORE any CSS fix: 11 guard cells failed, with 3 distinct surfaces (<= 5, so no escalation), each ratio=1 (the hover equals the hovered row):
+  1. .popover__trigger (connector row "actions" menu trigger) on /connectors, 1440 / 1100 / 768 / 390, both themes
+     (.connectors-page__row-actions .actions-menu__trigger:hover used --app-surface-raised on a --app-surface-raised row)
+  2. .connectors-page__btn "Test connection" on /connectors, 1440 / 1100, both themes (same rule family, --secondary)
+  3. .pipeline-list-table__share-btn on /pipelines, both themes (hover --app-surface-raised on a --app-surface-raised row)
+  (the 12th failure in that run, /dashboards light, was an unrelated `html[data-theme]` 5 s wait in routes.ts:41; it passed in the next run.)
+  unresolved stayed 0 in every cell: the in-state read produced no new unresolved backdrops.
+
+FIX: those three hovers now use --app-surface-soft (ConnectorsPage.css, PipelinesPage.css); DESIGN.md A.2 gains the "hovered raised row" family.
+AFTER the CSS fixes: 43 passed (42 guard cells + the new fixture spec), 0 failed. Measured hover ratios against the hovered row:
+  dark 1.1221252069833216, light 1.1790493202689154 (all of popover__trigger, Test connection, Share), was 1.000 before.

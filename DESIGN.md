@@ -797,7 +797,10 @@ ever need it:
   table row's real backdrop is `--app-bg` (family 3, §3's HEL-866 note),
   where `--app-surface-raised` clears 1.10 in both themes and `--app-
 surface-soft` measurably does not; this corrects a stale cycle-2
-  "always soft" claim this line previously repeated.
+  "always soft" claim this line previously repeated. A row's own hover wash
+  is for the ROW: a button or menu trigger inside a hovered row is seen
+  against that raised wash, so its own hover uses `--app-surface-soft`
+  (Appendix A.2, HEL-2099).
 - The scrollable container's own edge shadow (the `--right` inset shadow
   signaling "more content this way") paints at the CONTAINER's physical
   edge, which sticky content now visually occupies — an inset shadow paints
@@ -1756,11 +1759,14 @@ re-measure" below it supersedes only the `--app-bg` dark cell.
 
 **HEL-866 — which rung is correct depends on the REAL BACKDROP a state composites against, and that backdrop varies by layer, not just by theme.** `--app-surface-raised` and `--app-surface-strong` are byte-identical in light theme (`#ffffff` = `#ffffff`), so a state layered directly on a Modal/popover/menu's own background (`--app-surface-strong`) rendered with **zero** visible feedback there; dark theme is not safe either (`#232019` on `#262320` measures ~1.04:1, non-identical but not _measurably_ different). But the fix is NOT "always use `--app-surface-soft`" — that was tried first (cycle 1), shipped as a blanket sweep, and **measurably regressed a whole family of call sites it never verified** (evaluation-2.md CR6): table/list rows and page-level buttons mostly composite against `--app-bg` (the outermost canvas), not `--app-surface-strong`, and on `--app-bg` it is `--app-surface-raised` that clears the threshold in both themes (1.161 dark / 1.119 light) — `--app-surface-soft` measures _worse_ there (1.034 dark / 1.054 light). A rendered, CI-gated contrast guard (`e2e/state-surface-contrast-guard-*.spec.ts`) — the arbiter for every remediation decision here, not inspection or a general rule — found three distinct backdrop families, each needing a different fix:
 
-| real backdrop                                                                         | correct fix                                                                                                  | measured (dark / light) |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------- |
-| `--app-surface-strong` (modal/popover/menu interiors)                                 | `--app-surface-soft` alone, no theme split                                                                   | 1.167 / 1.179           |
-| `--app-surface` (an intermediate layer — command bar, a step card, a settings button) | `--app-surface-strong` in dark, `--app-surface-soft` in light (a `:root[data-theme="dark"]`-scoped override) | 1.133 / 1.150           |
-| `--app-bg` (the outermost page canvas — most table/list rows)                         | `--app-surface-raised`, unchanged, no fix needed                                                             | 1.161 / 1.119           |
+| real backdrop                                                                                 | correct fix                                                                                                  | measured (dark / light) |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------- |
+| `--app-surface-strong` (modal/popover/menu interiors)                                         | `--app-surface-soft` alone, no theme split                                                                   | 1.167 / 1.179           |
+| `--app-surface` (an intermediate layer — command bar, a step card, a settings button)         | `--app-surface-strong` in dark, `--app-surface-soft` in light (a `:root[data-theme="dark"]`-scoped override) | 1.133 / 1.150           |
+| `--app-bg` (the outermost page canvas — most table/list rows)                                 | `--app-surface-raised`, unchanged, no fix needed                                                             | 1.161 / 1.119           |
+| a hovered `--app-surface-raised` row (HEL-2099: a control INSIDE a row whose hover is raised) | `--app-surface-soft` (raised is the row's own hover wash, so the same rung measures 1.00)                    | 1.122 / 1.179           |
+
+A hover is judged against the backdrop painted DURING the hover: the pointer that hovers a control also hovers every ancestor, so a table row's own `:hover` wash is the control's real backdrop (HEL-2099; the guard reads it with the state forced, not at rest). A control that hovers to the same rung as its hovered row is invisible.
 
 See `openspec/changes/state-surface-contrast-guard/design.md` D1/D3 for the full derivation. **This three-way split is itself strong evidence for a dedicated `--app-state-hover` / `--app-state-selected` token pair** — no single existing rung serves all three backdrops in both themes, so every future call site has to re-derive which of three fixes it needs (as this ticket's own remediation got wrong on its first pass) rather than reaching for one name that is correct by construction. **Still recommended, still not adopted this run**: adding a token to `theme.css` is a visual-identity decision requiring owner sign-off (escalated during HEL-866, no dashboard attached; the conservative per-backdrop-measured-fix path was taken instead of blocking on it).
 

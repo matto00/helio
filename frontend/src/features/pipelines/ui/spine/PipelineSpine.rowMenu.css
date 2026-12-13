@@ -223,6 +223,15 @@
   .spine-row--selected:hover .spine-row__menu {
     background: transparent;
   }
+
+  /* HEL-2099: the menu's backing above is raised, and the pointer on the trigger hovers that backing too, so the
+     trigger's own raised hover (rule near the top of this file) would be invisible here (1.00). Soft clears 1.10 on a
+     raised backing (DESIGN.md Appendix A.2). The selected row's menu is transparent over the accent wash: untouched. */
+  @media (hover: hover) {
+    .spine-row:not(.spine-row--selected):hover .spine-row__menu .popover__trigger:hover {
+      background: var(--app-surface-soft);
+    }
+  }
 }
 
 /* HEL-1631: the quiet "sample" marker beside the step count while the draft's counts are over a source sample. */

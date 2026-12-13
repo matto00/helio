@@ -1,0 +1,14 @@
+HEL-2099 task 2.2: fixture spec run on UNMODIFIED guard code (probe.ts reads the backdrop before the state loop).
+Command: DATABASE_URL=<lane> npx playwright test e2e/state-surface-contrast-guard-hovered-ancestor.spec.ts --workers=1 --reporter=line
+Exit code: 1
+
+[HEL-866 guard] view "hovered-ancestor fixture" (light): 3 visible interactive element(s), sampled 3
+  1) [dev] e2e/state-surface-contrast-guard-hovered-ancestor.spec.ts:34:7 > a hover wash equal to the hovered row surface fails; a visible hover passes
+    Expected: "fail"
+    Received: "pass"
+      50 |     expect(hoverOf("fx-wash")).toHaveLength(1);        <- both cells probed (passed)
+      51 |     expect(hoverOf("fx-visible")).toHaveLength(1);     <- passed
+    > 52 |     expect(hoverOf("fx-wash")[0].verdict).toBe("fail");  <- the wash cell is a false pass (compared with the RESTING row)
+  1 failed
+
+The visible-hover assertion (line 53) was not reached because line 52 throws first; it passes on unmodified code by construction (see the green run in task 3.1).
