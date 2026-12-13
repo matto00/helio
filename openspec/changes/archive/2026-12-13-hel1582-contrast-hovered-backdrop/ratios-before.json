@@ -1,0 +1,650 @@
+[
+  {
+    "theme": "dark",
+    "control": "tab (inactive)",
+    "state": "hover",
+    "surfaceRatio": 1.1865749596772812,
+    "textRatio": 14.16189709523028,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "tab (inactive)",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "tab (inactive)",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "step row",
+    "state": "hover",
+    "surfaceRatio": 1.1865749596772812,
+    "textRatio": 14.16189709523028,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "step row",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 16.804152474726674,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "step row",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 16.804152474726674,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "add step row",
+    "state": "hover",
+    "surfaceRatio": 1.1865749596772812,
+    "textRatio": 14.16189709523028,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "add step row",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "add step row",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "Dry run pill",
+    "state": "hover",
+    "surfaceRatio": 1.2339387677673934,
+    "textRatio": 13.618303366163776,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "Dry run pill",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 15.426810541290466,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "Dry run pill",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 15.426810541290466,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "Run pipeline pill",
+    "state": "hover",
+    "surfaceRatio": 8.515228755746108,
+    "textRatio": 8.033766671373018,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "Run pipeline pill",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 6.4909348911845015,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "Run pipeline pill",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 6.4909348911845015,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "back link",
+    "state": "hover",
+    "surfaceRatio": 1.1865749596772812,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "back link",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "back link",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "actions menu trigger",
+    "state": "hover",
+    "surfaceRatio": 1.1865749596772812,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "actions menu trigger",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "actions menu trigger",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "source name button",
+    "state": "hover",
+    "surfaceRatio": 1.1327997421191345,
+    "textRatio": 15.628681441605442,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "source name button",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 17.704166306712747,
+    "indicatorRatio": 4.9596025224053735,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "source name button",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 17.704166306712747,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "source menu trigger",
+    "state": "hover",
+    "surfaceRatio": 1.1327997421191345,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "source menu trigger",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": 4.9596025224053735,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "source menu trigger",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "output card",
+    "state": "hover",
+    "surfaceRatio": 1.1327997421191345,
+    "textRatio": 13.618303366163776,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "output card",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 15.426810541290466,
+    "indicatorRatio": 4.9596025224053735,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "output card",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 15.426810541290466,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "new output button",
+    "state": "hover",
+    "surfaceRatio": 1.1865749596772812,
+    "textRatio": 14.16189709523028,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "new output button",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "new output button",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "dark",
+    "control": "schedule chip",
+    "state": "hover",
+    "surfaceRatio": 1.1865749596772812,
+    "textRatio": 14.16189709523028,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "schedule chip",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": 5.40240750202195,
+    "verdict": "pass"
+  },
+  {
+    "theme": "dark",
+    "control": "schedule chip",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 7.805264889603955,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "tab (inactive)",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": 16.7404045536042,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "tab (inactive)",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "tab (inactive)",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "step row",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": 16.7404045536042,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "step row",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 14.963017241020319,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "step row",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 14.963017241020319,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "add step row",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": 16.7404045536042,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "add step row",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "add step row",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "Dry run pill",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": 16.7404045536042,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "Dry run pill",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 14.198222471122818,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "Dry run pill",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 14.198222471122818,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "Run pipeline pill",
+    "state": "hover",
+    "surfaceRatio": 1.9812935338025726,
+    "textRatio": 8.208111511352525,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "Run pipeline pill",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 6.4909348911845015,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "Run pipeline pill",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 6.4909348911845015,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "back link",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "back link",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "back link",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "actions menu trigger",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "actions menu trigger",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "actions menu trigger",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "source name button",
+    "state": "hover",
+    "surfaceRatio": 1.149916487957563,
+    "textRatio": 17.810959761386705,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "source name button",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 20.481116295967276,
+    "indicatorRatio": 3.481472244646832,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "source name button",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 20.481116295967276,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "source menu trigger",
+    "state": "hover",
+    "surfaceRatio": 1.149916487957563,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "source menu trigger",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": 3.481472244646832,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "source menu trigger",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": null,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "output card",
+    "state": "hover",
+    "surfaceRatio": 1.149916487957563,
+    "textRatio": 14.198222471122818,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "output card",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 16.326770119233704,
+    "indicatorRatio": 3.481472244646832,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "output card",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 16.326770119233704,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "new output button",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": 16.7404045536042,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "new output button",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "new output button",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  },
+  {
+    "theme": "light",
+    "control": "schedule chip",
+    "state": "hover",
+    "surfaceRatio": 1.1187853548488382,
+    "textRatio": 16.7404045536042,
+    "indicatorRatio": null,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "schedule chip",
+    "state": "focus",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": 3.1906696082782386,
+    "verdict": "pass"
+  },
+  {
+    "theme": "light",
+    "control": "schedule chip",
+    "state": "pressed",
+    "surfaceRatio": null,
+    "textRatio": 5.727343035623457,
+    "indicatorRatio": null,
+    "verdict": "none-declared"
+  }
+]

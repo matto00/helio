@@ -1,0 +1,15 @@
+Task 3.1 mutation (D6): in e2e/support/hel1582Phone/stateContrast.ts the readBackdrop call was moved back to its pre-change
+placement (once, at rest, before the `for (state ...)` loop; the in-loop read replaced by that rest result). Everything else
+unchanged. Command (lane DB + ports exported, stdout filtered of console.table box rows):
+  nice -n 19 npx playwright test e2e/hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts --workers=2 --reporter=line
+
+Result: 1 failed (the state-contrast test), 1 passed (HEL-1669).
+    Error: dark: step row (hovered-row mutation) hover verdict
+    Expected: "fail"
+    Received: "pass"
+    > 147 |         expect(rowHover?.verdict, `${theme}: step row (hovered-row mutation) hover verdict`).toBe("fail");
+The hovered=true assertion on the line above it (146) passed, so the red is the backdrop read, not a skipped/intercepted hover.
+Everything earlier in the test (72-row table, tab mutation) passed under the mutation: only the D5 case detects the rest read.
+
+Reverted afterwards (grep MUTATION in the file: 0 hits); the post-revert re-run is green (2 passed, 24.9s), see green-run.txt.
+Note: this single run piped stdout through grep/head to drop the table rows; the failure text above is verbatim.

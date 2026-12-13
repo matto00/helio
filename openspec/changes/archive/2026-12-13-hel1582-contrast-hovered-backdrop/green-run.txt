@@ -1,0 +1,18 @@
+Task 2.1 green run: backdrop read inside the state loop (after settleTransitions + readState, before the reset) via the shared
+readBackdrop; unresolved / not-hovered verdicts fail naming the control. Command (lane DB + ports exported):
+  nice -n 19 npx playwright test e2e/hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts --workers=2 --reporter=dot
+Result: 2 passed (24.9s), exit 0. (Also passed on the earlier --reporter=list run, 25.1s.)
+
+The D5 hovered-ancestor case: red before (red-run.txt: Expected "fail", Received "pass"), green now (both themes verdict "fail",
+the select asserted hovered=true).
+
+Before/after ratio table (72 rows = 12 controls x 3 states x 2 themes): ratios-before.json (rest-read run) vs ratios-after.json
+(in-state read). Compared field by field (surfaceRatio, textRatio, indicatorRatio, verdict): 0 changed fields of 72 rows. Every
+control's backdrop is the same opaque layer at rest and while hovered/focused (the step row's own row is transparent, see
+PipelineSpine.rowMenu.css), so the correction changes no live verdict and finds no real low-contrast hover.
+All 72 rows: hovered=true on the 24 hover rows, backdropResolved=true on every row.
+Hover surface ratios (floor 1.10): dark 1.133-1.234 (Run pill 8.515); light 1.119-1.150 (Run pill 1.981).
+
+Static checks on the touched files: npm run lint (eslint --max-warnings=0) clean, npm run format:check clean,
+npm run check:e2e-types (tsc -p e2e/tsconfig.json) clean, npm run typecheck clean.
+File sizes (wc -l): spec 220 (was 363), support/hel1582Phone/stateContrast.ts 178 (new), support/hel1582Phone/seed.ts 211.

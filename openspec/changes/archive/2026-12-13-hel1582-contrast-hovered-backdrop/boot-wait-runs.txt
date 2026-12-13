@@ -1,0 +1,9 @@
+Task 2.2: openPipeline (e2e/support/hel1582Phone/seed.ts) now uses gotoAndAwaitAppBoot (HEL-2111); the .spine-row and data-theme waits stay.
+Verified before the change: no caller routes or aborts /api/auth/me (design D7 grep; the only auth/me route in e2e is hel1572, which does not use this helper).
+
+Run 1: hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts: 2 passed (24.9s).
+Run 2 (command, lane DB + ports exported, 2 workers, nice -n 19):
+  npx playwright test e2e/hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts e2e/hel1668-header-meta.spec.ts e2e/hel1675-shared-hover.spec.ts --workers=2 --reporter=list
+  18 passed (2.4m): sheet-motion-and-probes sibling (6 tests incl. "N fields" panel at 375x812 and 390x844, AC4 C8, AC4 guard-can-fail),
+  hel1668-header-meta (7 tests), hel1675-shared-hover (4 tests). No failures, no flake seen, no 429 in output.
+hel1668-phone-sheet (known flakes :184/:217) was NOT in the sample, so no flake-list entry fired.

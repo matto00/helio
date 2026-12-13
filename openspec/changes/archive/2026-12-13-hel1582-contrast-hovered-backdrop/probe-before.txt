@@ -1,0 +1,11 @@
+Task 1.1 probe (D3/D4), unmodified measurement code. Hover state, shared readBackdrop (e2e/support/state-surface-contrast-guard/backdrop.ts),
+control.matches(":hover") read after settleTransitions. Non-touch 375x812 context, 12 controls x 2 themes.
+Result: ALL 24 pairs hovered=true, resolved=true, ownChanged=true. No stop condition (D3/D4 not tripped).
+Backdrop layers (single opaque layer each):
+  dark : tab, step row, add step row, Dry run, Run pill, back link, actions menu, new output, schedule chip -> rgb(15, 14, 13)
+         source name button, source menu trigger, output card                                             -> rgb(26, 24, 22)
+  light: tab, step row, add step row, Dry run, Run pill, back link, actions menu, new output, schedule chip -> rgb(244, 242, 237)
+         source name button, source menu trigger, output card                                             -> rgb(253, 252, 250)
+(Probe spec was a temporary e2e/hel2112-probe.spec.ts, deleted after the run, not committed.)
+Note: the layers shown are the backdrop in the HOVERED state; the step row select's own row is transparent
+(PipelineSpine.rowMenu.css), so the shared walker reaches --app-bg.
