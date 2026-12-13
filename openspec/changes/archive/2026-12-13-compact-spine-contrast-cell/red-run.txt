@@ -1,0 +1,17 @@
+HEL-2110 task 2.5: toggle fix in place; ONLY HEL-2099's spine-trigger hunk reverted (db6bf22f6, the
+`@media (hover: hover)` block at the end of the compact container block in
+frontend/src/features/pipelines/ui/spine/PipelineSpine.rowMenu.css), uncommitted and since restored. Command (lane DB,
+lane ports):
+  npx playwright test e2e/state-surface-contrast-guard-narrow-1000.spec.ts --workers=2 --reporter=list
+
+  x  1 pipeline-detail @1000px: every interactive state background differs measurably from its resolved backdrop (light) (22.5s)
+  x  2 pipeline-detail @1000px: every interactive state background differs measurably from its resolved backdrop (dark) (22.5s)
+
+    Error: HEL-866 guard: 1 state(s) failed the 1.1 contrast threshold:
+      [dark] /pipelines/:id@1000 :: button "" aria="Step actions for Limit rows" [popover__trigger] (#12) (hover) — ratio=1
+    Error: HEL-866 guard: 1 state(s) failed the 1.1 contrast threshold:
+      [light] /pipelines/:id@1000 :: button "" aria="Step actions for Limit rows" [popover__trigger] (#12) (hover) — ratio=1
+
+  2 failed
+
+Only the unselected spine row's menu trigger (ratio 1.00) fails, in both themes; nothing else.

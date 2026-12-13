@@ -1,0 +1,21 @@
+HEL-2110 task 2.2: unmutated branch, guard code only (no app CSS change). Command (lane DB, lane ports):
+  npx playwright test e2e/state-surface-contrast-guard-narrow-1000.spec.ts --workers=2 --reporter=list
+Output (trimmed to the result lines):
+
+[HEL-2110 guard] unselected spine row menu trigger probed at 1000px (dark) in view "/pipelines/:id@1000" (doc id 28)
+[HEL-2110 guard] unselected spine row menu trigger probed at 1000px (light) in view "/pipelines/:id@1000" (doc id 28)
+  x  1 pipeline-detail @1000px: every interactive state background differs measurably from its resolved backdrop (dark) (24.0s)
+  x  2 pipeline-detail @1000px: every interactive state background differs measurably from its resolved backdrop (light) (24.1s)
+
+  1) (dark)
+    Error: HEL-866 guard: 1 state(s) failed the 1.1 contrast threshold:
+      [dark] /pipelines/:id@1000 :: button "Output" [live-output__toggle] (#23) (hover) — ratio=n/a (no background/border/outline/box-shadow change detected at all — D4a absence, not an unmeasurable backdrop)
+  2) (light)
+    Error: HEL-866 guard: 1 state(s) failed the 1.1 contrast threshold:
+      [light] /pipelines/:id@1000 :: button "Output" [live-output__toggle] (#23) (hover) — ratio=n/a (no background/border/outline/box-shadow change detected at all — D4a absence, not an unmeasurable backdrop)
+
+  2 failed
+
+The only failure in both themes is the pre-existing hover-less `.live-output__toggle` (visible only in the "disclosure"
+layout, below about 1250 px). The compact layout assertion and the unselected row's menu trigger (HEL-2099 target)
+both passed (trigger probed, ratio >= 1.10 with HEL-2099's hunk present).

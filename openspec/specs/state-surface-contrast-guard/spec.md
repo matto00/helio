@@ -90,12 +90,14 @@ The absence of any state expression is the form of this defect that leaves no tr
 
 ### Requirement: The guard measures the redesign's narrow layouts
 The state-surface contrast guard SHALL measure hover and focus states at viewport widths of 1440, 1100, 768 and
-390 px, in both themes, on the routes whose rendered layout differs at those widths (at 1100 px the home and
-connectors pages; at 768 and 390 px the pipeline detail, dashboards, home and connectors pages), including the
-chrome that renders only at those widths (phone command bar, phone section title, phone section links, dashboard chip
-row, bottom navigation tabs). The only hover exemption at narrow widths is the glass bottom-navigation tab, whose
-hover design is deferred to a follow-up; its focus state SHALL still be measured. An element is stamped only once it is visible and enabled, so a cell SHALL wait for its route's
-asynchronously enabled controls before stamping.
+390 px, plus the compact-spine width defined by "The guard measures the pipeline detail's compact spine layout", in
+both themes, on the routes whose rendered layout differs at those widths (at 1100 px the home and connectors pages; at
+768 and 390 px the pipeline detail, dashboards, home and connectors pages; at the compact-spine width the pipeline
+detail page), including the chrome that renders only at those widths (phone command bar, phone section title, phone
+section links, dashboard chip row, bottom navigation tabs). The only hover exemption at narrow widths is the glass
+bottom-navigation tab, whose hover design is deferred to a follow-up; its focus state SHALL still be measured. An
+element is stamped only once it is visible and enabled, so a cell SHALL wait for its route's asynchronously enabled
+controls before stamping.
 
 Narrow-width measurement SHALL use a hover-capable pointer, because hover styles are only applied where the primary
 pointer can hover; layouts SHALL be selected by viewport width. Every visible, enabled interactive element in a
@@ -193,3 +195,34 @@ a surface the user never sees at that moment, so a hover identical to its hovere
 #### Scenario: The hovered-ancestor case is proven failable on every run
 - **WHEN** the check is altered to read the backdrop with the element and its ancestors at rest
 - **THEN** an automated fixture test that runs in CI fails, naming the element whose hover matches its hovered row
+
+### Requirement: The guard measures the pipeline detail's compact spine layout
+The state-surface contrast guard SHALL measure hover and focus states on the pipeline detail page at one desktop
+viewport width at which the steps column renders its compact row layout, in both themes, with a hover-capable
+pointer. The width SHALL lie inside a measured interval of desktop viewport widths (above the phone-shell breakpoint)
+that render the compact layout, with margin from both ends of that interval and from the width at which the page
+switches to its three-column layout. The cell SHALL fail if the compact row layout did not apply, naming the steps
+column's content-box width, and SHALL fail if the menu trigger of a spine row that is not selected was not among the
+elements it measured. The cell SHALL load the page by waiting on the application's boot signal, not a fixed delay.
+
+#### Scenario: A reintroduced invisible hover on the compact row menu trigger fails
+- **WHEN** the hover background of the menu trigger on an unselected compact spine row is reverted to the raised
+  surface it hovers over (the state before HEL-2099)
+- **THEN** the compact-spine cell fails in at least one theme, naming that trigger and its ratio
+
+#### Scenario: An invisible hover on the collapsed Output disclosure toggle fails
+- **WHEN** the pipeline detail's collapsed Output disclosure toggle has its hover background set equal to its backdrop
+- **THEN** the compact-spine cell fails in at least one theme, naming that toggle
+
+#### Scenario: The Output disclosure toggle shows a hover a mouse user can see
+- **WHEN** a hover-capable pointer hovers the collapsed Output disclosure toggle at the compact-spine width, in either
+  theme
+- **THEN** its hover background differs from its backdrop by at least the guard's threshold
+
+#### Scenario: The unmutated application passes the compact-spine cell
+- **WHEN** the guard runs against the application as merged
+- **THEN** the compact-spine cell passes in both themes
+
+#### Scenario: A layout change that leaves the compact range fails loudly
+- **WHEN** the pipeline detail at the cell's width renders its steps column in the regular (non-compact) row layout
+- **THEN** the compact-spine cell fails, naming the steps column's content-box width
