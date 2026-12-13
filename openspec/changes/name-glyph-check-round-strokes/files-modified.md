@@ -1,5 +1,0 @@
-- `frontend/src/test/lucideStrokeStyle.ts` — new: `assertRoundStrokes` refuses non-round effective cap/join (per shape), style mentions, vector-effect
-- `frontend/src/test/lucideStrokeStyle.test.ts` — new: unit tests for the rules
-- `frontend/src/features/home/ui/IconThumbnail.inkBands.test.tsx` — guard names the glyph on every refusal, calls `assertRoundStrokes`; synthetic icon options; 7 new tests
-- `openspec/changes/name-glyph-check-round-strokes/evidence/*.txt` — red run, mutations a-c, lucide attrs, runtime
-- `openspec/changes/name-glyph-check-round-strokes/tasks.md` — checkboxes
