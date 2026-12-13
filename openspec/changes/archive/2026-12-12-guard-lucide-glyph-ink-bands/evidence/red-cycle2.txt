@@ -1,0 +1,12 @@
+HEL-2098 cycle 2 red run: tests for (1) a child shape's own stroke-width and (2) the 24-unit grid assertion, written before
+the implementation (assertLucideGrid did not exist; svgInkBox ignored a child's stroke-width).
+Command: cd frontend && nice -n 19 npx jest --maxWorkers=1 src/test/svgInkBox.test.ts
+
+FAIL src/test/svgInkBox.test.ts
+  Test suite failed to run
+    src/test/svgInkBox.test.ts:2:3 - error TS2305: Module '"./svgInkBox"' has no exported member 'assertLucideGrid'.
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+
+Green after implementation: jest src/test/svgInkBox.test.ts src/features/home/ui -> Test Suites: 12 passed, Tests: 126 passed.
+The guard also gained "fails closed when a glyph is not drawn on lucide's 24-unit grid" (viewBox 0 0 16 16 throws).

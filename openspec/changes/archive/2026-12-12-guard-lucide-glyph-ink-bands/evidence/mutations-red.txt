@@ -1,0 +1,23 @@
+HEL-2098 mutation runs. Each was red, then reverted; the final run on the reverted tree is green (7 passed).
+Command: cd frontend && nice -n 19 npx jest --maxWorkers=1 src/features/home/ui/IconThumbnail.inkBands.test.tsx
+
+M1. IconThumbnail.tsx: WIDE_X_GLYPHS = new Set([Sparkles]) (ScrollText removed). Reverted.
+  FAIL  derives exactly the applied wide-x and wide-y sets for every drawn glyph
+    + "ScrollText x: ink 1.000..23.000 is wide but IconThumbnail applies narrow"
+  Tests: 1 failed, 6 passed, 7 total
+
+M2. Synthetic icons (the guard's glyph source is injectable), all in the same file, asserting the exact failure messages:
+  narrow -> wide:   ReachingGlyph "M2 12h20" applied narrow   -> "ReachingGlyph x: ink 1.000..23.000 is wide but IconThumbnail applies narrow"
+  wide -> narrow:   ShrunkGlyph "M4 4h16v16H4z" applied wide x,y -> "ShrunkGlyph x: ink 3.000..21.000 is narrow but IconThumbnail applies wide" (and y)
+  unsupported:      SpillingGlyph "M0.5 12h23"                -> "SpillingGlyph x: ink -0.500..24.500 reaches outside 1..23 (unsupported)"
+  All pass as tests (they prove the checker reports each crossing); see the "fails, naming glyph, axis and ink" describe block.
+
+M3. Real package edit: node_modules/lucide-react/dist/cjs/lucide-react.js (the bundle jest resolves, via exports.require;
+    NOT dist/esm/icons/scroll-text.mjs), scroll-text first path "M15 12h-5" -> "M15 12h-15". Restored with `npm ci`
+    (grep -c 'h-15' on the bundle = 0 afterwards).
+  FAIL  derives exactly the applied wide-x and wide-y sets for every drawn glyph
+    + "ScrollText x: ink -1.000..23.000 reaches outside 1..23 (unsupported)"
+  FAIL  derives exactly the recorded wide sets (the classification HEL-2080 measured, still true)
+    - "ScrollText"   (wide-x set lost ScrollText)
+  Tests: 2 failed, 5 passed, 7 total
+  After `npm ci`: Tests: 7 passed, 7 total.

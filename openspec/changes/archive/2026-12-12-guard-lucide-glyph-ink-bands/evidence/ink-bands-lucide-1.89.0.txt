@@ -1,0 +1,45 @@
+HEL-2098 tasks 1.1-1.4, 2.4: ink band of every glyph the Home preview can draw, lucide-react 1.89.0.
+Installed: frontend/node_modules/lucide-react/package.json version 1.89.0 (worktree `npm ci`, not the main checkout).
+
+Drawn set (derived: Object.values(TYPE_ICONS) + Object.values(OUTPUT_KIND_GLYPHS)): 13 glyphs.
+
+Method A (Chromium, HEL-2080's method): each icon's __iconData nodes from dist/esm/icons/<name>.mjs (the build Vite ships)
+rendered as an SVG in headless Chromium; union of getBBox grown by 1 unit per side. Script:
+.concertino/scratch/HEL-2098/ink-bands.mjs.
+Method B (jest, the new guard): render(<Icon/>) in jsdom (jest resolves lucide through dist/cjs/lucide-react.js), exact
+geometry from frontend/src/test/svgInkBox.ts grown by stroke-width/2.
+Chromium on ESM vs jest on CJS agreeing is what shows the two builds of one source draw the same shapes.
+
+glyph          1.86.0 (HEL-2080)   Chromium 1.89.0 x / y        jest 1.89.0 x / y             class (unchanged)
+Table          2..22 / 2..22       2..22 / 2..22                2..22 / 2..22                 narrow
+Hash           3..21 / 2..22       3..21 / 2..22                3..21 / 2..22                 narrow
+ChartColumn    2..22 / 2..22       2..22 / 2..22                2..22 / 2..22                 narrow
+LayoutGrid     2..22 / 2..22       2..22 / 2..22                2..22 / 2..22                 narrow
+ChartGantt     2..22 / 2..22       2..22 / 2..22                2..22 / 2..22                 narrow
+ScrollText     1..23 / 2..22       1..23 / 2..22                1..23 / 2..22                 wide-x
+Sparkles       1..23 / 1..23       0.9976..23.0024 / same       0.99761..23.00239 / same      wide-x wide-y
+Image          2..22 / 2..22       2..22 / 2..22                2..22 / 2..22                 narrow
+AlignLeft      2..22 / 4..20       2..22 / 4..20                2..22 / 4..20                 narrow
+Minus          4..20 / 11..13      4..20 / 11..13               4..20 / 11..13                narrow
+FileText       3..21 / 1..23       3..21.0000038 / 0.99999..23  3..21.000003 / 0.99999..23    wide-y
+ClipboardList  3..21 / 1..23       3..21 / 1..23                3..21 / 1..23                 wide-y
+SquareDashed   (no row: added by    2..22 / 2..22                2..22 / 2..22                 narrow
+                HEL-2082)
+
+Raw Chromium JSON:
+{"table":[2,22,2,22],"hash":[3,21,2,22],"chart-column":[2,22,2,22],"layout-grid":[2,22,2,22],"chart-gantt":[2,22,2,22],"scroll-text":[1,23,2,22],"sparkles":[0.9976027011871338,23.00239586830139,0.9976065158843994,23.00239586830139],"image":[2,22,2,22],"text-align-start":[2,22,4,20],"minus":[4,20,11,13],"file-text":[3,21.000003814697266,0.9999969005584717,23.000000715255737],"clipboard-list":[3,21,1,23],"square-dashed":[2,22,2,22]}
+Raw jest JSON:
+{"Table":[2,22,2,22],"Hash":[3,21,2,22],"ChartColumn":[2,22,2,22],"LayoutGrid":[2,22,2,22],"ChartGantt":[2,22,2,22],"ScrollText":[1,23,2,22],"Sparkles":[0.9976055554715089,23.00239444452849,0.9976055554715071,23.00239444452849],"Image":[2,22,2,22],"AlignLeft":[2,22,4,20],"Minus":[4,20,11,13],"FileText":[3,21.00000316764983,0.9999968477953041,23],"ClipboardList":[3,21,1,23],"SquareDashed":[2,22,2,22]}
+
+Every axis of every glyph agrees between the two methods within 1e-4 unit (limit 0.05).
+
+RESULT: no glyph crossed a band between 1.86.0 and 1.89.0. WIDE_X_GLYPHS = {ScrollText, Sparkles} and
+WIDE_Y_GLYPHS = {Sparkles, FileText, ClipboardList} stand; no classification change, so no 390 px capture was needed
+and no servers were started.
+
+CI coverage on Dependabot PRs (task 1.4), from `gh pr checks 1446` (lucide-react 1.86.0 -> 1.89.0, author app/dependabot,
+merged as e2d6bd2e1): `frontend-jest (1)`, `(2)`, `(3)` all ran and passed, and `ci-complete` passed (run 49059660965).
+jest testMatch is `<rootDir>/src/**/*.test.ts(x)`, so frontend/src/test/svgInkBox.test.ts and
+IconThumbnail.inkBands.test.tsx are picked up and fall into a frontend-jest shard (scripts/run-jest-suites.cjs partition,
+`check:jest-shards`). dependabot-auto-merge.yml runs on workflow_run of CI and requires conclusion == 'success' for the
+run, and the `main - no delete` ruleset requires ci-complete, so a red guard blocks the Dependabot merge.
