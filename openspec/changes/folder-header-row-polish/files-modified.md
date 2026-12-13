@@ -1,8 +1,0 @@
-- `frontend/src/features/folders/ui/FolderedTableBodies.css` — shared folder pin vertical padding defaults to `--density-row-pad-y`
-- `frontend/src/features/sources/ui/SourceListTable.css` — drop the now-redundant `--folder-pin-pad-y` override
-- `frontend/src/shared/chrome/MobileNavSheetFolders.css` — Unfiled title takes the toggle's 1px transparent border
-- `frontend/src/features/folders/ui/FolderedTableBodies.css.test.ts` — pin the new default and the removed override
-- `e2e/hel2107-folder-header-heights.spec.ts` — new geometry guard (8 width x density x theme combos, item-row baselines, Unfiled)
-- `e2e/hel2078-desktop-unchanged.spec.ts` — pipelines/connectors header y baseline 103 -> 107 (taller header row)
-- `openspec/changes/folder-header-row-polish/measurements.md` — before/after measurements, decision, mutation checks
-- `openspec/changes/folder-header-row-polish/red-run.txt` — committed red run on unchanged CSS
