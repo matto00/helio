@@ -146,7 +146,11 @@ export function DashboardListRow({
           </button>
         )}
         {editingId !== dashboard.id && !isConfirmingDelete && menuItems.length > 0 ? (
-          <ActionsMenu label={`${dashboard.name} actions`} items={menuItems} />
+          <ActionsMenu
+            label={`${dashboard.name} actions`}
+            items={menuItems}
+            triggerAttributes={{ "data-move-opener": dashboard.id }}
+          />
         ) : null}
       </div>
       {isConfirmingDelete ? (
@@ -176,7 +180,8 @@ export function DashboardListRow({
         <MovePicker
           folders={folders}
           currentFolderId={folderOf(dashboard.id)}
-          onPick={(folderId) => void handleMove(dashboard.id, folderId)}
+          itemId={dashboard.id}
+          onPick={(folderId) => handleMove(dashboard.id, folderId)}
           onCancel={() => setMovingId(null)}
         />
       ) : null}

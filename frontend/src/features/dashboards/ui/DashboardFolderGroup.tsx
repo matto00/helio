@@ -40,6 +40,7 @@ export function DashboardFolderGroup({
       dropProps={dropProps}
       isDropTarget={isDropTarget}
       name={folder.name}
+      moveFolderId={folder.id}
       count={count}
       expanded={expanded}
       itemNoun="dashboards"

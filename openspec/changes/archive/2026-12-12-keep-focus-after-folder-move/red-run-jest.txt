@@ -1,0 +1,18 @@
+RED RUN, unchanged code (main 611952caa), HEL-2079 jest tests.
+Command: npx jest src/shared/folders --maxWorkers=3
+
+FAIL src/shared/folders/moveFocus.test.ts
+  TS2307: Cannot find module './moveFocus' or its corresponding type declarations.   (missing module: the helper does not exist yet)
+FAIL src/shared/folders/MovePicker.test.tsx
+  x moves focus to its first enabled option on open, even when focus was on body
+  x skips the disabled current-folder option
+  x Escape cancels, focuses the opener, and does not bubble
+  x Cancel focuses the opener
+  x after a pick to a visible folder, focuses the moved item's opener in its new place
+  x after a pick into a collapsed folder, focuses that folder's header toggle
+  x a failed move (the promise still resolves) ends on the opener in the original place
+  x a failed move into a collapsed folder ends on the opener in the original place
+  x looks up the opener inside its own scope when two scopes show the same item
+  x falls back to the list root (never body) when no opener or header can be found
+  (passes on unchanged code, a guard not a proof: "does not take focus from a control the user moved to before the move settled")
+Tests: 10 failed, 5 passed, 15 total

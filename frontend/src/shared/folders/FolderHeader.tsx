@@ -21,6 +21,9 @@ export interface FolderHeaderProps {
   itemNoun: string;
   /** Drag-and-drop target wiring from `useFolderDrag().targetProps(folderId)`. */
   dropProps?: HTMLAttributes<HTMLElement>;
+  /** The folder's id, set as `data-move-folder` on the toggle so the Move to picker can focus it when a moved item
+   *  lands in this folder collapsed (HEL-2079). It changes no name or visible state. */
+  moveFolderId?: string;
 }
 
 function messageOf(err: unknown, fallback: string): string {
@@ -38,6 +41,7 @@ export function FolderHeader({
   onDelete,
   itemNoun,
   dropProps,
+  moveFolderId,
 }: FolderHeaderProps) {
   const [renaming, setRenaming] = useState(false);
   const [draftName, setDraftName] = useState(name);
@@ -113,6 +117,7 @@ export function FolderHeader({
             type="button"
             className="dashboard-list__folder-toggle"
             aria-expanded={expanded}
+            data-move-folder={moveFolderId}
             onClick={() => onToggle(expanded)}
           >
             <Chevron size={ICON_SIZE.sm} aria-hidden="true" />

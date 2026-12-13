@@ -132,7 +132,11 @@ export function ConnectorRow({
                   buttonClassName="connectors-page__btn connectors-page__btn--secondary"
                 />
               )}
-              <ActionsMenu label={`${connector.name} actions`} items={menuItems} />
+              <ActionsMenu
+                label={`${connector.name} actions`}
+                items={menuItems}
+                triggerAttributes={{ "data-move-opener": connector.id }}
+              />
             </div>
           )}
         </td>

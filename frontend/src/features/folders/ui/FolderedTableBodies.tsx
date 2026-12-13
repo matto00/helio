@@ -67,10 +67,11 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
                 <MovePicker
                   folders={folders}
                   currentFolderId={folderOf(item.id)}
+                  itemId={item.id}
                   label={`Move ${item.name} to folder`}
                   onPick={(folderId) => {
                     setMovingId(null);
-                    void move(item.id, folderId);
+                    return move(item.id, folderId);
                   }}
                   onCancel={() => setMovingId(null)}
                 />
@@ -110,6 +111,7 @@ export function FolderedTableBodies<T extends { id: string; name: string }>({
                 <div className="folder-table__pin">
                   <FolderHeader
                     name={folder.name}
+                    moveFolderId={folder.id}
                     count={inFolder.length}
                     expanded={!folder.collapsed}
                     itemNoun={itemNoun}

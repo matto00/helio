@@ -1,0 +1,23 @@
+RED RUN, unchanged code (main 611952caa), HEL-2079 keyboard-only Playwright specs.
+Command: DEV_PORT=7511 npx playwright test e2e/hel2079-move-focus-tables.spec.ts e2e/hel2079-move-focus-lists.spec.ts --workers=2
+Result: 32 failed, 0 passed, 0 flaky. Every failure is a focus assertion
+("expect(locator).toBeFocused() ... Received: inactive") except the six Escape tests per surface group, which fail
+because Escape leaves the picker open ("toHaveCount(0) ... Received: 1").
+
+failed  lists  dashboards list: pick into a collapsed folder -> folder header toggle (toBeFocused, inactive)
+failed  lists  sources list: pick into a collapsed folder -> folder header toggle (toBeFocused, inactive)
+failed  lists  sources list: failed move -> original opener (toBeFocused, inactive)
+failed  lists  dashboards / sources / pipelines list: picker takes focus on open (toBeFocused, inactive)
+failed  lists  dashboards / sources / pipelines list: pick -> moved item's opener in its new folder (toBeFocused, inactive)
+failed  lists  dashboards / sources / pipelines list: Escape -> opener (picker stays open, toHaveCount 0 vs 1)
+failed  lists  dashboards / sources / pipelines list: Cancel -> opener (toBeFocused, inactive)
+failed  tables sources / pipelines / connectors table, 1280 px: open-focus + pick (first failing assertion: picker's first option not focused)
+failed  tables sources / pipelines / connectors table, 1280 px: Escape (picker stays open)
+failed  tables sources / pipelines / connectors table, 1280 px: Cancel -> opener (toBeFocused, inactive)
+failed  tables sources / pipelines / connectors table, 390 px: open-focus + pick (first failing assertion: first option not focused)
+failed  tables sources / pipelines / connectors table, 390 px: Escape (picker stays open)
+failed  tables sources: pick into a collapsed folder -> header toggle (toBeFocused, inactive)
+failed  tables pipelines: failed move -> original opener (toBeFocused, inactive; inline error shown)
+
+Note: on the table specs the pick test asserts open-focus first, so the post-pick assertion is not reached on the
+unchanged code; the post-pick red is carried by the dashboards/side-list specs and by MovePicker.test.tsx.

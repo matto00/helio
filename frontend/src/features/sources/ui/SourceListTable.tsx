@@ -215,6 +215,7 @@ export function SourceListTable({
                       <button
                         type="button"
                         className="source-list-table__move-btn"
+                        data-move-opener={source.id}
                         onClick={folderRow.startMove}
                         aria-label={`Move ${source.name}`}
                       >
