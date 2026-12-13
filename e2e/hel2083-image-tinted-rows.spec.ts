@@ -15,6 +15,7 @@ import {
   seedBoard,
   type Rgb,
 } from "./support/hel2029-backgrounds";
+import { TINT_ALLOWANCE } from "./support/hel2103-banner";
 
 // HEL-2083 skeptic final 1 -- the two TINTED rows of `.panel-list` that sit straight on the canvas: the cross-filter
 // indicator (an accent wash) and the panel-list error state (an error wash with a Retry button). On an image canvas each
@@ -27,8 +28,6 @@ test.setTimeout(120_000);
 
 const CSRF = { "X-Helio-Requested-With": "1" };
 const IMAGES: Record<string, Rgb> = { black: [4, 4, 4], white: [251, 251, 251] };
-/** The tint is at most 14% of an accent / error colour over the base: far smaller than any image-driven change. */
-const TINT_ALLOWANCE = 45;
 
 async function seedImageBoard(page: Page, label: string, pixel: Rgb) {
   const board = await seedBoard(page.request, NONE, label);
