@@ -23,9 +23,27 @@ class PipelineScheduleSharedListRlsRoutesSpec extends TwoUserRlsApiFixture {
       responseAs[String].parseJson.asJsObject
     }
 
-  private def roles(user: String): Map[String, String] =
-    body(user).fields("items").convertTo[Vector[JsObject]]
-      .map(i => i.fields("pipelineName").convertTo[String] -> i.fields("accessRole").convertTo[String]).toMap
+  private def items(user: String): Vector[JsObject] = body(user).fields("items").convertTo[Vector[JsObject]]
+
+  /** Names first, as a multiset, reading only `pipelineName`: a leaked, missing or doubly listed pipeline fails here
+   *  by name, before any role is read. */
+  private def assertNames(user: String, expected: Seq[String]): Vector[JsObject] = {
+    val got     = items(user)
+    val names   = got.map(_.fields("pipelineName").convertTo[String])
+    val extra   = names.distinct.diff(expected).sorted
+    val missing = expected.distinct.diff(names).sorted
+    val dup     = names.groupBy(identity).collect { case (n, v) if v.size > 1 => n }.toVector.sorted
+    withClue(s"for $user: extra (leaked): ${extra.mkString("[", ", ", "]")}; missing: ${missing.mkString("[", ", ", "]")}; duplicated: ${dup.mkString("[", ", ", "]")}: ") {
+      names.sorted shouldBe expected.sorted
+    }
+    got
+  }
+
+  /** The names are asserted (see `assertNames`) before the roles are compared. */
+  private def roles(user: String, expected: Map[String, String]): Unit = {
+    val got = assertNames(user, expected.keys.toSeq)
+    got.map(i => i.fields("pipelineName").convertTo[String] -> i.fields("accessRole").convertTo[String]).toMap shouldBe expected
+  }
 
   "the role harness" should {
     "run the app pool as NOSUPERUSER NOBYPASSRLS" in {
@@ -52,13 +70,12 @@ class PipelineScheduleSharedListRlsRoutesSpec extends TwoUserRlsApiFixture {
       Seeds.grant(privilegedDb, gone, Some(userB), "viewer")
 
       // a first read that SEES the grant, then the revoke, then a second read that must not
-      roles(userB) shouldBe Map("B owned" -> "owner", "A to B viewer" -> "viewer", "A to B editor" -> "editor", "A revoked from B" -> "viewer")
+      roles(userB, Map("B owned" -> "owner", "A to B viewer" -> "viewer", "A to B editor" -> "editor", "A revoked from B" -> "viewer"))
       Seeds.revoke(privilegedDb, gone, userB)
-      roles(userB) shouldBe Map("B owned" -> "owner", "A to B viewer" -> "viewer", "A to B editor" -> "editor")
+      roles(userB, Map("B owned" -> "owner", "A to B viewer" -> "viewer", "A to B editor" -> "editor"))
 
-      roles(userC) shouldBe Map("A to C only" -> "viewer")
-      roles(userA).keySet shouldBe Set("A to B viewer", "A to B editor", "A to C only", "A revoked from B", "A private")
-      roles(userA).values.toSet shouldBe Set("owner")
+      roles(userC, Map("A to C only" -> "viewer"))
+      roles(userA, Seq("A to B viewer", "A to B editor", "A to C only", "A revoked from B", "A private").map(_ -> "owner").toMap)
     }
 
     "never carry the owner's sources to a grantee" in {
@@ -68,7 +85,7 @@ class PipelineScheduleSharedListRlsRoutesSpec extends TwoUserRlsApiFixture {
       Seeds.grant(privilegedDb, p, Some(userB), "viewer")
       body(userA).fields("sources").convertTo[Vector[JsValue]] should have size 1
       body(userB).fields("sources") shouldBe JsArray()
-      roles(userB) shouldBe Map("A shared" -> "viewer")
+      roles(userB, Map("A shared" -> "viewer"))
     }
 
     "list a pipeline once, as owner, when its owner also holds a grant row on it" in {
@@ -76,7 +93,7 @@ class PipelineScheduleSharedListRlsRoutesSpec extends TwoUserRlsApiFixture {
       val p = Seeds.pipeline(privilegedDb, userA, "A self-granted")
       Seeds.schedule(privilegedDb, p, Some("2030-01-01T09:00:00Z"))
       Seeds.grant(privilegedDb, p, Some(userA), "viewer")
-      roles(userA) shouldBe Map("A self-granted" -> "owner")
+      roles(userA, Map("A self-granted" -> "owner"))
       body(userA).fields("items").convertTo[Vector[JsValue]] should have size 1
     }
 
@@ -85,7 +102,7 @@ class PipelineScheduleSharedListRlsRoutesSpec extends TwoUserRlsApiFixture {
       val p = Seeds.pipeline(privilegedDb, userA, "A public only")
       Seeds.schedule(privilegedDb, p, Some("2030-01-01T09:00:00Z"))
       Seeds.grant(privilegedDb, p, None, "viewer")
-      roles(userB) shouldBe empty
+      roles(userB, Map.empty)
     }
 
     "keep the default mode owner-only with no accessRole" in {

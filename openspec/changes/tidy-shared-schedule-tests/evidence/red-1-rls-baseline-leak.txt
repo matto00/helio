@@ -1,0 +1,7 @@
+BASELINE (current spec, before change) under LEAK mutation:
+mutation: added Seeds.grant(privilegedDb, priv, Some(userB), "viewer") in the first RLS test (pipeline "A private" leaks to B).
+command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.pipelines.PipelineScheduleSharedListRlsRoutesSpec"
+result: tests=6 failures=1 (from target test-reports XML)
+failure message:
+HashMap("A to B viewer" -> "viewer", "A to B editor" -> "editor", "A revoked from B" -> "viewer", "A private" -> "viewer", "B owned" -> "owner") was not equal to Map("B owned" -> "owner", "A to B viewer" -> "viewer", "A to B editor" -> "editor", "A revoked from B" -> "viewer")
+Note: the leaked name IS in the whole-map render, but only as one entry of an unordered HashMap dump; no extra/missing naming.

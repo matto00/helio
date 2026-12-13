@@ -1,0 +1,16 @@
+Decision 2 (HEL-2115): the "one schedule read" comment is now asserted.
+
+Fetch path: ResourceContextList.tsx dispatches fetchScheduledItems() in a mount effect; the thunk `condition` returns false while status is "loading"
+(pending is dispatched synchronously, so the React.StrictMode dev double-effect is deduped) and refetches only after the 60 s max age.
+
+Stability: e2e/hel2096-shared-pipeline-schedule-sidelist.spec.ts (3 tests) passed 1x (3 passed), then --repeat-each=5 (15 passed), 2 workers, dev server.
+So 6 consecutive passes of the asserting test, 0 failures.
+
+Failability mutation (reverted): scheduledItemsSlice.ts thunk issued `await fetchPipelineScheduleList();` before its real read.
+Result: 1 failed, at the new assertion:
+  Expected - 0 / Received + 1
+  StringContaining "include=shared",
++ "http://localhost:7547/api/pipeline-schedules?include=shared",
+i.e. two reads recorded where one was expected.
+
+The count covers requests from before goto("/pipelines") up to the settle point (row and `next` meta visible), not beyond.

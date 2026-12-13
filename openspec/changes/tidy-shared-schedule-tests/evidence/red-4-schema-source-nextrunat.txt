@@ -1,0 +1,6 @@
+RED on the current schema (before dropping nextRunAt from $defs.source.required):
+command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.pipelines.PipelineScheduleListRoutesSpec"
+result: tests=12 failures=1 (the new test)
+route-produced body: {"items":[{"expression":"3600","kind":"interval","pipelineId":"0dc400bd-...","pipelineName":"No next run","timezone":"UTC"}],"sources":[{"pipelineId":"0dc400bd-...","pipelineName":"No next run","sourceId":"60a2bb46-...","sourceName":"no-next-run"}]}
+failure: Vector("$.sources[0].nextRunAt: is missing but it is required") was not empty
+(the source entry has no nextRunAt key, so the key-absent assertion held; the schema violation is the only failure)
