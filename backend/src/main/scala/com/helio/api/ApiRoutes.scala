@@ -182,7 +182,10 @@ final class ApiRoutes(
     // HEL-499: email-keyed login lockout; a spec passes its own config and a controllable clock (cooldown expiry,
     // deterministic Retry-After) instead of depending on the process environment or the wall clock.
     loginThrottleConfig: LoginThrottleConfig = LoginThrottleConfig.fromEnv(),
-    loginThrottleClock: Clock = SystemClock
+    loginThrottleClock: Clock = SystemClock,
+    // HEL-2093: the ONE production construction site of the e2e test-hook gate (`sys.env` read once, here); a spec passes
+    // `TestHooksConfig.fromEnv(Map(...))`, never a hand-set boolean.
+    testHooksConfig: TestHooksConfig = TestHooksConfig.fromEnv(sys.env)
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -195,7 +198,7 @@ final class ApiRoutes(
     dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, userRepo, userSessionRepo, userPreferenceRepo,
     pipelineRepo, pipelineStepRepo, apiTokenRepo, dbContext, mfaRepo, auditEventRepo, pipelineRunGuardConfig,
     autoRunDebounceRepo, pipelineRunNotifyBus, productTelemetryConfig, claudeTransportFactory, outputHistoryRepo,
-    nodePayloadHistoryRepo, rateLimitConfig, draftPreviewConfig, loginThrottleConfig, loginThrottleClock, log
+    nodePayloadHistoryRepo, rateLimitConfig, draftPreviewConfig, loginThrottleConfig, loginThrottleClock, testHooksConfig, log
   )
   private val pipelines = new ApiRoutesPipelineWiring(
     core, dashboardRepo, panelRepo, dataSourceRepo, fileSystem, connector, userRepo, pipelineRepo, pipelineStepRepo,

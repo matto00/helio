@@ -1,0 +1,17 @@
+RED (before any production code): cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.TestHookRateLimitResetSpec com.helio.api.http.TestHooksConfigSpec com.helio.services.ratelimit.InMemoryRateLimiterResetSpec"
+(tail of the output; the run was piped through `tail -40`, exit status of sbt = 1)
+
+[error] backend/src/test/scala/com/helio/api/http/TestHooksConfigSpec.scala:17:7: not found: value TestHooksConfig
+[error] backend/src/test/scala/com/helio/api/http/TestHooksConfigSpec.scala:21:7: not found: value TestHooksConfig
+[error] backend/src/test/scala/com/helio/api/http/TestHooksConfigSpec.scala:22:7: not found: value TestHooksConfig
+[error] backend/src/test/scala/com/helio/api/http/TestHooksConfigSpec.scala:27:37: not found: value TestHooksConfig
+[error] backend/src/test/scala/com/helio/services/ratelimit/InMemoryRateLimiterResetSpec.scala:15:15: value reset is not a member of com.helio.services.ratelimit.InMemoryRateLimiter
+[error] backend/src/test/scala/com/helio/services/ratelimit/InMemoryRateLimiterResetSpec.scala:22:15: value reset is not a member of com.helio.services.ratelimit.InMemoryRateLimiter
+[error] backend/src/test/scala/com/helio/services/ratelimit/InMemoryRateLimiterResetSpec.scala:28:46: value reset is not a member of com.helio.services.ratelimit.InMemoryRateLimiter
+[error] (plus the TestHookRateLimitResetSpec errors: TestHooksConfig and the ApiRoutes `testHooksConfig` parameter do not exist; 10 errors in all)
+[error] 10 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: ...
+
+The red state is a compile failure (the seams are new). The behavioural reds are the mutation runs recorded in mutations-backend.txt
+once the implementation exists (each mutation shown failing a named test).

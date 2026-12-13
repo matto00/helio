@@ -62,6 +62,8 @@ private[api] final class ApiRoutesCoreWiring(
     draftPreviewConfig: DraftPreviewConfig,
     loginThrottleConfig: LoginThrottleConfig,
     loginThrottleClock: Clock,
+    // HEL-2093: whether the e2e-only test hooks are mounted; decided once by `ApiRoutes` (see `TestHooksConfig`).
+    private[api] val testHooksConfig: TestHooksConfig,
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -129,8 +131,10 @@ private[api] final class ApiRoutesCoreWiring(
   private[api] val aclDirective   = new AclDirective(permissionRepo, registry, Some(shareTokenValidator))
   // HEL-495: same-instance-once construction as authDirectives/aclDirective above. Config is
   // read from env once here (fromEnv-once-inject-explicitly convention, design.md D6).
+  // HEL-2093: the general limiter is a named val so the e2e test hook resets THIS store (and no other limiter).
+  private[api] val generalRateLimiter = new InMemoryRateLimiter()
   private[api] val rateLimitDirective = new RateLimitDirective(
-    new InMemoryRateLimiter(),
+    generalRateLimiter,
     userSessionRepo,
     Option(apiTokenRepo),
     rateLimitConfig.requestsPerWindow,

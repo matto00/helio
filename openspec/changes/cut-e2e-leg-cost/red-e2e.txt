@@ -1,0 +1,24 @@
+HEL-2093 e2e RED: the two 62 s waits of hel1578-home-changed-dot.spec.ts ("visiting twelve pipelines does not evict a dashboard's stamp")
+removed with NO reset in their place (the bare removal), on a lane backend started by `scripts/e2e-backend.sh lane-start` (lane DB
+helio_hel2093, ANTHROPIC_API_KEY empty), frontend by start-servers.sh, DEV_PORT=7525 BACKEND_PORT=10432.
+
+  cd <worktree> && DATABASE_URL=<lane> DB_USER=matt DEV_PORT=7525 BACKEND_PORT=10432 nice -n 19 \
+    npx playwright test e2e/hel1578-home-changed-dot.spec.ts --project=dev --workers=2 --reporter=list     (exit status 1)
+
+  ✓  2 [dev] › hel1578-home-changed-dot.spec.ts:153 › shows after new data (a run), and clears after opening (22.8s)
+  ✓  1 [dev] › hel1578-home-changed-dot.spec.ts:113 › shows after another session's edit, clears after opening the dashboard, ... (23.4s)
+  ✓  4 [dev] › hel1578-home-changed-dot.spec.ts:194 › opening X from Home while Y is selected leaves Y's dot (25.0s)
+  ✓  3 [dev] › hel1578-home-changed-dot.spec.ts:165 › an own edit followed by a plain-click switch never marks the edited dashboard (27.0s)
+  ✘  5 [dev] › hel1578-home-changed-dot.spec.ts:209 › visiting twelve pipelines does not evict a dashboard's stamp (30.0s)
+    Error: expect(locator).toBeVisible() failed
+    Locator:  getByText('Many 5').first()
+    Expected: visible   Received: <element(s) not found>   Timeout: 5000ms
+      228 |     for (const [i, id] of ids.entries()) {
+      229 |       await page.goto(`/pipelines/${id}`);
+    > 230 |       await expect(page.getByText(`Many ${i}`).first()).toBeVisible();
+  1 failed, 4 passed (1.3m)
+  The failure's page snapshot (error-context.md) is the sign-in screen: the sixth load hit the general /api budget (120 per 60 s),
+  /api/auth/me answered 429 and the app signed the user out.
+
+So the waits are load-bearing (a bare removal fails the spec at the sixth page load) and a reset has to replace them, not a deletion.
+hel1392's wait is not run bare: it also carries the ">30 s on screen" premise, which a bare removal would delete (design D3).

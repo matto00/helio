@@ -116,6 +116,19 @@ scripts/concertino/start-servers.sh "$WORKTREE_PATH" "$DEV_PORT" "$BACKEND_PORT"
 under the lane's e2e lock/worker caps as usual.
 See CONTRIBUTING.md.
 
+## Resetting the per-user rate window instead of sleeping it out (HEL-2093)
+
+A spec that makes more than 120 `/api` requests as one user inside 60 s hits the general rate limit (`429`, and the app signs the
+user out on a `429` from `/api/auth/me`). Such specs used to `waitForTimeout(62_000)` for the window to roll over. Call
+`resetRateWindow(page)` (`e2e/support/rateWindowReset.ts`) instead: it posts to `POST /api/test-hooks/rate-limit/reset` through
+`page.request`, which empties the CALLING session user's bucket of the general limiter only (no other user, no other limiter:
+source-fetch, draft-preview, product-events and insight-refresh keep their budgets, so a spec that spends one of those keeps the wait
+that drains it). The route exists only on a backend started by `scripts/e2e-backend.sh start` or `lane-start`
+(`HELIO_E2E_TEST_HOOKS=true`) and is never mounted on Cloud Run or for any other flag value; `npm run check:no-e2e-test-hooks-in-deploy`
+fails CI if a deploy file names the flag. Under CI a `404` from the route fails the test; a lane whose backend came from
+`start-servers.sh` has no hook, so the helper falls back to the original 62 s wait there. Keep any part of a wait that is not the rate
+window (`hel1392-remount-request-burst` keeps a 31 s dwell: the card must stay on screen past the 30 s remount grace).
+
 ## Local web fonts (HEL-1757)
 
 Every e2e browser gets the app's Google Fonts (Fraunces, Schibsted Grotesk, JetBrains Mono) from a committed local copy,
@@ -139,13 +152,13 @@ from CI Playwright JSON reports; HEL-1361). A spec with no row gets the median o
 files and is printed as `defaulted`; rows for files no longer discovered are ignored (reported as stale). Every leg
 recomputes all legs, fails naming files unless each discovered spec is in exactly one leg, re-lists the exact
 selection it will run and fails unless it equals the assignment, and refuses to run (never falls back to the whole
-suite) on an empty leg. Inspect an assignment without running tests with `DEV_PORT=<port> node scripts/e2e-shard.mjs plan` (default 12 legs since HEL-2087).
+suite) on an empty leg. Inspect an assignment without running tests with `DEV_PORT=<port> node scripts/e2e-shard.mjs plan` (default 14 legs since HEL-2093).
 Regenerate the table from fresh CI artifacts (never a local run, never by hand): download the `playwright-json-shard-*`
 artifacts of several recent green `ci.yml` runs into one directory per run (`gh run download <runId> -p
 'playwright-json-shard-*' -D <dir>/<runId>`), then `node scripts/e2e-shard.mjs weights <dir>/<runId>... >
-e2e/shard-weights.tsv` (per file: durations summed across all of a run's shard reports, median across runs). When specs were split or moved since those runs, add `--list <list.json>` (`npx playwright test --list --reporter=json --project=dev > <list.json>` on the tree being weighted): each result is then weighted to the file that now contains its test, matched by title path (describe chain plus title, no file and no project), so a split file is weighted from CI evidence instead of defaulting; every result moved away from the file the report names is listed on stderr, an ambiguous move fails naming the test, and a deleted test is dropped and named (HEL-1778). Acceptance bar for any change to shard assignment (e2e-ci-sharding spec, SHALL; HEL-1361 itself measured 20.5 s, meeting the before-25 line but missing <= 15 s and the same-window control, and the owner accepted the partial result on 2026-10-08 with the remaining drift in HEL-1368): from >= 5 sequential counting CI runs (all legs green, one JSON report per leg present: 12 since HEL-2087, 8 from HEL-1793 to HEL-2087, 7 from HEL-1772 to HEL-1793, 6 from HEL-1698 to HEL-1772; for runs from before the current count pass `--legs 8`, `--legs 7`, `--legs 6` or `--legs 4` to `weights`), the slowest leg's median `Run e2e` step minus the mean of the legs' medians must be <= 15 s and lower than both the 25-run before value and a same-window control (`openspec/changes/archive/2026-10-08-weighted-e2e-shard-assignment/profile.md`). Each shard
+e2e/shard-weights.tsv` (per file: durations summed across all of a run's shard reports, median across runs). When specs were split or moved since those runs, add `--list <list.json>` (`npx playwright test --list --reporter=json --project=dev > <list.json>` on the tree being weighted): each result is then weighted to the file that now contains its test, matched by title path (describe chain plus title, no file and no project), so a split file is weighted from CI evidence instead of defaulting; every result moved away from the file the report names is listed on stderr, an ambiguous move fails naming the test, and a deleted test is dropped and named (HEL-1778). Acceptance bar for any change to shard assignment (e2e-ci-sharding spec, SHALL; HEL-1361 itself measured 20.5 s, meeting the before-25 line but missing <= 15 s and the same-window control, and the owner accepted the partial result on 2026-10-08 with the remaining drift in HEL-1368): from >= 5 sequential counting CI runs (all legs green, one JSON report per leg present: 14 since HEL-2093, 12 from HEL-2087 to HEL-2093, 8 from HEL-1793 to HEL-2087, 7 from HEL-1772 to HEL-1793, 6 from HEL-1698 to HEL-1772; for runs from before the current count pass `--legs 12`, `--legs 8`, `--legs 7`, `--legs 6` or `--legs 4` to `weights`), the balance line is on the PLAN (HEL-2093 owner ruling, 2026-12-12): the largest minus the smallest per-leg weighted seconds printed by `node scripts/e2e-shard.mjs plan <legs>` for the checked-in weight table must be <= 15 s. The measured imbalance (the slowest leg's median `Run e2e` step minus the mean of the legs' medians) is reported next to the before value, with a per-CPU-class leg-time table, but is not bounded, because it follows which CPU class each leg drew (`openspec/changes/archive/2026-10-08-weighted-e2e-shard-assignment/profile.md` has the earlier method). Each shard
 has its own Postgres, backend and Vite, so shards share no state; `ci-complete` still gates on every leg (a matrix
-job's result is `failure` if any leg fails). `workers` is pinned to 2 on CI (the matrix runs 12 legs since HEL-2087, up from 8 under HEL-1793, 7 under HEL-1772 and 6 under HEL-1698 and the HEL-1288 cap of 4), and CI
+job's result is `failure` if any leg fails). `workers` is pinned to 2 on CI (the matrix runs 14 legs since HEL-2093, up from 12 under HEL-2087, 8 under HEL-1793, 7 under HEL-1772 and 6 under HEL-1698 and the HEL-1288 cap of 4), and CI
 additionally writes `test-results/results.json` (uploaded per shard as `playwright-json-shard-<i>`); `node
 scripts/e2e-profile.mjs json|list|steps ...` ranks specs/steps from those CI artefacts. A bare local run is unchanged.
 

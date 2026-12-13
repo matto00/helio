@@ -1,0 +1,30 @@
+- `backend/src/main/scala/com/helio/api/http/TestHooksConfig.scala` — pure env gate: exact `HELIO_E2E_TEST_HOOKS=true` and no `K_SERVICE`
+- `backend/src/main/scala/com/helio/api/routes/testhooks/TestHookRoutes.scala` — `POST /api/test-hooks/rate-limit/reset` (session only, PAT 403, caller's `user:<id>` key)
+- `backend/src/main/scala/com/helio/api/ApiRoutes.scala` — `testHooksConfig` constructor parameter (the one `sys.env` read), passed to the wiring
+- `backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala` — named `generalRateLimiter`, `testHooksConfig` member
+- `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala` — mounts the hook only when enabled; exempts its exact method+path from the general limiter only when enabled
+- `backend/src/main/scala/com/helio/services/ratelimit/RateLimiter.scala` — `reset(key)` on the trait
+- `backend/src/main/scala/com/helio/services/ratelimit/InMemoryRateLimiter.scala` — `reset(key)` removes one key's window
+- `backend/src/test/scala/com/helio/api/TestHookRateLimitResetSpec.scala` — route specs through `TestHooksConfig.fromEnv` (404s, caller-only, PAT 403, unauthenticated, exempt while exhausted)
+- `backend/src/test/scala/com/helio/api/http/TestHooksConfigSpec.scala` — the gate as a pure function
+- `backend/src/test/scala/com/helio/services/ratelimit/InMemoryRateLimiterResetSpec.scala` — reset clears exactly one key
+- `scripts/e2e-backend.sh` — `start` sets `HELIO_E2E_TEST_HOOKS=true` (the only place)
+- `scripts/check-no-e2e-test-hooks-in-deploy.mjs` — fails if a deploy file names the flag
+- `scripts/check-no-e2e-test-hooks-in-deploy.selftest.mjs` — planted-mention cases and controls
+- `package.json` — npm scripts for the scan and its selftest
+- `.github/workflows/ci.yml` — runs the scan and its selftest in the checks job
+- `e2e/support/rateWindowReset.ts` — `resetRateWindow(page)`: 204 ok, 404 throws under CI else the 62 s wait
+- `e2e/hel1578-home-changed-dot.spec.ts` — the two pure-drain 62 s waits become resets
+- `e2e/hel1392-remount-request-burst.spec.ts` — the 62 s wait becomes a 31 s dwell (retention premise) plus a reset
+- `e2e/hel2029-backgrounds-pinned.spec.ts` — keeps the pinned-body and pinned-fill tests (16 of 28)
+- `e2e/hel2029-backgrounds-scrolled.spec.ts` — the 12 scrolled-rows tests, split off (D5), titles unchanged
+- `e2e/shard-weights.tsv` — regenerated from five 12-leg main runs after the split (see measurements.md)
+- `e2e/README.md` — documents the reset hook and the helper
+- `openspec/changes/cut-e2e-leg-cost/measurements.md` — BEFORE tables, weights regeneration, split, projection and E1
+- `openspec/changes/cut-e2e-leg-cost/{red-backend,red-e2e,mutations-backend}.txt` — red and mutation records
+- `openspec/changes/cut-e2e-leg-cost/tasks.md` — ticks
+- `scripts/lib/rateWindowReset.spec.ts` — jest cases for the `resetRateWindow` 404 fallback (wait locally, throw under CI)
+- `scripts/e2e-shard/reports.mjs` — `DEFAULT_E2E_LEGS` 12 to 14 (owner ruling legs-14)
+- `playwright.config.ts`, `MISTAKES.md`, `e2e/README.md`, `.github/workflows/ci.yml` — leg count 14 in the matrix, `max-parallel` and the comments
+- `openspec/changes/cut-e2e-leg-cost/specs/e2e-ci-sharding/spec.md` — MODIFIED delta: planned weighted-load spread line, per-class report, 14 legs
+- `openspec/changes/cut-e2e-leg-cost/{proposal,design}.md` — Modified Capabilities, D7 (both owner rulings)

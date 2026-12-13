@@ -24,4 +24,8 @@ trait RateLimiter {
    *  `windowSeconds` are supplied per-call (not baked into the limiter) so a single limiter
    *  instance can serve both the global default and any route-specific tighter limit. */
   def tryAcquire(key: String, limit: Int, windowSeconds: Int): RateLimitResult
+
+  /** Forgets `key`'s window so its next request starts an empty one; every other key is untouched. HEL-2093: reachable
+   *  only from the e2e test hook (`TestHookRoutes`), never from a production request path. */
+  def reset(key: String): Unit
 }

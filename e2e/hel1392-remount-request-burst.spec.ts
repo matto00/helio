@@ -8,6 +8,7 @@ import { containerWidthForViewport, waitForGridWidth } from "./support/gridProce
 import { isolateLivePage } from "./support/isolateLivePage";
 import { deleteExact, seedBurstDashboard, type BurstSeed } from "./support/remountBurstSeed";
 import { waitForPanelGrid } from "./support/panelGridReady";
+import { resetRateWindow } from "./support/rateWindowReset";
 
 // HEL-1392 — crossing the 768px grid-CONTAINER boundary swaps the desktop grid for the phone stack
 // (container = viewport - 352px of rail, context list and padding) and remounts every card. This spec counts EVERY /api
@@ -132,9 +133,12 @@ test.describe("HEL-1392 desktop <-> phone crossing request burst", () => {
     await openDashboard(page, seed);
     await quiet(rec);
     evidence.coldLoad = summarize(rec.since(0));
-    // On screen for > 30s (retention is anchored to the card being mounted, not fetch time); the
-    // wait also drains the 60s rate-limit window consumed by seeding + cold load.
-    await page.waitForTimeout(62_000);
+    // On screen for > 30s (retention is anchored to the card being mounted, not fetch time): this dwell is the test's
+    // premise (REMOUNT_GRACE_MS is 30 s), so it stays, just over the grace. It used to be a 62 s wait that also drained the
+    // 60 s rate-limit window consumed by seeding + cold load; HEL-2093: the test hook empties the caller's own bucket now,
+    // so the burst below starts in an empty window.
+    await page.waitForTimeout(31_000);
+    await resetRateWindow(page);
 
     const crossings: ReturnType<typeof summarize>[] = [];
     const burstStart = rec.size();

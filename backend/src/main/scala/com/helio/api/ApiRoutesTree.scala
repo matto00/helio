@@ -29,6 +29,7 @@ import com.helio.domain.history.PayloadHistoryConfig
 import com.helio.services.telemetry.ProductTelemetryConfig
 import com.helio.api.routes.telemetry.ProductEventRoutes
 import com.helio.api.routes.admin.AdminUsageRoutes
+import com.helio.api.routes.testhooks.TestHookRoutes
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -104,7 +105,11 @@ private[api] final class ApiRoutesTree(
             // so every request under /api — regardless of which of the three
             // downstream auth branches ultimately handles it — is counted against its
             // rate-limit bucket before any auth-confinement or route logic runs.
-            rateLimitDirective.rateLimit(exempt = DraftPreviewRoutes.isDraftPreviewRequest) {
+            // HEL-2093: when (and only when) the e2e test hooks are enabled, the reset route is exempt too, so a caller whose
+            // bucket is exhausted can still empty it. Disabled: that request is counted like any other, before its 404.
+            rateLimitDirective.rateLimit(exempt = ctx =>
+              DraftPreviewRoutes.isDraftPreviewRequest(ctx) || (testHooksConfig.enabled && TestHookRoutes.isResetRequest(ctx))
+            ) {
             // HEL-369 design.md Decision 2: the single confinement chokepoint
             // for scoped tokens, wrapping the ENTIRE three-way branch split
             // below (pathPrefix("auth") / optionalAuthenticate / authenticate).
@@ -356,7 +361,9 @@ private[api] final class ApiRoutesTree(
                   // HEL-1208: write-only product-telemetry ingestion, own rate limiter.
                   new ProductEventRoutes(productEventService, authenticatedUser, productEventsRateLimitDirective, productTelemetryConfig.rateLimitPerWindow).routes,
                   // HEL-1211: owner-only aggregate usage view; the gate is server-side (AdminAccessService).
-                  new AdminUsageRoutes(adminAccessService, adminUsageService, authenticatedUser).routes
+                  new AdminUsageRoutes(adminAccessService, adminUsageService, authenticatedUser).routes,
+                  // HEL-2093: e2e-only reset of the caller's general rate-limit bucket; not mounted at all unless enabled.
+                  if (testHooksConfig.enabled) new TestHookRoutes(generalRateLimiter, authenticatedUser).routes else reject: Route
                 )
               }
             )
