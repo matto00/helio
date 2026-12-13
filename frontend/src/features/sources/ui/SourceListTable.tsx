@@ -137,6 +137,7 @@ export function SourceListTable({
 
   return (
     <SortableTable
+      // HEL-2106: keyed off "has any folder", not "a folder holds an item": an empty folder's header is pinned too.
       tableClassName={
         (folderState?.folders.length ?? 0) > 0
           ? "source-list-table source-list-table--foldered"

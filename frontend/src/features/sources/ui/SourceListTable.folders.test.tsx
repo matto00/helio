@@ -92,9 +92,11 @@ describe("SourceListTable folders (HEL-2035)", () => {
     ).toBeInTheDocument();
   });
 
-  it("marks the table foldered only while the user has folders (the phone min-width must not touch other tables)", async () => {
+  it("marks the table foldered while the user has any folder, even when every folder is empty: an empty folder header is pinned like any other (HEL-2106)", async () => {
     renderHarness([]);
     await screen.findByRole("rowgroup", { name: "Folder Finance" });
+    expect(screen.getByRole("rowgroup", { name: "Folder Ops" })).toBeInTheDocument();
+    // Guard: no source is filed, so keying the class off "a folder holds an item" would drop it.
     expect(screen.getByRole("table")).toHaveClass("source-list-table--foldered");
   });
 

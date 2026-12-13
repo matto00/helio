@@ -1,0 +1,14 @@
+HEL-2106 red evidence (D3 mutation, same as red-jest.txt): `--foldered` only when a source is filed.
+Command: DEV_PORT=7538 BACKEND_PORT=10445 DATABASE_URL=<lane db> nice -n 19 npx playwright test e2e/hel2106-empty-folder-width.spec.ts --workers=2   (exit 1)
+
+M|390|scroll-start|table=342|name x=62.0|trigger x=330.0|scroller 24.0..366.0
+M|375|scroll-start|table=327|name x=62.0|trigger x=315.0|scroller 24.0..351.0
+M|390|scroll-end|table=342|name x=-17.0|trigger x=251.0|scroller 24.0..366.0
+M|375|scroll-end|table=327|name x=-20.0|trigger x=233.0|scroller 24.0..351.0
+
+2 failed (375 px and 390 px), each with four soft failures:
+  folder name inside the scroller at scroll end: expected >= 23.5, received -20 (375) / -17 (390)
+  folder name does not move between scroll start and end: 62 -> -20 (375), 62 -> -17 (390)
+  actions trigger does not move between scroll start and end: 315 -> 233 (375), 330 -> 251 (390)
+  table keeps the 840 px foldered layout: expected >= 840, received 327 (375) / 342 (390)
+These match the planning probe (-20 / -17 px at scroll end, table at wrapper width).

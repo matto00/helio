@@ -1,0 +1,15 @@
+HEL-2106 red evidence (D3 mutation), cycle 2 rerun after merging the duplicate jest case into one:
+SourceListTable.tsx tableClassName keyed off `sources.some((s) => folderState?.folderOf(s.id) != null)`
+instead of `folders.length > 0`.
+Command: cd frontend && nice -n 19 npm test -- --testPathPatterns=SourceListTable.folders --maxWorkers=3   (exit 1)
+
+FAIL src/features/sources/ui/SourceListTable.folders.test.tsx
+  x SourceListTable folders (HEL-2035) > marks the table foldered while the user has any folder, even when every folder is empty: an empty folder header is pinned like any other (HEL-2106)
+      Expected the element to have class: source-list-table--foldered
+      Received: source-list-table                      (SourceListTable.folders.test.tsx:100)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+
+(Cycle 1 run, before the merge: 2 of 7 failed, the pre-existing case and the new duplicate, both with no source filed.)
+The e2e red in red-e2e.txt is unchanged (the e2e spec was not edited).
