@@ -83,6 +83,24 @@ export const fetchPipelines = createAsyncThunk<
   },
 );
 
+/**
+ * HEL-2094 D2: the command palette's per-open read of the shared-inclusive list. Unlike `fetchPipelines` it has no
+ * `condition` (every open re-reads, so a revoked grant is observed within the session), and its reducers never touch
+ * `status`/`error`, so the Pipelines page and side list do not flash a loading or error state when the palette opens.
+ */
+export const refreshPipelineList = createAsyncThunk<
+  PipelineSummary[],
+  void,
+  { rejectValue: { message: string; kind: RequestErrorKind } }
+>("pipelines/refreshPipelineList", async (_, { rejectWithValue }) => {
+  try {
+    const summaries = await getPipelines();
+    return summaries.map(normalizePipelineSummary);
+  } catch (err: unknown) {
+    return rejectWithValue(classifyRequestError(err, "Failed to load pipelines."));
+  }
+});
+
 export const fetchPipelineById = createAsyncThunk<
   PipelineSummary,
   string,

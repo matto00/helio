@@ -29,6 +29,7 @@ describe("pipelinesSlice public export surface", () => {
       "pipelineRootsReplaced",
       "pipelineStepsReplaced",
       "pipelinesReducer",
+      "refreshPipelineList",
       "savePipelineSchedule",
       "setCreatePipelineModalOpen",
       "setRunStatus",

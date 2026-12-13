@@ -12,6 +12,7 @@ import {
   submitPipelineRun,
   updatePipeline,
 } from "./pipelinesThunks";
+import { addPaletteReadCases } from "./pipelinesPaletteReadReducers";
 import { addScheduleCases } from "./pipelinesScheduleReducers";
 import { initialState, type PipelinesState } from "./pipelinesState";
 
@@ -26,6 +27,7 @@ export {
   fetchPipelineRunHistory,
   fetchPipelineSteps,
   fetchPipelines,
+  refreshPipelineList,
   submitPipelineRun,
   updatePipeline,
   type FetchRunHistoryArg,
@@ -337,6 +339,8 @@ const pipelinesSlice = createSlice({
         state.analyzeError[pid] = action.payload ?? "Failed to analyze pipeline.";
       });
     addScheduleCases(builder);
+    // Last: it registers matchers, which a builder only accepts after every `addCase`.
+    addPaletteReadCases(builder);
   },
 });
 

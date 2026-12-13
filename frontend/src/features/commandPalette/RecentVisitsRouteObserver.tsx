@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 import { useAppSelector } from "../../hooks/reduxHooks";
-import { selectOwnedPipelines } from "../pipelines/state/pipelineListAccess";
 import { recentHistoryStore } from "./model/recentHistoryStore";
 
 const SOURCE_DETAIL_PATH = /^\/sources\/([^/]+)$/;
@@ -38,8 +37,8 @@ const PIPELINE_DETAIL_PATH = /^\/pipelines\/([^/]+)$/;
 export function RecentVisitsRouteObserver() {
   const location = useLocation();
   const sources = useAppSelector((state) => state.sources.items);
-  // HEL-2077: owned pipelines only, as before the shared list existed.
-  const pipelines = useAppSelector(selectOwnedPipelines);
+  // HEL-2094 D4: the full live list (owned and shared): a pipeline visit is recorded only when the id is in it.
+  const pipelines = useAppSelector((state) => state.pipelines.items);
 
   useEffect(() => {
     const sourceMatch = SOURCE_DETAIL_PATH.exec(location.pathname);
@@ -53,7 +52,9 @@ export function RecentVisitsRouteObserver() {
     if (pipelineMatch) {
       const id = pipelineMatch[1];
       const title = pipelines.find((pipeline) => pipeline.id === id)?.name;
-      recentHistoryStore.recordVisit("pipeline", id, title);
+      // An unlisted id (list not loaded yet, or a revoked pipeline) is never written; the effect re-runs when the list
+      // changes, so a first visit is still recorded within the same visit once the list holds it.
+      if (title !== undefined) recentHistoryStore.recordVisit("pipeline", id, title);
     }
   }, [location.pathname, sources, pipelines]);
 

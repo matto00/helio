@@ -1,0 +1,10 @@
+HEL-2094 task 1.1 -- RED run of the new e2e spec against main's code (no implementation yet), lane DB helio_hel2094, DEV_PORT 7526.
+Command: DATABASE_URL=<lane db> DB_USER=$USER DEV_PORT=7526 BACKEND_PORT=10433 npx playwright test e2e/hel2094-shared-pipelines-palette-recents.spec.ts --workers=2 --reporter=line
+(filtered to the failure lines of the real output)
+
+1) functional test "a viewer and an editor grantee find and revisit shared pipelines..." FAILED:
+   expect(received).toEqual(expected) -- stored recent pipeline ids: shared visits are not recorded on main (observer is owned-only)
+2-5) the four "evidence: the Shared marker in the palette" tests FAILED: expect(locator).toBeVisible() failed, Timeout 5000ms --
+   the palette Recent row "Shot shared pipe Shared" does not exist on main.
+
+5 failed

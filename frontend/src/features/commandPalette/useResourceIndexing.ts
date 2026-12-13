@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "../../hooks/reduxHooks";
 import type { RootState } from "../../store/store";
 import { fetchDashboards } from "../dashboards/state/dashboardsSlice";
 import { fetchAllOutputs } from "../pipelines/state/outputsSlice";
-import { fetchPipelines } from "../pipelines/state/pipelinesSlice";
+import { fetchPipelines, refreshPipelineList } from "../pipelines/state/pipelinesSlice";
 import { fetchSources } from "../sources/state/sourcesSlice";
 import { useCommandPalette } from "./hooks";
 import type { AsyncStatus } from "../pipelines/state/outputsSlice";
@@ -79,6 +79,9 @@ export function useResourceIndexing(): void {
     if (current.source === "idle" || current.source === "failed") {
       void dispatch(fetchSources());
     }
+    // HEL-2094 D2: every open re-reads the shared-inclusive list so a revoked grant is observed within the session. It is
+    // dispatched BEFORE the status-gated load below, so that load (issued after it) never clears its freshness.
+    void dispatch(refreshPipelineList());
     if (current.pipeline === "idle" || current.pipeline === "failed") {
       void dispatch(fetchPipelines());
     }

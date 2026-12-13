@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 
@@ -52,7 +52,27 @@ describe("RecentVisitsRouteObserver — task 3.2", () => {
     ]);
   });
 
-  it("records a visit on arrival at /pipelines/:id", () => {
+  // HEL-2094 D4 reverses the HEL-519-era "no slice loaded" arrival: a pipeline visit is recorded only once the live list
+  // holds the id (owned or shared), never from the route alone.
+  it("records a visit on arrival at /pipelines/:id when the live list holds it", () => {
+    const store = buildStore();
+    store.dispatch({
+      type: "pipelines/fetchPipelines/fulfilled",
+      payload: [{ id: "xyz", name: "Listed", roots: [], accessRole: "viewer", ownerId: "o" }],
+    });
+    render(
+      <Provider store={store}>
+        <MemoryRouter initialEntries={["/pipelines/xyz"]}>
+          <RecentVisitsRouteObserver />
+        </MemoryRouter>
+      </Provider>,
+    );
+    expect(recentHistoryStore.getEntries()).toEqual([
+      expect.objectContaining({ kind: "pipeline", id: "xyz", title: "Listed" }),
+    ]);
+  });
+
+  it("does not record /pipelines/:id while the live list does not hold the id", () => {
     render(
       <Provider store={buildStore()}>
         <MemoryRouter initialEntries={["/pipelines/xyz"]}>
@@ -60,8 +80,27 @@ describe("RecentVisitsRouteObserver — task 3.2", () => {
         </MemoryRouter>
       </Provider>,
     );
+    expect(recentHistoryStore.getEntries()).toEqual([]);
+  });
+
+  it("records the visit once the list loads the id", () => {
+    const store = buildStore();
+    render(
+      <Provider store={store}>
+        <MemoryRouter initialEntries={["/pipelines/xyz"]}>
+          <RecentVisitsRouteObserver />
+        </MemoryRouter>
+      </Provider>,
+    );
+    expect(recentHistoryStore.getEntries()).toEqual([]);
+    act(() => {
+      store.dispatch({
+        type: "pipelines/fetchPipelines/fulfilled",
+        payload: [{ id: "xyz", name: "Late", roots: [], accessRole: "owner", ownerId: "me" }],
+      });
+    });
     expect(recentHistoryStore.getEntries()).toEqual([
-      expect.objectContaining({ kind: "pipeline", id: "xyz" }),
+      expect.objectContaining({ kind: "pipeline", id: "xyz", title: "Late" }),
     ]);
   });
 
