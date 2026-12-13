@@ -1,0 +1,6 @@
+Mutation (c): in assertRoundStrokes the failure condition `effective === null || effective.trim() !== "round"` was changed to
+`effective !== null && effective.trim() !== "round"` (absent treated as round). Reverted afterwards.
+Run: npm --prefix frontend test -- --testPathPatterns="IconThumbnail.inkBands|lucideStrokeStyle" -> Tests: 2 failed, 29 passed, 31 total.
+RED:
+  guard: caps and joins absent everywhere are not round (the SVG initial values are butt and miter)
+  unit:  refuses a missing cap or join, naming the attribute and that it is absent

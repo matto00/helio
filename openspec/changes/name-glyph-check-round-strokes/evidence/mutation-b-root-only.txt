@@ -1,0 +1,9 @@
+Mutation (b): in assertRoundStrokes the per-shape read `child.getAttribute(attribute)` was replaced by `null` (only the <svg>'s value is
+consulted). Reverted afterwards.
+Run: npm --prefix frontend test -- --testPathPatterns="IconThumbnail.inkBands|lucideStrokeStyle" -> Tests: 5 failed, 26 passed, 31 total.
+RED:
+  guard: a shape overriding the round root cap with square names the glyph and stroke-linecap
+  guard: a shape overriding the round root join with bevel names the glyph and stroke-linejoin
+  unit:  refuses a shape that overrides a round <svg> cap
+  unit:  refuses a shape that overrides a round <svg> join
+  unit:  passes when every shape sets round itself and the <svg> sets neither

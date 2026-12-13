@@ -1,0 +1,19 @@
+RED run, before any implementation (command: npm --prefix frontend test -- --testPathPatterns="IconThumbnail.inkBands|lucideStrokeStyle"), exit non-zero.
+
+src/test/lucideStrokeStyle.test.ts: Test suite failed to run
+  TS2307: Cannot find module './lucideStrokeStyle' (module does not exist yet: a module-not-found red, not a behaviour red;
+  the behavioural red for this file comes from mutations (b)/(c)).
+
+src/features/home/ui/IconThumbnail.inkBands.test.tsx: 7 failed, 7 passed (behavioural red, the real guard path)
+  FAIL grid refusal names the glyph and the viewBox
+       Expected substring "SmallGridGlyph"; received: svg viewBox is "0 0 16 16" but the ink bands assume "0 0 24 24"
+  FAIL per-shape stroke-width refusal names the glyph and the attribute
+       Expected substring "OwnWidthGlyph"; received: <path> has its own stroke-width, which the ink measurement does not support
+  FAIL root stroke-linecap butt            -> "ButtGlyph did not fail the guard"
+  FAIL root stroke-linejoin miter          -> "MiterGlyph did not fail the guard"
+  FAIL shape overrides cap with square     -> "SquareCapGlyph did not fail the guard"
+  FAIL shape overrides join with bevel     -> "BevelGlyph did not fail the guard"
+  FAIL caps and joins absent everywhere    -> "BareCapGlyph did not fail the guard"
+  The 7 pre-existing tests stay green.
+
+Tests: 7 failed, 7 passed, 14 total (one more suite failed to run).

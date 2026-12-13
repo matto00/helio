@@ -1,0 +1,7 @@
+Mutation (a): in measuredInk (IconThumbnail.inkBands.test.tsx) the rethrow `${name}: ${reason}` was changed to `${reason}`
+(the glyph name no longer prefixed; equivalent to dropping the try/catch for message content). Reverted afterwards.
+Run: npm --prefix frontend test -- --testPathPatterns="IconThumbnail.inkBands"  -> Tests: 7 failed, 7 passed, 14 total.
+RED tests (all 7 new ones, because every refusal now lacks the glyph name):
+  grid refusal            Expected substring "SmallGridGlyph"; received: svg viewBox is "0 0 16 16" but the ink bands assume "0 0 24 24"
+  per-shape stroke-width  Expected substring "OwnWidthGlyph"; received: <path> has its own stroke-width, which the ink measurement does not support
+  butt / miter / square / bevel / absent: Expected substring "<Glyph>"; received e.g. svg stroke-linecap is "butt" on <path>, ...
