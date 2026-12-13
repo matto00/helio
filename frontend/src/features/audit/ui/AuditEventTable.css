@@ -129,6 +129,10 @@
    token guards. HEL-866 reads a border change as a legitimate non-background channel. */
 .audit-event-table__id {
   border-bottom: 1px solid transparent;
+  /* HEL-2100: the hover underline is this border, so the box must be as wide as the visible text, not the column.
+     `max-width: 100%` still caps an id wider than its cell, so it keeps its ellipsis. */
+  width: fit-content;
+  max-width: 100%;
 }
 
 @media (hover: hover) {
