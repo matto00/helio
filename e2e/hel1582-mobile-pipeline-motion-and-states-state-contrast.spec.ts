@@ -1,22 +1,21 @@
 import { writeFileSync } from "node:fs";
-import { type CDPSession, expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
 import { registerAndLogin } from "./support/auth";
 import { evidencePath } from "./support/evidencePath";
-import { forceFocusVisible } from "./support/forceFocusVisible";
 import { settleTransitions } from "./support/settleTransitions";
-import {
-  classifyState,
-  compositeStack,
-  CONTRAST_THRESHOLD,
-  contrastRatio,
-  parseColor,
-} from "./support/stateContrast.mjs";
+import { contrastRatio, parseColor } from "./support/stateContrast.mjs";
 import { AUTH, openPipeline, seedPipeline, THEMES } from "./support/hel1582Phone";
+import {
+  FAILING_VERDICTS,
+  measureControl,
+  type StateResult,
+} from "./support/hel1582Phone/stateContrast";
 
 // HEL-1582: the sheet's Modal motion, the C8 move button, the "N fields" panel, the AC4 guard-can-fail probe and the phone hover / focus / pressed contrast.
 // One of the `hel1582-mobile-pipeline-*.spec.ts` parts (HEL-1789 split the spec so CI's file-level sharding can place them on
 // different legs); the file-level `test.use` is repeated here exactly. The shared fixtures live in support/hel1582Phone.ts.
+// HEL-2112: the measurement (support/hel1582Phone/stateContrast.ts) reads each state's backdrop while that state is applied.
 
 test.use({
   viewport: { width: 375, height: 812 },
@@ -27,151 +26,6 @@ test.use({
 
 test.describe("HEL-1582 phone pipeline page (live)", () => {
   // ---- phone hover / focus / pressed contrast for the new controls ---------------------------------------------
-
-  interface StateReading {
-    ownBg: string;
-    afterBg: string;
-    beforeBg: string;
-    color: string;
-    outlineColor: string;
-    outlineStyle: string;
-    outlineWidth: string;
-    boxShadow: string;
-    borderColor: string;
-    hasText: boolean;
-  }
-  const readState = (locator: Locator): Promise<StateReading> =>
-    locator.evaluate((el) => {
-      const own = getComputedStyle(el);
-      return {
-        ownBg: own.backgroundColor,
-        afterBg: getComputedStyle(el, "::after").backgroundColor,
-        beforeBg: getComputedStyle(el, "::before").backgroundColor,
-        color: own.color,
-        outlineColor: own.outlineColor,
-        outlineStyle: own.outlineStyle,
-        outlineWidth: own.outlineWidth,
-        boxShadow: own.boxShadow,
-        borderColor: own.borderColor,
-        hasText: (el.textContent ?? "").trim().length > 0,
-      };
-    });
-  const readBackdrop = (locator: Locator): Promise<string[]> =>
-    locator.evaluate((el) => {
-      const layers: string[] = [];
-      let node: Element | null = el.parentElement;
-      while (node) {
-        const bg = getComputedStyle(node).backgroundColor;
-        if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") {
-          layers.push(bg);
-          if (/^rgb\(/.test(bg.trim())) break;
-        }
-        node = node.parentElement;
-      }
-      return layers;
-    });
-
-  interface StateResult {
-    theme: string;
-    control: string;
-    state: "hover" | "focus" | "pressed";
-    surfaceRatio: number | null;
-    textRatio: number | null;
-    indicatorRatio: number | null;
-    verdict: string;
-  }
-
-  async function measureControl(
-    page: Page,
-    client: CDPSession,
-    theme: string,
-    control: string,
-    locator: Locator,
-    out: StateResult[],
-  ) {
-    await locator.scrollIntoViewIfNeeded();
-    const rest = await readState(locator);
-    const backdropLayers = (await readBackdrop(locator)).map((l) => parseColor(l));
-    const backdrop = compositeStack(
-      backdropLayers.length ? backdropLayers : [parseColor("rgb(255,255,255)")],
-    );
-
-    for (const state of ["hover", "focus", "pressed"] as const) {
-      let clear: (() => Promise<void>) | null = null;
-      if (state === "hover") {
-        await locator.hover({ force: true });
-      } else if (state === "focus") {
-        clear = await forceFocusVisible(client, locator);
-      } else {
-        const marker = "data-hel1582-active";
-        await locator.evaluate((el, m) => el.setAttribute(m, "1"), marker);
-        const { root } = await client.send("DOM.getDocument");
-        const { nodeId } = await client.send("DOM.querySelector", {
-          nodeId: root.nodeId,
-          selector: `[${marker}]`,
-        });
-        await client.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["active"] });
-        clear = async () => {
-          await client
-            .send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] })
-            .catch(() => {});
-          await locator.evaluate((el, m) => el.removeAttribute(m), marker).catch(() => {});
-        };
-      }
-      await settleTransitions(page);
-      const now = await readState(locator);
-      await page.mouse.move(0, 0);
-      await page
-        .evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
-        .catch(() => {});
-      if (clear) await clear();
-
-      const ownChanged = now.ownBg !== rest.ownBg;
-      const afterChanged = now.afterBg !== rest.afterBg && parseColor(now.afterBg).a > 0;
-      const beforeChanged = now.beforeBg !== rest.beforeBg;
-      const backgroundChanged = ownChanged || afterChanged || beforeChanged;
-      const otherChanged =
-        now.boxShadow !== rest.boxShadow ||
-        now.borderColor !== rest.borderColor ||
-        now.outlineColor !== rest.outlineColor ||
-        now.outlineWidth !== rest.outlineWidth;
-
-      const stateLayer = parseColor(
-        ownChanged ? now.ownBg : afterChanged ? now.afterBg : now.beforeBg,
-      );
-      const surface = backgroundChanged
-        ? compositeStack([stateLayer, ...backdropLayers])
-        : compositeStack([parseColor(now.ownBg), ...backdropLayers]);
-      let verdict = "n/a";
-      let surfaceRatio: number | null = null;
-      // The app declares no pressed (:active) style: "pressed" is recorded, and judged only when a style exists
-      // (a pressed wash that does change must clear the same floor); hover must always change something.
-      if (state === "pressed" && !backgroundChanged && !otherChanged) {
-        verdict = "none-declared";
-      } else if (state !== "focus") {
-        const res = classifyState({
-          backgroundChanged,
-          otherChannelChanged: otherChanged,
-          backdrop,
-          stateColor: backgroundChanged ? surface : backdrop,
-          threshold: CONTRAST_THRESHOLD,
-        });
-        verdict = res.verdict;
-        surfaceRatio = res.ratio;
-      }
-      const textRatio = now.hasText
-        ? contrastRatio(compositeStack([parseColor(now.color), surface]), surface)
-        : null;
-      let indicatorRatio: number | null = null;
-      if (state === "focus") {
-        const ringVisible = now.outlineStyle !== "none" && parseFloat(now.outlineWidth) > 0;
-        const ring = ringVisible ? parseColor(now.outlineColor) : parseColor(now.borderColor);
-        indicatorRatio = contrastRatio(compositeStack([ring, ...backdropLayers]), backdrop);
-        verdict = indicatorRatio >= 3 ? "pass" : "fail";
-      }
-      out.push({ theme, control, state, surfaceRatio, textRatio, indicatorRatio, verdict });
-    }
-  }
 
   test("phone hover, focus and pressed states of the new controls clear the state-surface floor (1.10), text 4.5:1 and non-text 3:1, in both themes (and the measurement can fail)", async ({
     browser,
@@ -229,19 +83,21 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
           surface: r.surfaceRatio?.toFixed(3) ?? "-",
           text: r.textRatio?.toFixed(2) ?? "-",
           indicator: r.indicatorRatio?.toFixed(2) ?? "-",
+          hovered: r.hovered ?? "-",
+          resolved: r.backdropResolved,
           verdict: r.verdict,
         })),
       );
       const failures = results.filter(
         (r) =>
-          r.verdict === "fail" ||
+          FAILING_VERDICTS.includes(r.verdict) ||
           (r.textRatio !== null && r.textRatio < 4.5) ||
           (r.indicatorRatio !== null && r.indicatorRatio < 3),
       );
       expect(
         failures.map(
           (f) =>
-            `${f.theme} ${f.control} ${f.state} surface=${f.surfaceRatio} text=${f.textRatio} ind=${f.indicatorRatio}`,
+            `${f.theme} ${f.control} ${f.state} verdict=${f.verdict} surface=${f.surfaceRatio} text=${f.textRatio} ind=${f.indicatorRatio}`,
         ),
       ).toEqual([]);
       // HEL-1669: no exception remains -- the Run pill hover (ink on --app-accent-strong) is held to 4.5 by the
@@ -267,6 +123,31 @@ test.describe("HEL-1582 phone pipeline page (live)", () => {
         mutated,
       );
       expect(mutated.find((m) => m.state === "hover")?.verdict).toBe("fail");
+
+      // HEL-2112 hovered-ancestor mutation: the row hover gets the same raised surface as its select button's hover,
+      // so the hovered select is invisible (1.00) against its HOVERED row. Read against the resting backdrop it
+      // would pass (raised vs --app-bg); only a backdrop read while hovered fails it.
+      for (const theme of THEMES) {
+        await openPipeline(page, pipelineId, theme);
+        await page.addStyleTag({
+          content:
+            "@media (hover: hover) { .spine-row:hover { background: var(--app-surface-raised) !important; } }",
+        });
+        const rowMutated: StateResult[] = [];
+        await measureControl(
+          page,
+          client,
+          theme,
+          "step row (hovered-row mutation)",
+          page.locator(".spine-row:not(.spine-row--selected) .spine-row__select").first(),
+          rowMutated,
+        );
+        const rowHover = rowMutated.find((m) => m.state === "hover");
+        expect(rowHover?.hovered, `${theme}: the mutated step row select was hovered`).toBe(true);
+        expect(rowHover?.verdict, `${theme}: step row (hovered-row mutation) hover verdict`).toBe(
+          "fail",
+        );
+      }
     } finally {
       await context.close();
     }

@@ -3,6 +3,8 @@
 // two-axis touch-floor sweep (`sweepFloor`). Split out so the heavy sweeps can land on different CI shards.
 import { expect, type Page } from "@playwright/test";
 
+import { gotoAndAwaitAppBoot } from "../appBootWait";
+
 export const CSRF = { "X-Helio-Requested-With": "1" };
 export const AUTH = { prefix: "hel1582", displayName: "HEL-1582", domain: "example.test" } as const;
 export const THEMES = ["dark", "light"] as const;
@@ -201,7 +203,8 @@ export async function openPipeline(
   theme: "dark" | "light" = "dark",
 ) {
   await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
-  await page.goto(`/pipelines/${pipelineId}`);
+  // HEL-2112: wait on the app's own boot signal (HEL-2111) instead of spending the 5 s expect window on a cold boot.
+  await gotoAndAwaitAppBoot(page, `/pipelines/${pipelineId}`);
   await expect(page.locator(".spine-row").first()).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
   await page.evaluate(() => document.fonts.ready);

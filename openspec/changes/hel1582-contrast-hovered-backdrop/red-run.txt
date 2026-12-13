@@ -1,0 +1,24 @@
+Task 1.2 red run: unmodified measurement code (inline readBackdrop read ONCE AT REST before the state loop) + only the D5
+hovered-ancestor case added. Command (lane DB + ports exported):
+  nice -n 19 npx playwright test e2e/hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts --workers=2 --reporter=list
+
+Result: 1 failed, 1 passed (24.4s).
+
+  1) [dev] e2e/hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts:176:7 > HEL-1582 phone pipeline page (live) >
+     phone hover, focus and pressed states of the new controls clear the state-surface floor (1.10), text 4.5:1 and non-text 3:1,
+     in both themes (and the measurement can fail)
+
+    Error: dark: step row (hovered-row mutation) hover verdict
+    Expected: "fail"
+    Received: "pass"
+      290 |           rowMutated.find((m) => m.state === "hover")?.verdict,
+      291 |           `${theme}: step row (hovered-row mutation) hover verdict`,
+    > 292 |         ).toBe("fail");
+
+  HEL-1669 test (Dry run hover vs rest): passed. dark dryVsRest 1.1328, light 1.1790.
+
+Everything before the D5 block passed (the 72-row state table had no fail verdict, text >= 4.5, indicator >= 3), including the
+pre-existing "tab (mutated)" assertion. The full per-control table of this run (rest-backdrop reading) is in ratios-before.json
+(copied from e2e-evidence/HEL-1582/phone-state-contrast.json, which that test writes before the D5 block). Sample rows of the console.table:
+  dark  tab/step row/add step row/back link/actions menu hover surface 1.187, Dry run 1.234, Run pill 8.515, source name/menu 1.133
+  light output card 1.150, new output button / schedule chip 1.119
