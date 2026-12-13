@@ -1,0 +1,8 @@
+BASELINE (current spec, before change) under DUPLICATE mutation:
+mutation: PipelineScheduleService.listEnabledWithShared `granted = roles` (owner rows also fed to the shared read, so owned pipelines are listed twice).
+command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.pipelines.PipelineScheduleSharedListRlsRoutesSpec"
+result: tests=6 failures=1 (test reports XML)
+Only the "list a pipeline once, as owner, when its owner also holds a grant row" test failed, via its dedicated `should have size 1` on the raw items
+(Vector({"accessRole":"owner",... "pipelineName":"A self-granted" ...}, {...}) did not have size 1).
+Every roles(...) comparison passed: `.toMap` collapses a duplicated pipeline, so the duplicate is invisible to the role/name assertions
+in the other tests (the first test passed under the duplication).

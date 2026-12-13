@@ -66,6 +66,17 @@ function scheduleWrites(page: Page): Request[] {
   return writes;
 }
 
+/** Every `GET /api/pipeline-schedules` (the side list's one read; any query) the page issues from now on. */
+function scheduleListReads(page: Page): Request[] {
+  const reads: Request[] = [];
+  page.on("request", (r) => {
+    if (/\/api\/pipeline-schedules\/?(\?|$)/.test(r.url()) && r.method() === "GET") {
+      reads.push(r);
+    }
+  });
+  return reads;
+}
+
 test("a grantee sees a shared pipeline's next run in the side list, read-only, and a revoke removes it", async ({
   page,
   request,
@@ -79,13 +90,16 @@ test("a grantee sees a shared pipeline's next run in the side list, read-only, a
 
   const gp = grantee.page;
   const writes = scheduleWrites(gp);
+  const reads = scheduleListReads(gp);
   await gp.goto("/pipelines");
   const list = gp.getByRole("complementary", { name: "Data Pipelines list" });
   const row = list.getByRole("link", { name: /^Sched shared/ }).locator("xpath=ancestor::li");
   await expect(row).toBeVisible();
   await expect(row.getByText(/^next /)).toBeVisible();
   await expect(list.getByText("Shared", { exact: true })).toBeVisible();
-  // the list is one schedule read, and the row offers no schedule control
+  // the list is one schedule read (counted from before goto up to the row and its meta being visible, not beyond), and
+  // the row offers no schedule control
+  expect(reads.map((r) => r.url())).toEqual([expect.stringContaining("include=shared")]);
   await expect(row.getByRole("button", { name: /schedule/i })).toHaveCount(0);
 
   // the row opens the detail page, where the schedule is plain text: not a control, no Add/Edit schedule

@@ -1,6 +1,6 @@
 package com.helio.api.routes.pipelines
 
-import com.helio.testsupport.{SharedPipelineSeeds => Seeds, TwoUserRlsApiFixture}
+import com.helio.testsupport.{JsonSchemaValidation, SharedPipelineSeeds => Seeds, TwoUserRlsApiFixture}
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, StatusCodes}
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
@@ -163,6 +163,24 @@ class PipelineScheduleListRoutesSpec extends TwoUserRlsApiFixture {
       val s = seedSource(userA, "only-disabled")
       seedPipeline(userA, "Off", Seq(s), Some("2030-01-01T09:00:00Z"), enabled = false)
       get(userA).fields("sources") shouldBe JsArray()
+    }
+
+    "give a source whose only enabled pipeline has no next run no nextRunAt key, and a body that validates against the schema (HEL-2115)" in {
+      reset()
+      val s = seedSource(userA, "no-next-run")
+      seedPipeline(userA, "No next run", Seq(s), None)
+      val raw = req(HttpMethods.GET, "/api/pipeline-schedules", userA) ~> routes ~> check {
+        status shouldBe StatusCodes.OK
+        responseAs[String]
+      }
+      val sources = raw.parseJson.asJsObject.fields("sources").convertTo[Vector[JsObject]]
+      sources should have size 1
+      sources.head.fields("sourceId") shouldBe JsString(s)
+      sources.head.fields.contains("nextRunAt") shouldBe false
+      val schema = JsonSchemaValidation.compile("pipelines/pipeline-schedule-list-response.schema.json")
+      withClue(s"body: $raw; ") {
+        JsonSchemaValidation.validationErrors(schema, raw) shouldBe empty
+      }
     }
 
     "list every scheduled pipeline and source for a caller with many (two queries by construction, no per-row lookups)" in {

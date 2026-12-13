@@ -1,0 +1,11 @@
+AFTER the change (final names-first multiset helper in PipelineScheduleSharedListRlsRoutesSpec):
+
+LEAK mutation (same as baseline, "A private" granted to B), failure message:
+for 00000000-0000-0000-0000-0000000000b2: extra (leaked): [A private]; missing: []; duplicated: []: Vector("A private", "A revoked from B", "A to B editor", "A to B viewer", "B owned") was not equal to List("A revoked from B", "A to B editor", "A to B viewer", "B owned")
+(baseline: unordered HashMap dump vs Map, no explicit naming)
+
+DUPLICATE mutation (PipelineScheduleService `granted = roles`), re-run with the FINAL helper: 2 of 6 tests fail (baseline: 1 of 6, only the dedicated size-1 test):
+for ...b2: extra (leaked): []; missing: []; duplicated: [B owned]: Vector("A revoked from B", ..., "B owned", "B owned") was not equal to List(...)   [first test; passed in baseline]
+for ...b1: extra (leaked): []; missing: []; duplicated: [A self-granted]: Vector("A self-granted", "A self-granted") was not equal to List("A self-granted")
+
+Both mutations reverted; full spec green: tests=6 failures=0 (re-run after the cycle-2 revert).
