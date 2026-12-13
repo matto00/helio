@@ -1,0 +1,5 @@
+- `e2e/hel2106-empty-folder-width.spec.ts` — new guard: all-empty-folders sources table keeps 840 px and a pinned header at 375/390 px
+- `frontend/src/features/sources/ui/SourceListTable.folders.test.tsx` — jest guard: all-empty folders still mark the table `--foldered`
+- `frontend/src/features/sources/ui/SourceListTable.css` — comment only: an empty folder counts for the 840 px rule
+- `frontend/src/features/sources/ui/SourceListTable.tsx` — comment only: `--foldered` keys off "has any folder"
+- `openspec/changes/phone-empty-folder-table-width/red-jest.txt`, `red-e2e.txt` — red evidence under the D3 mutation

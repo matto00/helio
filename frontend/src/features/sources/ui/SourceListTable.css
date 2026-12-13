@@ -22,7 +22,10 @@
      as one box. Only under 640px (a phone-sized scroller, 342px at 390px) and only on a table that has folders
      (`--foldered`, the only table with a pinned header): every other table, and every width from 640px up, is laid out
      exactly as before this change (a table with no folders must not change row heights: HEL-1605's page-scroll
-     geometry depends on them). */
+     geometry depends on them). HEL-2106: an empty folder counts. Its header is real UI (a "Move to" and drop target)
+     and is pinned like any other, so a table whose folders are all empty keeps this width too; without it the header
+     moves with the scroll (79-82px at 390/375px) and its name ends 41-44px past the scroller's left edge at scroll
+     end, and the rows would still carry "Move to", so the table would not match a no-folder table anyway. */
 }
 
 @media (max-width: 640px) {
