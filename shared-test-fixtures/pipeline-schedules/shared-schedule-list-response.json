@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "timezone": "UTC",
+      "expression": "3600",
+      "accessRole": "owner",
+      "kind": "interval",
+      "pipelineId": "{{PIPELINE_OWN}}",
+      "pipelineName": "Mine",
+      "nextRunAt": "2030-01-01T08:00:00Z"
+    },
+    {
+      "timezone": "UTC",
+      "expression": "3600",
+      "accessRole": "viewer",
+      "kind": "interval",
+      "pipelineId": "{{PIPELINE_VIEWER}}",
+      "pipelineName": "Shared as viewer",
+      "nextRunAt": "2030-01-01T09:00:00Z"
+    },
+    {
+      "timezone": "UTC",
+      "pipelineName": "Shared as editor",
+      "expression": "3600",
+      "accessRole": "editor",
+      "kind": "interval",
+      "pipelineId": "{{PIPELINE_EDITOR}}"
+    }
+  ],
+  "sources": [
+    {
+      "sourceName": "src-Mine",
+      "sourceId": "{{SOURCE:src-Mine}}",
+      "pipelineId": "{{PIPELINE_OWN}}",
+      "pipelineName": "Mine",
+      "nextRunAt": "2030-01-01T08:00:00Z"
+    }
+  ]
+}

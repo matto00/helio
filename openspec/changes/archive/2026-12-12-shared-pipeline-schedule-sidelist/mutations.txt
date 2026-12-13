@@ -1,0 +1,19 @@
+HEL-2096 mutation results (each applied to production code, run, reverted; final tree verified by git diff and a green re-run).
+
+(a) Drop the `owner_id = caller OR grant present` filter in PipelineRepository.visibleRoles:
+    PipelineScheduleSharedListBypassRlsSpec RED (2 of 3):
+      - "list owned and named-grant schedules only ..." Set("bypass A private","bypass A public only","bypass A to B viewer","bypass A to C") was not equal to Set("bypass A to B viewer")
+      - "stop listing a schedule for a grantee once the grant is revoked" contained element "bypass revoked later"
+    PipelineScheduleSharedListRlsRoutesSpec stayed GREEN (all 6 cases): the database policy still hides rows there, as the design says.
+
+(b) Drop that filter AND run visibleRoles on ctx.withSystemContext instead of withUserContext:
+    PipelineScheduleSharedListRlsRoutesSpec RED (2 of 6):
+      - "give an owner, a viewer, an editor, a revoked grantee and a stranger each their own answer": B saw "A private", "A to C only", "A revoked from B" (after the revoke)
+      - "never surface a schedule through a public-only grant": Map("A public only" -> "viewer") was not empty
+
+(c) listEnabledForPipelinesInternal ignores its id set (no empty guard, no inSet filter; every enabled schedule):
+    BypassRlsSpec RED (2 of 3, stranger and revoked cases) and RlsRoutesSpec RED (3 of 6; the stranger's extra items carry no accessRole, so the role map throws "key not found: accessRole").
+
+(d) Swap the viewer/editor role mapping in PipelineRepository.listRole:
+    PipelineScheduleSharedListRlsRoutesSpec RED (2 of 6) and PipelineScheduleListRoutesSpec RED (2 of 11):
+      Vector(("A to B viewer","editor"),("A to B editor","viewer")) was not equal to Vector(("A to B viewer","viewer"),("A to B editor","editor"))

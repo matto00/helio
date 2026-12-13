@@ -10,7 +10,9 @@ final case class ScheduledPipelineItem(
     expression: String,
     timezone: String,
     nextRunAt: Option[Instant],
-    lastRunAt: Option[Instant]
+    lastRunAt: Option[Instant],
+    /** HEL-2096: the caller's role on the pipeline (`owner`, `editor`, `viewer`); set only by the `include=shared` read. */
+    accessRole: Option[String] = None
 )
 
 /** A data source that roots at least one scheduled pipeline, with the soonest run among those pipelines. */

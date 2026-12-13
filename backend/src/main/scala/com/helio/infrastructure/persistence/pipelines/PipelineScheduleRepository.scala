@@ -103,6 +103,24 @@ class PipelineScheduleRepository(ctx: DbContext, locks: PipelineDefinitionLocks 
     }
   }
 
+  /** HEL-2096: the enabled schedules of exactly `ids`, with each pipeline's name, in ONE system-context statement (the
+   *  V62 schedule policy is owner-only, so a grantee's own context cannot read them: same reason as
+   *  [[findByPipelineIdInternal]]). Only for ids the caller has JUST been shown to hold a named grant on, from
+   *  `PipelineRepository.visibleRoles` in the same request; an empty set reads nothing. Never call it with ids that did
+   *  not come from that access decision. */
+  def listEnabledForPipelinesInternal(ids: Set[String]): Future[Vector[ScheduledPipelineItem]] =
+    if (ids.isEmpty) Future.successful(Vector.empty)
+    else {
+      val query =
+        for {
+          s <- table if s.enabled && s.pipelineId.inSet(ids)
+          p <- pipelinesTable if p.id === s.pipelineId
+        } yield (s.pipelineId, p.name, s.kind, s.expression, s.timezone, s.nextRunAt, s.lastRunAt)
+      ctx.withSystemContext(query.result).map(_.map { case (pid, name, kind, expr, tz, next, last) =>
+        ScheduledPipelineItem(pid, name, kind, expr, tz, next, last)
+      }.toVector)
+    }
+
   /** Owner-scoped create-or-replace, keyed by the row's primary key `id`.
    *  Callers (`PipelineScheduleService.put`) are responsible for reusing an
    *  existing schedule's `id`/`createdAt` when replacing (looked up via

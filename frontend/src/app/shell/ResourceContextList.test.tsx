@@ -270,6 +270,37 @@ describe("ResourceContextList and shared pipelines (HEL-2077)", () => {
     ).toHaveLength(1);
   });
 
+  // HEL-2096: the next run of a shared pipeline comes from the same schedule list as an owned one, read-only.
+  it("shows a shared pipeline's next run on its row, and no schedule write is reachable from it", async () => {
+    schedules.mockResolvedValue({
+      items: [
+        {
+          pipelineId: "p-shared",
+          pipelineName: "Theirs",
+          nextRunAt: "2026-06-01T14:00:00Z",
+          accessRole: "viewer",
+        },
+      ],
+      sources: [],
+    } as never);
+    renderShared();
+    await screen.findByRole("region", { name: "Folder Finance" });
+    await waitFor(() =>
+      expect(
+        within(
+          screen.getByRole("link", { name: /^Theirs/ }).closest("li") as HTMLElement,
+        ).getByText(/^next /),
+      ).toBeInTheDocument(),
+    );
+    const row = screen.getByRole("link", { name: /^Theirs/ }).closest("li") as HTMLElement;
+    // The only controls on the row: its link and the actions menu (Move to...); nothing names a schedule.
+    expect(within(row).queryByRole("button", { name: /schedule/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Theirs actions" }));
+    const items = screen.getAllByRole("menuitem").map((m) => m.textContent);
+    expect(items.some((t) => /schedule/i.test(t ?? ""))).toBe(false);
+    expect(schedules).toHaveBeenCalledTimes(1);
+  });
+
   it("files the shared pipeline into the user's own folder from its row menu", async () => {
     folders.moveResourceToFolder.mockResolvedValue();
     renderShared();

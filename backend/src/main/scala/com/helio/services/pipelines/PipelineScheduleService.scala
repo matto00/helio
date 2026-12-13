@@ -33,8 +33,24 @@ final class PipelineScheduleService(
 
 
   /** HEL-1574: the caller's enabled schedules and the sources feeding them (two queries total). */
-  def listEnabled(user: AuthenticatedUser): Future[PipelineScheduleList] =
-    scheduleRepo.listEnabledWithSources(user)
+  def listEnabled(user: AuthenticatedUser, includeShared: Boolean = false): Future[PipelineScheduleList] =
+    if (!includeShared) scheduleRepo.listEnabledWithSources(user)
+    else listEnabledWithShared(user)
+
+  /** HEL-2096 (`include=shared`): the owned read unchanged, plus the access decision on the caller's RLS context
+   *  (`visibleRoles`, one statement) and, for exactly the pipeline ids that decision returned with a named `editor` or
+   *  `viewer` role, one privileged schedule read (skipped when there are none). `sources` stays the owned read's. */
+  private def listEnabledWithShared(user: AuthenticatedUser): Future[PipelineScheduleList] =
+    for {
+      owned <- scheduleRepo.listEnabledWithSources(user)
+      roles <- pipelineRepo.visibleRoles(user)
+      granted = roles.filter { case (_, role) => role != PipelineRepository.ListRoleOwner }
+      shared <- scheduleRepo.listEnabledForPipelinesInternal(granted.keySet)
+    } yield {
+      val merged = owned.items.map(_.copy(accessRole = Some(PipelineRepository.ListRoleOwner))) ++
+        shared.map(i => i.copy(accessRole = granted.get(i.pipelineId)))
+      owned.copy(items = merged.sortBy(i => (i.nextRunAt.isEmpty, i.nextRunAt.map(_.toEpochMilli).getOrElse(0L), i.pipelineName)))
+    }
 
   def find(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, PipelineSchedule]] =
     pipelineRepo.findByIdShared(pipelineId, Some(user)).flatMap {
