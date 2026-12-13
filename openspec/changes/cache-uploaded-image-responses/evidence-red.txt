@@ -1,0 +1,6 @@
+Red run, UploadRoutesSpec (before production change), from test-reports XML (sbt stdout was truncated by the tool):
+suite tests=16 errors=0 failures=1
+FAIL: GET /api/uploads/image/:id should send exactly one Cache-Control header, private/30-day/immutable, on a 200
+      -> List() had size 0 instead of expected size 1
+PASS (pins the existing absence): 404 unknown well-formed id; 404 non-UUID id (not-a-uuid); 500 when stored object removed from the local uploads root
+PASS: all 12 pre-existing tests

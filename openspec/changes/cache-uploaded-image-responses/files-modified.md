@@ -1,0 +1,4 @@
+- `backend/src/main/scala/com/helio/api/routes/sources/PublicUploadRoutes.scala` — typed Cache-Control (private, max-age=2592000, immutable) on the success response only; scaladoc contract
+- `backend/src/test/scala/com/helio/api/routes/sources/UploadRoutesSpec.scala` — four tests: 200 header exact+count, 404 unknown UUID, 404 non-UUID, 500 missing stored object
+- `openspec/changes/cache-uploaded-image-responses/tasks.md` — checkboxes
+- `openspec/changes/cache-uploaded-image-responses/evidence-red.txt`, `evidence-green-and-mutations.txt` — recorded runs
