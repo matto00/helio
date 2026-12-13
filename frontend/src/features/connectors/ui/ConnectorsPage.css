@@ -298,20 +298,13 @@
   color: var(--app-text-muted);
 }
 
-/* HEL-1805: the row's "Test connection" button and actions trigger sit on the page canvas (--app-bg), where the
-   DESIGN.md section 5 Secondary hover uses the --app-surface-raised rung (Appendix A.2; --app-surface-soft measured
-   ~1.05 against the 1.10 floor). Scoped to the row's actions: the same --secondary class is "Replace credential" in
-   the Edit modal, on --app-surface-strong, where raised equals strong in the light theme and would hide the hover. */
+/* HEL-2099: the row hovers to --app-surface-raised, and the pointer that hovers a control in it hovers the row too, so
+   the control is seen against raised. Controls in the row (this button, the actions trigger) rely on the base
+   --app-surface-soft hover (.connectors-page__btn:hover, .popover__trigger:hover) and must not be overridden to raised
+   (ratio 1.00, invisible; DESIGN.md Appendix A.2). Only the brighter text is row-specific. */
 @media (hover: hover) {
   .connectors-page__row-actions .connectors-page__btn--secondary:hover:not(:disabled) {
-    border-color: var(--app-border-strong);
-    background: var(--app-surface-raised);
     color: var(--app-text);
-  }
-
-  .connectors-page__row-actions .actions-menu__trigger:hover:not(:disabled) {
-    border-color: var(--app-border-strong);
-    background: var(--app-surface-raised);
   }
 }
 

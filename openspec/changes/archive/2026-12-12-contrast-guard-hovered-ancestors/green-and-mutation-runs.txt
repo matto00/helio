@@ -1,0 +1,14 @@
+HEL-2099 tasks 3.1 / 3.2 (command: DATABASE_URL=<lane> npx playwright test e2e/state-surface-contrast-guard-hovered-ancestor.spec.ts --workers=1 --reporter=line)
+
+3.1 GREEN, backdrop read moved inside the state loop (after settleTransitions + readSnapshot, before the pointer reset):
+  1 passed (1.5s)   exit 0
+
+3.2 MUTATION, backdrop read restored before the loop (the pre-change placement; in-loop read replaced by the rest value):
+  Expected: "fail"
+  Received: "pass"
+  > 52 |     expect(hoverOf("fx-wash")[0].verdict).toBe("fail");
+  1 failed   exit 1
+  (both cells were still probed: lines 50-51 passed, so the red is the wash cell's false pass, not a skip)
+
+Mutation reverted; re-run GREEN: 1 passed (1.7s), exit 0.
+Also green: npm run check:state-contrast:selftest (35 passed, 0 failed), npm run check:e2e-types (exit 0), prettier --check and eslint on both touched files (exit 0).

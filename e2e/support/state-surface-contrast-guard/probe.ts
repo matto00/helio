@@ -42,7 +42,6 @@ export async function probeView(
     `[HEL-866 guard] view "${viewName}" (${theme}): ${totalVisible} visible interactive element(s), sampled ${candidates.length}`,
   );
   for (const cand of candidates) {
-    const backdrop = await readBackdrop(cand.locator);
     const base = await readSnapshot(cand.locator);
 
     for (const forced of ["hover", "focus"] as const) {
@@ -89,6 +88,10 @@ export async function probeView(
       // HEL-1288: settled by awaiting the running CSS transitions, not a fixed sleep.
       await settleTransitions(page);
       const state = await readSnapshot(cand.locator);
+      // HEL-2099: the backdrop is read HERE, while the state is still forced, never at rest. The real pointer that hovers
+      // the candidate also hovers every ancestor, so a row whose own `:hover` repaints it changes what the candidate is
+      // seen against; a wash equal to that hovered row surface is invisible, and only this read can measure it.
+      const backdrop = await readBackdrop(cand.locator);
       // Reset WITHOUT Escape: an open overlay (command palette, modal,
       // ActionsMenu) treats Escape as "close me", which would detach every
       // remaining candidate in that view and hang subsequent `.evaluate()`
