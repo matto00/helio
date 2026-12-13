@@ -1,5 +1,0 @@
-- `frontend/src/test/svgInkBox.ts` — test-only exact SVG bbox helper (paths incl. arcs/curves, shapes), ink box, inkBand with eps; fails closed
-- `frontend/src/test/svgInkBox.test.ts` — hand-computed box unit tests incl. packed numbers/flags and fail-closed cases
-- `frontend/src/features/home/ui/IconThumbnail.inkBands.test.tsx` — CI guard re-deriving WIDE_X/Y glyph sets from installed lucide-react, with injectable glyph source and synthetic-icon crossings
-- `frontend/src/features/home/ui/IconThumbnail.tsx` — comment now points to the guard (no behaviour change)
-- `openspec/changes/guard-lucide-glyph-ink-bands/evidence/*.txt` — red run, 1.89.0 measurements, mutation runs
