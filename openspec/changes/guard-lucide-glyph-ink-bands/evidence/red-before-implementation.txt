@@ -1,0 +1,16 @@
+HEL-2098 red run (C12), before any implementation: tests written, frontend/src/test/svgInkBox.ts does not exist yet.
+Command: cd frontend && nice -n 19 npx jest --maxWorkers=3 src/test/svgInkBox.test.ts src/features/home/ui/IconThumbnail.inkBands.test.tsx
+
+FAIL src/test/svgInkBox.test.ts
+  Test suite failed to run
+    src/test/svgInkBox.test.ts:1:80 - error TS2307: Cannot find module './svgInkBox' or its corresponding type declarations.
+
+FAIL src/features/home/ui/IconThumbnail.inkBands.test.tsx
+  Test suite failed to run
+    src/features/home/ui/IconThumbnail.inkBands.test.tsx:4:50 - error TS2307: Cannot find module '../../../test/svgInkBox' or its corresponding type declarations.
+
+Test Suites: 2 failed, 2 total
+Tests:       0 total
+
+Note: the pre-commit hook refused a tests-only commit of this red state (typecheck TS2307 on the missing module), so this
+red run was committed together with the implementation.

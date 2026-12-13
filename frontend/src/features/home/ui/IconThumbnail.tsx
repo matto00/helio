@@ -33,9 +33,9 @@ export const TYPE_ICONS: Record<string, LucideIcon> = {
 /** HEL-2080: glyphs whose ink (stroke included) spans 1..23 of lucide's 24-unit grid on one axis (the rest span 2..22 or less),
  *  so they need a larger block fill on that axis before they are drawn (HomePage.glance.css). Measured from lucide-react
  *  1.86.0 (design.md D5). Sizing metadata only: it never picks which glyph a panel gets. Hard-coded rather than derived
- *  from the icon paths (arcs need real bbox math); `IconThumbnail.test.tsx` makes a glyph added without a decision here
- *  fail, but it cannot see lucide moving a glyph's ink: on a lucide bump re-run the measurement recorded in
- *  openspec/changes/archive/2026-12-11-fit-home-preview-glyphs/evidence/ink-bands-lucide-1.86.0.txt (its method is in that file's header). */
+ *  from the icon paths at runtime; `IconThumbnail.test.tsx` makes a glyph added without a decision here fail, and
+ *  `IconThumbnail.inkBands.test.tsx` (HEL-2098) re-derives both sets from the installed lucide-react on every CI run, so a
+ *  lucide upgrade that moves a glyph's ink across a band fails CI naming the glyph and axis: edit these sets to match. */
 export const WIDE_X_GLYPHS: ReadonlySet<LucideIcon> = new Set([ScrollText, Sparkles]);
 export const WIDE_Y_GLYPHS: ReadonlySet<LucideIcon> = new Set([Sparkles, FileText, ClipboardList]);
 
