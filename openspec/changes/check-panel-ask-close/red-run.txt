@@ -1,0 +1,21 @@
+Mutation: closeAsk = setAsk((prev) => ({ ...prev, open: false, panelId: null }))
+Command: cd frontend && nice -n 19 npx jest --maxWorkers=3 src/features/ask/usePanelAskState.test.tsx
+Exit code: 1
+
+FAIL src/features/ask/usePanelAskState.test.tsx
+  ● usePanelAskState › opens for the requested panel and closes keeping the panel
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "0:false:d1:p1"
+    Received: "0:false:d1:none"
+
+      53 |     expect(screen.getByRole("status").textContent).toBe("0:true:d1:p1");
+      54 |     act(() => screen.getByRole("button", { name: "close" }).click());
+    > 55 |     expect(screen.getByRole("status").textContent).toBe("0:false:d1:p1");
+         |                                                    ^
+      56 |   });
+      57 | });
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total

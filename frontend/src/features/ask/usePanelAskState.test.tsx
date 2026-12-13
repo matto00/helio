@@ -19,14 +19,17 @@ const Consumer = memo(function Consumer() {
 });
 
 function Shell() {
-  const { ask, openPanelAsk } = usePanelAskState();
+  const { ask, openPanelAsk, closeAsk } = usePanelAskState();
   const [unrelated, setUnrelated] = useState(0);
   return (
     <PanelAskProvider openPanelAsk={openPanelAsk}>
       <button type="button" onClick={() => setUnrelated((n) => n + 1)}>
         bump
       </button>
-      <output>{`${unrelated}:${ask.open}:${ask.panelId ?? "none"}`}</output>
+      <button type="button" onClick={closeAsk}>
+        close
+      </button>
+      <output>{`${unrelated}:${ask.open}:${ask.dashboardId ?? "none"}:${ask.panelId ?? "none"}`}</output>
       <Consumer />
     </PanelAskProvider>
   );
@@ -40,13 +43,15 @@ describe("usePanelAskState", () => {
     const before = consumerRenders.mock.calls.length;
     act(() => screen.getByRole("button", { name: "bump" }).click());
     act(() => screen.getByRole("button", { name: "bump" }).click());
-    expect(screen.getByRole("status").textContent).toBe("2:false:none");
+    expect(screen.getByRole("status").textContent).toBe("2:false:none:none");
     expect(consumerRenders.mock.calls.length).toBe(before);
   });
 
   it("opens for the requested panel and closes keeping the panel", () => {
     render(<Shell />);
     act(() => screen.getByRole("button", { name: "open" }).click());
-    expect(screen.getByRole("status").textContent).toBe("0:true:p1");
+    expect(screen.getByRole("status").textContent).toBe("0:true:d1:p1");
+    act(() => screen.getByRole("button", { name: "close" }).click());
+    expect(screen.getByRole("status").textContent).toBe("0:false:d1:p1");
   });
 });

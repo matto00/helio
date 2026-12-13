@@ -1,0 +1,2 @@
+- `frontend/src/features/ask/usePanelAskState.test.tsx` — add close button and dashboardId to Shell output; assert close keeps panelId/dashboardId
+- `openspec/changes/check-panel-ask-close/red-run.txt` — red evidence from the closeAsk-clears-panelId mutation
