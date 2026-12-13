@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
-import { registerAndLogin } from "./support/auth";
+import { currentUserId, registerAndLogin } from "./support/auth";
 import { psql } from "./support/db.cjs";
 
 // HEL-1907: the source detail panel's "Edit settings" reaches the REAL backend and changes exactly the touched keys of the stored
@@ -45,12 +45,13 @@ async function createSource(request: APIRequestContext, connectorId: string): Pr
   return ((await res.json()) as { source: { id: string } }).source.id;
 }
 
-function storedConfig(id: string): Record<string, unknown> {
+/** `userId` is the backend-registered user (`currentUserId`), the anchor db.cjs checks against the connected database. */
+function storedConfig(id: string, userId: string): Record<string, unknown> {
   expect(id).toMatch(/^[0-9a-f-]{36}$/);
-  const lines = psql(
-    `SELECT config::text FROM data_sources WHERE id = '${id}'`,
-    "hel1907 stored row",
-  );
+  const lines = psql(`SELECT config::text FROM data_sources WHERE id = '${id}'`, {
+    label: "hel1907 stored row",
+    anchorUserId: userId,
+  });
   expect(lines).toHaveLength(1);
   return JSON.parse(lines[0]) as Record<string, unknown>;
 }
@@ -61,6 +62,7 @@ test.describe("HEL-1907 edit source settings, live", () => {
     request,
   }) => {
     await registerAndLogin(page, request, { ...AUTH, label: "edit" });
+    const userId = await currentUserId(request);
     const connectorId = await createConnector(request, `hel1907-conn-${Date.now()}`);
     const sourceId = await createSource(request, connectorId);
     try {
@@ -87,7 +89,7 @@ test.describe("HEL-1907 edit source settings, live", () => {
       await page.getByRole("button", { name: "Save settings" }).click();
       expect((await tuning).postDataJSON() as unknown).toStrictEqual({ config: { rowCap: 3000 } });
       await expect(page.getByRole("region", { name: "Edit settings" })).toBeHidden();
-      expect(storedConfig(sourceId)).toMatchObject({
+      expect(storedConfig(sourceId, userId)).toMatchObject({
         endpoint: "/v1/items",
         headers: { "X-Team": "growth" },
         pagination: { style: "link" },
@@ -108,7 +110,7 @@ test.describe("HEL-1907 edit source settings, live", () => {
         config: { endpoint: "/v2/items" },
       });
       await expect(page.getByText(/Saved, but the source could not be read/)).toBeVisible();
-      expect(storedConfig(sourceId)).toMatchObject({
+      expect(storedConfig(sourceId, userId)).toMatchObject({
         endpoint: "/v2/items",
         headers: { "X-Team": "growth" },
         pagination: { style: "link" },
@@ -121,7 +123,7 @@ test.describe("HEL-1907 edit source settings, live", () => {
       await page.getByRole("textbox", { name: "Row cap" }).fill("");
       await page.getByRole("button", { name: "Save settings" }).click();
       await expect(page.getByRole("region", { name: "Edit settings" })).toBeHidden();
-      expect(storedConfig(sourceId)).not.toHaveProperty("rowCap");
+      expect(storedConfig(sourceId, userId)).not.toHaveProperty("rowCap");
     } finally {
       await request.delete(`/api/data-sources/${sourceId}`, { headers: { [CSRF_HEADER]: "1" } });
       await request.delete(`/api/connectors/${connectorId}`, { headers: { [CSRF_HEADER]: "1" } });

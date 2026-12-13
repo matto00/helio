@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Rebuilds the landing page's example dashboards in a throwaway local account and captures them. See README.md.
+//   DATABASE_URL=<the backend's URL> DB_USER=<user, when the URL has none> \
 //   HELIO_API_BASE_URL=http://localhost:8080 HELIO_BASE_URL=http://localhost:5173 node scripts/landing-captures/run.mjs
+// DATABASE_URL (and DB_USER / DB_PASSWORD when the URL carries no credentials) must be exported: the throwaway-user cleanup
+// reads the database from the environment only, never backend/.env (e2e/support/db.cjs).
 import { randomBytes } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";

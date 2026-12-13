@@ -29,7 +29,7 @@ SET LOCAL app.current_user_id = '${userId}';
 INSERT INTO pipeline_runs (id, pipeline_id, status, started_at, completed_at, row_count, error_log, trigger_source)
 VALUES ${values.join(",\n")} RETURNING id;
 COMMIT;`,
-    "homeSeed",
+    { label: "homeSeed", anchorUserId: userId },
   ).filter((line) => ids.includes(line));
   if (out.length !== runs.length) {
     throw new Error(`homeSeed: expected ${runs.length} run(s) written, got ${out.length}`);

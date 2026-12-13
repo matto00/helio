@@ -25,13 +25,15 @@ function lstatOrNull(path) {
 }
 
 /** Deletes `records`' users, then their conversation folders. Returns `{removed, failed, total}`. Every
- *  dependency is injectable (the selftest passes fakes); the defaults are the real psql, `backend/.env`, process
- *  env, fs. A psql failure throws before any folder work (the delete did not commit). Once psql returns, nothing
+ *  dependency is injectable (the selftest passes fakes); the defaults are the real psql (connection from the process
+ *  env only), the uploads keys of `backend/.env`, process env, fs. A psql failure throws before any folder work
+ *  (the delete did not commit). Once psql returns, nothing
  *  escapes: a root-resolution failure counts every folder as failed, and each folder is attempted and caught
  *  individually, so the caller can still clear its registry. */
 function deleteUsersAndFolders(records, deps = {}) {
   const db = deps.psql ? null : require("./db.cjs");
-  const psql = deps.psql ?? ((sql, label) => db.psql(sql, label));
+  // Not test-scoped: buildUserDeleteSql's own exact-id-and-email all-or-nothing check is what refuses a foreign database.
+  const psql = deps.psql ?? ((sql, label) => db.psql(sql, { label, unanchored: "run-teardown" }));
   const sql = buildUserDeleteSql(records);
   const label = deps.label ?? "userCleanup";
   psql(sql, label);
@@ -42,7 +44,7 @@ function deleteUsersAndFolders(records, deps = {}) {
   let removed = 0;
   let failed = 0;
   try {
-    const dotEnv = deps.dotEnv ?? (db ?? require("./db.cjs")).readBackendEnv();
+    const dotEnv = deps.dotEnv ?? (db ?? require("./db.cjs")).readUploadsEnv();
     const root = resolveUploadsRoot(
       deps.processEnv ?? process.env,
       dotEnv,

@@ -110,7 +110,13 @@ function databaseQuery(url) {
   return async (ids) => {
     const sql = `SELECT id::text FROM users WHERE id = ANY('{${ids.join(",")}}'::uuid[]);`;
     try {
-      return new Set(psql(sql, "prune", { url: bare, env, secrets }));
+      return new Set(
+        psql(sql, {
+          label: "prune",
+          connection: { url: bare, env, secrets },
+          unanchored: "prune-script",
+        }),
+      );
     } catch (e) {
       throw new Error(scrubSecrets(e?.message ?? "query failed", secrets));
     }

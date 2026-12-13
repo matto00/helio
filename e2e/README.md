@@ -187,11 +187,44 @@ measured population). `focus-presence-guard` runs: register -> cookie -> `/` -> 
 `goto("/dashboards")` -> theme `evaluate` -> `goto(route)`. `state-surface-contrast-guard` seeds before its first `goto` and
 sets the theme with `addInitScript` (there is no live app page to `evaluate` on).
 
+## How the e2e helpers pick their database (HEL-2049)
+
+Every e2e helper that talks to the database (`support/db.cjs`: the seeds `homeSeed.ts`, `historySeed.ts`,
+`insightSeed.ts`, the specs that call `psql` directly, the run teardown) takes its connection from the
+**Playwright process environment only**:
+
+- the URL is `E2E_DATABASE_URL` when set, otherwise `DATABASE_URL` (a `jdbc:` prefix is stripped), and the credentials
+  are `DB_USER` / `DB_PASSWORD`. Export the **same** values the backend under test was started with (CI sets
+  `DATABASE_URL` and `DB_USER` at job level, so the backend and Playwright already agree). `E2E_DATABASE_URL` is an
+  optional explicit override for the helpers alone.
+- **No database value is read from `backend/.env`.** That file names the shared dev database, so a fallback silently
+  seeds a database the backend under test does not use (HEL-2030). With no URL set every helper call throws, before
+  `psql` is spawned, naming the variables to export. Only the uploads root (`HELIO_UPLOADS_ROOT`/`HELIO_UPLOADS_DIR`)
+  is still read from that file, for the teardown's conversation-folder removal.
+- **Every test-scoped call is anchored to a user the backend registered.** The call passes that user's id
+  (`currentUserId(request)` or the register response, never a lookup on the helper's own connection), and `psql`
+  checks in the same session, before the caller's SQL, that this user exists in the connected database; otherwise it
+  throws a fixed message and the SQL never runs. That catches a URL that is set but names another database. A call
+  that is not test-scoped (the run teardown, the prune script, the selftests) declares `unanchored: "<reason>"`; the
+  teardown's own exact-id-and-email check already refuses a foreign database.
+- A refusal never contains the URL, user, password or host.
+
+For a lane whose servers run on a private database, export the lane's values for every Playwright run, for the
+cleanup, and for hook-run tests that touch the database:
+
+```bash
+export DATABASE_URL=jdbc:postgresql://localhost:5432/<lane database> DB_USER=$USER
+```
+
+`npm run check:e2e-db-guard:selftest` proves the refusals (database-backed cases run only with `DATABASE_URL` exported).
+`e2e/support/dbGuardProbe.mjs <db.cjs path> <old|new> <backend db name> <other db name>` is the live red/green probe: with a backend on one database and a
+second database present, it shows an unset URL and a foreign URL refusing and a matching URL writing.
+
 ## Throwaway-user cleanup (HEL-1301)
 
 Every e2e run deletes the users it registered, by exact recorded id. There is no product-side
 delete route for this: it is a test-harness database path only (`psql`, connection resolved from the
-environment or `backend/.env` exactly like `support/historySeed.ts`; nothing about it is ever printed).
+environment exactly like `support/historySeed.ts`, see the section above; nothing about it is ever printed).
 
 - `playwright.config.ts` wires a `globalSetup` that creates a fresh gitignored registry directory
   `.e2e-user-registry/<runId>/` and exports its path in `E2E_USER_REGISTRY_DIR`, and a `globalTeardown`

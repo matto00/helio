@@ -11,8 +11,9 @@ import { psql as runPsql } from "./db.cjs";
 const SAFE_ID = /^[A-Za-z0-9_-]+$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function psql(sql: string): string[] {
-  return runPsql(sql, "historySeed");
+/** `anchorUserId` is the backend-registered user the call acts for (db.cjs refuses a database that lacks them). */
+function psql(sql: string, anchorUserId: string): string[] {
+  return runPsql(sql, { label: "historySeed", anchorUserId });
 }
 
 /** Shifts `captured_at` of every history row of `outputId` back by `interval` (e.g.
@@ -34,6 +35,7 @@ SET LOCAL app.current_user_id = '${userId}';
 UPDATE output_snapshot_history SET captured_at = captured_at - interval '${interval}'
   WHERE output_id = '${outputId}' RETURNING id;
 COMMIT;`,
+    userId,
   ).filter((l) => UUID.test(l));
   if (ids.length !== expectedRows) {
     throw new Error(
@@ -51,6 +53,7 @@ export function historyRowCount(outputId: string, userId: string): number {
 SET LOCAL app.current_user_id = '${userId}';
 SELECT count(*) FROM output_snapshot_history WHERE output_id = '${outputId}';
 COMMIT;`,
+    userId,
   );
   return Number(lines[lines.length - 1]);
 }
@@ -65,6 +68,7 @@ export function setUserTierForTest(userId: string, tier: "beta" | "owner"): stri
   if (tier !== "beta" && tier !== "owner") throw new Error("historySeed: refusing an unknown tier");
   const ids = psql(
     `UPDATE users SET tier = '${tier}' WHERE id = '${userId}' AND email <> 'matt@helio.dev' RETURNING id;`,
+    userId,
   ).filter((l) => UUID.test(l));
   if (ids.length !== 1 || ids[0].toLowerCase() !== userId.toLowerCase()) {
     throw new Error(

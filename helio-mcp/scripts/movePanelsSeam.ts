@@ -1,7 +1,12 @@
 /**
  * HEL-1768 live seam check: `move_panels` and sized `create_content_panel` against a REAL backend.
  *
+ *   DATABASE_URL=<the backend's URL> DB_USER=<user, when the URL has none> \
  *   BASE_URL=http://localhost:<port> npx tsx scripts/movePanelsSeam.ts
+ *
+ * DATABASE_URL (and DB_USER / DB_PASSWORD when the URL carries no credentials) must be the values the backend under test
+ * was started with: the cleanup reads the database from the environment only (e2e/support/db.cjs), and refuses to run
+ * when the registered user is not in that database.
  *
  * Deterministic race: a fetch wrapper performs a COMPETING layout write (through a second HelioApi)
  * just before forwarding move_panels' first PATCH, so that PATCH is a real 409 from the backend.
@@ -26,7 +31,10 @@ const { deleteUsersAndFolders } = require("../../e2e/support/userCleanupRun.cjs"
   ) => { removed: number; failed: number; total: number };
 };
 const { psql } = require("../../e2e/support/db.cjs") as {
-  psql: (sql: string, label?: string) => string[];
+  psql: (
+    sql: string,
+    options: { label: string; anchorUserId?: string; unanchored?: string },
+  ) => string[];
 };
 
 const baseUrl = process.env.BASE_URL ?? "";
@@ -48,8 +56,14 @@ async function main(): Promise<void> {
   const pat = await mintBootstrapPat(baseUrl, reg.cookie, "hel1768");
   const record = { id: reg.userId, email };
   console.log(`user ${record.id} ${record.email} (throwaway)`);
+  let proven = false;
 
   try {
+    // Proves, while the user exists, that the helper's connection is the backend's database (the id comes from the
+    // backend's register response); the post-delete count below runs on that already-proven connection. A refusal
+    // stays loud (it propagates to main's catch, exit 2).
+    psql("SELECT 1;", { label: "seam connection proof", anchorUserId: record.id });
+    proven = true;
     const config = { baseUrl, pat: pat.token } as HelioConfig;
     const rival = new HelioApi(new HelioHttpClient(config));
     const patches: { n: number; body: Json }[] = [];
@@ -211,10 +225,19 @@ async function main(): Promise<void> {
 
     await Promise.all([client.close(), server.close()]);
   } finally {
-    const folders = deleteUsersAndFolders([record], { label: "seam userCleanup" });
-    check("conversation folders removed with no failure", folders.failed === 0, folders);
-    const left = psql(`SELECT count(*) FROM users WHERE id = '${record.id}';`, "seam verify");
-    check("throwaway user deleted by exact (id, email)", left[0] === "0", left);
+    if (!proven) {
+      // The helpers are not connected to the backend's database, so a delete here could not reach the user; name it
+      // so it can be removed by exact (id, email) with the right connection.
+      console.error(`throwaway user left in the backend's database: ${record.id} ${record.email}`);
+    } else {
+      const folders = deleteUsersAndFolders([record], { label: "seam userCleanup" });
+      check("conversation folders removed with no failure", folders.failed === 0, folders);
+      const left = psql(`SELECT count(*) FROM users WHERE id = '${record.id}';`, {
+        label: "seam verify",
+        unanchored: "post-delete-verify",
+      });
+      check("throwaway user deleted by exact (id, email)", left[0] === "0", left);
+    }
   }
   console.log(failures === 0 ? "RESULT: GREEN" : `RESULT: RED (${failures} failed)`);
   process.exit(failures === 0 ? 0 : 1);

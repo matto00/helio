@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
-import { registerAndLogin } from "./support/auth";
+import { currentUserId, registerAndLogin } from "./support/auth";
 import { psql } from "./support/db.cjs";
 
 // HEL-1899 D5: the add-source REST form's paging reaches the REAL backend and is stored exactly as
@@ -75,12 +75,13 @@ async function addSource(
   return { inferBody, createBody, id };
 }
 
-function storedConfig(id: string): Record<string, unknown> {
+/** `userId` is the backend-registered user (`currentUserId`), the anchor db.cjs checks against the connected database. */
+function storedConfig(id: string, userId: string): Record<string, unknown> {
   expect(id).toMatch(/^[0-9a-f-]{36}$/);
-  const lines = psql(
-    `SELECT config::text FROM data_sources WHERE id = '${id}'`,
-    "hel1899 stored row",
-  );
+  const lines = psql(`SELECT config::text FROM data_sources WHERE id = '${id}'`, {
+    label: "hel1899 stored row",
+    anchorUserId: userId,
+  });
   expect(lines).toHaveLength(1);
   return JSON.parse(lines[0]) as Record<string, unknown>;
 }
@@ -91,6 +92,7 @@ test.describe("HEL-1899 REST form pagination, live", () => {
     request,
   }) => {
     await registerAndLogin(page, request, { ...AUTH, label: "paging" });
+    const userId = await currentUserId(request);
     const connectorName = `hel1899-conn-${Date.now()}`;
     const connectorId = await createConnector(request, connectorName);
     const sourceIds: string[] = [];
@@ -104,7 +106,7 @@ test.describe("HEL-1899 REST form pagination, live", () => {
       const expected = { style: "cursor", cursorPath: "meta.next", cursorParam: "after" };
       expect(paged.inferBody.pagination).toStrictEqual(expected);
       expect(paged.createBody.config.pagination).toStrictEqual(expected);
-      expect(storedConfig(paged.id).pagination).toStrictEqual(expected);
+      expect(storedConfig(paged.id, userId).pagination).toStrictEqual(expected);
 
       const unpaged = await addSource(page, connectorName, "hel1899 unpaged", async (p) => {
         await chooseStyle(p, "Offset and limit");
@@ -114,7 +116,7 @@ test.describe("HEL-1899 REST form pagination, live", () => {
       sourceIds.push(unpaged.id);
       expect(unpaged.inferBody).not.toHaveProperty("pagination");
       expect(unpaged.createBody.config).not.toHaveProperty("pagination");
-      expect(storedConfig(unpaged.id)).not.toHaveProperty("pagination");
+      expect(storedConfig(unpaged.id, userId)).not.toHaveProperty("pagination");
     } finally {
       for (const id of sourceIds) {
         await request.delete(`/api/data-sources/${id}`, { headers: { [CSRF_HEADER]: "1" } });

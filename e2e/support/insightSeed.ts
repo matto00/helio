@@ -86,7 +86,7 @@ VALUES
    ${createdAt === undefined ? "now()" : `'${createdAt}'::timestamptz`})
 RETURNING id;
 COMMIT;`,
-    "insightSeed",
+    { label: "insightSeed", anchorUserId: userId },
   ).filter((l) => UUID.test(l));
   if (lines.length !== 1) {
     throw new Error(`insightSeed: expected exactly one inserted row, got ${lines.length}`);
