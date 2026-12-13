@@ -197,7 +197,7 @@ test.describe("HEL-1574 shell rail and context list", () => {
     await page.getByRole("button", { name: "HEL-1574 Markets actions" }).click();
     await page.getByRole("menuitem", { name: "Move to…" }).click();
     await page
-      .getByRole("group", { name: "Move to" })
+      .getByRole("group", { name: "Move HEL-1574 Markets to folder" })
       .getByRole("button", { name: "Daily" })
       .click();
     const folder = page.getByRole("region", { name: "Folder Daily" });

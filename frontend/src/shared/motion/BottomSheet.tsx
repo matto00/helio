@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MutableRefObject,
+  type ReactNode,
+} from "react";
 
 import { Modal, type ModalSize } from "../ui/Modal";
 import { useMotion } from "../../theme/ThemeProvider";
@@ -21,6 +28,12 @@ export interface BottomSheetProps {
   className?: string;
   /** The dialog width above 768px (the `Modal` sizes); at or below it the sheet is always full width. Defaults to `"full"`. */
   size?: ModalSize;
+  /** Content-height sheet (HEL-2097): at or below 768px the sheet is as tall as its content (still capped by the full
+   *  sheet's `max-height`) instead of full height. For a short list such as the Move to picker. Default off. */
+  fit?: boolean;
+  /** A handle to the sheet's own close request (HEL-2097): after mount `current` runs the same path as the close button
+   *  (veto first, then the animated exit, then `onClosed`), so content can close the sheet with its exit animation. */
+  closeRef?: MutableRefObject<(() => void) | null>;
   children: ReactNode;
 }
 
@@ -38,6 +51,8 @@ export function BottomSheet({
   headerActions,
   className,
   size = "full",
+  fit = false,
+  closeRef,
   children,
 }: BottomSheetProps) {
   const [sheet, setSheet] = useState<HTMLDialogElement | null>(null);
@@ -90,13 +105,23 @@ export function BottomSheet({
 
   useSheetSwipe({ sheet, onDismiss: requestClose });
 
+  useEffect(() => {
+    if (!closeRef) return undefined;
+    closeRef.current = () => void requestClose();
+    return () => {
+      closeRef.current = null;
+    };
+  }, [closeRef, requestClose]);
+
   return (
     <Modal
       open={open}
       title={title}
       ariaLabel={ariaLabel}
       size={size}
-      className={["bottom-sheet", className].filter(Boolean).join(" ")}
+      className={["bottom-sheet", fit ? "bottom-sheet--fit" : null, className]
+        .filter(Boolean)
+        .join(" ")}
       headerActions={headerActions}
       onClose={() => void requestClose()}
     >

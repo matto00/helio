@@ -141,3 +141,61 @@ for (const theme of THEMES) {
     });
   }
 }
+
+// HEL-2097 owner item 3: every spec above seeds folders, so none noticed a folder-only rule leaking to a table with no
+// folders (CI's `hel1605-row-delete-confirm` "375px: I14": the sources phone rule widened every sources table to 840 px).
+// For a user with NO folders each table keeps its base geometry at 375 and 390 px: the table's width relative to its
+// scroll wrapper's visible width. The numbers are the base geometry of this branch before any HEL-2097 change.
+/** The table's offsetWidth with no folders, as a function of its scroll wrapper's clientWidth: the sources table fits
+ *  its wrapper (a folder-only 840 px rule must not reach it); pipelines and connectors keep their own base min-widths
+ *  (measured on this branch's HEAD before any HEL-2097 change: 700 and 880 px at both widths). */
+const BASE_TABLE_WIDTH: Record<string, (wrapper: number) => number> = {
+  sources: (wrapper) => wrapper,
+  pipelines: () => 700,
+  connectors: () => 880,
+};
+
+for (const width of [375, 390] as const) {
+  test.describe(`overview tables with no folders at ${width} px`, () => {
+    test.use({ viewport: { width, height: 900 } });
+
+    test("each table keeps its base geometry", async ({ page, request }) => {
+      await registerAndLogin(page, request, { ...AUTH, label: `nofolder-${width}`, isolate: true });
+      const api = page.request;
+      const source = await seedSource(api, "Orders source");
+      await seedPipeline(api, "Revenue pipeline", source);
+      await post(api, "/api/connectors", {
+        name: "Stripe conn",
+        kind: "rest_api",
+        baseUrl: "https://stripe.invalid",
+        credential: "",
+        config: { authType: "none" },
+      });
+      for (const path of ["sources", "pipelines", "connectors"] as const) {
+        await page.goto(`/${path}`);
+        await expect(page.locator("main table").first()).toBeVisible();
+        const g = await page
+          .locator("main table")
+          .first()
+          .evaluate((table) => {
+            let node: HTMLElement | null = table.parentElement;
+            while (node && getComputedStyle(node).overflowX !== "auto") node = node.parentElement;
+            if (!node) throw new Error("no overflow-x: auto ancestor");
+            const t = table as HTMLElement;
+            return {
+              table: t.offsetWidth,
+              wrapper: node.clientWidth,
+              rows: t.querySelectorAll("tbody tr").length,
+            };
+          });
+        console.log(
+          `M|nofolder|${width}|${path}|table=${g.table} wrapper=${g.wrapper} rows=${g.rows}`,
+        );
+        expect(g.rows, `${path} rows`).toBeGreaterThan(0);
+        expect(g.table, `${path} table width relative to its scroller`).toBe(
+          BASE_TABLE_WIDTH[path](g.wrapper),
+        );
+      }
+    });
+  });
+}

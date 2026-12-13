@@ -71,15 +71,13 @@ describe("FolderedTableBodies.css pinning (HEL-2078)", () => {
     expect(sources).toMatch(/--folder-pin-extra-pad-bottom:\s*var\(--density-row-pad-y\)\s*;/);
   });
 
-  it("lifts the pinned table picker's options and Cancel to a 44 x 44 box under the shared touch gate, and nowhere else", () => {
+  it("meets the touch floor of the pinned table picker under the shared touch gate (HEL-2097: an expander, see FolderedTablePicker.css.test.ts)", () => {
     expect(css).toMatch(/@media\s*\(max-width:\s*768px\),\s*\(pointer:\s*coarse\)\s*\{/);
     const gate = css.slice(css.indexOf("@media (max-width: 768px), (pointer: coarse)"));
-    expect(gate).toContain(".folder-table__pin .dashboard-list__move .dashboard-list__move-option");
-    expect(gate).toContain(
-      ".folder-table__pin .dashboard-list__move .dashboard-list__delete-cancel-btn",
-    );
-    expect(gate).toMatch(/min-width:\s*44px\s*;/);
-    expect(gate).toMatch(/min-height:\s*44px\s*;/);
+    expect(gate).toContain(".dashboard-list__move-option");
+    expect(gate).toContain(".dashboard-list__delete-cancel-btn");
+    expect(gate).toMatch(/(^|[\s;{])width:\s*44px\s*;/);
+    expect(gate).toMatch(/(^|[\s;{])height:\s*44px\s*;/);
   });
 
   it("does not reach the side-list or dashboards-list pickers (HEL-2097)", () => {

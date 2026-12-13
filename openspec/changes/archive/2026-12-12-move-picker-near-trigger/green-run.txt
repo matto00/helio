@@ -1,0 +1,38 @@
+HEL-2097 green run and mutations (lane DB helio_hel2097, dev 7529 / backend 10436), after the implementation.
+
+Green
+  e2e hel2097-move-picker-sheet (14), hel2097-move-picker-hit-areas (3), hel2097-move-picker-desktop (6): all pass
+  e2e hel2078-* (move-picker-pinned, desktop-unchanged, folder-header-pinned, phone-sheet-folders, overview-widths,
+      deeplink-pipelines-list), hel2079-* (tables, lists), hel1605-row-delete-confirm, hel2035-* (2 files),
+      hel1574-shell-rail-rail-and-list (folder tests): all pass
+  jest: npm test exit 0 after updating DashboardList.folders.test.tsx to the item-naming group name
+  lint, format:check, typecheck, frontend build: exit 0
+
+Mutations (each applied, run, reverted; git diff confirms no mutation left in the tree)
+  M1 sheet first-option focus in a layout effect (C15 proof, e2e red-then-green):
+      FAIL sheet spec "connectors: the picker is a sheet..." and "connectors: every close path..." at
+      `toBeFocused` on the "Raw" option ("Received: inactive"); green with the passive effect.
+  M2 act directly from `onClosed` with a rAF `focusOpenerOrRoot` (instead of the effect keyed on the closed state):
+      FAIL "connectors: every close path returns focus to the opener, motion full": "escape: focus on the opener"
+      (focus lands on body); the same test under Off is green (the exit is synchronous there).
+  M3 expander `content: none`: FAIL hit-areas x3 "Raw vertical hit extent" (y = 25, the painted height).
+  M4 group gap `var(--space-5) 0` (no column gap): FAIL "Q1 horizontal hit extent" (x = 37; x = 44 with the 12 px gap).
+  M5 `:not(.move-picker__group--sheet)` removed from the `::after` selectors: FAIL sheet spec "Raw ::after"
+      (computed content `""` inside the sheet).
+  D7 `.source-list-table--foldered` -> `.source-list-table` in the 640 px rule: FAIL no-folder check, sources table 840
+      vs wrapper 327 / 342. `min-width: 840px` on `.pipeline-list-table`: FAIL (expected 700, got 840).
+      `min-width: 960px` on the connectors table: FAIL (expected 880, got 960).
+  Final-gate round 1 (hover-capable 390 px, `e2e/hel2097-move-picker-sheet-states.spec.ts`, guard threshold 1.1):
+      RED (before the CSS): light "Finance" option hover rgb(255,255,255) on the sheet rgb(253,252,250) = 1.025
+      (dark 1.133 already fine); Cancel hover fill ratio 1.000 in both themes (hover masked, bg transparent,
+      border and text identical to rest).
+      GREEN: option hover light 1.150 (--app-surface-soft), dark 1.133 (--app-surface-strong); Cancel hover fill
+      1.150 / 1.133 with border rgba(...,0.2)/(...,0.18) (--app-border-strong) and full text. Cancel at rest: opacity 1,
+      full option text colour, weight 500, a gap above it; the disabled "Unfiled" stays opacity 0.5. The at-rest
+      distinction assertions were not individually red-proven (the test stopped at the first red hover assertion).
+      Re-run green: hel2097-* (4 files), hel2078-move-picker-pinned, state-surface-contrast-guard-* (6 files).
+  D6 (deep-link count): the count is 1 at HEAD, so there was no defect to fix. Mutation (cycle 2): `getPipelines` in
+      `pipelineService.ts` issued a second identical GET /api/pipelines. FAIL at 390 px ("the pipelines sheet lists
+      owned and shared pipelines after a cold deep link") and at 1280 px ("the side list lists..."):
+      `expect(listRequests).toHaveLength(1)` Expected length 1, Received length 2 (both URLs
+      /api/pipelines?include=shared). Reverted; `git diff` of the service is empty.

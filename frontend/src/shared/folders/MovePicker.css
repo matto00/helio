@@ -1,0 +1,83 @@
+/* HEL-2097: the Move to picker as a phone bottom sheet (`BottomSheet` with `fit`, DESIGN.md section 10). The sheet is
+   rendered in place, so the dialog inherits its surroundings' text styles (a table cell's font size, `white-space`,
+   alignment); it sets its own. Options and Cancel are full-width rows that grow the box to 44px (DESIGN.md section 3,
+   "picker rows"), never an `::after` expander: the compact-control touch rules of the in-place picker are written
+   `:not(.move-picker__group--sheet)` and so never reach this group. Tokens only. */
+@media (max-width: 768px) {
+  .move-picker-sheet {
+    color: var(--app-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    text-align: left;
+    white-space: normal;
+  }
+
+  .move-picker-sheet .ui-modal__title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .move-picker-sheet .move-picker__group--sheet {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding: 0;
+  }
+
+  .move-picker-sheet .move-picker__group--sheet .dashboard-list__move-option,
+  .move-picker-sheet .move-picker__group--sheet .dashboard-list__delete-cancel-btn {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--app-border-subtle);
+    border-radius: var(--app-radius-sm);
+    background: transparent;
+    color: var(--app-text);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
+    line-height: 1.3;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Cancel is a live control, not a destination: full text and a gap above it set it apart from the list, so it never
+     reads as the dimmed (disabled) current location. */
+  .move-picker-sheet .move-picker__group--sheet .dashboard-list__delete-cancel-btn {
+    margin-top: var(--space-3);
+    color: var(--app-text);
+    font-weight: var(--weight-medium);
+  }
+
+  /* States on the sheet's `--app-surface` backdrop use the DESIGN.md section 3 rung for it: `--app-surface-soft` in
+     light, `--app-surface-strong` in dark (the base `--app-surface-strong` hover is 1.03:1 on it in light). Cancel takes
+     the section 5 Secondary hover (strong border, the same fill, full text), which the sheet's own rule above would
+     otherwise mask. Behind `(hover: hover)` like every feature hover (HEL-1735). */
+  @media (hover: hover) {
+    .move-picker-sheet .move-picker__group--sheet .dashboard-list__move-option:hover:not(:disabled),
+    .move-picker-sheet .move-picker__group--sheet .dashboard-list__delete-cancel-btn:hover {
+      background: var(--app-surface-soft);
+    }
+
+    :root[data-theme="dark"]
+      .move-picker-sheet
+      .move-picker__group--sheet
+      .dashboard-list__move-option:hover:not(:disabled),
+    :root[data-theme="dark"]
+      .move-picker-sheet
+      .move-picker__group--sheet
+      .dashboard-list__delete-cancel-btn:hover {
+      background: var(--app-surface-strong);
+    }
+
+    .move-picker-sheet .move-picker__group--sheet .dashboard-list__delete-cancel-btn:hover {
+      border-color: var(--app-border-strong);
+    }
+  }
+}

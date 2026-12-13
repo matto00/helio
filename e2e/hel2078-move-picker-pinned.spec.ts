@@ -10,7 +10,10 @@ import { file, post, saved, seedFolder, seedPipeline, seedSource } from "./suppo
 // the visible width. The picker's row is now pinned to the scroller's visible width like the folder header, and its
 // options and Cancel meet the 44 px touch floor under a coarse pointer. At 1280 px with a fine pointer the sources picker
 // renders exactly as before: its inset inside its row equals the density token, in Comfortable and Compact.
-// Measurements are logged as `M|...`.
+// HEL-2097: at 390 px the picker is now a bottom sheet (its group sits inside the dialog, so the "scroller" the helper
+// finds below is the dialog's own, the full viewport). The checks here still hold (in view, 44 px full-width rows,
+// filing works); the sheet's own assertions live in hel2097-move-picker-sheet.spec.ts, and the 1280 px half below is
+// unchanged. Measurements are logged as `M|...`.
 // Headroom over Playwright's 30 s default: each test seeds, opens the picker and files an item on a slow CI runner.
 test.describe.configure({ mode: "parallel", timeout: 60_000 });
 

@@ -34,16 +34,46 @@
     var(--folder-pin-extra-pad-bottom, var(--space-2));
 }
 
-/* HEL-2078: the pinned table picker meets the DESIGN.md section 3 touch floor under a coarse pointer or the phone
-   shell: each option and Cancel is a 44 x 44 painted box (a short name such as "Q1" clears it too). Painted boxes, not an
-   `::after` expander, because a wrapping row of chips would need the expander tiling gap; the folder-confirm buttons in
-   `DashboardList.folders.css` set the same precedent. Scoped to the table picker: the side-list and dashboards-list
-   pickers are not touched (HEL-2097). */
+/* HEL-2097: in the phone sheet the picker is not this in-place chip row (`MovePicker.css`), and the sheet is in the top
+   layer, so the extra row that held the chips has nothing to pad. */
+.folder-table__pin--extra:has(> .move-picker-sheet) {
+  padding: 0;
+}
+
+/* The pinned table picker's compact options and Cancel meet the DESIGN.md section 3 touch floor under a coarse pointer
+   by a centred 44 x 44 `::after` hit expander (HEL-2097; HEL-2078 first painted 44 x 44 boxes). A short name such as
+   "Q1" is narrower than 44px, so the expander is a square, not a strip. The expander extends (44 - size) / 2 per side,
+   so the group's gaps are raised to the tiling point of each axis, or adjacent hit regions overlap (DESIGN.md
+   "Expander tiling"; `e2e/hel2097-move-picker-hit-areas.spec.ts` bisects the real extent on both axes). The phone sheet
+   group is excluded by `:not(.move-picker__group--sheet)`: it is full-width 44px rows. Scoped to the table picker: the
+   side-list and dashboards-list pickers are not touched. The touch gate, not a width gate: see `shared/ui/tapTarget.css`. */
 @media (max-width: 768px), (pointer: coarse) {
-  .folder-table__pin .dashboard-list__move .dashboard-list__move-option,
-  .folder-table__pin .dashboard-list__move .dashboard-list__delete-cancel-btn {
-    min-width: 44px;
-    min-height: 44px;
+  .folder-table__pin .dashboard-list__move:not(.move-picker__group--sheet) {
+    gap: var(--space-5) var(--space-3);
+  }
+
+  .folder-table__pin
+    .dashboard-list__move:not(.move-picker__group--sheet)
+    .dashboard-list__move-option,
+  .folder-table__pin
+    .dashboard-list__move:not(.move-picker__group--sheet)
+    .dashboard-list__delete-cancel-btn {
+    position: relative;
+  }
+
+  .folder-table__pin
+    .dashboard-list__move:not(.move-picker__group--sheet)
+    .dashboard-list__move-option::after,
+  .folder-table__pin
+    .dashboard-list__move:not(.move-picker__group--sheet)
+    .dashboard-list__delete-cancel-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
   }
 }
 

@@ -1449,12 +1449,21 @@ non-React code); `useReducedMotion()` is `useMotion() === "off"`.
   item), `snap` (a placement with no transition: the first, and the first after
   hidden) or `ready`. Consumers: `AppRail` (the active wash is the indicator)
   and `SegmentedRadioGroup`. The dashboard tab strip belongs to its own ticket.
-- **Bottom sheet.** `<BottomSheet open title onClosed onRequestClose? headerActions? size?>`
+- **Bottom sheet.** `<BottomSheet open title onClosed onRequestClose? headerActions? size? fit? closeRef?>`
   (`shared/motion/BottomSheet.tsx`, HEL-1582) composes `Modal` (focus trap,
   focus restore; Escape, backdrop and the close button are one vetoable close
   request) and adds the phone presentation at or below 768px: full height minus
   `--space-4` from the bottom edge, top radius, opaque `--app-surface`, a grab
-  handle drawn on the header. Above 768px it is the ordinary centred Modal, at the `size` the caller passes
+  handle drawn on the header. `fit` (HEL-2097, default off) sizes the sheet to
+  its content instead (`.ui-modal.bottom-sheet.bottom-sheet--fit { height: auto }`,
+  the same `max-height`, so a long list still scrolls in the body): right for a
+  short list such as the Move to picker, wrong for an editor. `closeRef` is a
+  handle to the sheet's own close request, so content (a Cancel button, an
+  option) closes the sheet through the same veto-then-animated-exit path as the
+  close button; `onClosed` then runs. The `fit` rule is guarded by a CSS-text
+  test (`BottomSheet.size.css.test.ts`) and a phone height e2e
+  (`e2e/hel2097-move-picker-sheet.spec.ts`: shorter than the viewport, bottom
+  edge at the viewport bottom). Above 768px it is the ordinary centred Modal, at the `size` the caller passes
   through to `Modal` (`"sm" | "md" | "lg" | "xl" | "full"`, default `"full"`, so a
   caller that passes none is unchanged; HEL-1746's ask drawer passes `"md"`, a
   540px dialog, not a 1200px one, for one field and a short answer). At or below
@@ -1477,7 +1486,8 @@ non-React code); `useReducedMotion()` is `useMotion() === "off"`.
   down); Subtle is an opacity fade on `--motion-duration-standard`; Off does not
   animate. `Modal` stays open through the exit and `onClosed` runs after it, so
   the consumer flips `open`. Following the finger is direct manipulation and
-  works at every Motion level. Consumers: the phone pipeline step editor;
+  works at every Motion level. Consumers: the phone pipeline step editor; the
+  shared Move to picker (`MovePicker`, `fit`, at the phone shell width, HEL-2097);
   HEL-1584's split and the mobile nav sheet (HEL-565) can adopt it.
 - **Pull to refresh (phone dashboard, HEL-1656).** `usePullToRefresh`
   (`shared/motion`) is the gesture for a **scrolling** surface, where the sheet's
