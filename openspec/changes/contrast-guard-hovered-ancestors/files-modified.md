@@ -1,7 +1,0 @@
-- `e2e/support/state-surface-contrast-guard/probe.ts` — backdrop now read inside the forced-state loop (pointer over the element, ancestors hovered), pre-loop read removed
-- `e2e/state-surface-contrast-guard-hovered-ancestor.spec.ts` — new CI fixture driving the real probeView: hover wash equal to the hovered row fails, visible hover passes
-- `frontend/src/features/connectors/ui/ConnectorsPage.css` — dropped the row-actions hover overrides that forced raised (invisible on the hovered raised row); controls now use the base soft hover, only the brighter text colour remains
-- `frontend/src/features/pipelines/ui/PipelinesPage.css` — pipeline Share button hover uses --app-surface-soft for the same reason
-- `frontend/src/features/pipelines/ui/spine/PipelineSpine.rowMenu.css` — compact (<=226px) unselected row: the menu trigger hover is --app-surface-soft (was raised on a raised menu backing)
-- `DESIGN.md` — Appendix A.2 gains the "control inside a hovered raised row" family; section 5 note corrected
-- `openspec/changes/contrast-guard-hovered-ancestors/` — tasks.md ticked; red-fixture-run.txt, green-and-mutation-runs.txt, coverage-comparison.txt evidence
