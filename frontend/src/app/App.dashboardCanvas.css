@@ -268,9 +268,11 @@
     var(--app-bg);
 }
 
-[data-dashboard-canvas="image"] .panel-list > .status-message--error {
-  background:
-    linear-gradient(var(--app-error-surface), var(--app-error-surface)),
-    var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--app-bg);
+/* HEL-2103: the error banner's wash is translucent, so on EVERY custom canvas (window colour, gradient, texture, image) the
+   canvas showed through it: gradient text measured 1.22:1 to 4.7:1, a flat colour 1.34:1 to 2.98:1. It now lays the wash
+   over a plain opaque `--app-bg` (no fill layer, so no texture tile either) on all of them, so the painted pixel is
+   independent of the canvas beneath: error text 4.82:1 light / 5.88:1 dark. A dashboard with only a grid colour has no
+   `data-dashboard-canvas` and keeps the default banner. */
+[data-dashboard-canvas] .panel-list > .status-message--error {
+  background: linear-gradient(var(--app-error-surface), var(--app-error-surface)), var(--app-bg);
 }
