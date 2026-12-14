@@ -62,7 +62,10 @@ header height (unchanged unless the Unfiled measurement shows the folder header,
    not 44 px plus padding; (c) shrinking the disclosure below 44 px with an expander: DESIGN.md and HEL-2078 chose the
    grown box for this full-width labelled row so its hit region cannot overlap the rows beneath it.
    The rename input and the delete confirm's buttons shown in the header while renaming/deleting are 44 px under the
-   gate (`DashboardList.folders.css`), so those header states are also 44 px; the executor measures one of them.
+   gate (`DashboardList.folders.css`). As shipped (final-gate round 1 finding), those header states KEEP the density
+   inset (the zero-padding rule is scoped with `:not(:has(.dashboard-list__folder-confirm,
+   .dashboard-list__rename-input))`), so they measure 61/53 px (rename) and 136/128 px (delete confirm) at 390 px; see
+   measurements.md "Rename and delete-confirm header states at 390 px".
 3. **Unfiled = folder header.** Scoped to the overview tables (a selector under `.folder-table__pin`, never the bare
    `.dashboard-list__folder-static-title`, which the dashboards side list shares). If the measurement confirms the
    hypothesis (folder header height above the gate set by the 28 px actions trigger), the Unfiled static title in the

@@ -112,9 +112,9 @@ restored with `git checkout --`:
 
 Replaces the earlier "Mutation checks" section, which ran against the intermediate `padding-block: 0`.
 
-## Mutation checks (final structure, each alone, then restored)
+## Historical: earlier mutation checks (superseded by the final-gate list above)
 
-Run against the intermediate rule `padding-block: 0`, NOT the final `0 0.5px` (added afterwards, not re-run); the
+Kept for the record only. Run against the intermediate rule `padding-block: 0`, NOT the final `0 0.5px` (added afterwards, not re-run); the
 evaluator separately confirmed that padding `0` against the final guard loses 0.5 px of trigger extent, which the
 neighbour touch-floor spec and the unit test's exact `0 0.5px` match catch.
 Sub-pixel note: the 0.5 px depends on the table's offset. Connectors (fractional offset) still measures 44 trigger
@@ -128,7 +128,10 @@ extent against 44.5 on sources and pipelines; it clears the 43.75 floor but coul
 - Unfiled rule (both the ungated and the gated restatement) removed: 4 failed, the 1280 tests (`sources Unfiled header
   43 vs folder header 45`, ...), 8 passed (390 px passes: both are 44 px rows there).
 
-## Neighbour geometry specs (full files, final CSS)
+## Historical: neighbour geometry specs (cycle-1 CSS)
+
+Superseded by the final run after the rename/delete-confirm fix: 92 passed, 0 failed, 0 flaky (executor), and the
+final-gate skeptic's own run (skeptic-final-2.md).
 
 `hel2107-folder-header-heights`, `hel2078-overview-widths`, `hel2078-folder-header-pinned`,
 `hel2078-phone-sheet-folders`, `hel2078-move-picker-pinned`, `hel2078-desktop-unchanged`, `hel2106-empty-folder-width`,
