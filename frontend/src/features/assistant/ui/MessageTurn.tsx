@@ -1,3 +1,4 @@
+import { AssistantMarkdown } from "./AssistantMarkdown";
 import "./MessageTurn.css";
 
 interface MessageTurnProps {
@@ -67,7 +68,13 @@ export function MessageTurn({
       {searchedWithNoResults && (
         <span className="message-turn__outcome-note">Asking a follow-up</span>
       )}
-      <p className="message-turn__text">{text}</p>
+      {role === "user" ? (
+        <p className="message-turn__text">{text}</p>
+      ) : (
+        <div className="message-turn__text">
+          <AssistantMarkdown text={text} />
+        </div>
+      )}
       {modelLabel !== undefined && (
         <span className="message-turn__model" data-testid="message-turn-model">
           {modelLabel}
