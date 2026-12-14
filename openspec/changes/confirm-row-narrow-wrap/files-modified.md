@@ -1,6 +1,0 @@
-- `frontend/src/shared/ui/ConfirmInline.tsx` — wrap the two buttons in one `.ui-confirm-inline__actions` flex item
-- `frontend/src/shared/ui/ConfirmInline.css` — `flex-wrap: wrap` on the row, nowrap buttons, non-shrinking pair wrapper
-- `frontend/src/shared/ui/ConfirmInline.test.tsx` — guard: both buttons are children of the pair wrapper
-- `frontend/src/shared/ui/ConfirmInline.css.test.ts` — guard: pins flex-wrap/nowrap/flex-shrink declarations
-- `e2e/hel2054-confirm-row-narrow.spec.ts` — 390 px layout e2e (reported caller + sources page row delete), red first
-- `openspec/changes/confirm-row-narrow-wrap/red-run.txt` — the red run on unchanged code
