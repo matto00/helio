@@ -7,38 +7,6 @@ route, without writing anything until the user explicitly accepts.
 
 ## Requirements
 
-### Requirement: The refinement drawer SHALL target the currently-open dashboard
-The "Refine with AI" dialog SHALL send `target: {kind: "dashboard", id: <selectedDashboardId>}` on every turn, taking
-that dashboard id from the app's already-selected dashboard, never a user-typed id.
-
-#### Scenario: A refinement message targets the open dashboard
-- **WHEN** a user submits a message in the "Refine with AI" dialog while dashboard `D` is open
-- **THEN** the request sent to `POST /api/refinements` has `target.id` equal to `D`'s id
-
-### Requirement: A successful turn SHALL hand off to the existing patch-set review UI on explicit action only
-The "Refine with AI" dialog SHALL NOT automatically navigate on a turn's completion — navigation to
-`/patch-sets/review`, with `location.state.patchSet` set to the returned patch set, SHALL happen only
-when the user explicitly activates "Review & apply."
-
-#### Scenario: A completed turn keeps the drawer open for a follow-up
-- **WHEN** a refinement turn completes with a valid `PatchSet`
-- **THEN** the dialog appends the turn to the visible thread and stays open, ready for a follow-up
-  message, rather than navigating away automatically
-
-#### Scenario: Review & apply hands off the latest patch set unchanged
-- **WHEN** the user activates "Review & apply" at any point in a refinement conversation
-- **THEN** the app navigates to `/patch-sets/review` with `location.state.patchSet` set to the most
-  recently returned patch set, and nothing has been written to any resource before this navigation
-
-### Requirement: Nothing is written until the user accepts in patch-set review
-No resource a returned patch set references SHALL be modified between a successful
-`POST /api/refinements` response and the user's explicit Accept on `/patch-sets/review`.
-
-#### Scenario: Closing the drawer or the review page without accepting leaves everything unchanged
-- **WHEN** a user receives a refinement turn's patch set and closes the "Refine with AI" dialog or the review page
-  without clicking Accept
-- **THEN** every resource named in that patch set is byte-for-byte unchanged in the database
-
 ### Requirement: A chart-create with an implied Output does not mistarget a follow-up edit
 When a refinement turn creates a chart implying a new Output, a subsequent follow-up edit turn in
 the same conversation SHALL target that newly-created Output/panel, not an unrelated pre-existing
@@ -52,7 +20,7 @@ one (re-verification of HEL-670 against the Outputs model).
 
 ### Requirement: Refine with AI opens in the ask's dialog presentation
 "Refine with AI" SHALL open in the same presentation as "Ask about this panel": a centred modal dialog of the ask's
-width above 768 px and the swipe-dismissable bottom sheet at or below 768 px, titled "Refine with AI". No side drawer
+width above 768 px and the swipe-dismissable bottom sheet at or below 768 px, titled "Refine with AI". No side sheet
 SHALL open. The dialog SHALL follow the ask's order and states: a labelled message field whose visible label is its
 accessible name, with a primary submit button; a pending state that shows a spinner in the submit button and
 announces through a status live region; the result (the conversation thread, oldest turn first, and "Review & apply"
@@ -64,7 +32,7 @@ reopening the dialog on the same dashboard SHALL keep the conversation thread.
 
 #### Scenario: Desktop opens a centred dialog
 - **WHEN** an owner or editor activates "Refine with AI" from the "Dashboard actions" menu at a window wider than 768 px
-- **THEN** a modal dialog titled "Refine with AI" opens at the ask dialog's width, and no side drawer is present
+- **THEN** a modal dialog titled "Refine with AI" opens at the ask dialog's width, and no side sheet is present
 
 #### Scenario: Phone opens the bottom sheet
 - **WHEN** an owner or editor activates "Refine with AI" at a 390 px wide window
@@ -81,3 +49,35 @@ reopening the dialog on the same dashboard SHALL keep the conversation thread.
 #### Scenario: Closing returns focus
 - **WHEN** the user presses Escape in the dialog opened from the menu
 - **THEN** the dialog closes and focus is on the "Dashboard actions" menu trigger
+
+### Requirement: The refinement dialog SHALL target the currently-open dashboard
+The "Refine with AI" dialog SHALL send `target: {kind: "dashboard", id: <selectedDashboardId>}` on every turn, taking
+that dashboard id from the app's already-selected dashboard, never a user-typed id.
+
+#### Scenario: A refinement message targets the open dashboard
+- **WHEN** a user submits a message in the "Refine with AI" dialog while dashboard `D` is open
+- **THEN** the request sent to `POST /api/refinements` has `target.id` equal to `D`'s id
+
+### Requirement: A successful turn SHALL hand off to the patch-set review UI on explicit action only
+The "Refine with AI" dialog SHALL NOT automatically navigate on a turn's completion — navigation to
+`/patch-sets/review`, with `location.state.patchSet` set to the returned patch set, SHALL happen only
+when the user explicitly activates "Review & apply."
+
+#### Scenario: A completed turn keeps the dialog open for a follow-up
+- **WHEN** a refinement turn completes with a valid `PatchSet`
+- **THEN** the dialog appends the turn to the visible thread and stays open, ready for a follow-up
+  message, rather than navigating away automatically
+
+#### Scenario: Review & apply hands off the latest patch set unchanged
+- **WHEN** the user activates "Review & apply" at any point in a refinement conversation
+- **THEN** the app navigates to `/patch-sets/review` with `location.state.patchSet` set to the most
+  recently returned patch set, and nothing has been written to any resource before this navigation
+
+### Requirement: Nothing SHALL be written until the user accepts in patch-set review
+No resource a returned patch set references SHALL be modified between a successful
+`POST /api/refinements` response and the user's explicit Accept on `/patch-sets/review`.
+
+#### Scenario: Closing the dialog or the review page without accepting leaves everything unchanged
+- **WHEN** a user receives a refinement turn's patch set and closes the "Refine with AI" dialog or the review page
+  without clicking Accept
+- **THEN** every resource named in that patch set is byte-for-byte unchanged in the database
