@@ -1,6 +1,0 @@
-- `frontend/src/features/assistant/hooks/useStickToBottom.ts` — new hook: pinned, observer-driven stick-to-latest scroll (D2)
-- `frontend/src/features/assistant/hooks/useStickToBottom.test.ts` — unit tests with a fake scroll container and ResizeObserver (D4)
-- `frontend/src/features/assistant/ui/ActiveConversationPanel.tsx` — replaces the one-shot anchor scroll effect and anchor div with the hook on the panel root
-- `e2e/hel2039-chat-opens-at-latest.spec.ts` — e2e: open, equal-length switch, late growth, new turn up/at bottom, phone Send hit-test (375/430, both themes)
-- `e2e/support/hel2039-chat-latest.ts` — transcript builder, conversation-read stub, geometry helpers for the spec
-- `openspec/changes/assistant-chat-opens-at-latest/` — probe.md, red-e2e.txt, red-jest.txt, verification.md, tasks.md
