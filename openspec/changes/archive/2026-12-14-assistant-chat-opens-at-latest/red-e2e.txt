@@ -1,0 +1,19 @@
+HEL-2039 red run on unmodified main code (lane servers 7471/10378, DB helio_hel2039)
+Command: npx playwright test e2e/hel2039-chat-opens-at-latest.spec.ts --workers=2 --reporter=list --retries=0   (exit 1)
+
+  ok  1 GUARD desktop: opening a long conversation lands on its latest message (mutation: never scroll)
+  FAIL 2 desktop: switching to a second conversation with the same turn count lands on its latest message
+  FAIL 3 desktop: content that grows below the last message late keeps the page at the bottom (synthetic growth)
+  FAIL 4 desktop: a new turn does not move a reader who scrolled up
+  ok  5 GUARD desktop: a new turn at the bottom scrolls into view (mutation: drop the follow-at-bottom scroll)
+  ok  6 phone 375 light: latest message and composer in view, Send button is the element at its centre   (GUARD)
+  ok  7 phone 430 light  (GUARD)
+  ok  8 phone 375 dark   (GUARD)
+  ok  9 phone 430 dark   (GUARD)
+
+  3 failed, 6 passed
+
+  2) "LAST-A" and the composer are inside the visible scroll area -> Expected true, Received false (poll timeout 5000ms)
+  3) "LAST-A" and the composer are inside the visible scroll area -> Expected true, Received false (poll timeout 5000ms)
+  4) expect(|after - before|).toBeLessThanOrEqual(4) -> Received 3339   (the unconditional transcriptLength scroll jumped
+     a reader who had scrolled up to 1200px to the bottom)

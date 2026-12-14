@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { Spinner } from "../../../shared/ui/Spinner";
 import { answerGroupModels } from "../answerModels";
+import { useStickToBottom } from "../hooks/useStickToBottom";
 import { modelLabelFor } from "../modelOptions";
 import { extractProposal } from "../proposalExtraction";
 import { MessageComposer } from "./MessageComposer";
@@ -99,20 +100,18 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
     }
   }, [dispatch, effectiveId, isFreeTier]);
 
-  // F-020/F-055 design.md — scrolls the composer (and whatever's immediately above it — the
-  // latest transcript turn once one exists) back into view of the nearest scrollable ancestor
-  // (the page's own `.app-content`; this component introduces no scroll region of its own)
-  // whenever the effective conversation changes or grows a new turn. On a long conversation the
-  // composer used to land several screens below the fold with no cue it existed. Declared
-  // unconditionally, ahead of every early return below, because hooks can't be conditional — the
-  // ref is simply unattached (`null`) on renders that don't reach the JSX where it's used.
-  const scrollAnchorRef = useRef<HTMLDivElement | null>(null);
-  const transcriptLength = activeConversation.data?.transcript.length ?? 0;
-  useEffect(() => {
-    const anchor = scrollAnchorRef.current;
-    if (!anchor || typeof anchor.scrollIntoView !== "function") return;
-    anchor.scrollIntoView({ block: "end" });
-  }, [effectiveId, transcriptLength]);
+  // HEL-2039 (F-020/F-055 before it) — brings the nearest scrollable ancestor (the page's own `.app-content`; this
+  // component introduces no scroll region of its own) to the end of the panel once the conversation's transcript has
+  // rendered (the loaded id, not `effectiveId`, so it fires after the spinner is gone, also for a switch between
+  // conversations of equal length), keeps it there while content below grows late, and follows a new turn only while
+  // the reader is near the bottom. Declared unconditionally, ahead of every early return below, because hooks can't
+  // be conditional — the ref is simply unattached (`null`) on renders that don't reach the main panel root.
+  const panelRootRef = useRef<HTMLDivElement | null>(null);
+  const loadedId =
+    activeConversation.status === "succeeded" && activeConversation.data?.id === effectiveId
+      ? effectiveId
+      : null;
+  useStickToBottom(panelRootRef, loadedId);
 
   if (isFreeTier) {
     return (
@@ -278,10 +277,9 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
       : "active-conversation-panel";
 
   return (
-    <div className={rootClass}>
+    <div className={rootClass} ref={panelRootRef}>
       {panelContent}
       <MessageComposer conversationId={effectiveId} initialDraft={initialDraft} />
-      <div ref={scrollAnchorRef} aria-hidden="true" />
     </div>
   );
 }
