@@ -26,6 +26,8 @@ final class InMemoryRateLimiter extends RateLimiter {
 
   private val buckets = new ConcurrentHashMap[String, WindowCounter]()
 
+  override def reset(key: String): Unit = { buckets.remove(key); () }
+
   override def tryAcquire(key: String, limit: Int, windowSeconds: Int): RateLimitResult = {
     val now = Instant.now()
     var observedCount = 0

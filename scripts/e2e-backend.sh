@@ -63,7 +63,9 @@ case "${1:-}" in
     : > "$LOG"
     # setsid makes the child a session (and group) leader, so its PID is the PGID of the whole tree.
     # HEL-1339: `--server` = one foreground sbt JVM (no sbtn -> background-server handoff), so $! is the build JVM.
-    ( cd "$DIR" || exit 1; setsid $SBT --server run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
+    # HEL-2093: the e2e-only test hooks (today the rate-window reset) are enabled ONLY here, i.e. for the CI e2e job, e2e-slow,
+    # e2e-prod-build and a lane's lane-start. The backend ignores the flag on Cloud Run (K_SERVICE) and for any value but `true`.
+    ( cd "$DIR" || exit 1; HELIO_E2E_TEST_HOOKS=true setsid $SBT --server run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
     ;;
   wait)
     pgid="$(cat "$PGIDFILE" 2>/dev/null)"

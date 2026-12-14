@@ -1,5 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { CSRF_HEADER, registerAndLogin } from "./support/auth";
+import { resetRateWindow } from "./support/rateWindowReset";
 
 // HEL-1578 tasks.md 3.3 (Phase B) -- the Home shelf's "changed since your last visit" dot against the real backend:
 // it shows after another session's edit or new data, clears after opening the dashboard, never shows for the user's
@@ -225,11 +226,12 @@ test.describe("HEL-1578 Home changed dot (real backend)", () => {
       });
       ids.push(p.id);
     }
-    // Let the per-user /api rate window (120 requests per 60 s) roll over before the twelve page loads.
-    await page.waitForTimeout(62_000);
+    // Start the twelve page loads in an empty per-user /api rate window (120 requests per 60 s): the setup above spent part of it.
+    // HEL-2093: the test hook empties the caller's own bucket instead of sleeping the 62 s window out (this was a pure drain).
+    await resetRateWindow(page);
     for (const [i, id] of ids.entries()) {
-      // Two batches of six page loads, a rate window apart: each load makes about ten /api requests.
-      if (i === 6) await page.waitForTimeout(62_000);
+      // Two batches of six page loads, each in its own empty window: each load makes about ten /api requests.
+      if (i === 6) await resetRateWindow(page);
       await page.goto(`/pipelines/${id}`);
       await expect(page.getByText(`Many ${i}`).first()).toBeVisible();
     }

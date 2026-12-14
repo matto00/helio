@@ -1,0 +1,36 @@
+HEL-2093 backend mutation record. Command for every run (exit status is sbt's; output captured to a file, no pipe):
+  cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.TestHookRateLimitResetSpec com.helio.api.http.TestHooksConfigSpec com.helio.services.ratelimit.InMemoryRateLimiterResetSpec"
+
+GREEN (implementation, no mutation): EXIT=0, "Tests: succeeded 19, failed 0".
+
+M1  mount TestHookRoutes unconditionally (`if (true)` instead of `if (testHooksConfig.enabled)` in ApiRoutesTree.scala): EXIT=1
+      FAILED: "be absent without the flag: a 404, and the request is still charged to the caller's bucket"
+      FAILED: "be absent on Cloud Run even when the flag leaks (K_SERVICE present)"
+      FAILED: "be absent for a flag value other than exactly true"
+      Tests: succeeded 16, failed 3
+
+M2  ignore K_SERVICE in TestHooksConfig.fromEnv: EXIT=1
+      FAILED: TestHooksConfigSpec "be disabled when the flag leaks onto Cloud Run (K_SERVICE present, even empty)"
+      FAILED: TestHookRateLimitResetSpec "be absent on Cloud Run even when the flag leaks (K_SERVICE present)"
+      Tests: succeeded 17, failed 2
+
+M3  reset clears every key (`buckets.clear()` in InMemoryRateLimiter.reset): EXIT=1
+      FAILED: InMemoryRateLimiterResetSpec "leave every other key's window untouched"
+      FAILED: TestHookRateLimitResetSpec "reset only the caller: another user's exhausted bucket still answers 429"
+      Tests: succeeded 17, failed 2
+
+M4  exempt the reset request from the general limiter even when the hooks are disabled, AND drop the PAT refusal
+    (two mutations in one run; each named failure belongs to one of them): EXIT=1
+      exempt-always -> FAILED: "be absent without the flag: a 404, and the request is still charged ..."
+                       FAILED: "not reset an exhausted bucket without the flag ..."
+                       FAILED: "be absent on Cloud Run ...", "be absent for a flag value other than exactly true"
+      no PAT check  -> FAILED: "refuse a Personal Access Token with 403 and reset nothing ..."
+      Tests: succeeded 14, failed 5
+
+All four mutations were reverted; the final tree is the GREEN row.
+
+M6 (cycle 3, skeptic note 1)  remove the reset exemption from the general limiter (`DraftPreviewRoutes.isDraftPreviewRequest(ctx)` only, in ApiRoutesTree.scala): EXIT=1
+      FAILED: "be admitted while the caller's own general bucket is exhausted, and empty it"
+      FAILED: "reset only the caller: another user's exhausted bucket still answers 429"
+      Tests: succeeded 9, failed 2 (TestHookRateLimitResetSpec)
+      The test "not charge the reset call itself to the bucket" was deleted: it could not fail (each reset clears the bucket after its own charge), and the exhausted-bucket tests above cover the exemption. Reverted; green run: 18 succeeded, 0 failed across the three hook specs.
