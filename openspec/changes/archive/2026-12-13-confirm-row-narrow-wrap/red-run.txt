@@ -1,0 +1,30 @@
+HEL-2054 red run: e2e/hel2054-confirm-row-narrow.spec.ts on UNCHANGED code (main dfe26be63 + the new spec only)
+Command: DATABASE_URL=<lane jdbc> DB_USER=$USER DEV_PORT=7486 BACKEND_PORT=10393 npx playwright test e2e/hel2054-confirm-row-narrow.spec.ts --workers=2 --reporter=line
+Exit: 1 (1 failed). Failure lines (expect.soft, so every violation of both callers is listed):
+
+    Error: source settings confirm: "Save and re-read" label has 3 line boxes
+    Expected: 1   Received: 3
+    Error: source settings confirm: "Back to editing" label has 3 line boxes
+    Expected: 1   Received: 3
+    Error: source settings confirm: no .ui-confirm-inline__actions pair wrapper
+    Received: null
+    Error: source settings confirm: the pair did not wrap below the prompt
+    Expected: > 1   Received: NaN
+    Error: source settings confirm: the pair starts above the prompt's bottom
+    Expected: >= 575   Received: NaN
+    Error: source settings confirm: the stacked pair is not left-aligned
+    Expected: <= 1   Received: NaN
+    Error: sources page row delete: no .ui-confirm-inline__actions pair wrapper
+    Received: null
+    Error: sources page row delete: the pair did not wrap below the prompt
+    Expected: > 1   Received: NaN
+    Error: sources page row delete: the pair starts above the prompt's bottom
+    Expected: >= 294   Received: NaN
+    Error: sources page row delete: the stacked pair is not left-aligned
+    Expected: <= 1   Received: NaN
+
+  1 failed
+    [dev] > e2e/hel2054-confirm-row-narrow.spec.ts:103:5 > confirm row at 390px: labels stay on one line and the pair stacks under the prompt
+
+Note: the sources page row delete's button labels are already single-line on main (Delete/Cancel, 1/1 in before-table.md);
+its failures are the missing pair wrapper / stack (its prompt wraps over 2 lines beside a squeezed pair).

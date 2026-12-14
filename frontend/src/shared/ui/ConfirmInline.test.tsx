@@ -58,6 +58,18 @@ describe("ConfirmInline", () => {
     expect(screen.getByRole("button", { name: "Keep" })).toBeInTheDocument();
   });
 
+  // GUARD (HEL-2054), not a layout proof (jsdom has no layout; the e2e measures it): the pair is one flex item so a
+  // narrow row wraps both buttons together under the prompt.
+  it("keeps both buttons inside the .ui-confirm-inline__actions pair wrapper", () => {
+    const { container } = render(
+      <ConfirmInline label="Delete?" onConfirm={jest.fn()} onCancel={jest.fn()} />,
+    );
+    const actions = container.querySelector(".ui-confirm-inline > .ui-confirm-inline__actions");
+    expect(actions).toBeInTheDocument();
+    expect(actions?.querySelectorAll(":scope > button")).toHaveLength(2);
+    expect(container.querySelectorAll(".ui-confirm-inline > button")).toHaveLength(0);
+  });
+
   describe("ignoreRepeatClicks (HEL-1605)", () => {
     it("ignores the second click of a multi-click on both buttons", () => {
       const onConfirm = jest.fn();

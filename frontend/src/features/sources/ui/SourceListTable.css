@@ -224,3 +224,9 @@
   left: var(--space-3);
   max-width: calc(100cqw - 2 * var(--space-3));
 }
+
+/* HEL-2054 / HEL-1605: a stacked confirm pair stays at the end of the line under the row's Delete, as on the
+   pipelines list (see `.pipeline-list-table__extra-cell`): a second press of a double-tap lands on Confirm or Cancel. */
+.source-list-table__extra-cell .ui-confirm-inline__actions {
+  margin-inline-start: auto;
+}
