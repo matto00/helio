@@ -1,0 +1,17 @@
+NOTE (cycle 2): this proves only that `waitForPanelGrid` is stub-safe (does not resolve while the skeleton stub is mounted). It does NOT show that a
+change was needed: hel968 :165 and hel910 :260 are unchanged, because the specs' own `toBeHidden` step already gates their count (see decisions.md).
+
+HEL-2128 probe run (GREEN), lane DB helio_hel2128, dev 7560 / backend 10467, `npx playwright test e2e/hel2128-probe.spec.ts --workers=2 --reporter=list`
+Throwaway probe (deleted before commit); same hold as probe-red.txt (panels GET gated after the POST /api/panels response, exactly 1 skeleton stub, GET held),
+picker step dropped as in the red probe. Exit code 0.
+
+Running 2 tests using 1 worker
+
+[hel968 green gated] skeleton stubs=1, GET held; waitForPanelGrid(1) under hold: TIMED_OUT; Loading panels=1
+[hel968 released] waitForPanelGrid(1) RESOLVED
+  ok 1 GREEN hel968 :165 swap
+[hel910 green gated] skeleton stubs=1, GET held; waitForPanelGrid(1) under hold: TIMED_OUT; Loading panels=1
+[hel910 released] waitForPanelGrid(1) RESOLVED
+  ok 2 GREEN hel910 :260 swap
+
+  2 passed

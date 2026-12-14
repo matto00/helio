@@ -1,0 +1,14 @@
+$ npx playwright test e2e/hel910-pipeline-to-dashboard-flow.spec.ts --workers=2 --reporter=list   (lane DB helio_hel2128, dev 7560 / backend 10467, spec unchanged vs base 4abc5f5d4)
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel910-full-flow-1797258100336-19336@example.com
+HEL-910 flow: 25 interactions (see file header note on the budget).
+  ✓  1 [dev] › e2e/hel910-pipeline-to-dashboard-flow.spec.ts:81:7 › HEL-910 source -> pipeline -> Outputs -> dashboard (live UI proof) › New pipeline with a manually-entered ('pasted') table -> three table Outputs -> all placed on a dashboard (16.9s)
+[HEL-1300 e2e] throwaway user: hel910-existing-output-1797258116843-63174@example.com
+HEL-910 existing-Output placement: 2 interactions.
+  ✓  2 [dev] › e2e/hel910-pipeline-to-dashboard-flow.spec.ts:205:7 › HEL-910 place an already-existing Output on a dashboard (<= 2 interactions) › empty-state 'Add panel' CTA -> click the Output card places it (3.6s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  2 passed (21.2s)
