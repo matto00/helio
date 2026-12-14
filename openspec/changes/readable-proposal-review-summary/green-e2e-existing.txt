@@ -1,0 +1,768 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "list"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27474",
+      "url": "https://127.0.0.1:27474/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel1585-document-never-scrolls-guard-preconditions.spec.ts",
+      "file": "hel1585-document-never-scrolls-guard-preconditions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1585 guard preconditions",
+          "file": "hel1585-document-never-scrolls-guard-preconditions.spec.ts",
+          "line": 24,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the route list covers every route inside ProtectedRoute",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T22:04:19.131Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "759db9c5c8cd74f45db0-b6e74ace4da7ff70f979",
+              "file": "hel1585-document-never-scrolls-guard-preconditions.spec.ts",
+              "line": 25,
+              "column": 7
+            },
+            {
+              "title": "the error-state selector matches a real rendered error state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3220,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1585-errprobe-1797285859837-74145@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T22:04:19.150Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "759db9c5c8cd74f45db0-3efffe56df20788f4851",
+              "file": "hel1585-document-never-scrolls-guard-preconditions.spec.ts",
+              "line": 35,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1585-document-never-scrolls-route-tour.spec.ts",
+      "file": "hel1585-document-never-scrolls-route-tour.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1585 document never scrolls at 1440x900",
+          "file": "hel1585-document-never-scrolls-route-tour.spec.ts",
+          "line": 267,
+          "column": 8,
+          "specs": [
+            {
+              "title": "every authenticated route fits the viewport (1440x900)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11603,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1585-1440-1797285859833-59634@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1585 e2e] every authenticated route fits the viewport (1440x900): 87 /api requests, max 60s window 87 (limit 120, target <= 90), 0 x 429; top: 7 GET /api/dashboards/:id/panels; 7 GET /api/outputs/:id/rows; 6 GET /api/outputs/:id; 6 GET /api/outputs/:id/assertion-status; 4 GET /api/dashboards; 4 GET /api/data-sources; 4 GET /api/data-sources/:id/schema; 3 GET /api/outputs/:id/history\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1440x900 home",
+                          "duration": 231
+                        },
+                        {
+                          "title": "1440x900 dashboards",
+                          "duration": 409,
+                          "steps": [
+                            {
+                              "title": "dashboards: the Dashboards context list renders the seeded dashboards",
+                              "duration": 228
+                            }
+                          ]
+                        },
+                        {
+                          "title": "1440x900 dashboard detail",
+                          "duration": 210,
+                          "steps": [
+                            {
+                              "title": "dashboard detail: the Dashboards context list renders the seeded dashboards",
+                              "duration": 19
+                            }
+                          ]
+                        },
+                        {
+                          "title": "1440x900 sources",
+                          "duration": 97
+                        },
+                        {
+                          "title": "1440x900 source detail",
+                          "duration": 200
+                        },
+                        {
+                          "title": "1440x900 pipelines",
+                          "duration": 212,
+                          "steps": [
+                            {
+                              "title": "pipelines: page lists the seeded pipelines",
+                              "duration": 117
+                            }
+                          ]
+                        },
+                        {
+                          "title": "1440x900 pipeline detail (long steps)",
+                          "duration": 728,
+                          "steps": [
+                            {
+                              "title": "Expect \"poll toBeGreaterThan\"",
+                              "duration": 132
+                            }
+                          ]
+                        },
+                        {
+                          "title": "1440x900 pipeline detail (short steps)",
+                          "duration": 420
+                        },
+                        {
+                          "title": "1440x900 connectors",
+                          "duration": 114
+                        },
+                        {
+                          "title": "1440x900 chat",
+                          "duration": 75
+                        },
+                        {
+                          "title": "1440x900 settings",
+                          "duration": 151
+                        },
+                        {
+                          "title": "1440x900 admin usage",
+                          "duration": 96
+                        },
+                        {
+                          "title": "1440x900 proposal review",
+                          "duration": 70
+                        },
+                        {
+                          "title": "1440x900 patch-set review",
+                          "duration": 83
+                        },
+                        {
+                          "title": "1440x900 pipeline-proposal review",
+                          "duration": 101
+                        },
+                        {
+                          "title": "1440x900 combined-proposal review",
+                          "duration": 81
+                        },
+                        {
+                          "title": "1440x900 connect mcp",
+                          "duration": 128
+                        }
+                      ],
+                      "startTime": "2026-12-14T22:04:19.132Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffe986956b8e89f0ba64-593f886cf7a91df0fb40",
+              "file": "hel1585-document-never-scrolls-route-tour.spec.ts",
+              "line": 284,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-1585 document never scrolls at 1280x800",
+          "file": "hel1585-document-never-scrolls-route-tour.spec.ts",
+          "line": 267,
+          "column": 8,
+          "specs": [
+            {
+              "title": "every authenticated route fits the viewport (1280x800)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9723,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1585-1280-1797285870820-74068@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1585 e2e] every authenticated route fits the viewport (1280x800): 87 /api requests, max 60s window 87 (limit 120, target <= 90), 0 x 429; top: 7 GET /api/dashboards/:id/panels; 7 GET /api/outputs/:id/rows; 6 GET /api/outputs/:id; 6 GET /api/outputs/:id/assertion-status; 4 GET /api/dashboards; 4 GET /api/data-sources; 4 GET /api/data-sources/:id/schema; 3 GET /api/outputs/:id/history\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1280x800 home",
+                          "duration": 200
+                        },
+                        {
+                          "title": "1280x800 dashboards",
+                          "duration": 384,
+                          "steps": [
+                            {
+                              "title": "dashboards: the Dashboards context list renders the seeded dashboards",
+                              "duration": 133
+                            }
+                          ]
+                        },
+                        {
+                          "title": "1280x800 dashboard detail",
+                          "duration": 169,
+                          "steps": [
+                            {
+                              "title": "dashboard detail: the Dashboards context list renders the seeded dashboards",
+                              "duration": 13
+                            }
+                          ]
+                        },
+                        {
+                          "title": "1280x800 sources",
+                          "duration": 108
+                        },
+                        {
+                          "title": "1280x800 source detail",
+                          "duration": 185
+                        },
+                        {
+                          "title": "1280x800 pipelines",
+                          "duration": 242,
+                          "steps": [
+                            {
+                              "title": "pipelines: page lists the seeded pipelines",
+                              "duration": 125
+                            }
+                          ]
+                        },
+                        {
+                          "title": "1280x800 pipeline detail (long steps)",
+                          "duration": 319
+                        },
+                        {
+                          "title": "1280x800 pipeline detail (short steps)",
+                          "duration": 377
+                        },
+                        {
+                          "title": "1280x800 connectors",
+                          "duration": 125
+                        },
+                        {
+                          "title": "1280x800 chat",
+                          "duration": 119
+                        },
+                        {
+                          "title": "1280x800 settings",
+                          "duration": 224
+                        },
+                        {
+                          "title": "1280x800 admin usage",
+                          "duration": 132
+                        },
+                        {
+                          "title": "1280x800 proposal review",
+                          "duration": 84
+                        },
+                        {
+                          "title": "1280x800 patch-set review",
+                          "duration": 89
+                        },
+                        {
+                          "title": "1280x800 pipeline-proposal review",
+                          "duration": 78
+                        },
+                        {
+                          "title": "1280x800 combined-proposal review",
+                          "duration": 80
+                        },
+                        {
+                          "title": "1280x800 connect mcp",
+                          "duration": 45
+                        }
+                      ],
+                      "startTime": "2026-12-14T22:04:30.796Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ffe986956b8e89f0ba64-a2edba15f34c4da0ee9d",
+              "file": "hel1585-document-never-scrolls-route-tour.spec.ts",
+              "line": 284,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel2032-refine-in-ask-dialog.spec.ts",
+      "file": "hel2032-refine-in-ask-dialog.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "refine: the ask's dialog, no toolbar conversation button, retry, result, review, apply, undo (light desktop)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8608,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] user 8f18d61a-649d-4469-a849-27c41c4ea86f; tier set for 8f18d61a-649d-4469-a849-27c41c4ea86f\n"
+                    },
+                    {
+                      "text": "[HEL-1746 e2e] created source 8f821491-4174-4b86-9693-c10e5e1673a1 pipeline bbbab11e-fa88-4424-8aa2-447eb5a30d62 outputs 13696d2f-b221-4395-b2ce-53ab1636cbb5 4e4abd3d-2bc3-4d0a-aec3-fbf730c32f61 dashboard 8ff01767-bdca-49ec-8727-859e8e362706\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 128
+                    },
+                    {
+                      "title": "Expect \"poll toContain\"",
+                      "duration": 18
+                    },
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 11
+                    }
+                  ],
+                  "startTime": "2026-12-14T22:04:22.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "da6efd367c0a173bc456-d88de54f18ca65aed91d",
+          "file": "hel2032-refine-in-ask-dialog.spec.ts",
+          "line": 38,
+          "column": 9
+        },
+        {
+          "title": "refine: the ask's dialog, no toolbar conversation button, retry, result, review, apply, undo (light phone)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7693,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] user a36ba029-a067-4199-9626-588e8b8e4980; tier set for a36ba029-a067-4199-9626-588e8b8e4980\n"
+                    },
+                    {
+                      "text": "[HEL-1746 e2e] created source e31d7060-ad38-4394-bd9a-b51933c848cb pipeline 4470b49a-bdbe-4fd1-865e-8f728d2c9412 outputs 4d3a8f2a-0d4b-4f92-b0d4-81e41369da1c 69e92acc-a594-4360-9049-01aa79a7fae4 dashboard dd538284-088f-4d85-8be7-98f1b5c8caeb\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 11
+                    },
+                    {
+                      "title": "Expect \"poll toContain\"",
+                      "duration": 10
+                    },
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 10
+                    }
+                  ],
+                  "startTime": "2026-12-14T22:04:31.056Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "da6efd367c0a173bc456-cf6a1728960c5e7fc3cf",
+          "file": "hel2032-refine-in-ask-dialog.spec.ts",
+          "line": 38,
+          "column": 9
+        },
+        {
+          "title": "refine: the ask's dialog, no toolbar conversation button, retry, result, review, apply, undo (dark desktop)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8378,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] user f1abb1c6-bf3b-4076-bdd6-28d6aa1e7706; tier set for f1abb1c6-bf3b-4076-bdd6-28d6aa1e7706\n"
+                    },
+                    {
+                      "text": "[HEL-1746 e2e] created source e793d2d9-821b-4f9d-9f57-4a0df5dba6c0 pipeline 59882407-58f7-4c63-9af8-95dcff2da423 outputs ea55b4ae-9cda-4663-8386-f583f82a3376 df318eac-f40f-4c22-ae1b-2c91a7d1c9dd dashboard 636a6ad9-b472-4175-871a-21578f2f0efe\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 378
+                    },
+                    {
+                      "title": "Expect \"poll toContain\"",
+                      "duration": 13
+                    },
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 9
+                    }
+                  ],
+                  "startTime": "2026-12-14T22:04:38.755Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "da6efd367c0a173bc456-f9bee2c02007bbb0ae01",
+          "file": "hel2032-refine-in-ask-dialog.spec.ts",
+          "line": 38,
+          "column": 9
+        },
+        {
+          "title": "refine: the ask's dialog, no toolbar conversation button, retry, result, review, apply, undo (dark phone)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7690,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] user d36952d6-1c92-426b-a581-3375908b675e; tier set for d36952d6-1c92-426b-a581-3375908b675e\n"
+                    },
+                    {
+                      "text": "[HEL-1746 e2e] created source 749a355e-3913-4025-b394-fe53b35e17dc pipeline 83755d93-fd83-495f-a6f7-fc74fbf8f9d0 outputs f7eb97db-ef2a-4d8c-b47a-8408832f9547 8427256c-c0e4-4025-accb-d25e51acb489 dashboard fe295fad-adc4-49c7-a915-4acbedc2052a\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 11
+                    },
+                    {
+                      "title": "Expect \"poll toContain\"",
+                      "duration": 12
+                    },
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 9
+                    }
+                  ],
+                  "startTime": "2026-12-14T22:04:47.139Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "da6efd367c0a173bc456-ddfa1ac47f9be475249e",
+          "file": "hel2032-refine-in-ask-dialog.spec.ts",
+          "line": 38,
+          "column": 9
+        },
+        {
+          "title": "conversations stay reachable on desktop: the rail's Assistant link, with no toolbar button",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4154,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] user 31381eac-9043-4737-8389-f6e8985c9843; tier set for 31381eac-9043-4737-8389-f6e8985c9843\n"
+                    },
+                    {
+                      "text": "[HEL-1746 e2e] created source 46e791f6-3ea0-4c79-890e-75e5bedcac04 pipeline 6e22c227-4140-48f0-9f2f-59408342b96b outputs 37facec3-e7e5-4d04-a82b-407ab7965322 5df5fa99-be18-438d-b2da-4bda8d032568 dashboard c54729e1-198a-4584-a900-e9efac196a6d\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T22:04:54.835Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "da6efd367c0a173bc456-77211c1c27e36d611319",
+          "file": "hel2032-refine-in-ask-dialog.spec.ts",
+          "line": 160,
+          "column": 5
+        },
+        {
+          "title": "conversations stay reachable on a phone: Home, Open assistant, Browse all conversations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4797,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] user df5f1d54-565f-453e-9674-5128e8652637; tier set for df5f1d54-565f-453e-9674-5128e8652637\n"
+                    },
+                    {
+                      "text": "[HEL-1746 e2e] created source 08dd2a45-54c2-446e-aeeb-00db7c1a35f5 pipeline a013dc89-3098-4c96-82a3-d642537905e5 outputs 57550c9b-68e4-4c7b-9cea-23fe1bb1ba41 a4464697-d77d-4c39-b067-d47dd561c8e4 dashboard 674f76c9-fe0b-4c02-9419-355a0eba05c9\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T22:04:58.995Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "da6efd367c0a173bc456-0820f53dcedd0f53f663",
+          "file": "hel2032-refine-in-ask-dialog.spec.ts",
+          "line": 175,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T22:04:18.554Z",
+    "duration": 45335.744999999995,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

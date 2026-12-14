@@ -5,10 +5,19 @@
 // What HEL-2042 (proposal review screens) reuses: `NameIndex`, `createNameIndex`, `mergeNameIndexes`,
 // `entriesFromToolResult`/`entriesFromProposal`/`entriesFromPatchSet`, `resourceLabel`, `kindNoun`, `kindFromWire`,
 // `fieldLabel`, `isNoiseField`, `formatScalar`, `redactSecrets`, and `selectStoreNameIndex` (storeNameIndex.ts).
-// Before/after rendering and the review layouts stay HEL-2042's.
+// HEL-2042 added the readers the review screens are built on: `isBookkeepingField`, `referenceKind`, `formatFieldValue`,
+// `fieldPathLabel` (fields.ts), `summaryFields` and `changedFieldPaths` (summaryFields.ts).
 export { entriesFromPatchSet, entriesFromProposal, entriesFromToolResult } from "./entries";
-export { fieldLabel, formatScalar, isNoiseField } from "./fields";
-export { looksLikeId, scrubIdTokens } from "./ids";
+export {
+  fieldLabel,
+  fieldPathLabel,
+  formatFieldValue,
+  formatScalar,
+  isBookkeepingField,
+  isNoiseField,
+  referenceKind,
+} from "./fields";
+export { looksLikeId, looksLikeRawId, scrubIdTokens } from "./ids";
 export { kindFromWire, kindNoun, typePhrase, type ResourceKind } from "./kinds";
 export { namedPhrase, resourceBareName, resourceLabel } from "./labels";
 export {
@@ -19,3 +28,9 @@ export {
   type NameIndex,
 } from "./nameIndex";
 export { redactSecrets } from "./redactSecrets";
+export {
+  changedFieldPaths,
+  summaryFields,
+  type ChangedPath,
+  type SummaryRow,
+} from "./summaryFields";

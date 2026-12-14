@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 
 import { PipelineProposalReview } from "./PipelineProposalReview";
 import type { PipelineProposal } from "../../types/pipelineProposal";
+import { createNameIndex } from "../../../../shared/resourceNames";
 
 beforeAll(() => {
   // jsdom does not implement <dialog> showModal/close natively — mirrors
@@ -48,7 +49,8 @@ describe("PipelineProposalReview", () => {
     renderReview();
 
     expect(screen.getByText("Sales pipeline")).toBeInTheDocument();
-    expect(screen.getByText(/Existing source \(src-1\)/)).toBeInTheDocument();
+    expect(screen.getByText("An existing data source")).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("src-1");
     expect(screen.getByText("rename")).toBeInTheDocument();
     expect(screen.getByText("limit")).toBeInTheDocument();
     expect(screen.getByText("Disabled")).toBeInTheDocument();
@@ -63,8 +65,97 @@ describe("PipelineProposalReview", () => {
     });
 
     expect(screen.getByText(/New csv source "New CSV source"/)).toBeInTheDocument();
-    expect(screen.getByText("path")).toBeInTheDocument();
+    expect(screen.getByText("Path")).toBeInTheDocument();
     expect(screen.getByText("/tmp/data.csv")).toBeInTheDocument();
+  });
+
+  it("names an existing source from the index and never prints its id", () => {
+    renderReview({
+      proposal: makeProposal({ roots: [{ sourceId: "0b6f7a3e-1c2d-4e5f-8a9b-0c1d2e3f4a5b" }] }),
+      nameIndex: createNameIndex([
+        { id: "0b6f7a3e-1c2d-4e5f-8a9b-0c1d2e3f4a5b", kind: "dataSource", name: "Orders" },
+      ]),
+    });
+    expect(screen.getByText("Existing data source: Orders")).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("0b6f7a3e");
+  });
+
+  // Spec: a step with several settings shows one labelled row per setting, never JSON.
+  it("shows each step setting as a labelled row with a plain value, never JSON", () => {
+    renderReview({
+      proposal: makeProposal({
+        steps: [
+          { clientId: "s1", type: "rename", config: { renames: { old_name: "new_name" } } },
+          {
+            clientId: "s2",
+            type: "filter",
+            config: { conditions: [{ column: "status", operator: "eq", value: "open" }] },
+          },
+          { clientId: "s3", type: "aggregate", config: { groupBy: ["region", "month"] } },
+        ],
+      }),
+    });
+    expect(screen.getByText("Renames")).toBeInTheDocument();
+    expect(screen.getByText("old_name → new_name")).toBeInTheDocument();
+    expect(screen.getByText("status eq open")).toBeInTheDocument();
+    expect(screen.getByText("region, month")).toBeInTheDocument();
+    const text = document.body.textContent ?? "";
+    expect(text).not.toContain('{"');
+    expect(text).not.toContain('"renames"');
+  });
+
+  it("reads a step with no meaningful settings as 'No settings'", () => {
+    renderReview({
+      proposal: makeProposal({ steps: [{ clientId: "s1", type: "filter", config: {} }] }),
+    });
+    expect(screen.getByText("No settings")).toBeInTheDocument();
+  });
+
+  it("names a join's secondary source and never prints the source id", () => {
+    renderReview({
+      proposal: makeProposal({
+        steps: [
+          {
+            clientId: "s1",
+            type: "join",
+            config: {
+              secondaryInput: {
+                kind: "source",
+                dataSourceId: "9f8e7d6c-5b4a-4392-8170-6f5e4d3c2b1a",
+              },
+            },
+          },
+        ],
+      }),
+    });
+    expect(document.body.textContent).toContain("a data source");
+    expect(document.body.textContent).not.toContain("9f8e7d6c");
+  });
+
+  it("hides a SQL root's password in the default view and redacts it in the details", () => {
+    renderReview({
+      proposal: makeProposal({
+        roots: [
+          {
+            type: "sql",
+            name: "Warehouse",
+            config: { host: "db.example.test", user: "ro", password: "hunter2" },
+          },
+        ],
+      }),
+    });
+    expect(document.body.textContent).not.toContain("hunter2");
+    expect(screen.getByText("hidden")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+    expect(document.body.textContent).not.toContain("hunter2");
+    expect(document.body.textContent).toContain('"password": "***"');
+  });
+
+  it("offers one Show details toggle with the raw proposal", () => {
+    renderReview();
+    expect(document.body.textContent).not.toContain("src-1");
+    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+    expect(document.body.textContent).toContain('"sourceId": "src-1"');
   });
 
   it("renders a 'no steps' message when the proposal has no steps", () => {

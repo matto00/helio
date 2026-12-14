@@ -48,18 +48,6 @@
   color: var(--app-text);
 }
 
-.patch-set-review__op {
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--eyebrow-tracking);
-  color: var(--app-text-muted);
-  padding: 2px var(--space-2);
-  border: 1px solid var(--app-border-subtle);
-  border-radius: var(--app-radius-pill);
-  white-space: nowrap;
-}
-
 .patch-set-review__summary {
   margin: 0;
   font-size: var(--text-sm);
@@ -131,41 +119,5 @@
 .patch-set-review__change-after {
   color: var(--app-text);
   font-weight: var(--weight-semibold);
-  overflow-wrap: anywhere;
-}
-
-.patch-set-review__diff {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-}
-
-.patch-set-review__diff-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.patch-set-review__diff-label {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--eyebrow-tracking);
-  color: var(--app-text-muted);
-}
-
-.patch-set-review__json {
-  margin: 0;
-  padding: var(--space-2);
-  border: 1px solid var(--app-border-subtle);
-  border-radius: var(--app-radius-sm);
-  background: var(--app-surface);
-  color: var(--app-text);
-  font-size: var(--text-xs);
-  overflow: auto;
-  max-height: 220px;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

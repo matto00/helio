@@ -3,6 +3,7 @@ import { render, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
+import { nameIndexReducers } from "../../../test/nameIndexReducers";
 import { dashboardsReducer } from "../../dashboards/state/dashboardsSlice";
 import { panelsReducer } from "../../panels/state/panelsSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
@@ -76,6 +77,7 @@ function panelTitled(title: string): Panel {
 function renderPage() {
   const store = configureStore({
     reducer: {
+      ...nameIndexReducers,
       patchSets: patchSetsReducer,
       panels: panelsReducer,
       dashboards: dashboardsReducer,

@@ -3,6 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
+import { nameIndexReducers } from "../../../../test/nameIndexReducers";
 import { connectorsReducer } from "../../../connectors/state/connectorsSlice";
 import { pipelinesReducer } from "../../state/pipelinesSlice";
 import { applyPipelineProposal } from "../../services/pipelineProposalService";
@@ -56,7 +57,7 @@ const appliedResponse: PipelineProposalApplyResponse = {
 
 function makeStore() {
   return configureStore({
-    reducer: { pipelines: pipelinesReducer, connectors: connectorsReducer },
+    reducer: { ...nameIndexReducers, pipelines: pipelinesReducer, connectors: connectorsReducer },
   });
 }
 

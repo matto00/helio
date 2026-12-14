@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 
 import { CombinedProposalReview } from "./CombinedProposalReview";
 import type { CombinedProposal } from "../types/combinedProposal";
+import { createNameIndex } from "../../../shared/resourceNames";
 
 beforeAll(() => {
   // jsdom does not implement <dialog> showModal/close natively — mirrors
@@ -80,21 +81,95 @@ describe("CombinedProposalReview", () => {
     expect(screen.queryByText("$pipelineOutput")).not.toBeInTheDocument();
   });
 
-  it("renders a real (non-sentinel) outputId as-is for a data panel", () => {
+  it("names a real (non-sentinel) Output from the index and never prints its id", () => {
+    const id = "0b6f7a3e-1c2d-4e5f-8a9b-0c1d2e3f4a5b";
     renderReview({
       proposal: makeProposal({
         dashboard: {
           dashboardName: "Sales overview",
-          panels: [{ title: "Total sales", type: "output", outputId: "dt-real-id" }],
+          panels: [{ title: "Total sales", type: "output", outputId: id }],
         },
       }),
+      nameIndex: createNameIndex([{ id, kind: "output", name: "Indexed Output" }]),
+      outputsStatus: "succeeded",
     });
-    expect(screen.getByText("dt-real-id")).toBeInTheDocument();
+    expect(screen.getByText("Indexed Output")).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain(id);
   });
 
-  it("renders a field mapping when present", () => {
+  it("reads 'an existing Output' for an unnamed Output and claims nothing while Outputs load", () => {
+    renderReview({
+      proposal: makeProposal({
+        dashboard: {
+          dashboardName: "Sales overview",
+          panels: [{ title: "Total sales", type: "output", outputId: "dt-real-id-77" }],
+        },
+      }),
+      outputsStatus: "failed",
+    });
+    expect(screen.getByText("an existing Output")).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("dt-real-id-77");
+  });
+
+  it("shows Loading… for an Output row while the Outputs list has not loaded", () => {
+    renderReview({
+      proposal: makeProposal({
+        dashboard: {
+          dashboardName: "Sales overview",
+          panels: [{ title: "Total sales", type: "output", outputId: "dt-real-id-77" }],
+        },
+      }),
+      outputsStatus: "loading",
+    });
+    expect(screen.getByText("Loading…")).toBeInTheDocument();
+  });
+
+  // HEL-1547 / HEL-2042: the panel-level mapping is inert, so it is no longer shown.
+  it("shows no Mapping row and none of the mapping's text", () => {
     renderReview();
-    expect(screen.getByText("value → amount")).toBeInTheDocument();
+    expect(screen.queryByText("Mapping")).not.toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("value → amount");
+  });
+
+  it("shows none of the nine inert panel fields", () => {
+    renderReview({
+      proposal: makeProposal({
+        dashboard: {
+          dashboardName: "Sales overview",
+          panels: [
+            {
+              title: "Total sales",
+              type: "output",
+              outputId: "$pipelineOutput",
+              fieldMapping: { value: "inert-mapping-text" },
+              aggregation: { fn: "inert-aggregation-text" },
+              label: "inert-label-text",
+              unit: "inert-unit-text",
+              chartType: "inert-charttype-text",
+              xAxisLabel: "inert-xaxis-text",
+              yAxisLabel: "inert-yaxis-text",
+              seriesColors: ["inert-colors-text"],
+              sort: "inert-sort-text",
+            },
+          ],
+        },
+      } as unknown as Partial<CombinedProposal>),
+    });
+    expect(document.body.textContent).not.toMatch(/inert-/);
+  });
+
+  it("keeps the layout-free summary readable: panel type as a plain word, no JSON", () => {
+    renderReview();
+    expect(document.body.textContent).not.toContain('{"');
+    expect(screen.getByText("hello")).toBeInTheDocument();
+  });
+
+  it("has one Show details toggle whose raw JSON carries what the summary hides", () => {
+    renderReview();
+    expect(document.body.textContent).not.toContain("fieldMapping");
+    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+    expect(document.body.textContent).toContain('"fieldMapping"');
+    expect(screen.getAllByRole("button", { name: /show details|hide details/i })).toHaveLength(1);
   });
 
   it("renders a 'no panels' message when the dashboard proposal has no panels", () => {

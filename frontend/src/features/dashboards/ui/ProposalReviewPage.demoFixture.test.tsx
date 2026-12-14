@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
+import { nameIndexReducers } from "../../../test/nameIndexReducers";
 import { dashboardsReducer } from "../state/dashboardsSlice";
 import { fetchOutputs } from "../services/outputsService";
 import { ProposalReviewPage } from "./ProposalReviewPage";
@@ -45,7 +46,9 @@ const output: OutputSummary = {
 
 function renderPage() {
   return render(
-    <Provider store={configureStore({ reducer: { dashboards: dashboardsReducer } })}>
+    <Provider
+      store={configureStore({ reducer: { ...nameIndexReducers, dashboards: dashboardsReducer } })}
+    >
       <MemoryRouter initialEntries={[{ pathname: "/proposals/review", state: null }]}>
         <Routes>
           <Route path="/proposals/review" element={<ProposalReviewPage />} />

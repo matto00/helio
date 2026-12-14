@@ -3,8 +3,11 @@ import { InlineError } from "../../../shared/chrome/InlineError";
 import { InlineConnectorSetup } from "../../connectors/ui/InlineConnectorSetup";
 import { PipelineProposalSummary } from "../../pipelines/ui/proposalReview/PipelineProposalSummary";
 import type { ProposalPanel } from "../../dashboards/types/proposal";
+import { panelSummaryRows } from "../../dashboards/utils/proposalPanelSummary";
+import { EMPTY_NAME_INDEX, fieldLabel, type NameIndex } from "../../../shared/resourceNames";
 import type { CombinedProposal } from "../types/combinedProposal";
 import type { UnresolvedConnectorRef } from "../utils/unresolvedConnectorRefs";
+import { ReviewDetails } from "./ReviewDetails";
 import "./CombinedProposalReview.css";
 
 /** The reserved sentinel a combined proposal's dashboard panels may bind to,
@@ -16,38 +19,55 @@ const PIPELINE_OUTPUT_SENTINEL = "$pipelineOutput";
 // HEL-904 task 3.10: retargeted to the one panel kind requiring an Output binding.
 const DATA_PANEL_TYPES = new Set(["output"]);
 
-function boundOutputLabel(panel: ProposalPanel): string | null {
+export type OutputsStatus = "idle" | "loading" | "succeeded" | "failed";
+
+/** The bound Output's name, never its id: the sentinel reads as this pipeline's own output; an unnamed Output reads
+ *  "Loading…" until the workspace's Outputs have loaded, then "an existing Output" (HEL-2042 D2b). */
+function boundOutputLabel(
+  panel: ProposalPanel,
+  index: NameIndex,
+  outputsStatus: OutputsStatus,
+): string | null {
   if (!DATA_PANEL_TYPES.has(panel.type)) return null;
   if (!panel.outputId) return "—";
   if (panel.outputId === PIPELINE_OUTPUT_SENTINEL) return "This pipeline's own output";
-  return panel.outputId;
+  const known = index.get(panel.outputId)?.name;
+  if (known !== undefined) return known;
+  return outputsStatus === "loading" || outputsStatus === "idle"
+    ? "Loading…"
+    : "an existing Output";
 }
 
-function DashboardPanelRow({ panel }: { panel: ProposalPanel }) {
-  const boundName = boundOutputLabel(panel);
+function DashboardPanelRow({
+  panel,
+  index,
+  outputsStatus,
+}: {
+  panel: ProposalPanel;
+  index: NameIndex;
+  outputsStatus: OutputsStatus;
+}) {
+  const boundName = boundOutputLabel(panel, index, outputsStatus);
+  const extras = panelSummaryRows(panel, index);
   return (
     <li className="combined-proposal-review__panel">
       <div className="combined-proposal-review__panel-head">
         <span className="combined-proposal-review__panel-title">{panel.title}</span>
-        <span className="combined-proposal-review__type">{panel.type}</span>
+        <span className="combined-proposal-review__type">{fieldLabel(panel.type)}</span>
       </div>
       <dl className="combined-proposal-review__meta">
         {boundName && (
           <div className="combined-proposal-review__meta-row">
             <dt>Output</dt>
-            <dd className="mono">{boundName}</dd>
+            <dd aria-busy={boundName === "Loading…" || undefined}>{boundName}</dd>
           </div>
         )}
-        {panel.fieldMapping && Object.keys(panel.fieldMapping).length > 0 && (
-          <div className="combined-proposal-review__meta-row">
-            <dt>Mapping</dt>
-            <dd className="mono">
-              {Object.entries(panel.fieldMapping)
-                .map(([k, v]) => `${k} → ${v}`)
-                .join(", ")}
-            </dd>
+        {extras.map((row) => (
+          <div key={row.key} className="combined-proposal-review__meta-row">
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
           </div>
-        )}
+        ))}
       </dl>
     </li>
   );
@@ -55,6 +75,10 @@ function DashboardPanelRow({ panel }: { panel: ProposalPanel }) {
 
 interface CombinedProposalReviewProps {
   proposal: CombinedProposal;
+  /** Names for the existing objects the proposal references; defaults to knowing none. */
+  nameIndex?: NameIndex;
+  /** Whether the workspace's Outputs have loaded (drives "Loading…" vs "an existing Output"). */
+  outputsStatus?: OutputsStatus;
   applying: boolean;
   error?: string | null;
   /** HEL-829: unresolved connector references the nested pipeline's REST
@@ -79,6 +103,8 @@ interface CombinedProposalReviewProps {
  *  both halves atomically. */
 export function CombinedProposalReview({
   proposal,
+  nameIndex = EMPTY_NAME_INDEX,
+  outputsStatus = "succeeded",
   applying,
   error,
   unresolvedConnectorRefs = [],
@@ -125,7 +151,7 @@ export function CombinedProposalReview({
           <p className="eyebrow combined-proposal-review__section-label">
             Pipeline — {pipeline.pipelineName}
           </p>
-          <PipelineProposalSummary proposal={pipeline} />
+          <PipelineProposalSummary proposal={pipeline} nameIndex={nameIndex} />
           {unresolvedConnectorRefs.map((ref) => (
             <InlineConnectorSetup key={ref.key} reference={ref} onResolved={onConnectorResolved} />
           ))}
@@ -145,11 +171,18 @@ export function CombinedProposalReview({
           ) : (
             <ul className="combined-proposal-review__panels">
               {dashboard.panels.map((panel, index) => (
-                <DashboardPanelRow key={index} panel={panel} />
+                <DashboardPanelRow
+                  key={index}
+                  panel={panel}
+                  index={nameIndex}
+                  outputsStatus={outputsStatus}
+                />
               ))}
             </ul>
           )}
         </section>
+
+        <ReviewDetails value={proposal} />
 
         <InlineError error={error} />
       </div>

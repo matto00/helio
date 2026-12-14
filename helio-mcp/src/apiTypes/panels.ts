@@ -129,7 +129,9 @@ export interface ProposalPanel {
   /** `form` panels only (HEL-1148): the caller-owned `dataset` source the form appends rows to.
    *  Authoritative over `config.dataSourceId`; required on a `form`, rejected on any other kind. */
   dataSourceId?: string;
+  /** @deprecated Ignored when the proposal is applied: set it on the Output's config instead (HEL-1440). */
   fieldMapping?: Record<string, string>;
+  /** @deprecated Ignored when the proposal is applied: set it on the Output's config instead (HEL-1440). */
   aggregation?: MetricAggregationSpec | ChartAggregationSpec;
   content?: string;
   url?: string;
@@ -138,7 +140,9 @@ export interface ProposalPanel {
   xAxisLabel?: string;
   yAxisLabel?: string;
   seriesColors?: string[];
+  /** @deprecated Ignored when the proposal is applied: set it on the Output's config instead (HEL-1440). */
   label?: string;
+  /** @deprecated Ignored when the proposal is applied: set it on the Output's config instead (HEL-1440). */
   unit?: string;
   /** Timeline event ordering (HEL-321) — derived into config.timelineOptions.sort. */
   sort?: "asc" | "desc";

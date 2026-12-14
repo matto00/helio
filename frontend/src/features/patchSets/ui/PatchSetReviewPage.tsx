@@ -1,11 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageShell } from "../../../shared/ui/PageShell";
 import { PageStatus } from "../../../shared/ui/PageStatus";
 import { IS_DEV } from "../../../config/env";
-import { useAppDispatch } from "../../../hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import {
+  createNameIndex,
+  entriesFromPatchSet,
+  mergeNameIndexes,
+} from "../../../shared/resourceNames";
+import { selectStoreNameIndex } from "../../../shared/resourceNames/storeNameIndex";
 import { fetchDashboards } from "../../dashboards/services/dashboardService";
 import { fetchPanels } from "../../panels/services/panelService";
 import { dismissToast } from "../../toasts/state/toastsSlice";
@@ -55,6 +61,14 @@ export function PatchSetReviewPage() {
   const [previewNonce, setPreviewNonce] = useState(0);
 
   const patchSet = statePatchSet ?? demoPatchSet;
+
+  // HEL-2042 D2: targets are named from the previewed before/after (the preview already carries them) plus whatever
+  // the store holds; no extra request.
+  const storeIndex = useAppSelector(selectStoreNameIndex);
+  const nameIndex = useMemo(
+    () => mergeNameIndexes(createNameIndex(entriesFromPatchSet(patchSet, preview)), storeIndex),
+    [patchSet, preview, storeIndex],
+  );
 
   useEffect(() => {
     if (!useDemoFixture) return;
@@ -231,6 +245,7 @@ export function PatchSetReviewPage() {
     <PageShell>
       <PatchSetReview
         preview={preview}
+        nameIndex={nameIndex}
         applying={applying}
         error={applyError}
         conflict={conflict}

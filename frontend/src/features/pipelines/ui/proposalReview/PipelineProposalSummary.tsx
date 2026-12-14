@@ -1,4 +1,10 @@
 import "./PipelineProposalReview.css";
+import {
+  EMPTY_NAME_INDEX,
+  looksLikeRawId,
+  summaryFields,
+  type NameIndex,
+} from "../../../../shared/resourceNames";
 import type {
   PipelineProposal,
   PipelineProposalOutput,
@@ -8,43 +14,55 @@ import { buildProposalLaneGraph } from "../../utils/proposalLaneGraph";
 import { secondaryInputOf } from "../../state/laneLayout";
 import type { PipelineStepConfig } from "../../types/pipelineStep";
 
-/** Truncated, best-effort JSON summary of a step/source's `config` — never a
- *  per-kind switch (design.md D4). A step kind the frontend doesn't yet
- *  recognize still renders this way instead of crashing. */
-function summarizeConfig(config: Record<string, unknown> | undefined): string {
-  if (!config || Object.keys(config).length === 0) return "—";
-  const json = JSON.stringify(config);
-  return json.length > 140 ? `${json.slice(0, 140)}…` : json;
+/** A proposal-local client id ("s1") is a label; an id-shaped one is scrubbed so a review never prints a real id. */
+const localLabel = (id: string): string => (looksLikeRawId(id) ? "an earlier step" : id);
+
+function SettingsList({ rows }: { rows: ReturnType<typeof summaryFields> }) {
+  return (
+    <dl className="pipeline-proposal-review__meta">
+      {rows.map((row) => (
+        <div key={row.key} className="pipeline-proposal-review__meta-row">
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 
-function SourceSummary({ source }: { source: PipelineProposal["roots"][number] }) {
+function SourceSummary({
+  source,
+  index,
+}: {
+  source: PipelineProposal["roots"][number];
+  index: NameIndex;
+}) {
   if (source.sourceId) {
+    const name = index.get(source.sourceId)?.name;
     return (
       <dl className="pipeline-proposal-review__meta">
         <div className="pipeline-proposal-review__meta-row">
           <dt>Source</dt>
-          <dd className="mono">Existing source ({source.sourceId})</dd>
+          <dd>
+            {name === undefined ? "An existing data source" : `Existing data source: ${name}`}
+          </dd>
         </div>
       </dl>
     );
   }
 
-  const configEntries = Object.entries(source.config ?? {});
   return (
-    <dl className="pipeline-proposal-review__meta">
-      <div className="pipeline-proposal-review__meta-row">
-        <dt>Source</dt>
-        <dd className="mono">
-          New {source.type ?? "unknown"} source{source.name ? ` "${source.name}"` : ""}
-        </dd>
-      </div>
-      {configEntries.map(([key, value]) => (
-        <div key={key} className="pipeline-proposal-review__meta-row">
-          <dt>{key}</dt>
-          <dd className="mono">{typeof value === "string" ? value : JSON.stringify(value)}</dd>
+    <>
+      <dl className="pipeline-proposal-review__meta">
+        <div className="pipeline-proposal-review__meta-row">
+          <dt>Source</dt>
+          <dd>
+            New {source.type ?? "unknown"} source{source.name ? ` "${source.name}"` : ""}
+          </dd>
         </div>
-      ))}
-    </dl>
+      </dl>
+      <SettingsList rows={summaryFields(source.config, { index })} />
+    </>
   );
 }
 
@@ -61,13 +79,16 @@ function StepRow({
   step,
   index,
   outputsByStep,
+  nameIndex,
 }: {
   step: PipelineProposalStep;
   index: number;
   outputsByStep: Map<string, PipelineProposalOutput[]>;
+  nameIndex: NameIndex;
 }) {
   const rejoinTarget = rejoinSecondInputOf(step);
   const boundOutputs = outputsByStep.get(step.clientId) ?? [];
+  const settings = summaryFields(step.config, { index: nameIndex });
   return (
     <li className="pipeline-proposal-review__step">
       <div className="pipeline-proposal-review__step-head">
@@ -78,16 +99,22 @@ function StepRow({
         )}
       </div>
       {!step.parentStepId && step.rootClientId && (
-        <p className="pipeline-proposal-review__step-config mono">root: {step.rootClientId}</p>
-      )}
-      {rejoinTarget && (
-        <p className="pipeline-proposal-review__step-config mono">
-          second input (rejoin): step {rejoinTarget}
+        <p className="pipeline-proposal-review__step-config">
+          root: {looksLikeRawId(step.rootClientId) ? "a root" : step.rootClientId}
         </p>
       )}
-      <p className="pipeline-proposal-review__step-config mono">{summarizeConfig(step.config)}</p>
+      {rejoinTarget && (
+        <p className="pipeline-proposal-review__step-config">
+          second input (rejoin): step {localLabel(rejoinTarget)}
+        </p>
+      )}
+      {settings.length === 0 ? (
+        <p className="pipeline-proposal-review__step-config">No settings</p>
+      ) : (
+        <SettingsList rows={settings} />
+      )}
       {boundOutputs.length > 0 && (
-        <p className="pipeline-proposal-review__step-config mono">
+        <p className="pipeline-proposal-review__step-config">
           Outputs: {boundOutputs.map((o) => o.name).join(", ")}
         </p>
       )}
@@ -108,12 +135,12 @@ function OutputRow({ output, index }: { output: PipelineProposalOutput; index: n
       <dl className="pipeline-proposal-review__meta">
         <div className="pipeline-proposal-review__meta-row">
           <dt>Name</dt>
-          <dd className="mono">{output.name}</dd>
+          <dd>{output.name}</dd>
         </div>
         <div className="pipeline-proposal-review__meta-row">
           <dt>Attached to</dt>
-          <dd className="mono">
-            {output.nodeStepClientId ? `step ${output.nodeStepClientId}` : "a root"}
+          <dd>
+            {output.nodeStepClientId ? `step ${localLabel(output.nodeStepClientId)}` : "a root"}
           </dd>
         </div>
       </dl>
@@ -123,13 +150,18 @@ function OutputRow({ output, index }: { output: PipelineProposalOutput; index: n
 
 interface PipelineProposalSummaryProps {
   proposal: PipelineProposal;
+  /** Names for the existing objects the proposal references (HEL-2042); defaults to knowing none. */
+  nameIndex?: NameIndex;
 }
 
 /** Read-only render of a `PipelineProposal`'s roots, lane structure, and
- *  proposed Outputs (design.md D4/D5, HEL-914 task 6.8) — reused unmodified inside
+ *  proposed Outputs (design.md D4/D5, HEL-914 task 6.8) — reused inside
  *  `CombinedProposalReview`. Renders nothing else; the Modal chrome +
  *  Accept/Reject footer live in the wrapping `PipelineProposalReview`. */
-export function PipelineProposalSummary({ proposal }: PipelineProposalSummaryProps) {
+export function PipelineProposalSummary({
+  proposal,
+  nameIndex = EMPTY_NAME_INDEX,
+}: PipelineProposalSummaryProps) {
   const stepByClientId = new Map(proposal.steps.map((s) => [s.clientId, s]));
   const outputsByStep = new Map<string, PipelineProposalOutput[]>();
   for (const output of proposal.outputs ?? []) {
@@ -151,7 +183,7 @@ export function PipelineProposalSummary({ proposal }: PipelineProposalSummaryPro
             <div className="pipeline-proposal-review__step-head">
               <span className="pipeline-proposal-review__step-index mono">{index + 1}</span>
             </div>
-            <SourceSummary source={root} />
+            <SourceSummary source={root} index={nameIndex} />
           </div>
         ))}
       </section>
@@ -166,14 +198,14 @@ export function PipelineProposalSummary({ proposal }: PipelineProposalSummaryPro
         ) : (
           graph.lanes.map((lane) => (
             <div key={lane.id} className="pipeline-proposal-review__lane">
-              <p className="pipeline-proposal-review__lane-label mono">
+              <p className="pipeline-proposal-review__lane-label">
                 {/* HEL-968: `primaryLaneId` retired -- every root-level lane
                  * (`parentStepId === undefined`) renders the same
                  * unprefixed label a single root's lane always did; no
                  * root is styled/labelled as primary (R3). */}
                 {lane.parentStepId === undefined
                   ? "Primary lane"
-                  : `Lane branching off step ${lane.parentStepId}`}
+                  : `Lane branching off step ${localLabel(lane.parentStepId)}`}
               </p>
               <ul className="pipeline-proposal-review__steps">
                 {lane.steps.map((laneStep) => {
@@ -186,6 +218,7 @@ export function PipelineProposalSummary({ proposal }: PipelineProposalSummaryPro
                       step={original}
                       index={overallIndex}
                       outputsByStep={outputsByStep}
+                      nameIndex={nameIndex}
                     />
                   );
                 })}

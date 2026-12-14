@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { EmptyState } from "../../../shared/ui/EmptyState";
@@ -6,7 +6,18 @@ import { PageShell } from "../../../shared/ui/PageShell";
 import { PageStatus } from "../../../shared/ui/PageStatus";
 import { ERROR_KIND_ICON } from "../../../shared/chrome/InlineError";
 import { IS_DEV } from "../../../config/env";
-import { useAppDispatch } from "../../../hooks/reduxHooks";
+import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import {
+  createNameIndex,
+  entriesFromProposal,
+  mergeNameIndexes,
+} from "../../../shared/resourceNames";
+import { selectStoreNameIndex } from "../../../shared/resourceNames/storeNameIndex";
+import {
+  fetchAllOutputs,
+  selectAllOutputs,
+  selectAllOutputsStatus,
+} from "../../pipelines/state/outputsSlice";
 import { fetchOutputs, type OutputSummary } from "../services/outputsService";
 import { postAuthoringOutcome } from "../services/authoringService";
 import { applyProposal } from "../state/dashboardsSlice";
@@ -106,17 +117,45 @@ export function ProposalReviewPage() {
     setRetryToken((t) => t + 1);
   }
 
+  // HEL-2042 D2a: on the real hand-off path the workspace's Outputs come from the store's all-Outputs list, loaded once
+  // here when idle (the command palette is the only other loader), so a bound Output is named and "not found" is only
+  // claimed after the list has loaded. The DEV demo-fixture path keeps its own fetch above.
+  const storeOutputs = useAppSelector(selectAllOutputs);
+  const storeOutputsStatus = useAppSelector(selectAllOutputsStatus);
+  const storeIndex = useAppSelector(selectStoreNameIndex);
+  const requestedOutputs = useRef(false);
+  useEffect(() => {
+    if (!stateProposal || storeOutputsStatus !== "idle" || requestedOutputs.current) return;
+    requestedOutputs.current = true;
+    void dispatch(fetchAllOutputs());
+  }, [stateProposal, storeOutputsStatus, dispatch]);
+
+  const reviewOutputs = useMemo(
+    () => (stateProposal ? storeOutputs : (outputs ?? [])),
+    [stateProposal, storeOutputs, outputs],
+  );
+  const outputsStatus = stateProposal
+    ? storeOutputsStatus
+    : outputs !== null
+      ? ("succeeded" as const)
+      : ("loading" as const);
+
   const outputsById = useMemo<Record<string, ReviewOutput>>(() => {
     const map: Record<string, ReviewOutput> = {};
-    for (const output of outputs ?? []) map[output.id] = { name: output.name };
+    for (const output of reviewOutputs) map[output.id] = { name: output.name };
     return map;
-  }, [outputs]);
+  }, [reviewOutputs]);
 
   const proposal = useMemo<DashboardProposal | null>(() => {
     if (stateProposal) return stateProposal;
     if (!useDemoFixture || !outputs) return null;
     return synthesizeDemoProposal(outputs);
   }, [stateProposal, useDemoFixture, outputs]);
+
+  const nameIndex = useMemo(
+    () => mergeNameIndexes(createNameIndex(entriesFromProposal("dashboard", proposal)), storeIndex),
+    [proposal, storeIndex],
+  );
 
   const handleAccept = async (edited: DashboardProposal) => {
     setApplying(true);
@@ -222,6 +261,8 @@ export function ProposalReviewPage() {
       <ProposalReview
         proposal={proposal}
         outputsById={outputsById}
+        outputsStatus={outputsStatus}
+        nameIndex={nameIndex}
         applying={applying}
         error={applyError}
         onAccept={handleAccept}

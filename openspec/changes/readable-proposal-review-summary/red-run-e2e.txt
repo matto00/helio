@@ -1,0 +1,1256 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27474",
+      "url": "https://127.0.0.1:27474/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2042-proposal-review-summary.spec.ts",
+      "file": "hel2042-proposal-review-summary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 390px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12286,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b965a573-4b8a-4bfa-ace7-8e026c3bf4a7 pipeline 98f283fe-b45f-428a-be3f-c711070da631 outputs caec3026-0578-420b-be5f-715d06a059f2 30b6e6fe-1920-4da9-859a-0ac672ea88be dashboard 73002431-3e27-4993-94d3-3d981511eb12\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:28:29.457Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-07ee9-as-a-summary-at-390px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-07ee9-as-a-summary-at-390px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-b3403257ba4cd6ca5fe5",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 390px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10263,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source a0c83410-66b4-43ef-94c1-b4fcea83b173 pipeline d1c81cc1-8c3f-4410-aac3-1c1868b0a0d8 outputs 5c76d038-61b2-4fcc-a7aa-352878dbd06c 5ba0c272-722d-4739-865e-842d0fc741d5 dashboard f6b46cee-8833-48fc-a63d-84dd37376152\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:28:42.189Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-cb1ae--as-a-summary-at-390px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-cb1ae--as-a-summary-at-390px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-7baa2f44ed50763aa32b",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 1280px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11574,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b3880e0f-686f-40a2-8ed6-b836de816b27 pipeline 8368056b-6ef5-4d43-9660-7d4edead8ba3 outputs 6dba1936-cebd-47b7-ba60-13708f47e26c d96789ce-b178-49f2-b2bf-48ac27d2d5f4 dashboard 18b1ec6b-ac1a-419f-a48d-12f7ea665353\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:28:52.900Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-3663a-s-a-summary-at-1280px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-3663a-s-a-summary-at-1280px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-8ba6170456b9052fd45f",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 1280px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11373,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c754a27d-7d42-46a3-b02c-9feb9413e264 pipeline 41b9d7dd-dbf0-4257-a8e7-f77402ce858b outputs 4229acca-ca7e-4c2b-896f-11baa1002608 23d5d3ef-1f6a-44d8-ae7f-73de741e2099 dashboard 803e9985-88c7-4f17-b6e3-5dd3ec81e4af\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:29:04.927Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-8df2d-as-a-summary-at-1280px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-8df2d-as-a-summary-at-1280px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-c884aba46ece6ac0fe84",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 390px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10575,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 21d53405-e4dd-4530-84e1-6644b6c62a02 pipeline ccd8da73-848f-4737-84fa-219cf65d7afe outputs 919f11c4-e93b-4c71-ae91-c9522a7345c8 f7603163-c27a-4dc4-8b36-c087f82cf8ff dashboard 6cd4f964-6c1c-4b71-bf4d-3705f2975d9d\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:29:16.740Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-b2ca7-as-a-summary-at-390px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-b2ca7-as-a-summary-at-390px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-064a165107d5f60d297a",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 390px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11298,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 641cd185-8c1b-4dae-b02c-59237f59dc17 pipeline 5f6d7ae0-c403-4d06-9f6f-9eeb8e8344e4 outputs e30a865d-e4df-44a9-a6d9-65e217f1b7c2 e3a8e160-09f2-4dc8-865d-9697287dd027 dashboard af7f171e-8ed7-4a64-8812-39703a963f4f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:29:27.803Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-bf655--as-a-summary-at-390px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-bf655--as-a-summary-at-390px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-0afcfb2b8586d9150d5f",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 1280px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11010,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source fce71937-e6d7-4c4d-a59f-edf3b68aa3f3 pipeline d1a068db-87da-4075-b628-35bcb401106d outputs c3563c27-dcb9-46eb-84c8-3a94b66fe5c8 87349c67-940c-427e-a792-b5937f3667f8 dashboard 01f1f3b7-d9c0-43e0-9380-702b7073e8a7\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:29:39.603Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-e310f-s-a-summary-at-1280px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-e310f-s-a-summary-at-1280px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-72d80da0116e292af5c4",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 1280px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10731,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source e636a816-3c25-462c-abf6-a16e89aa0333 pipeline 596168ef-7f32-4f8a-a198-088e16e62d7b outputs 940cf099-4e88-4feb-a8e1-fe075dbbca97 54dbb1ae-0034-452f-a266-dcf1e52f8897 dashboard 6b64cbe7-f184-458e-a9ff-0028eeeb6b41\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:29:51.109Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-ebf3b-as-a-summary-at-1280px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-ebf3b-as-a-summary-at-1280px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-f459da87f67675d4db72",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 390px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11447,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 79dd032e-32d7-461e-8b21-0cac862b2636 pipeline 888f5139-3cf0-420c-9833-2693b914e29a outputs 3adec696-09d3-42a2-a443-13a51e27f8e5 4ad313cf-efb6-41c4-83d1-a6734b7357ba dashboard d588c226-8a84-4a97-b29d-499a6c40d6e0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:30:02.342Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-1c1b1-as-a-summary-at-390px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-1c1b1-as-a-summary-at-390px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-c6af3429753e4ea5c071",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 390px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11205,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c89e22bd-77f8-4da7-aa3b-ac22c1690b58 pipeline 772b41db-405a-48e7-bc13-d294b4378ee4 outputs d5243369-4430-4b1c-b003-e333e586596d 9a775c03-fcbc-4413-bdb9-df5242bd1f16 dashboard 19722036-a831-41b2-99dd-0b6966582353\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:30:14.271Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-8e653--as-a-summary-at-390px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-8e653--as-a-summary-at-390px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-d120cdd26c1756f462c5",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 1280px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11192,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source dbd091ba-9a9a-44d0-866b-a4173c369b8d pipeline ea69f02a-490d-4e2a-a52e-c0bfda64fa2d outputs 659886b3-cb94-46e8-bcf9-5513d48807e7 7d27c83c-5c47-4385-bc56-e8044525bc73 dashboard a6d292ea-8a10-4261-8b39-8b5ab839dc74\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:30:25.971Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-6db60-s-a-summary-at-1280px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-6db60-s-a-summary-at-1280px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-a6551d99bb9d237b78e0",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 1280px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11391,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source d8ddde4b-f6af-4055-90f3-8bfbe12c0d30 pipeline 874da228-8e09-479f-9180-b93a9b56398f outputs d05a2bca-5ac6-4779-8518-c3e6c7fbec5b edbe5442-9bdf-421e-b717-6f3a6c9fe60c dashboard dc837a40-5f98-470b-b5a3-4cf2c1610878\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:30:37.667Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-86522-as-a-summary-at-1280px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-86522-as-a-summary-at-1280px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-1ff9cda60690fcad1eee",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 390px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9729,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 175afd13-5692-48b2-a676-7a8f4feb450b pipeline e617ab66-48c2-4353-a2f2-8a3c1e555144 outputs ee089166-840f-4a32-8788-4428251dc093 e770559a-cf05-4609-bf3b-d99a491b3f1c dashboard e2a9fdc5-bcd8-475a-93f9-edb71b796676\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:30:49.512Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-91426-as-a-summary-at-390px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-91426-as-a-summary-at-390px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-d0ab1fd45e8cb4a0812b",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 390px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9730,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 74ac63b1-e771-4e36-bcaf-88d2a0214ed7 pipeline f2f0ac19-cc12-4eb3-80ca-62cb0b97b501 outputs 81fcea52-e484-448d-8379-0a86338cc0e8 74b0cbe9-73ac-4685-b791-8e2d97874fbe dashboard e8c4c27b-2dff-4c59-b4ec-2352662ac6c1\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:30:59.677Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-650af--as-a-summary-at-390px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-650af--as-a-summary-at-390px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-85c4c01af4c3776fe06b",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 1280px, light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9754,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 2fdef016-76eb-4b6f-9585-08e5a3e2bdde pipeline a1af69e0-8b2b-40e7-8ba2-329993f89b4c outputs 58180c3a-a36b-4bae-9eb7-096b72c302da bf6da642-1ac3-4d7f-b292-db7283783feb dashboard fcd48740-e399-4ec1-8296-712be8798da1\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:31:09.845Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-3e291-s-a-summary-at-1280px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-3e291-s-a-summary-at-1280px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-ff84a9792133e68c6714",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 1280px, dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9695,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                      "column": 85,
+                      "line": 64
+                    },
+                    "snippet": "  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                        "column": 85,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').getByRole('button', { name: /show details/i }).first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: /show details/i }).first()\u001b[22m\n\n\n  62 |         const dialog = page.getByRole(\"dialog\");\n  63 |         await expect(dialog).toBeVisible();\n> 64 |         await expect(dialog.getByRole(\"button\", { name: /show details/i }).first()).toBeVisible();\n     |                                                                                     ^\n  65 |         await expect(dialog.getByText(\"Loading…\")).toHaveCount(0);\n  66 |         await page.screenshot({ path: evidencePath(\"HEL-2042\", `${kind}-${theme}-${width}.png`) });\n  67 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts:64:85"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 09d37d07-dad9-4ab4-a193-068e005a1caf pipeline f24aede7-1d01-42ca-94d7-307a6dcebfe7 outputs 30496f7c-6106-478e-9191-363f3e1a89dc f5f8a1ca-33bf-4126-af99-2a40723551b7 dashboard 30e3f0bd-e8c5-4852-b9ce-17129868722e\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T21:31:20.044Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-19a90-as-a-summary-at-1280px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/test-results/hel2042-proposal-review-su-19a90-as-a-summary-at-1280px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/readable-proposal-review-summary/HEL-2042/e2e/hel2042-proposal-review-summary.spec.ts",
+                    "column": 85,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-514e656a77a9dbfefa1f",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T21:28:28.920Z",
+    "duration": 181038.395,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 16,
+    "flaky": 0
+  }
+}
