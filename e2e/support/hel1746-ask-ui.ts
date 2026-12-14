@@ -162,12 +162,14 @@ export function assertLanePort(page: Page) {
   expect(origin, "the page must be on this lane's dev server").toBe(`http://localhost:${DEV_PORT}`);
 }
 
-export const drawer = (page: Page) => page.getByRole("dialog", { name: "Ask about this panel" });
-export const askField = (scope: Page | Locator) =>
-  scope.getByRole("textbox", { name: "Your question" });
-
 /** The title of the panel the ask is opened from (the seeded table panel). */
 export const ASK_PANEL_TITLE = "Orders";
+
+/** HEL-2053: the drawer is titled `Ask about "<panel title>"`. */
+export const drawer = (page: Page) =>
+  page.getByRole("dialog", { name: `Ask about "${ASK_PANEL_TITLE}"` });
+export const askField = (scope: Page | Locator) =>
+  scope.getByRole("textbox", { name: "Your question" });
 
 /**
  * HEL-2031 -- the ask opener: the panel's actions menu on desktop (keyboard only: Enter on the trigger, arrow to the

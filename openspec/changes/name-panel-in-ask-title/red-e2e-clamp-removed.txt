@@ -1,0 +1,18 @@
+HEL-2053 red e2e run, re-recorded against the CURRENT 4-test spec (light/dark x desktop/phone): the clamp rule disabled
+(selector in frontend/src/features/ask/ui/ask.css renamed to `.ask-drawer .ui-modal__title-MUTATED`), the rest of the
+implementation in place. Lane DB helio_hel2053, keyless backend (scripts/e2e-backend.sh lane-start, ANTHROPIC_API_KEY empty).
+Command: nice -n 19 npx playwright test e2e/hel2053-ask-title-names-panel.spec.ts --workers=2
+
+Output lines (quoted):
+  x  1 [dev] > e2e/hel2053-ask-title-names-panel.spec.ts:39:9 > ... (light desktop) (11.7s)
+  x  2 [dev] > e2e/hel2053-ask-title-names-panel.spec.ts:39:9 > ... (light phone) (10.4s)
+  x  3 [dev] > e2e/hel2053-ask-title-names-panel.spec.ts:39:9 > ... (dark desktop) (10.5s)
+  x  4 [dev] > e2e/hel2053-ask-title-names-panel.spec.ts:39:9 > ... (dark phone) (10.2s)
+  In each of the four:
+    - Expected  - 2 / + Received  + 2
+    -   "overflows": true,   +   "overflows": false,
+    -   "twoLines": true,    +   "twoLines": false,
+    - Timeout 5000ms exceeded while waiting on the predicate
+  4 failed
+
+All four get past the accessible-name, heading-text and title-attribute assertions and fail only the clamp poll.

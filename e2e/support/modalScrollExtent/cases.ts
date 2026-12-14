@@ -273,7 +273,7 @@ export const CASES: ModalCase[] = [
       // HEL-2031: the ask opens from the Output panel's actions menu.
       await page.getByRole("button", { name: `${PANEL_TITLE} panel actions` }).click();
       await page.getByRole("menuitem", { name: "Ask about this panel" }).click();
-      const d = page.getByRole("dialog", { name: "Ask about this panel" });
+      const d = page.getByRole("dialog", { name: `Ask about "${PANEL_TITLE}"` });
       await expect(d).toBeVisible();
       return d;
     },
