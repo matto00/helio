@@ -1,0 +1,59 @@
+Cycle 2 red run: the new and updated tests against the cycle 1 implementation (HEL-2041 evaluation-1.md change requests 1-2 and suggestions a, b, c).
+Command: cd frontend && NO_COLOR=1 FORCE_COLOR=0 nice -n 19 npx jest --maxWorkers=3 --silent --noStackTrace --testPathPatterns='resourceNames|toolStepSentence|ToolCallIndicator|remarkNameKnownIds|toolSteps' | (ANSI stripped, blank lines removed)
+The ActiveConversationPanel.toolSteps failure also prints a ~250-line DOM dump of the rendered panel; it is replaced below by "[DOM dump omitted]". Everything else is verbatim.
+
+FAIL src/shared/resourceNames/resourceNames.test.ts
+  ● resourceLabel › does not repeat the kind noun when the name already ends with it
+    expect(received).toBe(expected) // Object.is equality
+    Expected: "the Orders pipeline"
+    Received: "the Orders pipeline pipeline"
+  ● scrubIdTokens › names a known id instead of dropping it
+    expect(received).toBe(expected) // Object.is equality
+    Expected: "see Revenue."
+    Received: "see the Revenue Output."
+  ● scrubIdTokens › does not double a noun in a quoted query
+    expect(received).toBe(expected) // Object.is equality
+    Expected: "revenue Sales overview report"
+    Received: "revenue the Sales overview dashboard report"
+  ● entriesFromToolResult › entriesFromProposal and entriesFromPatchSet read bodies without tool names, and a target parentId is a pipeline
+    expect(received).toEqual(expected) // deep equality
+    Expected: {"kind": "dashboard", "name": undefined}
+    Received: undefined
+FAIL src/features/assistant/ui/ToolCallIndicator.test.tsx
+  ● ToolCallIndicator › describes each Details button by its step sentence and labels the Input and Result blocks
+    expect(received).toBeTruthy()
+    Received: ""
+FAIL src/features/assistant/toolStepSentence.test.ts
+  ● describeToolStep › does not repeat the kind noun when a name already ends with it
+    expect(received).toBe(expected) // Object.is equality
+    Expected: "Looked up the Orders pipeline"
+    Received: "Looked up the Orders pipeline pipeline"
+  ● describeToolStep › drops a trailing 'tool' from an unknown tool name
+    expect(received).toBe(expected) // Object.is equality
+    Expected: "Used the some future tool"
+    Received: "Used the some future tool tool"
+FAIL src/features/assistant/ui/remarkNameKnownIds.test.ts
+  ● remarkNameKnownIds › replaces a known id in prose by its name
+    -     "value": "I changed Sales overview for you",
+    +     "value": "I changed the Sales overview dashboard for you",
+  ● remarkNameKnownIds › inserts the bare name, so the model's own article and noun are not doubled
+    -     "value": "The Sales overview board and the dashboard Sales overview feed an Output.",
+    +     "value": "The the Sales overview dashboard board and the dashboard the Sales overview dashboard feed an Output.",
+  ● remarkNameKnownIds › turns an inline code that is wholly a known id into plain text
+    -     "value": "Sales overview",
+    +     "value": "the Sales overview dashboard",
+  ● remarkNameKnownIds › keeps a link href while naming its visible text
+    -     "value": "open Sales overview",
+    +     "value": "open the Sales overview dashboard",
+  ● remarkNameKnownIds › inserts names as text values, so a name cannot inject markdown
+    -     "value": "**bold** [x](y)",
+    +     "value": "the **bold** [x](y) dashboard",
+  ● nameKnownIdsInText › names known ids in a plain string (the Suspense fallback)
+    Expected: "Edited Sales overview."
+    Received: "Edited the Sales overview dashboard."
+FAIL src/features/assistant/ui/ActiveConversationPanel.toolSteps.test.tsx
+  ● ActiveConversationPanel tool steps › renders sentences and a web_search step, and names a known id in the reply
+    TestingLibraryElementError: Unable to find an element with the text: I opened Sales overview for you.. (the rendered fallback reads "I opened the Sales overview dashboard for you.")
+    [DOM dump omitted]
+Test Suites: 5 failed, 2 passed, 7 total
+Tests: 14 failed, 57 passed, 71 total

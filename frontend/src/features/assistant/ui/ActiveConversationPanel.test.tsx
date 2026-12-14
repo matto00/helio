@@ -172,11 +172,9 @@ describe("ActiveConversationPanel", () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText('Searching: find(query: "revenue")')).toBeInTheDocument(),
+      expect(screen.getByText(/^Started to search for "revenue"/)).toBeInTheDocument(),
     );
-    expect(
-      screen.getByText('Looking up: get_resource(id: "dt-1", type: "dataType")'),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/^Started to look up an Output/)).toBeInTheDocument();
   });
 
   // HEL-665 tasks.md 3.1 — renders ProposalHandoff when proposalExtraction finds a result.

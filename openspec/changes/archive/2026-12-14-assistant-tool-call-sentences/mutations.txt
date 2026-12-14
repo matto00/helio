@@ -1,0 +1,49 @@
+Mutations (a)-(f) from design.md Testing, each made on the committed implementation, run, recorded and reverted
+(git status clean afterwards). Runner lines filtered with grep for FAIL/Tests/● and Playwright's Error/Expected/Received.
+
+(a) Drop the transcript name index (ActiveConversationPanel uses only the store index)
+    jest --testPathPatterns='features/assistant'
+    FAIL src/features/assistant/ui/ActiveConversationPanel.toolSteps.test.tsx
+      ● ActiveConversationPanel tool steps › renders sentences and a web_search step, and names a known id in the reply
+    Tests: 1 failed, 248 passed, 249 total
+
+(b) Remove looksLikeId scrubbing (scrubIdTokens returns the token unchanged)
+    jest --testPathPatterns='resourceNames|features/assistant'
+    FAIL src/features/assistant/toolStepSentence.test.ts
+      ● describeToolStep › never prints a fixture id for any tool
+      ● describeToolStep › scrubs an id embedded in a query, token by token, and truncates long queries
+    FAIL src/shared/resourceNames/resourceNames.test.ts
+      ● scrubIdTokens › scrubs an id embedded in a longer string token by token
+    Tests: 3 failed, 272 passed, 275 total
+
+(c) Drop aria-expanded from the Details toggle
+    jest --testPathPatterns='features/assistant'
+    FAIL src/features/assistant/ui/ToolCallIndicator.test.tsx
+      ● ToolCallIndicator › has a Details toggle wired with aria-expanded and aria-controls to a region that is unmounted when closed
+      ● ToolCallIndicator › is a native focusable button, so Enter and Space operate it
+    Tests: 2 failed, 247 passed, 249 total
+
+(d) Unwire remarkNameKnownIds from AssistantMarkdownView (jest cannot see it: react-markdown is mocked there, so the e2e is the net)
+    playwright test e2e/hel2041-tool-step-sentences.spec.ts -g "1280px, light"
+      ✘  1 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 1280px, light (9.2s)
+      Expected string: "Found it: the Sales overview dashboard."
+      Received string: "Found it: 3f2b8c1e-9d4a-4e7b-8a21-5c6d7e8f9a0b. Open the board."
+      1 failed
+
+(e) Remove redactSecrets from the Details view
+    jest --testPathPatterns='features/assistant|resourceNames'
+    FAIL src/features/assistant/ui/ToolCallIndicator.test.tsx
+      ● ToolCallIndicator › never shows a secret in the default view or in Details
+    Tests: 1 failed, 274 passed, 275 total
+
+(f) Make the plugin also rewrite link.url
+    jest --testPathPatterns='remarkNameKnownIds'
+    FAIL src/features/assistant/ui/remarkNameKnownIds.test.ts
+      ● remarkNameKnownIds › keeps a link href while naming its visible text
+      ● remarkNameKnownIds › skips the text of an autolink whose text equals its url
+    Tests: 2 failed, 10 passed, 12 total
+    playwright test e2e/hel2041-tool-step-sentences.spec.ts -g "1280px, light"
+      ✘  1 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 1280px, light (9.5s)
+      Expected string: "https://example.com/dashboards/3f2b8c1e-9d4a-4e7b-8a21-5c6d7e8f9a0b"
+      Received string: "https://example.com/dashboards/the%20Sales%20overview%20dashboard"
+      1 failed

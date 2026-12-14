@@ -26,14 +26,15 @@
   font-size: var(--text-xs);
 }
 
+/* HEL-2041: the step is a plain sentence (body font); only the Details input/result stay mono. */
 .tool-call-indicator__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--app-text-muted);
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .tool-call-indicator__toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -41,17 +42,52 @@
   border: none;
   background: none;
   padding: 0;
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--app-text-muted);
   cursor: pointer;
   transition: color var(--app-transition);
 }
 
+.tool-call-indicator__toggle:focus-visible {
+  outline: var(--app-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--app-radius-sm);
+}
+
 @media (hover: hover) {
   .tool-call-indicator__toggle:hover {
     color: var(--app-text);
   }
+}
+
+/* The 44px touch floor via the expander pattern (shared/ui/tapTarget.css): the painted toggle stays small, the hit
+   region grows. */
+@media (max-width: 768px), (pointer: coarse) {
+  .tool-call-indicator__toggle {
+    position: relative;
+  }
+
+  .tool-call-indicator__toggle::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+
+.tool-call-indicator__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tool-call-indicator__detail-label {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
 }
 
 .tool-call-indicator__detail {

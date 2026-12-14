@@ -1,0 +1,13 @@
+Green runs after implementation (HEL-2041 tasks 6.2, 6.3). Filtered runner lines, verbatim.
+
+sbt: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantSystemPromptSpec"
+[info] Tests: succeeded 21, failed 0, canceled 0, ignored 0, pending 0
+exit=0
+
+e2e (lane DB helio_hel2041, DEV_PORT=7473, BACKEND_PORT=10380): npx playwright test e2e/hel2041-tool-step-sentences.spec.ts --workers=2 --reporter=list
+  ✓  1 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 390px, light (6.9s)
+  ✓  2 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 390px, dark (6.1s)
+  ✓  3 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 1280px, light (6.4s)
+  ✓  4 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 1280px, dark (6.8s)
+userCleanup: removed 4 of 4 conversation folders, 0 failed
+  4 passed (27.1s)

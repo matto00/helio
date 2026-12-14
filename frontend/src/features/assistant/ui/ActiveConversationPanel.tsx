@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "./ActiveConversationPanel.css";
@@ -6,7 +6,9 @@ import { selectConversation, TierRequestAccessCopy } from "../state/assistantCon
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { Spinner } from "../../../shared/ui/Spinner";
+import { selectStoreNameIndex } from "../../../shared/resourceNames/storeNameIndex";
 import { answerGroupModels } from "../answerModels";
+import { buildConversationNameIndex } from "../conversationNameIndex";
 import { useStickToBottom } from "../hooks/useStickToBottom";
 import { modelLabelFor } from "../modelOptions";
 import { extractProposal } from "../proposalExtraction";
@@ -18,6 +20,7 @@ import type {
   ClaudeContentBlockDto,
   ClaudeToolMessageDto,
   ClaudeToolResultBlockDto,
+  ClaudeWebSearchResultBlockDto,
 } from "../types";
 import { MessagesSquare } from "lucide-react";
 
@@ -34,11 +37,12 @@ function isVisibleTextBlock(block: ClaudeContentBlockDto | undefined): boolean {
  *  synthetic `role: "user"` turn carrying only `tool_result` blocks), never the same turn. */
 function buildToolResultsById(
   transcript: ClaudeToolMessageDto[],
-): Map<string, ClaudeToolResultBlockDto> {
-  const map = new Map<string, ClaudeToolResultBlockDto>();
+): Map<string, ClaudeToolResultBlockDto | ClaudeWebSearchResultBlockDto> {
+  const map = new Map<string, ClaudeToolResultBlockDto | ClaudeWebSearchResultBlockDto>();
   for (const turn of transcript) {
     for (const block of turn.content) {
-      if (block.blockType === "tool_result") {
+      // HEL-2041: a web search's result is its own block kind, paired to a `server_tool_use` the same way.
+      if (block.blockType === "tool_result" || block.blockType === "web_search_tool_result") {
         map.set(block.toolUseId, block);
       }
     }
@@ -112,6 +116,13 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
       ? effectiveId
       : null;
   useStickToBottom(panelRootRef, loadedId);
+
+  // HEL-2041 D3 -- the names the transcript's tool results revealed, over the loaded workspace slices (read only).
+  const storeNameIndex = useAppSelector(selectStoreNameIndex);
+  const nameIndex = useMemo(
+    () => buildConversationNameIndex(activeConversation.data?.transcript, storeNameIndex),
+    [activeConversation.data?.transcript, storeNameIndex],
+  );
 
   if (isFreeTier) {
     return (
@@ -241,20 +252,22 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
                         ? modelLabelFor(assistantModels, answerModels.get(key)!)
                         : undefined
                     }
+                    nameIndex={nameIndex}
                   />
                 );
               }
-              if (block.blockType === "tool_use") {
+              if (block.blockType === "tool_use" || block.blockType === "server_tool_use") {
                 return (
                   <ToolCallIndicator
                     key={key}
                     toolUse={block}
                     result={toolResultsById.get(block.id) ?? null}
+                    index={nameIndex}
                   />
                 );
               }
-              // `tool_result` blocks render via their paired `tool_use` row above, never
-              // standalone.
+              // `tool_result` and `web_search_tool_result` blocks render via their paired call row above,
+              // never standalone.
               return null;
             }),
           )}
@@ -263,6 +276,7 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
               role="assistant"
               text={lastTurnOutcome?.stopMessage ?? CEILING_FALLBACK_TEXT}
               hopBudgetExhausted
+              nameIndex={nameIndex}
             />
           )}
         </div>
