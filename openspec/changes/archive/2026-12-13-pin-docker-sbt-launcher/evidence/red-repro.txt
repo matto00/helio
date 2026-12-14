@@ -1,0 +1,34 @@
+RED REPRODUCTION (HEL-2138, task 1.3) - against the CURRENT builder path (apt sbt 2.1.2 runner), 2026-12-14
+
+Container: eclipse-temurin:21-jdk-jammy (mirror.gcr.io/library), sbt installed exactly as the Dockerfile builder
+stage does (apt repo + keyserver key + apt-get install sbt -> dpkg sbt 2.1.2). Build files copied in:
+backend/project/build.properties (sbt.version=2.0.9), plugins.sbt, project/*.scala, backend/build.sbt only.
+Network is up (the sbtn thin client downloads from GitHub fine); only the launcher fetch is made to fail, by
+pointing the runner's own documented override at a refusing address. This models "the launcher/.sha1 fetch
+fails for whatever transient reason" deterministically (the real transient cause in CI is not observable: the
+runner's curl is --fail --silent, so it never says why).
+
+Command (inside the container, cwd /build-backend, launcher cache cleared first):
+  SBT_LAUNCH_REPO=http://127.0.0.1:9 timeout 450 sbt update
+
+Output (verbatim stdout/stderr), start 06:29:43, end 06:34:44 (301 s wall clock):
+
+[info] entering thin client - BEEP WHIRR
+[info] starting sbt server in the background
+[info] use 'sbt shutdown' to shutdown the server
+[info]
+sbt server did not start within 300 seconds
+cat: /root/.cache/sbt/boot/sbt-launch/2.1.2/sbt-launch-2.1.2.jar.sha1: No such file or directory
+shasum: standard input: no properly formatted SHA checksum lines found
+failed to download launcher jar: http://127.0.0.1:9/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar (shasum mismatch)
+[error] failed to connect to server
+exit=1
+
+Directory /root/.cache/sbt/boot/sbt-launch/2.1.2/ afterwards: empty (neither .jar nor .sha1 was ever written).
+
+Match against CI job 151383789165 attempt 1: identical sequence and text ("entering thin client", "starting sbt server in
+the background", "sbt server did not start within 300 seconds", "cat: ...jar.sha1: No such file or directory",
+"shasum: standard input: no properly formatted SHA checksum lines found", "failed to download launcher jar: ...
+(shasum mismatch)"), including the 300 s stall. This is the red: the current path takes 5 minutes to fail and
+names neither the transport error nor the real cause; the "shasum mismatch" is a lie (nothing was downloaded to
+mismatch).

@@ -5,11 +5,12 @@ ARG BASE_REGISTRY=docker.io/library
 # Stage 1: Build fat JAR
 FROM ${BASE_REGISTRY}/eclipse-temurin:21-jdk-jammy AS builder
 
-RUN apt-get update && apt-get install -y curl gnupg && \
-    echo "deb https://repo.scala-sbt.org/scalasbt/debian all main" | tee /etc/apt/sources.list.d/sbt.list && \
-    curl -sL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x2EE0EA64E40A89B84B2DF73499E82A75642AC823" | apt-key add - && \
-    apt-get update && apt-get install -y sbt && \
-    rm -rf /var/lib/apt/lists/*
+# sbt comes from the official tarball, pinned and SHA-256-verified, with bounded retried fetches (HEL-2138). The
+# tarball carries the launcher jar, so the runner never downloads one at first start (the apt runner did, unbounded
+# and unverified by cause, and a failed fetch surfaced as a false "shasum mismatch" after a 300 s thin-client wait).
+# The version and checksum are pinned inside the script, not here.
+COPY scripts/docker-install-sbt.sh /usr/local/bin/docker-install-sbt.sh
+RUN /usr/local/bin/docker-install-sbt.sh
 
 WORKDIR /build
 
@@ -19,10 +20,13 @@ COPY backend/project/plugins.sbt backend/project/
 # sbt meta-build sources: build.sbt references objects defined here, so sbt cannot load the build without them
 COPY backend/project/*.scala backend/project/
 COPY backend/build.sbt backend/
-RUN cd backend && sbt update
+# --server runs sbt in the foreground (no thin client / background server with its 300 s wait), so a boot failure is in
+# the build log at once. The test fails the build if a launcher jar was downloaded after all.
+RUN cd backend && sbt --server -batch update && \
+    if [ -e /root/.cache/sbt/boot/sbt-launch ]; then echo "ERROR: sbt downloaded a launcher jar into /root/.cache/sbt/boot/sbt-launch; the pinned tarball should supply it" >&2; exit 1; fi
 
 COPY backend/ backend/
-RUN cd backend && sbt assembly
+RUN cd backend && sbt --server -batch assembly
 
 # Stage 2: Minimal runtime image
 FROM ${BASE_REGISTRY}/eclipse-temurin:21-jre-alpine AS runtime

@@ -1,0 +1,38 @@
+GREEN COUNTERPART OF red-repro.txt (HEL-2138, task 4.3), 2026-12-14, same probe container and build files as the red.
+
+A) Fetch failure on the NEW install path (scripts/docker-install-sbt.sh, default bounds, URL pointed at a refusing
+   address). Was: 301 s stall, no cause, false "shasum mismatch". Now: 3 attempts, 6 s, named URL + transport error.
+
+  SBT_INSTALL_URL=http://127.0.0.1:9/sbt.tgz bash docker-install-sbt.sh
+  sbt install attempt 1/3: download failed (curl: (7) Failed to connect to 127.0.0.1 port 9 after 0 ms: Connection refused)
+  sbt install attempt 2/3: download failed (curl: (7) Failed to connect to 127.0.0.1 port 9 after 0 ms: Connection refused)
+  sbt install attempt 3/3: download failed (curl: (7) Failed to connect to 127.0.0.1 port 9 after 0 ms: Connection refused)
+  ERROR: could not install sbt 2.0.9 from http://127.0.0.1:9/sbt.tgz after 3 attempts: download failed (curl: (7) Failed to connect to 127.0.0.1 port 9 after 0 ms: Connection refused)
+  real 0m6.019s   exit=1
+  (the 6 s is the 2 s + 4 s backoff; a hung server is bounded by --connect-timeout 15 / --max-time 60 per attempt:
+   worst case 3 x 60 + 6 = 186 s, asserted on the curl arguments by the self-test. Checksum failures, empty/HTML/
+   truncated bodies and the transient-then-success case are proven by scripts/docker-install-sbt.selftest.sh.)
+
+B) The exact red-repro command shape against the new install: install the pinned tarball, then run sbt update with the
+   launcher override pointed at the same refusing address.
+
+  bash docker-install-sbt.sh
+  sbt 2.0.9 installed to /opt/sbt (sha256 351087fb5ad0d8b271f21b4c6f8e4912c8f6dbf81e1d06fe215bb165f14668b3)
+  which sbt: /usr/local/bin/sbt          /opt/sbt/bin: sbt sbt.bat sbt-launch.jar sbtn-* (launcher + native client shipped)
+  SBT_LAUNCH_REPO=http://127.0.0.1:9 /usr/local/bin/sbt --server -batch update
+  [info] set current project to helio-backend (in build file:/build-backend/)
+  [success] elapsed time: 1 s, cache 0%, 2 onsite tasks
+  exit=0   (14 s wall, including JVM start)
+  /root/.cache/sbt/boot/sbt-launch absent  -> the launcher was never fetched (the 2.0.9 runner only calls
+  acquire_sbt_jar when bin/sbt-launch.jar is missing; the tarball ships it).
+
+  Scope note: SBT_LAUNCH_REPO only redirects the runner's launcher-jar fetch (sbt-launch-<v>.jar and .sha1). It does
+  not redirect sbt core / library resolution (coursier, which here served from its cache after the earlier update in
+  this container). So B proves "no launcher fetch" and the absence of the thin-client 300 s wait; it does not claim
+  Maven Central stalls inside `sbt update` are impossible (design.md residual risk, non-goal).
+
+C) Falsifiability of the Dockerfile assertion (design D2a): in the same container, with the OLD apt runner (2.1.2),
+   a SUCCESSFUL `sbt --server -batch update` on a healthy network leaves:
+     /root/.cache/sbt/boot/sbt-launch/2.1.2/sbt-launch-2.1.2.jar and .jar.sha1
+   so `[ -e /root/.cache/sbt/boot/sbt-launch ]` is true and the Dockerfile's check would fail the build. On the new
+   path (B, and the real docker build in evidence/docker-build.txt) the directory is absent and the check passes.

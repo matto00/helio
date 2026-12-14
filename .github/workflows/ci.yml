@@ -190,6 +190,9 @@ jobs:
       - run: npm run selftest:e2e-backend-lane
       # HEL-1700: e2e apt-deps installer selftest (stub apt-get/timeout/dpkg-query on PATH; CI-only like the selftests above, no `.husky/**` change).
       - run: npm run selftest:e2e-apt-deps
+      # HEL-2138: the backend image's pinned, checksummed, retried sbt install script (file:// fixtures and a stub curl, no
+      # network; CI-only like the selftests above, no `.husky/**` change).
+      - run: npm run selftest:docker-install-sbt
       # HEL-1825: dependabot-auto-merge.yml's real if:/env:/run: text against a stub gh, plus its mutations (CI-only; no `.husky/**` change).
       - run: npm run check:dependabot-auto-merge:selftest
       # HEL-2076: `npm test` runs in the sharded `frontend-jest` job; these prove its partition (every jest suite in
