@@ -2,6 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.pipelines.{PipelineProposal, PipelineProposalSource}
 import com.helio.api.protocols.sources.{PatchDataSourceRequest, SqlCreateSourceRequest, SqlInferRequest}
+import com.helio.domain.connectors.{ClaimBudget, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.{DataSourceKind, SqlSource}
 import com.helio.services.ServiceError
@@ -10,6 +11,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
 import scala.concurrent.Future
+import scala.concurrent.duration._
 
 /** HEL-2000 D6: the direct SQL reads claim from the rows pool BEFORE they connect (design D1 rows 1-7, 8 as a guard). Each case injects a small pool held
  *  FULL and a 1 s request budget into the service, calls the service entry the route calls, and asserts (a) the outcome the route keeps today (design D4),
@@ -96,6 +98,27 @@ class SqlDirectClaimRoutesSpec extends AnyWordSpec with Matchers with SqlDirectC
       val user   = newUser()
       val result = withFullPool(1)(_.sourceService.dryRunSqlSchema(SqlCreateSourceRequest("orders", "sql", sqlPayload()), user, () => Right(())))
       result.map(_.fetchError) shouldBe Right(Some(BusyMessage))
+    }
+  }
+
+  // HEL-2122: a stored query the read-only guard refuses is answered by the guard whatever the pool state, never by the busy 503.
+  "A guard-refused stored query (HEL-2122)" should {
+    def emptyPoolClaim = SqlRowsClaim(new WeightedReadPool(64 * KiB), () => ClaimBudget.requestDeadline(1.second))
+
+    "answer the same on a full pool as on an empty one for refresh, never the busy 503" in {
+      val user = newUser(); val id = seedSql(user, "DELETE FROM t")
+      val onEmpty = await(stack(emptyPoolClaim).sourceService.refresh(id, user))
+      val onFull  = withFullPool(0)(_.sourceService.refresh(id, user))
+      onFull shouldBe onEmpty
+      onFull should not be busy503
+    }
+
+    "answer the same on a full pool as on an empty one for preview, never the busy 503" in {
+      val user = newUser(); val id = seedSql(user, "DELETE FROM t")
+      val onEmpty = await(stack(emptyPoolClaim).sourceService.preview(id, user))
+      val onFull  = withFullPool(0)(_.sourceService.preview(id, user))
+      onFull shouldBe onEmpty
+      onFull should not be busy503
     }
   }
 

@@ -227,6 +227,15 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
    *  the default mode before connecting and in the session's actual mode after, before it is prepared. */
   private def runGuarded(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, rows: RowsHold, claimSource: SqlRowsClaim)(
       withConn: (Connection => Seq[Map[String, JsValue]]) => Seq[Map[String, JsValue]]
+  )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
+    // HEL-2122: the stored-query guard decides BEFORE any claim, so a refused query never waits for (or takes) the rows pool.
+    SqlQueryGate.refusal(config) match {
+      case Some(e) => Future.successful(Left(e))
+      case None    => claimedRead(config, maxRows, caps, rows, claimSource)(withConn)
+    }
+
+  private def claimedRead(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, rows: RowsHold, claimSource: SqlRowsClaim)(
+      withConn: (Connection => Seq[Map[String, JsValue]]) => Seq[Map[String, JsValue]]
   )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] = {
     // HEL-1987 D2/C1: the claim is the only waiting acquisition, taken BEFORE the connection (a waiting read holds none), outside the blocking body.
     val own     = rows == null
@@ -243,7 +252,6 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
         Future {
           blocking {
             Try {
-              ReadOnlySqlGuard.check(config.query, config.dialect).left.foreach(msg => throw SqlQueryRefusedException(msg))
               withConn(conn => queryRows(conn, config, maxRows, caps, acct))
             }.toEither
           }

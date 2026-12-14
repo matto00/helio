@@ -1,0 +1,7 @@
+- `backend/src/main/scala/com/helio/domain/connectors/SqlQueryGate.scala` — new: the one place the stored-query read-only guard decides (`refusal`, `refusalMessage`), run before any rows-pool claim
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` — `runGuarded` consults the gate before creating/claiming a unit; claim path split into `claimedRead`; in-Future guard call removed (397 lines)
+- `backend/src/main/scala/com/helio/domain/engine/InProcessExecutionBackend.scala` — `loadRoots` refuses a guard-refused SQL root (`IllegalArgumentException(message)`) before pre-reads and the group claim
+- `backend/src/test/scala/com/helio/domain/connectors/SqlGuardBeforeClaimSpec.scala` — new: driver cases (a)-(f)
+- `backend/src/test/scala/com/helio/domain/engine/SqlGuardBeforeRunClaimSpec.scala` — new: run-path cases (g)-(i)
+- `backend/src/test/scala/com/helio/services/sources/SqlDirectClaimRoutesSpec.scala` — refresh/preview full-vs-empty pool parity for a refused stored query
+- `openspec/changes/sql-guard-before-rows-claim/red-run.txt`, `mutations.md`, `tasks.md` — evidence and task ticks

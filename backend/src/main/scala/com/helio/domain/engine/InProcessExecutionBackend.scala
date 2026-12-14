@@ -1,6 +1,7 @@
 package com.helio.domain.engine
 
-import com.helio.domain.model.{AssertionSink, DataSource, Pipeline, PipelineRootId, PipelineStep, PipelineStepId, TruncationSink, WriteBackSink}
+import com.helio.domain.connectors.SqlQueryGate
+import com.helio.domain.model.{AssertionSink, DataSource, Pipeline, PipelineRootId, PipelineStep, PipelineStepId, SqlSource, TruncationSink, WriteBackSink}
 import com.helio.domain.engine.PipelineRowJson.Row
 import com.helio.infrastructure.persistence.pipelines.PipelineStepRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -54,8 +55,12 @@ final class InProcessExecutionBackend(engine: InProcessPipelineEngine, stepRepo:
     // starts, load the file/dataset roots first (charged deterministically), then the SQL/REST roots. Closed before the walk takes the frames
     // over, and on any root failure (a root still in flight then finds its charges refused).
     val hold = engine.newRunHold(truncationSink.claimBudget, group = true)
+    // HEL-2122: a SQL root whose stored query the read-only guard refuses fails the run BEFORE any pre-read and the group claim, with the failure its
+    // load produces today (`IllegalArgumentException(<message>)`), so the run never waits for the rows pool for a query that can never succeed.
+    val refusedSqlRoot: Option[String] = roots.view.collect { case (_, s: SqlSource) => SqlQueryGate.refusalMessage(s.config) }.flatten.headOption
     def loadRoots(): Future[Vector[(String, Seq[Row], SourceReadStats)]] =
-      Future.sequence(roots.map { case (rootId, ds) => engine.preRead(ds, dataSourceRepo).map(pre => (rootId, ds, pre)) }).flatMap { pres =>
+      if (refusedSqlRoot.isDefined) { hold.close(); Future.failed(new IllegalArgumentException(refusedSqlRoot.get)) }
+      else Future.sequence(roots.map { case (rootId, ds) => engine.preRead(ds, dataSourceRepo).map(pre => (rootId, ds, pre)) }).flatMap { pres =>
         val claims = pres.map { case (_, ds, pre) => engine.rootClaim(ds, pre) }
         hold.claim(engine.groupClaim(claims)).flatMap {
           case false => Future.failed(new SourceReadLimitException(SourceReadLimits.SourceRowsBusyMessage, busy = true))
