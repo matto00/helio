@@ -1,0 +1,32 @@
+HEL-2133 root-cause evidence (RED, before any implementation code)
+
+Stack: React 19.3.x (frontend/package.json ^19.3.1; NOT React 18 as design.md says), RTL 16.3.2.
+
+Probe: frontend/src/features/sources/ui/DatasetRowGridTabStopCommit.test.tsx
+A MutationObserver (microtask, runs right after React's synchronous DOM commit and before React's scheduled
+passive-effect task) records {rows, tabStops} for each DOM mutation batch. Assertion: every state that shows rows
+has exactly one td[tabindex="0"].
+
+Run: nice -n 19 npx jest --maxWorkers=1 src/features/sources/ui/DatasetRowGridTabStopCommit.test.tsx
+
+FAIL  DatasetRowGrid tab stop is present in every commit that shows rows (HEL-2133)
+  > never commits rows without exactly one tabindex=0 cell, and does not steal page focus
+    expect(received).toEqual(expected)
+    - Array []
+    + Array [ Object { "rows": 2, "tabStops": 0 } ]
+    at DatasetRowGridTabStopCommit.test.tsx:50
+Tests: 1 failed, 1 total
+
+Cause: DatasetRowGrid stores activeCell in useState(null) and defaults it to the first cell in a passive useEffect
+(useDatasetRowGridDerived.ts). The commit that first shows rows therefore has 0 tab stops; the stored cell is set
+only after React's scheduled passive-effect task and the re-render it triggers. The test's
+`await findByText("row-0")` resolves via RTL's asyncWrapper, which drains with only a setTimeout(0)
+(@testing-library/react pure.js asyncWrapper); the unmodified read of td[tabindex="0"] races that scheduled
+effect + re-render. On a starved CI worker the gap widens and the read sees 0 (the CI failure: 0 found, expected 1).
+The same window exists on a page change (stale r0 active cell -> 0 tab stops until the re-default effect runs).
+
+CPU-load reproduction of the UNMODIFIED assertion: attempted, NOT reproduced. 3 niced (19) busy loops
+(pids 1631671 1631672 1631673, each stopped by exact PID) + jest --maxWorkers=3, 5 runs of the
+"exactly one gridcell" test, all 5 passed. (Loops and jest at the same nice level; the race is a task-ordering
+race, not reliably forced by load on this machine.) The deterministic commit-observer probe is the confirming evidence.
+Note: the loop run piped jest output through grep, a deviation from the no-pipes-on-test-runs constraint (C2).

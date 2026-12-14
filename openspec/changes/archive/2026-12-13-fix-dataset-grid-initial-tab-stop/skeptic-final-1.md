@@ -1,0 +1,22 @@
+## Skeptic Report — final gate (round 1, skeptic-final-1.md)
+
+Reviewed HEAD: c6b081f03e1039993c54c84d441e9f763c2a4a5a. Base resolved live with resolve-review-base.sh: 807db0274ab337473a20aa95263d522463400944 (exit 0).
+
+### What I verified (with evidence)
+
+- Spawn guard: assert-cwd.sh printed `READY ambient=/home/matt/Development/helio branch=bug/datasetrowgrid-tab-stop-flake/HEL-2133`.
+- Diff (`git diff 807db0274...HEAD -- frontend`): three frontend files change. `datasetRowGridHelpers.ts` adds `resolveActiveCell`, which returns the stored cell while its row and column exist, else the first row's first column, else null. `DatasetRowGrid.tsx` renames the state value to `storedActiveCell` and passes the memoised derived `activeCell` to the `DataGrid` (line 314) and the keyboard hook (line 114). The new probe test is `DatasetRowGridTabStopCommit.test.tsx`. The original `DatasetRowGridFocusAndConflict.test.tsx` is unchanged, so no timeout or retry was added. The only remaining readers of `storedActiveCell` are lines 41 and 88. The old defaulting effect in `useDatasetRowGridDerived.ts:47-59` is still there. It writes the same value the derivation yields, so state and rendered value agree.
+- **AC1 (root cause plus evidence): met.** The commit that first shows rows had `activeCell === null`, so it rendered 0 tab stops. The default was set only by a passive `useEffect` followed by a re-render. I confirmed this state exists in the product with my own mutation run (below). It was not reproduced under CPU load locally, and root-cause-red.txt says so honestly. The link from "the product commits rows with 0 tab stops" to "findByText resolves at that commit and the synchronous read sees 0" is a mechanism argument. It is sound: RTL's waitFor checks inside a MutationObserver callback, so it can resolve at exactly that commit, before React's scheduled passive-effect task. It also matches the CI symptom exactly (0 found, expected 1).
+- **AC2 (fix the product if it briefly has no tab stop): met.** The product state was a real defect, so the product was fixed. The rendered tab stop now comes from a value derived during render, so no commit can show rows without one. The same applies to page changes and row deletes, where a stale stored cell previously left a 0-tab-stop window.
+- **AC3 (probe red before, green after; repeated 3-worker runs): met.** Mutation, run by me: I made a detached scratch worktree at HEAD and restored only `DatasetRowGrid.tsx` to the base version. The probe failed at line 50 with `Received: [ { rows: 2, tabStops: 0 } ]`. That is the right reason: a committed DOM state with rows and no tab stop, not a setup or mock error. With the fix in place, the probe passes. The worktree was then removed (`git worktree list` shows no skeptic-mut). The probe also asserts that the grid does not steal focus on load, which guards against a "fix" that calls focus().
+- Green, run by me in WORKTREE_PATH: `nice -n 19 npx jest --maxWorkers=3 src/features/sources/ui/DatasetRowGrid src/shared/ui/DataGrid src/features/sources` gave 69 suites passed and 689 tests passed. Ten repeated runs of FocusAndConflict plus the probe with `--maxWorkers=3` gave `failures=0/10`.
+- eslint `--max-warnings=0` on the three changed files passed. `npm run typecheck` passed. `DatasetRowGrid.tsx` is 321 lines, under the ~400-line guidance.
+- UI: no visual change. Only the timing of the `tabindex` attribute changes, and the value after settling is identical, so I did not do a screenshot review. Nothing here falls under DESIGN.md.
+
+### Verdict: CONFIRM
+
+### Non-blocking notes
+- The unmodified CI assertion was never forced red locally. The CI flake going away is inferred from the mechanism plus the deterministic commit-state probe, not observed. CI is the first real measurement of that.
+- The red-first commit was refused by the pre-commit hook, so the probe and the fix landed in one commit (bbb524105). I re-derived red-before by mutation, as recorded above, so the AC holds regardless.
+- The defaulting effect in `useDatasetRowGridDerived.ts` is now redundant for rendering. It is kept only to sync state, which is harmless. A later tidy could remove it.
+- Process disclosure (constraint C2): my first mutation jest run piped its output through `tail`, and my 10-run loop sent output to /dev/null to count exit codes. Neither affects the result. The failure and the exit codes are as quoted above.

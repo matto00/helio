@@ -13,7 +13,7 @@ import {
 } from "../state/datasetRowsSlice";
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import type { DatasetFieldResponse } from "../types/dataSource";
-import { ROW_ID_KEY } from "./datasetRowGridHelpers";
+import { ROW_ID_KEY, resolveActiveCell } from "./datasetRowGridHelpers";
 import { useDatasetRowGridState } from "./useDatasetRowGridState";
 import { useDatasetRowGridDerived } from "./useDatasetRowGridDerived";
 import { useDatasetRowGridEditing } from "./useDatasetRowGridEditing";
@@ -38,7 +38,7 @@ export function DatasetRowGrid({ sourceId }: DatasetRowGridProps) {
   const state = useAppSelector((s) => s.datasetRows.bySource[sourceId]);
 
   const {
-    activeCell,
+    activeCell: storedActiveCell,
     setActiveCell,
     editingCell,
     setEditingCell,
@@ -83,6 +83,11 @@ export function DatasetRowGrid({ sourceId }: DatasetRowGridProps) {
     fields.forEach((f) => map.set(f.name, f));
     return map;
   }, [fields]);
+
+  const activeCell = useMemo(
+    () => resolveActiveCell(storedActiveCell, rows, fields),
+    [storedActiveCell, rows, fields],
+  );
 
   const { gridRows, endEdit, cancelEdit, startEdit, focusActiveCell } = useDatasetRowGridDerived({
     rows,

@@ -3,6 +3,25 @@ export interface ActiveCell {
   columnKey: string;
 }
 
+/** HEL-2133: the active cell as RENDERED -- the stored cell while its row and column still exist, else the first
+ *  row's first column, else `null`. Derived during render so the very commit that first shows rows (or a new page)
+ *  already carries exactly one roving tab stop, instead of waiting for a passive effect to set state. */
+export function resolveActiveCell(
+  stored: ActiveCell | null,
+  rows: readonly { id: string }[],
+  fields: readonly { name: string }[],
+): ActiveCell | null {
+  if (rows.length === 0 || fields.length === 0) return null;
+  if (
+    stored &&
+    rows.some((r) => r.id === stored.rowId) &&
+    fields.some((f) => f.name === stored.columnKey)
+  ) {
+    return stored;
+  }
+  return { rowId: rows[0].id, columnKey: fields[0].name };
+}
+
 /** Row key used internally to smuggle a row's identity through `DataGrid`'s plain
  *  `Record<string, unknown>` row shape without colliding with a declared field named `__rowId`. */
 export const ROW_ID_KEY = "__datasetRowId";
