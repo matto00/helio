@@ -1,4 +1,0 @@
-- `frontend/src/app/dashboardMeta/DashboardMetaFacts.tsx` — optional `showCount` prop; no count span and no count in the title when false; empty title omitted
-- `frontend/src/app/dashboardMeta/DashboardMetaRow.tsx` — computes `panelListFailed` (status failed and loadedDashboardId is the selected dashboard) and passes `showCount`
-- `frontend/src/app/dashboardMeta/DashboardMetaRow.loadStates.test.tsx` — new test file: failed (two tiers, viewer), empty-success, loading, retry, pre-dispatch scope
-- `openspec/changes/meta-row-failed-panel-count/` — planning artifacts, red-run.txt, mutations.txt
