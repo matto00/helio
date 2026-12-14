@@ -7,6 +7,11 @@ import {
   unselectedTriggerDocId,
 } from "./state-surface-contrast-guard-compact-spine";
 import {
+  assertDisclosureSpine,
+  assertToggleCovered,
+  probeOpenDisclosure,
+} from "./state-surface-contrast-guard-disclosure-spine";
+import {
   assertConnectorControlsCovered,
   assertPartitioned,
   awaitSampleRefreshReady,
@@ -43,8 +48,10 @@ import {
 // (phone shell): pipeline-detail, /dashboards, /home, /connectors (`DataSectionLinks` is shared with /sources, so
 // /sources is covered once through /connectors). HEL-2110: 1000px (`compactSpine`): pipeline-detail only, the width
 // inside the measured 769..1065px band where the steps column is compact (@container spine-column, max-width 226px),
-// with a second, unselected step so the spine row menu trigger is measured. 2 + 1 + 4 + 4 = 11 width/route pairs x 2
-// themes = 22 cells (1100, the 1000 compact cell, 768, 390).
+// with a second, unselected step so the spine row menu trigger is measured. HEL-2119: 1160px (`disclosureSpine`):
+// pipeline-detail only, inside the measured 1066..1262px band of regular rows + the Output disclosure; it measures the
+// page as loaded, then opens the disclosure and measures the opened Output section (`.spine-body__live-output`) again. 2 + 1 + 1 + 4 + 4 = 12 width/route pairs x 2
+// themes = 24 cells (1100, the 1000 compact cell, the 1160 disclosure cell, 768, 390).
 
 export interface NarrowWidth {
   width: number;
@@ -53,11 +60,15 @@ export interface NarrowWidth {
   /** HEL-2110: this width renders the pipeline detail's compact spine (steps column <= 226px content box); the cell
    *  seeds an unselected step and asserts the compact layout and that row's menu trigger are measured. */
   compactSpine?: boolean;
+  /** HEL-2119: this width renders REGULAR spine rows with the Output as a disclosure (1066..1262px); the cell seeds
+   *  a second step, asserts that layout, that the disclosure toggle was measured, and measures the OPEN disclosure. */
+  disclosureSpine?: boolean;
 }
 
 export const NARROW_WIDTHS: readonly NarrowWidth[] = [
   { width: 1100, height: 900, routes: ["/home", "/connectors"] },
   { width: 1000, height: 900, routes: ["pipeline-detail"], compactSpine: true },
+  { width: 1160, height: 900, routes: ["pipeline-detail"], disclosureSpine: true },
   {
     width: 768,
     height: 1024,
@@ -87,7 +98,7 @@ export function narrowWidths(...values: number[]): NarrowWidth[] {
 const PHONE_MAX_WIDTH = 768;
 
 export function registerNarrowCells(widths: readonly NarrowWidth[]) {
-  for (const { width, height, routes, compactSpine } of widths) {
+  for (const { width, height, routes, compactSpine, disclosureSpine } of widths) {
     const phone = width <= PHONE_MAX_WIDTH;
     for (const routeKey of routes) {
       for (const theme of THEMES) {
@@ -102,7 +113,9 @@ export function registerNarrowCells(widths: readonly NarrowWidth[]) {
             seedConnector: routeKey === "/connectors",
             secondDashboard: phone,
           });
-          if (compactSpine === true) await seedSecondStep(request, pipelineId);
+          if (compactSpine === true || disclosureSpine === true) {
+            await seedSecondStep(request, pipelineId);
+          }
           const results: ElementResult[] = [];
           const counts: Counts = { resolved: 0, unresolved: 0, pass: 0, fail: 0, advisory: 0 };
           const route = routeKey === "pipeline-detail" ? `/pipelines/${pipelineId}` : routeKey;
@@ -116,6 +129,7 @@ export function registerNarrowCells(widths: readonly NarrowWidth[]) {
           await awaitReady(page, routeKey, phone);
           await page.waitForTimeout(200); // post-render CSS settle only; readiness is gated above
           if (compactSpine === true) await assertCompactSpine(page, width);
+          if (disclosureSpine === true) await assertDisclosureSpine(page, width);
 
           const totalStamped = await stampDocument(page);
           const covered: Set<string>[] = [];
@@ -204,10 +218,16 @@ export function registerNarrowCells(widths: readonly NarrowWidth[]) {
               `[HEL-2110 guard] unselected spine row menu trigger probed at ${width}px (${theme}) in view "${viewName}" (doc id ${triggerId})`,
             );
           }
+          if (disclosureSpine === true) {
+            await assertToggleCovered(page, covered, `${width}px (${theme}) in view "${viewName}"`);
+          }
           if (routeKey === "/connectors") {
             await assertConnectorControlsCovered(page, mainSampledDocIds, width, viewName);
           }
           await assertPartitioned(page, viewName, totalStamped, covered);
+          if (disclosureSpine === true) {
+            await probeOpenDisclosure(page, client, theme, viewName, width, results, counts);
+          }
           finishCell(`${viewName}(${theme})`, results, counts);
         });
       }

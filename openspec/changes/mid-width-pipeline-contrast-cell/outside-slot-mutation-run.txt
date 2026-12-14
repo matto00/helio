@@ -1,0 +1,12 @@
+HEL-2119 cycle 2: the out-of-slot invariant can fail. Mutation (uncommitted, restored with git checkout): in
+frontend/src/features/pipelines/ui/spine/PipelineSpineLayout.tsx, `{outputOpen && <button type="button">extra</button>}`
+rendered just before <SpineOutputSlot>, i.e. an extra focusable element OUTSIDE the Output slot only while the disclosure is open.
+Command: npx playwright test e2e/state-surface-contrast-guard-narrow-1160.spec.ts --workers=2 (DEV_PORT=7551, lane DB)
+Outcome: 2 failed (dark 23.7s, light 23.9s), each at the open pass, before any open-state probe:
+
+  Error: opening the Output disclosure at 1160px (dark) changed the interactive elements OUTSIDE the Output slot (before: 40, after: 41); the slot-scoped open pass no longer covers them: widen its scope
+  Error: opening the Output disclosure at 1160px (light) changed the interactive elements OUTSIDE the Output slot (before: 40, after: 41); the slot-scoped open pass no longer covers them: widen its scope
+    (the matcher diff shows "- Expected - 0 / + Received + 1": the extra button's identity)
+
+red-run.txt and open-red-run.txt failure texts are unaffected by the cycle-2 code change (the invariant passes under those
+mutations), so they were not retaken; the unmutated green run after the change: 2 passed (light 29.3s, dark 29.6s, first run after a server restart).
