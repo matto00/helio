@@ -1,4 +1,0 @@
-- `e2e/support/state-surface-contrast-guard-narrow.ts` — new `disclosureSpine` width entry (1160), second-step seed, layout/toggle assertions and the open-disclosure pass wiring; header population updated
-- `e2e/support/state-surface-contrast-guard-disclosure-spine.ts` — new helper: layout assertion, toggle coverage assertion, open-disclosure (two-stamp) pass scoped to the Output slot
-- `e2e/state-surface-contrast-guard-narrow-1160.spec.ts` — new part file registering the 1160 cells (both themes)
-- `openspec/changes/mid-width-pipeline-contrast-cell/` — measurements.md, red/open-red/layout-mutation/green run evidence, tasks ticked
