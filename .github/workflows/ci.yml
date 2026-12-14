@@ -158,6 +158,8 @@ jobs:
       - run: npm run check:e2e-user-cleanup
       - run: npm run check:e2e-user-cleanup:selftest
       - run: npm run check:e2e-user-cleanup-core:selftest
+      - run: npm run check:e2e-guard-boot-wait
+      - run: npm run check:e2e-guard-boot-wait:selftest
       - run: npm run check:prune-orphan-conversations:selftest
       - run: npm run check:schemas
       # HEL-1148: keeps check:schemas's agent-facing-panel-type derivation (exclusion table +

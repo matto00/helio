@@ -56,6 +56,8 @@
     "check:e2e-user-cleanup": "node scripts/check-e2e-user-cleanup.mjs",
     "check:e2e-user-cleanup:selftest": "node scripts/check-e2e-user-cleanup.selftest.mjs",
     "check:e2e-user-cleanup-core:selftest": "node e2e/support/userCleanup.selftest.mjs",
+    "check:e2e-guard-boot-wait": "node scripts/check-e2e-guard-boot-wait.mjs",
+    "check:e2e-guard-boot-wait:selftest": "node scripts/check-e2e-guard-boot-wait.selftest.mjs",
     "check:e2e-db-guard:selftest": "node e2e/support/dbGuard.selftest.mjs",
     "check:prune-orphan-conversations:selftest": "node scripts/prune-orphan-conversation-folders.selftest.mjs",
     "check:migration-versions": "node scripts/check-migration-versions.mjs",

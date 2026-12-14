@@ -1,0 +1,22 @@
+HEL-2124 green evidence on the fixed tree.
+
+$ npm run check:e2e-guard-boot-wait
+E2E guard boot-wait check: clean (26 guard files, 6 data-theme waits scanned)
+
+$ npm run check:e2e-guard-boot-wait:selftest
+  ... all PASS, including "red: real focus-presence-guard with the theme navigation mutated to page.goto",
+  "green: the real helper file under its real path", "real tree is clean", "real tree scans a non-zero number of guard files and waits"
+e2e guard boot-wait selftest: all cases passed
+
+$ npm run check:precommit-ci-parity
+check-precommit-ci-parity: OK — every hook script is covered by ci-complete.
+
+check:e2e-types, prettier --check (spec, package.json, ci.yml) and eslint --max-warnings 0 on the spec: all pass.
+e2e/focus-presence-guard.spec.ts is 399 lines.
+
+$ npx playwright test e2e/state-surface-contrast-guard-*.spec.ts e2e/hel2111-contrast-guard-boot-wait.spec.ts --workers=2
+(hovered-ancestor, narrow-1000, narrow-1100-768, narrow-1160, narrow-390, overlays-chrome, routes-dense, routes-light, hel2111)
+  46 passed (4.3m)
+
+$ npx playwright test e2e/focus-presence-guard.spec.ts --workers=2   (3 runs after the fix)
+  12 passed each run

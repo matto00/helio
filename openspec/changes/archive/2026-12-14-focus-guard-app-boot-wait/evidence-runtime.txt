@@ -1,0 +1,20 @@
+HEL-2124 runtime evidence. Same machine, same lane servers (dev 7556 / backend 10463, lane DB helio_hel2124), nice -n 19,
+`npx playwright test e2e/focus-presence-guard.spec.ts --workers=2 --reporter=dot`, wall time = shell SECONDS around the
+whole command (includes global setup/teardown). Playwright's own reported time is "1.0m" in every run (0.1 m resolution);
+an earlier unrecorded-seconds baseline batch also reported 1.1m, 1.0m, 1.0m, all 12 passed.
+
+BEFORE (unmodified spec, 12 passed each run):
+  run 1: 62 s
+  run 2: 62 s
+  run 3: 62 s
+  median 62 s, spread 0 s
+
+AFTER (three navigations on gotoAndAwaitAppBoot, 12 passed each run):
+  run 1: 63 s
+  run 2: 63 s
+  run 3: 63 s
+  median 63 s, spread 0 s
+
+Delta: +1 s (1.6 %), at the 1 s resolution of this measurement and below the 0.1 m (6 s) resolution Playwright reports;
+the helper adds one request wait per navigation (three per view), which resolves as the app issues GET /api/auth/me.
+Judged on medians this is no growth beyond measurement resolution; stated plainly, it is not a measured reduction either.
