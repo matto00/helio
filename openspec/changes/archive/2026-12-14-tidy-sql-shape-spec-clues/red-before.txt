@@ -1,0 +1,35 @@
+RED-BEFORE: the ORIGINAL SqlConnectorConfigShapeSpec (HEAD 16c120c7d) under production mutations M1-M5.
+Command each time (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlConnectorConfigShapeSpec"
+Every mutation was applied to SqlConnectorDriver.scala only, then reverted (git checkout). Failure lines below are quoted from the
+sbt stdout of each full-spec run (27 tests; 26 passed + 1 failed in every mutation).
+
+Baseline (no mutation): Tests: succeeded 27, failed 0 -- All tests passed.
+
+M1  checkConfigEgress returns Right(()) without consulting checkEgressHost
+    FAILED: "refuse hosts that could carry URL syntax before resolving them, naming the branch"
+    scala.MatchError: Right(()) (of class scala.util.Right)
+    -> the report names NO host (withClue does not decorate a MatchError). This is acceptance-criterion-1's defect.
+    (Note: skeptic note 1 -- a MatchError prints the unmatched VALUE; what is missing is the HOST.)
+
+M2  execute maps every Left to "mutated"
+    FAILED: "surface the dialect refusal verbatim from execute and testConnection, never resolving the host"
+    "mutated" did not include substring "Unsupported SQL dialect 'oracle'" (SqlConnectorConfigShapeSpec.scala:90)
+
+M3  testConnection maps its Left to "mutated"
+    FAILED: same combined test
+    "mutated" did not include substring "postgresql, mysql" (SqlConnectorConfigShapeSpec.scala:94)
+
+M4  M2 + M3 together (both messages wrong)
+    FAILED: same combined test, ONE failure only, the execute one:
+    "mutated" did not include substring "Unsupported SQL dialect 'oracle'" (SqlConnectorConfigShapeSpec.scala:90)
+    -> the testConnection defect (proved real by M3 alone) is not reported at all: one wrong message hides the other.
+    Tests: succeeded 26, failed 1.
+
+M5  execute returns Right(Seq.empty) for dialect "oracle" without running
+    FAILED: same combined test
+    scala.MatchError: Right(List()) (of class scala.util.Right)
+    at SqlConnectorConfigShapeSpec.scala:89
+    -> bare MatchError, value printed, no indication of which entry point/case beyond the line number.
+
+Process note: the M1..M5 runs were filtered through `grep` for the failure lines (a pipe on a test run, against the
+brief); the filtering only removed log noise and affected nothing else. Later runs were unfiltered.

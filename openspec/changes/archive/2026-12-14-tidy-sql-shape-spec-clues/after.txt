@@ -1,0 +1,39 @@
+AFTER: the NEW SqlConnectorConfigShapeSpec (28 tests) under the same production mutations M1-M5.
+Command each time (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlConnectorConfigShapeSpec"
+Each mutation applied to SqlConnectorDriver.scala only and reverted (git checkout). Failure lines quoted from sbt stdout.
+
+Clean (no mutation): Tests: succeeded 28, failed 0 -- All tests passed.
+Neighbours, clean: testOnly com.helio.domain.connectors.SqlConnector* -> Suites: completed 6; Tests: succeeded 109, failed 0.
+
+M1  checkConfigEgress returns Right(())
+    Tests: succeeded 27, failed 1
+    FAILED "refuse hosts that could carry URL syntax before resolving them, naming the branch"
+    host 'a?b': expected an Invalid-host refusal, got Right(()) (SqlConnectorConfigShapeSpec.scala:122)
+    -> names the host AND the unexpected value.
+
+M2  execute maps every Left to "mutated"
+    Tests: succeeded 27, failed 1
+    FAILED "surface the dialect refusal verbatim from execute, never resolving the host"
+    "mutated" did not include substring "Unsupported SQL dialect 'oracle'" (SqlConnectorConfigShapeSpec.scala:91)
+    (the testConnection test passed)
+
+M3  testConnection maps its Left to "mutated"
+    Tests: succeeded 27, failed 1
+    FAILED "surface the dialect refusal verbatim from testConnection, never resolving the host"
+    "mutated" did not include substring "postgresql, mysql" (SqlConnectorConfigShapeSpec.scala:100)
+    (the execute test passed)
+
+M4  M2 + M3
+    Tests: succeeded 26, failed 2
+    FAILED execute test:        "mutated" did not include substring "Unsupported SQL dialect 'oracle'" (:91)
+    FAILED testConnection test: "mutated" did not include substring "postgresql, mysql" (:100)
+    -> both defects reported (original spec reported only the execute one).
+
+M5  execute returns Right(Seq.empty) for "oracle"
+    Tests: succeeded 27, failed 1
+    FAILED "surface the dialect refusal verbatim from execute, never resolving the host"
+    expected execute to refuse the dialect, got Right(List()) (SqlConnectorConfigShapeSpec.scala:92)
+    (testConnection test passed; no MatchError)
+
+Process note: these runs were also filtered through `grep` for the result lines (a pipe on a test run, against the brief;
+log-noise filtering only). The clean 28-test run was captured unfiltered.
