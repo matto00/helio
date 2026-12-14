@@ -1,0 +1,6 @@
+- `e2e/hel2125-audit-id-focus-ring.spec.ts` — new e2e guard (390 px actor token id red-first, long id, visible-id-stays, Shift+Tab sticky-header walk, 1280 geometry)
+- `frontend/src/features/audit/ui/AuditEventTable.tsx` — IdText scrolls itself into view on focus (nearest/nearest)
+- `frontend/src/features/audit/ui/AuditEventTable.css` — scroll-margin on the id, scroll-padding-top (sticky header height + ring reach) on the scroll box
+- `frontend/src/features/audit/ui/AuditEventTable.test.tsx` — unit tests for the scrollIntoView call and its absence in jsdom
+- `DESIGN.md` — one sentence on the focusable-value-in-a-scroll-box pattern
+- `openspec/changes/audit-id-focus-ring-clip/**` — change artifacts and evidence/

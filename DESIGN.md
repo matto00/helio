@@ -867,7 +867,12 @@ transparent bottom border reserved at rest (so nothing shifts) that turns
 and a wash on the id would be invisible. The border is the underline, so the
 value is `width: fit-content; max-width: 100%` (HEL-2100): the underline is
 only as wide as the visible text, and an id wider than its cell is still capped
-at the cell and keeps its ellipsis.
+at the cell and keeps its ellipsis. A focusable value inside a horizontally or
+vertically scrolling box scrolls itself into view on focus
+(`scrollIntoView({ block: "nearest", inline: "nearest" })`, HEL-2125) with a
+`scroll-margin` covering the focus ring's reach and a `scroll-padding-top` of
+the sticky header's height plus the ring's 4px reach, because Chromium does not focus-scroll a partly
+visible target and the box clips an outline at its padding box.
 
 ### DataGrid cell density
 

@@ -35,7 +35,17 @@ function formatTimestamp(iso: string): string {
 // the stylesheet alone (HEL-2075), never from this text.
 function IdText({ id, className }: { id: string; className: string }) {
   return (
-    <span className={className} title={id} tabIndex={0}>
+    <span
+      className={className}
+      title={id}
+      tabIndex={0}
+      // HEL-2125: Chromium's own focus scroll leaves a partly visible target where it is, and an `overflow: auto`
+      // scroll box clips the ring that sits outside the id's box, so the id scrolls itself fully into view (with its
+      // `scroll-margin`, see the stylesheet). `nearest` moves nothing for an id that is already wholly visible.
+      onFocus={(event) =>
+        event.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+      }
+    >
       {id}
     </span>
   );

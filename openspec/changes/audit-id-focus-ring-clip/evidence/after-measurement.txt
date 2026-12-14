@@ -1,0 +1,17 @@
+HEL-2125 after-measurement (fixed code), 390x844, real keyboard Tab / Shift+Tab in the running app (DEV_PORT 7557), by
+e2e/hel2125-audit-id-focus-ring.spec.ts. Ring rect = border box inflated by computed outline-width 2 + offset 2 = 4 px.
+Positive clip = px outside. window.scrollY stayed 0 in every measurement.
+
+Both themes identical:
+  actor token id (col 3): Tab path scroll-box > 5 sort buttons > long id > resource id > token id; scrollLeft 200;
+     ring l/t/r/b = 256.34/351.78/361.30/399.78 in client 25/225.78/365/703.78, header bottom 256.78
+     clip left -231.34 right -3.70 top -95 bottom -304  (every edge inside; was right +81.30)
+  long resource id (col 2): scrollLeft 115, clip left -39.9 right -39.7 top -24 bottom -375 (unchanged from before)
+  id already wholly visible (scrollLeft 100): scroll {100,0} before and after focus (does not move)
+  Shift+Tab walk from the bottom of the vertically overflowing box (scrollHeight - clientHeight = 626): every one of the
+     ids visited has its ring top at or below the header bottom and no bottom clip (see green-and-mutation-runs.txt for
+     the per-step numbers: step 9 -8, step 14 -2, step 19 -8, step 20 -12 px)
+  The 36-character filler ids in column 2 were +38.9 px outside on the right before; the same walk is also inside there.
+
+Handler + scroll-margin WITHOUT scroll-padding-top (design Decision 1's scratch measurement): the Shift+Tab walk top clips
+were +4 / +15 / +25 / +21 px, identical to current code, so scroll-padding-top was added (see green-and-mutation-runs.txt).
