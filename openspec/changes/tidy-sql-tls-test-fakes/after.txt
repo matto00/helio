@@ -1,0 +1,21 @@
+AFTER (task 5.1), all three code changes in place, mutations reverted.
+Command (same as baseline-before.txt): cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlTlsMysqlSpec com.helio.domain.connectors.SqlHostSeamCancelSpec com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec com.helio.domain.connectors.SqlHostSeamSpec -- -oD"
+
+RUN 1: Run completed in 7 seconds, 509 milliseconds.  Tests: succeeded 28, failed 0.  All tests passed.
+RUN 2: Run completed in 7 seconds, 833 milliseconds.  Tests: succeeded 28, failed 0.  All tests passed.
+
+TOTAL (4 suites, 28 tests):   before 7764 / 7898 ms      after 7509 / 7833 ms
+  Noise margin: within a side the two runs differ by 134 ms (before) and 324 ms (after); treat +-0.35 s as noise.
+  The after runs are not larger than the before runs (best after 7509 < best before 7764; worst after 7833 < worst before 7898).
+  So: no growth. The whole-run saving is NOT measurable: a full run still starts embedded Postgres exactly once (now inside the Postgres
+  case instead of beforeAll), so the saving only shows where the MySQL cases run without the Postgres case (mysql-cases-after.txt:
+  1292 ms -> 691 ms).
+
+Per-suite sum of -oD test times (ms), before (run 2) -> after (run 1 / run 2):
+  SqlTlsMysqlSpec            ~2170 -> ~1890 / ~2060     (merged fake, per-connection threads; 7 of 8 cases within a few ms, the
+                                                         first case carries ~1 s of one-off TLS/provider warm-up in both)
+  SqlHostSeamMysqlCancelSpec ~1496 -> ~1512 / ~1550     (unchanged logic; 1 s query timeout + cancel; within noise)
+  SqlHostSeamSpec            ~274  -> ~276 / ~280       (untouched)
+  SqlHostSeamCancelSpec      ~1061 (+ beforeAll Postgres start ~0.5 s, not in the per-test sum) -> ~1912 / ~1870 (the Postgres start now
+                                                         counts inside its case: +~0.8 s per-test, -~0.5 s beforeAll, i.e. same total)
+  SqlTlsMysqlSpec's close() joins: no case shows the +2 s a stuck probe session would cost (every case is milliseconds after the first).

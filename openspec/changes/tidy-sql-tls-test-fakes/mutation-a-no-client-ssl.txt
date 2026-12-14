@@ -1,0 +1,21 @@
+MUTATION (a): FakeMysqlServer probe mode drops CLIENT_SSL even when offerSsl
+Edit: in serve(), `greeting(id, probe.offerSsl)` -> `greeting(id, false)`  (reverted afterwards)
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlTlsMysqlSpec -- -oD"
+         (second/third runs narrowed with -oNCXEHLOPQRMS and -z self-signed, only to get the failure lines past the harness' output truncation)
+
+PREDICTED red: (1) verify positive control "complete TLS and send the HandshakeResponse over it"
+               (2) INSECURE "complete the TLS handshake with a self-signed server"
+
+OBSERVED:
+Run 1: "[hel1468-guard] ScalaTest summary: failed=2"; Tests: succeeded 6, failed 2 of 8.
+Run 2 (full spec): first failure printed:
+  [info] - should complete TLS and send the HandshakeResponse over it *** FAILED ***
+  [info]   com.helio.domain.connectors.SqlTlsRefusedException: The database server did not pass TLS verification (it offered no TLS, ...
+  (the connect is now refused as "no TLS offered", so the positive control's `ex should not be a[SqlTlsRefusedException]` line fails first;
+   the stack frame line was in the truncated part of the output, so the exact source line is NOT recorded for this case)
+Run 3 (-z self-signed):
+  [info] - should complete the TLS handshake with a self-signed server *** FAILED ***
+  [info]   false was not equal to true (SqlTlsMysqlSpec.scala:91)      <- fake.tlsCompleted.get shouldBe true
+  Tests: succeeded 2, failed 1 of 3 (the two "verify ... self-signed" cases stay green: they are refused either way).
+
+RESULT: both predicted cases observed red, and no other case of the spec (6 of 8 green). Mutation reverted.

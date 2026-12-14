@@ -5,7 +5,6 @@ import com.helio.testkit.VerifiedEmbeddedPostgres
 import com.helio.testsupport.{AcceptRecordingListener, SqlTestTls}
 import com.mysql.cj.conf.DefaultPropertySet
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
-import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
@@ -24,33 +23,29 @@ import scala.util.{Success, Try}
  *  its UNIT-LEVEL companions (fail-closed and predicate cases): Connector/J's `CancelQueryTaskImpl` builds a new `NativeSession` over the
  *  SAME `PropertySet` instance (verified in the 8.3.0 sources) and a new factory on a new thread, so the spec calls
  *  `MysqlEgressSocketFactory.connect` on a fresh thread with the original `PropertySet`, with no thread-local set. */
-class SqlHostSeamCancelSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
-
-  private var embeddedPostgres: EmbeddedPostgres = _
-
-  override def beforeAll(): Unit =
-    embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
-
-  override def afterAll(): Unit =
-    if (embeddedPostgres != null) embeddedPostgres.close()
+class SqlHostSeamCancelSpec extends AnyWordSpec with Matchers {
 
   private val loopback = InetAddress.getByName("127.0.0.1")
 
   "a postgresql query timeout reached through a fake .invalid host" should {
 
     "be cancelled by pgjdbc's side connection, which connects to the pinned address" in {
-      val cfg = SqlTestTls.insecure(SqlSourceConfig("postgresql", "db.seam-f.invalid", embeddedPostgres.getPort, "postgres", "postgres", "postgres", "SELECT 1"))
-      val conn = SqlConnectorDriver.connect(cfg, _ => Success(Array(loopback)), (_, _) => false)
+      // HEL-2126: the only case that needs a server, so it starts (and closes) its own embedded Postgres; the MySQL cases pay nothing.
+      val embeddedPostgres = VerifiedEmbeddedPostgres.start(EmbeddedPostgres.builder())
       try {
-        val stmt = conn.createStatement()
-        stmt.setQueryTimeout(1)
-        val started = System.nanoTime()
-        val failure = Try(stmt.execute("SELECT pg_sleep(8)")).failed.get
-        val seconds = (System.nanoTime() - started) / 1e9
-        failure shouldBe a[SQLException]
-        failure.asInstanceOf[SQLException].getSQLState shouldBe "57014"
-        seconds should be < 6.0
-      } finally conn.close()
+        val cfg = SqlTestTls.insecure(SqlSourceConfig("postgresql", "db.seam-f.invalid", embeddedPostgres.getPort, "postgres", "postgres", "postgres", "SELECT 1"))
+        val conn = SqlConnectorDriver.connect(cfg, _ => Success(Array(loopback)), (_, _) => false)
+        try {
+          val stmt = conn.createStatement()
+          stmt.setQueryTimeout(1)
+          val started = System.nanoTime()
+          val failure = Try(stmt.execute("SELECT pg_sleep(8)")).failed.get
+          val seconds = (System.nanoTime() - started) / 1e9
+          failure shouldBe a[SQLException]
+          failure.asInstanceOf[SQLException].getSQLState shouldBe "57014"
+          seconds should be < 6.0
+        } finally conn.close()
+      } finally embeddedPostgres.close()
     }
   }
 
@@ -74,6 +69,8 @@ class SqlHostSeamCancelSpec extends AnyWordSpec with Matchers with BeforeAndAfte
 
         val cancel = connectOnFreshThread(pset, "other-name.invalid", listener.port)
         cancel.isSuccess shouldBe true
+        // GUARD, not a proof: the listener is bound only to 127.0.0.2, so a successful connect to it has that peer address by construction (only a
+        // foreign listener coincidentally on this port could differ). The proof is `isSuccess` plus `awaitAccepted(2)` below, with the fail-closed cases.
         cancel.get.getInetAddress shouldBe InetAddress.getByName("127.0.0.2")
         cancel.get.close()
         listener.awaitAccepted(2) shouldBe true

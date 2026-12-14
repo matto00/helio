@@ -1,0 +1,15 @@
+MUTATION (d): the Postgres case with setQueryTimeout(0) (no timeout), after the Postgres start moved into the case (D4)
+Edit: SqlHostSeamCancelSpec `stmt.setQueryTimeout(1)` -> `stmt.setQueryTimeout(0)`  (reverted afterwards)
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamCancelSpec -- -oNCXEHLOPQRMS"
+
+PREDICTED red: "be cancelled by pgjdbc's side connection, which connects to the pinned address" (`.failed.get` throws, or `< 6.0` fails)
+
+OBSERVED:
+  03:56:24.362 ... postmaster startup finished       (Postgres started inside the case)
+  03:56:32.393 ... received fast shutdown request    (8 s later: pg_sleep(8) ran to the end; the case's finally closed Postgres even on failure)
+  [info] - should be cancelled by pgjdbc's side connection, which connects to the pinned address *** FAILED ***
+  [info]   java.lang.UnsupportedOperationException: Success.failed
+  [info]   at com.helio.domain.connectors.SqlHostSeamCancelSpec.$anonfun$new$2(SqlHostSeamCancelSpec.scala:42)     <- the `.failed.get` line
+  Tests: succeeded 3, failed 1 of 4.   Run completed in 9 seconds, 393 ms.
+
+RESULT: predicted case observed red at `.failed.get`; the three MySQL cases stay green. Mutation reverted.
