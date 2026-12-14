@@ -1,7 +1,0 @@
-- `frontend/src/features/panels/ui/form/formSchemaRequests.ts` — new: one in-flight schema request per key, reference-counted, dropped on settle or on zero subscribers
-- `frontend/src/features/panels/ui/form/FormPanelView.tsx` — the schema effect acquires through formSchemaRequests and releases on cleanup
-- `frontend/src/features/panels/ui/form/FormPanelView.schemaRequests.test.tsx` — StrictMode count tests (red-first) plus lifetime and Retry guards
-- `e2e/hel2113-form-schema-request-count.spec.ts` — untagged dev-project request-count spec, owner and editor, per-test users
-- `openspec/changes/dedupe-form-schema-fetch/red-evidence.txt` — red run output before the fix
-- `openspec/changes/dedupe-form-schema-fetch/green-evidence.txt` — green, mutation and production re-measure results
-- `openspec/changes/dedupe-form-schema-fetch/probe.md` — the arm-0 probe
