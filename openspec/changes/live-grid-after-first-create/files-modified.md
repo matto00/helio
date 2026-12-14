@@ -1,2 +1,0 @@
-- No `e2e/` file is modified: all four sites are unchanged (hel1575 confirmed but D8 fallback; hel968, hel910, hel1392 not confirmed). See decisions.md.
-- `openspec/changes/live-grid-after-first-create/` — probe-red.txt, probe-green.txt, decisions.md, verification.txt, hel910-run.txt, tasks
