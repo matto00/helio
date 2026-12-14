@@ -48,22 +48,26 @@ export function ConfirmInline({
   return (
     <div className={classes}>
       {label !== undefined && <span className="ui-confirm-inline__label">{label}</span>}
-      <button
-        type="button"
-        className="ui-confirm-inline__confirm-btn"
-        aria-label={confirmAriaLabel}
-        onClick={guarded(onConfirm)}
-      >
-        {confirmLabel}
-      </button>
-      <button
-        type="button"
-        className="ui-confirm-inline__cancel-btn"
-        aria-label={cancelAriaLabel}
-        onClick={guarded(onCancel)}
-      >
-        {cancelLabel}
-      </button>
+      {/* HEL-2054: the pair is one flex item, so a narrow row wraps it below the prompt as a unit and never squeezes
+          a button label onto several lines. */}
+      <div className="ui-confirm-inline__actions">
+        <button
+          type="button"
+          className="ui-confirm-inline__confirm-btn"
+          aria-label={confirmAriaLabel}
+          onClick={guarded(onConfirm)}
+        >
+          {confirmLabel}
+        </button>
+        <button
+          type="button"
+          className="ui-confirm-inline__cancel-btn"
+          aria-label={cancelAriaLabel}
+          onClick={guarded(onCancel)}
+        >
+          {cancelLabel}
+        </button>
+      </div>
     </div>
   );
 }
