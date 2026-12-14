@@ -1,0 +1,20 @@
+HEL-2122 red run on CURRENT code (no implementation change yet).
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlGuardBeforeClaimSpec com.helio.domain.engine.SqlGuardBeforeRunClaimSpec com.helio.services.sources.SqlDirectClaimRoutesSpec"
+Source: JUnit XML in backend/target/out/jvm/scala-2.13.15/helio-backend/test-reports/ (the sbt console output was truncated by the harness).
+
+SqlGuardBeforeClaimSpec: tests=6 failures=5
+  (a) execute, full pool, DELETE FROM t        RED   Left("Server busy holding other source reads' rows ... try again shortly") was not equal to the guard's message (4.1 s wait)
+  (b) executePooled postgresql, full pool      RED   same busy Left
+  (c) fetchPooled on an UNCLAIMED hold         RED   failed with a busy refusal (busy=true): Source "orders": Server busy holding ...
+  (f) null query (throwing guard), full pool   RED   Left(busy) not Left("SQL execution failed")
+  (d) CONTROL accepted query, full pool        GREEN busy after budget (1.0 s)
+  (e) PARITY refused query full vs empty pool  RED   the full-pool result is the busy Left, the empty-pool result is the guard message (this is the same defect; expected green only after the fix)
+
+SqlGuardBeforeRunClaimSpec: tests=3 failures=1
+  (g) run, SQL root refused, full pool         RED   4003 ms was not less than 2000 ms (the run waited out the 4 s group-claim budget)
+  (h) PARITY empty pool (IllegalArgumentException, guard message)  GREEN
+  (i) CONTROL accepted root, full pool: busy after budget          GREEN
+
+SqlDirectClaimRoutesSpec (HEL-2122 cases; the 8 HEL-2000 cases stay GREEN): tests=10 failures=2
+  refresh, refused stored query, full vs empty pool   RED   Left(ServiceUnavailable("Server busy holding ...")) on the full pool
+  preview, refused stored query, full vs empty pool   RED   Left(ServiceUnavailable("Server busy holding ...")) on the full pool
