@@ -1,0 +1,33 @@
+HEL-2127 red run: e2e/hel2107-folder-header-heights.spec.ts (extended) on UNCHANGED CSS (HEAD 8fb38903e + spec only).
+Command: DEV_PORT=7559 BACKEND_PORT=10466 DATABASE_URL=<lane DB helio_hel2127> npx playwright test e2e/hel2107-folder-header-heights.spec.ts --workers=2 --reporter=list --trace=off
+Result: 8 failed, 4 passed (12 tests). Full spec file; output filtered to M| lines and assertion messages.
+
+Passed: both phone-sheet Unfiled tests, both "extra row inset at 390 px" tests (top=8/bottom=8 comfortable, top=4/bottom=4 compact, as before the change).
+Failed: all 8 width x density x theme tests.
+
+Red causes:
+ - 1280 px (4 tests, 12 cells): Unfiled header is 2 px shorter than a folder header on every table.
+     sources Unfiled header 43 vs folder header 45 (compact: 35 vs 37)
+     pipelines/connectors Unfiled header 42.5 vs folder header 44.5 (compact: 34.5 vs 36.5)
+   Desktop folder header baselines (45/44.5/44.5, 37/36.5/36.5) PASS (unchanged by design).
+ - 390 px (4 tests): phone folder header height must be 44 (+-1):
+     comfortable sources 61, pipelines 60.5, connectors 60.5
+     compact     sources 53, pipelines 52.5, connectors 52.5
+   Unfiled = folder PASSES at 390 px (both 61 / 60.5 / 53 / 52.5: both are 44 + density padding). Disclosure toggle 44 PASSES.
+
+M| lines (header|pin|toggle|trigger|unfiled|unfiledTitle|item), light and dark identical:
+M|1280|comfortable|sources|header=45|pin=44|toggle=26|trigger=28|unfiled=43|unfiledTitle=26|item=42
+M|1280|comfortable|pipelines|header=44.5|pin=44|toggle=26|trigger=28|unfiled=42.5|unfiledTitle=26|item=41.5
+M|1280|comfortable|connectors|header=44.5|pin=44|toggle=26|trigger=28|unfiled=42.5|unfiledTitle=26|item=48.5
+M|1280|compact|sources|header=37|pin=36|toggle=26|trigger=28|unfiled=35|unfiledTitle=26|item=34
+M|1280|compact|pipelines|header=36.5|pin=36|toggle=26|trigger=28|unfiled=34.5|unfiledTitle=26|item=33.5
+M|1280|compact|connectors|header=36.5|pin=36|toggle=26|trigger=28|unfiled=34.5|unfiledTitle=26|item=40.5
+M|390|comfortable|sources|header=61|pin=60|toggle=44|trigger=28|unfiled=61|unfiledTitle=44|item=42
+M|390|comfortable|pipelines|header=60.5|pin=60|toggle=44|trigger=28|unfiled=60.5|unfiledTitle=44|item=52.5
+M|390|comfortable|connectors|header=60.5|pin=60|toggle=44|trigger=28|unfiled=60.5|unfiledTitle=44|item=49
+M|390|compact|sources|header=53|pin=52|toggle=44|trigger=28|unfiled=53|unfiledTitle=44|item=34
+M|390|compact|pipelines|header=52.5|pin=52|toggle=44|trigger=28|unfiled=52.5|unfiledTitle=44|item=44.5
+M|390|compact|connectors|header=52.5|pin=52|toggle=44|trigger=28|unfiled=52.5|unfiledTitle=44|item=41
+M|unfiled|light|row left toggle=13 title=13|chevron=26|text=26|height toggle=44 title=44
+M|extra-row|comfortable|top=8 bottom=8 expected=8
+M|extra-row|compact|top=4 bottom=4 expected=4

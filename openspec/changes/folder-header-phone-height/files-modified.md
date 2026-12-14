@@ -1,0 +1,4 @@
+- `frontend/src/features/folders/ui/FolderedTableBodies.css` — touch-gated header-pin padding (0 above, 0.5px below), Unfiled title min-height rules scoped under the overview pin
+- `frontend/src/features/folders/ui/FolderedTableBodies.css.test.ts` — unit guards: gated rule names the header pin only, Unfiled rules (ungated control height, gated 44px)
+- `e2e/hel2107-folder-header-heights.spec.ts` — extended guard: phone header height, 44px toggle, desktop baselines, Unfiled = folder header, extra-row inset at 390 px
+- `openspec/changes/folder-header-phone-height/` — measurements.md, red-run.txt, tasks.md, files-modified.md
