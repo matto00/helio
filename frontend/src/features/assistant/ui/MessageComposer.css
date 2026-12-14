@@ -5,6 +5,10 @@
 
 .message-composer {
   display: grid;
+  /* HEL-2063: an implicit `auto` track sizes to its content (the action row's 260px picker basis plus Send), so the
+     track outgrew a phone-width container and the dialog body clipped Send. A definite, shrinkable track lets the
+     picker shrink instead. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   margin-top: var(--space-2);
 }
