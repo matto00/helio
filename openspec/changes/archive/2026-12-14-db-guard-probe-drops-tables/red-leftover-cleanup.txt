@@ -1,0 +1,4 @@
+After the red run, probe tables (e2e_guard_probe, users) present per database:
+helio_hel2129:       users            (the backend's own table; e2e_guard_probe absent)
+helio_hel2129_other: (none)
+The self-test's per-case restore removed every leaked table (see red-selftest.txt); no manual cleanup was needed.

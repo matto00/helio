@@ -1,0 +1,32 @@
+All runs: E2E_PROBE_BACKEND_DB=helio_hel2129 E2E_PROBE_OTHER_DB=helio_hel2129_other BACKEND_PORT=10468 node e2e/support/dbGuardProbe.selftest.mjs (case 3 executed, never skipped)
+
+== fixed probe: GREEN (exit 0)
+9 passed, 0 failed, 0 skipped
+  ok - case 1 probe exits non-zero / tables unchanged; case 2 pre-existing users survives with its row, e2e_guard_probe gone, table sets unchanged; case 3 probe exits zero, user present in helio_hel2129, tables unchanged
+
+== mutation (a): teardown no longer drops (drop statement replaced by a no-op): RED (exit 1)
+5 passed, 4 failed
+  FAIL case 1 (helio_hel2129 gained e2e_guard_probe; helio_hel2129_other gained e2e_guard_probe,users)
+  FAIL case 2 (e2e_guard_probe not gone; table sets changed)
+  FAIL case 3 (same gains as case 1)
+
+== mutation (b): pre-existing tables are also put on the drop list: RED (exit 1)
+6 passed, 2 failed
+  FAIL case 2 pre-existing users survives
+  FAIL case 2 table sets unchanged: helio_hel2129_other lost users
+
+== mutation (c): drops only when registration succeeded (success path only): RED (exit 1)
+6 passed, 3 failed
+  FAIL case 1 (gained e2e_guard_probe / users on failure path)
+  FAIL case 2 (e2e_guard_probe not gone; table sets changed)
+  case 3 stays green, as expected for a success-path-only teardown
+
+Probe restored from the good copy after each mutation; the final green run above was taken after the last restore.
+
+== cycle 2: case 3 also asserts the probe user (hel2049-probe- email prefix) is gone from helio_hel2129 (count compared before/after the case; counts only)
+green, fixed probe (case 3 executed): 10 passed, 0 failed, 0 skipped
+  ok - case 3 probe user is deleted from helio_hel2129
+mutation M2 (teardown skips the probe-user delete): RED (exit 1), 9 passed, 1 failed
+  FAIL - case 3 probe user is deleted from helio_hel2129: 1 probe user(s) left in helio_hel2129
+  (the self-test deleted the leaked user by exact id with buildUserDeleteSql; afterwards the probe-user count in helio_hel2129 was 0)
+Probe restored from the good copy afterwards (git diff shows no mutation).

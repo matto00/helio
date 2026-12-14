@@ -233,6 +233,15 @@ export DATABASE_URL=jdbc:postgresql://localhost:5432/<lane database> DB_USER=$US
 `e2e/support/dbGuardProbe.mjs <db.cjs path> <old|new> <backend db name> <other db name>` is the live red/green probe: with a backend on one database and a
 second database present, it shows an unset URL and a foreign URL refusing and a matching URL writing.
 
+What the probe creates, and removes afterwards (on success and on failure): an `e2e_guard_probe` table in both
+databases, a `users` table in the other database only when it has none, and one user registered through the backend (in
+the backend database, deleted by exact id). A table that already existed is kept: a pre-existing `users` is never
+dropped, and a pre-existing `e2e_guard_probe` is emptied, not dropped. Only run it against throwaway lane databases.
+`E2E_PROBE_BACKEND_DB=<backend db> E2E_PROBE_OTHER_DB=<other db> [BACKEND_PORT=<backend serving the first db>] node e2e/support/dbGuardProbe.selftest.mjs`
+(also run by `npm run check:e2e-db-guard:selftest`; it skips when the two names are unset) lists the public tables of both
+databases before and after a failing and a succeeding probe run and fails if any table was added or removed; the success
+case runs only with `BACKEND_PORT` exported to a backend serving `E2E_PROBE_BACKEND_DB`.
+
 ## Throwaway-user cleanup (HEL-1301)
 
 Every e2e run deletes the users it registered, by exact recorded id. There is no product-side
