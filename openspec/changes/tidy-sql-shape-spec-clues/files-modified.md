@@ -1,2 +1,0 @@
-- `backend/src/test/scala/com/helio/domain/connectors/SqlConnectorConfigShapeSpec.scala` — host loop matches its Either explicitly (failure names the host); execute and testConnection dialect-refusal checks split into two tests
-- `openspec/changes/tidy-sql-shape-spec-clues/` — planning artifacts, red-before.txt, after.txt, mutations.md
