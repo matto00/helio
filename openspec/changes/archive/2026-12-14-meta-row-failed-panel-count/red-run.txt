@@ -1,0 +1,23 @@
+Red run on unmodified code (HEAD e850b6dd7), 2026-12-14.
+Command: cd frontend && nice -n 19 npm test -- --testPathPatterns=DashboardMetaRow.loadStates --maxWorkers=3
+Test file (committed with the fix): frontend/src/app/dashboardMeta/DashboardMetaRow.loadStates.test.tsx
+Output (stack frames trimmed; the pass/fail lines are verbatim):
+
+FAIL src/app/dashboardMeta/DashboardMetaRow.loadStates.test.tsx
+  x claims no panel count after a failed list (tier 0)
+      expect(received).toBeNull()  Received: <span class="dashboard-meta-row__fact">0 panels</span>
+  x claims no panel count after a failed list (tier 3)
+      expect(received).toBeNull()  Received: <span class="dashboard-meta-row__fact">0 panels</span>
+  x a viewer keeps View only and the refresh fact after a failed list, with no count
+      expect(received).toBeNull()  Received: <span class="dashboard-meta-row__fact">0 panels</span>
+      (the "refreshed 9 hours ago" and "View only" assertions before it passed)
+  x reads the new count after a failure followed by a successful retry
+      expect(received).toBeNull()  Received: <span class="dashboard-meta-row__fact">0 panels</span>
+  x A's failure does not hide B's count in the frame before B's fetch is dispatched
+      expect(received).toBeNull()  Received: <span class="dashboard-meta-row__fact">0 panels</span>
+      (this case's first assertion is the failed-A check; its B-frame assertion is only reached once the fix is in)
+  + still reads 0 panels for a dashboard whose list loaded empty   (passes on main)
+  + renders the loading frame as before (pinned)                   (passes on main)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 2 passed, 7 total

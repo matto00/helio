@@ -31,6 +31,8 @@ interface DashboardMetaFactsProps {
   viewOnly?: boolean;
   showSaveState: boolean;
   onSaveNow: () => void;
+  /** HEL-2121: false when the panel list failed to load; the count is unknown then, so it is omitted rather than shown as 0. */
+  showCount?: boolean;
 }
 
 /** The facts group of the dashboard meta row: panel count, refresh state, sources, then the save-state
@@ -41,9 +43,10 @@ export function DashboardMetaFacts({
   viewOnly = false,
   showSaveState,
   onSaveNow,
+  showCount = true,
 }: DashboardMetaFactsProps) {
   const now = useNow(RELATIVE_TIME_TICK_MS);
-  const countText = panelCountText(meta.panelCount);
+  const countText = showCount ? panelCountText(meta.panelCount) : null;
   const sources = countOnly ? null : sourcesText(meta);
 
   const refresh = countOnly ? null : refreshFactOf(meta, now);
@@ -54,14 +57,14 @@ export function DashboardMetaFacts({
 
   return (
     <>
-      <p className="dashboard-meta-row__facts" title={fullText}>
+      <p className="dashboard-meta-row__facts" title={fullText || undefined}>
         {viewOnly && (
           <span className="dashboard-meta-row__fact dashboard-meta-row__view-only">
             <Eye size={ICON_SIZE.sm} aria-hidden="true" />
             {VIEW_ONLY_TEXT}
           </span>
         )}
-        <span className="dashboard-meta-row__fact">{countText}</span>
+        {countText !== null && <span className="dashboard-meta-row__fact">{countText}</span>}
         {refresh !== null && <RefreshFact fact={refresh} intent={meta.refreshIntent} />}
         {sources !== null && <span className="dashboard-meta-row__fact">{sources}</span>}
       </p>

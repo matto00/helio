@@ -1,0 +1,8 @@
+Mutations against DashboardMetaRow.loadStates.test.tsx (7 tests), fix in place, each restored afterwards.
+
+A. DashboardMetaRow passes showCount={true || !panelListFailed} (count always shown)
+   -> 5 failed, 2 passed: both failed-list tier cases, viewer case, retry case (its "no count while failed" step), and case (e).
+B. panelListFailed drops the loadedDashboardId scope (status === "failed" only)
+   -> 1 failed, 6 passed: "A's failure does not hide B's count in the frame before B's fetch is dispatched".
+C. DashboardMetaFacts keeps panelCountText(meta.panelCount) in the title join while the span stays hidden
+   -> 3 failed, 4 passed: failed-list tier 0, tier 3 and the viewer case (title assertions).

@@ -70,6 +70,13 @@ export function DashboardMetaRow({ onOpenRefinement, setDraftAppearance }: Dashb
       ? state.panels.items
       : NO_PANELS,
   );
+  // HEL-2121: a failed list leaves no panels, which would read as "0 panels"; the count is unknown then, so it is omitted.
+  // Scoped to the selected dashboard so another dashboard's failure never hides this one's count.
+  const panelListFailed = useAppSelector(
+    (state) =>
+      state.panels.status === "failed" &&
+      state.panels.loadedDashboardId === state.dashboards.selectedDashboardId,
+  );
   // HEL-1773: what the caller's role on this dashboard allows. A viewer gets no editing control at all; an editor gets
   // the edits the server permits but not the owner-only actions (share).
   const canEdit = useAppSelector((state) => selectCanEditDashboard(state, selectedDashboardId));
@@ -131,6 +138,7 @@ export function DashboardMetaRow({ onOpenRefinement, setDraftAppearance }: Dashb
             countOnly={tier >= 3}
             viewOnly={isViewer}
             showSaveState
+            showCount={!panelListFailed}
             onSaveNow={flush}
           />
         )}
