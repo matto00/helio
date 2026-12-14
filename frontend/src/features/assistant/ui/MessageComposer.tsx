@@ -8,6 +8,12 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { converse } from "../state/assistantConversationsSlice";
 import { ModelPicker } from "./ModelPicker";
 import { startConversationWithMessage } from "../state/startConversationWithMessage";
+import {
+  ConverseRecoveryCopy,
+  ConverseRecoveryExpiredCode,
+  ConverseUnreachableCode,
+  SessionChangedCode,
+} from "../state/converseRecovery";
 
 // HEL-703 design.md D9 — distinct, actionable copy for the two tier-gate error codes; every other
 // converse failure (network/model/generic) keeps showing its own server-provided message, unchanged.
@@ -24,14 +30,26 @@ const TierForbiddenMessage =
  *  payload — a real `Error` instance never is, so `createConversation` failures keep their
  *  pre-existing generic fallback untouched. */
 export function composerErrorMessage(err: unknown): string {
-  if (typeof err === "string") return err;
+  if (typeof err === "string") return isBareNetworkError(err) ? ConverseRecoveryCopy.generic : err;
   if (err !== null && typeof err === "object" && !(err instanceof Error) && "message" in err) {
     const payload = err as { code?: string; message: string };
     if (payload.code === "CHAT_LIMIT_REACHED") return LimitReachedMessage;
     if (payload.code === "TIER_FORBIDDEN") return TierForbiddenMessage;
-    if (typeof payload.message === "string" && payload.message) return payload.message;
+    // HEL-2038 D7: a cut-off whose reply never showed up, and the session-ended-while-polling sentinel.
+    if (payload.code === ConverseRecoveryExpiredCode) return ConverseRecoveryCopy.expired;
+    if (payload.code === ConverseUnreachableCode) return ConverseRecoveryCopy.unreachable;
+    if (payload.code === SessionChangedCode) return "";
+    // The backstop: a bare axios "Network Error" (or nothing) never reaches the user.
+    if (typeof payload.message === "string" && !isBareNetworkError(payload.message)) {
+      return payload.message;
+    }
+    return ConverseRecoveryCopy.generic;
   }
   return "Failed to send message.";
+}
+
+function isBareNetworkError(message: string): boolean {
+  return message === "" || message === "Network Error";
 }
 
 interface MessageComposerProps {
@@ -84,7 +102,24 @@ export function MessageComposer({ conversationId, initialDraft }: MessageCompose
   // HEL-1755 D10: the model picked before a conversation existed, sent on the first converse.
   const pendingModel = useAppSelector((state) => state.assistantConversations.pendingModel);
   const [message, setMessage] = useState(initialDraft ?? "");
-  const [sending, setSending] = useState(false);
+  // HEL-2038 D6: the conversation the local send was started for (`null` = the create path, which re-targets to the new
+  // id via `onCreated`). The composer is one mounted instance across conversation switches, so a send is "local" busy
+  // only while the composer still shows the conversation it was started for.
+  const [sendTarget, setSendTarget] = useState<{ id: string | null } | null>(null);
+  const sending = sendTarget !== null && sendTarget.id === conversationId;
+  // The conversation the composer shows NOW, for the async tail of a send (the closure's value is stale by then).
+  const shownIdRef = useRef(conversationId);
+  useEffect(() => {
+    shownIdRef.current = conversationId;
+  }, [conversationId]);
+  // HEL-2038 D6: what the converse request for THIS conversation is doing, from slice state, so a send that did not
+  // start here (the palette auto-send) shows the same working indicator and the same lock.
+  const inFlight = useAppSelector((state) =>
+    conversationId === null
+      ? undefined
+      : state.assistantConversations.converseInFlight[conversationId],
+  );
+  const busy = sending || inFlight !== undefined;
   const [error, setError] = useState<string | null>(null);
   const [pendingSend, setPendingSend] = useState<{ key: string; text: string } | null>(null);
   // HEL-711 design.md D2 -- the last `conversationId` seen, so the reset effect below can tell a
@@ -113,13 +148,16 @@ export function MessageComposer({ conversationId, initialDraft }: MessageCompose
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = message.trim();
-    if (trimmed.length === 0 || sending) return;
+    if (trimmed.length === 0 || busy) return;
 
     const idempotencyKey =
       pendingSend !== null && pendingSend.text === trimmed ? pendingSend.key : crypto.randomUUID();
     setPendingSend({ key: idempotencyKey, text: trimmed });
 
-    setSending(true);
+    let target: string | null = conversationId;
+    // `mine` is this send's own marker: another send may have replaced `sendTarget` by the time this one settles.
+    let mine: { id: string | null } = { id: target };
+    setSendTarget(mine);
     setError(null);
     try {
       if (conversationId === null) {
@@ -133,6 +171,9 @@ export function MessageComposer({ conversationId, initialDraft }: MessageCompose
             model: pendingModel,
             onCreated: (id) => {
               selfCreatedIdRef.current = id;
+              target = id;
+              mine = { id };
+              setSendTarget(mine);
             },
           }),
         );
@@ -141,12 +182,16 @@ export function MessageComposer({ conversationId, initialDraft }: MessageCompose
       }
       // Only cleared on success -- a failed send preserves the typed input so the user can retry
       // without retyping (tasks.md 6.9), and preserves pendingSend so the retry reuses the same key.
-      setMessage("");
-      setPendingSend(null);
+      // HEL-2038: only when the composer still shows the conversation the send was for (the switch already reset it).
+      if (shownIdRef.current === target) {
+        setMessage("");
+        setPendingSend(null);
+      }
     } catch (err) {
-      setError(composerErrorMessage(err));
+      // "" is the session-ended sentinel: nothing to show for a session that no longer exists.
+      if (shownIdRef.current === target) setError(composerErrorMessage(err) || null);
     } finally {
-      setSending(false);
+      setSendTarget((current) => (current === mine ? null : current));
     }
   }
 
@@ -159,21 +204,21 @@ export function MessageComposer({ conversationId, initialDraft }: MessageCompose
         placeholder="Type a message…"
         aria-label="Message"
         rows={2}
-        disabled={sending}
+        disabled={busy}
         submitOnEnter
       />
       <div className="message-composer__actions">
-        <ModelPicker conversationId={conversationId} disabled={sending} />
-        {sending && (
+        <ModelPicker conversationId={conversationId} disabled={busy} />
+        {busy && (
           <span className="message-composer__sending" role="status">
             <Spinner size="sm" />
-            Sending…
+            {inFlight === "recovering" ? ConverseRecoveryCopy.working : "Sending…"}
           </span>
         )}
         <button
           type="submit"
           className="message-composer__submit"
-          disabled={sending || message.trim().length === 0}
+          disabled={busy || message.trim().length === 0}
         >
           Send
         </button>

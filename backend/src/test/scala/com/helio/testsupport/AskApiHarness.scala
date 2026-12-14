@@ -12,7 +12,9 @@ import com.helio.infrastructure.persistence.pipelines.{NodePayloadHistoryReposit
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.pipelines.{OutputHistoryService, OutputService, PipelineService}
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository, UserSessionRepository}
-import com.helio.infrastructure.storage.LocalFileSystem
+import com.helio.infrastructure.storage.{FileSystem, LocalFileSystem}
+import com.helio.api.routes.assistant.AssistantConversationRoutes
+import scala.concurrent.duration.FiniteDuration
 import com.helio.services.ask.{AskAccess, AskDataService, AskReads}
 import com.helio.services.assistant.AssistantModelPolicy
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
@@ -150,8 +152,15 @@ trait AskApiHarness extends OutputInsightApiHarness {
 
   // ----- HTTP wiring through ApiRoutes ---------------------------------------------------------
 
+  /** The file system the built `ApiRoutes` writes to; a spec that creates assistant conversations overrides it (HEL-2038). */
+  protected def askFileSystem: FileSystem = new LocalFileSystem(Paths.get("/"))(askEc)
+
   /** The real `ApiRoutes` with every Claude call going to `switch`; `model` is the server default (`CLAUDE_MODEL`). */
-  protected def buildAskApi(model: String, configured: Boolean = true): Route = {
+  protected def buildAskApi(
+      model: String,
+      configured: Boolean = true,
+      converseTimeout: FiniteDuration = AssistantConversationRoutes.DefaultConverseRequestTimeout
+  ): Route = {
     implicit val system: ActorSystem[Nothing] = apiSystem
     implicit val ec: ExecutionContext         = harnessEc
     val sessions = new UserSessionRepository {
@@ -159,13 +168,14 @@ trait AskApiHarness extends OutputInsightApiHarness {
         Future.successful(askApiTokens.get(t).map(uid => AuthenticatedUser(UserId(uid))))
     }
     new ApiRoutes(
-      dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, new LocalFileSystem(Paths.get("/")),
+      dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, askFileSystem,
       new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP")))),
       new UserRepository(db)(harnessEc), sessions, new UserPreferenceRepository(db)(harnessEc), pipelineRepo, stepRepo,
       new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(harnessEc),
       dbContext = ctx,
       claudeConfigProvider   = () => if (configured) Right(ClaudeConfig("sk-ant-test-unused", model, 1.0, 4096, 100000)) else Left("no key"),
-      claudeTransportFactory = Some(_ => switch)
+      claudeTransportFactory = Some(_ => switch),
+      converseRequestTimeout = converseTimeout
     ).routes
   }
 

@@ -4,7 +4,9 @@ import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.server.{Directives, Route}
 import com.helio.infrastructure.ai.{ClaudeConfig, ClaudeTransport}
 import com.helio.api.http._
+import com.helio.api.routes.assistant.AssistantConversationRoutes
 import com.helio.api.routes.pipelines._
+import scala.concurrent.duration.FiniteDuration
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.sources.ContentSourceSupport
@@ -185,7 +187,9 @@ final class ApiRoutes(
     loginThrottleClock: Clock = SystemClock,
     // HEL-2093: the ONE production construction site of the e2e test-hook gate (`sys.env` read once, here); a spec passes
     // `TestHooksConfig.fromEnv(Map(...))`, never a hand-set boolean.
-    testHooksConfig: TestHooksConfig = TestHooksConfig.fromEnv(sys.env)
+    testHooksConfig: TestHooksConfig = TestHooksConfig.fromEnv(sys.env),
+    // HEL-2038: production never overrides it (270 s, under Cloud Run's 300 s); a spec passes a short one to prove the cut-off.
+    converseRequestTimeout: FiniteDuration = AssistantConversationRoutes.DefaultConverseRequestTimeout
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -229,6 +233,7 @@ final class ApiRoutes(
   // Evaluated last, exactly as the old `val routes` was the last val of the class body.
   val routes: Route = new ApiRoutesTree(
       core, pipelines, services, dashboardRepo, panelRepo, dataSourceRepo, userRepo, userPreferenceRepo,
-      pipelineRepo, pipelineRunGuardConfig, productTelemetryConfig, payloadHistoryConfig, draftPreviewConfig, log
+      pipelineRepo, pipelineRunGuardConfig, productTelemetryConfig, payloadHistoryConfig, draftPreviewConfig,
+      converseRequestTimeout, log
   ).routes
 }

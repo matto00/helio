@@ -1,0 +1,43 @@
+HEL-2038 task 1.3 jest RED run (compile seam only: converseRecovery.ts stubs, empty converseRecoveryStarted reducer,
+converseInFlight: {} initial state, renderWithStore converseInFlight pass-through; no behaviour).
+Command: cd frontend && nice -n 19 npx jest --config jest.config.cjs --maxWorkers=3 \
+  src/features/assistant/state/converseRecovery.test.ts \
+  src/features/assistant/state/assistantConversationsSlice.recovery.test.ts \
+  src/features/assistant/ui/MessageComposer.recovery.test.tsx \
+  src/features/assistant/ui/ChatPage.autoSendRecovery.test.tsx
+(filtered with grep to the failing-test headlines; every failure is an assertion, none a compile or import error)
+
+  ● converse thunk — cut-off recovery › polls for the saved reply after a cut-off and fulfils with it, sending the message exactly once
+    - Expected  - 3  + Received  + 1
+  ● converse thunk — cut-off recovery › recovers from the shared CONVERSE_TIMEOUT 503 the same way
+    Expected: "assistantConversations/converse/fulfilled"   Received: "assistantConversations/converse/rejected"
+  ● converse thunk — cut-off recovery › rejects with CONVERSE_RECOVERY_EXPIRED when the 300 s window ends
+  ● converse thunk — cut-off recovery › rejects with CONVERSE_UNREACHABLE when the polls cannot reach the server
+  ● converse thunk — cut-off recovery › rejects with SESSION_CHANGED (and writes nothing) when the session ends mid-poll
+  ● converse fulfilled — which conversation it applies to › leaves the open panel alone when the user switched to another conversation
+    Expected: "conv-B"   Received: "conv-A"
+  ● converseInFlight is keyed per conversation › settling one conversation's send leaves the other's phase in place
+  ● isCutOff › is true for a request that got no response at all (the browser's bare Network Error)   Expected: true Received: false
+  ● isCutOff › is true for a 504 from the platform   Expected: true Received: false
+  ● isCutOff › is true for the 503 whose body is the shared CONVERSE_TIMEOUT fixture   Expected: true Received: false
+  ● awaitSavedTurn › resolves with the detail as soon as the poll sees the key (third poll)
+  ● awaitSavedTurn › gives up with expired when the 300 s window ends without the key   Expected: >= 300000 Received: 0
+  ● awaitSavedTurn › abandons silently when the session changes mid-poll
+  ● awaitSavedTurn › stops at once on a 401 / 403 / 404 poll status
+  ● awaitSavedTurn › retries a network-level poll failure and still finds the saved turn
+  ● awaitSavedTurn › stops as unreachable after five consecutive network-level poll failures
+  ● awaitSavedTurn › a success between failures resets the consecutive-failure count
+  ● composerErrorMessage — per-code copy (D7) › explains a recovery window that ended without claiming failure   Received: "x"
+  ● composerErrorMessage — per-code copy (D7) › explains an unreachable server ...   Received: "x"
+  ● composerErrorMessage — per-code copy (D7) › never shows a bare Network Error or an empty message   Received: "Network Error"
+  ● composerErrorMessage — per-code copy (D7) › shows nothing for a session change   Received: "x"
+  ● MessageComposer — working indicator and lock from slice state › shows 'still working' ... recovering
+  ● MessageComposer — working indicator and lock from slice state › shows 'Sending…' ... ANOTHER send path
+  ● MessageComposer — a cut-off send recovers without an error (fake timers) › (3 tests)   Received: <p class="inline-error">Network Error</p>
+  ● ChatPage palette auto-send — cut-off recovery (HEL-2038) › (2 tests)
+
+Test Suites: 4 failed, 4 total
+Tests:       30 failed, 7 passed, 37 total
+(the 7 passing are guards that hold on main by design: non-cut-off errors are not cut-offs, the shared fixture
+validates against the committed schema, the "not locked by a different conversation" case, the unchanged
+tier/limit copy, and the "applies when selected" case.)

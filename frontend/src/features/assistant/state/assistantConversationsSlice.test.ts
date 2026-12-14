@@ -15,6 +15,9 @@ import {
 import type { AssistantConversationDetail } from "../types";
 import { detail, summary } from "../test/assistantConversationsSliceFixtures";
 
+// HEL-2038: a converse reply only lands in the panel of the conversation the user is still on.
+const onConv1 = () => assistantConversationsReducer(undefined, setSelectedConversationId("conv-1"));
+
 jest.mock("../services/assistantConversationsService", () =>
   require("../test/assistantConversationsSliceMockFactories").assistantConversationsServiceMock(),
 );
@@ -183,7 +186,7 @@ describe("assistantConversationsSlice reducers", () => {
 
   it("replaces activeConversation.data wholesale when converse fulfills, mirroring selectConversation.fulfilled", () => {
     const nextState = assistantConversationsReducer(
-      undefined,
+      onConv1(),
       converse.fulfilled(detail, "req-1", { id: "conv-1", message: "Hello" }),
     );
     expect(nextState.activeConversation.status).toBe("succeeded");
@@ -198,7 +201,7 @@ describe("assistantConversationsSlice reducers", () => {
       searchedWithNoResults: false,
     };
     const nextState = assistantConversationsReducer(
-      undefined,
+      onConv1(),
       converse.fulfilled(detailWithSignals, "req-1", { id: "conv-1", message: "Hello" }),
     );
     expect(nextState.lastTurnOutcome).toEqual({
@@ -212,7 +215,7 @@ describe("assistantConversationsSlice reducers", () => {
   // leaking into lastTurnOutcome.
   it("defaults lastTurnOutcome fields to false when the converse response omits them", () => {
     const nextState = assistantConversationsReducer(
-      undefined,
+      onConv1(),
       converse.fulfilled(detail, "req-1", { id: "conv-1", message: "Hello" }),
     );
     expect(nextState.lastTurnOutcome).toEqual({
@@ -224,7 +227,7 @@ describe("assistantConversationsSlice reducers", () => {
   // HEL-667 design.md D5 tasks.md 6.3 — "cleared on the next send".
   it("clears lastTurnOutcome when converse.pending fires", () => {
     const withOutcome = assistantConversationsReducer(
-      undefined,
+      onConv1(),
       converse.fulfilled({ ...detail, hopBudgetExhausted: true }, "req-1", {
         id: "conv-1",
         message: "Hello",
@@ -242,7 +245,7 @@ describe("assistantConversationsSlice reducers", () => {
   // HEL-667 design.md D5 — switching (or reloading) a conversation never leaks a stale badge.
   it("clears lastTurnOutcome when selectConversation.pending fires", () => {
     const withOutcome = assistantConversationsReducer(
-      undefined,
+      onConv1(),
       converse.fulfilled({ ...detail, searchedWithNoResults: true }, "req-1", {
         id: "conv-1",
         message: "Hello",

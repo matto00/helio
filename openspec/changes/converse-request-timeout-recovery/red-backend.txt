@@ -1,0 +1,24 @@
+HEL-2038 task 1.2 backend RED run on the unchanged behaviour (compile seam only: ApiRoutes.converseRequestTimeout and
+AssistantConversationRoutes.DefaultConverseRequestTimeout exist but are not used; no withRequestTimeout, no CORS 503,
+no idle-timeout raise).
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.assistant.ConverseServerTimeoutConfigSpec"
+
+[info] ConverseRequestTimeoutSpec:
+[info] a converse turn longer than Pekko's default request-timeout but inside the converse timeout
+[info] - should answer 200 with the reply *** FAILED ***
+[info]   503 was not equal to 200 (ConverseRequestTimeoutSpec.scala:67)
+[info] a converse turn longer than the converse timeout
+[info] - should answer a CORS-readable 503 CONVERSE_TIMEOUT, then land exactly once with one beta charge *** FAILED ***
+[info]   None was not equal to Some({"code":"CONVERSE_TIMEOUT","message":"The assistant is still working on this reply. It will appear here when it is ready."}) (ConverseRequestTimeoutSpec.scala:91)
+[info]   + timeout response: status=503 elapsedMs=2021 headers=Vector((Server,pekko-http/1.1.0), (Date,Mon, 14 Dec 2026 08:45:52 GMT)) body=The server was not able to produce a timely response to your request.
+[info] Please try again in a short while!
+[info] another route on the same tree
+[info] - should still end at the 2 s Pekko default (the raise is converse-only)      (GUARD: green on main by design; its mutation is a global request-timeout raise)
+[info] ConverseServerTimeoutConfigSpec:
+[info] the production application.conf
+[info] - should keep the server idle-timeout above the converse request timeout *** FAILED ***
+[info]   60000 milliseconds was not greater than 270 seconds (ConverseServerTimeoutConfigSpec.scala:19)
+[info] - should keep the converse request timeout under Cloud Run's 300 s limit        (GUARD: green on main)
+[info] - should leave the general request-timeout at Pekko's default (the raise is converse-only)   (GUARD: green on main)
+[info] Tests: succeeded 3, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***

@@ -1,0 +1,15 @@
+HEL-2038 cycle 2 RED (evaluation-1 change request 1), run against the cycle-1 MessageComposer.tsx (fix stashed):
+Command: cd frontend && npx jest --config jest.config.cjs --maxWorkers=2 src/features/assistant/ui/MessageComposer.switch
+
+FAIL src/features/assistant/ui/MessageComposer.switch.test.tsx
+  ● MessageComposer: switching conversations during a cut-off send › leaves conv-2 usable and free of conv-1's working state and error
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      > 60 |     expect(textarea().disabled).toBe(false);
+
+Tests:       1 failed, 1 passed, 2 total
+(The second test, switching back shows conv-1 still working, passes on both old and new code: it pins that the fix keeps conv-1 locked.)

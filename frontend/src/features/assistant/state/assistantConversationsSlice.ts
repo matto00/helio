@@ -12,6 +12,14 @@ import type {
   AssistantConversationSummary,
   AssistantStopReason,
 } from "../types";
+import {
+  awaitSavedTurn,
+  extractConverseError,
+  isCutOff,
+  type ConverseErrorPayload,
+  recoveryFailure,
+  type ConverseInFlightPhase,
+} from "./converseRecovery";
 
 function toSummary(detail: AssistantConversationDetail): AssistantConversationSummary {
   const { id, title, pinned, updatedAt, model, effectiveModel } = detail;
@@ -28,32 +36,7 @@ function extractErrorMessage(err: unknown, fallback: string): string {
   return fallback;
 }
 
-// HEL-703 design.md D9 — the CONVERSE thunk's rejectValue widens from a plain `string` (every
-// other thunk here keeps that string contract) to this small object so `MessageComposer` can
-// switch on `code` (`TIER_FORBIDDEN` / `CHAT_LIMIT_REACHED`) instead of string-matching a message.
-// `code`/`limit` mirror the backend's `TierErrorResponse` wire shape verbatim.
-export interface ConverseErrorPayload {
-  code?: string;
-  message: string;
-  limit?: number;
-}
-
-function extractConverseError(err: unknown): ConverseErrorPayload {
-  if (isAxiosError(err)) {
-    const data = err.response?.data as Record<string, unknown> | undefined;
-    const code = typeof data?.code === "string" ? data.code : undefined;
-    const limit = typeof data?.limit === "number" ? data.limit : undefined;
-    const message =
-      (typeof data?.message === "string" && data.message) ||
-      (typeof data?.error === "string" && data.error) ||
-      undefined;
-    if (code !== undefined || message !== undefined) {
-      return { code, message: message ?? "Failed to send message.", limit };
-    }
-  }
-  if (err instanceof Error && err.message) return { message: err.message };
-  return { message: "Failed to send message." };
-}
+export type { ConverseErrorPayload };
 
 // HEL-703 design.md D9 (cycle-2 evaluator CR1) — the single source of truth for the free-tier
 // CTA-less "request access" copy. `ActiveConversationPanel` (main content) and `SidebarBody`'s
@@ -108,6 +91,10 @@ interface AssistantConversationsState {
   pendingModel: string | null;
   /** HEL-1755 — the last model-change PATCH failure, shown by the picker; cleared on the next change. */
   modelError: string | null;
+  /** HEL-2038 D6 — per conversation id, whether a converse request is waiting for its response ("sending") or was
+   *  cut off and is polling for the saved reply ("recovering"). Slice state (not component state) so BOTH send
+   *  paths (the composer and the palette auto-send) show the working indicator and lock. */
+  converseInFlight: Record<string, ConverseInFlightPhase>;
 }
 
 const initialState: AssistantConversationsState = {
@@ -124,6 +111,7 @@ const initialState: AssistantConversationsState = {
   lastTurnOutcome: null,
   pendingModel: null,
   modelError: null,
+  converseInFlight: {},
 };
 
 export const fetchConversations = createAsyncThunk<
@@ -174,7 +162,7 @@ export const converse = createAsyncThunk<
   { rejectValue: ConverseErrorPayload }
 >(
   "assistantConversations/converse",
-  async ({ id, message, idempotencyKey, model }, { rejectWithValue }) => {
+  async ({ id, message, idempotencyKey, model }, { rejectWithValue, dispatch }) => {
     try {
       return await converseRequest(id, message, idempotencyKey, model);
     } catch (err: unknown) {
@@ -191,7 +179,13 @@ export const converse = createAsyncThunk<
       } catch {
         // Reconciliation fetch itself failed -- fall through to the original rejection below.
       }
-      return rejectWithValue(originalPayload);
+      if (!isCutOff(err)) return rejectWithValue(originalPayload);
+      // HEL-2038 D5: the request was cut off while the turn keeps running server-side and is saved under this key.
+      // Poll for it (never re-send: a same-key re-send while the turn still runs would be charged again).
+      dispatch(converseRecoveryStarted(id));
+      const outcome = await awaitSavedTurn(id, idempotencyKey);
+      if (outcome.kind === "saved") return outcome.detail;
+      return rejectWithValue(recoveryFailure(outcome.kind));
     }
   },
 );
@@ -275,6 +269,10 @@ const assistantConversationsSlice = createSlice({
       const index = insertAt === -1 ? state.items.length : insertAt;
       state.items.splice(index, 0, toSummary(action.payload));
     },
+    /** HEL-2038 D6: the converse request for `payload` (a conversation id) was cut off and is now polling. */
+    converseRecoveryStarted(state, action: { payload: string }) {
+      state.converseInFlight[action.payload] = "recovering";
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -324,10 +322,14 @@ const assistantConversationsSlice = createSlice({
           state.activeConversation.data.title = action.payload.title;
         }
       })
-      .addCase(converse.pending, (state) => {
+      .addCase(converse.pending, (state, action) => {
         // HEL-667 design.md D5 tasks.md 6.3 — "cleared on the next send": a fresh message means any
         // outcome badge describing the PREVIOUS turn is stale the instant a new one is in flight.
         state.lastTurnOutcome = null;
+        state.converseInFlight[action.meta.arg.id] = "sending";
+      })
+      .addCase(converse.rejected, (state, action) => {
+        delete state.converseInFlight[action.meta.arg.id];
       })
       .addCase(setConversationModel.pending, (state, action) => {
         state.modelError = null;
@@ -355,6 +357,16 @@ const assistantConversationsSlice = createSlice({
         state.modelError = action.payload ?? "Failed to change the model.";
       })
       .addCase(converse.fulfilled, (state, action) => {
+        const sentTo = action.meta.arg.id;
+        delete state.converseInFlight[sentTo];
+        // HEL-2038 D6: a reply that lands after the user opened another conversation must not replace that panel.
+        if (
+          state.activeConversation.data?.id !== sentTo &&
+          state.selectedConversationId !== sentTo
+        ) {
+          return;
+        }
+        // pendingModel is only ever set for a not-yet-created conversation, so a reply dropped above leaves it alone.
         // The conversation now stores whatever the first send picked.
         state.pendingModel = null;
         state.activeConversation.data = action.payload;
@@ -374,6 +386,7 @@ export const {
   setSelectedConversationId,
   startNewConversation,
   conversationCreated,
+  converseRecoveryStarted,
   setPendingModel,
 } = assistantConversationsSlice.actions;
 export const assistantConversationsReducer = assistantConversationsSlice.reducer;

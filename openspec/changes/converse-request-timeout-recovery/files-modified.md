@@ -1,0 +1,25 @@
+- `backend/src/main/resources/application.conf` — pekko.http.server.idle-timeout = 300 s (D2)
+- `backend/src/main/scala/com/helio/api/ApiRoutes.scala` — converseRequestTimeout param threaded through
+- `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala` — passes converseRequestTimeout and corsSettings to the assistant routes
+- `backend/src/main/scala/com/helio/api/http/CorsResponseHeaders.scala` — CORS headers for a response built outside cors()
+- `backend/src/main/scala/com/helio/api/protocols/assistant/AssistantConversationProtocol.scala` — ConverseTimeoutResponse wire type
+- `backend/src/main/scala/com/helio/api/routes/assistant/AssistantConversationRoutes.scala` — converse-only withRequestTimeout (270 s) and the CORS-readable 503 handler
+- `backend/src/test/scala/com/helio/api/routes/assistant/ConverseRequestTimeoutSpec.scala` — real-socket spec (200 inside timeout, 503 + CORS + single landing/charge, ask-route guard)
+- `backend/src/test/scala/com/helio/api/routes/assistant/ConverseServerTimeoutConfigSpec.scala` — pins production timeout config
+- `backend/src/test/scala/com/helio/testsupport/AskApiHarness.scala` — overridable file system and converse timeout
+- `backend/src/test/scala/com/helio/testsupport/ConverseSocketHarness.scala` — real-socket harness with a delayed fake transport
+- `e2e/hel2038-converse-cutoff-recovery.spec.ts` — composer, palette and 503-body recovery cases
+- `frontend/src/features/assistant/state/converseRecovery.ts` — isCutOff, awaitSavedTurn, codes, copy, converse error extractor
+- `frontend/src/features/assistant/state/assistantConversationsSlice.ts` — recovery in the converse thunk, converseInFlight, guarded fulfilled
+- `frontend/src/features/assistant/state/assistantConversationsSlice.recovery.test.ts` — slice recovery tests
+- `frontend/src/features/assistant/state/assistantConversationsSlice.test.ts` — existing slice tests start from a selected conversation
+- `frontend/src/features/assistant/state/assistantConversationsSlice.thunks.test.ts` — existing thunk test starts from a selected conversation
+- `frontend/src/features/assistant/state/converseRecovery.test.ts` — recovery module tests
+- `frontend/src/features/assistant/ui/MessageComposer.tsx` — busy/working state from slice, error copy per code
+- `frontend/src/features/assistant/ui/ChatPage.tsx` — auto-send ignores the session-changed sentinel
+- `frontend/src/features/assistant/ui/ChatPage.autoSendRecovery.test.tsx` — palette auto-send recovery tests
+- `frontend/src/features/assistant/ui/MessageComposer.recovery.test.tsx` — composer recovery tests
+- `frontend/src/features/assistant/ui/MessageComposer.switch.test.tsx` — composer send state scoped to its conversation
+- `frontend/src/test/renderWithStore.tsx` — converseInFlight in the test state
+- `schemas/assistant/converse-timeout-response.schema.json` — 503 CONVERSE_TIMEOUT contract
+- `shared-test-fixtures/converse-timeout/response.json` — shared fixture read by backend spec and jest

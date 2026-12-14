@@ -1,0 +1,12 @@
+HEL-2038 task 1.4 Playwright RED run (lane servers on 7470/10377, lane DB helio_hel2038, 2 workers).
+Command: DEV_PORT=7470 BACKEND_PORT=10377 npx playwright test e2e/hel2038-converse-cutoff-recovery.spec.ts --workers=2
+All three cases fail on the first assertion (the working indicator never appears; today's code shows the bare error):
+
+  1) composer: a cut-off send shows the working state, then the saved reply, with one converse request
+     Error: expect(locator).toBeVisible() failed
+     Locator:  getByText('The assistant is still working…')   Expected: visible   Received: <element(s) not found>
+  2) palette auto-send: the same recovery, with the working state shown and one converse request
+     Error: expect(locator).toBeVisible() failed  (same locator, element(s) not found)
+  3) composer: a 503 CONVERSE_TIMEOUT body recovers the same way, never as an error
+     Error: expect(locator).toBeVisible() failed  (same locator, element(s) not found)
+3 failed.

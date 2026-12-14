@@ -9,6 +9,7 @@ import {
   selectConversation,
   setConversationModel,
   setPendingModel,
+  setSelectedConversationId,
   startNewConversation,
   togglePinned,
 } from "./assistantConversationsSlice";
@@ -342,7 +343,10 @@ describe("model selection (HEL-1755)", () => {
   });
 
   it("holds the pre-conversation pick until a send lands or New chat starts", () => {
-    const picked = assistantConversationsReducer(undefined, setPendingModel("claude-opus-5-5"));
+    const picked = assistantConversationsReducer(
+      assistantConversationsReducer(undefined, setSelectedConversationId("conv-1")),
+      setPendingModel("claude-opus-5-5"),
+    );
     expect(picked.pendingModel).toBe("claude-opus-5-5");
     const sent = assistantConversationsReducer(
       picked,

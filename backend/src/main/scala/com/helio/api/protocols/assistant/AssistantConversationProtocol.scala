@@ -102,6 +102,17 @@ final case class AssistantModelsResponse(models: Vector[AssistantModelOption], s
  *  only for the latter. */
 final case class TierErrorResponse(code: String, message: String, limit: Option[Int])
 
+/** `503` body of `POST /:id/converse` when the turn outlasted the route's request timeout (HEL-2038, schema
+ *  `converse-timeout-response.schema.json`, fixture `shared-test-fixtures/converse-timeout/response.json`). `code` is always
+ *  `CONVERSE_TIMEOUT`. The turn is NOT cancelled: it keeps running and is saved under its idempotency key. */
+final case class ConverseTimeoutResponse(code: String, message: String)
+
+object ConverseTimeoutResponse {
+  val Code = "CONVERSE_TIMEOUT"
+  val Message = "The assistant is still working on this reply. It will appear here when it is ready."
+  val body: ConverseTimeoutResponse = ConverseTimeoutResponse(Code, Message)
+}
+
 trait AssistantConversationProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val createAssistantConversationRequestFormat: RootJsonFormat[CreateAssistantConversationRequest] =
     jsonFormat2(CreateAssistantConversationRequest.apply)
@@ -150,4 +161,7 @@ trait AssistantConversationProtocol extends SprayJsonSupport with DefaultJsonPro
 
   implicit val tierErrorResponseFormat: RootJsonFormat[TierErrorResponse] =
     jsonFormat3(TierErrorResponse.apply)
+
+  implicit val converseTimeoutResponseFormat: RootJsonFormat[ConverseTimeoutResponse] =
+    jsonFormat2(ConverseTimeoutResponse.apply)
 }
