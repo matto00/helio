@@ -1,0 +1,37 @@
+HEL-2128 probe run (RED), lane DB helio_hel2128, dev 7560 / backend 10467, `npx playwright test e2e/hel2128-probe.spec.ts --workers=2 --reporter=list`
+Probe spec is throwaway (deleted before commit). Hold: the panels GET is gated after the POST /api/panels response (armed inside the POST route
+handler, before the page receives the response); precondition: exactly 1 `.crossfade__skeleton .react-grid-item` stub and a held GET.
+Red = the probe's failing soft assertion "the bare count element is outside the skeleton" (Expected true, Received false). Exit code 1 (3 red by design, hel1392 passes = site NOT confirmed).
+
+Running 4 tests using 1 worker
+
+[hel1575 gated] bare count=1 skeletonItems=1 bare first inside skeleton=true Loading panels=1
+[hel1575 gated] the bare count==1 assertion resolved=true
+[hel1575 green gated] waitForPanelGrid(1) under hold: TIMED_OUT
+[hel1575 released] waitForPanelGrid(1) RESOLVED
+  FAIL 1 PROBE hel1575 :45 (1920x1200, /dashboards/:id, Add Text panel)   -> "hel1575: the bare count element is outside the skeleton" Expected: true Received: false
+[hel968 gated] bare count=1 skeletonItems=1 bare first inside skeleton=true Loading panels=1
+[hel968 gated] the bare count==1 assertion resolved=true
+[hel968 green gated] waitForPanelGrid(1) under hold: TIMED_OUT
+[hel968 released] waitForPanelGrid(1) RESOLVED
+  FAIL 2 PROBE hel968 :165 (default viewport, goto /dashboards, Output picker) -> "hel968: the bare count element is outside the skeleton" Expected: true Received: false
+[hel910 gated] bare count=1 skeletonItems=1 bare first inside skeleton=true Loading panels=1
+[hel910 gated] the bare count==1 assertion resolved=true
+[hel910 green gated] waitForPanelGrid(1) under hold: TIMED_OUT
+[hel910 released] waitForPanelGrid(1) RESOLVED
+  FAIL 3 PROBE hel910 :260 (default viewport, goto /dashboards, empty-state CTA) -> "hel910: the bare count element is outside the skeleton" Expected: true Received: false
+[hel1392] panels GETs fired on the navigation back at phone width: 0, held (pending): 0
+[hel1392 desktop under hold] bare count=2 skeletonItems=0 bare first inside skeleton=false Loading panels=0
+[hel1392] bare count==2 resolved under the hold=true
+[hel1392 released] waitForPanelGrid(2) RESOLVED
+  ok   4 PROBE hel1392 setViewport(DESKTOP) count 2 after spaNavigate back at phone width   (no skeleton mounted, no panels GET fired: NOT confirmed)
+
+  3 failed
+  1 passed
+
+Notes:
+- First attempt of this probe (harness defects, fixed before this run): hel968 click on a strict-mode-ambiguous "Add panel" (probe uses .first(), as hel910 does), hel1392 output id lookup.
+- NOT a harness defect: hel910's `await expect(picker).toBeHidden()` timed out under the hold, and the probe then dropped that step. The picker closes only after
+  createPanel's fetchPanels resolves (OutputPicker.tsx:124-128, panelThunks.ts:109), so that spec step is what refutes hel968 :165 and hel910 :260 along the specs' own
+  path: the FAIL lines above for those two sites hold only on the modified path (see decisions.md). Only hel1575 (no picker step) is a confirmed pattern.
+- hel968's own spec clicks `getByRole("button", {name: "Add panel"})` without .first(); in the probe that was a strict-mode violation (2 matches). Unverified why the spec itself passes (timing); not changed here.

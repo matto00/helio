@@ -1,0 +1,9 @@
+HEL-2128 verification (final state: NO spec changed; `git diff 4abc5f5d4 -- e2e` is empty). Lane DB helio_hel2128, dev 7560 / backend 10467, --workers=2, nice -n 19.
+
+Examined specs, all unchanged, one run each:
+- e2e/hel1575-reload-after-edit.spec.ts + e2e/hel1392-remount-staleness.spec.ts: `npx playwright test <both> --workers=2 --reporter=list` -> 7 passed (54.4s).
+- e2e/hel910-pipeline-to-dashboard-flow.spec.ts: verbatim run in `hel910-run.txt` -> 2 passed (21.2s). (An earlier run with the now-reverted swap passed 20/20 at --repeat-each=10; irrelevant to the final tree.)
+- e2e/hel968-multi-root-editor-flow.spec.ts: NOT run through the repo config because it is quarantined in playwright.config.ts `testIgnore` (HEL-991: "No tests found"). Via a
+  scratch config that clears only that entry, all 3 tests fail at `getByRole("button", { name: "+ Add root" })` (the control no longer exists), before any site of this ticket.
+
+Static gates (evaluator ran them at HEAD: eslint, prettier, `tsc -p e2e/tsconfig.json` all exit 0); no e2e source change remains in this cycle.
