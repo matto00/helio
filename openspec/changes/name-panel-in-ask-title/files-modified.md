@@ -1,9 +1,0 @@
-- `frontend/src/features/ask/askPanelTitle.ts` — D1/D2 title rule
-- `frontend/src/features/ask/askPanelTitle.test.ts` — unit cases for the rule
-- `frontend/src/features/ask/ui/AskDrawer.tsx` — title from the panels store, span tooltip + ariaLabel
-- `frontend/src/features/ask/ui/AskDrawer.test.tsx` — heading/name, fallback, rename via a slice dispatch
-- `frontend/src/features/ask/ui/ask.css` — two-line clamp on the drawer title
-- `DESIGN.md` — ask drawer title sentence
-- `e2e/hel2053-ask-title-names-panel.spec.ts` — new clamp/name spec (light/dark, desktop/phone)
-- `e2e/support/hel1746-ask-ui.ts`, `e2e/hel1781-ask-shared-dashboard.spec.ts`, `e2e/support/modalScrollExtent/cases.ts` — dialog locators use the panel-named title
-- `openspec/changes/name-panel-in-ask-title/` — change artifacts, red evidence (.txt)
