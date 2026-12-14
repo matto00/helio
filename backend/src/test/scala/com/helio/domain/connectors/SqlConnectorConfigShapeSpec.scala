@@ -83,16 +83,24 @@ class SqlConnectorConfigShapeSpec extends AnyWordSpec with Matchers {
       } finally listener.close()
     }
 
-    "surface the dialect refusal verbatim from execute and testConnection, never resolving the host" in {
-      val bad       = cfg(dialect = "oracle")
-      val resolver1 = new RecordingResolver
-      val Left(msg1) = Await.result(SqlConnectorDriver.execute(bad, 10, resolver1.resolve), 5.seconds)
-      msg1 should include("Unsupported SQL dialect 'oracle'")
-      resolver1.asked shouldBe Nil
-      val resolver2 = new RecordingResolver
-      val Left(msg2) = Await.result(SqlConnectorDriver.testConnection(bad, ConnectorResolveContext.Internal, resolver2.resolve), 5.seconds)
-      msg2 should include("postgresql, mysql")
-      resolver2.asked shouldBe Nil
+    // One test per entry point so a wrong message from one never hides the other; each matches its Either explicitly so a
+    // non-Left fails with the unexpected value instead of a bare MatchError.
+    "surface the dialect refusal verbatim from execute, never resolving the host" in {
+      val resolver = new RecordingResolver
+      Await.result(SqlConnectorDriver.execute(cfg(dialect = "oracle"), 10, resolver.resolve), 5.seconds) match {
+        case Left(msg) => msg should include("Unsupported SQL dialect 'oracle'")
+        case other     => fail(s"expected execute to refuse the dialect, got $other")
+      }
+      resolver.asked shouldBe Nil
+    }
+
+    "surface the dialect refusal verbatim from testConnection, never resolving the host" in {
+      val resolver = new RecordingResolver
+      Await.result(SqlConnectorDriver.testConnection(cfg(dialect = "oracle"), ConnectorResolveContext.Internal, resolver.resolve), 5.seconds) match {
+        case Left(msg) => msg should include("postgresql, mysql")
+        case other     => fail(s"expected testConnection to refuse the dialect, got $other")
+      }
+      resolver.asked shouldBe Nil
     }
 
     // Hosts the charset pattern refuses, and hosts it lets through that the URI constructor or round-trip then refuses.
@@ -105,10 +113,14 @@ class SqlConnectorConfigShapeSpec extends AnyWordSpec with Matchers {
         val result   = SqlConnectorDriver.checkConfigEgress(cfg(host = h), resolver.resolve)
         withClue(s"host '${h.replace("\n", "\\n")}': ") {
           resolver.asked shouldBe Nil
-          val Left(msg) = result
-          msg should startWith("Egress refused: Invalid host:")
-          if (charsetRefused.contains(h)) msg should include("contains a disallowed character")
-          else msg should not include "contains a disallowed character"
+          // Explicit match, inside withClue: a non-Left must fail with the host clue (a MatchError would not carry it).
+          result match {
+            case Left(msg) =>
+              msg should startWith("Egress refused: Invalid host:")
+              if (charsetRefused.contains(h)) msg should include("contains a disallowed character")
+              else msg should not include "contains a disallowed character"
+            case other => fail(s"expected an Invalid-host refusal, got $other")
+          }
         }
       }
     }
