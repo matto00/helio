@@ -1,0 +1,29 @@
+HEL-2113 RED on current code (before formSchemaRequests.ts), 2026-12-13. Merge of origin/main done first.
+Lane DB helio_hel2113, dev server 7545 / backend 10452. Output below is condensed from the runs (failure lines verbatim).
+
+== jest: nice -n 19 npx jest --maxWorkers=3 src/features/panels/ui/form/FormPanelView.schemaRequests.test.tsx
+(React.StrictMode via RTL configure({ reactStrictMode: true }))
+
+FAIL src/features/panels/ui/form/FormPanelView.schemaRequests.test.tsx
+  x owner under StrictMode: one dataset schema request per form, no form-schema request
+      expect(received).toEqual(expected)
+      Array [ "ds-1",  + "ds-1",  + "ds-2",  "ds-2" ]        (expected ["ds-1", "ds-2"])
+  x non-owner under StrictMode: one form-schema request per panel, no dataset request
+      Array [ "panel-1",  + "panel-1",  + "panel-2",  "panel-2" ]   (expected ["panel-1", "panel-2"])
+  ok guard: an entry does not outlive its subscribers, so a later mount starts a new request     (passes on current code: GUARD, not red proof)
+  ok guard: Retry after a rejected request issues a new request                                    (passes on current code: GUARD, not red proof)
+Tests: 2 failed, 2 passed, 4 total
+
+== e2e (dev project, untagged): DATABASE_URL=<lane DB> DB_USER=$USER DEV_PORT=7545 BACKEND_PORT=10452 npx playwright test e2e/hel2113-form-schema-request-count.spec.ts --workers=2
+
+x [dev] owner: one /schema request per form panel and no /form-schema (7.5s)
+    Error: two forms, two sources: [ds-A/schema, ds-B/schema, ds-A/schema, ds-B/schema]
+    Expected length: 2   Received length: 4
+x [dev] editor: one /form-schema request per form panel and no /data-sources (6.3s)
+    Error: two forms, two panels: [panel-A/form-schema, panel-B/form-schema, panel-A/form-schema, panel-B/form-schema]
+    Expected length: 2   Received length: 4
+2 failed
+
+Probe note (not a result of the fix): a StrictMode element nested INSIDE renderWithStore's providers does not
+double-invoke effects in jsdom (probed: a trivial effect counter stays at 1), which is why the jest tests use RTL's
+outermost reactStrictMode config.

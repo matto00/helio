@@ -1,0 +1,32 @@
+HEL-2113 GREEN after formSchemaRequests.ts (condensed from the runs, 2026-12-13). Lane DB helio_hel2113, ports 7545/10452.
+
+== jest
+src/features/panels/ui/form/FormPanelView.schemaRequests.test.tsx: 4 passed (the 2 StrictMode count tests were red before).
+src/features/panels/ui/form (13 suites, incl. FormPanelView.test.tsx, .nonOwner, compact counter files; NO edits): 111 passed.
+
+== e2e dev project (untagged count spec, per-test users)
+v owner: one /schema request per form panel and no /form-schema (7.2s)
+v editor: one /form-schema request per form panel and no /data-sources (5.9s)
+
+== mutations
+M1 bypass the dedupe (acquire never finds an entry):
+  jest: 2 failed, 2 passed (the two StrictMode count tests)
+  e2e dev: both tests failed, "Received length: 4" each
+M2 remove the zero-reference release (delete condition made unreachable):
+  jest: 2 failed (guard: an entry does not outlive its subscribers; guard: Retry after a rejected request).
+  The Retry failure here is incidental: the lifetime test leaves a never-settling entry behind for the same key.
+M3 remove drop-on-settle (the .then(drop, drop) replaced by a no-op), Retry test alone (-t "Retry after a rejected"):
+  jest: 1 failed, 3 skipped. This is the mutation that backs the Retry guard. Reverted.
+Both mutations reverted (grep MUTATION in formSchemaRequests.ts: 0).
+
+== guards (pass on current code too, so NOT red-first proof): lifetime case, Retry after a rejection.
+   They are backed by M2 (lifetime) and by M3 (Retry, run alone).
+
+== production re-measure (npm run e2e:prod-build, temporary tagged probe spec, since deleted)
+PROBE PROD-AFTER owner : 2 requests (1 per form): [/api/data-sources/978a6cf1/schema, /api/data-sources/d80d54b1/schema]
+PROBE PROD-AFTER editor: 2 requests (1 per form): [/api/panels/d2fee195/form-schema, /api/panels/02be7d0a/form-schema]
+Unchanged from the pre-fix production counts in probe.md (1 per form).
+
+== existing form e2e specs, full files (dev project)
+hel1819-form-live-region-gap: 4 passed; hel1087-form-submit-path: 5 passed; hel1618-form-min-rows: 4 passed;
+hel1784-editor-form-submit: 6 passed.

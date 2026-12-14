@@ -26,6 +26,7 @@ import {
   validateForSubmit,
 } from "../../state/formSubmission";
 import { isCompactCounterConfig } from "./compactCounter";
+import { acquireSchemaRequest } from "./formSchemaRequests";
 import { CompactCounterFormBody } from "./CompactCounterFormBody";
 import { MultiFieldFormBody } from "./MultiFieldFormBody";
 import { useCompactCounterSubmit } from "./useCompactCounterSubmit";
@@ -114,10 +115,14 @@ export function FormPanelView({ title, panelId, config, formOwnerId }: FormPanel
         setError(null);
       }
     });
+    // HEL-2113: overlapping mounts of this panel (StrictMode's remount) share ONE in-flight request; this mount
+    // still keeps its own `cancelled` flag and gives its subscription back on cleanup.
     const schemaRequest = isFormOwner
-      ? fetchDatasetSchema(config.dataSourceId)
-      : fetchFormSchema(panelId);
-    void schemaRequest
+      ? acquireSchemaRequest(`dataset:${config.dataSourceId}`, () =>
+          fetchDatasetSchema(config.dataSourceId),
+        )
+      : acquireSchemaRequest(`form:${panelId}`, () => fetchFormSchema(panelId));
+    void schemaRequest.promise
       .then((response) => {
         if (!cancelled) setSchema(response.fields);
       })
@@ -126,6 +131,7 @@ export function FormPanelView({ title, panelId, config, formOwnerId }: FormPanel
       });
     return () => {
       cancelled = true;
+      schemaRequest.release();
     };
   }, [config.dataSourceId, panelId, isFormOwner, retryToken]);
 
