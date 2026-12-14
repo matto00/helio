@@ -25,20 +25,33 @@ export interface ProposalPanel {
   title: string;
   type: string;
   outputId?: string;
+  /** `form` panels only (HEL-1148): the caller-owned `dataset` source the form appends rows to. */
+  dataSourceId?: string;
   /** @deprecated Ignored on apply; set the mapping on the Output's `config` instead. */
   fieldMapping?: Record<string, string>;
+  /** @deprecated Ignored on apply; set it on the Output's `config` instead. */
+  aggregation?: Record<string, unknown>;
   content?: string;
   url?: string;
   orientation?: string;
+  /** Legacy, decoded but never applied. */
   chartType?: string;
+  /** Legacy, decoded but never applied. */
   xAxisLabel?: string;
+  /** Legacy, decoded but never applied. */
   yAxisLabel?: string;
+  /** Legacy, decoded but never applied. */
   seriesColors?: string[];
   /** @deprecated Ignored on apply; set it on the Output's `config` instead. */
   label?: string;
   /** @deprecated Ignored on apply; set it on the Output's `config` instead. */
   unit?: string;
+  /** Legacy, decoded but never applied. */
+  sort?: string;
   layout?: ProposalPanelLayout;
+  /** Generic passthrough merged over the config derived from the flat fields (an `output` panel's `outputId` stays
+   *  the flat field). */
+  config?: Record<string, unknown>;
   /** Output panels only (HEL-1193). Validated by the same rule as the panel write path. */
   controls?: ProposalControl[];
 }

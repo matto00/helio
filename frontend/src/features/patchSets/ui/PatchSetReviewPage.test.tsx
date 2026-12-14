@@ -153,7 +153,7 @@ describe("PatchSetReviewPage", () => {
     fireEvent.click(screen.getByRole("button", { name: /accept & apply/i }));
 
     expect(
-      await screen.findByText(/edit 1 \(panel panel-2\) changed since this preview/i),
+      await screen.findByText(/edit 1 \(the Renamed panel\) changed since this preview/i),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("home-route")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /accept & apply/i })).not.toBeInTheDocument();

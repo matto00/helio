@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { PatchSetReview } from "./PatchSetReview";
 import { describeCreate } from "./createSummary";
 import type { EditPreview, PatchSetPreviewResponse } from "../types/patchSet";
+import { createNameIndex } from "../../../shared/resourceNames";
 
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = jest.fn(function (this: HTMLDialogElement) {
@@ -54,6 +55,28 @@ describe("describeCreate (HEL-1639)", () => {
     expect(describeCreate(refPanelCreate)).toBe(
       "New panel “Wins by team” shows the Output created by this patch set (wins)",
     );
+  });
+
+  // HEL-2042 D5: the "at step X" clause never prints an id; it names the step via the index or is dropped.
+  it("drops the step clause when the nodeStepId is a uuid the index does not name", () => {
+    const uuid = "0b6f7a3e-1c2d-4e5f-8a9b-0c1d2e3f4a5b";
+    const line = describeCreate({
+      ...outputCreate,
+      after: { ...outputCreate.after, nodeStepId: uuid },
+    });
+    expect(line).not.toContain(uuid);
+    expect(line).not.toContain("at step");
+    expect(line).toContain("Wins by team");
+  });
+
+  it("names the step through the index when it is known", () => {
+    const uuid = "0b6f7a3e-1c2d-4e5f-8a9b-0c1d2e3f4a5b";
+    const line = describeCreate(
+      { ...outputCreate, after: { ...outputCreate.after, nodeStepId: uuid } },
+      createNameIndex([{ id: uuid, kind: "pipelineStep", name: "Monthly totals" }]),
+    );
+    expect(line).toContain("Monthly totals");
+    expect(line).not.toContain(uuid);
   });
 
   it("returns null for a panel create bound to an existing Output, and for non-creates", () => {

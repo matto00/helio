@@ -14,7 +14,9 @@ distinguish from; the split is between these two subdirectories instead.
 - `session/` — session-scoped client state helpers (the module-state allowlist and the sign-out reset).
 - `resourceNames/` — the one formatter that turns workspace object references and fields into plain words (HEL-2041):
   `NameIndex`, `resourceLabel`, `fieldLabel`/`isNoiseField`/`formatScalar`, `looksLikeId`, `redactSecrets` and the
-  `entriesFrom*` readers of tool results, proposal and patch-set bodies. Its core imports neither React nor Redux; only
+  `entriesFrom*` readers of tool results, proposal and patch-set bodies. HEL-2042 added `isBookkeepingField`,
+  `referenceKind`, `formatFieldValue`, `fieldPathLabel`, `summaryFields` and `changedFieldPaths` (the proposal review
+  screens' readers: bookkeeping dropped, references named, nested before/after). Its core imports neither React nor Redux; only
   `storeNameIndex.ts` (`selectStoreNameIndex`) reads Redux state. The assistant's tool steps and replies use it, and the
   proposal review screens (HEL-2042) reuse it.
 - `ui/` — generic, feature-agnostic UI primitives: `Modal`, `Toast`,

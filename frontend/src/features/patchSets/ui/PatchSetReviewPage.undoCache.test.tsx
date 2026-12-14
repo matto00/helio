@@ -3,6 +3,7 @@ import { act, render, screen, waitFor, fireEvent } from "@testing-library/react"
 import { Provider } from "react-redux";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
+import { nameIndexReducers } from "../../../test/nameIndexReducers";
 import { dashboardsReducer } from "../../dashboards/state/dashboardsSlice";
 import { panelsReducer } from "../../panels/state/panelsSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
@@ -29,6 +30,11 @@ jest.mock("../../dashboards/services/dashboardService", () =>
 jest.mock("../../panels/services/panelService", () =>
   require("../test/PatchSetReviewPageMockFactories").panelServiceMock(),
 );
+jest.mock("../../sources/services/dataSourceService", () => ({
+  ...jest.requireActual("../../sources/services/dataSourceService"),
+  fetchSources: jest.fn().mockResolvedValue([]),
+  fetchSourceReferences: jest.fn().mockResolvedValue([]),
+}));
 jest.mock("../services/patchSetService", () =>
   require("../test/PatchSetReviewPageMockFactories").patchSetServiceMock(),
 );
@@ -157,6 +163,7 @@ describe("PatchSetReviewPage", () => {
   }) {
     const store = configureStore({
       reducer: {
+        ...nameIndexReducers,
         patchSets: patchSetsReducer,
         panels: panelsReducer,
         dashboards: dashboardsReducer,

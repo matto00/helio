@@ -2,12 +2,16 @@ import { Modal } from "../../../../shared/ui/Modal";
 import { InlineError } from "../../../../shared/chrome/InlineError";
 import { InlineConnectorSetup } from "../../../connectors/ui/InlineConnectorSetup";
 import type { UnresolvedConnectorRef } from "../../../proposals/utils/unresolvedConnectorRefs";
+import { ReviewDetails } from "../../../proposals/ui/ReviewDetails";
+import { EMPTY_NAME_INDEX, type NameIndex } from "../../../../shared/resourceNames";
 import { PipelineProposalSummary } from "./PipelineProposalSummary";
 import type { PipelineProposal } from "../../types/pipelineProposal";
 import "./PipelineProposalReview.css";
 
 interface PipelineProposalReviewProps {
   proposal: PipelineProposal;
+  /** Names for the existing objects the proposal references (HEL-2042); defaults to knowing none. */
+  nameIndex?: NameIndex;
   applying: boolean;
   error?: string | null;
   /** HEL-829: unresolved connector references this proposal's REST source
@@ -30,6 +34,7 @@ interface PipelineProposalReviewProps {
  *  reference resolves. */
 export function PipelineProposalReview({
   proposal,
+  nameIndex = EMPTY_NAME_INDEX,
   applying,
   error,
   unresolvedConnectorRefs = [],
@@ -72,10 +77,11 @@ export function PipelineProposalReview({
     >
       <div className="pipeline-proposal-review__body">
         <p className="pipeline-proposal-review__pipeline-name">{proposal.pipelineName}</p>
-        <PipelineProposalSummary proposal={proposal} />
+        <PipelineProposalSummary proposal={proposal} nameIndex={nameIndex} />
         {unresolvedConnectorRefs.map((ref) => (
           <InlineConnectorSetup key={ref.key} reference={ref} onResolved={onConnectorResolved} />
         ))}
+        <ReviewDetails value={proposal} />
         <InlineError error={error} />
       </div>
     </Modal>

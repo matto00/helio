@@ -1,0 +1,23 @@
+HEL-2042 mutations (design.md (a)-(j)). Each was applied to the implementation, the named jest specs were run, and the file
+was restored byte-for-byte (verified by grep and a clean typecheck afterwards). Driver: .concertino/scratch/HEL-2042/mutate.cjs.
+
+(a) restore the Mapping row (ProposalReview.tsx)               -> 3 failed of 18
+    RED: shows no Mapping row and none of the mapping's text / shows none of the nine inert panel fields / default view never shows JSON text
+(b) print the id fallback for an unnamed Output                -> 2 failed of 18
+    RED: falls back to 'an existing Output', never the id / shows no 'not found' claim while Outputs are failed
+(c) mount the details region while collapsed (ReviewDetails)   -> 2 failed of 6
+    RED: keeps the raw region out of the DOM while collapsed / opens and closes on click, links aria-controls to the region
+(d) remove redactSecrets from ReviewDetails                    -> 2 failed of 21
+    RED: redacts secrets as *** in the expanded JSON / PipelineProposalReview hides a SQL root's password ... redacts it in the details
+(e) make changedFieldPaths shallow (maxDepth 1)                -> 4 failed of 43
+    RED: reports a nested config leaf with its path / changed array item by position / skips bookkeeping keys at every depth / PatchSetReview lists a nested config change by its path
+(f) remove the bookkeeping filter from summaryFields           -> 2 failed of 43
+    RED: drops bookkeeping and nullish / empty values ... / uses the type phrase for an unknown reference and drops an unknown *Id key
+(g) treat reference keys as bookkeeping (isHiddenField)        -> 7 failed of 76
+    RED: names a join secondaryInput's source / uses the type phrase for an unnamed reference / summaryFields names a reference and never drops it as noise
+(h) drop one field (sort) from INERT_PROPOSAL_PANEL_FIELDS     -> 4 failed of 53
+    RED: ProposalReview / CombinedProposalReview show none of the nine inert panel fields / INERT_... is exactly the nine fields / panelSummaryRows omits ... every inert field
+(i) bindingIssue claims "not found" while loading              -> 3 failed of 18
+    RED: no 'not found' claim while Outputs are loading / idle / failed
+(j) remove the no-identical-before/after fallback              -> 2 failed of 28
+    RED: never emits a row whose before equals its after (truncation collision) / is deep: a change nested below maxDepth collapses to a changed row

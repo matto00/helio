@@ -3,6 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
+import { nameIndexReducers } from "../../../test/nameIndexReducers";
 import { connectorsReducer } from "../../connectors/state/connectorsSlice";
 import { dashboardsReducer } from "../../dashboards/state/dashboardsSlice";
 import { combinedProposalsReducer } from "../state/combinedProposalsSlice";
@@ -10,6 +11,14 @@ import { applyCombinedProposal } from "../services/combinedProposalService";
 import { CombinedProposalReviewPage } from "./CombinedProposalReviewPage";
 import type { CombinedProposal } from "../types/combinedProposal";
 
+jest.mock("../../pipelines/services/outputService", () => ({
+  ...jest.requireActual("../../pipelines/services/outputService"),
+  listAllOutputs: jest.fn().mockResolvedValue([]),
+}));
+jest.mock("../../sources/services/dataSourceService", () => ({
+  ...jest.requireActual("../../sources/services/dataSourceService"),
+  fetchSources: jest.fn().mockResolvedValue([]),
+}));
 jest.mock("../services/combinedProposalService", () => ({
   applyCombinedProposal: jest.fn(),
 }));
@@ -58,6 +67,7 @@ function proposal(withAppearance: boolean): CombinedProposal {
 function renderPage(p: CombinedProposal) {
   const store = configureStore({
     reducer: {
+      ...nameIndexReducers,
       combinedProposals: combinedProposalsReducer,
       dashboards: dashboardsReducer,
       connectors: connectorsReducer,

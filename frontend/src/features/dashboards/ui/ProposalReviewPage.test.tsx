@@ -3,6 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
+import { nameIndexReducers } from "../../../test/nameIndexReducers";
 import { dashboardsReducer } from "../state/dashboardsSlice";
 import { fetchOutputs } from "../services/outputsService";
 import { applyDashboardProposal } from "../services/proposalService";
@@ -10,6 +11,10 @@ import { postAuthoringOutcome } from "../services/authoringService";
 import { ProposalReviewPage } from "./ProposalReviewPage";
 import type { DashboardProposal, AppliedProposal } from "../types/proposal";
 
+jest.mock("../../pipelines/services/outputService", () => ({
+  ...jest.requireActual("../../pipelines/services/outputService"),
+  listAllOutputs: jest.fn().mockResolvedValue([]),
+}));
 jest.mock("../services/outputsService", () => ({
   fetchOutputs: jest.fn(),
 }));
@@ -56,7 +61,7 @@ const appliedProposal: AppliedProposal = {
 };
 
 function makeStore() {
-  return configureStore({ reducer: { dashboards: dashboardsReducer } });
+  return configureStore({ reducer: { ...nameIndexReducers, dashboards: dashboardsReducer } });
 }
 
 /** Renders a route probe alongside the page so a test can assert navigation happened without

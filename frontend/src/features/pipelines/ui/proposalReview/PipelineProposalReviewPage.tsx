@@ -7,6 +7,7 @@ import { PageStatus } from "../../../../shared/ui/PageStatus";
 import { IS_DEV } from "../../../../config/env";
 import { useAppDispatch, useAppSelector } from "../../../../hooks/reduxHooks";
 import { fetchConnectors } from "../../../connectors/state/connectorsSlice";
+import { selectStoreNameIndex } from "../../../../shared/resourceNames/storeNameIndex";
 import { applyPipelineProposal } from "../../state/pipelinesSlice";
 import {
   detectUnresolvedConnectorRefs,
@@ -63,6 +64,10 @@ export function PipelineProposalReviewPage() {
       void dispatch(fetchConnectors());
     }
   }, [connectorsStatus, dispatch]);
+
+  // HEL-2042 D2a: names come from whatever the store already holds. This route makes NO new request (HEL-2154): an
+  // existing-source root reads "An existing data source" when the sources slice is not already loaded.
+  const nameIndex = useAppSelector(selectStoreNameIndex);
 
   const unresolvedConnectorRefs = useMemo(
     () => (proposal ? detectUnresolvedConnectorRefs(proposal, connectors) : []),
@@ -126,6 +131,7 @@ export function PipelineProposalReviewPage() {
     <PageShell>
       <PipelineProposalReview
         proposal={proposal}
+        nameIndex={nameIndex}
         applying={applying}
         error={applyError}
         unresolvedConnectorRefs={unresolvedConnectorRefs}

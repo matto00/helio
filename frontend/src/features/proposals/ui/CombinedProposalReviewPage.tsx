@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { EmptyState } from "../../../shared/ui/EmptyState";
@@ -7,6 +7,14 @@ import { PageStatus } from "../../../shared/ui/PageStatus";
 import { IS_DEV } from "../../../config/env";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { fetchConnectors } from "../../connectors/state/connectorsSlice";
+import {
+  createNameIndex,
+  entriesFromProposal,
+  mergeNameIndexes,
+} from "../../../shared/resourceNames";
+import { selectStoreNameIndex } from "../../../shared/resourceNames/storeNameIndex";
+import { fetchAllOutputs, selectAllOutputsStatus } from "../../pipelines/state/outputsSlice";
+import { fetchSources } from "../../sources/state/sourcesSlice";
 import { applyCombinedProposal } from "../state/combinedProposalsSlice";
 import {
   detectUnresolvedConnectorRefsForCombined,
@@ -70,6 +78,28 @@ export function CombinedProposalReviewPage() {
     }
   }, [connectorsStatus, dispatch]);
 
+  // HEL-2042 D2a: with a proposal on screen, load the Outputs and sources lists once (when idle) so the bound Output and
+  // an existing source root are named; the review shows "Loading…" / the type phrase meanwhile, never an id.
+  const outputsStatus = useAppSelector(selectAllOutputsStatus);
+  const sourcesStatus = useAppSelector((state) => state.sources.status);
+  const storeIndex = useAppSelector(selectStoreNameIndex);
+  const requestedLists = useRef(false);
+  const hasProposal = proposal !== null;
+  useEffect(() => {
+    if (!hasProposal || requestedLists.current) return;
+    requestedLists.current = true;
+    if (outputsStatus === "idle") void dispatch(fetchAllOutputs());
+    if (sourcesStatus === "idle") void dispatch(fetchSources());
+  }, [hasProposal, outputsStatus, sourcesStatus, dispatch]);
+  const nameIndex = useMemo(
+    () =>
+      mergeNameIndexes(
+        createNameIndex(proposal ? entriesFromProposal("combined", proposal) : []),
+        storeIndex,
+      ),
+    [proposal, storeIndex],
+  );
+
   const unresolvedConnectorRefs = useMemo(
     () => (proposal ? detectUnresolvedConnectorRefsForCombined(proposal, connectors) : []),
     [proposal, connectors],
@@ -124,6 +154,8 @@ export function CombinedProposalReviewPage() {
     <PageShell>
       <CombinedProposalReview
         proposal={proposal}
+        nameIndex={nameIndex}
+        outputsStatus={outputsStatus}
         applying={applying}
         error={applyError}
         unresolvedConnectorRefs={unresolvedConnectorRefs}

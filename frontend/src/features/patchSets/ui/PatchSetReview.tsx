@@ -1,15 +1,19 @@
 import { Modal } from "../../../shared/ui/Modal";
 import { InlineError } from "../../../shared/chrome/InlineError";
-import type {
-  EditPreview,
-  PatchSetPreviewResponse,
-  PatchSetStaleRejection,
-} from "../types/patchSet";
-import { describeCreate } from "./createSummary";
+import {
+  EMPTY_NAME_INDEX,
+  kindFromWire,
+  resourceLabel,
+  type NameIndex,
+} from "../../../shared/resourceNames";
+import type { PatchSetPreviewResponse, PatchSetStaleRejection } from "../types/patchSet";
+import { PatchSetEditRow } from "./PatchSetEditRow";
 import "./PatchSetReview.css";
 
 interface PatchSetReviewProps {
   preview: PatchSetPreviewResponse;
+  /** Names for the objects the patch set targets (HEL-2042); defaults to knowing none. */
+  nameIndex?: NameIndex;
   applying: boolean;
   error?: string | null;
   /** HEL-1458: apply was refused because these targets changed since the preview. While set, Accept is replaced by
@@ -25,54 +29,24 @@ interface PatchSetReviewProps {
   onReject: () => void;
 }
 
-function staleTargetNames(conflict: PatchSetStaleRejection): string {
-  return conflict.staleTargets.map((t) => `edit ${t.index + 1} (${t.kind} ${t.id})`).join(", ");
-}
-
-function jsonBlock(value: Record<string, unknown> | null | undefined): string {
-  if (value == null) return "—";
-  return JSON.stringify(value, null, 2);
-}
-
-interface ChangedField {
-  key: string;
-  before: unknown;
-  after: unknown;
-}
-
-/** F-067 — the shallow set of top-level keys whose value actually differs between `before` and
- *  `after` (by value, not reference — `JSON.stringify` comparison), including keys present on only
- *  one side. This is what makes the changed field(s) findable without scrolling past unrelated,
- *  unchanged JSON (design.md D7 still rules out a full per-kind diff widget — this is a flat,
- *  leaves-only diff, not a structural one). */
-function changedFields(
-  before: Record<string, unknown> | null | undefined,
-  after: Record<string, unknown> | null | undefined,
-): ChangedField[] {
-  if (!before || !after) return [];
-  const keys = new Set([...Object.keys(before), ...Object.keys(after)]);
-  const changed: ChangedField[] = [];
-  for (const key of keys) {
-    if (JSON.stringify(before[key]) !== JSON.stringify(after[key])) {
-      changed.push({ key, before: before[key], after: after[key] });
-    }
-  }
-  return changed;
-}
-
-function formatFieldValue(value: unknown): string {
-  if (value === undefined) return "—";
-  if (typeof value === "string") return value;
-  return JSON.stringify(value);
+/** "edit 2 (the Revenue panel), edit 3 (an Output)": the changed targets by name, else by kind, never by id. */
+function staleTargetNames(conflict: PatchSetStaleRejection, index: NameIndex): string {
+  return conflict.staleTargets
+    .map((t) => {
+      const kind = kindFromWire(t.kind);
+      const label = kind === undefined ? "an item" : resourceLabel({ kind, id: t.id }, index);
+      return `edit ${t.index + 1} (${label})`;
+    })
+    .join(", ");
 }
 
 /** Patch Set Review UI (HEL-408) — the mutation analogue of `ProposalReview`.
- *  Lists each edit's kind/op/impact plus its raw before/after JSON
- *  (design.md D7 — no bespoke per-kind diff widget; a true per-kind visual
- *  diff across six resource kinds is separate UI scope). Nothing is written
+ *  Lists each edit as a readable summary (HEL-2042): what it is, its name, and the changed fields with before and after
+ *  (nested changes by path); the raw before/after JSON sits behind each edit's "Show details". Nothing is written
  *  until Accept, which the caller wires to the patch-set apply endpoint. */
 export function PatchSetReview({
   preview,
+  nameIndex = EMPTY_NAME_INDEX,
   applying,
   error,
   conflict,
@@ -128,7 +102,7 @@ export function PatchSetReview({
         ) : (
           <ul className="patch-set-review__edits">
             {edits.map((edit) => (
-              <PatchSetEditRow key={edit.index} edit={edit} />
+              <PatchSetEditRow key={edit.index} edit={edit} nameIndex={nameIndex} />
             ))}
           </ul>
         )}
@@ -137,76 +111,10 @@ export function PatchSetReview({
         {conflict && (
           <InlineError
             variant="banner"
-            error={`Nothing was applied: ${staleTargetNames(conflict)} changed since this preview. Re-preview to review the current state.`}
+            error={`Nothing was applied: ${staleTargetNames(conflict, nameIndex)} changed since this preview. Re-preview to review the current state.`}
           />
         )}
       </div>
     </Modal>
-  );
-}
-
-function PatchSetEditRow({ edit }: { edit: EditPreview }) {
-  // F-067 — an `update` edit's `before`/`after` are the FULL existing/resulting resource state
-  // (design.md D7), most of which is unrelated to what the edit actually changed; a "rename" edit
-  // could bury its one changed field below a screen of untouched JSON. `create`/`delete` edits have
-  // nothing to diff against (one side is entirely absent), so they keep the raw before/after panes.
-  const changed = edit.op === "update" ? changedFields(edit.before, edit.after) : [];
-  const showChangedFields = changed.length > 0;
-  const createLine = describeCreate(edit);
-
-  return (
-    <li className="patch-set-review__edit">
-      <div className="patch-set-review__edit-head">
-        <span className="patch-set-review__kind">{edit.kind}</span>
-        <span className="patch-set-review__op">{edit.op}</span>
-      </div>
-
-      {createLine && <p className="patch-set-review__summary">{createLine}</p>}
-
-      {edit.impact.length > 0 && (
-        <ul className="patch-set-review__impact" aria-label={`Impact for edit ${edit.index + 1}`}>
-          {edit.impact.map((hint, i) => (
-            <li key={i} className="patch-set-review__impact-item" role="status">
-              {hint}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {showChangedFields ? (
-        <dl
-          className="patch-set-review__changes"
-          aria-label={`Changed fields for edit ${edit.index + 1}`}
-        >
-          {changed.map(({ key, before, after }) => (
-            <div key={key} className="patch-set-review__change-row">
-              <dt className="patch-set-review__change-key mono">{key}</dt>
-              <dd className="patch-set-review__change-values">
-                <span className="patch-set-review__change-before mono">
-                  {formatFieldValue(before)}
-                </span>
-                <span className="patch-set-review__change-arrow" aria-hidden="true">
-                  →
-                </span>
-                <span className="patch-set-review__change-after mono">
-                  {formatFieldValue(after)}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        <div className="patch-set-review__diff">
-          <div className="patch-set-review__diff-col">
-            <p className="patch-set-review__diff-label">Before</p>
-            <pre className="patch-set-review__json mono">{jsonBlock(edit.before)}</pre>
-          </div>
-          <div className="patch-set-review__diff-col">
-            <p className="patch-set-review__diff-label">After</p>
-            <pre className="patch-set-review__json mono">{jsonBlock(edit.after)}</pre>
-          </div>
-        </div>
-      )}
-    </li>
   );
 }

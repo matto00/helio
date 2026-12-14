@@ -10,6 +10,12 @@ export function looksLikeId(s: string): boolean {
   return UUID.test(s) || PREFIXED.test(s) || (LONG_TOKEN.test(s) && /\d/.test(s));
 }
 
+/** `looksLikeId` minus snake_case words: a prefixed or token-shaped string counts only when it holds a digit (or is a
+ *  UUID), so a column like `new_name` reads as itself while `dt_a1b2c3` reads as an id (HEL-2042). */
+export function looksLikeRawId(s: string): boolean {
+  return UUID.test(s) || (looksLikeId(s) && /\d/.test(s));
+}
+
 const EDGE_PUNCTUATION = /^([^A-Za-z0-9_-]*)(.*?)([^A-Za-z0-9_-]*)$/s;
 
 /** Scrubs id-shaped tokens out of a user- or model-supplied string, token by token: a known id becomes its label,

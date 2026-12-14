@@ -4,7 +4,16 @@ import { Trash2 } from "lucide-react";
 import { Modal } from "../../../shared/ui/Modal";
 import { TextField } from "../../../shared/ui/TextField";
 import { InlineError } from "../../../shared/chrome/InlineError";
+import {
+  createNameIndex,
+  EMPTY_NAME_INDEX,
+  fieldLabel,
+  mergeNameIndexes,
+  type NameIndex,
+} from "../../../shared/resourceNames";
+import { ReviewDetails } from "../../proposals/ui/ReviewDetails";
 import type { DashboardProposal, ProposalPanel } from "../types/proposal";
+import { layoutWords, panelSummaryRows } from "../utils/proposalPanelSummary";
 import "./ProposalReview.css";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 
@@ -20,6 +29,11 @@ interface ProposalReviewProps {
   proposal: DashboardProposal;
   /** id → Output, for resolving binding names + flagging invalid bindings. */
   outputsById: Record<string, ReviewOutput>;
+  /** Whether the workspace's Outputs have loaded. "Bound Output not found" is claimed only once they have
+   *  (`succeeded`); while loading or after a failed load an Output reads "Loading…" / "an existing Output". */
+  outputsStatus?: "idle" | "loading" | "succeeded" | "failed";
+  /** Names for the objects the proposal references; defaults to knowing only `outputsById`. */
+  nameIndex?: NameIndex;
   applying: boolean;
   error?: string | null;
   /** Called with the (possibly edited) proposal on accept. */
@@ -40,12 +54,29 @@ const PREVIEW_ROW_PX = 16;
 export function ProposalReview({
   proposal,
   outputsById,
+  outputsStatus = "succeeded",
+  nameIndex = EMPTY_NAME_INDEX,
   applying,
   error,
   onAccept,
   onReject,
 }: ProposalReviewProps) {
   const [name, setName] = useState(proposal.dashboardName);
+  const names = useMemo(
+    () =>
+      mergeNameIndexes(
+        createNameIndex(
+          Object.entries(outputsById).map(([id, o]) => ({
+            id,
+            kind: "output" as const,
+            name: o.name,
+          })),
+        ),
+        nameIndex,
+      ),
+    [outputsById, nameIndex],
+  );
+  const outputsLoaded = outputsStatus === "succeeded";
   const [panels, setPanels] = useState<ProposalPanel[]>(proposal.panels);
 
   const updateTitle = (index: number, title: string) =>
@@ -62,8 +93,19 @@ export function ProposalReview({
   const bindingIssue = (panel: ProposalPanel): string | null => {
     if (!DATA_PANEL_TYPES.has(panel.type)) return null;
     if (!panel.outputId) return "No Output bound";
-    if (!outputsById[panel.outputId]) return "Bound Output not found in this workspace";
+    if (outputsLoaded && !outputsById[panel.outputId])
+      return "Bound Output not found in this workspace";
     return null;
+  };
+
+  /** The bound Output's name, never its id; "Loading…" until the list has loaded. */
+  const boundLabel = (panel: ProposalPanel): string => {
+    if (!panel.outputId) return "—";
+    const known = names.get(panel.outputId)?.name;
+    if (known !== undefined) return known;
+    return outputsStatus === "loading" || outputsStatus === "idle"
+      ? "Loading…"
+      : "an existing Output";
   };
 
   const canAccept = name.trim().length > 0 && panels.length > 0 && !applying;
@@ -132,9 +174,7 @@ export function ProposalReview({
             <ul className="proposal-review__panels">
               {panels.map((panel, index) => {
                 const issue = bindingIssue(panel);
-                const boundName = panel.outputId
-                  ? (outputsById[panel.outputId]?.name ?? panel.outputId)
-                  : null;
+                const extras = panelSummaryRows(panel, names);
                 return (
                   <li key={index} className="proposal-review__panel">
                     <div className="proposal-review__panel-head">
@@ -143,7 +183,7 @@ export function ProposalReview({
                         onChange={(e) => updateTitle(index, e.target.value)}
                         aria-label={`Panel ${index + 1} title`}
                       />
-                      <span className="proposal-review__type">{panel.type}</span>
+                      <span className="proposal-review__type">{fieldLabel(panel.type)}</span>
                       <button
                         type="button"
                         className="proposal-review__remove"
@@ -157,25 +197,21 @@ export function ProposalReview({
                       {DATA_PANEL_TYPES.has(panel.type) && (
                         <div className="proposal-review__meta-row">
                           <dt>Output</dt>
-                          <dd className="mono">{boundName ?? "—"}</dd>
-                        </div>
-                      )}
-                      {panel.fieldMapping && Object.keys(panel.fieldMapping).length > 0 && (
-                        <div className="proposal-review__meta-row">
-                          <dt>Mapping</dt>
-                          <dd className="mono">
-                            {Object.entries(panel.fieldMapping)
-                              .map(([k, v]) => `${k} → ${v}`)
-                              .join(", ")}
+                          <dd aria-busy={boundLabel(panel) === "Loading…" || undefined}>
+                            {boundLabel(panel)}
                           </dd>
                         </div>
                       )}
+                      {extras.map((row) => (
+                        <div key={row.key} className="proposal-review__meta-row">
+                          <dt>{row.label}</dt>
+                          <dd>{row.value}</dd>
+                        </div>
+                      ))}
                       {panel.layout && (
                         <div className="proposal-review__meta-row">
                           <dt>Layout</dt>
-                          <dd className="mono">
-                            x{panel.layout.x} y{panel.layout.y} · {panel.layout.w}×{panel.layout.h}
-                          </dd>
+                          <dd>{layoutWords(panel.layout)}</dd>
                         </div>
                       )}
                     </dl>
@@ -210,7 +246,7 @@ export function ProposalReview({
                       top: `${l.y * PREVIEW_ROW_PX}px`,
                       height: `${l.h * PREVIEW_ROW_PX}px`,
                     }}
-                    title={`${panel.title} (${panel.type})`}
+                    title={`${panel.title} (${fieldLabel(panel.type)})`}
                   >
                     <span className="proposal-review__preview-label">{panel.title}</span>
                   </div>
@@ -219,6 +255,8 @@ export function ProposalReview({
             </div>
           </section>
         )}
+
+        <ReviewDetails value={proposal} />
 
         <InlineError error={error} />
       </div>
