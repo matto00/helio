@@ -1,5 +1,0 @@
-- `e2e/support/dbGuardProbe.mjs` — records pre-existing tables, creates only missing ones, drops exactly those (and deletes the probe user by exact id) in a `finally`
-- `e2e/support/dbGuardProbe.selftest.mjs` — new database-backed self-test: table sets unchanged after a failing, a pre-existing-users and a succeeding probe run
-- `package.json` — `check:e2e-db-guard:selftest` also runs the probe self-test
-- `e2e/README.md` — documents what the probe creates and removes, and how to run the self-test
-- `openspec/changes/db-guard-probe-drops-tables/` — tasks ticked; red, mutation and live-evidence `.txt` files
