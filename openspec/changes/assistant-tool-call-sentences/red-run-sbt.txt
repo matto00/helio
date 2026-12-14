@@ -1,0 +1,9 @@
+Red run, before AssistantSystemPrompt.scala changes (HEL-2041 task 1.8/1.10).
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.assistant.AssistantSystemPromptSpec" | grep -E "\*\*\* FAILED|Tests:|Passed|Failed|error|..." (filtered lines, verbatim; the failure message echoes the whole prompt text and is cut at 300 chars)
+
+[info] - should tells the model to refer to objects by name, never by id, in replies to the user *** FAILED ***
+[info] Tests: succeeded 20, failed 1, canceled 0, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.services.assistant.AssistantSystemPromptSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+exit=1

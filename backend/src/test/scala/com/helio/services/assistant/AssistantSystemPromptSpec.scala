@@ -152,6 +152,13 @@ class AssistantSystemPromptSpec extends AnyWordSpec with Matchers {
       AssistantSystemPrompt.text should not include "data source, DataType, pipeline"
     }
 
+    // HEL-2041: replies to the user name objects, never print ids (ids stay in tool calls only).
+    "tells the model to refer to objects by name, never by id, in replies to the user" in {
+      AssistantSystemPrompt.text should include(
+        "refer to dashboards, pipelines, Outputs, panels and data sources by name, never by id"
+      )
+    }
+
     // HEL-1127: prose was renamed "DataType"->"Output" for readability, but the ONLY wire value
     // `WorkspaceResourceType.fromString` accepts is still "dataType" -- the find/get_resource
     // descriptions must keep surfacing that literal so the model doesn't emit an invalid

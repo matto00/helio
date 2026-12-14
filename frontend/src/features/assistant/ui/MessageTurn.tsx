@@ -1,3 +1,4 @@
+import type { NameIndex } from "../../../shared/resourceNames";
 import { AssistantMarkdown } from "./AssistantMarkdown";
 import "./MessageTurn.css";
 
@@ -22,6 +23,8 @@ interface MessageTurnProps {
   /** HEL-1755: the muted label of the model that answered (catalog label, else the raw id). Passed only on the last
    *  text bubble of an answer group; omitted renders nothing. */
   modelLabel?: string;
+  /** HEL-2041: the names of the objects the conversation has seen; known ids in an assistant reply are shown by name. */
+  nameIndex?: NameIndex;
 }
 
 /** One text content block rendered as a role-differentiated bubble (design.md D1) — a real gap the
@@ -43,6 +46,7 @@ export function MessageTurn({
   stopReason,
   searchedWithNoResults = false,
   modelLabel,
+  nameIndex,
 }: MessageTurnProps) {
   const roleClass = role === "user" ? "message-turn--user" : "message-turn--assistant";
   const stopNote =
@@ -72,7 +76,7 @@ export function MessageTurn({
         <p className="message-turn__text">{text}</p>
       ) : (
         <div className="message-turn__text">
-          <AssistantMarkdown text={text} />
+          <AssistantMarkdown text={text} index={nameIndex} />
         </div>
       )}
       {modelLabel !== undefined && (

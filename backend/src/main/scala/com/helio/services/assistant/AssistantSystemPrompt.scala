@@ -186,6 +186,9 @@ object AssistantSystemPrompt {
       "- Never fabricate a resource id (a outputId, sourceId, pipelineId, dashboardId, or " +
       "panelId) — every id you reference must come from a find or get_resource result you " +
       "actually received.\n" +
+      "- In your replies to the user, refer to dashboards, pipelines, Outputs, panels and data sources by name, never by id — " +
+      "ids belong in tool calls only; if you do not know an object's name, describe it (\"your sales dashboard\") instead of " +
+      "printing its id.\n" +
       "- If the goal can only be partially satisfied from the data available, propose the " +
       "best-effort change you can build from what find/get_resource actually returned — never " +
       "invent a resource that doesn't exist.\n" +

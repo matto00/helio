@@ -1,0 +1,12 @@
+Red run, before any implementation code (HEL-2041 task 1.9/1.10), lane DB helio_hel2041, DEV_PORT=7473 BACKEND_PORT=10380.
+Command: npx playwright test e2e/hel2041-tool-step-sentences.spec.ts --workers=2 --reporter=list | grep -E "^\s+(✘|✓|[0-9]+ (passed|failed))|Error:|Expected|Received|passed|failed" (filtered lines, verbatim)
+
+  ✘  1 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 390px, light (10.1s)
+  ✘  2 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 390px, dark (8.8s)
+  ✘  3 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 1280px, light (8.8s)
+  ✘  4 [dev] › e2e/hel2041-tool-step-sentences.spec.ts:23:9 › HEL-2041 tool step sentences at 1280px, dark (8.8s)
+userCleanup: removed 4 of 4 conversation folders, 0 failed
+    Error: expect(locator).toBeVisible() failed
+    Expected: visible
+    Received: <element(s) not found>      (x4; the locator is transcript.getByText("Searched the web for"): web_search steps are not rendered today)
+  4 failed

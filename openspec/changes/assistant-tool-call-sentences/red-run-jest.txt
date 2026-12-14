@@ -1,0 +1,39 @@
+Red run, before any implementation code (HEL-2041 tasks 1.10).
+Command: cd frontend && NO_COLOR=1 FORCE_COLOR=0 nice -n 19 npx jest --maxWorkers=3 --silent --noStackTrace --testPathPatterns='resourceNames|toolStepSentence|ToolCallIndicator|remarkNameKnownIds|ActiveConversationPanel' 2>&1 | grep -E "^(FAIL|PASS|Tests:|Test Suites:|Snapshots:|Time:)|^  ● |Test suite failed|TS[0-9]+:" | cut -c1-250
+(The runner's full output is thousands of lines of DOM dumps; the lines below are the runner's own FAIL/PASS/failure/summary lines, verbatim, filtered by that grep.)
+
+FAIL src/features/assistant/ui/ToolCallIndicator.css.test.ts
+  ● ToolCallIndicator.css › gives the Details toggle a 44px ::after expander on touch viewports
+  ● ToolCallIndicator.css › styles keyboard focus with :focus-visible
+  ● ToolCallIndicator.css › sets the sentence in the body font, not mono
+FAIL src/features/assistant/ui/ActiveConversationPanel.test.tsx (5.011 s)
+  ● ActiveConversationPanel › renders two distinct tool-call indicator rows for two tool_use blocks in one turn
+FAIL src/features/assistant/ui/remarkNameKnownIds.test.ts
+  ● Test suite failed to run
+    src/features/assistant/ui/remarkNameKnownIds.test.ts:3:33 - error TS2307: Cannot find module '../../../shared/resourceNames' or its corresponding type declarations.
+    src/features/assistant/ui/remarkNameKnownIds.test.ts:4:56 - error TS2307: Cannot find module './remarkNameKnownIds' or its corresponding type declarations.
+FAIL src/features/assistant/ui/ToolCallIndicator.test.tsx
+  ● Test suite failed to run
+    src/features/assistant/ui/ToolCallIndicator.test.tsx:3:33 - error TS2307: Cannot find module '../../../shared/resourceNames' ...
+    src/features/assistant/ui/ToolCallIndicator.test.tsx:30:69 .. 149:9 - error TS2322: Property 'index' does not exist on type 'IntrinsicAttributes & ToolCallIndicatorProps' (x8)
+    src/features/assistant/ui/ToolCallIndicator.test.tsx:135:20 - error TS2322: Type '"server_tool_use"' is not assignable to type '"tool_use"'.
+    src/features/assistant/ui/ToolCallIndicator.test.tsx:136:19 - error TS2322: Type '"web_search_tool_result"' is not assignable to type '"tool_result"'.
+FAIL src/shared/resourceNames/resourceNames.test.ts
+  ● Test suite failed to run
+    src/shared/resourceNames/resourceNames.test.ts:21:8 - error TS2307: Cannot find module './index' or its corresponding type declarations.
+FAIL src/shared/resourceNames/storeNameIndex.test.ts
+  ● Test suite failed to run
+    src/shared/resourceNames/storeNameIndex.test.ts:3:38 - error TS2307: Cannot find module './storeNameIndex' or its corresponding type declarations.
+FAIL src/features/assistant/toolStepSentence.test.ts
+  ● Test suite failed to run
+    src/features/assistant/toolStepSentence.test.ts:2:33 - error TS2307: Cannot find module '../../shared/resourceNames' or its corresponding type declarations.
+    src/features/assistant/toolStepSentence.test.ts:3:55 - error TS2307: Cannot find module './toolStepSentence' or its corresponding type declarations.
+FAIL src/features/assistant/ui/ActiveConversationPanel.toolSteps.test.tsx
+  ● Test suite failed to run
+    src/features/assistant/ui/ActiveConversationPanel.toolSteps.test.tsx:23:9 - error TS2322: Type '"server_tool_use"' is not assignable to type '"text" | "tool_use" | "tool_result"'.
+    src/features/assistant/ui/ActiveConversationPanel.toolSteps.test.tsx:38:9 - error TS2322: Type '"web_search_tool_result"' is not assignable to type '"text" | "tool_use" | "tool_result"'.
+Test Suites: 8 failed, 1 passed, 9 total
+Tests:       4 failed, 24 passed, 28 total
+Snapshots:   0 total
+Time:        7.982 s
+exit=1
