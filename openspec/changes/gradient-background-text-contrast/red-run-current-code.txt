@@ -1,0 +1,100 @@
+HEL-2120 red run, CURRENT code (no CSS change), 2026-12-13.
+Command (lane DB helio_hel2120, DEV_PORT 7552, BACKEND_PORT 10459, workers 2):
+  npx playwright test e2e/hel2120-text-contrast-desktop.spec.ts --workers=2 --reporter=list   -> 8 failed (2 m 28 s)
+  npx playwright test e2e/hel2120-text-contrast-phone.spec.ts   --workers=2 --reporter=list   -> 4 failed (about 1 m 55 s)
+Condensed from the full reporter output: the `HEL2120` figure lines, the test result lines and the failing soft-assertion
+messages; the full output was kept in the lane scratch (red-desktop-full.txt, red-phone-full.txt). Format:
+  surface cell theme n=<region pixels> spread=<max-min per channel> {text colour: worst of darkest/lightest-pixel contrast}
+
+== desktop (1280 px) ==
+empty-state default light n=3190 spread=0 {"title":"14.96","description":"5.73"}
+empty-state worst-black-to-white light n=3190 spread=56 {"title":"3.48","description":"1.33"}
+empty-state preset-slate light n=3190 spread=7 {"title":"4.29","description":"1.64"}
+empty-state preset-ember-glow light n=3190 spread=4 {"title":"4.30","description":"1.65"}
+  FAIL 1 empty state contrast: light, group 0 (17.9s)
+empty-state texture-grain light n=3190 spread=7 {"title":"14.05","description":"5.38"}
+empty-state color-ff2d6f light n=3190 spread=0 {"title":"7.21","description":"2.76"}
+empty-state grid-colour-only light n=3190 spread=0 {"title":"6.88","description":"2.63"}
+empty-state color-plus-grid light n=3190 spread=0 {"title":"6.88","description":"2.63"}
+  FAIL 2 empty state contrast: light, group 1 (15.6s)
+empty-state default dark n=3190 spread=0 {"title":"16.80","description":"7.81"}
+empty-state worst-black-to-white dark n=3190 spread=56 {"title":"8.59","description":"3.99"}
+empty-state preset-meadow dark n=3190 spread=2 {"title":"3.07","description":"1.43"}
+empty-state preset-dawn dark n=3190 spread=2 {"title":"3.08","description":"1.43"}
+  FAIL 3 empty state contrast: dark, group 0 (12.5s)
+empty-state texture-grain dark n=3190 spread=10 {"title":"15.14","description":"7.03"}
+empty-state color-ff2d6f dark n=3190 spread=0 {"title":"7.27","description":"3.38"}
+empty-state grid-colour-only dark n=3190 spread=0 {"title":"6.03","description":"2.80"}
+empty-state color-plus-grid dark n=3190 spread=0 {"title":"6.03","description":"2.80"}
+  FAIL 4 empty state contrast: dark, group 1 (12.5s)
+cross-filter default light n=3648 spread=0 {"text":"13.89","value":"13.89","clear":"5.32"}
+cross-filter worst-black-to-white light n=3648 spread=2 {"text":"3.53","value":"3.53","clear":"1.35"}
+cross-filter preset-slate light n=3648 spread=1 {"text":"4.30","value":"4.30","clear":"1.64"}
+cross-filter preset-ember-glow light n=3648 spread=6 {"text":"4.36","value":"4.36","clear":"1.67"}
+  FAIL 5 cross-filter indicator contrast: light, group 0 (31.0s)
+cross-filter default dark n=3648 spread=0 {"text":"15.01","value":"15.01","clear":"6.97"}
+cross-filter worst-black-to-white dark n=3648 spread=2 {"text":"15.31","value":"15.31","clear":"7.11"}
+cross-filter preset-meadow dark n=3648 spread=4 {"text":"3.05","value":"3.05","clear":"1.42"}
+cross-filter preset-dawn dark n=3648 spread=4 {"text":"3.07","value":"3.07","clear":"1.43"}
+  FAIL 6 cross-filter indicator contrast: dark, group 0 (30.7s)
+banner default light n=7248 spread=0 {"text":"4.83","icon":"4.83","retry":"12.79"}
+banner grid-colour-only light n=7248 spread=0 {"text":"2.37","icon":"2.37","retry":"6.27"}
+banner color-plus-grid light n=7248 spread=1 {"text":"4.82","icon":"4.82","retry":"12.76"}
+  FAIL 7 error banner contrast on grid colours: light (10.8s)
+banner default dark n=7248 spread=0 {"text":"5.95","icon":"5.95","retry":"14.00"}
+banner grid-colour-only dark n=7248 spread=0 {"text":"2.26","icon":"2.26","retry":"5.33"}
+banner color-plus-grid dark n=7248 spread=1 {"text":"5.88","icon":"5.88","retry":"13.85"}
+  FAIL 8 error banner contrast on grid colours: dark (10.8s)
+  8 failed
+
+Failing soft assertions (all are contrast / uniformity failures on a non-default cell; NO assertion failed on a `default`
+cell, and the colour+grid banner cell is green, so the default and the HEL-2103 banner baseline are intact):
+  empty-state: description (and, on slate, ember-glow, meadow, dawn and the light worst-black-to-white, title) vs the darkest
+    and lightest pixel on worst-black-to-white, the two strongest presets, color-ff2d6f, grid-colour-only and
+    color-plus-grid, both themes; "uniform plate" (spread over 2) on worst-black-to-white, slate, ember-glow, texture-grain.
+  cross-filter: text, value and Clear vs the darkest and lightest pixel on worst-black-to-white (light), slate and
+    ember-glow (light), meadow and dawn (dark); "uniform plate" on ember-glow (light), meadow and dawn (dark).
+  banner: grid-colour-only text and icon vs the darkest and lightest pixel, light and dark.
+  (The phone failures are the same kind: refresh line and chip row on the cells above; see the figures.)
+
+== phone (390 px) ==
+refresh-line default light n=2505 spread=0 {"text":"5.73","button":"5.73"}
+chip-row default light n=1752 spread=0 {"inactive":"14.96"}
+refresh-line worst-black-to-white light n=2505 spread=3 {"text":"1.31","button":"1.31"}
+chip-row worst-black-to-white light n=1752 spread=2 {"inactive":"3.80"}
+refresh-line preset-slate light n=2400 spread=1 {"text":"1.64","button":"1.64"}
+chip-row preset-slate light n=1752 spread=1 {"inactive":"4.34"}
+refresh-line preset-ember-glow light n=2400 spread=4 {"text":"1.68","button":"1.68"}
+chip-row preset-ember-glow light n=1752 spread=4 {"inactive":"4.39"}
+  FAIL 1 phone refresh line and chip row contrast: light, group 0 (21.7s)
+refresh-line texture-grain light n=3030 spread=7 {"text":"5.38","button":"5.38"}
+chip-row texture-grain light n=1752 spread=8 {"inactive":"13.93"}
+refresh-line color-ff2d6f light n=2505 spread=0 {"text":"2.76","button":"2.76"}
+chip-row color-ff2d6f light n=1752 spread=0 {"inactive":"7.21"}
+refresh-line grid-colour-only light n=2505 spread=0 {"text":"2.63","button":"2.63"}
+chip-row grid-colour-only light n=1752 spread=0 {"inactive":"6.88"}
+refresh-line color-plus-grid light n=2400 spread=0 {"text":"2.63","button":"2.63"}
+chip-row color-plus-grid light n=1752 spread=0 {"inactive":"6.88"}
+  FAIL 2 phone refresh line and chip row contrast: light, group 1 (18.0s)
+refresh-line default dark n=3030 spread=0 {"text":"7.81","button":"7.81"}
+chip-row default dark n=1752 spread=0 {"inactive":"16.80"}
+refresh-line worst-black-to-white dark n=2505 spread=3 {"text":"7.85","button":"7.85"}
+chip-row worst-black-to-white dark n=1752 spread=2 {"inactive":"16.16"}
+refresh-line preset-meadow dark n=2505 spread=3 {"text":"1.41","button":"1.41"}
+chip-row preset-meadow dark n=1752 spread=4 {"inactive":"3.03"}
+refresh-line preset-dawn dark n=2400 spread=3 {"text":"1.46","button":"1.46"}
+chip-row preset-dawn dark n=1752 spread=3 {"inactive":"3.14"}
+  FAIL 3 phone refresh line and chip row contrast: dark, group 0 (18.0s)
+refresh-line texture-grain dark n=3030 spread=10 {"text":"7.03","button":"7.03"}
+chip-row texture-grain dark n=1752 spread=8 {"inactive":"15.30"}
+refresh-line color-ff2d6f dark n=2505 spread=0 {"text":"3.38","button":"3.38"}
+chip-row color-ff2d6f dark n=1752 spread=0 {"inactive":"7.27"}
+refresh-line grid-colour-only dark n=2505 spread=0 {"text":"2.80","button":"2.80"}
+chip-row grid-colour-only dark n=1752 spread=0 {"inactive":"6.03"}
+refresh-line color-plus-grid dark n=2400 spread=0 {"text":"2.80","button":"2.80"}
+chip-row color-plus-grid dark n=1752 spread=0 {"inactive":"6.03"}
+  FAIL 4 phone refresh line and chip row contrast: dark, group 1 (19.5s)
+  4 failed
+
+Requests per test (charged /api requests, all with 0 x 429): empty state 34; phone 69-71; cross-filter 86 (see
+measurements.md); banner 33.

@@ -47,6 +47,10 @@ const EXCLUDED: Record<string, string> = {
     "the swatch tile paints the option itself over its base",
   "features/dashboards/ui/DashboardAppearanceEditor.css":
     "the texture swatch tile paints the option itself (base plus the dashboard texture tile), as the Canvas swatch does",
+  // HEL-2120: the text plates on a custom dashboard background are opaque by design (design.md D1): a fill layer under
+  // the text is the thin-margin case, and `e2e/hel2120-text-contrast-*.spec.ts` asserts the plate is uniform.
+  "app/App.dashboardCanvas.css":
+    "the text plates (empty state, refresh line, chip row) are a plain opaque --app-bg with no layer under the text",
   // Edit-mode / drag / resize cards paint `--app-surface` (a card), not the canvas.
   "features/panels/ui/grid/PanelGrid.layout.css":
     "a card surface or the panel's own colour, not the canvas",

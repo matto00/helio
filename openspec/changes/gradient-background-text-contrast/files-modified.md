@@ -1,0 +1,16 @@
+- `frontend/src/app/App.dashboardCanvas.css` — plates for the empty state, phone refresh line, chip row and cross-filter indicator on every custom background (no fill layer), plus the grid-colour-only `.panel-list` selectors (also for the error banner)
+- `frontend/src/app/App.canvas.test.ts` — the opaque-painter audit lists `App.dashboardCanvas.css` as an excluded file (its text plates deliberately lay no fill layer)
+- `DESIGN.md` — section 2 carve-out now names every custom background and the grid-colour panel list
+- `e2e/support/hel2120-text-contrast.ts` — cells, regions and the rendered-pixel contrast assertions shared by the new specs
+- `e2e/support/hel2120-phone.ts` — the phone tests (refresh line, chip row), registered per theme
+- `e2e/hel2120-text-contrast-desktop.spec.ts` — empty state and grid-colour error banner at 1280 px
+- `e2e/hel2120-text-contrast-crossfilter.spec.ts` — cross-filter indicator at 1280 px (own file: costly real interaction; bounded retry on the pie click)
+- `e2e/hel2120-text-contrast-phone-light.spec.ts` — phone refresh line and chip row, light theme, 390 px
+- `e2e/hel2120-text-contrast-phone-dark.spec.ts` — phone refresh line and chip row, dark theme, 390 px
+- `e2e/support/hel2029-backgrounds.ts` — `TINT_ALLOWANCE` moved here (one definition)
+- `e2e/support/hel2103-banner.ts` — `TINT_ALLOWANCE` removed (moved)
+- `e2e/hel2083-image-tinted-rows.spec.ts` — imports `TINT_ALLOWANCE` from its new home
+- `e2e/hel2103-gradient-error-banner.spec.ts` — imports `TINT_ALLOWANCE` from its new home
+- `openspec/changes/gradient-background-text-contrast/measurements.md` — before/after matrix, mutations, guard runs, per-file runtimes
+- `openspec/changes/gradient-background-text-contrast/red-run-current-code.txt` — the red run on unmodified CSS (original two-file layout)
+- `openspec/changes/gradient-background-text-contrast/tasks.md` — tasks ticked

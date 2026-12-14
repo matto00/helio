@@ -205,4 +205,8 @@ export function parseCssColor(value: string): Rgb {
   return [Number(m[1]), Number(m[2]), Number(m[3])];
 }
 
+/** A tinted row's wash is at most 14% of an accent / error colour over the base: far smaller than any image- or
+ *  gradient-driven change. Shared by the HEL-2083 and HEL-2103 specs. */
+export const TINT_ALLOWANCE = 45;
+
 export const MAX_DELTA = (a: Rgb, b: Rgb) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
