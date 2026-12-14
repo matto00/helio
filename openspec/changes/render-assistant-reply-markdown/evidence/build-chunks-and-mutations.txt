@@ -1,0 +1,36 @@
+HEL-2040 verification evidence (2026-12-14)
+
+== vite build chunk listing (npm --prefix frontend run build, exit 0) ==
+dist/assets/AssistantMarkdownView-CSgFqnhr.js   1.08 kB   imports ./lib-TC4-paXL.js (react-markdown vendor chunk), ./markdownUrls-BYBx1WQN.js
+dist/assets/AssistantMarkdownView-D6XDcPss.css  2.19 kB
+dist/assets/InsightMarkdownView--64Uh-Cb.js     1.43 kB   imports the same ./lib-TC4-paXL.js (shared lazy chunk)
+dist/assets/MarkdownPanel-D-AybDGH.js           0.51 kB
+entry dist/assets/index-DqPlsgdq.js 6.90 kB; app chunk app-BZoY-clU.js: grep -c "react-markdown|Cannot handle unknown node" = 0
+=> react-markdown is absent from the entry and app chunks; the assistant view loads on demand.
+
+== Mutations (each reverted with git checkout of the staged file) ==
+Jest group (assistantMarkdownComponents.test.tsx + MessageTurn.markdown.test.tsx), applied together, 7 failed / 5 passed:
+- no target/rel on the link        -> FAIL "opens an https link ..." (target null), "keeps a root-relative link ..." (rel null), "opens a helio upload ref ..."
+- img rendered                     -> FAIL "shows the alt text and never an img"
+- no table scroller                -> FAIL "wraps the table in the horizontal scroller"
+- fallback inside .message-turn__markdown -> FAIL "assistant turn shows its raw text as the plain fallback" (.message-turn__markdown .message-turn__plain not null)
+- static import of the view in AssistantMarkdown.tsx -> FAIL "AssistantMarkdown.tsx imports no renderer statically" (["./AssistantMarkdownView"])
+e2e group A (hel2040-assistant-markdown.spec.ts), 5 failed / 4 passed:
+- img rendered                     -> FAIL images test (img count 1, expected 0)
+- no table scroller                -> FAIL wide at 390 and 1280 ("table is wrapped" false)
+- root white-space pre-wrap + li pre-line -> FAIL blocks gap test (H2->P gap 33, limit 18.5)
+- .message-turn__plain loses pre-wrap     -> FAIL fallback test (1 row, expected >= 2)
+e2e group B (plugin removed, td overflow-wrap:anywhere !important), 2 failed / 7 passed:
+- remarkSoftBreaks removed         -> FAIL soft breaks test (1 row, expected 2)  [isolated: root pre-wrap would mask it in group A]
+- overflow-wrap:anywhere on td     -> FAIL wide at 1280 ("table scrolls" false)  [at 390 the cells still overflow]
+
+== Final runs ==
+jest: superseded by the evaluator's fresh full-suite run (root 134 suites / 1377 tests; frontend 1218 suites / 12327 tests) and the cycle-2 hook run.
+Cycle 2 additions:
+- Request-listener isolated: AssistantImage kept as a span (img count 0) but `new Image().src = src` -> FAIL on the listener alone
+  (requests for hel2040-md-image.example.test/x.png) in the images case and the wide 1280 case; reverted.
+- RefinementDialog e2e (hel2040-refinement-dialog-markdown.spec.ts): red first at 1280 and 390 ("table scrolls" false: the
+  .ask-panel grid item widened to the content), green after `min-width: 0` on .refinement-dialog__thread.
+playwright (workers 2): hel2040-assistant-markdown (13 cases incl. 4 theme/width screenshots), hel2039-chat-opens-at-latest, hel2038-converse-cutoff-recovery: 26 passed.
+hel665-message-composer.spec.ts was named in the command but not executed by the dev project (it is not in the 26): see report.
+Screenshots (gitignored): e2e-evidence/HEL-2040/reply-{light,dark}-{390,1280}.png, inspected light 1280 and dark 390.

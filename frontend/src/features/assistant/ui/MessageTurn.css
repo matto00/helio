@@ -8,6 +8,7 @@
   flex-direction: column;
   gap: var(--space-1);
   max-width: 80%;
+  min-width: 0;
   padding: var(--space-3);
   border-radius: var(--app-radius-lg);
   border: 1px solid;
@@ -22,7 +23,17 @@
   font-size: var(--text-sm);
   color: var(--app-text);
   line-height: 1.5;
+}
+
+/* HEL-2040 D2: the user paragraph and the plain-text fallback (shown while the markdown view loads) keep pre-wrap; the
+   rendered markdown root is `normal`, so the "\n" text nodes between its blocks never show as blank lines. */
+.message-turn--user .message-turn__text,
+.message-turn__plain {
   white-space: pre-wrap;
+}
+
+.message-turn__markdown {
+  white-space: normal;
 }
 
 .message-turn--user {

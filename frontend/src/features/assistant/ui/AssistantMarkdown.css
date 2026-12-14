@@ -1,0 +1,122 @@
+/* HEL-2040 D6/D8 -- the rendered assistant reply. Scoped under .message-turn__markdown; DESIGN.md tokens only, so both
+   themes follow. Blocks are tight (no blank-line gaps) and the first/last margins collapse into the bubble padding. */
+
+.message-turn__markdown {
+  min-width: 0;
+}
+
+.message-turn__markdown > :first-child {
+  margin-top: 0;
+}
+
+.message-turn__markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.message-turn__markdown p,
+.message-turn__markdown li,
+.message-turn__markdown h1,
+.message-turn__markdown h2,
+.message-turn__markdown h3,
+.message-turn__markdown h4,
+.message-turn__markdown h5,
+.message-turn__markdown h6,
+.message-turn__markdown blockquote {
+  overflow-wrap: anywhere;
+}
+
+.message-turn__markdown p,
+.message-turn__markdown ul,
+.message-turn__markdown ol,
+.message-turn__markdown blockquote,
+.message-turn__markdown pre,
+.message-turn__table-scroll {
+  margin: var(--space-2) 0;
+}
+
+.message-turn__markdown h1,
+.message-turn__markdown h2,
+.message-turn__markdown h3,
+.message-turn__markdown h4,
+.message-turn__markdown h5,
+.message-turn__markdown h6 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.message-turn__markdown h1 {
+  font-size: var(--text-lg);
+}
+
+.message-turn__markdown h2 {
+  font-size: var(--text-base);
+}
+
+.message-turn__markdown ul,
+.message-turn__markdown ol {
+  padding-left: var(--space-5);
+}
+
+.message-turn__markdown li > p {
+  margin: 0;
+}
+
+.message-turn__markdown li > ul,
+.message-turn__markdown li > ol {
+  margin: 0;
+}
+
+.message-turn__markdown blockquote {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--app-border-subtle);
+  color: var(--app-text-muted);
+}
+
+.message-turn__markdown a {
+  color: var(--app-accent-text);
+}
+
+.message-turn__markdown code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 0 var(--space-1);
+  border-radius: var(--app-radius-sm);
+  background: color-mix(in srgb, var(--app-text) 8%, transparent);
+}
+
+.message-turn__markdown pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--app-radius-md);
+  background: color-mix(in srgb, var(--app-text) 8%, transparent);
+}
+
+.message-turn__markdown pre code {
+  padding: 0;
+  background: none;
+}
+
+.message-turn__table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.message-turn__markdown table {
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.message-turn__markdown th,
+.message-turn__markdown td {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--app-border-subtle);
+  text-align: left;
+  overflow-wrap: normal;
+}
+
+.message-turn__markdown th {
+  font-weight: var(--weight-semibold);
+}

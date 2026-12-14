@@ -1,0 +1,25 @@
+HEL-2040 red run on main-equivalent code (no implementation), 2026-12-14.
+
+== Jest (frontend), 3 workers ==
+cmd: cd frontend && nice -n 19 npx jest --maxWorkers=3 src/features/assistant/ui/remarkSoftBreaks.test.ts src/features/assistant/ui/assistantMarkdownComponents.test.tsx src/features/assistant/ui/MessageTurn.markdown.test.tsx
+exit: 1
+Test Suites: 3 failed, 3 total; Tests: 3 failed, 2 passed, 5 total
+- remarkSoftBreaks.test.ts: suite fails, TS2307 Cannot find module './remarkSoftBreaks'
+- assistantMarkdownComponents.test.tsx: suite fails, TS2307 Cannot find module './assistantMarkdownComponents'
+- MessageTurn.markdown.test.tsx:
+  - FAIL assistant turn fallback: Expected "DIV", Received "P"
+  - FAIL static imports guard: ENOENT AssistantMarkdown.tsx
+  - FAIL HEL-2038 recovered reply takes assistant branch: Expected "DIV", Received "P"
+  - PASS (GUARD) user turn stays plain paragraph; PASS static guard for MessageTurn.tsx
+
+== Playwright e2e/hel2040-assistant-markdown.spec.ts (dev server 7472, backend 10379, lane DB helio_hel2040) ==
+cmd: DEV_PORT=7472 nice -n 19 npx playwright test e2e/hel2040-assistant-markdown.spec.ts --reporter=list
+exit: 1; 9 failed, 0 passed
+- element set: h2 not found in .message-turn__markdown
+- links: no link 'safe link' under .message-turn__markdown
+- images/raw HTML: table not found (no markdown root)
+- wide content 390 and 1280: no table under .message-turn__markdown (timeout)
+- soft breaks, block gaps, markdown conversation at latest: no .message-turn__markdown (timeout)
+- fallback chunk-held case: .message-turn__plain not found
+Note: the GUARD-labelled e2e cases wait for the markdown root first, so they are also red on main; the user-turn and
+unsafe-link guards are asserted green in jest (user-turn) and in the post-implementation run.
