@@ -1,0 +1,7 @@
+- `openspec/changes/rename-refine-drawer-spec-titles/specs/refinement-chat-surface/spec.md` — the delta: RENAME requirement, REMOVE+ADD two requirements with retitled scenarios, MODIFY two negations ("side sheet")
+- `openspec/changes/rename-refine-drawer-spec-titles/proposal.md`, `design.md`, `tasks.md`, `ticket.md`, `.openspec.yaml`, `skeptic-design-1.md` — change artifacts
+- `openspec/changes/rename-refine-drawer-spec-titles/evidence/red-grep.txt` — red grep (5 hits at branch base)
+- `openspec/changes/rename-refine-drawer-spec-titles/evidence/delta-diff.txt` — copied blocks differ only by intended wording
+- `openspec/changes/rename-refine-drawer-spec-titles/evidence/validate.txt` — strict validate output
+- `openspec/changes/rename-refine-drawer-spec-titles/evidence/archive-probe.txt` — archive probe and mutation
+- `openspec/specs/refinement-chat-surface/spec.md` — NOT edited here; changes only at archive in Delivery

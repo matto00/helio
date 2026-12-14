@@ -1,0 +1,7 @@
+$ grep -n -i drawer openspec/specs/refinement-chat-surface/spec.md   (branch base 00b548cf4)
+10:### Requirement: The refinement drawer SHALL target the currently-open dashboard
+23:#### Scenario: A completed turn keeps the drawer open for a follow-up
+37:#### Scenario: Closing the drawer or the review page without accepting leaves everything unchanged
+55:width above 768 px and the swipe-dismissable bottom sheet at or below 768 px, titled "Refine with AI". No side drawer
+67:- **THEN** a modal dialog titled "Refine with AI" opens at the ask dialog's width, and no side drawer is present
+exit=0 (5 matches: red)
