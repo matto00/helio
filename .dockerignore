@@ -28,8 +28,16 @@ backend/project/project/
 *.png
 !docs/*.png
 
-# Environment and secrets
+# Environment and secrets: no env file at any depth may enter the build context
+# (the image only COPYs backend/ sources, so nothing it needs is excluded).
 backend/.env
+**/.env
+**/.env.*
+!**/.env.example
+**/*.env
+!**/*.env.example
+.concertino/
+scripts/concertino/
 
 # Dev/test data
 backend/data/

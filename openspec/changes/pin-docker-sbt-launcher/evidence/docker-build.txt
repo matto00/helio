@@ -1,0 +1,47 @@
+REAL IMAGE BUILD AND RUN (HEL-2138, tasks 3.1, 4.1, 4.2), 2026-12-14
+
+Docker builds run in this lane: 2 (1: a 3-line context-listing Dockerfile for task 3.1; 2: the real backend image below).
+No cache flags: the real build ran with the local layer cache but every layer from step 3 on was new (new script copy).
+Docker here is the legacy builder (no buildx), so layers are `Step n/21`.
+
+--- 3.1 .dockerignore: context listing (throwaway Dockerfile COPY . /ctx; find env-like names) ---
+Host has (names only): ./.env.example ./scripts/concertino/.concertino.env ./backend/.env.example ./backend/.env
+  ./infra/.env.deploy.example ./backend/src/test/resources/devenv/fixture.env
+Context received by the daemon contained:
+  env-like in context:
+  /ctx/backend/.env.example
+  /ctx/.env.example
+  ls: /ctx/scripts/concertino: No such file or directory
+  ls: /ctx/.concertino: No such file or directory
+  scripts present: README.md agent cache-janitor.mjs ...
+=> backend/.env, scripts/concertino/.concertino.env and the test fixture.env are NOT sent; only the two .env.example
+   templates are; scripts/ (incl. the new install script) still is.
+
+--- 4.1 docker build --build-arg BASE_REGISTRY=mirror.gcr.io/library -t helio-backend:hel2138 . (exit 0) ---
+Step 3/21 : COPY scripts/docker-install-sbt.sh /usr/local/bin/docker-install-sbt.sh
+Step 4/21 : RUN /usr/local/bin/docker-install-sbt.sh
+sbt 2.0.9 installed to /opt/sbt (sha256 351087fb5ad0d8b271f21b4c6f8e4912c8f6dbf81e1d06fe215bb165f14668b3)
+Step 10/21 : RUN cd backend && sbt --server -batch update && if [ -e /root/.cache/sbt/boot/sbt-launch ]; then echo "ERROR: ..." >&2; exit 1; fi
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[info] [launcher] getting Scala 3.8.4 (for sbt)...
+[success] elapsed time: 15 s, cache 0%, 2 onsite tasks
+   (step 10 completed, i.e. the D2a assertion passed: no /root/.cache/sbt/boot/sbt-launch)
+Step 12/21 : RUN cd backend && sbt --server -batch assembly
+[success] elapsed time: 69 s (0:01:09.0), cache 29%, 5 disk cache hits, 12 onsite tasks
+Step 16/21 : COPY --chown=helio:helio --from=builder /build/backend/target/scala-2.13/helio-backend.jar helio-backend.jar
+Successfully built 7a6ff704eb18
+Successfully tagged helio-backend:hel2138
+No "entering thin client" / "starting sbt server in the background" lines anywhere in the build log (foreground run).
+The same assertion going RED against the old apt runner: evidence/after.txt section C.
+
+--- 4.2 image run against the lane-private DB ---
+docker run --network host --add-host archlinux:127.0.0.1 -e PORT=10477 -e GOOGLE_CLIENT_ID=dummy -e GOOGLE_CLIENT_SECRET=dummy
+  -e GOOGLE_REDIRECT_URI=http://localhost/cb -e DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2138?user=$USER helio-backend:hel2138
+  ($USER = the local postgres role; the dummy GOOGLE_* are non-secret placeholders Main.scala requires at boot;
+   --add-host only because the host's own hostname does not resolve inside a host-network container.)
+  curl http://localhost:10477/health  ->  {"status":"ok"}   (about 10 s)
+  docker exec: uid=100(helio) gid=101(helio); image Config.User=helio
+  /app: drwxr-xr-x helio helio data ; -rw-r--r-- helio helio helio-backend.jar (323179607 bytes)
+  docker history tail (unchanged runtime stage): COPY --chown=helio:helio jar 323MB; mkdir -p data && chown helio:helio /app /app/data;
+  USER helio; EXPOSE 8080; HEALTHCHECK wget ...; ENTRYPOINT java ... -jar helio-backend.jar
+Container stopped and removed by id (aef924c789fc). Lane DB helio_hel2138 left in place for the orchestrator.
