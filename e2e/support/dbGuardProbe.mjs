@@ -2,7 +2,9 @@
 //
 //   node e2e/support/dbGuardProbe.mjs <path-to-db.cjs> <old|new> <backend db name> <other db name>
 //
-// Needs a backend under test on the first database (BACKEND_PORT) and a second throwaway database on the same server. It registers one user through the backend, then runs a seed-shaped write
+// Needs a backend under test on the first database, whose port is the REQUIRED BACKEND_PORT (there is no default: the
+// probe exits 2 naming it before touching any database), and a second throwaway database on the same server.
+// DB_USER (default: $USER) is the role the db.cjs writes connect as. It registers one user through the backend, then runs a seed-shaped write
 // through the given `db.cjs` `psql` in three cases and reports which database each write reached:
 //   1. DATABASE_URL / E2E_DATABASE_URL unset      (old helper: silently falls back to its backend/.env)
 //   2. DATABASE_URL = the OTHER database           (a stale export in the shell)
@@ -30,7 +32,15 @@ if (!LANE || !OTHER) {
   );
   process.exit(2);
 }
-const BACKEND = `http://localhost:${process.env.BACKEND_PORT ?? "10388"}`;
+if (!process.env.BACKEND_PORT) {
+  console.error(
+    `dbGuardProbe: BACKEND_PORT is not set; export BACKEND_PORT=<port of the backend serving ${LANE}> (there is no default)`,
+  );
+  process.exit(2);
+}
+const BACKEND = `http://localhost:${process.env.BACKEND_PORT}`;
+// Read once: runCase writes DB_USER back into process.env for each case.
+const DB_USER = process.env.DB_USER ?? process.env.USER;
 const require = createRequire(import.meta.url);
 const { psql } = require(resolve(dbPath));
 const { buildUserDeleteSql } = require("./userCleanupCore.cjs");
@@ -91,7 +101,7 @@ try {
 
   function runCase(name, env) {
     for (const k of ["DATABASE_URL", "E2E_DATABASE_URL"]) delete process.env[k];
-    Object.assign(process.env, env, { DB_USER: process.env.USER });
+    Object.assign(process.env, env, { DB_USER });
     const sql = `INSERT INTO e2e_guard_probe (db, note) VALUES (current_database(), '${name}');`;
     let outcome;
     try {

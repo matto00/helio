@@ -7,6 +7,7 @@
 //
 // Both databases must be throwaway lane databases on the local server (never a shared one). Unset names = SKIPPED, exit 0.
 // Case 3 (success) needs a backend serving E2E_PROBE_BACKEND_DB on the explicit BACKEND_PORT, else it is reported SKIPPED.
+// E2E_DB_GUARD_SELFTEST_STRICT=1 (CI) turns every SKIPPED into a failure; any other value is exit 2.
 // Only database and table names (and counts) are printed.
 
 import { execFileSync, spawnSync } from "node:child_process";
@@ -20,10 +21,23 @@ const probePath = join(here, "dbGuardProbe.mjs");
 const dbModule = join(here, "db.cjs");
 const { buildUserDeleteSql } = createRequire(import.meta.url)("./userCleanupCore.cjs");
 
+// E2E_DB_GUARD_SELFTEST_STRICT=1 (CI): every skip is a failure. Unset = a skip stays a skip; any other value is a usage error.
+const STRICT_RAW = process.env.E2E_DB_GUARD_SELFTEST_STRICT;
+if (STRICT_RAW !== undefined && STRICT_RAW !== "1") {
+  console.error("FAIL: E2E_DB_GUARD_SELFTEST_STRICT must be unset or exactly 1");
+  process.exit(2);
+}
+const STRICT = STRICT_RAW === "1";
+
 const LANE = process.env.E2E_PROBE_BACKEND_DB;
 const OTHER = process.env.E2E_PROBE_OTHER_DB;
 if (!LANE || !OTHER) {
-  console.log("SKIPPED: E2E_PROBE_BACKEND_DB / E2E_PROBE_OTHER_DB not set");
+  const reason = "E2E_PROBE_BACKEND_DB / E2E_PROBE_OTHER_DB not set";
+  if (STRICT) {
+    console.error(`FAIL - strict mode: ${reason}`);
+    process.exit(1);
+  }
+  console.log(`SKIPPED: ${reason}`);
   process.exit(0);
 }
 if (LANE === OTHER) {
@@ -112,12 +126,26 @@ function restoreLeaks(caseNo, before, after) {
   }
 }
 
+/** `port` undefined = the probe runs with BACKEND_PORT absent from its environment. */
 function runProbe(port) {
+  const env = { ...process.env };
+  if (port === undefined) delete env.BACKEND_PORT;
+  else env.BACKEND_PORT = String(port);
   const r = spawnSync("node", [probePath, dbModule, "new", LANE, OTHER], {
-    env: { ...process.env, BACKEND_PORT: String(port) },
+    env,
     encoding: "utf8",
   });
-  return { status: r.status, stdout: r.stdout ?? "" };
+  return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
+}
+
+/** A skip: counted (and printed) normally, a failure in strict mode. */
+function skip(name, reason) {
+  if (STRICT) {
+    verdict(name, false, `strict mode: ${reason}`);
+    return;
+  }
+  skipped++;
+  console.log(`${name} SKIPPED (${reason})`);
 }
 
 function unusedPort() {
@@ -132,6 +160,26 @@ function unusedPort() {
 }
 
 console.log(`dbGuardProbe self-test: backend db ${LANE}, other db ${OTHER}`);
+
+// Case 0: no explicit port. The probe refuses before any database or backend access and names the variable.
+{
+  requireCleanStart("case 0");
+  const before = snapshot();
+  const run = runProbe(undefined);
+  const after = snapshot();
+  verdict("case 0 probe exits non-zero without BACKEND_PORT", run.status !== 0);
+  verdict("case 0 stderr names BACKEND_PORT", run.stderr.includes("BACKEND_PORT"));
+  verdict(
+    "case 0 the probe created and dropped nothing (no 'probe table' line)",
+    !run.stdout.includes("probe table"),
+  );
+  verdict(
+    "case 0 refusal leaves both databases' tables unchanged",
+    !diff(before, after),
+    diff(before, after),
+  );
+  restoreLeaks(0, before, after);
+}
 
 // Case 1: a register call that cannot connect, after the tables were created.
 {
@@ -190,11 +238,9 @@ console.log(`dbGuardProbe self-test: backend db ${LANE}, other db ${OTHER}`);
     }
   }
   if (!port) {
-    skipped++;
-    console.log("case 3 SKIPPED (BACKEND_PORT not set)");
+    skip("case 3", "BACKEND_PORT not set");
   } else if (!healthy) {
-    skipped++;
-    console.log("case 3 SKIPPED (no backend on BACKEND_PORT)");
+    skip("case 3", "no backend on BACKEND_PORT");
   } else {
     const before = snapshot();
     const usersBefore = probeUserIds();

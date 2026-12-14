@@ -913,6 +913,13 @@ jobs:
       - uses: ./.github/actions/e2e-setup
         with:
           start-dev-frontend: "false"
+      # HEL-2130/HEL-2150: the e2e DB guard + probe self-tests, strict (a skipped case fails), on the job's own
+      # backend and database plus a throwaway database the script creates and drops.
+      - name: e2e DB guard self-tests (strict)
+        env:
+          PGUSER: helio
+          PGPASSWORD: helio
+        run: scripts/ci-e2e-db-guard-selftest.sh
       # HEL-1691: the `@prod-build` latency tests run against the PRODUCTION build (`dist/` served by `vite preview`
       # on the same port, so origin, cookies and the /api proxy match the dev job). Same services, backend and setup
       # as the `e2e` legs; no step is added to any of those legs.
