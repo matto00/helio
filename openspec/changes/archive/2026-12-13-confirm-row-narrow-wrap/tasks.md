@@ -22,3 +22,7 @@
 - [x] 3.3 Capture AFTER screenshots per render site at 390 px and desktop in light and dark, persisted with persist-evidence.sh at capture time and cited by `ref=` in the after table
 - [x] 3.4 Run lint, typecheck, format:check and the jest suites touching ConfirmInline and its callers; all green
 - [x] 3.5 Stop servers with stop-servers.sh and every process started, by exact PID
+
+## 4. CI finding (cycle 2)
+
+- [x] 4.1 `e2e/hel1605-row-delete-confirm.spec.ts` I19 failed on CI: the stacked pair is left-aligned, so the second press of a double-tap on the list row's Delete (x 316) landed on the row, not on Confirm/Cancel (before: pair beside the label at x 278-335; after: x 32-151). Fixed by keeping the stacked pair at the line end in the sources/pipelines list rows only (`margin-inline-start: auto` on `.ui-confirm-inline__actions` inside `*-list-table__extra-cell`); the spec is unchanged. `e2e/hel2054-confirm-row-narrow.spec.ts` now asserts the pair at the line end for the list-row confirm and left-aligned for the settings confirm.

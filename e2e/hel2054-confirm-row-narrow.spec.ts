@@ -19,7 +19,9 @@ interface RowMeasure {
   labelBottom: number | null;
   actionsTop: number | null;
   actionsLeft: number | null;
+  actionsRight: number | null;
   rowLeft: number;
+  rowRight: number;
   docOverflow: number;
 }
 
@@ -46,14 +48,21 @@ async function measureRow(page: Page, selector: string): Promise<RowMeasure> {
       labelBottom: label ? label.getBoundingClientRect().bottom : null,
       actionsTop: actions ? actions.getBoundingClientRect().top : null,
       actionsLeft: actions ? actions.getBoundingClientRect().left : null,
+      actionsRight: actions ? actions.getBoundingClientRect().right : null,
       rowLeft: row.getBoundingClientRect().left,
+      rowRight: row.getBoundingClientRect().right,
       docOverflow: doc.scrollWidth - doc.clientWidth,
     };
   }, selector);
 }
 
 /** The four D3 checks; soft, so a red run names every multi-line label at once. */
-async function expectDeliberateLayout(page: Page, selector: string, where: string): Promise<void> {
+async function expectDeliberateLayout(
+  page: Page,
+  selector: string,
+  where: string,
+  align: "left" | "right" = "left",
+): Promise<void> {
   const m = await measureRow(page, selector);
   for (const b of m.buttons) {
     expect.soft(b.lines, `${where}: "${b.text}" label has ${b.lines} line boxes`).toBe(1);
@@ -80,10 +89,20 @@ async function expectDeliberateLayout(page: Page, selector: string, where: strin
   expect
     .soft(actionsTop + TOLERANCE, `${where}: the pair starts above the prompt's bottom`)
     .toBeGreaterThanOrEqual(labelBottom);
-  // Stacked pair is left-aligned under the prompt.
-  expect
-    .soft(Math.abs(actionsLeft - m.rowLeft), `${where}: the stacked pair is not left-aligned`)
-    .toBeLessThanOrEqual(TOLERANCE);
+  // The stacked pair is left-aligned under the prompt, except in the list rows' confirm, which keeps it at the line's
+  // end under the row's own Delete (HEL-1605 I19: a double-tap's second press must land on Confirm or Cancel).
+  if (align === "left") {
+    expect
+      .soft(Math.abs(actionsLeft - m.rowLeft), `${where}: the stacked pair is not left-aligned`)
+      .toBeLessThanOrEqual(TOLERANCE);
+  } else {
+    expect
+      .soft(
+        Math.abs((m.actionsRight ?? Number.NaN) - m.rowRight),
+        `${where}: the pair is not at the line end`,
+      )
+      .toBeLessThanOrEqual(TOLERANCE);
+  }
 }
 
 async function createRestSource(
@@ -135,7 +154,7 @@ test("confirm row at 390px: labels stay on one line and the pair stacks under th
       .click();
     const rowDelete = ".sources-page .ui-confirm-inline";
     await expect(page.locator(rowDelete)).toBeVisible();
-    await expectDeliberateLayout(page, rowDelete, "sources page row delete");
+    await expectDeliberateLayout(page, rowDelete, "sources page row delete", "right");
   } finally {
     await request.delete(`/api/data-sources/${source.id}`, { headers: { [CSRF_HEADER]: "1" } });
     await request.delete(`/api/connectors/${source.connectorId}`, {
