@@ -1,0 +1,18 @@
+HEL-2052 D4.2: M2 STILL applied (AskAccess.panelSnapshot skips dashboardGate; never committed), test changes in.
+Command (cwd backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.http.ExistenceNotLeakedRoutesSpec"
+(output filtered of WARN/INFO log lines for this save)
+
+Failing rows (the two new Output-panel rows; every other row, incl. the two text-panel rows, still passes):
+[info] - should get an identical 404 for a foreign and a nonexistent id: POST panel ask, Output panel (dashboard probed) *** FAILED ***
+[info]   foreign=Outcome(503,application/json,{"message":"Ask is not configured"}) nonexistent=Outcome(404,application/json,{"message":"Dashboard not found"}): 503 was not equal to 404 (ExistenceNotLeakedRoutesSpec.scala:239)
+[info] - should get an identical 404 for a foreign and a nonexistent id: POST panel ask, Output panel (panel probed) *** FAILED ***
+[info]   foreign=Outcome(503,application/json,{"message":"Ask is not configured"}) nonexistent=Outcome(404,application/json,{"message":"Dashboard not found"}): 503 was not equal to 404 (ExistenceNotLeakedRoutesSpec.scala:239)
+
+Why: with the dashboard access check removed, the stranger's request resolves the live Output panel and is admitted past
+the (removed) gate, reaching the model-client check (503 "Ask is not configured"), while the random id is still 404.
+
+[info] Total number of tests run: 72
+[info] Tests: succeeded 70, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests: com.helio.api.http.ExistenceNotLeakedRoutesSpec
+exit non-zero

@@ -37,6 +37,8 @@ object ExistenceNotLeakedRows {
   case object Pipeline  extends Target
   case object Step      extends Target
   case object OutputT   extends Target
+  /** HEL-2052: the seeded `output` panel bound to the seeded Output (resolves to `Seeded.outputPanelId`). */
+  case object OutputPanelT extends Target
 
   /** `{id}` is the probed resource id (real vs random); `{dash}` is the seeded dashboard id. */
   final case class Row(
@@ -147,11 +149,20 @@ object ExistenceNotLeakedRows {
     // foreign and an absent id even with no model client configured. AskPinBuilder only decides the pin of an answer a
     // caller already got; it is listed because it calls requireAccess("pipeline") (never reachable by a stranger probe).
     Row("POST dashboard ask", HttpMethods.POST, "/api/dashboards/{id}/ask", Dashboard, Set("AskAccess.scala", "AskPinBuilder.scala"), Json("""{"question":"q"}""")),
-    // HEL-2031: the panel ask; the seeded panel is `text`, so even the owner gets the one 404 (hence no owner control).
+    // (The owner control is deterministic: the spec passes no model config, so an admitted ask is the 503 after the gate.)
+    // HEL-2031: the panel ask; the seeded `text` panel is refused for everyone, even the owner (hence no owner control).
+    // These two rows pin the non-Output refusal only; they stay green with the dashboard access check removed, so the
+    // two Output-panel rows below (HEL-2052) are the ones that guard it.
     Row("POST panel ask (dashboard probed)", HttpMethods.POST, s"/api/dashboards/{id}/panels/$AnyUuid/ask", Dashboard, Set("AskAccess.scala"),
       Json("""{"question":"q"}"""), ownerControl = false),
     Row("POST panel ask (panel probed)", HttpMethods.POST, "/api/dashboards/{dash}/panels/{id}/ask", Panel, Set("AskAccess.scala"),
       Json("""{"question":"q"}"""), ownerControl = false),
+    // HEL-2052: the panel is a live Output panel, so the owner is admitted (503, no model client) and only the dashboard
+    // access check keeps a stranger out: remove it and the foreign arm reaches 503 while the nonexistent arm stays 404.
+    Row("POST panel ask, Output panel (dashboard probed)", HttpMethods.POST, "/api/dashboards/{id}/panels/{opanel}/ask", Dashboard, Set("AskAccess.scala"),
+      Json("""{"question":"q"}""")),
+    Row("POST panel ask, Output panel (panel probed)", HttpMethods.POST, "/api/dashboards/{dash}/panels/{id}/ask", OutputPanelT, Set("AskAccess.scala"),
+      Json("""{"question":"q"}""")),
     // HEL-1743: the seeded Output is not an insight, so even the owner gets the one 404 an unknown id gets (hence no owner control).
     Row("POST insight refresh", HttpMethods.POST, "/api/outputs/{id}/insight/refresh", OutputT, Set("InsightAccess.scala"), Json("{}"), ownerControl = false),
     Row("POST output ask", HttpMethods.POST, "/api/outputs/{id}/ask", OutputT, Set("AskAccess.scala"), Json("""{"question":"q"}""")),

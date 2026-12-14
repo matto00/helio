@@ -112,7 +112,7 @@ class ExistenceNotLeakedRoutesSpec
 
   // ---- seeding (fresh resources per row so a destructive row cannot affect another) ----
 
-  private case class Seeded(dashboardId: String, panelId: String, pipelineId: String, stepId: String, outputId: String)
+  private case class Seeded(dashboardId: String, panelId: String, pipelineId: String, stepId: String, outputId: String, outputPanelId: String)
 
   private def seedOwned(): Seeded = {
     import PostgresProfile.api._
@@ -145,7 +145,16 @@ class ExistenceNotLeakedRoutesSpec
     val out = await(new OutputRepository(ctx).insertInternal(
       PipelineId(pip), None, UserId(ownerId), "Leak Output", OutputKind.Table, explicitRootId = None, actor = AuthenticatedUser(UserId(ownerId))
     ))
-    Seeded(dash, pnl, pip, stp, out.id.value)
+    // HEL-2052: an Output panel bound to the live Output (after the Output exists), so the panel ask route's dashboard
+    // access check is the only thing between a stranger and a resolved panel.
+    val opnl = UUID.randomUUID().toString
+    await(db.run(
+      sqlu"""INSERT INTO panels (id, dashboard_id, title, created_by, created_at, last_updated, appearance, kind, owner_id, output_id)
+               VALUES ($opnl, $dash, 'Leak Output Panel', $ownerId, now(), now(),
+                       '{"background":"transparent","color":"inherit","transparency":0.0}',
+                       'output', ${ownerId}::uuid, ${out.id.value})"""
+    ))
+    Seeded(dash, pnl, pip, stp, out.id.value, opnl)
   }
 
   private def grantViewer(dashId: String): Unit = {
@@ -169,7 +178,9 @@ class ExistenceNotLeakedRoutesSpec
       cache,
       new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(routeEc),
       pipelineRunRepo = new PipelineRunRepository(ctx)(routeEc),
-      dbContext       = ctx
+      dbContext       = ctx,
+      // HEL-2052: hermetic -- an admitted ask is always the 503 after the access gate, whatever the ambient env holds.
+      claudeConfigProvider = () => Left("no model client in tests")
     )
   }
 
@@ -180,7 +191,7 @@ class ExistenceNotLeakedRoutesSpec
     } { api.routes }
 
   private def request(row: Row, id: String, seeded: Seeded): HttpRequest = {
-    def sub(s: String) = s.replace("{id}", id).replace("{dash}", seeded.dashboardId)
+    def sub(s: String) = s.replace("{id}", id).replace("{dash}", seeded.dashboardId).replace("{opanel}", seeded.outputPanelId)
     val base = HttpRequest(method = row.method, uri = sub(row.path))
     row.body match {
       case None    => base
@@ -205,6 +216,7 @@ class ExistenceNotLeakedRoutesSpec
     case Pipeline  => seeded.pipelineId
     case Step      => seeded.stepId
     case OutputT   => seeded.outputId
+    case OutputPanelT => seeded.outputPanelId
   }
 
   "a stranger probing an owner-only route" should {

@@ -1,0 +1,21 @@
+HEL-2052 D4.1: M2 applied, spec UNCHANGED.
+M2 = AskAccess.panelSnapshot skips dashboardGate: `dashboardGate(id, user).flatMap {` replaced by
+`Future.successful[Either[ServiceError, Unit]](Right(())).flatMap {` (backend/src/main/scala/com/helio/services/ask/AskAccess.scala; never committed).
+
+Command (cwd backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.http.ExistenceNotLeakedRoutesSpec"
+
+Result (tail of output; WARN log lines omitted):
+[info] - should return a byte-identical 404 for foreign pipeline, absent pipeline, absent run, and a run of another pipeline
+[info] - should still serve the run to the owner and to a pipeline grantee
+[info] - should still get 403 (not 404) for an operation their grant does not allow
+[info] - should name every source file that calls a shared access helper in at least one table row
+[info] - should cover every (kind, op) the patch-set resolvers dispatch, or exempt it with a recorded reason
+[info] - should pin the per-file count of ServiceError.Forbidden producers so none ships unclassified
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Total number of tests run: 70
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 70, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+exit 0
+
+Conclusion: with the dashboard access check removed from the panel ask route, the current leak spec still passes (vacuous), as HEL-2052 claims.
