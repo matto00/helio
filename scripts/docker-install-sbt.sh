@@ -14,6 +14,9 @@
 # failure names the URL and the cause: either `download failed (...)` with curl's own error, or
 # `checksum mismatch: expected <x> got <y> (<n> bytes)`.
 #
+# The self-test overrides the pinned checksum (SBT_INSTALL_SHA256) to use local fixtures, so it cannot prove the pin
+# itself is the real tarball's hash: only a real image build (or a run against the real URL) proves that.
+#
 # Test-only overrides (the self-test sets these; the image build sets none of them): SBT_INSTALL_URL,
 # SBT_INSTALL_SHA256, SBT_INSTALL_DIR, SBT_BIN_DIR, SBT_INSTALL_CONNECT_TIMEOUT, SBT_INSTALL_MAX_TIME,
 # SBT_INSTALL_ATTEMPTS, SBT_INSTALL_BACKOFF_BASE.

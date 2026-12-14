@@ -40,3 +40,12 @@ docker-install-sbt selftest: FAIL (2 failed)   exit=1
 === MUTANT pin  (SBT_VERSION=2.0.9 -> 2.0.8, i.e. drift from backend/project/build.properties)
 FAIL - pinned sbt version equals sbt.version in backend/project/build.properties (2.0.8 vs 2.0.9)
 docker-install-sbt selftest: FAIL (1 failed)   exit=1
+
+=== MUTANT nojar  (cycle 2: post-extract guard `if [ ! -f "$install_dir/sbt/bin/sbt-launch.jar" ]` replaced by `if false`)
+New fixture: a correctly checksummed tarball with sbt/bin/sbt but NO sbt/bin/sbt-launch.jar.
+Real script: self-test PASS (the three new checks ok).
+Mutant:
+FAIL - correctly checksummed tarball without sbt-launch.jar is refused
+FAIL - missing launcher jar: message names sbt/bin/sbt-launch.jar
+FAIL - missing launcher jar: runner is not linked onto the bin dir
+docker-install-sbt selftest: FAIL (3 failed)   exit=1

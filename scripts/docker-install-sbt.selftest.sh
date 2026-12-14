@@ -29,6 +29,11 @@ printf 'launcher' >"$tmp/good/sbt/bin/sbt-launch.jar"
 tar -czf "$tmp/good.tgz" -C "$tmp/good" sbt
 printf 'different' >"$tmp/other/sbt/bin/sbt"
 tar -czf "$tmp/other.tgz" -C "$tmp/other" sbt
+mkdir -p "$tmp/nojar/sbt/bin"
+printf '#!/bin/sh\necho stub-sbt\n' >"$tmp/nojar/sbt/bin/sbt"
+chmod +x "$tmp/nojar/sbt/bin/sbt"
+tar -czf "$tmp/nojar.tgz" -C "$tmp/nojar" sbt
+nojar_sha="$(sha256sum "$tmp/nojar.tgz" | cut -d' ' -f1)"
 : >"$tmp/empty.tgz"
 printf '<html><body>503 Service Unavailable</body></html>\n' >"$tmp/html.tgz"
 head -c "$(($(wc -c <"$tmp/good.tgz") / 2))" "$tmp/good.tgz" >"$tmp/truncated.tgz"
@@ -79,6 +84,11 @@ run_install wrongsum "file://$tmp/other.tgz" "$good_sha"
 check "valid tarball with the wrong checksum is refused" test "$rc" -ne 0
 check "wrong checksum: names expected and actual" contains "$out" "expected $good_sha got $(sha256sum "$tmp/other.tgz" | cut -d' ' -f1)"
 check "wrong checksum: nothing installed" test ! -e "$dir/opt/sbt"
+
+run_install nojar "file://$tmp/nojar.tgz" "$nojar_sha"
+check "correctly checksummed tarball without sbt-launch.jar is refused" test "$rc" -ne 0
+check "missing launcher jar: message names sbt/bin/sbt-launch.jar" contains "$out" "holds no sbt/bin/sbt-launch.jar"
+check "missing launcher jar: runner is not linked onto the bin dir" test ! -e "$dir/bin/sbt"
 
 echo 0 >"$tmp/count-transient"
 run_install transient "file://$tmp/good.tgz" "$good_sha" PATH="$tmp/stubs:$PATH" REAL_CURL="$real_curl" \
