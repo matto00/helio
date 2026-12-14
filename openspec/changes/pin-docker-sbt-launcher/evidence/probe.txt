@@ -1,0 +1,53 @@
+ROOT-CAUSE PROBE (HEL-2138, tasks 1.1-1.3), 2026-12-14
+
+Root cause (one sentence): in the sbt runner script (/usr/share/sbt/bin/sbt, apt package sbt 2.1.2, layer = the Dockerfile
+builder's sbt install), `download_url` fetches the launcher jar and its .sha1 with `curl --fail --silent -L` (no
+--connect-timeout/--max-time, no retry, and --silent hides the transport error), and `acquire_sbt_jar` ignores the
+return status of both downloads; so any failed fetch of the .jar/.sha1 leaves no .sha1, `cat` fails, shasum sees empty
+input, and the script prints the misleading "(shasum mismatch)". Because sbt 2 defaults to the thin client, that
+failing runner is the BACKGROUND server process; the client (sbtn) waits its full 300 s for a server that already
+died, then dumps the server's stderr. The orchestrator's hypothesis (launcher download "stalled") is REFINED: the
+300 s is the thin client's wait for a dead server, not necessarily a stalled download; the fetch just has to fail
+once (unbounded, silent, unverified by cause).
+
+--- 1.1 runner script excerpts (sbt 2.1.2, /usr/share/sbt/bin/sbt, 1094 lines) ---
+  download_url () {
+    local url="$1"; local jar="$2"
+    mkdir -p $(dirname "$jar") && {
+      if command -v curl > /dev/null; then
+        curl --fail --silent -L "$url" --output "$jar"          # no timeouts, silent, no retry
+      elif command -v wget ...
+    } && [[ -f "$jar" ]]
+  }
+  acquire_sbt_jar () {
+    ...
+    download_jar="${user_home:-$HOME}/.cache/sbt/boot/sbt-launch/$launcher_sv/sbt-launch-$launcher_sv.jar"
+    if [[ -f "$download_jar" ]]; then sbt_jar="$download_jar"
+    else
+      sbt_url=$(jar_url "$launcher_sv")                         # $SBT_LAUNCH_REPO or https://repo1.maven.org/maven2
+      download_url "$sbt_url" "${download_jar}.temp"            # return status ignored
+      download_url "${sbt_url}.sha1" "${download_jar}.sha1"     # return status ignored
+      if command -v shasum > /dev/null; then
+        if echo "$(cat "${download_jar}.sha1")  ${download_jar}.temp" | shasum -c - > /dev/null; then mv ...
+        else echoerr "failed to download launcher jar: $sbt_url (shasum mismatch)"; exit 2
+  Flags: --server = "run sbt server in the foreground, instead of using sbtn" (use_sbtn=0);
+         default for sbt 2.x is the thin client (isRunClient: use_sbtn != 0 -> true), which also acquires sbtn from
+         https://github.com/sbt/sbtn-dist/... at run time (a second unbounded download).
+  Thin-client wait: "sbt server did not start within 300 seconds" (observed below; it is in sbtn, not the script).
+  The apt package ships only bin/sbt (no launcher jar, no sbtn): `ls /usr/share/sbt/bin` = sbt only.
+
+--- 1.2 fetch the jar and .sha1 the way the script does (healthy network) ---
+  jar  http=200 size=4820267 t=0.275597
+  sha1 http=200 size=40 t=0.063282
+  sha1 file: [a9c89772ee6531308a306f3d5ecd6649e301b4df]
+  echo "$(cat j.sha1)  j.jar" | shasum -c -   ->  j.jar: OK   rc=0
+  => Maven Central serves both fine; the check is sound when the fetch succeeds. The failure needs a failed fetch.
+
+--- 1.3 deterministic reproduction ---
+  See evidence/red-repro.txt (SBT_LAUNCH_REPO=http://127.0.0.1:9, current runner): byte-for-byte the CI message
+  sequence plus the 300 s stall. The mechanism (failed fetch -> missing .sha1 -> empty shasum input -> "shasum
+  mismatch" after a 300 s thin-client wait) predicts the CI symptom exactly, including the "cat: No such file" line
+  that preceded the shasum line in job 151383789165.
+  Limit of the evidence: the actual transient cause in CI (HTTP 5xx/429/reset from repo1.maven.org) is unobservable
+  because of --silent; the fix therefore removes the whole class (no run-time launcher fetch, bounded named fetches).
+  Design consequence: design.md D1-D3 stand; Context hypothesis refined as above.
