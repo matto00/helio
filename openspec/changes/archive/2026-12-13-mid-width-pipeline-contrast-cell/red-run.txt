@@ -1,0 +1,14 @@
+HEL-2119 red run (task 2.3), retaken on the FINAL cell code (open pass scoped to the Output slot). Mutation (uncommitted, restored
+afterwards): the `@media (hover: hover) { .live-output__toggle:hover { ... } }` block removed from
+frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.css.
+Command: npx playwright test e2e/state-surface-contrast-guard-narrow-1160.spec.ts --workers=2 (DEV_PORT=7551, lane DB)
+Outcome: 2 failed (dark 25.9s, light 25.9s). Failure text (the trailing "D4a absence, not an unmeasurable backdrop" clause of each line is omitted):
+
+  [HEL-866 guard] elements probed: 85, resolved=85, unresolved=0, pass=38, fail=2, advisory=45
+  1) (dark) Error: HEL-866 guard: 2 state(s) failed the 1.1 contrast threshold:
+      [dark] /pipelines/:id@1160 :: button "Output" [live-output__toggle] (#23) (hover) - ratio=n/a (no background/border/outline/box-shadow change detected at all)
+      [dark] /pipelines/:id@1160:output-open :: button "Output" [live-output__toggle] (#1) (hover) - ratio=n/a (no background/border/outline/box-shadow change detected at all)
+  2) (light) same two lines with [light].
+
+Both themes fail naming live-output__toggle (as loaded and open), and nothing else.
+(An earlier run on the first cell version, whose open pass re-probed all of `main`, failed identically: 2 failures per theme.)

@@ -1,0 +1,7 @@
+HEL-2119 layout mutation (task 2.5). Mutation (uncommitted, restored): the NARROW_WIDTHS disclosure entry's width 1160 -> 1300
+(a measured three-column width) and the part file's narrowWidths(1160) -> narrowWidths(1300).
+Outcome: 2 failed (light 9.7s, dark 10.0s), both at the layout assertion, failing in ~10s before any probe:
+
+  Error: mid-width spine at 1300px: expected regular rows (.spine-row__select display "flex") in the "disclosure" layout,
+  got display "flex", data-live-layout "column"; .spine-body__spine content-box inline size 246px (regular rows need > 226px)
+    Object { "display": "flex", - "layout": "disclosure", + "layout": "column" }

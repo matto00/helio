@@ -1,0 +1,13 @@
+HEL-2119 green runs (tasks 3.1, 3.2), unmutated final code, lane backend/dev server (7551/10458), 2 workers, nice 19.
+
+3.1 e2e/state-surface-contrast-guard-narrow-1160.spec.ts:
+  v pipeline-detail @1160px ... (dark)  (24.4-24.7s)
+  v pipeline-detail @1160px ... (light) (24.9-25.1s)
+  2 passed (25.8s wall, one run; the same two cells inside the combined run below: 24.7s and 25.1s)
+
+3.2 e2e/state-surface-contrast-guard-narrow-1000.spec.ts: 2 passed (dark 23.9s, light 23.8s, in the combined run).
+    e2e/state-surface-contrast-guard-narrow-1100-768.spec.ts: 12 passed (1.1m) on a dedicated re-run.
+    The first COMBINED run of the three parts (16 cells, 2 workers) reported 14 passed, 2 failed: both "/home @1100px"
+    cells (30.8s) failed; the failure text was not captured (output was filtered). Re-run alone: "-g home @1100" 2 passed
+    (12.9s); full part re-run: 12 passed. Not reproduced in two reruns; reported as an unexplained one-off, not a finding of this change
+    (the 1100/home cells are untouched by it).

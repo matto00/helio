@@ -1,0 +1,10 @@
+HEL-2119 open-state red run (task 2.3b), retaken on the FINAL cell code. Mutation (uncommitted, restored afterwards): in
+frontend/src/shared/ui/PaneSeparator.css the rule `.pane-separator:hover::after` changed to
+`.pane-separator:not(.spine-pane-handle--disclosure):hover::after`, so only the disclosure output-pane handle loses its hover.
+Command: npx playwright test e2e/state-surface-contrast-guard-narrow-1160.spec.ts --workers=2 (DEV_PORT=7551, lane DB)
+Outcome: 2 failed (light 24.4s, dark 24.5s); the as-loaded pass is green (the handle does not exist there), the failure is in the open view:
+
+  [HEL-866 guard] elements probed: 85, resolved=85, unresolved=0, pass=39, fail=1, advisory=45
+  1) (dark) Error: HEL-866 guard: 1 state(s) failed the 1.1 contrast threshold:
+      [dark] /pipelines/:id@1160:output-open :: div[role=separator] "" aria="Resize output pane" [pane-separator] (#0) (hover) - ratio=n/a (no background/border/outline/box-shadow change detected at all)
+  2) (light): same single failure line with [light].
