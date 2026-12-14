@@ -1,0 +1,14 @@
+HEL-2052 D4.4 (mutation 3, test-side only): M2 OFF (backend/src/main diff empty); the seeded panel inserted with kind 'text'
+(output_id still set) instead of 'output'. Reverted afterwards.
+Command (cwd backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.http.ExistenceNotLeakedRoutesSpec"
+(output grep-filtered to the result lines)
+
+[info] - ...: POST panel ask, Output panel (dashboard probed) *** FAILED ***
+[info]   owner control reached the guarded code (got Outcome(404,application/json,{"message":"Dashboard not found"})): 404 was equal to 404 (ExistenceNotLeakedRoutesSpec.scala:247)
+[info] - ...: POST panel ask, Output panel (panel probed) *** FAILED ***
+[info]   owner control reached the guarded code (got Outcome(404,application/json,{"message":"Dashboard not found"})): 404 was equal to 404 (ExistenceNotLeakedRoutesSpec.scala:247)
+[info] Total number of tests run: 72
+[info] Tests: succeeded 70, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+
+Conclusion: the new owner controls fail when the panel is not a live Output panel, so the rows are not vacuous.

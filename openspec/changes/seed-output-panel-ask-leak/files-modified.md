@@ -1,0 +1,2 @@
+- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRoutesSpec.scala` — seed a live Output panel, `{opanel}` placeholder, `OutputPanelT` target, hermetic `claudeConfigProvider`
+- `backend/src/test/scala/com/helio/api/http/ExistenceNotLeakedRows.scala` — `OutputPanelT` target and two Output-panel ask rows with owner controls; comments updated
