@@ -1,0 +1,22 @@
+git diff --no-index -U0 of each copied block (live spec at 00b548cf4 vs the delta), after the "side sheet" rewording (task 2.3).
+Line ranges: live L = openspec/specs/refinement-chat-surface/spec.md; delta D = this change's specs/refinement-chat-surface/spec.md.
+
+== MODIFIED block (L 53-83 vs D 21-51): only the two negations differ
+-width above 768 px and the swipe-dismissable bottom sheet at or below 768 px, titled "Refine with AI". No side drawer
++width above 768 px and the swipe-dismissable bottom sheet at or below 768 px, titled "Refine with AI". No side sheet
+-- **THEN** a modal dialog titled "Refine with AI" opens at the ask dialog's width, and no side drawer is present
++- **THEN** a modal dialog titled "Refine with AI" opens at the ask dialog's width, and no side sheet is present
+
+== ADDED requirement 1 (L 18-31 vs D 55-68): requirement title and one scenario title differ
+-### Requirement: A successful turn SHALL hand off to the existing patch-set review UI on explicit action only
++### Requirement: A successful turn SHALL hand off to the patch-set review UI on explicit action only
+-#### Scenario: A completed turn keeps the drawer open for a follow-up
++#### Scenario: A completed turn keeps the dialog open for a follow-up
+
+== ADDED requirement 2 (L 33-40 vs D 70-77): requirement title and scenario title differ
+-### Requirement: Nothing is written until the user accepts in patch-set review
++### Requirement: Nothing SHALL be written until the user accepts in patch-set review
+-#### Scenario: Closing the drawer or the review page without accepting leaves everything unchanged
++#### Scenario: Closing the dialog or the review page without accepting leaves everything unchanged
+
+Every WHEN/THEN line is byte-identical. The RENAMED requirement ("drawer" -> "dialog") keeps its body untouched (its scenario at L 14-16 has no "drawer").

@@ -1,0 +1,3 @@
+$ openspec validate rename-refine-drawer-spec-titles --type change --strict
+Change 'rename-refine-drawer-spec-titles' is valid
+exit=0

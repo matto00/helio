@@ -1,0 +1,36 @@
+Archive probe (openspec 1.10.0). Detached worktree of commit ffe233909 (the change committed first, so HEAD contains it)
+under /home/matt/Development/helio/.concertino/scratch/HEL-2066/probe, created with `git worktree add --detach`, removed with `git worktree remove`.
+
+== Green: openspec archive rename-refine-drawer-spec-titles --yes
+Specs to update: refinement-chat-surface: update
+  + 2 added, ~ 1 modified, - 2 removed, → 1 renamed
+Totals: + 2, ~ 1, - 2, → 1
+Specs updated successfully.
+Change 'rename-refine-drawer-spec-titles' archived as '2026-12-13-rename-refine-drawer-spec-titles'.
+archive_exit=0
+
+$ grep -n -i drawer openspec/specs/refinement-chat-surface/spec.md
+(no output)  grep_exit=1   (red at base was 5 hits: evidence/red-grep.txt)
+
+Resulting headers (none lost: 5 requirements, 9 scenarios, same counts as the base spec at 00b548cf4):
+10 ### Requirement: A chart-create with an implied Output does not mistarget a follow-up edit
+15 #### Scenario: A follow-up edit after an implied-Output chart-create targets the right panel
+21 ### Requirement: Refine with AI opens in the ask's dialog presentation
+33 #### Scenario: Desktop opens a centred dialog
+37 #### Scenario: Phone opens the bottom sheet
+41 #### Scenario: Pending, result and error states
+49 #### Scenario: Closing returns focus
+53 ### Requirement: The refinement dialog SHALL target the currently-open dashboard
+57 #### Scenario: A refinement message targets the open dashboard
+61 ### Requirement: A successful turn SHALL hand off to the patch-set review UI on explicit action only
+66 #### Scenario: A completed turn keeps the dialog open for a follow-up
+71 #### Scenario: Review & apply hands off the latest patch set unchanged
+76 ### Requirement: Nothing SHALL be written until the user accepts in patch-set review
+80 #### Scenario: Closing the dialog or the review page without accepting leaves everything unchanged
+
+== Mutation: probe reset (git checkout/clean), then in the ADDED block of the delta changed
+"A completed turn keeps the dialog open for a follow-up" back to "...keeps the drawer open...", re-ran the archive
+(succeeded with the same totals), then:
+$ grep -n -i drawer openspec/specs/refinement-chat-surface/spec.md
+66:#### Scenario: A completed turn keeps the drawer open for a follow-up
+grep_exit=0   (the green grep can fail)
