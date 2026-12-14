@@ -1,0 +1,15 @@
+MUTATION (b2): probe mode falls through to the Off-mode OK + command loop after a plaintext HandshakeResponse
+Edit: in handshakeProbe(), `else if (packet.length > 32) plaintextResponse.set(true)` ->
+      `else if (packet.length > 32) { plaintextResponse.set(true); write(out, 2, ok); serveCommands(sock, 1, in, out) }`
+      (serveCommands is the command loop split out of commandLoop for this; reverted afterwards, the split itself is kept)
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlTlsMysqlSpec -- -oNCXEHLOPQRMS -z plaintext"
+
+PREDICTED red: insecure "send a plaintext HandshakeResponse to a server without TLS" (intercept finds no exception)
+
+OBSERVED:
+  [info] - should send a plaintext HandshakeResponse to a server without TLS *** FAILED ***
+  [info]   Expected exception java.lang.Exception to be thrown, but no exception was thrown (SqlTlsMysqlSpec.scala:83)
+  Tests: succeeded 0, failed 1 (-z plaintext selects exactly this one case)
+
+NOT observed for the other 7 cases in this run (the run was narrowed with -z); case (b1)/(a) runs cover them.
+RESULT: predicted case observed red, first failing line SqlTlsMysqlSpec.scala:83. Mutation reverted.

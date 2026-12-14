@@ -4,7 +4,8 @@ import java.io.{ByteArrayOutputStream, DataInputStream, EOFException, IOExceptio
 import java.net.{InetAddress, ServerSocket, Socket, SocketException}
 import java.nio.charset.StandardCharsets.UTF_8
 import java.util.concurrent.{ConcurrentHashMap, ConcurrentLinkedQueue, CountDownLatch, TimeUnit}
-import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
+import javax.net.ssl.{SSLContext, SSLSocket}
 import scala.concurrent.duration.{DurationInt, FiniteDuration}
 import scala.jdk.CollectionConverters._
 
@@ -17,9 +18,32 @@ import scala.jdk.CollectionConverters._
  *  - a `SELECT @@... AS name` (Connector/J's connect-time variable fetch) gets one row with a canned value per alias;
  *  - anything else (`SET ...`) gets OK; an unknown command byte gets an ERR, so a surprise fails loudly instead of hanging.
  *  Every accepted connection is recorded with its LOCAL address (the proof of which validated address it reached). [[close]] closes every
- *  socket and joins every thread it started (bounded). */
-final class FakeMysqlServer(bind: InetAddress, stallMarker: String = "SLEEP(30)", stallCap: FiniteDuration = 15.seconds) extends AutoCloseable {
+ *  socket and joins every thread it started (bounded).
+ *
+ *  HEL-2126: the TLS handshake probe of HEL-1864 is a mode of this one fake ([[FakeMysqlServer.Tls]]). In [[FakeMysqlServer.HandshakeProbe]]
+ *  mode the greeting carries CLIENT_SSL only when `offerSsl`; the first client packet is classified (an SSLRequest is answered with garbage or
+ *  upgraded to TLS, a long one is a plaintext HandshakeResponse), the four observation flags are set, and the connection is then closed WITHOUT
+ *  an OK, so a client connect fails after the handshake. Each fake's threads carry its own [[threadTag]], so a leak check can be scoped to it. */
+final class FakeMysqlServer(
+    bind: InetAddress,
+    stallMarker: String = "SLEEP(30)",
+    stallCap: FiniteDuration = 15.seconds,
+    tls: FakeMysqlServer.Tls = FakeMysqlServer.Tls.Off
+) extends AutoCloseable {
   import FakeMysqlServer._
+
+  /** Prefix of this instance's thread names: `<threadTag>-accept` and `<threadTag>-session-<n>`. */
+  val threadTag: String = s"fake-mysql-${tags.incrementAndGet()}"
+
+  /** Probe mode only: the client asked to switch to TLS (the SSLRequest packet arrived). */
+  val sslRequested = new AtomicBoolean(false)
+
+  /** Probe mode only: the server side of the TLS handshake completed. */
+  val tlsCompleted = new AtomicBoolean(false)
+
+  /** Probe mode only: a HandshakeResponse arrived over a plain socket / over TLS. */
+  val plaintextResponse = new AtomicBoolean(false)
+  val tlsResponse       = new AtomicBoolean(false)
 
   private val server  = new ServerSocket(0, 50, bind)
   val port: Int       = server.getLocalPort
@@ -31,7 +55,7 @@ final class FakeMysqlServer(bind: InetAddress, stallMarker: String = "SLEEP(30)"
   private val sockets = ConcurrentHashMap.newKeySet[Socket]()
   private val threads = ConcurrentHashMap.newKeySet[Thread]()
 
-  private val acceptor = new Thread(() => acceptLoop(), "fake-mysql-accept")
+  private val acceptor = new Thread(() => acceptLoop(), s"$threadTag-accept")
   acceptor.setDaemon(true)
   acceptor.start()
 
@@ -57,7 +81,7 @@ final class FakeMysqlServer(bind: InetAddress, stallMarker: String = "SLEEP(30)"
       val id   = ids.incrementAndGet()
       seen.add(Session(id, sock.getLocalAddress))
       sockets.add(sock)
-      val t = new Thread(() => serve(sock, id), s"fake-mysql-session-$id")
+      val t = new Thread(() => serve(sock, id), s"$threadTag-session-$id")
       t.setDaemon(true)
       threads.add(t)
       t.start()
@@ -65,25 +89,52 @@ final class FakeMysqlServer(bind: InetAddress, stallMarker: String = "SLEEP(30)"
 
   private def serve(sock: Socket, id: Int): Unit =
     try {
-      sock.setSoTimeout(30000)
       val in  = new DataInputStream(sock.getInputStream)
       val out = sock.getOutputStream
       latches.put(id, new CountDownLatch(1))
-      write(out, 0, greeting(id))
-      readPacket(in)
-      write(out, 2, ok)
-      var open = true
-      while (open) {
-        val p = readPacket(in)
-        p(0) match {
-          case 0x01 => open = false
-          case 0x03 => query(new String(p, 1, p.length - 1, UTF_8), id, sock, out)
-          case 0x0e => write(out, 1, ok)
-          case c    => write(out, 1, err(1047, "08S01", s"fake server: unexpected command $c"))
-        }
+      tls match {
+        case Tls.Off => sock.setSoTimeout(30000); write(out, 0, greeting(id, offerSsl = false)); commandLoop(sock, id, in, out)
+        case probe: HandshakeProbe => sock.setSoTimeout(10000); write(out, 0, greeting(id, probe.offerSsl)); handshakeProbe(sock, in, out, probe)
       }
     } catch { case _: IOException => () }
     finally try sock.close() catch { case _: IOException => () }
+
+  /** Probe mode: classify the first client packet, set the flags, then end the connection (no OK). */
+  private def handshakeProbe(sock: Socket, in: DataInputStream, out: OutputStream, probe: HandshakeProbe): Unit = {
+    val packet = readPacket(in)
+    if (probe.offerSsl && packet.length == 32 && probe.context.isDefined) {
+      sslRequested.set(true)
+      if (probe.breakTls) { out.write(Array.fill[Byte](32)(0x41)); out.flush() }
+      else {
+        val ssl = probe.context.get.getSocketFactory.createSocket(sock, null, sock.getPort, false).asInstanceOf[SSLSocket]
+        ssl.setUseClientMode(false)
+        ssl.startHandshake()
+        tlsCompleted.set(true)
+        readPacket(new DataInputStream(ssl.getInputStream))
+        tlsResponse.set(true)
+      }
+    } else if (packet.length > 32) plaintextResponse.set(true)
+  }
+
+  /** Off mode: OK to the HandshakeResponse, then the command loop. */
+  private def commandLoop(sock: Socket, id: Int, in: DataInputStream, out: OutputStream): Unit = {
+    readPacket(in)
+    write(out, 2, ok)
+    serveCommands(sock, id, in, out)
+  }
+
+  private def serveCommands(sock: Socket, id: Int, in: DataInputStream, out: OutputStream): Unit = {
+    var open = true
+    while (open) {
+      val p = readPacket(in)
+      p(0) match {
+        case 0x01 => open = false
+        case 0x03 => query(new String(p, 1, p.length - 1, UTF_8), id, sock, out)
+        case 0x0e => write(out, 1, ok)
+        case c    => write(out, 1, err(1047, "08S01", s"fake server: unexpected command $c"))
+      }
+    }
+  }
 
   private def query(sql: String, id: Int, sock: Socket, out: OutputStream): Unit = {
     queries.add(id -> sql)
@@ -130,6 +181,16 @@ object FakeMysqlServer {
   /** A `KILL QUERY` received on connection `byConnection` (arrived on `local`), aimed at connection `target`. */
   final case class Kill(byConnection: Int, local: InetAddress, target: Int)
 
+  /** Per-instance thread-name tags (`fake-mysql-1`, `-2`, ...). */
+  private val tags = new AtomicInteger(0)
+
+  /** How the fake answers the greeting: `Off` is the multi-session command loop; [[HandshakeProbe]] is the TLS handshake probe. */
+  sealed trait Tls
+  object Tls { case object Off extends Tls }
+
+  /** Probe mode: CLIENT_SSL is offered iff `offerSsl`; with a `context` an SSLRequest is upgraded to TLS (or answered with garbage when `breakTls`). */
+  final case class HandshakeProbe(context: Option[SSLContext], offerSsl: Boolean, breakTls: Boolean = false) extends Tls
+
   private val KillPattern  = """(?i)KILL\s+QUERY\s+(\d+)""".r
   private val AliasPattern = """(?i)\sAS\s+(\w+)""".r
 
@@ -156,9 +217,9 @@ object FakeMysqlServer {
     b.toByteArray
   }
 
-  /** Protocol 10 greeting: PROTOCOL_41, SECURE_CONNECTION, PLUGIN_AUTH and the rest Connector/J requires, no CLIENT_SSL, `mysql_native_password`. */
-  private def greeting(id: Int): Array[Byte] = {
-    val caps = 0x1 | 0x4 | 0x8 | 0x200 | 0x2000 | 0x8000 | (1 << 19) | (1 << 21)
+  /** Protocol 10 greeting: PROTOCOL_41, SECURE_CONNECTION, PLUGIN_AUTH and the rest Connector/J requires, CLIENT_SSL only when `offerSsl`, `mysql_native_password`. */
+  private def greeting(id: Int, offerSsl: Boolean): Array[Byte] = {
+    val caps = 0x1 | 0x4 | 0x8 | 0x200 | (if (offerSsl) 0x800 else 0) | 0x2000 | 0x8000 | (1 << 19) | (1 << 21)
     val b    = new ByteArrayOutputStream()
     b.write(0x0a)
     b.write("8.0.33-fake".getBytes(UTF_8)); b.write(0)

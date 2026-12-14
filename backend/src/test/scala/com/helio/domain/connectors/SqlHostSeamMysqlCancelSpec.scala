@@ -9,6 +9,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import java.net.{BindException, InetAddress, ServerSocket, UnknownHostException}
 import java.sql.SQLException
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.regex.Pattern
 import scala.jdk.CollectionConverters._
 import scala.util.{Failure, Success, Try}
 
@@ -25,10 +26,11 @@ class SqlHostSeamMysqlCancelSpec extends AnyWordSpec with Matchers {
   private val decoyAddr = InetAddress.getByName("127.0.0.1")
   private val host      = "db.cancel-e2e.invalid"
 
-  private val FakeThreadName = """fake-mysql-(accept|session-\d+)""".r
-
-  private def liveFakeThreads(): List[String] =
-    Thread.getAllStackTraces.keySet.asScala.filter(_.isAlive).map(_.getName).filter(FakeThreadName.matches).toList
+  /** Live JVM threads of THIS scenario's fake only (its `threadTag`), so another spec's fake can never redden this check. */
+  private def liveFakeThreads(threadTag: String): List[String] = {
+    val own = (Pattern.quote(threadTag) + """-(accept|session-\d+)""").r
+    Thread.getAllStackTraces.keySet.asScala.filter(_.isAlive).map(_.getName).filter(own.matches).toList
+  }
 
   /** The port is free again: a new server socket binds exactly `127.0.0.2:port`, then closes. */
   private def rebindable(port: Int): Try[Unit] = Try {
@@ -49,8 +51,9 @@ class SqlHostSeamMysqlCancelSpec extends AnyWordSpec with Matchers {
   private def runScenario(): Outcome = {
     val (fake, decoy) = pair()
     val port          = fake.port
+    val tag           = fake.threadTag
     val observed      = try drive(fake, decoy) finally { decoy.close(); fake.close() }
-    observed.copy(liveFakeThreads = liveFakeThreads(), rebind = rebindable(port))
+    observed.copy(liveFakeThreads = liveFakeThreads(tag), rebind = rebindable(port))
   }
 
   private def drive(fake: FakeMysqlServer, decoy: AcceptRecordingListener): Outcome = {
@@ -83,11 +86,16 @@ class SqlHostSeamMysqlCancelSpec extends AnyWordSpec with Matchers {
 
     "open exactly two connections, the original and the cancel one, both on the resolver-approved address" in {
       outcome.sessions.map(_.id) shouldBe List(1, 2)
+      // GUARD, not a proof: the fake binds ONLY 127.0.0.2, so an accepted socket's local address is 127.0.0.2 by construction and no behaviour of
+      // the code under test can turn this red. It documents the bind invariant (it would NOT catch a wildcard bind: a correct cancel still arrives
+      // on 127.0.0.2). What proves the pinned address are the session ids above, the KILL ids below, the decoy and the resolver cases.
       outcome.sessions.map(_.local) shouldBe List(validated, validated)
     }
 
     "send KILL QUERY for the original connection's id on the cancel connection, which arrived on the approved address" in {
-      outcome.kills.map(k => (k.byConnection, k.local, k.target)) shouldBe List((2, validated, 1))
+      outcome.kills.map(k => (k.byConnection, k.target)) shouldBe List((2, 1))
+      // GUARD, not a proof: same bind invariant as above (the fake's only listener is 127.0.0.2), unfailable by any mutation of the code under test.
+      outcome.kills.map(_.local) shouldBe List(validated)
     }
 
     "reach nothing on the same port of 127.0.0.1" in {

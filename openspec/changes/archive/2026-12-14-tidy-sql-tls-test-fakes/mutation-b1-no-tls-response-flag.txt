@@ -1,0 +1,13 @@
+MUTATION (b1): FakeMysqlServer probe mode never sets tlsResponse
+Edit: in handshakeProbe(), `tlsResponse.set(true)` -> `tlsResponse.set(false)`  (reverted afterwards)
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlTlsMysqlSpec -- -oNCXEHLOPQRMS"
+
+PREDICTED red: verify positive control "complete TLS and send the HandshakeResponse over it" (its `fake.tlsResponse.get shouldBe true`,
+               the only tlsResponse-is-true assertion)
+
+OBSERVED (the harness truncated the middle of the output; these lines are verbatim):
+  [info] - should complete TLS and send the HandshakeResponse over it *** FAILED ***
+  [info]   false was not equal to true (Sq...            <- cut by the harness; SqlTlsMysqlSpec.scala, the tlsResponse line
+  [info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0
+
+RESULT: predicted case observed red, and it is the only red of the spec's 8. Mutation reverted.

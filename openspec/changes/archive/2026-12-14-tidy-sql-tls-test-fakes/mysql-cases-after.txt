@@ -1,0 +1,8 @@
+TASK 3.2: only the MySQL (unit-level) cases of SqlHostSeamCancelSpec, AFTER D4 (Postgres scoped to its case).
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamCancelSpec -- -oD -z unit-level"
+
+Result: Tests: succeeded 3, failed 0.  Run completed in 691 milliseconds   (before: 1 second, 292 milliseconds).
+Cases: 38 ms, 5 ms, 3 ms.
+The full output contains NO EmbeddedPostgres log line (before: Detected a Linux..., initdb, postmaster started, startup finished, fast
+shutdown request, shut down postmaster). The Postgres describe block is listed but its case did not run.
+Saved: about 0.6 s on this selection.

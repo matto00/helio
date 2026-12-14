@@ -1,0 +1,33 @@
+BASELINE BEFORE ANY CODE CHANGE (task 1.1), HEAD = main ac5ad0d1b + the change's design artifacts.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlTlsMysqlSpec com.helio.domain.connectors.SqlHostSeamCancelSpec com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec com.helio.domain.connectors.SqlHostSeamSpec [-- -oD]"
+(sbt prints no per-suite wall time; "Run completed" is the total for the 4 suites, which includes the
+embedded Postgres start in SqlHostSeamCancelSpec.beforeAll. Per-suite figures below are the sum of -oD per-test times
+and exclude beforeAll/afterAll.)
+
+RUN 1 (no -oD):  Run completed in 7 seconds, 764 milliseconds.  Tests: succeeded 28, failed 0.  All tests passed.
+RUN 2 (-oD):     Run completed in 7 seconds, 898 milliseconds.  Tests: succeeded 28, failed 0.  All tests passed.
+
+Run 2 per-test times (ms) and per-suite sums:
+SqlHostSeamCancelSpec (sum ~1061 ms; Postgres start inside beforeAll, not counted)
+  postgresql cancel .................................. 1043
+  connect only to the pinned address ................. 15
+  refuse unregistered PropertySet .................... 2
+  apply original predicate ........................... 1
+SqlHostSeamMysqlCancelSpec (sum ~1496 ms)
+  fire as Connector/J's timeout ...................... 1495
+  five other cases ................................... 0,0,1,0,0
+SqlHostSeamSpec (sum ~274 ms)
+  182, 2, 2, 3, 71, 4, 2, 2, 4, 4   (10 cases)
+SqlTlsMysqlSpec (sum ~2170 ms)
+  verify self-signed refused ......................... 1134
+  curated message through execute .................... 98
+  host mismatch ...................................... 774
+  positive control (TLS + HandshakeResponse) ......... 85
+  no CLIENT_SSL refused .............................. 4
+  insecure plaintext HandshakeResponse ............... 3
+  insecure TLS self-signed ........................... 61
+  insecure broken TLS generic message ................ 11
+
+Noise margin: the two total runs differ by 134 ms (7764 vs 7898); treat +-0.3 s as noise.
+Note: the second run's output was filtered through grep when first read (a deviation from the no-pipe instruction); the first run and
+every later run were read unfiltered from sbt's stdout/persisted output.

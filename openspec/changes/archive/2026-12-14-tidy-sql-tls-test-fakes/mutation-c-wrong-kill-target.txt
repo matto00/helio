@@ -1,0 +1,16 @@
+MUTATION (c): the fake RECORDS a wrong target for a KILL
+Edit: in query(), `kills.add(Kill(id, sock.getLocalAddress, target))` -> `... target + 1))` (the parsed `target` and the latch countdown stay
+      correct, so connection 1 is still released)  (reverted afterwards)
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec -- -oNCXEHLOPQRMS"
+
+PREDICTED red: the split `(byConnection, target)` KILL assertion, and only it among the KILL lines.
+
+OBSERVED:
+  [info] - should send KILL QUERY for the original connection's id on the cancel connection, which arrived on the approved address *** FAILED ***
+  [info]   List((2, 2)) was not equal to List((2, 1)) (SqlHostSeamMysqlCancelSpec.scala:95)       <- the (byConnection, target) line
+  Tests: succeeded 5, failed 1 of 6 (the timeout, session, decoy, resolver and leak cases stay green).
+
+NOTE: the labelled guard line right after it (`outcome.kills.map(_.local) shouldBe List(validated)`) is NOT observed in this run: ScalaTest stops
+at the first failing matcher. It is not a real assertion for this mutation either way (it is the always-true guard, see design D5); what this run
+shows is that the real part of the old tuple assertion is still failable after the split.
+RESULT: predicted case observed red at the predicted line. Mutation reverted.

@@ -1,0 +1,15 @@
+MUTATION (e): FakeMysqlServer.close() no longer calls server.close() (joins kept)
+Edit: removed the `server.close()` line at the top of close()  (reverted afterwards)
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamMysqlCancelSpec -- -oNCXEHLOPQRMS"
+
+PREDICTED red: "leave no fake accept or session thread alive after close, and its port bindable again", listing `<tag>-accept`
+               (proves the scoped regex really matches this fake's own tagged threads). The `rebind` line is NOT observable: it runs
+               after the thread-list assertion in the same test and ScalaTest stops at the first failing matcher.
+
+OBSERVED:
+  [info] - should leave no fake accept or session thread alive after close, and its port bindable again *** FAILED ***
+  [info]   List("fake-mysql-1-accept") was not equal to List() (SqlHostSeamMysqlCancelSpec.scala:110)
+  Tests: succeeded 5, failed 1 of 6.   Run completed in 4 seconds, 603 ms (the close() joins wait 2 s on the live acceptor).
+
+RESULT: predicted case observed red with the scoped tag in the message (fake-mysql-1-accept); the other 5 cases green.
+rebind: not observed (short-circuited by the earlier assertion). Mutation reverted.

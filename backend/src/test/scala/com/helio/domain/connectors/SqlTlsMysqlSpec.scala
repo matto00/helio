@@ -2,6 +2,8 @@ package com.helio.domain.connectors
 
 import com.helio.domain.model.{SqlSourceConfig, SqlTlsMode}
 import com.helio.testkit.TempDirectorySupport
+import com.helio.testsupport.FakeMysqlServer
+import javax.net.ssl.SSLContext
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
@@ -27,19 +29,23 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
   private def connect(c: SqlSourceConfig, trust: Option[SqlTls.TestTrust] = None) =
     SqlConnectorDriver.connect(c, resolveLocal, admitAll, testTrustStore = trust)
 
-  private def withServer[T](server: FakeMysqlTlsServer)(body: FakeMysqlTlsServer => T): T =
+  /** The one MySQL fake in TLS handshake-probe mode, bound to the address the resolver maps `localhost` to. */
+  private def probe(tls: Option[SSLContext], offerSsl: Boolean, breakTls: Boolean = false) =
+    new FakeMysqlServer(InetAddress.getByName("127.0.0.1"), tls = FakeMysqlServer.HandshakeProbe(tls, offerSsl, breakTls))
+
+  private def withServer[T](server: FakeMysqlServer)(body: FakeMysqlServer => T): T =
     try body(server)
     finally server.close()
 
   "verify against a self-signed server" should {
 
-    "be refused with SqlTlsRefusedException and receive no HandshakeResponse" in withServer(new FakeMysqlTlsServer(Some(localhost.serverContext), offerSsl = true)) { fake =>
+    "be refused with SqlTlsRefusedException and receive no HandshakeResponse" in withServer(probe(Some(localhost.serverContext), offerSsl = true)) { fake =>
       intercept[SqlTlsRefusedException](connect(cfg(fake.port, SqlTlsMode.Verify)))
       fake.tlsResponse.get shouldBe false
       fake.plaintextResponse.get shouldBe false
     }
 
-    "surface the exact curated message through execute" in withServer(new FakeMysqlTlsServer(Some(localhost.serverContext), offerSsl = true)) { fake =>
+    "surface the exact curated message through execute" in withServer(probe(Some(localhost.serverContext), offerSsl = true)) { fake =>
       val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Verify), 10, resolveLocal, admitAll)(ExecutionContext.global), 30.seconds)
       res shouldBe Left(SqlTls.RefusedMessage)
     }
@@ -47,7 +53,7 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
 
   "verify against a trusted certificate for another host" should {
 
-    "be refused with SqlTlsRefusedException (host mismatch)" in withServer(new FakeMysqlTlsServer(Some(otherHost.serverContext), offerSsl = true)) { fake =>
+    "be refused with SqlTlsRefusedException (host mismatch)" in withServer(probe(Some(otherHost.serverContext), offerSsl = true)) { fake =>
       intercept[SqlTlsRefusedException](connect(cfg(fake.port, SqlTlsMode.Verify), Some(otherHost.testTrust)))
       fake.tlsResponse.get shouldBe false
     }
@@ -55,7 +61,7 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
 
   "verify against a trusted certificate for localhost (positive control)" should {
 
-    "complete TLS and send the HandshakeResponse over it" in withServer(new FakeMysqlTlsServer(Some(localhost.serverContext), offerSsl = true)) { fake =>
+    "complete TLS and send the HandshakeResponse over it" in withServer(probe(Some(localhost.serverContext), offerSsl = true)) { fake =>
       val ex = intercept[Exception](connect(cfg(fake.port, SqlTlsMode.Verify), Some(localhost.testTrust)))
       ex should not be a[SqlTlsRefusedException]
       fake.tlsCompleted.get shouldBe true
@@ -65,7 +71,7 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
 
   "verify against a server without CLIENT_SSL" should {
 
-    "be refused with SqlTlsRefusedException and receive no HandshakeResponse" in withServer(new FakeMysqlTlsServer(None, offerSsl = false)) { fake =>
+    "be refused with SqlTlsRefusedException and receive no HandshakeResponse" in withServer(probe(None, offerSsl = false)) { fake =>
       intercept[SqlTlsRefusedException](connect(cfg(fake.port, SqlTlsMode.Verify)))
       fake.plaintextResponse.get shouldBe false
     }
@@ -73,19 +79,19 @@ class SqlTlsMysqlSpec extends AnyWordSpec with Matchers with TempDirectorySuppor
 
   "insecure" should {
 
-    "send a plaintext HandshakeResponse to a server without TLS" in withServer(new FakeMysqlTlsServer(None, offerSsl = false)) { fake =>
+    "send a plaintext HandshakeResponse to a server without TLS" in withServer(probe(None, offerSsl = false)) { fake =>
       val ex = intercept[Exception](connect(cfg(fake.port, SqlTlsMode.Insecure)))
       ex should not be a[SqlTlsRefusedException]
       fake.plaintextResponse.get shouldBe true
     }
 
-    "complete the TLS handshake with a self-signed server" in withServer(new FakeMysqlTlsServer(Some(localhost.serverContext), offerSsl = true)) { fake =>
+    "complete the TLS handshake with a self-signed server" in withServer(probe(Some(localhost.serverContext), offerSsl = true)) { fake =>
       val ex = intercept[Exception](connect(cfg(fake.port, SqlTlsMode.Insecure)))
       ex should not be a[SqlTlsRefusedException]
       fake.tlsCompleted.get shouldBe true
     }
 
-    "keep today's generic message when the TLS handshake breaks" in withServer(new FakeMysqlTlsServer(Some(localhost.serverContext), offerSsl = true, breakTls = true)) { fake =>
+    "keep today's generic message when the TLS handshake breaks" in withServer(probe(Some(localhost.serverContext), offerSsl = true, breakTls = true)) { fake =>
       val res = Await.result(SqlConnectorDriver.execute(cfg(fake.port, SqlTlsMode.Insecure), 10, resolveLocal, admitAll)(ExecutionContext.global), 30.seconds)
       res shouldBe Left("SQL execution failed")
     }

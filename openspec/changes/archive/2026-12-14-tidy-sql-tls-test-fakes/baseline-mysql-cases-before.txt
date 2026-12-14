@@ -1,0 +1,15 @@
+BASELINE (task 1.2): only the MySQL (unit-level) cases of SqlHostSeamCancelSpec, BEFORE any code change.
+Command: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.domain.connectors.SqlHostSeamCancelSpec -- -oD -z unit-level"
+(-z takes one word here; "unit-level" is in the describe text of exactly the three MySQL cases. A two-word -z value did not survive sbt quoting.)
+
+Result: Tests: succeeded 3, failed 0.  Run completed in 1 second, 292 milliseconds.
+Cases: 36 ms, 3 ms, 1 ms.
+
+Postgres STARTS although none of the three cases uses it (log lines, all from beforeAll):
+  03:37:27.224 INFO EmbeddedPostgres - Detected a Linux x86_64 system
+  03:37:27.552 ... initdb completed in 00:00:00.288
+  03:37:27.555 ... postmaster started as Process[pid=3085329 ...] on port 42415
+  03:37:27.703 ... postmaster startup finished in 00:00:00.149
+  03:37:27.760 ... received fast shutdown request
+  03:37:27.861 ... shut down postmaster in 00:00:00.102
+So about 0.54 s of the 1.29 s run is a Postgres start/stop spent by cases that do not use it.
