@@ -231,7 +231,9 @@ export DATABASE_URL=jdbc:postgresql://localhost:5432/<lane database> DB_USER=$US
 
 `npm run check:e2e-db-guard:selftest` proves the refusals (database-backed cases run only with `DATABASE_URL` exported).
 `e2e/support/dbGuardProbe.mjs <db.cjs path> <old|new> <backend db name> <other db name>` is the live red/green probe: with a backend on one database and a
-second database present, it shows an unset URL and a foreign URL refusing and a matching URL writing.
+second database present, it shows an unset URL and a foreign URL refusing and a matching URL writing. It requires an
+explicit `BACKEND_PORT` (the port of the backend serving the backend db); with none it exits 2 naming the variable, before
+touching any database. There is no default port. `DB_USER` (default `$USER`) is the role its `db.cjs` writes connect as.
 
 What the probe creates, and removes afterwards (on success and on failure): an `e2e_guard_probe` table in both
 databases, a `users` table in the other database only when it has none, and one user registered through the backend (in
@@ -239,8 +241,15 @@ the backend database, deleted by exact id). A table that already existed is kept
 dropped, and a pre-existing `e2e_guard_probe` is emptied, not dropped. Only run it against throwaway lane databases.
 `E2E_PROBE_BACKEND_DB=<backend db> E2E_PROBE_OTHER_DB=<other db> [BACKEND_PORT=<backend serving the first db>] node e2e/support/dbGuardProbe.selftest.mjs`
 (also run by `npm run check:e2e-db-guard:selftest`; it skips when the two names are unset) lists the public tables of both
-databases before and after a failing and a succeeding probe run and fails if any table was added or removed; the success
-case runs only with `BACKEND_PORT` exported to a backend serving `E2E_PROBE_BACKEND_DB`.
+databases before and after a probe run with no port (case 0), a failing one and a succeeding one, and fails if any table
+was added or removed; the success case runs only with `BACKEND_PORT` exported to a backend serving `E2E_PROBE_BACKEND_DB`.
+
+Strict mode: `E2E_DB_GUARD_SELFTEST_STRICT=1` makes both self-tests turn every skip (no `DATABASE_URL`, empty `users`, no
+probe databases, no backend for case 3) into a failure with its reason; unset keeps skips as skips, any other value
+(including empty) is exit 2. Both print `N passed, M failed, K skipped`. CI runs them strictly in the `e2e-prod-build`
+job (step "e2e DB guard self-tests (strict)") through `scripts/ci-e2e-db-guard-selftest.sh`, which uses the job's
+backend and database, creates and drops a throwaway second database, and also fails on any "skip" in the output. Run it
+locally with `BACKEND_PORT`, `PGUSER` and `DATABASE_URL` exported to a lane backend.
 
 ## Throwaway-user cleanup (HEL-1301)
 

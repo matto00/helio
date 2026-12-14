@@ -1,0 +1,84 @@
+RED-BEFORE (task 1.1): UNCHANGED self-tests/probe at HEAD 1a3c8c17a, lane DB helio_hel2130 (backend on 10469), throwaway helio_hel2130_other.
+Raw output as printed (no edits except this header and the "$ ..." command lines). DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2130 DB_USER=$USER throughout.
+Matching-user anchor: `SELECT id FROM users LIMIT 1` on the lane DB returned a row (count(*) FROM users = 1, the V10 system user), so the case ran: "ok - a user the database has: the call runs and writes".
+Port-10388 hazard: `ss -ltnH 'sport = :10388'` was empty before binding; own 503 listener bound ("LISTENING 10388", PID 322856, 127.0.0.1) and stopped by exact PID after run F; `ss` empty again afterwards.
+(Run B was piped through tail -5 for brevity; the others are unfiltered.)
+
+$ E2E_DB_GUARD_SELFTEST_STRICT=1 node e2e/support/dbGuard.selftest.mjs     (A: DATABASE_URL set)
+  ok - URL unset: the call throws
+  ok - URL unset: psql is never spawned
+  ok - URL unset: the message tells the reader what to export
+  ok - URL unset: the message carries no user or password
+  ok - URL unset: an unanchored call refuses too
+  ok - backend/.env names a database but the helper refuses and spawns nothing
+  ok - E2E_DATABASE_URL wins over DATABASE_URL
+  ok - DATABASE_URL is used (jdbc: stripped) when E2E_DATABASE_URL is unset
+  ok - anchored: the guard runs in the same psql input, before the caller's SQL
+  ok - a call with neither anchor nor unanchored declaration throws before spawning
+  ok - a call with both throws before spawning
+  ok - a non-UUID anchor throws before spawning
+  ok - a foreign-database refusal is the fixed message
+  ok - the refusal carries no URL, user, password or host
+  ok - a DB_USER inside the fixed message still yields the fixed refusal
+  ok - any other psql failure is scrubbed of URL, user, password and host
+  ok - a user the database does not have: the call refuses
+  ok - the refused call's SQL never ran (row count unchanged)
+  ok - the real refusal carries no URL, user, password
+  ok - a user the database has: the call runs and writes
+
+20 passed, 0 failed
+exit=0
+
+$ (unset DATABASE_URL; E2E_DB_GUARD_SELFTEST_STRICT=1 node e2e/support/dbGuard.selftest.mjs | tail -5)     (B: DATABASE_URL unset; strict NOT honoured: skip + exit 0)
+  ok - a DB_USER inside the fixed message still yields the fixed refusal
+  ok - any other psql failure is scrubbed of URL, user, password and host
+  skip - database-backed cases (DATABASE_URL is not exported)
+
+16 passed, 0 failed
+exit=0
+
+$ E2E_DB_GUARD_SELFTEST_STRICT=1 E2E_PROBE_* set, BACKEND_PORT unset: node e2e/support/dbGuardProbe.selftest.mjs     (C: strict NOT honoured: case 3 skips, exit 0)
+dbGuardProbe self-test: backend db helio_hel2130, other db helio_hel2130_other
+  ok - case 1 probe exits non-zero when registration fails
+  ok - case 1 failure leaves both databases' tables unchanged
+  ok - case 2 pre-existing users survives
+  ok - case 2 pre-existing users keeps its row
+  ok - case 2 e2e_guard_probe is gone from both databases
+  ok - case 2 table sets unchanged
+case 3 SKIPPED (BACKEND_PORT not set)
+6 passed, 0 failed, 1 skipped
+exit=0
+
+$ same with BACKEND_PORT=10469     (D: all cases execute)
+dbGuardProbe self-test: backend db helio_hel2130, other db helio_hel2130_other
+  ok - case 1 probe exits non-zero when registration fails
+  ok - case 1 failure leaves both databases' tables unchanged
+  ok - case 2 pre-existing users survives
+  ok - case 2 pre-existing users keeps its row
+  ok - case 2 e2e_guard_probe is gone from both databases
+  ok - case 2 table sets unchanged
+  ok - case 3 probe user is deleted from helio_hel2130
+  ok - case 3 probe exits zero
+  ok - case 3 registered user is present in helio_hel2130
+  ok - case 3 success leaves both databases' tables unchanged
+10 passed, 0 failed, 0 skipped
+exit=0
+
+$ STRICT=1, E2E_PROBE_BACKEND_DB/OTHER_DB unset: node e2e/support/dbGuardProbe.selftest.mjs     (E: strict NOT honoured: top-level SKIPPED, exit 0)
+SKIPPED: E2E_PROBE_BACKEND_DB / E2E_PROBE_OTHER_DB not set
+exit=0
+
+$ (unset BACKEND_PORT) node e2e/support/dbGuardProbe.mjs e2e/support/db.cjs new helio_hel2130 helio_hel2130_other     (F: unchanged probe has no port refusal; it targets 10388 = the executor's 503 listener)
+probe table e2e_guard_probe dropped from helio_hel2130_other
+probe table users dropped from helio_hel2130_other
+probe table e2e_guard_probe dropped from helio_hel2130
+file:///home/matt/Development/helio/.claude/worktrees/task/ci-e2e-db-guard-selftest/HEL-2130/e2e/support/dbGuardProbe.mjs:83
+  if (res.status !== 201) throw new Error(`register failed: ${res.status}`);
+                                ^
+
+Error: register failed: 503
+    at file:///home/matt/Development/helio/.claude/worktrees/task/ci-e2e-db-guard-selftest/HEL-2130/e2e/support/dbGuardProbe.mjs:83:33
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.2
+exit=1

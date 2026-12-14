@@ -20,8 +20,27 @@ const dbPath = process.env.HEL2049_DB_PATH
   : join(here, "db.cjs");
 const require = createRequire(import.meta.url);
 
+// E2E_DB_GUARD_SELFTEST_STRICT=1 (CI): every skip is a failure. Unset = a skip stays a skip; any other value is a usage error.
+const STRICT_RAW = process.env.E2E_DB_GUARD_SELFTEST_STRICT;
+if (STRICT_RAW !== undefined && STRICT_RAW !== "1") {
+  console.error("FAIL: E2E_DB_GUARD_SELFTEST_STRICT must be unset or exactly 1");
+  process.exit(2);
+}
+const STRICT = STRICT_RAW === "1";
+
 let passed = 0;
 let failed = 0;
+let skipped = 0;
+/** A skip: counted and printed normally, a failure in strict mode. */
+function skip(name, reason) {
+  if (STRICT) {
+    failed++;
+    console.error(`  FAIL - ${name}: strict mode: ${reason}`);
+    return;
+  }
+  skipped++;
+  console.log(`  skip - ${name} (${reason})`);
+}
 function record(name, ok, detail) {
   if (ok) {
     passed++;
@@ -252,7 +271,7 @@ setEnv({ DATABASE_URL: `jdbc:${SENTINEL_URL}` });
 // --- database-backed: a foreign database refuses and stays unchanged -----------------------------------------
 setEnv(realEnv);
 if (!realEnv.DATABASE_URL && !realEnv.E2E_DATABASE_URL) {
-  console.log("  skip - database-backed cases (DATABASE_URL is not exported)");
+  skip("database-backed cases", "DATABASE_URL is not exported");
 } else {
   const conn = db.dbConnection();
   const admin = (sql) => db.psql(sql, { label: "selftest", unanchored: "selftest" });
@@ -301,7 +320,7 @@ if (!realEnv.DATABASE_URL && !realEnv.E2E_DATABASE_URL) {
         admin(`SELECT count(*) FROM ${TABLE};`)[0] === "1",
       );
     } else {
-      console.log("  skip - matching-user case (the users table is empty)");
+      skip("matching-user case", "the users table is empty");
     }
   } finally {
     admin(`DROP TABLE IF EXISTS ${TABLE};`);
@@ -309,5 +328,5 @@ if (!realEnv.DATABASE_URL && !realEnv.E2E_DATABASE_URL) {
 }
 
 setEnv(realEnv);
-console.log(`\n${passed} passed, ${failed} failed`);
+console.log(`\n${passed} passed, ${failed} failed, ${skipped} skipped`);
 process.exit(failed === 0 ? 0 : 1);
