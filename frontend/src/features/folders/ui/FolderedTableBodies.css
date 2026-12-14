@@ -34,6 +34,14 @@
     var(--folder-pin-extra-pad-bottom, var(--space-2));
 }
 
+/* HEL-2127: the Unfiled group header is the folder header's height. Above the touch gate a folder header's tallest child
+   is the 28px (`--control-sm`) actions trigger, and the static title (shared with the dashboards side list, so scoped
+   here to the overview pin) is shorter, so it takes the same control height. The touch block below restates the 44px
+   disclosure height at this selector's specificity, or this rule would shrink the phone Unfiled header. */
+.folder-table__pin .dashboard-list__folder-static-title {
+  min-height: var(--control-sm);
+}
+
 /* HEL-2097: in the phone sheet the picker is not this in-place chip row (`MovePicker.css`), and the sheet is in the top
    layer, so the extra row that held the chips has nothing to pad. */
 .folder-table__pin--extra:has(> .move-picker-sheet) {
@@ -48,6 +56,23 @@
    group is excluded by `:not(.move-picker__group--sheet)`: it is full-width 44px rows. Scoped to the table picker: the
    side-list and dashboards-list pickers are not touched. The touch gate, not a width gate: see `shared/ui/tapTarget.css`. */
 @media (max-width: 768px), (pointer: coarse) {
+  /* HEL-2127: under the touch gate the folder header IS the 44px disclosure row (DESIGN.md "The 44px touch floor": a
+     44px row is the phone idiom), so the density padding does not stack on top of it. Named through the header row, never
+     bare `.folder-table__pin`: the extra rows carry that class too and keep their insets. Only the RESTING header is
+     the 44px row: while the header shows the rename input or the delete confirm, its controls keep the density inset
+     around them (their 44px controls would otherwise sit on the next row's border). The 0.5px below is half the
+     1px collapsed row border: at a fractional table offset (the connectors table's 30.5px header) the cell ends 0.5px
+     above the pin, the next row's cell wins that strip and the actions trigger's 44px hit region measures 43.5px
+     (`hel2078-folder-header-pinned` touch floor); measured, see HEL-2127 measurements.md. */
+  .folder-table__header-row
+    .folder-table__pin:not(:has(.dashboard-list__folder-confirm, .dashboard-list__rename-input)) {
+    padding-block: 0 0.5px;
+  }
+
+  .folder-table__pin .dashboard-list__folder-static-title {
+    min-height: 44px;
+  }
+
   .folder-table__pin .dashboard-list__move:not(.move-picker__group--sheet) {
     gap: var(--space-5) var(--space-3);
   }

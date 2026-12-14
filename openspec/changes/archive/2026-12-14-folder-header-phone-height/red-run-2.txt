@@ -1,0 +1,10 @@
+HEL-2127 cycle 3 red run: new "rename and delete-confirm header insets at 390 px" tests on the CSS as shipped in 0f1e052ce
+(touch-gated `padding-block: 0 0.5px` applied to every header pin state).
+Command: DEV_PORT=7559 BACKEND_PORT=10466 DATABASE_URL=<lane DB helio_hel2127> npx playwright test e2e/hel2107-folder-header-heights.spec.ts -g "rename and delete" --workers=2 --reporter=list --trace=off
+Result: 2 failed (comfortable, compact).
+
+M|rename|comfortable|row=45.5|gap=1|expected=8
+M|delete|comfortable|row=120.5|gap=1,1|expected=8
+M|rename|compact|row=45.5|gap=1|expected=4
+M|delete|compact|row=120.5|gap=1,1|expected=4
+Failures: delete confirm gap 1 (Confirm and Cancel) and rename input gap 1 against the density inset (8 / 4): received 7 / 3 short.

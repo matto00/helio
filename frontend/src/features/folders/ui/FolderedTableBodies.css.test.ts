@@ -81,6 +81,34 @@ describe("FolderedTableBodies.css pinning (HEL-2078)", () => {
     expect(gate).toMatch(/(^|[\s;{])height:\s*44px\s*;/);
   });
 
+  it("drops the density padding under the touch gate on the header pin only, not on the extra rows (HEL-2127)", () => {
+    const gate = css.slice(css.indexOf("@media (max-width: 768px), (pointer: coarse)"));
+    // The base rule is still the first `.folder-table__pin` rule, so the tests above read the right body.
+    expect(findRuleBody(css, ".folder-table__pin")).toMatch(
+      /padding:\s*var\(--density-row-pad-y\)/,
+    );
+    // Every gated rule that sets vertical padding is named through the header row; a bare `.folder-table__pin` (or one
+    // that also matches `.folder-table__pin--extra`) would zero the extra rows' `--folder-pin-extra-pad-*` insets.
+    const paddingRules = [...gate.matchAll(/([^{}]+)\{([^{}]*padding-block[^{}]*)\}/g)];
+    expect(paddingRules).toHaveLength(1);
+    // Resting header only: the rename input and delete confirm states keep the density inset.
+    expect(paddingRules[0][1].trim().replace(/\s+/g, " ")).toBe(
+      ".folder-table__header-row .folder-table__pin:not(:has(.dashboard-list__folder-confirm, .dashboard-list__rename-input))",
+    );
+    // 0 above, half the 1px collapsed row border below (see the rule's comment).
+    expect(paddingRules[0][2]).toMatch(/padding-block:\s*0\s+0\.5px\s*;/);
+    expect(paddingRules[0][1]).not.toContain("--extra");
+  });
+
+  it("gives the overview Unfiled title the control height, and the 44px row under the touch gate (HEL-2127)", () => {
+    const gate = css.slice(css.indexOf("@media (max-width: 768px), (pointer: coarse)"));
+    const selector = ".folder-table__pin .dashboard-list__folder-static-title";
+    expect(findRuleBody(css, selector)).toMatch(/min-height:\s*var\(--control-sm\)\s*;/);
+    expect(findRuleBody(gate, selector)).toMatch(/min-height:\s*44px\s*;/);
+    // Scoped to the overview pin: the side list's static title is not touched.
+    expect(css).not.toMatch(/(^|\n)\.dashboard-list__folder-static-title/);
+  });
+
   it("does not reach the side-list or dashboards-list pickers (HEL-2097)", () => {
     expect(css).not.toMatch(/(^|\n)\.dashboard-list__move/);
   });
