@@ -1,0 +1,17 @@
+HEL-2039 red run of frontend/src/features/assistant/hooks/useStickToBottom.test.ts against the do-nothing stub hook
+Command: cd frontend && npx jest --maxWorkers=3 src/features/assistant/hooks/useStickToBottom.test.ts
+Result: Tests: 7 failed, 3 passed, 10 total
+
+FAIL (red):
+  binds to a container that does not overflow at open, then follows it once it grows
+  follows content that grows below while pinned
+  follows to the new end when the content grew between the hook's write and its scroll event
+  keeps a pinned reader pinned through a shrink and regrow
+  lands at the true end of the container when a conversation opens
+  re-lands at the end on a switch to a conversation of the same length
+  re-pins when the reader comes back near the bottom
+
+PASS on the stub (3):
+  does nothing while no conversation is loaded (null key)                       -- passes by construction (no-op contract)
+  GUARD: a reader who scrolled up past the threshold is not moved by later growth (mutation: never unpin)
+  GUARD: disconnects the observer and the scroll listener on unmount (mutation: drop the cleanup)
