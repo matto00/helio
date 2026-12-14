@@ -36,10 +36,6 @@ const DASHBOARD_GRADIENT_PRESETS = readGradientPresets();
 
 // HEL-2103: the matrix and the rendered-pixel measurement behind the panel-list error banner spec.
 
-/** A tinted row's wash is at most 14% of an accent / error colour over the base: far smaller than any image- or
- *  gradient-driven change. Shared by the HEL-2083 and HEL-2103 specs. */
-export const TINT_ALLOWANCE = 45;
-
 export type CanvasKind = "color" | "gradient" | "texture" | "image" | null;
 
 export interface Cell {

@@ -235,24 +235,35 @@
   --canvas-header-bg: color-mix(in srgb, var(--app-surface-soft) 55%, var(--dashboard-pinned-fill));
 }
 
-/* ── Text outside panels on an image (design.md D5) ────────────────────────────────────────────────────────────── */
+/* ── Text outside panels on a custom background (design.md D1, D2) ─────────────────────────────────────────────── */
 
 /* The text that sits directly on the canvas (the empty state in both hosts; the phone refresh line and dashboard chip row
    in the app) keeps the theme text tokens, which only pass over the plain theme base. A translucent scrim is not enough
-   (`#645e56` over the 82% composite over black is 3.77:1), so on an IMAGE canvas only each gets an opaque `--app-bg` plate,
-   inside its own padding, at the panel radius. The meta row, tabs and the zoom pill paint their own opaque surface. */
-[data-dashboard-canvas="image"] .ui-empty-state:not(.panel-grid-card .ui-empty-state),
-[data-dashboard-canvas="image"] .dashboard-refresh-line,
-[data-dashboard-canvas="image"] .dashboard-chip-row {
+   (`#645e56` over the 82% composite over black is 3.77:1), and a gradient, a flat window colour or a texture failed the
+   same way as an image (HEL-2120: muted text 1.3:1 to 3.5:1 on the strong gradient presets), so on EVERY custom
+   background each gets an opaque `--app-bg` plate, inside its own padding, at the panel radius, with no fill layer (a
+   texture tile under the text was the thin-margin case). The painted pixel is then independent of the background. A
+   dashboard with only a grid colour has no `data-dashboard-canvas` (the grid colour is painted by `.panel-list`, inline
+   `--dashboard-grid-background-override`), so the same rules also match inside such a `.panel-list`. The meta row, tabs
+   and the zoom pill paint their own opaque surface. */
+[data-dashboard-canvas] .ui-empty-state:not(.panel-grid-card .ui-empty-state),
+[data-dashboard-canvas] .dashboard-refresh-line,
+[data-dashboard-canvas] .dashboard-chip-row,
+.panel-list[style*="--dashboard-grid-background-override"]
+  .ui-empty-state:not(.panel-grid-card .ui-empty-state),
+.panel-list[style*="--dashboard-grid-background-override"] .dashboard-refresh-line,
+.panel-list[style*="--dashboard-grid-background-override"] .dashboard-chip-row {
   background: var(--app-bg);
-  background-image: var(--canvas-fill-layer, none);
   border-radius: var(--app-radius-sm);
   padding: var(--space-3);
 }
 
 /* The phone's refresh line is a fixed-height slot (`DashboardMetaRow.css`, so the line resolving never moves the cards):
-   its plate pads sideways only, or the 12px of vertical padding would outgrow the slot and push the cards down. */
-[data-dashboard-canvas="image"] .dashboard-refresh-line {
+   its plate pads sideways only, or the 12px of vertical padding would outgrow the slot and push the cards down. It comes
+   AFTER the plate body and lists both selectors: the grid selector is more specific than the canvas one, so only a later
+   rule of the same specificity keeps the override winning on a dashboard that matches both. */
+[data-dashboard-canvas] .dashboard-refresh-line,
+.panel-list[style*="--dashboard-grid-background-override"] .dashboard-refresh-line {
   padding: 0 var(--space-3);
 }
 
@@ -261,18 +272,17 @@
    canvas, with theme text. Over an unbounded image that measured 1.00:1 to 3.11:1. Keep the tint (the selection and error
    cues) but lay it over an opaque `--app-bg`, where the theme text and error colours pass as on the plain base. Scoped to
    the panel list's own children: the sidebar lists also render `StatusMessage`, outside the canvas. */
-[data-dashboard-canvas="image"] .cross-filter-indicator {
-  background:
-    linear-gradient(var(--app-accent-dim), var(--app-accent-dim)),
-    var(--canvas-fill-layer, none) 0 0 / var(--canvas-fill-size, auto),
-    var(--app-bg);
+[data-dashboard-canvas] .cross-filter-indicator,
+.panel-list[style*="--dashboard-grid-background-override"] .cross-filter-indicator {
+  background: linear-gradient(var(--app-accent-dim), var(--app-accent-dim)), var(--app-bg);
 }
 
 /* HEL-2103: the error banner's wash is translucent, so on EVERY custom canvas (window colour, gradient, texture, image) the
    canvas showed through it: gradient text measured 1.22:1 to 4.7:1, a flat colour 1.34:1 to 2.98:1. It now lays the wash
    over a plain opaque `--app-bg` (no fill layer, so no texture tile either) on all of them, so the painted pixel is
-   independent of the canvas beneath: error text 4.82:1 light / 5.88:1 dark. A dashboard with only a grid colour has no
-   `data-dashboard-canvas` and keeps the default banner. */
-[data-dashboard-canvas] .panel-list > .status-message--error {
+   independent of the canvas beneath: error text 4.82:1 light / 5.88:1 dark. HEL-2120: a dashboard with only a grid colour
+   has no `data-dashboard-canvas`, so the same plate applies inside a `.panel-list` that carries the grid colour. */
+[data-dashboard-canvas] .panel-list > .status-message--error,
+.panel-list[style*="--dashboard-grid-background-override"] > .status-message--error {
   background: linear-gradient(var(--app-error-surface), var(--app-error-surface)), var(--app-bg);
 }

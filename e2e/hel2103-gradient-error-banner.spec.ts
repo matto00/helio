@@ -7,13 +7,13 @@ import {
   MAX_DELTA,
   NONE,
   THEME_BASE,
+  TINT_ALLOWANCE,
   contrast,
   loginFor,
   seedBoard,
 } from "./support/hel2029-backgrounds";
 import {
   GROUPS,
-  TINT_ALLOWANCE,
   bannerBand,
   patchStats,
   resolvedErrorSurface,

@@ -67,15 +67,16 @@ explains what changed.
    mean of the gradient (`--canvas-pinned-bg` / `--canvas-header-bg`, see §3). Verified from rendered pixels, not CSS source.
    **An uploaded image background (HEL-2083) is always strong, in both themes**:
    the scrim is always painted, pinned and sticky cells paint the opaque theme
-   background (the image's own mean is unknown to CSS), and the text that sits
+   background (the image's own mean is unknown to CSS). The text that sits
    directly on the canvas outside panels (the empty state, the phone refresh
    line and dashboard chip row) gets an opaque `--app-bg` plate at the control
-   radius, on image canvases only; the two tinted rows of the panel list (the
-   cross-filter indicator and the panel-list error state) keep their accent and
-   error washes but lay them over an opaque `--app-bg` on image canvases, and
-   the panel-list error banner (HEL-2103) does so on every custom background
-   (window colour, gradient, texture or image), with no canvas layer between the
-   wash and the plate. These plates are part of this carve-out. No other surface is exempt.
+   radius, on every custom background (window colour, gradient, texture or
+   image) and inside a panel list with a grid colour (HEL-2120); the two tinted
+   rows of the panel list (the cross-filter indicator and the panel-list error
+   state) keep their accent and error washes but lay them over an opaque
+   `--app-bg` on the same backgrounds (the error banner since HEL-2103), with no
+   canvas layer between the wash and the plate. These plates are part of this
+   carve-out. No other surface is exempt.
 3. **Accent discipline.** The user-selected accent goes on the **primary
    action, selection, active indicators and focus** — and nowhere else:
    solid primary buttons (with `--app-accent-ink` text), the active

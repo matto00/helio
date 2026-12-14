@@ -7,6 +7,7 @@ import {
   MAX_DELTA,
   NONE,
   THEME_BASE,
+  TINT_ALLOWANCE,
   contrast,
   loginFor,
   meanColor,
@@ -15,7 +16,6 @@ import {
   seedBoard,
   type Rgb,
 } from "./support/hel2029-backgrounds";
-import { TINT_ALLOWANCE } from "./support/hel2103-banner";
 
 // HEL-2083 skeptic final 1 -- the two TINTED rows of `.panel-list` that sit straight on the canvas: the cross-filter
 // indicator (an accent wash) and the panel-list error state (an error wash with a Retry button). On an image canvas each
