@@ -113,7 +113,8 @@ let viewer: Actor;
 let editor: Actor;
 let free: Actor;
 
-const drawer = (page: Page) => page.getByRole("dialog", { name: "Ask about this panel" });
+// HEL-2053: the drawer is titled for the panel it was opened from (the Revenue panel).
+const drawer = (page: Page) => page.getByRole("dialog", { name: 'Ask about "Revenue panel"' });
 
 /** Opens the drawer (HEL-2031): the Revenue panel's actions menu on desktop, the detail modal's button on a phone. */
 async function openAsk(page: Page, viewport: Viewport) {

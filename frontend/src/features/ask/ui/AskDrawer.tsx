@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+import { useAppSelector } from "../../../hooks/reduxHooks";
+import { askPanelTitle } from "../askPanelTitle";
 import { BottomSheet } from "../../../shared/motion/BottomSheet";
 import { useRestoreFocusAfterClose } from "../../../shared/chrome/useRestoreFocusAfterClose";
 import { AskPanel } from "./AskPanel";
@@ -34,10 +36,19 @@ export function AskDrawer({
 
   useRestoreFocusAfterClose(open, restoreFocusSelector);
 
+  // Derived from the store on every render (never kept in ask state), so a rename while open shows, and HEL-2055's
+  // keep-mounted-through-exit still holds.
+  const panelTitle = useAppSelector(
+    (state) => state.panels.items.find((panel) => panel.id === panelId)?.title,
+  );
+  const fullTitle = askPanelTitle(panelTitle);
+
   return (
     <BottomSheet
       open={open}
-      title="Ask about this panel"
+      // Modal has no heading-attribute passthrough: the span carries the desktop tooltip, `ariaLabel` the plain-string name.
+      title={<span title={fullTitle}>{fullTitle}</span>}
+      ariaLabel={fullTitle}
       size="md"
       onClosed={onClose}
       className="ask-drawer"

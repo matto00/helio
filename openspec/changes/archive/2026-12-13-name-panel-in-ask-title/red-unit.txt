@@ -1,0 +1,13 @@
+HEL-2053 red run (unit), before implementation. Command, from frontend/:
+  nice -n 19 npm test -- --maxWorkers=3 --testPathPatterns='features/ask/(askPanelTitle|ui/AskDrawer)'
+
+Result:
+  FAIL src/features/ask/askPanelTitle.test.ts
+    TS2305: Module './askPanelTitle' has no exported member 'askPanelTitle'.
+  FAIL src/features/ask/ui/AskDrawer.test.tsx
+    x AskDrawer > names the panel in the heading and the dialog's accessible name, full text in a tooltip
+        Expected aria-label 'Ask about "Revenue by month"', received "Ask about this panel"
+    x AskDrawer > shows a rename made while the drawer is open (a real panels-slice dispatch)
+        Unable to find heading named 'Ask about "Revenue"' (heading is "Ask about this panel")
+    (blank-title fallback and the pre-existing tests pass: the fallback equals today's literal)
+  Test Suites: 2 failed, 2 total; Tests: 2 failed, 5 passed, 7 total

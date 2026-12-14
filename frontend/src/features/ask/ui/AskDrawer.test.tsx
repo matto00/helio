@@ -4,6 +4,7 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import { useState } from "react";
 
 import { renderWithStore } from "../../../test/renderWithStore";
+import { accumulatePanelUpdate } from "../../panels/state/panelsSlice";
 import { AskDrawer } from "./AskDrawer";
 
 jest.mock("../../../services/httpClient", () => ({
@@ -51,9 +52,12 @@ const user = {
   tier: "beta" as const,
 };
 
-function setup(restoreFocusSelector?: string) {
+function setup(restoreFocusSelector?: string, panelTitle?: string) {
   return renderWithStore(<Host restoreFocusSelector={restoreFocusSelector} />, {
     auth: { status: "authenticated", currentUser: user },
+    ...(panelTitle === undefined
+      ? {}
+      : { panels: { items: [{ id: "pn-1", dashboardId: "d-1", title: panelTitle }] } }),
   });
 }
 
@@ -66,6 +70,35 @@ describe("AskDrawer", () => {
     expect(dialog).not.toHaveClass("ui-modal--full");
     expect(screen.getByRole("heading", { name: "Ask about this panel" })).toBeInTheDocument();
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+  });
+
+  it("names the panel in the heading and the dialog's accessible name, full text in a tooltip", () => {
+    setup(undefined, "Revenue by month");
+    fireEvent.click(screen.getByRole("button", { name: "Opener" }));
+    const dialog = document.querySelector("dialog") as HTMLDialogElement;
+    expect(dialog).toHaveAttribute("aria-label", 'Ask about "Revenue by month"');
+    expect(
+      screen.getByRole("heading", { name: 'Ask about "Revenue by month"' }),
+    ).toBeInTheDocument();
+    expect(screen.getByTitle('Ask about "Revenue by month"')).toBeInTheDocument();
+  });
+
+  it("falls back to the generic label for a blank panel title", () => {
+    setup(undefined, "   ");
+    fireEvent.click(screen.getByRole("button", { name: "Opener" }));
+    const dialog = document.querySelector("dialog") as HTMLDialogElement;
+    expect(dialog).toHaveAttribute("aria-label", "Ask about this panel");
+  });
+
+  it("shows a rename made while the drawer is open (a real panels-slice dispatch)", () => {
+    const { store } = setup(undefined, "Revenue");
+    fireEvent.click(screen.getByRole("button", { name: "Opener" }));
+    expect(screen.getByRole("heading", { name: 'Ask about "Revenue"' })).toBeInTheDocument();
+    act(() => {
+      store.dispatch(accumulatePanelUpdate({ panelId: "pn-1", fields: { title: "Sales" } }));
+    });
+    expect(screen.getByRole("heading", { name: 'Ask about "Sales"' })).toBeInTheDocument();
+    expect(document.querySelector("dialog")).toHaveAttribute("aria-label", 'Ask about "Sales"');
   });
 
   it("moves focus to the question field on open", () => {

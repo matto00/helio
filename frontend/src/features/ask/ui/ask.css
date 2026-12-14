@@ -69,3 +69,15 @@
   font-size: var(--text-sm);
   color: var(--app-text);
 }
+
+/* HEL-2053: the drawer title names the panel, which can run to 160 characters: at most two lines, the rest hidden (the
+   full text stays in the DOM, the tooltip and the dialog's accessible name). */
+.ask-drawer .ui-modal__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}

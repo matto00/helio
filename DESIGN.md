@@ -1474,7 +1474,10 @@ non-React code); `useReducedMotion()` is `useMotion() === "off"`.
   edge at the viewport bottom). Above 768px it is the ordinary centred Modal, at the `size` the caller passes
   through to `Modal` (`"sm" | "md" | "lg" | "xl" | "full"`, default `"full"`, so a
   caller that passes none is unchanged; HEL-1746's ask drawer passes `"md"`, a
-  540px dialog, not a 1200px one, for one field and a short answer). At or below
+  540px dialog, not a 1200px one, for one field and a short answer). The ask drawer is titled
+  `Ask about "<panel title>"` (fallback "Ask about this panel" for a blank or unknown title), clamped to two
+  lines in `ask.css`; the tooltip is for desktop, and the accessible name carries the full title everywhere
+  (HEL-2053). At or below
   768px `.ui-modal.bottom-sheet` (two classes) sets `width`/`max-width: 100%` and
   so beats every single-class `.ui-modal--*` size, with no `!important`: a
   feature never overrides a `.ui-modal--*` width itself, and the rule is guarded
