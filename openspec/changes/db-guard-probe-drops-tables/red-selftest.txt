@@ -1,0 +1,21 @@
+$ E2E_PROBE_BACKEND_DB=helio_hel2129 E2E_PROBE_OTHER_DB=helio_hel2129_other BACKEND_PORT=10468 node e2e/support/dbGuardProbe.selftest.mjs   (unchanged probe)
+dbGuardProbe self-test: backend db helio_hel2129, other db helio_hel2129_other
+  ok - case 1 probe exits non-zero when registration fails
+  FAIL - case 1 failure leaves both databases' tables unchanged: helio_hel2129 gained e2e_guard_probe; helio_hel2129_other gained e2e_guard_probe,users
+case 1: removed leaked e2e_guard_probe from helio_hel2129
+case 1: removed leaked e2e_guard_probe from helio_hel2129_other
+case 1: removed leaked users from helio_hel2129_other
+  ok - case 2 pre-existing users survives
+  ok - case 2 pre-existing users keeps its row
+  FAIL - case 2 e2e_guard_probe is gone from both databases
+  FAIL - case 2 table sets unchanged: helio_hel2129 gained e2e_guard_probe; helio_hel2129_other gained e2e_guard_probe
+case 2: removed leaked e2e_guard_probe from helio_hel2129
+case 2: removed leaked e2e_guard_probe from helio_hel2129_other
+  ok - case 3 probe exits zero
+  ok - case 3 registered user is present in helio_hel2129
+  FAIL - case 3 success leaves both databases' tables unchanged: helio_hel2129 gained e2e_guard_probe; helio_hel2129_other gained e2e_guard_probe,users
+case 3: removed leaked e2e_guard_probe from helio_hel2129
+case 3: removed leaked e2e_guard_probe from helio_hel2129_other
+case 3: removed leaked users from helio_hel2129_other
+5 passed, 4 failed, 0 skipped
+exit=1

@@ -1,0 +1,19 @@
+Public table lists (pg_tables, schemaname public) taken before and after each probe run, both lane databases.
+Command: node e2e/support/dbGuardProbe.mjs e2e/support/db.cjs new helio_hel2129 helio_hel2129_other (BACKEND_PORT=10468; failure run BACKEND_PORT=1)
+
+helio_hel2129 holds the backend's own 62 tables (including users); helio_hel2129_other holds none.
+
+--- success run
+before: helio_hel2129 = 62 backend tables (users included, e2e_guard_probe absent); helio_hel2129_other = (none)
+probe output tail: probe user deleted by exact id from helio_hel2129
+                   probe table e2e_guard_probe dropped from helio_hel2129_other
+                   probe table users dropped from helio_hel2129_other
+                   probe table e2e_guard_probe dropped from helio_hel2129      (exit 0)
+after:  helio_hel2129 = identical 62 tables; helio_hel2129_other = (none)
+
+--- forced failure run (register against a dead port, after the tables were created)
+before: identical to the above
+probe: threw (fetch failed), exited non-zero
+after:  helio_hel2129 = identical 62 tables; helio_hel2129_other = (none)
+
+The lists were compared by eye in the run transcript and mechanically by the self-test (cases 1 and 3).
