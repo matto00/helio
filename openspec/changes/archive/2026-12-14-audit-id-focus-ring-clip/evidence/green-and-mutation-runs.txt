@@ -1,0 +1,48 @@
+HEL-2125 green + mutation runs (lane servers, DEV_PORT 7557, lane DB helio_hel2125). Spec: e2e/hel2125-audit-id-focus-ring.spec.ts
+(5 tests). Unit: frontend AuditEventTable.test.tsx (10 tests incl. the 2 new scrollIntoView tests).
+
+GREEN WITH THE FIX (handler + scroll-margin + scroll-padding-top), light and dark: 5 passed (20.0s) each.
+  actor token id (col 3), 390 px: scrollLeft 115 -> 200, ring clip right -3.70 px (inside), both themes  [red was +81.30]
+  long resource id (col 2): unchanged from before (inside, scrollLeft 115)
+  visible id: scroll {100,0} -> {100,0}
+  Shift+Tab walk: no violations (21 ids visited)
+  Per-step numbers on the way to the padding value (light, Shift+Tab walk, steps 9 / 14 / 19 / 20 top clip):
+    current code (no fix):                          +4 / +15 / +25 / +21 px   (red)
+    handler + scroll-margin, NO scroll-padding-top: +4 / +15 / +25 / +21 px   (identical: the handler alone does not help)
+    + scroll-padding-top = header height (31 px):   +4 / 0 / -4 / -8          (step 9 still 4 px under the header)
+    + the 4 px ring reach (35 px):                  -8 / -2 / -8 / -12        (all inside; step 9 the box scrolled 626 -> 614)
+  => the measurement SELECTED the scroll-padding-top branch: yes, 35 px (calc: 2 x --space-2 + 1px + 1.4 x --eyebrow-size + --space-1).
+
+MUTATIONS (each applied to the fixed code, run, then restored; light theme):
+ (a) remove the onFocus scroll (onFocus={() => undefined}):
+     e2e: FAILS test 1 "actor token id ... right edge clipped by 81.296875 px"; tests 2,3,4,5 pass (the vertical walk passes
+     because scroll-padding-top alone moves Chromium's native focus scroll; the handler is what fixes the horizontal case).
+     jest: 1 failed, 9 passed (the new "scrolls each id into view" test).
+ (b) remove scroll-margin (scroll-margin: 0):
+     e2e: FAILS test 1 "actor token id ... right edge clipped by 4.296875 px" (scrollLeft 192; the ring's outer 4 px clipped).
+     The margin IS load-bearing at this geometry; kept.
+ (c) widen the ring (outline-offset: 12px on the focus-visible id; reach 14 px):
+     e2e: FAILS test 1 (right edge clipped by 6.296875 px) and test 4 (step 1 bottom 5 px, step 9 top 2 px, step 14 top 8 px,
+     step 19 top 2 px): the assertion tracks the computed ring, not a hard-coded 4 px.
+ (d) remove scroll-padding-top (scroll-padding-top: 0):
+     e2e: FAILS test 4 "Shift+Tab walk" (header case); tests 1,2,3,5 pass.
+All restored; the final green run above is on the restored code.
+
+CYCLE 2 (evaluation-1.md):
+ - The Shift+Tab walk now asserts all four edges (the earlier "id wider than the box" comment was false: 216 px id, 340 px box).
+   On unfixed code it is red on the right edge (+38.875 px, every filler id), top (4/15/25/21 px) and left (159.125 px): see
+   red-run-light.txt / red-run-dark.txt. Mutations (a)-(d) above were run BEFORE this change (top/bottom-only walk) and not
+   re-run; with the four-edge walk, (a) and (c) can only fail it more, (d) is unchanged. The final green runs (light and dark,
+   5 passed each) are on the four-edge spec.
+ - 1280 px scroll assertion now compares the box's scroll offset AFTER the Tab (assertRingInside's m.scroll) with the offset before
+   it (hit.before) and with {0,0}. Mutation (e): handler block "start" with `scroll-margin: -300px 8px 8px` on the id forces a
+   scroll at 1280 px. Result: test 5 FAILS twice: "the focused id's whole focus ring is inside the audit scroll box (long resource
+   id at 1280 px, top edge clipped by 300 px)" and "a Tab onto a wholly visible id at 1280 px leaves the scroll position as it
+   was" (scroll {left:0,top:324} vs {0,0}). Restored; git diff of the product files vs the fix commit is empty. (A first attempt,
+   scroll-margin-bottom 400px and then block "end", moved only the page, not the box, and did not fail the box-scroll
+   assertion; it is not a valid mutation of that assertion.)
+ - Double-click selection after a pointer-focus scroll: NOT run by the executor. The evaluator's measurement (evaluation-1.md,
+   Phase 3): at 390 px with scrollLeft 115, a click on the token id's visible slice moved scrollLeft 115 -> 200 and focused the
+   token; a double-click then selected "7730022f". Cited, not re-measured.
+ - The "already wholly visible" test stays on programmatic .focus() (a Tab path to a wholly visible id is not available: the
+   preceding stop is a sort button whose focus scrolls the box).

@@ -11,6 +11,13 @@
   max-height: 480px;
   border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-md);
+  /* HEL-2125: the sticky header covers the top of the scrollport, so a focus scroll that stops at the scrollport's top
+     edge would leave the focused id (and its ring) under it. This is the header's height: its two vertical paddings,
+     its bottom hairline and one line of its mono eyebrow text (1.4 x the eyebrow size, the same line the 10px ids
+     measure), plus the ring's 4px reach (--space-1): measured at 390px, the header's height alone left the ring's
+     top 4px under the header on a Shift+Tab onto the id at the very top of the scrolled-to-bottom box. Layout is
+     unchanged: scroll-padding moves no box. */
+  scroll-padding-top: calc(var(--space-2) * 2 + 1px + var(--eyebrow-size) * 1.4 + var(--space-1));
 }
 
 .audit-event-table__scroll:focus-visible {
@@ -117,6 +124,9 @@
   font-size: var(--text-micro);
   color: var(--app-text-muted);
   margin-top: 2px;
+  /* HEL-2125: the focus ring reaches 4px outside the box (2px ring + 2px offset), and `scrollIntoView` on focus keeps
+     this much clear of the scroll box's edge, so the RING, not only the box, comes into view. */
+  scroll-margin: var(--space-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

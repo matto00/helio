@@ -1,0 +1,9 @@
+HEL-2125 desktop (1280x800) geometry on FIXED code, same spec/seed as desktop-before.txt. Light and dark both:
+
+unfocused: {"phase":"unfocused","scrollBox":[232,2604.8,872,480],"scroll":[0,0],"pageScrollY":0,"scrollSize":[870,1104,870,478],"th":[147.89,278.39,121.8,87,234.92],"ids":[[392.89,2665.8,254.39,14],[392.89,2726.8,216,14],[671.28,2735.8,97.8,14],[392.89,2786.8,216,14]]}
+focused:   {"phase":"focused","scrollBox":[232,248.8,872,480],"scroll":[0,0],"pageScrollY":0,"scrollSize":[870,1128,870,478],"th":[147.89,278.39,121.8,87,234.92],"ids":[[392.89,308.8,254.39,40],[392.89,394.8,216,14],[671.28,403.8,97.8,14],[392.89,454.8,216,14]]}
+ring (long id, focused): ring l/t/r/b = 388.89/304.80/651.28/352.80; client 233/249.80/1103/727.80; header bottom 280.80;
+clip left -155.89 right -451.72 top -24 bottom -375.
+
+Identical to desktop-before.txt on every number (scroll box rect, scroll offsets [0,0], pageScrollY 0, scrollSize, the five th widths,
+the four id rects, the page position after the focus): difference 0 px, tolerance 0.5 px. The box's scroll offsets did not move.

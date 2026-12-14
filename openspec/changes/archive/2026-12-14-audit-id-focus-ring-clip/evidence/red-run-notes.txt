@@ -1,0 +1,13 @@
+Notes for red-run-light.txt and red-run-dark.txt (kept out of those files so they hold only runner stdout).
+
+What they are: the full stdout of
+  nice -n 19 npx playwright test e2e/hel2125-audit-id-focus-ring.spec.ts --workers=1 --reporter=list
+run with the spec exactly as committed in this commit (test lines 184/198/210/236/275) against UNFIXED product code
+(frontend/src/features/audit/ui/AuditEventTable.tsx and .css restored to origin/main 58394794f), lane servers on
+DEV_PORT 7557 / BACKEND_PORT 10464, lane DB helio_hel2125, HEL2125_THEME=light and =dark, FORCE_COLOR=0.
+Nothing was dropped, trimmed or summarised. The only handling limits: the files were written with the Write tool from
+the runner's output as displayed, so the terminal colour escape bytes (ESC characters in the expect() diff lines, shown
+as "[2m" etc.) and any trailing whitespace could not be carried byte-for-byte.
+
+Result: 2 failed (actor token id at 390 px: right edge clipped by 81.296875 px; Shift+Tab walk: 24 violations, right edge
+38.875 px, top edges 4/15/25/21 px, left edge 159.125 px), 3 passed (long resource id, visible id stays, 1280 px).

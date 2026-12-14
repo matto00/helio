@@ -1,0 +1,21 @@
+HEL-2125 before-measurement (unfixed code), 390x844, real keyboard Tab / Shift+Tab, measured in the running app on the
+lane servers (DEV_PORT 7557) by e2e/hel2125-audit-id-focus-ring.spec.ts (ring rect = border box inflated by computed
+outline-width 2 + outline-offset 2 = 4 px). Positive clip = px of ring outside. window.scrollY stayed 0 throughout.
+Raw runner output: red-run-light.txt and red-run-dark.txt (this file's per-step numbers come from the earlier probe runs).
+
+Horizontal (Tab path: scroll-box > 5 sort buttons > long resource id > ... > actor token id):
+  light  actor token id (col 3): scrollLeft 115, clip right +81.30 px (left -316, top -95, bottom -304)   CLIPPED
+  dark   actor token id (col 3): identical numbers (+81.30 right)                                         CLIPPED
+  light  long resource id (col 2): scrollLeft 115, clip left -39.9 right -39.7 top -24 bottom -375        inside
+  dark   long resource id (col 2): identical                                                              inside
+  Cycle-1 finding confirmed in both themes: the actor token id is clipped, the long resource id is not.
+
+Vertical / sticky header (box scrolled to the bottom, Shift+Tab walk upwards through the resource ids; header bottom
+at client top + 31 px = 256.78; 16 filler rows make the 480 px box overflow, scrollHeight - clientHeight = 626 px):
+  light: step 9 top clipped 4 px, step 14 15 px, step 19 25 px, step 20 21 px (ring top under the sticky header)
+  dark:  same four steps, same numbers
+  So on CURRENT code the native focus scroll already leaves a ring under the header (top edge). The handler is not
+  the cause; with design Decision 1's second measurement (handler + scroll-margin, no scroll-padding-top) taken
+  next, see the "with handler, no padding" block appended below by the fix phase.
+
+Visible id (scrollLeft preset to 100, id wholly visible, programmatic focus): scroll offset {100,0} -> {100,0}, unchanged.

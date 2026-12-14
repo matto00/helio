@@ -95,6 +95,45 @@ describe("AuditEventTable (controlled, server-sorted)", () => {
     }
   });
 
+  // HEL-2125: the scroll itself is proved in e2e/hel2125 (jsdom has no layout); this pins the call it makes.
+  describe("scrolling a focused id into view", () => {
+    const resourceId = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d";
+    const tokenId = "5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f7a8b9";
+    const renderWithIds = () =>
+      render(
+        <AuditEventTable
+          events={[event({ resourceId, actorTokenId: tokenId, source: "pat" })]}
+          sortState={NEWEST}
+          onSort={jest.fn()}
+        />,
+      );
+
+    afterEach(() => {
+      // jsdom has no scrollIntoView: remove the stub so the "absent" test below sees the real shape.
+      delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    });
+
+    it("scrolls each id into view, nearest on both axes, when it takes focus", () => {
+      const scrollIntoView = jest.fn();
+      Element.prototype.scrollIntoView = scrollIntoView;
+      renderWithIds();
+      for (const id of [resourceId, tokenId]) {
+        scrollIntoView.mockClear();
+        fireEvent.focus(screen.getByText(id));
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest" });
+      }
+    });
+
+    it("takes focus without throwing where scrollIntoView does not exist", () => {
+      renderWithIds();
+      expect(Element.prototype.scrollIntoView).toBeUndefined();
+      for (const id of [resourceId, tokenId]) {
+        expect(() => fireEvent.focus(screen.getByText(id))).not.toThrow();
+      }
+    });
+  });
+
   it("renders no id element, and no tab stop, for an event without a resource id", () => {
     render(
       <AuditEventTable

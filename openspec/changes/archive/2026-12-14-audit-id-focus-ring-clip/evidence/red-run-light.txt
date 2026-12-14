@@ -1,0 +1,116 @@
+
+Running 5 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2125-light-token-1797272557267-31490@example.test
+HEL-2125 Tab path to the actor token id: scroll-box > sort:Action > sort:Resource > sort:Actor > sort:Source > sort:When > id:0a1b2c3d > id:18f1461b > id:da2a429e
+HEL-2125 actor token id (column 3) light: {"focusVisible":true,"reach":4,"scroll":{"left":115,"top":0},"scrollY":0,"client":{"l":25,"t":225.78125,"r":365,"b":703.78125,"headerBottom":256.78125},"ring":{"l":341.34375,"t":351.78125,"r":446.296875,"b":399.78125},"clip":{"left":-316.34375,"right":81.296875,"top":-95,"bottom":-304}}
+  ✘  1 [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:184:5 › a keyboard-focused actor token id keeps its whole focus ring visible at 390 px (4.2s)
+[HEL-1300 e2e] throwaway user: hel2125-light-long-1797272561914-38414@example.test
+HEL-2125 Tab path to the long resource id: scroll-box > sort:Action > sort:Resource > sort:Actor > sort:Source > sort:When > id:0a1b2c3d
+HEL-2125 long resource id (column 2) light: {"focusVisible":true,"reach":4,"scroll":{"left":115,"top":0},"scrollY":0,"client":{"l":25,"t":225.78125,"r":365,"b":703.78125,"headerBottom":256.78125},"ring":{"l":64.875,"t":280.78125,"r":325.34375,"b":328.78125},"clip":{"left":-39.875,"right":-39.65625,"top":-24,"bottom":-375}}
+  ✓  2 [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:198:5 › a keyboard-focused long resource id keeps its whole focus ring visible at 390 px (4.1s)
+[HEL-1300 e2e] throwaway user: hel2125-light-still-1797272565664-52721@example.test
+HEL-2125 still-visible id light: before {"left":100,"top":0} after {"left":100,"top":0}
+  ✓  3 [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:210:5 › focusing an id that is already wholly visible does not move the scroll box (3.6s)
+[HEL-1300 e2e] throwaway user: hel2125-light-header-1797272569264-22304@example.test
+HEL-2125 Shift+Tab path light: id:4e0d31d3 < id:54af3600 < id:8358d795 < id:ae33305f < id:997dd837 < id:af9138da < id:2a00a531 < id:0c28ee39 < id:88ea714c < id:0c465062 < id:7c409ba3 < id:35342a26 < id:276feed1 < id:bf4d55d4 < id:ce5973a7 < id:d2d1fd5d < id:2c22761e < id:2c22761e < id:7e245638 < id:c38812a8 < id:0a1b2c3d < sort:When
+  ✘  4 [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:236:5 › Shift+Tab onto ids above the scrollport keeps every ring below the sticky header at 390 px (4.8s)
+[HEL-1300 e2e] throwaway user: hel2125-light-desktop-1797272574851-51064@example.test
+HEL-2125 desktop light geometry {"phase":"unfocused","scrollBox":[232,2604.8,872,480],"scroll":[0,0],"pageScrollY":0,"scrollSize":[870,1104,870,478],"th":[147.89,278.39,121.8,87,234.92],"ids":[[392.89,2665.8,254.39,14],[392.89,2726.8,216,14],[671.28,2735.8,97.8,14],[392.89,2786.8,216,14]]}
+HEL-2125 desktop Tab path: scroll-box > sort:Action > sort:Resource > sort:Actor > sort:Source > sort:When > id:0a1b2c3d
+HEL-2125 desktop light geometry {"phase":"focused","scrollBox":[232,248.8,872,480],"scroll":[0,0],"pageScrollY":0,"scrollSize":[870,1128,870,478],"th":[147.89,278.39,121.8,87,234.92],"ids":[[392.89,308.8,254.39,40],[392.89,394.8,216,14],[671.28,403.8,97.8,14],[392.89,454.8,216,14]]}
+HEL-2125 long resource id at 1280 px light: {"focusVisible":true,"reach":4,"scroll":{"left":0,"top":0},"scrollY":0,"client":{"l":233,"t":249.796875,"r":1103,"b":727.796875,"headerBottom":280.796875},"ring":{"l":388.890625,"t":304.796875,"r":651.28125,"b":352.796875},"clip":{"left":-155.890625,"right":-451.71875,"top":-24,"bottom":-375}}
+  ✓  5 [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:275:5 › desktop geometry is recorded, and the ring is inside at 1280 px (4.0s)
+userCleanup: removed 0 of 5 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 5 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:184:5 › a keyboard-focused actor token id keeps its whole focus ring visible at 390 px
+
+    Error: the focused id's whole focus ring is inside the audit scroll box (actor token id (column 3), right edge clipped by 81.296875 px)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0.5[39m
+    Received:    [31m81.296875[39m
+
+      177 |         `the focused id's whole focus ring is inside the audit scroll box (${label}, ${edge} edge clipped by ${m.clip[edge]} px)`,
+      178 |       )
+    > 179 |       .toBeLessThanOrEqual(TOLERANCE);
+          |        ^
+      180 |   }
+      181 |   return m;
+      182 | }
+        at assertRingInside (/home/matt/Development/helio/.claude/worktrees/bug/audit-id-focus-ring-clip/HEL-2125/e2e/hel2125-audit-id-focus-ring.spec.ts:179:8)
+        at /home/matt/Development/helio/.claude/worktrees/bug/audit-id-focus-ring-clip/HEL-2125/e2e/hel2125-audit-id-focus-ring.spec.ts:193:3
+
+    Error Context: test-results/hel2125-audit-id-focus-rin-2a7d6-ocus-ring-visible-at-390-px-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2125-audit-id-focus-rin-2a7d6-ocus-ring-visible-at-390-px-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2125-audit-id-focus-rin-2a7d6-ocus-ring-visible-at-390-px-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:236:5 › Shift+Tab onto ids above the scrollport keeps every ring below the sticky header at 390 px
+
+    Error: the focused id's whole focus ring is inside the audit scroll box and below its sticky header (Shift+Tab walk)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  -  1[39m
+    [31m+ Received  + 26[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "step 1 (id:4e0d31d3) right edge clipped by 38.875 px",[39m
+    [31m+   "step 2 (id:54af3600) right edge clipped by 38.875 px",[39m
+    [31m+   "step 3 (id:8358d795) right edge clipped by 38.875 px",[39m
+    [31m+   "step 4 (id:ae33305f) right edge clipped by 38.875 px",[39m
+    [31m+   "step 5 (id:997dd837) right edge clipped by 38.875 px",[39m
+    [31m+   "step 6 (id:af9138da) right edge clipped by 38.875 px",[39m
+    [31m+   "step 7 (id:2a00a531) right edge clipped by 38.875 px",[39m
+    [31m+   "step 8 (id:0c28ee39) right edge clipped by 38.875 px",[39m
+    [31m+   "step 9 (id:88ea714c) right edge clipped by 38.875 px",[39m
+    [31m+   "step 9 (id:88ea714c) top edge clipped by 4 px",[39m
+    [31m+   "step 10 (id:0c465062) right edge clipped by 38.875 px",[39m
+    [31m+   "step 11 (id:7c409ba3) right edge clipped by 38.875 px",[39m
+    [31m+   "step 12 (id:35342a26) right edge clipped by 38.875 px",[39m
+    [31m+   "step 13 (id:276feed1) right edge clipped by 38.875 px",[39m
+    [31m+   "step 14 (id:bf4d55d4) right edge clipped by 38.875 px",[39m
+    [31m+   "step 14 (id:bf4d55d4) top edge clipped by 15 px",[39m
+    [31m+   "step 15 (id:ce5973a7) right edge clipped by 38.875 px",[39m
+    [31m+   "step 16 (id:d2d1fd5d) right edge clipped by 38.875 px",[39m
+    [31m+   "step 17 (id:2c22761e) right edge clipped by 38.875 px",[39m
+    [31m+   "step 18 (id:2c22761e) right edge clipped by 38.875 px",[39m
+    [31m+   "step 19 (id:7e245638) top edge clipped by 25 px",[39m
+    [31m+   "step 20 (id:c38812a8) left edge clipped by 159.125 px",[39m
+    [31m+   "step 20 (id:c38812a8) top edge clipped by 21 px",[39m
+    [31m+   "step 21 (id:0a1b2c3d) left edge clipped by 159.125 px",[39m
+    [31m+ ][39m
+
+      269 |       "the focused id's whole focus ring is inside the audit scroll box and below its sticky header (Shift+Tab walk)",
+      270 |     )
+    > 271 |     .toEqual([]);
+          |      ^
+      272 |   expect(ids, "the walk visited every id from the bottom up").toBeGreaterThanOrEqual(FILLERS);
+      273 | });
+      274 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/audit-id-focus-ring-clip/HEL-2125/e2e/hel2125-audit-id-focus-ring.spec.ts:271:6
+
+    Error Context: test-results/hel2125-audit-id-focus-rin-8266d-the-sticky-header-at-390-px-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2125-audit-id-focus-rin-8266d-the-sticky-header-at-390-px-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2125-audit-id-focus-rin-8266d-the-sticky-header-at-390-px-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:184:5 › a keyboard-focused actor token id keeps its whole focus ring visible at 390 px
+    [dev] › e2e/hel2125-audit-id-focus-ring.spec.ts:236:5 › Shift+Tab onto ids above the scrollport keeps every ring below the sticky header at 390 px
+  3 passed (22.2s)
