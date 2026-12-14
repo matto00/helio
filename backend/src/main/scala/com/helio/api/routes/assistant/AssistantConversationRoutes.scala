@@ -2,13 +2,13 @@ package com.helio.api.routes.assistant
 
 import com.helio.api.routes.{ServiceResponse, TierErrorCompletion}
 import com.helio.api.protocols.assistant.{AppendAssistantConversationTurnRequest, ConverseRequest, UpdateAssistantConversationRequest}
-import com.helio.api.protocols.assistant.{AssistantTurnResult, AssistantConversationResponse, AssistantConversationSummaryResponse, CreateAssistantConversationRequest}
+import com.helio.api.protocols.assistant.{AssistantTurnResult, AssistantConversationResponse, AssistantConversationSummaryResponse, ConverseTimeoutResponse, CreateAssistantConversationRequest}
 import org.apache.pekko.actor.typed.ActorSystem
-import org.apache.pekko.http.scaladsl.model.StatusCodes
+import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpRequest, HttpResponse, StatusCodes}
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.infrastructure.ai.{ClaudeContentBlock, ClaudeError, ClaudeErrorMessages, ClaudeRole, ClaudeToolMessage}
-import com.helio.api.http.RequestValidation
+import com.helio.api.http.{CorsResponseHeaders, RequestValidation}
 import com.helio.api.{ErrorResponse, JsonProtocols}
 import com.helio.api.protocols.IdParsing.AssistantConversationIdSegment
 import com.helio.domain.model._
@@ -20,7 +20,17 @@ import com.helio.services.assistant.AssistantConversationService.AssistantConver
 import org.slf4j.{LoggerFactory, MDC}
 import spray.json._
 
+import org.apache.pekko.http.cors.scaladsl.settings.CorsSettings
+
+import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContextExecutor, Future}
+
+object AssistantConversationRoutes {
+
+  /** HEL-2038: how long the converse route may run before it answers `503 CONVERSE_TIMEOUT`. 30 s under Cloud Run's
+   *  300 s request limit, so this CORS-carrying answer reaches the browser instead of Cloud Run's own 504. */
+  val DefaultConverseRequestTimeout: FiniteDuration = 270.seconds
+}
 
 /** Thin HTTP shell for `/api/assistant-conversations` (HEL-663). All logic in
  *  [[AssistantConversationService]] — mirrors `MetricRoutes`'s thin-HTTP-shell pattern, with one
@@ -55,7 +65,10 @@ final class AssistantConversationRoutes(
     user: AuthenticatedUser,
     // HEL-1755 D3: the one rule for which model a turn uses, and the caller's saved default (read once per request).
     modelPolicy: AssistantModelPolicy,
-    userDefaultModel: UserId => Future[Option[String]]
+    userDefaultModel: UserId => Future[Option[String]],
+    // HEL-2038: the converse route's own request timeout, and the CORS settings its timeout response is built from.
+    converseRequestTimeout: FiniteDuration = AssistantConversationRoutes.DefaultConverseRequestTimeout,
+    corsSettings: CorsSettings = CorsSettings.defaultSettings
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -198,6 +211,19 @@ final class AssistantConversationRoutes(
     }
   }
 
+  /** HEL-2038 D3: the answer when a converse turn outlasts `converseRequestTimeout`. Built by Pekko's server layer, OUTSIDE
+   *  `cors(...)`, so the CORS headers are added here (`CorsResponseHeaders`, the same set `cors()` puts on a 200 for the
+   *  same `Origin`); without them the browser reports a bare "Network Error". The body is the schema/fixture contract
+   *  `ConverseTimeoutResponse`. */
+  private def converseTimeoutResponse(id: AssistantConversationId)(request: HttpRequest): HttpResponse = {
+    log.warn(s"Converse for conversation ${id.value} outlasted ${converseRequestTimeout.toSeconds} s; answering 503 CONVERSE_TIMEOUT, the turn keeps running")
+    HttpResponse(
+      status = StatusCodes.ServiceUnavailable,
+      headers = CorsResponseHeaders.forRequest(corsSettings, request),
+      entity = HttpEntity(ContentTypes.`application/json`, ConverseTimeoutResponse.body.toJson.compactPrint)
+    )
+  }
+
   /** `toolCallCount` for `AssistantTelemetry` (design.md D6, tasks.md 5.2) — counts every `tool_use`
    *  content block across THIS call's new turns only, distinct from `AssistantTurnResult.toolCallCount`
    *  (which counts across the whole accumulated `fullHistory`, including turns from earlier converse
@@ -252,6 +278,10 @@ final class AssistantConversationRoutes(
             },
             path(AssistantConversationIdSegment / "converse") { id =>
               post {
+                // HEL-2038 D1: this route alone outlives Pekko's 20 s default request-timeout. A turn still running at the
+                // deadline is NOT cancelled (it appends under its idempotency key); the client gets a CORS-readable 503 and
+                // polls the conversation for the saved reply.
+                withRequestTimeout(converseRequestTimeout, converseTimeoutResponse(id)(_)) {
                 assistantServiceOpt.fold(unavailable) { assistantService =>
                   entity(as[ConverseRequest]) { request =>
                     // HEL-1755: an id outside the allow-list is a 400 before any read, charge, model call or write.
@@ -299,6 +329,7 @@ final class AssistantConversationRoutes(
                         }
                     }
                   }
+                }
                 }
               }
             },

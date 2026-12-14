@@ -88,7 +88,7 @@ export function ChatPage() {
         message: autoSendMessage.trim(),
         idempotencyKey: crypto.randomUUID(),
       }),
-    ).catch((err: unknown) => setAutoSendError(composerErrorMessage(err)));
+    ).catch((err: unknown) => setAutoSendError(composerErrorMessage(err) || null));
   }, [autoSendMessage, handoff.key, dispatch, isFreeTier, location.pathname, navigate]);
 
   // Held back until the new-conversation flag is set, so the composer mounts already on the

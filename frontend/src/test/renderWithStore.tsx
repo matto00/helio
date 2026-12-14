@@ -163,6 +163,8 @@ interface TestState {
     /** HEL-1755: the model picked before a conversation exists / the last model-change failure. */
     pendingModel?: string | null;
     modelError?: string | null;
+    /** HEL-2038 D6: the per-conversation converse phase. */
+    converseInFlight?: Record<string, "sending" | "recovering">;
   };
   /** HEL-1755: the composer picker's model list (`GET /api/assistant-models`). */
   assistantModels?: {
@@ -340,6 +342,7 @@ export function renderWithStore(
           lastTurnOutcome: preloadedState.assistantConversations?.lastTurnOutcome ?? null,
           pendingModel: preloadedState.assistantConversations?.pendingModel ?? null,
           modelError: preloadedState.assistantConversations?.modelError ?? null,
+          converseInFlight: preloadedState.assistantConversations?.converseInFlight ?? {},
         },
         assistantModels: {
           status: preloadedState.assistantModels?.status ?? "idle",

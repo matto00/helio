@@ -40,6 +40,7 @@ import scala.concurrent.Future
 import scala.util.{Failure, Success}
 import org.slf4j.Logger
 import scala.concurrent.ExecutionContextExecutor
+import scala.concurrent.duration.FiniteDuration
 import org.apache.pekko.http.cors.scaladsl.CorsDirectives._
 
 /** HEL-1983: the `ApiRoutes` route tree, moved verbatim out of `ApiRoutes` (the `routes` expression is the base text,
@@ -58,6 +59,7 @@ private[api] final class ApiRoutesTree(
     productTelemetryConfig: ProductTelemetryConfig,
     payloadHistoryConfig: PayloadHistoryConfig,
     draftPreviewConfig: DraftPreviewConfig,
+    converseRequestTimeout: FiniteDuration,
     log: Logger
 )(implicit system: ActorSystem[_])
     extends Directives
@@ -321,7 +323,8 @@ private[api] final class ApiRoutesTree(
                   // degrades to its own 503 when it's None.
                   new AssistantConversationRoutes(
                     assistantConversationService, assistantServiceOpt, chatAccessService, authenticatedUser,
-                    assistantModelPolicy, userId => userPreferenceRepo.getPreferences(userId).map(_.assistantModel)
+                    assistantModelPolicy, userId => userPreferenceRepo.getPreferences(userId).map(_.assistantModel),
+                    converseRequestTimeout, corsSettings
                   ).routes,
                   new AssistantModelRoutes(
                     assistantModelPolicy, chatAccessService, authenticatedUser,

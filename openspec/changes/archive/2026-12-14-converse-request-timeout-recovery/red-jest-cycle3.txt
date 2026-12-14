@@ -1,0 +1,18 @@
+HEL-2038 cycle 3 evidence (evaluation-2 change requests), MessageComposer.switch.test.tsx.
+
+RED, change request 1, new test run against the cycle-2 MessageComposer.tsx (finally cleared sendTarget unconditionally):
+  FAIL "keeps a New-chat send locked while it creates its conversation, after another send settles"
+    Expected: true  Received: false      (textarea disabled after conv-1's send settled)
+  Tests: 1 failed, 3 passed, 4 total
+Change request 2 test ("keeps conv-2's draft when conv-1's send succeeds after the switch") passes on the guarded code by design; its kill is the mutation below.
+
+MUTATIONS cycle 3 (each applied, run on all 23 MessageComposer tests, reverted):
+  M-success-guard  `if (shownIdRef.current === target)` -> `if (target !== undefined)` around setMessage/setPendingSend:
+                   1 failed (keeps conv-2's draft ...), 22 passed
+  M-finally        `setSendTarget((cur) => cur === mine ? null : cur)` -> `setSendTarget(null)`:
+                   1 failed (keeps a New-chat send locked ...), 22 passed
+
+MUTATIONS cycle 2 (from the previous commit, killed on MessageComposer.switch tests):
+  M-scope          `sending = sendTarget !== null && sendTarget.id === conversationId` -> `sendTarget !== null`: 1 failed, 1 passed
+  M-error-guard    `if (shownIdRef.current === target) setError(...)` -> unconditional: 1 failed, 1 passed
+All guards reverted; final code green (23 passed).

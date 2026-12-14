@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/assistant/converse-timeout-response.schema.json",
+  "title": "ConverseTimeoutResponse",
+  "description": "503 body of POST /api/assistant-conversations/:id/converse when the turn outlasted the route's request timeout (HEL-2038). The turn is NOT cancelled: it keeps running and is saved under its idempotency key, so the client polls GET /api/assistant-conversations/:id for the saved reply instead of re-sending.",
+  "type": "object",
+  "required": ["code", "message"],
+  "properties": {
+    "code": { "const": "CONVERSE_TIMEOUT" },
+    "message": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}
