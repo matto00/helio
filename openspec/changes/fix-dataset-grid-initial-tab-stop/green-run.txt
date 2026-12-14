@@ -1,0 +1,13 @@
+HEL-2133 GREEN evidence (after the fix: resolveActiveCell derives the rendered active cell during render)
+
+The red commit was REFUSED by the pre-commit hook (full jest: "Tests: 1 failed, 12246 passed, 12247 total",
+the single failure being DatasetRowGridTabStopCommit: {rows: 2, tabStops: 0}); red evidence is root-cause-red.txt.
+
+After fix:
+- jest --maxWorkers=3 src/features/sources/ui/DatasetRowGrid src/shared/ui/DataGrid:
+  Test Suites: 18 passed, 18 total; Tests: 189 passed, 189 total (includes the probe, now green, with the
+  document.activeElement-not-in-grid assertion).
+- 20 repeated runs of DatasetRowGridFocusAndConflict.test.tsx + DatasetRowGridTabStopCommit.test.tsx,
+  jest --maxWorkers=3 under 3 niced (19) busy loops (pids 1670505 1670506 1670507, stopped by exact PID):
+  20/20 runs exit=0, each "Test Suites: 2 passed, Tests: 13 passed".
+- npm run lint exit 0; npm run typecheck exit 0; npm run format:check exit 0.

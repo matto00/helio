@@ -1,0 +1,4 @@
+- `frontend/src/features/sources/ui/datasetRowGridHelpers.ts` — add resolveActiveCell (derive the rendered active cell during render)
+- `frontend/src/features/sources/ui/DatasetRowGrid.tsx` — use the derived active cell for DataGrid and the editing hook
+- `frontend/src/features/sources/ui/DatasetRowGridTabStopCommit.test.tsx` — commit-observer probe (red before, green after) plus no-focus-steal assertion
+- `openspec/changes/fix-dataset-grid-initial-tab-stop/` — change artifacts and red/green evidence (.txt)
