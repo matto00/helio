@@ -1,0 +1,31 @@
+HEL-2124 red evidence, unmodified e2e/focus-presence-guard.spec.ts (base dabd60aa3 + new check/selftest only)
+
+$ node scripts/check-e2e-guard-boot-wait.mjs
+E2E guard boot-wait check failed — 1 violation(s):
+
+  e2e/focus-presence-guard.spec.ts:276: waits on data-theme after a plain goto at line 275; navigate with gotoAndAwaitAppBoot (e2e/support/appBootWait.ts) so the window covers the theme, not app boot
+exit=1
+
+$ node scripts/check-e2e-guard-boot-wait.selftest.mjs
+  PASS  red: plain goto then data-theme
+  PASS  red: helper, then plain goto, then data-theme
+  PASS  red: reload then data-theme
+  PASS  red: explicit timeout after the helper (multi-line call)
+  PASS  red: selector form after plain goto
+  PASS  green: helper then data-theme
+  PASS  green: plain goto then helper then data-theme (nearest wins)
+  PASS  green: data-theme only in a comment
+  PASS  green: reviewed marker
+  PASS  green: data-theme wait with no navigation before it
+  PASS  green: plain-goto source under a non-guard path is not scanned
+  PASS  green: the real helper file under its real path (not flagged)
+  PASS  real focus-presence-guard has a theme assertion and a route navigation
+  PASS  red: real focus-presence-guard with the theme navigation mutated to page.goto
+FAIL: real tree is clean  (the 276 violation above; expected red before the fix)
+FAIL: real tree scans a non-zero number of guard files and waits  (the check exits 1 and prints no count; expected red before the fix)
+2 case(s) failed
+exit=1
+
+Stub mutation: with checkSource temporarily changed to `return [];` the selftest reports 8 FAIL lines and exits 1
+(the five red cases, the mutated real-spec case, and the two real-tree cases), so a selftest that skips the check fails.
+The stub was reverted.

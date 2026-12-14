@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { gotoAndAwaitAppBoot } from "./support/appBootWait";
 import { FOCUSABLE_SELECTOR } from "./support/stateContrastProbe";
 import { forceFocusVisible } from "./support/forceFocusVisible";
 import { waitForSettingsAuditTable } from "./support/settingsReady";
@@ -165,7 +166,7 @@ test.describe("HEL-520 focus-presence guard (AC2)", () => {
         // page's context and open `/home`, instead of re-doing the same login through the UI form in every
         // cell (the guards never test login, and the sessions are identical: same httpOnly cookie).
         await page.context().addCookies((await request.storageState()).cookies);
-        await page.goto("/dashboards");
+        await gotoAndAwaitAppBoot(page, "/dashboards");
         await expect(page.getByRole("button", { name: "Add dashboard" })).toBeVisible();
         await isolateLivePage(page);
 
@@ -267,12 +268,13 @@ test.describe("HEL-520 focus-presence guard (AC2)", () => {
         // HEL-1330: load `/home` fresh (the seed is complete, nothing was live), wait for the seeded
         // dashboard, and only then write the theme: the `evaluate` runs on an app origin, never
         // on the isolated `about:blank` page.
-        await page.goto("/dashboards");
+        await gotoAndAwaitAppBoot(page, "/dashboards");
         await ROUTE_READY_MARKERS["/dashboards"](page);
         // HEL-1288: the theme is stored and then applied by the route's own load (a separate
         // reload on `/home` first only re-did that work); the `data-theme` assertion proves it took.
         await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
-        await page.goto(route);
+        // HEL-2124: `gotoAndAwaitAppBoot` spends the app-boot wait, so this default window covers only the theme.
+        await gotoAndAwaitAppBoot(page, route);
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         await ROUTE_READY_MARKERS[routeKey](page);
         await page.waitForTimeout(200); // settle any post-render CSS transition, not a substitute for the wait above

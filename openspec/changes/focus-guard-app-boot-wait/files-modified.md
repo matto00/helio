@@ -1,0 +1,7 @@
+- `e2e/focus-presence-guard.spec.ts` — three navigations moved onto gotoAndAwaitAppBoot
+- `scripts/check-e2e-guard-boot-wait.mjs` — new static check (plain-goto/fixed-window data-theme wait in guard files)
+- `scripts/check-e2e-guard-boot-wait.selftest.mjs` — selftest with mutation cases and real-tree run
+- `package.json` — two check scripts
+- `.husky/pre-commit` — runs the check and selftest
+- `.github/workflows/ci.yml` — runs the check and selftest in the frontend job
+- `openspec/changes/focus-guard-app-boot-wait/` — tasks, evidence-check-red.txt, evidence-runtime.txt, evidence-fix-green.txt
