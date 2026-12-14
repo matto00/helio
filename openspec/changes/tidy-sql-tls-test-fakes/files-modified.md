@@ -1,6 +1,0 @@
-- `backend/src/test/scala/com/helio/testsupport/FakeMysqlServer.scala` — TLS handshake-probe mode (`Tls.Off` / `HandshakeProbe`), four observation flags, per-instance `threadTag`, command loop split into `serveCommands`
-- `backend/src/test/scala/com/helio/domain/connectors/FakeMysqlTlsServer.scala` — deleted (folded into FakeMysqlServer)
-- `backend/src/test/scala/com/helio/domain/connectors/SqlTlsMysqlSpec.scala` — uses FakeMysqlServer in probe mode bound to 127.0.0.1
-- `backend/src/test/scala/com/helio/domain/connectors/SqlHostSeamMysqlCancelSpec.scala` — leak check scoped to the scenario fake's threadTag; two 127.0.0.2 local-address assertions labelled as guards, KILL tuple split
-- `backend/src/test/scala/com/helio/domain/connectors/SqlHostSeamCancelSpec.scala` — embedded Postgres started/closed inside the Postgres case only; getInetAddress check labelled as a guard
-- `openspec/changes/tidy-sql-tls-test-fakes/*.txt` — baseline, mutation (a, b1, b2, c, d, e), MySQL-cases and after-runtime evidence
