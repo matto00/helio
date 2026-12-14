@@ -1,7 +1,0 @@
-- `.github/workflows/ci.yml` — one step "e2e DB guard self-tests (strict)" in `e2e-prod-build` after `e2e-setup`
-- `scripts/ci-e2e-db-guard-selftest.sh` — strict CI runner: throwaway DB create/drop, wall time, outer vacuity check
-- `e2e/support/dbGuardProbe.mjs` — requires explicit `BACKEND_PORT` (exit 2), no 10388 default; `DB_USER ?? USER` read once
-- `e2e/support/dbGuardProbe.selftest.mjs` — strict mode, case 0 (no port), skip helper
-- `e2e/support/dbGuard.selftest.mjs` — strict mode; summary gains `K skipped`
-- `e2e/README.md` — explicit port, strict mode, CI step and script
-- `openspec/changes/ci-e2e-db-guard-selftest/` — red-before.txt, green-local.txt, mutations.txt, tasks, evidence

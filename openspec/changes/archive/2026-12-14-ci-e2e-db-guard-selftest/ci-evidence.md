@@ -87,3 +87,18 @@ e2e DB guard self-tests wall time: 4s (exit 1)
 ## Final green after the R2 revert (HEAD 1967b5f73)
 
 Run https://github.com/matto00/helio/actions/runs/49385328207, job https://github.com/matto00/helio/actions/runs/49385328207/job/151995678543: `e2e-prod-build` success; the step succeeded in 5 s.
+
+## Green at the reviewed head (fe5de1ca5, after the merge from main and the case-0 / output-file fix)
+
+Run https://github.com/matto00/helio/actions/runs/49397805487, job https://github.com/matto00/helio/actions/runs/49397805487/job/152041217764: `e2e-prod-build` success (209 s job). Step summary lines:
+
+```
+20 passed, 0 failed, 0 skipped
+  ok - case 0 probe exits non-zero without BACKEND_PORT
+  ok - case 0 stderr names BACKEND_PORT
+  ok - case 0 the probe created and dropped nothing (no 'probe table' line)
+  ok - case 0 refusal leaves both databases' tables unchanged
+14 passed, 0 failed, 0 skipped
+e2e DB guard self-tests wall time: 3s (exit 0)
+OK: both self-tests ran every case (2 summaries, 0 skipped)
+```
