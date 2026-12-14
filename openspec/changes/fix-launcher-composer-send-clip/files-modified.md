@@ -1,0 +1,4 @@
+- `frontend/src/features/assistant/ui/MessageComposer.css` — definite `minmax(0, 1fr)` grid track so the action row shrinks instead of overflowing the dialog body
+- `e2e/hel2063-quick-launcher-send-fit.spec.ts` — Send containment/tap/44px e2e at 375/390/768 and /chat, desktop same-row guard
+- `openspec/changes/fix-launcher-composer-send-clip/red-run-main.txt` — red run on unchanged main
+- `openspec/changes/fix-launcher-composer-send-clip/measurements.md` — measurements and root cause

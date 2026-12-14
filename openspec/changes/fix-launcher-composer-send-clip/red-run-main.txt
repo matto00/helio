@@ -1,0 +1,18 @@
+HEL-2063 red run (cycle 2) with the fix reverted (grid-template-columns: auto, equivalent to main 00b548cf4's CSS),
+spec e2e/hel2063-quick-launcher-send-fit.spec.ts with the model-picker wait, --repeat-each=2 (18 runs), lane servers 7495/10402.
+
+  FAIL x2  quick launcher Send is whole and tappable at 375px (light)
+  FAIL x2  quick launcher Send is whole and tappable at 390px (light)
+  PASS x2  quick launcher Send is whole and tappable at 768px (light)   (guard)
+  FAIL x2  /chat Send is whole and tappable at 390px (light)            (now red: Send overflows its card, asserted via .active-conversation-panel)
+  FAIL x2  quick launcher Send is whole and tappable at 375px (dark)
+  FAIL x2  quick launcher Send is whole and tappable at 390px (dark)
+  PASS x2  quick launcher Send is whole and tappable at 768px (dark)    (guard)
+  FAIL x2  /chat Send is whole and tappable at 390px (dark)
+  PASS x2  quick launcher picker and Send share one row at 1280px       (guard)
+
+12 failed, 6 passed. All four 375/390 launcher tests fail in both repeats, including 390 light.
+
+History: cycle 1's run measured before the model picker rendered, so 390 light could pass on main depending on timing
+(evaluation-1.md finding 1); fixed by waiting for .model-picker. A still earlier draft used scrollIntoViewIfNeeded,
+which scrolled the modal body sideways and hid the clip; removed.
