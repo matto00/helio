@@ -1,0 +1,157 @@
+
+Running 60 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297307830-50519@example.test
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297308409-16152@example.test
+HEL2029-SWATCH {"swatchSpread":9}
+HEL2029-SWATCH {"swatchSpread":9}
+  ✓   1 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (14.6s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297322401-15@example.test
+  ✓   2 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (15.5s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297323341-35420@example.test
+  ✓   3 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (6.0s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297328414-38718@example.test
+  ✓   4 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.7s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297329082-31995@example.test
+  ✓   5 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.6s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297334014-34149@example.test
+  ✓   6 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.8s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297334840-83656@example.test
+  ✓   7 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.3s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297339369-70228@example.test
+  ✓   8 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.5s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297340337-30016@example.test
+  ✓   9 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.4s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297344769-25819@example.test
+  ✓  10 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.5s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297345814-37087@example.test
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  11 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.7s)
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297353223-55599@example.test
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  12 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.5s)
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297354086-73960@example.test
+HEL2029-SWATCH {"swatchSpread":9}
+HEL2029-SWATCH {"swatchSpread":9}
+  ✓  13 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (14.8s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297367724-26282@example.test
+  ✓  14 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (14.8s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297368548-23459@example.test
+  ✓  15 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.7s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297373404-22923@example.test
+  ✓  16 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.7s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297374271-2255@example.test
+  ✓  17 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.8s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297379241-82039@example.test
+  ✓  18 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.8s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297380116-89838@example.test
+  ✓  19 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.3s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297384520-71467@example.test
+  ✓  20 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.3s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297385438-87756@example.test
+  ✓  21 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.6s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297390074-67834@example.test
+  ✓  22 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.5s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297390988-20854@example.test
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  23 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.8s)
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297398641-22017@example.test
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  24 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.8s)
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297399701-18129@example.test
+HEL2029-SWATCH {"swatchSpread":9}
+HEL2029-SWATCH {"swatchSpread":9}
+  ✓  25 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (14.3s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297412547-96842@example.test
+  ✓  26 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (14.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297413430-85969@example.test
+  ✓  27 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.3s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297417815-52551@example.test
+  ✓  28 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.2s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297418650-19347@example.test
+  ✓  29 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297422942-72292@example.test
+  ✓  30 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.2s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297423820-83817@example.test
+  ✓  31 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.7s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297428697-94834@example.test
+  ✓  32 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.9s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297429771-46643@example.test
+  ✓  33 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.4s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297434063-71201@example.test
+  ✓  34 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.4s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297435193-55571@example.test
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  35 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.3s)
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297442095-64499@example.test
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  36 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.3s)
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297443368-92358@example.test
+HEL2029-SWATCH {"swatchSpread":9}
+HEL2029-SWATCH {"swatchSpread":9}
+  ✓  37 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (14.0s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297455753-8714@example.test
+  ✓  38 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (14.5s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297457516-51940@example.test
+  ✓  39 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.6s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297461347-89724@example.test
+  ✓  40 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.5s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297463032-5456@example.test
+  ✓  41 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.7s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297467100-37553@example.test
+  ✓  42 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.7s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297468788-87495@example.test
+  ✓  43 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.2s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297472341-66540@example.test
+  ✓  44 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.4s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297474191-93571@example.test
+  ✓  45 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.7s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297478009-87898@example.test
+  ✓  46 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.5s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297479654-76818@example.test
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  47 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.2s)
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297485925-68917@example.test
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  48 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (7.1s)
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797297487549-96672@example.test
+HEL2029-SWATCH {"swatchSpread":9}
+HEL2029-SWATCH {"swatchSpread":9}
+  ✓  49 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (12.9s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297498512-31026@example.test
+  ✓  50 [dev] › e2e/hel2151-before-editor.spec.ts:20:5 › editor: gradient, texture and default round-trip through save and reload (13.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797297500230-94341@example.test
+  ✓  51 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297503612-45595@example.test
+  ✓  52 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797297505359-18477@example.test
+  ✓  53 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.3s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297508883-34090@example.test
+  ✓  54 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.3s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797297510633-93339@example.test
+  ✓  55 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297513950-60254@example.test
+  ✓  56 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view gradient-strong at 390px paints the dashboard background on its own host (4.9s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797297515573-44156@example.test
+  ✓  57 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297519025-39860@example.test
+  ✓  58 [dev] › e2e/hel2151-before-editor.spec.ts:124:9 › share view texture-grain at 390px paints the dashboard background on its own host (4.9s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797297520499-75045@example.test
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  59 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (6.8s)
+HEL2029-PERF-SCROLL {"moved":6865,"rows":16}
+HEL2029-PERF {"longTasks":0,"maxMs":0}
+  ✓  60 [dev] › e2e/hel2151-before-editor.spec.ts:159:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (6.9s)
+userCleanup: removed 0 of 60 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 60 recorded throwaway user(s)
+
+  60 passed (3.7m)

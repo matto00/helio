@@ -1,0 +1,29 @@
+
+Running 10 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2029-editor-1797293942744-76659@example.test
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797293942745-96514@example.test
+HEL2029-SWATCH {"swatchSpread":9}
+  ✓   1 [dev] › e2e/hel2029-backgrounds-color-kind.spec.ts:28:9 › Color kind through the editor, reload and share view: light 1280px (12.6s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797293954648-20677@example.test
+  ✓   2 [dev] › e2e/hel2029-backgrounds-editor-share.spec.ts:29:5 › editor: gradient, texture and default round-trip through save and reload (14.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-1280-1797293956198-42993@example.test
+  ✓   4 [dev] › e2e/hel2029-backgrounds-editor-share.spec.ts:133:9 › share view gradient-strong at 1280px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-1280-1797293961262-54960@example.test
+  ✓   3 [dev] › e2e/hel2029-backgrounds-color-kind.spec.ts:28:9 › Color kind through the editor, reload and share view: light 390px (10.8s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797293965506-3793@example.test
+  ✓   5 [dev] › e2e/hel2029-backgrounds-editor-share.spec.ts:133:9 › share view texture-grain at 1280px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-gradient-strong-390-1797293966342-82167@example.test
+  ✓   7 [dev] › e2e/hel2029-backgrounds-editor-share.spec.ts:133:9 › share view gradient-strong at 390px paints the dashboard background on its own host (5.1s)
+[HEL-1300 e2e] throwaway user: hel2029-share-texture-grain-390-1797293971461-35102@example.test
+  ✓   8 [dev] › e2e/hel2029-backgrounds-editor-share.spec.ts:133:9 › share view texture-grain at 390px paints the dashboard background on its own host (5.0s)
+[HEL-1300 e2e] throwaway user: hel2029-perf-1797293976511-92372@example.test
+  ✓   6 [dev] › e2e/hel2029-backgrounds-color-kind.spec.ts:28:9 › Color kind through the editor, reload and share view: dark 1280px (11.5s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797293976995-25644@example.test
+HEL2029-PERF {"medianMs":0,"perPassMaxMs":[0,0,0],"quietAfterMs":1000.6999999880791}
+  ✓   9 [dev] › e2e/hel2029-backgrounds-editor-share.spec.ts:169:5 › 500-row pinned table on a gradient dashboard: scrolling stays under the 50 ms long-task line (10.9s)
+  ✓  10 [dev] › e2e/hel2029-backgrounds-color-kind.spec.ts:28:9 › Color kind through the editor, reload and share view: dark 390px (10.7s)
+userCleanup: removed 0 of 10 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 10 recorded throwaway user(s)
+
+  10 passed (46.2s)

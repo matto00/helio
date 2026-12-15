@@ -8,12 +8,21 @@ import {
   seedBoard,
   type Appearance,
 } from "./support/hel2029-backgrounds";
+import {
+  LONG_TASK_BUDGET_MS,
+  medianScrollLongTask,
+  recordLongTasks,
+  waitForQuietMainThread,
+} from "./support/hel2029-scroll-perf";
+import { bounded, openShareView, shareScreenshot } from "./support/hel2029-share-view";
 
 // HEL-2029 -- the editor (kind picker -> save -> reload), the share view's own canvas, and the 500-row pinned-fill
 // performance trace on a gradient dashboard (design.md D5: a long task over 50 ms switches the pinned fill to the opaque
 // mean-colour fallback).
 
-test.setTimeout(180_000);
+// Measured 5-20 s locally and 15-30 s on CI; a stalled share-view renderer is caught by `openShareView` in seconds, so the
+// budget no longer has to cover a 3-minute hang (HEL-2151).
+test.setTimeout(90_000);
 
 const CSRF = { "X-Helio-Requested-With": "1" };
 
@@ -135,22 +144,31 @@ for (const width of [1280, 390]) {
       expect(share.status()).toBe(201);
       const { token } = (await share.json()) as { token: string };
 
-      const context = await browser.newContext({ viewport: { width, height: 900 } });
-      const viewer = await context.newPage();
-      await viewer.addInitScript(() => window.localStorage.setItem("helio-theme", "light"));
-      await viewer.goto(`/dashboards/${board.dashboardId}/panels?token=${token}`);
+      const { context, viewer } = await openShareView(browser, {
+        url: `/dashboards/${board.dashboardId}/panels?token=${token}`,
+        width,
+        theme: "light",
+        canvasKind: name.startsWith("gradient") ? "gradient" : "texture",
+        step: `share view ${name} ${width}px`,
+      });
       const host = viewer.locator(".public-dashboard-canvas");
-      await expect(host).toHaveAttribute(
-        "data-dashboard-canvas",
-        name.startsWith("gradient") ? "gradient" : "texture",
-        { timeout: 30_000 },
+      const step = `share view ${name} ${width}px`;
+      await bounded(
+        `${step} scrim`,
+        strong
+          ? expect(host).toHaveAttribute("data-dashboard-scrim", "")
+          : expect(host).not.toHaveAttribute("data-dashboard-scrim", /.*/),
       );
-      if (strong) await expect(host).toHaveAttribute("data-dashboard-scrim", "");
-      else await expect(host).not.toHaveAttribute("data-dashboard-scrim", /.*/);
-      const paint = await host.evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
+      const paint = await bounded(
+        `${step} paint`,
+        host.evaluate((el) => getComputedStyle(el, "::before").backgroundImage),
+      );
       expect(paint, "the canvas pseudo-element paints the background").not.toBe("none");
-      await viewer.waitForTimeout(800);
-      await viewer.screenshot({ path: evidencePath("HEL-2029", `share-${name}-${width}.png`) });
+      await shareScreenshot(
+        viewer,
+        evidencePath("HEL-2029", `share-${name}-${width}.png`),
+        `share view ${name} ${width}px screenshot`,
+      );
       await context.close();
     });
   }
@@ -171,39 +189,28 @@ test("500-row pinned table on a gradient dashboard: scrolling stays under the 50
     "perf",
     500,
   );
+  await recordLongTasks(page);
   await openBoard(page, "light", 1280, board.dashboardId);
-  await page.evaluate(() => {
-    const w = window as unknown as { __long: number[] };
-    w.__long = [];
-    new PerformanceObserver((list) => {
-      for (const e of list.getEntries()) w.__long.push(e.duration);
-    }).observe({ entryTypes: ["longtask"] });
-  });
-  const scroller = page.locator(".ui-data-grid__scroll, .ui-data-grid").first();
-  const scrolled = await scroller.evaluate(async (el) => {
-    // The scrolling ancestor of the table: the first element from the grid up whose content overflows.
-    let target: HTMLElement | null = el as HTMLElement;
-    while (target && target.scrollHeight <= target.clientHeight + 1) target = target.parentElement;
-    if (!target) return { moved: 0, rows: document.querySelectorAll("tbody tr").length };
-    for (let y = 0; y <= target.scrollHeight; y += 120) {
-      target.scrollTop = y;
-      await new Promise((r) => requestAnimationFrame(() => r(null)));
-    }
-    return { moved: target.scrollTop, rows: document.querySelectorAll("tbody tr").length };
-  });
-  console.log(`HEL2029-PERF-SCROLL ${JSON.stringify(scrolled)}`);
-  expect(scrolled.moved, "the table actually scrolled").toBeGreaterThan(500);
-  // The grid windows its rows, so only a screenful is in the DOM at a time.
-  expect(scrolled.rows, "rows rendered").toBeGreaterThan(5);
-  await page.waitForTimeout(500);
-  const long = await page.evaluate(() => (window as unknown as { __long: number[] }).__long);
-  const max = Math.max(0, ...long);
-  console.log(`HEL2029-PERF ${JSON.stringify({ longTasks: long.length, maxMs: max })}`);
+  const quietAfterMs = await waitForQuietMainThread(page);
+  // The scrolling ancestor of the table: the first element from the grid up whose content overflows.
+  const { median, passes } = await medianScrollLongTask(
+    page,
+    ".ui-data-grid__scroll, .ui-data-grid",
+  );
+  console.log(
+    `HEL2029-PERF ${JSON.stringify({ medianMs: median, perPassMaxMs: passes.map((p) => p.maxMs), quietAfterMs })}`,
+  );
+  for (const p of passes) {
+    expect(p.moved, "the table actually scrolled").toBeGreaterThan(500);
+    // The grid windows its rows, so only a screenful is in the DOM at a time.
+    expect(p.rows, "rows rendered").toBeGreaterThan(5);
+  }
   writeFileSync(
     evidencePath("HEL-2029", "perf-500-rows.json"),
-    JSON.stringify({ rows: 500, longTasks: long, maxMs: max }, null, 2),
+    JSON.stringify({ rows: 500, quietAfterMs, median, passes }, null, 2),
   );
-  expect(max, "longest long task while scrolling a pinned table on a gradient").toBeLessThanOrEqual(
-    50,
-  );
+  expect(
+    median,
+    "median over three passes of the longest long task overlapping the scroll of a pinned table on a gradient",
+  ).toBeLessThanOrEqual(LONG_TASK_BUDGET_MS);
 });

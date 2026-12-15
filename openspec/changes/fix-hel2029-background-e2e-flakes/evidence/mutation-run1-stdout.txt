@@ -1,0 +1,95 @@
+
+Running 4 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2029-mut-guard-1797294019199-92451@example.test
+HEL-2151 MUTATION share view: the share-view renderer stopped answering 5000 ms after load (attempt 1 of 2); retrying in a fresh context
+HEL2151-MUT-GUARD {"seconds":117,"message":"Error: browser.newContext: Target page, context or browser has been closed"}
+  ✘  1 [dev] › e2e/hel2151-mutation.spec.ts:86:7 › guard › MUTATION guard: a blocked share viewer fails openShareView within seconds, naming the step (2.0m)
+[HEL-1300 e2e] throwaway user: hel2029-mut-shot-1797294139822-91860@example.test
+HEL2151-MUT-SHOT {"seconds":0,"outcome":"threw Error: page.screenshot: Target page, context or browser has been closed"}
+  ✘  2 [dev] › e2e/hel2151-mutation.spec.ts:112:7 › guard › MUTATION screenshot timeout alone: how long does a blocked viewer's screenshot(timeout 20s) take? (2.0m)
+[HEL-1300 e2e] throwaway user: hel2029-mut-scroll-per-frame-block-1797294260527-91281@example.test
+HEL2151-MUT-SCROLL {"mode":"per-frame-block","median":73,"perPass":[72,73,73],"anyTaskSinceNavigationMax":83}
+  ✘  3 [dev] › e2e/hel2151-mutation.spec.ts:141:7 › MUTATION scroll per-frame-block (21.8s)
+[HEL-1300 e2e] throwaway user: hel2029-mut-scroll-stray-load-task-1797294282860-7685@example.test
+HEL2151-MUT-SCROLL {"mode":"stray-load-task","median":0,"perPass":[90,0,0],"anyTaskSinceNavigationMax":94}
+  ✓  4 [dev] › e2e/hel2151-mutation.spec.ts:141:7 › MUTATION scroll stray-load-task (11.3s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2151-mutation.spec.ts:86:7 › guard › MUTATION guard: a blocked share viewer fails openShareView within seconds, naming the step 
+
+    [31mTest timeout of 120000ms exceeded.[39m
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected substring: [32m"MUTATION share view"[39m
+    Received string:    [31m"Error: browser.newContext: Target page, context or browser has been closed"[39m
+
+      105 |     const seconds = Math.round((Date.now() - t0) / 1000);
+      106 |     console.log(`HEL2151-MUT-GUARD ${JSON.stringify({ seconds, message: message.slice(0, 260) })}`);
+    > 107 |     expect(message).toContain("MUTATION share view");
+          |                     ^
+      108 |     expect(message).toContain("stopped answering");
+      109 |     expect(seconds).toBeLessThan(40);
+      110 |   });
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2029-background-e2e-flakes/HEL-2151/e2e/hel2151-mutation.spec.ts:107:21
+
+    Error Context: test-results/hel2151-mutation-guard-MUT-a3847-hin-seconds-naming-the-step-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2151-mutation-guard-MUT-a3847-hin-seconds-naming-the-step-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2151-mutation-guard-MUT-a3847-hin-seconds-naming-the-step-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2151-mutation.spec.ts:112:7 › guard › MUTATION screenshot timeout alone: how long does a blocked viewer's screenshot(timeout 20s) take? 
+
+    [31mTest timeout of 120000ms exceeded.[39m
+
+    Error Context: test-results/hel2151-mutation-guard-MUT-45ccd-creenshot-timeout-20s-take--dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2151-mutation-guard-MUT-45ccd-creenshot-timeout-20s-take--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2151-mutation-guard-MUT-45ccd-creenshot-timeout-20s-take--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel2151-mutation.spec.ts:141:7 › MUTATION scroll per-frame-block ──────────────────
+
+    Error: mode per-frame-block
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m50[39m
+    Received:    [31m73[39m
+
+      190 |       `HEL2151-MUT-SCROLL ${JSON.stringify({ mode, median, perPass: passes.map((p) => p.maxMs), anyTaskSinceNavigationMax: oldStyleMax })}`,
+      191 |     );
+    > 192 |     expect(median, `mode ${mode}`).toBeLessThanOrEqual(LONG_TASK_BUDGET_MS);
+          |                                    ^
+      193 |     void NONE;
+      194 |     void shareScreenshot;
+      195 |   });
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2029-background-e2e-flakes/HEL-2151/e2e/hel2151-mutation.spec.ts:192:36
+
+    Error Context: test-results/hel2151-mutation-MUTATION-scroll-per-frame-block-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2151-mutation-MUTATION-scroll-per-frame-block-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2151-mutation-MUTATION-scroll-per-frame-block-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [dev] › e2e/hel2151-mutation.spec.ts:86:7 › guard › MUTATION guard: a blocked share viewer fails openShareView within seconds, naming the step 
+    [dev] › e2e/hel2151-mutation.spec.ts:112:7 › guard › MUTATION screenshot timeout alone: how long does a blocked viewer's screenshot(timeout 20s) take? 
+    [dev] › e2e/hel2151-mutation.spec.ts:141:7 › MUTATION scroll per-frame-block ───────────────────
+  1 passed (4.6m)

@@ -1,0 +1,8 @@
+- `e2e/support/hel2029-share-view.ts` — new: `openShareView` (bounded responsiveness check, one fresh-context retry, Node-side settle sleep) and `shareScreenshot` (check plus explicit 20 s timeout)
+- `e2e/support/hel2029-share-view.ts` (cycle 2) — adds `bounded()` for post-open traced calls and one `HEL2151-STALL` line per recovered stall
+- `e2e/support/hel2029-scroll-perf.ts` — new: long-task recording from navigation start, quiet-main-thread gate, scroll-window attribution, median over three passes
+- `e2e/hel2029-backgrounds-color-kind.spec.ts` — share views open through `openShareView`/`shareScreenshot`; `test.setTimeout` 180 s -> 90 s
+- `e2e/hel2029-backgrounds-editor-share.spec.ts` — same for the four share-view tests; scroll test uses the new window-attributed median check; `test.setTimeout` 180 s -> 90 s
+- `openspec/changes/fix-hel2029-background-e2e-flakes/measurements.md` — root cause (cc compositor deadlock, gdb stack), flag screen, scroll decision, AC4 runtimes, disclosures
+- `openspec/changes/fix-hel2029-background-e2e-flakes/evidence/*` — raw probe, mutation and before/after runner output
+- `openspec/changes/fix-hel2029-background-e2e-flakes/tasks.md` — checkboxes ticked

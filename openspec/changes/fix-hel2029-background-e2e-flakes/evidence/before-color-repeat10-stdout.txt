@@ -1,0 +1,87 @@
+
+Running 40 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297067408-94409@example.test
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297067432-94234@example.test
+  ✓   2 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (12.1s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297078941-8369@example.test
+  ✓   1 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (12.2s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297079007-57673@example.test
+  ✓   3 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297089978-27955@example.test
+  ✓   4 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297090042-67149@example.test
+  ✓   5 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.1s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297101063-35853@example.test
+  ✓   6 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.6s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297101661-38679@example.test
+  ✓   7 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (10.8s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297112548-83547@example.test
+  ✓   8 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297113419-75729@example.test
+  ✓   9 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.8s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297124004-34531@example.test
+  ✓  10 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.7s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297124747-40192@example.test
+  ✓  11 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (11.5s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297135474-61797@example.test
+  ✓  12 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (11.2s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297135947-1465@example.test
+  ✓  13 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.4s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297146883-39511@example.test
+  ✓  14 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.5s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297147501-86498@example.test
+  ✓  15 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (10.8s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297158384-96888@example.test
+  ✓  16 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297159322-38194@example.test
+  ✓  17 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.9s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297169903-60624@example.test
+  ✓  18 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.7s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297170629-73916@example.test
+  ✓  19 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (11.4s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297181270-17431@example.test
+  ✓  20 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297181671-72360@example.test
+  ✓  21 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (10.9s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297192219-22203@example.test
+  ✓  22 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.5s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297193186-29955@example.test
+  ✓  23 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (10.7s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297203741-96852@example.test
+  ✓  24 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (10.9s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297204904-42891@example.test
+  ✓  25 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.7s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297215069-52295@example.test
+  ✓  26 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.6s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297216123-34501@example.test
+  ✓  27 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (10.8s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297225842-30424@example.test
+  ✓  28 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (10.9s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297227066-10659@example.test
+  ✓  29 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297236831-22231@example.test
+  ✓  30 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.2s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297238263-71565@example.test
+  ✓  31 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (10.6s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297248255-83408@example.test
+  ✓  32 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-1280-1797297250051-11711@example.test
+  ✓  33 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.8s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297259678-59393@example.test
+  ✓  34 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 1280px (11.5s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-light-390-1797297261155-51605@example.test
+  ✓  35 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (10.9s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297270597-83683@example.test
+  ✓  36 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: light 390px (11.0s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-1280-1797297272158-39228@example.test
+  ✓  37 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.1s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297281718-33989@example.test
+  ✓  38 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 1280px (11.3s)
+[HEL-1300 e2e] throwaway user: hel2029-color-kind-dark-390-1797297283514-19811@example.test
+  ✓  39 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (12.8s)
+  ✓  40 [dev] › e2e/hel2151-before-color.spec.ts:25:9 › Color kind through the editor, reload and share view: dark 390px (12.3s)
+userCleanup: removed 0 of 40 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 40 recorded throwaway user(s)
+
+  40 passed (3.8m)

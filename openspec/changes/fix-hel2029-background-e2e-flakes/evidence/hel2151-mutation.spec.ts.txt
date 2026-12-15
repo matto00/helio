@@ -1,0 +1,196 @@
+import type { Browser } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import {
+  NONE,
+  loginFor,
+  openBoard,
+  seedBoard,
+  type Appearance,
+} from "./support/hel2029-backgrounds";
+import {
+  LONG_TASK_BUDGET_MS,
+  medianScrollLongTask,
+  recordLongTasks,
+  waitForQuietMainThread,
+} from "./support/hel2029-scroll-perf";
+import { openShareView, shareScreenshot } from "./support/hel2029-share-view";
+
+// HEL-2151 MUTATION PROOFS (throwaway, removed before hand-back).
+
+const CSRF = { "X-Helio-Requested-With": "1" };
+const GRADIENT: Appearance = {
+  background: "transparent",
+  gridBackground: "transparent",
+  canvas: { kind: "gradient", stops: ["#9ca3af", "#a1a1aa"], direction: "to-bottom" },
+};
+
+// Fire-and-forget main-thread block, started 300 ms after the share host gets its canvas attribute: the failure shape
+// seen on CI (the page stops answering shortly after the canvas attribute lands).
+const BLOCK_AFTER_CANVAS = () => {
+  const arm = () => {
+    const host = document.querySelector(".public-dashboard-canvas");
+    if (host && host.hasAttribute("data-dashboard-canvas")) {
+      setTimeout(() => {
+        for (;;) {
+          /* spin */
+        }
+      }, 300);
+      return true;
+    }
+    return false;
+  };
+  const mo = new MutationObserver(() => {
+    if (arm()) mo.disconnect();
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!arm())
+      mo.observe(document.documentElement, { subtree: true, attributes: true, childList: true });
+  });
+};
+
+function blockingBrowser(browser: Browser): Browser {
+  return {
+    newContext: async (o: Parameters<Browser["newContext"]>[0]) => {
+      const c = await browser.newContext(o);
+      await c.addInitScript(BLOCK_AFTER_CANVAS);
+      return c;
+    },
+  } as unknown as Browser;
+}
+
+async function shareFixture(
+  request: import("@playwright/test").APIRequestContext,
+  label: string,
+  page: import("@playwright/test").Page,
+) {
+  await loginFor(page, request, label);
+  const board = await seedBoard(
+    request,
+    {
+      background: "transparent",
+      gridBackground: "transparent",
+      canvas: { kind: "texture", texture: "grain" },
+    },
+    label,
+  );
+  const share = await request.post(`/api/dashboards/${board.dashboardId}/share-tokens`, {
+    data: {},
+    headers: CSRF,
+  });
+  const { token } = (await share.json()) as { token: string };
+  return `/dashboards/${board.dashboardId}/panels?token=${token}`;
+}
+
+test.describe("guard", () => {
+  test.setTimeout(120_000);
+  test("MUTATION guard: a blocked share viewer fails openShareView within seconds, naming the step", async ({
+    page,
+    request,
+    browser,
+  }) => {
+    const url = await shareFixture(request, "mut-guard", page);
+    const t0 = Date.now();
+    let message = "";
+    try {
+      await openShareView(blockingBrowser(browser), {
+        url,
+        width: 1280,
+        theme: "light",
+        canvasKind: "texture",
+        step: "MUTATION share view",
+      });
+    } catch (e) {
+      message = String(e);
+    }
+    const seconds = Math.round((Date.now() - t0) / 1000);
+    console.log(`HEL2151-MUT-GUARD ${JSON.stringify({ seconds, message: message.slice(0, 260) })}`);
+    expect(message).toContain("MUTATION share view");
+    expect(message).toContain("stopped answering");
+    expect(seconds).toBeLessThan(40);
+  });
+
+  test("MUTATION screenshot timeout alone: how long does a blocked viewer's screenshot(timeout 20s) take?", async ({
+    page,
+    request,
+    browser,
+  }) => {
+    const url = await shareFixture(request, "mut-shot", page);
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await context.addInitScript(BLOCK_AFTER_CANVAS);
+    const viewer = await context.newPage();
+    await viewer.goto(url);
+    await new Promise((r) => setTimeout(r, 3000));
+    const t0 = Date.now();
+    const outcome = await Promise.race([
+      viewer.screenshot({ timeout: 20_000 }).then(
+        () => "returned",
+        (e) => `threw ${String(e).slice(0, 120)}`,
+      ),
+      new Promise<string>((r) => setTimeout(() => r("STILL_PENDING_AFTER_60S"), 60_000)),
+    ]);
+    console.log(
+      `HEL2151-MUT-SHOT ${JSON.stringify({ seconds: Math.round((Date.now() - t0) / 1000), outcome })}`,
+    );
+    expect(
+      ["STILL_PENDING_AFTER_60S"].some((s) => outcome === s) || outcome.startsWith("threw"),
+    ).toBe(true);
+  });
+});
+
+for (const mode of ["per-frame-block", "stray-load-task"] as const) {
+  test(`MUTATION scroll ${mode}`, async ({ page, request }) => {
+    test.setTimeout(120_000);
+    await loginFor(page, request, `mut-scroll-${mode}`);
+    const board = await seedBoard(request, GRADIENT, `mut-scroll-${mode}`, 500);
+    await recordLongTasks(page);
+    await page.addInitScript((m) => {
+      if (m === "per-frame-block") {
+        // a deliberate slowdown: a 70 ms block on every scroll event
+        document.addEventListener(
+          "scroll",
+          () => {
+            const t = performance.now();
+            while (performance.now() - t < 70) {
+              /* spin */
+            }
+          },
+          true,
+        );
+      }
+    }, mode);
+    await openBoard(page, "light", 1280, board.dashboardId);
+    await waitForQuietMainThread(page);
+    if (mode === "stray-load-task") {
+      // a one-off 90 ms task just before the scroll, like the load work that landed after the old observer started
+      await page.evaluate(() => {
+        setTimeout(() => {
+          const t = performance.now();
+          while (performance.now() - t < 90) {
+            /* spin */
+          }
+        }, 50);
+      });
+      await page.waitForTimeout(10);
+    }
+    const { median, passes } = await medianScrollLongTask(
+      page,
+      ".ui-data-grid__scroll, .ui-data-grid",
+    );
+    const oldStyleMax = await page.evaluate(() =>
+      Math.round(
+        Math.max(
+          0,
+          ...(window as unknown as { __longTasks: { dur: number }[] }).__longTasks.map(
+            (t) => t.dur,
+          ),
+        ),
+      ),
+    );
+    console.log(
+      `HEL2151-MUT-SCROLL ${JSON.stringify({ mode, median, perPass: passes.map((p) => p.maxMs), anyTaskSinceNavigationMax: oldStyleMax })}`,
+    );
+    expect(median, `mode ${mode}`).toBeLessThanOrEqual(LONG_TASK_BUDGET_MS);
+    void NONE;
+    void shareScreenshot;
+  });
+}
