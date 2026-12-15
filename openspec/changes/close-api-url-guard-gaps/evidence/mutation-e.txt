@@ -1,0 +1,6 @@
+HEL-2132 mutation (e): real config with the no-restricted-properties block removed (fixture: main checkout .concertino/scratch/HEL-2132/mutation-e.cjs). Command: node scripts/check-api-url-guard.mjs <fixture>. Exit 1.
+check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - gap1 dot read: expected a no-restricted-properties report in frontend/src/services/probe.ts, got none
+  - gap1 bracket read: expected a no-restricted-properties report in frontend/src/services/probe.ts, got none
+  - gap1 destructured read: expected a no-restricted-properties report in frontend/src/services/probe.ts, got none
+exit 1

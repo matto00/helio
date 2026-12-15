@@ -26,6 +26,7 @@ const eslint = new ESLint({
 
 const PROD = "frontend/src/features/x/Probe.tsx";
 const PROD_TS = "frontend/src/services/probe.ts";
+const PROPS = "no-restricted-properties";
 
 // Each must report a `no-restricted-syntax` message.
 const MUST_REPORT = [
@@ -35,6 +36,23 @@ const MUST_REPORT = [
   ["window.open", PROD_TS, 'window.open("/api/x");'],
   ["JSX img src", PROD, 'export const A = () => <img src="/api/x" />;'],
   ["bare const", PROD_TS, 'const u = "/api/x"; export default u;'],
+  // HEL-2132 gap 1: a direct read of the raw API base outside config/env.ts (rule id no-restricted-properties).
+  ["gap1 dot read", PROD_TS, "export const a = import.meta.env.VITE_API_BASE_URL;", PROPS],
+  ["gap1 bracket read", PROD_TS, 'export const a = import.meta.env["VITE_API_BASE_URL"];', PROPS],
+  [
+    "gap1 destructured read",
+    PROD_TS,
+    "export const { VITE_API_BASE_URL } = import.meta.env;",
+    PROPS,
+  ],
+  // HEL-2132 gap 2: a /api string outside the URL argument of an httpClient request method.
+  ["gap2 second argument", PROD_TS, 'httpClient.post("/api/x", "/api/y");'],
+  ["gap2 non-request member", PROD_TS, 'httpClient.foo("/api/x");'],
+  ["gap2 getUri config url", PROD_TS, 'httpClient.getUri({ url: "/api/x" });'],
+  ["gap2 request direct string", PROD_TS, 'httpClient.request("/api/x");'],
+  // HEL-2132 gap 3: a template whose later literal part starts with /api.
+  ["gap3 interpolation first", PROD_TS, "fetch(`${base}/api/x`);"],
+  ["gap3 two interpolations", PROD_TS, "export const u = `${a}${b}/api`;"],
 ];
 // Each must report NO `no-restricted-syntax` message (other rules may fire).
 const MUST_NOT_REPORT = [
@@ -44,6 +62,18 @@ const MUST_NOT_REPORT = [
   ["lookalike /apiary", PROD_TS, 'export const a = "/apiary";'],
   ["bad snippet in a .test.ts file", "frontend/src/services/probe.test.ts", 'fetch("/api/x");'],
   ["bad snippet under a test/ folder", "frontend/src/features/x/test/probe.ts", 'fetch("/api/x");'],
+  // HEL-2132: the raw API base may be read in config/env.ts only.
+  [
+    "gap1 read inside config/env.ts",
+    "frontend/src/config/env.ts",
+    "export const a = import.meta.env.VITE_API_BASE_URL;",
+    PROPS,
+  ],
+  // HEL-2132: the URL argument of the request methods stays allowed.
+  ["gap2 post url then body", PROD_TS, 'httpClient.post("/api/x", body);'],
+  ["gap2 request config url", PROD_TS, 'httpClient.request({ url: "/api/x" });'],
+  ["gap3 lookalike /apiary part", PROD_TS, "export const a = `${x}/apiary`;"],
+  ["gap3 /api not at part start", PROD_TS, "export const a = `${x}?next=/api`;"],
 ];
 // `API_BASE_URL` imports: reported outside config/apiOrigin.ts, allowed inside it.
 const IMPORT_SNIPPET =
@@ -57,16 +87,30 @@ async function messagesFor(filePath, code) {
 }
 
 const failures = [];
-for (const [name, path, code] of MUST_REPORT) {
+for (const [name, path, code, ruleId = "no-restricted-syntax"] of MUST_REPORT) {
   const msgs = await messagesFor(path, code);
-  if (!msgs.some((m) => m.ruleId === "no-restricted-syntax")) {
-    failures.push(`${name}: expected a no-restricted-syntax report in ${path}, got none`);
+  if (!msgs.some((m) => m.ruleId === ruleId)) {
+    failures.push(`${name}: expected a ${ruleId} report in ${path}, got none`);
   }
 }
-for (const [name, path, code] of MUST_NOT_REPORT) {
+for (const [name, path, code, ruleId = "no-restricted-syntax"] of MUST_NOT_REPORT) {
   const msgs = await messagesFor(path, code);
-  if (msgs.some((m) => m.ruleId === "no-restricted-syntax")) {
-    failures.push(`${name}: unexpected no-restricted-syntax report in ${path}`);
+  if (msgs.some((m) => m.ruleId === ruleId)) {
+    failures.push(`${name}: unexpected ${ruleId} report in ${path}`);
+  }
+}
+{
+  // HEL-2132 gap 2: exactly ONE report, on the second argument (column 27), not a loose some().
+  const code = 'httpClient.post("/api/x", "/api/y");';
+  const hits = (await messagesFor(PROD_TS, code)).filter(
+    (m) => m.ruleId === "no-restricted-syntax",
+  );
+  if (hits.length !== 1 || hits[0].column !== 27) {
+    failures.push(
+      `gap2 second argument position: expected exactly one report at column 27, got ${JSON.stringify(
+        hits.map((m) => m.column),
+      )}`,
+    );
   }
 }
 {

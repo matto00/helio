@@ -1,0 +1,17 @@
+HEL-2132 green run on the implementation (branch head + working tree), verbatim.
+$ node scripts/check-api-url-guard.mjs
+check-api-url-guard: OK
+exit 0
+$ node scripts/check-api-url-guard.selftest.mjs
+check-api-url-guard selftest: OK
+exit 0
+$ npm --prefix frontend run lint
+> helio-frontend@0.0.0 lint
+> eslint src --max-warnings=0
+exit 0 (zero warnings)
+$ wc -l eslint.config.cjs scripts/check-api-url-guard.mjs scripts/check-api-url-guard.selftest.mjs
+  226 eslint.config.cjs
+  132 scripts/check-api-url-guard.mjs
+  109 scripts/check-api-url-guard.selftest.mjs
+  467 total
+No file exceeds ~400 lines. No new eslint-disable lines.

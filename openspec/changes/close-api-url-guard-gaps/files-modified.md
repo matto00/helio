@@ -1,0 +1,4 @@
+- `eslint.config.cjs` — close the three guard gaps: no-restricted-properties block for VITE_API_BASE_URL (env.ts exempt), httpClient exemption narrowed to the URL argument, selector for a later template part starting /api
+- `scripts/check-api-url-guard.mjs` — must-report / must-not-report cases per gap, rule-id parameter, exact-position check
+- `scripts/check-api-url-guard.selftest.mjs` — mutations (e), (f), (g), one per gap
+- `openspec/changes/close-api-url-guard-gaps/` — change artifacts and evidence (red-premise, mutation-e/f/g, green)

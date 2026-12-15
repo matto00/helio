@@ -4,6 +4,16 @@ const reactPlugin = require("eslint-plugin-react");
 const reactHooks = require("eslint-plugin-react-hooks");
 const globals = require("globals");
 
+// HEL-2117/HEL-2132: where a root-relative `/api` literal or template is an allowed URL. `X` is the node type. The
+// argument of `apiUrl(...)`, the FIRST argument of httpClient's get/post/put/patch/delete, and the `url` property of the
+// config object that `httpClient.request(...)` takes. Any other argument or member of httpClient is reported.
+const allowedApiUrlParent = (X) =>
+  `:matches(CallExpression[callee.name='apiUrl'] > ${X}, ` +
+  `CallExpression[callee.object.name='httpClient'][callee.property.name=/^(get|post|put|patch|delete)$/] > ${X}:first-child, ` +
+  `CallExpression[callee.object.name='httpClient'][callee.property.name='request'] > ObjectExpression:first-child > Property[key.name='url'] > ${X})`;
+const API_URL_MESSAGE =
+  "A root-relative /api URL hits the SPA host in prod. Build it with apiUrl() (services/apiUrl.ts) or pass it as the URL argument of httpClient.get/post/put/patch/delete or the url of httpClient.request (HEL-2117, HEL-2132).";
+
 module.exports = [
   {
     ignores: [
@@ -119,9 +129,11 @@ module.exports = [
   },
   // HEL-2117: in prod the SPA (Firebase Hosting) and the API (Cloud Run) are different origins with no `/api` rewrite, so
   // a browser URL starting `/api/` asks the SPA host and gets the HTML shell. Browser code builds such a URL with
-  // `apiUrl("/api/...")` (services/apiUrl.ts) or passes the path to `httpClient.<verb>(...)` (axios applies the
-  // baseURL). A string or template literal starting `/api` is reported anywhere else; a line that is not a browser URL
-  // (a path-matching prefix, a Workbox pattern) takes a reasoned `eslint-disable-next-line`. Known gap: a path
+  // `apiUrl("/api/...")` (services/apiUrl.ts) or passes the path as the URL argument of `httpClient.get|post|put|patch|
+  // delete(...)` (axios applies the baseURL) or the `url` of `httpClient.request({...})`. A string or template literal
+  // starting `/api` is reported anywhere else, including a second httpClient argument, another httpClient member, and a
+  // template whose later part starts `/api` (`${x}/api/...`, HEL-2132); a line that is not a browser URL (a
+  // path-matching prefix, a Workbox pattern) takes a reasoned `eslint-disable-next-line`. Known gap: a path
   // assembled from pieces ("/ap" + "i/x") is not caught.
   // HAZARD: a LATER block setting `no-restricted-syntax` (or `no-restricted-imports`) for overlapping files REPLACES
   // these selectors silently. scripts/check-api-url-guard.mjs (run by the pre-commit hook and CI) lints probe snippets
@@ -138,16 +150,41 @@ module.exports = [
       "no-restricted-syntax": [
         "error",
         {
-          selector:
-            "Literal[value=/^\\/api(\\/|$)/]:not(:matches(CallExpression[callee.name='apiUrl'], CallExpression[callee.object.name='httpClient']) > Literal)",
-          message:
-            "A root-relative /api URL hits the SPA host in prod. Build it with apiUrl() (services/apiUrl.ts) or pass it to httpClient (HEL-2117).",
+          selector: `Literal[value=/^\\/api(\\/|$)/]:not(${allowedApiUrlParent("Literal")})`,
+          message: API_URL_MESSAGE,
         },
         {
-          selector:
-            "TemplateLiteral[quasis.0.value.raw=/^\\/api(\\/|$)/]:not(:matches(CallExpression[callee.name='apiUrl'], CallExpression[callee.object.name='httpClient']) > TemplateLiteral)",
+          selector: `TemplateLiteral[quasis.0.value.raw=/^\\/api(\\/|$)/]:not(${allowedApiUrlParent("TemplateLiteral")})`,
+          message: API_URL_MESSAGE,
+        },
+        // HEL-2132 gap 3: a later literal part that starts `/api` (`${base}/api/x`), same exemptions.
+        {
+          selector: `TemplateLiteral:has(> TemplateElement:not(:first-child)[value.raw=/^\\/api(\\/|$)/]):not(${allowedApiUrlParent("TemplateLiteral")})`,
+          message: API_URL_MESSAGE,
+        },
+      ],
+    },
+  },
+  // HEL-2132 gap 1: only config/env.ts may read VITE_API_BASE_URL (config/apiOrigin.ts strips a trailing slash from it).
+  // Its own block, not another no-restricted-syntax selector: that rule's setting for overlapping files is REPLACED by a
+  // later block (HAZARD above), so a block that excludes env.ts could not repeat the URL selectors without a copy to keep
+  // in sync. The same replacement hazard applies to this rule; check-api-url-guard.selftest.mjs mutation (e) covers it.
+  {
+    files: ["frontend/src/**/*.{ts,tsx}"],
+    ignores: [
+      "**/*.test.{ts,tsx}",
+      "frontend/src/test/**",
+      "frontend/src/**/test/**",
+      "frontend/src/**/__tests__/**",
+      "frontend/src/config/env.ts",
+    ],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          property: "VITE_API_BASE_URL",
           message:
-            "A root-relative /api URL hits the SPA host in prod. Build it with apiUrl() (services/apiUrl.ts) or pass it to httpClient (HEL-2117).",
+            "Do not read VITE_API_BASE_URL directly: use apiUrl() (services/apiUrl.ts) or apiOrigin() (config/apiOrigin.ts) so a trailing slash is stripped (HEL-2132).",
         },
       ],
     },
