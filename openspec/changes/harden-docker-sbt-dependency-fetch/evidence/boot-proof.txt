@@ -1,0 +1,19 @@
+HEL-2142 cycle 3: the dev note's boot command, exercised on the image built from this branch (skeptic-final-1 CR 1).
+Build: `nice -n 19 docker build -t helio-backend:hel2142-proof .` -> Successfully built 73f1c4df4706 (real 2m6.083s)
+Database: lane-private, `createdb helio_hel2142` (exit 0); only the DB differs from the note, the jdbc form carries the user:
+
+$ docker run -d --rm --network host --add-host "$HOSTNAME:127.0.0.1" \
+    -e "DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2142?user=$USER" \
+    -e GOOGLE_CLIENT_ID=placeholder -e GOOGLE_CLIENT_SECRET=placeholder \
+    -e GOOGLE_REDIRECT_URI=http://localhost:8080/api/auth/google/callback -e PORT=8080 helio-backend:hel2142-proof
+container id b30402d58241745af0e5d42b911ecc3d59b325a52a423f0f8dc9b0fa4828456b
+
+$ curl -s -o /dev/null -w '%{http_code}' localhost:8080/health   -> 200 (first success on poll 2, 3 s apart)
+$ curl -s localhost:8080/health
+{"status":"ok"}
+
+Last log line: INFO ... o.a.pekko.actor.typed.ActorSystem - Helio backend listening on /[0:0:0:0:0:0:0:0]:8080
+(WARN lines for the unset optional ANTHROPIC_API_KEY / RESEND_API_KEY features only; no required-variable error.)
+
+Cleanup: `docker stop b30402d5...` (started with --rm: container gone, 0 left), image 73f1c4df4706 removed by id
+(`docker image inspect` nonzero), `dropdb helio_hel2142` exit 0, no helio_hel2142 in `psql -l`.

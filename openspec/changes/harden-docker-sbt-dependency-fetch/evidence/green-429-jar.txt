@@ -1,0 +1,44 @@
+GREEN, jar 429 after metadata (D1 + D2 list switch) (HEL-2142 task 3.3). Same image and step as green-429-mirror.txt. The
+Central-first list had its Central URL replaced with the fake (stage.sh); the fake proxies every .pom to the real Central
+and answers 429 for EVERY .jar; the Google mirror entry is the real one. Red counterpart on main's step: red-429-jar.txt
+(fails, and the second Central-fronting fake received zero requests).
+Command: stage.sh <stage>; run-sim.sh hel2142-probe step-new.sh "--match \.jar$" -
+  <stage>/docker-sbt-update.sh:/usr/local/bin/docker-sbt-update.sh <stage>:/usr/local/share/helio-sbt      (exit 0, wall 112 s)
+EXCERPT of the raw stdout/stderr: attempt 1's failure printed 82 `download error ... 429` lines (the first 2 are kept and
+cut at 210 characters, the elision is marked); run-sim.sh also collapses the build.sbt compiler-warning blocks. Everything
+else is verbatim.
+------------------------------------------------------------------------------------------------------------------
+### step (.../evidence/harness/step-new.sh):
+export SBT_OPTS="-Dsbt.color=false"
+cd backend && /usr/local/bin/docker-sbt-update.sh && echo "winning list:" && cat /root/.cache/helio-sbt-active-repositories
+### container stdout/stderr:
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[error] [launcher] xsbt.boot.internal.shaded.coursier.error.FetchError$DownloadingArtifacts: Error fetching artifacts:
+http://127.0.0.1:18401/maven2/org/slf4j/slf4j-api/1.7.28/slf4j-api-1.7.28.jar: download error: Caught java.io.IOException (Server returned HTTP response code: 429 for URL: http://127.0.0.1:18401/maven2/org/slf4
+http://127.0.0.1:18401/maven2/org/fusesource/jansi/jansi/2.4.1/jansi-2.4.1.jar: download error: Caught java.io.IOException (Server returned HTTP response code: 429 for URL: http://127.0.0.1:18401/maven2/org/fus
+[... 80 further `download error ... 429` lines elided ...]
+
+[error] [launcher] could not retrieve sbt 2.0.9
+sbt update attempt 1/3 failed (exit 1)
+[info] [launcher] getting Scala 3.8.4 (for sbt)...
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[info] welcome to sbt 2.0.9 (Eclipse Adoptium Java 21.0.12.1)
+[info] loading project definition from /build/backend/project
+[info] compiling 4 Scala sources to /build/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] done compiling
+[... 12 build.sbt compiler warning blocks elided by run-sim.sh ...]
+[info] set current project to helio-backend (in build file:/build/backend/)
+[success] elapsed time: 61 s (0:01:01.0), cache 0%, 2 onsite tasks
+winning list:
+/usr/local/share/helio-sbt/docker-sbt-repositories-mirror-only.txt
+### step exit code: 0
+### fake A (127.0.0.1:18401) args: --match \.jar$; requests by outcome:
+    169 200 (proxied)
+     82 429
+      1 fake repository listening on 127.0.0.1:18401 pid 1325191
+### fake B (127.0.0.1:18402) args: none; requests by outcome:
+      1 fake repository listening on 127.0.0.1:18402 pid 1325192
+NOTE: attempt 1 failed (`sbt update attempt 1/3 failed (exit 1)`: jars 429, not retried from the mirror, as D0.6 found);
+attempt 2 ran the mirror-ONLY list and succeeded (the winning list line). Attempt 2 took 61 s of wall time on this run
+(a mirror-only cold resolution is 61-94 s on this machine, as in probe D0.6 case D at 72 s), inside the 180 s per-attempt bound (this run used the 120 s bound then in force); the wall total
+of 112 s also holds attempt 1's run, the 10 s backoff and the container start (not itemised).

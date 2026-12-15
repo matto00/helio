@@ -1,7 +1,8 @@
 # Docs
 
 Standalone reference docs not tied to a single package: deployment
-(`deployment.md`), cloud dev-environment bootstrap (`cloud-dev-setup.md`),
+(`deployment.md`), building and booting the backend image locally
+(`backend-image.md`), cloud dev-environment bootstrap (`cloud-dev-setup.md`),
 agent-native integration (`agent-native.md`), the compute-step expression
 grammar (`compute-expression-grammar.md`), uploads (`uploads.md`), Spark
 setup (`spark-setup.md`), dependency & CVE management

@@ -1,0 +1,13 @@
+- `Dockerfile` — dependency resolution and assembly run through scripts/docker-sbt-update.sh (bounded, retried); copies the script and the two repository lists
+- `scripts/docker-sbt-update.sh` — bounded, retried `sbt update` (per-attempt wall bound, download timeouts, backoff, Central-first / mirror-only list switch, launcher-jar assertion) plus `assembly` mode under the winning list
+- `scripts/docker-sbt-repositories.txt` — Maven Central then Google's Central mirror (odd attempts)
+- `scripts/docker-sbt-repositories-mirror-only.txt` — mirror-only list (even attempts)
+- `scripts/docker-sbt-update.selftest.sh` — network-free self-test of the above (backoff delays, bound, no surviving child, list switch, assembly list, committed lists, Dockerfile wiring)
+- `scripts/docker-prepull-base-images.sh` — CI base-image pre-pull with a per-pull bound and bounded retries, images read from the Dockerfile
+- `scripts/docker-prepull-base-images.selftest.sh` — stub-docker self-test of the pre-pull
+- `scripts/docker-sbt-fake-repo.mjs` — fake Maven repository (429 / hang / corrupt / proxy) for the simulations
+- `scripts/docker-install-sbt.selftest.sh` — Dockerfile assertions follow the resolution step into docker-sbt-update.sh
+- `.github/workflows/ci.yml` — docker-image job: pre-pull step, build step timeout, job timeout 8 -> 24 min (build step 17, pre-pull 6) with the D4 arithmetic; the two new self-test steps
+- `package.json` — npm scripts selftest:docker-sbt-update and selftest:docker-prepull-base-images
+- `docs/backend-image.md`, `docs/README.md`, `docs/deployment.md` — dev note on building and booting the image locally
+- `openspec/changes/harden-docker-sbt-dependency-fetch/` — design revisions after the probe, tasks, evidence (probe, red, greens, mutations, mirror checksums, docker build) and the simulation harness

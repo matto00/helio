@@ -1,0 +1,34 @@
+HEL-2142 manual squash verification (owner answer: manual-squash-verified, escalation HEL-2142-1797294666924-4e5b14)
+
+Why: scripts/concertino/squash-branch.sh refused the declared root-level `Dockerfile`. Its declaration parser
+(around lines 441-455) sends a bare span with no `/` and no `.` to the "not path-shaped" branch, so an extensionless
+root file can never count as declared. A Concertino defect; the coordinator is filing the CON ticket. The rendered
+script was not edited and no override flag was used.
+
+origin/main at squash time: 6779ed8015d6d8b035f75ccfc173416c0de40fb0
+merge-base HEAD origin/main: 6779ed8015d6d8b035f75ccfc173416c0de40fb0 (origin/main has not moved since the last merge,
+so a soft reset to the merge-base stages no revert of any sibling commit)
+branch head before squash: 9236b7a2f
+
+Files changed on the branch vs the merge-base, outside openspec/changes/harden-docker-sbt-dependency-fetch/
+(git diff --name-only 6779ed801...HEAD):
+Dockerfile
+docs/backend-image.md
+docs/deployment.md
+docs/README.md
+.github/workflows/ci.yml
+package.json
+scripts/docker-install-sbt.selftest.sh
+scripts/docker-prepull-base-images.selftest.sh
+scripts/docker-prepull-base-images.sh
+scripts/docker-sbt-fake-repo.mjs
+scripts/docker-sbt-repositories-mirror-only.txt
+scripts/docker-sbt-repositories.txt
+scripts/docker-sbt-update.selftest.sh
+scripts/docker-sbt-update.sh
+
+Paths declared in files-modified.md (every backtick span on a bulleted line, change dir excluded, inline-code
+non-paths excluded): the same 14 paths. `diff` of the two sorted lists: no output (IDENTICAL).
+
+Remaining changed paths are all under openspec/changes/harden-docker-sbt-dependency-fetch/, which the change dir
+rule allows.

@@ -1,0 +1,7 @@
+# Mirror-only variant of docker-sbt-repositories.txt (HEL-2142), used on even attempts of scripts/docker-sbt-update.sh.
+# Coursier looks in the local cache of EVERY listed repository before it downloads, so after a failed Central-first
+# attempt, metadata cached from Central pins that module's jars to Central whatever the list order (probe D0.6). A list
+# with no Central entry cannot be pinned there: the retry fetches from the mirror.
+[repositories]
+  local
+  google-mirror: https://maven-central.storage-download.googleapis.com/maven2/

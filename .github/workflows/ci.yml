@@ -195,6 +195,11 @@ jobs:
       # HEL-2138: the backend image's pinned, checksummed, retried sbt install script (file:// fixtures and a stub curl, no
       # network; CI-only like the selftests above, no `.husky/**` change).
       - run: npm run selftest:docker-install-sbt
+      # HEL-2142: the image build's bounded, retried dependency resolution (docker-sbt-update.sh: backoff delays, per-attempt
+      # bound, no surviving child, Central-first / mirror-only list switch) and the base-image pre-pull; stub sbt / docker /
+      # sleep, no network, CI-only like the selftests above, no `.husky/**` change.
+      - run: npm run selftest:docker-sbt-update
+      - run: npm run selftest:docker-prepull-base-images
       # HEL-1825: dependabot-auto-merge.yml's real if:/env:/run: text against a stub gh, plus its mutations (CI-only; no `.husky/**` change).
       - run: npm run check:dependabot-auto-merge:selftest
       # HEL-2076: `npm test` runs in the sharded `frontend-jest` job; these prove its partition (every jest suite in
@@ -977,12 +982,30 @@ jobs:
   # Base images come from mirror.gcr.io in CI (same tags and digests as Docker Hub, HEL-1452); CD uses Docker Hub.
   docker-image:
     runs-on: ubuntu-latest
-    # HEL-1427 D5: measured 195 s (run 37883939609, no layer cache); ~2.5x.
-    timeout-minutes: 8
+    # HEL-2142 D4, worst case with EVERY bound hit (all sequential), each `timeout` counting its 5 s --kill-after grace:
+    # base-image pre-pull 2 images x (3 x (45 s + 5 s) + 5 s + 10 s) = 330 s; build = sbt install 186 s
+    # (docker-install-sbt.sh: 3 x (15 s connect, 60 s total) + 2 s + 4 s) + dependency resolution 585 s
+    # (docker-sbt-update.sh: 3 x (180 s + 5 s) + 10 s + 20 s) + assembly 180 s (no network; measured 108-143 s in CI)
+    # + copies/export 30 s = 981 s; job set-up/report/clean-up 40 s. Total 1351 s; +60 s required headroom = 1411 s,
+    # so 24 min (1440 s, 89 s headroom). The step clamps below (6 + 17 min = 1380 s) plus the 40 s set-up allowance
+    # (1420 s) also fit inside 1440 s. Healthy runs are unchanged (about 220 s, measured 184-222 s); HEL-1427's 8 min
+    # (195 s x ~2.5) could not hold a single bounded retry. The step timeouts clamp the two slow steps to their own
+    # worst case (360 s over 330 s; 1020 s over 981 s). The 180 s per-attempt bound is 2x the slowest measured
+    # mirror-only cold resolution (about 90 s), the path that rescues a jar 429.
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v7
-      # HEL-1452: base images come from mirror.gcr.io (avoids Docker Hub 429s); no fallback, a failed pull fails the job.
-      - run: docker build --build-arg BASE_REGISTRY=mirror.gcr.io/library -t helio-backend:ci-${{ github.sha }} .
+      # HEL-1452: base images come from mirror.gcr.io (avoids Docker Hub 429s). HEL-2142: pulled first, each pull under a
+      # 45 s bound and retried 3 times with backoff, so a registry that stalls or rate-limits cannot hold or fail the build
+      # step on its first answer. A failed pull still fails the job (after its bounded attempts).
+      - name: Pre-pull base images
+        timeout-minutes: 6
+        run: BASE_REGISTRY=mirror.gcr.io/library bash scripts/docker-prepull-base-images.sh Dockerfile
+      # The step timeout bounds the whole build (and so the BuildKit base-image resolution, which could not be probed
+      # locally) whatever the Dockerfile's own bounds do.
+      - name: Build image
+        timeout-minutes: 17
+        run: docker build --build-arg BASE_REGISTRY=mirror.gcr.io/library -t helio-backend:ci-${{ github.sha }} .
       # Report-only: image size evidence for the no-layer-cache trade (HEL-1427 D4).
       - name: Report image layer sizes
         run: |

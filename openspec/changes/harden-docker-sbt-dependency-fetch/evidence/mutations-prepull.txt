@@ -1,0 +1,41 @@
+HEL-2142 evaluation-1 optional item: mutation evidence for scripts/docker-prepull-base-images.sh.
+Command: evidence/harness/run-mutants-prepull.sh   (exit 0, 28 s). One sed mutation per run on a scratch copy; the repo
+copy is untouched; a VACUOUS mutant would fail the run. Raw stdout follows, verbatim.
+------------------------------------------------------------------------------------------------------------------
+=== control: selftest exit 0
+docker-prepull-base-images selftest: PASS
+=== retry-removed: selftest exit 1
+FAIL - two failed pulls per image then success exits 0
+FAIL - each failed pull is reported
+FAIL - backoff is 5 s then 10 s, per image
+FAIL - each image was pulled 3 times
+FAIL - persistent failure: bounded at 3 pulls of the first image, the second is never reached
+FAIL - persistent failure: names the image
+FAIL - persistent failure: backoff is 5 s then 10 s
+docker-prepull-base-images selftest: FAIL (7 failed)
+=== backoff-removed: selftest exit 1
+FAIL - backoff is 5 s then 10 s, per image
+FAIL - persistent failure: backoff is 5 s then 10 s
+docker-prepull-base-images selftest: FAIL (2 failed)
+=== backoff-not-doubling: selftest exit 1
+FAIL - backoff is 5 s then 10 s, per image
+FAIL - persistent failure: backoff is 5 s then 10 s
+docker-prepull-base-images selftest: FAIL (2 failed)
+=== pull-bound-removed: selftest exit 1
+FAIL - a pull that never answers is cut off by the per-pull bound (exit 124 reported)
+docker-prepull-base-images selftest: FAIL (1 failed)
+=== default-bound-changed: selftest exit 1
+FAIL - the default per-pull bound is 45 s
+docker-prepull-base-images selftest: FAIL (1 failed)
+=== registry-ignored: selftest exit 1
+FAIL - pulls both stage images, registry from the environment, no pull for a FROM of an earlier stage
+FAIL - each failed pull is reported
+FAIL - persistent failure: bounded at 3 pulls of the first image, the second is never reached
+FAIL - persistent failure: names the image
+FAIL - the real Dockerfile's base images are the two eclipse-temurin tags
+docker-prepull-base-images selftest: FAIL (5 failed)
+=== failure-not-reported: selftest exit 1
+FAIL - each failed pull is reported
+FAIL - a pull that never answers is cut off by the per-pull bound (exit 124 reported)
+docker-prepull-base-images selftest: FAIL (2 failed)
+=== mutation run: every mutant went red, the control stayed green
