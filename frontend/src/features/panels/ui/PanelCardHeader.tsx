@@ -6,6 +6,7 @@ import {
   useOpenPanelAsk,
 } from "../../ask/PanelAskContext";
 import { getOutputId, isFullscreenEligible } from "../state/panelNarrowing";
+import { panelDisplayTitle } from "../panelDisplayTitle";
 import { ActionsMenu, type ActionsMenuItem } from "../../../shared/chrome/ActionsMenu";
 import { useCanEditPanels } from "../../dashboards/state/dashboardAccessContext";
 import { InlineError } from "../../../shared/chrome/InlineError";
@@ -78,6 +79,7 @@ export function PanelCardHeader({
   // HEL-1773: a viewer's menu offers only what reads (view details, inspect); an editor keeps every panel edit the
   // server allows. The move handle is the layout-edit drag handle, so it is an edit affordance too.
   const canEdit = useCanEditPanels();
+  const displayTitle = panelDisplayTitle(panel.title);
   // HEL-2031: "Ask about this panel" only for a live Output panel, and only where the shell provides the opener.
   const openPanelAsk = useOpenPanelAsk();
   const askItems: ActionsMenuItem[] =
@@ -139,8 +141,8 @@ export function PanelCardHeader({
           </>
         ) : (
           <>
-            <h3 className="panel-grid-card__title" title={panel.title}>
-              {panel.title}
+            <h3 className="panel-grid-card__title" title={displayTitle}>
+              {displayTitle}
             </h3>
           </>
         )}
@@ -159,7 +161,7 @@ export function PanelCardHeader({
               icon="×"
               variant="secondary"
               size="xs"
-              aria-label={`Cancel delete ${panel.title}`}
+              aria-label={`Cancel delete ${displayTitle}`}
               onClick={onCancelDelete}
             />
           </>
@@ -188,7 +190,7 @@ export function PanelCardHeader({
                 variant="secondary"
                 size="xs"
                 className="panel-grid-card__refresh-btn"
-                aria-label={`Refresh ${panel.title}`}
+                aria-label={`Refresh ${displayTitle}`}
                 disabled={isRefreshing}
                 onClick={refresh}
               />
@@ -204,14 +206,14 @@ export function PanelCardHeader({
                 variant="secondary"
                 size="xs"
                 className="panel-grid-card__fullscreen-btn"
-                aria-label={`Fullscreen ${panel.title}`}
+                aria-label={`Fullscreen ${displayTitle}`}
                 title="Fullscreen"
                 onClick={handleOpenFullscreen}
               />
             )}
             {isEditingTitle || menuItems.length === 0 ? null : (
               <ActionsMenu
-                label={`${panel.title} panel actions`}
+                label={`${displayTitle} panel actions`}
                 items={menuItems}
                 triggerAttributes={{ [PANEL_ACTIONS_ATTR]: panel.id }}
               />
@@ -220,8 +222,8 @@ export function PanelCardHeader({
               <button
                 type="button"
                 className="panel-grid-card__handle"
-                aria-label={`Move ${panel.title} panel`}
-                title={`Move ${panel.title} panel`}
+                aria-label={`Move ${displayTitle} panel`}
+                title={`Move ${displayTitle} panel`}
               >
                 {/* F-099: a grip-vertical glyph reads as distinctly different
                       from the adjacent ActionsMenu trigger's horizontal 3-dot

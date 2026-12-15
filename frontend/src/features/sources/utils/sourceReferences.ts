@@ -1,3 +1,4 @@
+import { panelDisplayTitle } from "../../panels/panelDisplayTitle";
 import type { SourceReferenceSummary } from "../types/dataSource";
 
 /** HEL-1258: the ONE formatter for "Used by" and both delete warnings. It formats the server's reference
@@ -50,7 +51,9 @@ export function summarizeSourceUsage(
     ...summary.pipelines.map(
       (p) => `${p.name} (${p.references.map((k) => KIND_LABELS[k] ?? k).join(", ")})`,
     ),
-    ...summary.panels.map((p) => `${p.title} (form panel on ${p.dashboardName})`),
+    ...summary.panels.map(
+      (p) => `${panelDisplayTitle(p.title)} (form panel on ${p.dashboardName})`,
+    ),
   ];
   const hidden = summary.hiddenPipelineCount + summary.hiddenPanelCount;
   if (hidden > 0) lines.push(`${hidden} you cannot access`);

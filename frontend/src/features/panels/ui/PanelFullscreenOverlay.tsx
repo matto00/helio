@@ -16,6 +16,7 @@ import {
   distinctValuesFetcher,
 } from "../state/panelReadScope";
 import { useViewerControls } from "../hooks/useViewerControls";
+import { panelDisplayTitle } from "../panelDisplayTitle";
 import type { PanelDataResult } from "../hooks/usePanelData";
 import type { OutputControlSpec, Panel } from "../types/panel";
 import type { ChartClickSelection, ChartInspectConfig } from "../../../utils/chartClickSelection";
@@ -194,9 +195,9 @@ export function PanelFullscreenOverlay({
       onClose={onClose}
       size="full"
       className="panel-fullscreen-overlay"
-      title={panel.title}
+      title={panelDisplayTitle(panel.title)}
       description={<span className="eyebrow">{panel.type}</span>}
-      ariaLabel={`${panel.title} fullscreen`}
+      ariaLabel={`${panelDisplayTitle(panel.title)} fullscreen`}
       headerActions={
         // HEL-1207 A1. Gated on `open` like the body: a closed overlay renders no second trigger.
         open && outputId ? (

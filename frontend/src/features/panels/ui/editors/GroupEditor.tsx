@@ -23,6 +23,7 @@ import { updatePanelGroup } from "../../state/panelGroupThunks";
 import type { GroupPanel } from "../../types/panel";
 import type { GroupArrangement, GroupMember, GroupRole } from "../../types/panelConfigs";
 import { panelKindLabel } from "../../state/groupEditorModel";
+import { panelDisplayTitle } from "../../panelDisplayTitle";
 import "../GroupPanels.css";
 import type { DirtyChangeCallback, PanelEditorHandle } from "./editorTypes";
 
@@ -63,7 +64,10 @@ export const GroupEditor = forwardRef<PanelEditorHandle, GroupEditorProps>(funct
   const addId = useId();
   const { push: pushToast } = useToast();
 
-  const titleOf = useMemo(() => new Map(allPanels.map((p) => [p.id, p.title])), [allPanels]);
+  const titleOf = useMemo(
+    () => new Map(allPanels.map((p) => [p.id, panelDisplayTitle(p.title)])),
+    [allPanels],
+  );
   const kindOf = useMemo(
     () => new Map(allPanels.map((p) => [p.id, panelKindLabel(p)])),
     [allPanels],
@@ -190,7 +194,7 @@ export const GroupEditor = forwardRef<PanelEditorHandle, GroupEditorProps>(funct
           disabled={candidates.length === 0 || members.length >= GROUP_MAX_MEMBERS}
           options={candidates.map((p) => ({
             value: p.id,
-            label: `${p.title || "Untitled panel"} (${panelKindLabel(p)})`,
+            label: `${panelDisplayTitle(p.title)} (${panelKindLabel(p)})`,
           }))}
           onChange={(id) => setMembers((prev) => [...prev, { panelId: id }])}
         />

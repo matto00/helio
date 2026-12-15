@@ -12,7 +12,9 @@ const list = (v: unknown): Rec[] => (Array.isArray(v) ? v.map(rec).filter((r) =>
 
 function add(out: NameEntry[], id: unknown, kind: ResourceKind | undefined, name?: unknown) {
   const key = str(id);
-  if (key !== undefined && kind !== undefined) out.push({ id: key, kind, name: str(name) });
+  // HEL-2134: a whitespace-only name (a stored blank panel title) counts as absent, like an empty one.
+  const label = typeof name === "string" ? name.trim() : name;
+  if (key !== undefined && kind !== undefined) out.push({ id: key, kind, name: str(label) });
 }
 
 function entriesFromDetail(input: Rec | null, parsed: unknown): NameEntry[] {

@@ -39,6 +39,7 @@ import { usePanelReadScope } from "../../state/panelReadScope";
 import { refreshPanelStatusNow } from "../../state/panelStatusStore";
 import { useOutputRetention } from "../../hooks/useOutputRetention";
 import type { DashboardLayout } from "../../../dashboards/types/dashboard";
+import { panelDisplayTitle } from "../../panelDisplayTitle";
 import type { Panel } from "../../types/panel";
 import { getPanelCardStyle } from "../PanelCard";
 import { PanelCardBody } from "../PanelCardBody";
@@ -348,7 +349,7 @@ export function MobilePanelStack({
                 onClick={(e) => handleItemClick(panel.id, e)}
               >
                 <div className="mobile-panel-stack__header mobile-panel-stack__header--with-actions">
-                  <h3 className="panel-grid-card__title">{panel.title}</h3>
+                  <h3 className="panel-grid-card__title">{panelDisplayTitle(panel.title)}</h3>
                   {/* HEL-1207 A1: the stack has no footer, so provenance sits beside the title. */}
                   <PanelProvenance panel={panel} />
                 </div>

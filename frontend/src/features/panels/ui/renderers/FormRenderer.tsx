@@ -3,6 +3,7 @@
 
 import { useCanEditPanels } from "../../../dashboards/state/dashboardAccessContext";
 import { FormPanelView } from "../form/FormPanelView";
+import { panelDisplayTitle } from "../../panelDisplayTitle";
 import type { FormPanel } from "../../types/panel";
 
 interface FormRendererProps {
@@ -28,7 +29,7 @@ export function FormRenderer({ panel }: FormRendererProps) {
   }
   return (
     <FormPanelView
-      title={panel.title}
+      title={panelDisplayTitle(panel.title)}
       panelId={panel.id}
       config={panel.config}
       formOwnerId={panel.ownerId}

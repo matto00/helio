@@ -1,5 +1,6 @@
 package com.helio.services.patchsets
 
+import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.panels.{CreatePanelRequest, PanelAppearancePayload, PanelAppearanceResponse, PanelResponse, UpdatePanelRequest}
 import com.helio.api.protocols.pipelines.{CreatePipelineStepRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutItemPayload, DashboardLayoutItemResponse, DashboardLayoutPatchPayload, DashboardResponse, UpdateDashboardRequest}
@@ -62,7 +63,7 @@ private[services] object PatchSetUndoInverse {
 
   def fullPanelInverse(response: PanelResponse): UpdatePanelRequest =
     UpdatePanelRequest(
-      title      = Some(response.title),
+      title      = Some(RequestValidation.normalizePanelTitle(Some(response.title))), // HEL-2134: a stored blank restores as the default
       appearance = Some(fullPanelAppearancePatch(response.appearance)),
       `type`     = None,
       config     = Some(fullConfigInverse(response.config, response.`type`))

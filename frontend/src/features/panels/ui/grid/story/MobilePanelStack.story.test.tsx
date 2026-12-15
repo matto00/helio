@@ -191,6 +191,7 @@ describe("MobilePanelStack stories (flag off)", () => {
     const titles = [
       ...container.querySelectorAll(".mobile-panel-stack__item .panel-grid-card__title"),
     ].map((el) => el.textContent);
-    expect(titles).toEqual(["Launch", "Launch", "launch ", "Notes"]);
+    // HEL-2134: the heading now shows the trimmed display title ("launch " rendered with a trailing space before).
+    expect(titles).toEqual(["Launch", "Launch", "launch", "Notes"]);
   });
 });

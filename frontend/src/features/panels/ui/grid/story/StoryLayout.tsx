@@ -7,6 +7,7 @@ import React, { useEffect, useReducer } from "react";
 
 import { fetchOutputMeta, getOutputMetaCached } from "../../../state/outputMetaCache";
 import { getOutputId } from "../../../state/panelNarrowing";
+import { panelDisplayTitle } from "../../../panelDisplayTitle";
 import type { ImagePanel as ImagePanelModel, Panel } from "../../../types/panel";
 import { ImagePanel } from "../../ImagePanel";
 import { normalizeStoryTitle } from "./storyGroups";
@@ -55,7 +56,8 @@ export function metricLabel(panel: Panel, storyTitle: string): string | null {
 
 /** A member's accessible name inside a story, where every member carries the same title: "Revenue chart". */
 export function storyMemberName(panel: Panel, role: StoryRole): string {
-  return role === "other" ? panel.title : `${panel.title} ${role}`;
+  const title = panelDisplayTitle(panel.title);
+  return role === "other" ? title : `${title} ${role}`;
 }
 
 function sectionKey(section: StorySection): string {

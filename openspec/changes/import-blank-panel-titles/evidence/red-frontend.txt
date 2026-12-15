@@ -1,0 +1,17 @@
+RED run on unchanged production code (HEL-2134, task 3.2).
+Command (frontend/): nice -n 19 npm test -- --maxWorkers=3 --testPathPatterns="blankTitle"
+The tool truncated the middle of the DOM dumps; the retained verbatim lines are below (header, key failures, summary).
+
+FAIL src/features/panels/ui/PanelCardHeader.blankTitle.test.tsx
+  PanelCardHeader with a blank stored title > names the heading and the actions button for the title ""
+    TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Untitled panel"
+    (rendered: <h3 class="panel-grid-card__title" title=""/>, button aria-label=" panel actions", "Refresh ", "Fullscreen ", "Move  panel")
+  (the "  " case: rendered buttons aria-label="   panel actions", "Move    panel")
+FAIL src/features/panels/ui/renderers/GroupRenderer.blankTitle.test.tsx
+  GroupRenderer with blank member titles > lists a blank and a whitespace-only member title as Untitled panel
+    - Expected  - 2   + Received  + 2
+      -   "Untitled panel",   -   "Untitled panel",
+      +   "",                  +   "   ",
+
+Test Suites: 2 failed, 2 total
+Tests:       3 failed, 1 passed, 4 total   (the passing one is the stored "Untitled Panel" shown-as-is guard)

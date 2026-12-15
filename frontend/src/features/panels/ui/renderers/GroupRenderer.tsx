@@ -9,12 +9,16 @@ import { Layers } from "lucide-react";
 import { EmptyState } from "../../../../shared/ui/EmptyState";
 import { ICON_SIZE } from "../../../../shared/ui/iconSize";
 import { useAppSelector } from "../../../../hooks/reduxHooks";
+import { panelDisplayTitle } from "../../panelDisplayTitle";
 import type { GroupPanel } from "../../types/panel";
 import "../GroupPanels.css";
 
 export function GroupRenderer({ panel }: { panel: GroupPanel }) {
   const items = useAppSelector((state) => state.panels.items);
-  const titles = useMemo(() => new Map(items.map((p) => [p.id, p.title])), [items]);
+  const titles = useMemo(
+    () => new Map(items.map((p) => [p.id, panelDisplayTitle(p.title)])),
+    [items],
+  );
   const live = panel.config.members.filter((m) => titles.has(m.panelId));
   if (live.length === 0) {
     return (
@@ -26,7 +30,7 @@ export function GroupRenderer({ panel }: { panel: GroupPanel }) {
     );
   }
   return (
-    <ul className="group-renderer" aria-label={`${panel.title} members`}>
+    <ul className="group-renderer" aria-label={`${panelDisplayTitle(panel.title)} members`}>
       {panel.config.members.map((m) => (
         <li key={m.panelId}>
           {titles.get(m.panelId) ?? "Missing panel"}

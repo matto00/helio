@@ -56,7 +56,7 @@ export function ProvenanceTrigger({
     panelId,
     cacheKey: key,
     fetcher,
-    label: panelTitle ? `Data provenance for ${panelTitle}` : "Data provenance",
+    label: panelTitle?.trim() ? `Data provenance for ${panelTitle.trim()}` : "Data provenance",
     outputId,
     comparisonKey: comparisonStoreKey(variant, panelId),
   });

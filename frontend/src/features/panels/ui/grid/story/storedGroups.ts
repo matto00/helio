@@ -5,6 +5,7 @@ import type { DashboardLayoutItem } from "../../../../dashboards/types/dashboard
 import type { Panel } from "../../../types/panel";
 import type { GroupArrangement, GroupRole } from "../../../types/panelConfigs";
 import { groupMemberIds } from "../../../state/gridPanels";
+import { panelDisplayTitle } from "../../../panelDisplayTitle";
 import type { StoryGroup } from "./storyGroups";
 import { defaultGroupRoles, resolveGroupRole } from "./groupRoles";
 import {
@@ -42,7 +43,7 @@ export function storedStoryGroups(
     out.push({
       key: panel.id,
       normalizedTitle: `group:${panel.id}`,
-      title: panel.title.trim(),
+      title: panelDisplayTitle(panel.title), // HEL-2134: every card label built from group.title inherits the fallback
       memberIds: ids,
       readingOrderIds: ids,
       box: { x: item.x, y: item.y, w: item.w, h: item.h },
