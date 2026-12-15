@@ -1,0 +1,3 @@
+$ openspec validate rename-refine-drawer-remaining-specs --type change --strict
+Change 'rename-refine-drawer-remaining-specs' is valid
+exit=0

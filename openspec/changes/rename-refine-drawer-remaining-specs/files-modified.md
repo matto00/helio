@@ -1,0 +1,8 @@
+- `openspec/changes/rename-refine-drawer-remaining-specs/specs/conversational-refinement/spec.md` — delta: refinement drawer -> dialog
+- `openspec/changes/rename-refine-drawer-remaining-specs/specs/keyboard-shortcut-declarations/spec.md` — delta: drop the refinement chat drawer example
+- `openspec/changes/rename-refine-drawer-remaining-specs/specs/loading-state-pattern/spec.md` — delta: dialog's progress indicator
+- `openspec/changes/rename-refine-drawer-remaining-specs/specs/motion-primitives/spec.md` — delta: refinement dialog
+- `openspec/changes/rename-refine-drawer-remaining-specs/specs/patch-set-apply/spec.md` — delta: refinement dialog (two requirements)
+- `openspec/changes/rename-refine-drawer-remaining-specs/specs/tier-gated-assistant-access/spec.md` — delta: refinement dialog
+- `openspec/changes/rename-refine-drawer-remaining-specs/{proposal,design,tasks,ticket}.md`, `evidence/*.txt` — change artifacts and evidence
+- Live `openspec/specs/**` change only at archive (Delivery); no code, test or DESIGN.md edits

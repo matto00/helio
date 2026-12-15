@@ -1,0 +1,39 @@
+diff of each live requirement block (openspec/specs/<cap>/spec.md) against the delta block (changes/.../specs/<cap>/spec.md); "<" live, ">" delta
+=== tier-gated-assistant-access :: Refinement surface renders tier denials
+7c7
+< - **THEN** the refinement drawer shows the server message as its error state
+---
+> - **THEN** the refinement dialog shows the server message as its error state
+=== patch-set-apply :: A proposed patch set carries a server-minted proposalId
+6c6
+< hand-off reads in place of any model-written value), so re-opening the same proposal (the refinement drawer, a reloaded
+---
+> hand-off reads in place of any model-written value), so re-opening the same proposal (the refinement dialog, a reloaded
+=== patch-set-apply :: Review page shows an already-applied proposal as final
+8c8
+< - **WHEN** a user re-enters an already-applied proposal from the refinement drawer or the assistant hand-off and accepts
+---
+> - **WHEN** a user re-enters an already-applied proposal from the refinement dialog or the assistant hand-off and accepts
+=== motion-primitives :: Subtle drops translate entrances on existing overlays
+2c2
+< Under Motion = Subtle the toast, the mobile navigation sheet and the refinement chat drawer SHALL enter and leave with
+---
+> Under Motion = Subtle the toast, the mobile navigation sheet and the refinement dialog SHALL enter and leave with
+=== conversational-refinement :: A refused refinement root SHALL use the existing repair and error path
+7c7
+< drawer shows the user verbatim, SHALL address the user in the second person, SHALL tell the user how to proceed
+---
+> dialog shows the user verbatim, SHALL address the user in the second person, SHALL tell the user how to proceed
+=== loading-state-pattern :: Short in-place work continues to use the accent border-spinner
+5c5
+< drawer's progress row, and the route-level `Suspense` fallback. No such indicator SHALL be replaced by a
+---
+> dialog's progress indicator, and the route-level `Suspense` fallback. No such indicator SHALL be replaced by a
+=== keyboard-shortcut-declarations :: Global bindings may opt into suppression while a modal surface is open
+9,10c9,10
+< - **WHEN** a modal surface that is not a native dialog — such as the mobile navigation sheet or the
+<   refinement chat drawer — is open
+---
+> - **WHEN** a modal surface that is not a native dialog — such as the mobile navigation sheet —
+>   is open
+result: every block differs only by the lines in design.md D1 and D2

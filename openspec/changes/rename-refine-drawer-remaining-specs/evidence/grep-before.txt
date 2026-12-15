@@ -1,0 +1,22 @@
+$ grep -rni drawer openspec/specs   (at a894a79a1, branch base)
+openspec/specs/loading-state-pattern/spec.md:125:drawer's progress row, and the route-level `Suspense` fallback. No such indicator SHALL be replaced by a
+openspec/specs/motion-primitives/spec.md:95:Under Motion = Subtle the toast, the mobile navigation sheet and the refinement chat drawer SHALL enter and leave with
+openspec/specs/tier-gated-assistant-access/spec.md:137:- **THEN** the refinement drawer shows the server message as its error state
+openspec/specs/authoring-conversation-state/spec.md:99:The chat drawer SHALL display the conversation's turns as they occur and SHALL NOT automatically
+openspec/specs/authoring-conversation-state/spec.md:103:#### Scenario: A completed turn keeps the drawer open for a follow-up, not an automatic hand-off
+openspec/specs/authoring-conversation-state/spec.md:105:- **THEN** the chat surface appends that turn to the visible thread and keeps the drawer open with
+openspec/specs/ask-ui/spec.md:105:Every ask control SHALL be reachable and operable by keyboard. Opening the panel ask drawer SHALL move focus to the
+openspec/specs/ask-ui/spec.md:111:#### Scenario: Drawer focus return
+openspec/specs/ask-ui/spec.md:112:- **WHEN** a keyboard user opens "Ask about this panel" from a panel's ⋮ menu and then closes the drawer with Escape
+openspec/specs/ask-ui/spec.md:158:When an ask surface's scope changes (a different panel in the drawer, or a different Output on the sheet), the typed
+openspec/specs/ask-ui/spec.md:162:#### Scenario: Dashboard switch with the drawer mounted
+openspec/specs/ask-ui/spec.md:163:- **WHEN** a user types a question in the ask drawer for panel A, closes it, and opens "Ask about this panel" on panel B
+openspec/specs/ask-ui/spec.md:171:The panel ask drawer (desktop) and sheet (at or below 768 px) SHALL be titled `Ask about "<panel title>"`, using the
+openspec/specs/ask-ui/spec.md:180:- **THEN** the drawer's heading reads `Ask about "Revenue by month"` and the dialog's accessible name is the same
+openspec/specs/ask-ui/spec.md:192:- **WHEN** the panel is renamed while its ask drawer is open
+openspec/specs/patch-set-apply/spec.md:293:hand-off reads in place of any model-written value), so re-opening the same proposal (the refinement drawer, a reloaded
+openspec/specs/patch-set-apply/spec.md:346:- **WHEN** a user re-enters an already-applied proposal from the refinement drawer or the assistant hand-off and accepts
+openspec/specs/keyboard-shortcut-declarations/spec.md:130:  refinement chat drawer — is open
+openspec/specs/conversational-refinement/spec.md:142:drawer shows the user verbatim, SHALL address the user in the second person, SHALL tell the user how to proceed
+openspec/specs/chat-message-rendering/spec.md:61:mechanism `AuthoringChatDrawer` already uses. When the successful tool is `propose_pipeline` or
+count: 20 lines in 9 capabilities
