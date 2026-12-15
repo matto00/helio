@@ -1,0 +1,171 @@
+HEL-1577 cycle 2 mutation runs. Each is the stdout saved by hand, see the closing note of
+  npm test -- --maxWorkers=1 --testPathPatterns=sessionCheck.supersede
+run from frontend/ with one source line mutated and reverted afterwards.
+
+=== M10: sessionCheck.ts success path
+  mutated:  return deps.isSuperseded() ? { kind: "superseded" } : { kind: "user", user };
+  to:       return { kind: "user", user };
+  new test: "a sign-in that lands while the FIRST request is in flight is not replaced by that request's late 200"
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=1 --testPathPatterns=sessionCheck.supersede
+
+FAIL src/features/auth/state/sessionCheck.supersede.test.ts
+  ● a sign-in over an unresolved session check (D5, D5a) › a sign-in that lands while the FIRST request is in flight is not replaced by that request's late 200
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "user-b"
+    Received: "user-a"
+
+      146 |     await check;
+      147 |     expect(statusOf(l)).toBe("authenticated");
+    > 148 |     expect(l.store.getState().auth.currentUser?.id).toBe("user-b");
+          |                                                     ^
+      149 |   });
+      150 |
+      151 |   it("an MFA challenge is kept (not cleared by the check's 401), and A's state is gone", async () => {
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.supersede.test.ts:148:53)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 14 passed, 15 total
+Snapshots:   0 total
+Time:        4.627 s
+Ran all test suites matching sessionCheck.supersede.
+exit code 1
+
+=== M11: authSlice.ts rehydrateAuth, the epoch rule (now the only rule)
+  mutated:  isSuperseded: () => getSessionEpoch() !== startEpoch,
+  to:       isSuperseded: () => false,
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=1 --testPathPatterns=sessionCheck.supersede
+
+FAIL src/features/auth/state/sessionCheck.supersede.test.ts (5.374 s)
+  ● a sign-in over an unresolved session check (D5, D5a) › login discards the earlier session's state before B's session lands, and a later 401 changes nothing
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 2
+
+      117 |       await jest.advanceTimersByTimeAsync(5000);
+      118 |       await check;
+    > 119 |       expect(l.service.getMeRequest).toHaveBeenCalledTimes(1); // the superseded loop never sent its retry
+          |                                      ^
+      120 |       expect(statusOf(l)).toBe("authenticated");
+      121 |       expect(l.store.getState().auth.currentUser?.id).toBe("user-b");
+      122 |     },
+
+      at src/features/auth/state/sessionCheck.supersede.test.ts:119:38
+
+  ● a sign-in over an unresolved session check (D5, D5a) › register discards the earlier session's state before B's session lands, and a later 401 changes nothing
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 2
+
+      117 |       await jest.advanceTimersByTimeAsync(5000);
+      118 |       await check;
+    > 119 |       expect(l.service.getMeRequest).toHaveBeenCalledTimes(1); // the superseded loop never sent its retry
+          |                                      ^
+      120 |       expect(statusOf(l)).toBe("authenticated");
+      121 |       expect(l.store.getState().auth.currentUser?.id).toBe("user-b");
+      122 |     },
+
+      at src/features/auth/state/sessionCheck.supersede.test.ts:119:38
+
+  ● a sign-in over an unresolved session check (D5, D5a) › OAuth callback discards the earlier session's state before B's session lands, and a later 401 changes nothing
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 2
+
+      117 |       await jest.advanceTimersByTimeAsync(5000);
+      118 |       await check;
+    > 119 |       expect(l.service.getMeRequest).toHaveBeenCalledTimes(1); // the superseded loop never sent its retry
+          |                                      ^
+      120 |       expect(statusOf(l)).toBe("authenticated");
+      121 |       expect(l.store.getState().auth.currentUser?.id).toBe("user-b");
+      122 |     },
+
+      at src/features/auth/state/sessionCheck.supersede.test.ts:119:38
+
+  ● a sign-in over an unresolved session check (D5, D5a) › a sign-in that lands while the FIRST request is in flight is not undone by that request's 401
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "authenticated"
+    Received: "unauthenticated"
+
+      132 |     fail(httpError(401));
+      133 |     await check;
+    > 134 |     expect(statusOf(l)).toBe("authenticated");
+          |                         ^
+      135 |     expect(l.store.getState().auth.currentUser?.id).toBe("user-b");
+      136 |   });
+      137 |
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.supersede.test.ts:134:25)
+
+  ● a sign-in over an unresolved session check (D5, D5a) › a sign-in that lands while the FIRST request is in flight is not replaced by that request's late 200
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "user-b"
+    Received: "user-a"
+
+      146 |     await check;
+      147 |     expect(statusOf(l)).toBe("authenticated");
+    > 148 |     expect(l.store.getState().auth.currentUser?.id).toBe("user-b");
+          |                                                     ^
+      149 |   });
+      150 |
+      151 |   it("an MFA challenge is kept (not cleared by the check's 401), and A's state is gone", async () => {
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.supersede.test.ts:149:53)
+
+  ● a sign-in over an unresolved session check (D5, D5a) › an MFA challenge is kept (not cleared by the check's 401), and A's state is gone
+
+    expect(received).toEqual(expected)
+
+    Expected: {"challengeToken": "tok-1"}
+    Received: null
+
+      159 |     await jest.advanceTimersByTimeAsync(5000);
+      160 |     await check;
+    > 161 |     expect(l.store.getState().auth.mfaChallenge).toEqual({ challengeToken: "tok-1" });
+          |                                                  ^
+      162 |   });
+
+  ● a sign-in over an unresolved session check (D5, D5a) › signing in and out while the check waits leaves the user signed out when the retry answers 200
+
+    expect(received).toBe(expected)
+
+    Expected: "unauthenticated"
+    Received: "authenticated"
+
+      175 |     await jest.advanceTimersByTimeAsync(5000);
+      176 |     await check;
+    > 177 |     expect(statusOf(l)).toBe("unauthenticated");
+          |                         ^
+      178 |     expect(l.store.getState().auth.currentUser).toBeNull();
+      179 |   });
+
+Test Suites: 1 failed, 1 total
+Tests:       7 failed, 8 passed, 15 total
+Snapshots:   0 total
+Time:        5.958 s
+Ran all test suites matching sessionCheck.supersede.
+exit code 1
+
+(Transcription note: this file was saved by hand from the tool result. All 7 M11 failures are present; the last three code
+ frames lack their trailing "^" and following lines, and the late-200 frame line number reads 149 where the runner printed 148 in
+ M10. Counts are as the runner printed: 7 failed, 8 passed.)
+
+=== CR1b: the removed status/mfaChallenge conditions
+  Not mutation-testable: with the epoch rule alone every test above passes, because the conditions were unreachable
+  (see design.md D5). The epoch rule itself is shown red by M11.

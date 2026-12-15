@@ -1,0 +1,19 @@
+$ DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1577 DB_USER=$USER DEV_PORT=7009 BACKEND_PORT=9916 nice -n 19 npx playwright test e2e/hel1577-measure.spec.ts --workers=1 --reporter=list
+(unfixed build; the measure spec is a local harness, not committed. Raw stdout.)
+
+Running 2 tests using 1 worker
+
+HEL1577-LOGIN-FORM-MS [1216,1196,1119,1136,1127,1266,1328,1219,1183,1170,1139,1172]
+  ok  1 [dev] logged-out visitor: time to a visible login form (15.2s)
+[HEL-1300 e2e] throwaway user: hel1577-bucket-1797368586659-66428@example.test
+HEL1577-BUCKET ok=118 limited=7 retryAfter=53
+HEL1577-AFTER url=http://localhost:7009/login me=[429] at=[1160] limitedSeen=7
+  ok  2 [dev] a really exhausted bucket (18.7s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  2 passed (34.6s)
+
+Reading: 125 real GET /api/dashboards with a logged-in user's cookie -> 118 x 200 then 7 x 429 (Retry-After: 53).
+Loading /dashboards in that window: GET /api/auth/me answered 429 and the page ended on /login (the bug, with the real limiter).
+Logged-out baseline (unfixed): navigation to a visible login form, 12 loads, ms: min 1119, median ~1174, max 1328.

@@ -1,0 +1,461 @@
+HEL-1577 red run, unit (cycle 2: regenerated from unfixed code, replaces the cycle-1 condensed file).
+
+Setup: git worktree add --detach <scratch>/red-base b564d1517   (the base commit; no HEL-1577 source change)
+       the committed spec files sessionCheck.test.ts, ProtectedRoute.unavailable.test.tsx and the fixture
+       authSliceFixtures.ts copied in; frontend/node_modules symlinked to the lane worktree's.
+Run from <scratch>/red-base/frontend. Each block below is the runner's stdout as the tool returned it, split with
+--testNamePattern because the tool truncates one result at about 10,000 characters.
+
+Block 0: the spec exactly as committed, repo jest config:
+  $ nice -n 19 npx jest --config jest.config.cjs --maxWorkers=1 --testPathPatterns=state/sessionCheck.test
+  (exit code 1)
+FAIL src/features/auth/state/sessionCheck.test.ts
+  ● Test suite failed to run
+
+    src/features/auth/state/sessionCheck.test.ts:5:45 - error TS2305: Module '"./authSlice"' has no exported member 'setUnavailable'.
+
+    5 import { clearAuth, rehydrateAuth, setAuth, setUnavailable } from "./authSlice";
+                                                  ~~~~~~~~~~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        3.835 s
+Ran all test suites matching state/sessionCheck.test.
+
+That is a compile failure (the unfixed slice lacks the new export), which says nothing about behaviour. For behaviour,
+the next blocks use a scratch config (jest.red.config.cjs in the red-base tree only: the repo config with
+ts-jest `diagnostics: false`), so the same spec runs and fails on assertions. Run:
+  $ nice -n 19 npx jest --config jest.red.config.cjs --maxWorkers=1 --testPathPatterns=state/sessionCheck.test [--testNamePattern=...]
+The full-file run (21 failed, 3 passed, 24 total) was truncated by the tool in the middle (the "503 is retried" case),
+which is why blocks 1 to 3 re-run it in parts. The 3 that pass are two 401 cases and the 200 case (those are what
+the unfixed code already did right).
+
+================ Block 1: --testNamePattern="Retry-After"  (exit code 1)
+FAIL src/features/auth/state/sessionCheck.test.ts
+  ● the session check (rehydrateAuth) › 429 with Retry-After: 7 waits at least 7 s, stays loading, then signs in
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "loading"
+    Received: "unauthenticated"
+
+      77 |     const { store, done, sentAt } = startCheck();
+      78 |     await jest.advanceTimersByTimeAsync(6999);
+    > 79 |     expect(statusOf(store)).toBe("loading");
+         |                             ^
+      80 |     expect(sentAt).toEqual([0]);
+      81 |     await jest.advanceTimersByTimeAsync(1);
+      82 |     await done;
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:79:29)
+
+  ● the session check (rehydrateAuth) › adds 0-3 s of jitter on top of Retry-After, never less than asked
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Matcher error: received value must be a number or bigint
+
+    Received has value: undefined
+
+      91 |     await jest.advanceTimersByTimeAsync(10000);
+      92 |     await done;
+    > 93 |     expect(sentAt[1]).toBeGreaterThanOrEqual(7000);
+         |                       ^
+      94 |     expect(sentAt[1]).toBeLessThanOrEqual(10000);
+      95 |     expect(sentAt[1]).toBeGreaterThan(9900);
+      96 |   });
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:93:23)
+
+  ● the session check (rehydrateAuth) › a Retry-After that is not whole non-negative seconds ("Wed, 21 Oct 2026 07:28:00 GMT") falls back to backoff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        0,
+    -   500,
+      ]
+
+      103 |       await jest.advanceTimersByTimeAsync(1000);
+      104 |       await done;
+    > 105 |       expect(sentAt).toEqual([0, 500]); // first backoff 1 s, half fixed, jitter 0
+          |                      ^
+      106 |     },
+      107 |   );
+      108 |
+
+      at src/features/auth/state/sessionCheck.test.ts:105:22
+
+  ● the session check (rehydrateAuth) › a Retry-After that is not whole non-negative seconds ("-3") falls back to backoff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        0,
+    -   500,
+      ]
+
+      103 |       await jest.advanceTimersByTimeAsync(1000);
+      104 |       await done;
+    > 105 |       expect(sentAt).toEqual([0, 500]); // first backoff 1 s, half fixed, jitter 0
+          |                      ^
+      106 |     },
+      107 |   );
+      108 |
+
+      at src/features/auth/state/sessionCheck.test.ts:105:22
+
+  ● the session check (rehydrateAuth) › a Retry-After that is not whole non-negative seconds ("1.5") falls back to backoff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        0,
+    -   500,
+      ]
+
+      103 |       await jest.advanceTimersByTimeAsync(1000);
+      104 |       await done;
+    > 105 |       expect(sentAt).toEqual([0, 500]); // first backoff 1 s, half fixed, jitter 0
+          |                      ^
+      106 |     },
+      107 |   );
+      108 |
+
+      at src/features/auth/state/sessionCheck.test.ts:105:22
+
+  ● the session check (rehydrateAuth) › a Retry-After that is not whole non-negative seconds ("soon") falls back to backoff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        0,
+    -   500,
+      ]
+
+      103 |       await jest.advanceTimersByTimeAsync(1000);
+      104 |       await done;
+    > 105 |       expect(sentAt).toEqual([0, 500]); // first backoff 1 s, half fixed, jitter 0
+          |                      ^
+      106 |     },
+      107 |   );
+      108 |
+
+      at src/features/auth/state/sessionCheck.test.ts:105:22
+
+  ● the session check (rehydrateAuth) › a Retry-After that is not whole non-negative seconds ("") falls back to backoff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        0,
+    -   500,
+      ]
+
+      103 |       await jest.advanceTimersByTimeAsync(1000);
+      104 |       await done;
+    > 105 |       expect(sentAt).toEqual([0, 500]); // first backoff 1 s, half fixed, jitter 0
+          |                      ^
+      106 |     },
+      107 |   );
+      108 |
+
+      at src/features/auth/state/sessionCheck.test.ts:105:22
+
+  ● the session check (rehydrateAuth) › a 429 with no Retry-After backs off
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        0,
+    -   500,
+      ]
+
+      112 |     await jest.advanceTimersByTimeAsync(1000);
+      113 |     await done;
+    > 114 |     expect(sentAt).toEqual([0, 500]);
+          |                    ^
+      115 |   });
+      116 |
+      117 |   it.each([
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:114:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 16 skipped, 24 total
+Snapshots:   0 total
+Time:        2.185 s
+Ran all test suites matching state/sessionCheck.test with tests matching "Retry-After".
+
+================ Block 2: --testNamePattern="retried"  (exit code 1)
+FAIL src/features/auth/state/sessionCheck.test.ts
+  ● the session check (rehydrateAuth) › 503 is retried and never signs out
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "unauthenticated"
+
+      125 |     const { store, done } = startCheck();
+      126 |     await jest.advanceTimersByTimeAsync(1000);
+    > 127 |     expect(statusOf(store)).not.toBe("unauthenticated");
+          |                                 ^
+      128 |     await done;
+      129 |     expect(statusOf(store)).toBe("authenticated");
+      130 |   });
+
+      at src/features/auth/state/sessionCheck.test.ts:127:33
+
+  ● the session check (rehydrateAuth) › 500 is retried and never signs out
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "unauthenticated"
+
+      125 |     const { store, done } = startCheck();
+      126 |     await jest.advanceTimersByTimeAsync(1000);
+    > 127 |     expect(statusOf(store)).not.toBe("unauthenticated");
+          |                                 ^
+      128 |     await done;
+      129 |     expect(statusOf(store)).toBe("authenticated");
+      130 |   });
+
+      at src/features/auth/state/sessionCheck.test.ts:127:33
+
+  ● the session check (rehydrateAuth) › 408 is retried and never signs out
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "unauthenticated"
+
+      125 |     const { store, done } = startCheck();
+      126 |     await jest.advanceTimersByTimeAsync(1000);
+    > 127 |     expect(statusOf(store)).not.toBe("unauthenticated");
+          |                                 ^
+      128 |     await done;
+      129 |     expect(statusOf(store)).toBe("authenticated");
+      130 |   });
+
+      at src/features/auth/state/sessionCheck.test.ts:127:33
+
+  ● the session check (rehydrateAuth) › a network error is retried and never signs out
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "unauthenticated"
+
+      125 |     const { store, done } = startCheck();
+      126 |     await jest.advanceTimersByTimeAsync(1000);
+    > 127 |     expect(statusOf(store)).not.toBe("unauthenticated");
+          |                                 ^
+      128 |     await done;
+      129 |     expect(statusOf(store)).toBe("authenticated");
+      130 |   });
+
+      at src/features/auth/state/sessionCheck.test.ts:127:33
+
+  ● the session check (rehydrateAuth) › a timeout is retried and never signs out
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "unauthenticated"
+
+      125 |     const { store, done } = startCheck();
+      126 |     await jest.advanceTimersByTimeAsync(1000);
+    > 127 |     expect(statusOf(store)).not.toBe("unauthenticated");
+          |                                 ^
+      128 |     await done;
+      129 |     expect(statusOf(store)).toBe("authenticated");
+      130 |   });
+
+      at src/features/auth/state/sessionCheck.test.ts:127:33
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 19 skipped, 24 total
+Snapshots:   0 total
+Time:        2.271 s
+Ran all test suites matching state/sessionCheck.test with tests matching "retried".
+
+================ Block 3: --testNamePattern="at once|at most 5|jitter spans|stops at once|setUnavailable|never reports"  (exit code 1)
+FAIL src/features/auth/state/sessionCheck.test.ts
+  ● the session check (rehydrateAuth) › a 403 is unavailable at once, never a sign-out
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "unavailable"
+    Received: "unauthenticated"
+
+      138 |     const { store, done, sentAt } = startCheck();
+      139 |     await done;
+    > 140 |     expect(statusOf(store)).toBe("unavailable");
+          |                             ^
+      141 |     expect(sentAt).toEqual([0]);
+      142 |   });
+      143 |
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:140:29)
+
+  ● the session check (rehydrateAuth) › a 404 is unavailable at once, never a sign-out
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "unavailable"
+    Received: "unauthenticated"
+
+      138 |     const { store, done, sentAt } = startCheck();
+      139 |     await done;
+    > 140 |     expect(statusOf(store)).toBe("unavailable");
+          |                             ^
+      141 |     expect(sentAt).toEqual([0]);
+      142 |   });
+      143 |
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:140:29)
+
+  ● the session check (rehydrateAuth) › a non-Axios error is unavailable at once, never a sign-out
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "unavailable"
+    Received: "unauthenticated"
+
+      138 |     const { store, done, sentAt } = startCheck();
+      139 |     await done;
+    > 140 |     expect(statusOf(store)).toBe("unavailable");
+          |                             ^
+      141 |     expect(sentAt).toEqual([0]);
+      142 |   });
+
+  ● the session check (rehydrateAuth) › makes at most 5 attempts with backoff 1, 2, 4, 8 s (equal jitter: half fixed)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 0
+
+      Array [
+        0,
+    -   500,
+    -   1500,
+    -   3500,
+    -   7500,
+      ]
+
+      147 |     await jest.advanceTimersByTimeAsync(60000);
+      148 |     await done;
+    > 149 |     expect(sentAt).toEqual([0, 500, 1500, 3500, 7500]);
+          |                    ^
+      150 |     expect(statusOf(store)).toBe("unavailable");
+      151 |     expect(store.getState().auth.currentUser).toBeNull();
+      152 |   });
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:149:20)
+
+  ● the session check (rehydrateAuth) › jitter spans the other half of each backoff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 0
+
+      Array [
+        0,
+    -   1000,
+    -   3000,
+    -   7000,
+    -   15000,
+      ]
+
+      158 |     await jest.advanceTimersByTimeAsync(60000);
+      159 |     await done;
+    > 160 |     expect(sentAt).toEqual([0, 1000, 3000, 7000, 15000]);
+          |                    ^
+      161 |   });
+      162 |
+      163 |   it("stops at once when the next wait would end more than 75 s after the start", async () => {
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:160:20)
+
+  ● the session check (rehydrateAuth) › stops at once when the next wait would end more than 75 s after the start
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        0,
+    -   63000,
+      ]
+
+      167 |     await jest.advanceTimersByTimeAsync(63000);
+      168 |     await done; // would hang on a 63 s second wait
+    > 169 |     expect(sentAt).toEqual([0, 63000]);
+          |                    ^
+      170 |     expect(statusOf(store)).toBe("unavailable");
+      171 |   });
+
+  ● the session check (rehydrateAuth) › setUnavailable only applies while the check is still the thing deciding (status loading)
+
+    TypeError: (0 , authSlice_1.setUnavailable) is not a function
+
+      182 |     const store = makeStore();
+      183 |     store.dispatch(setAuth({ user: testUser }));
+    > 184 |     store.dispatch(setUnavailable());
+          |                                  ^
+      185 |     expect(statusOf(store)).toBe("authenticated");
+      186 |     store.dispatch(clearAuth());
+      187 |     store.dispatch(setUnavailable());
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:184:34)
+
+  ● the session check (rehydrateAuth) › never reports unauthenticated while retries are pending
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      197 |     await done;
+      198 |     unsubscribe();
+    > 199 |     expect(seen.has("unauthenticated")).toBe(false);
+          |                                         ^
+      200 |   });
+      201 | });
+      202 |
+
+      at Object.<anonymous> (src/features/auth/state/sessionCheck.test.ts:199:41)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 15 skipped, 1 passed, 24 total
+Snapshots:   0 total
+Time:        2.149 s
+Ran all test suites matching state/sessionCheck.test with tests matching "at once|at most 5|jitter spans|stops at once|setUnavailable|never reports".
+
+Block 3 note: the "1 passed" is the 401 case, which also matches "at once". Counts over the blocks: 8 + 5 + 8 = 21 failed, with 3 passing (two 401 cases and the 200 case)
+(one in block 3, two skipped by every pattern) = the 21 failed / 3 passed of the full-file run.
+
+(Transcription note: this file was saved by hand from the tool result, not by a redirect. In Block 3 two code frames
+(the non-Axios error and "stops at once" cases) lack the trailing "at Object.<anonymous>" stack line the runner printed;
+nothing else is shortened or merged.)
+
+================ ProtectedRoute.unavailable.test.tsx, same unfixed tree and scratch config (see ProtectedRoute red in
+red-unit-protectedroute.txt)

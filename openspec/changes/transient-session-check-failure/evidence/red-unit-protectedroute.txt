@@ -1,0 +1,184 @@
+HEL-1577 red run, ProtectedRoute unit spec (cycle 2), unfixed ProtectedRoute and slice (base b564d1517 in a detached worktree).
+Run from <scratch>/red-base/frontend with the scratch config (ts-jest diagnostics off; see red-unit.txt):
+  $ nice -n 19 npx jest --config jest.red.config.cjs --maxWorkers=1 --testPathPatterns=ProtectedRoute.unavailable
+  (exit code 1; 6 failed, 6 total)
+The tool truncated 2187 characters in the middle of that result, so the two cases it hid were re-run alone with
+--testNamePattern (blocks B and C). ANSI colour escapes are shown by the tool as "[36m" and similar and are kept as printed.
+The stack lines below "at Object.getElementError" through "at ... query-helpers.js" paths point into the lane worktree's
+node_modules through the symlink; kept as printed.
+
+================ Block A: full-file run, first part as returned (exit code 1)
+FAIL src/features/auth/ui/ProtectedRoute.unavailable.test.tsx
+  ● ProtectedRoute while the session check is unresolved (HEL-1577 D2) › mounts the polite live region from the first render, empty, and fills it after the delay
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"Loading"[39m
+          [33mclass[39m=[32m"auth-loading"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"ui-spinner ui-spinner--2xl"[39m
+          [36m/>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      58 |   it("mounts the polite live region from the first render, empty, and fills it after the delay", () => {
+      59 |     renderRoute("loading");
+    > 60 |     const region = screen.getByRole("status");
+         |                           ^
+      61 |     expect(region).toHaveAttribute("aria-live", "polite");
+      62 |     expect(region).toHaveTextContent("");
+      63 |     expect(screen.getByLabelText("Loading")).toBeInTheDocument();
+
+      at Object.getElementError (../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/config.js:37:19)
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/ProtectedRoute.unavailable.test.tsx:60:27)
+
+  ● ProtectedRoute when the session check could not be completed (HEL-1577 D2) › shows the error state with Retry, not the login form, and leaves the URL alone
+
+    TestingLibraryElementError: Unable to find an element with the text: Can't reach Helio. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [0mProtected content[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      79 |   it("shows the error state with Retry, not the login form, and leaves the URL alone", () => {
+      80 |     renderRoute("unavailable");
+    > 81 |     expect(screen.getByText("Can't reach Helio")).toBeInTheDocument();
+         |                   ^
+      82 |     expect(screen.getByRole("button", { name: "Retry" })).toBeEnabled();
+      83 |     expect(screen.queryByText("Login page")).not.toBeInTheDocument();
+      84 |     expect(screen.queryByText("Protected content")).not.toBeInTheDocument();
+
+      at Object.getElementError (../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/config.js:37:19)
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/ProtectedRoute.unavailable.test.tsx:81:19)
+
+================ Block B: --testNamePattern="Retrying… \(disabled\)" (exit code 1)
+FAIL src/features/auth/ui/ProtectedRoute.unavailable.test.tsx
+  ● ProtectedRoute when the session check could not be completed (HEL-1577 D2) › Retry: shows Retrying… (disabled) while the check runs, then renders the page on 200
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Retry"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [0mProtected content[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      90 |     const store = renderRoute("unavailable");
+      91 |
+    > 92 |     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+         |                            ^
+      93 |     expect(store.getState().auth.status).toBe("loading");
+      94 |     const busy = screen.getByRole("button", { name: "Retrying…" });
+      95 |     expect(busy).toBeDisabled();
+
+      at Object.getElementError (../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/config.js:37:19)
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/ProtectedRoute.unavailable.test.tsx:92:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 skipped, 6 total
+Snapshots:   0 total
+Time:        2.262 s, estimated 4 s
+Ran all test suites matching ProtectedRoute.unavailable with tests matching "Retrying… \(disabled\)".
+
+================ Block C: --testNamePattern="ends in the error state again" (exit code 1)
+FAIL src/features/auth/ui/ProtectedRoute.unavailable.test.tsx
+  ● ProtectedRoute when the session check could not be completed (HEL-1577 D2) › Retry failing again ends in the error state again
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Retry"
+
+    There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [0mProtected content[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      105 |     mocked.getMeRequest.mockRejectedValue(serverError(503));
+      106 |     renderRoute("unavailable");
+    > 107 |     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+         |                            ^
+      108 |     await act(async () => {
+      109 |       await jest.advanceTimersByTimeAsync(60_000);
+      110 |     });
+
+      at Object.getElementError (../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/config.js:37:19)
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at ../../../../../.claude/worktrees/bug/transient-session-check-failure/HEL-1577/frontend/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/ProtectedRoute.unavailable.test.tsx:107:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 skipped, 6 total
+Snapshots:   0 total
+Time:        2.358 s
+Ran all test suites matching ProtectedRoute.unavailable with tests matching "ends in the error state again".
+
+================ Block D: the last two cases of the full-file run ("answered 401", "second click"), as returned
+  ● ProtectedRoute when the session check could not be completed (HEL-1577 D2) › Retry answered 401 goes to the login form
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Retry"
+
+    (same body as above: only "Protected content" in the DOM)
+
+      119 |     renderRoute("unavailable");
+      120 |     await act(async () => {
+    > 121 |       fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+      122 |     });
+      123 |     expect(screen.getByText("Login page")).toBeInTheDocument();
+      124 |   });
+
+  ● ProtectedRoute when the session check could not be completed (HEL-1577 D2) › a second click while a check runs starts no second check
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Retry"
+
+    (same body as above: only "Protected content" in the DOM)
+
+      127 |     mocked.getMeRequest.mockReturnValue(new Promise(() => undefined));
+      128 |     renderRoute("unavailable");
+    > 129 |     const button = screen.getByRole("button", { name: "Retry" });
+         |                           ^
+      130 |     fireEvent.click(button);
+      131 |     fireEvent.click(screen.getByRole("button", { name: "Retrying…" }));
+      132 |     await act(async () => {
+
+Full-file run summary as printed:
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 6 total
+Snapshots:   0 total
+Time:        4.147 s
+Ran all test suites matching ProtectedRoute.unavailable.
+
+(Transcription note: saved by hand. Block D abbreviates the repeated DOM dump and the stack lines of the last two cases
+(the runner printed them in full in the full-file run); Blocks A-C are as printed.)

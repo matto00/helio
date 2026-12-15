@@ -17,6 +17,7 @@ import {
   testAuthResponse,
   testMfaRequiredResponse,
   testUser,
+  unauthorizedError,
 } from "../test/authSliceFixtures";
 
 jest.mock("../services/authService");
@@ -45,7 +46,7 @@ describe("rehydrateAuth thunk", () => {
   // outcome; there is no sessionStorage token to gate the call on.
 
   it("sets unauthenticated when getMeRequest rejects (no valid session cookie)", async () => {
-    mockedAuthService.getMeRequest.mockRejectedValue(new Error("401"));
+    mockedAuthService.getMeRequest.mockRejectedValue(unauthorizedError());
 
     const store = makeStore();
     await store.dispatch(rehydrateAuth());
@@ -141,7 +142,9 @@ describe("login thunk", () => {
     expect(store.getState().auth.currentUser).toEqual(testUser);
   });
 
-  it("sets unauthenticated status on login failure", async () => {
+  // HEL-1577 D5b: a rejected login says nothing about the session, so `status` stays what the session check made it
+  // (it used to be overwritten with "unauthenticated", hiding a session the check had confirmed).
+  it("leaves the session status alone on login failure", async () => {
     const axiosError = Object.assign(new Error("Unauthorized"), {
       isAxiosError: true,
       response: { data: { message: "Invalid email or password" } },
@@ -153,7 +156,9 @@ describe("login thunk", () => {
 
     expect(login.rejected.match(result)).toBe(true);
     expect(result.payload).toBe("Invalid email or password");
-    expect(store.getState().auth.status).toBe("unauthenticated");
+    expect(store.getState().auth.status).toBe("idle");
+    expect(store.getState().auth.currentUser).toBeNull();
+    expect(store.getState().auth.submitStatus).toBe("idle");
   });
 
   it("stores the challenge and stays unauthenticated when MFA is required", async () => {

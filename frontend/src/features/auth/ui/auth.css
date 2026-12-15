@@ -246,6 +246,29 @@
 }
 
 .auth-loading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+/* HEL-1577: the "still checking" line sits under the spinner without moving it, so the spinner does not jump when the
+ * text appears. The live region is mounted from the first render (an empty region announces the text once it fills). */
+.auth-loading__notice {
+  position: absolute;
+  top: calc(50% + var(--space-8));
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--app-text-muted);
+}
+
+/* HEL-1577: the "can't reach Helio" state fills the viewport like the loading state, so the page does not jump. */
+.auth-unavailable {
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,0 +1,37 @@
+$ cd backend && DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1577 DB_USER=$USER nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.http.AuthDirectivesFailedLookupSpec"
+(exit code 1; raw stdout, unfixed AuthDirectives; the logback configuration lines are kept)
+
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/transient-session-check-failure/HEL-1577/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/transient-session-check-failure/HEL-1577/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+12:58:24.489 INFO  [com-helio-api-http-AuthDirectivesFailedLookupSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] AuthDirectivesFailedLookupSpec:
+[info] a failed session lookup
+[info] - should answer 503 from authenticate, without running the route or leaking the cause *** FAILED ***
+[info]   401 Unauthorized was not equal to 503 Service Unavailable (AuthDirectivesFailedLookupSpec.scala:66)
+[info] - should answer 503 from optionalAuthenticate *** FAILED ***
+[info]   401 Unauthorized was not equal to 503 Service Unavailable (AuthDirectivesFailedLookupSpec.scala:74)
+[info] - should answer 503 from completionIdentity *** FAILED ***
+[info]   401 Unauthorized was not equal to 503 Service Unavailable (AuthDirectivesFailedLookupSpec.scala:80)
+[info] a failed token lookup
+[info] - should answer 503, not 401, from authenticate *** FAILED ***
+[info]   401 Unauthorized was not equal to 503 Service Unavailable (AuthDirectivesFailedLookupSpec.scala:90)
+[info] an unknown session
+[info] - should still answer 401
+[info] a failed scope lookup
+[info] - should answer 503 and never give the next request unconfined access *** FAILED ***
+[info]   200 OK was not equal to 503 Service Unavailable (AuthDirectivesFailedLookupSpec.scala:109)
+[info] the shared sha256 helper
+[info] - should be reachable (guards against a renamed API making this spec vacuous)
+[info] [hel1468-guard] ScalaTest summary: failed=5 aborted=0 unreadable=0
+[info] Run completed in 1 second, 439 milliseconds.
+[info] Total number of tests run: 7
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 2, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.http.AuthDirectivesFailedLookupSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 100%, 29 disk cache hits

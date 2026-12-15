@@ -1,0 +1,150 @@
+HEL-1577 red run, browser (cycle 2: re-run on the unfixed frontend, replaces the cycle-1 trimmed file).
+
+Setup: in the lane worktree, five non-test frontend files were checked out from the base commit b564d1517
+(authService.ts, authSlice.ts, ProtectedRoute.tsx, auth.css, httpClient.ts) and the lane's dev servers started with
+scripts/concertino/start-servers.sh; the committed spec, unchanged. The new sessionCheck.ts / discardEarlierSession.ts
+files stayed on disk but nothing imported them. After the run the five files were restored from HEAD
+(git checkout HEAD -- ...) and the servers stopped with stop-servers.sh ("STOPPED ports=7009,9916").
+  $ DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel1577 DB_USER=$USER DEV_PORT=7009 BACKEND_PORT=9916 \
+      nice -n 19 npx playwright test e2e/hel1577-session-check-failure.spec.ts --workers=2 --reporter=line --trace=off
+  (exit code 1; "4 failed, 1 passed (2.1m)"; the 401 case passes because the unfixed code already signs out on 401)
+Stdout below as the tool returned it: the line reporter's "[1A[2K" cursor escapes are kept; ANSI colour escapes are shown
+by the tool as "[2m" and similar.
+
+Running 5 tests using 1 worker
+
+[1A[2K[1/5] [dev] › e2e/hel1577-session-check-failure.spec.ts:43:7 › HEL-1577 session check survives transient failures › 429 with Retry-After, then 200: stays in the app and never visits /login
+[1A[2K[dev] › e2e/hel1577-session-check-failure.spec.ts:43:7 › HEL-1577 session check survives transient failures › 429 with Retry-After, then 200: stays in the app and never visits /login
+[HEL-1300 e2e] throwaway user: hel1577-429-1797373937505-75291@example.test
+
+[1A[2K  1) [dev] › e2e/hel1577-session-check-failure.spec.ts:43:7 › HEL-1577 session check survives transient failures › 429 with Retry-After, then 200: stays in the app and never visits /login
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Add dashboard' })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  20000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 20000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Add dashboard' })[22m
+
+
+      54 |     );
+      55 |     await page.goto("/dashboards");
+    > 56 |     await expect(page.getByRole("button", ADD_DASHBOARD)).toBeVisible({ timeout: 20_000 });
+         |                                                           ^
+      57 |     expect(check.attempts()).toBe(2);
+      58 |     expect(loginUrls).toEqual([]);
+      59 |   });
+        at /home/matt/Development/helio/.claude/worktrees/bug/transient-session-check-failure/HEL-1577/e2e/hel1577-session-check-failure.spec.ts:56:59
+
+    Error Context: test-results/hel1577-session-check-fail-50f9b--app-and-never-visits-login-dev/error-context.md
+
+
+[1A[2K[2/5] [dev] › e2e/hel1577-session-check-failure.spec.ts:61:7 › HEL-1577 session check survives transient failures › 503, then 200: stays in the app and never visits /login
+[1A[2K[dev] › e2e/hel1577-session-check-failure.spec.ts:61:7 › HEL-1577 session check survives transient failures › 503, then 200: stays in the app and never visits /login
+[HEL-1300 e2e] throwaway user: hel1577-503-1797373961763-30955@example.test
+
+[1A[2K  2) [dev] › e2e/hel1577-session-check-failure.spec.ts:61:7 › HEL-1577 session check survives transient failures › 503, then 200: stays in the app and never visits /login
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Add dashboard' })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  20000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 20000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Add dashboard' })[22m
+
+
+      65 |     );
+      66 |     await page.goto("/dashboards");
+    > 67 |     await expect(page.getByRole("button", ADD_DASHBOARD)).toBeVisible({ timeout: 20_000 });
+         |                                                           ^
+      68 |     expect(check.attempts()).toBe(3);
+      69 |     expect(loginUrls).toEqual([]);
+      70 |   });
+        at /home/matt/Development/helio/.claude/worktrees/bug/transient-session-check-failure/HEL-1577/e2e/hel1577-session-check-failure.spec.ts:67:59
+
+    Error Context: test-results/hel1577-session-check-fail-5b884--app-and-never-visits-login-dev/error-context.md
+
+
+[1A[2K[3/5] [dev] › e2e/hel1577-session-check-failure.spec.ts:72:7 › HEL-1577 session check survives transient failures › a network failure, then 200: stays in the app and never visits /login
+[1A[2K[dev] › e2e/hel1577-session-check-failure.spec.ts:72:7 › HEL-1577 session check survives transient failures › a network failure, then 200: stays in the app and never visits /login
+[HEL-1300 e2e] throwaway user: hel1577-net-1797373985461-78848@example.test
+
+[1A[2K  3) [dev] › e2e/hel1577-session-check-failure.spec.ts:72:7 › HEL-1577 session check survives transient failures › a network failure, then 200: stays in the app and never visits /login
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('button', { name: 'Add dashboard' })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  20000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 20000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Add dashboard' })[22m
+
+
+      77 |     await failSessionChecks(page, 1, (route) => route.abort("connectionreset"));
+      78 |     await page.goto("/dashboards");
+    > 79 |     await expect(page.getByRole("button", ADD_DASHBOARD)).toBeVisible({ timeout: 20_000 });
+         |                                                           ^
+      80 |     expect(loginUrls).toEqual([]);
+      81 |   });
+      82 |
+
+        at /home/matt/Development/helio/.claude/worktrees/bug/transient-session-check-failure/HEL-1577/e2e/hel1577-session-check-failure.spec.ts:79:59
+
+    Error Context: test-results/hel1577-session-check-fail-69fe6--app-and-never-visits-login-dev/error-context.md
+
+
+[1A[2K[4/5] [dev] › e2e/hel1577-session-check-failure.spec.ts:83:7 › HEL-1577 session check survives transient failures › every attempt failing shows the error state with Retry, never the login form; Retry recovers
+[1A[2K[dev] › e2e/hel1577-session-check-failure.spec.ts:83:7 › HEL-1577 session check survives transient failures › every attempt failing shows the error state with Retry, never the login form; Retry recovers
+[HEL-1300 e2e] throwaway user: hel1577-all-fail-1797374009195-50778@example.test
+
+[1A[2K  4) [dev] › e2e/hel1577-session-check-failure.spec.ts:83:7 › HEL-1577 session check survives transient failures › every attempt failing shows the error state with Retry, never the login form; Retry recovers
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByText('Can\'t reach Helio')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  45000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 45000ms[22m
+    [2m  - waiting for getByText('Can\'t reach Helio')[22m
+
+
+       95 |     });
+       96 |     await page.goto("/dashboards");
+    >  97 |     await expect(page.getByText("Can't reach Helio")).toBeVisible({ timeout: 45_000 });
+          |                                                       ^
+       98 |     expect(attempts).toBe(5);
+       99 |     await expect(page).toHaveURL(/\/dashboards$/);
+      100 |     await expect(page.locator("#email")).toHaveCount(0);
+        at /home/matt/Development/helio/.claude/worktrees/bug/transient-session-check-failure/HEL-1577/e2e/hel1577-session-check-failure.spec.ts:97:55
+
+    Error Context: test-results/hel1577-session-check-fail-c1603-e-login-form-Retry-recovers-dev/error-context.md
+
+
+[1A[2K[5/5] [dev] › e2e/hel1577-session-check-failure.spec.ts:109:7 › HEL-1577 session check survives transient failures › a 401 goes to the login form at once
+[1A[2K[dev] › e2e/hel1577-session-check-failure.spec.ts:109:7 › HEL-1577 session check survives transient failures › a 401 goes to the login form at once
+[HEL-1300 e2e] throwaway user: hel1577-401-1797374057898-46333@example.test
+
+userCleanup: removed 0 of 5 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 5 recorded throwaway user(s)
+[1A[2K  4 failed
+    [dev] › e2e/hel1577-session-check-failure.spec.ts:43:7 › HEL-1577 session check survives transient failures › 429 with Retry-After, then 200: stays in the app and never visits /login
+    [dev] › e2e/hel1577-session-check-failure.spec.ts:61:7 › HEL-1577 session check survives transient failures › 503, then 200: stays in the app and never visits /login
+    [dev] › e2e/hel1577-session-check-failure.spec.ts:72:7 › HEL-1577 session check survives transient failures › a network failure, then 200: stays in the app and never visits /login
+    [dev] › e2e/hel1577-session-check-failure.spec.ts:83:7 › HEL-1577 session check survives transient failures › every attempt failing shows the error state with Retry, never the login form; Retry recovers
+  1 passed (2.1m)
+
+(Transcription note: saved by hand from the tool result. The runner's stdout otherwise has no trimmed lines.)
