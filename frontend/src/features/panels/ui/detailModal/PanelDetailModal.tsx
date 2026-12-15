@@ -28,6 +28,7 @@ import { PanelContent } from "../PanelContent";
 import { AppearanceEditor } from "../editors/AppearanceEditor";
 import { OutputControlsEditor } from "../editors/OutputControlsEditor";
 import { EditFormScrollArea } from "./EditFormScrollArea";
+import { panelDisplayTitle } from "../../panelDisplayTitle";
 import { OutputPanelSection } from "./OutputPanelSection";
 import { renderSubtypeEditor } from "./renderSubtypeEditor";
 import { usePanelDetailData } from "./usePanelDetailData";
@@ -53,8 +54,8 @@ export function PanelDetailModal(props: PanelDetailModalProps) {
       <Modal
         open
         size="md"
-        title={props.panel.title}
-        ariaLabel={`${props.panel.title} settings`}
+        title={panelDisplayTitle(props.panel.title)}
+        ariaLabel={`${panelDisplayTitle(props.panel.title)} settings`}
         onClose={props.onClose}
       >
         <RemovedPanelState />
@@ -215,8 +216,8 @@ function LivePanelDetailModal({
       open
       expandFrom={expandFrom}
       size={modalMode === "view" ? "full" : "md"}
-      title={panel.title}
-      ariaLabel={`${panel.title} settings`}
+      title={panelDisplayTitle(panel.title)}
+      ariaLabel={`${panelDisplayTitle(panel.title)} settings`}
       className={`panel-detail-modal${modalMode === "view" ? " panel-detail-modal--view" : ""}`}
       onClose={attemptClose}
       headerActions={

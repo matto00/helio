@@ -2,6 +2,7 @@ package com.helio.services.patchsets
 
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineStepRequest, PipelineStepConfigCodec, UpdateOutputRequest, UpdatePipelineRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.panels.{CreatePanelRequest, PanelAppearancePayload, PanelResponse, UpdatePanelRequest}
+import com.helio.api.http.RequestValidation
 import com.helio.services.panels.LayoutWritePolicy
 import com.helio.services.pipelines.{OutputConfigWritePolicy, StepConfigWritePolicy}
 import com.helio.services.sources.InlineSourceCleanup
@@ -326,7 +327,7 @@ private[services] object PatchSetApplyRollback {
 
   private def fullPanelInverse(prior: Panel): UpdatePanelRequest =
     UpdatePanelRequest(
-      title      = Some(prior.title),
+      title      = Some(RequestValidation.normalizePanelTitle(Some(prior.title))), // HEL-2134: a stored blank restores as the default
       appearance = Some(fullPanelAppearancePatch(prior.appearance)),
       `type`     = None,
       config     = Some(fullConfigInverse(prior))

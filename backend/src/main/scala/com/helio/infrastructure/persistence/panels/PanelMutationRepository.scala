@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.panels
 
+import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.panels.PanelBatchItem
 import com.helio.domain.model._
 import com.helio.domain.panels._
@@ -65,7 +66,9 @@ trait PanelMutationOps { self: PanelRepository =>
     val action = table.filter(_.id === id.value).result.headOption.flatMap {
       case None => DBIO.successful(None)
       case Some(source) =>
-        val base = baseTitle(source.title)
+        // HEL-2134 D5: strip the copy suffix FIRST, then apply the create rule, so a stored blank (or " (copy)") title
+        // duplicates as "Untitled Panel (copy)".
+        val base = RequestValidation.normalizePanelTitle(Some(baseTitle(source.title)))
         table
           .filter(_.dashboardId === source.dashboardId)
           .map(_.title)

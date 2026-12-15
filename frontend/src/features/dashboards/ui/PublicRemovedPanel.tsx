@@ -1,4 +1,5 @@
 import "../../panels/ui/PanelContent.css";
+import { panelDisplayTitle } from "../../panels/panelDisplayTitle";
 import type { Panel } from "../../panels/types/panel";
 import { UnavailablePanelState } from "../../panels/ui/removed/RemovedPanelState";
 
@@ -20,9 +21,11 @@ export function PublicRemovedPanel({
     <>
       <div className="public-dashboard-viewer__title-row">
         {headingLevel === "h2" ? (
-          <h2 className="panel-grid-card__title">{panel.title}</h2>
+          <h2 className="panel-grid-card__title">{panelDisplayTitle(panel.title)}</h2>
         ) : (
-          <span className="public-dashboard-viewer__panel-title">{panel.title}</span>
+          <span className="public-dashboard-viewer__panel-title">
+            {panelDisplayTitle(panel.title)}
+          </span>
         )}
       </div>
       {headingLevel === "h2" ? (

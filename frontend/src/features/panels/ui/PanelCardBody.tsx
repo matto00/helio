@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState, type RefObject } from "react";
 import { isOutputPanel } from "../state/panelNarrowing";
+import { panelDisplayTitle } from "../panelDisplayTitle";
 import { fetchPanelPage } from "../state/panelsSlice";
 import { useFirstDashboardRendered } from "../../telemetry/useFirstDashboardRendered";
 import { composeOutputRowsFilter } from "../../pipelines/services/outputService";
@@ -291,7 +292,7 @@ export const PanelCardBody = React.memo(function PanelCardBody({
     crossFilterAnnouncement !== ""
       ? crossFilterAnnouncement
       : refreshAnnouncement > 0
-        ? `${panel.title} updated (refresh ${refreshAnnouncement}).`
+        ? `${panelDisplayTitle(panel.title)} updated (refresh ${refreshAnnouncement}).`
         : hasVisibleControls && paginationEntry && !paginationEntry.isLoadingMore
           ? controlResultCountText(paginationEntry, crossFilterMode, activeCrossFilter)
           : "";

@@ -30,6 +30,7 @@ import {
 import { useProcessedWidth } from "../../panels/ui/grid/useProcessedWidth";
 import "../../panels/ui/grid/PanelGrid.css";
 import { isOutputRemoved } from "../../panels/state/panelNarrowing";
+import { panelDisplayTitle } from "../../panels/panelDisplayTitle";
 import { PublicPanelBody, PublicPanelTitleRow } from "./PublicPanelBody";
 import { PublicRemovedPanel } from "./PublicRemovedPanel";
 import { useStoryLayout } from "../../panels/ui/grid/story/useStoryLayout";
@@ -121,7 +122,7 @@ export function PublicPanelGrid({
           >
             <section
               className="panel-grid-card public-dashboard-viewer__card"
-              aria-label={panel.title}
+              aria-label={panelDisplayTitle(panel.title)}
             >
               {isOutputRemoved(panel) ? (
                 <PublicRemovedPanel panel={panel} headingLevel="h2" />

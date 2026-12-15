@@ -1,6 +1,7 @@
 import { TriangleAlert } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { panelDisplayTitle } from "../../panels/panelDisplayTitle";
 import type { SourceDeleteConflict } from "../state/sourcesSlice";
 import "./SourceDeleteConflictNotice.css";
 
@@ -76,7 +77,7 @@ export function SourceDeleteConflictNotice({
           {panels.map((p) => (
             <li key={`panel-${p.id}`}>
               <Link className="source-delete-conflict__link" to={`/dashboards/${p.dashboardId}`}>
-                {p.title}
+                {panelDisplayTitle(p.title)}
               </Link>
               {` (form panel on ${p.dashboardName})`}
             </li>

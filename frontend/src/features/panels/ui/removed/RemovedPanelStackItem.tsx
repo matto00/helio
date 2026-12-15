@@ -8,6 +8,7 @@ import {
 } from "../../../dashboards/state/dashboardAccessContext";
 import { ConfirmInline } from "../../../../shared/ui/ConfirmInline";
 import { deletePanel } from "../../state/panelsSlice";
+import { panelDisplayTitle } from "../../panelDisplayTitle";
 import type { Panel } from "../../types/panel";
 import { OutputPicker } from "../OutputPicker";
 import { RemovedPanelState } from "./RemovedPanelState";
@@ -31,14 +32,14 @@ export function RemovedPanelStackItem({ panel, className, style }: RemovedPanelS
   return (
     <article className={className} style={style} data-panel-id={panel.id}>
       <div className="mobile-panel-stack__header">
-        <h3 className="panel-grid-card__title">{panel.title}</h3>
+        <h3 className="panel-grid-card__title">{panelDisplayTitle(panel.title)}</h3>
       </div>
       <RemovedPanelState />
       {canEdit ? (
         <div className="mobile-panel-stack__removed-actions">
           {confirming ? (
             <ConfirmInline
-              confirmAriaLabel={`Delete ${panel.title}`}
+              confirmAriaLabel={`Delete ${panelDisplayTitle(panel.title)}`}
               onConfirm={() =>
                 void dispatch(deletePanel({ panelId: panel.id, dashboardId: panel.dashboardId }))
               }

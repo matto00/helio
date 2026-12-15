@@ -1,0 +1,29 @@
+Task 3.4 mutation checks (HEL-2134). Each mutation was applied alone, the named spec run, the result read from the runner's JUnit XML
+(failure lines verbatim, truncated at the message), then the mutation reverted before the next.
+
+M1 revert 1.1 (DashboardSnapshotImport: `val payload = submitted`, no normalization)
+  ApiRoutesBlankPanelTitleSpec: tests=3 failures=1
+  Set("", "   ", "  Revenue  ") was not equal to Set("Untitled Panel", "Revenue")
+
+M2 normalize-first ordering in PanelMutationRepository.duplicate: baseTitle(normalizePanelTitle(Some(source.title)))
+  ApiRoutesBlankPanelTitleSpec: tests=3 failures=1 (only the legacy " (copy)" case; the "" case stays green, as predicted)
+  "[(copy)] (copy)" was not equal to "[Untitled Panel] (copy)"
+
+M3 revert 1.3 (duplicate base = baseTitle(source.title))
+  ApiRoutesBlankPanelTitleSpec: tests=3 failures=2
+  "[] (copy)" was not equal to "[Untitled Panel] (copy)"
+  "[ (copy 2])" was not equal to "[Untitled Panel (copy])"
+
+M4 revert 1.4 rollback site (PatchSetApplyRollback.fullPanelInverse: title = Some(prior.title))
+  PatchSetApplyBlankPanelTitleRollbackSpec: failures=1  Some("unrecoverable") was not equal to Some("rolledBack")
+  PatchSetUndoBlankPanelTitleSpec: failures=0 (independent site)
+
+M5 revert 1.4 undo site (PatchSetUndoInverse.fullPanelInverse: title = Some(response.title))
+  PatchSetUndoBlankPanelTitleSpec: failures=1  "[fail]ed" was not equal to "[restor]ed"
+  PatchSetApplyBlankPanelTitleRollbackSpec: failures=0 (independent site)
+
+M6 revert 2.2 (panelDisplayTitle returns the raw title: `return title ?? ""`)
+  jest blankTitle|panelDisplayTitle: Test Suites: 3 failed, 3 total; Tests: 9 failed, 2 passed, 11 total
+  (panelDisplayTitle unit 6 cases, PanelCardHeader.blankTitle 2 cases, GroupRenderer.blankTitle 1 case red)
+
+All six mutations reverted; green re-run recorded in the hand-back.

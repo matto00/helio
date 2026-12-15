@@ -19,6 +19,7 @@ import {
 } from "../state/groupEditorModel";
 import { LAYOUT_FLUSH_FAILED_MESSAGE, flushLayoutNow } from "../state/layoutFlushRegistry";
 import { createPanel } from "../state/panelThunks";
+import { panelDisplayTitle } from "../panelDisplayTitle";
 import "./GroupPanels.css";
 import type { Panel } from "../types/panel";
 
@@ -118,7 +119,7 @@ export function GroupStep({ dashboardId, panels, onBack, onClose }: GroupStepPro
                     checked={picked.includes(p.id)}
                     onChange={() => toggle(p.id)}
                   />
-                  <span className="group-step__title">{p.title || "Untitled panel"}</span>
+                  <span className="group-step__title">{panelDisplayTitle(p.title)}</span>
                   <span className="group-step__kind">{panelKindLabel(p)}</span>
                 </label>
               </li>

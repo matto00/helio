@@ -1,6 +1,7 @@
 package com.helio.services.dashboards
 
 import com.helio.services.ServiceError
+import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.dashboards.{DashboardSnapshotPayload, DashboardSnapshotPanelEntry}
 import com.helio.domain.model._
 import com.helio.domain.panels.{GroupConfigRemap, GroupPanel, PanelConfigCodec}
@@ -24,10 +25,15 @@ private[dashboards] final class DashboardSnapshotImport(
     canvasGuard:   DashboardCanvasUploadGuard
 )(implicit ec: ExecutionContext) {
 
+  /** HEL-2134 D1: import is a create path, so each panel title gets the create rule (trim; blank becomes the default),
+   *  computed ONCE here and used by both the validation build and the repository write. */
   def importSnapshot(
-      payload: DashboardSnapshotPayload,
+      submitted: DashboardSnapshotPayload,
       user: AuthenticatedUser
-  ): Future[Either[ServiceError, (Dashboard, Vector[Panel])]] =
+  ): Future[Either[ServiceError, (Dashboard, Vector[Panel])]] = {
+    val payload = submitted.copy(
+      panels = submitted.panels.map(entry => entry.copy(title = RequestValidation.normalizePanelTitle(Some(entry.title))))
+    )
     validateSnapshotPayload(payload).flatMap(_ => validateGroupEntries(payload)) match {
       case Left(error) =>
         Future.successful(Left(ServiceError.BadRequest(error)))
@@ -53,6 +59,7 @@ private[dashboards] final class DashboardSnapshotImport(
             }
         }
     }
+  }
 
   /** HEL-2028 D9: one panel listed by two groups, or a group listed as a member, is a 400 (the server never stores
    *  either). A member id the payload does not carry is NOT refused here: the repository drops it (design D3 tolerance). */

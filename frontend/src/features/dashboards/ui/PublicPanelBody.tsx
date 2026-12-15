@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo } from "react";
 
 import { fetchPublicDistinctValues } from "../services/publicDashboardService";
 import { isFormPanel, isOutputPanel } from "../../panels/state/panelNarrowing";
+import { panelDisplayTitle } from "../../panels/panelDisplayTitle";
 import { OutputViewerControlBar } from "../../panels/ui/OutputViewerControlBar";
 import { PanelContent } from "../../panels/ui/PanelContent";
 import { ProvenanceTrigger } from "../../panels/provenance/ProvenanceTrigger";
@@ -175,9 +176,9 @@ export function PublicPanelTitleRow({
 }) {
   const title =
     headingLevel === "h2" ? (
-      <h2 className="panel-grid-card__title">{panel.title}</h2>
+      <h2 className="panel-grid-card__title">{panelDisplayTitle(panel.title)}</h2>
     ) : (
-      <span className="public-dashboard-viewer__panel-title">{panel.title}</span>
+      <span className="public-dashboard-viewer__panel-title">{panelDisplayTitle(panel.title)}</span>
     );
   return (
     <div className="public-dashboard-viewer__title-row">

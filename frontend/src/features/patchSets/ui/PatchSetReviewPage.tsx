@@ -22,6 +22,7 @@ import { undoSuccessToast } from "./undoToast";
 import { isPatchSetAlreadyApplied, isPatchSetStale } from "../types/patchSet";
 import type { PatchSet, PatchSetPreviewResponse, PatchSetStaleRejection } from "../types/patchSet";
 import { stampFingerprints } from "./stampFingerprints";
+import { panelDisplayTitle } from "../../panels/panelDisplayTitle";
 import { Columns3 } from "lucide-react";
 
 /** Route container for the Patch Set Review UI (HEL-408), mirroring
@@ -287,7 +288,7 @@ async function synthesizeDemoPatchSet(): Promise<PatchSet> {
   const firstPanel = panels[0];
   if (!firstPanel) return { edits: [] };
 
-  const title = baseTitle(firstPanel.title);
+  const title = baseTitle(panelDisplayTitle(firstPanel.title));
 
   return {
     summary: `Rename "${title}"`,

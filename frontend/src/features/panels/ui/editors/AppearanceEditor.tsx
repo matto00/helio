@@ -1,6 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 
 import { TextField } from "../../../../shared/ui/index";
+import { panelDisplayTitle } from "../../panelDisplayTitle";
 import { buildPanelSurface, resolvePanelTextColor } from "../../../../theme/appearance";
 import type { Theme } from "../../../../theme/theme";
 
@@ -66,7 +67,7 @@ export function AppearanceEditor({
             type="color"
             value={background}
             onChange={(e) => setBackground(e.target.value)}
-            aria-label={`${panelTitle} background color`}
+            aria-label={`${panelDisplayTitle(panelTitle)} background color`}
           />
         </label>
         <label className="panel-detail-modal__field">
@@ -75,7 +76,7 @@ export function AppearanceEditor({
             type="color"
             value={color}
             onChange={(e) => setColor(e.target.value)}
-            aria-label={`${panelTitle} text color`}
+            aria-label={`${panelDisplayTitle(panelTitle)} text color`}
           />
         </label>
       </div>
@@ -100,7 +101,7 @@ export function AppearanceEditor({
           step="1"
           value={transparency}
           onChange={(e) => setTransparency(Number(e.target.value))}
-          aria-label={`${panelTitle} transparency`}
+          aria-label={`${panelDisplayTitle(panelTitle)} transparency`}
         />
         <strong>{transparency}%</strong>
       </label>

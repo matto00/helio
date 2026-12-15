@@ -9,6 +9,7 @@ import { EmptyState } from "../../../shared/ui/EmptyState";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { setCrossFilter } from "../state/panelsSlice";
+import { panelDisplayTitle } from "../panelDisplayTitle";
 import {
   filterRecordsForAggregateSelection,
   filterRowsForSelection,
@@ -140,7 +141,7 @@ export function PanelInspectView({
       size={variant === "full" ? "lg" : "md"}
       title="Inspect"
       description={headerLabel ? <span>{headerLabel}</span> : undefined}
-      ariaLabel={`Inspect ${panelTitle}`}
+      ariaLabel={`Inspect ${panelDisplayTitle(panelTitle)}`}
       footer={
         <>
           {/* HEL-588 design.md D3/tasks.md 2.1 — owner ruling "Action in
