@@ -1,5 +1,7 @@
 # Deployment Runbook
 
+To build the backend image or boot it on your own machine, see [`backend-image.md`](backend-image.md).
+
 ## One-time env var backfill: `COOKIE_SECURE` (HEL-287)
 
 `cd-backend.yml` (the automated CD pipeline that deploys on push to `release/**`) only builds and

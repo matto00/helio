@@ -132,8 +132,11 @@ check "pinned SHA-256 is 64 hex characters" bash -c '[[ "$1" =~ ^[0-9a-f]{64}$ ]
 dockerfile="$repo/Dockerfile"
 check "Dockerfile builder installs sbt through scripts/docker-install-sbt.sh" grep -q 'scripts/docker-install-sbt.sh' "$dockerfile"
 check "Dockerfile no longer installs sbt from apt" bash -c '! grep -Eq "apt-get install[^&]*[[:space:]]sbt|repo.scala-sbt.org|apt-key" "$1"' _ "$dockerfile"
-check "Dockerfile asserts the launcher was never downloaded" grep -q '/root/.cache/sbt/boot/sbt-launch' "$dockerfile"
-check "Dockerfile runs sbt in the foreground (--server)" grep -q 'sbt --server' "$dockerfile"
+# Since HEL-2142 the resolution step is scripts/docker-sbt-update.sh (bounded, retried); its own self-test covers it.
+update_script="$repo/scripts/docker-sbt-update.sh"
+check "Dockerfile resolves dependencies through scripts/docker-sbt-update.sh" grep -q 'docker-sbt-update.sh' "$dockerfile"
+check "the update script asserts the launcher was never downloaded" grep -q '/root/.cache/sbt/boot/sbt-launch' "$update_script"
+check "the update script runs sbt in the foreground (--server)" grep -q -- '--server -batch update' "$update_script"
 
 echo
 if [ "$fails" -eq 0 ]; then

@@ -1,0 +1,109 @@
+HEL-2142 task 3.4: one real, unmodified `docker build` of the branch (the new Dockerfile, no SBT_OPTS, no fake, the real
+Maven Central / Google mirror and the real network), `nice -n 19`, legacy builder (this machine has no buildx), base images
+already local (no pull). Exit 0, wall 1 m 57 s. Image 0383a648dcbc (tag hel2142-build:final), removed by exact id afterwards.
+Command: nice -n 19 docker build -t hel2142-build:final .   (stdout and stderr, piped through a grep that drops the Scala
+compiler's colored `build.sbt` warning blocks, as in the simulations, and `cut -c1-200`; the very long ENTRYPOINT line is
+therefore cut. Everything else is verbatim. The first line of the capture, `6779ed801 HEL-2042 ...`, is the preceding
+`git log HEAD..origin/main` check: origin/main had moved; it was merged after the run.)
+------------------------------------------------------------------------------------------------------------------
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  202.1MB
+Step 1/23 : ARG BASE_REGISTRY=docker.io/library
+Step 2/23 : FROM ${BASE_REGISTRY}/eclipse-temurin:21-jdk-jammy AS builder
+ ---> 25d127656573
+Step 3/23 : COPY scripts/docker-install-sbt.sh /usr/local/bin/docker-install-sbt.sh
+ ---> 5df96e9c6871
+Step 4/23 : RUN /usr/local/bin/docker-install-sbt.sh
+ ---> Running in c98747bc835f
+sbt 2.0.9 installed to /opt/sbt (sha256 351087fb5ad0d8b271f21b4c6f8e4912c8f6dbf81e1d06fe215bb165f14668b3)
+ ---> Removed intermediate container c98747bc835f
+ ---> e5341f245d6d
+Step 5/23 : WORKDIR /build
+ ---> Running in 84a93b22b9ef
+ ---> Removed intermediate container 84a93b22b9ef
+ ---> 929bc996a5c0
+Step 6/23 : COPY backend/project/build.properties backend/project/
+ ---> 94d86ac33cd3
+Step 7/23 : COPY backend/project/plugins.sbt backend/project/
+ ---> e7feff34c639
+Step 8/23 : COPY backend/project/*.scala backend/project/
+ ---> 6a931ceaa9c7
+Step 9/23 : COPY backend/build.sbt backend/
+ ---> b2a42ba9b731
+Step 10/23 : COPY scripts/docker-sbt-update.sh /usr/local/bin/docker-sbt-update.sh
+ ---> 025c036147e4
+Step 11/23 : COPY scripts/docker-sbt-repositories.txt scripts/docker-sbt-repositories-mirror-only.txt /usr/local/share/helio-sbt/
+ ---> 4502edebc026
+Step 12/23 : RUN cd backend && /usr/local/bin/docker-sbt-update.sh
+ ---> Running in cb2158bf1528
+[91m[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[0m[91m[info] [launcher] getting Scala 3.8.4 (for sbt)...
+[0m[info] welcome to sbt 2.0.9 (Eclipse Adoptium Java 21.0.10)
+[info] loading project definition from /build/backend/project
+[info] compiling 4 Scala sources to /build/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] done compiling
+[0m[info] set current project to helio-backend (in build file:/build/backend/)
+[success] elapsed time: 15 s, cache 0%, 2 onsite tasks
+ ---> Removed intermediate container cb2158bf1528
+ ---> 5a050beff899
+Step 13/23 : COPY backend/ backend/
+ ---> f71ae82f0f88
+Step 14/23 : RUN cd backend && /usr/local/bin/docker-sbt-update.sh assembly
+ ---> Running in e03ea36a9e8f
+[info] welcome to sbt 2.0.9 (Eclipse Adoptium Java 21.0.10)
+[info] loading project definition from /build/backend/project
+[0m[info] set current project to helio-backend (in build file:/build/backend/)
+[info] compiling 863 Scala sources to /build/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[... 28 `[warn]` compiler lines of the backend's own 13 existing warnings elided from this file only; the build printed them ...]
+[warn] 13 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] 1346 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] 1978 file(s) merged using strategy 'First' (Run the task at debug level to see the details)
+[info] 37 file(s) merged using strategy 'Concat' (Run the task at debug level to see the details)
+[info] Built: /build/backend/target/scala-2.13/helio-backend.jar
+[info] Jar hash: e0b20e07a4a6619ef92b4dfd6b961a1d9dadaad2
+[success] elapsed time: 52 s, cache 29%, 5 disk cache hits, 12 onsite tasks
+ ---> Removed intermediate container e03ea36a9e8f
+ ---> b4db0a6b2c0e
+Step 15/23 : FROM ${BASE_REGISTRY}/eclipse-temurin:21-jre-alpine AS runtime
+ ---> ad0cdd9782db
+Step 16/23 : RUN addgroup -S helio && adduser -S helio -G helio
+ ---> Running in 42a0f1c7fbaa
+ ---> Removed intermediate container 42a0f1c7fbaa
+ ---> 2cfb3e997ab5
+Step 17/23 : WORKDIR /app
+ ---> Running in c0f051dc12dc
+ ---> Removed intermediate container c0f051dc12dc
+ ---> e86377964bc3
+Step 18/23 : COPY --chown=helio:helio --from=builder /build/backend/target/scala-2.13/helio-backend.jar helio-backend.jar
+ ---> df35b7db0d88
+Step 19/23 : RUN mkdir -p data && chown helio:helio /app /app/data
+ ---> Running in 260f332bfe29
+ ---> Removed intermediate container 260f332bfe29
+ ---> d3f9506d8052
+Step 20/23 : USER helio
+ ---> Running in 27eb668871af
+ ---> Removed intermediate container 27eb668871af
+ ---> 501dc880b369
+Step 21/23 : EXPOSE 8080
+ ---> Running in 0ca907d8efd2
+ ---> Removed intermediate container 0ca907d8efd2
+ ---> 7eb5969ed530
+Step 22/23 : HEALTHCHECK --interval=30s --timeout=5s --start-period=15s   CMD wget -qO- http://localhost:8080/health || exit 1
+ ---> Running in 1f9d3ff6c86f
+ ---> Removed intermediate container 1f9d3ff6c86f
+ ---> 2610943c2bda
+Step 23/23 : ENTRYPOINT ["java",   "-XX:+UseContainerSupport",   "-XX:MaxRAMPercentage=75.0",   "-XX:InitialRAMPercentage=50.0",   "-XX:+ExitOnOutOfMemoryError",   "--add-opens=java.base/sun.nio.ch=AL
+ ---> Running in c8cc523e5df3
+ ---> Removed intermediate container c8cc523e5df3
+ ---> 0383a648dcbc
+Successfully built 0383a648dcbc
+Successfully tagged hel2142-build:final
+
+real	1m57.413s
+user	0m1.607s
+sys	0m0.664s

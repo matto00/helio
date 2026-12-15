@@ -1,0 +1,12 @@
+The mirror's checksum files, checked for EVERY artifact a full resolution fetches (HEL-2142 task 3.3, design D1/D6).
+A cold `docker-sbt-update.sh` run in the builder image where BOTH lists are the committed mirror-only list (so every artifact
+comes from maven-central.storage-download.googleapis.com), then, for every .jar and .pom in coursier's cache for that host,
+the mirror-served `.sha1` sidecar is compared with `sha1sum` of the file. (Coursier itself verifies the same SHA-1 on download;
+this is an independent recomputation over the whole set, not a sample.)
+Command: run-sim.sh hel2142-probe step-checksums.sh - - <stage>/docker-sbt-update.sh:/usr/local/bin/docker-sbt-update.sh <stage>:/usr/local/share/helio-sbt
+(<stage> = the committed script plus the committed mirror-only list under both names). Exit 0, wall 93.6 s. Raw stdout:
+------------------------------------------------------------------------------------------------------------------
+### container stdout/stderr:
+mirror artifacts fetched: 1075; sidecar .sha1 present and equal to sha1sum of the file: 1075; missing sidecar: 0; mismatch: 0
+### step exit code: 0
+(1075 = 434 jars + 641 poms, the same set the default Central resolution fetches in probe D0.4.)

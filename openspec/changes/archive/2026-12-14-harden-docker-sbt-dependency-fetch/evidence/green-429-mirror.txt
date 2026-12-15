@@ -1,0 +1,33 @@
+GREEN, metadata 429 (D1) (HEL-2142 task 3.3). The new step (docker-sbt-update.sh + the committed repository lists) in the same
+builder image as red-429.txt, `--network host`. The committed Central-first list was transformed ONLY by replacing the Maven
+Central URL with the fake (stage.sh), the fake answers 429 for sbt-2.0.9.pom (and its .sha1) always; the Google mirror
+entry is the real one. Same SBT_OPTS color flag as red.
+Command: evidence/harness/stage.sh <stage>; run-sim.sh hel2142-probe step-new.sh "--match sbt-2\.0\.9\.pom" -
+  <stage>/docker-sbt-update.sh:/usr/local/bin/docker-sbt-update.sh <stage>:/usr/local/share/helio-sbt      (exit 0, wall 34.6 s)
+Raw stdout/stderr follows, verbatim; the only edit is run-sim.sh's own collapse of the Scala compiler's `build.sbt` warning
+blocks (printed identically by every sbt load) into the one marker line shown.
+------------------------------------------------------------------------------------------------------------------
+### step (.../evidence/harness/step-new.sh):
+export SBT_OPTS="-Dsbt.color=false"
+cd backend && /usr/local/bin/docker-sbt-update.sh && echo "winning list:" && cat /root/.cache/helio-sbt-active-repositories
+### container stdout/stderr:
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[info] [launcher] getting Scala 3.8.4 (for sbt)...
+[info] welcome to sbt 2.0.9 (Eclipse Adoptium Java 21.0.12.1)
+[info] loading project definition from /build/backend/project
+[info] compiling 4 Scala sources to /build/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] done compiling
+[... 12 build.sbt compiler warning blocks elided by run-sim.sh ...]
+[info] set current project to helio-backend (in build file:/build/backend/)
+[success] elapsed time: 15 s, cache 0%, 2 onsite tasks
+winning list:
+/usr/local/share/helio-sbt/docker-sbt-repositories.txt
+### step exit code: 0
+### fake A (127.0.0.1:18401) args: --match sbt-2\.0\.9\.pom; requests by outcome:
+   1073 200 (proxied)
+      2 429
+      1 fake repository listening on 127.0.0.1:18401 pid 1322082
+### fake B (127.0.0.1:18402) args: none; requests by outcome:
+      1 fake repository listening on 127.0.0.1:18402 pid 1322083
+NOTE: attempt 1 succeeded: the two 429s (the .pom and its .sha1) fell through to the real Google mirror for that module, as D0.2
+found; the same step on main (red-429.txt) fails with `could not retrieve sbt 2.0.9`.

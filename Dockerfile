@@ -20,13 +20,19 @@ COPY backend/project/plugins.sbt backend/project/
 # sbt meta-build sources: build.sbt references objects defined here, so sbt cannot load the build without them
 COPY backend/project/*.scala backend/project/
 COPY backend/build.sbt backend/
-# --server runs sbt in the foreground (no thin client / background server with its 300 s wait), so a boot failure is in
-# the build log at once. The test fails the build if a launcher jar was downloaded after all.
-RUN cd backend && sbt --server -batch update && \
-    if [ -e /root/.cache/sbt/boot/sbt-launch ]; then echo "ERROR: sbt downloaded a launcher jar into /root/.cache/sbt/boot/sbt-launch; the pinned tarball should supply it" >&2; exit 1; fi
+# Dependency resolution is bounded and retried (HEL-2142): the launcher fetches org.scala-sbt:sbt from Maven Central and a
+# Central 429 failed three CI runs. The script runs `sbt --server -batch update` (--server: foreground, no thin client /
+# background server with its 300 s wait, so a boot failure is in the log at once) up to 3 times, each under a wall bound
+# and with download timeouts, backing off between attempts; odd attempts resolve from Maven Central then Google's Central
+# mirror, even attempts from the mirror only. It also fails the build if a launcher jar was downloaded after all.
+COPY scripts/docker-sbt-update.sh /usr/local/bin/docker-sbt-update.sh
+COPY scripts/docker-sbt-repositories.txt scripts/docker-sbt-repositories-mirror-only.txt /usr/local/share/helio-sbt/
+RUN cd backend && /usr/local/bin/docker-sbt-update.sh
 
+# Assembly makes no network request after `update` (probed under --network none, HEL-2142 D0.5); it runs under the
+# repository list the successful `update` attempt used, because coursier's cache is keyed by URL.
 COPY backend/ backend/
-RUN cd backend && sbt --server -batch assembly
+RUN cd backend && /usr/local/bin/docker-sbt-update.sh assembly
 
 # Stage 2: Minimal runtime image
 FROM ${BASE_REGISTRY}/eclipse-temurin:21-jre-alpine AS runtime

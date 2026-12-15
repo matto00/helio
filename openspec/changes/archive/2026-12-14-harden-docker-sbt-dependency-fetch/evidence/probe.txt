@@ -1,0 +1,85 @@
+HEL-2142 D0 probe (task 1.1). Everything ran in the builder base image (mirror.gcr.io/library/eclipse-temurin:21-jdk-jammy
+with the pinned sbt 2.0.9 installed by scripts/docker-install-sbt.sh and the four build files COPYed: image
+hel2142-probe), `--network host`, no bind mounts, one copy of backend/src and .sbtopts (tracked files only) docker-cp'd for
+the assembly probe. Fake repository: scripts/docker-sbt-fake-repo.mjs. Outputs below are verbatim excerpts of what each
+probe printed (long sbt build.sbt warning blocks and stack traces elided).
+
+D0.1  Repository selection, launcher AND build.
+  Default list of the pinned 2.0.9 launcher (no config, `--network none`, so every repository is named in the error):
+    download error: ... UnknownHostException (repo1.maven.org) while downloading https://repo1.maven.org/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom
+    download error: ... UnknownHostException (repo.scala-sbt.org) while downloading https://repo.scala-sbt.org/scalasbt/maven-releases/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom
+    download error: ... UnknownHostException (repo.scala-sbt.org) while downloading https://repo.scala-sbt.org/scalasbt/maven-snapshots/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom
+    download error: ... UnknownHostException (repo.typesafe.com) while downloading https://repo.typesafe.com/typesafe/ivy-releases/org.scala-sbt/sbt/2.0.9/ivys/ivy.xml
+    download error: ... UnknownHostException (repo.scala-sbt.org) while downloading https://repo.scala-sbt.org/scalasbt/ivy-snapshots/org.scala-sbt/sbt/2.0.9/ivys/ivy.xml
+  i.e. FIVE remote entries (plus `local`). Which of them front Central (curl -L, final URL):
+    repo.scala-sbt.org/scalasbt/maven-releases/.../sbt-2.0.9.pom      -> 200 https://repo1.maven.org/maven2/...   (fronts Central)
+    repo.scala-sbt.org/scalasbt/maven-snapshots/.../sbt-2.0.9.pom     -> 404 https://scala.jfrog.io/...
+    repo.typesafe.com/typesafe/ivy-releases/.../ivy.xml               -> 404 https://scala.jfrog.io/...
+    repo.scala-sbt.org/scalasbt/ivy-snapshots/.../ivy.xml             -> 404 https://scala.jfrog.io/...
+  `-Dsbt.repository.config=<file> -Dsbt.override.build.repos=true` (SBT_OPTS) governs BOTH phases:
+    launcher: the fake at 127.0.0.1:18401 is named in the launcher's own error (`[launcher] ... 429 for URL: http://127.0.0.1:18401/...`).
+    build:    after the launcher succeeded, the fake's request log shows the build's library resolution going through it:
+              GET /maven2/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar -> 200 (proxied)
+D0.2  Fall-through on metadata 429: [fake that 429s sbt-2.0.9.pom, google mirror] on a cold cache:
+    [info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+    [info] [launcher] getting Scala 3.8.4 (for sbt)...
+    [success] elapsed time: 14 s, cache 0%, 2 onsite tasks          (wall 28.9 s)
+  CONFIRMED: a 429 on a module's .pom falls through to the next repository. (A refusal is a Java IOException of the same
+  class as the 429 one in the launcher's list, and the red run shows every listed repository tried and reported.)
+D0.3  Download timeouts. A fake that accepts and never answers (`--hang`):
+    without properties:  `timeout 90 sbt --server -batch update` -> still waiting at 90 s, exit 124 (UNBOUNDED)
+    with SBT_OPTS ... -Dsun.net.client.defaultConnectTimeout=5000 -Dsun.net.client.defaultReadTimeout=5000 (launcher phase):
+      download error: Caught java.net.SocketTimeoutException (Read timed out) while downloading http://127.0.0.1:18401/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom   (wall 10.4 s)
+    build phase (launcher cache warm, hang only on HikariCP), same properties:
+      [error] sbt.librarymanagement.ResolveException: Error downloading com.zaxxer:HikariCP:5.1.0
+      [error]   download error: Caught java.net.SocketTimeoutException (Read timed out) while downloading http://127.0.0.1:18401/maven2/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.pom   (wall 13.3 s)
+  CONFIRMED: both coursiers (the launcher's shaded one and the build's lmcoursier) use java.net.URLConnection, and the
+  sun.net.client.* properties bound connect and read. They are a per-read bound, not a wall bound: a server that trickles
+  bytes can still hold a download, which is why D2's per-attempt wall bound stays.
+D0.4  Checksum policy (unchanged by this change; no `checksums` setting is touched). Probes through the fake:
+    a) Central serves `X-Checksum-*` headers; with them present coursier verifies against the header (no .sha1 request at all in a
+       plain proxied run; 1075 artifacts, 0 .sha1 requests).
+    b) headers present, jar CORRUPTED (one byte appended), no checksum header (the fake did not forward it): coursier fetches
+       the sidecar and FAILS:  `wrong checksum: .../HikariCP-5.1.0.jar (expected SHA-1 8c96e36c14461fc436bb02b264b96ef3ca5dca8c in .../HikariCP-5.1.0.jar.sha1, got cf421115dc9ad95432ccf263fe6e456688e9c961)`
+    c) headers stripped AND the .sha1 answered 404 AND the jar corrupted: `[success] elapsed time: 21 s` -- a MISSING checksum is accepted
+       (unverified). That is today's behaviour for Central and is what the mirror inherits; the mirror serves real .sha1 files, and
+       task 3.3 verifies EVERY fetched artifact against them (evidence/mirror-checksums.txt) so the mirror leg is checked, not assumed.
+D0.5  Assembly network use. After a completed `update` (cache populated through the mirror-only list), `backend/src` and
+  `.sbtopts` copied in, the container committed (image hel2142-probe-warm) and run with `--network none`:
+    [info] compiling 863 Scala sources to /build/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+    [info] Built: /build/backend/target/scala-2.13/helio-backend.jar
+    [success] elapsed time: 56 s, cache 29%, 5 disk cache hits, 12 onsite tasks      (wall 63 s)
+  CONFIRMED: `sbt --server -batch assembly` after `update` makes NO network request (the compiler bridge and every other artifact
+  are already resolved by `update`); no pre-resolve step is needed (D3's else-branch is not taken). The same SBT_OPTS (the same
+  repository list that populated the cache) must be used for assembly, since coursier's cache is keyed by URL.
+D0.6  Fall-through granularity. Fake (always .pom proxied, every .jar 429) + google mirror, cold cache, central-first list:
+    A: [launcher] ... FetchError$DownloadingArtifacts ... 429 for URL: http://127.0.0.1:18401/maven2/org/slf4j/slf4j-api/1.7.28/slf4j-api-1.7.28.jar   (fails at 5.2 s)
+       -> the jar is NOT retried from the mirror: jars come only from the repository that served the metadata (the red run shows
+          the second Central-fronting fake got ZERO requests).
+    B: the same list again, cache kept: fails again in 0.7 s (cached metadata sends it back to the fake).
+    C: MIRROR-FIRST list [local, mirror, fake], cache kept from A and B: STILL FAILS, jar URLs name 127.0.0.1:18401.
+       => DESIGN FINDING: coursier's default cache policy looks in the local cache of EVERY listed repository before it
+          downloads, so metadata cached from the failed attempt wins regardless of list order. An order switch does not work
+          while the failed attempt's cache is kept.
+    D: MIRROR-ONLY list [local, mirror], same stale cache: `[success] elapsed time: 40 s` (wall 72 s; a mirror-only cold resolution is 61-94 s here, not fast).
+    E: central-first list again after D: `[success] elapsed time: 2 s, cache 100%, 2 disk cache hits`.
+  => D2's order switch is revised to "even attempts use a mirror-only list" (design.md revised before implementing).
+D0.7  Local fake accepted: `http://127.0.0.1:<port>/maven2/` entries in the repositories file are accepted by both the launcher
+  and the build with no insecure-protocol allowance and no trust store (all runs above). Same in red and green.
+D0.8  No JVM survives a timed-out attempt: `timeout --kill-after=5 15 sbt --server -batch update` against the hanging fake exited
+  124, and a /proc scan afterwards listed no java or sbt process (GNU timeout runs the command in its own process group and
+  signals the whole group). The self-test also proves it with a stub that forks a child.
+D0.9  Healthy `update` duration (cold cache, no layer cache), floor for D2's per-attempt bound:
+    this machine, docker run --network host: 33.4 s (default list), 28.9 s (mirror), 30.1 s, 43.7 s (fake proxy); mirror-only cold resolutions: 28.9 s, 61 s, 72 s, 93.6 s wall (incl. a checksum pass), so the per-attempt bound is 180 s (2x the slowest)
+    CI, `gh run view --job <id> --log`, step `[builder 9/11]` (`#17 DONE`):
+      run 49392493064 job 152020178437: 37.9 s ; run 49376695552 job 151984013703: 45.7 s ; run 49360144797 job 151926032456: 42.8 s
+    CI assembly (`#19 DONE`): 108.3 s, 142.5 s, 135.0 s. CI install-sbt step (`#11 DONE`): 3.6 s. Export (`#22 DONE`): 9.3-10.3 s.
+    CI whole job: 184 s, 222 s, 215 s. Base-image metadata + pull in CI (`#2`/`#3`/`#6 DONE`): 0.5 s + 0.5 s + 4.6 s.
+D0.10 Base images used locally. This machine has no BuildKit (no buildx plugin; `docker build` is the legacy builder), so the
+  BuildKit path that CI uses CANNOT be probed here. With the legacy builder: tagging the two local images as
+  nonexistent.invalid/library/eclipse-temurin:{21-jdk-jammy,21-jre-alpine} and building with BASE_REGISTRY=nonexistent.invalid/library
+  succeeds with no registry contact (control without the tags: `failed to resolve reference ... lookup nonexistent.invalid: no such host`).
+  BuildKit's local-first behaviour for a present image is therefore UNVERIFIED here; the bound for the CI build step therefore
+  does not rely on it: the build step gets its own step-level `timeout-minutes` (design D4a/D4) so a stalled `load metadata`
+  is bounded by a stated number either way. The same limitation means `RUN --network=none` (BuildKit only) cannot be exercised
+  locally, so D3 uses D0.5's no-network evidence and does not add it (D3's own rule: both builders must be shown to honour it).

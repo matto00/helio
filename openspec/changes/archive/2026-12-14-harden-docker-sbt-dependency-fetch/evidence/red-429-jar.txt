@@ -1,0 +1,23 @@
+RED for the jar-level case (HEL-2142 task 1.2), main's literal step, same image, same simulated production list
+(sim-main-repos.txt), but both Central-fronting fakes proxy every .pom and answer 429 for every .jar.
+Command: run-sim.sh hel2142-probe step-main.sh "--match \.jar$" "--match \.jar$" sim-main-repos.txt:/tmp/sim-repos.txt
+EXCERPT, not the whole stdout: the full run printed 98 lines, 82 of them `download error ... 429` lines of the form shown
+(plus a Scala stack trace block); the lines kept below are verbatim, the elision is marked.
+------------------------------------------------------------------------------------------------------------------
+### step (.../evidence/harness/step-main.sh):  [identical to red-429.txt]
+### container stdout/stderr:
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[error] [launcher] xsbt.boot.internal.shaded.coursier.error.FetchError$DownloadingArtifacts: Error fetching artifacts:
+http://127.0.0.1:18401/maven2/org/slf4j/slf4j-api/1.7.28/slf4j-api-1.7.28.jar: download error: Caught java.io.IOException (Server returned HTTP response code: 429 for URL: http://127.0.0.1:18401/maven2/org/slf4j/slf4j-api/1.7.28/slf4j-api-1.7.28.jar) while downloading http://127.0.0.1:18401/maven2/org/slf4j/slf4j-api/1.7.28/slf4j-api-1.7.28.jar
+http://127.0.0.1:18401/maven2/org/fusesource/jansi/jansi/2.4.1/jansi-2.4.1.jar: download error: Caught java.io.IOException (Server returned HTTP response code: 429 for URL: http://127.0.0.1:18401/maven2/org/fusesource/jansi/jansi/2.4.1/jansi-2.4.1.jar) while downloading http://127.0.0.1:18401/maven2/org/fusesource/jansi/jansi/2.4.1/jansi-2.4.1.jar
+[... 80 further lines elided ...]
+[error] [launcher] could not retrieve sbt 2.0.9
+### step exit code: 1
+### fake A (127.0.0.1:18401) args: --match \.jar$; requests by outcome:
+    169 200 (proxied)
+     82 429
+      1 fake repository listening on 127.0.0.1:18401 pid 1235221
+### fake B (127.0.0.1:18402) args: --match \.jar$; requests by outcome:
+      1 fake repository listening on 127.0.0.1:18402 pid 1235222
+NOTE: fake B (the second Central-fronting entry) received ZERO requests: coursier fetches a module's jars only from the
+repository that served its metadata, so a jar 429 does not fall through to another repository (D0.6).

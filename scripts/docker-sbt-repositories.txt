@@ -1,0 +1,14 @@
+# sbt repositories file for the backend image's builder stage (HEL-2142). Used on odd attempts of
+# scripts/docker-sbt-update.sh, with -Dsbt.repository.config=<this file> -Dsbt.override.build.repos=true, which governs
+# BOTH the launcher's boot resolution of org.scala-sbt:sbt and the build's own resolution.
+#
+# Maven Central first (the primary path), then Google's public mirror of Maven Central (the same artifacts and the same
+# .sha1 files; a different service from Central's rate limiter). A 429 on a module's .pom falls through to the mirror.
+# A 429 on a .jar whose .pom Central already served does NOT fall through (coursier takes a module's jars only from the
+# repository that served its metadata), which is why even attempts use docker-sbt-repositories-mirror-only.txt.
+# Every entry here is also in the mirror-only file except Central itself. Checksum verification is coursier's default,
+# unchanged: no `checksums` setting is touched.
+[repositories]
+  local
+  central: https://repo1.maven.org/maven2/
+  google-mirror: https://maven-central.storage-download.googleapis.com/maven2/

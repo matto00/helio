@@ -1,0 +1,33 @@
+RED, commit before any implementation code (HEL-2142 task 1.2).
+Main's literal builder step (Dockerfile step [builder 9/11], from commit 50e385fac) run inside the builder stage image
+(eclipse-temurin:21-jdk-jammy + the pinned sbt 2.0.9 tarball + the four build-file COPYs; image hel2142-probe),
+`--network host`, against the simulated production repository list: the launcher's five default remote entries, where
+BOTH entries that front Maven Central (repo1.maven.org and repo.scala-sbt.org/maven-releases, which redirects to
+Central: run 49267966845 attempt 1) point at fakes that answer 429 for sbt-2.0.9.pom, and the three that do not front
+Central (maven-snapshots, typesafe ivy-releases, ivy-snapshots) stay real. The only addition to main's step is
+SBT_OPTS (repository file + override flag + color off), the same in every red and green run.
+Command: openspec/changes/harden-docker-sbt-dependency-fetch/evidence/harness/run-sim.sh hel2142-probe step-main.sh
+  "--match sbt-2\.0\.9\.pom" "--match sbt-2\.0\.9\.pom" sim-main-repos.txt:/tmp/sim-repos.txt
+Raw stdout/stderr of that command follows, verbatim.
+------------------------------------------------------------------------------------------------------------------
+### step (/home/matt/Development/helio/.claude/worktrees/task/docker-sbt-boot-fetch-429/HEL-2142/openspec/changes/harden-docker-sbt-dependency-fetch/evidence/harness/step-main.sh):
+export SBT_OPTS="-Dsbt.repository.config=/tmp/sim-repos.txt -Dsbt.override.build.repos=true -Dsbt.color=false"
+cd backend && sbt --server -batch update && \
+    if [ -e /root/.cache/sbt/boot/sbt-launch ]; then echo "ERROR: sbt downloaded a launcher jar into /root/.cache/sbt/boot/sbt-launch; the pinned tarball should supply it" >&2; exit 1; fi
+### container stdout/stderr:
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[error] [launcher] xsbt.boot.internal.shaded.coursier.error.ResolutionError$CantDownloadModule: Error downloading org.scala-sbt:sbt:2.0.9
+  not found: /root/.ivy2/local/org.scala-sbt/sbt/2.0.9/ivys/ivy.xml
+  download error: Caught java.io.IOException (Server returned HTTP response code: 429 for URL: http://127.0.0.1:18401/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom) while downloading http://127.0.0.1:18401/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom
+  download error: Caught java.io.IOException (Server returned HTTP response code: 429 for URL: http://127.0.0.1:18402/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom) while downloading http://127.0.0.1:18402/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom
+  not found: https://repo.scala-sbt.org/scalasbt/maven-snapshots/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom
+  not found: https://repo.typesafe.com/typesafe/ivy-releases/org.scala-sbt/sbt/2.0.9/ivys/ivy.xml
+  not found: https://repo.scala-sbt.org/scalasbt/ivy-snapshots/org.scala-sbt/sbt/2.0.9/ivys/ivy.xml
+[error] [launcher] could not retrieve sbt 2.0.9
+### step exit code: 1
+### fake A (127.0.0.1:18401) args: --match sbt-2\.0\.9\.pom; requests by outcome:
+      2 429
+      1 fake repository listening on 127.0.0.1:18401 pid 1232565
+### fake B (127.0.0.1:18402) args: --match sbt-2\.0\.9\.pom; requests by outcome:
+      2 429
+      1 fake repository listening on 127.0.0.1:18402 pid 1232566

@@ -1,0 +1,76 @@
+$ bash openspec/changes/harden-docker-sbt-dependency-fetch/evidence/harness/run-mutants.sh   (cycle 3: default bound 180 s; raw stdout, exit 0)
+=== control: selftest exit 0
+docker-sbt-update selftest: PASS
+=== retry-removed: selftest exit 1
+FAIL - failure then success exits 0
+FAIL - retry: sbt ran twice
+FAIL - retry: the failed attempt is reported with its exit code
+FAIL - retry: exactly one backoff of 10 s
+FAIL - retry: attempt 2 switches to the mirror-only list
+FAIL - retry: the winning list is the mirror-only one
+FAIL - assembly mode exits 0
+FAIL - assembly mode runs 'sbt --server -batch assembly'
+FAIL - assembly mode uses the list that attempt 2 succeeded with
+FAIL - all failing: bounded at 3 attempts
+FAIL - all failing: each attempt is reported
+FAIL - all failing: backoff is 10 s then 20 s
+FAIL - all failing: lists alternate Central-first, mirror-only, Central-first
+FAIL - all failing: the last attempt's own error is in the output
+FAIL - all failing: the final line says the step failed
+FAIL - backoff doubles: 10 20 40 80 over 5 attempts
+FAIL - default attempt bound is 3
+FAIL - default backoff base is 10 s
+FAIL - the caller's own SBT_OPTS reach every attempt
+FAIL - SBT_OPTS flags do not accumulate across attempts
+docker-sbt-update selftest: FAIL (20 failed)
+=== backoff-removed: selftest exit 1
+FAIL - retry: exactly one backoff of 10 s
+FAIL - all failing: backoff is 10 s then 20 s
+FAIL - backoff doubles: 10 20 40 80 over 5 attempts
+FAIL - default backoff base is 10 s
+docker-sbt-update selftest: FAIL (4 failed)
+=== backoff-not-doubling: selftest exit 1
+FAIL - all failing: backoff is 10 s then 20 s
+FAIL - backoff doubles: 10 20 40 80 over 5 attempts
+FAIL - default backoff base is 10 s
+docker-sbt-update selftest: FAIL (3 failed)
+=== attempt-bound-removed: selftest exit 1
+FAIL - a hanging attempt is cut off by the wall bound (exit 124 reported)
+docker-sbt-update selftest: FAIL (1 failed)
+=== kill-not-group-wide: selftest exit 1
+FAIL - a hanging attempt's child process does not survive it
+docker-sbt-update selftest: FAIL (1 failed)
+=== list-switch-removed: selftest exit 1
+FAIL - retry: attempt 2 switches to the mirror-only list
+FAIL - retry: the winning list is the mirror-only one
+FAIL - assembly mode uses the list that attempt 2 succeeded with
+FAIL - all failing: lists alternate Central-first, mirror-only, Central-first
+docker-sbt-update selftest: FAIL (4 failed)
+=== launcher-assertion-removed: selftest exit 1
+FAIL - a downloaded launcher jar fails the step even when sbt succeeded
+FAIL - launcher jar: the message names the marker path
+FAIL - launcher jar: no list is recorded
+docker-sbt-update selftest: FAIL (3 failed)
+=== read-timeout-removed: selftest exit 1
+FAIL - attempt bounds download reads (30 s)
+docker-sbt-update selftest: FAIL (1 failed)
+=== connect-timeout-removed: selftest exit 1
+FAIL - attempt bounds download connects (15 s)
+docker-sbt-update selftest: FAIL (1 failed)
+=== assembly-ignores-winning-list: selftest exit 1
+FAIL - assembly mode uses the list that attempt 2 succeeded with
+docker-sbt-update selftest: FAIL (1 failed)
+=== attempt-report-removed: selftest exit 1
+FAIL - retry: the failed attempt is reported with its exit code
+FAIL - all failing: each attempt is reported
+FAIL - a hanging attempt is cut off by the wall bound (exit 124 reported)
+docker-sbt-update selftest: FAIL (3 failed)
+=== sbt-opts-accumulate: selftest exit 1
+FAIL - retry: attempt 2 switches to the mirror-only list
+FAIL - all failing: lists alternate Central-first, mirror-only, Central-first
+FAIL - SBT_OPTS flags do not accumulate across attempts
+docker-sbt-update selftest: FAIL (3 failed)
+=== default-attempt-bound-changed: selftest exit 1
+FAIL - default per-attempt wall bound is 180 s
+docker-sbt-update selftest: FAIL (1 failed)
+=== mutation run: every mutant went red, the control stayed green

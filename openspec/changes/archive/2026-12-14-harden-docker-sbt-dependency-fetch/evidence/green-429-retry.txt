@@ -1,0 +1,39 @@
+GREEN, retry only (D2) (HEL-2142 task 3.3). Same image and step as green-429-mirror.txt, but the mirror is REMOVED from both
+lists (`stage.sh <stage> --drop-mirror`: the Central-first list is `local` + the fake, the retry attempt's list is `local` +
+the same fake), and the fake answers 429 to the first TWO requests (the sbt-2.0.9.pom and its .sha1) and proxies after that. Only
+the script's own retry-with-backoff can save this run.
+Command: stage.sh <stage> --drop-mirror; run-sim.sh hel2142-probe step-new.sh "--match ^/maven2 --first 2" -
+  <stage>/docker-sbt-update.sh:/usr/local/bin/docker-sbt-update.sh <stage>:/usr/local/share/helio-sbt      (exit 0, wall 46.9 s)
+Raw stdout/stderr; the long `download error` line is cut at 230 characters; run-sim.sh collapses the build.sbt compiler-warning
+blocks into the marker line. The 10 s backoff between the attempts is in the wall total (the `sleep` is real in this run).
+------------------------------------------------------------------------------------------------------------------
+### step (.../evidence/harness/step-new.sh):
+export SBT_OPTS="-Dsbt.color=false"
+cd backend && /usr/local/bin/docker-sbt-update.sh && echo "winning list:" && cat /root/.cache/helio-sbt-active-repositories
+### container stdout/stderr:
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[error] [launcher] xsbt.boot.internal.shaded.coursier.error.ResolutionError$CantDownloadModule: Error downloading org.scala-sbt:sbt:2.0.9
+  not found: /root/.ivy2/local/org.scala-sbt/sbt/2.0.9/ivys/ivy.xml
+  download error: Caught java.io.IOException (Server returned HTTP response code: 429 for URL: http://127.0.0.1:18401/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom) while downloading http://127.0.0.1:18401/maven2/org/scala-sbt/sbt/
+[error] [launcher] could not retrieve sbt 2.0.9
+sbt update attempt 1/3 failed (exit 1)
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[info] [launcher] getting Scala 3.8.4 (for sbt)...
+[info] welcome to sbt 2.0.9 (Eclipse Adoptium Java 21.0.12.1)
+[info] loading project definition from /build/backend/project
+[info] compiling 4 Scala sources to /build/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] done compiling
+[... 12 build.sbt compiler warning blocks elided by run-sim.sh ...]
+[info] set current project to helio-backend (in build file:/build/backend/)
+[success] elapsed time: 14 s, cache 0%, 2 onsite tasks
+winning list:
+/usr/local/share/helio-sbt/docker-sbt-repositories-mirror-only.txt
+### step exit code: 0
+### fake A (127.0.0.1:18401) args: --match ^/maven2 --first 2; requests by outcome:
+   1075 200 (proxied)
+      2 429
+      1 fake repository listening on 127.0.0.1:18401 pid 1337770
+### fake B (127.0.0.1:18402) args: none; requests by outcome:
+      1 fake repository listening on 127.0.0.1:18402 pid 1337771
+NOTE: `sbt update attempt 1/3 failed (exit 1)` is the script's own line; attempt 2 (after the 10 s backoff) succeeded. Coursier's
+own internal retries did not absorb the two 429s (the first attempt failed on them), so the success is the script's.
