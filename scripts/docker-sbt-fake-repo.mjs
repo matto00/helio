@@ -5,15 +5,16 @@
 // to a real upstream (default Maven Central). Every request is logged to stdout as `METHOD path -> status`.
 //
 //   node scripts/docker-sbt-fake-repo.mjs --port 18401 [--upstream https://repo1.maven.org] [--prefix /maven2]
-//        [--match <regex>] [--status 429] [--first <K>] [--hang] [--offline]
+//        [--match <pattern>] [--status 429] [--first <K>] [--hang] [--offline]
 //
-//   --match   requests whose path matches this regex are "limited" (default: none)
+//   --match   requests whose path matches this literal pattern are "limited" (default: none); ^ start, $ end, \ escapes
 //   --status  status answered to a limited request (default 429)
 //   --first K only the first K limited requests are answered with --status; later ones are proxied (default: always)
 //   --hang    a limited request is accepted and never answered (a stalled server), instead of answering --status
-//   --corrupt <regex> a proxied 200 whose path matches gets one extra byte appended (a checksum-mismatch probe)
+//   --corrupt <pattern> (same syntax as --match) a proxied 200 whose path matches gets one extra byte appended (a checksum-mismatch probe)
 //   --strip-checksum-headers  drop x-checksum-* and etag headers from proxied responses (so a client must read .sha1 files)
 //   --offline never contact the upstream: unlimited requests answer 404 (a refusal-free dead mirror)
+import { pathMatcher } from "./docker-sbt-path-matcher.mjs";
 import http from "node:http";
 import https from "node:https";
 
@@ -32,13 +33,13 @@ for (let i = 0; i < argv.length; i++) {
 const port = Number(args.get("--port") ?? 18401);
 const upstream = new URL(args.get("--upstream") ?? "https://repo1.maven.org");
 const prefix = args.get("--prefix") ?? "/maven2";
-const match = args.has("--match") ? new RegExp(args.get("--match")) : null;
+const match = args.has("--match") ? pathMatcher(args.get("--match")) : null;
 const status = Number(args.get("--status") ?? 429);
 const first = args.has("--first") ? Number(args.get("--first")) : Infinity;
 const hang = args.has("--hang");
 const offline = args.has("--offline");
 const stripChecksumHeaders = args.has("--strip-checksum-headers");
-const corrupt = args.has("--corrupt") ? new RegExp(args.get("--corrupt")) : null;
+const corrupt = args.has("--corrupt") ? pathMatcher(args.get("--corrupt")) : null;
 let limitedSeen = 0;
 
 function log(line) {
@@ -47,7 +48,7 @@ function log(line) {
 
 const server = http.createServer((req, res) => {
   const path = req.url ?? "/";
-  const limited = match !== null && match.test(path) && limitedSeen < first;
+  const limited = match !== null && match(path) && limitedSeen < first;
   if (limited) {
     limitedSeen++;
     if (hang) {
@@ -74,7 +75,7 @@ const server = http.createServer((req, res) => {
       headers: { "user-agent": "hel2142-fake-repo" },
     },
     (upRes) => {
-      if (corrupt !== null && corrupt.test(path) && upRes.statusCode === 200) {
+      if (corrupt !== null && corrupt(path) && upRes.statusCode === 200) {
         const chunks = [];
         upRes.on("data", (c) => chunks.push(c));
         upRes.on("end", () => {

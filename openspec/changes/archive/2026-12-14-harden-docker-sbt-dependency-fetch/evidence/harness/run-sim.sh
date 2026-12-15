@@ -21,7 +21,7 @@ fake_b_args="$4"
 shift 4
 
 here="$(cd "$(dirname "$0")" && pwd)"
-repo_root="$(cd "$here/../../../../.." && pwd)"
+repo_root="$(cd "$here/../../../../../.." && pwd)"
 fake="$repo_root/scripts/docker-sbt-fake-repo.mjs"
 work="${SIM_WORK:-/home/matt/Development/helio/.concertino/scratch/HEL-2142/sim}"
 mkdir -p "$work"

@@ -11,7 +11,7 @@ set -euo pipefail
 stage="$1"
 drop_mirror="${2:-}"
 here="$(cd "$(dirname "$0")" && pwd)"
-scripts="$(cd "$here/../../../../../scripts" && pwd)"
+scripts="$(cd "$here/../../../../../../scripts" && pwd)"
 fake_url="http://127.0.0.1:18401/maven2/"
 
 mkdir -p "$stage"

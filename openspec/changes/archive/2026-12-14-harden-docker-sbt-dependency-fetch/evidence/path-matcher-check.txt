@@ -1,0 +1,53 @@
+HEL-2142 post-PR fix: CodeQL "regular expression injection" in scripts/docker-sbt-fake-repo.mjs (--match / --corrupt built a RegExp
+from a command-line argument). They now use scripts/docker-sbt-path-matcher.mjs: literal text, a leading ^ anchors the start,
+a trailing $ the end, a backslash makes the next character literal. No RegExp is constructed from input.
+
+Call sites enumerated from the evidence `args:` lines: `\.jar$`, `^/maven2` (with --first 5 / --first 2), `sbt-2\.0\.9\.pom`.
+No recorded run used --corrupt. All three patterns keep their meaning.
+
+(1) Network-free matcher check: node evidence/harness/check-path-matcher.mjs   (exit 0)
+ok   "\\.jar$" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.jar" -> true (expected true)
+ok   "\\.jar$" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom" -> false (expected false)
+ok   "\\.jar$" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.jar.sha1" -> false (expected false)
+ok   "\\.jar$" "/maven2/a/b/xjar" -> false (expected false)
+ok   "^/maven2" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom" -> true (expected true)
+ok   "^/maven2" "/other/maven2/x" -> false (expected false)
+ok   "sbt-2\\.0\\.9\\.pom" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom" -> true (expected true)
+ok   "sbt-2\\.0\\.9\\.pom" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.pom.sha1" -> true (expected true)
+ok   "sbt-2\\.0\\.9\\.pom" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2x0y9.pom" -> false (expected false)
+ok   "sbt-2\\.0\\.9\\.pom" "/maven2/org/scala-sbt/sbt/2.0.9/sbt-2.0.9.jar" -> false (expected false)
+ok   ".*" "/maven2/x" -> false (expected false)
+ok   "(a+)+$" "/maven2/aaaa" -> false (expected false)
+ok   "^/maven2/x$" "/maven2/x" -> true (expected true)
+ok   "^/maven2/x$" "/maven2/xy" -> false (expected false)
+all 14 checks passed
+
+(2) Real simulation, the metadata-429 case (green-429-mirror.txt's command, builder image rebuilt from the probe recipe), 35.5 s, exit 0:
+Command: run-sim.sh hel2142-probe step-new.sh "--match sbt-2\.0\.9\.pom" - <stage>/docker-sbt-update.sh:/usr/local/bin/docker-sbt-update.sh <stage>:/usr/local/share/helio-sbt
+### step (step-new.sh):
+export SBT_OPTS="-Dsbt.color=false"
+cd backend && /usr/local/bin/docker-sbt-update.sh && echo "winning list:" && cat /root/.cache/helio-sbt-active-repositories
+### container stdout/stderr:
+[info] [launcher] getting org.scala-sbt sbt 2.0.9  (this may take some time)...
+[info] [launcher] getting Scala 3.8.4 (for sbt)...
+[info] welcome to sbt 2.0.9 (Eclipse Adoptium Java 21.0.12.1)
+[info] loading project definition from /build/backend/project
+[info] compiling 4 Scala sources to /build/backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] done compiling
+[... 12 build.sbt compiler warning blocks elided by run-sim.sh ...]
+[info] set current project to helio-backend (in build file:/build/backend/)
+[success] elapsed time: 16 s, cache 0%, 2 onsite tasks
+winning list:
+/usr/local/share/helio-sbt/docker-sbt-repositories.txt
+### step exit code: 0
+### fake A (127.0.0.1:18401) args: --match sbt-2\.0\.9\.pom; requests by outcome:
+   1073 200 (proxied)
+      2 429
+      1 fake repository listening on 127.0.0.1:18401 pid 1717351
+### fake B (127.0.0.1:18402) args: none; requests by outcome:
+      1 fake repository listening on 127.0.0.1:18402 pid 1717352
+The fake answered 429 for exactly the pom and its .sha1 (2 x 429), as in green-429-mirror.txt, and the step succeeded via the mirror.
+Cleanup: both fakes stopped by exact PID and the container removed by id by run-sim.sh (no listener on 18401/18402); the rebuilt
+builder image hel2142-probe removed by name.
+Also fixed: the harness scripts' relative path to scripts/ (stage.sh, run-sim.sh, run-mutants*.sh) is one directory deeper
+now that the change is archived.

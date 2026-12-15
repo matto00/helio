@@ -4,7 +4,7 @@
 #   run-mutants-prepull.sh [SCRATCH_DIR]
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-scripts="$(cd "$here/../../../../../scripts" && pwd)"
+scripts="$(cd "$here/../../../../../../scripts" && pwd)"
 scratch="${1:-/home/matt/Development/helio/.concertino/scratch/HEL-2142/mutants-prepull}"
 mkdir -p "$scratch"
 real="$scripts/docker-prepull-base-images.sh"
