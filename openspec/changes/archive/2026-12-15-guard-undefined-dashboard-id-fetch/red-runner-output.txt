@@ -1,0 +1,74 @@
+HEL-2135 red run, taken before any implementation code (tasks 2.1 and 2.2). Raw stdout of the runners, saved verbatim.
+The full jest JSON (every failure message) is in .concertino/runs/HEL-2135/evidence/red-jest-full.json; it is 470 KB and is not
+committed. Below: the jest summary lines, then the first failures of each suite, then both guard scripts in full.
+
+$ cd frontend && npx jest --maxWorkers=3 --noStackTrace --testPathPatterns='dashboardApiPath.test|dashboardScopedServices.missingId|fetchPanels.missingId|dashboardsSlice.missingId|PanelList.missingDashboardId'
+FAIL src/features/dashboards/state/dashboardsSlice.missingId.test.ts
+FAIL src/features/panels/state/fetchPanels.missingId.test.ts
+FAIL src/features/dashboards/services/dashboardScopedServices.missingId.test.ts
+FAIL src/features/panels/ui/PanelList.missingDashboardId.test.tsx
+FAIL src/features/dashboards/services/dashboardApiPath.test.ts
+Test Suites: 5 failed, 5 total
+Tests:       131 failed, 27 passed, 158 total
+
+--- dashboardApiPath.test.ts (the module does not exist yet)
+  ● Test suite failed to run
+    src/features/dashboards/services/dashboardApiPath.test.ts:1:78 - error TS2307: Cannot find module './dashboardApiPath' or its corresponding type declarations.
+
+--- dashboardScopedServices.missingId.test.ts: 115 failures, one per guarded service function and missing-id form. The
+    27 passing tests are guards that already hold: the 23 "still sends the same path for a real id" cases, the real-id
+    case of fetchPanels, and 3 slice cases (real selection, real id and null kept, removal reselects). First failures:
+  ● fetchPanels › rejects naming the missing id and sends nothing for undefined
+    expect(received).rejects.toThrow()
+    Received promise resolved instead of rejected
+    Resolved to value: []
+  ● fetchDashboardPanelStatus › rejects naming the missing id and sends nothing for undefined
+    expect(received).rejects.toThrow()
+    Received promise resolved instead of rejected
+    Resolved to value: {"fields": [], "items": [], "render": null, "values": []}
+
+--- fetchPanels.missingId.test.ts
+  ● fetchPanels with a missing dashboard id › sends no request, fires no lifecycle action and logs once for undefined
+    expect(jest.fn()).not.toHaveBeenCalled()
+    Expected number of calls: 0
+    Received number of calls: 1
+    1: undefined
+  (the same for null, "", "undefined", "null")
+
+--- dashboardsSlice.missingId.test.ts
+  ● createDashboard.fulfilled with no id selects nothing
+    expect(received).toBeNull()
+    Received: undefined
+  (the same for duplicateDashboard, importDashboard, applyProposal)
+  ● setSelectedDashboardId(an empty string) stores null          Received: ""
+  ● setSelectedDashboardId(the string "undefined") stores null   Received: "undefined"
+  ● setSelectedDashboardId(the string "null") stores null        Received: "null"
+  ● a load target of the string undefined is not selected        Received: "undefined"
+
+--- PanelList.missingDashboardId.test.tsx (both starts, idle and succeeded)
+  ● PanelList after a response with no dashboard id › shows 'No dashboard open' (idle with no panels)
+    TypeError: Cannot read properties of null (reading 'value')
+      > 37 |       ? localZoomOverride.value
+         at usePanelListZoom (src/features/panels/ui/usePanelListZoom.ts:37:27)
+         at PanelList (src/features/panels/ui/PanelList.tsx:140:21)
+  ● PanelList after a response with no dashboard id › shows 'No dashboard open' (succeeded with another dashboard's panels)
+    TypeError: Cannot read properties of null (reading 'value')
+  (with an undefined selection, `localZoomOverride?.dashboardId === selectedDashboardId` is `undefined === undefined`, so
+   the panel list throws on render; the state is red for that reason, which is worse than the skeleton or blank area D3 predicted)
+
+$ node scripts/check-api-url-guard.mjs
+check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - dashboards template as httpClient.get argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - dashboards template as httpClient.patch argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - dashboards template as httpClient.request url: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - dashboards template as apiUrl argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+exit=1
+
+$ node scripts/check-api-url-guard.selftest.mjs
+FAIL: (a) real config passes — check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - dashboards template as httpClient.get argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - dashboards template as httpClient.patch argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - dashboards template as httpClient.request url: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - dashboards template as apiUrl argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+
+exit=1

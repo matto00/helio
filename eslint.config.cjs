@@ -14,6 +14,9 @@ const allowedApiUrlParent = (X) =>
 const API_URL_MESSAGE =
   "A root-relative /api URL hits the SPA host in prod. Build it with apiUrl() (services/apiUrl.ts) or pass it as the URL argument of httpClient.get/post/put/patch/delete or the url of httpClient.request (HEL-2117, HEL-2132).";
 
+const DASHBOARD_PATH_MESSAGE =
+  "Build a dashboard-scoped path with dashboardApiPath() (features/dashboards/services/dashboardApiPath.ts): it refuses a missing dashboard id before any request is sent (HEL-2135).";
+
 module.exports = [
   {
     ignores: [
@@ -161,6 +164,17 @@ module.exports = [
         {
           selector: `TemplateLiteral:has(> TemplateElement:not(:first-child)[value.raw=/^\\/api(\\/|$)/]):not(${allowedApiUrlParent("TemplateLiteral")})`,
           message: API_URL_MESSAGE,
+        },
+        // HEL-2135: a dashboard-scoped path (`/api/dashboards/${id}...`) is built by dashboardApiPath() only, which refuses a
+        // missing id. Unlike the selectors above there is NO httpClient/apiUrl exemption. The builder takes a reasoned
+        // `eslint-disable-next-line`. Not caught: a prefixed template (`${base}/api/dashboards/${id}`), an interpolated
+        // earlier segment (`/api/${kind}/${id}`), no slash before the expression (`/api/dashboards${suffix}`), and a path
+        // joined from pieces with no `/api` prefix. Keep this selector's text free of the ":has(> TemplateElement" marker the
+        // selftest's mutations (f) and (g) key on.
+        {
+          selector:
+            "TemplateLiteral[quasis.0.value.raw=/^\\/api\\/dashboards\\/$/][expressions.length>0]",
+          message: DASHBOARD_PATH_MESSAGE,
         },
       ],
     },

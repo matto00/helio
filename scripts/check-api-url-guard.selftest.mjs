@@ -92,7 +92,7 @@ redOn(
   `${loadReal}module.exports = real.map((b) => {
   const r = b.rules && b.rules["no-restricted-syntax"];
   if (!r) return b;
-  const later = r.slice(1).filter((s) => s.selector.includes(":has(> TemplateElement"));
+  const later = r.slice(1).filter((s) => s.selector.includes(":has(> TemplateElement") || s.selector.includes("dashboards"));
   return { ...b, rules: { ...b.rules, "no-restricted-syntax": ["error", ...${JSON.stringify(wideSelectors)}, ...later] } };
 });\n`,
   "gap2 second argument: expected a no-restricted-syntax report",
@@ -108,6 +108,48 @@ redOn(
 });\n`,
   "gap3 interpolation first: expected a no-restricted-syntax report",
 );
+
+// (h) HEL-2135: the raw `/api/dashboards/${id}` template selector removed (every other selector stays). Unlike redOn's single
+// substring, this compares the FULL set of failing case names with the cases that selector exists for, so a mutation that
+// also broke an unrelated case, or a selector that stopped covering one of them, is caught.
+const DASHBOARDS_CASES = [
+  "dashboards template as apiUrl argument",
+  "dashboards template as httpClient.get argument",
+  "dashboards template as httpClient.patch argument",
+  "dashboards template as httpClient.request url",
+];
+{
+  const dir = mkdtempSync(join(tmpdir(), "api-url-guard-selftest-"));
+  try {
+    const fixture = join(dir, "eslint.config.cjs");
+    writeFileSync(
+      fixture,
+      `${loadReal}module.exports = real.map((b) => {
+  const r = b.rules && b.rules["no-restricted-syntax"];
+  if (!r) return b;
+  return { ...b, rules: { ...b.rules, "no-restricted-syntax": r.filter((s, i) => i === 0 || !(s.selector || "").includes("dashboards")) } };
+});\n`,
+    );
+    const res = run(fixture);
+    record(
+      "(h) config without the dashboards template selector is rejected",
+      res.status !== 0,
+      `exit ${res.status}`,
+    );
+    const failing = res.stderr
+      .split("\n")
+      .filter((line) => line.startsWith("  - "))
+      .map((line) => line.slice(4).split(": expected")[0])
+      .sort();
+    record(
+      "(h) fails exactly the dashboards template cases",
+      JSON.stringify(failing) === JSON.stringify([...DASHBOARDS_CASES].sort()),
+      `got ${JSON.stringify(failing)}`,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
 
 if (failed > 0) process.exit(1);
 process.stdout.write("check-api-url-guard selftest: OK\n");

@@ -1,4 +1,5 @@
 import { httpClient } from "../../../services/httpClient";
+import { dashboardApiPath } from "../../dashboards/services/dashboardApiPath";
 import { shareTokenHeaders } from "../../dashboards/services/shareTokenHeaders";
 
 /** HEL-1275 — client shapes of L3's `GET /api/outputs/:id/history` and the public
@@ -105,7 +106,7 @@ export async function fetchPublicOutputHistory(
   token?: string,
 ): Promise<OutputHistory> {
   const response = await httpClient.get<OutputHistory>(
-    `/api/dashboards/${dashboardId}/panels/${panelId}/history`,
+    dashboardApiPath(dashboardId, "panels", panelId, "history"),
     shareTokenHeaders(token),
   );
   return response.data;

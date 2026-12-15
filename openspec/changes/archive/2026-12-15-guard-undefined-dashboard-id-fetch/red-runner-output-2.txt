@@ -1,0 +1,30 @@
+HEL-2135 cycle 2, task 6.1: red run before the fix (evaluation-1 change request 1). Verbatim jest lines. The full JSON is in
+.concertino/runs/HEL-2135/evidence/red2-jest-full.json (not committed).
+
+$ cd frontend && npx jest --maxWorkers=3 --noStackTrace --testPathPatterns='DashboardList.missingId|dashboardsThunks.idLess|dashboardsSlice.missingId'
+FAIL src/features/dashboards/state/dashboardsThunks.idLess.test.ts
+  ● dashboard thunks report a response with no dashboard id › createDashboard logs once and adds no row
+  ● dashboard thunks report a response with no dashboard id › duplicateDashboard logs once and adds no row
+  ● dashboard thunks report a response with no dashboard id › importDashboard logs once and adds no row
+  ● dashboard thunks report a response with no dashboard id › applyProposal logs once and adds no row
+  ● dashboard thunks report a response with no dashboard id › fetchDashboards logs the dropped item once and keeps the real one
+FAIL src/features/dashboards/ui/DashboardList.missingId.test.tsx
+  ● DashboardList after a response with no dashboard id › createDashboard.fulfilled keeps the rail mounted and adds no row
+    TypeError: Cannot read properties of null (reading 'message')
+  ● DashboardList after a response with no dashboard id › duplicateDashboard.fulfilled keeps the rail mounted and adds no row
+    TypeError: Cannot read properties of null (reading 'message')
+  ● DashboardList after a response with no dashboard id › importDashboard.fulfilled keeps the rail mounted and adds no row
+    TypeError: Cannot read properties of null (reading 'message')
+  ● DashboardList after a response with no dashboard id › applyProposal.fulfilled keeps the rail mounted and adds no row
+    TypeError: Cannot read properties of null (reading 'message')
+  ● DashboardList after a response with no dashboard id › dashboardUpserted keeps the rail mounted and adds no row
+    TypeError: Cannot read properties of null (reading 'message')
+  ● DashboardList after a response with no dashboard id › fetchDashboards.fulfilled drops an item with no id and keeps the rail mounted
+    TypeError: Cannot read properties of null (reading 'message')
+PASS src/features/dashboards/state/dashboardsSlice.missingId.test.ts
+Test Suites: 2 failed, 1 passed, 3 total
+Tests:       11 failed, 13 passed, 24 total
+
+(The thunk suite fails on "Expected length: 0, Received length: 1" for the four upserting thunks: the id-less dashboard is
+added to items; fetchDashboards keeps both id-less items. The new getMostRecentDashboardId case is in the passing suite and
+is shown to need its normaliser by the mutation in task 6.3.)

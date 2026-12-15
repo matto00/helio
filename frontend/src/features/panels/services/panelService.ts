@@ -25,6 +25,7 @@ import {
   buildImagePatch,
 } from "../state/panelPayloads";
 import { httpClient } from "../../../services/httpClient";
+import { dashboardApiPath } from "../../dashboards/services/dashboardApiPath";
 
 interface UpdatePanelAppearanceRequest {
   appearance: PanelAppearance;
@@ -32,7 +33,7 @@ interface UpdatePanelAppearanceRequest {
 
 export async function fetchPanels(dashboardId: string): Promise<Panel[]> {
   const response = await httpClient.get<PagedResult<Panel>>(
-    `/api/dashboards/${dashboardId}/panels`,
+    dashboardApiPath(dashboardId, "panels"),
   );
   return response.data.items;
 }

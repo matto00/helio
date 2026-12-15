@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { isAxiosError } from "axios";
-
 import {
   fetchDashboards as fetchDashboardsRequest,
   updateDashboardLayout as updateDashboardLayoutRequest,
@@ -18,6 +17,8 @@ import { dispatchIfSameSession, getSessionEpoch } from "../../../shared/session/
 import {
   getMostRecentDashboardId,
   keepLocalLayout,
+  realDashboards,
+  realIdOrNull,
   upsertDashboardById,
   withKnownFlag,
 } from "./dashboardsSliceHelpers";
@@ -195,7 +196,7 @@ const dashboardsSlice = createSlice({
   initialState,
   reducers: {
     setSelectedDashboardId(state, action: PayloadAction<string | null>) {
-      state.selectedDashboardId = action.payload;
+      state.selectedDashboardId = realIdOrNull(action.payload);
     },
     setDashboardLayoutLocally(
       state,
@@ -285,7 +286,7 @@ const dashboardsSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchDashboards.fulfilled, (state, action) => {
-        state.items = action.payload;
+        state.items = realDashboards(action.payload);
         state.status = "succeeded";
         state.error = null;
 
@@ -299,10 +300,11 @@ const dashboardsSlice = createSlice({
         );
         if (selectedExists) return;
         // HEL-1624: straight to the load target (deep link, saved active tab, ...), never via the landing default first.
-        state.selectedDashboardId =
+        state.selectedDashboardId = realIdOrNull(
           action.meta?.loadTarget !== undefined
             ? action.meta.loadTarget
-            : getMostRecentDashboardId(action.payload);
+            : getMostRecentDashboardId(action.payload),
+        );
       })
       .addCase(fetchDashboards.rejected, (state, action) => {
         state.status = "failed";
@@ -344,7 +346,7 @@ const dashboardsSlice = createSlice({
       })
       .addCase(createDashboard.fulfilled, (state, action) => {
         upsertDashboardById(state.items, action.payload);
-        state.selectedDashboardId = action.payload.id;
+        state.selectedDashboardId = realIdOrNull(action.payload.id);
       })
       .addCase(renameDashboard.fulfilled, (state, action) => {
         state.items = state.items.map((dashboard) =>
@@ -370,18 +372,18 @@ const dashboardsSlice = createSlice({
       })
       .addCase(duplicateDashboard.fulfilled, (state, action) => {
         upsertDashboardById(state.items, action.payload.dashboard);
-        state.selectedDashboardId = action.payload.dashboard.id;
+        state.selectedDashboardId = realIdOrNull(action.payload.dashboard.id);
       })
       .addCase(duplicateDashboard.rejected, (state, action) => {
         state.error = action.payload ?? "Failed to duplicate dashboard.";
       })
       .addCase(importDashboard.fulfilled, (state, action) => {
         upsertDashboardById(state.items, action.payload.dashboard);
-        state.selectedDashboardId = action.payload.dashboard.id;
+        state.selectedDashboardId = realIdOrNull(action.payload.dashboard.id);
       })
       .addCase(applyProposal.fulfilled, (state, action) => {
         upsertDashboardById(state.items, action.payload.dashboard);
-        state.selectedDashboardId = action.payload.dashboard.id;
+        state.selectedDashboardId = realIdOrNull(action.payload.dashboard.id);
       });
   },
 });
