@@ -1,4 +1,12 @@
 import type { Dashboard } from "../types/dashboard";
+import { isRealDashboardId } from "../services/dashboardApiPath";
+
+// HEL-2135 D3: a missing dashboard id (absent from a response, or the text "undefined"/"null") must never become the
+// selection. It is stored as `null`, the state the shell already handles: no panel fetch and the "No dashboard open"
+// empty state. With `undefined` the panel list would throw on render (`usePanelListZoom`) or load forever.
+export function realIdOrNull(id: unknown): string | null {
+  return isRealDashboardId(id) ? id : null;
+}
 
 // The backend guarantees dashboards are returned sorted by lastUpdated desc,
 // so the first owned item is always the most recently updated one the user owns.
@@ -8,7 +16,7 @@ import type { Dashboard } from "../types/dashboard";
 // the most recently updated shared dashboard.
 export function getMostRecentDashboardId(dashboards: Dashboard[]): string | null {
   const owned = dashboards.find((d) => d.accessRole === undefined || d.accessRole === "owner");
-  return (owned ?? dashboards[0])?.id ?? null;
+  return realIdOrNull((owned ?? dashboards[0])?.id);
 }
 
 // HEL-1457: a response that is NOT adopted over a newer local layout keeps the local layout BY REFERENCE and
@@ -51,10 +59,27 @@ export function withKnownFlag(prev: Dashboard, next: Dashboard): Dashboard {
 // puts it in `items` once, and the create/duplicate/import thunk's own
 // `.fulfilled` then pushed it again.
 export function upsertDashboardById(items: Dashboard[], dashboard: Dashboard): void {
+  // HEL-2135 D3: a dashboard with no real id is never listed (the rail crashes on it). Reported by the thunk that got it.
+  if (!isRealDashboardId(dashboard.id)) return;
   const index = items.findIndex((d) => d.id === dashboard.id);
   if (index === -1) {
     items.push(dashboard);
   } else {
     items[index] = withKnownFlag(items[index], dashboard);
   }
+}
+
+/** HEL-2135 D3: the list without any dashboard that has no real id (a reducer stays pure, so reporting is the caller's). */
+export function realDashboards(dashboards: Dashboard[]): Dashboard[] {
+  return dashboards.filter((d) => isRealDashboardId(d.id));
+}
+
+/** Report, from outside a reducer, each dashboard of a response that has no real id; returns the response unchanged. */
+export function reportIdLess<T extends Dashboard | Dashboard[]>(source: string, response: T): T {
+  for (const d of Array.isArray(response) ? response : [response]) {
+    if (!isRealDashboardId(d.id)) {
+      console.error(`${source}: a response with no dashboard id was ignored (id: ${String(d.id)})`);
+    }
+  }
+  return response;
 }

@@ -25,7 +25,7 @@ import type {
 import type { AppliedProposal, DashboardProposal } from "../types/proposal";
 import { deepLinkDashboardId, resolveLoadTarget } from "../tabs/loadTarget";
 import { normalizeSavedTabs } from "../tabs/tabTypes";
-import { getMostRecentDashboardId } from "./dashboardsSliceHelpers";
+import { getMostRecentDashboardId, reportIdLess } from "./dashboardsSliceHelpers";
 
 export const fetchDashboards = createAsyncThunk<
   Dashboard[],
@@ -42,7 +42,7 @@ export const fetchDashboards = createAsyncThunk<
   "dashboards/fetchDashboards",
   async (_, { rejectWithValue, fulfillWithValue, getState }) => {
     try {
-      const list = await fetchDashboardsRequest();
+      const list = reportIdLess("fetchDashboards", await fetchDashboardsRequest());
       // Read AFTER the await: the user (and so the saved tabs) and the URL are those of the moment the list arrived. The
       // shell that dispatches this renders only for an authenticated user, so `currentUser` is set here in production.
       // A partial store (several component tests mount only the slices they need) has no `auth` slice: read it defensively.
@@ -79,7 +79,7 @@ export const createDashboard = createAsyncThunk<
   { rejectValue: string }
 >("dashboards/createDashboard", async ({ name }, { rejectWithValue }) => {
   try {
-    return await createDashboardRequest(name);
+    return reportIdLess("createDashboard", await createDashboardRequest(name));
   } catch (err) {
     // HEL-548 D6 — was a fixed `catch { ... }` string, so every downstream
     // "specific message" claim (PanelList's error empty state, DashboardList's
@@ -159,7 +159,9 @@ export const duplicateDashboard = createAsyncThunk<
   { rejectValue: string }
 >("dashboards/duplicateDashboard", async (dashboardId, { rejectWithValue }) => {
   try {
-    return await duplicateDashboardRequest(dashboardId);
+    const response = await duplicateDashboardRequest(dashboardId);
+    reportIdLess("duplicateDashboard", response.dashboard);
+    return response;
   } catch {
     return rejectWithValue("Failed to duplicate dashboard.");
   }
@@ -183,7 +185,9 @@ export const importDashboard = createAsyncThunk<
   { rejectValue: string }
 >("dashboards/importDashboard", async (snapshot, { rejectWithValue }) => {
   try {
-    return await importDashboardRequest(snapshot);
+    const response = await importDashboardRequest(snapshot);
+    reportIdLess("importDashboard", response.dashboard);
+    return response;
   } catch (err) {
     const serverMessage =
       isAxiosError(err) && typeof err.response?.data?.message === "string"
@@ -203,7 +207,9 @@ export const applyProposal = createAsyncThunk<
   { rejectValue: string }
 >("dashboards/applyProposal", async (proposal, { rejectWithValue }) => {
   try {
-    return await applyDashboardProposalRequest(proposal);
+    const response = await applyDashboardProposalRequest(proposal);
+    reportIdLess("applyProposal", response.dashboard);
+    return response;
   } catch (err) {
     const serverMessage =
       isAxiosError(err) && typeof err.response?.data?.message === "string"

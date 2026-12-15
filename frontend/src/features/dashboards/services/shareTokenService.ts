@@ -1,6 +1,7 @@
 // HEL-590 -- HTTP wrapper for `/api/dashboards/:id/share-tokens` (create/list/revoke).
 
 import { httpClient } from "../../../services/httpClient";
+import { dashboardApiPath } from "./dashboardApiPath";
 import type {
   CreateShareTokenRequest,
   CreateShareTokenResponse,
@@ -30,7 +31,7 @@ function normalizeCreateShareTokenResponse(
  *  (`ShareTokensResponse`, mirroring `PermissionsResponse`'s shape), not a bare array. */
 export async function listShareTokens(dashboardId: string): Promise<ShareTokenResponse[]> {
   const response = await httpClient.get<{ items: ShareTokenResponse[] }>(
-    `/api/dashboards/${dashboardId}/share-tokens`,
+    dashboardApiPath(dashboardId, "share-tokens"),
   );
   return response.data.items.map(normalizeShareToken);
 }
@@ -43,7 +44,7 @@ export async function createShareToken(
   request: CreateShareTokenRequest,
 ): Promise<CreateShareTokenResponse> {
   const response = await httpClient.post<CreateShareTokenResponse>(
-    `/api/dashboards/${dashboardId}/share-tokens`,
+    dashboardApiPath(dashboardId, "share-tokens"),
     request,
   );
   return normalizeCreateShareTokenResponse(response.data);
@@ -51,5 +52,5 @@ export async function createShareToken(
 
 /** `DELETE /api/dashboards/:id/share-tokens/:tokenId` -- revokes a token immediately. */
 export async function revokeShareToken(dashboardId: string, tokenId: string): Promise<void> {
-  await httpClient.delete(`/api/dashboards/${dashboardId}/share-tokens/${tokenId}`);
+  await httpClient.delete(dashboardApiPath(dashboardId, "share-tokens", tokenId));
 }

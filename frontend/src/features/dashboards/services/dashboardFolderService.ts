@@ -1,4 +1,5 @@
 import { httpClient } from "../../../services/httpClient";
+import { dashboardApiPath } from "./dashboardApiPath";
 import type { DashboardFolder, DashboardFolderList } from "../types/dashboardFolder";
 
 export async function fetchDashboardFolders(): Promise<DashboardFolderList> {
@@ -31,5 +32,5 @@ export async function moveDashboardToFolder(
   dashboardId: string,
   folderId: string | null,
 ): Promise<void> {
-  await httpClient.put(`/api/dashboards/${dashboardId}/folder`, { folderId });
+  await httpClient.put(dashboardApiPath(dashboardId, "folder"), { folderId });
 }

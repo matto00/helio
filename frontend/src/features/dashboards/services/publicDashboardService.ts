@@ -10,6 +10,7 @@ import type { DashboardBackground, DashboardLayout } from "../types/dashboard";
 import { parseDashboardBackground } from "./publicDashboardBackground";
 import type { DatasetFieldType } from "../../sources/types/dataSource";
 import type { PagedResult } from "../../../types/models";
+import { dashboardApiPath } from "./dashboardApiPath";
 import { shareTokenHeaders } from "./shareTokenHeaders";
 import { preloadChartPanel } from "../../panels/ui/renderers/chartPanelModule";
 import {
@@ -38,7 +39,7 @@ export async function fetchPublicDashboardPanels(
 ): Promise<PublicDashboardPanels> {
   const response = await httpClient.get<
     PagedResult<Panel> & { layout?: DashboardLayout; dashboardBackground?: unknown }
-  >(`/api/dashboards/${dashboardId}/panels`, shareTokenHeaders(token));
+  >(dashboardApiPath(dashboardId, "panels"), shareTokenHeaders(token));
   // A missing `layout` (an older server) degrades to empty breakpoints: every panel is then auto-placed.
   return {
     panels: response.data.items,
@@ -61,7 +62,7 @@ export async function fetchPublicFormSchema(
   token: string,
 ): Promise<{ fields: PublicFormFieldDeclaration[] }> {
   const response = await httpClient.get<{ fields: PublicFormFieldDeclaration[] }>(
-    `/api/dashboards/${dashboardId}/panels/${panelId}/form-schema`,
+    dashboardApiPath(dashboardId, "panels", panelId, "form-schema"),
     shareTokenHeaders(token),
   );
   return response.data;
@@ -96,7 +97,7 @@ export async function fetchPublicPanelRows(
   if (sort) params.sort = `${sort.column}:${sort.direction}`;
   if (isFilterActive(filter)) params.filter = JSON.stringify(filter);
   const response = await httpClient.get<PublicPanelRowsResult>(
-    `/api/dashboards/${dashboardId}/panels/${panelId}/rows`,
+    dashboardApiPath(dashboardId, "panels", panelId, "rows"),
     { params, ...shareTokenHeaders(token) },
   );
   return response.data;
@@ -116,7 +117,7 @@ export async function fetchPublicOutputMeta(
     kind: string;
     config: Record<string, unknown>;
     schema: OutputSchemaField[];
-  }>(`/api/dashboards/${dashboardId}/panels/${panelId}/output-meta`, {
+  }>(dashboardApiPath(dashboardId, "panels", panelId, "output-meta"), {
     ...shareTokenHeaders(token),
   });
   const { kind, config, schema } = response.data;
@@ -133,7 +134,7 @@ export async function fetchPublicFilterCapabilities(
   token?: string,
 ): Promise<OutputFilterCapabilitiesResponse> {
   const response = await httpClient.get<OutputFilterCapabilitiesResponse>(
-    `/api/dashboards/${dashboardId}/panels/${panelId}/filter-capabilities`,
+    dashboardApiPath(dashboardId, "panels", panelId, "filter-capabilities"),
     shareTokenHeaders(token),
   );
   return response.data;
@@ -150,7 +151,7 @@ export async function fetchPublicDistinctValues(
   const response = await httpClient.get<{
     column: string;
     values: Array<{ value: string; count: number }>;
-  }>(`/api/dashboards/${dashboardId}/panels/${panelId}/distinct-values`, {
+  }>(dashboardApiPath(dashboardId, "panels", panelId, "distinct-values"), {
     // HEL-1780: a signed-in grantee sends no token (the route admits them by their grant).
     params: { column },
     ...shareTokenHeaders(token),

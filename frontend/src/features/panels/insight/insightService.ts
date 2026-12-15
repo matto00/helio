@@ -1,4 +1,5 @@
 import { httpClient } from "../../../services/httpClient";
+import { dashboardApiPath } from "../../dashboards/services/dashboardApiPath";
 import { shareTokenHeaders } from "../../dashboards/services/shareTokenHeaders";
 
 /** HEL-1744 D4 -- `GET /api/outputs/:id/insight` and the public `GET /api/dashboards/:d/panels/:p/insight`, folded into one
@@ -115,7 +116,7 @@ export async function fetchPublicPanelInsight(
   token?: string,
 ): Promise<InsightData> {
   const response = await httpClient.get<Raw>(
-    `/api/dashboards/${dashboardId}/panels/${panelId}/insight`,
+    dashboardApiPath(dashboardId, "panels", panelId, "insight"),
     shareTokenHeaders(token),
   );
   return {

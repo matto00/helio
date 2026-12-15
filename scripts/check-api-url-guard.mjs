@@ -53,6 +53,24 @@ const MUST_REPORT = [
   // HEL-2132 gap 3: a template whose later literal part starts with /api.
   ["gap3 interpolation first", PROD_TS, "fetch(`${base}/api/x`);"],
   ["gap3 two interpolations", PROD_TS, "export const u = `${a}${b}/api`;"],
+  // HEL-2135: a raw `/api/dashboards/${id}` template is reported even where the URL-argument exemption would allow it
+  // (the shared builder in features/dashboards/services/dashboardApiPath.ts refuses a missing id; nothing else may
+  // build such a path). Mutation (h) of the selftest compares this exact set of case names.
+  ...[
+    [
+      "dashboards template as httpClient.get argument",
+      "httpClient.get(`/api/dashboards/${id}/panels`);",
+    ],
+    [
+      "dashboards template as httpClient.patch argument",
+      "httpClient.patch(`/api/dashboards/${id}`, {});",
+    ],
+    [
+      "dashboards template as httpClient.request url",
+      "httpClient.request({ url: `/api/dashboards/${id}` });",
+    ],
+    ["dashboards template as apiUrl argument", "apiUrl(`/api/dashboards/${id}/export`);"],
+  ].map(([name, code]) => [name, PROD_TS, code]),
 ];
 // Each must report NO `no-restricted-syntax` message (other rules may fire).
 const MUST_NOT_REPORT = [
@@ -74,6 +92,30 @@ const MUST_NOT_REPORT = [
   ["gap2 request config url", PROD_TS, 'httpClient.request({ url: "/api/x" });'],
   ["gap3 lookalike /apiary part", PROD_TS, "export const a = `${x}/apiary`;"],
   ["gap3 /api not at part start", PROD_TS, "export const a = `${x}?next=/api`;"],
+  // HEL-2135: only a template that interpolates right after `/api/dashboards/` is reported by the new selector.
+  ["dashboards list literal", PROD_TS, 'httpClient.get("/api/dashboards");'],
+  ["dashboards literal path", PROD_TS, 'httpClient.post("/api/dashboards/apply-proposal", body);'],
+  [
+    "dashboards template without an expression",
+    PROD_TS,
+    "httpClient.get(`/api/dashboards/import`);",
+  ],
+  ["dashboards lookalike /api/dashboards-x", PROD_TS, "httpClient.get(`/api/dashboards-x/${id}`);"],
+  [
+    "dashboards path from the shared builder",
+    PROD_TS,
+    'httpClient.get(dashboardApiPath(id, "panels"));',
+  ],
+  [
+    "dashboards template in the builder file with a reasoned disable",
+    "frontend/src/features/dashboards/services/dashboardApiPath.ts",
+    "// eslint-disable-next-line no-restricted-syntax -- the one builder\nexport const p = (id) => `/api/dashboards/${id}`;",
+  ],
+  [
+    "dashboards template in a .test.ts file",
+    "frontend/src/services/probe.test.ts",
+    "httpClient.get(`/api/dashboards/${id}`);",
+  ],
 ];
 // `API_BASE_URL` imports: reported outside config/apiOrigin.ts, allowed inside it.
 const IMPORT_SNIPPET =

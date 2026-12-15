@@ -21,6 +21,7 @@ import {
 import { applyPanelReadScopes } from "./applyPanelReadScopes";
 import { clearRestoreMarkersExcept } from "./restoreMarkers";
 import { isKnownNonOwnedDashboard } from "../../dashboards/state/dashboardAccess";
+import { isRealDashboardId } from "../../dashboards/services/dashboardApiPath";
 
 import type { RootState } from "../../../store/store";
 import type { Panel, PanelAppearance, PanelConfig, PanelKind } from "../types/panel";
@@ -69,6 +70,14 @@ export const fetchPanels = createAsyncThunk<
   },
   {
     condition: (dashboardId, { getState }) => {
+      // HEL-2135 D2: a missing id never reaches the network; no pending/rejected action fires, so the panels already held
+      // stay untouched. Reported once on the console (the original sighting of such a request was never reproduced).
+      if (!isRealDashboardId(dashboardId)) {
+        console.error(
+          `fetchPanels refused: missing dashboard id (received ${JSON.stringify(dashboardId) ?? String(dashboardId)})`,
+        );
+        return false;
+      }
       const { panels } = getState();
       if (panels.status === "loading" && panels.loadedDashboardId === dashboardId) {
         return false;

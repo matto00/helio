@@ -7,6 +7,7 @@ import type {
 } from "../types/dashboard";
 import type { PagedResult } from "../../../types/models";
 import { httpClient } from "../../../services/httpClient";
+import { dashboardApiPath } from "./dashboardApiPath";
 
 interface CreateDashboardRequest {
   name: string;
@@ -36,7 +37,7 @@ export async function createDashboard(name: string): Promise<Dashboard> {
 }
 
 export async function renameDashboard(dashboardId: string, name: string): Promise<Dashboard> {
-  const response = await httpClient.patch<Dashboard>(`/api/dashboards/${dashboardId}`, { name });
+  const response = await httpClient.patch<Dashboard>(dashboardApiPath(dashboardId), { name });
   return response.data;
 }
 
@@ -44,14 +45,14 @@ export async function updateDashboardAppearance(
   dashboardId: string,
   appearance: DashboardAppearance,
 ): Promise<Dashboard> {
-  const response = await httpClient.patch<Dashboard>(`/api/dashboards/${dashboardId}`, {
+  const response = await httpClient.patch<Dashboard>(dashboardApiPath(dashboardId), {
     appearance,
   } satisfies UpdateDashboardAppearanceRequest);
   return response.data;
 }
 
 export async function deleteDashboard(dashboardId: string): Promise<void> {
-  await httpClient.delete(`/api/dashboards/${dashboardId}`);
+  await httpClient.delete(dashboardApiPath(dashboardId));
 }
 
 /** PATCHes only the breakpoints present in `layout`; the server preserves the rest (HEL-1071). With
@@ -61,7 +62,7 @@ export async function updateDashboardLayout(
   layout: Partial<DashboardLayout>,
   expectedLayoutVersion?: number,
 ): Promise<Dashboard> {
-  const response = await httpClient.patch<Dashboard>(`/api/dashboards/${dashboardId}/update`, {
+  const response = await httpClient.patch<Dashboard>(dashboardApiPath(dashboardId, "update"), {
     fields: ["layout"],
     dashboard: expectedLayoutVersion === undefined ? { layout } : { layout, expectedLayoutVersion },
   });
@@ -75,7 +76,7 @@ export async function repairDashboardLayout(
   layout: Partial<DashboardLayout>,
 ): Promise<Dashboard> {
   const response = await httpClient.post<Dashboard>(
-    `/api/dashboards/${dashboardId}/layout/repair`,
+    dashboardApiPath(dashboardId, "layout", "repair"),
     layout,
   );
   return response.data;
@@ -83,13 +84,13 @@ export async function repairDashboardLayout(
 
 export async function duplicateDashboard(dashboardId: string): Promise<DuplicateDashboardResponse> {
   const response = await httpClient.post<DuplicateDashboardResponse>(
-    `/api/dashboards/${dashboardId}/duplicate`,
+    dashboardApiPath(dashboardId, "duplicate"),
   );
   return response.data;
 }
 
 export async function exportDashboard(dashboardId: string, dashboardName: string): Promise<void> {
-  const response = await httpClient.get<DashboardSnapshot>(`/api/dashboards/${dashboardId}/export`);
+  const response = await httpClient.get<DashboardSnapshot>(dashboardApiPath(dashboardId, "export"));
   const blob = new Blob([JSON.stringify(response.data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
