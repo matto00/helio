@@ -290,7 +290,7 @@ fixing HEL-766, where `PatchSetApplyRollback`'s inverse builders (`fullPipelineS
 A patch set returned by refinement (`POST /api/refinements` and its continuation turns) and by the assistant's `propose_patch_set` tool
 SHALL carry an optional top-level `proposalId`: a fresh UUID minted by the server for that proposal and stored with it
 (refinement: the stored working patch set; assistant: the persisted `propose_patch_set` tool result, which the review
-hand-off reads in place of any model-written value), so re-opening the same proposal (the refinement drawer, a reloaded
+hand-off reads in place of any model-written value), so re-opening the same proposal (the refinement dialog, a reloaded
 assistant conversation) yields the same id. A `proposalId` supplied by the model SHALL be discarded and replaced, and
 SHALL never cause `propose_patch_set` to fail. The patch-set schema SHALL accept `proposalId` as an
 optional string; a patch set without it SHALL remain valid.
@@ -343,7 +343,7 @@ The patch-set review page SHALL keep a patch set's `proposalId` when it stamps f
 could submit it again.
 
 #### Scenario: Re-entering an applied proposal
-- **WHEN** a user re-enters an already-applied proposal from the refinement drawer or the assistant hand-off and accepts
+- **WHEN** a user re-enters an already-applied proposal from the refinement dialog or the assistant hand-off and accepts
 - **THEN** the page states the proposal was already applied and offers no further apply
 
 ### Requirement: Applying and undoing Output creates with refs

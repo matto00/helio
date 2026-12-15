@@ -134,4 +134,4 @@ returns 403 or 429, rather than a generic failure.
 
 #### Scenario: Refinement shows limit-reached
 - **WHEN** `/api/refinements` returns 429 `CHAT_LIMIT_REACHED`
-- **THEN** the refinement drawer shows the server message as its error state
+- **THEN** the refinement dialog shows the server message as its error state
