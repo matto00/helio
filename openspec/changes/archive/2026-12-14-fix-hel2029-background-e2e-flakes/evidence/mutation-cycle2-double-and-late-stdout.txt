@@ -1,0 +1,15 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2029-mut2-double-1797300391436-60970@example.test
+HEL-2151 MUTATION share view: the share-view renderer stopped answering 5000 ms after load (attempt 1 of 2); retrying in a fresh context
+HEL2151-STALL {"step":"MUTATION share view","attempt":1,"width":1280}
+HEL2151-MUT2-DOUBLE {"seconds":14,"contextsOpened":2,"message":"Error: MUTATION share view: the share-view renderer stopped answering 5000 ms after load (attempt 2 of 2)"}
+  ✓  1 [dev] › e2e/hel2151-mutation.spec.ts:66:5 › MUTATION forced double stall: fails within the bound, naming the step, after exactly one reopen (19.1s)
+[HEL-1300 e2e] throwaway user: hel2029-mut2-late-1797300410172-72467@example.test
+HEL2151-MUT2-LATE {"seconds":15,"message":"Error: MUTATION late paint: the share-view renderer stopped answering mid-test"}
+  ✓  2 [dev] › e2e/hel2151-mutation.spec.ts:96:5 › MUTATION stall AFTER the responsiveness check: the bounded post-open call fails within 15 s, not at the 90 s test timeout (20.3s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  2 passed (39.9s)

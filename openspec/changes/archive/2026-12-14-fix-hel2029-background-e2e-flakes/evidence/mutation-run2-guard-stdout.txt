@@ -1,0 +1,14 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2029-mut-guard-1797294307273-77121@example.test
+HEL-2151 MUTATION share view: the share-view renderer stopped answering 5000 ms after load (attempt 1 of 2); retrying in a fresh context
+HEL2151-MUT-GUARD {"seconds":15,"message":"Error: MUTATION share view: the share-view renderer stopped answering 5000 ms after load (attempt 2 of 2)"}
+  ✓  1 [dev] › e2e/hel2151-mutation.spec.ts:86:7 › guard › MUTATION guard: a blocked share viewer fails openShareView within seconds, naming the step (17.7s)
+[HEL-1300 e2e] throwaway user: hel2029-mut-shot-1797294324534-52433@example.test
+HEL2151-MUT-SHOT {"seconds":60,"outcome":"STILL_PENDING_AFTER_60S"}
+  ✓  2 [dev] › e2e/hel2151-mutation.spec.ts:112:7 › guard › MUTATION screenshot timeout alone: how long does a blocked viewer's screenshot(timeout 20s) take? (1.1m)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  2 passed (1.4m)

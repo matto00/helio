@@ -1,0 +1,21 @@
+HEL-2151 local probe, no repro (raw runner stdout lines, verbatim; i7-class desktop: AMD Ryzen 5 7600X, 12 threads)
+
+Baseline, both named spec files as-is, warm vite cache, --workers=2:
+  10 passed (57.7s)
+Baseline, vite cache (frontend/node_modules/.vite) wiped before server start, --workers=2:
+  10 passed (52.0s)
+
+Probe e2e/support/hel2151-probe.ts (share-view loop, editor page re-navigated every 6th iteration, tracing on as configured):
+arm traced-x1 (no CPU throttle), 2 workers x 40 iterations:
+HEL2151-DONE {"arm":"traced-x1","w":0,"iterations":40,"hits":0,"throttle":1,"cross":true}
+HEL2151-DONE {"arm":"traced-x1","w":1,"iterations":40,"hits":0,"throttle":1,"cross":true}
+  2 passed (2.0m)
+arm traced-x4 (CDP Emulation.setCPUThrottlingRate 4), 2 workers x 40 iterations:
+HEL2151-DONE {"arm":"traced-x4","w":0,"iterations":40,"hits":0,"throttle":4,"cross":true}
+HEL2151-DONE {"arm":"traced-x4","w":1,"iterations":40,"hits":0,"throttle":4,"cross":true}
+  2 passed (3.0m)
+
+Local total: 160 viewer opens, 0 hits. Local no-repro; CI probe required (design D5).
+
+Scroll probe locally (6 passes per board, one worker, no contention), gradient arm: one pass with a 54 ms long task
+(maxMs 54), the other five 0; plain arm: all six passes 0 long tasks.

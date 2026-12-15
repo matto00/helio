@@ -8,12 +8,15 @@ import {
   seedBoard,
   type Appearance,
 } from "./support/hel2029-backgrounds";
+import { bounded, openShareView, shareScreenshot } from "./support/hel2029-share-view";
 
 // HEL-2029 task 7.1 -- the Color kind through the editor: set a flat preset, save, reload (the shell carries the `color`
 // canvas and the scrim the guard calls for), then a SECOND browser context opens the share view and paints the same flat
 // colour on its own host. Both themes; the share view is opened at 1280 and 390 px.
 
-test.setTimeout(180_000);
+// Measured 12-19 s locally and 17-26 s on CI; a stalled share-view renderer is caught by `openShareView` in seconds, so the
+// budget no longer has to cover a 3-minute hang (HEL-2151).
+test.setTimeout(90_000);
 
 const CSRF = { "X-Helio-Requested-With": "1" };
 // Twilight is dark (scrimmed on the light theme); Paper is light (scrimmed on the dark theme).
@@ -58,19 +61,25 @@ for (const theme of ["light", "dark"] as const) {
       });
       expect(share.status()).toBe(201);
       const { token } = (await share.json()) as { token: string };
-      const context = await browser.newContext({ viewport: { width, height: 900 } });
-      const viewer = await context.newPage();
-      await viewer.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
-      await viewer.goto(`/dashboards/${board.dashboardId}/panels?token=${token}`);
+      const { context, viewer } = await openShareView(browser, {
+        url: `/dashboards/${board.dashboardId}/panels?token=${token}`,
+        width,
+        theme,
+        canvasKind: "color",
+        step: `color kind share view ${theme} ${width}px`,
+      });
       const host = viewer.locator(".public-dashboard-canvas");
-      await expect(host).toHaveAttribute("data-dashboard-canvas", "color", { timeout: 30_000 });
-      const paint = await host.evaluate((el) => getComputedStyle(el, "::before").backgroundColor);
+      const paint = await bounded(
+        `color kind share view ${theme} ${width}px paint`,
+        host.evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
+      );
       expect(parseCssColor(paint), "the share host paints the flat colour").not.toEqual([0, 0, 0]);
       expect(paint).not.toMatch(/rgba\(0, 0, 0, 0\)/);
-      await viewer.waitForTimeout(800);
-      await viewer.screenshot({
-        path: evidencePath("HEL-2029", `color-kind-share-${theme}-${width}.png`),
-      });
+      await shareScreenshot(
+        viewer,
+        evidencePath("HEL-2029", `color-kind-share-${theme}-${width}.png`),
+        `color kind share view ${theme} ${width}px screenshot`,
+      );
       await context.close();
     });
   }

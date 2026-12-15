@@ -1,0 +1,137 @@
+import type { APIRequestContext, Browser, Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { loginFor, seedBoard } from "./support/hel2029-backgrounds";
+import { bounded, openShareView } from "./support/hel2029-share-view";
+
+// HEL-2151 cycle 2 MUTATION PROOFS (throwaway, removed before hand-back; kept as evidence .txt).
+// Tracing is ON as configured by playwright.config. Run with the default test timeout of the shipped specs (90 s).
+
+const CSRF = { "X-Helio-Requested-With": "1" };
+
+const BLOCK_AFTER_CANVAS = () => {
+  const arm = () => {
+    const host = document.querySelector(".public-dashboard-canvas");
+    if (host && host.hasAttribute("data-dashboard-canvas")) {
+      setTimeout(() => {
+        for (;;) {
+          /* spin */
+        }
+      }, 300);
+      return true;
+    }
+    return false;
+  };
+  const mo = new MutationObserver(() => {
+    if (arm()) mo.disconnect();
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!arm())
+      mo.observe(document.documentElement, { subtree: true, attributes: true, childList: true });
+  });
+};
+
+// Counts the contexts opened and blocks every viewer (a forced double stall).
+function blockingBrowser(browser: Browser, counter: { contexts: number }): Browser {
+  return {
+    newContext: async (o: Parameters<Browser["newContext"]>[0]) => {
+      counter.contexts++;
+      const c = await browser.newContext(o);
+      await c.addInitScript(BLOCK_AFTER_CANVAS);
+      return c;
+    },
+  } as unknown as Browser;
+}
+
+async function shareUrl(request: APIRequestContext, label: string, page: Page) {
+  await loginFor(page, request, label);
+  const board = await seedBoard(
+    request,
+    {
+      background: "transparent",
+      gridBackground: "transparent",
+      canvas: { kind: "texture", texture: "grain" },
+    },
+    label,
+  );
+  const share = await request.post(`/api/dashboards/${board.dashboardId}/share-tokens`, {
+    data: {},
+    headers: CSRF,
+  });
+  const { token } = (await share.json()) as { token: string };
+  return `/dashboards/${board.dashboardId}/panels?token=${token}`;
+}
+
+test.setTimeout(90_000);
+
+test("MUTATION forced double stall: fails within the bound, naming the step, after exactly one reopen", async ({
+  page,
+  request,
+  browser,
+}) => {
+  const url = await shareUrl(request, "mut2-double", page);
+  const counter = { contexts: 0 };
+  const t0 = Date.now();
+  let message = "";
+  try {
+    await openShareView(blockingBrowser(browser, counter), {
+      url,
+      width: 1280,
+      theme: "light",
+      canvasKind: "texture",
+      step: "MUTATION share view",
+    });
+  } catch (e) {
+    message = String(e);
+  }
+  const seconds = Math.round((Date.now() - t0) / 1000);
+  console.log(
+    `HEL2151-MUT2-DOUBLE ${JSON.stringify({ seconds, contextsOpened: counter.contexts, message: message.slice(0, 200) })}`,
+  );
+  expect(message).toContain("MUTATION share view");
+  expect(message).toContain("attempt 2 of 2");
+  expect(counter.contexts, "exactly one reopen: two contexts in total").toBe(2);
+  expect(seconds).toBeLessThan(40);
+});
+
+test("MUTATION stall AFTER the responsiveness check: the bounded post-open call fails within 15 s, not at the 90 s test timeout", async ({
+  page,
+  request,
+  browser,
+}) => {
+  const url = await shareUrl(request, "mut2-late", page);
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const viewer = await context.newPage();
+  await viewer.goto(url);
+  await expect(viewer.locator(".public-dashboard-canvas")).toHaveAttribute(
+    "data-dashboard-canvas",
+    "texture",
+    { timeout: 30_000 },
+  );
+  // block the renderer only now, after the page is open and answering (the late-stall shape)
+  void viewer
+    .evaluate(() =>
+      setTimeout(() => {
+        for (;;) {
+          /* spin */
+        }
+      }, 100),
+    )
+    .catch(() => undefined);
+  await new Promise((r) => setTimeout(r, 1000));
+  const t0 = Date.now();
+  let message = "";
+  try {
+    await bounded(
+      "MUTATION late paint",
+      viewer
+        .locator(".public-dashboard-canvas")
+        .evaluate((el) => getComputedStyle(el, "::before").backgroundImage),
+    );
+  } catch (e) {
+    message = String(e);
+  }
+  const seconds = Math.round((Date.now() - t0) / 1000);
+  console.log(`HEL2151-MUT2-LATE ${JSON.stringify({ seconds, message: message.slice(0, 200) })}`);
+  expect(message).toContain("MUTATION late paint");
+  expect(seconds).toBeLessThan(25);
+});

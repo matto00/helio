@@ -1,0 +1,23 @@
+HEL2151-VENV {"arm":"a-untraced","iterations":60,"cpu":"Intel(R) Xeon(R) 6975P-C","n":4}
+HEL2151-VENV {"arm":"a-untraced","iterations":60,"cpu":"Intel(R) Xeon(R) 6975P-C","n":4}
+HEL2151-VDONE {"arm":"a-untraced","w":0,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VDONE {"arm":"a-untraced","w":1,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VENV {"arm":"d-traced","iterations":60,"cpu":"AMD EPYC 9V74 80-Core Processor","n":4}
+HEL2151-VENV {"arm":"d-traced","iterations":60,"cpu":"AMD EPYC 9V74 80-Core Processor","n":4}
+HEL2151-VDONE {"arm":"d-traced","w":0,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VDONE {"arm":"d-traced","w":1,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VENV {"arm":"b-untraced","iterations":60,"cpu":"Intel(R) Xeon(R) 6973P-C","n":4}
+HEL2151-VENV {"arm":"b-untraced","iterations":60,"cpu":"Intel(R) Xeon(R) 6973P-C","n":4}
+HEL2151-VDONE {"arm":"b-untraced","w":0,"opens":60,"recoveredStalls":1,"notes":["verify b-untraced #0 open 40: the share-view renderer stopped answering 5000 ms after load (attempt 1 of 2)"]}
+HEL2151-VDONE {"arm":"b-untraced","w":1,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VENV {"arm":"e-traced","iterations":60,"cpu":"AMD EPYC 7763 64-Core Processor","n":4}
+HEL2151-VDONE {"arm":"e-traced","w":0,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VENV {"arm":"e-traced","iterations":60,"cpu":"AMD EPYC 7763 64-Core Processor","n":4}
+HEL2151-VENV {"arm":"f-traced","iterations":60,"cpu":"AMD EPYC 9V45 96-Core Processor","n":4}
+HEL2151-VENV {"arm":"f-traced","iterations":60,"cpu":"AMD EPYC 9V45 96-Core Processor","n":4}
+HEL2151-VDONE {"arm":"f-traced","w":0,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VDONE {"arm":"f-traced","w":1,"opens":60,"recoveredStalls":1,"notes":["verify f-traced #1 open 6: the share-view renderer stopped answering 5000 ms after load (attempt 1 of 2)"]}
+HEL2151-VENV {"arm":"c-untraced","iterations":60,"cpu":"Intel(R) Xeon(R) 6975P-C","n":4}
+HEL2151-VENV {"arm":"c-untraced","iterations":60,"cpu":"Intel(R) Xeon(R) 6975P-C","n":4}
+HEL2151-VDONE {"arm":"c-untraced","w":0,"opens":60,"recoveredStalls":0,"notes":[]}
+HEL2151-VDONE {"arm":"c-untraced","w":1,"opens":60,"recoveredStalls":0,"notes":[]}
