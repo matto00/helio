@@ -5,7 +5,9 @@ Canonical loading-state pattern (DESIGN.md §7): which surfaces render a shape-m
 initial load, the no-layout-shift and initial-load-only rules that govern them, the division between a
 skeleton for initial structural load and the accent border-spinner for short in-place refresh, and the
 bounded, explicitly-stated deltas where a resolved geometry is not knowable before its fetch completes.
+
 ## Requirements
+
 ### Requirement: Named surfaces render a skeleton on initial load
 The system SHALL render skeleton placeholders, composed from the shared `Skeleton` primitive, while an
 initial data load is in flight on each of `PanelList` (in place of `PanelGrid`), `SidebarItemList`,
@@ -122,7 +124,7 @@ introduced by this, because the card's own box is fixed by its grid cell rather 
 The system SHALL continue to use the existing accent border-spinner, not a skeleton, for short in-place
 work that occurs over already-rendered structure — specifically the table panel's paginated "load more",
 `SourceDetailPanel`'s preview button label, the assistant's in-flight send indicator, the refinement
-drawer's progress row, and the route-level `Suspense` fallback. No such indicator SHALL be replaced by a
+dialog's progress indicator, and the route-level `Suspense` fallback. No such indicator SHALL be replaced by a
 skeleton, and panel polling behaviour SHALL NOT regress.
 
 #### Scenario: Paginated load-more keeps its spinner
@@ -336,4 +338,3 @@ depending on the active route.
 #### Scenario: All sidebar sections share one loading treatment
 - **WHEN** each sidebar resource section is driven into its initial-load state
 - **THEN** each renders the same skeleton treatment as the others
-

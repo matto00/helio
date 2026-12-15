@@ -92,7 +92,7 @@ The app rail and the segmented radio group SHALL use it.
 - **THEN** the rail's active indicator slides to the new item
 
 ### Requirement: Subtle drops translate entrances on existing overlays
-Under Motion = Subtle the toast, the mobile navigation sheet and the refinement chat drawer SHALL enter and leave with
+Under Motion = Subtle the toast, the mobile navigation sheet and the refinement dialog SHALL enter and leave with
 an opacity fade only, without translating.
 
 #### Scenario: Toast under Subtle

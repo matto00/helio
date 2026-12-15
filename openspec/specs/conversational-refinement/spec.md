@@ -139,7 +139,7 @@ A host or TLS refusal SHALL be treated like any other preview validation failure
 repair round, and if the repaired patch set is still refused the request fails with the existing `422`
 invalid-proposal error. A refusal SHALL carry two texts. The text sent to the model in the repair round SHALL say which
 root was refused and why, and MAY name the refused host and port. The text in the `422` error, which the refinement
-drawer shows the user verbatim, SHALL address the user in the second person, SHALL tell the user how to proceed
+dialog shows the user verbatim, SHALL address the user in the second person, SHALL tell the user how to proceed
 (include the address in their own message, use a saved source, or ask for insecure TLS in their own message), and SHALL
 NOT name any host or port. Neither text SHALL instruct anyone to ask the user or to run a connection test, and neither
 SHALL include a URL path, query, header, body, credential or database name; for an inline `sql` root that means none of

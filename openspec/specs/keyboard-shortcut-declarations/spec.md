@@ -126,8 +126,8 @@ without changing the behavior of bindings that do not opt in. Dismissing the ope
 remain unaffected.
 
 #### Scenario: The guard detects a portalled modal surface, not only native dialogs
-- **WHEN** a modal surface that is not a native dialog — such as the mobile navigation sheet or the
-  refinement chat drawer — is open
+- **WHEN** a modal surface that is not a native dialog — such as the mobile navigation sheet —
+  is open
 - **THEN** the shared guard reports that a modal surface is open, exactly as it does for a native dialog
 
 #### Scenario: A binding that opts in does not fire while a modal surface is open

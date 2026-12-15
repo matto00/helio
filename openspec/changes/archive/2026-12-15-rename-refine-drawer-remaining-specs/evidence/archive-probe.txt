@@ -1,0 +1,48 @@
+Archive probe: detached worktree of fdca07637 (HEAD with the deltas), under the main checkout's .concertino/scratch/HEL-2136/probe
+
+--- openspec validate --specs --strict BEFORE archive (probe, = branch base specs)
+Totals: 604 passed, 0 failed (604 items)
+
+--- openspec archive rename-refine-drawer-remaining-specs --yes
+Applying changes to openspec/specs/conversational-refinement/spec.md:        ~ 1 modified
+Applying changes to openspec/specs/keyboard-shortcut-declarations/spec.md:   ~ 1 modified
+Applying changes to openspec/specs/loading-state-pattern/spec.md:            ~ 1 modified
+Applying changes to openspec/specs/motion-primitives/spec.md:                ~ 1 modified
+Applying changes to openspec/specs/patch-set-apply/spec.md:                  ~ 2 modified
+Applying changes to openspec/specs/tier-gated-assistant-access/spec.md:      ~ 1 modified
+Totals: + 0, ~ 7, - 0, → 0
+Specs updated successfully.
+Change 'rename-refine-drawer-remaining-specs' archived as '2026-12-15-rename-refine-drawer-remaining-specs'.
+
+--- AFTER grep: grep -rni drawer openspec/specs   (13 lines = exactly design.md D3)
+openspec/specs/authoring-conversation-state/spec.md:99:The chat drawer SHALL display the conversation's turns as they occur and SHALL NOT automatically
+openspec/specs/authoring-conversation-state/spec.md:103:#### Scenario: A completed turn keeps the drawer open for a follow-up, not an automatic hand-off
+openspec/specs/authoring-conversation-state/spec.md:105:- **THEN** the chat surface appends that turn to the visible thread and keeps the drawer open with
+openspec/specs/ask-ui/spec.md:105:Every ask control SHALL be reachable and operable by keyboard. Opening the panel ask drawer SHALL move focus to the
+openspec/specs/ask-ui/spec.md:111:#### Scenario: Drawer focus return
+openspec/specs/ask-ui/spec.md:112:- **WHEN** a keyboard user opens "Ask about this panel" from a panel's ⋮ menu and then closes the drawer with Escape
+openspec/specs/ask-ui/spec.md:158:When an ask surface's scope changes (a different panel in the drawer, or a different Output on the sheet), the typed
+openspec/specs/ask-ui/spec.md:162:#### Scenario: Dashboard switch with the drawer mounted
+openspec/specs/ask-ui/spec.md:163:- **WHEN** a user types a question in the ask drawer for panel A, closes it, and opens "Ask about this panel" on panel B
+openspec/specs/ask-ui/spec.md:171:The panel ask drawer (desktop) and sheet (at or below 768 px) SHALL be titled `Ask about "<panel title>"`, using the
+openspec/specs/ask-ui/spec.md:180:- **THEN** the drawer's heading reads `Ask about "Revenue by month"` and the dialog's accessible name is the same
+openspec/specs/ask-ui/spec.md:192:- **WHEN** the panel is renamed while its ask drawer is open
+openspec/specs/chat-message-rendering/spec.md:61:mechanism `AuthoringChatDrawer` already uses. When the successful tool is `propose_pipeline` or
+count: 13 (before: 20)
+
+--- git diff --cached --stat -- openspec/specs (after git add -A)
+ openspec/specs/conversational-refinement/spec.md      | 2 +-
+ openspec/specs/keyboard-shortcut-declarations/spec.md | 4 ++--
+ openspec/specs/loading-state-pattern/spec.md          | 5 +++--
+ openspec/specs/motion-primitives/spec.md              | 2 +-
+ openspec/specs/patch-set-apply/spec.md                | 4 ++--
+ openspec/specs/tier-gated-assistant-access/spec.md    | 2 +-
+ 6 files changed, 10 insertions(+), 9 deletions(-)
+(rest of the stat: the change directory moved to openspec/changes/archive/2026-12-15-rename-refine-drawer-remaining-specs, 0-line renames)
+Note: loading-state-pattern shows +3/-2 rather than 1 line: the archive tool also adds two blank lines after the header paragraph and "## Requirements" and drops a trailing blank line (whitespace only, expected per skeptic-design-1.md).
+
+--- openspec validate --specs --strict AFTER archive
+Totals: 604 passed, 0 failed (604 items)
+
+--- MUTATION: put "the refinement drawer SHALL" back into motion-primitives/spec.md in the probe
+grep -rni drawer openspec/specs | wc -l  ->  14   (13 -> 14: the after-grep catches a reverted rename)
