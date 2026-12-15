@@ -1,0 +1,8 @@
+HEL-2132 mutation (f): real config with the httpClient exemption reverted to the old wide form (fixture: main checkout .concertino/scratch/HEL-2132/mutation-f.cjs). Command: node scripts/check-api-url-guard.mjs <fixture>. Exit 1.
+check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - gap2 second argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap2 non-request member: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap2 request direct string: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap2 request config url: unexpected no-restricted-syntax report in frontend/src/services/probe.ts
+  - gap2 second argument position: expected exactly one report at column 27, got []
+exit 1

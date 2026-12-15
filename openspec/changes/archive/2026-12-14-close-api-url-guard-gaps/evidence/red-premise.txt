@@ -1,0 +1,17 @@
+HEL-2132 red premise: `node scripts/check-api-url-guard.mjs` with the new gap cases (uncommitted edit of the script), run against the UNCHANGED eslint.config.cjs at base 1173de3a4. Exit code 1.
+Every gap-1/2/3 must-report case fails (the guard lets it through), EXCEPT "gap2 getUri config url": the current guard already reports it (the string sits inside an ObjectExpression, not a direct child of the call), so that case is a regression pin, not part of the premise.
+"gap2 request config url" failing as an unexpected report is EXPECTED: today's guard reports httpClient.request({ url }); design D2 widens `request` deliberately.
+Verbatim output follows.
+----
+check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - gap1 dot read: expected a no-restricted-properties report in frontend/src/services/probe.ts, got none
+  - gap1 bracket read: expected a no-restricted-properties report in frontend/src/services/probe.ts, got none
+  - gap1 destructured read: expected a no-restricted-properties report in frontend/src/services/probe.ts, got none
+  - gap2 second argument: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap2 non-request member: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap2 request direct string: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap3 interpolation first: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap3 two interpolations: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap2 request config url: unexpected no-restricted-syntax report in frontend/src/services/probe.ts
+  - gap2 second argument position: expected exactly one report at column 27, got []
+exit 1

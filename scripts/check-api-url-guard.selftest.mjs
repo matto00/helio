@@ -69,5 +69,45 @@ redOn(
   "expected a no-restricted-imports report",
 );
 
+// HEL-2132 mutations: each removes or reverts exactly one new piece, so only its own gap's cases go red.
+// (e) gap 1: the no-restricted-properties block removed
+redOn(
+  "(e) config without the VITE_API_BASE_URL no-restricted-properties block",
+  `${loadReal}module.exports = real.filter((b) => !(b.rules && b.rules["no-restricted-properties"]));\n`,
+  "gap1 dot read: expected a no-restricted-properties report",
+);
+
+// (f) gap 2: the httpClient exemption reverted to the old wide form (any argument of any httpClient call)
+const WIDE = (X) =>
+  `:not(:matches(CallExpression[callee.name='apiUrl'], CallExpression[callee.object.name='httpClient']) > ${X})`;
+const wideSelectors = [
+  { selector: `Literal[value=/^\\/api(\\/|$)/]${WIDE("Literal")}`, message: "wide" },
+  {
+    selector: `TemplateLiteral[quasis.0.value.raw=/^\\/api(\\/|$)/]${WIDE("TemplateLiteral")}`,
+    message: "wide",
+  },
+];
+redOn(
+  "(f) config with the old wide httpClient exemption",
+  `${loadReal}module.exports = real.map((b) => {
+  const r = b.rules && b.rules["no-restricted-syntax"];
+  if (!r) return b;
+  const later = r.slice(1).filter((s) => s.selector.includes(":has(> TemplateElement"));
+  return { ...b, rules: { ...b.rules, "no-restricted-syntax": ["error", ...${JSON.stringify(wideSelectors)}, ...later] } };
+});\n`,
+  "gap2 second argument: expected a no-restricted-syntax report",
+);
+
+// (g) gap 3: the later-template-part selector removed (the quasis.0 selector stays)
+redOn(
+  "(g) config without the later-template-part selector",
+  `${loadReal}module.exports = real.map((b) => {
+  const r = b.rules && b.rules["no-restricted-syntax"];
+  if (!r) return b;
+  return { ...b, rules: { ...b.rules, "no-restricted-syntax": r.filter((s) => !(s.selector || "").includes(":has(> TemplateElement")) } };
+});\n`,
+  "gap3 interpolation first: expected a no-restricted-syntax report",
+);
+
 if (failed > 0) process.exit(1);
 process.stdout.write("check-api-url-guard selftest: OK\n");

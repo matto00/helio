@@ -1,0 +1,5 @@
+HEL-2132 mutation (g): real config with the later-template-part selector removed (fixture: main checkout .concertino/scratch/HEL-2132/mutation-g.cjs). Command: node scripts/check-api-url-guard.mjs <fixture>. Exit 1.
+check-api-url-guard FAILED — the root-relative /api URL guard is missing or overridden:
+  - gap3 interpolation first: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+  - gap3 two interpolations: expected a no-restricted-syntax report in frontend/src/services/probe.ts, got none
+exit 1
