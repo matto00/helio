@@ -79,6 +79,16 @@ New messages name HEL-2132 and the fix (`apiUrl()` / `apiOrigin()` / pass the pa
 - [`no-restricted-properties` added later in another block for overlapping files would replace this entry] → the gap-1 mutation case (e) plus a comment beside the block mirrors the existing HAZARD note.
 - [Narrowing gap 2 flags an existing call site] → enumeration found none; `npm --prefix frontend run lint` at zero is the gate. Any site found is moved to the URL argument or `apiUrl`, never disabled without a reason.
 
+## Gate-Chain Implications Checklist
+
+`scripts/check-api-url-guard.mjs` and `scripts/check-api-url-guard.selftest.mjs` are invoked by `.husky/pre-commit` (and CI), so this change is a gate-chain change (CON-132). Neither script is newly wired: the hook lines already existed from HEL-2117, only the scripts' contents changed.
+
+- **What does it execute?** `check-api-url-guard.mjs` loads ESLint's Node API from the repo root's `node_modules` and lints about 25 in-memory snippets (`lintText`) against the real `eslint.config.cjs` (or a fixture config passed as argv[2]); it runs no git command and spawns nothing. `check-api-url-guard.selftest.mjs` spawns `node check-api-url-guard.mjs` once on the real config and once per mutation fixture config (b) to (g).
+- **What environment does it inherit, and from where?** Under the hook it inherits git's hook environment, including `GIT_DIR` and `GIT_INDEX_FILE` in a linked worktree, plus the caller's `PATH` and `TMPDIR`. It reads none of them: paths derive from its own file location (`import.meta.url` to `repoRoot`) and the working directory is passed to ESLint explicitly (`cwd: repoRoot`). It reads no `.env` file and no git state.
+- **Does it write anything outside its own sandbox?** The check script writes nothing, only stdout and stderr. The selftest writes one fixture `eslint.config.cjs` per mutation into a `mkdtempSync` directory under `os.tmpdir()` (which follows `TMPDIR`), and removes it in a `finally`. The fixtures `require` the real config by absolute path. Nothing is written inside the repo, the index or `.git`.
+- **Does it behave differently from a linked worktree than from a main checkout?** No. `repoRoot` is computed from the script's own location, so in a linked worktree it lints that worktree's `eslint.config.cjs` and its `node_modules`, the same as a main checkout. It never calls git, so an inherited `GIT_DIR` has nothing to corrupt. The isolation test confirms it.
+- **What happens on its first run?** There is no state to initialise: the first run is the same as every later run. It exits 0 and prints `OK` on a correct config, and exits 1 with the failing case names on stderr otherwise. In a fresh worktree it needs `npm ci` to have installed `eslint` at the root; without it the `createRequire` load fails loudly (non-zero), not silently. The isolation run under a hook-shaped environment passed for both scripts (`scripts__check-api-url-guard.mjs.md` and `scripts__check-api-url-guard.selftest.mjs.md` in the run's `gate-chain-isolation-evidence` directory).
+
 ## Migration Plan
 
 None (lint config only). Rollback is reverting the commit.
