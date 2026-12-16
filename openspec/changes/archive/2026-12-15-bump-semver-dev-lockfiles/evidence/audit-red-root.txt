@@ -1,0 +1,85 @@
+$ npx audit-ci --config .audit-ci.jsonc   (root, base b564d1517, after npm ci)
+NPM audit report results:
+{
+  "advisories": {
+    "semver": {
+      "name": "semver",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1253088,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <7.8.6"
+        },
+        {
+          "source": 1253089,
+          "name": "semver",
+          "dependency": "semver",
+          "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 6.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=6.0.0 <6.3.2"
+        }
+      ],
+      "effects": [],
+      "range": "6.0.0 - 6.3.1 || 7.0.0 - 7.8.5",
+      "nodes": [
+        "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+        "node_modules/audit-ci/node_modules/semver",
+        "node_modules/istanbul-lib-instrument/node_modules/semver",
+        "node_modules/jest-snapshot/node_modules/semver",
+        "node_modules/make-dir/node_modules/semver",
+        "node_modules/semver",
+        "node_modules/ts-jest/node_modules/semver"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 0,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 83,
+      "dev": 532,
+      "optional": 27,
+      "peer": 3,
+      "peerOptional": 0,
+      "total": 617
+    }
+  }
+}
+Consider not allowlisting paths: GHSA-fc5q-39xc-vjpf|@jest/console>*, GHSA-fc5q-39xc-vjpf|@jest/core>*, GHSA-fc5q-39xc-vjpf|@jest/environment>*, GHSA-fc5q-39xc-vjpf|@jest/expect>*, GHSA-fc5q-39xc-vjpf|@jest/fake-timers>*, GHSA-fc5q-39xc-vjpf|@jest/globals>*, GHSA-fc5q-39xc-vjpf|@jest/reporters>*, GHSA-fc5q-39xc-vjpf|@jest/test-result>*, GHSA-fc5q-39xc-vjpf|@jest/test-sequencer>*, GHSA-fc5q-39xc-vjpf|@jest/transform>*, GHSA-fc5q-39xc-vjpf|@types/jest>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/eslint-plugin>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/parser>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/type-utils>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/typescript-estree>*, GHSA-fc5q-39xc-vjpf|@typescript-eslint/utils>*, GHSA-fc5q-39xc-vjpf|anymatch>*, GHSA-fc5q-39xc-vjpf|babel-jest>*, GHSA-fc5q-39xc-vjpf|expect>*, GHSA-fc5q-39xc-vjpf|fdir>*, GHSA-fc5q-39xc-vjpf|jest-changed-files>*, GHSA-fc5q-39xc-vjpf|jest-circus>*, GHSA-fc5q-39xc-vjpf|jest-cli>*, GHSA-fc5q-39xc-vjpf|jest-config>*, GHSA-fc5q-39xc-vjpf|jest-each>*, GHSA-fc5q-39xc-vjpf|jest-environment-node>*, GHSA-fc5q-39xc-vjpf|jest-haste-map>*, GHSA-fc5q-39xc-vjpf|jest-message-util>*, GHSA-fc5q-39xc-vjpf|jest-mock>*, GHSA-fc5q-39xc-vjpf|jest-resolve-dependencies>*, GHSA-fc5q-39xc-vjpf|jest-resolve>*, GHSA-fc5q-39xc-vjpf|jest-runner>*, GHSA-fc5q-39xc-vjpf|jest-runtime>*, GHSA-fc5q-39xc-vjpf|jest-snapshot>*, GHSA-fc5q-39xc-vjpf|jest-util>*, GHSA-fc5q-39xc-vjpf|jest-watcher>*, GHSA-fc5q-39xc-vjpf|jest-worker>*, GHSA-fc5q-39xc-vjpf|jest>*, GHSA-fc5q-39xc-vjpf|micromatch>*, GHSA-fc5q-39xc-vjpf|picomatch>*, GHSA-fc5q-39xc-vjpf|tinyglobby>*, GHSA-fc5q-39xc-vjpf|ts-jest>*, GHSA-fc5q-39xc-vjpf|typescript-eslint>*.
+Found vulnerable advisory paths:
+GHSA-rfgr-cjwv-66j6|semver
+Failed security audit due to moderate vulnerabilities.
+Vulnerable advisories are:
+https://github.com/advisories/GHSA-rfgr-cjwv-66j6
+Exiting...
+EXIT 1

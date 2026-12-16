@@ -1,0 +1,28 @@
+Command: node compare.cjs (reads base b564d1517 lockfiles via `git show`, compares every `packages` entry's full JSON; version change allowed only on a node_modules/semver path)
+Lockfile commands: `npm update semver --package-lock-only --ignore-scripts` at the root and in frontend/ (both exit 0, "found 0 vulnerabilities")
+
+== package-lock.json: base 618 entries, now 618 entries
+ok  node_modules/@typescript-eslint/typescript-estree/node_modules/semver: 7.7.4 -> 7.8.6
+ok  node_modules/audit-ci/node_modules/semver: 7.8.5 -> 7.8.6
+ok  node_modules/istanbul-lib-instrument/node_modules/semver: 7.7.4 -> 7.8.6
+ok  node_modules/jest-snapshot/node_modules/semver: 7.7.4 -> 7.8.6
+ok  node_modules/make-dir/node_modules/semver: 7.7.4 -> 7.8.6
+ok  node_modules/semver: 6.3.1 -> 6.3.2
+ok  node_modules/ts-jest/node_modules/semver: 7.7.4 -> 7.8.6
+version-changed entries: 7
+== frontend/package-lock.json: base 975 entries, now 975 entries
+ok  node_modules/audit-ci/node_modules/semver: 7.8.5 -> 7.8.6
+ok  node_modules/istanbul-lib-instrument/node_modules/semver: 7.7.4 -> 7.8.6
+ok  node_modules/jest-snapshot/node_modules/semver: 7.7.4 -> 7.8.6
+ok  node_modules/make-dir/node_modules/semver: 7.7.4 -> 7.8.6
+ok  node_modules/semver: 6.3.1 -> 6.3.2
+ok  node_modules/sharp/node_modules/semver: 7.8.5 -> 7.8.6
+ok  node_modules/ts-jest/node_modules/semver: 7.7.4 -> 7.8.6
+version-changed entries: 7
+RESULT: only semver entries changed
+
+git diff --stat (before commit):
+ frontend/package-lock.json | 42 +++++++++++++++++++++---------------------
+ package-lock.json          | 42 +++++++++++++++++++++---------------------
+ 2 files changed, 42 insertions(+), 42 deletions(-)
+(per file: 7 entries x 3 lines, removed and added = 42; package.json files untouched; no entry added or removed.)

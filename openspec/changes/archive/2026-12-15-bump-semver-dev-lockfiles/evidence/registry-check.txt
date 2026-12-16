@@ -1,0 +1,14 @@
+$ npm view semver@6.3.2 dist.tarball dist.integrity
+dist.tarball = 'https://registry.npmjs.org/semver/-/semver-6.3.2.tgz'
+dist.integrity = 'sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ=='
+$ npm view semver@7.8.6 dist.tarball dist.integrity
+dist.tarball = 'https://registry.npmjs.org/semver/-/semver-7.8.6.tgz'
+dist.integrity = 'sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=='
+
+Lockfile diff lines (git diff -U0, sort | uniq -c), root:
+  6 +integrity sha512-9lpSSU4M...  (7.8.6)   matches registry
+  1 +integrity sha512-GYrCADwp...  (6.3.2)   matches registry
+  6 +resolved .../semver-7.8.6.tgz            matches registry
+  1 +resolved .../semver-6.3.2.tgz            matches registry
+Frontend: identical new lines (6 x 7.8.6, 1 x 6.3.2), all matching the registry values above.
+Removed lines are only the old 6.3.1 / 7.7.4 / 7.8.5 version, resolved and integrity values.
