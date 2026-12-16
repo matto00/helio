@@ -1,0 +1,90 @@
+Command (cwd backend/, DB_USER=$USER): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.http.ClientIpRateLimiterSpec com.helio.api.http.ClientIpRealSocketSpec com.helio.api.ClientIpWiringSpec com.helio.api.ClientIpApiTreeSpec -- -fWC <scratch>/red-api.txt"
+(ScalaTest file reporter -f, flags W without colour, C drops passing tests; the 87 lines below are that file, unedited. The console output of this run was discarded: it is dominated by Flyway migration logging. sbt exit code 1.)
+Against: stubs that hold the archived behaviour: a TYPED X-Forwarded-For header lookup (first header instance only), first-entry resolver, unbounded counter map, a failed credential lookup treated as "no credential", application.conf without remote-address-attribute or ignore-illegal-header-for.
+
+Run starting. Expected test count is: 0
+ClientIpRateLimiterSpec:
+forwarded mode
+- should refuse the third request with 429, Retry-After and a message stating the wait *** FAILED ***
+  200 OK was not equal to 429 Too Many Requests (ClientIpRateLimiterSpec.scala:43)
+- should T1 count one bucket whatever the caller sets in other entries and headers *** FAILED ***
+  List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:55)
+- should T2 take the trusted entry from the last of several header lines *** FAILED ***
+  List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:60)
+- should keep two clients apart *** FAILED ***
+  List(200 OK, 200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests, 200 OK) (ClientIpRateLimiterSpec.scala:66)
+- should T6 never limit, and report the fault, when the chain is shorter than N *** FAILED ***
+  Vector() was empty (ClientIpRateLimiterSpec.scala:73)
+peer mode
+- should limit a public TCP peer and ignore headers *** FAILED ***
+  List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:81)
+a disabled source
+the sign-in style limit
+- should T9 apply whether or not the request carries a valid session cookie *** FAILED ***
+  List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:103)
+the general directive handing credential-less requests to the anonymous budget
+- should limit a request with no credential and one whose credential does not resolve *** FAILED ***
+  List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:130)
+- should T10 never refuse a request whose credential resolves, even from an exhausted address *** FAILED ***
+  200 OK was not equal to 429 Too Many Requests (ClientIpRateLimiterSpec.scala:135)
+- should count an exempt request that carries no credential *** FAILED ***
+  List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:144)
+ClientIpWiringSpec:
+the wiring
+- should drop an address once its window has ended, with no request arriving, and end with its actor system *** FAILED ***
+  0 was not equal to 1 (ClientIpWiringSpec.scala:41)
+ClientIpRealSocketSpec:
+the forwarded chain over a real connection
+- should T3 key on the trusted entry when the caller's entry is not an address *** FAILED ***
+  List(200, 200, 200) was not equal to List(200, 200, 429) (ClientIpRealSocketSpec.scala:93)
+- should T1 ignore the caller's leading entries and other address headers *** FAILED ***
+  List(200, 200, 200) was not equal to List(200, 200, 429) (ClientIpRealSocketSpec.scala:97)
+- should T2 take the trusted entry from the last of two header lines *** FAILED ***
+  List(200, 200, 200) was not equal to List(200, 200, 429) (ClientIpRealSocketSpec.scala:101)
+- should T4 count one host with different ports as one client *** FAILED ***
+  List(200, 200, 200) was not equal to List(200, 200, 429) (ClientIpRealSocketSpec.scala:109)
+- should T4 count one bracketed IPv6 host with different ports as one client *** FAILED ***
+  List(200, 200, 200) was not equal to List(200, 200, 429) (ClientIpRealSocketSpec.scala:113)
+- should never limit and report a fault when the trusted entry is missing *** FAILED ***
+  Vector() was empty (ClientIpRealSocketSpec.scala:120)
+the server settings
+- should put the TCP peer on the request (remote-address-attribute is on) *** FAILED ***
+  (200, "none") was not equal to (200, "127.0.0.1") (ClientIpRealSocketSpec.scala:126)
+- should not write a malformed X-Forwarded-For value, or any address, to a log line *** FAILED ***
+  Vector("Illegal header: Illegal 'x-forwarded-for' header: Invalid input 'g', expected ip-v4-address or ip-v6-address (line 1, column 1): garbage!!, 203.0.113.91
+  ^", "Illegal header: Illegal 'x-forwarded-for' header: Invalid input '<', expected ip-v4-address or ip-v6-address (line 1, column 1): <b>x</b>;;, 203.0.113.91
+  ^", "Illegal header: Illegal 'x-forwarded-for' header: Invalid input '"', expected ip-v4-address or ip-v6-address (line 1, column 1): "quoted" nonsense, 203.0.113.91
+  ^", "Illegal header: Illegal 'x-forwarded-for' header: Invalid input ':', expected listSep or 'EOI' (line 1, column 13): 203.0.113.95:1111
+              ^", "Illegal header: Illegal 'x-forwarded-for' header: Invalid input ':', expected listSep or 'EOI' (line 1, column 13): 203.0.113.95:2222
+              ^", "Illegal header: Illegal 'x-forwarded-for' header: Invalid input ':', expected listSep or 'EOI' (line 1, column 13): 203.0.113.95:3333
+              ^", "Illegal header: Illegal 'x-forwarded-for' header: Invalid input 'n', expected ip-v4-address or ip-v6-address (line 1, column 1): not an address!!, 203.0.113.98
+  ^") was not empty (ClientIpRealSocketSpec.scala:136)
+ClientIpApiTreeSpec:
+the anonymous budget
+- should refuse a credential-less request over budget with 429, Retry-After and a message, per address *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:59)
+- should T10 serve a valid session and a valid PAT from an exhausted address *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:69)
+- should T10 answer 503, not 429, when the credential lookup fails *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:80)
+- should not count a CORS preflight *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:94)
+- should expose Retry-After to a cross-origin page on the 429 *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:101)
+the auth budgets
+- should limit sign-up before the body is read, with a message that states the wait *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:113)
+- should share one sign-in budget between password sign-in and the MFA code step *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:121)
+- should apply the sign-in budget whether or not the request carries a valid session *** FAILED ***
+  400 Bad Request was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:128)
+- should give both Google start routes one budget *** FAILED ***
+  200 OK was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:134)
+- should keep budgets of different policies and addresses apart *** FAILED ***
+  401 Unauthorized was not equal to 429 Too Many Requests (ClientIpApiTreeSpec.scala:139)
+an address that cannot be known
+Run completed in 10 seconds, 76 milliseconds.
+Total number of tests run: 41
+Suites: completed 4, aborted 0
+Tests: succeeded 12, failed 29, canceled 0, ignored 0, pending 0
+*** 29 TESTS FAILED ***

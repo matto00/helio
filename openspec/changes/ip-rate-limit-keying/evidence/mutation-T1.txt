@@ -1,0 +1,50 @@
+T1 caller-supplied entries: ClientIpResolver.fromChain takes `entries(0)` (the caller's own entry) instead of the Nth from the end.
+Runner: sbt "testOnly com.helio.services.ratelimit.ClientIpResolverSpec com.helio.api.http.ClientIpRateLimiterSpec -- -oWC", exit 1. The runner's own
+[info]/[warn]/[error] lines, verbatim and in order (logback start-up lines omitted; complete console in
+/tmp/claude-1000/-home-matt-Development-helio/4b1460b1-1777-4cfe-9d07-ec813fc48bd7/tasks/bxqw1ip4y.output):
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/)
+[info] ClientIpRateLimiterSpec:
+[info] forwarded mode
+[info] - should T1 count one bucket whatever the caller sets in other entries and headers *** FAILED ***
+[info]   List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:55)
+[info] - should T2 take the trusted entry from the last of several header lines *** FAILED ***
+[info]   List(200 OK, 200 OK, 200 OK) was not equal to List(200 OK, 200 OK, 429 Too Many Requests) (ClientIpRateLimiterSpec.scala:60)
+[info] peer mode
+[info] a disabled source
+[info] the sign-in style limit
+[info] the general directive handing credential-less requests to the anonymous budget
+[info] ClientIpResolverSpec:
+[info] T1 caller-supplied entries
+[info] - should not change the key while the trusted entry stays the same *** FAILED ***
+[info]   List(Resolved(IpKey("4:1.1.1.1", None)), Resolved(IpKey("4:2.2.2.2", None)), Resolved(IpKey("4:203.0.113.7", None))) had size 3 instead of expected size 1 (ClientIpResolverSpec.scala:23)
+[info] T2 several header lines
+[info] - should be joined in order, so the last line holds the trusted entry *** FAILED ***
+[info]   Resolved(IpKey("4:9.9.9.9", None)) was not equal to Resolved(IpKey("4:203.0.113.7", None)) (ClientIpResolverSpec.scala:33)
+[info] T3 a malformed caller entry
+[info] - should not hide the trusted entry *** FAILED ***
+[info]   Unresolved("not_literal", true) was not equal to Resolved(IpKey("4:203.0.113.7", None)) (ClientIpResolverSpec.scala:45)
+[info] T4 ports and brackets
+[info] T5 IPv6 and mapped addresses
+[info] T6 fewer entries than configured
+[info] T7 an unusable trusted entry
+[info] - should be unresolved with a fault and a fixed reason *** FAILED ***
+[info]   '': Resolved(IpKey("4:203.0.113.9", None)) was not equal to Unresolved("empty", true) (ClientIpResolverSpec.scala:106)
+[info] - should keep a trailing empty entry as an entry, so the caller's entry is never used *** FAILED ***
+[info]   Resolved(IpKey("4:1.2.3.4", None)) was not equal to Unresolved("empty", true) (ClientIpResolverSpec.scala:110)
+[info] - should reject every non-public range, one row each *** FAILED ***
+[info]   '0.1.2.3': Resolved(IpKey("4:203.0.113.9", None)) was not equal to Unresolved("non_public", true) (ClientIpResolverSpec.scala:121)
+[info] a peer source
+[info] a disabled source
+[info] [hel1468-guard] ScalaTest summary: failed=8 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 282 milliseconds.
+[info] Total number of tests run: 32
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 24, failed 8, canceled 0, ignored 0, pending 0
+[info] *** 8 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.ratelimit.ClientIpResolverSpec
+[error] 	com.helio.api.http.ClientIpRateLimiterSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 13 s, cache 72%, 21 disk cache hits, 8 onsite tasks

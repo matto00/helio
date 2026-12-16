@@ -1,0 +1,48 @@
+HEL-837 named mutations. Each was applied with an Edit, the covering spec run with `sbt testOnly ... -- -oWC`, then reverted with an Edit.
+The lines below are the failure lines copied verbatim from that console output (the runner's full output was read, not redirected).
+
+M1 T1 nth-from-end replaced by first entry (ClientIpResolver.resolve: entries(0))
+  ClientIpResolverSpec: T1/T2/T3/T7 failed (6 tests), e.g.
+  "List(Resolved(IpKey("4:1.1.1.1", None)), Resolved(IpKey("4:2.2.2.2", None)), Resolved(IpKey("4:203.0.113.7", None))) had size 3 instead of expected size 1"
+  "Resolved(IpKey("4:9.9.9.9", None)) was not equal to Resolved(IpKey("4:203.0.113.7", None))"
+
+M2 T4 port/bracket stripping removed (hostPart returns the entry as is)
+  "Unresolved("not_literal", true) was not equal to Resolved(IpKey("4:203.0.113.7", None))" (T4 ports and brackets)
+
+M3 T5 IPv6 keyed on all 128 bits, no /48
+  "6:20010db800010002[0000000000000001]" was not equal to "6:20010db800010002[ffffffffffffffff]"
+  "None was not defined"
+
+M4 T6 too-short chain clamped to the first entry
+  "Resolved(IpKey("4:203.0.113.7", None)) was not equal to Unresolved("too_short", true)"
+
+M5 T7 non-public ranges all accepted
+  "'0.1.2.3': Resolved(IpKey("4:0.1.2.3", None)) was not equal to Unresolved("non_public", true)"
+  "127.0.0.1 Resolved(IpKey("4:127.0.0.1", None)) was not equal to Unresolved("non_public", false)"
+
+M6 T7 one range (100.64.0.0/10) dropped from the list
+  "'100.64.0.1': Resolved(IpKey("4:100.64.0.1", None)) was not equal to Unresolved("non_public", true)"
+
+M7 /48 charge order: an exhausted /64 still charges the /48
+  BoundedRateLimiterSpec "should not charge the /48 for a request its /64 refuses": "false was not equal to true"
+
+M8 /48 budget never consulted
+  BoundedRateLimiterSpec: 2 failed ("true was not equal to false" at :48 and :62)
+
+M9 /48 charged to the /64 side when the /48 refuses
+  BoundedRateLimiterSpec: "18 was not equal to 17"
+
+M10 key bound: room-making disabled
+  BoundedRateLimiterSpec T8: "101 was not less than or equal to 100"; "12 was not less than or equal to 10" (two keys per request)
+
+M11 eviction removes the oldest tenth even when expiry freed enough
+  BoundedRateLimiterSpec "should drop expired windows first when full, so live keys survive": "true was not equal to false"
+
+M12 sweep drops nothing
+  BoundedRateLimiterSpec "should drop every expired window without any traffic": "100 was not equal to 0"
+  ClientIpWiringSpec: failed (1 test)
+
+M13 monitor: half-longer window error disabled
+  ProxyTopologyMonitorSpec: 2 failed
+
+(An earlier attempt at M12 wrote `false && it.next()...`, which never advances the iterator and spun forever; I killed that sbt by its exact pid and used `it.next().expired(now) && false` instead.)

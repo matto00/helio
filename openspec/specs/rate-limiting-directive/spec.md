@@ -3,9 +3,9 @@
 ## Purpose
 Provides a reusable, per-principal request rate limit for `/api` routes so a single noisy
 authenticated user or PAT cannot exhaust backend capacity, with 429 responses that tell the caller
-when to retry. IP-based keying for unauthenticated/invalid-credential requests is deferred to
-HEL-837 (see this change's design.md "Scope split" section) — this capability's shipped scope
-covers authenticated (session/PAT) keying only.
+when to retry. Authenticated (session/PAT) requests are keyed per principal; a request with no
+resolving credential is counted per client address (HEL-837, see `client-ip-rate-limiting`), and
+the sign-up, sign-in and Google start routes have their own per-address budgets.
 
 ## Requirements
 

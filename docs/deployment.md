@@ -308,6 +308,41 @@ reaches production with the next release through the workflow that actually depl
 live value. **Guard.** `npm run check:cloud-run-cpu` (CI and pre-commit) fails if either file lacks exactly one `--memory=2Gi` or the
 two differ. Cost: a larger billed instance.
 
+## Client address keying: `RATE_LIMIT_TRUSTED_PROXY_HOPS` (HEL-837)
+
+Requests with no resolving credential, and the sign-up, sign-in and Google start routes, are limited per client address. On Cloud Run
+the address is read from `X-Forwarded-For`: the entry `N` from the END of the joined header, where `N` is `RATE_LIMIT_TRUSTED_PROXY_HOPS`
+(`1` in both deploy paths). That Cloud Run appends exactly one entry, the connecting address, is an ASSUMPTION: Google does not
+document it for direct `run.app` traffic, and the check below is what verifies it. Values: `1`..`5`; unset or `0` uses the TCP peer off
+Cloud Run (loopback and private peers are never limited), and on Cloud Run (`K_SERVICE` set) disables per-address limits with one ERROR at
+start-up; `off` turns per-address limits off (WARN at start-up).
+The count changes only if a proxy is added in front of Cloud Run (a load balancer adds two entries): set it to match, then check as below.
+
+**Post-deploy check** (after any deploy, and after any change to the count). The addresses below are public, forged on purpose.
+
+1. Logs: search Cloud Logging for `RATE_LIMIT_TRUSTED_PROXY_HOPS` in the new revision's start-up logs (a working setting logs nothing; a
+   missing, invalid or `off` setting logs one line naming the variable, never an address), and for `Client address topology confirmed`
+   within about 10 minutes of normal traffic. There must be no ERROR. `N` counts from the END of the header. An ERROR `shorter than ...`
+   means the count is too HIGH (it reaches past the proxy's entries, or the proxy sends no header). A WARN `more entries than ...` or an
+   ERROR `at least half of the last N requests` (read `longer`) means a proxy was added, so the count is too LOW; a flood of padded
+   requests looks the same. A confirmed line never cancels an ERROR.
+2. Key check, from network A (use `curl -4`): send empty-body `POST /api/auth/register` requests until TEN IN A ROW are `429` (an
+   empty-body sign-up that is not limited answers `401`). It is a FAILURE if ten in a row are not reached by 100 calls (about 30 calls
+   on one instance, 50-70 on two: 20 sign-ups per hour per instance, then ten refusals). No account is created; this uses A's sign-up
+   budget for an hour. Not reaching it means the key is wrong or limits are off.
+3. Forged entries, from A again: send ten more, each with a different forged PUBLIC `X-Forwarded-For` (for example
+   `198.51.100.1`, `198.51.100.2`, ...). All ten must be `429`. Any other status (normally `401`) means the key follows an entry the
+   caller supplies: the count is too HIGH (or the proxy sends no header). Repeat once before deciding on `off`: a new instance may
+   have started with an empty budget.
+4. From network B (another connection, such as a phone off Wi-Fi), send ten of the same requests: NONE may be `429`. A `429` means
+   everyone shares one key, an address a proxy in front of Cloud Run added: the count is too LOW (a proxy was added).
+
+If a failure persists, set the correct count; as a last resort set `RATE_LIMIT_TRUSTED_PROXY_HOPS=off`, which keeps every other limit and
+drops only the per-address ones. Lengths alone are not proof: only steps 2 to 4 test the key.
+
+The log lines carry counts only (configured, shortest, longest, requests, longer, limited), never an address. An MFA sign-in costs two
+`sign_in` units (password step, then code step).
+
 ## Rolling back a bad Firebase Hosting deploy
 
 Firebase Hosting keeps a full history of deploys and supports one-click rollback.

@@ -1,0 +1,10 @@
+Cycle 2, `nice -n 19 sbt -J-Xmx3g "testOnly ... -- -oWC"`, DB_USER exported (domain, eval, infrastructure, spark, testkit, testsupport are untouched this cycle; their cycle-1 run is in sbt-shards-merged-tree.txt):
+SHARD1 testOnly ScalaTestSummaryGuardSpec DevEnvSpec com.helio.api.* (default package + api, 365 + 2 suites):
+[info] Suites: completed 367, aborted 0
+[info] Tests: succeeded 3670, failed 0, canceled 0, ignored 0, pending 0
+SHARD1 exit 0
+SHARD2 testOnly com.helio.services.* (includes ratelimit, auth):
+[info] Suites: completed 384, aborted 0
+[info] Tests: succeeded 3722, failed 0, canceled 6, ignored 0, pending 0
+SHARD2 exit 0
+Console: /tmp/claude-1000/-home-matt-Development-helio/4b1460b1-1777-4cfe-9d07-ec813fc48bd7/tasks/b4b9005uz.output

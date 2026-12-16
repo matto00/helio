@@ -1,0 +1,26 @@
+CR 5 red 1: ClientIpLimits.observe body disabled (`if (false) monitor.foreach(...)`), so the monitor never sees a request.
+Runner: sbt "testOnly com.helio.api.ClientIpApiTreeSpec -- -oWC", exit 1. The runner's own [info]/[warn]/[error] lines, verbatim and in order
+(the logback and Flyway start-up lines of the embedded database between them are omitted; the complete console is in the runner task file
+/tmp/claude-1000/-home-matt-Development-helio/4b1460b1-1777-4cfe-9d07-ec813fc48bd7/tasks/b0qmrnc3o.output):
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/)
+[info] ClientIpApiTreeSpec:
+[info] the anonymous budget
+[info] the auth budgets
+[info] the topology monitor and the refusal log on the real tree
+[info] - should report the confirmed line for a chain of exactly N entries, signed in or not *** FAILED ***
+[info]   false was not equal to true (ClientIpApiTreeSpec.scala:168)
+[info] - should report an ERROR for a chain shorter than N, for an anonymous and for a signed-in request *** FAILED ***
+[info]   false was not equal to true (ClientIpApiTreeSpec.scala:175)
+[info] an address that cannot be known
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 7 seconds, 682 milliseconds.
+[info] Total number of tests run: 18
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.ClientIpApiTreeSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 9 s, cache 100%, 29 disk cache hits

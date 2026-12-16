@@ -1,0 +1,31 @@
+T10 lookup failure: RateLimitDirective treats LookupFailed as Missing (`case LookupFailed => credentialless`).
+Runner: sbt "testOnly com.helio.api.http.ClientIpRateLimiterSpec com.helio.api.ClientIpApiTreeSpec -- -oWC", exit 1. The runner's own
+[info]/[warn]/[error] lines, verbatim and in order (logback and Flyway start-up lines omitted; complete console in
+/tmp/claude-1000/-home-matt-Development-helio/4b1460b1-1777-4cfe-9d07-ec813fc48bd7/tasks/btn1mn3fz.output).
+Each of the two tests now fails on its own assertion (the 429 where 200 / 503 is required), not on a precondition:
+[info] ClientIpRateLimiterSpec:
+[info] forwarded mode
+[info] peer mode
+[info] a disabled source
+[info] the sign-in style limit
+[info] the general directive handing credential-less requests to the anonymous budget
+[info] - should T10 not refuse a request whose credential lookup fails *** FAILED ***
+[info]   List(200 OK, 429 Too Many Requests) was not equal to List(200 OK) (ClientIpRateLimiterSpec.scala:140)
+[info] ClientIpApiTreeSpec:
+[info] the anonymous budget
+[info] - should T10 answer 503, not 429, when the credential lookup fails *** FAILED ***
+[info]   429 Too Many Requests was not equal to 503 Service Unavailable (ClientIpApiTreeSpec.scala:98)
+[info] the auth budgets
+[info] the topology monitor and the refusal log on the real tree
+[info] an address that cannot be known
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 12 seconds, 213 milliseconds.
+[info] Total number of tests run: 32
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 30, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.http.ClientIpRateLimiterSpec
+[error] 	com.helio.api.ClientIpApiTreeSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 15 s, cache 93%, 27 disk cache hits, 2 onsite tasks

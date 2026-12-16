@@ -1,0 +1,53 @@
+package com.helio.services.ratelimit
+
+import org.scalatest.matchers.should.Matchers
+import org.scalatest.wordspec.AnyWordSpec
+
+import scala.collection.mutable.ListBuffer
+
+/** HEL-837 D6: the four per-address budgets and their variables. */
+class IpRateLimitConfigSpec extends AnyWordSpec with Matchers {
+
+  private def load(env: Map[String, String], window: Int = 60): (IpRateLimitConfig, Seq[String]) = {
+    val warnings = ListBuffer.empty[String]
+    val cfg      = IpRateLimitConfig.fromEnv(env, window, w => { warnings += w; () })
+    (cfg, warnings.toSeq)
+  }
+
+  "the defaults" should {
+    "be 1200 per general window, 20 per hour, 50 and 100 per 15 minutes" in {
+      val (cfg, warnings) = load(Map.empty, window = 45)
+      cfg.anonymous shouldBe IpLimitPolicy("anonymous", 1200, 45, cfg.anonymous.message)
+      cfg.register shouldBe IpLimitPolicy("register", 20, 3600, cfg.register.message)
+      cfg.signIn shouldBe IpLimitPolicy("sign_in", 50, 900, cfg.signIn.message)
+      cfg.googleStart shouldBe IpLimitPolicy("google_start", 100, 900, cfg.googleStart.message)
+      warnings shouldBe empty
+    }
+    "say sign-up and sign-in in the refusal text and never mention an account" in {
+      val (cfg, _) = load(Map.empty)
+      cfg.register.message should include("sign-up")
+      cfg.signIn.message should include("sign-in")
+      Seq(cfg.anonymous, cfg.register, cfg.signIn, cfg.googleStart).foreach(_.message.toLowerCase should not include "account")
+    }
+  }
+
+  "the variables" should {
+    "override each budget" in {
+      val (cfg, warnings) = load(
+        Map("ANON_IP_RATE_LIMIT_PER_WINDOW" -> "7", "AUTH_REGISTER_IP_LIMIT" -> "3", "AUTH_SIGN_IN_IP_LIMIT" -> "4", "AUTH_GOOGLE_START_IP_LIMIT" -> "5")
+      )
+      (cfg.anonymous.limit, cfg.register.limit, cfg.signIn.limit, cfg.googleStart.limit) shouldBe ((7, 3, 4, 5))
+      warnings shouldBe empty
+    }
+    "fall back to the default with a warning naming the variable for non-numeric or below 1" in {
+      for (bad <- Seq("abc", "0", "-3", "1.5")) {
+        val (cfg, warnings) = load(Map("AUTH_REGISTER_IP_LIMIT" -> bad))
+        withClue(bad) {
+          cfg.register.limit shouldBe 20
+          warnings should have size 1
+          warnings.head should include("AUTH_REGISTER_IP_LIMIT")
+        }
+      }
+    }
+  }
+}

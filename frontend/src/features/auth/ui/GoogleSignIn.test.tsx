@@ -93,6 +93,27 @@ describe.each(pages)("%s Google button (HEL-1857)", (_name, path, element) => {
     expect(screen.queryByText(/failed/i)).not.toBeInTheDocument();
   });
 
+  it("shows the server's message and re-enables the button on a 429, with no redirect (HEL-837)", async () => {
+    const refusal = Object.assign(new Error("429"), {
+      isAxiosError: true,
+      response: {
+        status: 429,
+        data: { message: "Too many sign-in attempts from your network. Try again in 4 minutes." },
+      },
+    });
+    mockedAuth.startGoogleSignIn.mockRejectedValueOnce(refusal);
+    renderPage(path, element);
+    clickGoogle();
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Try again in 4 minutes/);
+    expect(mockedNavigate).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /Continue with Google/i })).toBeEnabled();
+
+    mockedAuth.startGoogleSignIn.mockResolvedValueOnce(CONSENT_URL);
+    clickGoogle();
+    await waitFor(() => expect(mockedNavigate).toHaveBeenCalledWith(CONSENT_URL));
+    expect(screen.queryByText(/Try again in 4 minutes/)).not.toBeInTheDocument();
+  });
+
   it("starts no second request while one is pending, and is usable again after a bfcache restore", async () => {
     mockedAuth.startGoogleSignIn.mockReturnValue(new Promise<string>(() => {}));
     renderPage(path, element);

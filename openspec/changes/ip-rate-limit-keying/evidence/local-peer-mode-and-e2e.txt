@@ -1,0 +1,9 @@
+Task 5.5 and e2e, lane servers (dev 6269, backend 9176, DB helio_hel837), merged tree, RATE_LIMIT_TRUSTED_PROXY_HOPS unset (peer mode, loopback peer):
+- 25 POST /api/auth/register from loopback in a row: 201 x25 (no 429; the register budget is 20 per hour, so a limited peer would have refused from the 21st).
+- 3 POST /api/auth/login with a wrong password: 401 x3 (not 429).
+- The 25 users (exact emails hel837-peer-<n>-415679@example.test) were deleted by exact id (25 ids selected, DELETE 25).
+- Playwright (--workers=2, DEV_PORT=6269, BACKEND_PORT=9176, DATABASE_URL and DB_USER exported in the same command):
+  e2e/auth-cookie-migration.spec.ts, e2e/hel1577-session-check-failure.spec.ts, e2e/hel1923-completion-stale-session.spec.ts
+  "15 passed (43.7s)"; "[HEL-1301 e2e] deleted 13 recorded throwaway user(s)".
+  (A first attempt without DEV_PORT exported hit port 5173 and failed with ECONNREFUSED; rerun above is the real one.)
+- Servers stopped with scripts/concertino/stop-servers.sh.

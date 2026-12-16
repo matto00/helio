@@ -1,0 +1,153 @@
+Command (cwd backend/, DB_USER=$USER): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.ratelimit.ClientIpResolverSpec com.helio.services.ratelimit.ClientIpSourceSpec com.helio.services.ratelimit.IpRateLimitConfigSpec com.helio.services.ratelimit.BoundedRateLimiterSpec com.helio.services.ratelimit.ProxyTopologyMonitorSpec -- -oWC"
+Against: stubs that hold the archived (HEL-495 cycle 4) behaviour: first-entry resolver without port/bracket/range handling, clamped hop count, unbounded full-address counter map, no-op monitor, value-keyed defaults.
+Reporter flag -oWC drops passing tests; every line below is the runner's own output, unedited. Exit code 1.
+
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ClientIpSourceSpec:
+[info] off Cloud Run
+[info] - should use the TCP peer when the count is unset, empty or 0, with no log line *** FAILED ***
+[info]   Map(RATE_LIMIT_TRUSTED_PROXY_HOPS -> 0) Decision(Forwarded(0), List()) was not equal to Decision(Peer, List()) (ClientIpSourceSpec.scala:17)
+[info] - should disable limits with an error naming the variable for any invalid count *** FAILED ***
+[info]   6 Forwarded(6) was not equal to Disabled (ClientIpSourceSpec.scala:27)
+[info] - should disable limits with a warning for off, in any case *** FAILED ***
+[info]   Peer was not equal to Disabled (ClientIpSourceSpec.scala:36)
+[info] on Cloud Run
+[info] - should disable limits with an error when the count is unset, empty or 0 (Google's peer is never a key) *** FAILED ***
+[info]   Map(K_SERVICE -> helio-backend) Peer was not equal to Disabled (ClientIpSourceSpec.scala:48)
+[info] - should disable limits for an invalid count (error) and for off (warning) *** FAILED ***
+[info]   Forwarded(7) was not equal to Disabled (ClientIpSourceSpec.scala:60)
+[info] no log text
+[info] ProxyTopologyMonitorSpec:
+[info] a chain shorter than configured
+[info] - should log an error at once naming the counts, at most once per ten minutes *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (ProxyTopologyMonitorSpec.scala:29)
+[info] - should count a missing header as length 0 *** FAILED ***
+[info]   java.util.NoSuchElementException: empty.head
+[info]   at scala.collection.immutable.Vector.head(Vector.scala:289)
+[info]   at com.helio.services.ratelimit.ProxyTopologyMonitorSpec.$anonfun$new$3(ProxyTopologyMonitorSpec.scala:40)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   ...
+[info] a chain longer than configured
+[info] - should warn at once on the first such request of an instance that has not seen a match *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (ProxyTopologyMonitorSpec.scala:48)
+[info] - should log an error naming the counts when at least half of a window is longer (a proxy was added) *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (ProxyTopologyMonitorSpec.scala:66)
+[info] - should also log it at exactly half *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (ProxyTopologyMonitorSpec.scala:76)
+[info] a few padded requests
+[info] - should log no error and confirm the window *** FAILED ***
+[info]   0 was not equal to 2 (ProxyTopologyMonitorSpec.scala:88)
+[info] the window
+[info] - should report the addresses refused in the window as a count, never the addresses *** FAILED ***
+[info]   false was not equal to true (ProxyTopologyMonitorSpec.scala:110)
+[info] confirmation
+[info] - should be logged once on the first request of exactly N entries *** FAILED ***
+[info]   0 was not equal to 1 (ProxyTopologyMonitorSpec.scala:119)
+[info] - should also be logged at each clean window close *** FAILED ***
+[info]   0 was not equal to 2 (ProxyTopologyMonitorSpec.scala:126)
+[info] - should not be logged for a window that held a shorter chain, an unusable entry, or half longer *** FAILED ***
+[info]   0 was not equal to 1 (ProxyTopologyMonitorSpec.scala:132)
+[info] - should never cancel an error *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (ProxyTopologyMonitorSpec.scala:143)
+[info] an unusable trusted entry
+[info] - should log an error, throttled, and never count as a match *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (ProxyTopologyMonitorSpec.scala:151)
+[info] no log line
+[info] - should carry an address, whatever mix of requests arrived *** FAILED ***
+[info]   Vector() was empty (ProxyTopologyMonitorSpec.scala:168)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ClientIpResolverSpec:
+[info] T1 caller-supplied entries
+[info] - should not change the key while the trusted entry stays the same *** FAILED ***
+[info]   List(Resolved(IpKey("1.1.1.1", None)), Resolved(IpKey("2.2.2.2", None)), Resolved(IpKey("203.0.113.7", None))) had size 3 instead of expected size 1 (ClientIpResolverSpec.scala:23)
+[info] T2 several header lines
+[info] - should be joined in order, so the last line holds the trusted entry *** FAILED ***
+[info]   Resolved(IpKey("9.9.9.9", None)) was not equal to Resolved(IpKey("203.0.113.7", None)) (ClientIpResolverSpec.scala:33)
+[info] T3 a malformed caller entry
+[info] - should not hide the trusted entry *** FAILED ***
+[info]   Resolved(IpKey("not an address!!", None)) was not equal to Resolved(IpKey("203.0.113.7", None)) (ClientIpResolverSpec.scala:45)
+[info] T4 ports and brackets
+[info] - should not create new keys *** FAILED ***
+[info]   Resolved(IpKey("203.0.113.7:4000", None)) was not equal to Resolved(IpKey("203.0.113.7", None)) (ClientIpResolverSpec.scala:52)
+[info] - should reject a bracket or port that is not well formed *** FAILED ***
+[info]   [2001:db8::1 Resolved(IpKey("[2001:db8::1", None)) was not an instance of com.helio.services.ratelimit.IpResolution$Unresolved, but an instance of com.helio.services.ratelimit.IpResolution$Resolved (ClientIpResolverSpec.scala:59)
+[info] T5 IPv6 and mapped addresses
+[info] - should share the primary key inside one /64 and keep two /64s apart *** FAILED ***
+[info]   "2001:db8:1:2:[:1]" was not equal to "2001:db8:1:2:[ffff:ffff:ffff:ffff]" (ClientIpResolverSpec.scala:69)
+[info] - should share the wide key inside one /48 only *** FAILED ***
+[info]   None was not defined (ClientIpResolverSpec.scala:76)
+[info] - should treat an IPv4-mapped IPv6 address as its IPv4 address, which has no wide key *** FAILED ***
+[info]   Resolved(IpKey("::ffff:203.0.113.7", None)) was not equal to Resolved(IpKey("203.0.113.7", None)) (ClientIpResolverSpec.scala:81)
+[info] T6 fewer entries than configured
+[info] - should be unresolved with a fault, never the caller's entry *** FAILED ***
+[info]   Resolved(IpKey("203.0.113.7", None)) was not equal to Unresolved("too_short", true) (ClientIpResolverSpec.scala:88)
+[info] T7 an unusable trusted entry
+[info] - should be unresolved with a fault and a fixed reason *** FAILED ***
+[info]   '': Resolved(IpKey("203.0.113.9", None)) was not equal to Unresolved("empty", true) (ClientIpResolverSpec.scala:106)
+[info] - should keep a trailing empty entry as an entry, so the caller's entry is never used *** FAILED ***
+[info]   Resolved(IpKey("1.2.3.4", None)) was not equal to Unresolved("empty", true) (ClientIpResolverSpec.scala:110)
+[info] - should reject every non-public range, one row each *** FAILED ***
+[info]   '0.1.2.3': Resolved(IpKey("203.0.113.9", None)) was not equal to Unresolved("non_public", true) (ClientIpResolverSpec.scala:121)
+[info] a peer source
+[info] - should limit by the peer and ignore every header *** FAILED ***
+[info]   Resolved(IpKey("1.1.1.1", None)) was not equal to Resolved(IpKey("9.9.9.9", None)) (ClientIpResolverSpec.scala:139)
+[info] - should not limit a missing, loopback or private peer, and call it no fault *** FAILED ***
+[info]   Unresolved("empty", true) was not equal to Unresolved("no_peer", false) (ClientIpResolverSpec.scala:143)
+[info] a disabled source
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] IpRateLimitConfigSpec:
+[info] the defaults
+[info] the variables
+[info] - should override each budget *** FAILED ***
+[info]   (1200, 20, 50, 100) was not equal to (7, 3, 4, 5) (IpRateLimitConfigSpec.scala:39)
+[info] - should fall back to the default with a warning naming the variable for non-numeric or below 1 *** FAILED ***
+[info]   abc List() had size 0 instead of expected size 1 (IpRateLimitConfigSpec.scala:47)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BoundedRateLimiterSpec:
+[info] a single key
+[info] - should start a new window once the old one has elapsed *** FAILED ***
+[info]   false was not equal to true (BoundedRateLimiterSpec.scala:34)
+[info] T5 the /64 and its /48
+[info] - should not charge the /48 for a request its /64 refuses *** FAILED ***
+[info]   false was not equal to true (BoundedRateLimiterSpec.scala:56)
+[info] - should not create or charge the /64 when the /48 is exhausted *** FAILED ***
+[info]   18 was not equal to 17 (BoundedRateLimiterSpec.scala:63)
+[info] T8 the key bound
+[info] - should never hold more than the maximum, however many keys arrive *** FAILED ***
+[info]   101 was not less than or equal to 100 (BoundedRateLimiterSpec.scala:77)
+[info] - should never exceed the maximum when a request inserts two keys (/64 and /48) *** FAILED ***
+[info]   12 was not less than or equal to 10 (BoundedRateLimiterSpec.scala:84)
+[info] the sweep
+[info] - should drop every expired window without any traffic *** FAILED ***
+[info]   100 was not equal to 0 (BoundedRateLimiterSpec.scala:119)
+[info] first refusals
+[info] - should count a key once per window and reset on drain *** FAILED ***
+[info]   0 was not equal to 2 (BoundedRateLimiterSpec.scala:128)
+[info] [hel1468-guard] ScalaTest summary: failed=41 aborted=0 unreadable=0
+[info] Run completed in 1 second, 847 milliseconds.
+[info] Total number of tests run: 59
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 18, failed 41, canceled 0, ignored 0, pending 0
+[info] *** 41 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.ratelimit.BoundedRateLimiterSpec
+[error] 	com.helio.services.ratelimit.ClientIpSourceSpec
+[error] 	com.helio.services.ratelimit.IpRateLimitConfigSpec
+[error] 	com.helio.services.ratelimit.ProxyTopologyMonitorSpec
+[error] 	com.helio.services.ratelimit.ClientIpResolverSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 100%, 29 disk cache hits

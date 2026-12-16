@@ -1,0 +1,16 @@
+CORRECTION (cycle 2): the three shards below did NOT cover the two default-package specs (ScalaTestSummaryGuardSpec, DevEnvSpec); the
+earlier claim "every test package" was wrong. Cycle 2 shards are in sbt-shards-cycle2.txt and include them.
+Merged tree (HEL-1715 in), three sbt shards over com.helio.*, each `nice -n 19 sbt -J-Xmx3g "testOnly <pkgs> -- -oWC"`, DB_USER exported:
+SHARD1 com.helio.api.*:
+[info] Suites: completed 365, aborted 0
+[info] Tests: succeeded 3652, failed 0, canceled 0, ignored 0, pending 0
+SHARD1 exit 0
+SHARD2 com.helio.domain.* eval.* spark.* testkit.* testsupport.* infrastructure.*:
+[info] Suites: completed 412, aborted 0
+[info] Tests: succeeded 5931, failed 0, canceled 10, ignored 0, pending 0
+SHARD2 exit 0
+SHARD3 com.helio.services.*:
+[info] Suites: completed 384, aborted 0
+[info] Tests: succeeded 3721, failed 0, canceled 6, ignored 0, pending 0
+SHARD3 exit 0
+(Full console output of the three runs: scratch task file b12txwxwr.output, 276,772 lines.)

@@ -61,6 +61,7 @@ export function RegisterPage() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    google.clearError();
 
     if (!validatePassword(password)) {
       return;
@@ -165,6 +166,11 @@ export function RegisterPage() {
           <span>G</span>
           Continue with Google
         </button>
+        {google.error && (
+          <div role="alert" className="auth-error">
+            {google.error}
+          </div>
+        )}
 
         <p className="auth-footer">
           Already have an account?{" "}

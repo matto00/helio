@@ -1,0 +1,33 @@
+Mutation T6: ClientIpResolver.fromChain clamps a too-short chain to its first entry (entries(max(0, size - hops))). Verbatim sbt stdout, exit 1:
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ClientIpResolverSpec:
+[info] T1 caller-supplied entries
+[info] T2 several header lines
+[info] T3 a malformed caller entry
+[info] T4 ports and brackets
+[info] T5 IPv6 and mapped addresses
+[info] T6 fewer entries than configured
+[info] - should be unresolved with a fault, never the caller's entry *** FAILED ***
+[info]   Resolved(IpKey("4:203.0.113.7", None)) was not equal to Unresolved("too_short", true) (ClientIpResolverSpec.scala:88)
+[info] T7 an unusable trusted entry
+[info] a peer source
+[info] a disabled source
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 511 milliseconds.
+[info] Total number of tests run: 18
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 17, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.ratelimit.ClientIpResolverSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

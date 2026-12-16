@@ -19,7 +19,7 @@ import com.helio.services.folders.ResourceFolderService
 import com.helio.infrastructure.persistence.folders.ResourceFolderRepository
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewGate}
 import com.helio.services.pipelines.{AutoRunTriggerService, PipelineRunGuardConfig}
-import com.helio.services.ratelimit.{InMemoryRateLimiter, RateLimitConfig}
+import com.helio.services.ratelimit.{InMemoryRateLimiter, RateLimitConfig, TopologyLog}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.services.audit.AuditService
 import com.helio.domain.util.{Clock, SystemClock}
@@ -72,6 +72,10 @@ private[api] final class ApiRoutesCoreWiring(
     // HEL-1715: the sender (beta-request mail) and app origin; verification and welcome mail need both.
     private[api] val emailProvider: EmailProvider,
     emailSendDeadlineMillis: Long,
+    // HEL-837: per-address limiting; the env map is passed in (decided once by `ApiRoutes`), never read here.
+    clientIpEnv: Map[String, String],
+    clientIpClock: Clock,
+    clientIpTopologyLog: Option[TopologyLog],
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -141,12 +145,18 @@ private[api] final class ApiRoutesCoreWiring(
   // read from env once here (fromEnv-once-inject-explicitly convention, design.md D6).
   // HEL-2093: the general limiter is a named val so the e2e test hook resets THIS store (and no other limiter).
   private[api] val generalRateLimiter = new InMemoryRateLimiter()
+  // HEL-837: per-address limits (a credential-less request, sign-up, sign-in, Google start) and the hop-count monitor.
+  private[api] val clientIp = new ClientIpWiring(
+    clientIpEnv, rateLimitConfig.windowSeconds, clientIpClock, clientIpTopologyLog.getOrElse(ClientIpWiring.slf4jLog(log)), log
+  )
+  private[api] val clientIpLimiter: ClientIpRateLimiter = clientIp.limiter
   private[api] val rateLimitDirective = new RateLimitDirective(
     generalRateLimiter,
     userSessionRepo,
     Option(apiTokenRepo),
     rateLimitConfig.requestsPerWindow,
-    rateLimitConfig.windowSeconds
+    rateLimitConfig.windowSeconds,
+    credentialless = clientIpLimiter.limit(clientIp.config.anonymous)
   )
   // HEL-505 (design.md Decision 6): a SEPARATE `RateLimitDirective` instance -- own
   // `InMemoryRateLimiter`, hence its own per-principal bucket map -- rather than reusing

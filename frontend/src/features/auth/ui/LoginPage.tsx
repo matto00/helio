@@ -43,6 +43,7 @@ export function LoginPage() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    google.clearError();
     const result = await dispatch(login({ email, password }));
     if (login.fulfilled.match(result)) {
       // HEL-702: MFA-enabled accounts get a pending challenge instead of a
@@ -120,6 +121,11 @@ export function LoginPage() {
           <span>G</span>
           Continue with Google
         </button>
+        {google.error && (
+          <div role="alert" className="auth-error">
+            {google.error}
+          </div>
+        )}
 
         <p className="auth-footer">
           Don&rsquo;t have an account?{" "}

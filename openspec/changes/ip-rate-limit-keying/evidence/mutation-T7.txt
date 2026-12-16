@@ -1,0 +1,35 @@
+Mutation T7: ClientIpResolver.isPublic accepts every address. Verbatim sbt stdout, exit 1:
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ClientIpResolverSpec:
+[info] T1 caller-supplied entries
+[info] T2 several header lines
+[info] T3 a malformed caller entry
+[info] T4 ports and brackets
+[info] T5 IPv6 and mapped addresses
+[info] T6 fewer entries than configured
+[info] T7 an unusable trusted entry
+[info] - should reject every non-public range, one row each *** FAILED ***
+[info]   '0.1.2.3': Resolved(IpKey("4:0.1.2.3", None)) was not equal to Unresolved("non_public", true) (ClientIpResolverSpec.scala:121)
+[info] a peer source
+[info] - should not limit a missing, loopback or private peer, and call it no fault *** FAILED ***
+[info]   127.0.0.1 Resolved(IpKey("4:127.0.0.1", None)) was not equal to Unresolved("non_public", false) (ClientIpResolverSpec.scala:146)
+[info] a disabled source
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 498 milliseconds.
+[info] Total number of tests run: 18
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.ratelimit.ClientIpResolverSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

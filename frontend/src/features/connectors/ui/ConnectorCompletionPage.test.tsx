@@ -124,6 +124,37 @@ describe("ConnectorCompletionPage", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/invalid or has expired/i);
   });
 
+  describe("HEL-837: a 429 is a try-again-shortly message, not the invalid-link one", () => {
+    const tooMany = () =>
+      Object.assign(new Error("429"), { isAxiosError: true, response: { status: 429, data: {} } });
+
+    it("says to try again shortly on a 429 read, and recovers through 'Try again'", async () => {
+      getShapeMock.mockRejectedValueOnce(tooMany());
+      getShapeMock.mockResolvedValueOnce({ authType: "bearer" });
+      renderAt("/connectors/complete?token=good-token");
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(/try again shortly/i);
+      expect(screen.queryByText(/invalid or has expired/i)).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+      expect(await screen.findByLabelText(/Bearer token value/i)).toBeInTheDocument();
+    });
+
+    it("says to try again shortly on a 429 submit and keeps the form usable", async () => {
+      getShapeMock.mockResolvedValue({ authType: "bearer" });
+      completeConnectorMock.mockRejectedValue(tooMany());
+      renderAt("/connectors/complete?token=good-token");
+
+      const input = await screen.findByLabelText(/Bearer token value/i);
+      fireEvent.change(input, { target: { value: "secret" } });
+      fireEvent.click(screen.getByRole("button", { name: /submit credential/i }));
+
+      expect(await screen.findByRole("alert")).toHaveTextContent(/try again shortly/i);
+      expect(screen.getByLabelText(/Bearer token value/i)).toHaveValue("secret");
+      expect(screen.getByRole("button", { name: /submit credential/i })).toBeEnabled();
+    });
+  });
+
   describe("HEL-1925: the token travels in the URL fragment", () => {
     it("reads the exact fixture token from the URL helio-mcp mints, and strips the URL", async () => {
       getShapeMock.mockResolvedValue({ authType: "bearer" });
