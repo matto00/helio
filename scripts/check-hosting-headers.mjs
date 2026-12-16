@@ -183,6 +183,16 @@ export function checkHostingHeaders({ distDir, firebaseJson, env = {} }) {
       for (const u of found.javascriptUrls) fail(`${file}: a javascript: URL (${u})`);
       // Forms the parse cannot settle (an unclosed script): fail rather than pass silently.
       for (const a of found.ambiguous) fail(`${file}: ambiguous, ${a}`);
+      // Only the elements the four static pages are made of (ALLOWED_ELEMENTS): anything else is refused, named, with where to add it.
+      for (const el of found.unlisted)
+        fail(
+          `${file} uses ${el}, which is not in ALLOWED_ELEMENTS (scripts/lib/hosting-headers.cjs); add it there only if it cannot run script, or review how the check covers it${el === "<base>" ? " (a <base> would change what every relative path means)" : ""}`,
+        );
+      // Scripts load from the site itself: a path on our own origin, nothing else (data:, blob:, //host, any absolute URL).
+      for (const src of found.foreignSources)
+        fail(
+          `${file}: script source ${src} is not a path on our own site (a script must load from "/...")`,
+        );
     }
     if (fontScriptHashes.size > 1)
       fail("the font stylesheet promotion script differs between the built pages (one hash only)");

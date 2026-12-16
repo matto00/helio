@@ -6,6 +6,133 @@
 // EVIL stands for a script that would run; it is never hashed in the synthetic policy.
 const EVIL = "window.__evil=1";
 
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const nestedSrcdoc = (depth) => {
+  let s = `<script>${EVIL}</script>`;
+  for (let i = 0; i < depth; i++) s = `<iframe srcdoc="${esc(s)}"></iframe>`;
+  return s;
+};
+const UNLISTED = "not in allowed_elements";
+
+// Cycle 9 (evaluation-8): the allow-list. Families A-D of the evaluator's 99-form attack, then the script-origin rule.
+const REFUSED_FORMS = [
+  // A: parse5 drops these tags inside <select>, Chromium keeps them; <select> is not listed and the dropped tag is refused.
+  [
+    "A: a handler directly inside a select",
+    `<select><img src="data:,x" onerror="${EVIL}"></select>`,
+    UNLISTED,
+  ],
+  [
+    "A: the same, the dropped tag itself",
+    `<select><img src="data:,x" onerror="${EVIL}"></select>`,
+    "dropped",
+  ],
+  [
+    "A: an img inside a button inside a select",
+    `<select><button><img src="data:,x" onerror="${EVIL}"></button><option>a</select>`,
+    "dropped",
+  ],
+  ["A: an svg onload inside a select", `<select><svg onload="${EVIL}"></svg></select>`, "dropped"],
+  // The tokenizer cross-check on its own, with no unlisted element involved.
+  ["a stray <tr> the tree builder drops", `<tr><td>x</td></tr>`, "dropped"],
+  ["a second <body> start tag the tree builder merges", `<body class="x">`, "dropped"],
+  // B: srcdoc nested deeper than the old depth limit.
+  ["B: a script five srcdoc levels deep", nestedSrcdoc(5), "srcdoc attribute"],
+  ["B: a script six srcdoc levels deep", nestedSrcdoc(6), UNLISTED],
+  // C: SVG animation setting a javascript: href.
+  [
+    "C: <set> to a javascript: href",
+    `<svg width="99" height="99"><a id="k"><set attributeName="href" to="javascript:${EVIL}"/><rect width="99" height="99"/></a></svg>`,
+    UNLISTED,
+  ],
+  [
+    "C: <animate> values with a javascript: href",
+    `<svg><a><animate attributeName="href" values="javascript:${EVIL}" dur="1s"/></a></svg>`,
+    UNLISTED,
+  ],
+  // D: not inline script, but content from somewhere else.
+  [
+    "D: an iframe with a data: page",
+    `<iframe src="data:text/html,<script>${EVIL}</script>"></iframe>`,
+    UNLISTED,
+  ],
+  [
+    "D: an object with a data: page",
+    `<object data="data:text/html,<script>${EVIL}</script>"></object>`,
+    UNLISTED,
+  ],
+  [
+    "D: an embed with a data: page",
+    `<embed src="data:text/html,<script>${EVIL}</script>">`,
+    UNLISTED,
+  ],
+  [
+    "D: a script with a data: source",
+    `<script src="data:text/javascript,${EVIL}"></script>`,
+    "script source",
+  ],
+  // Script origins: only a path on our own site.
+  ["a script with a blob: source", `<script src="blob:https://x/1"></script>`, "script source"],
+  [
+    "a protocol-relative script source",
+    `<script src="//evil.example/x.js"></script>`,
+    "script source",
+  ],
+  [
+    "a backslash protocol-relative script source",
+    `<script src="\\\\evil.example/x.js"></script>`,
+    "script source",
+  ],
+  [
+    "a slash-backslash script source",
+    `<script src="/\\\\evil.example/x.js"></script>`,
+    "script source",
+  ],
+  [
+    "a tab-split protocol-relative script source",
+    `<script src="/\t/evil.example/x.js"></script>`,
+    "script source",
+  ],
+  [
+    "a control-character protocol-relative source",
+    `<script src="\u0001//evil.example/x.js"></script>`,
+    "script source",
+  ],
+  [
+    "an absolute URL on our own domain",
+    `<script src="https://helioapp.dev/x.js"></script>`,
+    "script source",
+  ],
+  ["a foreign https script", `<script src="https://cdn.example/x.js"></script>`, "script source"],
+  ["a relative script path", `<script src="x.js"></script>`, "script source"],
+  ["an empty script source", `<script src=""></script>`, "script source"],
+  [
+    "a foreign modulepreload",
+    `<link rel="modulepreload" href="https://cdn.example/x.js">`,
+    "script source",
+  ],
+  [
+    "a foreign preload as script",
+    `<link rel="preload" as="script" href="//evil.example/x.js">`,
+    "script source",
+  ],
+  ["a textarea", `<textarea><script>${EVIL}</script></textarea>`, UNLISTED],
+  ["a base element", `<base href="https://evil.example/">`, "<base>"],
+  // An unlisted element: the message names the page, the element and the file.
+  [
+    "an unlisted element",
+    `<iframe></iframe>`,
+    "terms.html uses <iframe>, which is not in ALLOWED_ELEMENTS (scripts/lib/hosting-headers.cjs)",
+  ],
+  ["an html element that only shares an svg name", `<g></g>`, "<g>"],
+  [
+    "an svg element that only shares an html name",
+    `<svg><a href="/x"><circle></circle></a></svg>`,
+    "<a> (in svg)",
+  ],
+  ["a mathml element", `<math><mi>x</mi></math>`, "(in mathml)"],
+];
+
 /** [name, fragment, mention]: the check must FAIL, and its message mention `mention`. */
 export const RED_FORMS = [
   // The six forms skeptic-final-3 found green while Chromium ran them.
@@ -45,12 +172,12 @@ export const RED_FORMS = [
   [
     "a script inside an iframe srcdoc",
     `<iframe srcdoc="<script>${EVIL}</script>"></iframe>`,
-    "no hash",
+    "srcdoc attribute",
   ],
   [
     "a handler inside an iframe srcdoc",
     `<iframe srcdoc="<img onerror='${EVIL}' src='data:,x'>"></iframe>`,
-    "event handler",
+    "srcdoc attribute",
   ],
   ["an upper-case handler", `<img ONERROR="${EVIL}" src="data:,x">`, "event handler"],
   ["a handler on an svg element", `<svg onload="${EVIL}"></svg>`, "event handler"],
@@ -92,6 +219,7 @@ export const RED_FORMS = [
     `<svg xmlns:xlink="http://www.w3.org/1999/xlink"><a xlink:href="javascript:${EVIL}"><text>x</text></a></svg>`,
     "javascript:",
   ],
+  ...REFUSED_FORMS,
 ];
 
 /** [name, fragment]: the check must PASS (nothing here runs under the policy, or it is external and governed by 'self'). */
@@ -110,7 +238,18 @@ export const GREEN_FORMS = [
     "a comment naming a script and a handler",
     `<!-- <script>${EVIL}</script> <img onerror="${EVIL}"> -->`,
   ],
-  ["markup inside a textarea", `<textarea><script>${EVIL}</script></textarea>`],
+  // Listed elements only, with the foreign resources the real pages use (a Google font stylesheet is style-src's business).
+  ["an own-site script path", `<script type="module" src="/assets/app-abc123.js"></script>`],
+  ["an own-site modulepreload", `<link rel="modulepreload" href="/assets/chunk-abc.js">`],
+  [
+    "a foreign font preload",
+    `<link rel="preload" as="font" href="https://fonts.gstatic.com/a.woff2">`,
+  ],
+  [
+    "a foreign stylesheet",
+    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">`,
+  ],
+  ["a listed element in a noscript", `<noscript><p class="x">enable javascript</p></noscript>`],
   [
     "a harmless link",
     `<a href="/terms">terms</a><a href="https://example.com/?q=javascript:x">x</a>`,

@@ -44,6 +44,27 @@ function parse5() {
   return parse5Module;
 }
 
+// The elements the four static pages (index, app, privacy, terms .html, as BUILT) are made of, by namespace, sorted. FIXED and
+// committed: derived once from the built pages (28 HTML + 3 SVG), never computed at check time, so a new element in a page is a
+// visible decision in a diff, not something the check learns. An element that only shares an HTML name with an SVG or MathML
+// one is NOT listed (decided by name AND namespace). Add one only if it cannot run script, or review how the check covers it.
+//
+// The boundary (design.md D6a): this check protects against MISTAKES in Helio's own four static pages. It is not a sanitizer
+// for hostile HTML. It covers: listed elements only, on* handlers, javascript: URLs, inline script hashes, script origins.
+// `<base>` is not listed on purpose: it would change what every relative path (and so every script path) means.
+// prettier-ignore
+const ALLOWED_ELEMENTS = {
+  html: [
+    "a", "article", "body", "button", "code", "div", "footer", "h1", "h2", "h3", "head", "header", "html", "img", "li", "link",
+    "main", "meta", "nav", "noscript", "ol", "p", "script", "section", "span", "strong", "title", "ul",
+  ],
+  svg: ["circle", "path", "svg"],
+};
+const ALLOWED = {
+  html: new Set(ALLOWED_ELEMENTS.html),
+  svg: new Set(ALLOWED_ELEMENTS.svg),
+};
+
 // Attributes that hold a URL a click, a load or a submit navigates to.
 const URL_ATTRIBUTES = new Set([
   "href",
@@ -62,6 +83,8 @@ const URL_ATTRIBUTES = new Set([
 ]);
 // A data block (`application/json`, `application/ld+json`, `text/json`...) is never executed.
 const JSON_TYPE = /^[a-z]+\/([a-z0-9.+-]*\+)?json$/;
+// `<link as=...>` values that load script (with rel=preload / prefetch); rel=modulepreload always does.
+const SCRIPT_AS = new Set(["script", "worker", "sharedworker", "audioworklet", "paintworklet"]);
 
 /** What a URL parser sees: leading/trailing C0 controls and spaces go, tab and newlines are removed anywhere. */
 function normalisedUrl(value) {
@@ -69,24 +92,45 @@ function normalisedUrl(value) {
   return value.replace(/^[\u0000- ]+|[\u0000- ]+$/g, "").replace(/[\t\n\r]/g, "");
 }
 
+/**
+ * A path on our own site: one leading "/" and then NOT "/" or "\\" (browsers read a backslash as a slash in these URLs, so
+ * `\\evil.example` and `/\\evil.example` are protocol-relative too). `data:`, `blob:`, `//host`, every other absolute URL
+ * (helioapp.dev included: the pages load their scripts from themselves) and a relative path are all refused.
+ */
+const isOwnPath = (value) => /^\/(?![/\\])/.test(normalisedUrl(value));
+
 const textOf = (el) =>
   el.childNodes
     .filter((c) => c.nodeName === "#text")
     .map((c) => c.value)
     .join("");
 
-function walk(node, out, parse, depth) {
+const nsOf = (node) => {
+  const ns = node.namespaceURI ?? "";
+  return ns.endsWith("/xhtml") ? "html" : ns.endsWith("/svg") ? "svg" : ns.split("/").pop();
+};
+const displayName = (node) =>
+  nsOf(node) === "html" ? `<${node.tagName}>` : `<${node.tagName}> (in ${nsOf(node)})`;
+
+const shown = (value) => JSON.stringify(value.length > 40 ? `${value.slice(0, 40)}...` : value);
+
+function walk(node, out, startOffsets) {
+  if (node.tagName) {
+    if (node.sourceCodeLocation) startOffsets.add(node.sourceCodeLocation.startOffset);
+    const ns = nsOf(node);
+    if (!(ALLOWED[ns]?.has(node.tagName) ?? false)) out.unlisted.push(displayName(node));
+  }
   if (node.nodeName === "script") {
     const attrs = node.attrs;
     // External: an HTML script's `src`, an SVG script's `href` / `xlink:href`. Matched by the attribute NAME, never by a
-    // substring of the markup (`data-src` and `title="a src=b"` are not `src`).
-    const external = attrs.some(
-      (a) => a.name === (node.namespaceURI?.endsWith("/svg") ? "href" : "src"),
-    );
+    // substring of the markup (`data-src` and `title="a src=b"` are not `src`). Its origin must be our own site.
+    const sources = attrs.filter((a) => a.name === (nsOf(node) === "svg" ? "href" : "src"));
+    for (const a of sources)
+      if (!isOwnPath(a.value)) out.foreignSources.push(`<script> ${shown(a.value)}`);
     const type = attrs.find((a) => a.name === "type");
     const isData = type !== undefined && JSON_TYPE.test(type.value.trim().toLowerCase());
     const text = textOf(node);
-    if (!external && !isData && text.trim() !== "") {
+    if (sources.length === 0 && !isData && text.trim() !== "") {
       out.scripts.push(text);
       // A script with no end tag runs to the end of the file and the browser does not run it; the tree cannot say what
       // the author meant. Ambiguous, so the check fails rather than passes silently.
@@ -95,6 +139,16 @@ function walk(node, out, parse, depth) {
           "an unclosed <script> (it has no end tag; browsers do not run it, so it is certainly a mistake)",
         );
     }
+  }
+  if (node.nodeName === "link") {
+    const rel = (node.attrs.find((a) => a.name === "rel")?.value ?? "").toLowerCase().split(/\s+/);
+    const as = (node.attrs.find((a) => a.name === "as")?.value ?? "").trim().toLowerCase();
+    const loadsScript =
+      rel.includes("modulepreload") ||
+      ((rel.includes("preload") || rel.includes("prefetch")) && SCRIPT_AS.has(as));
+    const href = node.attrs.find((a) => a.name === "href");
+    if (loadsScript && href && !isOwnPath(href.value))
+      out.foreignSources.push(`<link> ${shown(href.value)}`);
   }
   for (const a of node.attrs ?? []) {
     // Any `on*` attribute, any element, any namespace: a hash cannot allow it (only 'unsafe-hashes' could).
@@ -107,35 +161,60 @@ function walk(node, out, parse, depth) {
       /javascript:/i.test(a.value.replace(/\s/g, ""))
     )
       out.javascriptUrls.push("content on <meta> (a refresh to javascript:)");
-    // An iframe srcdoc is a whole document that inherits this policy: inspect it like a page.
-    if (a.name === "srcdoc" && depth < 4) merge(out, inspect(a.value, parse, depth + 1));
+    // A srcdoc is a whole document; no listed element has one, and no frame is listed. Refused wherever it appears.
+    if (a.name === "srcdoc") out.ambiguous.push(`a srcdoc attribute on <${node.nodeName}>`);
   }
-  // `<template>` content is inert until cloned into the page, where its scripts would need a hash: counted.
+  // `<template>` content (not in childNodes) is counted too: an allowed element in it would still run once cloned in.
   for (const child of [...(node.childNodes ?? []), ...(node.content ? [node.content] : [])])
-    walk(child, out, parse, depth);
+    walk(child, out, startOffsets);
 }
 
-const merge = (into, from) => {
-  for (const k of Object.keys(into)) into[k].push(...from[k]);
-};
-
-function inspect(html, parse, depth = 0) {
-  const out = { scripts: [], handlers: [], javascriptUrls: [], ambiguous: [] };
-  walk(parse(html, { sourceCodeLocationInfo: true }), out, parse, depth);
+/**
+ * One parse, with a tracking subclass that records every START TAG TOKEN the tokenizer emitted. The tree builder silently
+ * drops some start tags (inside `<select>`, a second `<body>`...) where browsers keep them, so a tag the source has and the
+ * tree lacks is refused: each token's source offset must be the offset of an element in the tree. (`<select>` itself is not
+ * listed either.) The tokenizer is driven by the tree builder, so script/style/textarea text and comments never count as tags.
+ */
+function inspect(html, scriptingEnabled) {
+  const { Parser } = parse5();
+  class Tracking extends Parser {
+    starts = [];
+    onStartTag(token) {
+      this.starts.push([token.tagName, token.location?.startOffset]);
+      super.onStartTag(token);
+    }
+  }
+  const parser = new Tracking({ sourceCodeLocationInfo: true, scriptingEnabled });
+  parser.tokenizer.write(html, true);
+  const out = {
+    scripts: [],
+    handlers: [],
+    javascriptUrls: [],
+    unlisted: [],
+    foreignSources: [],
+    ambiguous: [],
+  };
+  const offsets = new Set();
+  walk(parser.document, out, offsets);
+  for (const [name, offset] of parser.starts)
+    if (!offsets.has(offset))
+      out.ambiguous.push(
+        `a <${name}> start tag that the HTML parser dropped (browsers may keep it, e.g. inside <select>)`,
+      );
   return out;
 }
 
 /**
  * Everything in `html` the script-src policy has to account for: `scripts` (the text of every inline script that runs: not
- * external, not a JSON data block, not empty; each needs its hash), `handlers` (`on*` attributes), `javascriptUrls`, and
- * `ambiguous` (forms whose behaviour the tree cannot settle). The page is parsed twice, with scripting on (`<noscript>`
- * content is text) and off (it is markup), and what only the second finds is added: whichever way a browser is
- * configured, a script hiding in a `<noscript>` must carry a hash. Fail-safe by construction.
+ * external, not a JSON data block, not empty; each needs its hash), `handlers` (`on*` attributes), `javascriptUrls`,
+ * `unlisted` (elements not in ALLOWED_ELEMENTS), `foreignSources` (script / modulepreload sources that are not a path on
+ * our own site) and `ambiguous` (forms whose behaviour the tree cannot settle). The page is parsed twice, with scripting
+ * on (`<noscript>` content is text) and off (it is markup), and what only the second finds is added: whichever way a browser
+ * is configured, an allowed element hiding in a `<noscript>` is still counted. Fail-safe by construction.
  */
 function inspectHtml(html) {
-  const { parse } = parse5();
-  const on = inspect(html, (h, o) => parse(h, { ...o, scriptingEnabled: true }));
-  const off = inspect(html, (h, o) => parse(h, { ...o, scriptingEnabled: false }));
+  const on = inspect(html, true);
+  const off = inspect(html, false);
   for (const key of Object.keys(on)) {
     const seen = [...on[key]];
     for (const item of off[key]) {
@@ -144,6 +223,7 @@ function inspectHtml(html) {
       else on[key].push(item);
     }
   }
+  on.unlisted = [...new Set(on.unlisted)];
   return on;
 }
 
@@ -152,4 +232,10 @@ function inlineScriptTexts(html) {
   return inspectHtml(html).scripts;
 }
 
-module.exports = { headerRuleMatches, effectiveHeaders, inlineScriptTexts, inspectHtml };
+module.exports = {
+  headerRuleMatches,
+  effectiveHeaders,
+  inlineScriptTexts,
+  inspectHtml,
+  ALLOWED_ELEMENTS,
+};

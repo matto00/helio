@@ -180,3 +180,63 @@ passed silently). The iframe srcdoc rows: the child document inherits the policy
 says nothing; the check inspects the srcdoc as a page. Green rows where the browser ran nothing: JSON/JSON-LD data blocks, external scripts (governed
 by 'self'), an svg script with href, a duplicate `type` (first wins, as in the parser), an empty script, comments, textarea/style/title/xmp text, a
 `java<NUL>script:` URL (not a javascript: URL after URL parsing).
+
+== Cycle 9 (evaluation-8): element allow-list + script origins; the boundary is design.md D6a ==
+Red first: red-evidence-7.txt (34 FAILs of the new cases against the cycle-8 code). Derived list: 28 HTML + 3 SVG elements from the four built pages,
+parsed with scripting on and off, namespace-aware (a article body button code div footer h1 h2 h3 head header html img li link main meta nav noscript ol
+p script section span strong title ul | svg: circle path svg); compared with the evaluator's 31: identical. Fixed in ALLOWED_ELEMENTS, sorted (selftest asserts it).
+Dropped start tags: a Parser subclass records every start tag token; each token's source offset must be the offset of an element in the tree.
+Mutations (each restored; unmutated selftest OK):
+  M1 dropped-tag comparison disabled (`if (false)`): 5 FAIL = the select/img/svg "dropped" mentions, the stray <tr>, the second <body>.
+  M2 isOwnPath = startsWith("/"): 5 FAIL = protocol-relative, slash-backslash, tab-split, control-character, foreign preload as script.
+  M3 "iframe" added to the allow-list: 3 FAIL = the six-deep srcdoc, the iframe+data: page, the unlisted-element message case.
+Evaluator's 99-form attack (eval8-attack.mjs against this tree, real Chromium 140, real Report-Only policy): "misses 0" (was 13); 95 RED; the 4 GREEN rows run nothing
+  in Chromium (duplicate type json, language javascript + type json, nbsp json type, NUL inside java script:). Output: scratch c8/attack9-output.txt.
+Skeptic's probe (skeptic3/probe.mjs): every row RED that ran in the browser; control GREEN. Executor probe8 (106 rows, the cycle-8 forms + the new refused forms): 0 MISS.
+
+Executor's 41 new forms that use ONLY listed elements (a, button, div, h1, head, html, img, link, meta, noscript, p, script, span, svg, circle, path, title, code...) trying to run
+unhashed code or load a foreign script; check vs real Chromium (script-src violations, window.__evil, and any request to the foreign host; clicks on #k, javascript: links,
+mouseover on circle). "stricter" = check RED, browser ran nothing. MISS = browser ran/loaded script, check GREEN. Output: scratch c8/probe9-output.txt, raw:
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | control: no change
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | a href javascript: mixed case with spaces
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | a href javascript: hex entity
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | a href javascript: entity tab inside
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | a href javascript: entity newline
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | a href javascript: after &colon;
+stricter | check RED   | chromium ran=false violations=[] foreignRequest=false | a ping javascript:
+stricter | check RED   | chromium ran=false violations=[] foreignRequest=false | button formaction javascript: in no form
+stricter | check RED   | chromium ran=false violations=[] foreignRequest=false | meta refresh javascript:
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | meta refresh data: page
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] foreignRequest=false | img onerror unquoted
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] foreignRequest=false | img onerror after slash and newline
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] foreignRequest=false | span onclick (clicked)
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] foreignRequest=false | svg path onclick (clicked)
+stricter | check RED   | chromium ran=false violations=[] foreignRequest=false | svg circle onmouseover
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] foreignRequest=false | body onload on a second body tag
+stricter | check RED   | chromium ran=false violations=[] foreignRequest=false | second html tag with handler
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | json script then a real script
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | noscript title breakout
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | double-escaped script
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | script type text/javascript uppercase
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | script src entity-encoded protocol-relative
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | script src backslash
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | script src tab-split
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | script src absolute https
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | script src with whitespace padding then //
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | script src via data-src plus real src absent
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | link modulepreload foreign
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | link MODULEPRELOAD upper, padded rel
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | link preload as=script foreign
+agree    | check RED   | chromium ran=false violations=[] foreignRequest=true | link prefetch as=script foreign
+MISS     | check green | chromium ran=false violations=[] foreignRequest=true | link stylesheet foreign (style, not script)
+stricter | check RED   | chromium ran=false violations=[] foreignRequest=false | link href javascript:
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | own-path script that is allowed
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] foreignRequest=false | script crlf body
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | script with unhashed text and own src
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | title containing script text
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | code element with markup text
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | attribute data-onclick lookalike
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | h1 with style url javascript
+agree    | check green | chromium ran=false violations=[] foreignRequest=false | a href data: page (clicked)
+The single MISS-labelled row, "link stylesheet foreign", is a probe-definition artefact: the probe counts ANY request to the foreign host, and a stylesheet is style-src's business
+(the real pages load the Google font stylesheet; selftest green case "a foreign stylesheet"). No form executed script or loaded a script from a foreign host with the check green.

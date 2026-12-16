@@ -1,0 +1,39 @@
+Cycle 9 (evaluation-8). Raw output of: node scripts/check-hosting-headers.selftest.mjs (stderr+stdout, FAIL lines and summary; exit code last).
+State: the NEW selftest cases against the cycle-8 lib and check (a808ced1f: parse5 walk, no allow-list). Saved by shell redirect, not edited.
+
+FAIL a script inside an iframe srcdoc: errors should mention srcdoc attribute: terms.html: an inline script has no hash in script-src (sha256-C7WQ8Vl5bJ5qHuEvSE8/SqaH8fpSaF6Vfj0iJ+itGJU=)
+FAIL a handler inside an iframe srcdoc: errors should mention srcdoc attribute: terms.html: inline event handler onerror on <img> cannot be allowed by a hash
+FAIL A: a handler directly inside a select: expected the check to fail, it passed
+FAIL A: the same, the dropped tag itself: expected the check to fail, it passed
+FAIL A: an img inside a button inside a select: expected the check to fail, it passed
+FAIL A: an svg onload inside a select: expected the check to fail, it passed
+FAIL a stray <tr> the tree builder drops: expected the check to fail, it passed
+FAIL a second <body> start tag the tree builder merges: expected the check to fail, it passed
+FAIL B: a script five srcdoc levels deep: expected the check to fail, it passed
+FAIL B: a script six srcdoc levels deep: expected the check to fail, it passed
+FAIL C: <set> to a javascript: href: expected the check to fail, it passed
+FAIL C: <animate> values with a javascript: href: expected the check to fail, it passed
+FAIL D: an iframe with a data: page: expected the check to fail, it passed
+FAIL D: an object with a data: page: expected the check to fail, it passed
+FAIL D: an embed with a data: page: expected the check to fail, it passed
+FAIL D: a script with a data: source: expected the check to fail, it passed
+FAIL a script with a blob: source: expected the check to fail, it passed
+FAIL a protocol-relative script source: expected the check to fail, it passed
+FAIL a backslash protocol-relative script source: expected the check to fail, it passed
+FAIL a slash-backslash script source: expected the check to fail, it passed
+FAIL a tab-split protocol-relative script source: expected the check to fail, it passed
+FAIL a control-character protocol-relative source: expected the check to fail, it passed
+FAIL an absolute URL on our own domain: expected the check to fail, it passed
+FAIL a foreign https script: expected the check to fail, it passed
+FAIL a relative script path: expected the check to fail, it passed
+FAIL an empty script source: expected the check to fail, it passed
+FAIL a foreign modulepreload: expected the check to fail, it passed
+FAIL a foreign preload as script: expected the check to fail, it passed
+FAIL a textarea: expected the check to fail, it passed
+FAIL a base element: expected the check to fail, it passed
+FAIL an unlisted element: expected the check to fail, it passed
+FAIL an html element that only shares an svg name: expected the check to fail, it passed
+FAIL an svg element that only shares an html name: expected the check to fail, it passed
+FAIL a mathml element: expected the check to fail, it passed
+check-hosting-headers selftest: 34 failure(s)
+exit=1

@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { checkHostingHeaders, inlineScriptHashes } from "./check-hosting-headers.mjs";
+import hostingHeaders from "./lib/hosting-headers.cjs";
 import { GREEN_FORMS, RED_FORMS } from "./check-hosting-headers.selftest.html-cases.mjs";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,6 +80,21 @@ function expectRed(name, config, extra, mention) {
         `${name}: errors should mention ${mention}: ${errors.join(" | ")}`,
       );
     console.log(`ok   ${name}`);
+  } catch (e) {
+    failures++;
+    console.error(`FAIL ${e.message}`);
+  }
+}
+
+// The allow-list is fixed, sorted (a diff shows exactly what was added) and free of duplicates.
+for (const [ns, names] of Object.entries(hostingHeaders.ALLOWED_ELEMENTS ?? { missing: [] })) {
+  try {
+    assert.deepEqual(
+      names,
+      [...new Set(names)].sort(),
+      `ALLOWED_ELEMENTS.${ns} is sorted and unique`,
+    );
+    console.log(`ok   ALLOWED_ELEMENTS.${ns} is sorted and unique`);
   } catch (e) {
     failures++;
     console.error(`FAIL ${e.message}`);

@@ -381,6 +381,8 @@ CI (`npm run check:hosting-headers`, after the build) and the frontend deploy (r
 pushed) fail when a header is missing or weakened, a script hash does not match the built html, or `VITE_API_BASE_URL` /
 `VITE_MCP_ORIGIN` are not in `connect-src`. The script hashes in `firebase.json` are of the inline scripts in the four html files:
 after editing one, run `npm --prefix frontend run build` and `node scripts/check-hosting-headers.mjs --print-hashes` and paste the list.
+The check also refuses any HTML element in those four pages that is not in `ALLOWED_ELEMENTS` (`scripts/lib/hosting-headers.cjs`): a new element
+must be added there (only if it cannot run script), and every script must load from a path on the site itself (`/...`).
 
 **Order of a release: backend first, then frontend.** The policy reports to `https://api.helioapp.dev/api/csp-reports`; a frontend
 released before the backend that has that route has its early reports refused (they are lost, nothing else breaks).

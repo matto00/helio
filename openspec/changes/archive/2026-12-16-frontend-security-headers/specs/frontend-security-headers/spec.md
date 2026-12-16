@@ -30,7 +30,7 @@ Every frontend response SHALL carry `Content-Security-Policy-Report-Only` whose 
 - **THEN** the browser test fails
 
 ### Requirement: Header drift fails CI and stops a deploy
-A CI check on the built output SHALL fail when the global block or any one required header is removed or weakened, or when a script hash does not match the built HTML. The frontend deploy SHALL stop when the build's API origin is not in the policy.
+A CI check on the built output SHALL fail when the global block or any one required header is removed or weakened, or when a script hash does not match the built HTML, or when a built page uses an element that is not in the check's fixed allow-list, an inline event handler, a `javascript:` URL, or a script that loads from anything but a path on the site itself. The check guards Helio's own four static pages against mistakes; it is not a sanitizer for hostile HTML. The frontend deploy SHALL stop when the build's API origin is not in the policy.
 
 #### Scenario: One header removed
 - **WHEN** any single required header is removed from `firebase.json`
@@ -38,4 +38,12 @@ A CI check on the built output SHALL fail when the global block or any one requi
 
 #### Scenario: An inline script changes
 - **WHEN** an inline script's built text changes and its hash does not
+- **THEN** the check fails
+
+#### Scenario: A page gains an element that is not listed
+- **WHEN** a built page uses an element that is not in the allow-list (an `iframe`, a `select`, a `base`)
+- **THEN** the check fails naming the page, the element and where the list is
+
+#### Scenario: A script loads from somewhere else
+- **WHEN** a script's `src` is a `data:` or `blob:` URL, is protocol-relative, or is any absolute URL
 - **THEN** the check fails
