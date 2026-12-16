@@ -118,6 +118,9 @@
       "enabled": true
     }
   },
+  "ci": {
+    "requiredChecks": ["ci-complete"]
+  },
   "models": {
     "claude-code": {
       "orchestrator": "opus",
