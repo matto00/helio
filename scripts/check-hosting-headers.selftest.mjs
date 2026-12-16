@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { checkHostingHeaders, inlineScriptHashes } from "./check-hosting-headers.mjs";
+import { GREEN_FORMS, RED_FORMS } from "./check-hosting-headers.selftest.html-cases.mjs";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REAL = JSON.parse(readFileSync(join(REPO_ROOT, "frontend/firebase.json"), "utf8"));
@@ -282,6 +283,23 @@ expectRed(
   },
   "javascript:",
 );
+// Every decision about the markup comes from one HTML parse (skeptic-final-3): the forms, and what Chromium did with each
+// under the real policy, are in html-cases.mjs and the archived mutation-evidence.txt.
+const withFragment = (fragment) => ({
+  pages: { ...PAGES, "terms.html": PAGES["terms.html"].replace("</body>", `${fragment}</body>`) },
+});
+for (const [name, fragment, mention] of RED_FORMS)
+  expectRed(name, goodConfig(), withFragment(fragment), mention);
+for (const [name, fragment] of GREEN_FORMS) {
+  const errors = run(goodConfig(), withFragment(fragment));
+  try {
+    assert.deepEqual(errors, [], `${name}: expected the check to pass`);
+    console.log(`ok   ${name} passes`);
+  } catch (e) {
+    failures++;
+    console.error(`FAIL ${e.message}`);
+  }
+}
 {
   const config = goodConfig();
   const ro = globalBlock(config).headers.find(
@@ -296,6 +314,18 @@ expectRed(
   "a different API origin than the build's",
   goodConfig(),
   { env: { VITE_API_BASE_URL: "https://api.other.example" } },
+  "connect-src",
+);
+// Guard (it passes with the exact-equality test and would fail with a prefix or substring test): the policy names a
+// LOOKALIKE of the build's API origin, which a startsWith/includes-on-a-string check would accept.
+expectRed(
+  "connect-src naming a lookalike of the API origin",
+  edit(goodConfig(), "Content-Security-Policy-Report-Only", (v) =>
+    v.replace(/connect-src [^;]+/, (d) =>
+      d.replace("https://api.helioapp.dev", "https://api.helioapp.dev.evil.example"),
+    ),
+  ),
+  { env: { VITE_API_BASE_URL: "https://api.helioapp.dev" } },
   "connect-src",
 );
 expectRed(

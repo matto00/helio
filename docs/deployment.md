@@ -435,7 +435,7 @@ IP address, user id or user agent).
 HEL-2167 moves the Report-Only value into the enforcing `Content-Security-Policy`. That is more than a header move: the check and
 several tests are written for today's shape and must change with it, and an installed service worker keeps replaying the old
 headers until `app.html` changes (also on a rollback). The complete checklist is below, and the same text is in
-`openspec/changes/frontend-security-headers/design.md` ("What HEL-2167 must change to enforce") until that change is archived.
+`openspec/changes/archive/2026-12-16-frontend-security-headers/design.md` ("What HEL-2167 must change to enforce").
 
 1. **Read the reports first** (query above): enforce only after a full week of `cspLikelySource="page"` lines is empty or fully
    explained. Extension noise: a content script that injects inline code reports `inline` against the page itself; reproduce a

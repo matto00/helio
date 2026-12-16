@@ -1,0 +1,103 @@
+Cycle 8 (skeptic-final-3). Raw output of: node scripts/check-hosting-headers.selftest.mjs  (stderr then stdout; exit code last)
+State: the NEW selftest cases and the OLD regex extractor/handler tests (HEAD 31e31b360 lib + mjs). Saved by shell redirect, not edited.
+
+ok   clean build and config pass
+ok   the build's own origins pass
+ok   removing Content-Security-Policy
+ok   removing Content-Security-Policy-Report-Only
+ok   removing X-Frame-Options
+ok   removing X-Content-Type-Options
+ok   removing Referrer-Policy
+ok   removing Permissions-Policy
+ok   removing the whole global block
+ok   weakening X-Frame-Options
+ok   weakening nosniff
+ok   framing allowed
+ok   a later block weakening /connect/**
+ok   a token page losing its no-referrer block
+ok   hash drift
+ok   an upper-case <SCRIPT> inline script
+ok   an inline script closed with `</script >`
+ok   an inline script closed with `</script foo>`
+ok   a page losing the font promotion script
+ok   a page with a different font promotion script
+ok   a stale hash
+ok   script-src with 'unsafe-inline'
+ok   script-src with 'unsafe-eval'
+ok   script-src with 'unsafe-hashes'
+ok   script-src with https://cdn.example.com
+ok   script-src with *
+ok   default-src loosened
+ok   default-src removed
+ok   object-src loosened
+ok   object-src removed
+ok   base-uri loosened
+ok   base-uri removed
+ok   frame-src loosened
+ok   frame-src removed
+ok   form-action appearing
+ok   an inline event handler
+ok   a javascript: URL
+FAIL a data-src attribute is not src: expected the check to fail, it passed
+FAIL a data-type attribute is not type: expected the check to fail, it passed
+FAIL `src=` inside another attribute's value: expected the check to fail, it passed
+FAIL a script after a comment that names `<script src>`: expected the check to fail, it passed
+FAIL a handler after a slash: expected the check to fail, it passed
+FAIL a handler after `>` in an attribute: expected the check to fail, it passed
+ok   upper-case <SCRIPT>
+ok   an end tag with whitespace and attributes
+ok   an end tag with a slash
+ok   a module script
+ok   a slash before the first attribute
+ok   `>` inside an attribute value
+ok   a script inside an svg
+ok   an unknown script type
+FAIL a type that only contains json: expected the check to fail, it passed
+ok   a script inside a template
+ok   a script inside a noscript
+FAIL an unclosed script: expected the check to fail, it passed
+ok   a script inside an iframe srcdoc
+ok   a handler inside an iframe srcdoc
+ok   an upper-case handler
+ok   a handler on an svg element
+ok   a handler in a template
+ok   a javascript: URL
+ok   a javascript: URL in upper case
+FAIL a javascript: URL written with entities: expected the check to fail, it passed
+FAIL a javascript: URL with a tab and a newline: expected the check to fail, it passed
+FAIL a javascript: URL after control characters: expected the check to fail, it passed
+ok   a javascript: URL in a form action
+ok   a javascript: URL in a button formaction
+ok   a javascript: URL in an svg link
+ok   a javascript: URL in an svg xlink:href
+ok   a JSON data block passes
+ok   a JSON-LD data block passes
+ok   an external script passes
+ok   an external module script passes
+ok   a duplicate type attribute, the first is JSON passes
+ok   an empty inline script passes
+FAIL a comment naming a script and a handler: expected the check to pass
++ actual - expected
+
++ [
++   'terms.html: an inline script has no hash in script-src (sha256-C7WQ8Vl5bJ5qHuEvSE8/SqaH8fpSaF6Vfj0iJ+itGJU=)',
++   'terms.html: inline event handler onerror= cannot be allowed by a hash'
++ ]
+- []
+
+FAIL markup inside a textarea: expected the check to pass
++ actual - expected
+
++ [
++   'terms.html: an inline script has no hash in script-src (sha256-C7WQ8Vl5bJ5qHuEvSE8/SqaH8fpSaF6Vfj0iJ+itGJU=)'
++ ]
+- []
+
+ok   a harmless link passes
+ok   an attribute that merely starts with on-less text passes
+ok   the content policy enforced
+ok   a different API origin than the build's
+ok   connect-src naming a lookalike of the API origin
+ok   a different MCP origin than the build's
+check-hosting-headers selftest: 13 failure(s)
+exit=1

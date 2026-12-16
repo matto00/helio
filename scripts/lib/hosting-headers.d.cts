@@ -4,6 +4,13 @@ export interface HeaderRule {
   headers: { key: string; value: string }[];
 }
 export function headerRuleMatches(rule: { source?: string; regex?: string }, path: string): boolean;
+export interface HtmlInspection {
+  scripts: string[];
+  handlers: string[];
+  javascriptUrls: string[];
+  ambiguous: string[];
+}
+export function inspectHtml(html: string): HtmlInspection;
 export function inlineScriptTexts(html: string): string[];
 export function effectiveHeaders(
   hosting: { headers: HeaderRule[] },

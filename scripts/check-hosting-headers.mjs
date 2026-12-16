@@ -7,6 +7,7 @@
 //     `Content-Security-Policy-Report-Only`. Effective means firebase's own combination: every matching block, last wins.
 //   - The content policy's script-src is 'self' plus sha256 hashes only; each inline script of each built html file has its
 //     hash there and each hash matches an inline script; no inline event handler or `javascript:` URL is in the html.
+//     All of it is read from ONE HTML parse (parse5, a devDependency of frontend/), never with a regex over the markup.
 //   - `form-action` is left out ON PURPOSE: the MCP consent page submits a real form to the MCP origin, which answers 302 to
 //     the connecting client's own redirect URI (any allowed https host or loopback http) and Chromium applies form-action to
 //     that redirect too, so no list covers it. If someone adds it, this fails until that decision is revisited.
@@ -23,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 import hostingHeaders from "./lib/hosting-headers.cjs";
 
-const { effectiveHeaders, inlineScriptTexts } = hostingHeaders;
+const { effectiveHeaders, inlineScriptTexts, inspectHtml } = hostingHeaders;
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** The switch HEL-2167 flips, with the other changes listed above: true while the content policy ships in `Content-Security-Policy-Report-Only`. */
@@ -164,21 +165,24 @@ export function checkHostingHeaders({ distDir, firebaseJson, env = {} }) {
         continue;
       }
       const html = readFileSync(path, "utf8");
-      for (const hash of inlineScriptHashes(html)) {
+      // One parse answers all of it (scripts/lib/hosting-headers.cjs, `inspectHtml`); no regex runs over the html here.
+      const found = inspectHtml(html);
+      for (const hash of found.scripts.map(hashOfText)) {
         builtHashes.add(hash);
         if (!policyHashes.has(hash))
           fail(`${file}: an inline script has no hash in script-src (${hash})`);
       }
-      const fontScripts = inlineScriptTexts(html).filter((t) => t.includes(FONT_PROMOTE_MARK));
+      const fontScripts = found.scripts.filter((t) => t.includes(FONT_PROMOTE_MARK));
       if (fontScripts.length !== 1)
         fail(
           `${file}: expected exactly one font stylesheet promotion script, found ${fontScripts.length}`,
         );
       for (const t of fontScripts) fontScriptHashes.add(hashOfText(t));
-      const handler = /<[a-z][^>]*\s(on[a-z]+)\s*=/i.exec(html);
-      if (handler) fail(`${file}: inline event handler ${handler[1]}= cannot be allowed by a hash`);
-      if (/(?:href|src|action|formaction)\s*=\s*["']\s*javascript:/i.test(html))
-        fail(`${file}: a javascript: URL`);
+      for (const h of found.handlers)
+        fail(`${file}: inline event handler ${h} cannot be allowed by a hash`);
+      for (const u of found.javascriptUrls) fail(`${file}: a javascript: URL (${u})`);
+      // Forms the parse cannot settle (an unclosed script): fail rather than pass silently.
+      for (const a of found.ambiguous) fail(`${file}: ambiguous, ${a}`);
     }
     if (fontScriptHashes.size > 1)
       fail("the font stylesheet promotion script differs between the built pages (one hash only)");

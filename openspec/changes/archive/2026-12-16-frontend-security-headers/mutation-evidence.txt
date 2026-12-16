@@ -77,3 +77,106 @@ Mutation: end tag reverted to `<\/script>` in the shared extractor -> selftest f
   and "an inline script closed with `</script foo>`" (red-evidence-5.txt); the upper-case case passes either way (guard, labelled as such).
 Unmutated: check OK on a fresh build; selftest OK; jest src/hosting + src/landing 11 suites / 132 tests; e2e:prod-build
   e2e/hel1859-font-promote.spec.ts 5 passed. connect-src checks are `.some((source) => source === origin)`.
+
+== Cycle 8 (skeptic-final-3): one HTML parse (parse5) decides scripts, handlers, javascript: URLs, ambiguity ==
+parse5 7.3.0 declared EXACT in frontend/package.json devDependencies (already in frontend's lockfile as a transitive dev dependency).
+Lockfile change: frontend/package-lock.json, ONE added line in packages[""].devDependencies: "parse5": "7.3.0". No other lockfile line or
+package moved (git diff --stat: package.json +1, package-lock.json +1). Loaded lazily from frontend/ via createRequire(frontend/package.json),
+so the root has no second copy and a caller that only needs effectiveHeaders never loads it.
+Install proof (throwaway `git worktree add --detach` under the scratch dir, removed afterwards with `git worktree remove`):
+  1. pure HEAD: `npm --prefix frontend ci` + build -> html saved as "before".
+  2. my diff applied, frontend/node_modules removed, ONLY `npm --prefix frontend ci` (the cd-frontend.yml case; no root node_modules existed):
+     build exit 0; check-hosting-headers OK; selftest OK; the four built html files are byte-identical to "before" (cmp) and to the lane's dist.
+  3. then root `npm ci` (as the ci.yml jobs and the e2e-setup action do: root `npm ci` + `npm --prefix frontend ci`): the helper loads from e2e/
+     (require("../scripts/lib/hosting-headers.cjs").inlineScriptTexts -> ['a'] for "<script>a</script><SCRIPT src=x></SCRIPT><!-- <script>b</script> -->")
+     and the frontend jest run (src/landing/fontPromotePlugin + src/hosting: 4 suites / 60 tests) passes there.
+Workflows read: ci.yml jobs frontend, frontend-jest and security run `npm ci` + `npm --prefix frontend ci`; both e2e jobs use the e2e-setup composite
+action, which runs `npm ci` and `npm --prefix frontend ci`; cd-frontend.yml runs only `npm --prefix frontend ci`. Every place that loads the helper has the
+frontend install.
+
+Mutation: connect-src exact match turned into `source.startsWith(apiOrigin)` -> selftest fails exactly
+  "connect-src naming a lookalike of the API origin" (https://api.helioapp.dev.evil.example). Restored. (That case is a guard: it passes with the
+  exact-equality test; it was never covered before.)
+Red first: red-evidence-6.txt (13 FAILs with the old regex extractor, including all six forms skeptic-final-3 found green).
+
+Executor's own odd forms vs real Chromium under the real Report-Only policy (probe: scratch c8/probe8.mjs; each fragment appended to the built
+terms.html; `ran` = window.__evil set; violations = script-src-elem / script-src-attr events; javascript: links/forms are clicked/submitted).
+Verdicts: agree = check and browser concur; stricter = the check fails a form this Chromium did not run (deliberate, fail-safe); MISS = browser ran it
+and the check passed (none). Raw output:
+agree    | check green | chromium ran=false violations=[] | control: no change
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a data-src attribute is not src
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a data-type attribute is not type
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | `src=` inside another attribute's value
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a script after a comment that names `<script src>`
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] | a handler after a slash
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] | a handler after `>` in an attribute
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | upper-case <SCRIPT>
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | an end tag with whitespace and attributes
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | an end tag with a slash
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a module script
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a slash before the first attribute
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | `>` inside an attribute value
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a script inside an svg
+stricter | check RED   | chromium ran=false violations=[] | an unknown script type
+stricter | check RED   | chromium ran=false violations=[] | a type that only contains json
+stricter | check RED   | chromium ran=false violations=[] | a script inside a template
+stricter | check RED   | chromium ran=false violations=[] | a script inside a noscript
+stricter | check RED   | chromium ran=false violations=[] | an unclosed script
+stricter | check RED   | chromium ran=false violations=[] | a script inside an iframe srcdoc
+stricter | check RED   | chromium ran=false violations=[] | a handler inside an iframe srcdoc
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] | an upper-case handler
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] | a handler on an svg element
+stricter | check RED   | chromium ran=false violations=[] | a handler in a template
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL in upper case
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL written with entities
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL with a tab and a newline
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL after control characters
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL in a form action
+stricter | check RED   | chromium ran=false violations=[] | a javascript: URL in a button formaction
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL in an svg link
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | a javascript: URL in an svg xlink:href
+agree    | check green | chromium ran=false violations=[] | a JSON data block
+agree    | check green | chromium ran=false violations=[] | a JSON-LD data block
+agree    | check green | chromium ran=false violations=[] | an external script
+agree    | check green | chromium ran=false violations=[] | an external module script
+agree    | check green | chromium ran=false violations=[] | a duplicate type attribute, the first is JSON
+agree    | check green | chromium ran=false violations=[] | an empty inline script
+agree    | check green | chromium ran=false violations=[] | a comment naming a script and a handler
+agree    | check green | chromium ran=false violations=[] | markup inside a textarea
+agree    | check green | chromium ran=false violations=[] | a harmless link
+agree    | check green | chromium ran=false violations=[] | an attribute that merely starts with on-less text
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] | entity in a handler attribute value
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] | handler name with odd case and spaces
+agree    | check green | chromium ran=false violations=[] | svg script with xlink:href (external)
+agree    | check green | chromium ran=false violations=[] | svg script with href and text
+agree    | check green | chromium ran=false violations=[] | type with spaces and case
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | type text/javascript
+agree    | check RED   | chromium ran=false violations=["script-src-elem"] | type importmap
+agree    | check RED   | chromium ran=false violations=["script-src-elem"] | type speculationrules
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | language attribute
+agree    | check green | chromium ran=false violations=[] | duplicate src (first empty-ish wins)
+stricter | check RED   | chromium ran=false violations=[] | meta refresh to javascript:
+agree    | check green | chromium ran=false violations=[] | a with javascript: and control char inside scheme
+agree    | check RED   | chromium ran=false violations=["script-src-elem"] | iframe src javascript:
+stricter | check RED   | chromium ran=false violations=[] | object data javascript:
+stricter | check RED   | chromium ran=false violations=[] | base href javascript:
+stricter | check RED   | chromium ran=false violations=[] | script in math
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | script in svg foreignObject
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | comment with --!> ending then script
+stricter | check RED   | chromium ran=false violations=[] | script closed by EOF inside template
+stricter | check RED   | chromium ran=false violations=[] | noscript with handler
+agree    | check green | chromium ran=false violations=[] | textarea with handler text
+agree    | check green | chromium ran=false violations=[] | style with script text
+agree    | check green | chromium ran=false violations=[] | title with script text
+agree    | check green | chromium ran=false violations=[] | xmp with script text
+agree    | check RED   | chromium ran=true  violations=["script-src-attr"] | unquoted attribute value
+agree    | check RED   | chromium ran=true  violations=["script-src-elem"] | attribute value with newline inside tag
+stricter | check RED   | chromium ran=false violations=[] | srcdoc with entity-encoded script
+Notes on the "stricter" rows: template and noscript content, MathML script, an unknown script type, an unclosed script, a javascript: URL in
+object/base/meta-refresh and in a `<button formaction>` outside a form are not run by Chromium, but a clone of template content, a browser with
+another scripting setting or a future navigation would run them under CSP, so the check demands a hash or fails (ambiguous forms are failed, never
+passed silently). The iframe srcdoc rows: the child document inherits the policy, but this probe only listens in the top frame, so ran=false there
+says nothing; the check inspects the srcdoc as a page. Green rows where the browser ran nothing: JSON/JSON-LD data blocks, external scripts (governed
+by 'self'), an svg script with href, a duplicate `type` (first wins, as in the parser), an empty script, comments, textarea/style/title/xmp text, a
+`java<NUL>script:` URL (not a javascript: URL after URL parsing).
