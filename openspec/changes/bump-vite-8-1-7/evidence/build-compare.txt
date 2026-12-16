@@ -1,0 +1,12 @@
+Base build: worktree at 724c6aac0 (base source, vite 8.1.6 / rolldown 1.1.5), `npm run build` in frontend/ (exit 0), dist copied to scratch dist-base/.
+Head build: after the bump (vite 8.1.7 / rolldown 1.1.8), `npm --prefix frontend run build` (exit 0).
+
+Both builds: "precache 69 entries (3174.08 KiB)", main chunk dist/assets/app-D9_bLD5U.js 1,485.71 kB (gzip 429.63 kB), sw.js and workbox-acf3c99e.js emitted.
+
+Comparison (node buildcmp.cjs dist-base dist, then `diff -rq dist-base dist`):
+files base 80, head 80
+total bytes base 5825580, head 5825580, delta 0
+`diff -rq dist-base dist` -> no output, exit 0: all 80 files are byte-for-byte identical, including the same content-hashed file names.
+app.html 6199 bytes both, index.html 17497 bytes both, landing/og.jpg, privacy.html, terms.html, manifest.webmanifest, sw.js identical.
+
+Differences: none. No version or build-time define differed between the two builds, so nothing to explain.

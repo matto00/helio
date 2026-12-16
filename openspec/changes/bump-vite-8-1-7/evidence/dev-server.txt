@@ -1,0 +1,12 @@
+Command: DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2173?user=$USER DB_USER=$USER scripts/concertino/start-servers.sh <worktree> 7605 10512 HEL-2173 (lane DB helio_hel2173), on vite 8.1.7 / rolldown 1.1.8
+READY backend=http://localhost:10512/health
+READY frontend=http://localhost:7605
+
+Requests through the dev port 7605 (curl):
+GET /                    200 text/html  (Vite dev HTML with /@react-refresh and /@vite/client injected)
+GET /health              200 application/json  {"status":"ok"}   (proxied to the backend)
+GET /api/auth/me         401 application/json                    (reached the backend through the proxy; unauthenticated)
+GET /api/dashboards      401 application/json                    (same)
+GET /@vite/client        200
+
+scripts/concertino/stop-servers.sh <worktree> 7605 10512 -> "STOPPED ports=7605,10512", exit 0; afterwards GET / on 7605 refuses the connection (curl code 000).

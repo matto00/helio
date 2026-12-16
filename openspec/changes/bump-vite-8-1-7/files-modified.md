@@ -1,0 +1,4 @@
+- `frontend/package.json` — vite floor `^8.1.6` to `^8.1.7` (written by `npm install vite@8.1.7 --save-dev`)
+- `frontend/package-lock.json` — vite 8.1.7, rolldown 1.1.8, 15 `@rolldown/binding-*` 1.1.8, nested `@napi-rs/wasm-runtime` 1.1.6, `<root>` mirror (75 insertions, 78 deletions; 975 entries before and after)
+- `openspec/changes/bump-vite-8-1-7/evidence/*.txt` — red audit, lockfile comparison, registry check, green audit, build comparison, dev-server and prod-build e2e records
+- `openspec/changes/bump-vite-8-1-7/tasks.md` — checkboxes ticked
