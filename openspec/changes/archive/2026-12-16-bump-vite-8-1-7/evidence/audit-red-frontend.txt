@@ -1,0 +1,63 @@
+Command: cd frontend && npx audit-ci --config .audit-ci.jsonc   (base a0e7e124d, after clean `npm ci` in frontend/; node v22.23.2, npm 10.9.8)
+Raw stdout (ANSI colour codes stripped):
+
+NPM audit report results:
+{
+  "advisories": {
+    "vite": {
+      "name": "vite",
+      "severity": "critical",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1253288,
+          "name": "vite",
+          "dependency": "vite",
+          "title": "Vite: Network-exposed development server permits remote code execution",
+          "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+          "severity": "critical",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=8.0.0 <8.1.7"
+        }
+      ],
+      "effects": [],
+      "range": "8.0.0 - 8.1.6",
+      "nodes": [
+        "node_modules/vite"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 1,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 166,
+      "dev": 809,
+      "optional": 105,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 974
+    }
+  }
+}
+Consider not allowlisting paths: GHSA-fc5q-39xc-vjpf|@jest/console>*, GHSA-fc5q-39xc-vjpf|@jest/core>*, GHSA-fc5q-39xc-vjpf|@jest/environment-jsdom-abstract>*, GHSA-fc5q-39xc-vjpf|@jest/environment>*, GHSA-fc5q-39xc-vjpf|@jest/expect>*, GHSA-fc5q-39xc-vjpf|@jest/fake-timers>*, GHSA-fc5q-39xc-vjpf|@jest/globals>*, GHSA-fc5q-39xc-vjpf|@jest/reporters>*, GHSA-fc5q-39xc-vjpf|@jest/test-result>*, GHSA-fc5q-39xc-vjpf|@jest/test-sequencer>*, GHSA-fc5q-39xc-vjpf|@jest/transform>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-babel>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-node-resolve>*, GHSA-fc5q-39xc-vjpf|@rollup/plugin-replace>*, GHSA-fc5q-39xc-vjpf|@rollup/pluginutils>*, GHSA-fc5q-39xc-vjpf|@types/jest>*, GHSA-fc5q-39xc-vjpf|anymatch>*, GHSA-fc5q-39xc-vjpf|babel-jest>*, GHSA-fc5q-39xc-vjpf|expect>*, GHSA-fc5q-39xc-vjpf|fdir>*, GHSA-fc5q-39xc-vjpf|jest-changed-files>*, GHSA-fc5q-39xc-vjpf|jest-circus>*, GHSA-fc5q-39xc-vjpf|jest-cli>*, GHSA-fc5q-39xc-vjpf|jest-config>*, GHSA-fc5q-39xc-vjpf|jest-each>*, GHSA-fc5q-39xc-vjpf|jest-environment-jsdom>*, GHSA-fc5q-39xc-vjpf|jest-environment-node>*, GHSA-fc5q-39xc-vjpf|jest-haste-map>*, GHSA-fc5q-39xc-vjpf|jest-message-util>*, GHSA-fc5q-39xc-vjpf|jest-mock>*, GHSA-fc5q-39xc-vjpf|jest-resolve-dependencies>*, GHSA-fc5q-39xc-vjpf|jest-resolve>*, GHSA-fc5q-39xc-vjpf|jest-runner>*, GHSA-fc5q-39xc-vjpf|jest-runtime>*, GHSA-fc5q-39xc-vjpf|jest-snapshot>*, GHSA-fc5q-39xc-vjpf|jest-util>*, GHSA-fc5q-39xc-vjpf|jest-watcher>*, GHSA-fc5q-39xc-vjpf|jest-worker>*, GHSA-fc5q-39xc-vjpf|jest>*, GHSA-fc5q-39xc-vjpf|picomatch>*, GHSA-fc5q-39xc-vjpf|rollup-plugin-visualizer>*, GHSA-fc5q-39xc-vjpf|tinyglobby>*, GHSA-fc5q-39xc-vjpf|ts-jest>*, GHSA-fc5q-39xc-vjpf|vite-plugin-pwa>*, GHSA-fc5q-39xc-vjpf|vite>*, GHSA-fc5q-39xc-vjpf|workbox-build>*.
+Found vulnerable advisory paths:
+GHSA-p4f5-76q4-ffq7|vite
+Failed security audit due to critical vulnerabilities.
+Vulnerable advisories are:
+https://github.com/advisories/GHSA-p4f5-76q4-ffq7
+Exiting...
+EXIT=1

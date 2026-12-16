@@ -1,0 +1,28 @@
+Command: node compare.cjs <worktree>  (reads base a0e7e124d:frontend/package-lock.json via `git show`, compares the full JSON of every `packages` entry)
+Bump command: cd frontend && npm install vite@8.1.7 --save-dev   (exit 0, "changed 4 packages, and audited 888 packages", "found 0 vulnerabilities"; node v22.23.2, npm 10.9.8; no --package-lock-only)
+
+base 975 entries, head 975 entries
+ok  <root>: 0.0.0 -> 0.0.0 [fields: devDependencies] dev=undefined
+ok  node_modules/@rolldown/binding-android-arm64: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-darwin-arm64: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-darwin-x64: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-freebsd-x64: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-linux-arm-gnueabihf: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-linux-arm64-gnu: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-linux-arm64-musl: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-linux-ppc64-gnu: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-linux-s390x-gnu: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-linux-x64-gnu: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-linux-x64-musl: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-openharmony-arm64: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-wasm32-wasi: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity,dependencies] dev=true
+ok  node_modules/@rolldown/binding-wasm32-wasi/node_modules/@napi-rs/wasm-runtime: 1.2.5 -> 1.1.6 [fields: version,resolved,integrity,engines,peerDependencies] dev=true
+ok  node_modules/@rolldown/binding-win32-arm64-msvc: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/@rolldown/binding-win32-x64-msvc: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity] dev=true
+ok  node_modules/rolldown: 1.1.5 -> 1.1.8 [fields: version,resolved,integrity,optionalDependencies] dev=true
+ok  node_modules/vite: 8.1.6 -> 8.1.7 [fields: version,resolved,integrity,dependencies] dev=true
+changed entries: 19; bindings changed: 16; unexpected: 0
+bindings in base 16, head 16
+RESULT: only the design.md table changed
+
+(19 changed entries = <root> mirror + vite + rolldown + 15 @rolldown/binding-* platform packages + 1 nested @napi-rs/wasm-runtime. The "bindings changed: 16" counter's pattern also matches the nested wasm-runtime path, so it is 15 bindings + 1. No entry added or removed; all 15 bindings remain, including linux-x64-gnu/musl. frontend/package.json changes one line: "vite": "^8.1.6" -> "^8.1.7". The root package-lock.json is untouched.)
