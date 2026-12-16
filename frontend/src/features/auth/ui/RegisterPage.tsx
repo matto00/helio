@@ -7,7 +7,7 @@ import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { register, type RegisterRejection } from "../state/authSlice";
 import { EMAIL_REGISTERED_WITH_GOOGLE } from "../utils/authErrorCodes";
-import { useGoogleSignIn } from "./useGoogleSignIn";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 import { LegalLinks } from "./LegalLinks";
 import "./auth.css";
 
@@ -88,9 +88,6 @@ export function RegisterPage() {
     }
   }
 
-  // See LoginPage: same start request, return-path relay (F-081) and legacy fallback (HEL-1857).
-  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
-
   return (
     <div className="auth-page">
       <div className="auth-card">
@@ -156,15 +153,8 @@ export function RegisterPage() {
 
         <div className="auth-divider">or</div>
 
-        <button
-          type="button"
-          className="auth-google-btn"
-          onClick={google.start}
-          disabled={google.pending}
-        >
-          <span>G</span>
-          Continue with Google
-        </button>
+        {/* See LoginPage: same start request, return-path relay (F-081) and legacy fallback (HEL-1857). */}
+        <GoogleSignInButton returnPath={from ? pathFromLocation(from) : null} />
 
         <p className="auth-footer">
           Already have an account?{" "}

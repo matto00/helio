@@ -1,0 +1,98 @@
+/*
+ * HEL-2161: Google's official sign-in button, custom-button form
+ * (https://developers.google.com/identity/branding-guidelines, read 2026-12-15; rules recorded in
+ * openspec/changes/archive/2026-12-16-google-official-signin-button/design.md).
+ *
+ * GOOGLE'S RULES WIN OVER DESIGN.md FOR THIS BUTTON ONLY. The literal fills, strokes, text colours, the Google Sans
+ * family, the 4px corner, the 10px logo gap, the 20px line height and the hover ring below are Google's specified
+ * values, not drift. A token sweep must not "fix" them (documented in DESIGN.md beside the hardcoded-colour exception;
+ * the exact pins live in theme/test/elevationTokenGuardCssFixtures.ts). Where Google's value equals a token
+ * (14px = --text-sm, Medium = --weight-medium, 40px = --control-lg) the token is used.
+ *
+ * Nothing here loads from another origin, and the font is never a data: URL (the production policy has no data: in
+ * font-src): the `?no-inline` suffix keeps Vite from inlining the small woff2.
+ */
+
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./google/google-sans-medium-ascii.woff2?no-inline") format("woff2");
+}
+
+/* Metric-matched fallback (DESIGN.md: every web face has one). Numbers: google/SOURCE.md. */
+@font-face {
+  font-family: "Google Sans Fallback";
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"),
+    local("Arimo");
+  size-adjust: 106.81%;
+  ascent-override: 90.44%;
+  descent-override: 26.78%;
+  line-gap-override: 0%;
+}
+
+.google-signin-btn {
+  --google-fill: #ffffff;
+  --google-stroke: #747775;
+  --google-text: #1f1f1f;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  /* min-height, not height: long text or text-only zoom wraps instead of clipping. */
+  min-height: var(--control-lg);
+  /* Google: 12px left of the logo and 12px right of the text, measured from the edge, so 11px + the 1px stroke. */
+  padding: 9px 11px;
+  border: 1px solid var(--google-stroke);
+  border-radius: 4px;
+  background: var(--google-fill);
+  color: var(--google-text);
+  font-family: "Google Sans", "Google Sans Fallback", var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 20px;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .google-signin-btn {
+  --google-fill: #131314;
+  --google-stroke: #8e918f;
+  --google-text: #e3e3e3;
+}
+
+/* Google's "G" shown through a 20x20 window onto its own 40x40 icon-button asset (logo at 10,10); size is fixed. */
+.google-signin-btn__logo {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background-image: url("./google/google-g-light.png");
+  background-size: 40px 40px;
+  background-position: -10px -10px;
+  background-repeat: no-repeat;
+}
+
+[data-theme="dark"] .google-signin-btn__logo {
+  background-image: url("./google/google-g-dark.png");
+}
+
+.google-signin-btn__label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Google gives no state rules, so no specified value changes: the hover is a ring outside the button. */
+@media (hover: hover) {
+  .google-signin-btn:hover:not(:disabled) {
+    box-shadow: 0 0 0 1px var(--google-stroke);
+  }
+}
+
+.google-signin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

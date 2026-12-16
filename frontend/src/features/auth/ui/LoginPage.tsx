@@ -7,7 +7,7 @@ import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { isMfaRequiredResponse, login } from "../state/authSlice";
 import { loginErrorMessage } from "../utils/authErrorCodes";
-import { useGoogleSignIn } from "./useGoogleSignIn";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 import { LegalLinks } from "./LegalLinks";
 import "./auth.css";
 
@@ -57,9 +57,6 @@ export function LoginPage() {
       setError((result.payload as string | undefined) ?? "Login failed.");
     }
   }
-
-  // HEL-1857: stashes `from` (F-081), starts the flow with a credentialed request and navigates to the consent URL.
-  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   return (
     <div className="auth-page">
@@ -111,15 +108,8 @@ export function LoginPage() {
 
         <div className="auth-divider">or</div>
 
-        <button
-          type="button"
-          className="auth-google-btn"
-          onClick={google.start}
-          disabled={google.pending}
-        >
-          <span>G</span>
-          Continue with Google
-        </button>
+        {/* HEL-1857: stashes `from` (F-081), starts the flow and navigates to the consent URL. */}
+        <GoogleSignInButton returnPath={from ? pathFromLocation(from) : null} />
 
         <p className="auth-footer">
           Don&rsquo;t have an account?{" "}

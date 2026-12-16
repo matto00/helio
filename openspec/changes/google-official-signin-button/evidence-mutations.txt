@@ -1,0 +1,32 @@
+HEL-2161 mutations of the new guards. 2026-12-15. Each: one edit, then
+  cd frontend && DEBUG_PRINT_LIMIT=0 nice -n 19 npx jest --maxWorkers=3 --testPathPatterns="features/auth/ui/GoogleSignInButton"
+(stdout filtered to the failing-test and summary lines with grep -E "●|Tests:|Suites:"), then the edit was reverted.
+Unmutated baseline: 3 suites passed, 18 tests passed.
+
+(a) Theme swap of the PNGs (light rule points at google-g-dark.png, dark rule at google-g-light.png), GoogleSignInButton.css
+  ● GoogleSignInButton.css (HEL-2161) › maps the light logo to the app's light theme and the dark logo to its dark theme
+      Expected substring: not "dark"
+      Received string:    "[data-theme=\"dark\"] .google-signin-btn__logo"
+  Test Suites: 1 failed, 2 passed, 3 total
+  Tests:       1 failed, 17 passed, 18 total
+  (the e2e spec also asserts the computed background-image names google-g-light / google-g-dark per theme)
+
+(b) Font family removed from the stack (`"Google Sans", ` deleted from font-family)
+  ● GoogleSignInButton.css (HEL-2161) › declares a metric-matched fallback face and puts Google Sans first in the stack
+  Test Suites: 1 failed, 2 passed, 3 total
+  Tests:       1 failed, 17 passed, 18 total
+  (the e2e spec's font-family startsWith('"Google Sans"') and rendered-face checks cover the same edit)
+
+(c) `?no-inline` removed from the font url
+  ● GoogleSignInButton.css (HEL-2161) › keeps the font file from becoming a data: URL (the policy forbids data: fonts)
+  Test Suites: 1 failed, 2 passed, 3 total
+  Tests:       1 failed, 17 passed, 18 total
+  Note: the subset is 11,352 bytes, above Vite's 4,096-byte inline limit, so today the build emits a .woff2 file either way;
+  the guard protects against the file shrinking below the limit later, and only the CSS-text test can see it.
+
+(d) returnPath not passed (`useGoogleSignIn(null)` in GoogleSignInButton.tsx)
+  ● GoogleSignInButton (HEL-2161) › hands its returnPath to the hook (the deep link survives the OAuth round trip)
+  ● LoginPage Google button (HEL-2161) › keeps the deep-link return path wired through the shared button
+  ● RegisterPage Google button (HEL-2161) › keeps the deep-link return path wired through the shared button
+  Test Suites: 2 failed, 1 passed, 3 total
+  Tests:       3 failed, 15 passed, 18 total
