@@ -1,2 +1,0 @@
-- `package-lock.json` — semver 6.3.1 -> 6.3.2 and nested 7.7.4/7.8.5 -> 7.8.6 (7 entries, dev only)
-- `frontend/package-lock.json` — same semver bump (7 entries, dev only)
