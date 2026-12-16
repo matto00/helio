@@ -6,6 +6,10 @@ import { TextField } from "../../../shared/ui/index";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { isMfaRequiredResponse, login } from "../state/authSlice";
+import {
+  RESET_UNAVAILABLE_MESSAGE,
+  usePasswordResetAvailability,
+} from "../passwordReset/usePasswordResetAvailability";
 import { loginErrorMessage } from "../utils/authErrorCodes";
 import { GoogleSignInButton, GoogleSignInError } from "./GoogleSignInButton";
 import { LegalLinks } from "./LegalLinks";
@@ -27,6 +31,7 @@ export function LoginPage() {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const submitStatus = useAppSelector((state) => state.auth.submitStatus);
+  const resetAvailability = usePasswordResetAvailability();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -99,6 +104,15 @@ export function LoginPage() {
               required
             />
           </div>
+
+          {/* HEL-1716: the reset link, or the honest reason there is none on this server. */}
+          {resetAvailability === "unavailable" ? (
+            <p className="auth-footer">{RESET_UNAVAILABLE_MESSAGE}</p>
+          ) : (
+            <p className="auth-footer">
+              <Link to="/forgot-password">Forgot password?</Link>
+            </p>
+          )}
 
           <button type="submit" className="auth-submit" disabled={isLoading}>
             {isLoading ? "Signing in…" : "Sign in"}

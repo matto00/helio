@@ -1,0 +1,7 @@
+{
+  "status": 503,
+  "body": {
+    "message": "Password reset is unavailable on this server because it cannot send email.",
+    "code": "EMAIL_UNAVAILABLE"
+  }
+}

@@ -146,6 +146,30 @@ describe("code exchange issues a refresh token", () => {
     expect(days).toBeLessThanOrEqual(30);
   });
 
+  it("gives a client without the refresh grant a token whose first /mcp call is a 401 once the PAT is deleted (password reset, HEL-1716)", async () => {
+    const reg = (await (await register(mcp)).json()) as { client_id: string };
+    const { code, verifier } = await codeFor(reg.client_id);
+    backend.pats.set(PAT, "revoked"); // the reset deleted the PAT after the code was issued
+    const tok = await jsonOf(
+      await tokenRequest(mcp, {
+        grant_type: "authorization_code",
+        client_id: reg.client_id,
+        code,
+        code_verifier: verifier,
+        redirect_uri: REDIRECT_URI,
+      }),
+    );
+    expect(tok.refresh_token).toBeUndefined();
+    const call = await mcpPost(mcp, tok.access_token, {
+      jsonrpc: "2.0",
+      id: 3,
+      method: "tools/call",
+      params: { name: "list_dashboards", arguments: {} },
+    });
+    // The liveness probe of the first /mcp call finds the PAT gone: 401, so no tool runs and no dashboard is returned.
+    expect(call.status).toBe(401);
+  });
+
   it("answers invalid_grant with no tokens when the backend says the PAT is revoked (401)", async () => {
     backend.familyOverride.create = 401;
     const flow = await refreshFlow();

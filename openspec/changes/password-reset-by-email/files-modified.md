@@ -1,0 +1,170 @@
+- `backend/src/main/resources/db/migration/V161__password_reset_grants.sql` — explicit helio_privileged grants for the reset transaction
+- `backend/src/main/scala/com/helio/api/routes/auth/PasswordResetRoutes.scala` — availability, request (per-address limit before body) and confirm routes
+- `backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala` — builds PasswordResetService on the shared token repo
+- `backend/src/main/scala/com/helio/api/ApiRoutesServiceWiring.scala` — builds PasswordResetRoutes with the IP limiter
+- `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala` — mounts the public reset routes beside the other public auth routes
+- `backend/src/main/scala/com/helio/api/http/RequestValidation.scala` — validEmail, passwordProblem and the 71-byte rule (sign-up and reset)
+- `backend/src/main/scala/com/helio/api/protocols/auth/AuthProtocol.scala` — reset request/confirm/status/availability wire types
+- `backend/src/main/scala/com/helio/services/ratelimit/IpLimitPolicy.scala` — password_reset per-address policy (AUTH_PASSWORD_RESET_IP_LIMIT)
+- `backend/src/main/scala/com/helio/services/auth/PasswordResetService.scala` — request job (account matrix), confirm, notice mail
+- `backend/src/main/scala/com/helio/services/auth/PasswordResetError.scala` — typed request and confirm errors with codes
+- `backend/src/main/scala/com/helio/services/auth/PasswordResetMessages.scala` — reset, Google and notice mail texts
+- `backend/src/main/scala/com/helio/services/auth/EmailLinkSending.scala` — shared send-outcome rules (D10)
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationService.scala` — delegates to the shared sender; unverified-reset variant
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationMessages.scala` — verification mail worded for a reset
+- `backend/src/main/scala/com/helio/services/auth/AuthService.scala` — login length rule (characters), guarded session insert
+- `backend/src/main/scala/com/helio/services/auth/AuthResult.scala` — result types moved out of AuthService to keep it under 400 lines
+- `backend/src/main/scala/com/helio/services/auth/MfaService.scala` — guarded challenge and challenge-to-session exchange
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepository.scala` — IssueLimits window, carriesLink, classify, consumeResetPassword
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/UserRepository.scala` — session insert guarded by the verified hash; deleteSessionsOf
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/MfaRepository.scala` — guarded challenge insert and exchange; deleteChallengesOf
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/LoginAttemptRepository.scala` — clearUnlessMfa
+- `backend/src/main/scala/com/helio/infrastructure/email/EmailProvider.scala` — WARN text names password reset
+- `backend/src/main/scala/com/helio/infrastructure/email/AppOrigin.scala` — WARN texts name password reset
+- `schemas/auth/password-reset-*.schema.json`, `schemas/auth/auth-error-response.schema.json` — wire contract and the RESET_LINK_* codes
+- `shared-test-fixtures/password-reset/*.json` — seam fixtures asserted by PasswordResetSeamSpec (client half comes with the frontend)
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordReset*Spec.scala`, `PasswordLengthRoutesSpec.scala`, `PasswordResetRoutesSupport.scala` — the new route, timing, concurrency, log, CSRF and seam specs
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/PasswordResetGrantsSpec.scala`, `EmailLinkTokenResetLimitsSpec.scala` — helio_privileged proof and the limits
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala`, `EmailLinkTokensRlsSpec.scala` — IssueLimits construction only
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala` — optional ipEnv parameter (test support, additive)
+- `backend/src/test/scala/com/helio/testkit/RecordingEmailSender.scala` — lastResetToken
+- `openspec/changes/password-reset-by-email/evidence/*.txt` — raw red runs (backend, frontend) and the mutation runs
+- `frontend/src/features/auth/passwordReset/*` — reset service (typed outcomes), availability hook, `/forgot-password` and `/reset-password` pages with their tests
+- `frontend/src/features/auth/ui/LoginPage.tsx` — "Forgot password?" link or the unavailable notice
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.tsx` — offers the reset to a signed-out visitor who just verified; uses the shared `useNoReferrer`
+- `frontend/src/hosting/noReferrerPages.ts`, `useNoReferrer.ts` (+ tests) — the one list of token pages and the shared meta hook
+- `frontend/src/landing/shellRoutingPlugin.ts`, `frontend/src/pwaConfig.ts`, `frontend/firebase.json` — no-referrer delivery for `/reset-password` (dev/preview shell, service-worker denylist, production headers)
+- `frontend/src/app/AppRoutes.tsx` — the two public routes
+- `frontend/src/features/auth/ui/*.test.tsx`, `frontend/src/app/App.phoneSheet.test.tsx`, `connectMcpReturnTo.test.tsx` — mock the availability call LoginPage now makes on mount (the network guard requires it)
+- `e2e/hel1716-password-reset.spec.ts` — real-backend reset flow with seeded token hashes, refused states, no-referrer, request outcomes from the shared fixtures
+- `.claude/skills/helio-env-vars/SKILL.md`, `.claude/skills/helio-api-contract/SKILL.md`, `docs/secrets-inventory.md`, auth READMEs, `frontend/privacy.html` — docs
+- `backend/src/main/scala/com/helio/services/auth/InFlightJobs.scala` — counts running fire-and-forget email jobs so tests wait on their outcome, not a sleep
+- `openspec/changes/password-reset-by-email/evidence/red-blank-password-*.txt` and `green-results.txt` — raw red run of the blank-password tests; 12 consecutive green runs of PasswordResetRequestRoutesSpec
+- `openspec/changes/password-reset-by-email/evaluation-2.md`, `skeptic-final-1.md` — review reports
+- `backend/src/main/resources/db/migration/V161__password_reset_grants.sql` — D6: SELECT, DELETE on api_tokens and SELECT on mcp_refresh_families for helio_privileged
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/{ApiTokenRepository,McpRefreshFamilyRepository,EmailLinkTokenRepository}.scala` — D6: reset counts families then one api_tokens delete in the confirm transaction; guarded token insert (users FOR SHARE, session FOR KEY SHARE); family create/rotate lock the users row FOR KEY SHARE
+- `backend/src/main/scala/com/helio/services/auth/{ApiTokenService,PasswordResetService,PasswordResetMessages}.scala`, `backend/src/main/scala/com/helio/api/routes/auth/ApiTokenRoutes.scala` — revocation counts in the audit row and notice mail; token create refused with 401 "Unauthorized" when the calling session is gone
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRevocationSpec.scala` — revocation, counts audit, rollback, in-flight create, no-deadlock interleaving
+- `backend/src/test/scala/com/helio/api/routes/auth/{EmailVerificationRoutesSupport,PasswordResetConfirmRoutesSpec,EmailVerificationConfirmRoutesSpec,PasswordResetLogSpec}.scala` — bounded audit poll, delayed audit append proof, awaitIdle on InFlightJobs.count
+- `backend/src/test/scala/com/helio/{api/ApiTokenAuthSupport,api/ApiTokenSessionOnlySpec,api/AuditMutationInstrumentationSupport,api/routes/hooks/HookRoutesSpec,api/routes/mcp/McpRefreshFamilyRoutesSupport,testsupport/OutputInsightApiHarness}.scala` — seed real user_sessions rows now that token creation checks the session
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/PasswordResetGrantsSpec.scala` — helio_privileged on the new deletes incl. a pipeline_runs row with triggered_by_token_id
+- `frontend/src/features/auth/passwordReset/ResetPasswordPage.{tsx,test.tsx}` — warning before submit, new success copy
+- `helio-mcp/src/oauth/refreshFlow.test.ts` — code of a client without the refresh grant over a deleted PAT gives a 401 on /mcp
+- `docs/agent-native.md`, `frontend/src/features/auth/README.md`, `.claude/skills/helio-api-contract/SKILL.md` — a reset deletes every PAT
+- `openspec/changes/password-reset-by-email/{ticket,proposal,design,tasks}.md`, `specs/**`, `evaluation-3.md`, `skeptic-design-3.md`, `skeptic-design-4.md`, `evidence/*mutation*` — cycle 4 artifacts
+- `e2e/hel1716-password-reset.spec.ts`, `e2e/hel1716-password-reset-request.spec.ts`, `e2e/support/hel1716Reset.ts` — cycle 5: the 451-line spec split in two with shared helpers (14 tests before and after)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/ApiTokenRepository.scala` — cycle 5: unguarded `create` removed (the guarded insert is the only one); class comment fixed
+- `backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewLimiterAuthSpec.scala` — inserts its tokens by SQL
+- `backend/src/main/scala/com/helio/services/auth/PasswordResetMessages.scala`, `PasswordResetConfirmRoutesSpec.scala` — notice mail: reset URL right after the reset instruction, share-link advice after it; order asserted
+- `backend/src/test/scala/com/helio/api/routes/mcp/McpRefreshFamilyResetLockSpec.scala` — interleaving specs for the users lock in family create and rotate (red evidence for each)
+- `openspec/changes/password-reset-by-email/evaluation-4.md`, `design.md`, `evidence/red-family-*`, `green-results.txt`
+- `openspec/changes/password-reset-by-email/evaluation-5.md`, `skeptic-final-2.md` — last review reports
+
+Exact paths (the bullets above group some of them):
+
+- `.claude/skills/helio-api-contract/SKILL.md`
+- `.claude/skills/helio-env-vars/SKILL.md`
+- `backend/src/main/resources/db/migration/V161__password_reset_grants.sql`
+- `backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala`
+- `backend/src/main/scala/com/helio/api/ApiRoutesServiceWiring.scala`
+- `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala`
+- `backend/src/main/scala/com/helio/api/http/RequestValidation.scala`
+- `backend/src/main/scala/com/helio/api/protocols/auth/AuthProtocol.scala`
+- `backend/src/main/scala/com/helio/api/routes/auth/ApiTokenRoutes.scala`
+- `backend/src/main/scala/com/helio/api/routes/auth/PasswordResetRoutes.scala`
+- `backend/src/main/scala/com/helio/api/routes/auth/README.md`
+- `backend/src/main/scala/com/helio/infrastructure/email/AppOrigin.scala`
+- `backend/src/main/scala/com/helio/infrastructure/email/EmailProvider.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/ApiTokenRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/LoginAttemptRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/McpRefreshFamilyRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/MfaRepository.scala`
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/UserRepository.scala`
+- `backend/src/main/scala/com/helio/services/auth/ApiTokenService.scala`
+- `backend/src/main/scala/com/helio/services/auth/AuthResult.scala`
+- `backend/src/main/scala/com/helio/services/auth/AuthService.scala`
+- `backend/src/main/scala/com/helio/services/auth/EmailLinkSending.scala`
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationMessages.scala`
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationService.scala`
+- `backend/src/main/scala/com/helio/services/auth/InFlightJobs.scala`
+- `backend/src/main/scala/com/helio/services/auth/MfaService.scala`
+- `backend/src/main/scala/com/helio/services/auth/PasswordResetError.scala`
+- `backend/src/main/scala/com/helio/services/auth/PasswordResetMessages.scala`
+- `backend/src/main/scala/com/helio/services/auth/PasswordResetService.scala`
+- `backend/src/main/scala/com/helio/services/ratelimit/IpLimitPolicy.scala`
+- `backend/src/test/scala/com/helio/api/ApiTokenAuthSupport.scala`
+- `backend/src/test/scala/com/helio/api/ApiTokenSessionOnlySpec.scala`
+- `backend/src/test/scala/com/helio/api/AuditMutationInstrumentationSupport.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationConfirmRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordLengthRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetConfirmRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetCsrfRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetInFlightSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetLogSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRequestRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRevocationSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRoutesSupport.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetSeamSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/auth/PasswordResetTimingSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/hooks/HookRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/mcp/McpRefreshFamilyResetLockSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/mcp/McpRefreshFamilyRoutesSupport.scala`
+- `backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewLimiterAuthSpec.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenResetLimitsSpec.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokensRlsSpec.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/PasswordResetGrantsSpec.scala`
+- `backend/src/test/scala/com/helio/testkit/RecordingEmailSender.scala`
+- `backend/src/test/scala/com/helio/testsupport/OutputInsightApiHarness.scala`
+- `docs/agent-native.md`
+- `docs/secrets-inventory.md`
+- `e2e/hel1716-password-reset-request.spec.ts`
+- `e2e/hel1716-password-reset.spec.ts`
+- `e2e/support/hel1716Reset.ts`
+- `frontend/firebase.json`
+- `frontend/privacy.html`
+- `frontend/src/app/App.phoneSheet.test.tsx`
+- `frontend/src/app/AppRoutes.tsx`
+- `frontend/src/app/connectMcpReturnTo.test.tsx`
+- `frontend/src/features/auth/README.md`
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.resetOffer.test.tsx`
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.tsx`
+- `frontend/src/features/auth/passwordReset/ForgotPasswordPage.test.tsx`
+- `frontend/src/features/auth/passwordReset/ForgotPasswordPage.tsx`
+- `frontend/src/features/auth/passwordReset/ResetPasswordPage.test.tsx`
+- `frontend/src/features/auth/passwordReset/ResetPasswordPage.tsx`
+- `frontend/src/features/auth/passwordReset/passwordResetService.test.ts`
+- `frontend/src/features/auth/passwordReset/passwordResetService.ts`
+- `frontend/src/features/auth/passwordReset/usePasswordResetAvailability.ts`
+- `frontend/src/features/auth/ui/GoogleSignIn.test.tsx`
+- `frontend/src/features/auth/ui/GoogleSignInButton.pages.test.tsx`
+- `frontend/src/features/auth/ui/LoginPage.forgotPassword.test.tsx`
+- `frontend/src/features/auth/ui/LoginPage.lockout.test.tsx`
+- `frontend/src/features/auth/ui/LoginPage.test.tsx`
+- `frontend/src/features/auth/ui/LoginPage.tsx`
+- `frontend/src/features/auth/ui/authErrors.seam.test.tsx`
+- `frontend/src/features/auth/ui/authIpLimit.test.tsx`
+- `frontend/src/hosting/noReferrerPages.test.ts`
+- `frontend/src/hosting/noReferrerPages.ts`
+- `frontend/src/hosting/useNoReferrer.test.tsx`
+- `frontend/src/hosting/useNoReferrer.ts`
+- `frontend/src/landing/shellRoutingPlugin.ts`
+- `frontend/src/pwaConfig.ts`
+- `helio-mcp/src/oauth/refreshFlow.test.ts`
+- `schemas/auth/auth-error-response.schema.json`
+- `schemas/auth/password-reset-availability-response.schema.json`
+- `schemas/auth/password-reset-confirm-request.schema.json`
+- `schemas/auth/password-reset-request.schema.json`
+- `schemas/auth/password-reset-status-response.schema.json`
+- `shared-test-fixtures/password-reset/availability-false.json`
+- `shared-test-fixtures/password-reset/availability-true.json`
+- `shared-test-fixtures/password-reset/confirm-expired.json`
+- `shared-test-fixtures/password-reset/confirm-invalid.json`
+- `shared-test-fixtures/password-reset/confirm-reset.json`
+- `shared-test-fixtures/password-reset/confirm-used.json`
+- `shared-test-fixtures/password-reset/confirm-weak-password.json`
+- `shared-test-fixtures/password-reset/request-accepted.json`
+- `shared-test-fixtures/password-reset/request-invalid-email.json`
+- `shared-test-fixtures/password-reset/request-unavailable.json`

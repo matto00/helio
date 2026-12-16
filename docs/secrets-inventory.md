@@ -53,7 +53,7 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   boots normally.
 - **Third setting (HEL-1715)**: `HELIO_APP_URL`, the public frontend origin (`https://helioapp.dev`), from which every
   emailed link is built (never from a request header). Not a secret; set by `cd-backend.yml` and
-  `infra/deploy-backend.sh`. Email verification and the welcome email need all three; without a valid
+  `infra/deploy-backend.sh`. Email verification, the welcome email and password reset (HEL-1716) need all three; without a valid
   `HELIO_APP_URL` they are off (one WARN naming it) and password users cannot reach Beta, while the
   beta-request mail still works.
 - **DNS it depends on**: the sending domain must stay verified in Resend: the `resend._domainkey`

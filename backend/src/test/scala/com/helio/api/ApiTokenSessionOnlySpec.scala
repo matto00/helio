@@ -212,10 +212,14 @@ class ApiTokenSessionOnlySpec
       val patUser      = AuthenticatedUser(UserId(userIdA), tokenId = Some(ApiTokenId(UUID.randomUUID().toString)))
       val sessionUser  = AuthenticatedUser(UserId(userIdA))
 
-      val created = Await.result(service.create(CreateApiTokenRequest("x", None, None), patUser), 10.seconds)
+      val created = Await.result(service.create(CreateApiTokenRequest("x", None, None), patUser, None), 10.seconds)
       created.left.map(_.getClass) shouldBe Left(classOf[ServiceError.Forbidden])
 
-      val minted = Await.result(service.create(CreateApiTokenRequest("real", None, None), sessionUser), 10.seconds)
+      // HEL-1716 D6: a create inserts only while the calling session row still exists.
+      await(ctx.withSystemContext(
+        sqlu"INSERT INTO user_sessions (token_hash, user_id, created_at, expires_at) VALUES ('only-spec-session', $userIdA::uuid, now(), now() + interval '1 day')"
+      ))
+      val minted = Await.result(service.create(CreateApiTokenRequest("real", None, None), sessionUser, Some("only-spec-session")), 10.seconds)
       val id     = minted.toOption.get.id
       // The session-side create audits fire-and-forget: poll until exactly its one row has landed.
       eventually(timeout(5.seconds), interval(25.millis)) { auditCount("token.create") shouldBe 1 }

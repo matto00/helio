@@ -15,6 +15,7 @@ import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, ResourcePe
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineStepRepository}
+import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.infrastructure.persistence.panels.PanelRepository
@@ -118,7 +119,12 @@ class HookRoutesSpec
 
     await(ctx.withSystemContext(DBIO.seq(
       sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userIdA::uuid, 'hooka@helio.test', now())""",
-      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userIdB::uuid, 'hookb@helio.test', now())"""
+      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userIdB::uuid, 'hookb@helio.test', now())""",
+      // HEL-1716 D6: POST /api/tokens inserts only while the calling session ROW exists.
+      sqlu"""INSERT INTO user_sessions (token_hash, user_id, created_at, expires_at)
+             VALUES (${TokenHashing.sha256Hex(sessionA)}, $userIdA::uuid, now(), now() + interval '1 day')""",
+      sqlu"""INSERT INTO user_sessions (token_hash, user_id, created_at, expires_at)
+             VALUES (${TokenHashing.sha256Hex(sessionB)}, $userIdB::uuid, now(), now() + interval '1 day')"""
     )))
   }
 

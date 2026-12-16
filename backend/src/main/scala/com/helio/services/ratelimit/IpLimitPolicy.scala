@@ -9,7 +9,9 @@ final case class IpRateLimitConfig(
     anonymous: IpLimitPolicy,
     register: IpLimitPolicy,
     signIn: IpLimitPolicy,
-    googleStart: IpLimitPolicy
+    googleStart: IpLimitPolicy,
+    // HEL-1716: `POST /api/auth/password-reset/request`, `AUTH_PASSWORD_RESET_IP_LIMIT`.
+    passwordReset: IpLimitPolicy
 )
 
 object IpRateLimitConfig {
@@ -17,10 +19,12 @@ object IpRateLimitConfig {
   val DefaultRegister: Int    = 20
   val DefaultSignIn: Int      = 50
   val DefaultGoogleStart: Int = 100
+  val DefaultPasswordReset: Int = 10
 
   val RegisterWindowSeconds: Int    = 3600
   val SignInWindowSeconds: Int      = 900
   val GoogleStartWindowSeconds: Int = 900
+  val PasswordResetWindowSeconds: Int = 3600
 
   /** What a spec fixture uses when it builds one route class by hand. */
   val Defaults: IpRateLimitConfig = fromEnv(Map.empty, 60, _ => ())
@@ -52,6 +56,10 @@ object IpRateLimitConfig {
       IpLimitPolicy(
         "google_start", limit("AUTH_GOOGLE_START_IP_LIMIT", DefaultGoogleStart), GoogleStartWindowSeconds,
         "Too many sign-in attempts from your network."
+      ),
+      IpLimitPolicy(
+        "password_reset", limit("AUTH_PASSWORD_RESET_IP_LIMIT", DefaultPasswordReset), PasswordResetWindowSeconds,
+        "Too many password reset requests from your network."
       )
     )
   }

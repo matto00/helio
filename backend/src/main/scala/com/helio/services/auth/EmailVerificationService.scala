@@ -1,13 +1,13 @@
 package com.helio.services.auth
 
 import com.helio.domain.model.{AuditSource, AuthenticatedUser, User, UserId}
-import com.helio.infrastructure.email.{EmailLinkDelivery, EmailSendFailure}
+import com.helio.infrastructure.email.EmailLinkDelivery
 import com.helio.infrastructure.persistence.auth.EmailLinkTokenRepository
 import com.helio.infrastructure.persistence.auth.EmailLinkTokenRepository.{ConsumeFailure, IssueLimits, Issued, NoSuchUser, TooSoon}
 import com.helio.infrastructure.persistence.auth.UserRepository
 import com.helio.services.audit.AuditService
+import com.helio.services.auth.EmailLinkSending.Outcome
 import org.apache.pekko.actor.Scheduler
-import org.apache.pekko.pattern.after
 import org.slf4j.LoggerFactory
 
 import scala.concurrent.duration.{DurationInt, FiniteDuration}
@@ -17,10 +17,8 @@ import scala.util.control.NonFatal
 
 /** HEL-1715: issuing, sending and confirming email-verification links, the welcome email, and the user's wire state.
  *
- *  Sending follows one rule set (sign-up and the send route): the provider ACCEPTING supersedes the user's older links; REJECTING
- *  discards the new token (so it neither counts nor kills an earlier link that arrived); a transport failure or a missed deadline
- *  leaves the new link live and counted ("may still arrive"). A result that arrives after the deadline is still applied.
- *  Nothing here logs, audits or returns a raw token. Mail text is fixed ([[EmailVerificationMessages]]). */
+ *  Sending follows the rule set of [[EmailLinkSending]] (shared with the password reset). Nothing here logs, audits or returns a
+ *  raw token. Mail text is fixed ([[EmailVerificationMessages]]). */
 final class EmailVerificationService(
     userRepo: UserRepository,
     tokenRepo: EmailLinkTokenRepository,
@@ -31,10 +29,27 @@ final class EmailVerificationService(
 )(implicit ec: ExecutionContext) extends EmailVerificationStates {
   import EmailVerificationService._
 
-  private val log = LoggerFactory.getLogger(getClass)
+  private val log     = LoggerFactory.getLogger(getClass)
+  private val sending = new EmailLinkSending(tokenRepo, auditService, scheduler, sendDeadline)
 
   private def audit(userId: UserId, action: String): Unit =
     if (auditService != null) auditService.record(Some(userId), None, AuditSource.Ui, action, "user", Some(userId.value))
+
+  private def deliver(d: EmailLinkDelivery, userId: UserId, email: String, raw: String, hash: String): Future[Outcome] =
+    sending.deliver(d, userId, email, EmailVerificationMessages.VerifySubject, EmailVerificationMessages.verifyBody(d.origin, raw), hash, SentAction)
+
+  /** HEL-1716 D2: a reset was requested for this UNVERIFIED password account. The only mail it may get is its verification link,
+   *  worded for this case, under the verification limits. Best effort: never fails the caller, answers nothing. */
+  def sendForPasswordReset(userId: UserId): Future[Unit] =
+    delivery match {
+      case None => Future.unit
+      case Some(d) =>
+        issue(userId).flatMap {
+          case Right((raw, hash, email)) =>
+            sending.deliver(d, userId, email, EmailVerificationMessages.VerifySubject, EmailVerificationMessages.verifyBodyForPasswordReset(d.origin, raw), hash, SentAction).map(_ => ())
+          case Left(_) => Future.unit
+        }
+    }
 
   /** The wire state: `verified`, `unavailable` (this server cannot send, whatever links exist), `link_pending`, `no_link`. */
   override def stateOf(user: User): Future[Option[String]] =
@@ -47,11 +62,11 @@ final class EmailVerificationService(
     delivery match {
       case None => Future.successful(())
       case Some(d) =>
-        issue(user.id).map {
+        InFlightJobs.track(issue(user.id).map {
           case Right((raw, hash, email)) =>
-            deliver(d, user.id, email, raw, hash).failed.foreach(e => log.warn("Sign-up verification send failed", e))
+            InFlightJobs.track(deliver(d, user.id, email, raw, hash)).failed.foreach(e => log.warn("Sign-up verification send failed", e))
           case Left(_) => ()
-        }.recover { case NonFatal(e) => log.warn("Sign-up verification issue failed", e) }
+        }.recover { case NonFatal(e) => log.warn("Sign-up verification issue failed", e) })
     }
 
   def send(user: AuthenticatedUser): Future[Either[VerificationSendError, Unit]] =
@@ -79,23 +94,6 @@ final class EmailVerificationService(
       case TooSoon(wait) => Left(VerificationSendError.TooSoon(wait))
       case NoSuchUser    => Left(VerificationSendError.NoSuchUser)
     }
-  }
-
-  /** Sends, applies the result to the token store even after the deadline, and answers the outcome (or `Unknown` at the deadline).
-   *  The `sent` audit event is written once the provider's answer is known (not before), and never for a rejected send: a link the
-   *  provider refused was not sent. An unknown outcome is audited, since the email may have gone out. */
-  private def deliver(d: EmailLinkDelivery, userId: UserId, email: String, raw: String, hash: String): Future[Outcome] = {
-    val applied: Future[Outcome] =
-      Future.fromTry(Try(d.sender.sendDetailed(Seq(email), EmailVerificationMessages.VerifySubject, EmailVerificationMessages.verifyBody(d.origin, raw)))).flatten
-        .recover { case NonFatal(_) => Left(EmailSendFailure.Unknown("send failed")) }
-        .flatMap {
-          case Right(())                          => tokenRepo.confirmSent(hash).map { _ => audit(userId, SentAction); Outcome.Accepted: Outcome }
-          case Left(_: EmailSendFailure.Rejected) => tokenRepo.discard(hash).map(_ => Outcome.Rejected: Outcome)
-          case Left(_: EmailSendFailure.Unknown)  => audit(userId, SentAction); Future.successful(Outcome.Unknown: Outcome)
-        }
-    applied.failed.foreach(e => log.warn("Applying a verification send result failed", e))
-    val deadline: Future[Outcome] = after(sendDeadline, scheduler)(Future.successful(Outcome.Unknown))
-    Future.firstCompletedOf(Seq(applied, deadline)).recover { case NonFatal(_) => Outcome.Unknown }
   }
 
   /** Confirms a link: verifies the account the token was issued to, once. Sends the welcome email after the commit. */
@@ -132,14 +130,7 @@ final class EmailVerificationService(
 
 object EmailVerificationService {
   /** 60 s between links and 5 per rolling 24 h per user (a sign-up's own link counts). */
-  val Limits: IssueLimits = IssueLimits(minGapSeconds = 60, maxPer24h = 5)
+  val Limits: IssueLimits = IssueLimits(minGapSeconds = 60, max = 5, windowSeconds = 24 * 3600)
   private val MaxTokenLength = 128
   private val SentAction     = "auth.email_verification.sent"
-
-  private sealed trait Outcome
-  private object Outcome {
-    case object Accepted extends Outcome
-    case object Rejected extends Outcome
-    case object Unknown  extends Outcome
-  }
 }

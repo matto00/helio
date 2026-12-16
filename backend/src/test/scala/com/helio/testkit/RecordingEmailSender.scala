@@ -21,6 +21,9 @@ final class RecordingEmailSender(@volatile var behavior: RecordingEmailSender.Be
   /** The raw token in the last `/verify-email#token=` link sent, if any. */
   def lastToken: Option[String] = sent.reverseIterator.flatMap(m => TokenInLink.findFirstMatchIn(m.text).map(_.group(1))).nextOption()
 
+  /** HEL-1716: the raw token in the last `/reset-password#token=` link sent, if any. */
+  def lastResetToken: Option[String] = sent.reverseIterator.flatMap(m => ResetTokenInLink.findFirstMatchIn(m.text).map(_.group(1))).nextOption()
+
   override def sendDetailed(to: Seq[String], subject: String, text: String): Future[Either[EmailSendFailure, Unit]] = {
     synchronized { log = log :+ Sent(to, subject, text) }
     behavior match {
@@ -52,5 +55,6 @@ object RecordingEmailSender {
   /** The call itself throws, before any Future exists. */
   case object Throw   extends Behavior
 
-  private val TokenInLink = """verify-email#token=([A-Za-z0-9_-]+)""".r
+  private val TokenInLink      = """verify-email#token=([A-Za-z0-9_-]+)""".r
+  private val ResetTokenInLink = """reset-password#token=([A-Za-z0-9_-]+)""".r
 }

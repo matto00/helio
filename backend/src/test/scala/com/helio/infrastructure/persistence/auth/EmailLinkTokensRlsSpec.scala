@@ -82,7 +82,7 @@ class EmailLinkTokensRlsSpec extends AnyWordSpec with Matchers with BeforeAndAft
       val repo = new EmailLinkTokenRepository(ctx)
       val uid  = UUID.randomUUID().toString
       priv(sqlu"INSERT INTO users (id, email, created_at) VALUES ($uid::uuid, 'rls@helio.test', now())")
-      val issued = await(repo.issue(UserId(uid), EmailLinkPurpose.VerifyEmail, "rls-hash", EmailLinkTokenRepository.IssueLimits(60, 5)))
+      val issued = await(repo.issue(UserId(uid), EmailLinkPurpose.VerifyEmail, "rls-hash", EmailLinkTokenRepository.IssueLimits(60, 5, 86400)))
       issued shouldBe EmailLinkTokenRepository.Issued("rls@helio.test")
       await(repo.confirmSent("rls-hash"))
       await(repo.hasLiveToken(UserId(uid), EmailLinkPurpose.VerifyEmail)) shouldBe true

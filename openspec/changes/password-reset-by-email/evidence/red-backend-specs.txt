@@ -1,0 +1,117 @@
+HEL-1716 red run of the backend specs, before any implementation code (commit 2fd3dc58a + the new specs only).
+Command (run in backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.auth.PasswordResetRequestRoutesSpec com.helio.api.routes.auth.PasswordResetTimingSpec com.helio.api.routes.auth.PasswordResetConfirmRoutesSpec com.helio.api.routes.auth.PasswordLengthRoutesSpec"  with LOG_LEVEL=ERROR, exit status 1.
+sbt stdout. Omitted: the logback self-configuration lines ("|-INFO in ch.qos.logback..."), the JVM "WARNING: Unknown module" lines, timestamps/thread names of the two ERROR log lines, and the library/Pekko stack frames below the first AuthService frame of each exception. Every test result line is present as printed.
+Why red: /api/auth/password-reset/* does not exist, so the public routes fall through to the authenticated branch and answer 401; the D11 specs show the real defect (bcrypt throws, the password is in the exception text, a 500). Two specs pass today by design: "still sign in an existing account whose password has 40 characters and 80 bytes" (guards the login rule against the byte rule) and "not be touched by merely requesting a reset" (guard, labelled).
+
+[info] PasswordLengthRoutesSpec:
+[info] Sign-up
+ERROR - Unhandled exception evaluating POST /api/auth/register
+java.lang.IllegalArgumentException: pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp was more than 71 bytes long.
+	at com.github.t3hnar.bcrypt.package$BCryptStrOps$.illegalArgumentException$extension(package.scala:87)
+	at com.github.t3hnar.bcrypt.package$BCryptStrOps$.bcryptBounded$extension(package.scala:32)
+	at com.helio.services.auth.AuthService.$anonfun$register$1(AuthService.scala:127)
+[info] - should refuse a 72-byte password with 400 stating the limit, create no account and log no password *** FAILED ***
+[info]   500 was not equal to 400 (PasswordLengthRoutesSpec.scala:47)
+[info] - should refuse 40 characters that take 80 bytes, and accept exactly 71 bytes *** FAILED ***
+[info]   201 was not equal to 400 (PasswordLengthRoutesSpec.scala:56)
+[info] Login
+ERROR - Unhandled exception evaluating POST /api/auth/login
+java.lang.IllegalArgumentException: LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL was more than 71 bytes long.
+	at com.github.t3hnar.bcrypt.package$BCryptStrOps$.illegalArgumentException$extension(package.scala:87)
+	at com.github.t3hnar.bcrypt.package$BCryptStrOps$.isBcryptedBounded$extension(package.scala:57)
+	at com.helio.services.auth.AuthService$.$anonfun$bcryptVerify$1(AuthService.scala:344)
+	at com.helio.services.auth.AuthService.$anonfun$attemptLogin$2(AuthService.scala:199)
+ERROR - Unhandled exception evaluating POST /api/auth/login
+java.lang.IllegalArgumentException: LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL was more than 71 bytes long.
+	at com.helio.services.auth.AuthService.$anonfun$attemptLogin$1(AuthService.scala:190)
+[info] - should answer a password over 71 characters with the normal 401 for a known and an unknown address, and log no password *** FAILED ***
+[info]   500 was not equal to 401 (PasswordLengthRoutesSpec.scala:68)
+[info] - should still sign in an existing account whose password has 40 characters and 80 bytes
+[info] Password reset
+[info] - should refuse a 72-byte new password with 400 and leave the link usable *** FAILED ***
+[info]   java.util.NoSuchElementException: None.get
+[info] PasswordResetRequestRoutesSpec:
+[info] POST /api/auth/password-reset/request
+[info] - should answer 202 {status:requested} for a verified account, an unverified one, a Google-only one, an over-limit one and an unknown address, all alike *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:27)
+[info] - should answer 400 for a malformed address and send nothing *** FAILED ***
+[info]   401 was not equal to 400 (PasswordResetRequestRoutesSpec.scala:34)
+[info] - should answer 503 EMAIL_UNAVAILABLE for every address when email is not configured, and report availability from configuration *** FAILED ***
+[info]   401 was not equal to 503 (PasswordResetRequestRoutesSpec.scala:46)
+[info] What each account is sent
+[info] - should give a verified password account one reset link, stored only as a hash, without changing anything *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:58)
+[info] - should give an unverified password account its verification link and no reset link *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:74)
+[info] - should give a Google-only account a sign-in-with-Google notice with no token and no way to add a password *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:87)
+[info] - should give an account with both a password and Google a reset link *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:100)
+[info] - should send nothing to an unknown address *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:107)
+[info] - should treat the address case-insensitively and trim it *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:116)
+[info] The per-account limit
+[info] - should send once per 60 seconds and answer the second request alike *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 1 (PasswordResetRequestRoutesSpec.scala:131)
+[info] - should allow 3 links per rolling hour, and leave the newest one usable at the limit *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:139)
+[info] - should not count a link the provider refused *** FAILED ***
+[info]   Vector() had size 0 instead of expected size 2 (PasswordResetRequestRoutesSpec.scala:154)
+[info] The per-address limit
+[info] - should answer 429 with Retry-After on the 11th request in an hour, for any address, before the body is read *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetRequestRoutesSpec.scala:165)
+[info] PasswordResetTimingSpec:
+[info] A reset request
+[info] - should be answered alike and promptly for all five kinds of address while every read of the accounts table is blocked *** FAILED ***
+[info]   List(401) was not equal to List(202) (PasswordResetTimingSpec.scala:41)
+[info] - should be answered alike and promptly for all five kinds of address while the sender never answers *** FAILED ***
+[info]   List(401) was not equal to List(202) (PasswordResetTimingSpec.scala:41)
+[info] PasswordResetConfirmRoutesSpec:
+[info] POST /api/auth/password-reset/confirm
+[info] - should set the new password, answer 200 {status:reset} with no cookie, and make the old password stop working *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should refuse a password that breaks the sign-up rules with 400 and leave the link usable *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should say USED for a spent link, EXPIRED for an expired or replaced one, INVALID for a tampered or unknown one, and change nothing *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should let exactly one of two simultaneous uses win, and that password is the one that works *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should keep purposes apart in both directions *** FAILED ***
+[info]   java.util.NoSuchElementException: key not found: code
+[info] A reset
+[info] - should end every session of the user and only that user's *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should spend every other live reset link of the account, superseded rows included, in the same transaction *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should leave password, sessions and link unchanged when a statement in the middle fails *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should delete the pending MFA sign-in challenges of the user *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] A reset and MFA
+[info] - should still ask for a code at the next sign-in, and leave the secret, enabled state, replay step and backup codes alone *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] A reset and the login lockout
+[info] - should clear the lock of an account without MFA *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should leave the lock of an account with MFA alone *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should not be touched by merely requesting a reset
+[info] The notice after a reset
+[info] - should be one email without a token, naming that tokens and apps still work, and be recorded in the audit log *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] - should leave the answer 200 when the provider refuses it or never answers *** FAILED ***
+[info]   401 was not equal to 202 (PasswordResetConfirmRoutesSpec.scala:23)
+[info] [hel1468-guard] ScalaTest summary: failed=33 aborted=0 unreadable=0
+[info] Run completed in 38 seconds, 203 milliseconds.
+[info] Total number of tests run: 35
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 2, failed 33, canceled 0, ignored 0, pending 0
+[info] *** 33 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.auth.PasswordResetTimingSpec
+[error] 	com.helio.api.routes.auth.PasswordResetConfirmRoutesSpec
+[error] 	com.helio.api.routes.auth.PasswordLengthRoutesSpec
+[error] 	com.helio.api.routes.auth.PasswordResetRequestRoutesSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 40 s, cache 93%, 27 disk cache hits, 2 onsite tasks

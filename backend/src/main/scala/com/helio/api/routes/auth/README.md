@@ -2,7 +2,7 @@
 
 Auth, MFA, API-token, OAuth, beta-access and permission HTTP routes.
 
-Holds: `ApiTokenRoutes`, `AuthRoutes`, `BetaAccessRoutes`, `MfaRoutes`, `OAuthRoutes`, `PermissionRoutes`, `PipelinePermissionRoutes`.
+Holds: `ApiTokenRoutes`, `AuthRoutes`, `BetaAccessRoutes`, `EmailVerificationRoutes`, `McpRefreshFamilyRoutes`, `MfaRoutes`, `OAuthRoutes`, `PasswordResetRoutes`, `PermissionRoutes`, `PipelinePermissionRoutes`, `UserPreferencesRoutes`.
 
 Does NOT hold: HTTP routes for other domains, or business logic — most
 route classes are thin Pekko HTTP `Directives` shells that delegate to a

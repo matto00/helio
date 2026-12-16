@@ -5,6 +5,8 @@ import com.helio.domain.panels.ChartTypes
 import com.helio.domain.util.EmailNormalizer
 import com.helio.services.auth.ApiTokenService
 
+import java.nio.charset.StandardCharsets
+
 object RequestValidation {
 
   private val EmailRegex = """^[^@]+@[^@]+\.[^@]+$""".r
@@ -18,11 +20,26 @@ object RequestValidation {
       Left("email and password are required")
     else if (EmailRegex.findFirstIn(req.email).isEmpty || EmailNormalizer.hasWhitespaceOrControl(req.email))
       Left("invalid email format")
-    else if (req.password.length < MinPasswordLength)
-      Left(s"password must be at least $MinPasswordLength characters")
     else
-      Right(req)
+      passwordProblem(req.password).fold[Either[String, RegisterRequest]](Right(req))(Left(_))
   }
+
+  /** HEL-1716: the sign-up address rule (normalised, well-formed, no whitespace or control character) for a caller that has no
+   *  password to validate. `None` when the address would not be accepted at sign-up. */
+  def validEmail(raw: String): Option[String] = {
+    val email = EmailNormalizer.normalize(raw)
+    if (email.isBlank || EmailRegex.findFirstIn(email).isEmpty || EmailNormalizer.hasWhitespaceOrControl(email)) None else Some(email)
+  }
+
+  /** HEL-1716 D11: the one password rule for a NEW password (sign-up and password reset). bcrypt ignores bytes past 72 and the
+   *  library throws past 71 characters with the password in the exception text, so a new password is at most 71 UTF-8 bytes. */
+  def passwordProblem(password: String): Option[String] =
+    if (password.isBlank) Some("email and password are required")
+    else if (password.length < MinPasswordLength) Some(s"password must be at least $MinPasswordLength characters")
+    else if (password.getBytes(StandardCharsets.UTF_8).length > MaxPasswordBytes) Some(s"password must be at most $MaxPasswordBytes bytes (UTF-8)")
+    else None
+
+  val MaxPasswordBytes = 71
 
   def validateLoginRequest(raw: LoginRequest): Either[String, LoginRequest] = {
     val req = raw.copy(email = EmailNormalizer.normalize(raw.email))

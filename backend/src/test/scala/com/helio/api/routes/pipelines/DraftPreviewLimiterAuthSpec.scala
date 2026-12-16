@@ -1,7 +1,6 @@
 package com.helio.api.routes.pipelines
 
 import com.helio.api.http.{AuthDirectives, SessionCookies}
-import com.helio.domain.model.{ApiToken, ApiTokenId, UserId}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ApiTokenRepository
 import com.helio.services.auth.ApiTokenService
@@ -10,9 +9,9 @@ import com.helio.services.ratelimit.RateLimitConfig
 import com.helio.testsupport.DraftPreviewApiFixture
 import org.apache.pekko.http.scaladsl.model.headers.{Authorization, Cookie, OAuth2BearerToken, RawHeader, `Retry-After`}
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpMethods, HttpRequest, StatusCodes}
+import slick.jdbc.PostgresProfile.api._
 import spray.json._
 
-import java.time.Instant
 import java.util.UUID
 import scala.concurrent.ExecutionContext
 
@@ -26,15 +25,15 @@ class DraftPreviewLimiterAuthSpec extends DraftPreviewApiFixture {
   override protected def rateLimitConfig: RateLimitConfig           = RateLimitConfig(requestsPerWindow = 3, windowSeconds = 60)
   override protected def draftPreviewConfig: DraftPreviewConfig     = DraftPreviewConfig(requestsPerWindow = 120, maxInFlight = 8, maxInFlightPerPrincipal = 2)
 
-  private var tokens: ApiTokenRepository = _
-  override protected def apiTokenRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): ApiTokenRepository = {
-    tokens = new ApiTokenRepository(ctx)(ec)
-    tokens
-  }
+  override protected def apiTokenRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): ApiTokenRepository = new ApiTokenRepository(ctx)(ec)
 
   private def mintToken(user: String, scoped: Option[Set[String]]): String = {
-    val raw = ApiTokenService.TokenPrefix + "synthetic-test-token-" + UUID.randomUUID().toString.replace("-", "")
-    await(tokens.create(ApiToken(ApiTokenId(UUID.randomUUID().toString), UserId(user), ApiTokenService.sha256Hex(raw), "t", Instant.now(), None, None, scoped)))
+    val raw   = ApiTokenService.TokenPrefix + "synthetic-test-token-" + UUID.randomUUID().toString.replace("-", "")
+    val hash  = ApiTokenService.sha256Hex(raw)
+    val scope = scoped.map(ids => ids.toVector.sorted.toJson.compactPrint)
+    // Inserted by SQL: the repository's only insert is the session-guarded one of POST /api/tokens (HEL-1716 D6).
+    await(ctx.withSystemContext(sqlu"""INSERT INTO api_tokens (id, user_id, token_hash, name, scoped_pipeline_ids)
+                        VALUES (${UUID.randomUUID().toString}::uuid, $user::uuid, $hash, 't', ${scope}::jsonb)"""))
     raw
   }
 

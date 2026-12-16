@@ -3,6 +3,8 @@ package com.helio.api.routes.auth
 import com.helio.api._
 import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.model.AuditEvent.NewAuditEvent
+import com.helio.domain.model.AuditEventId
 import com.helio.infrastructure.email.{AppOrigin, EmailProvider}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
@@ -12,11 +14,13 @@ import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
+import com.helio.services.auth.InFlightJobs
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.{HelioRouteTest, RecordingEmailSender, VerifiedEmbeddedPostgres}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
+import org.apache.pekko.pattern.{after => pekkoAfter}
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpResponse, StatusCodes}
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader, `Set-Cookie`}
 import org.apache.pekko.http.scaladsl.server.Directives.mapRequest
@@ -29,7 +33,7 @@ import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 
 import java.sql.Timestamp
-import scala.concurrent.duration.DurationInt
+import scala.concurrent.duration.{DurationInt, DurationLong, FiniteDuration}
 import scala.concurrent.{Await, Future}
 
 /** HEL-1715: the real `ApiRoutes` tree over an embedded database with a RECORDING email sender (no spec ever sends a real
@@ -48,7 +52,20 @@ trait EmailVerificationRoutesSupport extends HelioRouteTest with BeforeAndAfterA
 
   protected def deadlineMillis: Long = 1500L
 
-  protected def buildRoutes(provider: EmailProvider): Route = {
+  /** A spec that asserts on audit rows overrides this to hold every audit write back, so a test that reads the table before the
+   *  background write lands is red on every run, not on one run in thirteen (HEL-1716 evaluation 3). */
+  protected def auditAppendDelayMillis: Long = 0L
+
+  private def auditRepo(ctx: DbContext): AuditEventRepository =
+    if (auditAppendDelayMillis <= 0L) new AuditEventRepository(ctx)
+    else new AuditEventRepository(ctx) {
+      override def append(event: NewAuditEvent): Future[AuditEventId] =
+        // A timer, not a sleeping thread: a blocked pool thread would slow the request under test and hide the very race.
+        pekkoAfter(auditAppendDelayMillis.millis)(Future.unit)(typedSystem)
+          .flatMap(_ => super.append(event))(typedSystem.executionContext)
+    }
+
+  protected def buildRoutes(provider: EmailProvider, ipEnv: Map[String, String] = sys.env): Route = {
     val ctx            = new DbContext(db, db)
     val dataSourceRepo = new DataSourceRepository(ctx)
     val pipelineRepo   = new PipelineRepository(ctx, dataSourceRepo)
@@ -65,8 +82,9 @@ trait EmailVerificationRoutesSupport extends HelioRouteTest with BeforeAndAfterA
       new SlickUserSessionRepository(db), new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
       new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
       apiTokenRepo = new ApiTokenRepository(ctx)(typedSystem.executionContext),
-      mfaRepo = new MfaRepository(db), auditEventRepo = new AuditEventRepository(ctx), dbContext = ctx,
-      emailProvider = Some(provider), emailSendDeadlineMillis = deadlineMillis
+      mfaRepo = new MfaRepository(db), auditEventRepo = auditRepo(ctx), dbContext = ctx,
+      emailProvider = Some(provider), emailSendDeadlineMillis = deadlineMillis,
+      clientIpEnv = ipEnv
     ).routes
   }
 
@@ -85,6 +103,7 @@ trait EmailVerificationRoutesSupport extends HelioRouteTest with BeforeAndAfterA
   protected def await[T](f: Future[T]): T = Await.result(f, 10.seconds)
 
   protected def cleanDb(): Unit = {
+    settle() // no job of the previous test may still be writing when the tables are truncated
     sender.reset()
     await(db.run(sqlu"TRUNCATE TABLE email_link_tokens, user_sessions, users RESTART IDENTITY CASCADE"))
   }
@@ -132,6 +151,24 @@ trait EmailVerificationRoutesSupport extends HelioRouteTest with BeforeAndAfterA
     out
   }
 
-  /** Lets the fire-and-forget send of a sign-up land before asserting on the recorder. */
-  protected def settle(): Unit = Thread.sleep(400)
+  /** Waits (bounded) for every fire-and-forget email job to finish before asserting on the recorder or cleaning the database, so a
+   *  job cannot outlive its test and race the next one's cleanup (HEL-1716 skeptic round 1). Fails loudly if one is still running. */
+  protected def settle(): Unit =
+    require(awaitIdle(15.seconds), "a background email job was still running after 15 s")
+
+  /** True once no tracked email job is running (polling `InFlightJobs.count`), false if one still is at the deadline. */
+  protected def awaitIdle(timeout: FiniteDuration): Boolean = {
+    val deadline = System.nanoTime() + timeout.toNanos
+    while (InFlightJobs.count > 0 && System.nanoTime() < deadline) Thread.sleep(10)
+    InFlightJobs.count == 0
+  }
+
+  /** `AuditService.record` writes its row in a background future nobody awaits, so a count read right after a request can be one
+   *  short. Polls (bounded) until `query` returns at least `atLeast`, then returns the final value, which the caller asserts exactly. */
+  protected def awaitAuditCount(query: DBIO[Int], atLeast: Int, timeout: FiniteDuration = 5.seconds): Int = {
+    val deadline = System.nanoTime() + timeout.toNanos
+    var n        = await(db.run(query))
+    while (n < atLeast && System.nanoTime() < deadline) { Thread.sleep(20); n = await(db.run(query)) }
+    n
+  }
 }

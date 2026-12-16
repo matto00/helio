@@ -16,6 +16,10 @@ import { RegisterPage } from "./RegisterPage";
  * `shared-test-fixtures/auth-errors` (`AuthErrorSeamSpec` asserts the server writes exactly these); here the real
  * OAuthCallbackPage / LoginPage / RegisterPage are driven by those same files, and each refusal must show its own message.
  */
+// HEL-1716: LoginPage reads the reset availability on mount.
+jest.mock("../passwordReset/passwordResetService", () => ({
+  getPasswordResetAvailability: () => Promise.resolve(true),
+}));
 jest.mock("../services/authService", () => ({
   loginRequest: jest.fn(),
   registerRequest: jest.fn(),

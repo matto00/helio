@@ -24,7 +24,7 @@ class EmailLinkTokenRepositorySpec extends AnyWordSpec with Matchers with Before
   private var pg: EmbeddedPostgres          = _
   private var db: JdbcBackend.Database      = _
   private var repo: EmailLinkTokenRepository = _
-  private val limits                         = IssueLimits(minGapSeconds = 60, maxPer24h = 5)
+  private val limits                         = IssueLimits(minGapSeconds = 60, max = 5, windowSeconds = 24 * 3600)
   private val Verify                         = EmailLinkPurpose.VerifyEmail
 
   override def beforeAll(): Unit = {

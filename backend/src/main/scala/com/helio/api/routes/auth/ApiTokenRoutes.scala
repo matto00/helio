@@ -1,6 +1,8 @@
 package com.helio.api.routes.auth
 
+import com.helio.api.http.SessionCookies
 import com.helio.api.routes.ServiceResponse
+import com.helio.infrastructure.crypto.TokenHashing
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
@@ -33,9 +35,12 @@ final class ApiTokenRoutes(
         pathEndOrSingleSlash {
           concat(
             post {
-              entity(as[CreateApiTokenRequest]) { request =>
-                ServiceResponse.run(apiTokenService.create(request, user)) { created =>
-                  StatusCodes.Created -> created
+              // The session cookie's hash lets the insert check the session is still alive (`AuthenticatedUser` does not carry it).
+              optionalCookie(SessionCookies.Name) { cookie =>
+                entity(as[CreateApiTokenRequest]) { request =>
+                  ServiceResponse.run(apiTokenService.create(request, user, cookie.map(c => TokenHashing.sha256Hex(c.value)))) { created =>
+                    StatusCodes.Created -> created
+                  }
                 }
               }
             },

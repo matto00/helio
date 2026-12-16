@@ -34,41 +34,6 @@ import scala.util.control.NonFatal
  *  - 32-byte hex session tokens
  *  - 16-byte hex CSRF state tokens with 5-minute TTL, persisted via the injected
  *    [[OAuthStateStore]] (HEL-1019: Postgres-backed, cross-process — not an in-memory store) */
-/** Internal carrier from `AuthService` to the route layer: the wire-facing
- *  [[AuthResponse]] no longer includes the raw token (HEL-287 CodeQL #8 —
- *  the token is delivered via `Set-Cookie`, not the JSON body), but the
- *  route layer still needs the raw value once, to build that cookie. Never
- *  marshaled to JSON. */
-final case class AuthResult(token: String, response: AuthResponse)
-
-/** HEL-702: shared `AuthResult` constructor for [[MfaService.verifyLogin]],
- *  which mints a session independently of [[AuthService]] — `MfaService` is
- *  a collaborator OF `AuthService` (see the `mfaService` ctor param below),
- *  never the reverse, so it cannot call `AuthService`'s private
- *  `authResultOf`. Byte-identical to that private method. */
-object AuthResult {
-  def of(session: UserSession, user: UserResponse): AuthResult =
-    AuthResult(
-      token = session.token,
-      response = AuthResponse(
-        expiresAt = session.expiresAt.toString,
-        user      = user
-      )
-    )
-}
-
-/** HEL-702: the outcome of a completed primary-auth attempt (password login
- *  or OAuth callback) once [[AuthService.finishLogin]] has applied the
- *  MFA gate — either a session was minted as today, or a pending challenge
- *  was created and the caller must complete `POST /api/auth/mfa/verify`
- *  before one exists (`mfa-login-gate` spec). */
-sealed trait LoginOutcome
-
-object LoginOutcome {
-  final case class SessionEstablished(result: AuthResult) extends LoginOutcome
-  final case class MfaRequired(challengeToken: String) extends LoginOutcome
-}
-
 final class AuthService(
     userRepo: UserRepository,
     tierConfig: UserTierConfig,
@@ -187,26 +152,29 @@ final class AuthService(
     userRepo.findByEmail(req.email).flatMap {
       case None =>
         // Run dummy bcrypt to equalise timing — prevents user enumeration via response time.
-        verifyPassword(req.password, DummyHash)
+        checkPassword(req.password, DummyHash)
         rejected
       case Some(user) =>
         userRepo.getPasswordHash(user.id).flatMap {
           case None =>
             // HEL-499 D4: an account with no password (Google-only) pays the same bcrypt as an unknown email, so its
             // response time does not reveal that the account exists.
-            verifyPassword(req.password, DummyHash)
+            checkPassword(req.password, DummyHash)
             rejected
-          case Some(hash) if verifyPassword(req.password, hash) =>
+          case Some(hash) if checkPassword(req.password, hash) =>
             // HEL-1852: password login never changes the tier (no allowlist promotion); the MFA
             // gate decides whether a session is minted or a challenge is returned.
-            finishLogin(user).flatMap { outcome =>
-              auditLoginOutcome(user.id, outcome)
-              // HEL-499: only an established session clears the count; a challenge gives its charge back.
-              val settled = outcome match {
-                case LoginOutcome.SessionEstablished(_) => attempt.established()
-                case LoginOutcome.MfaRequired(_)        => attempt.challenged()
-              }
-              settled.map(_ => Right(outcome))
+            // HEL-1716 D5: the session or challenge is created only while the password is still the one just verified.
+            finishPasswordLogin(user, hash).flatMap {
+              case None => rejected
+              case Some(outcome) =>
+                auditLoginOutcome(user.id, outcome)
+                // HEL-499: only an established session clears the count; a challenge gives its charge back.
+                val settled = outcome match {
+                  case LoginOutcome.SessionEstablished(_) => attempt.established()
+                  case LoginOutcome.MfaRequired(_)        => attempt.challenged()
+                }
+                settled.map(_ => Right(outcome))
             }
           case Some(_) =>
             rejected
@@ -310,6 +278,34 @@ final class AuthService(
       case None => mintSession(user)
     }
 
+  /** HEL-1716 D11: a password over 71 CHARACTERS (`String.length`, the library's own measure) cannot be any account's password, so
+   *  it is wrong without calling the library, which would throw with the password in its message. One dummy check keeps the cost
+   *  of the answer that of any other wrong password. A password within 71 characters is checked as before, whatever its bytes. */
+  private def checkPassword(password: String, hash: String): Boolean =
+    if (password.length > MaxPasswordChars) { verifyPassword(OverLengthProbe, DummyHash); false }
+    else verifyPassword(password, hash)
+
+  /** HEL-1716 D5: [[finishLogin]] for the password path. `None` = the password changed after it was verified (a reset committed in
+   *  between), so the attempt fails as a wrong password and nothing is created. */
+  private def finishPasswordLogin(user: User, verifiedHash: String): Future[Option[LoginOutcome]] = {
+    def mint: Future[Option[LoginOutcome]] = {
+      val session = buildSession(user.id, Instant.now())
+      userRepo.createSessionIfPasswordUnchanged(session, verifiedHash).flatMap {
+        case true  => authResultOf(session, user).map(r => Some(LoginOutcome.SessionEstablished(r)))
+        case false => Future.successful(None)
+      }
+    }
+    mfaService match {
+      case Some(svc) =>
+        svc.createGuardedChallenge(user, verifiedHash).flatMap {
+          case MfaService.ChallengeResult.Created(token) => Future.successful(Some(LoginOutcome.MfaRequired(token)))
+          case MfaService.ChallengeResult.PasswordChanged => Future.successful(None)
+          case MfaService.ChallengeResult.NoMfa           => mint
+        }
+      case None => mint
+    }
+  }
+
   private def mintSession(user: User): Future[LoginOutcome] = {
     val session = buildSession(user.id, Instant.now())
     userRepo.createSession(session).flatMap(created => authResultOf(created, user).map(LoginOutcome.SessionEstablished(_)))
@@ -326,6 +322,10 @@ object AuthService {
     }
 
   private val PlainConflictMessage = "email already registered"
+
+  /** The library throws above 71 characters. No account can hold a longer password (new ones are limited to 71 BYTES). */
+  private val MaxPasswordChars = 71
+  private val OverLengthProbe  = "x" * 12
 
   /** BCrypt work factor — pinned to 12 for byte-identical hashing with the
    *  pre-CS2b code. Do NOT change without a deliberate security review. */

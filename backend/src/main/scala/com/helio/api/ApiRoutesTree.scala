@@ -132,7 +132,7 @@ private[api] final class ApiRoutesTree(
               // — like register/login/the OAuth callback, no session cookie
               // exists on this request yet, so requireCsrfHeader above is
               // naturally inert.
-              pathPrefix("auth") { concat(auth.routes, oauth.routes, mfaRoutesOpt.fold(reject: Route)(_.verifyRoute), emailVerificationRoutes.confirmRoute) },
+              pathPrefix("auth") { concat(auth.routes, oauth.routes, mfaRoutesOpt.fold(reject: Route)(_.verifyRoute), emailVerificationRoutes.confirmRoute, passwordResetRoutes.routes) },
               // HEL-955 design.md D5 / HEL-1923: the connector completion routes, so an unauthenticated human (or one
               // whose browser holds a stale session cookie) can complete a pending Connector out-of-band, while a VALID
               // session is still checked against ownership inside the service. Mounted ahead of

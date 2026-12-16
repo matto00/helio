@@ -24,7 +24,7 @@ class McpRefreshFamilyRepository(ctx: DbContext)(implicit ec: ExecutionContext) 
       resource: String,
       jtiHash: String
   ): Future[Option[Created]] =
-    ctx.withUserContext(user.value)(
+    ctx.withUserContext(user.value)(lockUser(user) andThen
       sql"""INSERT INTO mcp_refresh_families
               (user_id, api_token_id, client_id_hash, resource, current_jti_hash, expires_at)
             SELECT t.user_id, t.id, $clientIdHash, $resource, $jtiHash,
@@ -79,7 +79,7 @@ class McpRefreshFamilyRepository(ctx: DbContext)(implicit ec: ExecutionContext) 
             .map(_ => RotateOutcome.Reused(familyId, generation))
       }
 
-    ctx.withUserContext(user.value)(cas.flatMap {
+    ctx.withUserContext(user.value)(lockUser(user) andThen cas.flatMap {
       case Some((generation, expiresAt)) => DBIO.successful(RotateOutcome.Rotated(generation, expiresAt))
       case None                          => diagnose
     })
@@ -87,6 +87,20 @@ class McpRefreshFamilyRepository(ctx: DbContext)(implicit ec: ExecutionContext) 
 }
 
 object McpRefreshFamilyRepository {
+
+  /** HEL-1716 D6: how many refresh families a user has, inside the password reset's privileged transaction (the families are then
+   *  removed by the cascade of the token delete, never by name). */
+  def countOf(userId: UserId): DBIO[Int] = {
+    val uid = userId.value
+    sql"SELECT count(*) FROM mcp_refresh_families WHERE user_id = $uid::uuid".as[Int].head
+  }
+
+  /** HEL-1716 D6: the first statement of `create` and `rotate`. A password reset holds the `users` row `FOR UPDATE`; a family
+   *  written or rotated in the same instant waits for it (and then finds its token gone) instead of racing the reset's delete.
+   *  `FOR KEY SHARE` is the weakest lock that conflicts with it and the one the family's own `user_id` foreign key already takes
+   *  on insert; `users` has no RLS, and the app role owns it. */
+  private[auth] def lockUser(user: UserId): DBIO[Option[Int]] =
+    sql"SELECT 1 FROM users WHERE id = ${user.value}::uuid FOR KEY SHARE".as[Int].headOption
 
   final case class Created(id: McpRefreshFamilyId, expiresAt: Instant)
 

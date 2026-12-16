@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.auth
 
 import com.helio.infrastructure.crypto.TokenHashing
-import com.helio.domain.model.{MfaLoginChallenge, UserId, UserMfa}
+import com.helio.domain.model.{MfaLoginChallenge, UserId, UserMfa, UserSession}
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
 
@@ -22,6 +22,7 @@ class MfaRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
   private val userMfaTable = TableQuery[UserMfaTable]
   private val backupCodes  = TableQuery[BackupCodeTable]
   private val challenges   = TableQuery[ChallengeTable]
+  private val sessionTable = TableQuery[UserRepository.SessionTable]
 
 
   def findUserMfa(userId: UserId): Future[Option[UserMfa]] =
@@ -109,6 +110,48 @@ class MfaRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
     db.run(challenges += row).map(_ => challenge)
   }
 
+  /** HEL-1716 D5: the login challenge's insert, conditional like [[UserRepository.createSessionIfPasswordUnchanged]]: the user row
+   *  is locked `FOR SHARE` and the challenge is stored only while `password_hash` is still the hash the caller verified, so a reset
+   *  that committed meanwhile cannot be followed by a challenge the old password produced. */
+  def createChallengeIfPasswordUnchanged(challenge: MfaLoginChallenge, verifiedHash: String): Future[Boolean] = {
+    val uid = challenge.userId.value
+    val row = ChallengeRow(
+      id        = UUID.randomUUID(),
+      userId    = UUID.fromString(uid),
+      tokenHash = TokenHashing.sha256Hex(challenge.token),
+      attempts  = challenge.attempts,
+      createdAt = challenge.createdAt,
+      expiresAt = challenge.expiresAt
+    )
+    val action =
+      for {
+        current <- sql"SELECT password_hash FROM users WHERE id = $uid::uuid FOR SHARE".as[Option[String]].headOption
+        ok      <- if (current.flatten.contains(verifiedHash)) (challenges += row).map(_ => true) else DBIO.successful(false)
+      } yield ok
+    db.run(action.transactionally)
+  }
+
+  /** HEL-1716 D5: `mfa/verify`'s last step in ONE transaction under the user row's `FOR SHARE` lock: delete the challenge and
+   *  insert the session. `false` when the challenge is already gone (a reset deleted it, or a concurrent verify consumed it): the
+   *  caller answers the uniform failure and no session exists. */
+  def exchangeChallengeForSession(challengeToken: String, session: UserSession): Future[Boolean] = {
+    val uid  = session.userId.value
+    val hash = TokenHashing.sha256Hex(challengeToken)
+    val row = UserRepository.SessionRow(
+      tokenHash = TokenHashing.sha256Hex(session.token),
+      userId    = UUID.fromString(uid),
+      createdAt = session.createdAt,
+      expiresAt = session.expiresAt
+    )
+    val action =
+      for {
+        _       <- sql"SELECT 1 FROM users WHERE id = $uid::uuid FOR SHARE".as[Int].headOption
+        deleted <- sqlu"DELETE FROM mfa_login_challenges WHERE token_hash = $hash AND user_id = $uid::uuid"
+        ok      <- if (deleted == 1) (sessionTable += row).map(_ => true) else DBIO.successful(false)
+      } yield ok
+    db.run(action.transactionally)
+  }
+
   /** Hashes the incoming raw `token` before querying (mirrors
    *  [[UserRepository.findSession]]) — the raw value is never compared
    *  against the database. */
@@ -124,9 +167,6 @@ class MfaRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
     val hash = TokenHashing.sha256Hex(token)
     db.run(sqlu"UPDATE mfa_login_challenges SET attempts = attempts + 1 WHERE token_hash = $hash").map(_ => ())
   }
-
-  def deleteChallenge(token: String): Future[Unit] =
-    db.run(challenges.filter(_.tokenHash === TokenHashing.sha256Hex(token)).delete).map(_ => ())
 
 
   private def rowToDomain(row: UserMfaRow): UserMfa =
@@ -160,6 +200,12 @@ class MfaRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
 }
 
 object MfaRepository {
+
+  /** HEL-1716: every pending login challenge of a user, as an action to compose into the password-reset transaction. */
+  def deleteChallengesOf(userId: UserId): DBIO[Int] = {
+    val uid = userId.value
+    sqlu"DELETE FROM mfa_login_challenges WHERE user_id = $uid::uuid"
+  }
 
   implicit val instantColumnType: BaseColumnType[Instant] =
     MappedColumnType.base[Instant, Timestamp](

@@ -47,7 +47,8 @@ final class ApiTokenService(
 
   def create(
       rawRequest: CreateApiTokenRequest,
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      sessionTokenHash: Option[String]
   ): Future[Either[ServiceError, CreateApiTokenResponse]] =
     if (user.tokenId.isDefined) Future.successful(Left(ServiceError.Forbidden(SessionRequiredMessage)))
     else RequestValidation.validateCreateApiTokenRequest(rawRequest) match {
@@ -68,17 +69,22 @@ final class ApiTokenService(
               expiresAt         = Some(now.plus(req.expiresInDays.getOrElse(DefaultExpiryDays).toLong, ChronoUnit.DAYS)),
               scopedPipelineIds = req.scopedPipelineIds.map(_.toSet)
             )
-            apiTokenRepo.create(token).map { created =>
-              audit("token.create", Some(created.id.value), user)
-              Right(
-                CreateApiTokenResponse(
-                  id        = created.id.value,
-                  name      = created.name,
-                  token     = rawToken,
-                  createdAt = created.createdAt.toString,
-                  expiresAt = created.expiresAt.map(_.toString)
+            // HEL-1716 D6: the insert is guarded by the calling session still existing at that moment (a password reset ends it).
+            // A refused create answers 401 "Unauthorized" and writes neither a token nor a `token.create` audit row.
+            val inserted = sessionTokenHash.fold(Future.successful(Option.empty[ApiToken]))(apiTokenRepo.createIfSessionAlive(token, _))
+            inserted.map {
+              case None => Left(ServiceError.Unauthorized("Unauthorized"))
+              case Some(created) =>
+                audit("token.create", Some(created.id.value), user)
+                Right(
+                  CreateApiTokenResponse(
+                    id        = created.id.value,
+                    name      = created.name,
+                    token     = rawToken,
+                    createdAt = created.createdAt.toString,
+                    expiresAt = created.expiresAt.map(_.toString)
+                  )
                 )
-              )
             }
         }
     }
