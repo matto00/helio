@@ -51,6 +51,11 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   Not a secret; set on the service and in `infra/.env.deploy` (see `infra/.env.deploy.example`).
   Either one missing degrades `POST /api/beta-access/request` to `503`; the rest of the backend
   boots normally.
+- **Third setting (HEL-1715)**: `HELIO_APP_URL`, the public frontend origin (`https://helioapp.dev`), from which every
+  emailed link is built (never from a request header). Not a secret; set by `cd-backend.yml` and
+  `infra/deploy-backend.sh`. Email verification and the welcome email need all three; without a valid
+  `HELIO_APP_URL` they are off (one WARN naming it) and password users cannot reach Beta, while the
+  beta-request mail still works.
 - **DNS it depends on**: the sending domain must stay verified in Resend: the `resend._domainkey`
   DKIM TXT record and the `send` subdomain's MX and SPF records, all in Cloudflare with the proxy
   off. `_dmarc.helioapp.dev` is `p=quarantine`, so mail that fails DKIM lands in spam.

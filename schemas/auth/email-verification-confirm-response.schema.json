@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/email-verification-confirm-response.schema.json",
+  "title": "EmailVerificationConfirmResponse",
+  "description": "200 body of POST /api/auth/email-verification/confirm. Names no address or account.",
+  "type": "object",
+  "properties": { "status": { "const": "verified" } },
+  "required": ["status"],
+  "additionalProperties": false
+}

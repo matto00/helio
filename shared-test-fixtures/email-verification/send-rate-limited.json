@@ -1,0 +1,8 @@
+{
+  "status": 429,
+  "retryAfterSeconds": 45,
+  "body": {
+    "message": "A verification link was sent recently. Try again in 45 seconds.",
+    "code": "VERIFICATION_RATE_LIMITED"
+  }
+}

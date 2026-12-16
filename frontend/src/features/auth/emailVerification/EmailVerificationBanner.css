@@ -1,0 +1,111 @@
+/* HEL-1715: a shell row, not an overlay. It sits in the flow under the command bar and takes its height from its
+   content, so the page below shrinks instead of being covered. Warning tokens carry both themes. */
+.email-verification-banner {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-5);
+  background: var(--app-warning-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--app-warning) 35%, transparent);
+  color: var(--app-text);
+  font-size: var(--text-sm);
+}
+
+.email-verification-banner__text {
+  flex: 1 1 18rem;
+  min-width: 0;
+  margin: 0;
+}
+
+/* A long address wraps inside the row at 390px instead of widening it (no horizontal scroll). */
+.email-verification-banner__address {
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.email-verification-banner__note {
+  margin: 0;
+  color: var(--app-text-muted);
+}
+
+.email-verification-banner__note--error {
+  color: var(--app-error);
+}
+
+.email-verification-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.email-verification-banner__send,
+.email-verification-banner__dismiss {
+  height: var(--control-md);
+  padding: 0 var(--space-4);
+  border-radius: var(--app-radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition);
+}
+
+.email-verification-banner__send {
+  border: 1px solid transparent;
+  background: var(--app-accent);
+  color: var(--app-accent-ink);
+}
+
+.email-verification-banner__dismiss {
+  border: 1px solid var(--app-border-subtle);
+  background: transparent;
+  color: var(--app-text-muted);
+}
+
+.email-verification-banner__send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* DESIGN.md §3 touch floor: the 32px buttons get the sized ::after expander (6px per side), and the gap between them
+   reaches the tiling point (>= 12px) so neighbouring hit regions abut without overlapping. */
+@media (max-width: 768px), (pointer: coarse) {
+  .email-verification-banner__send,
+  .email-verification-banner__dismiss {
+    position: relative;
+  }
+
+  .email-verification-banner__send::after,
+  .email-verification-banner__dismiss::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  .email-verification-banner__actions {
+    gap: var(--space-3);
+  }
+
+  .email-verification-banner {
+    row-gap: var(--space-3);
+  }
+}
+
+@media (hover: hover) {
+  .email-verification-banner__send:hover:not(:disabled) {
+    background: var(--app-accent-strong);
+  }
+
+  .email-verification-banner__dismiss:hover {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface-soft);
+  }
+}

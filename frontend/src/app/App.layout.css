@@ -26,6 +26,8 @@
   grid-column: 3;
   grid-row: 2;
   display: flex;
+  /* HEL-1715: a column, so the email-verification banner is a row above the page and the page takes the rest. */
+  flex-direction: column;
   min-height: 0;
   position: relative;
   z-index: 1;

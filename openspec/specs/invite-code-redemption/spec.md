@@ -2,7 +2,9 @@
 
 ## Purpose
 Single-use, recipient-bound, hash-stored invite codes whose redemption atomically upgrades a free user's tier to beta, with used/invalid/foreign codes rejected by one oracle-free error.
+
 ## Requirements
+
 ### Requirement: Invite codes are single-use, recipient-bound, and stored hashed
 The system SHALL persist invite codes in an `invite_codes` table where each row carries a sha256 hash of the
 code (plaintext SHALL NOT be persisted), the intended recipient's `user_id`, and a nullable `redeemed_at`
@@ -21,14 +23,14 @@ SHALL generate a code, insert its hash bound to a user resolved by email, and pr
 
 ### Requirement: Redeeming a valid code upgrades tier to beta atomically
 The system SHALL expose an authenticated `POST /api/beta-access/redeem` endpoint accepting `{ "code": string }`.
-For a `free`-tier caller submitting an unredeemed code intended for them, the system SHALL, in a single database
+For a `free`-tier caller with a verified email address submitting an unredeemed code intended for them, the system SHALL, in a single database
 transaction, mark the code redeemed and set the caller's tier to `beta`, then return the updated user object
 (including the new tier). Concurrent redemption attempts of the same code SHALL result in at most one success.
 A caller whose tier is not `free` SHALL be rejected with `409` before any code is consumed, and the tier update
 SHALL be guarded so it can never downgrade a `beta` or `owner` account.
 
 #### Scenario: Valid code upgrades the caller immediately
-- **WHEN** a `free` user redeems a valid unredeemed code issued for them
+- **WHEN** a verified `free` user redeems a valid unredeemed code issued for them
 - **THEN** the response returns the user object with `tier = beta`
 - **AND** the code's `redeemed_at` is set and the tier change is visible to the very next request
 
@@ -49,3 +51,11 @@ oracle), and no state SHALL change.
 - **WHEN** user A redeems a code issued for user B
 - **THEN** the response is `400` with the same message as an unknown code
 
+### Requirement: An unverified user cannot redeem a code
+`POST /api/beta-access/redeem` from a `free` user whose address is not verified SHALL respond `403` with `{message, code:
+"EMAIL_UNVERIFIED"}` whether or not the code is valid, and SHALL leave the code unredeemed and the tier unchanged.
+
+#### Scenario: Unverified redeemer
+- **WHEN** an unverified `free` user submits a valid code issued to them
+- **THEN** the response is `403 EMAIL_UNVERIFIED` and the code's `redeemed_at` stays NULL
+- **AND** after verifying, the same code redeems

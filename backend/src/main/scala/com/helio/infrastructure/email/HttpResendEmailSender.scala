@@ -55,6 +55,10 @@ class HttpResendEmailSender(config: EmailConfig)(implicit system: ActorSystem[_]
     )
 
   override def send(to: Seq[String], subject: String, text: String): Future[Either[String, Unit]] =
+    sendDetailed(to, subject, text).map(_.left.map(_.reason))
+
+  /** HEL-1715: a provider ANSWER with an error status is `Rejected` (the message was not sent); a transport failure is `Unknown`. */
+  override def sendDetailed(to: Seq[String], subject: String, text: String): Future[Either[EmailSendFailure, Unit]] =
     Http(system.classicSystem)
       .singleRequest(buildHttpRequest(to, subject, text), settings = poolSettings)
       .flatMap { response =>
@@ -63,13 +67,13 @@ class HttpResendEmailSender(config: EmailConfig)(implicit system: ActorSystem[_]
             Right(())
           } else {
             log.warn("Resend API rejected email send: status={}", response.status.intValue())
-            Left(s"Email provider rejected the request (status ${response.status.intValue()})")
+            Left(EmailSendFailure.Rejected(s"Email provider rejected the request (status ${response.status.intValue()})"))
           }
         }
       }
       .recover { case e =>
         log.error("Resend API send failed", e)
-        Left("Email provider request failed")
+        Left(EmailSendFailure.Unknown("Email provider request failed"))
       }
 }
 

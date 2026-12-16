@@ -152,3 +152,41 @@ describe("BetaAccessSection — redeem action", () => {
     expect(screen.getByLabelText("Invite code")).toHaveValue("BADCODE");
   });
 });
+
+describe("BetaAccessSection: unverified email (HEL-1715)", () => {
+  it("replaces the request and redeem controls with a verify prompt and a send button", () => {
+    renderWithStore(<BetaAccessSection />, {
+      auth: {
+        status: "authenticated",
+        currentUser: { ...userWithTier("free"), emailVerification: "no_link" },
+      },
+    });
+    expect(
+      screen.getByText(/Verify your email address to request Beta access/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send verification link" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Request Beta access" })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Invite code")).not.toBeInTheDocument();
+  });
+
+  it("offers no send button when the server cannot send email", () => {
+    renderWithStore(<BetaAccessSection />, {
+      auth: {
+        status: "authenticated",
+        currentUser: { ...userWithTier("free"), emailVerification: "unavailable" },
+      },
+    });
+    expect(screen.getByText(/cannot send email/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /send/i })).not.toBeInTheDocument();
+  });
+
+  it("shows the normal controls for a verified user", () => {
+    renderWithStore(<BetaAccessSection />, {
+      auth: {
+        status: "authenticated",
+        currentUser: { ...userWithTier("free"), emailVerification: "verified" },
+      },
+    });
+    expect(screen.getByRole("button", { name: "Request Beta access" })).toBeInTheDocument();
+  });
+});

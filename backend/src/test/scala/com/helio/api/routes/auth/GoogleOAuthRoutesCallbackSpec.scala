@@ -14,7 +14,7 @@ import com.helio.domain.model.{UserId, UserMfa}
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.services.audit.AuditService
-import com.helio.services.auth.{AuthService, MfaService, UserTierConfig}
+import com.helio.services.auth.{AuthService, EmailVerificationStates, MfaService, UserTierConfig}
 import com.helio.testkit.HelioRouteTest
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -221,7 +221,7 @@ class GoogleOAuthRoutesCallbackSpec
       // Second callback, this time through an MFA-aware AuthService — same
       // returning-Google-user path as "return 200 with same user on second
       // login" above, but now gated.
-      val mfaService  = new MfaService(mfaRepo, userRepo)(typedSystem.executionContext)
+      val mfaService  = new MfaService(mfaRepo, userRepo, emailVerification = EmailVerificationStates.NotTracked)(typedSystem.executionContext)
       // Named (not positional) since makeAuthService's first param is now
       // tierConfig (HEL-703 merge) — see makeAuthService's own doc comment.
       val secondRoutes = new OAuthRoutes(makeAuthService(mfaService = Some(mfaService)), "test-client-id", "test-secret", "http://localhost/callback") {

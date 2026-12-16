@@ -32,7 +32,7 @@ private[auth] final class GoogleSignInResolver(userRepo: UserRepository, tierCon
         def flow(onNotFound: => Future[Either[AuthRefusal, Resolved]]): Future[Either[AuthRefusal, Resolved]] =
           lookup(profile.sub, email).flatMap {
             case Found(user) =>
-              userRepo.updateReturningGoogleUser(user, profile.picture, ownerEligible).map(u => Right(Resolved(u, wasCreated = false)))
+              userRepo.updateReturningGoogleUser(user, profile.picture, ownerEligible, markVerified = EmailNormalizer.normalize(user.email) == email).map(u => Right(Resolved(u, wasCreated = false)))
             case Refused(refusal) => Future.successful(Left(refusal))
             case NotFound         => onNotFound
           }

@@ -1,0 +1,52 @@
+package com.helio.infrastructure.email
+
+import org.slf4j.LoggerFactory
+
+import java.net.URI
+import scala.util.Try
+
+/** HEL-1715: the public frontend origin that emailed links are built from (`HELIO_APP_URL`). Nothing is ever derived from a
+ *  request, so a forged `Host` cannot redirect a link. No default: a missing value must never produce a localhost link.
+ *  Accepts an absolute `https` origin (`http` only for localhost), with no path, query, fragment or user info. */
+final case class AppOrigin private (value: String) {
+  def url(path: String, fragment: Option[String] = None): String =
+    value + path + fragment.fold("")("#" + _)
+}
+
+object AppOrigin {
+  private val EnvVar = "HELIO_APP_URL"
+  private val log    = LoggerFactory.getLogger(getClass)
+
+  def parse(raw: String): Either[String, AppOrigin] = {
+    val trimmed = raw.trim
+    Try(new URI(trimmed)).toOption match {
+      case None => Left(s"$EnvVar is not a valid URL")
+      case Some(u) =>
+        val scheme    = Option(u.getScheme).map(_.toLowerCase)
+        val host      = Option(u.getHost)
+        val localhost = host.exists(h => h == "localhost" || h == "127.0.0.1")
+        val path      = Option(u.getRawPath).getOrElse("")
+        val bare      = (path.isEmpty || path == "/") && u.getRawQuery == null && u.getRawFragment == null && u.getRawUserInfo == null
+        if (host.isEmpty || !bare) Left(s"$EnvVar must be an origin: scheme and host only")
+        else if (scheme.contains("https") || (scheme.contains("http") && localhost)) {
+          val port = if (u.getPort >= 0) s":${u.getPort}" else ""
+          Right(AppOrigin(s"${scheme.get}://${host.get.toLowerCase}$port"))
+        } else Left(s"$EnvVar must be https (http is allowed only for localhost)")
+    }
+  }
+
+  /** Reads `HELIO_APP_URL`; a missing or invalid value logs one WARN naming the variable (verification and welcome email are then off). */
+  def fromEnv(): Option[AppOrigin] = fromValue(sys.env.get(EnvVar))
+
+  private[email] def fromValue(value: Option[String]): Option[AppOrigin] =
+    value.map(_.trim).filter(_.nonEmpty) match {
+      case None =>
+        log.warn(s"$EnvVar is not set: verification and welcome email are unavailable")
+        None
+      case Some(raw) =>
+        parse(raw) match {
+          case Right(o)     => Some(o)
+          case Left(reason) => log.warn(s"Verification and welcome email are unavailable: $reason"); None
+        }
+    }
+}

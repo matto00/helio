@@ -21,7 +21,9 @@ final case class User(
     createdAt: Instant,
     googleId: Option[String] = None,
     avatarUrl: Option[String] = None,
-    tier: UserTier = UserTier.Free
+    tier: UserTier = UserTier.Free,
+    // HEL-1715: when the address was verified; the default (unverified) is the safe side.
+    emailVerifiedAt: Option[Instant] = None
 )
 
 final case class UserSession(

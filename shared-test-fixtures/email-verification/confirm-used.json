@@ -1,0 +1,7 @@
+{
+  "status": 400,
+  "body": {
+    "message": "This verification link has already been used.",
+    "code": "VERIFICATION_LINK_USED"
+  }
+}

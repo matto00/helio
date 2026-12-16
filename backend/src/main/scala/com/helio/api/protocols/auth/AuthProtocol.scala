@@ -38,8 +38,18 @@ final case class UserResponse(
     // HEL-703: rides every existing user payload (register/login/OAuth/GET /api/auth/me) via
     // fromDomain below — the frontend needs it proactively (request-access / limit-reached UI),
     // not just reactively from a 403/429 body.
-    tier: String = "free"
+    tier: String = "free",
+    // HEL-1715: `verified` | `link_pending` | `no_link` | `unavailable`; absent when the server does not track it (the client
+    // then shows nothing). Contract: `schemas/auth/user-email-verification.schema.json`.
+    emailVerification: Option[String] = None
 )
+/** HEL-1715: `200` body of `POST /api/auth/email-verification/confirm`. Contract: `schemas/auth/email-verification-confirm-response.schema.json`. */
+final case class EmailVerificationConfirmResponse(status: String)
+/** HEL-1715: body of `POST /api/auth/email-verification/confirm`. Contract: `schemas/auth/email-verification-confirm-request.schema.json`. */
+final case class EmailVerificationConfirmRequest(token: String) {
+  /** The raw single-use token is a credential: it must never reach a log line through an incidental `log.info(request)`. */
+  override def toString: String = "EmailVerificationConfirmRequest(token=<redacted>)"
+}
 // HEL-287 CodeQL #8: the session token is no longer echoed in the JSON body
 // (it is delivered via `Set-Cookie` only — see AuthService.AuthResult, which
 // carries the raw token internally from AuthService to the route layer so
@@ -76,7 +86,9 @@ trait AuthProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val dashboardTabPrefFormat: RootJsonFormat[DashboardTabPref]   = jsonFormat3(DashboardTabPref.apply)
   implicit val dashboardTabsPrefFormat: RootJsonFormat[DashboardTabsPref] = jsonFormat2(DashboardTabsPref.apply)
   implicit val userPreferencesFormat: RootJsonFormat[UserPreferences]     = jsonFormat10(UserPreferences.apply)
-  implicit val userResponseFormat: RootJsonFormat[UserResponse]       = jsonFormat7(UserResponse.apply)
+  implicit val userResponseFormat: RootJsonFormat[UserResponse]       = jsonFormat8(UserResponse.apply)
+  implicit val emailVerificationConfirmResponseFormat: RootJsonFormat[EmailVerificationConfirmResponse] = jsonFormat1(EmailVerificationConfirmResponse.apply)
+  implicit val emailVerificationConfirmRequestFormat: RootJsonFormat[EmailVerificationConfirmRequest]   = jsonFormat1(EmailVerificationConfirmRequest.apply)
   implicit val authResponseFormat: RootJsonFormat[AuthResponse]       = jsonFormat2(AuthResponse.apply)
   implicit val authErrorResponseFormat: RootJsonFormat[AuthErrorResponse] = jsonFormat2(AuthErrorResponse.apply)
   implicit val googleOAuthStartResponseFormat: RootJsonFormat[GoogleOAuthStartResponse] = jsonFormat1(GoogleOAuthStartResponse.apply)

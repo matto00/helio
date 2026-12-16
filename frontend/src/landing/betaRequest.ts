@@ -7,6 +7,7 @@ export type BetaOutcome =
   | "alreadyBeta"
   | "cooldown"
   | "unavailable"
+  | "emailUnverified"
   | "error";
 
 /**
@@ -35,8 +36,20 @@ export async function requestBeta(fetchImpl: typeof fetch = fetch): Promise<Beta
       return "cooldown";
     case 503:
       return "unavailable";
+    case 403:
+      // HEL-1715: only the coded refusal means "verify your email"; any other 403 stays a generic error.
+      return (await refusalCode(response)) === "EMAIL_UNVERIFIED" ? "emailUnverified" : "error";
     default:
       return "error";
+  }
+}
+
+async function refusalCode(response: Response): Promise<string | null> {
+  try {
+    const body = (await response.json()) as { code?: unknown };
+    return typeof body.code === "string" ? body.code : null;
+  } catch {
+    return null;
   }
 }
 
@@ -45,5 +58,6 @@ export const BETA_MESSAGES: Record<Exclude<BetaOutcome, "signedOut">, string> = 
   alreadyBeta: "Your account already has beta access.",
   cooldown: "You asked recently. Please try again later.",
   unavailable: "Beta requests aren't available right now.",
+  emailUnverified: "Verify your email address first. Open Helio and use the banner to send a link.",
   error: "Something went wrong. Please try again.",
 };

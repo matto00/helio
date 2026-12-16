@@ -1,0 +1,4 @@
+{
+  "status": 400,
+  "body": { "message": "This verification link is not valid.", "code": "VERIFICATION_LINK_INVALID" }
+}

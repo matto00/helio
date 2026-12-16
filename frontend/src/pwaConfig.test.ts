@@ -121,3 +121,16 @@ describe("pwaConfig", () => {
     });
   });
 });
+
+describe("the verification page is always fetched from the network (HEL-1715)", () => {
+  const denied = (path: string) => navigateFallbackDenylist.some((pattern) => pattern.test(path));
+
+  it.each(["/verify-email", "/verify-email?x=1"])("denylists %s", (path) => {
+    expect(denied(path)).toBe(true);
+  });
+
+  it("does not denylist look-alike routes", () => {
+    expect(denied("/verify-emails")).toBe(false);
+    expect(denied("/verify-email/extra")).toBe(false);
+  });
+});

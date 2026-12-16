@@ -65,6 +65,8 @@ const SKIP = new Set([
   "MoveResourceFolderRequest", // HEL-2035: the same raw-JSON `folderId` rule for PUT /api/{data-sources,pipelines,connectors}/:id/folder.
   "DraftPreviewLine", // HEL-1630: a `oneOf` over five NDJSON line types (no single case class); the
   // five DraftPreview*Line case classes are checked field-by-field by DraftPreviewSeamSpec.
+  "UserEmailVerification", // HEL-1715: a bare string enum (the `emailVerification` field of UserResponse), no case class;
+  // EmailVerificationSeamSpec asserts the server's states equal shared-test-fixtures/email-verification/user-states.json.
   "DataSourceResponse", // HEL-933: response composed across the sealed trait's 7 case-class
   // subtypes (Csv/Rest/Sql/Static/Text/Pdf/Image), each with its own field list.
 ]);

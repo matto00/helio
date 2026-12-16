@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/auth/auth-error-response.schema.json",
   "title": "AuthErrorResponse",
-  "description": "A coded refusal from the auth surface: Google sign-in refused (403 unverified, 409 email held by another account) or password sign-up refused (409 email held by a Google account). The client picks its message by `code`.",
+  "description": "A coded refusal from the auth surface: Google sign-in refused (403 unverified, 409 email held by another account), password sign-up refused (409 email held by a Google account), and (HEL-1715) email verification: POST /api/auth/email-verification/confirm (400: the three VERIFICATION_LINK_* codes), POST /api/auth/email-verification/send (403 SESSION_REQUIRED for a PAT, 409 ALREADY_VERIFIED, 429 VERIFICATION_RATE_LIMITED with Retry-After, 503 EMAIL_UNAVAILABLE, 502 EMAIL_SEND_REJECTED or EMAIL_SEND_UNKNOWN) and the beta routes (403 EMAIL_UNVERIFIED). The client picks its message by `code`.",
   "type": "object",
   "properties": {
     "message": { "type": "string" },
@@ -12,7 +12,17 @@
         "GOOGLE_EMAIL_UNVERIFIED",
         "EMAIL_REGISTERED_WITH_PASSWORD",
         "EMAIL_REGISTERED_WITH_OTHER_GOOGLE",
-        "EMAIL_REGISTERED_WITH_GOOGLE"
+        "EMAIL_REGISTERED_WITH_GOOGLE",
+        "VERIFICATION_LINK_EXPIRED",
+        "VERIFICATION_LINK_USED",
+        "VERIFICATION_LINK_INVALID",
+        "SESSION_REQUIRED",
+        "ALREADY_VERIFIED",
+        "VERIFICATION_RATE_LIMITED",
+        "EMAIL_UNAVAILABLE",
+        "EMAIL_SEND_REJECTED",
+        "EMAIL_SEND_UNKNOWN",
+        "EMAIL_UNVERIFIED"
       ]
     }
   },

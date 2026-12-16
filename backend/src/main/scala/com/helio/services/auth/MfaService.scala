@@ -26,12 +26,14 @@ final class MfaService(
     // HEL-1574: when present, the session established by `verifyLogin` carries the user's preferences.
     preferenceRepo: Option[UserPreferenceRepository] = None,
     // HEL-499: shared with AuthService; `None` leaves verify unthrottled (fixtures).
-    loginThrottle: Option[LoginThrottle] = None
+    loginThrottle: Option[LoginThrottle] = None,
+    // HEL-1715: the session this service establishes returns the user with `emailVerification`.
+    emailVerification: EmailVerificationStates
 )(implicit ec: ExecutionContext) {
 
   import MfaService._
 
-  private val userResponses = new UserResponseAssembler(preferenceRepo)
+  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification)
 
   private def audit(
       actorUserId: Option[UserId],

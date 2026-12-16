@@ -29,6 +29,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | `dashboards`                   | `owner_id`             | NO ACTION |
 | `data_sources`                 | `owner_id`             | CASCADE   |
 | `dataset_rows`                 | `submit_user_id`       | SET NULL  |
+| `email_link_tokens`            | `user_id`              | CASCADE   |
 | `image_uploads`                | `owner_id`             | CASCADE   |
 | `invite_codes`                 | `user_id`              | NO ACTION |
 | `mcp_refresh_families`         | `user_id`              | CASCADE   |

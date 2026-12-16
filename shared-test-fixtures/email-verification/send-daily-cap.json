@@ -1,0 +1,8 @@
+{
+  "status": 429,
+  "retryAfterSeconds": 80000,
+  "body": {
+    "message": "You have requested the most verification links allowed for now. Try again in 23 hours.",
+    "code": "VERIFICATION_RATE_LIMITED"
+  }
+}

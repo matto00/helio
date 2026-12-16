@@ -56,6 +56,10 @@ export type PreferencesPatch = ShellPreferencesPatch &
 // (register/login/OAuth/GET /api/auth/me) via the backend's UserResponse.
 export type UserTier = "free" | "beta" | "owner";
 
+/** HEL-1715: whether this account's email address is proven (`schemas/auth/user-email-verification.schema.json`).
+ *  `link_pending`: a live link exists; `no_link`: none does; `unavailable`: this server cannot send email. */
+export type EmailVerificationState = "verified" | "link_pending" | "no_link" | "unavailable";
+
 export interface User {
   id: string;
   email: string;
@@ -64,6 +68,8 @@ export interface User {
   createdAt: string;
   preferences?: UserPreferences;
   tier: UserTier;
+  /** Absent from an older backend: the client then shows nothing. */
+  emailVerification?: EmailVerificationState;
 }
 
 // HEL-287 CodeQL #8: the session token is delivered via an HttpOnly

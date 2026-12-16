@@ -23,6 +23,11 @@ object BetaAccessError {
    *  hitting request-access or redeem. */
   final case class NotEligible(message: String) extends BetaAccessError
 
+  /** HEL-1715: the caller's email address is not verified yet; `403 EMAIL_UNVERIFIED`. */
+  final case class EmailUnverified(
+      message: String = "Verify your email address before requesting or redeeming Beta access."
+  ) extends BetaAccessError
+
   /** Per-user request-access cooldown has not yet elapsed (design.md D4, best-effort/in-memory,
    *  MAY reset on restart). */
   final case class Cooldown(

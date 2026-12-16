@@ -9,9 +9,47 @@ import { type FormEvent, useState } from "react";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { TextField } from "../../../shared/ui/index";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import {
+  LINK_REQUESTED_MESSAGE,
+  useSendVerificationLink,
+} from "../../auth/emailVerification/useSendVerificationLink";
 import { redeemInviteCodeThunk, requestBetaAccessThunk } from "../state/settingsSlice";
 import "./BetaAccessSection.css";
 import { SettingsRow } from "./SettingsLayout";
+
+function UnverifiedBetaNotice({ canSend }: { canSend: boolean }) {
+  const { status, send } = useSendVerificationLink();
+  return (
+    <div className="beta-access-section">
+      <SettingsRow label="Status">
+        <div className="beta-access-section__request">
+          <p className="beta-access-section__status">
+            Verify your email address to request Beta access or redeem an invite code.
+            {canSend ? "" : " This server cannot send email right now."}
+          </p>
+          {canSend && (
+            <button
+              type="button"
+              className="beta-access-section__request-btn"
+              onClick={send}
+              disabled={status.phase === "sending"}
+            >
+              {status.phase === "sending" ? "Sending…" : "Send verification link"}
+            </button>
+          )}
+          {status.phase === "requested" && (
+            <p className="beta-access-section__confirmation" role="status">
+              {LINK_REQUESTED_MESSAGE}
+            </p>
+          )}
+          {(status.phase === "refused" || status.phase === "error") && (
+            <InlineError error={status.message} />
+          )}
+        </div>
+      </SettingsRow>
+    </div>
+  );
+}
 
 export function BetaAccessSection() {
   const dispatch = useAppDispatch();
@@ -34,6 +72,12 @@ export function BetaAccessSection() {
         </SettingsRow>
       </div>
     );
+  }
+
+  // HEL-1715: the server refuses a request or redemption (403 EMAIL_UNVERIFIED) until the address is verified, so the
+  // controls would only fail; say what to do instead. An older backend reports no state: the controls show as before.
+  if (currentUser.emailVerification !== undefined && currentUser.emailVerification !== "verified") {
+    return <UnverifiedBetaNotice canSend={currentUser.emailVerification !== "unavailable"} />;
   }
 
   const isRequesting = requestStatus === "loading";

@@ -1,0 +1,3 @@
+{
+  "states": ["verified", "link_pending", "no_link", "unavailable"]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/email-verification-confirm-request.schema.json",
+  "title": "EmailVerificationConfirmRequest",
+  "description": "Body of POST /api/auth/email-verification/confirm (public, no session needed). The raw token comes from the emailed link's URL fragment.",
+  "type": "object",
+  "properties": { "token": { "type": "string", "minLength": 1, "maxLength": 128 } },
+  "required": ["token"],
+  "additionalProperties": false
+}
