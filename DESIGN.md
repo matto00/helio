@@ -202,6 +202,14 @@ idioms (dashed drop-target outlines), or semantic tinting, not a default hairlin
 - **Documented exception:** accent _preset swatches_ (`AccentPicker`),
   dashboard appearance presets (softened by migration V156; `theme.ts` and the migration must stay in sync, a test pins them), and chart series palettes are **data**, not
   styling — literal colors are fine there.
+- **Documented exception (HEL-2161): the Google sign-in button.** Google's branding guidelines
+  (https://developers.google.com/identity/branding-guidelines) bind this one control and win over the rules above where
+  they conflict: literal fills, strokes and text colours (light `#FFFFFF`/`#747775`/`#1F1F1F`, dark
+  `#131314`/`#8E918F`/`#E3E3E3`), the self-hosted Google Sans Medium family (with its matched fallback), the 4px corner
+  (tokens are 6/9px), the 10px logo gap, the 20px line height and a 1px hover ring. Google's own logo files are served
+  unmodified. Where Google's value equals a token (14px, Medium, 40px) the token is used. The rules relied on, the
+  date they were read and the assets are in `openspec/changes/archive/2026-12-16-google-official-signin-button/design.md` and
+  `frontend/src/features/auth/ui/google/SOURCE.md`; a token sweep must not change them.
 
 ### Surfaces & the opacity invariant
 

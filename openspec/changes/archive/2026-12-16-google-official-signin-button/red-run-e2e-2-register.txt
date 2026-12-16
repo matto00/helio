@@ -1,0 +1,122 @@
+Red run, repeated after implementation against the OLD button (LoginPage.tsx, RegisterPage.tsx, auth.css from 5743ea184; new component, stylesheet and google/ assets removed), the current e2e spec. 2026-12-16.
+Command: nice -n 19 npx playwright test e2e/hel2161-google-signin-button.spec.ts -g "register .*px (light|dark): Google" --reporter=list --trace=off 2>&1
+(DEV_PORT=7593 BACKEND_PORT=10500, lane database.) Complete stdout below, unfiltered. ESC bytes of the colour sequences are not reproduced ("[2m" etc.).
+
+Running 4 tests using 1 worker
+
+  ✘  1 [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 390px light: Google's specified button (6.8s)
+  ✘  2 [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 390px dark: Google's specified button (6.7s)
+  ✘  3 [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 1280px light: Google's specified button (6.8s)
+  ✘  4 [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 1280px dark: Google's specified button (6.7s)
+[HEL-1301 e2e] deleted 0 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 390px light: Google's specified button
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.google-signin-btn')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.google-signin-btn')[22m
+
+
+      39 |   const google = await mockGoogle(page);
+      40 |   await page.goto(path, { waitUntil: "domcontentloaded" });
+    > 41 |   await expect(page.locator(SELECTOR)).toBeVisible();
+         |                                        ^
+      42 |   await fontsSettled(page);
+      43 |   return google;
+      44 | }
+        at open (/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:41:40)
+        at /home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:55:9
+
+    Error Context: test-results/hel2161-google-signin-butt-44c92-t-Google-s-specified-button-dev/error-context.md
+
+  2) [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 390px dark: Google's specified button
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.google-signin-btn')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.google-signin-btn')[22m
+
+
+      39 |   const google = await mockGoogle(page);
+      40 |   await page.goto(path, { waitUntil: "domcontentloaded" });
+    > 41 |   await expect(page.locator(SELECTOR)).toBeVisible();
+         |                                        ^
+      42 |   await fontsSettled(page);
+      43 |   return google;
+      44 | }
+        at open (/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:41:40)
+        at /home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:55:9
+
+    Error Context: test-results/hel2161-google-signin-butt-0c113-k-Google-s-specified-button-dev/error-context.md
+
+  3) [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 1280px light: Google's specified button
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.google-signin-btn')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.google-signin-btn')[22m
+
+
+      39 |   const google = await mockGoogle(page);
+      40 |   await page.goto(path, { waitUntil: "domcontentloaded" });
+    > 41 |   await expect(page.locator(SELECTOR)).toBeVisible();
+         |                                        ^
+      42 |   await fontsSettled(page);
+      43 |   return google;
+      44 | }
+        at open (/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:41:40)
+        at /home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:55:9
+
+    Error Context: test-results/hel2161-google-signin-butt-5fdb4-t-Google-s-specified-button-dev/error-context.md
+
+  4) [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 1280px dark: Google's specified button
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.google-signin-btn')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.google-signin-btn')[22m
+
+
+      39 |   const google = await mockGoogle(page);
+      40 |   await page.goto(path, { waitUntil: "domcontentloaded" });
+    > 41 |   await expect(page.locator(SELECTOR)).toBeVisible();
+         |                                        ^
+      42 |   await fontsSettled(page);
+      43 |   return google;
+      44 | }
+        at open (/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:41:40)
+        at /home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:55:9
+
+    Error Context: test-results/hel2161-google-signin-butt-4715e-k-Google-s-specified-button-dev/error-context.md
+
+  4 failed
+    [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 390px light: Google's specified button
+    [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 390px dark: Google's specified button
+    [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 1280px light: Google's specified button
+    [dev] › e2e/hel2161-google-signin-button.spec.ts:53:11 › register 1280px dark: Google's specified button

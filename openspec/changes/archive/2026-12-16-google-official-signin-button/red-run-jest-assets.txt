@@ -1,0 +1,135 @@
+Red run, repeated after implementation against the OLD button (LoginPage.tsx, RegisterPage.tsx, auth.css from 5743ea184; GoogleSignInButton.tsx/.css and google/ removed). 2026-12-16.
+Command (frontend/): DEBUG_PRINT_LIMIT=0 nice -n 19 npx jest --maxWorkers=3 --testPathPatterns="features/auth/ui/GoogleSignInButton.assets.test.ts" 2>&1
+Complete stdout below, unfiltered.
+
+FAIL src/features/auth/ui/GoogleSignInButton.assets.test.ts
+  ● Google button assets (HEL-2161) › serves Google's light and dark logo PNGs byte for byte
+
+    ENOENT: no such file or directory, open '/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/frontend/src/features/auth/ui/google/google-g-light.png'
+
+       7 | const UI = __dirname;
+       8 | const GOOGLE = path.join(UI, "google");
+    >  9 | const read = (p: string) => fs.readFileSync(p);
+         |                                ^
+      10 | const sha256 = (p: string) => createHash("sha256").update(read(p)).digest("hex");
+      11 |
+      12 | const LIGHT = "2bc2ae8e4c67de66d74bf1deed12cd8f22981270266a487576b671b0b4df361c";
+
+      at read (src/features/auth/ui/GoogleSignInButton.assets.test.ts:9:32)
+      at sha256 (src/features/auth/ui/GoogleSignInButton.assets.test.ts:10:59)
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:29:12)
+
+  ● Google button assets (HEL-2161) › ships the OFL text beside the font subset and records its source
+
+    ENOENT: no such file or directory, open '/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/frontend/src/features/auth/ui/google/OFL.txt'
+
+       7 | const UI = __dirname;
+       8 | const GOOGLE = path.join(UI, "google");
+    >  9 | const read = (p: string) => fs.readFileSync(p);
+         |                                ^
+      10 | const sha256 = (p: string) => createHash("sha256").update(read(p)).digest("hex");
+      11 |
+      12 | const LIGHT = "2bc2ae8e4c67de66d74bf1deed12cd8f22981270266a487576b671b0b4df361c";
+
+      at read (src/features/auth/ui/GoogleSignInButton.assets.test.ts:9:32)
+      at sha256 (src/features/auth/ui/GoogleSignInButton.assets.test.ts:10:59)
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:34:12)
+
+  ● GoogleSignInButton.css (HEL-2161) › loads nothing from another origin
+
+    ENOENT: no such file or directory, open '/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/frontend/src/features/auth/ui/GoogleSignInButton.css'
+
+      14 | const OFL = "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958";
+      15 |
+    > 16 | const css = () => fs.readFileSync(path.join(UI, "GoogleSignInButton.css"), "utf8");
+         |                      ^
+      17 |
+      18 | /** Every `selector { body }` block, comments stripped. */
+      19 | function blocks(text: string): { selector: string; body: string }[] {
+
+      at css (src/features/auth/ui/GoogleSignInButton.assets.test.ts:16:22)
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:44:18)
+
+  ● GoogleSignInButton.css (HEL-2161) › keeps the font file from becoming a data: URL (the policy forbids data: fonts)
+
+    ENOENT: no such file or directory, open '/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/frontend/src/features/auth/ui/GoogleSignInButton.css'
+
+      14 | const OFL = "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958";
+      15 |
+    > 16 | const css = () => fs.readFileSync(path.join(UI, "GoogleSignInButton.css"), "utf8");
+         |                      ^
+      17 |
+      18 | /** Every `selector { body }` block, comments stripped. */
+      19 | function blocks(text: string): { selector: string; body: string }[] {
+
+      at css (src/features/auth/ui/GoogleSignInButton.assets.test.ts:16:22)
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:50:18)
+
+  ● GoogleSignInButton.css (HEL-2161) › declares a metric-matched fallback face and puts Google Sans first in the stack
+
+    ENOENT: no such file or directory, open '/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/frontend/src/features/auth/ui/GoogleSignInButton.css'
+
+      14 | const OFL = "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958";
+      15 |
+    > 16 | const css = () => fs.readFileSync(path.join(UI, "GoogleSignInButton.css"), "utf8");
+         |                      ^
+      17 |
+      18 | /** Every `selector { body }` block, comments stripped. */
+      19 | function blocks(text: string): { selector: string; body: string }[] {
+
+      at css (src/features/auth/ui/GoogleSignInButton.assets.test.ts:16:22)
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:61:12)
+
+  ● GoogleSignInButton.css (HEL-2161) › maps the light logo to the app's light theme and the dark logo to its dark theme
+
+    ENOENT: no such file or directory, open '/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/frontend/src/features/auth/ui/GoogleSignInButton.css'
+
+      14 | const OFL = "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958";
+      15 |
+    > 16 | const css = () => fs.readFileSync(path.join(UI, "GoogleSignInButton.css"), "utf8");
+         |                      ^
+      17 |
+      18 | /** Every `selector { body }` block, comments stripped. */
+      19 | function blocks(text: string): { selector: string; body: string }[] {
+
+      at css (src/features/auth/ui/GoogleSignInButton.assets.test.ts:16:22)
+      at withLogo (src/features/auth/ui/GoogleSignInButton.assets.test.ts:70:14)
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:71:19)
+
+  ● GoogleSignInButton.css (HEL-2161) › uses Google's specified fills, strokes and text colours
+
+    ENOENT: no such file or directory, open '/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/frontend/src/features/auth/ui/GoogleSignInButton.css'
+
+      14 | const OFL = "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958";
+      15 |
+    > 16 | const css = () => fs.readFileSync(path.join(UI, "GoogleSignInButton.css"), "utf8");
+         |                      ^
+      17 |
+      18 | /** Every `selector { body }` block, comments stripped. */
+      19 | function blocks(text: string): { selector: string; body: string }[] {
+
+      at css (src/features/auth/ui/GoogleSignInButton.assets.test.ts:16:22)
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:83:18)
+
+  ● auth.css after HEL-2161 › no longer styles the old Google button
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      92 |
+      93 |   it("no longer styles the old Google button", () => {
+    > 94 |     expect(auth().includes("auth-google-btn")).toBe(false);
+         |                                                ^
+      95 |   });
+      96 |
+      97 |   it("keeps the consent page's secondary button recipe", () => {
+
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.assets.test.ts:94:48)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 1 passed, 9 total
+Snapshots:   0 total
+Time:        2.291 s
+Ran all test suites matching features/auth/ui/GoogleSignInButton.assets.test.ts.

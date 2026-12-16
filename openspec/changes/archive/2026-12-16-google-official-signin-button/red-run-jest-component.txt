@@ -1,0 +1,17 @@
+Red run, repeated after implementation against the OLD button (LoginPage.tsx, RegisterPage.tsx, auth.css from 5743ea184; GoogleSignInButton.tsx/.css and google/ removed). 2026-12-16.
+Command (frontend/): DEBUG_PRINT_LIMIT=0 nice -n 19 npx jest --maxWorkers=3 --testPathPatterns="features/auth/ui/GoogleSignInButton.test.tsx" 2>&1
+Complete stdout below, unfiltered. The terminal colour escape bytes (ESC) are not reproduced, so "[96m" etc. are the remains of ANSI sequences.
+
+FAIL src/features/auth/ui/GoogleSignInButton.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/auth/ui/GoogleSignInButton.test.tsx[0m:[93m3[0m:[93m36[0m - [91merror[0m[90m TS2307: [0mCannot find module './GoogleSignInButton' or its corresponding type declarations.
+
+    [7m3[0m import { GoogleSignInButton } from "./GoogleSignInButton";
+    [7m [0m [91m                                   ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        3.605 s
+Ran all test suites matching features/auth/ui/GoogleSignInButton.test.tsx.
