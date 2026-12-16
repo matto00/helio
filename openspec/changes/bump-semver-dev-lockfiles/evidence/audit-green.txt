@@ -1,0 +1,27 @@
+After the lockfile change and a fresh `npm ci` at root and in frontend/ (npm ls semver: only 6.3.2 and 7.8.6).
+The yellow "Consider not allowlisting paths: GHSA-fc5q-39xc-vjpf|..." line audit-ci prints for the existing picomatch allowlist is omitted below; it is identical to the red files.
+
+### audit-ci root: npx audit-ci --config .audit-ci.jsonc
+{ "advisories": {}, "metadata": { "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 }, "dependencies": { "prod": 83, "dev": 532, "optional": 27, "peer": 3, "peerOptional": 0, "total": 617 } } }
+Passed npm security audit.
+EXIT 0
+
+### audit-ci frontend: (cd frontend) npx audit-ci --config .audit-ci.jsonc
+{ "advisories": {}, "metadata": { "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 }, "dependencies": { "prod": 166, "dev": 809, "optional": 105, "peer": 0, "peerOptional": 0, "total": 974 } } }
+Passed npm security audit.
+EXIT 0
+
+### audit-ci helio-mcp: npx audit-ci --config helio-mcp/.audit-ci.jsonc --directory helio-mcp
+{ "advisories": {}, "metadata": { "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 }, "dependencies": { "prod": 95, "dev": 42, "optional": 27, "peer": 0, "peerOptional": 0, "total": 136 } } }
+Passed npm security audit.
+EXIT 0
+
+### npm audit --omit=dev --audit-level=moderate (root)
+found 0 vulnerabilities
+EXIT 0
+### npm audit --omit=dev --audit-level=moderate (frontend/)
+found 0 vulnerabilities
+EXIT 0
+### npm audit --omit=dev --audit-level=moderate (helio-mcp/)
+found 0 vulnerabilities
+EXIT 0
