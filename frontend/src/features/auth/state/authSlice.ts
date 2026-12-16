@@ -2,6 +2,9 @@ import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/tool
 import { isAxiosError } from "axios";
 
 import { awaitWarmClear } from "../../dashboards/tabs/warm/clearWarmHook";
+import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
+import { discardEarlierSession } from "./discardEarlierSession";
+import { runSessionCheck } from "./sessionCheck";
 import {
   getMeRequest,
   loginRequest,
@@ -27,7 +30,9 @@ import type {
 
 export interface AuthState {
   currentUser: User | null;
-  status: "idle" | "loading" | "authenticated" | "unauthenticated";
+  /** `unavailable` (HEL-1577): the session check got no answer (every retry failed), so whether the user is signed in
+   *  is unknown. Nothing is cleared and nothing redirects; protected routes show an error state with a Retry button. */
+  status: "idle" | "loading" | "authenticated" | "unauthenticated" | "unavailable";
   // F-091: kept separate from `status`, which also carries the unconditional
   // session-rehydration check that fires on every app mount (App.tsx
   // dispatches rehydrateAuth() whenever status is "idle"). Login/register
@@ -59,17 +64,23 @@ export function isMfaRequiredResponse(result: LoginResult): result is MfaRequire
 // HEL-287 CodeQL #8: the session identity now lives in an HttpOnly cookie
 // (never JS-readable), so rehydration on load can't check for a token —
 // it calls GET /api/auth/me unconditionally (the cookie attaches
-// automatically via httpClient's withCredentials) and lets the response
-// (200 = authenticated, 401 = not logged in) decide the outcome.
+// automatically via httpClient's withCredentials). HEL-1577: 200 = authenticated and 401 = not logged in are the only
+// answers about the session; a 429, 5xx or network failure is retried (`runSessionCheck`) and, when nothing ever
+// answers, leaves the status `unavailable` rather than signing anyone out. A sign-in, MFA challenge or sign-out that
+// lands while the check waits wins: the session epoch is the single rule (`isSuperseded`). A check only ever starts at
+// epoch 0 (the first load, or a Retry from `unavailable`, which needs a check that was never superseded), and every
+// accepted sign-in at epoch 0 bumps it through `discardEarlierSession`, as does every `clearAuth`.
 export const rehydrateAuth = createAsyncThunk<void, void>(
   "auth/rehydrateAuth",
   async (_, { dispatch }) => {
-    try {
-      const user = await getMeRequest();
-      dispatch(setAuth({ user }));
-    } catch {
-      dispatch(clearAuth());
-    }
+    const startEpoch = getSessionEpoch();
+    const result = await runSessionCheck({
+      request: getMeRequest,
+      isSuperseded: () => getSessionEpoch() !== startEpoch,
+    });
+    if (result.kind === "user") dispatch(setAuth({ user: result.user }));
+    else if (result.kind === "signedOut") dispatch(clearAuth());
+    else if (result.kind === "unavailable") dispatch(setUnavailable());
   },
 );
 
@@ -77,9 +88,11 @@ export const login = createAsyncThunk<
   LoginResult,
   { email: string; password: string },
   { rejectValue: string }
->("auth/login", async (credentials, { rejectWithValue }) => {
+>("auth/login", async (credentials, { dispatch, rejectWithValue }) => {
   try {
-    return await loginRequest(credentials);
+    const result = await loginRequest(credentials);
+    await discardEarlierSession(dispatch, clearAuth());
+    return result;
   } catch (err) {
     const serverMessage =
       isAxiosError(err) && typeof err.response?.data?.message === "string"
@@ -93,9 +106,11 @@ export const register = createAsyncThunk<
   AuthResponse,
   { email: string; password: string; displayName?: string },
   { rejectValue: RegisterRejection }
->("auth/register", async (payload, { rejectWithValue }) => {
+>("auth/register", async (payload, { dispatch, rejectWithValue }) => {
   try {
-    return await registerRequest(payload);
+    const result = await registerRequest(payload);
+    await discardEarlierSession(dispatch, clearAuth());
+    return result;
   } catch (err) {
     const data = isAxiosError(err) ? err.response?.data : undefined;
     const message = typeof data?.message === "string" ? data.message : "Registration failed.";
@@ -116,9 +131,11 @@ export const handleOAuthCallback = createAsyncThunk<
   LoginResult,
   { code: string; state?: string },
   { rejectValue: string }
->("auth/handleOAuthCallback", async ({ code, state }, { rejectWithValue }) => {
+>("auth/handleOAuthCallback", async ({ code, state }, { dispatch, rejectWithValue }) => {
   try {
-    return await oauthCallbackRequest(code, state);
+    const result = await oauthCallbackRequest(code, state);
+    await discardEarlierSession(dispatch, clearAuth());
+    return result;
   } catch (err) {
     // HEL-1856: a coded Google refusal rejects with its code so the callback page can route to a distinct login error;
     // every other failure keeps the generic value.
@@ -261,6 +278,10 @@ const authSlice = createSlice({
       else next.assistantModel = action.payload;
       state.currentUser.preferences = next;
     },
+    /** HEL-1577: the session check ended without an answer. Only while it is still the thing deciding (`loading`). */
+    setUnavailable(state) {
+      if (state.status === "loading") state.status = "unavailable";
+    },
     clearAuth(state) {
       state.currentUser = null;
       state.status = "unauthenticated";
@@ -294,8 +315,9 @@ const authSlice = createSlice({
         state.submitStatus = "idle";
         state.mfaChallenge = null;
       })
+      // HEL-1577 D5b: a rejected sign-in says nothing about the session, so `status` and `currentUser` are left to the
+      // session check (a 200 it already delivered must not be overwritten).
       .addCase(login.rejected, (state) => {
-        state.status = "unauthenticated";
         state.submitStatus = "idle";
       })
       // register — same submitStatus treatment as login (F-091).
@@ -308,12 +330,10 @@ const authSlice = createSlice({
         state.submitStatus = "idle";
       })
       .addCase(register.rejected, (state) => {
-        state.status = "unauthenticated";
         state.submitStatus = "idle";
       })
-      .addCase(handleOAuthCallback.pending, (state) => {
-        state.status = "loading";
-      })
+      // HEL-1577 D5b: `pending` no longer sets `loading` (the check running beside the callback page owns it) and
+      // `rejected` leaves the session alone.
       .addCase(handleOAuthCallback.fulfilled, (state, action) => {
         // HEL-702 design.md D7: same mfaRequired branch as login.fulfilled above.
         if (isMfaRequiredResponse(action.payload)) {
@@ -324,10 +344,6 @@ const authSlice = createSlice({
         state.currentUser = action.payload.user;
         state.status = "authenticated";
         state.mfaChallenge = null;
-      })
-      .addCase(handleOAuthCallback.rejected, (state) => {
-        state.currentUser = null;
-        state.status = "unauthenticated";
       })
       .addCase(verifyMfa.pending, (state) => {
         state.status = "loading";
@@ -359,6 +375,7 @@ const authSlice = createSlice({
 
 export const {
   setAuth,
+  setUnavailable,
   clearAuth,
   applyShellPreferences,
   applyAppearancePreferences,

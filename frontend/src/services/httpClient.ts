@@ -42,8 +42,10 @@ export function setupAuthInterceptor(
         // is unmatched and falls through to `authenticate`); the caller falls back to the legacy redirect, which a
         // sign-out plus an SPA navigation to /login here would race.
         /* eslint-disable no-restricted-syntax -- HEL-2117: substring checks on the request path, not a URL fetched */
+        // HEL-1577: also skip `/api/auth/login`, where a 401 is a wrong password, not an ended session; the form shows it.
         if (
           !url.includes("/api/auth/me") &&
+          !url.includes("/api/auth/login") &&
           !url.includes("/api/auth/mfa") &&
           !url.includes("/api/auth/google/start")
         ) {

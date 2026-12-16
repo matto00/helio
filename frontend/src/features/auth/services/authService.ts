@@ -11,6 +11,9 @@ import type {
 } from "../types/user";
 import { httpClient } from "../../../services/httpClient";
 
+/** A cold backend start can take tens of seconds, so the session check waits that long for one answer (HEL-1577). */
+const SESSION_CHECK_TIMEOUT_MS = 30_000;
+
 interface LoginPayload {
   email: string;
   password: string;
@@ -39,7 +42,10 @@ export async function logoutRequest(): Promise<void> {
 }
 
 export async function getMeRequest(): Promise<User> {
-  const response = await httpClient.get<User>("/api/auth/me");
+  // HEL-1577: bounded, so a backend that accepts the connection and never answers ends in a retry, not a hung page.
+  const response = await httpClient.get<User>("/api/auth/me", {
+    timeout: SESSION_CHECK_TIMEOUT_MS,
+  });
   return response.data;
 }
 

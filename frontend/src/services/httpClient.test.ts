@@ -61,6 +61,34 @@ describe("setupAuthInterceptor", () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
+  // HEL-1577: a wrong password is a 401 on POST /api/auth/login too; it is not an ended session, so the form shows it
+  // inline instead of a sign-out plus a navigation that would wipe it.
+  it("neither clears auth nor navigates on a 401 from /api/auth/login (a wrong password)", async () => {
+    const error = Object.assign(new Error("Unauthorized"), {
+      isAxiosError: true,
+      response: { status: 401 },
+      config: { url: "/api/auth/login" },
+    });
+
+    await expect(getLastInterceptor().rejected(error)).rejects.toThrow("Unauthorized");
+
+    expect(mockDispatch).not.toHaveBeenCalled();
+    expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
+  it("still clears auth and navigates on a 401 from a path that merely resembles an auth path", async () => {
+    const error = Object.assign(new Error("Unauthorized"), {
+      isAxiosError: true,
+      response: { status: 401 },
+      config: { url: "/api/auth/preferences" },
+    });
+
+    await expect(getLastInterceptor().rejected(error)).rejects.toThrow("Unauthorized");
+
+    expect(mockDispatch).toHaveBeenCalledWith({ type: "auth/clearAuth" });
+    expect(mockNavigate).toHaveBeenCalledWith("/login");
+  });
+
   // HEL-702: a wrong TOTP/backup code also returns 401 on `/api/auth/mfa/*`
   // (`ServiceError.Unauthorized`), but it's a credential-proof failure, not
   // "your session is invalid" -- a hard navigate here would blow away the

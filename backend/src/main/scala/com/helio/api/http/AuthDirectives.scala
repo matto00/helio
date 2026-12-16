@@ -3,12 +3,14 @@ package com.helio.api.http
 import com.helio.api.ErrorResponse
 import org.apache.pekko.http.scaladsl.model.{HttpMethods, StatusCodes}
 import org.apache.pekko.http.scaladsl.model.headers.{Authorization, OAuth2BearerToken}
-import org.apache.pekko.http.scaladsl.server.{Directive0, Directive1}
+import org.apache.pekko.http.scaladsl.server.{Directive0, Directive1, StandardRoute}
 import org.apache.pekko.http.scaladsl.server.Directives._
 import com.helio.api.protocols.ResourceProtocol
 import com.helio.domain.model.{AuditSource, AuthenticatedUser, TokenScope}
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, UserSessionRepository}
 import com.helio.services.auth.ApiTokenService
+
+import org.slf4j.LoggerFactory
 
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
@@ -18,6 +20,17 @@ class AuthDirectives(
     apiTokenRepo: Option[ApiTokenRepository] = None
 )(implicit ec: ExecutionContext)
     extends ResourceProtocol {
+
+  private val log = LoggerFactory.getLogger(classOf[AuthDirectives])
+
+  /** HEL-1577: a lookup that FAILS (a database error) is not an invalid credential. It is `503` (fixed message, no
+   *  exception text, and the route never runs), because `401` makes the web client sign the user out and helio-mcp
+   *  read the token as revoked. The failure is logged by class only: the exception message of a driver error may
+   *  carry the credential's hash or a connection string. */
+  private def lookupFailed(cause: Throwable): StandardRoute = {
+    log.warn("Credential lookup failed ({}); answering 503", cause.getClass.getName)
+    complete(StatusCodes.ServiceUnavailable, ErrorResponse(AuthDirectives.LookupUnavailableMessage))
+  }
 
   /** PAT lookup: only attempted for tokens in the `helio_pat_` namespace and
    *  only when a token repository is wired (kept optional so existing
@@ -74,7 +87,8 @@ class AuthDirectives(
   /** Resolves the caller's identity from the session cookie or a PAT bearer
    *  token and provides it to the inner route. Returns 401 with a JSON error
    *  body if neither credential is present, or if the one that is present
-   *  does not resolve to a valid user — always a `complete` (not a
+   *  does not resolve to a valid user (a lookup that FAILS is `503`, HEL-1577,
+   *  never `401`) — always a `complete` (not a
    *  rejection) so the error shape is consistent regardless of the route
    *  tree or credential kind. */
   val authenticate: Directive1[AuthenticatedUser] =
@@ -83,7 +97,7 @@ class AuthDirectives(
         onComplete(resolved).flatMap {
           case Success(Some(user)) => provide(user)
           case Success(None)       => complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
-          case Failure(_)          => complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
+          case Failure(cause)      => lookupFailed(cause)
         }
       case None =>
         complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
@@ -102,7 +116,7 @@ class AuthDirectives(
         onComplete(resolved).flatMap {
           case Success(Some(user)) => provide(Some(user))
           case Success(None)       => complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
-          case Failure(_)          => complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
+          case Failure(cause)      => lookupFailed(cause)
         }
       case None => provide(None)
     }
@@ -112,15 +126,15 @@ class AuthDirectives(
    *  out-of-band handoff, so a credential that is present but does not resolve (unknown, expired or revoked session
    *  cookie, revoked PAT) is treated as no credential: `None`, and the request proceeds anonymously. A credential that
    *  DOES resolve yields `Some(user)` unchanged, so the service's owner check still applies to a valid foreign session.
-   *  A failed lookup (e.g. a DB error) is not a stale credential and stays `401`, exactly as in
-   *  [[optionalAuthenticate]]. [[authenticate]] and [[optionalAuthenticate]] are unchanged. */
+   *  A failed lookup (e.g. a DB error) is not a stale credential and answers `503` (HEL-1577), exactly as in
+   *  [[optionalAuthenticate]]. */
   val completionIdentity: Directive1[Option[AuthenticatedUser]] =
     identity.flatMap {
       case Some(resolved) =>
         onComplete(resolved).flatMap {
           case Success(Some(user)) => provide(Some(user))
           case Success(None)       => provide(None)
-          case Failure(_)          => complete(StatusCodes.Unauthorized, ErrorResponse("Unauthorized"))
+          case Failure(cause)      => lookupFailed(cause)
         }
       case None => provide(None)
     }
@@ -173,7 +187,8 @@ class AuthDirectives(
                       if (firstSegment.contains("hooks")) provide(Some(TokenScope(tokenId, allowedIds)))
                       else complete(StatusCodes.Forbidden, ErrorResponse("Forbidden"))
                     }
-                  case _ => provide(None)
+                  case Failure(cause) => lookupFailed(cause)
+                  case _              => provide(None)
                 }
             }
           case _ => provide(None)
@@ -212,4 +227,6 @@ class AuthDirectives(
 object AuthDirectives {
   val CsrfHeaderName: String  = "X-Helio-Requested-With"
   val CsrfHeaderValue: String = "1"
+  /** Fixed body of the `503` a failed credential lookup answers (HEL-1577); never carries exception text. */
+  val LookupUnavailableMessage: String = "Service temporarily unavailable"
 }

@@ -44,7 +44,8 @@ describe("handleOAuthCallback thunk", () => {
     expect(store.getState().auth.currentUser).toEqual(oauthUser);
   });
 
-  it("sets unauthenticated state on OAuth callback failure", async () => {
+  // HEL-1577 D5b: a failed callback does not decide the session; the check running beside it does.
+  it("leaves the session status alone on OAuth callback failure", async () => {
     mockedAuthService.oauthCallbackRequest.mockRejectedValue(new Error("exchange failed"));
 
     const store = makeStore();
@@ -52,7 +53,7 @@ describe("handleOAuthCallback thunk", () => {
 
     expect(handleOAuthCallback.rejected.match(result)).toBe(true);
     expect(result.payload).toBe("OAuth sign-in failed.");
-    expect(store.getState().auth.status).toBe("unauthenticated");
+    expect(store.getState().auth.status).toBe("idle");
     expect(store.getState().auth.currentUser).toBeNull();
   });
 

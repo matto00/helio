@@ -1,0 +1,48 @@
+HEL-1577 mutations (task 4.5). Each: one edit to the implementation, the named jest files run with
+`nice -n 19 npx jest --config jest.config.cjs --testPathPatterns=<files> --maxWorkers=2`, the failing test titles and the
+jest "Tests:" line reproduced below as printed (titles via grep of the runner's "●" lines), then the edit reverted.
+
+M1  sessionCheck.ts judge(): `if (response.status === 401)` -> `if (response.status === 401 || response.status === 429)`   [a 429 signs the user out]
+    Tests: 9 failed, 14 passed, 23 total
+      429 with Retry-After: 7 waits at least 7 s, stays loading, then signs in
+      a 429 with no Retry-After backs off
+      adds 0-3 s of jitter on top of Retry-After, never less than asked
+      a Retry-After that is not whole non-negative seconds ("1.5" / "-3" / "" / "soon" / HTTP date) falls back to backoff
+      stops at once when the next wait would end more than 75 s after the start
+
+M2  sessionCheck.ts parseRetryAfterMs(): `!/^\d+$/.test(text)` -> `text === ""`   [negative / fractional / date accepted]
+    Tests: 1 failed, 22 passed, 23 total
+      a Retry-After that is not whole non-negative seconds ("-3") falls back to backoff
+    (an HTTP date and "1.5" are still refused by the `Number.isSafeInteger` line behind it, so they stay green: two guards.)
+
+M3  sessionCheck.ts: delete the `isSuperseded()` check after the sleep
+    Tests: 3 failed, 33 passed, 36 total
+      login / register / OAuth callback "discards the earlier session's state before B's session lands, and a later 401 changes nothing"
+
+M4  sessionCheck.ts: delete the `isSuperseded()` check between a failed request and its verdict (first run: 37 passed, NOT caught;
+    test "a sign-in that lands while the FIRST request is in flight is not undone by that request's 401" added, then:)
+    Tests: 1 failed, 36 passed, 37 total
+      a sign-in that lands while the FIRST request is in flight is not undone by that request's 401
+
+M5  authSlice.ts login: delete `await discardEarlierSession(dispatch, clearAuth())`  +  register.rejected sets status "unauthenticated"
+    Tests: 3 failed, 34 passed, 37 total
+      register rejected AFTER the check answered 200: stays signed in
+      an MFA challenge is kept (not cleared by the check's 401), and A's state is gone
+      login discards the earlier session's state before B's session lands, and a later 401 changes nothing
+
+M6  httpClient.ts: delete `!url.includes("/api/auth/login") &&`      M7  ProtectedRoute.tsx: `if (retrying || status === "unavailable")` -> `if (status === "unavailable")`
+    (run together)
+    Tests: 3 failed, 55 passed, 58 total
+      setupAuthInterceptor › neither clears auth nor navigates on a 401 from /api/auth/login (a wrong password)
+      ProtectedRoute … › Retry: shows Retrying… (disabled) while the check runs, then renders the page on 200
+      ProtectedRoute … › a second click while a check runs starts no second check
+
+M8  authSlice.ts setUnavailable(): `if (state.status === "loading") state.status = "unavailable"` -> `state.status = "unavailable"`
+    (first run: not caught; test "setUnavailable only applies while the check is still the thing deciding" added, then:)
+    Tests: 1 failed, 23 passed, 24 total
+      setUnavailable only applies while the check is still the thing deciding (status loading)
+
+M9  backend AuthDirectives: the unfixed `Failure(_) => 401` is the mutation; evidence/red-backend.txt is its run
+    (5 of 7 tests failed: authenticate, optionalAuthenticate, completionIdentity, a failed token lookup, a failed scope lookup).
+
+After every revert the same files were re-run green (final: 25 suites, 230 tests passed under features/auth + httpClient).

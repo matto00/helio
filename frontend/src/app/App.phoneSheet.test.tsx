@@ -4,6 +4,7 @@ import {
   listConversations as listConversationsRequest,
 } from "../features/assistant/services/assistantConversationsService";
 import { getMeRequest } from "../features/auth/services/authService";
+import { unauthorizedError } from "../features/auth/test/authSliceFixtures";
 import { fetchSources as fetchSourcesRequest } from "../features/sources/services/dataSourceService";
 import {
   fetchDashboards as fetchDashboardsRequest,
@@ -239,7 +240,7 @@ describe("App", () => {
     // httpOnly cookie, not a token this test can pre-seed/omit) — reject
     // getMeRequest for this test only so rehydration doesn't re-authenticate
     // the "no cookie" scenario back to authenticated.
-    getMeRequestMock.mockRejectedValueOnce(new Error("no session"));
+    getMeRequestMock.mockRejectedValueOnce(unauthorizedError());
     renderApp({ initialPath: "/pipelines", authenticated: false });
 
     await waitFor(() =>

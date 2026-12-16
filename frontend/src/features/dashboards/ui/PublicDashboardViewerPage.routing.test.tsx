@@ -23,7 +23,13 @@ import * as publicDashboardService from "../services/publicDashboardService";
 import { publicPanelsResult } from "../../../test/publicPanelsResult";
 
 jest.mock("../../auth/services/authService", () => ({
-  getMeRequest: jest.fn().mockRejectedValue(new Error("unauthenticated")),
+  // HEL-1577: a signed-out visitor is a real 401 (any other failure is "unavailable", never a sign-out).
+  getMeRequest: jest.fn().mockRejectedValue(
+    Object.assign(new Error("unauthenticated"), {
+      isAxiosError: true,
+      response: { status: 401 },
+    }),
+  ),
   logoutRequest: jest.fn().mockResolvedValue(undefined),
   oauthCallbackRequest: jest.fn(),
 }));

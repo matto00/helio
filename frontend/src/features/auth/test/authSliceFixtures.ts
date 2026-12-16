@@ -1,4 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { AxiosError, type AxiosResponse } from "axios";
 
 import type { AuthResponse, MfaRequiredResponse, User } from "../types/user";
 import { authReducer } from "../state/authSlice";
@@ -25,6 +26,25 @@ export const testMfaRequiredResponse: MfaRequiredResponse = {
   mfaRequired: true,
   challengeToken: "challenge-token-123",
 };
+
+/** HEL-1577: what the server answers a signed-out `GET /api/auth/me` with. Only a real 401 means "signed out" now, so a
+ *  fixture that stands for a signed-out visitor rejects with this, not with a plain `Error`. */
+export function unauthorizedError(): AxiosError {
+  const response = {
+    status: 401,
+    headers: {},
+    data: {},
+    statusText: "",
+    config: {},
+  } as AxiosResponse;
+  return new AxiosError(
+    "Request failed with status code 401",
+    "ERR_BAD_REQUEST",
+    undefined,
+    undefined,
+    response,
+  );
+}
 
 export function makeStore() {
   return configureStore({ reducer: { auth: authReducer } });

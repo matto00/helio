@@ -1,4 +1,5 @@
 import { configureStore, createListenerMiddleware } from "@reduxjs/toolkit";
+import { AxiosError } from "axios";
 
 import * as authService from "../services/authService";
 import type { AuthResponse, MfaRequiredResponse, User } from "../types/user";
@@ -14,6 +15,7 @@ import {
   setAuth,
   verifyMfa,
 } from "./authSlice";
+import { unauthorizedError } from "../test/authSliceFixtures";
 import { SIGNED_IN_HINT_KEY, registerSignedInHintListener } from "./signedInHint";
 
 jest.mock("../services/authService");
@@ -115,12 +117,31 @@ describe("signed-in hint", () => {
     expect(hint()).toBeNull();
   });
 
-  it("is cleared when the session check fails, so a stale hint does not survive", async () => {
+  it("is cleared when the session check answers 401, so a stale hint does not survive", async () => {
     window.localStorage.setItem(SIGNED_IN_HINT_KEY, "1");
-    mocked.getMeRequest.mockRejectedValue(new Error("401"));
+    mocked.getMeRequest.mockRejectedValue(unauthorizedError());
     const store = makeStore();
     await store.dispatch(rehydrateAuth());
     expect(hint()).toBeNull();
+  });
+
+  // HEL-1577: a check that gets no answer says nothing about the session, so the hint (and the landing redirect to
+  // /home) stays.
+  it("is kept when the session check gets no answer (status unavailable)", async () => {
+    jest.useFakeTimers();
+    try {
+      window.localStorage.setItem(SIGNED_IN_HINT_KEY, "1");
+      const failure = new AxiosError("Network Error", "ERR_NETWORK");
+      mocked.getMeRequest.mockRejectedValue(failure);
+      const store = makeStore();
+      const done = store.dispatch(rehydrateAuth());
+      await jest.advanceTimersByTimeAsync(60_000);
+      await done;
+      expect(store.getState().auth.status as string).toBe("unavailable");
+      expect(hint()).toBe("1");
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it("holds only a boolean marker, never user data", () => {

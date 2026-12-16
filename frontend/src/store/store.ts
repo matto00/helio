@@ -47,7 +47,7 @@ registerSignedInHintListener(startAppListening);
 addDashboardTabsListeners(startAppListening);
 
 // HEL-1634 D3: ONE listener runs every registered module-cache reset on every `clearAuth` (logout,
-// the 401 interceptor, a failed rehydrate). The session epoch is bumped earlier, by the epoch middleware.
+// the 401 interceptor, a session check answered 401). The session epoch is bumped earlier, by the epoch middleware.
 startAppListening({
   actionCreator: clearAuth,
   effect: () => {

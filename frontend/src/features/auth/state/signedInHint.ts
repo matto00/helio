@@ -22,8 +22,9 @@ function writeHint(signedIn: boolean): void {
 
 /**
  * The one choke point for the hint: every sign-in path (login, register, OAuth callback, MFA
- * verification, session rehydration) and every sign-out path (logout, a 401, a failed session
- * check) ends in a change of `auth.status`. `idle` and `loading` are neither, so they are ignored.
+ * verification, session rehydration) and every sign-out path (logout, a 401, a session check answered
+ * 401) ends in a change of `auth.status`. `idle`, `loading` and `unavailable` (a check that got no answer, HEL-1577)
+ * are neither, so they are ignored and the hint is kept.
  */
 export function registerSignedInHintListener(startListening: AppStartListening) {
   startListening({

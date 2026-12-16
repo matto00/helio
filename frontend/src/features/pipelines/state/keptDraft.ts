@@ -155,5 +155,6 @@ export function clearKeptDrafts(): void {
   }
 }
 
-// HEL-1634: kept drafts are keyed by pipeline id only, so they end with the session (logout, 401, failed rehydrate).
+// HEL-1634: kept drafts are keyed by pipeline id only, so they end with the session (logout, 401,
+// a session check answered 401, or a sign-in over an unresolved check).
 registerSessionReset("keptDrafts", { covers: [], reset: clearKeptDrafts });
