@@ -1,0 +1,24 @@
+After the bump (clean `npm ci` at root and frontend/ first; the six audit steps of ci.yml, run from the worktree):
+
+npx audit-ci --config .audit-ci.jsonc                                   (root)       exit 0
+npx audit-ci --config .audit-ci.jsonc                                   (frontend/)  exit 0
+npx audit-ci --config helio-mcp/.audit-ci.jsonc --directory helio-mcp                exit 0
+npm audit --omit=dev --audit-level=moderate                             (root)       exit 0
+npm audit --omit=dev --audit-level=moderate                             (frontend/)  exit 0
+npm audit --omit=dev --audit-level=moderate                             (helio-mcp/) exit 0
+
+Frontend audit-ci verbose run (the previously red one), ANSI codes stripped; the "Consider not allowlisting" line is the unchanged GHSA-fc5q-39xc-vjpf picomatch allowlist hint, no .audit-ci.jsonc change:
+
+NPM audit report results:
+{
+  "advisories": {},
+  "metadata": {
+    "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 },
+    "dependencies": { "prod": 166, "dev": 809, "optional": 105, "peer": 0, "peerOptional": 0, "total": 974 }
+  }
+}
+Passed npm security audit.
+EXIT=0
+
+npm ls vite rolldown (frontend/): vite@8.1.7 (deduped under @vitejs/plugin-react and vite-plugin-pwa), rolldown@1.1.8 (under vite and rollup-plugin-visualizer), exit 0.
+npm audit signatures (frontend/): "884 packages have verified registry signatures", "171 packages have verified attestations", exit 0.

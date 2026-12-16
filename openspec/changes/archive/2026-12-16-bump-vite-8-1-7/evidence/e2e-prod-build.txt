@@ -1,0 +1,17 @@
+Procedure (C1 exception): scripts/concertino/stop-servers.sh <worktree> 7605 10512 -> STOPPED; then DEV_PORT=7605 BACKEND_PORT=10512 scripts/e2e-backend.sh lane-start with ANTHROPIC_API_KEY empty, DATABASE_URL=jdbc:postgresql://localhost:5432/helio_hel2173?user=$USER, DB_USER=$USER ("backend healthy after 8s", exit 0); then `npm run e2e:prod-build -- --workers=2`; then stop-servers.sh again -> STOPPED.
+
+Build inside the run: "vite v8.1.7 building client environment for production... built in 834ms", main chunk dist/assets/app-D9_bLD5U.js (same hash as the base build), "precache 69 entries (3174.08 KiB)".
+
+Playwright result (verbatim tail):
+Running 6 tests using 2 workers
+  ✓  1 [prod-build-guard] › e2e/prod-build.guard.ts:7:5 › baseURL serves a production build, not the Vite dev server (39ms)
+  ✓  3 [prod-build] › e2e/hel1631-draft-mode-burst-discard-save.spec.ts:51:7 › HEL-1631 draft mode (live) › a burst of client-evaluable edits sends no request of any kind and updates counts and rows within 50 ms each (the first edit within 100 ms) @prod-build (7.7s)
+  ✓  2 [prod-build] › e2e/hel1632-live-output-baseline-burst-and-stale.spec.ts:87:7 › HEL-1632 live Output column › the 10-edit burst with a chart Output on screen keeps the HEL-1631 latency budget; input to live-output update measured @prod-build (8.9s)
+  ✓  5 [prod-build] › e2e/hel1683-regex-main-thread-long-cells.spec.ts:40:7 › HEL-1683 client regex main-thread guard (live) › a single-quantifier pattern over long cells is declined to the server and never blocks the main thread @prod-build (6.6s)
+  ✓  4 [prod-build] › e2e/hel1683-regex-main-thread-catastrophic-pattern.spec.ts:63:7 › HEL-1683 client regex main-thread guard (live) › a catastrophic extractRegex pattern in a draft never blocks the main thread for more than 100 ms @prod-build (10.2s)
+  ✓  6 [prod-build] › e2e/hel1683-regex-main-thread-long-cells.spec.ts:95:7 › HEL-1683 client regex main-thread guard (live) › a start-anchored pattern over long cells is evaluated on the client without blocking the main thread @prod-build (4.2s)
+userCleanup: removed 0 of 5 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 5 recorded throwaway user(s)
+
+  6 passed (25.8s)
+exit 0 (the e2e user cleanup deleted its 5 throwaway users, by recorded id, in the lane DB helio_hel2173)

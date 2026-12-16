@@ -1,0 +1,28 @@
+Command: node registry.cjs <worktree>. For each of the 18 moved packages (vite, rolldown, 15 @rolldown/binding-*, nested @napi-rs/wasm-runtime) it fetches https://registry.npmjs.org/<name>/<version> for the new AND the previous version, and compares `dist.tarball` with the lockfile `resolved`, `dist.integrity` with the lockfile `integrity`, then reads _npmUser, install scripts (preinstall/install/postinstall/prepare), deprecation, and the SLSA provenance attestation (repository, workflow, ref).
+
+Result for all 18 packages, new and old version: resolved=true integrity=true install-scripts={} deprecated="" attestations=yes. Publisher is "GitHub Actions" (trusted publishing) every time.
+
+package                                  new -> old          new published (UTC)        provenance (repository workflow ref)
+vite                                     8.1.7 (old 8.1.6)   2026-11-09T11:02:32Z       vitejs/vite .github/workflows/publish.yml refs/tags/v8.1.7 (old: refs/tags/v8.1.6)
+rolldown                                 1.1.8 (old 1.1.5)   2026-11-11T07:03:58Z       rolldown/rolldown .github/workflows/publish-to-npm.yml refs/heads/v1.1 (old: refs/heads/main)
+@rolldown/binding-android-arm64          1.1.8 (old 1.1.5)   2026-11-11T06:56:56Z       same repo and workflow, refs/heads/v1.1 (old refs/heads/main)
+@rolldown/binding-darwin-arm64           1.1.8 (old 1.1.5)   2026-11-11T06:56:54Z       same as above
+@rolldown/binding-darwin-x64             1.1.8 (old 1.1.5)   2026-11-11T06:55:43Z       same as above
+@rolldown/binding-freebsd-x64            1.1.8 (old 1.1.5)   2026-11-11T06:56:05Z       same as above
+@rolldown/binding-linux-arm-gnueabihf    1.1.8 (old 1.1.5)   2026-11-11T06:55:40Z       same as above
+@rolldown/binding-linux-arm64-gnu        1.1.8 (old 1.1.5)   2026-11-11T07:01:23Z       same as above
+@rolldown/binding-linux-arm64-musl       1.1.8 (old 1.1.5)   2026-11-11T06:57:29Z       same as above
+@rolldown/binding-linux-ppc64-gnu        1.1.8 (old 1.1.5)   2026-11-11T06:57:34Z       same as above
+@rolldown/binding-linux-s390x-gnu        1.1.8 (old 1.1.5)   2026-11-11T06:56:28Z       same as above
+@rolldown/binding-linux-x64-gnu          1.1.8 (old 1.1.5)   2026-11-11T06:57:55Z       same as above
+@rolldown/binding-linux-x64-musl         1.1.8 (old 1.1.5)   2026-11-11T06:55:29Z       same as above
+@rolldown/binding-openharmony-arm64      1.1.8 (old 1.1.5)   2026-11-11T06:56:36Z       same as above
+@rolldown/binding-wasm32-wasi            1.1.8 (old 1.1.5)   2026-11-11T06:56:50Z       same as above
+@rolldown/binding-win32-arm64-msvc       1.1.8 (old 1.1.5)   2026-11-11T06:57:13Z       same as above
+@rolldown/binding-win32-x64-msvc         1.1.8 (old 1.1.5)   2026-11-11T06:55:47Z       same as above
+@napi-rs/wasm-runtime (nested)           1.1.6 (old 1.2.5)   2026-06-24T07:22:04Z       napi-rs/napi-rs .github/workflows/test-release.yaml refs/heads/main (old identical)
+
+All 15 bindings were published within 2026-11-11T06:55Z to 07:01Z.
+Old versions: vite 8.1.6 published 2026-10-06; rolldown and bindings 1.1.5 published 2026-07-08; wasm-runtime 1.2.5 published 2026-10-05.
+
+Findings: same repository and workflow file for every old/new pair; the only provenance change is rolldown's ref moving from refs/heads/main to refs/heads/v1.1 (maintenance branch, per design.md). No install scripts, no deprecations, no publisher change. The wasm-runtime "downgrade" 1.2.5 -> 1.1.6 is rolldown's exact pin. Nothing suspicious; no escalation.
