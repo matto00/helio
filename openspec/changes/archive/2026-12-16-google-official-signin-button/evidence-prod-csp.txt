@@ -1,0 +1,26 @@
+HEL-2161 one-off: production build under the full HEL-1859 Content-Security-Policy. 2026-12-15.
+
+Policy: the `Content-Security-Policy-Report-Only` value of `git show feature/frontend-security-headers/HEL-1859:frontend/firebase.json`
+(read only), applied here as an ENFORCING `Content-Security-Policy` header on the document through a Playwright route:
+
+  default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-0nGt...' (4 hashes);
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;
+  img-src 'self' data: https:; connect-src 'self' https://api.helioapp.dev https://mcp.helioapp.dev
+  https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; manifest...; report-uri ...
+
+Build: `npm --prefix frontend run build`, served by `vite preview --port 7593`. Build output:
+  frontend/dist/assets/google-g-dark-DXQuCDhj.png, google-g-light-BqN27ABK.png, google-sans-medium-ascii-C0ZPlk58.woff2
+  (a .woff2 FILE exists; grep of dist/assets/*.css for "data:font", "data:application/font", "font/woff2;base64": no match)
+  dist css: url(google-sans-medium-ascii-C0ZPlk58.woff2)
+
+Run (raw lines):
+
+  ONEOFF light {"info":{"url":"http://localhost:7593/assets/google-g-light-BqN27ABK.png","w":160,"fontCheck":true},"faces":[{"familyName":"Google Sans (Fontations)","isCustomFont":true}],"violations":["script-src-attr inline"]}
+    ✓  1 [dev] › e2e/hel2161-oneoff-csp.spec.ts:9:7 › prod build under the full HEL-1859 policy (light) (694ms)
+  ONEOFF dark {"info":{"url":"http://localhost:7593/assets/google-g-dark-DXQuCDhj.png","w":160,"fontCheck":true},"faces":[{"familyName":"Google Sans (Fontations)","isCustomFont":true}],"violations":["script-src-attr inline"]}
+    ✓  2 [dev] › e2e/hel2161-oneoff-csp.spec.ts:9:7 › prod build under the full HEL-1859 policy (dark) (274ms)
+  2 passed (1.5s)
+
+Result: logo decodes at 160x160 from the app origin, the Google Sans face is the one rendered (isCustomFont), and the only
+violation recorded in either theme is `script-src-attr inline` (an inline event-handler attribute in the page, unrelated to
+the button: it names neither the logo nor the font).

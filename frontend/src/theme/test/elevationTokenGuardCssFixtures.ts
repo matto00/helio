@@ -213,6 +213,15 @@ export const BOX_SHADOW_EXCEPTIONS: Pin[] = [
     count: 1,
     note: "scroll-fade inset, bottom edge, toast row-list overflow cue (HEL-1840)",
   },
+  // HEL-2161 -- the Google button's hover state. Google gives no state rules, so no specified value changes; the hover
+  // is a 1px zero-blur ring outside the button in Google's stroke colour (an elevation token would add a shadow Google
+  // does not specify). Google's rules win for this button only (DESIGN.md exception).
+  {
+    file: "features/auth/ui/GoogleSignInButton.css",
+    declaration: "box-shadow: 0 0 0 1px var(--google-stroke);",
+    count: 1,
+    note: "zero-blur 1px hover ring in Google's stroke colour; Google's branding rules win for this button only (HEL-2161)",
+  },
 ];
 
 // D2 — the five sub-scale radii, all below the 6px floor. Default is LEAVE
@@ -253,5 +262,11 @@ export const BORDER_RADIUS_EXCEPTIONS: Pin[] = [
     declaration: "border-radius: 4px;",
     count: 1,
     note: "sub-scale — D2 default LEAVE",
+  },
+  {
+    file: "features/auth/ui/GoogleSignInButton.css",
+    declaration: "border-radius: 4px;",
+    count: 1,
+    note: "HEL-2161: Google's branding guidelines specify the rectangular button's 4px corner; Google's rules win for this button only (DESIGN.md exception), so a token sweep must not change it",
   },
 ];

@@ -7,8 +7,9 @@ import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { isMfaRequiredResponse, login } from "../state/authSlice";
 import { loginErrorMessage } from "../utils/authErrorCodes";
-import { useGoogleSignIn } from "./useGoogleSignIn";
+import { GoogleSignInButton, GoogleSignInError } from "./GoogleSignInButton";
 import { LegalLinks } from "./LegalLinks";
+import { useGoogleSignIn } from "./useGoogleSignIn";
 import "./auth.css";
 
 interface AuthLocationState {
@@ -35,6 +36,7 @@ export function LoginPage() {
   // so a login triggered by a deep link (or an expired session on a detail
   // page) lands the visitor back where they were, not on the dashboards home.
   const from = (location.state as AuthLocationState | null)?.from;
+  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   const isLoading = submitStatus === "loading";
   // HEL-1856: one distinct message per `?error=` value; an unknown value shows nothing.
@@ -58,9 +60,6 @@ export function LoginPage() {
       setError((result.payload as string | undefined) ?? "Login failed.");
     }
   }
-
-  // HEL-1857: stashes `from` (F-081), starts the flow with a credentialed request and navigates to the consent URL.
-  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   return (
     <div className="auth-page">
@@ -112,20 +111,9 @@ export function LoginPage() {
 
         <div className="auth-divider">or</div>
 
-        <button
-          type="button"
-          className="auth-google-btn"
-          onClick={google.start}
-          disabled={google.pending}
-        >
-          <span>G</span>
-          Continue with Google
-        </button>
-        {google.error && (
-          <div role="alert" className="auth-error">
-            {google.error}
-          </div>
-        )}
+        {/* HEL-1857: the hook stashes `from` (F-081), starts the flow and navigates to the consent URL. */}
+        <GoogleSignInButton google={google} />
+        <GoogleSignInError error={google.error} />
 
         <p className="auth-footer">
           Don&rsquo;t have an account?{" "}

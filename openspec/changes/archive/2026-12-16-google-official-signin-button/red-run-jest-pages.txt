@@ -1,0 +1,304 @@
+Red run, repeated after implementation against the OLD button (LoginPage.tsx, RegisterPage.tsx, auth.css from 5743ea184; GoogleSignInButton.tsx/.css and google/ removed). 2026-12-16.
+Command (frontend/): DEBUG_PRINT_LIMIT=0 nice -n 19 npx jest --maxWorkers=3 --testPathPatterns="features/auth/ui/GoogleSignInButton.pages.test.tsx" 2>&1
+Complete stdout below, unfiltered.
+
+FAIL src/features/auth/ui/GoogleSignInButton.pages.test.tsx
+  ● LoginPage Google button (HEL-2161) › renders the shared button: exact name, logo hidden from assistive technology, no lone 'G'
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Continue with Google"
+
+    Here are the accessible roles:
+
+      heading:
+
+      Name "Welcome back":
+      ...
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      ...
+
+      Name "":
+      ...
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Email":
+      ...
+
+      --------------------------------------------------
+      button:
+
+      Name "Sign in":
+      ...
+
+      Name "G Continue with Google":
+      ...
+
+      --------------------------------------------------
+      link:
+
+      Name "Create one":
+      ...
+
+      Name "Privacy":
+      ...
+
+      Name "Terms":
+      ...
+
+      --------------------------------------------------
+      navigation:
+
+      Name "Legal":
+      ...
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    ...
+
+      50 |   it("renders the shared button: exact name, logo hidden from assistive technology, no lone 'G'", () => {
+      51 |     const { container } = renderPage();
+    > 52 |     const button = screen.getByRole("button", { name: "Continue with Google" });
+         |                           ^
+      53 |     expect(button).toHaveClass("google-signin-btn");
+      54 |     expect(button).toHaveTextContent(/^Continue with Google$/);
+      55 |     const logo = button.querySelector(".google-signin-btn__logo");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.pages.test.tsx:52:27)
+
+  ● LoginPage Google button (HEL-2161) › keeps the deep-link return path wired through the shared button
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Continue with Google"
+
+    Here are the accessible roles:
+
+      heading:
+
+      Name "Welcome back":
+      ...
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      ...
+
+      Name "":
+      ...
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Email":
+      ...
+
+      --------------------------------------------------
+      button:
+
+      Name "Sign in":
+      ...
+
+      Name "G Continue with Google":
+      ...
+
+      --------------------------------------------------
+      link:
+
+      Name "Create one":
+      ...
+
+      Name "Privacy":
+      ...
+
+      Name "Terms":
+      ...
+
+      --------------------------------------------------
+      navigation:
+
+      Name "Legal":
+      ...
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    ...
+
+      61 |   it("keeps the deep-link return path wired through the shared button", () => {
+      62 |     renderPage("/pipelines/abc-123");
+    > 63 |     screen.getByRole("button", { name: "Continue with Google" }).click();
+         |            ^
+      64 |     expect(jest.mocked(rememberReturnTo)).toHaveBeenCalledWith("/pipelines/abc-123");
+      65 |   });
+      66 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.pages.test.tsx:63:12)
+
+  ● RegisterPage Google button (HEL-2161) › renders the shared button: exact name, logo hidden from assistive technology, no lone 'G'
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Continue with Google"
+
+    Here are the accessible roles:
+
+      heading:
+
+      Name "Create account":
+      ...
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      ...
+
+      Name "":
+      ...
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Email":
+      ...
+
+      Name "Display name (optional)":
+      ...
+
+      --------------------------------------------------
+      button:
+
+      Name "Create account":
+      ...
+
+      Name "G Continue with Google":
+      ...
+
+      --------------------------------------------------
+      link:
+
+      Name "Sign in":
+      ...
+
+      Name "Privacy":
+      ...
+
+      Name "Terms":
+      ...
+
+      --------------------------------------------------
+      navigation:
+
+      Name "Legal":
+      ...
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    ...
+
+      50 |   it("renders the shared button: exact name, logo hidden from assistive technology, no lone 'G'", () => {
+      51 |     const { container } = renderPage();
+    > 52 |     const button = screen.getByRole("button", { name: "Continue with Google" });
+         |                           ^
+      53 |     expect(button).toHaveClass("google-signin-btn");
+      54 |     expect(button).toHaveTextContent(/^Continue with Google$/);
+      55 |     const logo = button.querySelector(".google-signin-btn__logo");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.pages.test.tsx:52:27)
+
+  ● RegisterPage Google button (HEL-2161) › keeps the deep-link return path wired through the shared button
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Continue with Google"
+
+    Here are the accessible roles:
+
+      heading:
+
+      Name "Create account":
+      ...
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      ...
+
+      Name "":
+      ...
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Email":
+      ...
+
+      Name "Display name (optional)":
+      ...
+
+      --------------------------------------------------
+      button:
+
+      Name "Create account":
+      ...
+
+      Name "G Continue with Google":
+      ...
+
+      --------------------------------------------------
+      link:
+
+      Name "Sign in":
+      ...
+
+      Name "Privacy":
+      ...
+
+      Name "Terms":
+      ...
+
+      --------------------------------------------------
+      navigation:
+
+      Name "Legal":
+      ...
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    ...
+
+      61 |   it("keeps the deep-link return path wired through the shared button", () => {
+      62 |     renderPage("/pipelines/abc-123");
+    > 63 |     screen.getByRole("button", { name: "Continue with Google" }).click();
+         |            ^
+      64 |     expect(jest.mocked(rememberReturnTo)).toHaveBeenCalledWith("/pipelines/abc-123");
+      65 |   });
+      66 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/auth/ui/GoogleSignInButton.pages.test.tsx:63:12)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        3.884 s
+Ran all test suites matching features/auth/ui/GoogleSignInButton.pages.test.tsx.

@@ -1,0 +1,29 @@
+Red run, before the fix (HELIO_JEST_MAX_WORKERS=3 nice -n 19 npm --prefix frontend test -- --testPathPatterns=emailVerificationService).
+Output below is the runner's stdout (the last 40 lines; the run was piped through tail, disclosed in the report).
+
+FAIL src/features/auth/emailVerification/emailVerificationService.test.ts
+  ● confirmEmailVerification › shows the server's message on a 429, not the connection fallback
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "kind": "failed",
+    -   "message": "Too many requests. Try again in 40 seconds.",
+    +   "message": "Could not reach the server. Check your connection and try again.",
+      }
+
+      103 |       .spyOn(httpClient, "post")
+      104 |       .mockRejectedValue(refuse({ status: 429, body: { message, code: "RATE_LIMITED" } }));
+    > 105 |     expect(await confirmEmailVerification("tok")).toEqual({ kind: "failed", message });
+          |                                                   ^
+      106 |   });
+      107 |
+      108 |   it("keeps the connection fallback for a 429 without a message", async () => {
+
+      at Object.<anonymous> (src/features/auth/emailVerification/emailVerificationService.test.ts:105:51)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total

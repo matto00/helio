@@ -1,0 +1,94 @@
+Red run, repeated after implementation against the OLD button (LoginPage.tsx, RegisterPage.tsx, auth.css from 5743ea184; new component, stylesheet and google/ assets removed), the current e2e spec. 2026-12-16.
+Command: nice -n 19 npx playwright test e2e/hel2161-google-signin-button.spec.ts -g "keyboard focus|a click is pending" --reporter=list --trace=off 2>&1
+(DEV_PORT=7593 BACKEND_PORT=10500, lane database.) Complete stdout below, unfiltered. ESC bytes of the colour sequences are not reproduced ("[2m" etc.).
+
+Running 3 tests using 1 worker
+
+  ✘  1 [dev] › e2e/hel2161-google-signin-button.spec.ts:172:5 › keyboard focus shows the app's ring, the same one the submit button gets (6.7s)
+  ✘  2 [dev] › e2e/hel2161-google-signin-button.spec.ts:195:7 › login: a click is pending at once and sends exactly one start request (6.6s)
+  ✘  3 [dev] › e2e/hel2161-google-signin-button.spec.ts:195:7 › register: a click is pending at once and sends exactly one start request (6.6s)
+[HEL-1301 e2e] deleted 0 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2161-google-signin-button.spec.ts:172:5 › keyboard focus shows the app's ring, the same one the submit button gets
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.google-signin-btn')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.google-signin-btn')[22m
+
+
+      39 |   const google = await mockGoogle(page);
+      40 |   await page.goto(path, { waitUntil: "domcontentloaded" });
+    > 41 |   await expect(page.locator(SELECTOR)).toBeVisible();
+         |                                        ^
+      42 |   await fontsSettled(page);
+      43 |   return google;
+      44 | }
+        at open (/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:41:40)
+        at /home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:175:3
+
+    Error Context: test-results/hel2161-google-signin-butt-5c559--one-the-submit-button-gets-dev/error-context.md
+
+  2) [dev] › e2e/hel2161-google-signin-button.spec.ts:195:7 › login: a click is pending at once and sends exactly one start request
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.google-signin-btn')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.google-signin-btn')[22m
+
+
+      39 |   const google = await mockGoogle(page);
+      40 |   await page.goto(path, { waitUntil: "domcontentloaded" });
+    > 41 |   await expect(page.locator(SELECTOR)).toBeVisible();
+         |                                        ^
+      42 |   await fontsSettled(page);
+      43 |   return google;
+      44 | }
+        at open (/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:41:40)
+        at /home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:198:20
+
+    Error Context: test-results/hel2161-google-signin-butt-02785-s-exactly-one-start-request-dev/error-context.md
+
+  3) [dev] › e2e/hel2161-google-signin-button.spec.ts:195:7 › register: a click is pending at once and sends exactly one start request
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  locator('.google-signin-btn')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('.google-signin-btn')[22m
+
+
+      39 |   const google = await mockGoogle(page);
+      40 |   await page.goto(path, { waitUntil: "domcontentloaded" });
+    > 41 |   await expect(page.locator(SELECTOR)).toBeVisible();
+         |                                        ^
+      42 |   await fontsSettled(page);
+      43 |   return google;
+      44 | }
+        at open (/home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:41:40)
+        at /home/matt/Development/helio/.claude/worktrees/feature/google-official-signin-button/HEL-2161/e2e/hel2161-google-signin-button.spec.ts:198:20
+
+    Error Context: test-results/hel2161-google-signin-butt-7ecfb-s-exactly-one-start-request-dev/error-context.md
+
+  3 failed
+    [dev] › e2e/hel2161-google-signin-button.spec.ts:172:5 › keyboard focus shows the app's ring, the same one the submit button gets
+    [dev] › e2e/hel2161-google-signin-button.spec.ts:195:7 › login: a click is pending at once and sends exactly one start request
+    [dev] › e2e/hel2161-google-signin-button.spec.ts:195:7 › register: a click is pending at once and sends exactly one start request

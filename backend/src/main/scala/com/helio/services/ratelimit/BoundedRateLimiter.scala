@@ -10,7 +10,8 @@ import scala.collection.mutable.ArrayBuffer
  *
  *  One instance per policy. Entries sit in window-start order, so "oldest" is the head. When a new key does not fit, ONE
  *  pass drops every expired window and notes the oldest tenth; if that is still not enough the oldest tenth goes, so a
- *  flood of keys costs amortised O(1) per request and never locks anyone out (a new key is always counted, fresh).
+ *  flood of keys never locks anyone out (a new key is always counted, fresh). A pass is O(keys), so at the cap, when keys
+ *  arrive as fast as they expire, an insert scans the store (at most 20,000 entries); there is no amortised bound.
  *  `sweep()` drops expired windows with no traffic, called by a timer of the actor system.
  *
  *  A request over its limit is refused WITHOUT being charged again, and a request refused by its /64 is not charged to the

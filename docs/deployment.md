@@ -325,7 +325,8 @@ The count changes only if a proxy is added in front of Cloud Run (a load balance
    within about 10 minutes of normal traffic. There must be no ERROR. `N` counts from the END of the header. An ERROR `shorter than ...`
    means the count is too HIGH (it reaches past the proxy's entries, or the proxy sends no header). A WARN `more entries than ...` or an
    ERROR `at least half of the last N requests` (read `longer`) means a proxy was added, so the count is too LOW; a flood of padded
-   requests looks the same. A confirmed line never cancels an ERROR.
+   requests looks the same. An ERROR `the trusted X-Forwarded-For entry is not a public address` means the count may be wrong (it
+   lands on a private or malformed entry); such requests are not limited. A confirmed line never cancels an ERROR.
 2. Key check, from network A (use `curl -4`): send empty-body `POST /api/auth/register` requests until TEN IN A ROW are `429` (an
    empty-body sign-up that is not limited answers `401`). It is a FAILURE if ten in a row are not reached by 100 calls (about 30 calls
    on one instance, 50-70 on two: 20 sign-ups per hour per instance, then ten refusals). No account is created; this uses A's sign-up
