@@ -7,8 +7,9 @@ import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { isMfaRequiredResponse, login } from "../state/authSlice";
 import { loginErrorMessage } from "../utils/authErrorCodes";
-import { GoogleSignInButton } from "./GoogleSignInButton";
+import { GoogleSignInButton, GoogleSignInError } from "./GoogleSignInButton";
 import { LegalLinks } from "./LegalLinks";
+import { useGoogleSignIn } from "./useGoogleSignIn";
 import "./auth.css";
 
 interface AuthLocationState {
@@ -35,6 +36,7 @@ export function LoginPage() {
   // so a login triggered by a deep link (or an expired session on a detail
   // page) lands the visitor back where they were, not on the dashboards home.
   const from = (location.state as AuthLocationState | null)?.from;
+  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   const isLoading = submitStatus === "loading";
   // HEL-1856: one distinct message per `?error=` value; an unknown value shows nothing.
@@ -43,6 +45,7 @@ export function LoginPage() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    google.clearError();
     const result = await dispatch(login({ email, password }));
     if (login.fulfilled.match(result)) {
       // HEL-702: MFA-enabled accounts get a pending challenge instead of a
@@ -108,8 +111,9 @@ export function LoginPage() {
 
         <div className="auth-divider">or</div>
 
-        {/* HEL-1857: stashes `from` (F-081), starts the flow and navigates to the consent URL. */}
-        <GoogleSignInButton returnPath={from ? pathFromLocation(from) : null} />
+        {/* HEL-1857: the hook stashes `from` (F-081), starts the flow and navigates to the consent URL. */}
+        <GoogleSignInButton google={google} />
+        <GoogleSignInError error={google.error} />
 
         <p className="auth-footer">
           Don&rsquo;t have an account?{" "}

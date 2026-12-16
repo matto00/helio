@@ -3,9 +3,9 @@
 ## Purpose
 Provides a reusable, per-principal request rate limit for `/api` routes so a single noisy
 authenticated user or PAT cannot exhaust backend capacity, with 429 responses that tell the caller
-when to retry. IP-based keying for unauthenticated/invalid-credential requests is deferred to
-HEL-837 (see this change's design.md "Scope split" section) — this capability's shipped scope
-covers authenticated (session/PAT) keying only.
+when to retry. Authenticated (session/PAT) requests are keyed per principal; a request with no
+resolving credential is counted per client address (HEL-837, see `client-ip-rate-limiting`), and
+the sign-up, sign-in and Google start routes have their own per-address budgets.
 
 ## Requirements
 
@@ -41,26 +41,6 @@ session budget belonging to the same user.
 - **WHEN** PAT 1 (belonging to user A) exhausts its configured limit
 - **THEN** PAT 2, also belonging to user A, is still passed through up to its own limit
 - **AND** user A's session-authenticated requests (not using either PAT) are unaffected by either PAT's usage
-
-### Requirement: A request this directive cannot key on a session or PAT is not rate-limited by it
-The system SHALL NOT rate-limit a request that carries no session/PAT credential at all, or one
-that carries a session cookie or PAT bearer token that fails to resolve — such a request SHALL pass
-through unconditionally, with no fallback key of any kind (never a shared literal key across all
-such callers, and never a per-IP key; IP-based keying for these cases is deferred to HEL-837, see
-this capability's Purpose). The directive SHALL be composable ahead of or around
-`optionalAuthenticate` so this determination can be made before a principal is known.
-
-#### Scenario: An unauthenticated request is never rate-limited by this directive
-- **WHEN** a request carries no session cookie and no PAT bearer token
-- **THEN** the request passes through regardless of how many times it repeats, unaffected by the configured limit
-
-#### Scenario: An invalid session cookie is never rate-limited by this directive
-- **WHEN** a request carries a session cookie that does not resolve to a valid session
-- **THEN** the request passes through regardless of how many times it repeats
-
-#### Scenario: An invalid PAT bearer token is never rate-limited by this directive
-- **WHEN** a request carries a PAT bearer token that does not resolve to a valid token
-- **THEN** the request passes through regardless of how many times it repeats
 
 ### Requirement: Limits are configurable via environment variable
 The system SHALL read the default requests-per-window limit and window duration from environment
@@ -99,3 +79,16 @@ touching that directive's bucket. The general `/api` directive SHALL exempt exac
 #### Scenario: Near-miss path is still counted
 - **WHEN** a principal sends `GET /api/pipelines/x/draft-preview` or a `POST` with a trailing slash
 - **THEN** the general bucket is decremented
+
+### Requirement: A request without a resolving credential is counted per client address
+The general `/api` directive SHALL hand a request with no credential, or with one that does not resolve, to the per-address limit of
+`client-ip-rate-limiting`, and SHALL NOT use a shared key for such requests. Directives with a route-specific limit inside the
+authenticated tree SHALL keep counting only resolved principals.
+
+#### Scenario: Invalid cookie from two addresses
+- **WHEN** two addresses each send requests with an unresolvable session cookie and the first exhausts its budget
+- **THEN** the first gets `429` and the second is still served
+
+#### Scenario: An exempt route without a credential
+- **WHEN** a credential-less `POST /api/pipelines/:id/draft-preview` arrives
+- **THEN** it is counted against the per-address budget

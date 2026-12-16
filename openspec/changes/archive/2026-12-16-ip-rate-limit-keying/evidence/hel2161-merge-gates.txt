@@ -1,0 +1,9 @@
+Gates on the merged tree (origin/main d39464a79, HEL-2161), fresh runs:
+- frontend jest (HELIO_JEST_MAX_WORKERS=3): Test Suites 1256 passed / Tests 12810 passed, exit 0
+- npm run lint exit 0; typecheck exit 0; format:check exit 0; check:openspec exit 0
+- npm --prefix frontend run build exit 0
+- sbt testOnly com.helio.services.ratelimit.BoundedRateLimiterSpec: succeeded 14, failed 0, exit 0
+- playwright --workers=2 (DEV_PORT=6269, BACKEND_PORT=9176): hel2161-google-signin-button, auth-cookie-migration,
+  hel1715-email-verification, hel1715-email-verification-states: 50 passed, exit 0
+- stop-servers.sh: STOPPED ports=6269,9176
+Red proof for the verify-email 429 fix: red-verify-email-429.txt.

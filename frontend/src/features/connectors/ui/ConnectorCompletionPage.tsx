@@ -21,6 +21,7 @@
 // Connector's INTENDED auth shape (`POST /api/connectors/completion/lookup`, token in the body, HEL-1010) and renders the
 // credential field from IT, not from a form the human fills in and this page then ignores.
 
+import { isAxiosError } from "axios";
 import { type FormEvent, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -32,7 +33,17 @@ import {
 } from "../services/connectorCompletionService";
 import "../../auth/ui/auth.css";
 
-type ShapeStatus = { kind: "loading" } | { kind: "loaded"; authType: string } | { kind: "error" };
+type ShapeStatus =
+  | { kind: "loading" }
+  | { kind: "loaded"; authType: string }
+  | { kind: "error" }
+  | { kind: "busy" };
+
+const BUSY_MESSAGE = "Too many requests right now. Try again shortly.";
+
+function isTooManyRequests(failure: unknown): boolean {
+  return isAxiosError(failure) && failure.response?.status === 429;
+}
 
 const COMPLETION_PATH = "/connectors/complete";
 
@@ -66,9 +77,11 @@ export function ConnectorCompletionPage() {
 function CompletionForm({ token }: { token: string }) {
   const [shape, setShape] = useState<ShapeStatus>({ kind: "loading" });
   const [credential, setCredential] = useState("");
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "loading" | "success" | "error" | "busy"
+  >("idle");
+  // HEL-837: bumped by "Try again" after a 429 on the read (the token left the address bar, so a reload could not retry).
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!token) return;
@@ -77,13 +90,13 @@ function CompletionForm({ token }: { token: string }) {
       .then((result) => {
         if (!cancelled) setShape({ kind: "loaded", authType: result.authType });
       })
-      .catch(() => {
-        if (!cancelled) setShape({ kind: "error" });
+      .catch((failure: unknown) => {
+        if (!cancelled) setShape(isTooManyRequests(failure) ? { kind: "busy" } : { kind: "error" });
       });
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, attempt]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -91,10 +104,12 @@ function CompletionForm({ token }: { token: string }) {
     try {
       await completeConnector({ token, credential });
       setSubmitStatus("success");
-    } catch {
+    } catch (failure) {
       // design.md D5: every failure mode (unknown/expired/consumed/superseded token, wrong
       // owner, encryption failure) surfaces as the SAME generic message -- never distinguished.
-      setSubmitStatus("error");
+      // The one exception (HEL-837) is a 429: the address limit answers before the token is read, so it says nothing
+      // about the link, and the form stays usable.
+      setSubmitStatus(isTooManyRequests(failure) ? "busy" : "error");
     }
   }
 
@@ -122,6 +137,22 @@ function CompletionForm({ token }: { token: string }) {
           </p>
         ) : shape.kind === "loading" ? (
           <p className="auth-card__subtitle">Loading…</p>
+        ) : shape.kind === "busy" ? (
+          <>
+            <p role="alert" className="auth-error">
+              {BUSY_MESSAGE}
+            </p>
+            <button
+              type="button"
+              className="auth-submit"
+              onClick={() => {
+                setShape({ kind: "loading" });
+                setAttempt((n) => n + 1);
+              }}
+            >
+              Try again
+            </button>
+          </>
         ) : shape.kind === "error" ? (
           <p role="alert" className="auth-error">
             This completion link is invalid or has expired. Ask for a new one.
@@ -146,6 +177,11 @@ function CompletionForm({ token }: { token: string }) {
                   required
                 />
               </div>
+              {submitStatus === "busy" && (
+                <p role="alert" className="auth-error">
+                  {BUSY_MESSAGE}
+                </p>
+              )}
               {submitStatus === "error" && (
                 <p role="alert" className="auth-error">
                   This completion link is invalid or has expired. Ask for a new one.

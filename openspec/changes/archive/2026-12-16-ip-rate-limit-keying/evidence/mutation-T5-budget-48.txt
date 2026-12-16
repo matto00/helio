@@ -1,0 +1,28 @@
+T5 /48 budget: BoundedRateLimiter never checks the /48 window (`else if (false && wideWindow.exists(...))`).
+Runner: sbt "testOnly com.helio.services.ratelimit.BoundedRateLimiterSpec -- -oWC", exit 1. The runner's own [info]/[warn]/[error] lines, verbatim
+(complete console in /tmp/claude-1000/-home-matt-Development-helio/4b1460b1-1777-4cfe-9d07-ec813fc48bd7/tasks/brbtq9im0.output):
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] BoundedRateLimiterSpec:
+[info] a single key
+[info] T5 the /64 and its /48
+[info] - should refuse once the /48 has used eight times the limit, though every /64 stays under it *** FAILED ***
+[info]   true was not equal to false (BoundedRateLimiterSpec.scala:48)
+[info] - should not create or charge the /64 when the /48 is exhausted *** FAILED ***
+[info]   true was not equal to false (BoundedRateLimiterSpec.scala:62)
+[info] T8 the key bound
+[info] the sweep
+[info] first refusals
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 641 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 12, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.ratelimit.BoundedRateLimiterSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

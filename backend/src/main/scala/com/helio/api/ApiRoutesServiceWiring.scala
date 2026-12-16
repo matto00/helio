@@ -296,15 +296,17 @@ private[api] final class ApiRoutesServiceWiring(
         Some(new AskDataService(claudeClient, assistantModelPolicy, askAccess, new AskReads(outputRepo, panelRepo, nodeSnapshotRepo, outputService, outputHistoryService)))
     }
 
-  private[api] val auth  = new AuthRoutes(authService, authDirectives, cookieConfig)
-  // HEL-1715: public confirm + session-only send.
+  // HEL-837: the per-address limiter is passed explicitly here (the classes default to no limiting for fixtures; the tree spec goes red if one is dropped).
+  private[api] val auth  = new AuthRoutes(authService, authDirectives, cookieConfig, clientIpLimiter, clientIp.config)
+  // HEL-1715: public confirm + session-only send (under the general limiter only, no extra address policy).
   private[api] val emailVerificationRoutes = new EmailVerificationRoutes(emailVerificationService)
-  private[api] val oauth = new OAuthRoutes(authService, googleClientId, googleClientSecret, googleRedirectUri, cookieConfig)
+  private[api] val oauth =
+    new OAuthRoutes(authService, googleClientId, googleClientSecret, googleRedirectUri, cookieConfig, clientIpLimiter, clientIp.config)
   // HEL-702: constructed once (like auth/oauth above), not per-request — its
   // public `verifyRoute` has no identity to resolve, and its authenticated
   // `authenticatedRoutes(user)` is a method taking the identity the
   // `authenticate` block below already resolved.
-  private[api] val mfaRoutesOpt: Option[MfaRoutes] = mfaServiceOpt.map(new MfaRoutes(_, cookieConfig))
+  private[api] val mfaRoutesOpt: Option[MfaRoutes] = mfaServiceOpt.map(new MfaRoutes(_, cookieConfig, clientIpLimiter, clientIp.config))
 
   private[api] val corsSettings = CorsSettings.defaultSettings
     .withAllowedOrigins(HttpOriginMatcher(corsAllowedOrigins.map(HttpOrigin(_)): _*))

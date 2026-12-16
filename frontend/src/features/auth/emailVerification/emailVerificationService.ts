@@ -66,10 +66,12 @@ export async function confirmEmailVerification(token: string): Promise<ConfirmOu
     await httpClient.post("/api/auth/email-verification/confirm", { token });
     return { kind: "verified" };
   } catch (err: unknown) {
-    const { message, code } = bodyOf(err);
+    const { status, message, code } = bodyOf(err);
     if (code === "VERIFICATION_LINK_EXPIRED") return { kind: "expired", message };
     if (code === "VERIFICATION_LINK_USED") return { kind: "used", message };
     if (code === "VERIFICATION_LINK_INVALID") return { kind: "invalid", message };
+    // HEL-837: a per-address 429 carries the wait in its message; the connection fallback would hide it.
+    if (status === 429 && message !== "") return { kind: "failed", message };
     return { kind: "failed", message: CONFIRM_FALLBACK };
   }
 }

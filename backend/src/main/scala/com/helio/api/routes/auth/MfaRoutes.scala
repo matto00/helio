@@ -9,6 +9,7 @@ import com.helio.api._
 import com.helio.api.http._
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.auth.MfaService
+import com.helio.services.ratelimit.IpRateLimitConfig
 
 import scala.concurrent.{ExecutionContextExecutor, Future}
 
@@ -21,7 +22,10 @@ import scala.concurrent.{ExecutionContextExecutor, Future}
  *  its public `routes` and its authenticated `logoutRoute`. */
 final class MfaRoutes(
     mfaService: MfaService,
-    cookieConfig: CookieConfig
+    cookieConfig: CookieConfig,
+    // HEL-837: per-address limits. The defaults (no limiting) serve fixtures; `ApiRoutesServiceWiring` passes both, pinned by ClientIpApiTreeSpec.
+    ipLimiter: ClientIpRateLimiter = ClientIpRateLimiter.Unlimited,
+    ipPolicies: IpRateLimitConfig = IpRateLimitConfig.Defaults
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -36,10 +40,13 @@ final class MfaRoutes(
   val verifyRoute: Route =
     path("mfa" / "verify") {
       post {
-        entity(as[MfaVerifyRequest]) { request =>
-          ServiceResponse.runWith(mfaService.verifyLogin(request)) { result =>
-            setCookie(SessionCookies.issue(result.token, cookieConfig)) {
-              complete(StatusCodes.OK, result.response)
+        // HEL-837: shares the password sign-in's per-address budget (an MFA sign-in costs two units).
+        ipLimiter.limit(ipPolicies.signIn) {
+          entity(as[MfaVerifyRequest]) { request =>
+            ServiceResponse.runWith(mfaService.verifyLogin(request)) { result =>
+              setCookie(SessionCookies.issue(result.token, cookieConfig)) {
+                complete(StatusCodes.OK, result.response)
+              }
             }
           }
         }

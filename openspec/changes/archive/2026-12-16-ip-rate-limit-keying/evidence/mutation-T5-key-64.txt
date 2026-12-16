@@ -1,0 +1,30 @@
+T5 /64 key: ClientIpResolver.keyOf keys an IPv6 address by all 16 bytes instead of the /64 (`hex(bytes.take(16))`).
+Runner: sbt "testOnly com.helio.services.ratelimit.ClientIpResolverSpec -- -oWC", exit 1. The runner's own [info]/[warn]/[error] lines, verbatim
+(complete console in /tmp/claude-1000/-home-matt-Development-helio/4b1460b1-1777-4cfe-9d07-ec813fc48bd7/tasks/bi73o6mik.output):
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/ip-rate-limit-keying/HEL-837/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] ClientIpResolverSpec:
+[info] T1 caller-supplied entries
+[info] T2 several header lines
+[info] T3 a malformed caller entry
+[info] T4 ports and brackets
+[info] T5 IPv6 and mapped addresses
+[info] - should share the primary key inside one /64 and keep two /64s apart *** FAILED ***
+[info]   "6:20010db800010002[0000000000000001]" was not equal to "6:20010db800010002[ffffffffffffffff]" (ClientIpResolverSpec.scala:69)
+[info] T6 fewer entries than configured
+[info] T7 an unusable trusted entry
+[info] a peer source
+[info] a disabled source
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 516 milliseconds.
+[info] Total number of tests run: 18
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 17, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.ratelimit.ClientIpResolverSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

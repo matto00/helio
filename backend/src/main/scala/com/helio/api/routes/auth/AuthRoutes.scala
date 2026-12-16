@@ -8,6 +8,7 @@ import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.api.http._
 import com.helio.services.auth.{AuthService, LoginOutcome}
+import com.helio.services.ratelimit.IpRateLimitConfig
 
 import scala.concurrent.ExecutionContextExecutor
 
@@ -23,7 +24,10 @@ import scala.concurrent.ExecutionContextExecutor
 class AuthRoutes(
     authService: AuthService,
     authDirectives: AuthDirectives,
-    cookieConfig: CookieConfig
+    cookieConfig: CookieConfig,
+    // HEL-837: per-address limits. The defaults (no limiting) serve fixtures; `ApiRoutesServiceWiring` passes both, pinned by ClientIpApiTreeSpec.
+    ipLimiter: ClientIpRateLimiter = ClientIpRateLimiter.Unlimited,
+    ipPolicies: IpRateLimitConfig = IpRateLimitConfig.Defaults
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -38,6 +42,8 @@ class AuthRoutes(
     concat(
       path("register") {
         post {
+          // HEL-837: per-address budgets run inside the matched path and method, before the body is read.
+          ipLimiter.limit(ipPolicies.register) {
           entity(as[RegisterRequest]) { request =>
             ServiceResponse.runWith(authService.register(request)) { result =>
               setCookie(SessionCookies.issue(result.token, cookieConfig)) {
@@ -45,10 +51,12 @@ class AuthRoutes(
               }
             }
           }
+          }
         }
       },
       path("login") {
         post {
+          ipLimiter.limit(ipPolicies.signIn) {
           entity(as[LoginRequest]) { request =>
             // HEL-702 design.md D3: single MFA-gate branch at the
             // session-establishment point — SessionEstablished behaves
@@ -62,6 +70,7 @@ class AuthRoutes(
               case LoginOutcome.MfaRequired(challengeToken) =>
                 complete(StatusCodes.OK, MfaRequiredResponse(mfaRequired = true, challengeToken = challengeToken))
             }
+          }
           }
         }
       }

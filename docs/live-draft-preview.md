@@ -60,7 +60,8 @@ database path is cold (section 6), plus ~6-9 ms of evaluation for 500 rows, plus
   source-fetch limiter (`ApiRoutes.scala:312-317`, default 30) is mounted inside `SourcePreviewRoutes` and
   `DataSourcePreviewRoutes` (`SourcePreviewRoutes.scala:42-47`, `DataSourcePreviewRoutes.scala:43-47`), and the run guard
   (rate, concurrency, owner budget) lives in `PipelineRunService.submit`, i.e. only real or dry **runs**. Production runs
-  at most 2 Cloud Run instances (`.github/workflows/cd-backend.yml:91`), each with its own in-memory limiter.
+  at most 2 Cloud Run instances (`.github/workflows/cd-backend.yml:91`), each with its own in-memory limiter. Since HEL-837 a request with no
+  resolving credential is also counted per client address (default 1,200 per window), so an unauthenticated request is no longer unthrottled.
 - **Edits persist live.** `useStepCardPersist.ts:18,80-113` PATCHes `/api/pipeline-steps/:id` 400 ms after the last
   edit; `useStepCardPreview.ts:17,133-157` re-fetches the (saved-config) preview 500 ms after the config fingerprint
   changes. These are two independent timers, so today an edit costs two requests, and the preview can only be correct if

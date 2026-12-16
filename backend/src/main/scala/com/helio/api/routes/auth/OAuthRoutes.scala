@@ -12,6 +12,7 @@ import com.helio.api.http._
 import com.helio.api.protocols.auth.{AuthErrorResponse, GoogleOAuthStartResponse}
 import com.helio.api.routes.ServiceResponse
 import com.helio.services.auth.{AuthService, IssuedOAuthState, LoginOutcome}
+import com.helio.services.ratelimit.IpRateLimitConfig
 import org.slf4j.LoggerFactory
 import spray.json._
 
@@ -42,7 +43,10 @@ class OAuthRoutes(
     googleRedirectUri: String = "",
     // HEL-287: default preserves existing test call sites that construct
     // OAuthRoutes positionally without a cookie config.
-    cookieConfig: CookieConfig = CookieConfig(secure = false)
+    cookieConfig: CookieConfig = CookieConfig(secure = false),
+    // HEL-837: per-address limits. The defaults (no limiting) serve fixtures; `ApiRoutesServiceWiring` passes both, pinned by ClientIpApiTreeSpec.
+    ipLimiter: ClientIpRateLimiter = ClientIpRateLimiter.Unlimited,
+    ipPolicies: IpRateLimitConfig = IpRateLimitConfig.Defaults
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -110,18 +114,23 @@ class OAuthRoutes(
       // HEL-1857: the SPA starts the flow with a credentialed request, so the binding cookie is created in the SPA's
       // own context (design.md D0). The route sits inside the tree's `requireCsrfHeader`, which asks for the CSRF
       // header only when a `helio_session` cookie is present.
+      // HEL-837: both start routes spend the one `google_start` per-address budget, before any state is issued.
       path("google" / "start") {
         post {
-          startFlow { issued =>
-            complete(StatusCodes.OK, GoogleOAuthStartResponse(buildGoogleAuthUrl(issued)))
+          ipLimiter.limit(ipPolicies.googleStart) {
+            startFlow { issued =>
+              complete(StatusCodes.OK, GoogleOAuthStartResponse(buildGoogleAuthUrl(issued)))
+            }
           }
         }
       },
       // Legacy top-level kickoff, kept for SPA bundles cached before HEL-1857: same issuance, same binding cookie.
       path("google") {
         get {
-          startFlow { issued =>
-            redirect(buildGoogleAuthUrl(issued), StatusCodes.Found)
+          ipLimiter.limit(ipPolicies.googleStart) {
+            startFlow { issued =>
+              redirect(buildGoogleAuthUrl(issued), StatusCodes.Found)
+            }
           }
         }
       },

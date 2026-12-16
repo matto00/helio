@@ -267,6 +267,8 @@ lazy val root = (project in file("."))
       "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
     ) ++ Def.uncached(localJvmHeapOptions(sys.env)),
     libraryDependencies ++= Seq(
+      // HEL-837: `InetAddresses` parses address literals without a DNS lookup (same version as the pin below).
+      "com.google.guava" % "guava" % "33.7.2-android",
       "org.apache.pekko" %% "pekko-actor-typed" % "1.1.3",
       "org.apache.pekko" %% "pekko-http" % "1.1.0",
       "org.apache.pekko" %% "pekko-http-spray-json" % "1.1.0",

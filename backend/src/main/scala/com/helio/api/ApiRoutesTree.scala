@@ -109,6 +109,8 @@ private[api] final class ApiRoutesTree(
             // rate-limit bucket before any auth-confinement or route logic runs.
             // HEL-2093: when (and only when) the e2e test hooks are enabled, the reset route is exempt too, so a caller whose
             // bucket is exhausted can still empty it. Disabled: that request is counted like any other, before its 404.
+            // HEL-837: every `/api` request, signed in or not, reports its chain length to the topology monitor first.
+            clientIpLimiter.observe {
             rateLimitDirective.rateLimit(exempt = ctx =>
               DraftPreviewRoutes.isDraftPreviewRequest(ctx) || (testHooksConfig.enabled && TestHookRoutes.isResetRequest(ctx))
             ) {
@@ -372,6 +374,7 @@ private[api] final class ApiRoutesTree(
                 )
               }
             )
+            }
             }
             }
           }

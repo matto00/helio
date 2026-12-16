@@ -1,0 +1,5 @@
+npm test (root: jest, then frontend), HELIO_JEST_MAX_WORKERS=3, exit 0
+Root jest:     Test Suites: 134 passed, 134 total; Tests: 1377 passed, 1377 total
+Frontend jest: Test Suites: 1245 passed, 1245 total; Tests: 12729 passed, 12729 total
+New/changed suites inside it: authIpLimit.test.tsx, GoogleSignIn.test.tsx, PublicDashboardViewerPage.rateLimit.test.tsx, ConnectorCompletionPage.test.tsx
+Other gates (each exit 0): npm run lint, typecheck, format:check, check:schemas, check:openspec, check:scala-quality, check:cloud-run-cpu, check:deploy-env-no-emails, check:spec-structure, check:precommit-ci-parity

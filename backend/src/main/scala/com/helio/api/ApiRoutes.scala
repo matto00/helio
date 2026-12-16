@@ -14,7 +14,7 @@ import com.helio.services.sources.ContentSourceSupport
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
 import com.helio.services.insights.InsightRenderService
 import com.helio.services.pipelines.{AutoRunTriggerService, PipelineRunGuardConfig}
-import com.helio.services.ratelimit.RateLimitConfig
+import com.helio.services.ratelimit.{RateLimitConfig, TopologyLog}
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
 import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
@@ -194,7 +194,12 @@ final class ApiRoutes(
     // HEL-1715: `None` reads RESEND_API_KEY / HELIO_EMAIL_FROM / HELIO_APP_URL once; a spec passes a recording sender so no test
     // can send real mail. `emailSendDeadlineMillis` is the send route's deadline (12 s in production, under Pekko's 20 s request timeout).
     emailProvider: Option[EmailProvider] = None,
-    emailSendDeadlineMillis: Long = 12000L
+    emailSendDeadlineMillis: Long = 12000L,
+    // HEL-837: the ONE production read of the process environment for per-address limiting (`sys.env`, here); a spec passes
+    // its own map, a controllable clock and a capturing log sink.
+    clientIpEnv: Map[String, String] = sys.env,
+    clientIpClock: Clock = SystemClock,
+    clientIpTopologyLog: Option[TopologyLog] = None
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -208,7 +213,7 @@ final class ApiRoutes(
     pipelineRepo, pipelineStepRepo, apiTokenRepo, dbContext, mfaRepo, auditEventRepo, pipelineRunGuardConfig,
     autoRunDebounceRepo, pipelineRunNotifyBus, productTelemetryConfig, claudeTransportFactory, outputHistoryRepo,
     nodePayloadHistoryRepo, rateLimitConfig, draftPreviewConfig, loginThrottleConfig, loginThrottleClock, testHooksConfig,
-    emailProvider.getOrElse(EmailProvider.fromEnv()), emailSendDeadlineMillis, log
+    emailProvider.getOrElse(EmailProvider.fromEnv()), emailSendDeadlineMillis, clientIpEnv, clientIpClock, clientIpTopologyLog, log
   )
   private val pipelines = new ApiRoutesPipelineWiring(
     core, dashboardRepo, panelRepo, dataSourceRepo, fileSystem, connector, userRepo, pipelineRepo, pipelineStepRepo,

@@ -7,8 +7,9 @@ import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { register, type RegisterRejection } from "../state/authSlice";
 import { EMAIL_REGISTERED_WITH_GOOGLE } from "../utils/authErrorCodes";
-import { GoogleSignInButton } from "./GoogleSignInButton";
+import { GoogleSignInButton, GoogleSignInError } from "./GoogleSignInButton";
 import { LegalLinks } from "./LegalLinks";
+import { useGoogleSignIn } from "./useGoogleSignIn";
 import "./auth.css";
 
 interface AuthLocationState {
@@ -46,6 +47,7 @@ export function RegisterPage() {
   // who lands here instead (e.g. via the "Create one" link) still gets sent
   // back to it once they've signed up.
   const from = (location.state as AuthLocationState | null)?.from;
+  const google = useGoogleSignIn(from ? pathFromLocation(from) : null);
 
   const isLoading = submitStatus === "loading";
 
@@ -61,6 +63,7 @@ export function RegisterPage() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    google.clearError();
 
     if (!validatePassword(password)) {
       return;
@@ -154,7 +157,8 @@ export function RegisterPage() {
         <div className="auth-divider">or</div>
 
         {/* See LoginPage: same start request, return-path relay (F-081) and legacy fallback (HEL-1857). */}
-        <GoogleSignInButton returnPath={from ? pathFromLocation(from) : null} />
+        <GoogleSignInButton google={google} />
+        <GoogleSignInError error={google.error} />
 
         <p className="auth-footer">
           Already have an account?{" "}

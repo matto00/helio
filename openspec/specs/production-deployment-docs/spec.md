@@ -159,3 +159,12 @@ with a WARN naming the variable, and SHALL never yield a link to another origin.
 #### Scenario: Missing origin
 - **WHEN** the backend starts with a Resend key and sender but no `HELIO_APP_URL`
 - **THEN** it boots, verification email is unavailable, and the beta-access request email still works
+
+### Requirement: Deploys set the trusted proxy count
+`.github/workflows/cd-backend.yml` and `infra/deploy-backend.sh` SHALL both set `RATE_LIMIT_TRUSTED_PROXY_HOPS`, and an automated
+check SHALL fail when either does not. `docs/deployment.md` SHALL describe how to confirm the count after a deploy, when to change it, and
+how to turn address limits off.
+
+#### Scenario: The variable is dropped from a deploy file
+- **WHEN** either file no longer sets the variable
+- **THEN** the automated check fails naming the file

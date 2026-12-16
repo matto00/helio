@@ -95,4 +95,23 @@ describe("confirmEmailVerification", () => {
     jest.spyOn(httpClient, "post").mockRejectedValue(new Error("offline"));
     expect((await confirmEmailVerification("tok")).kind).toBe("failed");
   });
+
+  // HEL-837: the confirm route is counted against the per-address anonymous budget, so it can answer 429 with the wait.
+  it("shows the server's message on a 429, not the connection fallback", async () => {
+    const message = "Too many requests. Try again in 40 seconds.";
+    jest
+      .spyOn(httpClient, "post")
+      .mockRejectedValue(refuse({ status: 429, body: { message, code: "RATE_LIMITED" } }));
+    expect(await confirmEmailVerification("tok")).toEqual({ kind: "failed", message });
+  });
+
+  it("keeps the connection fallback for a 429 without a message", async () => {
+    jest
+      .spyOn(httpClient, "post")
+      .mockRejectedValue(refuse({ status: 429, body: { message: "", code: "" } }));
+    expect(await confirmEmailVerification("tok")).toEqual({
+      kind: "failed",
+      message: "Could not reach the server. Check your connection and try again.",
+    });
+  });
 });

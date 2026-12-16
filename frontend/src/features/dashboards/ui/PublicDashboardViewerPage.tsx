@@ -16,6 +16,7 @@
 // container width >= 768px; below that the stacked list stays), renders text/markdown/image/divider content through the
 // shared renderers, and shows a form panel as a disabled, non-submittable preview. See `PublicPanelBody`.
 
+import { isAxiosError } from "axios";
 import { useEffect, useMemo, useState } from "react";
 import { useContainerWidth } from "react-grid-layout";
 import { useParams, useSearchParams } from "react-router-dom";
@@ -46,6 +47,7 @@ import { Link2 } from "lucide-react";
 type ViewState =
   | "loading"
   | "denied"
+  | "busy"
   | {
       panels: Panel[];
       layout: DashboardLayout;
@@ -63,6 +65,8 @@ export function PublicDashboardViewerPage() {
   // there is no cascading extra render for this case.
   const hasToken = dashboardId !== undefined && token !== null && token !== "";
   const [state, setState] = useState<ViewState>(hasToken ? "loading" : "denied");
+  // HEL-837: bumped by "Try again" after a 429, which re-runs the fetch below.
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!hasToken || dashboardId === undefined || token === null) return;
@@ -79,19 +83,40 @@ export function PublicDashboardViewerPage() {
           });
         }
       })
-      .catch(() => {
+      .catch((failure: unknown) => {
         // Deliberately ignores the error's status/body -- expired, revoked, nonexistent, and
         // wrong-resource all collapse to the SAME rendered state here, matching the backend's own
-        // single-exit denial (design.md D4).
-        if (!cancelled) setState("denied");
+        // single-exit denial (design.md D4). The one exception is a 429 (HEL-837): the address limit answers
+        // before the token is looked at, so it says nothing about the link and gets its own retryable state.
+        if (!cancelled)
+          setState(isAxiosError(failure) && failure.response?.status === 429 ? "busy" : "denied");
       });
     return () => {
       cancelled = true;
     };
-  }, [dashboardId, token, hasToken]);
+  }, [dashboardId, token, hasToken, attempt]);
 
   if (state === "loading") {
     return <PageSuspenseFallback />;
+  }
+
+  if (state === "busy") {
+    return (
+      <div className="public-dashboard-viewer public-dashboard-viewer--denied">
+        <EmptyState
+          icon={<Link2 />}
+          title="Too many requests right now"
+          description="Wait a minute, then try again."
+          cta={{
+            label: "Try again",
+            onClick: () => {
+              setState("loading");
+              setAttempt((n) => n + 1);
+            },
+          }}
+        />
+      </div>
+    );
   }
 
   if (state === "denied") {
