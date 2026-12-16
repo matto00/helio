@@ -1,0 +1,27 @@
+HEL-1859 cycle 2, CR1: red run of CspReportBoundServerSpec (really bound server, raw sockets, production logback.xml in effect)
+before the logback filter exists. Command: sbt -J-Xmx3g "testOnly com.helio.api.routes.security.CspReportBoundServerSpec", exit 1.
+Raw output with ANSI colour codes removed; each long line cut at 420 characters (the cut is only in this file); the logger name of the line is
+o.apache.pekko.actor.ActorSystemImpl.
+
+[info] CspReportBoundServerSpec:
+[info] POST /api/csp-reports on a really bound server
+[info] - should answer 204 to a declared-oversized body that never arrives and write no log line at all (no URL, no query) *** FAILED ***
+[info]   console output:
+[info]   22:48:26.261 WARN  [com-helio-api-routes-security-CspReportBoundServerSpec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.ActorSystemImpl - Sending an 2xx 'early' response before end of request for http://127.0.0.1:42343/api/csp-reports?t=BOUNDTOKEN9f3a received... Note that the connection will be closed after this response. Also, many clients will not read early responses! Consider only issuing this
+[info]   " included substring "boundtoken9f3a" (CspReportBoundServerSpec.scala:98)
+[info] - should answer 204 to a chunked oversized body and write no log line at all (no URL, no query) *** FAILED ***
+[info]   console output:
+[info]   22:48:27.819 WARN  [com-helio-api-routes-security-CspReportBoundServerSpec-pekko.actor.default-dispatcher-11] o.apache.pekko.actor.ActorSystemImpl - Sending an 2xx 'early' response before end of request for http://127.0.0.1:42343/api/csp-reports?t=BOUNDTOKEN9f3a received... Note that the connection will be closed after this response. Also, many clients will not read early responses! Consider only issuing thi
+[info]   " included substring "boundtoken9f3a" (CspReportBoundServerSpec.scala:98)
+[info] - should answer 204 to a wrong-type chunked body and write no log line at all (no URL, no query) *** FAILED ***
+[info]   console output:
+[info]   22:48:29.331 WARN  [com-helio-api-routes-security-CspReportBoundServerSpec-pekko.actor.default-dispatcher-4] o.apache.pekko.actor.ActorSystemImpl - Sending an 2xx 'early' response before end of request for http://127.0.0.1:42343/api/csp-reports?t=BOUNDTOKEN9f3a received... Note that the connection will be closed after this response. Also, many clients will not read early responses! Consider only issuing this
+[info]   " included substring "boundtoken9f3a" (CspReportBoundServerSpec.scala:98)
+[info] - should answer 204 to a body that times out and write no log line at all (no URL, no query) *** FAILED ***
+[info]   console output:
+[info]   22:48:31.158 WARN  [com-helio-api-routes-security-CspReportBoundServerSpec-pekko.actor.default-dispatcher-13] o.apache.pekko.actor.ActorSystemImpl - Sending an 2xx 'early' response before end of request for http://127.0.0.1:42343/api/csp-reports?t=BOUNDTOKEN9f3a received... Note that the connection will be closed after this response. Also, many clients will not read early responses! Consider only issuing thi
+[info]   " included substring "boundtoken9f3a" (CspReportBoundServerSpec.scala:98)
+[info] Tests: succeeded 0, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.security.CspReportBoundServerSpec

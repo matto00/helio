@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helioapp.dev/schemas/security/csp-report-request.schema.json",
+  "title": "CspReportRequest",
+  "description": "The body a browser POSTs to /api/csp-reports (Content-Type application/csp-report, CSP3 report-uri), HEL-1859. Only the fields the server reads are listed: directive, blocked-uri, document-uri (matched against fixed route patterns, never logged), disposition and source-file (only its scheme decides the browser-extension flag). Every value is untrusted and only a sanitized form is ever logged. Real sample: shared-test-fixtures/csp-reports/chromium-inline-script-report.json.",
+  "type": "object",
+  "required": ["csp-report"],
+  "properties": {
+    "csp-report": {
+      "type": "object",
+      "properties": {
+        "document-uri": { "type": "string" },
+        "effective-directive": { "type": "string" },
+        "violated-directive": { "type": "string" },
+        "blocked-uri": { "type": "string" },
+        "disposition": {
+          "type": "string",
+          "description": "report or enforce; anything else is logged as other"
+        },
+        "source-file": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,15 @@
+{
+  "csp-report": {
+    "document-uri": "http://localhost:7291/login",
+    "referrer": "",
+    "violated-directive": "script-src-elem",
+    "effective-directive": "script-src-elem",
+    "original-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-0nGtQiqHsL64+TWzpe6hN5+tYiezuK/nvMfoz1qjqCA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; report-uri http://localhost:10198/api/csp-reports",
+    "disposition": "report",
+    "blocked-uri": "inline",
+    "line-number": 4,
+    "column-number": 21,
+    "status-code": 200,
+    "script-sample": ""
+  }
+}

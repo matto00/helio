@@ -1,0 +1,72 @@
+HEL-1859 failable proof of the production-build specs (task 5.1). Raw lines of the runs, filtered to the result lines.
+
+Mutation applied to frontend/firebase.json (then restored; `git diff` of the restored file is the committed one):
+  - removed `X-Content-Type-Options: nosniff` from the global block
+  - removed the script hash 'sha256-xlANv+Kbk+hbuUgPfWWo/cGhAeY1kQt3TwRKQvI01OM=' (app.html's appearance script) from script-src
+
+DEV_PORT=7291 BACKEND_PORT=10198 npm run e2e:prod-build -- e2e/hel1859-security-headers.spec.ts
+
+  ✓  1 [prod-build-guard] › e2e/prod-build.guard.ts:7:5 › baseURL serves a production build, not the Vite dev server (31ms)
+  ✘  2 [prod-build] › every route type carries the headers firebase.json configures @prod-build (89ms)
+       Expected: > 5      Received:   5      (the global block now sends only five headers)
+  ✘  3 [prod-build] › the violation recorder catches an unhashed inline script and an unlisted connect target @prod-build (1.4s)
+       Error: the login page: 1 policy violation(s):
+         script-src-elem blocked=inline (report) on /login src=http://localhost:7291/login:12
+  ✘  4 [prod-build] › public and token pages raise no violation (light) @prod-build (4.0s)
+       Error: /login (light): 1 policy violation(s):
+         script-src-elem blocked=inline (report) on /login src=http://localhost:7291/login:12
+  ✘  5 [prod-build] › public and token pages raise no violation (dark) @prod-build (4.0s)
+       Error: /login (dark): 1 policy violation(s):
+         script-src-elem blocked=inline (report) on /login src=http://localhost:7291/login:12
+  ✘  6 [prod-build] › a report reaches the API origin from a normal page and from a no-referrer page @prod-build (7.1s)
+  ✓  7 [prod-build] › the real backend answers 204 to a report with Origin null, a foreign Origin and none @prod-build (35ms)
+
+node scripts/check-hosting-headers.mjs (same mutated config, the build just made):
+check-hosting-headers: FAILED
+  - /: X-Content-Type-Options must be nosniff
+  - /home: X-Content-Type-Options must be nosniff
+  ... (every route type) ...
+  - app.html: an inline script has no hash in script-src (sha256-xlANv+Kbk+hbuUgPfWWo/cGhAeY1kQt3TwRKQvI01OM=)
+check exit=1
+
+Restored config, same script:
+check-hosting-headers: OK
+
+== Task 4.4 (cycle 3): CspReportIpLimitApiTreeSpec, 6 tests, real ApiRoutes tree. Results read from the runner's JUnit XML. ==
+Unmutated: tests=6 failures=0.
+M1 remove the limit (ipLimiter.limit(ipPolicy) -> pass) in CspReportRoutes: tests=6 failures=4
+  fails: 21st report is 204 not 429; "its own budget" 204 not 429; "wrong method or path" 204 not 429; "oversized or wrong-type" 204 not 429.
+  passes (by design, no limit involved): "not spent by the other budgets", "address cannot be known".
+M2 move the limit after the body read (limit inside the Success(strict) branch): tests=6 failures=1
+  fails ONLY "count an oversized or wrong-type body: the check is before the body is looked at" (204 not 429): the ordering test.
+  All four other limit tests still pass, so that one test is what pins "before the body".
+M3 use the anonymous policy (ApiRoutesTree passes clientIp.config.anonymous instead of .cspReport): tests=6 failures=4
+  fails: 21st report is 204 not 429 (anonymous default 1200); "its own budget" (429 where the anonymous budget should be intact);
+  "not spent by the other budgets" (reports 429 once the anonymous budget is exhausted: Vector(429) not List(204));
+  "wrong method or path" (204 not 429).
+All three restored; the unmutated run above is the final state (re-run in the final gate runs).
+
+== Cycle 5: the shared font script (one module, inserted at build and dev time) ==
+Red first: red-evidence-4.txt (the test suite did not compile before fontPromotePlugin.ts existed).
+Check gap found by reading scripts/check-hosting-headers.mjs: with the shared script removed from ONE page, every hash check still
+passed (the other pages still use the hash), so a new assertion was added: every built page has exactly one font promotion script
+and all four are byte-identical (one hash). Selftest cases (both red, each for its own reason):
+  "a page losing the font promotion script"         -> "terms.html: expected exactly one font stylesheet promotion script, found 0"
+  "a page with a different font promotion script"   -> "the font stylesheet promotion script differs between the built pages"
+  (the existing "hash drift" case now drifts a page's OTHER script and still fails on the hash.)
+M5 misspelt placeholder in terms.html (`<!-- @font-promot -->`): jest fontPromotePlugin.test.ts 3 failed / 8 passed (the placeholder-once,
+  placement and byte-identical-script tests); `vite build` exits 1 ("terms.html: expected exactly one <!-- @font-promote --> placeholder,
+  found 0"). Restored; the dist was rebuilt afterwards.
+
+== Cycle 6: the font script test follows the policy to whichever header holds script-src ==
+Real config, jest src/hosting + src/landing: 11 suites, 132 tests, 0 failures.
+Simulated HEL-2167 main path on frontend/firebase.json (policy moved into the enforcing Content-Security-Policy with
+frame-ancestors 'none' joined, Report-Only removed, the /connect/** CSP key dropped): FAIL only hostingHeaders.test.ts and
+verifyEmailHeaders.test.ts (20 tests failed, 112 passed); fontPromotePlugin.test.ts passes.
+Same simulated file with the font hash 'sha256-JIcrKd+1...' removed from the policy: fontPromotePlugin.test.ts 1 failed, 10 passed.
+firebase.json restored with git checkout; `git status` shows no difference for it.
+
+== Cycle 4: Google start budget added to the separation test ==
+M4 csp_report policy named "google_start" (shares that limiter key): tests=6 failures=1
+  fails ONLY "be its own budget ..." (429 where a Google start request must still pass: the shared key). Before this test existed
+  only IpRateLimitConfigSpec (exact policy name) caught it. Restored; unmutated: CspReportIpLimitApiTreeSpec 6/6, routes.security 13/13.

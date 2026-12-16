@@ -13,7 +13,7 @@ recent `infra/deploy-backend.sh` run, or a manual `gcloud` command, set).
 this change reaches prod via `cd-backend.yml` alone (without an `infra/deploy-backend.sh` run in
 between), the live Cloud Run service will not have `COOKIE_SECURE` set at all, and the backend will
 silently fall back to `Secure=false`/`SameSite=Lax` — which cannot function in this app's
-cross-site prod topology (see `CLAUDE.md`'s "Production environment variables" table). Login/
+cross-site prod topology (see the `COOKIE_SECURE` entry in `.claude/skills/helio-env-vars/SKILL.md`). Login/
 register will appear to succeed (`200`/`201`), but the session cookie will never attach, and every
 subsequent authenticated request will `401`.
 
@@ -368,6 +368,114 @@ The consent page at `/connect/mcp` talks to the separate `helio-mcp` Cloud Run s
   navigations from its precache (`pwaConfig.ts`), so those headers always apply.
 - The `helio-mcp` service is deployed separately from the backend and the frontend; a frontend
   release does not deploy it, and rolling back one does not roll back the other.
+
+## Frontend security headers and CSP reports (HEL-1859)
+
+`frontend/firebase.json` serves every route with: an enforced `Content-Security-Policy: frame-ancestors 'none'`,
+`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` (`no-referrer` on
+the pages whose URL carries a token: share viewer, connector completion, email verification, OAuth callback; the list is
+`frontend/src/hosting/tokenPages.json`), a `Permissions-Policy` (camera, microphone, geolocation, payment, usb off; clipboard and
+fullscreen untouched) and the full content policy in **`Content-Security-Policy-Report-Only`** (it is NOT enforced: enforcing is
+HEL-2167). Firebase applies every matching block in order and the last value of a key wins, so the global `**` block is first.
+CI (`npm run check:hosting-headers`, after the build) and the frontend deploy (right after Build, before the artifact image is
+pushed) fail when a header is missing or weakened, a script hash does not match the built html, or `VITE_API_BASE_URL` /
+`VITE_MCP_ORIGIN` are not in `connect-src`. The script hashes in `firebase.json` are of the inline scripts in the four html files:
+after editing one, run `npm --prefix frontend run build` and `node scripts/check-hosting-headers.mjs --print-hashes` and paste the list.
+
+**Order of a release: backend first, then frontend.** The policy reports to `https://api.helioapp.dev/api/csp-reports`; a frontend
+released before the backend that has that route has its early reports refused (they are lost, nothing else breaks).
+
+### Post-deploy check (run after the frontend deploy)
+
+Each line must print the expected value. `-D -` prints the headers; `-o /dev/null` drops the body.
+
+```bash
+H=https://helioapp.dev
+for p in / /home /dashboards/x /privacy /terms /connect/mcp /sw.js; do
+  echo "== $p"; curl -s -o /dev/null -D - "$H$p" | grep -i -E '^(content-security-policy|x-frame-options|x-content-type-options|referrer-policy|permissions-policy)'
+done
+# expect for each: content-security-policy: frame-ancestors 'none'; content-security-policy-report-only: default-src 'self'; ...
+#   x-frame-options: DENY; x-content-type-options: nosniff; referrer-policy: strict-origin-when-cross-origin; permissions-policy: camera=(), ...
+for p in "/dashboards/x/panels?token=t" /verify-email /connectors/complete /auth/callback; do
+  echo "== $p"; curl -s -o /dev/null -D - "$H$p" | grep -i '^referrer-policy'
+done
+# expect exactly: referrer-policy: no-referrer   (once. If it prints strict-origin-when-cross-origin, live hosting resolves
+# one key from two blocks FIRST-wins, not last-wins: move the global block after the token blocks and re-run; design.md D1.)
+curl -s -o /dev/null -D - "$H/connect/mcp" | grep -i -E '^(content-security-policy|x-frame-options)'   # unchanged from before
+curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'Content-Type: application/csp-report' --data '{}' https://api.helioapp.dev/api/csp-reports   # 204
+```
+
+### Reading the reports
+
+Logs only: no table, no read endpoint. One JSON line per violation, message `csp_violation`, fields `cspDirective`,
+`cspBlocked` (a keyword such as `inline`, `eval`, `data`, or the blocked origin only), `cspRoute` (a fixed route pattern or `other`),
+`cspDisposition` (`report`/`enforce`) and `cspLikelySource` (`extension` or `page`). Cloud Logging query:
+
+```
+resource.type="cloud_run_revision" resource.labels.service_name="helio-backend"
+jsonPayload.message="csp_violation" jsonPayload.cspLikelySource="page"
+```
+
+Group by `jsonPayload.cspDirective` and `jsonPayload.cspBlocked`. At most 60 lines a minute per instance are written; the first
+report over that in a minute writes one WARN `csp_violation_budget_reached`, so a burst of that line means reports were dropped.
+Each client address may also post at most `CSP_REPORT_IP_LIMIT` reports (default 20) per 60 s: the 21st gets `429` with `Retry-After`
+and writes no `csp_violation` line, which browsers ignore (every other answer stays `204`). The count is HEL-837's per-address
+resolution (`RATE_LIMIT_TRUSTED_PROXY_HOPS`), is spent before the body is read, and is separate from the anonymous, sign-up, sign-in and
+Google start budgets. A refusal writes one WARN a window, `Address limit 'csp_report' refused its first request of a window` (no
+address). The topology line's `limited=` also sums those first refusals although report requests are never in its `requests=`.
+**Browser-extension noise:** an extension that injects inline code reports `inline` against the page itself and cannot be told
+apart by one line; the filter above removes extension schemes. The rule: Helio's own code raises zero violations in the e2e walk
+(`e2e/hel1859-security-headers*.spec.ts`), so a `page` violation seen in the logs is either a real regression (reproduce it in a clean
+browser profile) or an extension. Anyone can post a forged report: the lines are bounded and carry only enumerated values, but they
+are hints, not evidence. Privacy: nothing of a report but those five values is logged (no URL path, query, referrer, script sample,
+IP address, user id or user agent).
+
+### Enforcing later (HEL-2167)
+
+HEL-2167 moves the Report-Only value into the enforcing `Content-Security-Policy`. That is more than a header move: the check and
+several tests are written for today's shape and must change with it, and an installed service worker keeps replaying the old
+headers until `app.html` changes (also on a rollback). The complete checklist is below, and the same text is in
+`openspec/changes/frontend-security-headers/design.md` ("What HEL-2167 must change to enforce") until that change is archived.
+
+1. **Read the reports first** (query above): enforce only after a full week of `cspLikelySource="page"` lines is empty or fully
+   explained. Extension noise: a content script that injects inline code reports `inline` against the page itself; reproduce a
+   line in a clean browser profile, and compare with the e2e walk (zero violations for Helio's own code). Never read a report as
+   evidence of an attack: anyone can post one.
+2. **Which key moves:** in `frontend/firebase.json`, block `source: "**"`, the value of `Content-Security-Policy-Report-Only`
+   moves into `Content-Security-Policy`, joined with `frame-ancestors 'none'` in ONE value (`<policy>; frame-ancestors 'none'`);
+   the `Content-Security-Policy-Report-Only` entry is removed (or kept at the same value to keep reporting while enforcing). The
+   `/connect/**` block sets `Content-Security-Policy` alone, so it must carry the full joined value too or drop that key.
+3. **The policy string** is that Report-Only value, byte for byte (its four script hashes are recomputed from `dist` by
+   `scripts/check-hosting-headers.mjs`; never hand-copy a hash). Do not change it in the same release.
+4. **Checks and tests.** In `scripts/check-hosting-headers.mjs`, setting `REPORT_ONLY = false` ALONE only turns off the assertion
+   that the enforcing header is exactly `frame-ancestors 'none'`: nothing then checks the enforcing header at all (a config with no
+   content policy enforced, or an enforced `script-src * 'unsafe-inline'`, passes), and a config that removes the Report-Only header
+   fails with "Content-Security-Policy-Report-Only is missing". HEL-2167 must therefore: (a) add an assertion that, on every route
+   type, the enforcing header is the joined policy with `frame-ancestors 'none'`; (b) make the "Report-Only is missing" failure
+   conditional on `REPORT_ONLY`; (c) read the policy for the directive, hash, origin (`connect-src`, `report-uri`) and `form-action`
+   checks from the enforcing header instead of Report-Only; (d) add selftest mutations for these (`scripts/check-hosting-headers.selftest.mjs`,
+   whose "the content policy enforced" case must be replaced). Two gaps of today's check belong in the same change: it reads the
+   policy's content on `/home` only (a later block with a looser policy for one route type passes, so check every route type), and
+   it accepts an empty `Permissions-Policy` value (require a non-empty one, ideally the exact value). Tests that assert today's shape and fail until changed:
+   `frontend/src/hosting/hostingHeaders.test.ts` (enforcing header exactly `frame-ancestors 'none'`, Report-Only defined, the policy read from
+   Report-Only, "is not also enforced") and `frontend/src/landing/verifyEmailHeaders.test.ts` (enforcing header exactly
+   `frame-ancestors 'none'`, the preview's report origin read from the Report-Only header). The header-equality assertions in
+   `e2e/hel1859-security-headers.spec.ts` compare the served headers with `firebase.json`, so they follow it unchanged; the walks
+   (`securitypolicyviolation` fires in both modes) are reused, but once enforced "no violation" means "nothing is blocked", so run them. If Report-Only is kept beside the enforced policy, each violation is reported twice (two of the 20 reports per address), and the report-delivery test in `e2e/hel1859-security-headers.spec.ts` ("a report reaches the API origin...") then fails, because it expects exactly one report; adjust it or drop the Report-Only header. The font script test (`frontend/src/landing/fontPromotePlugin.test.ts`) reads the policy from whichever header holds `script-src`, so it needs no change.
+5. **Installed service workers:** the precache is keyed on the CONTENT of `app.html`, not on headers, and a worker answers
+   navigations with the headers stored with the precached copy, so a header-only change does not reach installed users. Change
+   `app.html` in that release (or fold the header block into the precache revision) and test that a controlled page is served the
+   new header after the update.
+6. **Local `http:` images:** `img-src https:` makes a panel image typed as `http://...` a violation (Chrome upgrades it to https
+   today); enforcing blocks one that cannot be upgraded. Check the logs for `img-src` with an `http` host before enforcing.
+7. **`form-action`** stays out (the MCP consent form is redirected to client-chosen hosts, and Chromium applies `form-action` to the
+   redirect); the check fails if it appears without that decision being revisited.
+8. **Roll back** by moving the value back to `Content-Security-Policy-Report-Only` (leaving `frame-ancestors 'none'` alone in the
+   enforcing header), reverting the check and test changes of item 4, and deploying the frontend. That alone does not reach users with
+   an installed worker: it keeps replaying the headers stored with its precached `app.html`, so those users stay on the enforced policy.
+   The rollback release needs a NEW change to the content of `app.html`, different from the enforcing release's and from every version
+   already shipped with the enforced header, or a precache
+   revision that includes the headers. Nothing in the backend changes.
 
 ## Publishing helio-mcp to npm (HEL-1561)
 

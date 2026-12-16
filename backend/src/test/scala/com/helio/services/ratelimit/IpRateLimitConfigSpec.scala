@@ -31,6 +31,20 @@ class IpRateLimitConfigSpec extends AnyWordSpec with Matchers {
     }
   }
 
+  "the report budget (HEL-1859)" should {
+    "default to 20 per fixed 60 s, whatever the general window is" in {
+      val (cfg, warnings) = load(Map.empty, window = 45)
+      cfg.cspReport shouldBe IpLimitPolicy("csp_report", 20, 60, cfg.cspReport.message)
+      warnings shouldBe empty
+    }
+    "be set by CSP_REPORT_IP_LIMIT and fall back with a warning naming it" in {
+      load(Map("CSP_REPORT_IP_LIMIT" -> "7"))._1.cspReport.limit shouldBe 7
+      val (cfg, warnings) = load(Map("CSP_REPORT_IP_LIMIT" -> "0"))
+      cfg.cspReport.limit shouldBe 20
+      warnings.head should include("CSP_REPORT_IP_LIMIT")
+    }
+  }
+
   "the variables" should {
     "override each budget" in {
       val (cfg, warnings) = load(

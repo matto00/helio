@@ -3,13 +3,15 @@ package com.helio.services.ratelimit
 /** One per-address budget (HEL-837 D6, D7). `message` is the start of the 429 text; the wait is appended. */
 final case class IpLimitPolicy(name: String, limit: Int, windowSeconds: Int, message: String)
 
-/** The four built-in per-address budgets. Variables: `ANON_IP_RATE_LIMIT_PER_WINDOW` (window: the general
- *  `RATE_LIMIT_WINDOW_SECONDS`), `AUTH_REGISTER_IP_LIMIT`, `AUTH_SIGN_IN_IP_LIMIT`, `AUTH_GOOGLE_START_IP_LIMIT`. */
+/** The five built-in per-address budgets. Variables: `ANON_IP_RATE_LIMIT_PER_WINDOW` (window: the general
+ *  `RATE_LIMIT_WINDOW_SECONDS`), `AUTH_REGISTER_IP_LIMIT`, `AUTH_SIGN_IN_IP_LIMIT`, `AUTH_GOOGLE_START_IP_LIMIT` and
+ *  (HEL-1859) `CSP_REPORT_IP_LIMIT`, the budget of `POST /api/csp-reports`. */
 final case class IpRateLimitConfig(
     anonymous: IpLimitPolicy,
     register: IpLimitPolicy,
     signIn: IpLimitPolicy,
-    googleStart: IpLimitPolicy
+    googleStart: IpLimitPolicy,
+    cspReport: IpLimitPolicy
 )
 
 object IpRateLimitConfig {
@@ -17,10 +19,12 @@ object IpRateLimitConfig {
   val DefaultRegister: Int    = 20
   val DefaultSignIn: Int      = 50
   val DefaultGoogleStart: Int = 100
+  val DefaultCspReport: Int   = 20
 
   val RegisterWindowSeconds: Int    = 3600
   val SignInWindowSeconds: Int      = 900
   val GoogleStartWindowSeconds: Int = 900
+  val CspReportWindowSeconds: Int   = 60
 
   /** What a spec fixture uses when it builds one route class by hand. */
   val Defaults: IpRateLimitConfig = fromEnv(Map.empty, 60, _ => ())
@@ -52,6 +56,10 @@ object IpRateLimitConfig {
       IpLimitPolicy(
         "google_start", limit("AUTH_GOOGLE_START_IP_LIMIT", DefaultGoogleStart), GoogleStartWindowSeconds,
         "Too many sign-in attempts from your network."
+      ),
+      IpLimitPolicy(
+        "csp_report", limit("CSP_REPORT_IP_LIMIT", DefaultCspReport), CspReportWindowSeconds,
+        "Too many security reports from your network."
       )
     )
   }

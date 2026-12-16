@@ -1,0 +1,66 @@
+HEL-1859 red run: tests written, implementation not yet. Raw runner output as the executor's tool returned it.
+ANSI colour escapes are removed. The sbt output was truncated by the tool in its middle (a 9,002-character gap of
+build.sbt warnings and the first compile errors); the shown head and tail are verbatim.
+
+=== 1. cd frontend && nice -n 19 npx jest --config jest.config.cjs --maxWorkers=3 src/hosting src/landing/verifyEmailHeaders
+(first run was piped through `head -150`; the output was shorter than that, so nothing is cut)
+
+FAIL src/hosting/useNoReferrer.test.tsx
+  ● Test suite failed to run
+    src/hosting/useNoReferrer.test.tsx:6:31 - error TS2307: Cannot find module './useNoReferrer' or its corresponding type declarations.
+
+FAIL src/landing/verifyEmailHeaders.test.ts
+  ● Test suite failed to run
+    src/landing/verifyEmailHeaders.test.ts:17:37 - error TS2554: Expected 0 arguments, but got 1.
+      const plugin = shellRoutingPlugin({ backendPort: 10198 });
+
+FAIL src/hosting/hostingHeaders.test.ts
+  ● Test suite failed to run
+    src/hosting/hostingHeaders.test.ts:8:53 - error TS2307: Cannot find module '../../../scripts/lib/hosting-headers.cjs' or its corresponding type declarations.
+    src/hosting/hostingHeaders.test.ts:10:29 - error TS2307: Cannot find module './tokenPages' or its corresponding type declarations.
+    (plus TS7006 implicit-any and TS2345 errors that follow from those two missing modules, lines 35, 54, 56, 72, 102, 103, 137, 139)
+
+FAIL src/hosting/routePatterns.test.ts
+  ● Test suite failed to run
+    ENOENT: no such file or directory, open '.../HEL-1859/shared-test-fixtures/csp-reports/route-patterns.json'
+
+Test Suites: 4 failed, 4 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        8.158 s
+Ran all test suites matching src/hosting|src/landing/verifyEmailHeaders.
+
+=== 2. node scripts/check-hosting-headers.selftest.mjs ; echo "exit=$?"
+
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '.../HEL-1859/scripts/check-hosting-headers.mjs' imported from .../HEL-1859/scripts/check-hosting-headers.selftest.mjs
+  code: 'ERR_MODULE_NOT_FOUND',
+
+Node.js v22.23.2
+exit=1
+
+=== 3. cd backend && nice -n 19 sbt -J-Xmx3g "testOnly com.helio.services.security.* com.helio.api.routes.security.*"
+
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+... [9002 characters truncated by the tool] ...
+CspReportSanitizerSpec.scala:91:22: not found: value CspReportSanitizer
+CspReportSanitizerSpec.scala:96:7: not found: value CspReportSanitizer
+CspReportSanitizerSpec.scala:103:7: not found: value CspReportSanitizer
+CspReportSanitizerSpec.scala:107:7: not found: value CspReportSanitizer
+CspReportSanitizerSpec.scala:108:7: not found: value CspReportSanitizer
+CspReportSanitizerSpec.scala:113:35: not found: value CspReportSanitizer
+CspRoutePatternsSpec.scala:18:7: not found: value CspRoutePatterns
+CspRoutePatternsSpec.scala:21:7: not found: value CspRoutePatterns
+CspRoutePatternsSpec.scala:22:7: not found: value CspRoutePatterns
+CspRoutePatternsSpec.scala:23:7: not found: value CspRoutePatterns
+CspRoutePatternsSpec.scala:24:7: not found: value CspRoutePatterns
+CspRoutePatternsSpec.scala:25:7: not found: value CspRoutePatterns
+CspRoutePatternsSpec.scala:28:7: not found: value CspRoutePatterns
+CspRoutePatternsSpec.scala:29:7: not found: value CspRoutePatterns
+[warn] two warnings found
+[error] 29 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.services.security.*, com.helio.api.routes.security.*

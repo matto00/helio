@@ -40,6 +40,15 @@ jobs:
           # HEL-1709: where the MCP connector consent page reads pending requests from and posts to.
           VITE_MCP_ORIGIN: https://mcp.helioapp.dev
 
+      # HEL-1859: the headers firebase.json will serve, against this build's own inline scripts and origins. A different
+      # VITE_API_BASE_URL secret than the origin named in the policy (connect-src, report-uri), or a script whose hash no
+      # longer matches, stops the deploy here, before the artifact image is pushed. It prints no value.
+      - name: Check hosting headers against the build
+        run: node scripts/check-hosting-headers.mjs frontend/dist
+        env:
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
+          VITE_MCP_ORIGIN: https://mcp.helioapp.dev
+
       - id: auth
         uses: google-github-actions/auth@v3
         with:

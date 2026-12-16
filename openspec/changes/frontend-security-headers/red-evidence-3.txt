@@ -1,0 +1,17 @@
+HEL-1859 task 4.4 RED (before any implementation): sbt "testOnly com.helio.api.CspReportIpLimitApiTreeSpec"
+Source: the runner's own JUnit XML report (backend/target/out/jvm/scala-2.13.15/helio-backend/test-reports/TEST-com.helio.api.CspReportIpLimitApiTreeSpec.xml),
+test-case and failure lines verbatim (first 330 chars of each line). The sbt console was not kept: it was longer than the tool's output limit
+(Flyway migration log) and a first attempt had it truncated; the second run's console was discarded with a redirect, a disclosed deviation.
+Two of the six pass by design before the limit exists (the "not spent by the other budgets" scenario and the "address cannot be known" control).
+
+<testsuite hostname="archlinux" name="com.helio.api.CspReportIpLimitApiTreeSpec" tests="6" errors="0" failures="4" skipped="0" time="0.42" timestamp="2026-12-16T02:59:32">
+<testcase name="the report budget should refuse the 21st report of one address with 429 and Retry-After, log nothing for it, and leave a second address alone (default 20)">
+  <failure message="...TestFailedException: 204 No Content was not equal to 429 Too Many Requests">
+<testcase name="the report budget should be its own budget: exhausting it leaves the anonymous, register and sign-in budgets of that address untouched">
+  <failure message="...TestFailedException: 204 No Content was not equal to 429 Too Many Requests">
+<testcase name="the report budget should not be spent by the other budgets: exhausting the anonymous budget leaves reports working"> (passes, no failure)
+<testcase name="the report budget should count nothing for a wrong method or a wrong path">
+  <failure message="...TestFailedException: 204 No Content was not equal to 429 Too Many Requests">
+<testcase name="the report budget should count an oversized or wrong-type body: the check is before the body is looked at">
+  <failure message="...TestFailedException: 204 No Content was not equal to 429 Too Many Requests">
+<testcase name="the report budget should keep answering 204, not an error, to a request whose address cannot be known"> (passes, no failure)

@@ -1,0 +1,44 @@
+- `frontend/firebase.json` — global security-header block first (enforced frame-ancestors, XFO, nosniff, Referrer-Policy, Permissions-Policy, Report-Only policy), four no-referrer token-page blocks
+- `frontend/app.html`, `frontend/index.html`, `frontend/privacy.html`, `frontend/terms.html` — font `onload` handler replaced by a hashed inline script; privacy.html names the CSP report log line and its 30 days
+- `frontend/src/hosting/tokenPages.json`, `tokenPages.ts`, `useNoReferrer.ts` — the one token-page list, the SW denylist derived from it, the shared referrer hook
+- `frontend/src/hosting/hostingHeaders.test.ts`, `routePatterns.test.ts`, `useNoReferrer.test.tsx` — effective headers per route type, list/hosting-block agreement, router-pattern fixture, hook
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.tsx`, `frontend/src/features/auth/ui/OAuthCallbackPage.tsx`, `frontend/src/features/connectors/ui/ConnectorCompletionPage.tsx`, `frontend/src/features/dashboards/ui/PublicDashboardViewerPage.tsx` — call the shared `useNoReferrer`
+- `frontend/src/landing/shellRoutingPlugin.ts`, `frontend/vite.config.ts` — preview sends every configured header (API origin swapped to the local backend), dev only Referrer-Policy
+- `frontend/src/landing/verifyEmailHeaders.test.ts` — rewritten as the effective-header test for dev and preview
+- `frontend/src/pwaConfig.ts`, `frontend/src/pwaConfig.test.ts` — navigation denylist from the token-page list (`/connectors/complete` now denied)
+- `frontend/src/theme/appearancePrefs.test.ts` — the pre-paint script is now one of two inline scripts
+- `scripts/lib/hosting-headers.cjs`, `scripts/lib/hosting-headers.d.cts` — the one header matcher/reader (CJS so ts-jest can load it)
+- `scripts/check-hosting-headers.mjs`, `scripts/check-hosting-headers.selftest.mjs` — CI/deploy check and its mutation selftest
+- `scripts/check-landing-build.mjs` — uses the shared matcher
+- `scripts/check-schema-drift/case-classes.mjs` — `CspReportRequest` is a raw-JSON body with no case class
+- `package.json`, `.github/workflows/ci.yml`, `.github/workflows/cd-frontend.yml` — npm scripts, CI entries, deploy-time origin/hash check
+- `backend/src/main/scala/com/helio/services/security/CspReportSanitizer.scala`, `CspReportLogger.scala`, `CspRoutePatterns.scala` — value-free sanitizer, 60/min budget logger, fixed route patterns
+- `backend/src/main/scala/com/helio/api/routes/security/CspReportRoutes.scala`, `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala` — the report sink, mounted outside cors
+- `backend/src/test/scala/com/helio/services/security/*Spec.scala`, `backend/src/test/scala/com/helio/api/routes/security/CspReportRoutesSpec.scala` — sanitizer, logger, patterns, route (token in every field against all log output)
+- `schemas/security/csp-report-request.schema.json`, `shared-test-fixtures/csp-reports/*.json` — contract, route patterns, a real Chromium report sample
+- `e2e/hel1859-security-headers.spec.ts`, `e2e/hel1859-security-headers-app.spec.ts`, `e2e/support/cspViolations.ts` — `@prod-build` header, violation-walk, delivery and service-worker specs
+- `e2e/README.md`, `docs/deployment.md`, `CLAUDE.md` — preview behavior, post-deploy curls and log query, endpoint entry
+- `openspec/changes/frontend-security-headers/` — tasks ticked, design D3/D6/D8 corrected with measurements, red and mutation evidence
+- `backend/src/main/scala/com/helio/logging/EarlyResponseWarningFilter.scala`, `backend/src/main/resources/logback.xml` — cycle 2: a logback filter in both appenders drops Pekko's early-2xx WARN (full URL with query) and nothing else
+- `backend/src/test/scala/com/helio/api/routes/security/CspReportBoundServerSpec.scala`, `backend/src/test/scala/com/helio/logging/EarlyResponseWarningFilterSpec.scala` — cycle 2: really-bound-server spec (red first, `red-evidence-2.txt`), filter and logback wiring
+- `backend/src/test/scala/com/helio/services/security/CspReportSanitizerSpec.scala`, `backend/src/test/scala/com/helio/api/routes/security/CspReportRoutesSpec.scala` — cycle 2: token-free host with exact `blocked`, case-insensitive token comparison
+- `scripts/check-hosting-headers.mjs`, `scripts/check-hosting-headers.selftest.mjs` — cycle 2: default-src, object-src, base-uri, frame-src must be exact (8 new mutations)
+- `frontend/privacy.html`, `docs/deployment.md`, `frontend/src/features/auth/ui/OAuthCallbackPage.tsx`, `openspec/changes/frontend-security-headers/evaluation-1.md` — cycle 2: wording, import order, the evaluation committed
+- `backend/src/main/scala/com/helio/services/ratelimit/IpLimitPolicy.scala` — cycle 3 (task 4.4): fifth policy `cspReport` (`csp_report`, `CSP_REPORT_IP_LIMIT`, 20 per fixed 60 s)
+- `backend/src/main/scala/com/helio/api/routes/security/CspReportRoutes.scala`, `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala` — cycle 3: `ipLimiter.limit(ipPolicy)` inside path and method, before the body; wired with `clientIpLimiter` and `clientIp.config.cspReport`
+- `backend/src/test/scala/com/helio/api/CspReportIpLimitApiTreeSpec.scala` (new), `backend/src/test/scala/com/helio/services/ratelimit/IpRateLimitConfigSpec.scala`, `backend/src/test/scala/com/helio/api/routes/security/CspReportBoundServerSpec.scala` (positive control), `CspReportRoutesSpec.scala` (named argument) — cycle 3 tests
+- `e2e/hel1859-security-headers.spec.ts` — cycle 3: HEL-2161 Google button logo and font load under the policy on /login and /register, light and dark
+- `CLAUDE.md`, `docs/deployment.md`, `openspec/changes/frontend-security-headers/{design,tasks}.md`, `specs/csp-violation-reports/spec.md`, `red-evidence-3.txt`, `mutation-evidence.txt` — cycle 3: variable and endpoint entries, the per-address limit, "What HEL-2167 must change to enforce", topology-monitor finding
+- `.claude/skills/helio-env-vars/SKILL.md`, `.claude/skills/helio-api-contract/SKILL.md` — cycle 4: `CSP_REPORT_IP_LIMIT` row and the full `POST /api/csp-reports` entry (CLAUDE.md now points here since the merge of a0e7e124d; the CLAUDE.md lines above moved here)
+- `docs/deployment.md`, `openspec/changes/frontend-security-headers/{design,proposal,tasks}.md`, `scripts/check-hosting-headers.mjs` (comments only) — cycle 4: enforcement guide corrected (rollback needs a new `app.html` content change; REPORT_ONLY alone is not enough, items a-d; two more tests named; HEL-837)
+- `backend/src/main/scala/com/helio/api/routes/security/CspReportRoutes.scala` (indent only), `CspReportIpLimitApiTreeSpec.scala` (Google start), `e2e/hel1859-security-headers.spec.ts` (comment), `mutation-evidence.txt` (M4)
+- `frontend/src/landing/fontPromotePlugin.ts` (new) + `fontPromotePlugin.test.ts` (new), `frontend/vite.config.ts`, `frontend/{index,app,privacy,terms}.html` — cycle 5: the font-stylesheet promotion script lives in one module and is inserted (build and dev, `transformIndexHtml` order pre) at `<!-- @font-promote -->`; `index.html` 431 -> 421 lines; script text and hash unchanged, so firebase.json needs no new hash
+- `frontend/src/theme/appearancePrefs.test.ts` — cycle 5: app.html source now has one inline script plus the placeholder
+- `scripts/check-hosting-headers.mjs`, `scripts/check-hosting-headers.selftest.mjs` — cycle 5: every built page must carry exactly one, byte-identical font promotion script (two new selftest cases)
+- `e2e/hel1859-font-promote.spec.ts` (new, dev and `@prod-build`), `e2e/hel1859-security-headers.spec.ts` (`toBeGreaterThanOrEqual(5)`) — cycle 5
+- `docs/deployment.md`, `design.md` — cycle 5: item 4 gains the two check gaps (policy read on /home only, empty Permissions-Policy accepted); `docs/deployment.md:16` points to the env-vars skill; `red-evidence-4.txt`, `mutation-evidence.txt`
+- `frontend/src/landing/fontPromotePlugin.test.ts`, `e2e/support/webFonts.ts` (comment), `docs/deployment.md`, `design.md`, `mutation-evidence.txt` — cycle 6: the font script test finds the policy in whichever header holds `script-src`; item 4 of the guide notes the doubled reports when Report-Only is kept and that the font test needs no change; the web-font comment names the inline script
+- `backend/src/test/scala/com/helio/services/security/CspReportLoggerSpec.scala` — budget and line shape (covered by the glob above, named for the squash guard)
+- `backend/src/test/scala/com/helio/services/security/CspRoutePatternsSpec.scala` — fixed route patterns
+- `shared-test-fixtures/csp-reports/chromium-inline-script-report.json` — a real Chromium report
+- `shared-test-fixtures/csp-reports/route-patterns.json` — the pattern list shared with the frontend test

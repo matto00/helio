@@ -1,5 +1,7 @@
 import type { ManifestOptions } from "vite-plugin-pwa";
 
+import { tokenPageDenylist } from "./hosting/tokenPages";
+
 /**
  * PWA manifest + service-worker config (HEL-300, notes/mobile-pwa-handoff.md W1/W2).
  *
@@ -72,7 +74,9 @@ export const navigateFallbackDenylist = [
   /^\/index\.html(\?.*)?$/,
   /^\/(privacy|terms)(\.html)?(\?.*)?$/,
   /^\/connect\//,
-  /^\/verify-email(\?.*)?$/,
+  // HEL-1715 / HEL-1859 D5: every page whose URL carries a token (hosting/tokenPages.json) goes to the network, so the host's
+  // `Referrer-Policy: no-referrer` applies; a worker-answered navigation would replay the precached shell's headers.
+  ...tokenPageDenylist,
 ];
 
 // Deliberately no entry matching `/api` in this list — Workbox only caches

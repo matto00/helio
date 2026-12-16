@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
+import { useNoReferrer } from "../../../hosting/useNoReferrer";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import { Spinner } from "../../../shared/ui/Spinner";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
@@ -10,6 +11,7 @@ import { consumeReturnTo, safeReturnPath } from "../utils/postLoginReturnTo";
 import "./auth.css";
 
 export function OAuthCallbackPage() {
+  useNoReferrer();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();

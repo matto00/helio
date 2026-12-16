@@ -1,7 +1,7 @@
 import type { Locator } from "@playwright/test";
 
 // The app loads its web fonts (Schibsted Grotesk, JetBrains Mono) from a NON-BLOCKING Google Fonts stylesheet
-// (frontend/app.html: `media="print"`, flipped to `all` in `onload`). Rows paint in the fallback face, then re-flow
+// (frontend/app.html: `media="print"`, flipped to `all` by the inline script `frontend/src/landing/fontPromotePlugin.ts` inserts). Rows paint in the fallback face, then re-flow
 // (a row is ~2px shorter) when the web face is applied, ~100-250ms after first paint. A layout-sensitive spec must
 // not compute a pointer position, or assert a pixel measurement that depends on text metrics, before that swap has
 // happened (HEL-1606, HEL-1613).

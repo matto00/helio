@@ -38,6 +38,9 @@
   <define name="LOG_APPENDER" class="com.helio.logging.LogFormatPropertyDefiner" />
 
   <appender name="json" class="ch.qos.logback.core.ConsoleAppender">
+    <!-- HEL-1859: drops Pekko's "Sending an 2xx 'early' response" WARN (it carries the full request URL, query included,
+         once per request and unbudgeted); nothing else. A plain filter, not an <if>. -->
+    <filter class="com.helio.logging.EarlyResponseWarningFilter" />
     <!-- Structured JSON output for production (Cloud Logging). LogstashEncoder
          includes MDC entries by default. The level field is renamed to a
          top-level `severity` field so Cloud Logging classifies entries. -->
@@ -49,6 +52,7 @@
   </appender>
 
   <appender name="plain" class="ch.qos.logback.core.ConsoleAppender">
+    <filter class="com.helio.logging.EarlyResponseWarningFilter" />
     <!-- Human-readable plain-text output (dev/local default). -->
     <encoder>
       <pattern>%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
