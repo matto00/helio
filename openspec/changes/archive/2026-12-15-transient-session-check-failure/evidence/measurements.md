@@ -10,7 +10,7 @@ Fresh browser context, `goto("/dashboards")` (a protected URL), time until `#ema
 
 | Build | ms per load | min | median | max |
 | --- | --- | --- | --- | --- |
-| before (unfixed) | 1216 1196 1119 1136 1127 1266 1328 1219 1183 1170 1139 1172 | 1119 | 1174 | 1328 |
+| before (unfixed) | 1216 1196 1119 1136 1127 1266 1328 1219 1183 1170 1139 1172 | 1119 | 1177.5 | 1328 |
 | after | 1144 1111 1169 1183 1159 1184 1179 1138 1152 1157 1179 1168 | 1111 | 1163 | 1184 |
 
 No added delay: a `401` returns from the loop with no wait (the unit test "401 signs out at once" awaits the thunk with no
