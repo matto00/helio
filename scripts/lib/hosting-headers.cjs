@@ -27,4 +27,20 @@ function effectiveHeaders(hosting, path) {
   return out;
 }
 
-module.exports = { headerRuleMatches, effectiveHeaders };
+/**
+ * The text of every inline script that runs: no `src`, not a JSON data block, not empty. The one extractor of the check, its
+ * selftest, the jest test and the e2e spec. Tag names are case-insensitive and an end tag may carry whitespace or attributes
+ * before `>` (`</script >`, `</SCRIPT foo>`): a browser ends the script there, so the hash check must too.
+ */
+function inlineScriptTexts(html) {
+  const texts = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
+    const [, attrs, text] = m;
+    if (/\bsrc\s*=/i.test(attrs) || /type\s*=\s*["'][^"']*json/i.test(attrs) || text.trim() === "")
+      continue;
+    texts.push(text);
+  }
+  return texts;
+}
+
+module.exports = { headerRuleMatches, effectiveHeaders, inlineScriptTexts };

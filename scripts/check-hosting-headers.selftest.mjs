@@ -171,6 +171,18 @@ expectRed(
   { pages: { ...PAGES, "app.html": html(["var b=2;", FONT]) } },
   "hash",
 );
+// CodeQL (js/bad-tag-filter): an inline script written `<SCRIPT>` or closed with `</script >` must be hashed like any other.
+for (const [name, tag] of [
+  ["an upper-case <SCRIPT> inline script", "<SCRIPT>var evil=1;</SCRIPT>"],
+  ["an inline script closed with `</script >`", "<script>var evil=2;</script >"],
+  ["an inline script closed with `</script foo>`", "<script>var evil=3;</script foo>"],
+])
+  expectRed(
+    name,
+    goodConfig(),
+    { pages: { ...PAGES, "terms.html": PAGES["terms.html"].replace("</head>", `${tag}</head>`) } },
+    "no hash in script-src",
+  );
 // Cycle 5: the shared script must be on EVERY page, byte-identical (each other page still uses its hash, so the hash checks alone pass).
 expectRed(
   "a page losing the font promotion script",

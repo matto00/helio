@@ -70,3 +70,10 @@ firebase.json restored with git checkout; `git status` shows no difference for i
 M4 csp_report policy named "google_start" (shares that limiter key): tests=6 failures=1
   fails ONLY "be its own budget ..." (429 where a Google start request must still pass: the shared key). Before this test existed
   only IpRateLimitConfigSpec (exact policy name) caught it. Restored; unmutated: CspReportIpLimitApiTreeSpec 6/6, routes.security 13/13.
+
+== Cycle 7: one case-insensitive extractor whose end tag accepts `\b[^>]*` (CodeQL js/bad-tag-filter, js/incomplete-url-substring) ==
+inlineScriptTexts moved to scripts/lib/hosting-headers.cjs; the check, the jest test and the e2e spec all use it.
+Mutation: end tag reverted to `<\/script>` in the shared extractor -> selftest fails exactly "an inline script closed with `</script >`"
+  and "an inline script closed with `</script foo>`" (red-evidence-5.txt); the upper-case case passes either way (guard, labelled as such).
+Unmutated: check OK on a fresh build; selftest OK; jest src/hosting + src/landing 11 suites / 132 tests; e2e:prod-build
+  e2e/hel1859-font-promote.spec.ts 5 passed. connect-src checks are `.some((source) => source === origin)`.

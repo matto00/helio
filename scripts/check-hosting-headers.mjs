@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 
 import hostingHeaders from "./lib/hosting-headers.cjs";
 
-const { effectiveHeaders } = hostingHeaders;
+const { effectiveHeaders, inlineScriptTexts } = hostingHeaders;
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** The switch HEL-2167 flips, with the other changes listed above: true while the content policy ships in `Content-Security-Policy-Report-Only`. */
@@ -65,18 +65,6 @@ const ROUTES = [
     [`${p}/`, "no-referrer"],
   ]),
 ];
-
-/** The text of every inline script that runs: no `src`, and not a JSON data block. */
-export function inlineScriptTexts(html) {
-  const texts = [];
-  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    const [, attrs, text] = m;
-    if (/\bsrc\s*=/i.test(attrs) || /type\s*=\s*["'][^"']*json/i.test(attrs) || text.trim() === "")
-      continue;
-    texts.push(text);
-  }
-  return texts;
-}
 
 const hashOfText = (text) => `sha256-${createHash("sha256").update(text, "utf8").digest("base64")}`;
 
@@ -154,13 +142,14 @@ export function checkHostingHeaders({ distDir, firebaseJson, env = {} }) {
 
     const apiOrigin = originOf(env.VITE_API_BASE_URL) ?? DEFAULT_API_ORIGIN;
     const connect = d.get("connect-src") ?? [];
-    if (!connect.includes(apiOrigin))
+    // Exact equality with one token of the directive (an array of source expressions), never a substring test of a URL.
+    if (!connect.some((source) => source === apiOrigin))
       fail("connect-src does not name the API origin of this build");
     const report = (d.get("report-uri") ?? []).join(" ");
     if (report !== `${apiOrigin}/api/csp-reports`)
       fail("report-uri is not the API origin of this build + /api/csp-reports");
     const mcp = originOf(env.VITE_MCP_ORIGIN);
-    if (mcp && !connect.includes(mcp))
+    if (mcp && !connect.some((source) => source === mcp))
       fail("connect-src does not name the MCP origin of this build");
 
     const policyHashes = new Set(

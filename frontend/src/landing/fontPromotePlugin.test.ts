@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { inlineScriptTexts } from "../../../scripts/lib/hosting-headers.cjs";
 import {
   FONT_PROMOTE_PLACEHOLDER,
   FONT_PROMOTE_SCRIPT,
@@ -65,9 +66,7 @@ describe("the four HTML entries", () => {
     expect(policy).toContain(hashOf(FONT_PROMOTE_SCRIPT));
     const scripts = PAGES.map((page) => {
       const out = insertFontPromote(read(page), page);
-      return [...out.matchAll(/<script>([\s\S]*?)<\/script>/g)]
-        .map((m) => m[1])
-        .filter((s) => s.includes("l.media"));
+      return inlineScriptTexts(out).filter((s) => s.includes("l.media"));
     });
     for (const s of scripts) expect(s).toEqual([FONT_PROMOTE_SCRIPT]);
   });
