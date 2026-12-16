@@ -63,12 +63,16 @@ export const navigateFallback = "/app.html";
 // HEL-1709: `/connect/` too. The consent page must be delivered with Firebase's anti-framing headers
 // (`firebase.json`); a service-worker navigate-fallback answer would be served from the precache
 // without them, so those navigations always go to the network.
+//
+// HEL-1715: `/verify-email` too. The verification page must be delivered with `Referrer-Policy: no-referrer`
+// (`firebase.json`); a service-worker navigate-fallback answer would come from the precache without it.
 export const navigateFallbackDenylist = [
   /^\/api\//,
   /^\/(\?.*)?$/,
   /^\/index\.html(\?.*)?$/,
   /^\/(privacy|terms)(\.html)?(\?.*)?$/,
   /^\/connect\//,
+  /^\/verify-email(\?.*)?$/,
 ];
 
 // Deliberately no entry matching `/api` in this list — Workbox only caches

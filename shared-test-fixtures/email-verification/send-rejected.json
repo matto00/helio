@@ -1,0 +1,7 @@
+{
+  "status": 502,
+  "body": {
+    "message": "The email provider refused the message. Try again later.",
+    "code": "EMAIL_SEND_REJECTED"
+  }
+}

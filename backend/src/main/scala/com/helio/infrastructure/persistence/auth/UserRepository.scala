@@ -28,7 +28,8 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
       avatarUrl   = row.avatarUrl,
       tier        = UserTier.fromString(row.tier).getOrElse(
         throw new IllegalStateException(s"Unknown tier in DB for user ${row.id}: '${row.tier}'")
-      )
+      ),
+      emailVerifiedAt = row.emailVerifiedAt
     )
 
   /** Reconstructs the domain session with the caller's raw `token`, not the
@@ -62,7 +63,8 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
       createdAt    = user.createdAt,
       googleId     = user.googleId,
       avatarUrl    = user.avatarUrl,
-      tier         = UserTier.asString(user.tier)
+      tier         = UserTier.asString(user.tier),
+      emailVerifiedAt = user.emailVerifiedAt
     )
     db.run(users += row).map(_ => user)
   }
@@ -71,14 +73,25 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
    *  `ownerEligible` (HEL-1852) is computed by `AuthService.completeOAuth` -- true only for a Google-VERIFIED email on the
    *  owner allowlist -- so this repository never decides Owner itself: the user is promoted iff eligible and not already
    *  `owner`, in the same update as the avatar refresh. Never demotes. */
-  def updateReturningGoogleUser(existingUser: User, avatarUrl: Option[String], ownerEligible: Boolean): Future[User] = {
+  def updateReturningGoogleUser(existingUser: User, avatarUrl: Option[String], ownerEligible: Boolean, markVerified: Boolean = false): Future[User] = {
     val promoted = ownerEligible && existingUser.tier != UserTier.Owner
     val newTier  = if (promoted) UserTier.Owner else existingUser.tier
-    val updateAction = users
-      .filter(_.id === UUID.fromString(existingUser.id.value))
-      .map(u => (u.avatarUrl, u.tier))
-      .update((avatarUrl, UserTier.asString(newTier)))
-    db.run(updateAction).map(_ => existingUser.copy(avatarUrl = avatarUrl, tier = newTier))
+    // HEL-1715: an account created by an older revision has no verification time; the caller (GoogleSignInResolver) asks for the
+    // repair only when Google's verified email equals the stored one. Never overwrites an existing time.
+    // The verification column is written ONLY when repairing, and only where it is still NULL, so a confirm that committed between
+    // this read and this write is never overwritten with the stale NULL.
+    val repair     = markVerified && existingUser.emailVerifiedAt.isEmpty
+    val verifiedAt = if (repair) Some(Instant.now()) else existingUser.emailVerifiedAt
+    val target     = users.filter(_.id === UUID.fromString(existingUser.id.value))
+    val updateAction =
+      if (repair) {
+        val repaired = target.filter(_.emailVerifiedAt.isEmpty)
+        for {
+          _ <- target.map(u => (u.avatarUrl, u.tier)).update((avatarUrl, UserTier.asString(newTier)))
+          _ <- repaired.map(_.emailVerifiedAt).update(verifiedAt)
+        } yield ()
+      } else target.map(u => (u.avatarUrl, u.tier)).update((avatarUrl, UserTier.asString(newTier))).map(_ => ())
+    db.run(updateAction).map(_ => existingUser.copy(avatarUrl = avatarUrl, tier = newTier, emailVerifiedAt = verifiedAt))
   }
 
   /** Inserts the first-time Google user: created `owner` iff `ownerEligible`, else `free`. A `lower(email)` collision
@@ -99,7 +112,9 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
       createdAt   = now,
       googleId    = Some(googleId),
       avatarUrl   = avatarUrl,
-      tier        = tier
+      tier        = tier,
+      // HEL-1715: Google reported this email verified (the resolver refuses otherwise), so the account is verified from creation.
+      emailVerifiedAt = Some(now)
     )
     val row = UserRow(
       id           = UUID.fromString(newUser.id.value),
@@ -109,7 +124,8 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
       createdAt    = newUser.createdAt,
       googleId     = newUser.googleId,
       avatarUrl    = newUser.avatarUrl,
-      tier         = UserTier.asString(newUser.tier)
+      tier         = UserTier.asString(newUser.tier),
+      emailVerifiedAt = newUser.emailVerifiedAt
     )
     db.run(users += row).map(_ => newUser)
   }
@@ -167,7 +183,9 @@ object UserRepository {
       // HEL-703: kept as the raw wire string here (parsed/rendered via UserTier.fromString/
       // asString at the rowToDomain/insert/insertGoogleUser boundaries) -- mirrors
       // AgentMemoryRepository's own AgentMemoryRow.kind: String convention.
-      tier: String = "free"
+      tier: String = "free",
+      // HEL-1715
+      emailVerifiedAt: Option[Instant] = None
   )
 
   final case class SessionRow(
@@ -186,7 +204,8 @@ object UserRepository {
     def googleId     = column[Option[String]]("google_id")
     def avatarUrl    = column[Option[String]]("avatar_url")
     def tier         = column[String]("tier")
-    def * = (id, email, passwordHash, displayName, createdAt, googleId, avatarUrl, tier) <> (UserRow.tupled, UserRow.unapply)
+    def emailVerifiedAt = column[Option[Instant]]("email_verified_at")
+    def * = (id, email, passwordHash, displayName, createdAt, googleId, avatarUrl, tier, emailVerifiedAt) <> (UserRow.tupled, UserRow.unapply)
   }
 
   class SessionTable(tag: Tag) extends Table[SessionRow](tag, "user_sessions") {

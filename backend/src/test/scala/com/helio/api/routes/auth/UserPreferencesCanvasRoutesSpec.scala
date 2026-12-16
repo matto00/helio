@@ -96,7 +96,8 @@ class UserPreferencesCanvasRoutesSpec extends TwoUserRlsApiFixture {
       case JsArray(e)  => JsArray(e.map(walk))
       case other       => other
     }
-    walk(body)
+    // HEL-1715: `emailVerification` depends on the process's email configuration; this fixture is about `preferences.canvas`.
+    walk(JsObject(body.fields - "emailVerification"))
   }
 
   "the canvas preference wire (server half)" should {

@@ -7,6 +7,9 @@ import com.helio.api.http._
 import com.helio.api.routes.HealthRoutes
 import com.helio.api.routes.pipelines._
 import com.helio.domain.model.{DashboardId, DataSourceId, PanelId, PipelineId}
+import com.helio.infrastructure.email.EmailProvider
+import com.helio.infrastructure.persistence.auth.EmailLinkTokenRepository
+import com.helio.services.auth.EmailVerificationService
 import com.helio.services.auth.{AuthService, LoginThrottle, LoginThrottleConfig, MfaService, UserResponseAssembler, UserTierConfig}
 import com.helio.services.home.HomeSummaryService
 import com.helio.services.sharing.ShareTokenValidatorImpl
@@ -33,6 +36,8 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.home.HomeSummaryRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import org.slf4j.Logger
+import java.util.concurrent.TimeUnit
+import scala.concurrent.duration.FiniteDuration
 
 /** HEL-1983: part of `ApiRoutes`' service wiring (infrastructure, rate limits, auth and core services), moved verbatim out of `ApiRoutes`'s
  *  class body. The vals are constructed here, in the order they were declared there; `ApiRoutes` constructs the
@@ -64,6 +69,9 @@ private[api] final class ApiRoutesCoreWiring(
     loginThrottleClock: Clock,
     // HEL-2093: whether the e2e-only test hooks are mounted; decided once by `ApiRoutes` (see `TestHooksConfig`).
     private[api] val testHooksConfig: TestHooksConfig,
+    // HEL-1715: the sender (beta-request mail) and app origin; verification and welcome mail need both.
+    private[api] val emailProvider: EmailProvider,
+    emailSendDeadlineMillis: Long,
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -215,8 +223,14 @@ private[api] final class ApiRoutesCoreWiring(
   // MDC put/remove is negligible and keeps the traced scope uniform.
   private[api] val traceContext = new TraceContextDirective()
 
+  // HEL-1715: verification links, welcome mail and the wire `emailVerification`. Tokens live in the privileged-only
+  // `email_link_tokens` table; the sender is whatever `emailProvider` carries (a recording fake in specs).
+  private[api] val emailVerificationService = new EmailVerificationService(
+    userRepo, new EmailLinkTokenRepository(dbContext), emailProvider.delivery, auditService,
+    system.classicSystem.scheduler, FiniteDuration(emailSendDeadlineMillis, TimeUnit.MILLISECONDS)
+  )
   // HEL-1574: builds every user-returning auth response with the saved preferences attached.
-  private[api] val userResponses     = new UserResponseAssembler(Option(userPreferenceRepo))
+  private[api] val userResponses     = new UserResponseAssembler(Option(userPreferenceRepo), emailVerificationService)
   private[api] val accessChecker     = new AccessCheckerImpl(permissionRepo, registry)
   // HEL-703: read once, shared by authService (register/login/OAuth tier assignment) and
   // chatAccessServiceOpt (beta daily cap) below — mirrors cookieConfig's fromEnv-once convention.
@@ -228,7 +242,7 @@ private[api] final class ApiRoutesCoreWiring(
   // HEL-499: ONE login throttle, shared by password login and MFA verify, so both count against the same email.
   private[api] val loginThrottle = new LoginThrottle(new LoginAttemptRepository(dbContext), loginThrottleConfig, loginThrottleClock, auditService)
   private[api] val mfaServiceOpt: Option[MfaService] =
-    Option(mfaRepo).map(new MfaService(_, userRepo, auditService, Option(userPreferenceRepo), Some(loginThrottle)))
+    Option(mfaRepo).map(new MfaService(_, userRepo, auditService, Option(userPreferenceRepo), Some(loginThrottle), emailVerificationService))
   // HEL-1019: OAuthStateRepository doesn't touch the DB at construction time.
   private val oauthStateStore   = new OAuthStateRepository(dbContext)
   // HEL-1208: AuthService takes the product-event service as an Option (its own optionality is
@@ -238,7 +252,7 @@ private[api] final class ApiRoutesCoreWiring(
   private[api] val adminAccessService = new AdminAccessService(userRepo)
 
   private[api] val productEventService = new ProductEventService(new ProductEventRepository(dbContext), SystemClock)
-  private[api] val authService       = new AuthService(userRepo, userTierConfig, mfaServiceOpt, auditService, oauthStateStore, Some(productEventService), Option(userPreferenceRepo), Some(loginThrottle))
+  private[api] val authService       = new AuthService(userRepo, userTierConfig, mfaServiceOpt, auditService, oauthStateStore, Some(productEventService), Option(userPreferenceRepo), Some(loginThrottle), emailVerification = Some(emailVerificationService))
   private[api] val dashboardFolderService = new DashboardFolderService(new DashboardFolderRepository(dbContext), accessChecker)
   private[api] val resourceFolderService = new ResourceFolderService(new ResourceFolderRepository(dbContext), accessChecker)
   private[api] val dashboardChangesService = new DashboardChangesService(new DashboardChangesRepository(dbContext))

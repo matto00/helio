@@ -1,0 +1,218 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.concertino/scratch/HEL-1715/red-0dcb6bdfa/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.concertino/scratch/HEL-1715/red-0dcb6bdfa/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:3:7: object EmailSendFailure is not a member of package com.helio.infrastructure.email
+[error] import com.helio.infrastructure.email.{EmailSendFailure, EmailSender}
+[error]        ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationConfirmRoutesSpec.scala:37:18: value emailVerification is not a member of com.helio.api.UserResponse
+[error]       me(session).emailVerification shouldBe Some("verified")
+[error]                   ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala:6:7: object AppOrigin is not a member of package com.helio.infrastructure.email
+[error] import com.helio.infrastructure.email.{AppOrigin, EmailProvider}
+[error]        ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala:50:38: not found: type EmailProvider
+[error]   protected def buildRoutes(provider: EmailProvider): Route = {
+[error]                                       ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala:67:20: unknown parameter name: emailProvider
+[error]       emailProvider = provider, emailSendDeadlineMillis = deadlineMillis
+[error]                     ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala:67:56: unknown parameter name: emailSendDeadlineMillis
+[error]       emailProvider = provider, emailSendDeadlineMillis = deadlineMillis
+[error]                                                         ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala:71:28: not found: type EmailProvider
+[error]   protected def configured: EmailProvider = EmailProvider(Some(sender), AppOrigin.parse(AppOriginValue).toOption)
+[error]                             ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala:71:44: not found: value EmailProvider
+[error]   protected def configured: EmailProvider = EmailProvider(Some(sender), AppOrigin.parse(AppOriginValue).toOption)
+[error]                                             ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala:71:72: not found: value AppOrigin
+[error]   protected def configured: EmailProvider = EmailProvider(Some(sender), AppOrigin.parse(AppOriginValue).toOption)
+[error]                                                                         ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:4:7: object EmailProvider is not a member of package com.helio.infrastructure.email
+[error] import com.helio.infrastructure.email.EmailProvider
+[error]        ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:38:18: value emailVerification is not a member of com.helio.api.UserResponse
+[error]       me(session).emailVerification shouldBe Some("link_pending")
+[error]                   ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:70:18: value emailVerification is not a member of com.helio.api.UserResponse
+[error]       me(session).emailVerification shouldBe Some("no_link")
+[error]                   ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:75:32: not found: value EmailProvider
+[error]       val bare    = buildRoutes(EmailProvider(None, None))
+[error]                                 ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:79:24: value emailVerification is not a member of com.helio.api.UserResponse
+[error]       me(session, bare).emailVerification shouldBe Some("unavailable")
+[error]                         ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:84:33: not found: value EmailProvider
+[error]       val noOrigin = buildRoutes(EmailProvider(Some(sender), None))
+[error]                                  ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:88:28: value emailVerification is not a member of com.helio.api.UserResponse
+[error]       me(session, noOrigin).emailVerification shouldBe Some("unavailable")
+[error]                             ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:150:32: not found: value EmailProvider
+[error]       val bare    = buildRoutes(EmailProvider(None, None))
+[error]                                 ^
+[error] ${BASE}/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala:208:18: value emailVerification is not a member of com.helio.api.UserResponse
+[error]       me(session).emailVerification shouldBe Some("verified")
+[error]                   ^
+[warn] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:8: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:5:7: object EmailLinkPurpose is not a member of package com.helio.services.auth
+[error] import com.helio.services.auth.EmailLinkPurpose
+[error]        ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:21:9: not found: value EmailLinkTokenRepository
+[error]   import EmailLinkTokenRepository._
+[error]          ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:26:20: not found: type EmailLinkTokenRepository
+[error]   private var repo: EmailLinkTokenRepository = _
+[error]                     ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:27:47: not found: value IssueLimits
+[error]   private val limits                         = IssueLimits(minGapSeconds = 60, maxPer24h = 5)
+[error]                                                ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:27:59: not found: value minGapSeconds
+[error]   private val limits                         = IssueLimits(minGapSeconds = 60, maxPer24h = 5)
+[error]                                                            ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:27:79: not found: value maxPer24h
+[error]   private val limits                         = IssueLimits(minGapSeconds = 60, maxPer24h = 5)
+[error]                                                                                ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:28:47: not found: value EmailLinkPurpose
+[error]   private val Verify                         = EmailLinkPurpose.VerifyEmail
+[error]                                                ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:34:15: not found: type EmailLinkTokenRepository
+[error]     repo = new EmailLinkTokenRepository(new DbContext(db, db))
+[error]                ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:49:54: not found: type EmailLinkPurpose
+[error]   private def issue(u: UserId, hash: String, purpose: EmailLinkPurpose = Verify) = await(repo.issue(u, purpose, hash, limits))
+[error]                                                       ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:65:26: not found: value EmailLinkPurpose
+[error]       issue(u, "p-reset", EmailLinkPurpose.ResetPassword) shouldBe a[Issued]
+[error]                           ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:65:69: not found: type Issued
+[error]       issue(u, "p-reset", EmailLinkPurpose.ResetPassword) shouldBe a[Issued]
+[error]                                                                      ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:77:57: not found: type ConsumeFailure
+[error]     def action(t: ConsumedToken): slick.dbio.DBIO[Either[ConsumeFailure, String]] = slick.dbio.DBIO.successful(Right(t.email))
+[error]                                                          ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:77:18: not found: type ConsumedToken
+[error]     def action(t: ConsumedToken): slick.dbio.DBIO[Either[ConsumeFailure, String]] = slick.dbio.DBIO.successful(Right(t.email))
+[error]                   ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:107:26: not found: value EmailLinkPurpose
+[error]       issue(u, "reset-1", EmailLinkPurpose.ResetPassword)
+[error]                           ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:114:33: no type parameters for method sequence: (in: CC[scala.concurrent.Future[A]])(implicit bf: scala.collection.BuildFrom[CC[scala.concurrent.Future[A]],A,To], executor: scala.concurrent.ExecutionContext): scala.concurrent.Future[To] exist so that it can be applied to arguments (IndexedSeq[Nothing])
+[error]  --- because ---
+[error] argument expression's type is not compatible with formal parameter type;
+[error]  found   : IndexedSeq[Nothing]
+[error]  required: ?CC[scala.concurrent.Future[?A]]
+[error]       val results = await(Future.sequence((1 to 8).map(_ => repo.consume("race", Verify)(action))))
+[error]                                  ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala:114:54: type mismatch;
+[error]  found   : IndexedSeq[Nothing]
+[error]  required: CC[scala.concurrent.Future[A]]
+[error]       val results = await(Future.sequence((1 to 8).map(_ => repo.consume("race", Verify)(action))))
+[error]                                                       ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokensRlsSpec.scala:4:7: object EmailLinkPurpose is not a member of package com.helio.services.auth
+[error] import com.helio.services.auth.EmailLinkPurpose
+[error]        ^
+[error] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokensRlsSpec.scala:81:21: not found: type EmailLinkTokenRepository
+[error]       val repo = new EmailLinkTokenRepository(ctx)
+[error]                      ^
+[warn] ${BASE}/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:16: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:5:7: object AppOrigin is not a member of package com.helio.infrastructure.email
+[error] import com.helio.infrastructure.email.{AppOrigin, EmailLinkDelivery}
+[error]        ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:7:7: object EmailLinkTokenRepository is not a member of package com.helio.infrastructure.persistence.auth
+[error] import com.helio.infrastructure.persistence.auth.EmailLinkTokenRepository
+[error]        ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:26:28: not found: type EmailVerificationService
+[error]   private def verification: EmailVerificationService =
+[error]                             ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:27:8: not found: type EmailVerificationService
+[error]     new EmailVerificationService(
+[error]         ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:29:10: not found: type EmailLinkTokenRepository
+[error]       new EmailLinkTokenRepository(new DbContext(db, db)),
+[error]           ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:30:6: not found: value AppOrigin
+[error]       AppOrigin.parse("https://app.helio.test").toOption.map(EmailLinkDelivery(sender, _)),
+[error]       ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:30:61: not found: value EmailLinkDelivery
+[error]       AppOrigin.parse("https://app.helio.test").toOption.map(EmailLinkDelivery(sender, _)),
+[error]                                                              ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:31:6: not found: value auditService
+[error]       auditService = null,
+[error]       ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:32:6: not found: value scheduler
+[error]       scheduler = classic.scheduler,
+[error]       ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:33:6: not found: value sendDeadline
+[error]       sendDeadline = 2.seconds
+[error]       ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:36:26: not found: type EmailVerificationService
+[error]   private def authWith(v: EmailVerificationService): AuthService =
+[error]                           ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:37:115: unknown parameter name: emailVerification
+[error]     new AuthService(userRepo, UserTierConfig(Set(Allowlisted), 50), None, null, oauthStateStore, emailVerification = Some(v))
+[error]                                                                                                                    ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:70:62: value emailVerifiedAt is not a member of com.helio.domain.model.User
+[error]       await(userRepo.findByEmail("g-welcome@helio.test")).get.emailVerifiedAt shouldBe defined
+[error]                                                               ^
+[error] ${BASE}/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala:83:61: value emailVerifiedAt is not a member of com.helio.domain.model.User
+[error]       await(userRepo.findByEmail("g-repair@helio.test")).get.emailVerifiedAt shouldBe defined
+[error]                                                              ^
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:13:60: not found: type EmailSendFailure
+[error]   private val gate                         = Promise[Either[EmailSendFailure, Unit]]()
+[error]                                                             ^
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:19:29: not found: type EmailSendFailure
+[error]   def release(result: Either[EmailSendFailure, Unit]): Unit = gate.trySuccess(result)
+[error]                              ^
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:24:91: not found: type EmailSendFailure
+[error]   override def sendDetailed(to: Seq[String], subject: String, text: String): Future[Either[EmailSendFailure, Unit]] = {
+[error]                                                                                            ^
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:28:45: not found: value EmailSendFailure
+[error]       case Reject  => Future.successful(Left(EmailSendFailure.Rejected("provider said no")))
+[error]                                              ^
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:29:45: not found: value EmailSendFailure
+[error]       case Unknown => Future.successful(Left(EmailSendFailure.Unknown("transport failed")))
+[error]                                              ^
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:30:37: not found: type EmailSendFailure
+[error]       case Never   => Promise[Either[EmailSendFailure, Unit]]().future
+[error]                                      ^
+[error] ${BASE}/src/test/scala/com/helio/testkit/RecordingEmailSender.scala:36:35: scala.concurrent.Future[Either[<error>,Unit]] does not take parameters
+[error]     sendDetailed(to, subject, text)(scala.concurrent.ExecutionContext.global).map(_.left.map(_.reason))(scala.concurrent.ExecutionContext.global)
+[error]                                    ^
+[error] sbt.util.CachedCompileFailure$$anon$1: Compilation failed
+[error] 	at sbt.util.CachedCompileFailure.toException(CachedCompileFailure.scala:23)
+[error] 	at sbt.util.ActionCache$.cache(ActionCache.scala:185)
+[error] 	at sbt.Defaults$.$init$$$anonfun$1(Defaults.scala:2351)
+[error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:79)
+[error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:79)
+[error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:283)
+[error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:24)
+[error] 	at sbt.Execute.work(Execute.scala:294)
+[error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:283)
+[error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:269)
+[error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:75)
+[error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:73)
+[error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+[error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+[error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+[error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+[error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+[error] 	at java.base/java.lang.Thread.run(Thread.java:1583)
+[error] (Test / compileIncremental) sbt.util.CachedCompileFailure$$anon$1: Compilation failed
+[error] No tests match the patterns: com.helio.infrastructure.persistence.auth.EmailLinkTokenRepositorySpec, com.helio.api.routes.auth.EmailVerificationConfirmRoutesSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.infrastructure.persistence.auth.EmailLinkTokenRepositorySpec
+[error]   - com.helio.api.routes.auth.EmailVerificationConfirmRoutesSpec
+[error] Available tests:

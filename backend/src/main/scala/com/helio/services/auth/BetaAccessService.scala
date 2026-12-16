@@ -39,6 +39,9 @@ final class BetaAccessService(
     userRepo.findById(user.id).flatMap {
       case Some(u) if u.tier != UserTier.Free =>
         Future.successful(Left(BetaAccessError.NotEligible(AlreadyGrantedRequestMessage)))
+      // HEL-1715: after the tier check, before email-configured/cooldown: nothing is sent and no cooldown starts.
+      case Some(u) if u.emailVerifiedAt.isEmpty =>
+        Future.successful(Left(BetaAccessError.EmailUnverified()))
       case Some(u) =>
         val recipients = tierConfig.ownerEmails.toSeq
         emailSenderOpt match {
@@ -70,6 +73,9 @@ final class BetaAccessService(
     userRepo.findById(user.id).flatMap {
       case Some(u) if u.tier != UserTier.Free =>
         Future.successful(Left(BetaAccessError.NotEligible(AlreadyGrantedRedeemMessage)))
+      // HEL-1715: refused whether or not the code is valid; the code is not consumed.
+      case Some(u) if u.emailVerifiedAt.isEmpty =>
+        Future.successful(Left(BetaAccessError.EmailUnverified()))
       case Some(u) =>
         val codeHash = TokenHashing.sha256Hex(code)
         inviteCodeRepo.redeemAndUpgrade(u.id, codeHash).flatMap {

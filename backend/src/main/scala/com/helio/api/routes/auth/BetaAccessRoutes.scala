@@ -6,10 +6,10 @@ import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.http.RequestValidation
 import com.helio.api.{ErrorResponse, JsonProtocols, UserResponse}
-import com.helio.api.protocols.auth.RedeemInviteCodeRequest
+import com.helio.api.protocols.auth.{AuthErrorResponse, RedeemInviteCodeRequest}
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.infrastructure.persistence.auth.UserPreferenceRepository
-import com.helio.services.auth.{BetaAccessError, BetaAccessService, UserResponseAssembler}
+import com.helio.services.auth.{BetaAccessError, BetaAccessService, EmailVerificationStates, UserResponseAssembler}
 
 import scala.concurrent.ExecutionContextExecutor
 
@@ -27,18 +27,21 @@ final class BetaAccessRoutes(
     service: BetaAccessService,
     user: AuthenticatedUser,
     // HEL-1574: redeem returns the user with their saved preferences (shell layout) intact.
-    preferenceRepo: Option[UserPreferenceRepository] = None
+    preferenceRepo: Option[UserPreferenceRepository] = None,
+    // HEL-1715: the redeemed user is returned with `emailVerification`.
+    emailVerification: EmailVerificationStates
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
 
   private implicit val ec: ExecutionContextExecutor = system.executionContext
 
-  private val userResponses = new UserResponseAssembler(preferenceRepo)
+  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification)
 
   private def completeBetaAccessError(err: BetaAccessError): Route = err match {
     case e: BetaAccessError.EmailUnconfigured => complete(StatusCodes.ServiceUnavailable, ErrorResponse(e.message))
     case e: BetaAccessError.NotEligible       => complete(StatusCodes.Conflict, ErrorResponse(e.message))
+    case e: BetaAccessError.EmailUnverified   => complete(StatusCodes.Forbidden, AuthErrorResponse(e.message, "EMAIL_UNVERIFIED"))
     case e: BetaAccessError.Cooldown          => complete(StatusCodes.TooManyRequests, ErrorResponse(e.message))
     case e: BetaAccessError.SendFailed        => complete(StatusCodes.BadGateway, ErrorResponse(e.message))
     case e: BetaAccessError.InvalidCode       => complete(StatusCodes.BadRequest, ErrorResponse(e.message))

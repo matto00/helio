@@ -1,0 +1,7 @@
+{
+  "status": 403,
+  "body": {
+    "message": "Verify your email address before requesting or redeeming Beta access.",
+    "code": "EMAIL_UNVERIFIED"
+  }
+}

@@ -25,6 +25,9 @@ export interface RegisterUserOptions {
   domain?: string;
   /** Log `[HEL-1300 e2e] throwaway user: <email>` (default true). Pass false where the caller logs. */
   logEmail?: boolean;
+  /** HEL-1715: leave the user's email unverified (default false: every registered user is marked verified, so the
+   *  verify-your-email banner does not sit in the shell of an unrelated spec). */
+  unverified?: boolean;
 }
 
 export interface RegisterAndLoginOptions extends RegisterUserOptions {
@@ -49,7 +52,7 @@ export async function registerUser(
   request: APIRequestContext,
   options: RegisterUserOptions,
 ): Promise<Credentials> {
-  const { prefix, label, displayName, domain, logEmail = true } = options;
+  const { prefix, label, displayName, domain, logEmail = true, unverified = false } = options;
   const email = uniqueEmail(prefix, label, domain);
   if (logEmail) console.log(`[HEL-1300 e2e] throwaway user: ${email}`);
   const password = TEST_PASSWORD;
@@ -63,7 +66,7 @@ export async function registerUser(
   });
   expect(res.status()).toBe(201);
   // HEL-1301: record the created user so the run's global teardown deletes exactly it.
-  await recordRegisteredUser(res);
+  await recordRegisteredUser(res, { unverified });
   return { email, password };
 }
 

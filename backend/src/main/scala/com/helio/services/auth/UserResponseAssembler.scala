@@ -6,11 +6,21 @@ import com.helio.infrastructure.persistence.auth.UserPreferenceRepository
 
 import scala.concurrent.{ExecutionContext, Future}
 
+/** HEL-1715: where the wire `emailVerification` of a user comes from. */
+trait EmailVerificationStates {
+  def stateOf(user: User): Future[Option[String]]
+}
+
+object EmailVerificationStates {
+  /** The server does not track verification: the field is omitted and the client shows nothing. Fixtures only. */
+  val NotTracked: EmailVerificationStates = _ => Future.successful(None)
+}
+
 /** HEL-1574: the single place that builds the wire `UserResponse` for every user-returning auth response (`/me`,
  *  login, register, OAuth, MFA verify, beta redeem), so each carries `preferences` and the shell has its saved
  *  layout before it first renders. `None` repo (fixtures that predate the shell keys) keeps the old preference-less
- *  shape. */
-final class UserResponseAssembler(preferenceRepo: Option[UserPreferenceRepository])(implicit ec: ExecutionContext) {
+ *  shape. HEL-1715: the same single place fills `emailVerification`. */
+final class UserResponseAssembler(preferenceRepo: Option[UserPreferenceRepository], verification: EmailVerificationStates)(implicit ec: ExecutionContext) {
 
   def preferencesOf(user: User): Future[Option[UserPreferences]] =
     preferenceRepo match {
@@ -22,5 +32,8 @@ final class UserResponseAssembler(preferenceRepo: Option[UserPreferenceRepositor
     }
 
   def apply(user: User): Future[UserResponse] =
-    preferencesOf(user).map(prefs => UserResponse.fromDomain(user, prefs))
+    for {
+      prefs <- preferencesOf(user)
+      state <- verification.stateOf(user)
+    } yield UserResponse.fromDomain(user, prefs).copy(emailVerification = state)
 }

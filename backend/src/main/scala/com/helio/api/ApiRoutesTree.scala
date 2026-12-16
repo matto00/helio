@@ -130,7 +130,7 @@ private[api] final class ApiRoutesTree(
               // — like register/login/the OAuth callback, no session cookie
               // exists on this request yet, so requireCsrfHeader above is
               // naturally inert.
-              pathPrefix("auth") { concat(auth.routes, oauth.routes, mfaRoutesOpt.fold(reject: Route)(_.verifyRoute)) },
+              pathPrefix("auth") { concat(auth.routes, oauth.routes, mfaRoutesOpt.fold(reject: Route)(_.verifyRoute), emailVerificationRoutes.confirmRoute) },
               // HEL-955 design.md D5 / HEL-1923: the connector completion routes, so an unauthenticated human (or one
               // whose browser holds a stale session cookie) can complete a pending Connector out-of-band, while a VALID
               // session is still checked against ownership inside the service. Mounted ahead of
@@ -153,6 +153,8 @@ private[api] final class ApiRoutesTree(
                 concat(
                   // POST /api/auth/logout — cookie-derived identity; clears the cookie
                   pathPrefix("auth") { auth.logoutRoute },
+                  // HEL-1715: POST /api/auth/email-verification/send (a session; a PAT is refused inside)
+                  pathPrefix("auth") { emailVerificationRoutes.sendRoute(authenticatedUser) },
                   // HEL-702: GET/POST /api/auth/mfa/... — status, enroll,
                   // enroll/confirm, backup-codes/regenerate, disable.
                   pathPrefix("auth") {
@@ -356,7 +358,7 @@ private[api] final class ApiRoutesTree(
                   agentMemoryServiceOpt.fold(reject: Route)(svc => new AgentMemoryRoutes(svc, authenticatedUser).routes),
                   // HEL-704: a missing RESEND_API_KEY/HELIO_EMAIL_FROM degrades only the
                   // request-access endpoint internally (BetaAccessService), not this mount.
-                  new BetaAccessRoutes(betaAccessService, authenticatedUser, Option(userPreferenceRepo)).routes,
+                  new BetaAccessRoutes(betaAccessService, authenticatedUser, Option(userPreferenceRepo), emailVerificationService).routes,
                   // HEL-488: same `.fold(reject)`-gated optional-wiring pattern as the repos
                   // above — fixtures that don't pass an AuditEventRepository simply don't get
                   // the GET /api/audit-events route mounted.

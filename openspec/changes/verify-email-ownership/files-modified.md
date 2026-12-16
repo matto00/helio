@@ -1,0 +1,108 @@
+- `.github/workflows/cd-backend.yml` — sets HELIO_APP_URL=https://helioapp.dev on deploy so emailed links are built from a configured origin, never a request header
+- `infra/deploy-backend.sh` — same HELIO_APP_URL for the manual deploy path, with the default taken from deploy-mcp.sh
+- `scripts/e2e-backend.sh` — blanks HELIO_APP_URL so the e2e backend can never send mail or produce a link
+- `scripts/check-schema-drift/case-classes.mjs` — skips the UserEmailVerification string-union (a wire enum, not a case class) in the drift scan
+- `CLAUDE.md` — documents HELIO_APP_URL, the email-verification endpoints, and corrects the RESEND_API_KEY / HELIO_EMAIL_FROM rows that said only the beta request needs them
+- `docs/secrets-inventory.md` — records HELIO_APP_URL as the third email setting and what is off without it
+- `docs/user-reference-inventory.md` — adds the email_link_tokens.user_id CASCADE row the V119 owner-FK migration spec requires
+- `docs/contrast-audit.md` — corrects section 4: the banner's error note on the warning tint is one rendered cross-intent pair and it passes (5.51 dark, 4.86 light)
+- `frontend/src/theme/theme.colors.css` — same correction in the --app-error comment, which claimed no such pair renders
+- `backend/src/main/resources/db/migration/V160__email_verification.sql` — adds users.email_verified_at, backfills Google accounts, creates the deny-all RLS email_link_tokens table
+- `backend/src/main/scala/com/helio/api/ApiRoutes.scala` — takes the EmailProvider and send deadline and hands them to the wiring
+- `backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala` — builds the token repository and EmailVerificationService once and passes them to auth, MFA and the response assembler
+- `backend/src/main/scala/com/helio/api/ApiRoutesServiceWiring.scala` — passes the verification service into the beta-access service
+- `backend/src/main/scala/com/helio/api/ApiRoutesTree.scala` — mounts the confirm (public) and send (session) routes and gives BetaAccessRoutes the verification collaborator
+- `backend/src/main/scala/com/helio/api/protocols/auth/AuthProtocol.scala` — adds UserResponse.emailVerification and the confirm request/response; the request's toString redacts the raw token
+- `backend/src/main/scala/com/helio/api/routes/auth/BetaAccessRoutes.scala` — returns the redeemed user with emailVerification; the collaborator is now a required argument, not defaulted
+- `backend/src/main/scala/com/helio/api/routes/auth/EmailVerificationRoutes.scala` — the confirm and send endpoints, hand-parsing the body so no rejection can echo a token
+- `backend/src/main/scala/com/helio/domain/model/UserAndTokenModels.scala` — User gains emailVerifiedAt
+- `backend/src/main/scala/com/helio/infrastructure/email/AppOrigin.scala` — validated HELIO_APP_URL; now warns naming the variable when it is missing as well as when it is invalid
+- `backend/src/main/scala/com/helio/infrastructure/email/EmailProvider.scala` — bundles sender and origin; its WARN now says verification and welcome mail are off too, not only the beta endpoint
+- `backend/src/main/scala/com/helio/infrastructure/email/EmailSender.scala` — sendDetailed returns a typed Rejected/Unknown failure so a refusal and a timeout are told apart
+- `backend/src/main/scala/com/helio/infrastructure/email/HttpResendEmailSender.scala` — classifies the provider's answer into that typed failure
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepository.scala` — hashed, purpose-scoped, single-use tokens with the 60 s / 5 per 24 h limits decided in the database
+- `backend/src/main/scala/com/helio/infrastructure/persistence/auth/UserRepository.scala` — carries email_verified_at; a returning Google sign-in now writes that column only when repairing a NULL, so it cannot overwrite a concurrent confirm
+- `backend/src/main/scala/com/helio/services/auth/AuthService.scala` — password sign-up starts a verification link; a newly created Google account gets the welcome email
+- `backend/src/main/scala/com/helio/services/auth/BetaAccessError.scala` — adds EmailUnverified for the 403 EMAIL_UNVERIFIED answer
+- `backend/src/main/scala/com/helio/services/auth/BetaAccessService.scala` — refuses request and redeem for an unverified account before consuming anything
+- `backend/src/main/scala/com/helio/services/auth/EmailLinkPurpose.scala` — verify_email (24 h) vs reset_password (1 h) so one purpose's token cannot act as the other
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationError.scala` — send and confirm errors; the rate-limit wait is now in minutes or hours above 90 s and the daily cap no longer says "sent recently"
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationMessages.scala` — fixed mail text, so a display name or header can never reach a body
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationService.scala` — issue, send, confirm and welcome; audit is written after the provider's answer, and a welcome send that throws or fails its Future is logged, not propagated
+- `backend/src/main/scala/com/helio/services/auth/GoogleSignInResolver.scala` — asks for the repair only when Google's verified email equals the stored one
+- `backend/src/main/scala/com/helio/services/auth/MfaService.scala` — the session it establishes carries emailVerification; the collaborator is a required argument
+- `backend/src/main/scala/com/helio/services/auth/UserResponseAssembler.scala` — fills emailVerification on every user payload; NotTracked is explicit, no default
+- `backend/src/test/scala/com/helio/api/routes/auth/BetaAccessRoutesSpec.scala` — fixture users are verified and the collaborator is passed explicitly
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationConfirmRoutesSpec.scala` — confirm outcomes, replaced-link vs expired, and the log-sink guards (including reject, unknown, failed Future, throw, malformed body)
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationRoutesSupport.scala` — real route tree over embedded Postgres with a recording sender and a configured origin
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationSeamSpec.scala` — asserts every body the real routes write equals its committed fixture, including the new daily-cap one
+- `backend/src/test/scala/com/helio/api/routes/auth/EmailVerificationSendRoutesSpec.scala` — sign-up and send outcomes, the daily-cap wording, and the no_link / link_pending / verified state progression
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthPkceSpec.scala` — constructor change only: MfaService now takes the collaborator explicitly
+- `backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthRoutesCallbackSpec.scala` — same constructor change
+- `backend/src/test/scala/com/helio/api/routes/auth/MfaSessionOnlyRoutesSpec.scala` — same constructor change
+- `backend/src/test/scala/com/helio/api/routes/auth/UserPreferencesCanvasRoutesSpec.scala` — its /me normaliser drops the new emailVerification field it does not assert on
+- `backend/src/test/scala/com/helio/infrastructure/email/AppOriginSpec.scala` — parse (path, query, fragment, user info, http off localhost), the missing/invalid WARN, and the redacted confirm request
+- `backend/src/test/scala/com/helio/infrastructure/persistence/RlsPolicyGuardSpec.scala` — registers the email_link_tokens deny-all policy
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokenRepositorySpec.scala` — hashing, purpose scoping, single use, limits and the concurrent-confirm race
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/EmailLinkTokensRlsSpec.scala` — proves the table is unreadable and unwritable on the app pool under a NOSUPERUSER NOBYPASSRLS role
+- `backend/src/test/scala/com/helio/infrastructure/persistence/auth/EmailVerificationMigrationSpec.scala` — V160 backfill and constraints
+- `backend/src/test/scala/com/helio/services/auth/BetaAccessServiceSpec.scala` — fixture users are verified
+- `backend/src/test/scala/com/helio/services/auth/EmailVerificationLateResultsSpec.scala` — late acceptance supersedes older links, late rejection discards the token, a never-answered send still verifies
+- `backend/src/test/scala/com/helio/services/auth/EmailVerificationOwnerAndWelcomeSpec.scala` — allowlisted password accounts stay free; welcome once; Google repair only on a matching email and never over a concurrent confirm; welcome send survives a throw
+- `backend/src/test/scala/com/helio/services/auth/MfaServiceSpec.scala` — constructor change only
+- `backend/src/test/scala/com/helio/testkit/RecordingEmailSender.scala` — the only sender any spec uses; Accept/Reject/Unknown/Never/Hold/Fail/Throw, never opens a socket
+- `schemas/auth/auth-error-response.schema.json` — extends the code enum with the verification, send and EMAIL_UNVERIFIED codes
+- `schemas/auth/email-verification-confirm-request.schema.json` — contract for the confirm body
+- `schemas/auth/email-verification-confirm-response.schema.json` — contract for the confirm answer
+- `schemas/auth/user-email-verification.schema.json` — the four wire states of UserResponse.emailVerification
+- `shared-test-fixtures/email-verification/beta-email-unverified.json` — the beta 403 body both halves of the seam read
+- `shared-test-fixtures/email-verification/confirm-expired.json` — expired-link answer
+- `shared-test-fixtures/email-verification/confirm-invalid.json` — unknown-token answer
+- `shared-test-fixtures/email-verification/confirm-used.json` — used-link answer
+- `shared-test-fixtures/email-verification/confirm-verified.json` — success answer
+- `shared-test-fixtures/email-verification/send-already-verified.json` — 409 answer
+- `shared-test-fixtures/email-verification/send-daily-cap.json` — new: the 429 for the 24-hour cap, worded in hours, not seconds
+- `shared-test-fixtures/email-verification/send-rate-limited.json` — the 60 s gap 429
+- `shared-test-fixtures/email-verification/send-rejected.json` — provider-refused 502
+- `shared-test-fixtures/email-verification/send-unavailable.json` — 503 when this server cannot send
+- `shared-test-fixtures/email-verification/send-unknown.json` — no-answer 502 ("may still arrive")
+- `shared-test-fixtures/email-verification/user-states.json` — the state names the client must know
+- `frontend/firebase.json` — Referrer-Policy: no-referrer for /verify-email in production
+- `frontend/src/landing/shellRoutingPlugin.ts` — the same header from the dev and preview servers, so the e2e can prove it
+- `frontend/src/landing/verifyEmailHeaders.test.ts` — guards both header sources
+- `frontend/src/pwaConfig.ts` — keeps /verify-email out of the service-worker navigation fallback
+- `frontend/src/pwaConfig.test.ts` — guards that denylist entry
+- `frontend/src/app/App.tsx` — mounts the banner as the first child of the app body
+- `frontend/src/app/App.layout.css` — makes .app-body a column so the banner is a flow row above the content, not an overlay
+- `frontend/src/app/AppRoutes.tsx` — registers /verify-email outside ProtectedRoute so a link works signed out or on another device
+- `frontend/src/features/auth/README.md` — documents the verification flow and its states
+- `frontend/src/features/auth/types/user.ts` — EmailVerificationState and the optional User.emailVerification
+- `frontend/src/features/auth/emailVerification/emailVerificationService.ts` — typed confirm and send outcomes (verified, expired, used, invalid, failed; accepted, refused, unknown)
+- `frontend/src/features/auth/emailVerification/emailVerificationService.test.ts` — reads the shared fixtures so client and server cannot drift
+- `frontend/src/features/auth/emailVerification/refreshCurrentUser.ts` — re-reads /me after a confirm so the banner clears without a reload
+- `frontend/src/features/auth/emailVerification/useSendVerificationLink.ts` — one send hook for the banner and the page, disabled while in flight
+- `frontend/src/features/auth/emailVerification/EmailVerificationBanner.tsx` — shell row that names the user's address in every state and never claims delivery
+- `frontend/src/features/auth/emailVerification/EmailVerificationBanner.css` — wraps a long address, and gives the 32px buttons the 44px ::after expander and tiling gap under the touch gate
+- `frontend/src/features/auth/emailVerification/EmailVerificationBanner.css.test.ts` — new: source guard for the expander, the gaps and the wrapping
+- `frontend/src/features/auth/emailVerification/EmailVerificationBanner.test.tsx` — states, address named in all three, a very long address, send outcomes
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.tsx` — button-only confirm, token stripped from the URL, and the offer now follows the signed-in account's state (Open Helio when verified, no button when unavailable)
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.css` — page layout tokens
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.test.tsx` — signed-out states, no POST on load, retry, referrer meta
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.signedIn.test.tsx` — new: signed-in unverified, verified and unavailable cases
+- `frontend/src/features/settings/ui/BetaAccessSection.tsx` — says to verify first instead of offering a request that would be a 403
+- `frontend/src/features/settings/ui/BetaAccessSection.test.tsx` — covers that notice
+- `frontend/src/landing/betaRequest.ts` — maps 403 EMAIL_UNVERIFIED to a distinct emailUnverified result
+- `frontend/src/landing/betaRequest.test.ts` — covers that mapping
+- `e2e/support/auth.ts` — an `unverified` option; users are verified by default so the banner does not sit in unrelated specs
+- `e2e/support/emailVerified.ts` — marks a user verified through psql, with the anchored cleanup label
+- `e2e/support/userCleanup.ts` — records each registered user and marks it verified unless opted out
+- `e2e/hel1715-email-verification.spec.ts` — banner row layout, send outcomes, confirm page, no-referrer proof and the beta gate against the real backend
+- `e2e/hel1715-email-verification-states.spec.ts` — new: long-address banner at 390/1280 in both themes with requested and refused resends, 44px tap regions, verified and used-link pages
+- `openspec/changes/verify-email-ownership/evidence/red-backend-compile.txt` — red-first output regenerated verbatim from 0dcb6bdfa in a detached worktree (harness-truncated middle marked)
+- `openspec/changes/verify-email-ownership/tasks.md` — ticks, and task 1.8 corrected with the reason the MFA session rule is not reused
+- `openspec/changes/verify-email-ownership/evidence/README.md` — how the red evidence was produced (command, commit, transcribed not copied)
+- `openspec/changes/verify-email-ownership/evaluation-1.md`, `evaluation-2.md` — the evaluator's reports
+- `backend/src/test/scala/com/helio/services/auth/EmailVerificationAuditSpec.scala` — new: sent/verified audit rules against a real AuditService
+- `backend/src/main/scala/com/helio/services/auth/EmailVerificationError.scala` — "sent recently" wording only for the 60 s gap
+- `frontend/src/features/auth/emailVerification/refreshCurrentUser.ts`, `refreshCurrentUser.test.ts` — drop a /me answer from a superseded session (HEL-1577 epoch)
+- `frontend/src/features/auth/emailVerification/VerifyEmailPage.tsx`, `VerifyEmailPage.sessionLoading.test.tsx` — read the signed-in state when the confirm answers, not when the button was pressed

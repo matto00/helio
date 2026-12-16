@@ -1,5 +1,6 @@
 import { appendFileSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
+import { markEmailVerified } from "./emailVerified";
 import { deleteRegistryRun } from "./userCleanupRun.cjs";
 
 // HEL-1301 — every e2e run deletes the throwaway users it registered, by exact recorded id.
@@ -58,6 +59,7 @@ export function recordCreatedUser(user: CreatedUser): void {
  *  `undefined` for a non-201 (nothing was created, so there is nothing to delete). */
 export async function recordRegisteredUser(
   res: RegisterResponse,
+  options: { unverified?: boolean } = {},
 ): Promise<CreatedUser | undefined> {
   if (res.status() !== 201) return undefined;
   const body = (await res.json()) as { user?: { id?: unknown; email?: unknown } };
@@ -66,6 +68,8 @@ export async function recordRegisteredUser(
     throw new Error("userCleanup: a 201 register response carried no user id/email to record");
   }
   recordCreatedUser({ id, email });
+  // HEL-1715: ordinary specs get a verified user (no verify-your-email banner moving layout); see emailVerified.ts.
+  if (options.unverified !== true) markEmailVerified(id);
   return { id, email };
 }
 

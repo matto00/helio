@@ -6,7 +6,7 @@ import org.apache.pekko.http.scaladsl.server.{Directives, Route}
 import com.helio.api._
 import com.helio.api.http.{AuthDirectives, CookieConfig}
 import com.helio.domain.model.{UserId, UserMfa}
-import com.helio.services.auth.MfaService
+import com.helio.services.auth.{EmailVerificationStates, MfaService}
 import com.helio.testkit.HelioRouteTest
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
@@ -148,7 +148,7 @@ class GoogleOAuthPkceSpec
       val now = Instant.now()
       await(mfaRepo.upsertUserMfa(UserMfa(UserId(userId), "AAAAAAAAAAAAAAAA", enabled = false, 0L, now, None)))
       await(mfaRepo.confirmEnrollment(UserId(userId), 0L, now))
-      val mfaService = new MfaService(mfaRepo, userRepo)(typedSystem.executionContext)
+      val mfaService = new MfaService(mfaRepo, userRepo, emailVerification = EmailVerificationStates.NotTracked)(typedSystem.executionContext)
       val second     = await(oauthStateStore.issue())
       val route      = recordingRoutes(service = makeAuthService(mfaService = Some(mfaService)), profile = profile, cookieConfig = secureCfg)
       Get(s"/api/auth/google/callback?code=c&state=${second.state}").addHeader(Cookie(CookieName -> second.bindingNonce)) ~> route ~> check {

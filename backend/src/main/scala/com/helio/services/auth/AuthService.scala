@@ -97,12 +97,15 @@ final class AuthService(
     // HEL-499: email-keyed failed-login lockout; `None` keeps every fixture that does not wire one unthrottled.
     loginThrottle: Option[LoginThrottle] = None,
     // HEL-1989: the one place a login password is checked against a hash, so a test can count the bcrypt calls.
-    verifyPassword: (String, String) => Boolean = AuthService.bcryptVerify
+    verifyPassword: (String, String) => Boolean = AuthService.bcryptVerify,
+    // HEL-1715: issues the sign-up verification link, sends the welcome email for a new Google account, and supplies the wire
+    // `emailVerification`; `None` (fixtures) keeps today's behaviour: no mail, field omitted.
+    emailVerification: Option[EmailVerificationService] = None
 )(implicit ec: ExecutionContext) {
 
   import AuthService._
 
-  private val userResponses = new UserResponseAssembler(preferenceRepo)
+  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification.getOrElse(EmailVerificationStates.NotTracked))
   private val googleResolver = new GoogleSignInResolver(userRepo, tierConfig)
 
   /** HEL-477: `actorUserId = None` for a failed login (no established
@@ -138,6 +141,8 @@ final class AuthService(
             val registered = for {
               createdUser    <- userRepo.insert(user, Some(passwordHash))
               createdSession <- userRepo.createSession(session)
+              // HEL-1715: the link is issued (awaited) before the response is built so its state is right; the send itself is not awaited.
+              _              <- emailVerification.fold(Future.successful(()))(_.startOnRegister(createdUser))
               result         <- authResultOf(createdSession, createdUser)
               // HEL-1208: after the users row has committed (product_events.user_id is an FK to
               // it); recordSignup swallows its own failures so it can never fail registration.
@@ -258,7 +263,11 @@ final class AuthService(
           // permanently absent from signups/day and TTFD. Best-effort like `register`.
           _       <- if (wasCreated) productEventService.fold(Future.successful(()))(_.recordSignup(user.id)) else Future.successful(())
         } yield {
-          if (wasCreated) audit(Some(user.id), "auth.register")
+          if (wasCreated) {
+            audit(Some(user.id), "auth.register")
+            // HEL-1715: a new Google account is verified from creation: one welcome email, no verification email.
+            emailVerification.foreach(_.sendWelcome(user.email))
+          }
           auditLoginOutcome(user.id, outcome)
           Right(outcome)
         }

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/user-email-verification.schema.json",
+  "title": "UserEmailVerification",
+  "description": "The `emailVerification` field of every user payload (register, login, OAuth, MFA verify, GET /api/auth/me, beta redeem). `verified`: the address is proven. `link_pending`: unverified and a live link exists. `no_link`: unverified, no live link. `unavailable`: unverified and this server cannot send email (wins over a live link). Absent when the server does not report it; the client then shows nothing.",
+  "type": "string",
+  "enum": ["verified", "link_pending", "no_link", "unavailable"]
+}

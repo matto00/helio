@@ -10,7 +10,7 @@ import com.helio.infrastructure.ai.{ClaudeClient, ClaudeConfig}
 import com.helio.api.http._
 import com.helio.api.routes.auth._
 import com.helio.domain.model.ConnectorId
-import com.helio.infrastructure.email.{EmailConfig, EmailSender, HttpResendEmailSender}
+import com.helio.infrastructure.email.EmailSender
 import com.helio.services.agents.{AgentMemoryService, AgentPreferencesService}
 import com.helio.services.alerts.{AlertEventService, AlertRuleService}
 import com.helio.services.auth.{ApiTokenService, BetaAccessService, ChatAccessService, McpRefreshFamilyService, PermissionService, PipelinePermissionService}
@@ -142,19 +142,9 @@ private[api] final class ApiRoutesServiceWiring(
   // own optionality is unchanged by this ticket), so they are passed `Some(chatAccessService)`.
   private[api] val chatAccessService: ChatAccessService =
     new ChatAccessService(userRepo, new AssistantDailyUsageRepository(dbContext), userTierConfig)
-  // HEL-704 design.md D6: same fromEnv-once-inject-explicitly convention as ClaudeConfig above --
-  // a missing RESEND_API_KEY/HELIO_EMAIL_FROM degrades ONLY POST /api/beta-access/request to its
-  // own 503 (BetaAccessError.EmailUnconfigured), never the whole backend boot. Constructed once
-  // here (not per-request) since HttpResendEmailSender is a cheap, stateless wrapper over the
-  // shared Pekko HTTP client, mirroring HttpClaudeTransport's own reuse.
-  private val emailSenderOpt: Option[EmailSender] =
-    EmailConfig.fromEnv() match {
-      case Left(reason) =>
-        log.warn(s"POST /api/beta-access/request will return 503 (email unconfigured): $reason")
-        None
-      case Right(config) =>
-        Some(new HttpResendEmailSender(config))
-    }
+  // HEL-704 design.md D6 / HEL-1715: the sender is built once with the core wiring (`EmailProvider.fromEnv`, or a spec's
+  // recording fake); a missing RESEND_API_KEY/HELIO_EMAIL_FROM degrades ONLY the email endpoints, never the backend boot.
+  private val emailSenderOpt: Option[EmailSender] = core.emailProvider.sender
   // HEL-704: /api/beta-access. emailSenderOpt is an independently nullable dependency
   // (env-sourced) -- a missing one degrades only the request-access flow internally
   // (design.md D6), never the whole route family.
@@ -307,6 +297,8 @@ private[api] final class ApiRoutesServiceWiring(
     }
 
   private[api] val auth  = new AuthRoutes(authService, authDirectives, cookieConfig)
+  // HEL-1715: public confirm + session-only send.
+  private[api] val emailVerificationRoutes = new EmailVerificationRoutes(emailVerificationService)
   private[api] val oauth = new OAuthRoutes(authService, googleClientId, googleClientSecret, googleRedirectUri, cookieConfig)
   // HEL-702: constructed once (like auth/oauth above), not per-request — its
   // public `verifyRoute` has no identity to resolve, and its authenticated

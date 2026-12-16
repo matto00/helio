@@ -1,0 +1,4 @@
+{
+  "status": 409,
+  "body": { "message": "This email address is already verified.", "code": "ALREADY_VERIFIED" }
+}

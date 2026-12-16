@@ -39,6 +39,7 @@ import { ToastViewport } from "../shared/ui/Toast";
 import { ErrorBoundary } from "../shared/chrome/ErrorBoundary";
 import { AppRoutes } from "./AppRoutes";
 import { CommandBar } from "./CommandBar";
+import { EmailVerificationBanner } from "../features/auth/emailVerification/EmailVerificationBanner";
 import { DashboardTabBar } from "../features/dashboards/tabs/ui/DashboardTabBar";
 import { DASHBOARD_TABPANEL_ID, dashboardTabDomId } from "../features/dashboards/tabs/ui/tabDomIds";
 import { usesDashboardMetaRow, usesDashboardTabBar } from "./dashboardChrome";
@@ -177,6 +178,8 @@ export function AppShell() {
 
                 {/* -- BODY (content; the rail and context list are grid siblings above) -- */}
                 <div className="app-body">
+                  {/* HEL-1715: a flow row above the page (never an overlay); renders nothing for a verified user. */}
+                  <EmailVerificationBanner />
                   {/* F-088: the routed page content is the real <main> landmark now —
               <header>/<aside> are chrome, siblings of it, not its ancestors. */}
                   <main className="app-content" id="app-main-content">

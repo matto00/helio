@@ -60,11 +60,12 @@ class BetaAccessServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfte
   private def cleanDb(): Unit =
     await(db.run(sqlu"TRUNCATE TABLE invite_codes, user_sessions, users RESTART IDENTITY CASCADE"))
 
-  private def newUser(tier: String = "free"): AuthenticatedUser = {
+  // HEL-1715: a verified address unless the case opts out; an unverified user is refused before anything else happens.
+  private def newUser(tier: String = "free", verified: Boolean = true): AuthenticatedUser = {
     val id = UserId(UUID.randomUUID().toString)
     await(db.run(
-      sqlu"""INSERT INTO users (id, email, created_at, tier)
-             VALUES (${id.value}::uuid, ${s"${id.value}@test.local"}, now(), $tier)"""
+      sqlu"""INSERT INTO users (id, email, created_at, tier, email_verified_at)
+             VALUES (${id.value}::uuid, ${s"${id.value}@test.local"}, now(), $tier, CASE WHEN $verified THEN now() END)"""
     ))
     AuthenticatedUser(id)
   }

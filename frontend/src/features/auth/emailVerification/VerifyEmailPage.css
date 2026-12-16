@@ -1,0 +1,7 @@
+/* HEL-1715: the continue/sign-in link on the verified state wears the card's primary button recipe (`.auth-submit`). */
+.auth-link-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

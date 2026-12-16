@@ -2,7 +2,7 @@ package com.helio.services.auth
 
 
 import com.helio.services.ServiceError
-import com.helio.services.auth.MfaService
+import com.helio.services.auth.{EmailVerificationStates, MfaService}
 import com.helio.api.protocols.auth.{MfaConfirmRequest, MfaReauthRequest, MfaVerifyRequest}
 import com.helio.domain.model.{AuthenticatedUser, User, UserId}
 import com.helio.infrastructure.persistence.auth.{MfaRepository, PreferencesPatch, UserPreferenceRepository, UserRepository}
@@ -46,7 +46,7 @@ class MfaServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
     db       = JdbcBackend.Database.forDataSource(embeddedPostgres.getPostgresDatabase, Some(10))
     userRepo = new UserRepository(db)
     mfaRepo  = new MfaRepository(db)
-    service  = new MfaService(mfaRepo, userRepo)
+    service  = new MfaService(mfaRepo, userRepo, emailVerification = EmailVerificationStates.NotTracked)
   }
 
   override def afterAll(): Unit = {
@@ -195,7 +195,7 @@ class MfaServiceSpec extends AnyWordSpec with Matchers with BeforeAndAfterAll {
     "carry the user's saved shell preferences in the verified session response (HEL-1574)" in {
       cleanDb()
       val prefRepo       = new UserPreferenceRepository(db)
-      val withPrefs      = new MfaService(mfaRepo, userRepo, preferenceRepo = Some(prefRepo))
+      val withPrefs      = new MfaService(mfaRepo, userRepo, preferenceRepo = Some(prefRepo), emailVerification = EmailVerificationStates.NotTracked)
       val user           = seedUser()
       val (secret, _)    = enableMfa(user)
       await(prefRepo.patchPrefs(user.id, PreferencesPatch(Some(320), Some(true))))

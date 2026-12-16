@@ -26,6 +26,11 @@ HELIO_BETA_DAILY_MESSAGE_LIMIT="${HELIO_BETA_DAILY_MESSAGE_LIMIT:-50}"
 # and angle brackets intact.
 HELIO_EMAIL_FROM="${HELIO_EMAIL_FROM:?HELIO_EMAIL_FROM is not set; add it to infra/.env.deploy (see infra/.env.deploy.example)}"
 
+# HEL-1715: HELIO_APP_URL is the public frontend origin the backend builds emailed links from (verification, welcome). Same
+# default deploy-mcp.sh uses. --set-env-vars REPLACES the revision's env vars, so it must be listed below: without it
+# verification email is unavailable (WARN naming the variable) and password users cannot reach beta.
+HELIO_APP_URL="${HELIO_APP_URL:-https://helioapp.dev}"
+
 # HEL-749 cycle 3: --max-instances=2 (not 3) matches the live, intentionally-set production
 # value — commit 51f110c0 ("Pin production CLAUDE_MODEL to Haiku 4.5 and cap Cloud Run to 2
 # instances") capped it after the privileged DB pool (5 connections/instance,
@@ -120,7 +125,7 @@ gcloud run deploy helio-backend \
   --subnet=helio-run-egress \
   --vpc-egress=private-ranges-only \
   --service-account=helio-backend-sa@helio-493120.iam.gserviceaccount.com \
-  --set-env-vars="^|^DATABASE_URL=jdbc:postgresql://10.8.0.3:5432/helio?sslmode=require|DB_USER=helio|GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}|GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI}|CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}|COOKIE_SECURE=true|LOG_FORMAT=json|HELIO_BETA_DAILY_MESSAGE_LIMIT=${HELIO_BETA_DAILY_MESSAGE_LIMIT}|HELIO_UPLOADS_BACKEND=gcs|HELIO_UPLOADS_BUCKET=helio-uploads-prod|CLAUDE_MODEL=claude-haiku-5-5|CONNECTOR_MASTER_KEY_ID=env-2026-08|HELIO_EMAIL_FROM=${HELIO_EMAIL_FROM}" \
+  --set-env-vars="^|^DATABASE_URL=jdbc:postgresql://10.8.0.3:5432/helio?sslmode=require|DB_USER=helio|GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}|GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI}|CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}|COOKIE_SECURE=true|LOG_FORMAT=json|HELIO_BETA_DAILY_MESSAGE_LIMIT=${HELIO_BETA_DAILY_MESSAGE_LIMIT}|HELIO_UPLOADS_BACKEND=gcs|HELIO_UPLOADS_BUCKET=helio-uploads-prod|CLAUDE_MODEL=claude-haiku-5-5|CONNECTOR_MASTER_KEY_ID=env-2026-08|HELIO_EMAIL_FROM=${HELIO_EMAIL_FROM}|HELIO_APP_URL=${HELIO_APP_URL}" \
   --set-secrets=HELIO_OWNER_EMAILS=helio-owner-emails:latest,DB_PASSWORD=helio-db-password:latest,GOOGLE_CLIENT_SECRET=helio-google-client-secret:latest,ANTHROPIC_API_KEY=helio-anthropic-api-key:latest,CONNECTOR_MASTER_KEY=helio-connector-master-key:latest,RESEND_API_KEY=helio-resend-api-key:latest \
   --memory=2Gi \
   --cpu=1 \

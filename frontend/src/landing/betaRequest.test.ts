@@ -93,3 +93,31 @@ describe("beta button wiring", () => {
     expect(text).toBe(BETA_MESSAGES.error);
   });
 });
+
+describe("requestBeta: unverified email (HEL-1715)", () => {
+  const refuse = (status: number, body: unknown) =>
+    jest.fn().mockResolvedValue({ status, json: async () => body } as unknown as Response);
+
+  it("maps the coded 403 of the shared fixture to emailUnverified", async () => {
+    const fixture =
+      (await import("../../../shared-test-fixtures/email-verification/beta-email-unverified.json")) as {
+        status: number;
+        body: unknown;
+      };
+    expect(await requestBeta(refuse(fixture.status, fixture.body))).toBe("emailUnverified");
+  });
+
+  it("keeps any other 403 a generic error", async () => {
+    expect(await requestBeta(refuse(403, { message: "no", code: "TIER_FORBIDDEN" }))).toBe("error");
+    expect(
+      await requestBeta(
+        jest.fn().mockResolvedValue({
+          status: 403,
+          json: async () => {
+            throw new Error("not json");
+          },
+        } as unknown as Response),
+      ),
+    ).toBe("error");
+  });
+});

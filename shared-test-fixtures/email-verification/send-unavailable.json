@@ -1,0 +1,7 @@
+{
+  "status": 503,
+  "body": {
+    "message": "This server cannot send email right now, so the address cannot be verified here yet.",
+    "code": "EMAIL_UNAVAILABLE"
+  }
+}

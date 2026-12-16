@@ -162,10 +162,13 @@ their parent surface, improving separation as expected.
 ## 4. Cross-intent cells (design.md D10 — recorded, not remediated)
 
 An intent token rendered on a **different** intent's tint (e.g.
-`--app-error` on `--app-warning-surface`). No rendered instance of this
-composition was found anywhere in the app — every cross-intent cell resolves
-as "never renders" (see the enumeration below) and is therefore a documented
-exception, not a defect. Light theme's cross-intent cells all clear 4.5:1
+`--app-error` on `--app-warning-surface`). Exactly one rendered instance of
+this composition exists (HEL-1715): the email-verification banner's error note
+(`.email-verification-banner__note--error`) on `--app-warning-surface`. The
+banner sits directly over `--app-bg`, where the pair measures 5.51 (dark) and
+4.86 (light), so it clears 4.5:1 and is not an exception. Every other
+cross-intent cell resolves as "never renders" (see the enumeration below) and
+is therefore a documented exception, not a defect. Light theme's cross-intent cells all clear 4.5:1
 incidentally, as a side effect of darkening the intent tokens for section 2;
 they were never a target.
 

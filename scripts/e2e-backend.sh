@@ -65,7 +65,9 @@ case "${1:-}" in
     # HEL-1339: `--server` = one foreground sbt JVM (no sbtn -> background-server handoff), so $! is the build JVM.
     # HEL-2093: the e2e-only test hooks (today the rate-window reset) are enabled ONLY here, i.e. for the CI e2e job, e2e-slow,
     # e2e-prod-build and a lane's lane-start. The backend ignores the flag on Cloud Run (K_SERVICE) and for any value but `true`.
-    ( cd "$DIR" || exit 1; HELIO_E2E_TEST_HOOKS=true setsid $SBT --server run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
+    # HEL-1715: HELIO_APP_URL is blanked so no e2e or local backend can ever build an emailed link (verification mail is then
+    # "unavailable" even with a Resend key in the environment); the e2e specs seed token hashes and never receive mail.
+    ( cd "$DIR" || exit 1; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true setsid $SBT --server run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
     ;;
   wait)
     pgid="$(cat "$PGIDFILE" 2>/dev/null)"

@@ -69,9 +69,14 @@
      OWN intent-tint composite (--app-error-surface) over every neutral
      parent. It does NOT clear every cross-intent composite — e.g. it
      measures 4.24 on --app-warning-surface over --app-surface-strong —
-     but no rendered instance pairs --app-error with a different intent's
-     tint (see docs/contrast-audit.md §4), so those cells are documented
-     exceptions, not an obligation this token must also clear. */
+     but only one rendered instance pairs --app-error with a different
+     intent's tint: the email-verification banner's error note
+     (`.email-verification-banner__note--error`, HEL-1715) on
+     --app-warning-surface, which sits directly over --app-bg and measures
+     5.51 (dark) and 4.86 (light), so it clears 4.5:1 (see
+     docs/contrast-audit.md §4). The other cross-intent cells never render
+     and are documented exceptions, not an obligation this token must also
+     clear. */
   --app-error: #f17b67;
   --app-info: var(--app-accent);
   --app-success-surface: color-mix(in srgb, var(--app-success) 14%, transparent);

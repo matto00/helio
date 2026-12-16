@@ -8,7 +8,7 @@ import com.helio.infrastructure.email.EmailSender
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.{InviteCodeRepository, PreferencesPatch, UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.crypto.TokenHashing
-import com.helio.services.auth.{BetaAccessService, UserTierConfig}
+import com.helio.services.auth.{BetaAccessService, EmailVerificationStates, UserTierConfig}
 import com.helio.testkit.HelioRouteTest
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
@@ -117,8 +117,8 @@ class BetaAccessRoutesSpec
   private def newUser(tier: String = "free"): AuthenticatedUser = {
     val id = UserId(UUID.randomUUID().toString)
     await(ctx.withSystemContext(
-      sqlu"""INSERT INTO users (id, email, created_at, tier)
-             VALUES (${id.value}::uuid, ${s"${id.value}@test.local"}, now(), $tier)"""
+      sqlu"""INSERT INTO users (id, email, created_at, tier, email_verified_at)
+             VALUES (${id.value}::uuid, ${s"${id.value}@test.local"}, now(), $tier, now())"""
     ))
     AuthenticatedUser(id)
   }
@@ -148,7 +148,7 @@ class BetaAccessRoutesSpec
       UserTierConfig(ownerEmails, UserTierConfig.DefaultBetaDailyMessageLimit),
       emailSender
     )(routeEc)
-    new BetaAccessRoutes(service, user, if (withPreferences) Some(new UserPreferenceRepository(appDb)(routeEc)) else None)(typedSystem).routes
+    new BetaAccessRoutes(service, user, if (withPreferences) Some(new UserPreferenceRepository(appDb)(routeEc)) else None, EmailVerificationStates.NotTracked)(typedSystem).routes
   }
 
   private def jsonEntity(json: String): HttpEntity.Strict = HttpEntity(ContentTypes.`application/json`, json)

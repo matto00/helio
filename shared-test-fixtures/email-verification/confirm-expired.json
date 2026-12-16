@@ -1,0 +1,4 @@
+{
+  "status": 400,
+  "body": { "message": "This verification link has expired.", "code": "VERIFICATION_LINK_EXPIRED" }
+}

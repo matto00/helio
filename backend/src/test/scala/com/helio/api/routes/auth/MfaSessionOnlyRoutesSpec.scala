@@ -3,7 +3,7 @@ package com.helio.api.routes.auth
 import com.helio.api._
 import com.helio.domain.model.{ApiTokenId, AuthenticatedUser, UserId}
 import com.helio.services.ServiceError
-import com.helio.services.auth.MfaService
+import com.helio.services.auth.{EmailVerificationStates, MfaService}
 import com.helio.testkit.HelioRouteTest
 import org.apache.pekko.http.scaladsl.model.headers.{Authorization, OAuth2BearerToken}
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpRequest, StatusCodes}
@@ -217,7 +217,7 @@ class MfaSessionOnlyRoutesSpec
     "refuse every method with Forbidden and touch no row, even given a valid code" in {
       cleanDb()
       val (_, uid, secret, codes, _) = fixture("mfa-pat-service@helio.test", enabled = true)
-      val service                    = new MfaService(mfaRepo, userRepo)(typedSystem.executionContext)
+      val service                    = new MfaService(mfaRepo, userRepo, emailVerification = EmailVerificationStates.NotTracked)(typedSystem.executionContext)
       val patUser                    = AuthenticatedUser(UserId(uid), tokenId = Some(ApiTokenId(UUID.randomUUID().toString)))
       val before                     = snapshot(uid)
 
