@@ -1,0 +1,22 @@
+- `frontend/src/test/cssOverflowScrollers.ts` — CSS scroller discovery (any overflow axis, comma lists, @media nesting, `@import` prelude) and containment check
+- `frontend/src/shared/ui/tableScrollerContainment.css.test.ts` — the guard plus parser self-tests
+- `frontend/src/shared/ui/tableScrollerInventory.ts` — TABLE_SCROLLERS and NON_TABLE_SCROLLERS (with reasons) classification
+- `frontend/src/shared/ui/DataGrid.frame.css` — `.ui-data-grid` position: relative
+- `frontend/src/features/adminUsage/ui/UsageCard.css` — `.usage-card__table-scroll` position: relative
+- `frontend/src/features/assistant/ui/AssistantMarkdown.css` — `.message-turn__table-scroll` position: relative
+- `frontend/src/features/panels/ui/MarkdownPanel.css` — `.markdown-panel` position: relative
+- `frontend/src/features/panels/ui/PanelContent.layout.css` — `.panel-content--table` position: relative
+- `frontend/src/features/pipelines/ui/liveOutput/LiveOutputColumn.css` — `.live-output__table-scroll` position: relative
+- `frontend/src/features/pipelines/ui/outputEditor/OutputEditorSheet.css` — `.output-preview-pane__table-section` position: relative
+- `frontend/src/features/pipelines/ui/spine/PipelineSpineLayout.css` — `.spine-body__editor` position: relative
+- `frontend/src/features/sources/ui/AddSourceModal.css` — `.add-source-modal__table-wrap` position: relative
+- `frontend/src/features/sources/ui/SourceDetailPanel.css` — `.source-detail-panel__schema-table-wrapper` position: relative
+- `frontend/src/features/connectors/ui/ConnectorsPage.css` — comment only: replaced the HEL-1022 paragraph with the probe-confirmed mechanism
+- `frontend/src/features/pipelines/ui/PipelineListTable.css` — comment only: corrected the refuted "intrinsic width" explanation
+- `frontend/src/features/sources/ui/SourceListTable.css` — comment only: same correction
+- `frontend/src/features/sources/ui/FieldDeclarationTable.tsx`, `FieldDeclarationTable.css` — cycle 2: the table gets its own contained scroller (`.field-declaration-table__scroll`)
+- `frontend/src/shared/ui/tableRenderSites.ts`, `tableRenderSites.test.ts` — cycle 2: every `<table` file must name its scroller (catches an unwrapped table)
+- `frontend/src/test/cssOverflowScrollers.ts`, `tableScrollerContainment.css.test.ts`, `tableScrollerInventory.ts` — cycle 2: a `position: static` override uncontains a scroller; new inventory entry
+- `openspec/changes/contain-table-scroller-overflow/design.md` — probe-confirmed root cause and discovery classification
+- `openspec/changes/contain-table-scroller-overflow/tasks.md` — checkboxes
+- `openspec/changes/contain-table-scroller-overflow/evidence/*` — raw red run, measurements, probe, mutations, after-containment notes, throwaway spec sources (.ts.txt)

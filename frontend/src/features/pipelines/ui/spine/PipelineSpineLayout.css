@@ -103,6 +103,7 @@
 /* HEL-2033 (design.md D10): once the user sizes the editor, `--pipeline-editor-size` is a FIXED height (the preview takes
    the rest); without it the editor is content-sized up to the cap, as before. */
 .spine-body__editor {
+  position: relative; /* HEL-1026: contains the op editors' tables (cast/rename) overflow (see ConnectorsPage.css) */
   flex: 0 1 var(--pipeline-editor-size, auto);
   max-height: var(--pipeline-editor-size, 45%);
   min-height: 0;

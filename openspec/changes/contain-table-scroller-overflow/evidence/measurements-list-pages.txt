@@ -1,0 +1,73 @@
+HEL-1026 task 1.3 / 1.4: main.app-content scrollWidth vs clientWidth on the pipelines, sources and connectors lists.
+Command (lane DB helio_hel1026, dev 6458, backend 9365, StrictMode on in the dev build, workers 2):
+  npx playwright test e2e/hel1026-measure.spec.ts --workers=2 --reporter=list      (exit 0, 7 passed)
+Spec source: measure-spec.ts.txt in this directory. Data: 4 sources, 4 pipelines, 4 connectors per user, names ~120 characters,
+connector base URLs ~200 characters. "rule-removed" = live style override `position: static !important` on the three list scrollers.
+Fields: mainScrollWidth/mainClientWidth/mainScrollLeft are of `main` (main.app-content) after setting scrollLeft = 100000;
+docOverflow is documentElement (does not scroll here; recorded only to show why it must not be the measured element).
+Raw runner stdout follows (parallel workers interleave the lines).
+
+M|light|390|pipelines|rule-present|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":768,"clientWidth":342,"tableWidth":768}}
+M|light|375|pipelines|rule-present|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":768,"clientWidth":327,"tableWidth":768}}
+M|light|375|pipelines|rule-removed|{"mainScrollWidth":780,"mainClientWidth":375,"mainScrollLeft":405,"docOverflow":0,"scroller":{"position":"static","scrollWidth":768,"clientWidth":327,"tableWidth":768}}
+M|light|390|pipelines|rule-removed|{"mainScrollWidth":780,"mainClientWidth":390,"mainScrollLeft":390,"docOverflow":0,"scroller":{"position":"static","scrollWidth":768,"clientWidth":342,"tableWidth":768}}
+M|light|375|sources|rule-present|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":337,"clientWidth":327,"tableWidth":327}}
+M|light|390|sources|rule-present|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":349,"clientWidth":342,"tableWidth":342}}
+M|light|375|sources|rule-removed|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":337,"clientWidth":327,"tableWidth":327}}
+M|light|390|sources|rule-removed|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":349,"clientWidth":342,"tableWidth":342}}
+M|light|375|connectors|rule-present|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":1018,"clientWidth":327,"tableWidth":1018}}
+M|light|390|connectors|rule-present|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":1018,"clientWidth":342,"tableWidth":1018}}
+M|light|375|connectors|rule-removed|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":1018,"clientWidth":327,"tableWidth":1018}}
+M|light|390|connectors|rule-removed|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":1018,"clientWidth":342,"tableWidth":1018}}
+M|light|430|pipelines|rule-present|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":768,"clientWidth":382,"tableWidth":768}}
+M|light|430|pipelines|rule-removed|{"mainScrollWidth":780,"mainClientWidth":430,"mainScrollLeft":350,"docOverflow":0,"scroller":{"position":"static","scrollWidth":768,"clientWidth":382,"tableWidth":768}}
+M|dark|375|pipelines|rule-present|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":768,"clientWidth":327,"tableWidth":768}}
+M|light|430|sources|rule-present|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":383,"clientWidth":382,"tableWidth":382}}
+M|dark|375|pipelines|rule-removed|{"mainScrollWidth":780,"mainClientWidth":375,"mainScrollLeft":405,"docOverflow":0,"scroller":{"position":"static","scrollWidth":768,"clientWidth":327,"tableWidth":768}}
+M|light|430|sources|rule-removed|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":383,"clientWidth":382,"tableWidth":382}}
+M|dark|375|sources|rule-present|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":337,"clientWidth":327,"tableWidth":327}}
+M|light|430|connectors|rule-present|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":1018,"clientWidth":382,"tableWidth":1018}}
+M|dark|375|sources|rule-removed|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":337,"clientWidth":327,"tableWidth":327}}
+M|light|430|connectors|rule-removed|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":1018,"clientWidth":382,"tableWidth":1018}}
+M|dark|375|connectors|rule-present|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":1018,"clientWidth":327,"tableWidth":1018}}
+M|dark|375|connectors|rule-removed|{"mainScrollWidth":375,"mainClientWidth":375,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":1018,"clientWidth":327,"tableWidth":1018}}
+M|dark|390|pipelines|rule-present|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":768,"clientWidth":342,"tableWidth":768}}
+M|dark|430|pipelines|rule-present|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":768,"clientWidth":382,"tableWidth":768}}
+M|dark|390|pipelines|rule-removed|{"mainScrollWidth":780,"mainClientWidth":390,"mainScrollLeft":390,"docOverflow":0,"scroller":{"position":"static","scrollWidth":768,"clientWidth":342,"tableWidth":768}}
+M|dark|430|pipelines|rule-removed|{"mainScrollWidth":780,"mainClientWidth":430,"mainScrollLeft":350,"docOverflow":0,"scroller":{"position":"static","scrollWidth":768,"clientWidth":382,"tableWidth":768}}
+M|dark|390|sources|rule-present|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":349,"clientWidth":342,"tableWidth":342}}
+M|dark|430|sources|rule-present|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":383,"clientWidth":382,"tableWidth":382}}
+M|dark|390|sources|rule-removed|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":349,"clientWidth":342,"tableWidth":342}}
+M|dark|430|sources|rule-removed|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":383,"clientWidth":382,"tableWidth":382}}
+M|dark|390|connectors|rule-present|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":1018,"clientWidth":342,"tableWidth":1018}}
+M|dark|430|connectors|rule-present|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"relative","scrollWidth":1018,"clientWidth":382,"tableWidth":1018}}
+M|dark|390|connectors|rule-removed|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":1018,"clientWidth":342,"tableWidth":1018}}
+M|dark|430|connectors|rule-removed|{"mainScrollWidth":430,"mainClientWidth":430,"mainScrollLeft":0,"docOverflow":0,"scroller":{"position":"static","scrollWidth":1018,"clientWidth":382,"tableWidth":1018}}
+
+Summary (read from the lines above):
+- Rule present: main scrollWidth == clientWidth at every width, theme and page.
+- Rule removed: pipelines leaks at 375/390/430, light and dark (main.scrollWidth 780 against 375/390/430, scrollLeft settles at 405/390/350).
+- Rule removed: sources and connectors do NOT leak with this data, even though the connectors table is 1018 px wide in a 327-382 px scroller.
+  So a table's intrinsic width alone does not leak through a static scroller. The pipelines list is the only one of the three that
+  renders an absolutely positioned descendant (see probe).
+
+PROBE (task 1.4), pipelines list at 390 px, rule removed (same run, same spec, test "probe: pipelines list mechanism at 390px"):
+
+P|baseline rule-removed|{"mainScrollWidth":780,"mainClientWidth":390,"mainScrollLeft":390,"docOverflow":0}
+P|absolutely positioned descendants of the scroller (1)
+P|  span.sr-only pos=absolute offsetParentIsInsideScroller=false left=389 right=390 scrollerRight=-24
+P|hide absolutely positioned descendants only|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0}
+P|hide every <th> .sr-only/visually-hidden header text|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0}
+P|table-layout: fixed on the table|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0}
+P|scroller overflow-x: hidden|{"mainScrollWidth":780,"mainClientWidth":390,"mainScrollLeft":390,"docOverflow":0}
+P|scroller contain: paint (no position)|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0}
+P|scroller position: relative|{"mainScrollWidth":390,"mainClientWidth":390,"mainScrollLeft":0,"docOverflow":0}
+
+ROOT CAUSE (probe-confirmed): the leak is an absolutely positioned `.sr-only` descendant of the table whose containing block is OUTSIDE the
+scroller (offsetParentIsInsideScroller=false). A scroller clips only descendants whose containing block chain passes through it; an
+absolute descendant that resolves against an ancestor outside the scroller is not clipped (not even by "scroller overflow-x: hidden",
+which still reads 780) and contributes to `main`'s scrollable overflow. Hiding that one element removes the leak ("hide absolutely
+positioned descendants only"); making the scroller its containing block ("scroller position: relative") or a paint-containment box
+("contain: paint") removes it. It is NOT the table's intrinsic width: the connectors table is 1018 px wide in a 327 px scroller and does
+not leak when no such descendant exists. (`table-layout: fixed` also removed the leak because it changed the position of the cell the
+`.sr-only` sits in; it does not address the cause.)

@@ -1,0 +1,60 @@
+HEL-1026 task 1.5: the table scrollers the guard found that had no containing block, measured against their host (`main`) at 390 px.
+Command (lane DB, dev 6458, backend 9365, workers 2): npx playwright test e2e/hel1026-measure-scrollers.spec.ts --workers=2 --reporter=list  (exit 0, 2 passed)
+Spec source: measure-scrollers-spec.ts.txt. Raw stdout lines (R| = real surface, S| = synthetic host) follow, as printed.
+
+R rows: the real source detail page (/sources/<id>, a static source with 14 wide columns). A `.sr-only` canary (the class the pipelines list leaked
+through) is appended to the last cell of the scroller's table; `main` is measured as shipped, with the scroller forced `position: static`
+and forced `position: relative`.
+
+R|baseline before any canary|{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|baseline with hide .ui-data-grid|{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|baseline with hide schema wrapper|{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|baseline with hide both|{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|baseline with hide .ui-data-grid__frame|{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|baseline with position static on .ui-data-grid cells (sticky th/td)|{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|scrollers present on the source detail page|[".source-detail-panel__schema-table-wrapper",".ui-data-grid",".ui-modal__body"]
+R|.source-detail-panel__schema-table-wrapper|as shipped={"overflowX":"auto","scrollWidth":318,"clientWidth":298,"position":"static","main":{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}}|forced static={"scrollWidth":401,"clientWidth":390,"scrollLeft":11}|forced relative={"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|.ui-data-grid|as shipped={"overflowX":"auto","scrollWidth":2787,"clientWidth":298,"position":"static","main":{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}}|forced static={"scrollWidth":401,"clientWidth":390,"scrollLeft":11}|forced relative={"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+R|.ui-modal__body|as shipped={"overflowX":"auto","scrollWidth":0,"clientWidth":0,"position":"relative","main":{"scrollWidth":401,"clientWidth":390,"scrollLeft":11}}|forced static={"scrollWidth":401,"clientWidth":390,"scrollLeft":11}|forced relative={"scrollWidth":401,"clientWidth":390,"scrollLeft":11}
+
+CORRECTION (cycle 2, evaluation-1.md): the next paragraph's claim that the 11 px "is not a table" is WRONG and is retracted. The hide-set used above (the
+DataGrid and the schema wrapper) missed the real cause: the unscrolled `add-source-modal__fields-table` of FieldDeclarationTable (rendered by
+DatasetSchemaEditor), 356-365 px wide with no scroller. It was fixed in cycle 2; see measurements-unscrolled-tables.txt (before) and after-cycle2.txt
+(after). The R rows themselves are raw output and stay as printed.
+
+Reading the R rows (original text, partly retracted as above): on the real source detail page the DataGrid (2787 px of table in a 298 px scroller) and the schema table do NOT leak into
+`main` with a static scroller, canary or not: their host already contains the canary. `main` is 11 px wider than its box (401 against 390) in every
+row, including with the DataGrid and the schema table hidden, so that 11 px is not a table (a separate finding, reported as a follow-up candidate).
+
+S rows: the real CSS class on a minimal host appended to `main` on /sources: a 900 px table with the `.sr-only` canary in its last cell,
+`main` measured as shipped (position static), forced static, forced relative. Three stylesheets are lazy and were not loaded on their route; for
+those the scroller's own discovered `overflow: auto` is applied inline (the log lines say so).
+
+S|.usage-card__table-scroll: visited /admin/usage, landed on /admin/usage
+S|.usage-card__table-scroll: stylesheet not loaded on the route; overflow: auto applied inline (its discovered rule)
+S|.usage-card__table-scroll|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.message-turn__table-scroll: visited /chat, landed on /chat
+S|.message-turn__table-scroll: stylesheet not loaded on the route; overflow: auto applied inline (its discovered rule)
+S|.message-turn__table-scroll|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.markdown-panel: visited /dashboards, landed on /dashboards
+S|.markdown-panel: stylesheet not loaded on the route; overflow: auto applied inline (its discovered rule)
+S|.markdown-panel|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.panel-content--table|as shipped={"overflowX":"auto","position":"static","scrollWidth":924,"clientWidth":390}|forced static={"scrollWidth":841,"clientWidth":390,"scrollLeft":451}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.live-output__table-scroll|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.output-preview-pane__table-section|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.spine-body__editor|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.add-source-modal__table-wrap|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.source-detail-panel__schema-table-wrapper|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":388}|forced static={"scrollWidth":830,"clientWidth":390,"scrollLeft":440}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.ui-data-grid|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.pipeline-list-table__scroll|as shipped={"overflowX":"auto","position":"relative","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.ui-modal__body|as shipped={"overflowX":"auto","position":"relative","scrollWidth":940,"clientWidth":390}|forced static={"scrollWidth":849,"clientWidth":390,"scrollLeft":459}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|control: plain overflow-x:auto div, no position|{"scrollWidth":478,"clientWidth":390,"scrollLeft":88}
+
+Reading the S rows: every uncontained table scroller class leaks into `main` when a `.sr-only` descendant sits in its table (static: main.scrollWidth
+829-849 against 390; relative: 390), exactly as the pipelines list class does (control row `.pipeline-list-table__scroll`, forced static 829, forced
+relative 390, and `.ui-modal__body`, already contained, behaves the same). No row shows a scroller that cannot take `position: relative`.
+`.ui-data-grid` on the real source detail page does not leak (R rows) because that page's DOM contains the canary; the DataGrid is also hosted on
+the dashboard grid, SQL tab, step preview and history surfaces, where the synthetic row applies. Caveat: the S rows prove the mechanism per CSS
+class, not that each real surface currently renders an absolutely positioned descendant: only UsageCard (`caption.sr-only`) and the pipelines
+list (`th .sr-only`) do today (git grep of `sr-only` in the table components). The containment is therefore preventive for the other scrollers,
+as the ticket asks ("apply wherever the mechanism applies").

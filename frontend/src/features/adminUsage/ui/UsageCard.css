@@ -48,6 +48,8 @@
 }
 
 .usage-card__table-scroll {
+  /* HEL-1026: the containing block for the table's absolutely positioned `.sr-only` caption (see ConnectorsPage.css). */
+  position: relative;
   max-height: 260px;
   overflow: auto;
   margin-top: var(--space-2);
