@@ -65,7 +65,7 @@ describe("bar category labels (HEL-1566 D3)", () => {
     expect(labels).toHaveLength(5);
     labels.forEach((text, i) => {
       expect(text).not.toContain("…");
-      expect(text.replace("\n", " ")).toBe(ENDPOINTS[i]);
+      expect(text.replaceAll("\n", " ")).toBe(ENDPOINTS[i]);
       expect(text.split("\n").length).toBeLessThanOrEqual(2);
     });
   });
@@ -310,7 +310,7 @@ describe("bar category labels (HEL-1566 D3)", () => {
   it("works with date-like categories and a compact canvas", () => {
     const dates = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"];
     const option = buildDefault(dates, { barLabelWidth: 480, effectiveCompact: true });
-    drawnLabels(option).forEach((t, i) => expect(t.replace("\n", "")).toBe(dates[i]));
+    drawnLabels(option).forEach((t, i) => expect(t.replaceAll("\n", "")).toBe(dates[i]));
   });
 
   it("falls back to today's thinning when fewer than five characters fit and a label would be cut", () => {

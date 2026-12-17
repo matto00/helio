@@ -9,7 +9,12 @@ const MIN_HEAD_LETTERS = 2;
 /** ... and at least this many on the next line, so a single stray letter is never left alone. */
 const MIN_TAIL_LETTERS = 3;
 
-const WIDE_CHAR = /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹯＀-｠￠-￦]/u;
+// Hangul jamo, CJK radicals to Yi, Hangul syllables, CJK compatibility ideographs, vertical and small forms, full-width
+// forms. Built from a string of escapes: literal characters here were once normalized into an overlapping range.
+const WIDE_CHAR = new RegExp(
+  "[\\u1100-\\u115F\\u2E80-\\uA4CF\\uAC00-\\uD7A3\\uF900-\\uFAFF\\uFE30-\\uFE6F\\uFF00-\\uFF60\\uFFE0-\\uFFE6]",
+  "u",
+);
 const LETTER = /^\p{L}$/u;
 /** A full-width (CJK) character is drawn two characters wide. */
 export const charWidth = (ch: string): number => (WIDE_CHAR.test(ch) ? 2 : 1);

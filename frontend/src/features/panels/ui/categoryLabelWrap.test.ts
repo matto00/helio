@@ -1,4 +1,15 @@
-import { widthOf, wrapCategoryLabel } from "./categoryLabelWrap";
+import { charWidth, widthOf, wrapCategoryLabel } from "./categoryLabelWrap";
+
+describe("charWidth", () => {
+  it("counts a private-use character as one, and Hangul and CJK compatibility characters as two", () => {
+    expect(charWidth("")).toBe(1);
+    expect(charWidth("힤")).toBe(1);
+    expect(charWidth("가")).toBe(2);
+    expect(charWidth("豈")).toBe(2);
+    expect(charWidth("﫿")).toBe(2);
+    expect(charWidth("a")).toBe(1);
+  });
+});
 
 // Fixed expected strings captured from the code before hyphenation (9e70c79ad), for names where no single word is
 // split: these must not change.
