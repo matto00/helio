@@ -710,3 +710,78 @@ Tests:       23 failed, 22 passed, 45 total
 (Transcription note: each list failure printed "- Array []  + Array [ ... ]" with the violations shown after the `+`, and a code frame at
 categoryLabelWrap.test.ts:120; I abridged the violation strings with "(both)" for "an unmarked break" plus "a tail under 3 characters", and dropped the
 code frames. "(unmarked)" marks one violation only. The names of the failing tests and the received/expected values are as printed.)
+
+==================================================================================================================
+Section 7 (D8, AC6) red run, 2026-12-17, before any implementation code. Output is verbatim runner stdout; the sbt block is
+the runner's [info]/[error] lines with the Flyway migration log lines filtered out by grep (the full run is 150+ lines of
+migration logging), and the stack frames ("at ...") removed.
+==================================================================================================================
+
+--- backend: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *PanelLegendOptionalRoutesSpec *PanelLegendSeamSpec *PatchSetLegendlessChartRestoreSpec"
+[info] PanelLegendOptionalRoutesSpec:
+[info] a chart appearance write without a legend
+[info] - should PATCH of a chart type on a chartless panel stores no legend *** FAILED ***
+[info] - should PATCH of another chart field keeps a legend-less chart legend-less *** FAILED ***
+[info] - should updateBatch of a chart type stores no legend *** FAILED ***
+[info] - should POST create with seriesColors, tooltip, axisLabels and no legend stores no legend *** FAILED ***
+[info] - should POST batch create with no legend stores no legend *** FAILED ***
+[info] - should POST create still requires seriesColors, tooltip and axisLabels (only legend became optional)
+[info] a stored legend
+[info] - should be cleared by legend: null on PATCH, returning the panel to the automatic legend *** FAILED ***
+[info] - should stay exactly as stored through an unrelated PATCH
+[info] PanelLegendSeamSpec:
+[info] the real panel routes
+[info] - should create a chart without a legend and return exactly the without-legend fixture *** FAILED ***
+[info] - should create a chart with a legend and return exactly the with-legend fixture
+[info] - should PATCH the chart type onto a chartless panel and store no legend *** FAILED ***
+[info] PatchSetLegendlessChartRestoreSpec:
+[info] rolling back an edit that added a legend and a chart type to a legend-less chart
+[info] - should leave the chart without either *** FAILED ***
+[info]   spray.json.DeserializationException: Object is missing required member 'legend'
+[info]   Cause: java.util.NoSuchElementException: key not found: legend
+[info] undoing an edit that added a legend and a chart type to a legend-less chart
+[info] - should leave the chart without either *** FAILED ***
+[info]   spray.json.DeserializationException: Object is missing required member 'legend'
+[info]   Cause: java.util.NoSuchElementException: key not found: legend
+[info] [hel1468-guard] ScalaTest summary: failed=10 aborted=0 unreadable=0
+[info] Run completed in 15 seconds, 565 milliseconds.
+[info] Total number of tests run: 13
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 3, failed 10, canceled 0, ignored 0, pending 0
+[info] *** 10 TESTS FAILED ***
+(exit code 1)
+Note: the 3 passing tests pin behaviour that must NOT change (create still requires seriesColors/tooltip/axisLabels; a stored
+legend kept through an unrelated patch; create with a legend echoes the with-legend fixture).
+
+--- helio-mcp: npx jest --maxWorkers=3 helio-mcp/src/helioApi.placementsAppearance.test.ts
+FAIL helio-mcp/src/helioApi.placementsAppearance.test.ts (5.581 s)
+  HelioApi.placeOutputs appearance (HEL-1312)
+    ✓ sends no appearance key on items that carry none (3 ms)
+    ✓ sends a non-chart appearance exactly as given
+    ✓ completes a partial chart on the backend default base and never sets chartType (2 ms)
+    ✕ keeps a caller-supplied chartType (2 ms)
+    ✓ drops a null chart entirely, keeping the other appearance keys (1 ms)
+    ✕ drops null-valued chart keys so create equals place-then-patch (1 ms)
+  a partial chart appearance sends no legend the caller did not give (HEL-1566 D8)
+    ✕ place_outputs sends no legend key for a chart without one (1 ms)
+    ✕ place_outputs sends no legend key when the caller's legend is null
+    ✕ create_content_panel completes a partial chart without a legend
+    ✓ update_panel_appearance has no completion: the chart is sent exactly as given (1 ms)
+  HelioApi.createContentPanel form (HEL-1312)
+    ✓ posts a form panel with config.dataSourceId to POST /api/panels
+  HelioApi.updateDashboard input object (HEL-883)
+    ✓ sends only name when only name is supplied (1 ms)
+    ✓ sends only appearance when only appearance is supplied
+    ✓ sends both when both are supplied
+  (every failure received `"legend": Object { "position": "top", "show": true }` where the test expects it absent)
+Tests:       5 failed, 9 passed, 14 total
+(exit code 1)
+Note: update_panel_appearance has no completion today, so its test passes and pins that it stays that way.
+
+--- frontend: npx jest --maxWorkers=3 src/features/panels/ui/panelAppearanceLegend.contract.test.ts
+FAIL src/features/panels/ui/panelAppearanceLegend.contract.test.ts
+  ● a stored chart appearance without a legend (panel-appearance.schema.json) › validates against the schema
+    Expected: true
+    Received: false
+Tests:       1 failed, 3 passed, 4 total
+(exit code 1)

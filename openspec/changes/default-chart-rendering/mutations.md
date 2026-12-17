@@ -58,3 +58,19 @@ red against main's `frontend/src`, one test per command, verbatim runner output 
 `red-run.txt` holds the unit runs against main's `buildChartOption.ts`, `chartAppearance.ts`, `appearance.ts` and `panelChart.ts`
 (verbatim, except that block B's ANSI codes and source-frame lines are dropped) plus the two mutated-line runs (rows 11 and 12 here).
 The `barCategoryLabels` suite on main does not compile and its long error output is not included there.
+
+## Section 7 (D8, AC6): partial writes store no legend (2026-12-17)
+
+Each mutation was applied, the named tests were run and failed, and the line was restored (the final runs are green).
+
+| # | Rule | Mutation | Failing tests |
+| - | ---- | -------- | ------------- |
+| 13 | `ChartAppearance.Default.legend` is absent | `legend = Some(ChartLegend(show = true, position = "top"))` in `ChartAppearance.scala` | 8 of 17 in `PanelLegendOptionalRoutesSpec`, `PanelLegendSeamSpec`, `PanelAppearanceWireGoldenSpec`: PATCH, PATCH of a second field, updateBatch, `legend: null`, the PATCH seam test, and three goldens |
+| 14 | Rollback and undo write an explicit `null` for an absent `legend`/`chartType` | the `Seq("legend", "chartType")` replaced with an empty `Seq` in both `PatchSetApplyRollback.fullChartPatch` and `PatchSetUndoInverse.fullChartPatch` | both tests in `PatchSetLegendlessChartRestoreSpec` (rolling back, undoing) |
+| 15 | helio-mcp completes no legend | `legend: { show: true, position: "top" }` put back into both completion bases (`panels.ts`, `placementAppearance.ts`) | 5 of 14 in `helioApi.placementsAppearance.test.ts` (the three new tests, plus the two existing base-equality tests) |
+| 16 | `legend` is not required by the schema | `"legend"` put back into `required` of `panel-appearance.schema.json` | `panelAppearanceLegend.contract.test.ts` "validates against the schema" (Ajv rejects the legend-less fixture) |
+
+Not mutation-checked: `update_panel_appearance` sends the chart as given (a pass-through pin, green before and after), the create
+route still requiring `seriesColors`/`tooltip`/`axisLabels` (green before and after: it pins behaviour D8 leaves alone), and the
+stored-legend-kept test (green before and after). Red evidence for section 7 is the last block of `red-run.txt`; the pre-commit hook
+refused a commit of the red tests on their own (it runs the whole jest suite), so they were committed together with the implementation.

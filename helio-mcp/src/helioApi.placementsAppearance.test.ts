@@ -17,7 +17,6 @@ const BASE_CHART = {
     "#fc8452",
     "#9a60b4",
   ],
-  legend: { show: true, position: "top" },
   tooltip: { enabled: true },
   axisLabels: { x: { show: true, label: "" }, y: { show: true, label: "" } },
 };
@@ -87,6 +86,44 @@ describe("HelioApi.placeOutputs appearance (HEL-1312)", () => {
     ]);
     const panels = sentPanels(calls[0]);
     expect(panels[0]?.appearance?.chart).toEqual(BASE_CHART);
+  });
+});
+
+describe("a partial chart appearance sends no legend the caller did not give (HEL-1566 D8)", () => {
+  it("place_outputs sends no legend key for a chart without one", async () => {
+    const { api, calls } = harness();
+    await api.placeOutputs("dash-1", [
+      { outputId: "o1", appearance: { chart: { chartType: "bar" } } },
+    ]);
+    expect(sentPanels(calls[0])[0]?.appearance?.chart).not.toHaveProperty("legend");
+  });
+
+  it("place_outputs sends no legend key when the caller's legend is null", async () => {
+    const { api, calls } = harness();
+    await api.placeOutputs("dash-1", [{ outputId: "o1", appearance: { chart: { legend: null } } }]);
+    expect(sentPanels(calls[0])[0]?.appearance?.chart).not.toHaveProperty("legend");
+  });
+
+  it("create_content_panel completes a partial chart without a legend", async () => {
+    const { api, calls } = harness();
+    await api.createContentPanel({
+      dashboardId: "d1",
+      type: "text",
+      title: "T",
+      config: { content: "x" },
+      appearance: { chart: { chartType: "bar" } },
+    });
+    const chart = (bodyOf(calls[0]).appearance as { chart: Record<string, unknown> }).chart;
+    expect(chart).not.toHaveProperty("legend");
+    expect(chart).toHaveProperty("seriesColors");
+    expect(chart).toHaveProperty("tooltip");
+    expect(chart).toHaveProperty("axisLabels");
+  });
+
+  it("update_panel_appearance has no completion: the chart is sent exactly as given", async () => {
+    const { api, calls } = harness();
+    await api.updatePanelAppearance("p1", { chart: { chartType: "bar" } });
+    expect(bodyOf(calls[0])).toEqual({ appearance: { chart: { chartType: "bar" } } });
   });
 });
 

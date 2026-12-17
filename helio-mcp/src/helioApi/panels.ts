@@ -12,8 +12,9 @@ import { placementAppearance } from "./placementAppearance.js";
 /** Complete default `ChartAppearance`, mirroring the backend's
  *  `ChartAppearance.Default` (`backend/.../domain/model.scala`) and the
  *  frontend's `DEFAULT_CHART_APPEARANCE`. The backend decodes `ChartAppearance`
- *  with spray-json `jsonFormat5` where only `chartType` is optional —
- *  `seriesColors`/`legend`/`tooltip`/`axisLabels` are REQUIRED. A bare
+ *  with spray-json `jsonFormat5` where only `chartType` and `legend` are optional —
+ *  `seriesColors`/`tooltip`/`axisLabels` are REQUIRED (no `legend` is sent unless the
+ *  caller gave one: HEL-1566 D8, an absent legend is the automatic legend). A bare
  *  `{ chartType }` therefore fails `entity(as[CreatePanelRequest])`
  *  deserialization (generic 400) before the service runs, so `createPanel`
  *  overlays the caller's partial chart fields onto this complete base (HEL-315
@@ -29,7 +30,6 @@ const DEFAULT_CHART_APPEARANCE: Record<string, unknown> = {
     "#fc8452",
     "#9a60b4",
   ],
-  legend: { show: true, position: "top" },
   tooltip: { enabled: true },
   axisLabels: {
     x: { show: true, label: "X Axis" },

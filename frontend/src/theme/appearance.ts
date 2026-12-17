@@ -36,9 +36,8 @@ export const defaultPanelAppearance: PanelAppearance = {
 };
 
 /** Shared default chart appearance — mirrors the backend `ChartAppearance.Default`
- *  (`domain/model.scala`) except for the legend, which it deliberately leaves out: a chart with no legend setting shows
- *  one only when it draws several series (HEL-1566), while the backend still completes a stored appearance with
- *  `legend: {show: true, position: "top"}`. Kept here (not private to `PanelDetailModal.tsx`) so
+ *  (`ChartAppearance.scala`), which also has no legend: a chart with no legend setting shows one only when it draws
+ *  several series (HEL-1566), and no write path stores a legend nobody sent. Kept here (not private to `PanelDetailModal.tsx`) so
  *  both the edit pane and the creation payload builder compose the same base
  *  instead of duplicating it (HEL-305 D3). */
 export const defaultChartAppearance: ChartAppearance = {

@@ -290,8 +290,16 @@ private[services] object PatchSetApplyRollback {
       // no chart appearance — PanelAppearance.applyPatchJson treats an
       // ABSENT key as "leave unchanged" (the CURRENT, post-forward-edit
       // value), which would fail to clear a chart the forward edit added.
-      "chart" -> appearance.chart.map(chartAppearanceFormat.write).getOrElse(JsNull)
+      "chart" -> appearance.chart.map(fullChartPatch).getOrElse(JsNull)
     )
+
+  /** The prior chart as a chart patch. The format omits an absent `legend`/`chartType`, and an omitted key in a patch means
+   *  "keep", so each is written as an explicit `null` (HEL-1566 D8): undoing an edit that ADDED a legend or chart type to a
+   *  chart without one removes it again. */
+  private def fullChartPatch(chart: ChartAppearance): JsValue = {
+    val written = chartAppearanceFormat.write(chart).asJsObject
+    JsObject(written.fields ++ Seq("legend", "chartType").filterNot(written.fields.contains).map(_ -> JsNull))
+  }
 
   /** Per-kind set of Option-typed config field names each kind's own
    *  `*Config.Patch.decode`/`applyPatch` actually reads (skeptic-final-1.md

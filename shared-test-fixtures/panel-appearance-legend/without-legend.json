@@ -1,0 +1,14 @@
+{
+  "background": "transparent",
+  "chart": {
+    "axisLabels": {
+      "x": { "label": "", "show": true },
+      "y": { "label": "", "show": true }
+    },
+    "chartType": "bar",
+    "seriesColors": ["#111111"],
+    "tooltip": { "enabled": true }
+  },
+  "color": "inherit",
+  "transparency": 0.0
+}

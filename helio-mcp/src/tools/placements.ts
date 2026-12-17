@@ -55,8 +55,9 @@ export function registerPlacementTools(server: McpServer, api: HelioApi): void {
         "4. Each item may carry an optional `appearance` (same shape as update_panel_appearance: " +
         "background/color/transparency and a partial `chart`), created with the panel in the same " +
         "batch request — no follow-up update_panel_appearance call. A partial `chart` is completed " +
-        "with the backend defaults and never sets a chartType unless you supply `chart.chartType` " +
-        "(otherwise the Output's chart type applies); a null chart key is treated as omitted. " +
+        "with the backend defaults and never sets a chartType or a legend unless you supply " +
+        "`chart.chartType` / `chart.legend` (otherwise the Output's chart type and the automatic " +
+        "legend apply); a null chart key is treated as omitted. " +
         "Returns every created panel, with ids, in the same order supplied. To arrange or size " +
         "several panels at once use auto_layout_dashboard; to move or resize individual panels " +
         "use move_panels.",

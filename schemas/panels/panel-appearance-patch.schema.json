@@ -30,6 +30,7 @@
           "maxItems": 8
         },
         "legend": {
+          "description": "Absent means the automatic legend (shown only when the chart draws more than one series). null clears a stored legend back to the automatic one.",
           "type": ["object", "null"],
           "required": ["show", "position"],
           "properties": {

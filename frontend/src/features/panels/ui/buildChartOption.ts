@@ -165,7 +165,7 @@ export function buildChartOption({
   // appearance (`defaultChartAppearance`) so tooltip/axes/fonts are themed. Render-time only — the stored appearance is never written.
   // HEL-1566: that default stores no legend, so the legend is automatic unless the stored appearance carries one.
   const chartAppearance = appearance?.chart ?? defaultChartAppearance;
-  const automaticLegend = chartAppearance.legend === undefined;
+  const automaticLegend = chartAppearance.legend == null;
   const { option: appearanceOption } = appearanceToEChartsOption(chartAppearance, themeTokens);
 
   // HEL-1508 — chart type, aggregate-vs-raw and the time-axis decision come from the one resolver
