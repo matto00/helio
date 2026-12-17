@@ -1,5 +1,6 @@
 // HEL-1575 D4: the pure rules that decide whether a tab is warm and whether a stored copy is still valid.
 
+import { localSettingsAt } from "../../../panels/state/localOutputSettings";
 import type { Panel } from "../../../panels/types/panel";
 import type { DashboardChange, DashboardTab } from "../tabTypes";
 import { parseInstant } from "../tabTypes";
@@ -30,7 +31,37 @@ export function isContentValid(
   return updated <= Math.max(contentCapturedAt, ownWriteAt ?? -Infinity);
 }
 
-/** A row window survives unless its Output received newer data than the window's capture instant. */
+/** HEL-2172 D2: the latest time the client knows `outputId`'s settings (name or configuration) were saved: the change signal's
+ *  `settingsUpdatedAt` or a save made in this tab, whichever is later. `null` when it knows of none (a signal entry without
+ *  the field, an Output the signal omits, no local save): such an Output is never judged stale on settings. */
+export function knownSettingsAt(
+  outputId: string,
+  signal: DashboardChange | undefined,
+): number | null {
+  const fromSignal = parseInstant(
+    signal?.outputs.find((o) => o.outputId === outputId)?.settingsUpdatedAt,
+  );
+  const local = localSettingsAt(outputId);
+  if (fromSignal === null) return local;
+  return local === null ? fromSignal : Math.max(fromSignal, local);
+}
+
+/** HEL-2172 D2 metadata rule: stored metadata for `outputId` may be seeded unless a save is known that is later than the
+ *  metadata's own last-saved time (`updatedAt`). Equal times are not stale. Metadata with no readable time cannot be proven
+ *  current, so it is not seeded once any save is known. */
+export function isMetaCurrent(
+  outputId: string,
+  metaUpdatedAt: string | undefined,
+  signal: DashboardChange | undefined,
+): boolean {
+  const known = knownSettingsAt(outputId, signal);
+  if (known === null) return true;
+  const saved = parseInstant(metaUpdatedAt);
+  return saved !== null && known <= saved;
+}
+
+/** A row window survives unless its Output received newer data than the window's capture instant (the data rule), or its
+ *  settings were saved after the capture (HEL-2172 window rule: its `columns` and `metric` can depend on them). */
 export function isWindowFresh(
   capturedAt: number | undefined,
   outputId: string,
@@ -38,7 +69,9 @@ export function isWindowFresh(
 ): boolean {
   if (capturedAt === undefined) return false;
   const data = parseInstant(signal?.outputs.find((o) => o.outputId === outputId)?.dataUpdatedAt);
-  return data === null || data <= capturedAt;
+  if (data !== null && data > capturedAt) return false;
+  const settings = knownSettingsAt(outputId, signal);
+  return settings === null || settings <= capturedAt;
 }
 
 /** The Output ids a dashboard's panels are bound to (output-kind panels only). */

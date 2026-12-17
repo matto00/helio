@@ -8,6 +8,7 @@ import {
   fetchPipelineSteps,
   refreshPipelineList,
 } from "../../pipelines/state/pipelinesThunks";
+import { recordAllOutputSettingsChangedNow } from "../../panels/state/localOutputSettings";
 import { refreshHeldOutputs } from "../../panels/state/outputFreshness";
 import { notifyEditsApplied } from "./editsApplied";
 import { fetchSources } from "../../sources/state/sourcesSlice";
@@ -34,6 +35,9 @@ export function refreshListsForEdits(
   getState: () => RootState,
 ): void {
   const some = (test: (edit: EditLike) => boolean) => edits === "all" || edits.some(test);
+  // HEL-2172 D4.4: an outcome that does not say which Outputs it changed (an apply the outcome listener sees, with no edits) or
+  // an Output edit: what any stored or held copy captured before now says about an Output's settings may be old.
+  if (some((e) => e.target.kind === "output")) recordAllOutputSettingsChangedNow();
   // HEL-2043 (skeptic-final-2 CR1): what a dashboard panel holds about its Output (its config, and the pipeline and source names its
   // provenance shows) is stale too, so drop it and re-read it. A data source edit counts: its name is part of that provenance.
   if (some((e) => isPipelineKind(e.target.kind) || e.target.kind === "dataSource")) {
