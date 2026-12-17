@@ -145,14 +145,17 @@ for (const [imageName, pixel] of Object.entries(IMAGES)) {
         await loginFor(page, request, `image-err-${imageName}-${theme}-${width}`);
         const board = await seedImageBoard(page, `image-err-${imageName}`, pixel);
         // The shell must paint the image canvas (the dashboard list is not under the mock); only the panel list fails.
-        await page.route(`**/api/dashboards/${board.dashboardId}/panels`, (route) =>
-          route.request().method() === "GET"
-            ? route.fulfill({
-                status: 500,
-                contentType: "application/json",
-                body: JSON.stringify({ message: "boom" }),
-              })
-            : route.continue(),
+        // HEL-2171: the app's panel-list read carries `?limit=200`, so the matcher accepts a query string.
+        await page.route(
+          new RegExp(`/api/dashboards/${board.dashboardId}/panels(\\?.*)?$`),
+          (route) =>
+            route.request().method() === "GET"
+              ? route.fulfill({
+                  status: 500,
+                  contentType: "application/json",
+                  body: JSON.stringify({ message: "boom" }),
+                })
+              : route.continue(),
         );
         await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
         await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
