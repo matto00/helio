@@ -102,7 +102,7 @@ describe("PatchSetReviewPage", () => {
     ]);
   });
 
-  it("clicking the Undo toast action shows an error toast when the undo call is rejected (e.g. a conflict)", async () => {
+  it("clicking the Undo toast action shows a plain error toast when the undo call is rejected with no status (HEL-2176)", async () => {
     mockedPreviewPatchSet.mockResolvedValueOnce(samplePreview("Renamed"));
     mockedApplyPatchSet.mockResolvedValueOnce(sampleApplyResponseWithApplicationId);
     mockedUndoPatchSet.mockRejectedValueOnce({
@@ -129,9 +129,7 @@ describe("PatchSetReviewPage", () => {
       expect(
         store
           .getState()
-          .toasts.items.some(
-            (t) => t.message === "Cannot undo: the panel was changed since it was applied",
-          ),
+          .toasts.items.some((t) => t.message === "Couldn't undo this change. Try again."),
       ).toBe(true);
     });
   });

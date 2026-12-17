@@ -1,6 +1,6 @@
 // HEL-2043 (cycle 5) -- one row per (target kind, op) a patch set can carry, each with the screen that shows the object and
-// what that screen must show after the apply and after the undo, WITHOUT a reload. `undone: null` is a delete or a create
-// the server refuses to undo ("structurally unrecoverable"): the screen must then keep showing the applied state.
+// what that screen must show after the apply and after the undo, WITHOUT a reload. `undone: null` is a delete the server
+// cannot undo ("structurally unrecoverable"): the "Applied." toast then offers no Undo (HEL-2176), and says why in plain words.
 import type { APIRequestContext } from "@playwright/test";
 
 import { api } from "./hel1746-ask-ui";
@@ -215,8 +215,8 @@ export const PIPELINE_PAGE_ROWS: Row[] = [
         edits: [{ target: target("output", oid), op: "update", patch: { name: `Out ${L} v2` } }],
         screen: `/pipelines/${pid}`,
         applied: { present: [`Out ${L} v2`], absent: [`Out ${L}`] },
-        // The server has no undo path for an Output update ("no undo path for target.kind 'output' op 'update'"): a finding, not a refresh bug.
-        undone: null,
+        // HEL-2176: undoing an Output update writes the previous name and config back.
+        undone: { present: [`Out ${L}`], absent: [`Out ${L} v2`] },
       };
     },
   },

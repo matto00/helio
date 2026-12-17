@@ -1,10 +1,10 @@
 package com.helio.services.patchsets
 
-import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineStepRequest, PipelineStepConfigCodec, UpdateOutputRequest, UpdatePipelineRequest, UpdatePipelineStepRequest}
+import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineStepRequest, PipelineStepConfigCodec, UpdatePipelineRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.panels.{CreatePanelRequest, PanelAppearancePayload, PanelResponse, UpdatePanelRequest}
 import com.helio.api.http.RequestValidation
 import com.helio.services.panels.LayoutWritePolicy
-import com.helio.services.pipelines.{OutputConfigWritePolicy, StepConfigWritePolicy}
+import com.helio.services.pipelines.StepConfigWritePolicy
 import com.helio.services.sources.InlineSourceCleanup
 import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutItemPayload, DashboardLayoutPatchPayload, DashboardResponse, UpdateDashboardRequest}
 import com.helio.api.protocols.sources.{DataSourceResponse, UpdateDataSourceRequest}
@@ -183,8 +183,9 @@ private[services] object PatchSetApplyRollback {
 
       // ── output (HEL-907 task 1.2 — no create, see PatchSetProtocol's doc) ─
       case ResolvedAction.OutputUpdate(id, _, prior, priorConfig) =>
-        // HEL-1313 D9: restoring journaled state must not be refused by today's key/aggregation rules.
-        services.outputService.update(id, UpdateOutputRequest(name = Some(prior.name), config = Some(priorConfig)), user, OutputConfigWritePolicy.RestorePriorStored).map {
+        // HEL-1313 D9: restoring journaled state must not be refused by today's key/aggregation rules. HEL-2176 D1a: written whole,
+        // never merged, so a key the forward apply added does not survive the rollback.
+        services.outputService.restorePrior(id, prior.name, priorConfig, user).map {
           case Right((output, config)) =>
             edit.toOutcome("rolledBack", resultingState = Some(outputResponseFormat.write(outputResponseFrom(output, config))))
           case Left(err) => logFailure(edit, err.message); edit.toOutcome("unrecoverable")

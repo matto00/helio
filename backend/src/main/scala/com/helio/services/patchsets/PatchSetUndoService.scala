@@ -3,7 +3,7 @@ package com.helio.services.patchsets
 import com.helio.services.ServiceError
 import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.PanelService
-import com.helio.services.pipelines.PipelineService
+import com.helio.services.pipelines.{OutputService, PipelineService}
 import com.helio.services.pipelines.draft.{DraftRestore, DraftSaveJournal}
 import com.helio.services.sources.DataSourceService
 import com.helio.api.protocols.patchsets.{EditUndoOutcome, PatchSetUndoResponse}
@@ -54,7 +54,10 @@ final class PatchSetUndoService(
     // HEL-1256: required, no default; non-null asserted by `PatchSetUndoContext` (HEL-1337).
     outputRepo: OutputRepository,
     // HEL-1629: restores a `pipelineDefinition` journal row (an atomic draft save); null in fixtures without the save.
-    draftRestore: DraftRestore = null
+    draftRestore: DraftRestore = null,
+    // HEL-2176: writes an Output `update` edit's prior name and config back; null in fixtures that never undo one (that
+    // arm then reports the edit failed instead of crashing).
+    outputService: OutputService = null
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -62,7 +65,7 @@ final class PatchSetUndoService(
   private[services] val context: PatchSetUndoContext =
     PatchSetUndoContext.build(panelRepo, dashboardRepo, dataSourceRepo, pipelineRepo, pipelineStepRepo, outputRepo)
 
-  private val restorers = new PatchSetUndoRestorers(panelService, dashboardService, dataSourceService, pipelineService, context)
+  private val restorers = new PatchSetUndoRestorers(panelService, dashboardService, dataSourceService, pipelineService, context, outputService)
 
   def undo(applicationId: PatchSetApplicationId, user: AuthenticatedUser): Future[Either[ServiceError, PatchSetUndoResponse]] =
     applicationRepo.findById(applicationId, user).flatMap {
@@ -109,6 +112,7 @@ final class PatchSetUndoService(
     restoreOne(edit, edits, user, appliedAt).recover { case NonFatal(ex) => Left(s"edit ${edit.index}: ${ex.getMessage}") }
 
   private def restoreOne(edit: JournaledEdit, edits: Vector[JournaledEdit], user: AuthenticatedUser, appliedAt: Instant): Future[Either[String, EditUndoOutcome]] =
+    // The supported (kind, op) pairs below are mirrored in frontend/src/features/patchSets/undoSupport.ts: change both together.
     (edit.targetKind, edit.op) match {
       case ("panel", "update")        => restorers.restorePanelUpdate(edit, user)
       case ("panel", "create")        => restoreCreateUndo(edit, id => panelService.delete(PanelId(id), user))
@@ -131,8 +135,11 @@ final class PatchSetUndoService(
       // HEL-1639 D2: delete the Output the apply created (and any panel still bound to it; undo walks the set in reverse,
       // so a panel created in the same set is already gone).
       case ("output", "create")       => restoreCreateUndo(edit, id => deleteCreatedOutput(OutputId(id), user))
+      // HEL-2176: write the Output's journaled prior name and config back whole (see `OutputRestore`).
+      case ("output", "update")       => restorers.restoreOutputUpdate(edit, user)
       case (kind, op) =>
-        Future.successful(Left(s"edit ${edit.index}: no undo path for target.kind '$kind' op '$op'"))
+        log.warn(s"undo restore has no arm for kind=$kind op=$op (edit ${edit.index})")
+        Future.successful(Left(s"edit ${edit.index}: this change can't be undone"))
     }
 
   /** HEL-1796: a delete refused with a structured conflict means work landed on the source since the Phase-1 check, so it

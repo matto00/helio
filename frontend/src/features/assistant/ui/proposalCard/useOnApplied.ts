@@ -2,6 +2,7 @@ import { useCallback } from "react";
 
 import { useAppDispatch } from "../../../../hooks/reduxHooks";
 import { undoPatchSet } from "../../../patchSets/state/patchSetsSlice";
+import { appliedToast } from "../../../patchSets/ui/appliedToast";
 import { undoSuccessToast } from "../../../patchSets/ui/undoToast";
 import type { PatchSet } from "../../../patchSets/types/patchSet";
 import { useToast } from "../../../toasts/hooks/useToast";
@@ -21,27 +22,22 @@ export function useOnApplied(proposal: ExtractedProposal) {
       if (proposal.kind !== "patch" || !outcome.applicationId) return;
       const applicationId = outcome.applicationId;
       const patchSet = proposal.input as PatchSet;
-      // `duration: 0` keeps Undo reachable after the reader leaves; the toast dismisses itself on the Undo click.
-      const toastId = pushToast({
-        variant: "success",
-        message: "Applied.",
-        duration: 0,
-        action: {
-          label: "Undo",
-          onClick: () => {
-            dispatch(dismissToast(toastId));
-            dispatch(undoPatchSet({ applicationId, patchSet }))
-              .unwrap()
-              .then((undone) => pushToast(undoSuccessToast(undone)))
-              .catch((err) =>
-                pushToast({
-                  variant: "error",
-                  message: typeof err === "string" ? err : "Failed to undo the patch set.",
-                }),
-              );
-          },
-        },
-      });
+      // `appliedToast` keeps Undo reachable after the reader leaves (`duration: 0`) and offers it only for a patch set the
+      // server can undo (HEL-2176); the toast dismisses itself on the Undo click.
+      const toastId = pushToast(
+        appliedToast(patchSet, () => {
+          dispatch(dismissToast(toastId));
+          dispatch(undoPatchSet({ applicationId, patchSet }))
+            .unwrap()
+            .then((undone) => pushToast(undoSuccessToast(undone)))
+            .catch((err) =>
+              pushToast({
+                variant: "error",
+                message: typeof err === "string" ? err : "Couldn't undo this change. Try again.",
+              }),
+            );
+        }),
+      );
     },
     [dispatch, proposal.input, proposal.kind, pushToast],
   );

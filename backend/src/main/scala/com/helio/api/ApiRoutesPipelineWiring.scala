@@ -331,6 +331,7 @@ private[api] final class ApiRoutesPipelineWiring(
     panelService, dashboardService, dataSourceService, pipelineService,
     panelRepo, dashboardRepo, dataSourceRepo, pipelineRepo, pipelineStepRepo,
     patchSetApplicationRepo, outputRepo = outputRepo,
-    draftRestore = new DraftRestore(draftSaveService, outputRepo, panelRepo, dashboardRepo)
+    draftRestore = new DraftRestore(draftSaveService, outputRepo, panelRepo, dashboardRepo),
+    outputService = outputService
   )
 }
