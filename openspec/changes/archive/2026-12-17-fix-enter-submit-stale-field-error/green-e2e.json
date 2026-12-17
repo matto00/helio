@@ -1,0 +1,792 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/form-enter-submit-stale-error/hel-1880/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/form-enter-submit-stale-error/hel-1880/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/form-enter-submit-stale-error/hel-1880/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/form-enter-submit-stale-error/hel-1880/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/form-enter-submit-stale-error/hel-1880/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/form-enter-submit-stale-error/hel-1880/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27312",
+      "url": "https://127.0.0.1:27312/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel1087-form-submit-path.spec.ts",
+      "file": "hel1087-form-submit-path.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1087 form submit path (real backend)",
+          "file": "hel1087-form-submit-path.spec.ts",
+          "line": 94,
+          "column": 6,
+          "specs": [
+            {
+              "title": "API-bypass client-blocked payloads are rejected server-side, writing nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3217,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-api-bypass-1797526039751-54911@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:19.140Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-26e496cb1616b12e4c29",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 97,
+              "column": 7
+            },
+            {
+              "title": "UI server rejection is announced, associates the invalid control, preserves input, and focuses it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4931,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-server-rejection-1797526042426-15361@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:22.402Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-884a7f7553a67cad3df7",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 129,
+              "column": 7
+            },
+            {
+              "title": "a transport failure announces, preserves input, and leaves focus on the submit button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6334,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-transport-1797526047365-20617@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:27.342Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-545a21b38260eda74bc8",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 187,
+              "column": 7
+            },
+            {
+              "title": "a successful submit appends exactly one row to the bound source, none to another, and announces success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6627,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-success-1797526053705-85298@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:33.683Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-7e5234e132b9522faa45",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 227,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+      "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1090 assembled form panel — keyboard + screen-reader audit (real backend)",
+          "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the panel exposes a computed role and accessible name in the dashboard grid, distinct from the form's own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5179,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-panel-role-1797526039751-17168@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:19.143Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b782b8beada184742ee-d093da1ae63d886d56a9",
+              "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+              "line": 23,
+              "column": 7
+            },
+            {
+              "title": "an asynchronously-arriving server error is measured for live-region text change",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5679,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-live-region-1797526044413-88306@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:24.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b782b8beada184742ee-1359b62a3b1448582aea",
+              "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+              "line": 68,
+              "column": 7
+            },
+            {
+              "title": "HEL-1158 re-measurement: submit-button fold position, same-frame re-announcement, and error-text duplication on the assembled panel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5471,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-hel1158-remeasure-1797526050098-79052@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure][dark] submit button bottom vs panel body bottom: overflowPx=403.19\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure][light] submit button bottom vs panel body bottom: overflowPx=-11.81\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure] same-frame clear/refill: still unmeasurable-by-this-harness whether a real AT re-announces identical text; DOM-level clear-then-reset via flushSync is unchanged from HEL-1158's original finding — STILL HOLDS (unchanged).\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure] duplicated error text: summary=\"Note is required Quantity is required Tally is required\" fieldError=\"Note is required\" duplicated=true — STILL HOLDS (unchanged) if true.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:30.076Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b782b8beada184742ee-2513eb6317a2b45259c4",
+              "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+              "line": 124,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+      "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1090 assembled form panel — keyboard + screen-reader audit (real backend)",
+          "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+          "line": 27,
+          "column": 6,
+          "specs": [
+            {
+              "title": "tab order matches authored field order across every control type, keyboard-only submit succeeds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4847,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-tab-order-1797526055579-57335@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:35.557Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8642203cbcb93273dbc5-546a4b65fefa79fa0146",
+              "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+              "line": 30,
+              "column": 7
+            },
+            {
+              "title": "focus stays on submit while pending, moves predictably on success, and lands on the invalid field after a genuine server rejection",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5550,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-focus-management-1797526060430-73623@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:40.411Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8642203cbcb93273dbc5-745944c806e71184a371",
+              "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+              "line": 134,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1880-form-enter-submit.spec.ts",
+      "file": "hel1880-form-enter-submit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1880 Enter submit (390x844 light)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 98,
+          "column": 8,
+          "specs": [
+            {
+              "title": "valid Enter adds one row and shows no field error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5268,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-valid-390-light-1797526060342-98428@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:40.320Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-30c13eddb7b86fe39d42",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 102,
+              "column": 9
+            },
+            {
+              "title": "Enter on an empty required field adds no row and shows no success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5080,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-empty-390-light-1797526065615-85739@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:45.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-bcd3219e675ee3a47e04",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 125,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-1880 Enter submit (390x844 dark)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 98,
+          "column": 8,
+          "specs": [
+            {
+              "title": "valid Enter adds one row and shows no field error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5722,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-valid-390-dark-1797526070698-76928@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:50.680Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-9d6487657442b7eef562",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 102,
+              "column": 9
+            },
+            {
+              "title": "Enter on an empty required field adds no row and shows no success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5178,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-empty-390-dark-1797526076428-32182@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:47:56.408Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-1b912ec91e96dec4cbb0",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 125,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-1880 Enter submit (1280x800 light)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 98,
+          "column": 8,
+          "specs": [
+            {
+              "title": "valid Enter adds one row and shows no field error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5112,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-valid-1280-light-1797526081612-15301@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:48:01.592Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-c18dfbbfd4339629df76",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 102,
+              "column": 9
+            },
+            {
+              "title": "Enter on an empty required field adds no row and shows no success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5060,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-empty-1280-light-1797526086730-27702@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:48:06.711Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-6932c2f5490817b2c4e0",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 125,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-1880 two quick Enters (1280x800 light)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 151,
+          "column": 6,
+          "specs": [
+            {
+              "title": "exactly one row while the first request is pending",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7378,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-double-1797526091794-42393@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T16:48:11.776Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-56282165f0875fd7bc67",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 155,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T16:47:18.584Z",
+    "duration": 60663.134,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
