@@ -76,6 +76,10 @@ const panelsSlice = createSlice({
         }
       }
     },
+    /** HEL-2171 D3: drops the staged edits of panels a complete fresh read showed are gone (the 404 recovery in `flushPanelBatch`). */
+    dropPendingPanelUpdates(state, action: PayloadAction<string[]>) {
+      for (const panelId of action.payload) delete state.pendingPanelUpdates[panelId];
+    },
     resetPanelSaveState(state) {
       state.pendingPanelUpdates = {};
       state.lastSavedAt = null;
@@ -172,6 +176,7 @@ export const {
   accumulatePanelUpdate,
   clearPendingPanelUpdates,
   clearSentPendingPanelUpdates,
+  dropPendingPanelUpdates,
   resetPanelSaveState,
   resetPanelPagination,
   panelQueryRecorded,

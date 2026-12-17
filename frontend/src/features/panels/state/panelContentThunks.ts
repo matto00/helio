@@ -1,6 +1,7 @@
 // Per-kind content-update thunks and the batch update (split out of `panelThunks.ts`, which re-exports them).
 
 import { createAsyncThunk } from "@reduxjs/toolkit";
+import { isAxiosError } from "axios";
 
 import {
   updatePanelDivider as updatePanelDividerRequest,
@@ -116,15 +117,18 @@ export const updatePanelOutputControls = createAsyncThunk<
 export const updatePanelsBatch = createAsyncThunk<
   UpdatePanelsBatchResponse,
   UpdatePanelsBatchRequest,
-  { rejectValue: string }
+  { rejectValue: string; rejectedMeta: { httpStatus: number | null } }
 >("panels/updatePanelsBatch", async (request, { rejectWithValue }) => {
   try {
     return await updatePanelsBatchRequest(request);
-  } catch {
+  } catch (error) {
+    // HEL-2171 D3: the status travels in the action's `meta`, so the payload stays the toast string below. A 404 means the
+    // server did not know one of the ids (it writes nothing for the whole batch).
+    const httpStatus = isAxiosError(error) ? (error.response?.status ?? null) : null;
     // HEL-535 evaluation-1.md CR3 — this string IS the toast the user sees;
     // `payload ?? "..."` in toastListeners.ts's ERROR_TOASTS table can never
     // reach its own fallback, because this catch always supplies a defined
     // payload. Keep the two in sync if either changes.
-    return rejectWithValue("Failed to save panel changes.");
+    return rejectWithValue("Failed to save panel changes.", { httpStatus });
   }
 });

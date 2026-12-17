@@ -78,7 +78,8 @@ test("waitForPanelGrid returns only once the real grid is up and the skeleton ha
     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(style));
   }, FADE_MS);
   // Keep the skeleton on screen: hold the panels response back.
-  await page.route("**/api/dashboards/*/panels", async (route) => {
+  // HEL-2171: the app's panel-list read carries `?limit=200`, so the matcher accepts a query string.
+  await page.route(/\/api\/dashboards\/[^/]+\/panels(\?.*)?$/, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, PANELS_DELAY_MS));
     await route.continue();
   });
@@ -88,7 +89,7 @@ test("waitForPanelGrid returns only once the real grid is up and the skeleton ha
   // booted; the skeleton is on screen from then until the held response returns, so the checks below still prove
   // the scenario within their own default windows.
   const panelsRequested = page.waitForRequest(
-    (req) => req.method() === "GET" && /\/api\/dashboards\/[^/]+\/panels$/.test(req.url()),
+    (req) => req.method() === "GET" && /\/api\/dashboards\/[^/]+\/panels(\?.*)?$/.test(req.url()),
     { timeout: APP_BOOT_TIMEOUT_MS },
   );
   await page.goto(`/dashboards/${dashboardId}`, { waitUntil: "commit" });
